@@ -177,13 +177,13 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]}>
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-            {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
             {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}

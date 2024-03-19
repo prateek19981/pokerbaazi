@@ -1,11 +1,6 @@
 import { Ref } from 'react'
-import { DURATION_TYPE } from '../../poker-table-view.config'
-import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import Reanimated, { AnimateStyle, SharedValue } from 'react-native-reanimated'
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
-import { AnimationConfig, RANDOM, SoundType } from '@utils'
-import { StyleProp, ViewStyle } from 'react-native'
+import { PlayerPoints } from '../../import/use-game-points'
+import { SoundType } from '@utils'
 
 export enum ChipType {
   Default = "image_chip_default",
@@ -16,72 +11,16 @@ export enum ChipType {
   Yellow = "image_chip_yellow"
 }
 
-export enum BlockBankChipVisibilityAnimationType {
-  Default = 'default',
-  Move = 'move',
-}
-
-export interface BlockBankChipVars {
-  positionX: SharedValue<number>,
-  positionY: SharedValue<number>,
-  visibilityProgress: SharedValue<number>,
-  visibilityType: SharedValue<BlockBankChipVisibilityAnimationType>,
-}
-
-export interface BlockBankChipRef {
-  reset: () => void,
-  getVariables?: () => BlockBankChipVars,
-  getPosition?: () => StaticPoint
-  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
-  getVisibility?: () => boolean
-  setVisibility?: (value: number | boolean, animationConfig?: AnimationConfig, animationType?: BlockBankChipVisibilityAnimationType) => Promise<void>
-  getType: () => ChipType,
-  setType: (chip: ChipType | typeof RANDOM) => void,
-  getAmount: () => string
-  setAmount: (amount: string, reset?: boolean) => void
-}
-
-export interface BlockBankChipProps {
-  ref?: Ref<BlockBankChipRef>,
-  type?: ChipType
-  visibility?: boolean
-  amount?: number,
-  position?: StaticPoint
-  supportAmount?: boolean,
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
-  blocksNotInitialized: Reanimated.SharedValue<boolean>,
-  onPressHandler?: () => void
-}
-
-export interface Seat {
-  seatId: number
-  amount: number | string
-}
-
 export interface BlockBankChipsRef {
-  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: SoundType) => Promise<void>
-  updatePotsAmounts: (
-    animate: boolean,
-    amounts: { potsRit: Array<number | string>; pots: Array<number | string> },
-    normalize: (value: string | number) => string
-  ) => Promise<void>
+  winChips: (animate: boolean, winnerSeatIds: number[], play: FunctionType, soundName: SoundType) => Promise<void>
+  updatePotsAmounts: (pots: string[]) => void
   updateTotalPotAmount: (totalPotAmount: string) => void
   reset: () => void
 }
 
 export interface BlockBankChipsProps {
-  ref?: Ref<BlockBankChipsRef>
-  duration: DURATION_TYPE
+  ref: Ref<BlockBankChipsRef>
   points: PlayerPoints,
-  blocksNotInitialized: Reanimated.SharedValue<boolean>,
-  table: PokerTableView | PokerTableViewNew
-}
-
-export interface BlockBankChipsInternalChips extends BlockBankChipRef {
-  row: number
-  section: number
-  column: any
-  zIndex: number
 }
 
 export const getChipType = (index: number) => {

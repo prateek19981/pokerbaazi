@@ -1,423 +1,46 @@
-import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Pressable, TextInput, TextInputProps } from 'react-native'
-import Reanimated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming, AnimationConfig, Device, images, isNumber, RANDOM, TOGGLE } from '@utils'
-import { StaticPoint } from '../../import/use-game-points'
-import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, styles } from './block-bank-chips.style'
-import { useStores } from '@models'
-import { CustomImage, CustomText } from '@components'
-import { TotalPot, TotalPotRef, WinChips, WinChipsRef } from './components'
-import {
-  BlockBankChipProps,
-  BlockBankChipsInternalChips,
-  BlockBankChipsProps,
-  BlockBankChipsRef,
-  BlockBankChipVisibilityAnimationType,
-  ChipType,
-  getChipType,
-} from './block-bank-chips.props'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
+import { PotChips, PotChipsRef, TotalPot, TotalPotRef, WinChips, WinChipsRef } from './components'
+import { BlockBankChipsProps, BlockBankChipsRef } from './block-bank-chips.props'
+import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
-const ReanimatedPress = Reanimated.createAnimatedComponent(Pressable)
-const AnimatedTextInput = Reanimated.createAnimatedComponent(TextInput)
-const ALL_CHIPS = Object.values(ChipType)
+const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref<BlockBankChipsRef>) => {
+  const { points } = props
 
-export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwardRef((props, ref) => {
-  const {
-    style,
-    visibility = true,
-    position = { x: 0, y: 0 },
-    type = ChipType.Default,
-    blocksNotInitialized,
-    onPressHandler,
-  } = props
+  const totalPotComponentRef = useRef<TotalPotRef>(null)
+  const winChipsRef = useRef<WinChipsRef>(null)
+  const potChipsRef = useRef<PotChipsRef>(null)
 
-  const positionX = useSharedValue(position.x, true)
-  const positionY = useSharedValue(position.y, true)
-
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-  const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default, true)
-  const visibilityTypeRef = useRef<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
-  const amountText = useSharedValue<string>('', true)
-  const [isBB, setIsBB] = useState(false)
-  const bankRef = useRef({
-    amount: '',
-    isBB: false
-  })
-
-  const chipImageRef = useRef(null)
-  const chipValueRef = useRef<ChipType>(type)
-
-  const positionValueRef = useRef<StaticPoint>({ x: 0, y: 0 })
-  const visibilityValueRef = useRef<boolean>(visibility)
-
-  const containerStyle = useAnimatedStyle(() => {
-    const translateX = positionX.value
-    const translateY = positionY.value
-    const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
-    const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX: translateX + offset },
-        { translateY },
-      ],
-    } : {
-      opacity,
-      translateX: translateX + offset,
-      translateY,
+  const winChips = useRef(async (animate = true, winnerSeatIds: number[] = [], play, soundName = 'chipDistributionOpponent') => {
+    const finished = await potChipsRef.current?.collectChips(animate)
+    if (animate && winnerSeatIds?.length && finished) {
+      setTimeout(() => { play(soundName) }, DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE)
+      winChipsRef.current?.winChips(winnerSeatIds)
     }
-  })
-
-  const amountStyle = useAnimatedStyle(() => {
-    let opacity = 1
-    let translateX = 0
-
-    if (visibilityType.value === BlockBankChipVisibilityAnimationType.Move) {
-      opacity = visibilityProgress.value
-      translateX = (1 - visibilityProgress.value) * (-1 * BET_CHIP_WIDTH)
-    }
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX },
-      ]
-    } : {
-      opacity,
-      translateX,
-    }
-  })
-
-  const textAnimatedProps = useAnimatedProps(() => {
-    return { text: amountText.value } as TextInputProps
-  })
-
-  const setAmount = useRef((amount: string, reset = false) => {
-    const isBB = String(amount).includes('BB')
-
-    if (bankRef.current.amount !== amount) {
-      bankRef.current.amount = amount
-      amountText.value = String(amount).replace('BB', '')
-    }
-    if (bankRef.current.isBB !== isBB && !reset) {
-      bankRef.current.isBB = isBB
-      setIsBB(isBB)
-    }
-
   }).current
 
-  useImperativeHandle(ref, () => ({
-    reset: () => {
-      positionX.value = 0
-      positionY.value = 0
-      visibilityProgress.value = 0
-      visibilityType.value = BlockBankChipVisibilityAnimationType.Default
-      visibilityTypeRef.current = BlockBankChipVisibilityAnimationType.Default
-      amountText.value = ''
-      bankRef.current.amount = ''
-      visibilityValueRef.current = false
-      positionValueRef.current = { x: 0, y: 0 }
-    },
+  const updatePotsAmounts = useRef((pots: string[]) => {
+    potChipsRef.current?.updatePotChips(pots)
+  }).current
 
-    getVariables: () => ({
-      positionX,
-      positionY,
-      visibilityType,
-      visibilityProgress,
-    }),
+  const updateTotalPotAmount = useRef((amount: string) => {
+    totalPotComponentRef.current?.updateTotalPotAmount(amount)
+  }).current
 
-    getAmount: () => bankRef.current.amount,
+  const reset = useRef(() => {
+    potChipsRef.current?.reset()
+    totalPotComponentRef.current?.reset()
+    winChipsRef.current?.reset()
+  }).current
 
-    setAmount,
-
-    getType: () => chipValueRef.current,
-
-    setType: (type: ChipType | typeof RANDOM) => {
-      if (type === RANDOM) {
-        const allChips = ALL_CHIPS.filter(item => item !== chipValueRef.current)
-        type = allChips[Math.round(Math.random() * (allChips.length - 1))]
-      }
-      if (type !== chipValueRef.current) {
-        chipValueRef.current = type
-        chipImageRef.current?.setNativeProps({ source: images[chipValueRef.current] })
-      }
-    },
-
-    getPosition: () => positionValueRef.current,
-
-    setPosition: async (point: StaticPoint, animationConfig?: AnimationConfig): Promise<void> => {
-
-      if (positionValueRef.current.x === point.x && positionValueRef.current.y === point.y) {
-        return
-      }
-
-      positionValueRef.current = { x: point.x, y: point.y }
-
-      await Promise.all([
-        animateTiming(positionX, point.x, animationConfig),
-        animateTiming(positionY, point.y, animationConfig)
-      ])
-    },
-
-    getVisibility: () => visibilityValueRef.current,
-
-    setVisibility: async (
-      value: number | boolean | typeof TOGGLE,
-      animationConfig = true,
-      animationType = BlockBankChipVisibilityAnimationType.Default,
-    ): Promise<void> => {
-
-      value = (value === TOGGLE) ? !visibilityValueRef.current : value
-
-      if (value === visibilityValueRef.current && visibilityTypeRef.current === animationType) {
-        return
-      }
-
-      const toValue = isNumber(value) ? value : (value ? 1 : 0)
-      visibilityType.value = animationType
-      visibilityTypeRef.current = animationType
-      visibilityValueRef.current = value
-
-      await animateTiming(visibilityProgress, toValue, animationConfig)
-    },
-
-  }))
+  useImperativeHandle(ref, () => ({ winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
 
   return (
-    <ReanimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
-      <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}>
-        {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-      </AnimatedTextInput>
-      <CustomImage pointerEvents={'none'} ref={chipImageRef} style={styles.Chip} source={images[type]} resizeMode={'contain'} />
-    </ReanimatedPress>
+    <>
+      <PotChips ref={potChipsRef} bank={points.bank} />
+      <WinChips ref={winChipsRef} bank={points.bank} points={points} />
+      <TotalPot ref={totalPotComponentRef} />
+    </>
   )
 })
 
-const POT_SECTION = 7
-const POT_ROW = 3
-const MARGIN_VERTICAL = 4 * Device.tableScale
-const MARGIN_HORIZONTAL = 5 * Device.tableScale
-const MARGIN_EDGE_VERTICAL = 15 * Device.tableScale
-const COLUMN_WIDTH = BET_CHIP_WIDTH + MARGIN_HORIZONTAL
-const COLUMN_GRID = [
-  [0],
-  [-COLUMN_WIDTH / 2, COLUMN_WIDTH / 2],
-  [-COLUMN_WIDTH, 0, COLUMN_WIDTH],
-]
-
-export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forwardRef((props, ref: Ref<BlockBankChipsRef>) => {
-  const {
-    points,
-    blocksNotInitialized,
-    duration: DURATION,
-    table
-  } = props
-
-  const store = useStores()
-  const totalPotComponentRef = useRef<TotalPotRef>(null)
-  const winChipsRef = useRef<WinChipsRef>(null)
-
-  const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
-
-  const isLock = useRef<boolean>(false)
-  const queueRef = useRef<((value: unknown) => void)[]>([])
-
-  const MAX_POT_COUNT = useMemo(() =>
-    (table?.newGameEngine || table?.isTourney)
-      ? (points.seats.length - 1)
-      : (points.seats.length - 1) * 2
-  , [])
-
-  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
-
-  const getPotInfo = (index: number) => {
-    const section = Math.floor(index / POT_SECTION)
-    const sectionIndex = index - section * POT_SECTION
-    const row = Math.floor(sectionIndex / POT_ROW)
-    const column = sectionIndex - row * POT_ROW
-
-    return { section, sectionIndex, row, column }
-  }
-
-  const getAmountFromBB = (amount: number) => {
-    const table = store.PokerTables.activeTable
-    const gameState = table?.c?.gameState || {}
-    return amount * gameState.gameBigBlind
-  }
-
-  const sum = (amounts: number[] | string[]) => amounts.reduce((total, amount, index) => {
-
-    if (!amount) return total
-
-    const { column, section } = getPotInfo(index)
-
-    if (!total[section]) total[section] = []
-
-    if (total[section][column] === undefined) total[section][column] = 0
-
-    if (!isNumber(amount))
-      total[section][column] += Number(getAmountFromBB(+String(amount)?.split('BB')[0]))
-    else
-      total[section][column] += Number(amount)
-
-    return total
-
-  }, [])
-
-  useImperativeHandle(ref, () => ({
-    winChips: async (animate = true, chips = [], play, soundName = 'chipDistributionOpponent') => {
-      await isWait()
-      const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
-      const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE
-
-      await Promise.all(
-        potChips.map(async (chip) => {
-          if (!chip.getVisibility()) return null
-          const position = {
-            x: points.bank.x,
-            y: points.bank.y,
-          }
-
-          await Promise.all([
-            chip.setVisibility(1, false),
-            chip.setPosition(position, animate && { duration: mergeDuration }),
-            chip.setVisibility(false, animate && { duration: mergeDuration }, BlockBankChipVisibilityAnimationType.Move),
-          ])
-
-          chip.reset()
-        }, [])
-      )
-
-      setTimeout(() => { play(soundName) }, distributeDuration)
-      if (chips.length) {
-        winChipsRef.current?.winChips(chips.map(chip => chip.seatId))
-      }
-
-    },
-
-    updatePotsAmounts: async (animate = true, potsInfo, normalize) => {
-      await isWait()
-
-      const { pots = [], potsRit = [] } = potsInfo || {}
-
-      const amounts = []
-
-      for (let i = 0; i < 7; i++) amounts.push(pots[i])
-      if (potsRit.length) { for (let i = 0; i < 7; i++) amounts.push(potsRit[i]) }
-      const total = sum(amounts)
-
-      await Promise.all(potChips.map(async (chip, chipId) => {
-        const isRowFirst = chip.row === 0
-        let amount = isRowFirst ? total[chip.section]?.[chip.column] : amounts[chipId]
-
-        if (!amount) {
-          if (!chip.getVisibility()) return null
-
-          // Removed
-
-          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_COLLECTION }
-          const position = {
-            x: points.bank.x - (BET_CHIP_AMOUNT_WIDTH / 2),
-            y: points.bank.y,
-          }
-
-          await Promise.all([
-            chip.setVisibility(1, false),
-            chip.setPosition(position, animationConfig),
-            chip.setVisibility(false, animationConfig, BlockBankChipVisibilityAnimationType.Move),
-          ])
-
-          chip.reset()
-
-          return
-        }
-
-        const chipLength = chip.section ? potsRit.length : pots.length
-        const type = getChipType(chipId)
-
-        amount = normalize(amount)
-
-        const chipOffsetX = COLUMN_GRID[chipLength < 3 ? (chipLength - 1) : 2][chip.column]
-        const chipRitOffsetY = (BET_CHIP_HEIGHT + MARGIN_VERTICAL) - (chip.section * (BET_CHIP_HEIGHT + MARGIN_VERTICAL))
-        const chipNotOffsetY = chip.section === 0 && pots.length >= 3 && interpolate(chipOffsetX, [-COLUMN_WIDTH, 0, COLUMN_WIDTH], [MARGIN_EDGE_VERTICAL, 0, MARGIN_EDGE_VERTICAL])
-        const position = {
-          x: points.bank.x + chipOffsetX,
-          y: points.bank.y + chipRitOffsetY + chipNotOffsetY
-        }
-
-        if (!chip.getAmount()) {
-
-          // Create
-
-          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_SHOW }
-
-          await chip.setPosition(points.bank, false)
-
-          chip.setType(type)
-          chip.setAmount(amount)
-
-          const visibility = async () => {
-            if (isRowFirst) {
-              return chip.setVisibility(true, animationConfig)
-            }
-            await chip.setVisibility(true, animate && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
-            await chip.setVisibility(false, animate && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
-          }
-
-          await Promise.all([
-            chip.setPosition(position, animationConfig),
-            visibility(),
-          ])
-
-          return
-        }
-
-        if (isRowFirst) {
-          // Update
-          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
-          chip.setType(type)
-          chip.setAmount(amount)
-          await chip.setPosition(position, animationConfig)
-        }
-      }))
-    },
-
-    updateTotalPotAmount: (amount: string) => {
-      totalPotComponentRef.current?.updateTotalPotAmount(amount)
-    },
-
-    reset: () => {
-      isLock.current = true
-      totalPotComponentRef.current?.reset()
-      isLock.current = false
-      queueRef.current.forEach(resolve => resolve(true))
-      queueRef.current = []
-      potChips.forEach(chip => chip.reset())
-      winChipsRef.current?.reset()
-    },
-  }))
-
-  const components = Array(MAX_POT_COUNT).fill(0).map((_, index) => {
-    const key = `block-bet-pot-${index}`
-    const type = getChipType(index)
-    const { section, sectionIndex, row, column } = getPotInfo(index)
-    const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
-    return (
-        <BlockBankChip
-          key={key}
-          type={type}
-          style={{ zIndex }}
-          visibility={false}
-          blocksNotInitialized={blocksNotInitialized}
-          ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
-          onPressHandler={store.PokerTables.formatBalance}
-        />
-    )
-  }).concat([
-    <TotalPot key='total-pot-amount' ref={totalPotComponentRef}/>,
-    <WinChips key='win-chips-distribute' bank={points.bank} ref={winChipsRef} points={points} />
-  ])
-
-  return (<>{components}</>)
-})
+export const BlockBankChips = memo(BlockBankChipsComponent)

@@ -213,30 +213,22 @@ export const NewTableAnimationStory = (props) => {
 
     const onWin = () => {
       const seatIds = [0, 2]
-      const winnerInfo = seatIds.map(seatId => ({ seatId, amount: 100 }))
-      blocks.bankChips.current?.winChips(true, winnerInfo, play, 'chipDistribution')
+      blocks.bankChips.current?.winChips(false, seatIds, play, 'chipDistribution')
       seatIds.forEach(seatId => {
         blocks.winner.current.getByIndex(seatId)?.show(true, seatId, '11,500', false)
       })
     }
 
-    const onStacks = (animation = true, multiplier = 1) => {
-      const length = 3
-      blocks.bankChips.current?.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map(() => (35000)),
-        potsRit: new Array(0).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
-      }, () => `888.88BB`)
+    const onStacks = (pots = ['85.52K', '85.52K']) => {
+      blocks.bankChips.current?.updatePotsAmounts(pots)
     }
 
     const onStacksInTurn = () => {
       timerIds.current.forEach(id => clearTimeout(id))
       Array(14).fill(0).forEach((_, id) => {
         const timerId = setTimeout(() => {
-          const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => Math.round((i + 1) * 10.700))
-          blocks.bankChips.current?.updatePotsAmounts(true, {
-            pots,
-            potsRit: id < 7 ? [] : Array(id % 7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
-          }, (value) => `${value}`)
+          const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => String(Math.round((i + 1) * 10.700)))
+          blocks.bankChips.current?.updatePotsAmounts(pots)
         }, id * 1000)
         timerIds.current.push(timerId)
       })
@@ -259,7 +251,7 @@ export const NewTableAnimationStory = (props) => {
             title="Stacks"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onStacks(true, random(1, 10))}
+            onPress={() => onStacks()}
             containerStyle={styles.ButtonContainer}
           />
          <CustomButton
@@ -275,7 +267,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onStacks(false)}
+            onPress={() => onStacks([])}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1391,8 +1383,7 @@ export const NewTableAnimationStory = (props) => {
 
   const ResetUseCase = () => {
     const onWin = () => {
-      const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
-      blocks.bankChips.current?.winChips(true, winnerInfo, () => {}, 'chipDistribution')
+      blocks.bankChips.current?.winChips(true, SEAT_IDS, () => {}, 'chipDistribution')
     }
 
     const onCollect = () => {
@@ -1455,7 +1446,7 @@ export const NewTableAnimationStory = (props) => {
         <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} />
         <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
-        <BlockBankChips ref={blocks.bankChips} table={undefined} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockBankChips ref={blocks.bankChips} points={points} />
         <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={undefined} />
         <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized} />
@@ -1476,11 +1467,11 @@ export const NewTableAnimationStory = (props) => {
         <View style={styles.Buttons}>
           <ScrollView>
             <BankUseCase/>
+            <OpenCardsUseCase/>
             <ChipsUseCase/>
             <CardsHandStrengthUseCase/>
             <DealCardsUseCase/>
             <WinnerUseCase/>
-            <OpenCardsUseCase/>
             <ChatsBubbleUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
