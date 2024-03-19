@@ -194,8 +194,6 @@ android {
     buildConfigField 'String', "TAG", '"POKERBAAZI"'
     buildConfigField 'String', "SHIELD_SITE_ID", '"5652d95874b2247ded9e12f222687a4d1d5c6a21"'
     buildConfigField 'String', "SHIELD_SECRET_KEY", '"2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21"'
-    buildConfigField 'String', "XIAOMI_APP_ID", '"2882303761520417471"'
-    buildConfigField 'String', "XIAOMI_APP_KEY", '"5212041729471"'
     buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
     buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
 
@@ -342,8 +340,6 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     debugTest {
@@ -371,8 +367,6 @@ android {
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingProd {
@@ -407,8 +401,6 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingTest {
@@ -443,8 +435,6 @@ android {
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     release {
@@ -481,8 +471,6 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     debugProdFree {
@@ -501,8 +489,6 @@ android {
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     debugTestFree {
@@ -521,8 +507,6 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_client_id", '"ytpbps9k4a_tlz-wcnc8lywtur1ekaz8aladaardle4"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingProdFree {
@@ -542,8 +526,6 @@ android {
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingTestFree {
@@ -563,8 +545,6 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_client_id", '"ytpbps9k4a_tlz-wcnc8lywtur1ekaz8aladaardle4"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     releaseFree {
@@ -588,8 +568,6 @@ android {
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     debugProdSchool {
@@ -608,8 +586,6 @@ android {
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     debugTestSchool {
@@ -628,8 +604,6 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
       resValue "string", "truecaller_client_id", '"vopz1yntvrvrrtwzvp-d68-q4scwbxxpbk-rdid8tig"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingProdSchool {
@@ -649,8 +623,6 @@ android {
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     stagingTestSchool {
@@ -670,8 +642,6 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
       resValue "string", "truecaller_client_id", '"vopz1yntvrvrrtwzvp-d68-q4scwbxxpbk-rdid8tig"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
 
     releaseSchool {
@@ -695,8 +665,6 @@ android {
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-      resValue "string", "xiaomi_app_key", '"5212041729471"'
-      resValue "string", "xiaomi_app_id", '"2882303761520417471"'
     }
   }
 
@@ -737,8 +705,6 @@ dependencies {
   // Clevertap dependencies
   implementation 'com.clevertap.android:push-templates:1.0.2'
   implementation 'com.clevertap.android:clevertap-android-sdk:5.2.1'
-  implementation 'com.clevertap.android:clevertap-xiaomi-sdk:1.5.0'// Required for Xiaomi Push notifications
-
   implementation 'com.google.android.gms:play-services-base:18.2.0'
   implementation 'com.google.firebase:firebase-messaging:23.4.0'// No version!
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -

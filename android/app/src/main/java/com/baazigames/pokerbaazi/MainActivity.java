@@ -14,7 +14,6 @@ import androidx.annotation.NonNull;
 import com.baazigames.pokerbaazi.utils.Logger;
 import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.clevertap.android.sdk.CleverTapAPI;
-import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
@@ -79,8 +78,6 @@ public class MainActivity extends ReactActivity {
     } else {
       CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
     }
-    CleverTapAPI.enableXiaomiPushOn(PushConstants.XIAOMI_MIUI_DEVICES );
-
     hideNavigationBar();
     setupDisplay();
   }
