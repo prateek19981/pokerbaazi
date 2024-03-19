@@ -10,7 +10,9 @@ import {
   CylindricalProgressBarWrapperStory,
   FormattingFunctionsStory,
   FpsCounterStory,
-  GetInstalledAppsStory, LottieJsonStory,
+  GameSoundsStory,
+  GetInstalledAppsStory,
+  LottieJsonStory,
   NewTableAnimationStory,
   Notifications,
   PieChartStory,
@@ -18,7 +20,6 @@ import {
   SocialLoginStory,
   SwipeModalsStory,
   TableAnimationsNewConfigStory,
-  TableAnimationsStory,
   TableTabsStory,
   TestPerfBokehStory,
   TestPerformanceStory,
@@ -27,6 +28,9 @@ import {
 } from './stories'
 
 export const Stories = [
+  { name: 'Game Sounds', component: GameSoundsStory },
+  { name: 'Table Animations', component: NewTableAnimationStory },
+  { name: 'Table Animations Config', component: TableAnimationsNewConfigStory },
   { name: 'JSON Lotties', component: LottieJsonStory },
   { name: 'Fps Counter', component: FpsCounterStory },
   { name: 'App Review', component: AppReviewStory },
@@ -37,9 +41,6 @@ export const Stories = [
   { name: 'All Components', component: AllComponentsStory },
   { name: 'Circular Tabs Story', component: CircularTabsStory },
   { name: 'Table Tabs', component: TableTabsStory },
-  { name: 'New Table Animations', component: NewTableAnimationStory },
-  { name: 'New Table Animations Config', component: TableAnimationsNewConfigStory },
-  { name: 'Table Animations', component: TableAnimationsStory },
   { name: 'Card Icon Decks', component: CardIconDecksStory },
   { name: 'Audio Recorder Player', component: AudioRecorderPlayerStory },
   { name: 'Check Services', component: CheckServicesStory },

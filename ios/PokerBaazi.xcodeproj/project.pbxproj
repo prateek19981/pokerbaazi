@@ -249,6 +249,8 @@
 		B7CBC1F02A3CDE8A00D915F4 /* h1d22_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */; };
 		B8E78FE728A3754B007FF107 /* AppUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE628A3754B007FF107 /* AppUtil.m */; };
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
+		BB293D652BA99BBB0095347E /* player_action_bet_wav.wav in Resources */ = {isa = PBXBuildFile; fileRef = BB293D632BA99BBB0095347E /* player_action_bet_wav.wav */; };
+		BB293D662BA99BBB0095347E /* player_action_bet_aac.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB293D642BA99BBB0095347E /* player_action_bet_aac.m4a */; };
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
 		BB7C26BF2B176FC0003FD89B /* big_winner.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */; };
 		BB7FB9512B8347F800EF218A /* chip_distribution_opponent.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */; };
@@ -549,6 +551,8 @@
 		B8692EADE9F1858710473177 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		B8E78FE628A3754B007FF107 /* AppUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppUtil.m; sourceTree = "<group>"; };
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
+		BB293D632BA99BBB0095347E /* player_action_bet_wav.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = player_action_bet_wav.wav; sourceTree = "<group>"; };
+		BB293D642BA99BBB0095347E /* player_action_bet_aac.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = player_action_bet_aac.m4a; sourceTree = "<group>"; };
 		BB7BE2842664A29800DDE3EF /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
 		BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = big_winner.mp3; sourceTree = "<group>"; };
 		BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = chip_distribution_opponent.mp3; sourceTree = "<group>"; };
@@ -703,6 +707,8 @@
 				2459E93229A24F80009CFC5E /* generic.mp3 */,
 				2459E93829A24F80009CFC5E /* card_deal_flip_card.mp3 */,
 				2459E93A29A24F80009CFC5E /* slider_scroll.mp3 */,
+				BB293D642BA99BBB0095347E /* player_action_bet_aac.m4a */,
+				BB293D632BA99BBB0095347E /* player_action_bet_wav.wav */,
 				2459E93B29A24F80009CFC5E /* player_action_bet.mp3 */,
 				2459E93C29A24F80009CFC5E /* player_turn_extra_time.mp3 */,
 				2459E94529A24F80009CFC5E /* winner_aof.mp3 */,
@@ -1205,6 +1211,7 @@
 				2480DCD22BA02C6C00E4E1EE /* cashier_bonus_chest.lottie in Resources */,
 				2480DCE92BA02C6C00E4E1EE /* emoji_lottie_13.lottie in Resources */,
 				2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */,
+				BB293D652BA99BBB0095347E /* player_action_bet_wav.wav in Resources */,
 				B75093E52A3247BE0020800E /* h2d9_hi.mp3 in Resources */,
 				B75093CD2A3247BE0020800E /* h2d11_en.mp3 in Resources */,
 				2480DCFA2BA02C6C00E4E1EE /* emoji_lottie_31.lottie in Resources */,
@@ -1238,6 +1245,7 @@
 				B75093B92A3247BE0020800E /* h1d14_hi.mp3 in Resources */,
 				B75093C62A3247BE0020800E /* h1d28_hi.mp3 in Resources */,
 				B7CBC1F02A3CDE8A00D915F4 /* h1d22_hi.mp3 in Resources */,
+				BB293D662BA99BBB0095347E /* player_action_bet_aac.m4a in Resources */,
 				2480DCF42BA02C6C00E4E1EE /* emoji_lottie_25.lottie in Resources */,
 				B70CDA962A69415F00F931B3 /* h1d15_hi.mp3 in Resources */,
 				2480DCD62BA02C6C00E4E1EE /* cashier_payment_failed.lottie in Resources */,
