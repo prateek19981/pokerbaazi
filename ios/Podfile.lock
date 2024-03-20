@@ -1406,10 +1406,6 @@ PODS:
   - react-native-shield-fraud-plugin (1.0.8):
     - React
     - ShieldFraud
-  - react-native-skia (0.1.230):
-    - React
-    - React-callinvoker
-    - React-Core
   - react-native-video (6.0.0-alpha.9):
     - React-Core
     - react-native-video/Video (= 6.0.0-alpha.9)
@@ -1727,7 +1723,6 @@ DEPENDENCIES:
   - react-native-performance-stats (from `../node_modules/react-native-performance-stats`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-shield-fraud-plugin (from `../node_modules/react-native-shield-fraud-plugin`)
-  - "react-native-skia (from `../node_modules/@shopify/react-native-skia`)"
   - react-native-video (from `../node_modules/react-native-video`)
   - react-native-view-shot (from `../node_modules/react-native-view-shot`)
   - react-native-webview (from `../node_modules/react-native-webview`)
@@ -1986,8 +1981,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-shield-fraud-plugin:
     :path: "../node_modules/react-native-shield-fraud-plugin"
-  react-native-skia:
-    :path: "../node_modules/@shopify/react-native-skia"
   react-native-video:
     :path: "../node_modules/react-native-video"
   react-native-view-shot:
@@ -2223,7 +2216,6 @@ SPEC CHECKSUMS:
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 2cd91d532de12acdb0a9cbc8d43ac72a8e4c897c
   react-native-shield-fraud-plugin: e05f61d3cc77f42b68b1a426d010891511934a7a
-  react-native-skia: 69d3cf5ead3c069becb3234df1bde1c84eecc683
   react-native-video: 3f353064d26413114d218fe984fc9c0bc99dd120
   react-native-view-shot: 6b7ed61d77d88580fed10954d45fad0eb2d47688
   react-native-webview: 8fc09f66a1a5b16bbe37c3878fda27d5982bb776

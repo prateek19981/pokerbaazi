@@ -1,32 +1,27 @@
-import React, { memo } from 'react'
+import React, { memo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CircularProgress, CustomFastText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field'
-import { GaugeConfig, LiquidGauge } from 'react-native-liquid-gauge'
 import { StatsFilters } from '../stats-filters'
 import { StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 
-const GaugeDefaultConfig: Partial<GaugeConfig> = {
-  minValue: 0,
-  maxValue: 100,
-  textSize: 1.3,
-  circleThickness: 0.15,
-  textVertPosition: 0.5,
-  waveAnimateTime: 1000,
-  waveAnimate: true,
-  waveRiseTime: 500,
-  valueCountUp: true,
-  waveRise: true,
+interface IAOFStat {
+  id: number
+  title: string
+  key: string
+  value: number
+  color: string
+  backgroundColor: string
 }
 
-const AOFStats = [
-  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.orange },
-  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.redF27 },
-  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.green00C },
-  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue },
+const AOFStats: IAOFStat[] = [
+  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.green09, backgroundColor: colors.palette.black15 },
+  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.redD5, backgroundColor: colors.palette.black15 },
+  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.yellow42, backgroundColor: colors.palette.black15 },
+  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue, backgroundColor: colors.palette.black15 },
 ]
 
 interface AofStatsProps {
@@ -39,6 +34,46 @@ interface AofStatsProps {
   setSelectedFilter: (filter: StatsFilterInterface) => void
 }
 
+interface ICircularAOFStatProps {
+  stat: IAOFStat
+  statsData: StatsData
+  onInfoIconPress: FunctionType
+}
+
+const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
+
+  const { stat, statsData, onInfoIconPress } = props
+
+  const value = statsData ? statsData[stat.key] || 0 : 0
+  const circularProgressRef = useRef(null)
+
+  useEffect(() => {
+    circularProgressRef.current?.animate(value, 200)
+  }, [statsData])
+
+  const onPress = useRef(() => {
+    onInfoIconPress(stat.title)
+  }).current
+
+  return (
+    <CustomTouchableOpacity style={styles.StatContainer} onPress={onPress}>
+      <View style={styles.StatsValueContainer}>
+        <CircularProgress
+          ref={circularProgressRef}
+          size={34}
+          width={34}
+          value={0}
+          tintColor={stat.color}
+          backgroundColor={stat.backgroundColor}
+          arcSweepAngle={360}
+        />
+        <CustomFastText style={styles.StatValue}>{`${value}%`}</CustomFastText>
+      </View>
+      <InfoField fieldName={stat.title} />
+    </CustomTouchableOpacity>
+  )
+})
+
 export const AofStats = memo((props: AofStatsProps) => {
 
   const { onInfoIconPress, onPressShotsLogo, statsData, gameStatsFilters, getGameStats, selectedFilter, setSelectedFilter } = props
@@ -47,21 +82,7 @@ export const AofStats = memo((props: AofStatsProps) => {
     <View style={styles.StatisticContainer}>
       <StatsFilters getGameStats={getGameStats} gameStatsFilters={gameStatsFilters} onPressShotsLogo={onPressShotsLogo} selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
       <View style={styles.AOFStats}>
-        {AOFStats.map((stats) => {
-          const value = statsData ? statsData[stats.key] || 0 : 0
-          return (
-            <CustomTouchableOpacity
-              key={`aof-stat-${stats.key}`}
-              style={styles.StatContainer}
-              onPress={() => { onInfoIconPress(stats.title) }}
-            >
-              <View style={styles.StatsValueContainer}>
-                <LiquidGauge config={{ ...GaugeDefaultConfig, circleColor: stats.color, waveColor: stats.color, textColor: colors.palette.white, waveTextColor: colors.palette.white }} value={value} width={54} height={54} />
-              </View>
-              <InfoField fieldName={stats.title} />
-            </CustomTouchableOpacity>
-          )
-        })}
+        {AOFStats.map(stat => <CircularAOFStat key={`aof-stat-${stat.key}`} stat={stat} statsData={statsData} onInfoIconPress={onInfoIconPress}/>)}
       </View>
     </View>
   )

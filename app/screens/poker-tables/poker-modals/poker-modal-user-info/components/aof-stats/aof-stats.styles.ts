@@ -20,8 +20,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StatsValueContainer: {
-    marginBottom: 10
+    marginBottom: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
+
+  StatValue: {
+    position: 'absolute',
+    fontSize: 18,
+    fontFamily: fonts.bold,
+    color: colors.palette.white
+  } as TextStyle,
 
   ValueContainer: {
     width: 54,
