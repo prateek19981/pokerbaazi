@@ -163,11 +163,11 @@ export const PokerModalPlayerRaiseAction = memo(forwardRef((props:PokerModalPlay
     const isValueMax = raiseValueRef.current >= raiseMax && raiseValueRef.current >= Math.floor(userBalance)
 
     raiseValueAnimated.value = isEditing
-      ? `${isStackBB ? raiseValueRef.current / gameBigBlind : raiseValueRef.current}`
+      ? `${table.isStackBB ? raiseValueRef.current / gameBigBlind : raiseValueRef.current}`
       : `${
         isValueMax
           ? table.isPLO ? MAX_LABEL : ALL_IN_LABEL
-          : PokerGameUtils.getFormattedGameBalance(raiseValueRef.current, gameBigBlind, isStackBB).replace('BB', '')
+          : PokerGameUtils.getFormattedGameBalance(raiseValueRef.current, gameBigBlind, table.isStackBB).replace('BB', '')
       }`
     setSliderValue(Math.ceil((raiseValueRef.current - raiseMin) / stepData.value))
   }
