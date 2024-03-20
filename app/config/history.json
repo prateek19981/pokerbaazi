@@ -1,12 +1,12 @@
 [
   {
-    "time": "2024-03-20T11:51:09.521Z",
-    "version": "4.8.70+staging-test.hard",
+    "time": "2024-03-20T15:32:24.366Z",
+    "version": "4.9.0+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-4.8.70.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.9.0.apk"
   },
   {
     "time": "2024-03-12T11:51:36.468Z",
