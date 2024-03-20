@@ -1,3 +1,10 @@
+import { TransactionType } from "./transactions.constants"
+import CompletedCheck from '../components/transaction-status-stepper/assets/completed-check.svg'
+import FailedCheck from '../components/transaction-status-stepper/assets/failed-check.svg'
+import InprogressCheck from '../components/transaction-status-stepper/assets/inprogress-check.svg'
+import PendingCheck from '../components/transaction-status-stepper/assets/pending-check.svg'
+import { colors } from "@theme"
+
 export enum SelectionPaymentType{
   WALLET = 'wallet',
   NETBANKING = 'netbanking',
@@ -47,48 +54,185 @@ export enum PaymentStatus {
   SUCCESS = 'success',
   PENDING = 'pending',
   FAILED = 'failed',
-  REFUND_INITIATED = 'refund initiated'
+  REFUND_INITIATED = 'refund initiated',
+  REFUND_SUCCESS= 'refund success',
+  IN_PROCESS = 'in-process',
+  IN_PROCESS1 = 'in_process',
+  REJECTED='rejected',
+  REVERTED ='reverted'
+
+}
+
+export enum WithdrawStepper{
+  WITHDRAWAL_PLACED ='Withdrawal Placed',
+  UNDER_APPROVAL ='Under Approval',
+  APPROVAL_FROM_BANK = 'Approval From Bank',
+  DECLINED_BY_US = 'Declined By Us',
+  UNDER_APPROVAL_FROM_BANK = "Under Approval From Bank",
+  DECLINED_BY_BANK = "Declined By Bank",
+  APPROVED_BY_US = "Approved By Us",
+  APPROVED_BY_BANK = "Approved By Bank",
+
 }
 
 export enum UserActions {
   USER_ABORTED = 'USER_ABORTED',
 }
 
+export enum WithdrawalType {
+  INSTANT = 'instant',
+  NORMAL = 'normal'
+}
+
 export const DEPOSIT_TIMEOUT = ((15 * 60) + 1) * 1000 // 5 minutes 1 second
 export const STATUS_POLLING_INTERVAL = 5 * 1000 // 5 second
+export const INSTANT_WITHDRAWAL_TIMEOUT = (30 * 60) * 1000 // 30 minutes
+export const NUDGE_INITIATED_DATE = '2024-03-20 00:00:00'
 
 export const PaymentNudgeConfig = {
-  [PaymentStatus.PENDING]: {
-    title: 'Payment Processing',
-    desc: 'Status awaits',
-    // icon: 'image_payment_in_progress',
-    icon: null,
-    action: '',
-    showCloseIcon: true,
+  // Status for Deposit transactions
+  [`${PaymentStatus.PENDING}_${TransactionType.DEPOSIT}_`]: {
+    title: 'Deposit In Progress',
+    desc: 'Deposit status will get updated in',
   },
-  [PaymentStatus.SUCCESS]: {
-    title: 'Payment Successful',
-    desc: 'Your ₹__AMOUNT__ has been successfully added.',
-    icon: 'image_payment_success',
-    action: '',
-    showCloseIcon: true,
+  [`${PaymentStatus.SUCCESS}_${TransactionType.DEPOSIT}_`]: {
+    title: 'Deposit Successful',
+    desc: 'Your Amount has been successfully added.',
   },
-  [PaymentStatus.FAILED]: {
-    title: 'Transaction failed',
-    desc: 'Your ₹__AMOUNT__ transaction failed',
-    icon: 'image_payment_failed',
-    showCloseIcon: true,
-    action: 'Retry',
-    triggerAction: true,
+  [`${PaymentStatus.FAILED}_${TransactionType.DEPOSIT}_`]: {
+    title: 'Deposit Failed',
+    descWithID: 'If the money was deducted from your bank account, please contact your bank with above Transaction ID.',
+    desc: 'If money was deducted from your bank account, kindly contact your bank'
   },
-  [PaymentStatus.REFUND_INITIATED]: {
-    title: 'Transaction failed',
-    desc: 'Your ₹__AMOUNT__ transaction failed',
-    icon: 'image_payment_failed',
-    showCloseIcon: true,
-    action: 'Retry',
-    triggerAction: true,
+
+  // Status for Standard Withdraw transactions
+  [`${PaymentStatus.PENDING}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Placed',
+    desc: 'If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).',
+  },
+  [`${PaymentStatus.PENDING}_${TransactionType.WITHDRAWALS}_`]: {
+    title: 'Withdrawal Placed',
+    desc: 'If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).',
+  },
+  [`${PaymentStatus.IN_PROCESS}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Approved',
+    desc: 'If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).',
+  },
+  [`${PaymentStatus.SUCCESS}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Successful',
+    desc: 'Your Amount has been successfully credited.',
+  },
+  [`${PaymentStatus.FAILED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Failed',
+  },
+  [`${PaymentStatus.REJECTED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Failed',
+    rejectedTitle: 'Withdrawal Declined',
+    desc: "Transaction failed due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal.",
+    rejectedDesc: "Apologies! Your standard withdrawal request has been declined. Please contact our Player Relations team with the Reference Number (click on View Details to see Number).",
+  },
+
+  // Status for Instant Withdraw transactions
+  [`${PaymentStatus.IN_PROCESS}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
+    title: 'Withdrawal In Progress',
+    desc: 'If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.',
+    descWithoutFee: "Transaction pending from your bank's end. If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).",
+
+  },
+  [`${PaymentStatus.PENDING}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
+    title: 'Withdrawal In Progress',
+    desc: 'If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.',
+    descWithoutFee: "Transaction pending from your bank's end. If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).",
+
+  },
+  [`${PaymentStatus.FAILED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
+    title: 'Withdrawal Failed',
+    desc: 'Amount has been refunded to your PB wallet',
+  },
+  [`${PaymentStatus.REJECTED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
+    title: 'Withdrawal Failed',
+    rejectedTitle: 'Withdrawal Declined',
+    desc: "Transaction failed due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal.",
+    rejectedDesc: "Apologies! Your instant withdrawal request has been declined. Please contact our Player Relations team with the Reference Number (click on View Details to see Number).",
+
+  },
+  [`${PaymentStatus.SUCCESS}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
+    title: 'Withdrawal Successful',
+    desc: 'Amount has been successfully credited to your account',
+  },
+  [`${PaymentStatus.REVERTED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
+    title: 'Withdrawal Reverted',
+    desc: 'This withdrawal has been reverted by you on ',
+  },
+
+  [`${PaymentStatus.REFUND_INITIATED}_${TransactionType.DEPOSIT}_`]: {
+    title: 'Deposit Failed',
+    descWithID: 'If the money was deducted from your bank account, please contact your bank with above Transaction ID.',
+    desc: 'If money was deducted from your bank account, kindly contact your bank'
+  },
+  [`${PaymentStatus.REFUND_SUCCESS}_${TransactionType.DEPOSIT}_`]: {
+    title: 'Deposit Failed',
+    descWithID: 'If the money was deducted from your bank account, please contact your bank with above Transaction ID.',
+    desc: 'If money was deducted from your bank account, kindly contact your bank'
+  },
+
+}
+
+export const calculateStepper = (prevStatus, status) => {
+  const iconList = []
+  const statusList = []
+  const statusLineColor = []
+  let showDate = false
+  if (status === PaymentStatus.PENDING) {
+    showDate = true
+    iconList.push(InprogressCheck)
+    iconList.push(PendingCheck)
+
+    statusLineColor.push(colors.palette.blue67)
+    statusLineColor.push(colors.palette.grey909)
+
+    statusList.push(WithdrawStepper.UNDER_APPROVAL)
+    statusList.push(WithdrawStepper.APPROVAL_FROM_BANK)
+  } else if (status === PaymentStatus.IN_PROCESS || status === PaymentStatus.IN_PROCESS1) {
+    showDate = true
+    iconList.push(CompletedCheck)
+    iconList.push(InprogressCheck)
+
+    statusLineColor.push(colors.palette.green0F)
+    statusLineColor.push(colors.palette.blue67)
+
+    statusList.push(WithdrawStepper.APPROVED_BY_US)
+    statusList.push(WithdrawStepper.UNDER_APPROVAL_FROM_BANK)
+  } else if (status === PaymentStatus.REJECTED && prevStatus === PaymentStatus.PENDING) {
+    iconList.push(FailedCheck)
+    iconList.push(PendingCheck)
+
+    statusLineColor.push(colors.palette.redE1B)
+    statusLineColor.push(colors.palette.grey909)
+
+    statusList.push(WithdrawStepper.DECLINED_BY_US)
+    statusList.push(WithdrawStepper.APPROVAL_FROM_BANK)
+  } else if (status === PaymentStatus.REJECTED && prevStatus === PaymentStatus.IN_PROCESS) {
+    iconList.push(CompletedCheck)
+    iconList.push(FailedCheck)
+
+    statusLineColor.push(colors.palette.green0F)
+    statusLineColor.push(colors.palette.redE1B)
+
+    statusList.push(WithdrawStepper.APPROVED_BY_US)
+    statusList.push(WithdrawStepper.DECLINED_BY_BANK)
+  } else {
+    iconList.push(CompletedCheck)
+    iconList.push(CompletedCheck)
+
+    statusLineColor.push(colors.palette.green0F)
+    statusLineColor.push(colors.palette.green0F)
+
+    statusList.push(WithdrawStepper.APPROVED_BY_US)
+    statusList.push(WithdrawStepper.APPROVED_BY_BANK)
   }
+
+  return [iconList, statusList, showDate, statusLineColor]
 }
 
 export enum BottomSpace {

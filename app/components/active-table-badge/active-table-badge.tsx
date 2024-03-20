@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -10,7 +10,9 @@ import {
   CASH_LOBBY_LISTING_SCREENS,
   HAND_HISTORY_TABS,
   LEADERBOARD_TABS,
-  POKER_SCHOOL_SCREENS, POKER_TV_TABS,
+  PaymentStatus,
+  POKER_SCHOOL_SCREENS,
+  POKER_TV_TABS,
   PRACTICE_LOBBY_LISTING_SCREENS,
   TOURNEY_LISTING_SCREENS,
 } from '@constants'
@@ -62,6 +64,41 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const store = useStores()
   const navigation = useNavigation()
+  const timeoutRef = useRef(null)
+
+  const { homeScreenFocused } = store.AppStateStore
+  const { updateNudgeVisible } = store.AppUpdateStore
+  const {
+    depositTransactionData,
+    withdrawTransactionData,
+    closedTransactionIds,
+    withdrawTransactionIds,
+    depositTransactionIds,
+  } = store.CashierStore
+  const isPendingNudge = useMemo(() => {
+    if (Object.keys(withdrawTransactionData).length > 0 || Object.keys(depositTransactionData).length > 0) {
+      const allTransactionIds = [...depositTransactionIds, ...withdrawTransactionIds]
+      const transactions = [...Object.values(depositTransactionData), ...Object.values(withdrawTransactionData)]
+      return !!Object.values(transactions as any[])
+        .filter(
+          (transactionId) =>
+            !closedTransactionIds.includes(transactionId.txnid) &&
+            allTransactionIds.includes(transactionId.txnid) &&
+            [PaymentStatus.IN_PROCESS, PaymentStatus.PENDING].includes(transactionId?.paymentStatus?.toLowerCase()),
+        ).length
+    }
+    return false
+  }, [
+    depositTransactionData,
+    withdrawTransactionData,
+    closedTransactionIds.length,
+    depositTransactionIds.length,
+    withdrawTransactionIds.length,
+  ])
+
+  const { activeMissions, isMissionEnabledForUser, isMissionNudgeActive } = store.MissionsStore
+  const missions = activeMissions?.missions || []
+  const isMinimizedMode = (homeScreenFocused && (isPendingNudge || (missions.length && isMissionEnabledForUser) || isMissionNudgeActive || updateNudgeVisible))
 
   const translateY = useRef(new Animated.Value(0)).current
   const translateX = useRef(new Animated.Value(0)).current
@@ -82,8 +119,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     store.PersonalisedTargetStore.isFilterModalVisible
   const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !store.isTableFocused
 
-  const openGameTables = useRef(() => {
-    if (handReplayer && !isBadgeOpen.current) {
+  const openGameTables = useCallback(() => {
+    if ((handReplayer || isMinimizedMode) && !isBadgeOpen.current) {
       openBadge()
       autoCloseBadge()
       return
@@ -104,19 +141,19 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     if (store.NavigationState.currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())
     }
-  }).current
+  }, [handReplayer, isMinimizedMode])
 
-  const openBadge = useRef(() => {
+  const openBadge = useCallback(() => {
     isBadgeOpen.current = true
     Animated.timing(translateX, {
-      toValue: -15 - (style?.left ?? 0),
+      toValue: -15 - (isMinimizedMode ? -110 : style?.left ?? 0),
       duration: 250,
       useNativeDriver: true,
     }).start()
-  }).current
+  }, [isMinimizedMode])
 
   const autoCloseBadge = useRef((time = 2000) => {
-    setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
       isBadgeOpen.current = false
       Animated.timing(translateX, {
         toValue: 0,
@@ -140,10 +177,26 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    if (handReplayer && isVisible) {
+    if (isUserTurn && (handReplayer || isMinimizedMode) && isVisible) {
       openBadge()
     }
-  }, [isUserTurn])
+  }, [isUserTurn, isMinimizedMode, handReplayer])
+
+  useEffect(() => {
+    if (!handReplayer) {
+      if (isMinimizedMode) {
+        if (!isBadgeOpen.current) {
+          openBadge()
+        }
+        if (!isUserTurn) {
+          autoCloseBadge()
+        }
+      } else {
+        clearTimeout(timeoutRef.current)
+        autoCloseBadge(0)
+      }
+    }
+  }, [isUserTurn, isMinimizedMode, handReplayer])
 
   useEffect(() => {
     if (currentRouteName !== 'PokerTableMain') {
@@ -165,10 +218,10 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       <CustomPressable
         useRn={true}
         animationType={AnimationType.OPACITY}
-        style={[styles.OpenTable, style, containerStyle]}
+        style={[styles.OpenTable, isMinimizedMode && styles.MinimizedModeStyle, style, containerStyle]}
         onPress={openGameTables}
       >
-        <CustomText style={styles.OpenTableText}>
+        <CustomText style={[styles.OpenTableText, activeTablesCount > 1 && styles.OpenTableSamllText]}>
           {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
         </CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
@@ -177,5 +230,5 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
         </View> : null}
       </CustomPressable>
     ) : null
-  }, [isVisible, activeTablesCount, isUserTurn])
+  }, [isVisible, activeTablesCount, isUserTurn, isMinimizedMode])
 })

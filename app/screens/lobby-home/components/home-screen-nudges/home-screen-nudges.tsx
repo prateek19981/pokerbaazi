@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -31,14 +31,17 @@ const AppUpdateNudge = observer(() => {
   const navigation = useNavigation()
 
   const store = useStores()
+  const { updateNudgeVisible, setUpdateNudgeVisible } = store.AppUpdateStore
 
-  const [isVisible, setVisible] = useState(parseBool(store.AppUpdateStore.showUpdateNudge))
+  useEffect(() => {
+    setUpdateNudgeVisible(parseBool(store.AppUpdateStore.showUpdateNudge))
+  }, [])
 
   const onPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
-  const closeNudge = () => setVisible(false)
+  const closeNudge = () => setUpdateNudgeVisible(false)
 
-  return isVisible ? (
+  return updateNudgeVisible ? (
     <Nudge
       title={'New Update Available'}
       description={`Check out what's new`}

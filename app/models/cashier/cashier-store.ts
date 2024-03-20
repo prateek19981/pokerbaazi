@@ -1,11 +1,11 @@
 import { cast, flow, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE, PaymentStatus, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, NUDGE_INITIATED_DATE, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
 import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
-import { withRootStore } from '../../models/extensions/with-root-store'
-import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { TUTORIAL_START_SCREEN } from '@screens'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -13,7 +13,9 @@ export const CashierModel = types
   .props({
     neverShowBonusModal: types.optional(types.boolean, false),
     neverShowCloseNudgeDialog: types.optional(types.boolean, false),
-    closedTransactionIds: types.optional(types.array(types.string), [])
+    closedTransactionIds: types.optional(types.array(types.string), []),
+    depositTransactionIds: types.optional(types.array(types.string), []),
+    withdrawTransactionIds: types.optional(types.array(types.string), []),
   })
   .volatile(() => ({
     bonus: 0,
@@ -47,8 +49,71 @@ export const CashierModel = types
     depositAmount: 0,
     availableCount: 0,
     practiceGameAutoJoinLoader: false,
+    depositTransactionData: {},
+    withdrawTransactionData: {}
+
   }))
   .actions((self) => ({
+    updateDepositTransactionIds: (ids) => {
+      ids.forEach((id) => {
+        if (id && !self.depositTransactionIds.includes(id)) {
+          self.depositTransactionIds = cast([...self.depositTransactionIds, id])
+        }
+      })
+
+    },
+    updateWithdrawDetails: (ids) => {
+      ids.forEach((id) => {
+        if (id && !self.withdrawTransactionIds.includes(id)) {
+          self.withdrawTransactionIds = cast([...self.withdrawTransactionIds, id])
+        }
+      })
+
+    },
+    removeTransactionIds: (ids) => {
+      ids.forEach((id) => {
+        if (id && self.depositTransactionIds.includes(id)) {
+          const depositId = self.depositTransactionIds.filter((item) => item !== id)
+          self.depositTransactionIds = depositId.length > 0 ? cast([...depositId]) : cast([])
+        }
+
+        if (id && self.withdrawTransactionIds.includes(id)) {
+          const withdrawId = self.withdrawTransactionIds.filter((item) => item !== id)
+          self.withdrawTransactionIds = withdrawId.length > 0 ? cast([...withdrawId]) : cast([])
+        }
+
+        if (id && self.closedTransactionIds.includes(id)) {
+          const closedId = self.withdrawTransactionIds.filter((item) => item !== id)
+          self.closedTransactionIds = closedId.length > 0 ? cast([...closedId]) : cast([])
+        }
+      })
+    },
+
+    removeTransactionData: (ids) => {
+      ids.forEach((id) => {
+
+        if (id && self.depositTransactionData[id]) {
+          delete self.depositTransactionData[id]
+          self.depositTransactionData = { ...self.depositTransactionData }
+        }
+
+        if (id && self.withdrawTransactionData[id]) {
+          delete self.withdrawTransactionData[id]
+          self.withdrawTransactionData = { ...self.withdrawTransactionData }
+
+        }
+
+      })
+    },
+
+    addClosedTransactionId: (txnId: string) => {
+      if (txnId && !self.closedTransactionIds.includes(txnId)) {
+        self.closedTransactionIds = cast([...self.closedTransactionIds, txnId])
+      }
+    },
+  }))
+  .actions((self) => ({
+
     updateCashierDetails: (balances) => {
       self.bonus = balances.real.bonus
       self.totalBalance = balances.real.derived_total_balance
@@ -66,8 +131,12 @@ export const CashierModel = types
       self.showBonusEnquiry = !!balances.fpp_bonus?.have_fpp
 
       if (balances.pending_deposit?.list?.length) {
-        const pendingDeposits = { ...self.pendingDeposits }
-        balances.pending_deposit.list.forEach((pendingDeposit) => {
+
+        const depositId = []
+        const pendingDeposits = { ...self.pendingDeposits };
+
+        (balances.pending_deposit.list.forEach((pendingDeposit, idx) => {
+          depositId.push(pendingDeposit?.txnid)
           if (!pendingDeposits[pendingDeposit?.txnid]) {
             pendingDeposits[pendingDeposit.txnid] = {
               paymentStatus: pendingDeposit.status,
@@ -77,11 +146,15 @@ export const CashierModel = types
               updatedDate: pendingDeposit.updated_date,
             }
           }
-        })
+
+        }))
+        self.updateDepositTransactionIds(depositId)
         self.pendingDeposits = pendingDeposits
+
       }
+
       self.rootStore.WithDrawStore.toggleTransferSuccessModal(false)
-      self.closedTransactionIds = cast(self.closedTransactionIds.filter(transactionId => self.pendingDeposits[transactionId]))
+
     },
 
     setShowPendingDeposit: (value) => {
@@ -111,12 +184,6 @@ export const CashierModel = types
         self.bonusModalData = bonusModalData
       }
       self.rootStore.setForceHideAppModals(value)
-    },
-
-    addClosedTransactionId: (txnId: string) => {
-      if (txnId && !self.closedTransactionIds.includes(txnId)) {
-        self.closedTransactionIds = cast([...self.closedTransactionIds, txnId])
-      }
     },
 
     setNeverShowCloseNudgeDialog: (value) => {
@@ -152,8 +219,11 @@ export const CashierModel = types
       self.pendingBonuses = []
       self.neverShowBonusModal = false
       self.ftdBonusAmount = 0
-      self.pendingDeposits = {}
       self.closedTransactionIds = cast([])
+      self.depositTransactionIds = cast([])
+      self.withdrawTransactionIds = cast([])
+      self.withdrawTransactionData = {}
+      self.depositTransactionData = {}
     },
   }))
   .actions((self) => ({
@@ -162,17 +232,22 @@ export const CashierModel = types
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
         const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }]
+        const withdrawPayload = [{ key: 'balance_types', value: 'pending_withdraws' }]
         const data = yield Api.getCashierBalancesV2(payload)
+        const withdrawdata = yield Api.getCashierBalancesV2(withdrawPayload)
         self.isLoading = false
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           self.updateCashierDetails(data.msg.response.data)
+        }
+        if (withdrawdata.msg.response) {
+          self.updateWithdrawDetails(withdrawdata.msg.response.data.pending_withdraws)
+
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.getCashierBalancesFailed',
-          })
-        }
+          }) }
       } catch (error) {
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
@@ -250,19 +325,65 @@ export const CashierModel = types
 
     getPendingDepositsStatus: flow(function* () {
       try {
-        const transactionIds = Object.keys(self.pendingDeposits).filter(transactionId => (
-          !self.closedTransactionIds.includes(transactionId) &&
-          ![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(self.pendingDeposits[transactionId]?.paymentStatus?.toLowerCase())))
-        if (transactionIds?.length <= 0) return
 
-        const payload = { txn_id: transactionIds.join(',') }
-
-        const result = yield Api.getPaymentStatus(payload)
-        const pendingPayments = { ...self.pendingDeposits }
-        result.msg.forEach(pendingPayment => {
-          pendingPayments[pendingPayment.txnid] = { ...self.pendingDeposits[pendingPayment.txnid], ...pendingPayment }
+        // Fetch only those for which status === Pending || In-Process OR no data exist
+        const depositId = self.depositTransactionIds.filter(id => {
+          const transaction = self.depositTransactionData[id]
+          return !transaction ||
+            (transaction.paymentStatus.toLowerCase() === PaymentStatus.PENDING ||
+             transaction.paymentStatus.toLowerCase() === PaymentStatus.IN_PROCESS)
         })
-        self.pendingDeposits = pendingPayments
+
+        const withdrawId = self.withdrawTransactionIds.filter(id => {
+          const transaction = self.withdrawTransactionData[id]
+          return !transaction ||
+            (transaction.paymentStatus.toLowerCase() === PaymentStatus.PENDING ||
+             transaction.paymentStatus.toLowerCase() === PaymentStatus.IN_PROCESS)
+        })
+
+        const depositPayload = { txn_id: depositId.join(','), }
+        const withdrawPayload = { txn_id: withdrawId.join(','), type: TransactionType.WITHDRAWALS, with_bank_details: true }
+        const nudgeDate = self.rootStore.AppStaticConfigStore?.cashierConfig?.nudgeInitiatedDate || NUDGE_INITIATED_DATE
+        if (depositId.length > 0) {
+          let updateData = false
+          const depositResult = yield Api.getPaymentStatus(depositPayload)
+          const depositTransaction = { ...self.depositTransactionData }
+          depositResult.msg.forEach(transaction => {
+            if (transaction?.createdDate > nudgeDate) {
+              depositTransaction[transaction.txnid] = { ...self.depositTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.DEPOSIT }
+              if (Object.keys(self.depositTransactionData).length === 0) {
+                updateData = true
+              }
+              else if (depositTransaction[transaction.txnid].paymentStatus !== self.depositTransactionData[transaction.txnid]?.paymentStatus) {
+                updateData = true
+              }
+            }
+          })
+          if (updateData)
+            self.depositTransactionData = depositTransaction
+        }
+
+        if (withdrawId.length > 0) {
+          const result = yield Api.getPaymentStatus(withdrawPayload)
+          const withdrawTransaction = { ...self.withdrawTransactionData }
+          let updateData = false
+          result.msg.forEach(transaction => {
+            if (transaction?.createdDate > nudgeDate) {
+              withdrawTransaction[transaction.txnid] = { ...self.withdrawTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.WITHDRAWALS }
+              if (Object.keys(self.withdrawTransactionData).length === 0) {
+                updateData = true
+              }
+              else if (withdrawTransaction[transaction.txnid].paymentStatus !== self.withdrawTransactionData[transaction.txnid]?.paymentStatus ||
+                withdrawTransaction[transaction.txnid].isRefunded !== self.withdrawTransactionData[transaction.txnid]?.isRefunded) {
+                updateData = true
+              }
+            }
+          })
+          if (updateData)
+            self.withdrawTransactionData = withdrawTransaction
+
+        }
+
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       }
@@ -272,6 +393,15 @@ export const CashierModel = types
       try {
         if (txnId) {
           const result = yield Api.forceFailPayment({ txn_id: txnId, ...extraPayload })
+          if (self.depositTransactionData[txnId]) {
+            self.depositTransactionData = {
+              ...self.depositTransactionData,
+              [txnId]: {
+                ...self.depositTransactionData[txnId],
+                paymentStatus: result.msg?.paymentStatus,
+              },
+            }
+          }
           if (self.pendingDeposits[txnId]) {
             self.pendingDeposits = {
               ...self.pendingDeposits,
@@ -281,6 +411,7 @@ export const CashierModel = types
               },
             }
           }
+
         }
       } catch (error) {
         ErrorHandler.log(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'forceFailPayment' }))

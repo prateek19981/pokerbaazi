@@ -10,6 +10,7 @@ export const AppUpdateModel = types
     isDownloading: false,
     isCheckingUpdates: false,
     updateInfo: null,
+    updateNudgeVisible: false,
     downloadProgress: {
       receivedBytes: 0,
       totalBytes: 0,
@@ -28,6 +29,9 @@ export const AppUpdateModel = types
     }
   }))
   .actions((self) => ({
+    setUpdateNudgeVisible: (value: boolean) => {
+      self.updateNudgeVisible = value
+    },
     setDownloading: (value: boolean) => {
       if (self.isDownloading !== value) self.isDownloading = value
     },

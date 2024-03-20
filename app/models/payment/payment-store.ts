@@ -198,8 +198,12 @@ const paymentActions = (self) => ({
           self.paymentParameters = { ...msg.paymentParams, txnId: msg.paymentParams.txnid }
         }
         self.paymentUrl = msg.paymentUrl
+        self.rootStore.CashierStore.updateDepositTransactionIds([msg.paymentParams.txnid])
+
       } else {
         self.orderInfo = msg
+        self.rootStore.CashierStore.updateDepositTransactionIds([msg.txnId])
+
       }
       self.orderInfo.txnId && self.updateTransactionId(self.orderInfo?.txnId)
       return self.orderInfo
@@ -333,6 +337,7 @@ const paymentActions = (self) => ({
       }
       self.rootStore.CashierStore.pendingDeposits[txnId] = self.paymentStatusInfo
       self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
+
       return paymentStatus
     } catch (error) {
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }

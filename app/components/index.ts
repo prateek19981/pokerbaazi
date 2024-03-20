@@ -73,6 +73,7 @@ export * from './update-username-banner'
 export * from './custom-horizontal-list'
 export * from './custom-native-components'
 export * from './nudge/nudge'
+export * from './nudge/nudgeV2'
 export * from './search-list/search-list'
 export * from './scrollable-item/scrollable-item'
 export * from './how-to-card/how-to-card'
@@ -161,3 +162,4 @@ export * from './two-line-header'
 // Only add poker school components here
 // Add main poker app components above
 export * from './radial-gradient-background'
+export * from './transaction-status-stepper'

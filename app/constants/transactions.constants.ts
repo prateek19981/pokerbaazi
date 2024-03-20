@@ -115,6 +115,7 @@ export const TransactionStatus = {
   REVERTED: 'REVERTED',
   REJECTED: 'REJECTED',
   IN_PROCESS: 'IN_PROCESS',
+  IN_PROCESS1: 'IN-PROCESS',
   INITIATED: 'INITIATED'
 }
 
@@ -574,6 +575,7 @@ export const getTransactionDetailIconType = (status) => {
     case 'INITIATED':
     case 'PENDING':
     case 'IN_PROCESS':
+    case 'IN-PROCESS':
       return TransactionStatus.PENDING
     case 'SUCCESS':
     case 'APPROVED':
@@ -614,7 +616,7 @@ export const isTransactionSuccess = (status) => {
 }
 
 export const isTransactionInProgress = (status) => {
-  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.PENDING || status === TransactionStatus.INITIATED
+  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.PENDING || status === TransactionStatus.INITIATED
 }
 
 export const TRANSACTIONS_FILTER_TYPE = {

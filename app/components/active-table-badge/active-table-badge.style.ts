@@ -1,6 +1,7 @@
 import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { Device as HandPlayerDevice } from '../../hand-replayer'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
@@ -23,6 +24,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderWidth: 1,
       justifyContent: 'space-between',
     } as ViewStyle,
+
+    MinimizedModeStyle: {
+      left: -110,
+      width: 140,
+      height: 30 * HandPlayerDevice.tableScale,
+      paddingLeft: 10,
+    } as ViewStyle,
+
+    OpenTableSamllText: {
+      fontSize: 11,
+    } as TextStyle,
 
     OpenTableText: {
       color: colors.palette.whiteFF,

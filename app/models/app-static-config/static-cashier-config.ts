@@ -1,4 +1,5 @@
 export const cashierConfig = {
+  nudgeInitiatedDate: '2024-03-10 00:00:00',
   depositTimeout: 601000,
   bannedState: ['Andhra Pradesh', 'Assam', 'Gujarat', 'Odisha', 'Telangana'],
   suggestedAddCashAmounts: [1000, 3000, 5000],

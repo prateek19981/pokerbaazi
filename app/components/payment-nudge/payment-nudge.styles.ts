@@ -2,16 +2,16 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
 
   CarousalContainer: {
     position: 'absolute',
-    bottom: Device.isIOS ? Device.insetBottom + 54 : 68,
+    bottom: Device.isIOS ? Device.insetBottom + 45 : 58,
   } as ViewStyle,
 
   PaginationDots: {
     position: 'absolute',
-    top: 5,
+    bottom: 4,
     right: 0,
     left: 0
   } as ViewStyle,
@@ -23,7 +23,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   UpdateNudgeContainer: {
-    // backgroundColor: colors.palette.transparent,
     bottom: 0,
   } as ViewStyle,
 

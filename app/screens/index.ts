@@ -160,3 +160,6 @@ export * from './bad-beat-counter'
 
 // Leaderboard-v2
 export * from './drawer-leaderboard-v2'
+
+// Txn Nudge Modal for dashboard
+export * from './nudge-modal/nudge-modal'

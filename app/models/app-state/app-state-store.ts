@@ -63,7 +63,9 @@ export const AppStateModel = types
     homeScreenNpsVideoSliderLayout: {},
     homeScreenFocused: false,
     currentlyActiveListenerTutorial: '',
-    tutorialMiniJourneyEvent: ''
+    tutorialMiniJourneyEvent: '',
+    nudgeModalData: {},
+
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -407,5 +409,9 @@ export const AppStateModel = types
         self.showAllGamesModal = value
       }
     },
-
+    setNudgeModalData: (value: any) => {
+      if (self.nudgeModalData !== value) {
+        self.nudgeModalData = value
+      }
+    },
   }))

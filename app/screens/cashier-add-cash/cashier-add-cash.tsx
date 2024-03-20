@@ -829,6 +829,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
       navigation.navigate('Home')
     } else {
+      store.CashierStore.removeTransactionIds([store.PaymentStore.paymentStatusInfo.txnid])
+      store.CashierStore.removeTransactionData([store.PaymentStore.paymentStatusInfo.txnid])
       navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
     }
   }

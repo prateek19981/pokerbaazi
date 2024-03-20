@@ -201,7 +201,6 @@ const AppModals = observer(() => {
       {
         isBiometricVerified ? (
           <>
-            <ActiveTableBadge/>
             <BannerModal />
             <BonusModal/>
             <PersonalisedTargetsBottomModal />
@@ -212,11 +211,12 @@ const AppModals = observer(() => {
             <Screens.PokerSetTables />
             <VideoHome />
             <PersonalisedTargetsMilestoneAchievedModal />
-            <CashierPaymentPending />
-            <Screens.LobbyDrawer />
             <MissionsDailyTaskModal />
             <EnableNotification/>
             <Screens.HomeNavigationModal />
+            <CashierPaymentPending />
+            <ActiveTableBadge/>
+            <Screens.LobbyDrawer />
           </>
         ) : null
       }

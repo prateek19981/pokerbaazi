@@ -1,24 +1,32 @@
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { AnimatedIcon, CustomLottieView, CustomReanimatedText, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
-import { Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { DEPOSIT_TIMEOUT, PaymentStatus, STATUS_POLLING_INTERVAL } from '@constants'
-import { useStores } from '@models'
+import {
+  AnimatedIcon,
+  CustomLottieView,
+  CustomReanimatedText,
+  CustomText,
+  Icon,
+  PaymentNudge,
+  ScreenHeader,
+  TransactionCtaModal,
+} from '@components'
+import { DEPOSIT_TIMEOUT, PaymentStatus } from '@constants'
+import { StoreRef, useStores } from '@models'
 import { useTheme } from '@theme'
+import { Device, getMillis, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
-import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
 import { Lotties } from '@assets'
+import { NudgeModal } from '@screens'
+import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
+import NudgeStatusPolling from './nudge-status-polling'
 
-const ANIMATION_CONFIG: ObjectType = { damping: 8, mass: 0.5, stiffness: 80 }
-
-const BOTTOM_OFFSET = (Device.isIOS ? Device.insetBottom + 44 : 58)
+const BOTTOM_OFFSET = Device.isIOS ? Device.insetBottom + 44 : 58
 
 const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining, onHeaderIconPress, lottieRef }) => {
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -37,48 +45,46 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
   const backgroundStyle = useAnimatedStyle(() => {
     return {
       opacity: animationTimeline.value === 0 ? 0 : 1,
-      width: Device.screenWidth - (animationTimeline.value * 80),
+      width: Device.screenWidth - animationTimeline.value * 80,
       borderRadius: animationTimeline.value * 16,
       paddingBottom: animationTimeline.value * 24,
       paddingTop: animationTimeline.value * 40,
       bottom: BOTTOM_OFFSET + animationTimeline.value * (50 + (Device.screenHeight - 725)),
       height: 56 + animationTimeline.value * 350,
-      transform: [
-        { translateX: (animationTimeline.value) * 80 / 2 },
-      ]
+      transform: [{ translateX: (animationTimeline.value * 80) / 2 }],
     }
   })
 
   const lottieStyle = useAnimatedStyle(() => {
-    const size = 50 + (150 * animationTimeline.value)
+    const size = 50 + 150 * animationTimeline.value
     return {
       height: size,
       width: size,
-      left: (animationTimeline.value * (((Device.screenWidth - 80) / 2 - size / 2)))
+      left: animationTimeline.value * ((Device.screenWidth - 80) / 2 - size / 2),
     }
   })
 
   const timerStyle = useAnimatedStyle(() => {
-    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    const containerWidth = Device.screenWidth - animationTimeline.value * 80
     return {
       opacity: animationTimeline.value === 0 ? 0 : 1,
       top: 18 + animationTimeline.value * 200,
-      right: -12 + animationTimeline.value * (((containerWidth / 2)) - (TIMER_WIDTH / 2) + 12),
+      right: -12 + animationTimeline.value * (containerWidth / 2 - TIMER_WIDTH / 2 + 12),
       fontSize: 12 + animationTimeline.value * 30,
     }
   })
 
   const processingContainerStyle = useAnimatedStyle(() => {
-    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    const containerWidth = Device.screenWidth - animationTimeline.value * 80
     return {
       top: 14 + animationTimeline.value * 300,
-      left: 33 + (animationTimeline.value * ((containerWidth / 2) - (150 / 2) - 33)),
+      left: 33 + animationTimeline.value * (containerWidth / 2 - 150 / 2 - 33),
     }
   })
 
   const clockIconStyle = useAnimatedStyle(() => {
     return {
-      opacity: animationTimeline.value
+      opacity: animationTimeline.value,
     }
   })
 
@@ -91,11 +97,11 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
   })
 
   const awaitsTextStyle = useAnimatedStyle(() => {
-    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    const containerWidth = Device.screenWidth - animationTimeline.value * 80
     return {
       top: 30 + animationTimeline.value * 220,
-      left: 9 + (animationTimeline.value * ((containerWidth / 2 - (150 / 2)) - 9)),
-      opacity: 1 - animationTimeline.value
+      left: 9 + animationTimeline.value * (containerWidth / 2 - 150 / 2 - 9),
+      opacity: 1 - animationTimeline.value,
     }
   })
 
@@ -105,7 +111,19 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
       <View style={styles.Container}>
         <View style={styles.SubContainer}>
           <Animated.View style={headerStyle}>
-            <ScreenHeader title={'Payment Status'} showBackButton={false} rightComponent={<Icon onPress={onHeaderIconPress} name={'table-arrow-down'} size={20} color={colors.palette.white} style={styles.HeaderIcon}/>}/>
+            <ScreenHeader
+              title={'Payment Status'}
+              showBackButton={false}
+              rightComponent={
+                <Icon
+                  onPress={onHeaderIconPress}
+                  name={'table-arrow-down'}
+                  size={20}
+                  color={colors.palette.white}
+                  style={styles.HeaderIcon}
+                />
+              }
+            />
             <View style={styles.PendingNote}>
               <CustomText style={styles.NoteTextPrimary}>
                 NOTE: <CustomText>Please do not close this screen</CustomText>
@@ -114,9 +132,17 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
           </Animated.View>
           <Animated.View style={[styles.ContentContainer, backgroundStyle]}>
             <Animated.View style={[styles.LottieContainer, lottieStyle]}>
-              <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={Lotties.CashierPaymentPending} loop={true} autoPlay={true} />
+              <CustomLottieView
+                ref={lottieRef}
+                style={styles.CustomLottieView}
+                source={Lotties.CashierPaymentPending}
+                loop={true}
+                autoPlay={true}
+              />
             </Animated.View>
-            {totalSecondsRemaining > 0 ? <CustomReanimatedText style={[styles.Timer, timerStyle]}>{time.value}</CustomReanimatedText> : null}
+            {totalSecondsRemaining > 0 ? (
+              <CustomReanimatedText style={[styles.Timer, timerStyle]}>{time.value}</CustomReanimatedText>
+            ) : null}
             <Animated.View style={[styles.ProcessingContainer, processingContainerStyle]}>
               <AnimatedIcon style={[styles.ClockIcon, clockIconStyle]} name={'clock-processing'} size={16} color={colors.palette.grey909} />
               <CustomReanimatedText style={[styles.ProcessingText, processingTextStyle]}>Payment Processing</CustomReanimatedText>
@@ -129,127 +155,89 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
   )
 }
 export const CashierPaymentPending = observer(() => {
+  const screenId = 'CashierPaymentPending'
+
   const navigation = useNavigation()
   const store = useStores()
 
   const animationTimeline = useSharedValue(1)
   const timerValue = useSharedValue('00:00')
 
-  const [currentTimestamp, setCurrentTimeStamp] = useState(Date.now())
-  const [isModalVisible, setModalVisible] = useState(false)
-
-  const timer = useRef(null)
-  const counter = useRef(0)
+  const isModalVisible = false
   const lottieRef = useRef(null)
 
   const isAppMinimized = store.isAppMinimized
-  const { pendingDeposits, closedTransactionIds } = store.CashierStore
-  const { paymentStatusInfo, paymentParameters } = store.PaymentStore
-  const { showPendingTransactionModal, homeScreenFocused } = store.AppStateStore
+  const {
+
+    depositTransactionData,
+    withdrawTransactionData,
+    closedTransactionIds,
+    withdrawTransactionIds,
+    depositTransactionIds,
+  } = store.CashierStore
+  const { homeScreenFocused } = store.AppStateStore
   const depositTimeout = store.AppStaticConfigStore?.cashierConfig?.depositTimeout || DEPOSIT_TIMEOUT
+  const revertData = useRef({ type: '', transactionId: '', transactionType: '' }).current
+  const [isVisibleRevertModal, setIsVisibleRevertModal] = useState(false)
 
-  const currentPaymentDetail = pendingDeposits[paymentParameters.txnId] || paymentStatusInfo
-  const currentPaymentStatus = currentPaymentDetail?.paymentStatus
+  const closeRevertModal = () => {
+    setIsVisibleRevertModal(false)
+  }
 
-  const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
-
-    const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
-    const startedTime = Number(getMillis(currentPaymentDetail?.createdDate) || Date.now())
-    const remainingTime = depositTimeout - (timestamp - Number(startedTime))
-    const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
-    const seconds = Math.max(totalSecondsRemaining % 60, 0)
-    const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
-    const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
-    const transactionTimedOut = totalSecondsRemaining <= 0
-    timerValue.value = time
-    return { time, transactionTimedOut, totalSecondsRemaining }
-
-  }, [currentPaymentDetail, currentTimestamp])
-
-  const filteredTransactions = useMemo(() => {
-    return Object.values(pendingDeposits as any[])
-      .filter((pendingDeposit) => !closedTransactionIds.includes(pendingDeposit.txnId) && pendingDeposit.paymentStatus)
-      .sort((p1, p2) => Number(getMillis(p2.createdDate)) - Number(getMillis(p1.createdDate)))
-  }, [pendingDeposits, closedTransactionIds.length])
-
-  const nudgeStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animationTimeline.value === 0 ? 1 : 0,
-    }
-  })
-
-  const startPaymentStatusPolling = useRef(() => {
-    if (timer.current) return null
-    store.CashierStore.getPendingDepositsStatus()
-    const paymentStatusPollingInterval = (store.AppStaticConfigStore?.cashierConfig?.paymentStatusPollingInterval || STATUS_POLLING_INTERVAL) / 1000
-    setCurrentTimeStamp(Date.now())
-    timer.current = setInterval(() => {
-      counter.current++
-      if (counter.current % paymentStatusPollingInterval === 0) {
-        store.CashierStore.getPendingDepositsStatus()
-      }
-      setCurrentTimeStamp(Date.now())
-    }, 1000)
+  const onRevert = useRef(() => {
+    closeRevertModal()
+    onOtpSubmit('')
   }).current
 
-  const stopPaymentStatusPolling = useRef(() => {
-    clearInterval(timer.current)
-    timer.current = null
+  const onOtpSubmit = useRef((otp) => {
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
+      clicked_item_text: 'REVERT',
+      withdraw_transaction_id: String(revertData.transactionId),
+    })
+    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, otp)
   }).current
 
   const onHeaderIconPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_STATUS_SCREEN_MINIMIZED, store.AuthStore)
     navigation.navigate('Home')
-    store.AppStateStore.setShowPendingTransactionModal(false)
   }).current
 
   const onCloseNudgePress = useRef((txnId: string) => {
     store.CashierStore.addClosedTransactionId(txnId)
   }).current
 
-  useEffect(() => {
-    if (
-      showPendingTransactionModal ||
-      (filteredTransactions.find((transaction) => transaction.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) && homeScreenFocused)
-    ) {
-      startPaymentStatusPolling()
-    } else {
-      stopPaymentStatusPolling()
-    }
-  }, [showPendingTransactionModal, filteredTransactions, homeScreenFocused])
+  const filteredPendingTransactions = useMemo(() => {
+    if (Object.keys(withdrawTransactionData).length > 0 || Object.keys(depositTransactionData).length > 0) {
+      const allTransactionIds = [...depositTransactionIds, ...withdrawTransactionIds]
+      const transactions = [...Object.values(depositTransactionData), ...Object.values(withdrawTransactionData)]
+      return Object.values(transactions as any[])
+        .filter(
+          (transactionId) =>
+            !closedTransactionIds.includes(transactionId.txnid) &&
+            allTransactionIds.includes(transactionId.txnid) &&
+            [PaymentStatus.IN_PROCESS, PaymentStatus.PENDING].includes(transactionId?.paymentStatus?.toLowerCase()),
+        )
 
-  useEffect(() => {
-    if (showPendingTransactionModal) {
-      setModalVisible(true)
-      lottieRef.current?.play()
-      animationTimeline.value = 1
-    } else {
-      lottieRef.current?.reset()
-      animationTimeline.value = withSpring(0, ANIMATION_CONFIG, () => {
-        runOnJS(setModalVisible)(false)
-      })
+        .sort((p1, p2) => Number(getMillis(p2.createdDate)) - Number(getMillis(p1.createdDate)))
     }
-  }, [showPendingTransactionModal])
+  }, [
+    depositTransactionData,
+    withdrawTransactionData,
+    closedTransactionIds.length,
+    depositTransactionIds.length,
+    withdrawTransactionIds.length,
+  ])
 
-  useEffect(() => {
-    (async () => { if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
-      if (showPendingTransactionModal) {
-        await store.PaymentStore.getCurrentPaymentStatus()
-        navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
-        store.AppStateStore.setShowPendingTransactionModal(false)
-        store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
-      }
-      animationTimeline.value = 0
-    }
-    })()
-  }, [currentPaymentStatus, paymentParameters])
+  const filteredCompletedTransactions = useMemo(() => {
+    if (Object.keys(withdrawTransactionData).length > 0 || Object.keys(depositTransactionData).length > 0) {
+      const transactions = [...Object.values(depositTransactionData), ...Object.values(withdrawTransactionData)]
 
-  useEffect(() => {
-    if (transactionTimedOut && showPendingTransactionModal) {
-      store.CashierStore.forceFailPayment(currentPaymentDetail.txnId)
-      onCloseNudgePress(currentPaymentDetail.txnId)
+      return Object.values(transactions as any[])
+        .filter((transactionId) => ![PaymentStatus.IN_PROCESS, PaymentStatus.PENDING].includes(transactionId?.paymentStatus?.toLowerCase()))
+
+        .sort((p1, p2) => Number(getMillis(p2.createdDate)) - Number(getMillis(p1.createdDate)))
     }
-  }, [transactionTimedOut])
+  }, [depositTransactionData, withdrawTransactionData])
 
   useEffect(() => {
     if (isAppMinimized) {
@@ -263,30 +251,74 @@ export const CashierPaymentPending = observer(() => {
     return isModalVisible ? (
       <PaymentPendingContent
         time={timerValue}
-        totalSecondsRemaining={totalSecondsRemaining}
+        totalSecondsRemaining={0}
         animationTimeline={animationTimeline}
         lottieRef={lottieRef}
         onHeaderIconPress={onHeaderIconPress}
       />
     ) : null
-  }, [isModalVisible, time, onHeaderIconPress])
+  }, [isModalVisible, onHeaderIconPress])
 
-  if (!showPendingTransactionModal && !filteredTransactions.length) return null
+  if (depositTransactionIds.length < 1 && withdrawTransactionIds.length < 1) return null
 
   return (
     <>
+    <NudgeStatusPolling/>
       {PaymentPending}
-      {homeScreenFocused && filteredTransactions ? (
-        <Animated.View style={nudgeStyle}>
-          <PaymentNudge
-            transactions={filteredTransactions}
-            currentTimestamp={currentTimestamp}
-            onCloseNudgePress={onCloseNudgePress}
-            depositTimeout={depositTimeout}
-            isAppMinimized={isAppMinimized}
-          />
-        </Animated.View>
+      {homeScreenFocused && filteredPendingTransactions?.length > 0 ? (
+        <PaymentNudge
+          onRevertPress={(item) => {
+            revertData.type = 'cash'
+            revertData.transactionId = item?.txnid
+            revertData.transactionType = item?.transactionType
+            setIsVisibleRevertModal(true)
+          }}
+          transactions={filteredPendingTransactions.length > 20 ? filteredPendingTransactions.slice(0, 20) : filteredPendingTransactions}
+          onCloseNudgePress={onCloseNudgePress}
+          depositTimeout={depositTimeout}
+          isAppMinimized={isAppMinimized}
+          onNudgePress={(transaction) => {
+            StoreRef.store.AppStateStore.setNudgeModalData(transaction)
+          }}
+        />
       ) : null}
+
+      {homeScreenFocused &&
+      (filteredCompletedTransactions?.length > 0 || Object.keys(StoreRef.store.AppStateStore.nudgeModalData)?.length > 0) ? (
+        <NudgeModal
+          onRevert={(item) => {
+            revertData.type = 'cash'
+            revertData.transactionId = item?.txnid
+            revertData.transactionType = item?.transactionType
+            onRevert()
+          }}
+          onClose={() => {
+            if (filteredCompletedTransactions?.length > 0) {
+              const txnidArray = filteredCompletedTransactions.map((item) => item.txnid)
+              store.CashierStore.removeTransactionIds(txnidArray)
+              store.CashierStore.removeTransactionData(txnidArray)
+            }
+
+          }}
+         transactions={
+            Object.keys(StoreRef.store.AppStateStore.nudgeModalData).length > 0
+              ? [StoreRef.store.AppStateStore.nudgeModalData]
+              : filteredCompletedTransactions
+          }
+        />
+          ) : null}
+      <TransactionCtaModal
+        tag={'CashierTransactionRevertDialogue'}
+        isVisible={isVisibleRevertModal}
+        closeModal={closeRevertModal}
+        message={'Do you really want to revert this transactions?'}
+        onCancel={closeRevertModal}
+        cancelText={'No'}
+        onProceed={() => {
+          onRevert()
+        }}
+        proceedText={'Yes'}
+      />
     </>
   )
 })

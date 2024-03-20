@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Storage, formatNumber } from '@utils'
-import { Logger, Api, ERROR_CODES } from '@services'
+import { Api, Logger } from '@services'
+import { formatNumber } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -122,6 +122,8 @@ const withdrawActions = (self) => ({
       const { response } = msg
       self.isFraud = !!(response.data && response.data.is_fraud)
       self.lastWithdrawTxnId = response.data && response.data.ref_no
+      self.rootStore.CashierStore.updateWithdrawDetails([self.lastWithdrawTxnId])
+
       if (isCommission && isTransfer) {
         self.toggleTransferSuccessModal(true)
       } else {

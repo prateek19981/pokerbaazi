@@ -13,6 +13,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     right: 0,
   } as ViewStyle,
 
+  PaginationDots: {
+    position: 'absolute',
+    top: 5,
+    right: 0,
+    left: 0,
+    zIndex: 10
+  } as ViewStyle,
+
   Background: {
     position: 'absolute',
     top: 0,

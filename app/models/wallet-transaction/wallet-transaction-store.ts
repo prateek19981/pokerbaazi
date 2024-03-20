@@ -176,7 +176,6 @@ export const WalletTransactionModel = types
 
       try {
         const { msg } = yield Api.getWalletTransactionDetails(params)
-        // console.log('getWalletTransactionDetails', msg)
         return { msg }
       } catch (error) {
         self.toggleRevertStatus(false)
@@ -274,6 +273,7 @@ export const WalletTransactionModel = types
           error: 'accountApi.revertedSuccessfully',
         })
         self.toggleRevertStatus(false)
+        self.rootStore.CashierStore.getPendingDepositsStatus()
       } catch (error) {
         self.toggleRevertStatus(false)
         self.isRevertWalletTransactionLoading = false
