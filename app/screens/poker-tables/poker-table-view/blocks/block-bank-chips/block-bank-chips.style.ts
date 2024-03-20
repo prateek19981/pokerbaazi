@@ -4,6 +4,8 @@ import { Device, toRound } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const CHIP_SIZE = toRound(15 * Device.tableScale, 2)
+export const STACK_CHIP_WIDTH = toRound(15 * Device.tableScale, 2)
+export const STACK_CHIP_HEIGHT = toRound(21 * Device.tableScale, 2)
 export const BET_CHIP_HEIGHT = toRound(18 * Device.tableScale, 2)
 export const BET_CHIP_WIDTH = toRound(70 * Device.tableScale, 2)
 
@@ -15,10 +17,17 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
   },
 
+  StackChip: {
+    height: STACK_CHIP_HEIGHT,
+    width: STACK_CHIP_WIDTH,
+    bottom: (BET_CHIP_HEIGHT - STACK_CHIP_WIDTH) / 1.5,
+    marginLeft: 1 * Device.tableScale,
+    zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
+  },
+
   Container: {
     position: 'absolute',
     flexDirection: 'row',
-    overflow: 'hidden',
     alignItems: 'center',
     borderRadius: BET_CHIP_HEIGHT / 2,
     height: BET_CHIP_HEIGHT,
@@ -36,8 +45,15 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AmountBB: {
-    fontSize: 8.5 * Device.tableScale,
+    fontSize: 8 * Device.tableScale,
     color: colors.palette.yellow6D6,
   } as TextStyle,
+
+  WinChip: {
+    position: 'absolute',
+    height: CHIP_SIZE,
+    width: CHIP_SIZE,
+    zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
+  },
 
 })

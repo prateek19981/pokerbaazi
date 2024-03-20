@@ -15,6 +15,7 @@ import { ReanimatedCustomImage } from '@components'
 import { styles } from '../../block-bank-chips.style'
 import { images } from '@utils'
 import { ChipType } from '../../block-bank-chips.props'
+import { SHIFT_VERTICAL } from '../pot-chips/pot-chips'
 
 export interface WinChipsRef {
   winChips: (seats: number[]) => void
@@ -36,6 +37,10 @@ interface BankWinProps {
 }
 
 const WIN_CHIPS_COUNT = 4
+const NEXT_CHIPS_MOVE_OFFSET = 0.2
+const SINGLE_CHIP_MOVE_DURATION = DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE
+const CHIP_START_OFFSET = SINGLE_CHIP_MOVE_DURATION * NEXT_CHIPS_MOVE_OFFSET
+const WIN_DURATION = SINGLE_CHIP_MOVE_DURATION * (1 + ((WIN_CHIPS_COUNT - 1) * NEXT_CHIPS_MOVE_OFFSET))
 
 const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
 
@@ -47,8 +52,9 @@ const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
   const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
   const chipStyle = useAnimatedStyle(() => {
-    const translateY = interpolate(winAnimate.value, [0, (chipIndex + 1) / WIN_CHIPS_COUNT], [bank.y, coords.translateY], Extrapolation.CLAMP)
-    const translateX = interpolate(winAnimate.value, [0, (chipIndex + 1) / WIN_CHIPS_COUNT], [bank.x, coords.translateX], Extrapolation.CLAMP)
+    const inputRange = [chipIndex * CHIP_START_OFFSET, (chipIndex * CHIP_START_OFFSET) + SINGLE_CHIP_MOVE_DURATION]
+    const translateY = interpolate(winAnimate.value, inputRange, [bank.y + SHIFT_VERTICAL, coords.translateY], Extrapolation.CLAMP)
+    const translateX = interpolate(winAnimate.value, inputRange, [bank.x, coords.translateX], Extrapolation.CLAMP)
     return {
       transform: [{ translateY }, { translateX }]
     }
@@ -56,7 +62,7 @@ const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
 
   return (
     <ReanimatedCustomImage
-      style={[styles.Container, styles.Chip, chipStyle]}
+      style={[styles.WinChip, chipStyle]}
       source={images[ChipType.Default]}
       resizeMode={'contain'}
     />
@@ -73,7 +79,7 @@ const WinChipsComponent = forwardRef((props: WinChipsProps, ref: Ref<WinChipsRef
   const winChips = useRef((seats: number[]) => {
     winAnimate.value = 0
     setSeatIds(seats)
-    winAnimate.value = withTiming(1, { duration: DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE * 2.5 }, (finished) => {
+    winAnimate.value = withTiming(WIN_DURATION, { duration: WIN_DURATION }, (finished) => {
       if (finished) { runOnJS(setSeatIds)([]) }
     })
   }).current

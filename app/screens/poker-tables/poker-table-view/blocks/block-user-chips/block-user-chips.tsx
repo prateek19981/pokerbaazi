@@ -68,7 +68,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
       {
         bank.bankAmount ? (
           <View style={styles.ContentContainer}>
-            <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} />
+            <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} resizeMode={'contain'} />
             <CustomFastText style={styles.Amount}>
               {bank.bankAmount}
               {bank.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}

@@ -213,13 +213,13 @@ export const NewTableAnimationStory = (props) => {
 
     const onWin = () => {
       const seatIds = [0, 2]
-      blocks.bankChips.current?.winChips(false, seatIds, play, 'chipDistribution')
+      blocks.bankChips.current?.winChips(true, seatIds, play, 'chipDistribution')
       seatIds.forEach(seatId => {
         blocks.winner.current.getByIndex(seatId)?.show(true, seatId, '11,500', false)
       })
     }
 
-    const onStacks = (pots = ['85.52K', '85.52K']) => {
+    const onStacks = (pots = ['85.52K', '888.12BB']) => {
       blocks.bankChips.current?.updatePotsAmounts(pots)
     }
 

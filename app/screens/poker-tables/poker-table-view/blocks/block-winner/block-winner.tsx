@@ -112,20 +112,21 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       amount = ''
     }
 
-    resetSpinningState()
-
     point.seatId = seatId
 
     visibility.value = 0
 
     winnerAmountRef.current?.setAmountData({ isBB, amount })
     if (animate) {
+      resetSpinningState()
       lottieRef?.current?.play()
     }
     await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
     await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
 
-    resetSpinningState()
+    if (animate) {
+      resetSpinningState()
+    }
   }).current
 
   const hideReset = useRef(async (animate: boolean, duration: number) => {
@@ -147,7 +148,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
       <WinnerAmount ref={winnerAmountRef} />
       {!isButton ? <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} /> : null}
-      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
+      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} renderMode={'SOFTWARE'}/>
     </Reanimated.View>
   )
 

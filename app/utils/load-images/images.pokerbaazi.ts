@@ -639,13 +639,21 @@ export const images = {
 
   'image_dealer_button': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
   'image_dealer_shadow': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-dealer-tutorial/assets/dealer/dealer-shadow.webp')),
+  'image_bounty_chip': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/bounty-chips/assets/bounty-icon.png')),
+
   'image_chip_default': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip.webp')),
   'image_chip_blue': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-blue.webp')),
   'image_chip_maroon': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-maroon.webp')),
   'image_chip_green': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-green.webp')),
   'image_chip_purple': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-purple.webp')),
   'image_chip_yellow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-yellow.webp')),
-  'image_bounty_chip': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/bounty-chips/assets/bounty-icon.png')),
+
+  'image_stack_chip_default': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip.webp')),
+  'image_stack_chip_blue': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip-blue.webp')),
+  'image_stack_chip_maroon': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip-maroon.webp')),
+  'image_stack_chip_green': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip-green.webp')),
+  'image_stack_chip_purple': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip-purple.webp')),
+  'image_stack_chip_yellow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip-yellow.webp')),
 
   'image_sitting_out': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/sitting-out.webp')),
   'image_disconnected': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/disconnected.webp')),

@@ -11,8 +11,9 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
   const potChipsRef = useRef<PotChipsRef>(null)
 
   const winChips = useRef(async (animate = true, winnerSeatIds: number[] = [], play, soundName = 'chipDistributionOpponent') => {
-    const finished = await potChipsRef.current?.collectChips(animate)
-    if (animate && winnerSeatIds?.length && finished) {
+    // const finished = await potChipsRef.current?.collectChips(animate)
+    potChipsRef.current?.collectChips()
+    if (animate && winnerSeatIds?.length) {
       setTimeout(() => { play(soundName) }, DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE)
       winChipsRef.current?.winChips(winnerSeatIds)
     }
