@@ -1,12 +1,12 @@
 [
   {
-    "time": "2024-03-20T15:32:24.366Z",
-    "version": "4.9.0+release.soft",
+    "time": "2024-03-21T10:15:39.277Z",
+    "version": "4.10.0+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.9.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.10.0.apk"
   },
   {
     "time": "2024-03-12T11:51:36.468Z",
@@ -16,16 +16,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.8.0.apk"
-  },
-  {
-    "time": "2024-02-20T06:34:53.497Z",
-    "version": "4.3.0+release.hard",
-    "changes": [
-      "You can now see who used 'Rabbit'",
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.3.0.apk"
   },
   {
     "time": "2024-02-15T14:17:11.608Z",
@@ -69,17 +59,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.0.0.apk"
-  },
-  {
-    "time": "2023-12-21T12:26:01.468Z",
-    "version": "3.56.0+release.soft",
-    "changes": [
-      "Life and poker share a similarity: the existence of Bad Beats😤",
-      "Tracking bad beats in life is impossible. However, on PokerBaazi, you can monitor your bad beats through our exciting new Bad Beat Counter",
-      "Through our new Run Meter feature, you can gauge the quality of your run, determining how hot🔥 or cold🥶 it has been",
-      "To enhance your experience, we’ve addressed some existing bugs🐛"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.56.0.apk"
   }
 ]
