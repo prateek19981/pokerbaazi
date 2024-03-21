@@ -22,7 +22,7 @@ import { Icon } from '../icon'
 
 import { makeStyles } from './active-table-badge.style'
 import { Animated, View } from 'react-native'
-import { getGameNameFromGameState } from '@screens'
+import { PokerGameUtils } from '../../screens/poker-tables/poker-table-main/utils'
 
 interface ActiveTableBadgeProps {
   handReplayer?: boolean
@@ -134,7 +134,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true, hideHandHistoryModal: handReplayer })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore, {
       big_blind: gameState?.gameBigBlind,
-      list_type: getGameNameFromGameState(gameState),
+      list_type: PokerGameUtils.getGameNameFromGameState(gameState),
       game_type: miniGamesTypeId,
       table_id: table?.id,
       hand_id: gameState?.gameHandId,

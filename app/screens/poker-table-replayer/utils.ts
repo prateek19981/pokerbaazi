@@ -37,29 +37,3 @@ export const getGameListName = (gameName: string) => {
       return gameName
   }
 }
-
-export const getGameNameFromGameState = (gameState: any) => {
-  if (!gameState) {
-    return ''
-  }
-  let gameName = ''
-  if (gameState.isAllInFold) {
-    gameName = 'AllInfold'
-  } else if (gameState.isZoomGame) {
-    gameName = 'Zoom'
-  } else if (gameState.isPracticeGame) {
-    gameName = 'PracticeGame'
-  } else if (gameState.isCashGame) {
-    gameName = 'CashGame'
-  } else if (gameState.isFreeRollTourney) {
-    gameName = 'FreeRoll'
-  } else if (gameState.isSng) {
-    gameName = 'SitAndGo'
-  } else if (gameState.isTournament) {
-    gameName = 'Tournament'
-  } else {
-    gameName = 'PrivateGame'
-  }
-
-  return gameName
-}

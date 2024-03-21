@@ -8,9 +8,8 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
+import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
-import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService } from '@services'
@@ -20,6 +19,7 @@ import * as RNFS from 'react-native-fs'
 import FirebasePerf from '@react-native-firebase/perf'
 import { ENV } from './constants/connector.constants'
 import Crashlytics from '@react-native-firebase/crashlytics'
+import { getScreen } from '@screens'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -172,6 +172,14 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
   }, [])
 
+  const NetworkLogs = useMemo(() => {
+    if (!Device.isRelease) {
+      const NetworkLogsComponent = getScreen('NetworkLogs')
+      return <NetworkLogsComponent />
+    }
+    return null
+  }, [])
+
   return useMemo(() => {
 
     // Before we show the app, we have to wait for our state to be ready. In the meantime, don't render anything.
@@ -195,8 +203,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                   </NavigationContainer>
                 </PortalProvider>
                 <Toaster navigationRef={appNavRef} />
+                {NetworkLogs}
                 <OutageNudge navigationRef={appNavRef} />
-                <NetworkLogs />
                 <FloatingVideo />
               </CustomSafeAreaAssets.SafeAreaProvider>
             </BottomSheetModalProvider>

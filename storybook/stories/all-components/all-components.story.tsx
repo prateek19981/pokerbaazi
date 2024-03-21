@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { VideoComponent, CardView, CustomButton, CustomImage, CustomLottieView, PieChart, RangeSlider, Icon, Switch } from '@components'
+import { CardView, CustomImage, CustomLottieView, Icon, PieChart, RangeSlider, Switch, VideoComponent } from '@components'
 import { colors } from '@theme'
-import { AudioPlayer, images } from '@utils'
+import { images } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
@@ -95,38 +95,6 @@ export const AllComponentsStory = () => {
               /> })}
         </View>
 
-      <UseCase text="Should play audio clips">
-        <View style={styles.AudioButtonsContainer}>
-          <CustomButton
-            title="Flop"
-            type={'solid'}
-            onPress={() => AudioPlayer.playSound('flop')}
-            style={styles.Button}
-            titleStyle={styles.ButtonTitle}
-          />
-          <CustomButton
-            title="Turn"
-            type={'solid'}
-            onPress={() => AudioPlayer.playSound('turn')}
-            style={styles.Button}
-            titleStyle={styles.ButtonTitle}
-          />
-          <CustomButton
-            title="River"
-            type={'solid'}
-            onPress={() => AudioPlayer.playSound('river')}
-            style={styles.Button}
-            titleStyle={styles.ButtonTitle}
-          />
-          <CustomButton
-            title="Win"
-            type={'solid'}
-            onPress={() => AudioPlayer.playSound('chipDistribution')}
-            style={styles.Button}
-            titleStyle={styles.ButtonTitle}
-          />
-        </View>
-      </UseCase>
       <UseCase text="Switch" style={styles.Switch}>
         <Switch />
       </UseCase>

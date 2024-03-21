@@ -8,7 +8,6 @@ import { colors } from '@theme'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { useNavigation } from '@react-navigation/core'
-import { getGameNameFromGameState, HandReplayButton } from '@screens'
 import { cloneDeep } from 'lodash'
 import { HandDetail, HandSummary } from './components'
 import { styles } from './poker-modal-hand-history-style'
@@ -21,6 +20,8 @@ import {
 } from './poker-modal-hand-history.props'
 import { translate } from '@translate'
 import { ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { PokerGameUtils } from '../../poker-table-main/utils'
+import { HandReplayButton } from '../../../poker-table-replayer'
 
 const Loader = () => (
   <View style={styles.LoaderContainer}>
@@ -59,7 +60,7 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
   const handleHandHistoryReplay = useCallback(() => {
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState
-    const gameName = getGameNameFromGameState(gameState)
+    const gameName = PokerGameUtils.getGameNameFromGameState(gameState)
     const miniGamesTypeId = gameState?.gameId
 
     const handHistoryList = cloneDeep(data.handHistory).reverse()

@@ -1,5 +1,4 @@
 import { ViewStyle } from 'react-native'
-import { AnimationObject } from 'lottie-react-native/src/types'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Lotties } from '@assets'
 
@@ -79,8 +78,8 @@ export interface TabItem {
   key: string
   isDark?: boolean,
   isLottie?: boolean,
-  lottieLight?: AnimationObject,
-  lottieDark?: AnimationObject,
+  lottieLight?: any,
+  lottieDark?: any,
   lottieSpeed?: number,
   lottieStyle?: ViewStyle,
 }

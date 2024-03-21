@@ -1,8 +1,7 @@
-import { AnimationObject } from '@components'
 import { ImageSourcePropType, TextStyle, ViewStyle } from 'react-native'
 
 export interface GenericErrorLottieStateProps {
-  lottieSource?: string | AnimationObject | { uri: string }
+  lottieSource?: any
   onPress?: (...arg) => void,
   title?: string
   detail?: string

@@ -104,7 +104,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 47,
     alignSelf: 'center',
     marginVertical: 50,
-  } as ImageStyle,
+  },
 
   ProfileCardContainer: {
     marginHorizontal: 16

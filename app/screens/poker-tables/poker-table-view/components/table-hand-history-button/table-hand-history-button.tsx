@@ -7,9 +7,9 @@ import { trackCustomEventFirebase, TRACK_EVENTS, AppHaptics } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
-import { getGameNameFromGameState } from '@screens'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { styles } from './table-hand-history-button.styles'
+import { PokerGameUtils } from '../../../poker-table-main/utils'
 
 interface TableHandHistoryButtonProps {
   sharedComponents : SharedComponentsRef
@@ -35,7 +35,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney,
-        list_type: getGameNameFromGameState(gameState),
+        list_type: PokerGameUtils.getGameNameFromGameState(gameState),
         game_type: table?.gameId,
         table_id: table?.id,
       },

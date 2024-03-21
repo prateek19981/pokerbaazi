@@ -3,7 +3,21 @@ import { Alert, BackHandler, NativeEventSubscription, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AndroidUtils, deeplinkNavigate, Device, getAppInstanceId, initBranch, initPlotline, IOSUtils, logoutPlotline, pendingDeeplink, pushNotificationPermission, RequestTrace, Storage, trackScreenView, } from '@utils'
+import {
+  AndroidUtils,
+  deeplinkNavigate,
+  Device,
+  getAppInstanceId,
+  initBranch,
+  initPlotline,
+  IOSUtils,
+  logoutPlotline,
+  pendingDeeplink,
+  pushNotificationPermission,
+  RequestTrace,
+  Storage,
+  trackScreenView,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'

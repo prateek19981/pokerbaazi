@@ -21,8 +21,8 @@ interface RecentlyPlayedGamesProps {
   from?: string
   HeaderComponent?: ReactElement
   containerStyle?: ViewStyle | ViewStyle[]
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop?: ReactElement
+  PlotlineWidgetBottom?: ReactElement
 }
 
 const FooterComponent = (props: any) => {
