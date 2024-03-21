@@ -1057,14 +1057,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
       } else if (event === 'table-open-cards-open') {
-
-        const numberOfCards = params.openCards.length
-
-        if (numberOfCards === 5) play('river').then(() => {})
-        else if (numberOfCards === 4) play('turn').then(() => {})
-        else play('flop').then(() => {})
-
-        const displayHandStrength = async () => { // Passing this as a callback so that hand strength will only update after table card animation completes
+        play('communityCards')
+        const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
           if (!table?.newGameEngine) {
             if (params.handStrength) {
               modals.handStrengthMeter.current?.show(params.handStrength)
