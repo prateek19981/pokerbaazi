@@ -6,10 +6,10 @@ import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './digilocker-details.styles'
-import checkBoxLottie from '../../assets/check-box.json'
 import { useStores } from '@models'
 import { KYC_WORKFLOWS } from '@constants'
 import { AppState, AppStateStatus } from 'react-native'
+import { Lotties } from '@assets'
 
 interface DigilockerDetailsProps {
   onClickLetsBegin: FunctionType
@@ -98,7 +98,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
                 <CustomView style={styles.SpaceView} />
                 <CustomText style={[styles.NameText, styles.MarginVertical4]}>{`Aadhaar Card (XXXX)`}</CustomText>
                 <CustomLottieView
-                  source={checkBoxLottie}
+                  source={Lotties.KYCCheckbox}
                   // key={`checkbox-1-${!showEmail}`}
                   autoPlay={false}
                   loop={false}
@@ -114,7 +114,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
                 <CustomView style={styles.SpaceView} />
                 <CustomText style={[styles.NameText, styles.MarginVertical4]}>{`PAN Verification Record (XXXX)`}</CustomText>
                 <CustomLottieView
-                  source={checkBoxLottie}
+                  source={Lotties.KYCCheckbox}
                   // key={`checkbox-2-${!showEmail}`}
                   autoPlay={false}
                   loop={false}

@@ -42,6 +42,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     onLayout,
     keyboardShouldPersistTaps = 'never',
     onViewableItemsChanged,
+    extraData,
   } = props
 
   const renderEmptyComponent = () => {
@@ -93,6 +94,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           initialScrollIndex={initialScrollIndex}
           keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           onViewableItemsChanged={onViewableItemsChanged}
+          extraData={extraData}
         />
       </View>
       {isLoading ? <LoaderComponent /> : null}

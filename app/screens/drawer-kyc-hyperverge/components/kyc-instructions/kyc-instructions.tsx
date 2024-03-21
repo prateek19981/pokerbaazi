@@ -14,20 +14,19 @@ import { Device, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-instructions.styles'
-import encashWinningLottie from '../../assets/encash-winning.json'
-import unlockCashLottie from '../../assets/unlock-cash.json'
 import { View, AppState, AppStateStatus } from 'react-native'
+import { Lotties } from '@assets'
 interface KycInstructionsProps {
   onClickLetsBegin: FunctionType
 }
 const data = [
   {
-    lottie: encashWinningLottie,
+    lottie: Lotties.KYCEncashWinnings,
     title: 'Make Bigger Deposits',
     description: `Without KYC, you can make a total deposit of upto ₹75k only. With KYC, you can deposit much more and go beyond.`,
   },
   {
-    lottie: unlockCashLottie,
+    lottie: Lotties.KYCUnlockCash,
     title: 'Enjoy Faster Withdrawals',
     description: `Completing your KYC lets you withdraw your gameplay winnings and the transactions are safe, secured and verified.`,
   },

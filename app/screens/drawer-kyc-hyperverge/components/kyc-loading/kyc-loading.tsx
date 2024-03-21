@@ -6,14 +6,10 @@ import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-loading.styles'
-import aadhaarScanLottie from '../../assets/aadhar-scan.json'
-import panScanLottie from '../../assets/pan-scan.json'
-import faceScanLottie from '../../assets/face-scan.json'
-import fetchingDocumentLottie from '../../assets/fetch-documents.json'
-import fetchedDocumentLottie from '../../assets/fetch-success.json'
 import { DEFAULT_FETCHING_STEPS, KYC_FETCHING_TYPE } from '@constants'
 import { useStores } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
+import { Lotties } from '@assets'
 
 interface KycLoadingProps {}
 
@@ -80,35 +76,35 @@ export const KycLoading: React.FunctionComponent<KycLoadingProps> = observer(() 
         return {
           title: 'Verifying Aadhaar details',
           showThreeDots: true,
-          lottie: aadhaarScanLottie,
+          lottie: Lotties.KYCAadhaarScan,
           style: styles.LottieView,
         }
       case KYC_FETCHING_TYPE.PAN:
         return {
           title: 'Verifying PAN details',
           showThreeDots: true,
-          lottie: panScanLottie,
+          lottie: Lotties.KYCPANScan,
           style: styles.LottieView,
         }
       case KYC_FETCHING_TYPE.DOCUMENT_FETCHING:
         return {
           title: 'Fetching your documents',
           showThreeDots: true,
-          lottie: fetchingDocumentLottie,
+          lottie: Lotties.KYCFetchDocuments,
           style: styles.LottieFetchingView,
           containerStyle: styles.FetchingContainerStyle,
         }
       case KYC_FETCHING_TYPE.DOCUMENT_FETCHED:
         return {
           title: 'Document fetched successfully',
-          lottie: fetchedDocumentLottie,
+          lottie: Lotties.KYCFetchSuccess,
           style: styles.LottieFetchedView,
           containerStyle: styles.FetchedContainerStyle,
         }
       case KYC_FETCHING_TYPE.AADHAAR_FETCHED:
         return {
           title: 'Aadhaar fetched successfully',
-          lottie: fetchedDocumentLottie,
+          lottie: Lotties.KYCFetchSuccess,
           style: styles.LottieFetchedView,
           containerStyle: styles.FetchedContainerStyle,
         }
@@ -117,7 +113,7 @@ export const KycLoading: React.FunctionComponent<KycLoadingProps> = observer(() 
           title: 'Analysing your selfie',
           showThreeDots: true,
           subTitle: 'This may take a few seconds',
-          lottie: faceScanLottie,
+          lottie: Lotties.KYCFaceScan,
           style: styles.LottieSelfieView,
           containerStyle: styles.SelfieContainerStyle,
         }

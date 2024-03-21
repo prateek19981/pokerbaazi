@@ -129,6 +129,17 @@ export const Lotties = {
   AppMaintenance: { uri: 'maintenance.lottie' },
   AppNoInternet: { uri: 'no_internet.lottie' },
 
+  /** KYC */
+  KYCAadhaarScan: { uri: 'kyc_aadhar_scan.lottie' },
+  KYCCheckbox: { uri: 'kyc_check_box.lottie' },
+  KYCEncashWinnings: { uri: 'kyc_encash_winning.lottie' },
+  KYCFaceScan: { uri: 'kyc_face_scan.lottie' },
+  KYCFetchDocuments: { uri: 'kyc_fetch_documents.lottie' },
+  KYCFetchSuccess: { uri: 'kyc_fetch_success.lottie' },
+  KYCIDCardScan: { uri: 'kyc_id_cardard_scan.lottie' },
+  KYCPANScan: { uri: 'kyc_pan_scan.lottie' },
+  KYCUnlockCash: { uri: 'kyc_unlock_cash.lottie' },
+
   Bell: { uri: 'bell_lottie.lottie' },
   CoinRupee: { uri: 'coin_rupee.lottie' },
   PokerTvLiveSignal: require('./json/poker-tv-live.json'),
