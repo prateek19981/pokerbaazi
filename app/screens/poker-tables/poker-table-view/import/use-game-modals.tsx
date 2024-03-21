@@ -34,7 +34,6 @@ import {
   PokerModalTourneyBreak,
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
-  PokerModalWinner,
   PokerModalWinnerPopup,
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
@@ -62,7 +61,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     reJoin: useRef<Blocks>(null),
     joinWaitingList: useRef<Blocks>(null),
     postBlinds: useRef<Blocks>(null),
-    bounty: useRef<Blocks>(null),
     tourneyBreak: useRef<Blocks>(null),
     commonMessage: useRef<Blocks>(null),
     buyIn: useRef<Blocks>(null),
@@ -158,7 +156,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalWinnerModal) && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
 

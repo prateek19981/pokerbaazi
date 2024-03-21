@@ -96,7 +96,7 @@ const VideoSplash = ({ onVideoCompleted, styles }) => {
 
   return (
     <CustomVideo
-      source={require('./assets/splash-video.mp4')}
+      source={{ uri: 'https://mobile.pokerbaazi.com/config/assets/splash/splash-video.mp4' }}
       style={styles.VideoStyle}
       resizeMode={ResizeMode.COVER}
       shouldPlay={true}

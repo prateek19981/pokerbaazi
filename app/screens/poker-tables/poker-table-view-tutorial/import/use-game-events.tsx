@@ -252,7 +252,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     shiftSeats(false, params.userSeatId)
 
     if (gameState?.isTourney) {
-      modals.bounty?.current?.setTournamentName(params.gameName)
       Promise.all(blocks.player?.current?.getAll()?.map((player) => player.getBountyChip().hide()) || []).catch(onCatch)
     }
 
@@ -1269,10 +1268,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.tourneyBreak?.current?.hide()
       } else if (event === 'table-tourney-break-timer-set') {
         modals.tourneyBreak?.current?.setTimer(params.tourneyBreakTimer)
-      } else if (event === 'table-tourney-winner-show') {
-        modals.bounty?.current?.show(params.gameTourneyWinnerDetails)
-      } else if (event === 'table-tourney-bounty-show') {
-        modals.bounty?.current?.show(params)
       } else if (event === 'table-add-on-action-show') {
         modals.addOnAction?.current?.show()
       } else if (event === 'table-add-on-action-hide') {

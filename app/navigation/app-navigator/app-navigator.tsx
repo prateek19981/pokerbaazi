@@ -352,9 +352,6 @@ const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PersonalisedTargetSummary" component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PersonalisedTargetDetails" component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="VideoPlayer" component={Screens.VideoPlayer} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsSchedule" component={Screens.NpsSchedule} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsLeaderboard" component={Screens.NpsLeaderboard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsTermsAndConditions" component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Missions" component={Screens.Missions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="BadBeatCounter" component={Screens.BadBeatCounter} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MyBadBeatList" component={Screens.MyBadBeatList} options={styles.mainScreenConfig} />

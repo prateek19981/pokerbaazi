@@ -32,7 +32,6 @@ export const gameTableComponentsConfig = {
   modalDeal: true,
   modalTourneyBreak: true,
   modalAddOnModal: true,
-  modalWinnerModal: true,
   modalReBuyModal: true,
   modalTourneyAddOnAction: true,
   modalTourneyMessageModal: true,
