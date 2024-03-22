@@ -1,11 +1,16 @@
 import React, { memo, useMemo } from 'react'
-import { PlayerNotesProps } from './player-notes.props'
-import { EMPTY_NOTES_PLACEHOLDER, NoteColorTags } from '../../poker-modal-user-info.props'
+import { EMPTY_NOTES_PLACEHOLDER, NoteColorTags, NoteData } from '../../poker-modal-user-info.props'
 import { styles } from './player-notes.styles'
 import { ScrollView, View } from 'react-native'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { translate } from '@translate'
 import { images } from '@utils'
+
+interface PlayerNotesProps {
+  onColorTagPress: FunctionType
+  editPlayerNotes: FunctionType
+  noteData: NoteData
+}
 
 export const PlayerNotes = memo((props: PlayerNotesProps) => {
 

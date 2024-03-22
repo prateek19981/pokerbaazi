@@ -1,7 +1,11 @@
 import React, { memo } from 'react'
-import { ShowdownStatsProps } from './showdown-stats.props'
 import { PROGRESS_WIDTH, styles } from './showdown-stats.styles'
 import { View } from 'react-native'
+
+interface ShowdownStatsProps {
+  wtsd: number
+  wsd: number
+}
 
 export const ShowdownStats = memo((props: ShowdownStatsProps) => {
 

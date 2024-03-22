@@ -1,10 +1,15 @@
 import React, { memo } from 'react'
-import { ShowdownProgressProps } from './showdown-progress.props'
 import { CustomFastText, CustomTouchableOpacity, Icon } from '@components'
 import { styles } from './showdown-progress.styles'
 import { View } from 'react-native'
 import { colors } from '@theme'
-import { ShowdownStats } from '../showdown-stats'
+import { ShowdownStats } from '../showdown-stats/showdown-stats'
+
+interface ShowdownProgressProps {
+  wtsd: number
+  wsd: number
+  onInfoIconPress: FunctionType
+}
 
 export const ShowdownProgress = memo((props: ShowdownProgressProps) => {
 

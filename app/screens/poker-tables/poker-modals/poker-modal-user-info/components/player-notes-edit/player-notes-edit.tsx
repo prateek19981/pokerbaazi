@@ -1,12 +1,18 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
-import { PlayerNotesEditProps } from './player-notes-edit.props'
 import { styles } from './player-notes-edit.styles'
 import { Pressable, TextInput, View } from 'react-native'
 import { CustomFastText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { EMPTY_NOTES_PLACEHOLDER } from '../../poker-modal-user-info.props'
+import { EMPTY_NOTES_PLACEHOLDER, NoteData } from '../../poker-modal-user-info.props'
 import Animated, { FadeInDown } from 'react-native-reanimated'
 import { delay } from '@utils'
+
+interface PlayerNotesEditProps {
+  noteData: NoteData
+  onCancelPress: () => void
+  onSavePress: (value: string) => void
+  username: string
+}
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {

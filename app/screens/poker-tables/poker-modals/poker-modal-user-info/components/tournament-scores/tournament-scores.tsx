@@ -4,7 +4,7 @@ import { FlatList, View } from 'react-native'
 import { CustomFastText, CustomImage, GenericErrorLottie } from '@components'
 import { TournamentScoreInterface } from '@models'
 import { convertNumberToCommasKLC, formatDate, images } from '@utils'
-import { getLbRankImage } from '../user-info'
+import { getLbRankImage } from '../user-info/user-info'
 
 interface TournamentScoresProps {
   tournamentScores: TournamentScoreInterface[]

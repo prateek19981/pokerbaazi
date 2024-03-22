@@ -3,11 +3,11 @@ import { styles } from './career-stats.styles'
 import { View } from 'react-native'
 import { UserCareerStatsData } from '@models'
 import { ContextMenuAction } from 'react-native-context-menu-view'
-import { LifetimeCareerStats } from '../lifetime-career-stats'
-import { TournamentScores } from '../tournament-scores'
+import { LifetimeCareerStats } from '../lifetime-career-stats/lifetime-career-stats'
+import { TournamentScores } from '../tournament-scores/tournament-scores'
 import { StatsFilterInterface } from '@screens'
-import { careerFilters, CareerStatsKeys } from '../player-stats'
-import { FilterContextMenu } from '../filter-context-menu'
+import { careerFilters, CareerStatsKeys } from '../player-stats/player-stats'
+import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
 
 interface CareerStatsProps {
   careerData: UserCareerStatsData

@@ -4,8 +4,8 @@ import { View } from 'react-native'
 import { CircularProgress, CircularProgressRef, CustomFastText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { styles } from './aof-stats.styles'
-import { InfoField } from '../info-field'
-import { StatsFilters } from '../stats-filters'
+import { InfoField } from '../info-field/info-field'
+import { StatsFilters } from '../stats-filters/stats-filters'
 import { StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 
 interface IAOFStat {

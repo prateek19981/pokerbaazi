@@ -21,12 +21,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { InfoField } from '../info-field'
+import { InfoField } from '../info-field/info-field'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { ContextMenuAction } from 'react-native-context-menu-view'
 import { BadBeatSummaryData, InfoIconCustomData, StatsFilterInterface } from '../../poker-modal-user-info.props'
-import { FilterContextMenu } from '../filter-context-menu'
+import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
 
 interface BadBeatCounterGameProps {
   badBeatSummaryData: BadBeatSummaryData

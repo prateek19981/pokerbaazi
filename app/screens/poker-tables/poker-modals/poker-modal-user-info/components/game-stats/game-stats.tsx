@@ -1,9 +1,9 @@
 import React, { memo } from 'react'
 import { styles } from './game-stats.styles'
 import { View } from 'react-native'
-import { StatsRow } from '../stats-row'
-import { ShowdownProgress } from '../showdown-progress'
-import { StatsFilters } from '../stats-filters'
+import { StatsRow } from '../stats-row/stats-row'
+import { ShowdownProgress } from '../showdown-progress/showdown-progress'
+import { StatsFilters } from '../stats-filters/stats-filters'
 import { StatsData, StatsFilterInterface } from '@screens'
 
 export interface GameStatsProps {

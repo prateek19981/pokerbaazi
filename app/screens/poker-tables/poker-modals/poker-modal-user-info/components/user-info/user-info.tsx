@@ -1,5 +1,4 @@
 import React, { memo } from 'react'
-import { UserInfoProps } from './user-info.props'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { styles } from './user-info.styles'
 import { View } from 'react-native'
@@ -52,6 +51,21 @@ export const getLbRankImage = (lbRank = 0) => {
     default:
       return null
   }
+}
+
+interface UserInfoProps {
+  onEditAvatar: FunctionType
+  onRunMeterPress: FunctionType
+  isOpponent: boolean
+  username: string
+  location: string
+  isKycComplete: number
+  stake: number | string
+  stakeInBB: number | string
+  device: string
+  avatarId: number
+  runMeterValue?: number
+  lbRank?: number
 }
 
 export const UserInfo = memo((props: UserInfoProps) => {

@@ -1,12 +1,11 @@
 import React, { memo, useMemo, useRef } from 'react'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { SHOTS_LOGO_HEIGHT, styles } from './stats-filters.styles'
 import { View } from 'react-native'
-import { colors } from '@theme'
-import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { ContextMenuAction } from 'react-native-context-menu-view'
 import { StatsFilterInterface } from '@screens'
 import { useStores } from '@models'
-import { FilterContextMenu } from '../filter-context-menu'
+import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
 
 interface StatsFiltersProps {
   getGameStats: (period: number) => Promise<void>

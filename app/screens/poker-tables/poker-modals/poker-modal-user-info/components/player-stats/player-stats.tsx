@@ -2,22 +2,57 @@ import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, us
 import { View } from 'react-native'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 
-import {
-  careerFilters,
-  DefaultBBCFilter,
-  DefaultStatsFilter,
-  PLAYER_STATS_TAB_ITEMS,
-  PlayerStatsProps,
-  PlayerStatsRef,
-} from './player-stats.props'
-import { StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { BadBeatSummaryData, StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 
 import { styles } from './player-stats.styles'
+import { UserCareerStatsData } from '@models'
 
-import { GameStats } from '../game-stats'
-import { CareerStats } from '../career-stats'
-import { AofStats } from '../aof-stats'
-import { BadBeatCounterGame } from '../bbc'
+export enum PLAYER_STATS_TAB_ITEMS {
+  GAME_STATS = 'Game Stats',
+  CAREER_STATS = 'Career Stats',
+  BBC = 'Bad Beat Counter',
+  NONE = 'none'
+}
+
+export interface PlayerStatsRef {
+  setSelectedTab?: (tab: PLAYER_STATS_TAB_ITEMS) => void
+}
+
+interface PlayerStatsProps {
+  isAllInFold: boolean
+  isTourney: boolean
+  onInfoIconPress: FunctionType
+  onPressShotsLogo: FunctionType
+  getGameBBCData: FunctionType
+  runMeterFilters: StatsFilterInterface[]
+  careerData: UserCareerStatsData
+  statsData: StatsData
+  badBeatSummaryData: BadBeatSummaryData
+  setIsAnimShown: FunctionType
+  isAnimShown: boolean
+  getGameStats: (period: number) => Promise<void>
+  gameStatsFilters: StatsFilterInterface[]
+}
+
+const DefaultStatsFilter: StatsFilterInterface = { title: '7 Days', key: '7-days', value: 7, selected: true, desc: '' }
+const DefaultBBCFilter: StatsFilterInterface = { title: '10 Showdowns', key: '10-showdowns', value: 10, selected: true, desc: '' }
+
+export enum CareerStatsKeys {
+  CAREER = 'tournament-career',
+  TOP_FIVE_SCORES = 'top-five-scores',
+  RECENT_FIVE_SCORES = 'recent-five-scores'
+}
+
+export const careerFilters: StatsFilterInterface[] = [
+  { title: 'Tournament Career', selected: true, key: CareerStatsKeys.CAREER, desc: 'Lifetime Career Stats', value: 0 },
+  { title: 'Top Scores', selected: false, key: CareerStatsKeys.TOP_FIVE_SCORES, desc: 'Showing top 5 tournaments', value: 1 },
+  { title: 'Recent Scores', selected: false, key: CareerStatsKeys.RECENT_FIVE_SCORES, desc: 'Showing last 5 tournaments', value: 1 }
+]
+
+let GameStats = null
+let AofStats = null
+let BadBeatCounterGame = null
+let CareerStats = null
 
 export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: ForwardedRef<PlayerStatsRef>) => {
 
@@ -71,13 +106,28 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
   const StatsContent = useMemo(() => {
     switch (selectedTab) {
       case PLAYER_STATS_TAB_ITEMS.CAREER_STATS:
+        if (CareerStats === null) {
+          CareerStats = require('../../components/career-stats/career-stats').CareerStats
+        }
         return <CareerStats careerData={careerData} selectedFilter={selectedCareerFilter} setSelectedFilter={setSelectedCareerFilter} />
       case PLAYER_STATS_TAB_ITEMS.BBC:
+        if (BadBeatCounterGame === null) {
+          BadBeatCounterGame = require('../../components/bbc/bad-beat-counter-game').BadBeatCounterGame
+        }
         return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} getGameBBCData={getGameBBCData} runMeterFilters={runMeterFilters} selectedFilter={selectedBBCFilter} setSelectedFilter={setSelectedBBCFilter} />
       case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
-        return isAllInFold
-          ? <AofStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
-          : <GameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+        if (isAllInFold) {
+          if (AofStats === null) {
+            AofStats = require('../aof-stats/aof-stats').AofStats
+          }
+          return <AofStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+        } else {
+          if (GameStats === null) {
+            GameStats = require('../game-stats/game-stats').GameStats
+          }
+          return <GameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+
+        }
       default:
         return null
     }

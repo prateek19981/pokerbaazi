@@ -1,9 +1,13 @@
 import React, { memo } from 'react'
-import { InfoFieldProps } from './info-field.props'
 import { CustomFastText, Icon } from '@components'
 import { styles } from './info-field.styles'
 import { View } from 'react-native'
 import { colors } from '@theme'
+
+interface InfoFieldProps {
+  fieldName: string
+  containerStyle?: any
+}
 
 export const InfoField = memo((props: InfoFieldProps) => {
 

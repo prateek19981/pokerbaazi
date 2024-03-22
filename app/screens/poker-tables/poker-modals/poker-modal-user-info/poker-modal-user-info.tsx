@@ -23,19 +23,17 @@ import {
   StatsData,
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
-import {
-  Emojis,
-  PLAYER_STATS_TAB_ITEMS,
-  PlayerNotes,
-  PlayerNotesEdit,
-  PlayerStats,
-  PlayerStatsRef,
-  ThrowingObjects,
-  UserInfo,
-} from './components'
 import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { GameVariants } from '@constants'
+import { PLAYER_STATS_TAB_ITEMS, PlayerStatsRef } from './components/player-stats/player-stats'
+
+let UserInfo = null
+let PlayerStats = null
+let ThrowingObjects = null
+let Emojis = null
+let PlayerNotes = null
+let PlayerNotesEdit = null
 
 export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, ref: ForwardedRef<PokerModalUserInfoRef>) => {
 
@@ -284,6 +282,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const UserInfoComponent = useMemo(() => {
+    if (UserInfo === null) {
+      UserInfo = require('./components/user-info/user-info').UserInfo
+    }
     return (
       <UserInfo
         device={playerInfoModalData.device}
@@ -305,29 +306,36 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const PlayerStatsComponent = useMemo(() => {
     if (playerInfoModalData.isOpponent && playerInfoModalData.gameAnonymous) {
       return null
+    } else {
+      if (PlayerStats === null) {
+        PlayerStats = require('./components/player-stats/player-stats').PlayerStats
+      }
+      return (
+        <PlayerStats
+          ref={playerStatsRef}
+          isAllInFold={playerInfoModalData.isAllInFold}
+          isTourney={playerInfoModalData.isTourney}
+          onInfoIconPress={onInfoIconPress}
+          onPressShotsLogo={onPressShotsLogo}
+          getGameBBCData={getGameBBCData}
+          getGameStats={getGameStats}
+          runMeterFilters={runMeterFilterData.filters}
+          gameStatsFilters={gameStatsFilterData.filters}
+          careerData={careerData}
+          statsData={statsData}
+          badBeatSummaryData={badBeatSummaryData}
+          setIsAnimShown={setIsAnimShown}
+          isAnimShown={isAnimShown}
+        />
+      )
     }
-    return (
-      <PlayerStats
-        ref={playerStatsRef}
-        isAllInFold={playerInfoModalData.isAllInFold}
-        isTourney={playerInfoModalData.isTourney}
-        onInfoIconPress={onInfoIconPress}
-        onPressShotsLogo={onPressShotsLogo}
-        getGameBBCData={getGameBBCData}
-        getGameStats={getGameStats}
-        runMeterFilters={runMeterFilterData.filters}
-        gameStatsFilters={gameStatsFilterData.filters}
-        careerData={careerData}
-        statsData={statsData}
-        badBeatSummaryData={badBeatSummaryData}
-        setIsAnimShown={setIsAnimShown}
-        isAnimShown={isAnimShown}
-      />
-    )
   }, [playerInfoModalData, careerData, statsData, badBeatSummaryData, isAnimShown])
 
   const PlayerNotesComponent = useMemo(() => {
     if (playerInfoModalData.isOpponent && !playerInfoModalData.gameAnonymous) {
+      if (PlayerNotes === null) {
+        PlayerNotes = require('./components/player-notes/player-notes').PlayerNotes
+      }
       return (
         <PlayerNotes
           noteData={noteData}
@@ -341,6 +349,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const ThrowingObjectsComponent = useMemo(() => {
     if (playerInfoModalData.isOpponent && playerInfoModalData.userSeated) {
+      if (ThrowingObjects === null) {
+        ThrowingObjects = require('./components/throwing-objects/throwing-objects').ThrowingObjects
+      }
       return (
         <ThrowingObjects onThrowingObjectPress={onThrowingObjectPress} />
       )
@@ -350,6 +361,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const EmojisComponent = useMemo(() => {
     if (!playerInfoModalData.isOpponent) {
+      if (Emojis === null) {
+        Emojis = require('./components/emojis/emojis').Emojis
+      }
       return <Emojis onEmojiPress={onEmojiPress} />
     }
     return null
@@ -357,6 +371,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const PlayerNotesEditComponent = useMemo(() => {
     if (editMode) {
+      if (PlayerNotesEdit === null) {
+        PlayerNotesEdit = require('./components/player-notes-edit/player-notes-edit').PlayerNotesEdit
+      }
       return <PlayerNotesEdit noteData={noteData} username={playerInfoModalData.username} onCancelPress={onCancelPress} onSavePress={onSavePress} />
     }
     return null
