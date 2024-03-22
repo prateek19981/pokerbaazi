@@ -119,10 +119,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }).current
 
   const reset = useCallback(() => {
-    const actionIds = table?.newGameEngine ? [-1, 8] : [-1, 2]
-    if (!(actionIds.includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
-      setSelectedKey(-1)
-    }
+    setSelectedKey(-1)
     setZoomGameActions([])
   }, [selectedKey])
 
