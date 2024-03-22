@@ -44,6 +44,7 @@ export const UserInfoEmojiPreset = {
 
   throwingObjects: [
     { image: images.emoji_image_113, id: 113 },
+    { image: images.emoji_image_114, id: 114 },
     { image: images.emoji_image_100, id: 100 },
     { image: images.emoji_image_101, id: 101 },
     { image: images.emoji_image_102, id: 102 },
@@ -57,6 +58,7 @@ export const UserInfoEmojiPreset = {
     { image: images.emoji_image_110, id: 110 },
     { image: images.emoji_image_111, id: 111 },
     { image: images.emoji_image_112, id: 112 },
+    { image: images.emoji_image_200, id: 200 },
   ],
 
 }

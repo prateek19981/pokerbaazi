@@ -69,6 +69,10 @@ export const Lotties = {
   Emoji111: { uri: 'emoji_lottie_111.lottie' },
   Emoji112: { uri: 'emoji_lottie_112.lottie' },
   Emoji113: { uri: 'emoji_lottie_113.lottie' },
+  Emoji114: { uri: 'emoji_lottie_114.lottie' },
+
+  Emoji200: { uri: 'emoji_lottie_200.lottie' },
+  Emoji201: { uri: 'emoji_lottie_201.lottie' },
 
   /**  Tutorial */
   TutorialConfetti: { uri: 'tutorial_confetti.lottie' },

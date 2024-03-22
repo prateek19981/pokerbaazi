@@ -131,7 +131,6 @@ const EmojiUsedModel = types.model({
 })
 
 const ThrowableUsedModel = types.model({
-  'emojiId-113': 0,
   'emojiId-100': 0,
   'emojiId-101': 0,
   'emojiId-102': 0,
@@ -145,6 +144,9 @@ const ThrowableUsedModel = types.model({
   'emojiId-110': 0,
   'emojiId-111': 0,
   'emojiId-112': 0,
+  'emojiId-113': 0,
+  'emojiId-114': 0,
+  'emojiId-200': 0,
   counter: 0
 })
 

@@ -142,6 +142,9 @@
 		2480DD372BA02C6C00E4E1EE /* winner.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2480DCCE2BA02C6C00E4E1EE /* winner.lottie */; };
 		24B9546C2AD50B88001A6F86 /* TrueCallerAuthModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B9546B2AD50B88001A6F86 /* TrueCallerAuthModule.swift */; };
 		24B9546E2AD512F1001A6F86 /* TrueCallerAuthModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 24B9546D2AD512F1001A6F86 /* TrueCallerAuthModule.m */; };
+		24FC05F82BAD4CE800DF2796 /* emoji_lottie_201.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05F62BAD4CE800DF2796 /* emoji_lottie_201.lottie */; };
+		24FC05F92BAD4CE800DF2796 /* emoji_lottie_200.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */; };
+		24FC05FB2BADAA6700DF2796 /* emoji_lottie_114.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */; };
 		2B3781362108468A81573C62 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5A2A338135834F30986F4C58 /* Inter-Medium.ttf */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
 		398A34A11A634F5391B97C3E /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */; };
@@ -376,6 +379,9 @@
 		2480DCA42BA02C6C00E4E1EE /* emoji_lottie_111.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_111.lottie; sourceTree = "<group>"; };
 		2480DCA52BA02C6C00E4E1EE /* emoji_lottie_112.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_112.lottie; sourceTree = "<group>"; };
 		2480DCA62BA02C6C00E4E1EE /* emoji_lottie_113.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_113.lottie; sourceTree = "<group>"; };
+		24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_114.lottie; sourceTree = "<group>"; };
+		24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_200.lottie; sourceTree = "<group>"; };
+		24FC05F62BAD4CE800DF2796 /* emoji_lottie_201.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_201.lottie; sourceTree = "<group>"; };
 		2480DCA72BA02C6C00E4E1EE /* footer_cashier_dark.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_cashier_dark.lottie; sourceTree = "<group>"; };
 		2480DCA82BA02C6C00E4E1EE /* footer_cashier_light.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_cashier_light.lottie; sourceTree = "<group>"; };
 		2480DCA92BA02C6C00E4E1EE /* footer_home_dark.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_home_dark.lottie; sourceTree = "<group>"; };
@@ -782,6 +788,9 @@
 				2480DCA42BA02C6C00E4E1EE /* emoji_lottie_111.lottie */,
 				2480DCA52BA02C6C00E4E1EE /* emoji_lottie_112.lottie */,
 				2480DCA62BA02C6C00E4E1EE /* emoji_lottie_113.lottie */,
+				24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */,
+				24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */,
+				24FC05F62BAD4CE800DF2796 /* emoji_lottie_201.lottie */,
 				2480DCA72BA02C6C00E4E1EE /* footer_cashier_dark.lottie */,
 				2480DCA82BA02C6C00E4E1EE /* footer_cashier_light.lottie */,
 				2480DCA92BA02C6C00E4E1EE /* footer_home_dark.lottie */,
@@ -1097,6 +1106,7 @@
 				2459E99929A24F81009CFC5E /* player_action_bet.mp3 in Resources */,
 				2480DCFD2BA02C6C00E4E1EE /* emoji_lottie_34.lottie in Resources */,
 				2480DCD02BA02C6C00E4E1EE /* bbc_unlock.lottie in Resources */,
+				24FC05FB2BADAA6700DF2796 /* emoji_lottie_114.lottie in Resources */,
 				2459E99629A24F81009CFC5E /* card_deal_flip_card.mp3 in Resources */,
 				2459E98A29A24F81009CFC5E /* table_open_zoom.mp3 in Resources */,
 				B75093B42A3247BE0020800E /* h2d11_hi.mp3 in Resources */,
@@ -1153,6 +1163,7 @@
 				B75093AB2A3247BE0020800E /* h1d23_hi.mp3 in Resources */,
 				2480DD142BA02C6C00E4E1EE /* footer_learn_poker.lottie in Resources */,
 				BB7FB9512B8347F800EF218A /* chip_distribution_opponent.mp3 in Resources */,
+				24FC05F92BAD4CE800DF2796 /* emoji_lottie_200.lottie in Resources */,
 				2480DD252BA02C6C00E4E1EE /* tutorial_arrow_2.lottie in Resources */,
 				2480DD0C2BA02C6C00E4E1EE /* emoji_lottie_110.lottie in Resources */,
 				2459E99829A24F81009CFC5E /* slider_scroll.mp3 in Resources */,
@@ -1180,6 +1191,7 @@
 				B75093C12A3247BE0020800E /* h1d20_hi.mp3 in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				2480DCF72BA02C6C00E4E1EE /* emoji_lottie_28.lottie in Resources */,
+				24FC05F82BAD4CE800DF2796 /* emoji_lottie_201.lottie in Resources */,
 				B75093C52A3247BE0020800E /* h1d12_hi.mp3 in Resources */,
 				2459E99A29A24F81009CFC5E /* player_turn_extra_time.mp3 in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,

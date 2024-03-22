@@ -54,6 +54,9 @@ export const emojiImages = {
   'emoji_image_111': getSource(require('../../assets/images/emoji-images/emoji-image-111.webp')),
   'emoji_image_112': getSource(require('../../assets/images/emoji-images/emoji-image-112.webp')),
   'emoji_image_113': getSource(require('../../assets/images/emoji-images/emoji-image-113.webp')),
+  'emoji_image_114': getSource(require('../../assets/images/emoji-images/emoji-image-114.webp')),
+
+  'emoji_image_200': getSource(require('../../assets/images/emoji-images/emoji-image-200.webp')),
 
   'emoji_image_new_tag': getSource(require('../../assets/images/emoji-images/emoji-image-new-tag.webp')),
 }
