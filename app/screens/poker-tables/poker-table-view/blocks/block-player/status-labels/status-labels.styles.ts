@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
 
   Badge: {
     position: 'absolute',
-    bottom: PLAYER_WIDTH * 0.60,
+    bottom: PLAYER_WIDTH * 0.58,
     left: 0.75 * Device.tableScale,
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -52,9 +52,16 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
-  FontSmall: {
+  FontXSmall: {
     paddingVertical: 2 * Device.tableScale,
-    fontSize: 6.5 * Device.tableScale,
+    fontSize: 7 * Device.tableScale,
+    fontFamily: fonts.medium,
+  },
+
+  FontSmall: {
+    paddingVertical: 1 * Device.tableScale,
+    fontSize: 8 * Device.tableScale,
+    fontFamily: fonts.medium,
   },
 
   FontMiddle: {
@@ -83,9 +90,9 @@ export const styles = StyleSheet.create({
   BadgeStraddle: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 45 },
   BadgeSB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 22 },
   BadgeBB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 22 },
-  BadgeMuck: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeWaitingForBlinds: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeExtraTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeDisconnectedTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeWaitingForRebuy: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeMuck: { backgroundColor: colors.palette.grey42B, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 35 },
+  BadgeWaitingForBlinds: { backgroundColor: colors.palette.grey42B, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeExtraTime: { backgroundColor: colors.palette.grey42B, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeDisconnectedTime: { backgroundColor: colors.palette.grey42B, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeWaitingForRebuy: { backgroundColor: colors.palette.grey42B, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
 })

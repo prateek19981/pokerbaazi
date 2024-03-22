@@ -413,18 +413,18 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const opacity = visible.value * openToggle
 
       const translateX = offsetPointCards + (openProgress.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
-
+      const translateY = coords.translateY - (openBool.value > 0 ? 0 : 4 * Device.tableScale)
       return Device.isIOS || blocksNotInitialized.value ? {
         opacity,
         transform: [
-          { translateY: coords.translateY },
+          { translateY },
           { translateX: coords.translateX },
           { translateX },
           { scale: openToggle }
         ]
       } : {
         opacity,
-        translateY: coords.translateY,
+        translateY,
         translateX: coords.translateX + translateX,
         scaleX: openToggle,
         scaleY: openToggle,

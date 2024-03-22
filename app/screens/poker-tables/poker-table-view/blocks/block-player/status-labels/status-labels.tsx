@@ -72,10 +72,10 @@ const badges = {
   [StatusLabelsType.SB]: { title: 'SB', style: { ...styles.BadgeSB, ...styles.FontMiddle } },
   [StatusLabelsType.BB]: { title: 'BB', style: { ...styles.BadgeBB, ...styles.FontMiddle } },
   [StatusLabelsType.Muck]: { title: 'Muck', style: { ...styles.BadgeMuck, ...styles.FontMiddle } },
-  [StatusLabelsType.WaitingForBlinds]: { title: 'Waiting for Blinds', style: { ...styles.BadgeWaitingForBlinds, ...styles.FontSmall } },
-  [StatusLabelsType.WaitingForRebuy]: { title: 'Waiting For Rebuy', style: { ...styles.BadgeWaitingForRebuy, ...styles.FontSmall } },
+  [StatusLabelsType.WaitingForBlinds]: { title: 'Waiting for Blinds', style: { ...styles.BadgeWaitingForBlinds, ...styles.FontXSmall } },
+  [StatusLabelsType.WaitingForRebuy]: { title: 'Rebuy Time', style: { ...styles.BadgeWaitingForRebuy, ...styles.FontSmall } },
   [StatusLabelsType.ExtraTime]: { title: 'Extra Time', style: { ...styles.BadgeExtraTime, ...styles.FontSmall } },
-  [StatusLabelsType.DisconnectedTime]: { title: 'Disconnect Time', style: { ...styles.BadgeDisconnectedTime, ...styles.FontSmall } }
+  [StatusLabelsType.DisconnectedTime]: { title: 'Disconnect', style: { ...styles.BadgeDisconnectedTime, ...styles.FontSmall } }
 }
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
@@ -165,8 +165,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       {isBlackOut ? <CustomImage style={styles.Blackout} source={blackOutImage} resizeMode={'contain'} /> : null}
       {statusIcon ? <CustomImage source={statusIcon} style={styles.Icon} pointerEvents={'none'} /> : null}
-      {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
       <VpipBadge ref={vpipBadgeRef} />
+      {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
       {isNoteVisible
         ? <View style={styles.NoteIndicator}>
             <CustomFastText style={styles.NoteIndicatorText}>N</CustomFastText>

@@ -5,7 +5,7 @@ import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, getSuperScript, images } from '@utils'
 import { useStores } from '@models'
-import { FadeInLeft, FlipInXUp } from 'react-native-reanimated'
+import { FadeInLeft, FlipInXUp, ZoomIn } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { colors } from '@theme'
@@ -54,8 +54,6 @@ export const getLbRankImage = (lbRank = 0) => {
   }
 }
 
-const CustomImageContainer = Device.isIOS ? ReanimatedCustomImage : CustomImage
-
 export const UserInfo = memo((props: UserInfoProps) => {
 
   const store = useStores()
@@ -101,19 +99,19 @@ export const UserInfo = memo((props: UserInfoProps) => {
             <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
               {runMeterValue > -1
-                ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp.springify() : null} />
+                ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
                 : <View style={styles.BadgeImage} />
               }
             </CustomTouchableOpacity>
             {isKycComplete === 1
               ? <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-                <CustomImageContainer source={VerifiedImage} style={styles.BadgeImage} entering={Device.isIOS ? FadeInLeft : null} />
+                <ReanimatedCustomImage source={VerifiedImage} style={styles.BadgeImage} entering={FadeInLeft} />
               </ContextMenu>
               : null
             }
             {showLbRank
               ? <ContextMenu actions={ContextMenuActionsLB} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-                <CustomImageContainer source={images[lbRankImage]} style={styles.BadgeImage} entering={Device.isIOS ? FadeInLeft : null} />
+                <ReanimatedCustomImage source={images[lbRankImage]} style={styles.BadgeImage} entering={FadeInLeft} />
               </ContextMenu>
               : null
             }

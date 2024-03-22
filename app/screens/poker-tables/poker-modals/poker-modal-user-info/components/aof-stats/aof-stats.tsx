@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomFastText, CustomTouchableOpacity } from '@components'
+import { CircularProgress, CircularProgressRef, CustomFastText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field'
@@ -18,10 +18,10 @@ interface IAOFStat {
 }
 
 const AOFStats: IAOFStat[] = [
-  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.green09, backgroundColor: colors.palette.black15 },
-  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.redD5, backgroundColor: colors.palette.black15 },
-  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.yellow42, backgroundColor: colors.palette.black15 },
-  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue, backgroundColor: colors.palette.black15 },
+  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.green09, backgroundColor: colors.palette.black25 },
+  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.redD5, backgroundColor: colors.palette.black25 },
+  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.yellow42, backgroundColor: colors.palette.black25 },
+  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue, backgroundColor: colors.palette.black25 },
 ]
 
 interface AofStatsProps {
@@ -45,10 +45,10 @@ const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
   const { stat, statsData, onInfoIconPress } = props
 
   const value = statsData ? statsData[stat.key] || 0 : 0
-  const circularProgressRef = useRef(null)
+  const circularProgressRef = useRef<CircularProgressRef>(null)
 
   useEffect(() => {
-    circularProgressRef.current?.animate(value, 200)
+    circularProgressRef.current?.animate(value, 0)
   }, [statsData])
 
   const onPress = useRef(() => {
@@ -61,8 +61,9 @@ const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
         <CircularProgress
           ref={circularProgressRef}
           size={34}
-          width={34}
-          value={0}
+          width={5}
+          value={value}
+          initialValue={value}
           tintColor={stat.color}
           backgroundColor={stat.backgroundColor}
           arcSweepAngle={360}

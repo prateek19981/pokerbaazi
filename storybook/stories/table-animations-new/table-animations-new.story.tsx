@@ -480,7 +480,8 @@ export const NewTableAnimationStory = (props) => {
           cards
         }
       })
-      await blocks.dealCards.current.openCards(animation, users, 0, 'classic', false, false)
+
+      await blocks.dealCards.current.openCards(animation, users, 0, 'classic', true, false)
     }
 
     const dealAndOpen = async (animation = true) => {
@@ -1466,15 +1467,15 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <PlayerUseCase/>
+            <StatusesUseCase/>
+            <DealCardsUseCase/>
             <BankUseCase/>
             <OpenCardsUseCase/>
             <ChipsUseCase/>
             <CardsHandStrengthUseCase/>
-            <DealCardsUseCase/>
             <WinnerUseCase/>
             <ChatsBubbleUseCase/>
-            <PlayerUseCase/>
-            <StatusesUseCase/>
             <RitUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>
