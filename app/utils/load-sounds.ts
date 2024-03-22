@@ -18,7 +18,7 @@ export const sounds = {
   // betChips: { file: 'player_action_bet.mp3', title: 'Bet Chips MP3', icon: '', count: 2 },
   // betChipsAAC: { file: 'player_action_bet_aac.m4a', title: 'Bet Chips AAC', icon: '', count: 2 },
   // betChipsWAV: { file: 'player_action_bet_wav.wav', title: 'Bet Chips WAV', icon: '', count: 2 },
-  betChips: { file: Device.isIOS ? 'player_action_bet.mp3' : 'player_action_bet_wav.wav', title: 'Bet Chips', icon: '', count: 2 },
+  betChips: { file: Device.isIOS ? 'player_action_bet.mp3' : 'player_action_bet_wav.wav', title: 'Bet Chips', icon: '', count: 3 },
   chipCollection: { file: 'chip_collection.mp3', title: 'Chip Collection', icon: '', count: 1 },
   chipDistribution: { file: 'chip_distribution.mp3', title: 'Chip Distribution', icon: '', count: 1 },
   chipDistributionOpponent: { file: 'chip_distribution.mp3', title: 'Winner Opponent', icon: '', count: 1 },

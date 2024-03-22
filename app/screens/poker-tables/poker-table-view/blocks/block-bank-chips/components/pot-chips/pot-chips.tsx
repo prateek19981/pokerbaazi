@@ -76,7 +76,7 @@ const Pot: React.FunctionComponent<PotProps> = memo((props) => {
         { translateY: bank.y + offsetY }
       ]
     }
-  }, [])
+  }, [potIndex, totalPots])
 
   // const amountStyle = useAnimatedStyle(() => {
   //   return {

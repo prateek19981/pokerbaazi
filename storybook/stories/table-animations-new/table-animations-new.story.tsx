@@ -219,7 +219,7 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const onStacks = (pots = ['85.52K', '888.12BB']) => {
+    const onStacks = (pots = ['85.52K', '85.52K']) => {
       blocks.bankChips.current?.updatePotsAmounts(pots)
     }
 
@@ -251,7 +251,15 @@ export const NewTableAnimationStory = (props) => {
             title="Stacks"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onStacks()}
+            onPress={() => onStacks(['85.52K', '85.52K'])}
+            containerStyle={styles.ButtonContainer}
+          />
+          <CustomButton
+            type={'solid'}
+            title="Stacks"
+            titleStyle={styles.TableButtonTitle}
+            style={styles.Button}
+            onPress={() => onStacks(['85.52K'])}
             containerStyle={styles.ButtonContainer}
           />
          <CustomButton
@@ -1467,10 +1475,10 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <BankUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
             <DealCardsUseCase/>
-            <BankUseCase/>
             <OpenCardsUseCase/>
             <ChipsUseCase/>
             <CardsHandStrengthUseCase/>
