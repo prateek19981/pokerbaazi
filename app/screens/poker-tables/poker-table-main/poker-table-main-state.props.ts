@@ -1,3 +1,5 @@
+import { CardType } from '@utils'
+
 export interface PokerTableChatHistoryItemModel {
   seatId: number,
   avatarId: number,
@@ -43,8 +45,8 @@ export interface PokerTableHandHistoryItemModel {
   numberOfPlayers: number,
   hasRit: boolean,
   numberOfHoleCards: number,
-  communityCards: string[],
-  communityCardsRIT: string[],
+  communityCards: CardType[],
+  communityCardsRIT: CardType[],
   playerDetails: PokerTableHandHistoryPlayerDetails[],
   roundDetails: PokerTableHandHistoryRoundDetails,
   totalPot: number

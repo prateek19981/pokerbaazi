@@ -202,6 +202,7 @@ export const Summary = observer((props: SummaryProps) => {
   const userRitData = summaryData.filter(({ username }) => username === userNickname)
   const roundOne = summaryData.filter(({ round }) => round === 1)
   const roundTwo = summaryData.filter(({ round }) => round === 2)
+  console.log(JSON.stringify({ roundOne }))
 
   useFocusEffect(useCallback(() => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {

@@ -34,9 +34,9 @@ const HoleCards = (props) => {
       const left = overlap ? (-i * 3) : 0
       cards.push(
         <IconCard
-          deck={'tab'}
+          deckType={'tabIcons'}
           key={`key${i}`}
-          card={renderCards[i]}
+          cardType={renderCards[i]}
           style={[styles.cardIcon, { marginRight, left }]}
         />
       )
@@ -56,15 +56,15 @@ const HoleCards = (props) => {
         cards.push(
           <View key={`key-rit-${i}`} style={styles.cardIconRitContainer}>
             <IconCard
-              deck={'tab'}
+              deckType={'tabIcons'}
               key={`key-rit-first-${i}`}
-              card={renderCardsFirstRow[i]}
+              cardType={renderCardsFirstRow[i]}
               style={[styles.cardIcon, { marginRight, left }]}
             />
             <IconCard
-              deck={'tab'}
+              deckType={'tabIcons'}
               key={`key-rit-second-${i}`}
-              card={renderCardsSecondRow[i]}
+              cardType={renderCardsSecondRow[i]}
               style={[styles.cardIconRIT, { marginRight, left }]}
             />
           </View>

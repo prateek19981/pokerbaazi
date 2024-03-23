@@ -1,8 +1,6 @@
 import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { cardImages } from './images-poker-cards'
-import { emojiImages } from './images-emojis'
 import { avatarImages } from './images-avatars'
 
 const REMOTE_ASSETS_BASE_URL = Device.isRelease ? config.REMOTE_ASSETS_URL : config.REMOTE_ASSETS_URL_STAGING
@@ -93,8 +91,6 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  ...cardImages,
-  ...emojiImages,
   ...avatarImages,
 
   // Common Assets

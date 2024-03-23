@@ -2,14 +2,23 @@ import React, { forwardRef, useRef, useImperativeHandle, Ref, useState, Forwarde
 import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
-import { Device, animateTiming, AsyncQueue, images } from '@utils'
+import {
+  Device,
+  animateTiming,
+  AsyncQueue,
+  images,
+  DeckType,
+  getPokerDeckCardFanImage,
+  CardFanType,
+  CardType,
+  getPokerDeckCardImage,
+} from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { cards, SHOW_CARD_ICON, DeckType, CardType, cardFans } from './block-deal-cards.assets'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
@@ -109,7 +118,7 @@ export const BlockCardsTutorialFan = forwardRef((props: BlockCardsTutorialFanPro
 
   const { numberOfCards, fanCardOpen } = props
 
-  const [source, setSource] = useState(cardFans['classic'][numberOfCards])
+  const [source, setSource] = useState(getPokerDeckCardFanImage('classic', numberOfCards as CardFanType))
 
   const cardStyle = useAnimatedStyle(() => {
     return {
@@ -121,7 +130,7 @@ export const BlockCardsTutorialFan = forwardRef((props: BlockCardsTutorialFanPro
   })
 
   useImperativeHandle(ref, () => ({
-    setDeck: (backDeckType) => setSource(cardFans[backDeckType][numberOfCards])
+    setDeck: (backDeckType) => setSource(getPokerDeckCardFanImage(backDeckType, numberOfCards as CardFanType))
   }))
 
   return (
@@ -186,7 +195,7 @@ export const BlockDealCardTutorial = memo(forwardRef((props:BlockDealCardTutoria
   const showCardIconVisible = useSharedValue(0, true)
   const showCardBezel = useSharedValue(0, true)
 
-  const cardImageSource = cards[deckValueRef.current][cardValueRef.current]
+  const cardImageSource = getPokerDeckCardImage(deckValueRef.current, cardValueRef.current)
 
   const dealRotate = 15
   const dealAlpha = (dealRotate * (numberOfCards - 1)) / 2
@@ -275,11 +284,11 @@ export const BlockDealCardTutorial = memo(forwardRef((props:BlockDealCardTutoria
         return
       }
       if (cardImageRef.current && (value !== cardValueRef.current)) {
-        if (!cards[deckValueRef.current] || !cards[deckValueRef.current][value]) {
+        if (!getPokerDeckCardImage(deckValueRef.current, value)) {
           return
         }
         cardValueRef.current = value as CardType
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, cardValueRef.current) })
       }
     },
 
@@ -290,7 +299,7 @@ export const BlockDealCardTutorial = memo(forwardRef((props:BlockDealCardTutoria
     setDeck: (value: DeckType) => {
       if (cardImageRef.current && value !== deckValueRef.current) {
         deckValueRef.current = value
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, cardValueRef.current) })
       }
     },
 
@@ -303,7 +312,7 @@ export const BlockDealCardTutorial = memo(forwardRef((props:BlockDealCardTutoria
   return (
     <AnimatedPress style={[styles.Container, styles.Shadow, containerStyle]}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
-      <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]} />
+      <ReanimatedCustomImage source={images.show_card_icon} style={[styles.ShowCardIcon, ShowCardIconStyle]} />
       {showBezel && (
         <>
           <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />

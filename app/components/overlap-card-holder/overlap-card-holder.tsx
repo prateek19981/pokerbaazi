@@ -42,7 +42,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
       cardsIcon[row].push(
         <IconCard
           key={`key${i}`}
-          card={cards[row][i]}
+          cardType={cards[row][i]}
           style={[styles.CardIcon, styles.AbsolutePosition,
             { width: cardWidth, height: cardHeight },
             { left: i * cardOverlapLeftMargin, top: row * cardOverlapTopMargin }

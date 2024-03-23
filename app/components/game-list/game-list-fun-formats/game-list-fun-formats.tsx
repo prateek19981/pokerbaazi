@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useRef } from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { deeplinkNavigate, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, getEmojiImage, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
@@ -86,7 +86,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
   return (
     <Container testID='game-list-fun-format-item' style={styles.SectionContainer} entering={FadeInLeft.springify()}>
       <ReanimatedView style={[styles.AnimatedDescription, opacityStyle]}>
-        <CustomImage source={images['emoji_image_14']} style={styles.FunImage}/>
+        <CustomImage source={getEmojiImage('emoji_image_14')} style={styles.FunImage}/>
         <CustomFastText style={styles.SectionMainTitle}>Try these{`\n`}fun formats</CustomFastText>
       </ReanimatedView>
       <CustomHorizontalList

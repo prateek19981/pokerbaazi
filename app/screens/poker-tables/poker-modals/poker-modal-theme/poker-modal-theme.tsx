@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomPressable, CustomText, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CardType, DeckType, delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -18,14 +18,21 @@ enum TAB_ITEMS {
   NONE = 'none'
 }
 
-const cardsThemeData = [
+interface ICardTheme {
+  key: DeckType
+  name: string
+  isActive: boolean
+  card: CardType
+}
+
+const cardsThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
   { key: 'fullColor', name: 'Minimal', isActive: false, card: 'KD' },
   { key: 'fourColor', name: '4 Color', isActive: false, card: 'KD' },
   { key: 'bigFoot', name: 'Full Color', isActive: false, card: 'KD' },
 ]
 
-const cardBackThemeData = [
+const cardBackThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
   { key: 'fullColor', name: 'Green', isActive: false, card: 'CB' },
   { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
@@ -163,7 +170,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                 style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
                 <View style={styles.ThemesSmallImageContainer}>
-                  <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
+                  <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg}/>
                 </View>
                 <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
               </CustomPressable>
@@ -231,7 +238,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       <View style={styles.TableView}>
         <CustomImage style={styles.ThemeImage} source={imageSource} resizeMode={'contain'}/>
         <View style={styles.CardView}>
-          <IconCard card={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage}/>
+          <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage}/>
           <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage}/>
         </View>
       </View>

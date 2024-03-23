@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle, CardType, DeckType } from './block-card'
-import { AsyncQueue, delay } from '@utils'
+import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle } from './block-card'
+import { AsyncQueue, CardType, DeckType, delay } from '@utils'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-card.styles'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'

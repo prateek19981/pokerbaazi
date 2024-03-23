@@ -1,289 +1,442 @@
 import { getSource } from '@baazi-games/rn-utils-images'
 
-export const cardImages = {
-  'image_tab_10c': getSource(require('../../components/icon-card/assets/tab/10C.webp')),
-  'image_tab_10d': getSource(require('../../components/icon-card/assets/tab/10D.webp')),
-  'image_tab_10h': getSource(require('../../components/icon-card/assets/tab/10H.webp')),
-  'image_tab_10s': getSource(require('../../components/icon-card/assets/tab/10S.webp')),
-  'image_tab_2c': getSource(require('../../components/icon-card/assets/tab/2C.webp')),
-  'image_tab_2h': getSource(require('../../components/icon-card/assets/tab/2H.webp')),
-  'image_tab_2d': getSource(require('../../components/icon-card/assets/tab/2D.webp')),
-  'image_tab_2s': getSource(require('../../components/icon-card/assets/tab/2S.webp')),
-  'image_tab_3c': getSource(require('../../components/icon-card/assets/tab/3C.webp')),
-  'image_tab_3d': getSource(require('../../components/icon-card/assets/tab/3D.webp')),
-  'image_tab_3h': getSource(require('../../components/icon-card/assets/tab/3H.webp')),
-  'image_tab_3s': getSource(require('../../components/icon-card/assets/tab/3S.webp')),
-  'image_tab_4c': getSource(require('../../components/icon-card/assets/tab/4C.webp')),
-  'image_tab_4d': getSource(require('../../components/icon-card/assets/tab/4D.webp')),
-  'image_tab_4h': getSource(require('../../components/icon-card/assets/tab/4H.webp')),
-  'image_tab_4s': getSource(require('../../components/icon-card/assets/tab/4S.webp')),
-  'image_tab_5c': getSource(require('../../components/icon-card/assets/tab/5C.webp')),
-  'image_tab_5d': getSource(require('../../components/icon-card/assets/tab/5D.webp')),
-  'image_tab_5h': getSource(require('../../components/icon-card/assets/tab/5H.webp')),
-  'image_tab_5s': getSource(require('../../components/icon-card/assets/tab/5S.webp')),
-  'image_tab_6c': getSource(require('../../components/icon-card/assets/tab/6C.webp')),
-  'image_tab_6d': getSource(require('../../components/icon-card/assets/tab/6D.webp')),
-  'image_tab_6h': getSource(require('../../components/icon-card/assets/tab/6H.webp')),
-  'image_tab_6s': getSource(require('../../components/icon-card/assets/tab/6S.webp')),
-  'image_tab_7c': getSource(require('../../components/icon-card/assets/tab/7C.webp')),
-  'image_tab_7d': getSource(require('../../components/icon-card/assets/tab/7D.webp')),
-  'image_tab_7h': getSource(require('../../components/icon-card/assets/tab/7H.webp')),
-  'image_tab_7s': getSource(require('../../components/icon-card/assets/tab/7S.webp')),
-  'image_tab_8c': getSource(require('../../components/icon-card/assets/tab/8C.webp')),
-  'image_tab_8d': getSource(require('../../components/icon-card/assets/tab/8D.webp')),
-  'image_tab_8h': getSource(require('../../components/icon-card/assets/tab/8H.webp')),
-  'image_tab_8s': getSource(require('../../components/icon-card/assets/tab/8S.webp')),
-  'image_tab_9c': getSource(require('../../components/icon-card/assets/tab/9C.webp')),
-  'image_tab_9d': getSource(require('../../components/icon-card/assets/tab/9D.webp')),
-  'image_tab_9h': getSource(require('../../components/icon-card/assets/tab/9H.webp')),
-  'image_tab_9s': getSource(require('../../components/icon-card/assets/tab/9S.webp')),
-  'image_tab_ac': getSource(require('../../components/icon-card/assets/tab/AC.webp')),
-  'image_tab_ad': getSource(require('../../components/icon-card/assets/tab/AD.webp')),
-  'image_tab_ah': getSource(require('../../components/icon-card/assets/tab/AH.webp')),
-  'image_tab_as': getSource(require('../../components/icon-card/assets/tab/AS.webp')),
-  'image_tab_jc': getSource(require('../../components/icon-card/assets/tab/JC.webp')),
-  'image_tab_jd': getSource(require('../../components/icon-card/assets/tab/JD.webp')),
-  'image_tab_jh': getSource(require('../../components/icon-card/assets/tab/JH.webp')),
-  'image_tab_js': getSource(require('../../components/icon-card/assets/tab/JS.webp')),
-  'image_tab_kc': getSource(require('../../components/icon-card/assets/tab/KC.webp')),
-  'image_tab_kd': getSource(require('../../components/icon-card/assets/tab/KD.webp')),
-  'image_tab_kh': getSource(require('../../components/icon-card/assets/tab/KH.webp')),
-  'image_tab_ks': getSource(require('../../components/icon-card/assets/tab/KS.webp')),
-  'image_tab_qc': getSource(require('../../components/icon-card/assets/tab/QC.webp')),
-  'image_tab_qd': getSource(require('../../components/icon-card/assets/tab/QD.webp')),
-  'image_tab_qh': getSource(require('../../components/icon-card/assets/tab/QH.webp')),
-  'image_tab_qs': getSource(require('../../components/icon-card/assets/tab/QS.webp')),
-  'image_deck_1_10c': getSource(require('../../components/icon-card/assets/line/deck-1/10C.webp')),
-  'image_deck_1_10d': getSource(require('../../components/icon-card/assets/line/deck-1/10D.webp')),
-  'image_deck_1_10h': getSource(require('../../components/icon-card/assets/line/deck-1/10H.webp')),
-  'image_deck_1_10s': getSource(require('../../components/icon-card/assets/line/deck-1/10S.webp')),
-  'image_deck_1_2c': getSource(require('../../components/icon-card/assets/line/deck-1/2C.webp')),
-  'image_deck_1_2d': getSource(require('../../components/icon-card/assets/line/deck-1/2D.webp')),
-  'image_deck_1_2h': getSource(require('../../components/icon-card/assets/line/deck-1/2H.webp')),
-  'image_deck_1_2s': getSource(require('../../components/icon-card/assets/line/deck-1/2S.webp')),
-  'image_deck_1_3c': getSource(require('../../components/icon-card/assets/line/deck-1/3C.webp')),
-  'image_deck_1_3d': getSource(require('../../components/icon-card/assets/line/deck-1/3D.webp')),
-  'image_deck_1_3h': getSource(require('../../components/icon-card/assets/line/deck-1/3H.webp')),
-  'image_deck_1_3s': getSource(require('../../components/icon-card/assets/line/deck-1/3S.webp')),
-  'image_deck_1_4c': getSource(require('../../components/icon-card/assets/line/deck-1/4C.webp')),
-  'image_deck_1_4d': getSource(require('../../components/icon-card/assets/line/deck-1/4D.webp')),
-  'image_deck_1_4h': getSource(require('../../components/icon-card/assets/line/deck-1/4H.webp')),
-  'image_deck_1_4s': getSource(require('../../components/icon-card/assets/line/deck-1/4S.webp')),
-  'image_deck_1_5c': getSource(require('../../components/icon-card/assets/line/deck-1/5C.webp')),
-  'image_deck_1_5d': getSource(require('../../components/icon-card/assets/line/deck-1/5D.webp')),
-  'image_deck_1_5h': getSource(require('../../components/icon-card/assets/line/deck-1/5H.webp')),
-  'image_deck_1_5s': getSource(require('../../components/icon-card/assets/line/deck-1/5S.webp')),
-  'image_deck_1_6c': getSource(require('../../components/icon-card/assets/line/deck-1/6C.webp')),
-  'image_deck_1_6d': getSource(require('../../components/icon-card/assets/line/deck-1/6D.webp')),
-  'image_deck_1_6h': getSource(require('../../components/icon-card/assets/line/deck-1/6H.webp')),
-  'image_deck_1_6s': getSource(require('../../components/icon-card/assets/line/deck-1/6S.webp')),
-  'image_deck_1_7c': getSource(require('../../components/icon-card/assets/line/deck-1/7C.webp')),
-  'image_deck_1_7d': getSource(require('../../components/icon-card/assets/line/deck-1/7D.webp')),
-  'image_deck_1_7h': getSource(require('../../components/icon-card/assets/line/deck-1/7H.webp')),
-  'image_deck_1_7s': getSource(require('../../components/icon-card/assets/line/deck-1/7S.webp')),
-  'image_deck_1_8c': getSource(require('../../components/icon-card/assets/line/deck-1/8C.webp')),
-  'image_deck_1_8d': getSource(require('../../components/icon-card/assets/line/deck-1/8D.webp')),
-  'image_deck_1_8h': getSource(require('../../components/icon-card/assets/line/deck-1/8H.webp')),
-  'image_deck_1_8s': getSource(require('../../components/icon-card/assets/line/deck-1/8S.webp')),
-  'image_deck_1_9c': getSource(require('../../components/icon-card/assets/line/deck-1/9C.webp')),
-  'image_deck_1_9d': getSource(require('../../components/icon-card/assets/line/deck-1/9D.webp')),
-  'image_deck_1_9h': getSource(require('../../components/icon-card/assets/line/deck-1/9H.webp')),
-  'image_deck_1_9s': getSource(require('../../components/icon-card/assets/line/deck-1/9S.webp')),
-  'image_deck_1_ac': getSource(require('../../components/icon-card/assets/line/deck-1/AC.webp')),
-  'image_deck_1_ad': getSource(require('../../components/icon-card/assets/line/deck-1/AD.webp')),
-  'image_deck_1_ah': getSource(require('../../components/icon-card/assets/line/deck-1/AH.webp')),
-  'image_deck_1_as': getSource(require('../../components/icon-card/assets/line/deck-1/AS.webp')),
-  'image_deck_1_jc': getSource(require('../../components/icon-card/assets/line/deck-1/JC.webp')),
-  'image_deck_1_jd': getSource(require('../../components/icon-card/assets/line/deck-1/JD.webp')),
-  'image_deck_1_jh': getSource(require('../../components/icon-card/assets/line/deck-1/JH.webp')),
-  'image_deck_1_js': getSource(require('../../components/icon-card/assets/line/deck-1/JS.webp')),
-  'image_deck_1_kc': getSource(require('../../components/icon-card/assets/line/deck-1/KC.webp')),
-  'image_deck_1_kd': getSource(require('../../components/icon-card/assets/line/deck-1/KD.webp')),
-  'image_deck_1_kh': getSource(require('../../components/icon-card/assets/line/deck-1/KH.webp')),
-  'image_deck_1_ks': getSource(require('../../components/icon-card/assets/line/deck-1/KS.webp')),
-  'image_deck_1_qc': getSource(require('../../components/icon-card/assets/line/deck-1/QC.webp')),
-  'image_deck_1_qd': getSource(require('../../components/icon-card/assets/line/deck-1/QD.webp')),
-  'image_deck_1_qh': getSource(require('../../components/icon-card/assets/line/deck-1/QH.webp')),
-  'image_deck_1_qs': getSource(require('../../components/icon-card/assets/line/deck-1/QS.webp')),
-  'image_deck_2_10c': getSource(require('../../components/icon-card/assets/line/deck-2/10C.webp')),
-  'image_deck_2_10d': getSource(require('../../components/icon-card/assets/line/deck-2/10D.webp')),
-  'image_deck_2_10h': getSource(require('../../components/icon-card/assets/line/deck-2/10H.webp')),
-  'image_deck_2_10s': getSource(require('../../components/icon-card/assets/line/deck-2/10S.webp')),
-  'image_deck_2_2c': getSource(require('../../components/icon-card/assets/line/deck-2/2C.webp')),
-  'image_deck_2_2d': getSource(require('../../components/icon-card/assets/line/deck-2/2D.webp')),
-  'image_deck_2_2h': getSource(require('../../components/icon-card/assets/line/deck-2/2H.webp')),
-  'image_deck_2_2s': getSource(require('../../components/icon-card/assets/line/deck-2/2S.webp')),
-  'image_deck_2_3c': getSource(require('../../components/icon-card/assets/line/deck-2/3C.webp')),
-  'image_deck_2_3d': getSource(require('../../components/icon-card/assets/line/deck-2/3D.webp')),
-  'image_deck_2_3h': getSource(require('../../components/icon-card/assets/line/deck-2/3H.webp')),
-  'image_deck_2_3s': getSource(require('../../components/icon-card/assets/line/deck-2/3S.webp')),
-  'image_deck_2_4c': getSource(require('../../components/icon-card/assets/line/deck-2/4C.webp')),
-  'image_deck_2_4d': getSource(require('../../components/icon-card/assets/line/deck-2/4D.webp')),
-  'image_deck_2_4h': getSource(require('../../components/icon-card/assets/line/deck-2/4H.webp')),
-  'image_deck_2_4s': getSource(require('../../components/icon-card/assets/line/deck-2/4S.webp')),
-  'image_deck_2_5c': getSource(require('../../components/icon-card/assets/line/deck-2/5C.webp')),
-  'image_deck_2_5d': getSource(require('../../components/icon-card/assets/line/deck-2/5D.webp')),
-  'image_deck_2_5h': getSource(require('../../components/icon-card/assets/line/deck-2/5H.webp')),
-  'image_deck_2_5s': getSource(require('../../components/icon-card/assets/line/deck-2/5S.webp')),
-  'image_deck_2_6c': getSource(require('../../components/icon-card/assets/line/deck-2/6C.webp')),
-  'image_deck_2_6d': getSource(require('../../components/icon-card/assets/line/deck-2/6D.webp')),
-  'image_deck_2_6h': getSource(require('../../components/icon-card/assets/line/deck-2/6H.webp')),
-  'image_deck_2_6s': getSource(require('../../components/icon-card/assets/line/deck-2/6S.webp')),
-  'image_deck_2_7c': getSource(require('../../components/icon-card/assets/line/deck-2/7C.webp')),
-  'image_deck_2_7d': getSource(require('../../components/icon-card/assets/line/deck-2/7D.webp')),
-  'image_deck_2_7h': getSource(require('../../components/icon-card/assets/line/deck-2/7H.webp')),
-  'image_deck_2_7s': getSource(require('../../components/icon-card/assets/line/deck-2/7S.webp')),
-  'image_deck_2_8c': getSource(require('../../components/icon-card/assets/line/deck-2/8C.webp')),
-  'image_deck_2_8d': getSource(require('../../components/icon-card/assets/line/deck-2/8D.webp')),
-  'image_deck_2_8h': getSource(require('../../components/icon-card/assets/line/deck-2/8H.webp')),
-  'image_deck_2_8s': getSource(require('../../components/icon-card/assets/line/deck-2/8S.webp')),
-  'image_deck_2_9c': getSource(require('../../components/icon-card/assets/line/deck-2/9C.webp')),
-  'image_deck_2_9d': getSource(require('../../components/icon-card/assets/line/deck-2/9D.webp')),
-  'image_deck_2_9h': getSource(require('../../components/icon-card/assets/line/deck-2/9H.webp')),
-  'image_deck_2_9s': getSource(require('../../components/icon-card/assets/line/deck-2/9S.webp')),
-  'image_deck_2_ac': getSource(require('../../components/icon-card/assets/line/deck-2/AC.webp')),
-  'image_deck_2_ad': getSource(require('../../components/icon-card/assets/line/deck-2/AD.webp')),
-  'image_deck_2_ah': getSource(require('../../components/icon-card/assets/line/deck-2/AH.webp')),
-  'image_deck_2_as': getSource(require('../../components/icon-card/assets/line/deck-2/AS.webp')),
-  'image_deck_2_jc': getSource(require('../../components/icon-card/assets/line/deck-2/JC.webp')),
-  'image_deck_2_jd': getSource(require('../../components/icon-card/assets/line/deck-2/JD.webp')),
-  'image_deck_2_jh': getSource(require('../../components/icon-card/assets/line/deck-2/JH.webp')),
-  'image_deck_2_js': getSource(require('../../components/icon-card/assets/line/deck-2/JS.webp')),
-  'image_deck_2_kc': getSource(require('../../components/icon-card/assets/line/deck-2/KC.webp')),
-  'image_deck_2_kd': getSource(require('../../components/icon-card/assets/line/deck-2/KD.webp')),
-  'image_deck_2_kh': getSource(require('../../components/icon-card/assets/line/deck-2/KH.webp')),
-  'image_deck_2_ks': getSource(require('../../components/icon-card/assets/line/deck-2/KS.webp')),
-  'image_deck_2_qc': getSource(require('../../components/icon-card/assets/line/deck-2/QC.webp')),
-  'image_deck_2_qd': getSource(require('../../components/icon-card/assets/line/deck-2/QD.webp')),
-  'image_deck_2_qh': getSource(require('../../components/icon-card/assets/line/deck-2/QH.webp')),
-  'image_deck_2_qs': getSource(require('../../components/icon-card/assets/line/deck-2/QS.webp')),
-  'image_deck_3_10c': getSource(require('../../components/icon-card/assets/line/deck-3/10C.webp')),
-  'image_deck_3_10d': getSource(require('../../components/icon-card/assets/line/deck-3/10D.webp')),
-  'image_deck_3_10h': getSource(require('../../components/icon-card/assets/line/deck-3/10H.webp')),
-  'image_deck_3_10s': getSource(require('../../components/icon-card/assets/line/deck-3/10S.webp')),
-  'image_deck_3_2c': getSource(require('../../components/icon-card/assets/line/deck-3/2C.webp')),
-  'image_deck_3_2d': getSource(require('../../components/icon-card/assets/line/deck-3/2D.webp')),
-  'image_deck_3_2h': getSource(require('../../components/icon-card/assets/line/deck-3/2H.webp')),
-  'image_deck_3_2s': getSource(require('../../components/icon-card/assets/line/deck-3/2S.webp')),
-  'image_deck_3_3c': getSource(require('../../components/icon-card/assets/line/deck-3/3C.webp')),
-  'image_deck_3_3d': getSource(require('../../components/icon-card/assets/line/deck-3/3D.webp')),
-  'image_deck_3_3h': getSource(require('../../components/icon-card/assets/line/deck-3/3H.webp')),
-  'image_deck_3_3s': getSource(require('../../components/icon-card/assets/line/deck-3/3S.webp')),
-  'image_deck_3_4c': getSource(require('../../components/icon-card/assets/line/deck-3/4C.webp')),
-  'image_deck_3_4d': getSource(require('../../components/icon-card/assets/line/deck-3/4D.webp')),
-  'image_deck_3_4h': getSource(require('../../components/icon-card/assets/line/deck-3/4H.webp')),
-  'image_deck_3_4s': getSource(require('../../components/icon-card/assets/line/deck-3/4S.webp')),
-  'image_deck_3_5c': getSource(require('../../components/icon-card/assets/line/deck-3/5C.webp')),
-  'image_deck_3_5d': getSource(require('../../components/icon-card/assets/line/deck-3/5D.webp')),
-  'image_deck_3_5h': getSource(require('../../components/icon-card/assets/line/deck-3/5H.webp')),
-  'image_deck_3_5s': getSource(require('../../components/icon-card/assets/line/deck-3/5S.webp')),
-  'image_deck_3_6c': getSource(require('../../components/icon-card/assets/line/deck-3/6C.webp')),
-  'image_deck_3_6d': getSource(require('../../components/icon-card/assets/line/deck-3/6D.webp')),
-  'image_deck_3_6h': getSource(require('../../components/icon-card/assets/line/deck-3/6H.webp')),
-  'image_deck_3_6s': getSource(require('../../components/icon-card/assets/line/deck-3/6S.webp')),
-  'image_deck_3_7c': getSource(require('../../components/icon-card/assets/line/deck-3/7C.webp')),
-  'image_deck_3_7d': getSource(require('../../components/icon-card/assets/line/deck-3/7D.webp')),
-  'image_deck_3_7h': getSource(require('../../components/icon-card/assets/line/deck-3/7H.webp')),
-  'image_deck_3_7s': getSource(require('../../components/icon-card/assets/line/deck-3/7S.webp')),
-  'image_deck_3_8c': getSource(require('../../components/icon-card/assets/line/deck-3/8C.webp')),
-  'image_deck_3_8d': getSource(require('../../components/icon-card/assets/line/deck-3/8D.webp')),
-  'image_deck_3_8h': getSource(require('../../components/icon-card/assets/line/deck-3/8H.webp')),
-  'image_deck_3_8s': getSource(require('../../components/icon-card/assets/line/deck-3/8S.webp')),
-  'image_deck_3_9c': getSource(require('../../components/icon-card/assets/line/deck-3/9C.webp')),
-  'image_deck_3_9d': getSource(require('../../components/icon-card/assets/line/deck-3/9D.webp')),
-  'image_deck_3_9h': getSource(require('../../components/icon-card/assets/line/deck-3/9H.webp')),
-  'image_deck_3_9s': getSource(require('../../components/icon-card/assets/line/deck-3/9S.webp')),
-  'image_deck_3_ac': getSource(require('../../components/icon-card/assets/line/deck-3/AC.webp')),
-  'image_deck_3_ad': getSource(require('../../components/icon-card/assets/line/deck-3/AD.webp')),
-  'image_deck_3_ah': getSource(require('../../components/icon-card/assets/line/deck-3/AH.webp')),
-  'image_deck_3_as': getSource(require('../../components/icon-card/assets/line/deck-3/AS.webp')),
-  'image_deck_3_jc': getSource(require('../../components/icon-card/assets/line/deck-3/JC.webp')),
-  'image_deck_3_jd': getSource(require('../../components/icon-card/assets/line/deck-3/JD.webp')),
-  'image_deck_3_jh': getSource(require('../../components/icon-card/assets/line/deck-3/JH.webp')),
-  'image_deck_3_js': getSource(require('../../components/icon-card/assets/line/deck-3/JS.webp')),
-  'image_deck_3_kc': getSource(require('../../components/icon-card/assets/line/deck-3/KC.webp')),
-  'image_deck_3_kd': getSource(require('../../components/icon-card/assets/line/deck-3/KD.webp')),
-  'image_deck_3_kh': getSource(require('../../components/icon-card/assets/line/deck-3/KH.webp')),
-  'image_deck_3_ks': getSource(require('../../components/icon-card/assets/line/deck-3/KS.webp')),
-  'image_deck_3_qc': getSource(require('../../components/icon-card/assets/line/deck-3/QC.webp')),
-  'image_deck_3_qd': getSource(require('../../components/icon-card/assets/line/deck-3/QD.webp')),
-  'image_deck_3_qh': getSource(require('../../components/icon-card/assets/line/deck-3/QH.webp')),
-  'image_deck_3_qs': getSource(require('../../components/icon-card/assets/line/deck-3/QS.webp')),
-  'image_deck_4_10c': getSource(require('../../components/icon-card/assets/line/deck-4/10C.webp')),
-  'image_deck_4_10d': getSource(require('../../components/icon-card/assets/line/deck-4/10D.webp')),
-  'image_deck_4_10h': getSource(require('../../components/icon-card/assets/line/deck-4/10H.webp')),
-  'image_deck_4_10s': getSource(require('../../components/icon-card/assets/line/deck-4/10S.webp')),
-  'image_deck_4_2c': getSource(require('../../components/icon-card/assets/line/deck-4/2C.webp')),
-  'image_deck_4_2d': getSource(require('../../components/icon-card/assets/line/deck-4/2D.webp')),
-  'image_deck_4_2h': getSource(require('../../components/icon-card/assets/line/deck-4/2H.webp')),
-  'image_deck_4_2s': getSource(require('../../components/icon-card/assets/line/deck-4/2S.webp')),
-  'image_deck_4_3c': getSource(require('../../components/icon-card/assets/line/deck-4/3C.webp')),
-  'image_deck_4_3d': getSource(require('../../components/icon-card/assets/line/deck-4/3D.webp')),
-  'image_deck_4_3h': getSource(require('../../components/icon-card/assets/line/deck-4/3H.webp')),
-  'image_deck_4_3s': getSource(require('../../components/icon-card/assets/line/deck-4/3S.webp')),
-  'image_deck_4_4c': getSource(require('../../components/icon-card/assets/line/deck-4/4C.webp')),
-  'image_deck_4_4d': getSource(require('../../components/icon-card/assets/line/deck-4/4D.webp')),
-  'image_deck_4_4h': getSource(require('../../components/icon-card/assets/line/deck-4/4H.webp')),
-  'image_deck_4_4s': getSource(require('../../components/icon-card/assets/line/deck-4/4S.webp')),
-  'image_deck_4_5c': getSource(require('../../components/icon-card/assets/line/deck-4/5C.webp')),
-  'image_deck_4_5d': getSource(require('../../components/icon-card/assets/line/deck-4/5D.webp')),
-  'image_deck_4_5h': getSource(require('../../components/icon-card/assets/line/deck-4/5H.webp')),
-  'image_deck_4_5s': getSource(require('../../components/icon-card/assets/line/deck-4/5S.webp')),
-  'image_deck_4_6c': getSource(require('../../components/icon-card/assets/line/deck-4/6C.webp')),
-  'image_deck_4_6d': getSource(require('../../components/icon-card/assets/line/deck-4/6D.webp')),
-  'image_deck_4_6h': getSource(require('../../components/icon-card/assets/line/deck-4/6H.webp')),
-  'image_deck_4_6s': getSource(require('../../components/icon-card/assets/line/deck-4/6S.webp')),
-  'image_deck_4_7c': getSource(require('../../components/icon-card/assets/line/deck-4/7C.webp')),
-  'image_deck_4_7d': getSource(require('../../components/icon-card/assets/line/deck-4/7D.webp')),
-  'image_deck_4_7h': getSource(require('../../components/icon-card/assets/line/deck-4/7H.webp')),
-  'image_deck_4_7s': getSource(require('../../components/icon-card/assets/line/deck-4/7S.webp')),
-  'image_deck_4_8c': getSource(require('../../components/icon-card/assets/line/deck-4/8C.webp')),
-  'image_deck_4_8d': getSource(require('../../components/icon-card/assets/line/deck-4/8D.webp')),
-  'image_deck_4_8h': getSource(require('../../components/icon-card/assets/line/deck-4/8H.webp')),
-  'image_deck_4_8s': getSource(require('../../components/icon-card/assets/line/deck-4/8S.webp')),
-  'image_deck_4_9c': getSource(require('../../components/icon-card/assets/line/deck-4/9C.webp')),
-  'image_deck_4_9d': getSource(require('../../components/icon-card/assets/line/deck-4/9D.webp')),
-  'image_deck_4_9h': getSource(require('../../components/icon-card/assets/line/deck-4/9H.webp')),
-  'image_deck_4_9s': getSource(require('../../components/icon-card/assets/line/deck-4/9S.webp')),
-  'image_deck_4_ac': getSource(require('../../components/icon-card/assets/line/deck-4/AC.webp')),
-  'image_deck_4_ad': getSource(require('../../components/icon-card/assets/line/deck-4/AD.webp')),
-  'image_deck_4_ah': getSource(require('../../components/icon-card/assets/line/deck-4/AH.webp')),
-  'image_deck_4_as': getSource(require('../../components/icon-card/assets/line/deck-4/AS.webp')),
-  'image_deck_4_jc': getSource(require('../../components/icon-card/assets/line/deck-4/JC.webp')),
-  'image_deck_4_jd': getSource(require('../../components/icon-card/assets/line/deck-4/JD.webp')),
-  'image_deck_4_jh': getSource(require('../../components/icon-card/assets/line/deck-4/JH.webp')),
-  'image_deck_4_js': getSource(require('../../components/icon-card/assets/line/deck-4/JS.webp')),
-  'image_deck_4_kc': getSource(require('../../components/icon-card/assets/line/deck-4/KC.webp')),
-  'image_deck_4_kd': getSource(require('../../components/icon-card/assets/line/deck-4/KD.webp')),
-  'image_deck_4_kh': getSource(require('../../components/icon-card/assets/line/deck-4/KH.webp')),
-  'image_deck_4_ks': getSource(require('../../components/icon-card/assets/line/deck-4/KS.webp')),
-  'image_deck_4_qc': getSource(require('../../components/icon-card/assets/line/deck-4/QC.webp')),
-  'image_deck_4_qd': getSource(require('../../components/icon-card/assets/line/deck-4/QD.webp')),
-  'image_deck_4_qh': getSource(require('../../components/icon-card/assets/line/deck-4/QH.webp')),
-  'image_deck_4_qs': getSource(require('../../components/icon-card/assets/line/deck-4/QS.webp')),
-  'image_deck_1_fan_2': getSource(require('../../components/icon-card/assets/fan/deck-1/fan-2.webp')),
-  'image_deck_1_fan_3': getSource(require('../../components/icon-card/assets/fan/deck-1/fan-3.webp')),
-  'image_deck_1_fan_4': getSource(require('../../components/icon-card/assets/fan/deck-1/fan-4.webp')),
-  'image_deck_1_fan_5': getSource(require('../../components/icon-card/assets/fan/deck-1/fan-5.webp')),
-  'image_deck_1_fan_6': getSource(require('../../components/icon-card/assets/fan/deck-1/fan-6.webp')),
-  'image_deck_2_fan_2': getSource(require('../../components/icon-card/assets/fan/deck-2/fan-2.webp')),
-  'image_deck_2_fan_3': getSource(require('../../components/icon-card/assets/fan/deck-2/fan-3.webp')),
-  'image_deck_2_fan_4': getSource(require('../../components/icon-card/assets/fan/deck-2/fan-4.webp')),
-  'image_deck_2_fan_5': getSource(require('../../components/icon-card/assets/fan/deck-2/fan-5.webp')),
-  'image_deck_2_fan_6': getSource(require('../../components/icon-card/assets/fan/deck-2/fan-6.webp')),
-  'image_deck_3_fan_2': getSource(require('../../components/icon-card/assets/fan/deck-3/fan-2.webp')),
-  'image_deck_3_fan_3': getSource(require('../../components/icon-card/assets/fan/deck-3/fan-3.webp')),
-  'image_deck_3_fan_4': getSource(require('../../components/icon-card/assets/fan/deck-3/fan-4.webp')),
-  'image_deck_3_fan_5': getSource(require('../../components/icon-card/assets/fan/deck-3/fan-5.webp')),
-  'image_deck_3_fan_6': getSource(require('../../components/icon-card/assets/fan/deck-3/fan-6.webp')),
-  'image_deck_4_fan_2': getSource(require('../../components/icon-card/assets/fan/deck-4/fan-2.webp')),
-  'image_deck_4_fan_3': getSource(require('../../components/icon-card/assets/fan/deck-4/fan-3.webp')),
-  'image_deck_4_fan_4': getSource(require('../../components/icon-card/assets/fan/deck-4/fan-4.webp')),
-  'image_deck_4_fan_5': getSource(require('../../components/icon-card/assets/fan/deck-4/fan-5.webp')),
-  'image_deck_4_fan_6': getSource(require('../../components/icon-card/assets/fan/deck-4/fan-6.webp')),
-  'image_back_1': getSource(require('../../components/icon-card/assets/back/back-1.webp')),
-  'image_back_2': getSource(require('../../components/icon-card/assets/back/back-2.webp')),
-  'image_back_3': getSource(require('../../components/icon-card/assets/back/back-3.webp')),
-  'image_back_4': getSource(require('../../components/icon-card/assets/back/back-4.webp')),
-  'image_rabbit': getSource(require('../../components/icon-card/assets/back/rabbit-image.webp')),
+export const AllDecks = ['classic', 'bigFoot', 'fourColor', 'fullColor', 'tabIcons'] as const
+export type DeckType = typeof AllDecks[number]
+export const AllCards = ['folded', 'CB', '2C', '3C', '4C', '5C', '6C', '7C', '8C', '9C', 'TC', '10C', 'AC', 'JC', 'KC', 'QC', '2D', '3D', '4D', '5D', '6D', '7D', '8D', '9D', 'TD', '10D', 'AD', 'JD', 'KD', 'QD', '2H', '3H', '4H', '5H', '6H', '7H', '8H', '9H', 'TH', '10H', 'AH', 'JH', 'KH', 'QH', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', 'TS', '10S', 'AS', 'JS', 'KS', 'QS'] as const
+export type CardType = typeof AllCards[number]
+
+export const AllCardFans = [2, 3, 4, 5, 6] as const
+export type CardFanType = typeof AllCardFans[number]
+
+const getClassicCardImageResource = (cardType: CardType) => {
+  switch (cardType) {
+    case 'folded':
+    case 'CB': return getSource(require('../../components/icon-card/assets/back/back-1.webp'))
+    case '2C': return getSource(require('../../components/icon-card/assets/line/deck-1/2C.webp'))
+    case '3C': return getSource(require('../../components/icon-card/assets/line/deck-1/3C.webp'))
+    case '4C': return getSource(require('../../components/icon-card/assets/line/deck-1/4C.webp'))
+    case '5C': return getSource(require('../../components/icon-card/assets/line/deck-1/5C.webp'))
+    case '6C': return getSource(require('../../components/icon-card/assets/line/deck-1/6C.webp'))
+    case '7C': return getSource(require('../../components/icon-card/assets/line/deck-1/7C.webp'))
+    case '8C': return getSource(require('../../components/icon-card/assets/line/deck-1/8C.webp'))
+    case '9C': return getSource(require('../../components/icon-card/assets/line/deck-1/9C.webp'))
+    case '10C':
+    case 'TC': return getSource(require('../../components/icon-card/assets/line/deck-1/10C.webp'))
+    case 'AC': return getSource(require('../../components/icon-card/assets/line/deck-1/AC.webp'))
+    case 'JC': return getSource(require('../../components/icon-card/assets/line/deck-1/JC.webp'))
+    case 'KC': return getSource(require('../../components/icon-card/assets/line/deck-1/KC.webp'))
+    case 'QC': return getSource(require('../../components/icon-card/assets/line/deck-1/QC.webp'))
+
+    case '2D': return getSource(require('../../components/icon-card/assets/line/deck-1/2D.webp'))
+    case '3D': return getSource(require('../../components/icon-card/assets/line/deck-1/3D.webp'))
+    case '4D': return getSource(require('../../components/icon-card/assets/line/deck-1/4D.webp'))
+    case '5D': return getSource(require('../../components/icon-card/assets/line/deck-1/5D.webp'))
+    case '6D': return getSource(require('../../components/icon-card/assets/line/deck-1/6D.webp'))
+    case '7D': return getSource(require('../../components/icon-card/assets/line/deck-1/7D.webp'))
+    case '8D': return getSource(require('../../components/icon-card/assets/line/deck-1/8D.webp'))
+    case '9D': return getSource(require('../../components/icon-card/assets/line/deck-1/9D.webp'))
+    case '10D':
+    case 'TD': return getSource(require('../../components/icon-card/assets/line/deck-1/10D.webp'))
+    case 'AD': return getSource(require('../../components/icon-card/assets/line/deck-1/AD.webp'))
+    case 'JD': return getSource(require('../../components/icon-card/assets/line/deck-1/JD.webp'))
+    case 'KD': return getSource(require('../../components/icon-card/assets/line/deck-1/KD.webp'))
+    case 'QD': return getSource(require('../../components/icon-card/assets/line/deck-1/QD.webp'))
+
+    case '2H': return getSource(require('../../components/icon-card/assets/line/deck-1/2H.webp'))
+    case '3H': return getSource(require('../../components/icon-card/assets/line/deck-1/3H.webp'))
+    case '4H': return getSource(require('../../components/icon-card/assets/line/deck-1/4H.webp'))
+    case '5H': return getSource(require('../../components/icon-card/assets/line/deck-1/5H.webp'))
+    case '6H': return getSource(require('../../components/icon-card/assets/line/deck-1/6H.webp'))
+    case '7H': return getSource(require('../../components/icon-card/assets/line/deck-1/7H.webp'))
+    case '8H': return getSource(require('../../components/icon-card/assets/line/deck-1/8H.webp'))
+    case '9H': return getSource(require('../../components/icon-card/assets/line/deck-1/9H.webp'))
+    case '10H':
+    case 'TH': return getSource(require('../../components/icon-card/assets/line/deck-1/10H.webp'))
+    case 'AH': return getSource(require('../../components/icon-card/assets/line/deck-1/AH.webp'))
+    case 'JH': return getSource(require('../../components/icon-card/assets/line/deck-1/JH.webp'))
+    case 'KH': return getSource(require('../../components/icon-card/assets/line/deck-1/KH.webp'))
+    case 'QH': return getSource(require('../../components/icon-card/assets/line/deck-1/QH.webp'))
+
+    case '2S': return getSource(require('../../components/icon-card/assets/line/deck-1/2S.webp'))
+    case '3S': return getSource(require('../../components/icon-card/assets/line/deck-1/3S.webp'))
+    case '4S': return getSource(require('../../components/icon-card/assets/line/deck-1/4S.webp'))
+    case '5S': return getSource(require('../../components/icon-card/assets/line/deck-1/5S.webp'))
+    case '6S': return getSource(require('../../components/icon-card/assets/line/deck-1/6S.webp'))
+    case '7S': return getSource(require('../../components/icon-card/assets/line/deck-1/7S.webp'))
+    case '8S': return getSource(require('../../components/icon-card/assets/line/deck-1/8S.webp'))
+    case '9S': return getSource(require('../../components/icon-card/assets/line/deck-1/9S.webp'))
+    case '10S':
+    case 'TS': return getSource(require('../../components/icon-card/assets/line/deck-1/10S.webp'))
+    case 'AS': return getSource(require('../../components/icon-card/assets/line/deck-1/AS.webp'))
+    case 'JS': return getSource(require('../../components/icon-card/assets/line/deck-1/JS.webp'))
+    case 'KS': return getSource(require('../../components/icon-card/assets/line/deck-1/KS.webp'))
+    case 'QS': return getSource(require('../../components/icon-card/assets/line/deck-1/QS.webp'))
+    default: return null
+  }
+}
+
+const getBigFootCardImageResource = (cardType: CardType) => {
+  switch (cardType) {
+    case 'folded':
+    case 'CB': return getSource(require('../../components/icon-card/assets/back/back-2.webp'))
+    case '2C': return getSource(require('../../components/icon-card/assets/line/deck-2/2C.webp'))
+    case '3C': return getSource(require('../../components/icon-card/assets/line/deck-2/3C.webp'))
+    case '4C': return getSource(require('../../components/icon-card/assets/line/deck-2/4C.webp'))
+    case '5C': return getSource(require('../../components/icon-card/assets/line/deck-2/5C.webp'))
+    case '6C': return getSource(require('../../components/icon-card/assets/line/deck-2/6C.webp'))
+    case '7C': return getSource(require('../../components/icon-card/assets/line/deck-2/7C.webp'))
+    case '8C': return getSource(require('../../components/icon-card/assets/line/deck-2/8C.webp'))
+    case '9C': return getSource(require('../../components/icon-card/assets/line/deck-2/9C.webp'))
+    case '10C':
+    case 'TC': return getSource(require('../../components/icon-card/assets/line/deck-2/10C.webp'))
+    case 'AC': return getSource(require('../../components/icon-card/assets/line/deck-2/AC.webp'))
+    case 'JC': return getSource(require('../../components/icon-card/assets/line/deck-2/JC.webp'))
+    case 'KC': return getSource(require('../../components/icon-card/assets/line/deck-2/KC.webp'))
+    case 'QC': return getSource(require('../../components/icon-card/assets/line/deck-2/QC.webp'))
+
+    case '2D': return getSource(require('../../components/icon-card/assets/line/deck-2/2D.webp'))
+    case '3D': return getSource(require('../../components/icon-card/assets/line/deck-2/3D.webp'))
+    case '4D': return getSource(require('../../components/icon-card/assets/line/deck-2/4D.webp'))
+    case '5D': return getSource(require('../../components/icon-card/assets/line/deck-2/5D.webp'))
+    case '6D': return getSource(require('../../components/icon-card/assets/line/deck-2/6D.webp'))
+    case '7D': return getSource(require('../../components/icon-card/assets/line/deck-2/7D.webp'))
+    case '8D': return getSource(require('../../components/icon-card/assets/line/deck-2/8D.webp'))
+    case '9D': return getSource(require('../../components/icon-card/assets/line/deck-2/9D.webp'))
+    case '10D':
+    case 'TD': return getSource(require('../../components/icon-card/assets/line/deck-2/10D.webp'))
+    case 'AD': return getSource(require('../../components/icon-card/assets/line/deck-2/AD.webp'))
+    case 'JD': return getSource(require('../../components/icon-card/assets/line/deck-2/JD.webp'))
+    case 'KD': return getSource(require('../../components/icon-card/assets/line/deck-2/KD.webp'))
+    case 'QD': return getSource(require('../../components/icon-card/assets/line/deck-2/QD.webp'))
+
+    case '2H': return getSource(require('../../components/icon-card/assets/line/deck-2/2H.webp'))
+    case '3H': return getSource(require('../../components/icon-card/assets/line/deck-2/3H.webp'))
+    case '4H': return getSource(require('../../components/icon-card/assets/line/deck-2/4H.webp'))
+    case '5H': return getSource(require('../../components/icon-card/assets/line/deck-2/5H.webp'))
+    case '6H': return getSource(require('../../components/icon-card/assets/line/deck-2/6H.webp'))
+    case '7H': return getSource(require('../../components/icon-card/assets/line/deck-2/7H.webp'))
+    case '8H': return getSource(require('../../components/icon-card/assets/line/deck-2/8H.webp'))
+    case '9H': return getSource(require('../../components/icon-card/assets/line/deck-2/9H.webp'))
+    case '10H':
+    case 'TH': return getSource(require('../../components/icon-card/assets/line/deck-2/10H.webp'))
+    case 'AH': return getSource(require('../../components/icon-card/assets/line/deck-2/AH.webp'))
+    case 'JH': return getSource(require('../../components/icon-card/assets/line/deck-2/JH.webp'))
+    case 'KH': return getSource(require('../../components/icon-card/assets/line/deck-2/KH.webp'))
+    case 'QH': return getSource(require('../../components/icon-card/assets/line/deck-2/QH.webp'))
+
+    case '2S': return getSource(require('../../components/icon-card/assets/line/deck-2/2S.webp'))
+    case '3S': return getSource(require('../../components/icon-card/assets/line/deck-2/3S.webp'))
+    case '4S': return getSource(require('../../components/icon-card/assets/line/deck-2/4S.webp'))
+    case '5S': return getSource(require('../../components/icon-card/assets/line/deck-2/5S.webp'))
+    case '6S': return getSource(require('../../components/icon-card/assets/line/deck-2/6S.webp'))
+    case '7S': return getSource(require('../../components/icon-card/assets/line/deck-2/7S.webp'))
+    case '8S': return getSource(require('../../components/icon-card/assets/line/deck-2/8S.webp'))
+    case '9S': return getSource(require('../../components/icon-card/assets/line/deck-2/9S.webp'))
+    case '10S':
+    case 'TS': return getSource(require('../../components/icon-card/assets/line/deck-2/10S.webp'))
+    case 'AS': return getSource(require('../../components/icon-card/assets/line/deck-2/AS.webp'))
+    case 'JS': return getSource(require('../../components/icon-card/assets/line/deck-2/JS.webp'))
+    case 'KS': return getSource(require('../../components/icon-card/assets/line/deck-2/KS.webp'))
+    case 'QS': return getSource(require('../../components/icon-card/assets/line/deck-2/QS.webp'))
+    default: return null
+  }
+}
+
+const getFourColorCardImageResource = (cardType: CardType) => {
+  switch (cardType) {
+    case 'folded':
+    case 'CB': return getSource(require('../../components/icon-card/assets/back/back-3.webp'))
+    case '2C': return getSource(require('../../components/icon-card/assets/line/deck-3/2C.webp'))
+    case '3C': return getSource(require('../../components/icon-card/assets/line/deck-3/3C.webp'))
+    case '4C': return getSource(require('../../components/icon-card/assets/line/deck-3/4C.webp'))
+    case '5C': return getSource(require('../../components/icon-card/assets/line/deck-3/5C.webp'))
+    case '6C': return getSource(require('../../components/icon-card/assets/line/deck-3/6C.webp'))
+    case '7C': return getSource(require('../../components/icon-card/assets/line/deck-3/7C.webp'))
+    case '8C': return getSource(require('../../components/icon-card/assets/line/deck-3/8C.webp'))
+    case '9C': return getSource(require('../../components/icon-card/assets/line/deck-3/9C.webp'))
+    case '10C':
+    case 'TC': return getSource(require('../../components/icon-card/assets/line/deck-3/10C.webp'))
+    case 'AC': return getSource(require('../../components/icon-card/assets/line/deck-3/AC.webp'))
+    case 'JC': return getSource(require('../../components/icon-card/assets/line/deck-3/JC.webp'))
+    case 'KC': return getSource(require('../../components/icon-card/assets/line/deck-3/KC.webp'))
+    case 'QC': return getSource(require('../../components/icon-card/assets/line/deck-3/QC.webp'))
+
+    case '2D': return getSource(require('../../components/icon-card/assets/line/deck-3/2D.webp'))
+    case '3D': return getSource(require('../../components/icon-card/assets/line/deck-3/3D.webp'))
+    case '4D': return getSource(require('../../components/icon-card/assets/line/deck-3/4D.webp'))
+    case '5D': return getSource(require('../../components/icon-card/assets/line/deck-3/5D.webp'))
+    case '6D': return getSource(require('../../components/icon-card/assets/line/deck-3/6D.webp'))
+    case '7D': return getSource(require('../../components/icon-card/assets/line/deck-3/7D.webp'))
+    case '8D': return getSource(require('../../components/icon-card/assets/line/deck-3/8D.webp'))
+    case '9D': return getSource(require('../../components/icon-card/assets/line/deck-3/9D.webp'))
+    case '10D':
+    case 'TD': return getSource(require('../../components/icon-card/assets/line/deck-3/10D.webp'))
+    case 'AD': return getSource(require('../../components/icon-card/assets/line/deck-3/AD.webp'))
+    case 'JD': return getSource(require('../../components/icon-card/assets/line/deck-3/JD.webp'))
+    case 'KD': return getSource(require('../../components/icon-card/assets/line/deck-3/KD.webp'))
+    case 'QD': return getSource(require('../../components/icon-card/assets/line/deck-3/QD.webp'))
+
+    case '2H': return getSource(require('../../components/icon-card/assets/line/deck-3/2H.webp'))
+    case '3H': return getSource(require('../../components/icon-card/assets/line/deck-3/3H.webp'))
+    case '4H': return getSource(require('../../components/icon-card/assets/line/deck-3/4H.webp'))
+    case '5H': return getSource(require('../../components/icon-card/assets/line/deck-3/5H.webp'))
+    case '6H': return getSource(require('../../components/icon-card/assets/line/deck-3/6H.webp'))
+    case '7H': return getSource(require('../../components/icon-card/assets/line/deck-3/7H.webp'))
+    case '8H': return getSource(require('../../components/icon-card/assets/line/deck-3/8H.webp'))
+    case '9H': return getSource(require('../../components/icon-card/assets/line/deck-3/9H.webp'))
+    case '10H':
+    case 'TH': return getSource(require('../../components/icon-card/assets/line/deck-3/10H.webp'))
+    case 'AH': return getSource(require('../../components/icon-card/assets/line/deck-3/AH.webp'))
+    case 'JH': return getSource(require('../../components/icon-card/assets/line/deck-3/JH.webp'))
+    case 'KH': return getSource(require('../../components/icon-card/assets/line/deck-3/KH.webp'))
+    case 'QH': return getSource(require('../../components/icon-card/assets/line/deck-3/QH.webp'))
+
+    case '2S': return getSource(require('../../components/icon-card/assets/line/deck-3/2S.webp'))
+    case '3S': return getSource(require('../../components/icon-card/assets/line/deck-3/3S.webp'))
+    case '4S': return getSource(require('../../components/icon-card/assets/line/deck-3/4S.webp'))
+    case '5S': return getSource(require('../../components/icon-card/assets/line/deck-3/5S.webp'))
+    case '6S': return getSource(require('../../components/icon-card/assets/line/deck-3/6S.webp'))
+    case '7S': return getSource(require('../../components/icon-card/assets/line/deck-3/7S.webp'))
+    case '8S': return getSource(require('../../components/icon-card/assets/line/deck-3/8S.webp'))
+    case '9S': return getSource(require('../../components/icon-card/assets/line/deck-3/9S.webp'))
+    case '10S':
+    case 'TS': return getSource(require('../../components/icon-card/assets/line/deck-3/10S.webp'))
+    case 'AS': return getSource(require('../../components/icon-card/assets/line/deck-3/AS.webp'))
+    case 'JS': return getSource(require('../../components/icon-card/assets/line/deck-3/JS.webp'))
+    case 'KS': return getSource(require('../../components/icon-card/assets/line/deck-3/KS.webp'))
+    case 'QS': return getSource(require('../../components/icon-card/assets/line/deck-3/QS.webp'))
+    default: return null
+  }
+}
+
+const getFullColorCardImageResource = (cardType: CardType) => {
+  switch (cardType) {
+    case 'folded':
+    case 'CB': return getSource(require('../../components/icon-card/assets/back/back-4.webp'))
+    case '2C': return getSource(require('../../components/icon-card/assets/line/deck-4/2C.webp'))
+    case '3C': return getSource(require('../../components/icon-card/assets/line/deck-4/3C.webp'))
+    case '4C': return getSource(require('../../components/icon-card/assets/line/deck-4/4C.webp'))
+    case '5C': return getSource(require('../../components/icon-card/assets/line/deck-4/5C.webp'))
+    case '6C': return getSource(require('../../components/icon-card/assets/line/deck-4/6C.webp'))
+    case '7C': return getSource(require('../../components/icon-card/assets/line/deck-4/7C.webp'))
+    case '8C': return getSource(require('../../components/icon-card/assets/line/deck-4/8C.webp'))
+    case '9C': return getSource(require('../../components/icon-card/assets/line/deck-4/9C.webp'))
+    case '10C':
+    case 'TC': return getSource(require('../../components/icon-card/assets/line/deck-4/10C.webp'))
+    case 'AC': return getSource(require('../../components/icon-card/assets/line/deck-4/AC.webp'))
+    case 'JC': return getSource(require('../../components/icon-card/assets/line/deck-4/JC.webp'))
+    case 'KC': return getSource(require('../../components/icon-card/assets/line/deck-4/KC.webp'))
+    case 'QC': return getSource(require('../../components/icon-card/assets/line/deck-4/QC.webp'))
+
+    case '2D': return getSource(require('../../components/icon-card/assets/line/deck-4/2D.webp'))
+    case '3D': return getSource(require('../../components/icon-card/assets/line/deck-4/3D.webp'))
+    case '4D': return getSource(require('../../components/icon-card/assets/line/deck-4/4D.webp'))
+    case '5D': return getSource(require('../../components/icon-card/assets/line/deck-4/5D.webp'))
+    case '6D': return getSource(require('../../components/icon-card/assets/line/deck-4/6D.webp'))
+    case '7D': return getSource(require('../../components/icon-card/assets/line/deck-4/7D.webp'))
+    case '8D': return getSource(require('../../components/icon-card/assets/line/deck-4/8D.webp'))
+    case '9D': return getSource(require('../../components/icon-card/assets/line/deck-4/9D.webp'))
+    case '10D':
+    case 'TD': return getSource(require('../../components/icon-card/assets/line/deck-4/10D.webp'))
+    case 'AD': return getSource(require('../../components/icon-card/assets/line/deck-4/AD.webp'))
+    case 'JD': return getSource(require('../../components/icon-card/assets/line/deck-4/JD.webp'))
+    case 'KD': return getSource(require('../../components/icon-card/assets/line/deck-4/KD.webp'))
+    case 'QD': return getSource(require('../../components/icon-card/assets/line/deck-4/QD.webp'))
+
+    case '2H': return getSource(require('../../components/icon-card/assets/line/deck-4/2H.webp'))
+    case '3H': return getSource(require('../../components/icon-card/assets/line/deck-4/3H.webp'))
+    case '4H': return getSource(require('../../components/icon-card/assets/line/deck-4/4H.webp'))
+    case '5H': return getSource(require('../../components/icon-card/assets/line/deck-4/5H.webp'))
+    case '6H': return getSource(require('../../components/icon-card/assets/line/deck-4/6H.webp'))
+    case '7H': return getSource(require('../../components/icon-card/assets/line/deck-4/7H.webp'))
+    case '8H': return getSource(require('../../components/icon-card/assets/line/deck-4/8H.webp'))
+    case '9H': return getSource(require('../../components/icon-card/assets/line/deck-4/9H.webp'))
+    case '10H':
+    case 'TH': return getSource(require('../../components/icon-card/assets/line/deck-4/10H.webp'))
+    case 'AH': return getSource(require('../../components/icon-card/assets/line/deck-4/AH.webp'))
+    case 'JH': return getSource(require('../../components/icon-card/assets/line/deck-4/JH.webp'))
+    case 'KH': return getSource(require('../../components/icon-card/assets/line/deck-4/KH.webp'))
+    case 'QH': return getSource(require('../../components/icon-card/assets/line/deck-4/QH.webp'))
+
+    case '2S': return getSource(require('../../components/icon-card/assets/line/deck-4/2S.webp'))
+    case '3S': return getSource(require('../../components/icon-card/assets/line/deck-4/3S.webp'))
+    case '4S': return getSource(require('../../components/icon-card/assets/line/deck-4/4S.webp'))
+    case '5S': return getSource(require('../../components/icon-card/assets/line/deck-4/5S.webp'))
+    case '6S': return getSource(require('../../components/icon-card/assets/line/deck-4/6S.webp'))
+    case '7S': return getSource(require('../../components/icon-card/assets/line/deck-4/7S.webp'))
+    case '8S': return getSource(require('../../components/icon-card/assets/line/deck-4/8S.webp'))
+    case '9S': return getSource(require('../../components/icon-card/assets/line/deck-4/9S.webp'))
+    case '10S':
+    case 'TS': return getSource(require('../../components/icon-card/assets/line/deck-4/10S.webp'))
+    case 'AS': return getSource(require('../../components/icon-card/assets/line/deck-4/AS.webp'))
+    case 'JS': return getSource(require('../../components/icon-card/assets/line/deck-4/JS.webp'))
+    case 'KS': return getSource(require('../../components/icon-card/assets/line/deck-4/KS.webp'))
+    case 'QS': return getSource(require('../../components/icon-card/assets/line/deck-4/QS.webp'))
+    default: return null
+  }
+}
+
+const getTabIconsCardImageResource = (cardType: CardType) => {
+  switch (cardType) {
+    case 'folded':
+    case 'CB': return getSource(require('../../components/icon-card/assets/back/back-1.webp'))
+    case '2C': return getSource(require('../../components/icon-card/assets/tab/2C.webp'))
+    case '3C': return getSource(require('../../components/icon-card/assets/tab/3C.webp'))
+    case '4C': return getSource(require('../../components/icon-card/assets/tab/4C.webp'))
+    case '5C': return getSource(require('../../components/icon-card/assets/tab/5C.webp'))
+    case '6C': return getSource(require('../../components/icon-card/assets/tab/6C.webp'))
+    case '7C': return getSource(require('../../components/icon-card/assets/tab/7C.webp'))
+    case '8C': return getSource(require('../../components/icon-card/assets/tab/8C.webp'))
+    case '9C': return getSource(require('../../components/icon-card/assets/tab/9C.webp'))
+    case '10C':
+    case 'TC': return getSource(require('../../components/icon-card/assets/tab/10C.webp'))
+    case 'AC': return getSource(require('../../components/icon-card/assets/tab/AC.webp'))
+    case 'JC': return getSource(require('../../components/icon-card/assets/tab/JC.webp'))
+    case 'KC': return getSource(require('../../components/icon-card/assets/tab/KC.webp'))
+    case 'QC': return getSource(require('../../components/icon-card/assets/tab/QC.webp'))
+
+    case '2D': return getSource(require('../../components/icon-card/assets/tab/2D.webp'))
+    case '3D': return getSource(require('../../components/icon-card/assets/tab/3D.webp'))
+    case '4D': return getSource(require('../../components/icon-card/assets/tab/4D.webp'))
+    case '5D': return getSource(require('../../components/icon-card/assets/tab/5D.webp'))
+    case '6D': return getSource(require('../../components/icon-card/assets/tab/6D.webp'))
+    case '7D': return getSource(require('../../components/icon-card/assets/tab/7D.webp'))
+    case '8D': return getSource(require('../../components/icon-card/assets/tab/8D.webp'))
+    case '9D': return getSource(require('../../components/icon-card/assets/tab/9D.webp'))
+    case '10D':
+    case 'TD': return getSource(require('../../components/icon-card/assets/tab/10D.webp'))
+    case 'AD': return getSource(require('../../components/icon-card/assets/tab/AD.webp'))
+    case 'JD': return getSource(require('../../components/icon-card/assets/tab/JD.webp'))
+    case 'KD': return getSource(require('../../components/icon-card/assets/tab/KD.webp'))
+    case 'QD': return getSource(require('../../components/icon-card/assets/tab/QD.webp'))
+
+    case '2H': return getSource(require('../../components/icon-card/assets/tab/2H.webp'))
+    case '3H': return getSource(require('../../components/icon-card/assets/tab/3H.webp'))
+    case '4H': return getSource(require('../../components/icon-card/assets/tab/4H.webp'))
+    case '5H': return getSource(require('../../components/icon-card/assets/tab/5H.webp'))
+    case '6H': return getSource(require('../../components/icon-card/assets/tab/6H.webp'))
+    case '7H': return getSource(require('../../components/icon-card/assets/tab/7H.webp'))
+    case '8H': return getSource(require('../../components/icon-card/assets/tab/8H.webp'))
+    case '9H': return getSource(require('../../components/icon-card/assets/tab/9H.webp'))
+    case '10H':
+    case 'TH': return getSource(require('../../components/icon-card/assets/tab/10H.webp'))
+    case 'AH': return getSource(require('../../components/icon-card/assets/tab/AH.webp'))
+    case 'JH': return getSource(require('../../components/icon-card/assets/tab/JH.webp'))
+    case 'KH': return getSource(require('../../components/icon-card/assets/tab/KH.webp'))
+    case 'QH': return getSource(require('../../components/icon-card/assets/tab/QH.webp'))
+
+    case '2S': return getSource(require('../../components/icon-card/assets/tab/2S.webp'))
+    case '3S': return getSource(require('../../components/icon-card/assets/tab/3S.webp'))
+    case '4S': return getSource(require('../../components/icon-card/assets/tab/4S.webp'))
+    case '5S': return getSource(require('../../components/icon-card/assets/tab/5S.webp'))
+    case '6S': return getSource(require('../../components/icon-card/assets/tab/6S.webp'))
+    case '7S': return getSource(require('../../components/icon-card/assets/tab/7S.webp'))
+    case '8S': return getSource(require('../../components/icon-card/assets/tab/8S.webp'))
+    case '9S': return getSource(require('../../components/icon-card/assets/tab/9S.webp'))
+    case '10S':
+    case 'TS': return getSource(require('../../components/icon-card/assets/tab/10S.webp'))
+    case 'AS': return getSource(require('../../components/icon-card/assets/tab/AS.webp'))
+    case 'JS': return getSource(require('../../components/icon-card/assets/tab/JS.webp'))
+    case 'KS': return getSource(require('../../components/icon-card/assets/tab/KS.webp'))
+    case 'QS': return getSource(require('../../components/icon-card/assets/tab/QS.webp'))
+    default: return null
+  }
+}
+
+const getCardImageResource = (deckType: DeckType, cardType: CardType) => {
+  switch (deckType) {
+    case 'classic':
+      return getClassicCardImageResource(cardType)
+    case 'bigFoot':
+      return getBigFootCardImageResource(cardType)
+    case 'fourColor':
+      return getFourColorCardImageResource(cardType)
+    case 'fullColor':
+      return getFullColorCardImageResource(cardType)
+    case 'tabIcons':
+      return getTabIconsCardImageResource(cardType)
+    default:
+      return null
+  }
+}
+
+const CardsMap = {}
+
+export const getPokerDeckCardImage = (deckType: DeckType = 'classic', cardType: CardType = 'CB') => {
+  if (!CardsMap[`deckType-${deckType}-cardType-${cardType}`]) {
+    CardsMap[`deckType-${deckType}-cardType-${cardType}`] = getCardImageResource(deckType, cardType)
+  }
+  return CardsMap[`deckType-${deckType}-cardType-${cardType}`]
+}
+
+const getClassicCardFanImageResource = (cardFanType: CardFanType) => {
+  switch (cardFanType) {
+    case 2: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-2.webp'))
+    case 3: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-3.webp'))
+    case 4: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-4.webp'))
+    case 5: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-5.webp'))
+    case 6: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-6.webp'))
+    default: return null
+  }
+}
+
+const getBigFootCardFanImageResource = (cardFanType: CardFanType) => {
+  switch (cardFanType) {
+    case 2: return getSource(require('../../components/icon-card/assets/fan/deck-2/fan-2.webp'))
+    case 3: return getSource(require('../../components/icon-card/assets/fan/deck-2/fan-3.webp'))
+    case 4: return getSource(require('../../components/icon-card/assets/fan/deck-2/fan-4.webp'))
+    case 5: return getSource(require('../../components/icon-card/assets/fan/deck-2/fan-5.webp'))
+    case 6: return getSource(require('../../components/icon-card/assets/fan/deck-2/fan-6.webp'))
+    default: return null
+  }
+}
+
+const getFourColorCardFanImageResource = (cardFanType: CardFanType) => {
+  switch (cardFanType) {
+    case 2: return getSource(require('../../components/icon-card/assets/fan/deck-3/fan-2.webp'))
+    case 3: return getSource(require('../../components/icon-card/assets/fan/deck-3/fan-3.webp'))
+    case 4: return getSource(require('../../components/icon-card/assets/fan/deck-3/fan-4.webp'))
+    case 5: return getSource(require('../../components/icon-card/assets/fan/deck-3/fan-5.webp'))
+    case 6: return getSource(require('../../components/icon-card/assets/fan/deck-3/fan-6.webp'))
+    default: return null
+  }
+}
+
+const getFullColorCardFanImageResource = (cardFanType: CardFanType) => {
+  switch (cardFanType) {
+    case 2: return getSource(require('../../components/icon-card/assets/fan/deck-4/fan-2.webp'))
+    case 3: return getSource(require('../../components/icon-card/assets/fan/deck-4/fan-3.webp'))
+    case 4: return getSource(require('../../components/icon-card/assets/fan/deck-4/fan-4.webp'))
+    case 5: return getSource(require('../../components/icon-card/assets/fan/deck-4/fan-5.webp'))
+    case 6: return getSource(require('../../components/icon-card/assets/fan/deck-4/fan-6.webp'))
+    default: return null
+  }
+}
+
+const getTabIconsCardFanImageResource = getClassicCardFanImageResource
+
+const getCardFanImageResource = (deckType: DeckType, cardFanType: CardFanType) => {
+  switch (deckType) {
+    case 'classic':
+      return getClassicCardFanImageResource(cardFanType)
+    case 'bigFoot':
+      return getBigFootCardFanImageResource(cardFanType)
+    case 'fourColor':
+      return getFourColorCardFanImageResource(cardFanType)
+    case 'fullColor':
+      return getFullColorCardFanImageResource(cardFanType)
+    case 'tabIcons':
+      return getTabIconsCardFanImageResource(cardFanType)
+    default:
+      return null
+  }
+}
+
+const CardFansMap = {}
+
+export const getPokerDeckCardFanImage = (deckType: DeckType = 'classic', cardFanType: CardFanType = 2) => {
+  if (!CardFansMap[`deckType-${deckType}-cardFanType-${cardFanType}`]) {
+    CardFansMap[`deckType-${deckType}-cardFanType-${cardFanType}`] = getCardFanImageResource(deckType, cardFanType)
+  }
+  return CardFansMap[`deckType-${deckType}-cardFanType-${cardFanType}`]
 }

@@ -108,8 +108,8 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
                   {cards[index].map((item, cardIndex) => (
                     <IconCard
                       key={item + cardIndex}
-                      card={item}
-                      deck={'tab'}
+                      cardType={item}
+                      deckType={'tabIcons'}
                       style={
                         table.gameId === GAME_ID.HOLD_EM
                           ? styles.TabCard

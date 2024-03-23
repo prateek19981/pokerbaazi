@@ -8,9 +8,8 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated'
-import { cards } from '../block-open-cards/block-card.assets'
 import { styles } from './block-rabbit-cards.styles'
-import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, CardType, DeckType, getPokerDeckCardImage, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
@@ -26,8 +25,8 @@ interface RabbitCardRef {
 
 interface RabbitCardProps {
   ref: Ref<RabbitCardRef>
-  card: string
-  deck: string
+  card: CardType
+  deck: DeckType
   translateX: number
   updateFinished: () => void
   scale: SharedValue<number>
@@ -37,7 +36,7 @@ interface RabbitCardProps {
 
 const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((props: RabbitCardProps, ref: Ref<RabbitCardRef>) => {
 
-  const { card = 'RB', deck = 'classic', translateX, updateFinished, scale, cardTranslateX, onPress } = props
+  const { card = 'CB', deck = 'classic', translateX, updateFinished, scale, cardTranslateX, onPress } = props
   const rCardTranslateX = useSharedValue(0, true)
 
   const rabbitAnimatedStyle = useAnimatedStyle(() => {
@@ -70,7 +69,7 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
     }
   }))
 
-  const cardImageSource = cards[deck][card]
+  const cardImageSource = getPokerDeckCardImage(deck, card)
   return (
       <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
         <CustomImage source={cardImageSource} style={styles.Card} resizeMode={'contain'} />
@@ -96,7 +95,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   const finished = useRef<boolean>(false)
   const finishedCount = useRef<number>(0)
   const isCardHidden = useRef<boolean>(true)
-  const deck = useRef<string>('classic')
+  const deck = useRef<DeckType>('classic')
   const rabbitCardRefs = useRef<any[]>([])
   const hideRabbitTimeout = useRef<any>(null)
 
@@ -157,7 +156,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     eventName.current = TRACK_EVENTS.RABBIT_BUTTON_CLICKED
 
     const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: [''], translateX })
+    setRabbitData({ cards: [], translateX })
     animateRabbit()
     clearTimeout(hideRabbitTimeout.current)
     hideRabbitTimeout.current = setTimeout(() => {
@@ -169,7 +168,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
 
   const updateFinished = useCallback(() => {
     finishedCount.current += 1
-    if (rabbitData.cards.length > 0 && finishedCount.current === rabbitData.cards.length) {
+    if (rabbitData.cards?.length > 0 && finishedCount.current === rabbitData.cards?.length) {
       finished.current = true
       animateRabbit()
     }
@@ -186,7 +185,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
 
   return (
     <View style={[styles.Container, { transform: [{ translateX: rabbitData.translateX }] }]}>
-      {rabbitData.cards.map((card: string, index: number) => (
+      {rabbitData.cards.map((card: CardType, index: number) => (
         <RabbitCardsContainer activeOpacity={1} onPress={onRabbitCardPress} key={index}>
           <RabbitCard
             ref={ref => { rabbitCardRefs.current[index] = ref }}

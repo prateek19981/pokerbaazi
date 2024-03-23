@@ -10,11 +10,9 @@ import {
   ModalType,
   SwipeModal
 } from '@components'
-import { FlatList, getAvatarIcon, images } from '@utils'
+import { EmojiPreset, FlatList, getAvatarIcon, getEmojiImage, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-
-import { EmojiPreset } from './poker-modal-tutorial-player-details.presets'
 
 import { POPUP_WIDTH } from '../constants'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-tutorial-player-details.styles'
@@ -122,7 +120,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const renderThrowingObjectItem = useRef(({ item }) => {
     return (
       <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
-        <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
+        <CustomImage style={styles.ThrowObjectIcon} source={getEmojiImage(item.image)} />
       </CustomTouchableOpacity>
     )
   }).current
@@ -144,7 +142,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const renderItem = useRef(({ item }) => {
     return (
       <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
-        <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
+        <CustomImage style={styles.LottieIcon} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
       </CustomTouchableOpacity>
     )
   }).current
@@ -177,7 +175,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
               let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
               if (!imageUrl) {
                 const sectionConfig = EmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
-                imageUrl = sectionConfig?.image || EmojiPreset.emojis[0].image
+                imageUrl = getEmojiImage(sectionConfig?.image || EmojiPreset.emojis[0].image)
               } else {
                 imageUrl = { uri: imageUrl }
               }

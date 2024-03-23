@@ -1,7 +1,6 @@
-import { FlatList, images } from '@utils'
+import { EmojiPreset as UserInfoEmojiPreset, FlatList, getEmojiImage } from '@utils'
 import React, { memo, useRef } from 'react'
 import { useStores } from '@models'
-import { UserInfoEmojiPreset } from '../../poker-modal-user-info.presets'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { styles } from './throwing-objects.styles'
 import { View } from 'react-native'
@@ -44,8 +43,8 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
     const showNewTag = store.PokerTables.showNewTagOnThrowable(item.id)
     return (
       <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
-        <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
-        {showNewTag ? <CustomImage style={styles.ThrowObjectNewIcon} source={images.emoji_image_new_tag} /> : null}
+        <CustomImage style={styles.ThrowObjectIcon} source={getEmojiImage(item.image)} />
+        {showNewTag ? <CustomImage style={styles.ThrowObjectNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
       </CustomTouchableOpacity>
     )
   }).current

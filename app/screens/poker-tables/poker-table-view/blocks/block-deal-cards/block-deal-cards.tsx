@@ -9,14 +9,13 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated'
 
-import { animateTiming, AsyncQueue, Device, images } from '@utils'
+import { animateTiming, AsyncQueue, CardType, DeckType, Device, getPokerDeckCardImage, images } from '@utils'
 import { CustomImage, CustomReanimatedShadowedView, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { ALL_CARDS, ALL_DECKS, cards, CardType, DeckType, SHOW_CARD_ICON } from './block-deal-cards.assets'
 
 import {
   CARD_HEIGHT,
@@ -31,7 +30,7 @@ import {
 } from './block-deal-cards.styles'
 import { BlockCardsFan, BlockCardsFanRef, HandEquity, HandEquityRef } from './components'
 
-export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
+export { CARD_HEIGHT, CARD_WIDTH }
 
 // Pass [numberOfSeats][numberOfCards] to get valid result
 // First and second value in sub-array is never valid as numberOfCards can never be 0 or 1
@@ -79,7 +78,7 @@ export interface BlockDealCardRef {
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (point: StaticPoint) => void
   setBezel: (value: number | boolean) => void
-  showCard: (value: string, animate?: boolean, isReveal?: boolean) => Promise<void>
+  showCard: (value: CardType, animate?: boolean, isReveal?: boolean) => Promise<void>
   setShowCard: (value: boolean, isReveal: boolean) => void
 }
 
@@ -136,7 +135,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   const [showBezel, setShowBezel] = useState(false)
   const [showCardVisible, setShowCardVisible] = useState(false)
 
-  const cardImageSource = cards[deckValueRef.current][cardValueRef.current]
+  const cardImageSource = getPokerDeckCardImage(deckValueRef.current, cardValueRef.current)
 
   const dealRotate = 15
   const dealAlpha = (dealRotate * (numberOfCards - 1)) / 2
@@ -235,11 +234,11 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
         return
       }
       if (cardImageRef.current && value !== cardValueRef.current) {
-        if (!cards[deckValueRef.current] || !cards[deckValueRef.current][value]) {
+        if (!getPokerDeckCardImage(deckValueRef.current, value)) {
           return
         }
         cardValueRef.current = value as CardType
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, cardValueRef.current) })
       }
     },
 
@@ -250,7 +249,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     setDeck: (value: DeckType) => {
       if (cardImageRef.current && value !== deckValueRef.current) {
         deckValueRef.current = value
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, cardValueRef.current) })
       }
     },
 
@@ -270,7 +269,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
       }
     },
 
-    showCard: async (value: string, animate = true, isReveal = false) => {
+    showCard: async (value: CardType, animate = true, isReveal = false) => {
       isRevealCard.value = isReveal
       if (animate) {
         showCardRotation.value = 0
@@ -278,11 +277,11 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
         // 90deg rotation of current card
         await animateTiming(showCardRotation, 1, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
 
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][value] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, value) })
         showCardRotation.value = 2 // 270deg rotation
         await animateTiming(showCardRotation, 3, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
       } else {
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][value] })
+        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deckValueRef.current, value) })
       }
       cardValueRef.current = value as CardType
       showCardRotation.value = isReveal ? 0 : 3
@@ -307,7 +306,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   return (
     <CustomReanimatedShadowedView testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onTouchStart={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
-      {showCardVisible && <CustomImage source={SHOW_CARD_ICON} style={styles.ShowCardIcon} />}
+      {showCardVisible && <CustomImage source={images.show_card_icon} style={styles.ShowCardIcon} />}
       {showBezel &&
         <Animated.View style={[styles.BorderStyle, styles.Bezel, cardStyle, BezelStyle]} >
           <CustomImage style={[styles.BorderStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />

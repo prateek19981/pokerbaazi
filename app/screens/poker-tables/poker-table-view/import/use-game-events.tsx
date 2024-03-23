@@ -1,7 +1,17 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { autorun } from 'mobx'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
+import {
+  AppHaptics,
+  AudioPlayer,
+  CardType,
+  convertNumberToCommasKLC,
+  getGameListType,
+  images,
+  PLOTLINE_EVENTS,
+  ReanimatedUtils,
+  SoundType,
+  trackPlotlineEvent} from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'

@@ -64,7 +64,7 @@ export interface HandDetailProps {
 const HoleCards = ({ holeCards }) => {
   const cards = []
   for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
+    cards.push(<IconCard key={`key${i}`} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
   }
   return (
     <View style={styles.HoleCardsContainer} >
@@ -92,7 +92,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
               <View style={styles.ItemHeaderCardContainer}>
                 {communityCards.map((card, index) => {
                   return (
-                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
                   )
                 })}
               </View>
@@ -157,14 +157,14 @@ export const HandDetail = memo((props: HandDetailProps) => {
 
               <View style={styles.CommunityCardContainer}>
                 {communityCards.map((card, index) =>
-                  <IconCard key={`${card}-${index}`} card={card} style={styles.cardIcon}/>
+                  <IconCard key={`${card}-${index}`} cardType={card} style={styles.cardIcon}/>
                 )}
               </View>
               <View style={styles.CommunityCardRITContainer}>
                 {communityCardsRIT && communityCardsRIT.map((card, index) =>
                   communityCards.find(item => item === card)
                     ? <View key={index} style={styles.cardIcon}/>
-                    : <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, styles.RITCard]}/>
+                    : <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, styles.RITCard]}/>
                 )}
               </View>
             </View>

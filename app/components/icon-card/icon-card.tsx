@@ -1,23 +1,24 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, StyleProp, View, ViewStyle } from 'react-native'
 
-import { isNumber } from '@utils'
+import { CardType, DeckType, getPokerDeckCardImage, isNumber } from '@utils'
 import { CustomImage } from '../custom-native-components'
-import { cardBack, cardDecks } from './assets'
 
-import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 
-const getIcon = (deck: string, type: string, card: string) => {
-  const isTabDeck = deck === 'tab'
-  const iconDeck = isTabDeck ? cardDecks[deck] : cardDecks[deck][type]
-  return iconDeck[card] || cardBack[type]
+interface IconCardProps {
+  cardType?: CardType
+  deckType?: DeckType
+  style?: StyleProp<ViewStyle>
+  animated?: boolean
+  supportDim?: boolean
+  supportHighlight?: boolean
 }
 
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
-  const { animated, supportHighlight, supportDim, deck = 'line', deckType = 'classic', card, style } = props
+  const { animated, supportHighlight, supportDim, deckType = 'classic', cardType = 'CB', style } = props
 
-  const iconSource = getIcon(deck, deckType, card)
+  const iconSource = getPokerDeckCardImage(deckType, cardType)
 
   const imageRef = useRef(null)
   const imageContainerRef = useRef(null)
@@ -25,8 +26,8 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const dim = useRef(new Animated.Value(0)).current
   const highlight = useRef(new Animated.Value(0)).current
 
-  const iconRef = useRef<string>()
-  const deckTypeRef = useRef<string>(deckType)
+  const cardTypeRef = useRef<CardType>(cardType)
+  const deckTypeRef = useRef<DeckType>(deckType)
 
   const metadata = useMemo(() => {
     return {
@@ -72,23 +73,23 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     }
   }, [])
 
-  const setIcon = useRef((icon: string, deckType?: string) => {
-    if (imageRef.current && (icon !== iconRef.current || deckType !== deckTypeRef.current)) {
+  const setIcon = useRef((icon: CardType, deckType?: DeckType) => {
+    if (imageRef.current && (icon !== cardTypeRef.current || deckType !== deckTypeRef.current)) {
 
-      iconRef.current = icon
+      cardTypeRef.current = icon
 
       if (deckType) {
         deckTypeRef.current = deckType
       }
 
-      const source = getIcon(deck, deckTypeRef.current, icon)
+      const source = getPokerDeckCardImage(deckTypeRef.current, icon)
       imageRef.current.setNativeProps({ source })
     }
   }).current
 
-  const setDeckType = useRef((deckType: string) => {
+  const setDeckType = useRef((deckType: DeckType) => {
     if (deckType) {
-      setIcon(iconRef.current, deckType)
+      setIcon(cardTypeRef.current, deckType)
     }
   }).current
 
@@ -101,8 +102,8 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   }, [deckType])
 
   useEffect(() => {
-    iconRef.current = card
-  }, [card])
+    cardTypeRef.current = cardType
+  }, [cardType])
 
   useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight, setDeckType, setNativeProps }))
 

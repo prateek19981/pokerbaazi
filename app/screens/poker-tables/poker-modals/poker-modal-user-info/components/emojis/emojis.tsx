@@ -1,7 +1,6 @@
-import { FlatList, images } from '@utils'
+import { EmojiPreset as UserInfoEmojiPreset, FlatList, getEmojiImage } from '@utils'
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { UserInfoEmojiPreset } from '../../poker-modal-user-info.presets'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
 import { POPUP_WIDTH } from '../../../constants'
@@ -67,8 +66,8 @@ export const Emojis = memo((props: EmojisProps) => {
     const showNewTag = store.PokerTables.showNewTagOnEmoji(item.id)
     return (
       <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
-        <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
-        {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={images.emoji_image_new_tag} /> : null}
+        <CustomImage style={styles.LottieIcon} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
+        {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
       </CustomTouchableOpacity>
     )
   }).current
@@ -84,7 +83,7 @@ export const Emojis = memo((props: EmojisProps) => {
             let imageUrl = emojiConfig?.sections[sectionKey]?.imageUrl
             if (!imageUrl) {
               const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey]?.imageId))
-              imageUrl = sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image
+              imageUrl = getEmojiImage(sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image)
             } else {
               imageUrl = { uri: imageUrl }
             }

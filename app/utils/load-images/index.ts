@@ -1,5 +1,4 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomImagePreload } from '@components'
 
 const defaultImagePack = require('./images.pokerbaazi')
 
@@ -33,16 +32,6 @@ const getImages = () => {
 
 export const images = getImages().images
 
-export const initRemoteImages = () => {
-  return new Promise((resolve) => {
-    try {
-      CustomImagePreload(Object.values(getImages().remoteImages))
-    } catch (error) {
-      resolve(true)
-    }
-  })
-}
-
 export const getAvatarIcon = (avatarId = 1, store: any = null) => {
 
   const userAvatarConfig = store?.AppStaticConfigStore?.userAvatarConfig
@@ -59,3 +48,6 @@ export const getAvatarIcon = (avatarId = 1, store: any = null) => {
 
   return 'image_avatar_1'
 }
+
+export { DeckType, CardType, CardFanType, getPokerDeckCardImage, getPokerDeckCardFanImage } from './images-poker-cards'
+export { EmojiImageType, EmojiPreset, getEmojiImage } from './images-emojis'
