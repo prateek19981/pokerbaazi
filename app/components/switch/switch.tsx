@@ -113,15 +113,12 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     setColor()
   }, [])
 
-  const setValue = useCallback(
-    (value: boolean, shouldVibrate = true) => {
-      currentStateRef.current = value
-      store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
-      setColor()
-      onValueChange && onValueChange(currentStateRef.current)
-    },
-    [onValueChange],
-  )
+  const setValue = useCallback((value: boolean, shouldVibrate = true) => {
+    currentStateRef.current = value
+    store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+    setColor()
+    onValueChange && onValueChange(currentStateRef.current)
+  }, [onValueChange],)
 
   useImperativeHandle(ref, () => ({ setValue }))
 
@@ -153,17 +150,18 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   )
 })
 
-export const Switch: React.FunctionComponent<SwitchProps> = memo(props => {
+const SwitchComponent = forwardRef((props: SwitchProps, ref) => {
 
   const { isShowAnimation = false, ...rest } = props
 
   switch (true) {
 
     case isShowAnimation:
-      return (<AnimatedSwitch {...rest}/>)
+      return (<AnimatedSwitch {...rest} />)
     default:
-      return (<SwitchInternal {...rest}/>)
+      return (<SwitchInternal {...rest} ref={ref} />)
 
   }
-
 })
+
+export const Switch = memo(SwitchComponent)
