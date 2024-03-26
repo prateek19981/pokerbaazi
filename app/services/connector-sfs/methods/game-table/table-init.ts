@@ -449,7 +449,7 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
 }
 
 function getUserExtraTimer(this: RoomHandler, params:any) {
-  if (params.playerInfoResponseData?.extraHandTime >= 0 || params.extraTimePreflopResponseData.extraTimerEnabled) {
+  if (params.playerInfoResponseData?.extraHandTime >= 0) {
     return {
       availableExtraTime: params.playerInfoResponseData?.extraHandTime,
       preflopExtraTime: params.playerInfoResponseData?.extraTimePreflop,

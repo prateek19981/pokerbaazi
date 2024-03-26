@@ -252,7 +252,7 @@ export const AppDebug = observer(() => {
     {
       key: 'preflop-extra-timer',
       type: 'toggle',
-      title: 'Preflop Extra Timer',
+      title: 'Preflop Extra Timer Tooltip',
       onPress: onPressMoM3,
       value: isM0M3User
     },

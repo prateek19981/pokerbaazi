@@ -653,7 +653,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
 
           const seatId = params.spinnerInfo.turnSeatId
-          const timerTime = (params.isExtraTimer ? params.spinnerInfo.preflopExtraTime || params.spinnerInfo.availableExtraTime : params.spinnerInfo.timerTime) * 1000
+          const timerTime = params.spinnerInfo.timerTime * 1000
 
           if (selfTimer && params.spinnerInfo.preflopExtraTime && gameState.flopState === 'preFlop')
             blocks.timeExtra?.current?.setPreflopTimer(params.spinnerInfo.preflopExtraTime)
@@ -665,12 +665,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
             if (params.isExtraTimer) {
               blocks.timeExtra?.current?.hidePreflopTimer(true)
-              if (params.spinnerInfo.preflopExtraTime) {
-                const extraTime = (params.spinnerInfo.availableExtraTime - params.spinnerInfo.preflopExtraTime + currentTime)
-                blocks.timeExtra?.current?.tick(extraTime, currentTime)
-              } else {
-                blocks.timeExtra?.current?.tick(currentTime)
-              }
+              const extraTime = params.spinnerInfo.availableExtraTime - params.spinnerInfo.timerTime + currentTime
+              blocks.timeExtra?.current?.tick(extraTime, currentTime)
             }
           } : undefined
 

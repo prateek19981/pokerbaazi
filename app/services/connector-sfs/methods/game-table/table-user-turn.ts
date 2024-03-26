@@ -123,6 +123,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
 
     gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
+    gameSpinner.preflopExtraTimeEnabled = response.extraTimerEnabled
 
     gameState.turnSeatId = this.parseInt(seatId)
     gameState.timestamp = null
@@ -137,7 +138,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
       this.fireAnimationEvent('table-player-tab-timer-show', hideState)
 
       const showPreflopTimer = isCurrentUserTurn && !gameSpinner.isExtraTimer && gameSpinner.spinnerInfo.preflopExtraTime
-      if (showPreflopTimer) this.fireAnimationEvent('table-preflop-extra-timer-show', hideState)
+      if (showPreflopTimer) this.fireAnimationEvent('table-preflop-extra-timer-show', gameSpinner)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)

@@ -87,7 +87,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       preflopScale.value = isButtonPressed ? 0.8 : 1
       setButtonPressed(isButtonPressed)
       await animateTiming(preflopVisibility, 1, animate && { duration: DURATION.TIME_EXTRA_SHOW }, () => {
-        if (parseInt(store.PokerTables.preflopExtraTimerInfoCount) < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxCount) {
+        if (!isButtonPressed && parseInt(store.PokerTables.preflopExtraTimerInfoCount) < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxCount) {
           setIsTooltipVisible(true)
           store.PokerTables.incrementPreflopExtraTimerInfoCount()
         }
