@@ -294,8 +294,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     height: 125,
     width: 125,
-    top: Device.isIOS ? -30 : -45,
-    left: -10,
+    top: -90,
+    left: -35
   },
 
   TransferNow: {

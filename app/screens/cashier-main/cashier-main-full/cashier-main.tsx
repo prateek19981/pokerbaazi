@@ -423,7 +423,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }).current
 
   const onTransferSuccessShow = async () => {
-    coinsLottieRef.current?.play()
+    coinsLottieRef.current?.play(null, null, 2)
     setRewards(0)
     setRewardsTransferInProgress(false)
     await delay(750)
