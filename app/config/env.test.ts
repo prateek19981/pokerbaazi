@@ -37,12 +37,6 @@ export const coreEnv = {
   // Responsible Gaming Url
   RESPONSIBLE_GAMING_URL: "https://devnewweb.alphabetabox.com/responsible-gaming",
 
-  // Sentry configuration
-  SENTRY_CONFIG: {
-    environment: 'test',
-    dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
-  },
-
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',

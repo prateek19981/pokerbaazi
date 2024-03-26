@@ -139,7 +139,7 @@ public class MainActivity extends ReactActivity {
 
       parcel.recycle();
     } catch (Exception e) {
-      Logger.i("onSaveInstanceState","TransactionTooLargeException - Handled", true);
+      Logger.i("onSaveInstanceState","TransactionTooLargeException - Handled");
       // Failed saves don't hurt anyone, so we just swallow the errors
       // Alternatively log a handled error
     }

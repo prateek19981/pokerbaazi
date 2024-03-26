@@ -1,8 +1,7 @@
 import * as React from 'react'
 import App from './app/app'
 import { Device } from '@utils'
-import { Sentry, Logger, CodePush } from '@services'
-import { config } from '@config'
+import { CodePush } from '@services'
 import { enableFreeze } from 'react-native-screens'
 
 enableFreeze(true)
@@ -10,7 +9,6 @@ enableFreeze(true)
 let RootComponent = App
 
 if (!Device.isDebug) {
-  Sentry.init(config.SENTRY_CONFIG, { logger: Logger, isDebug: Device.isDebug, isRelease: Device.isRelease })
   RootComponent = CodePush({
     checkFrequency: CodePush.CheckFrequency.MANUAL,
     installMode: CodePush.InstallMode.ON_NEXT_RESTART,

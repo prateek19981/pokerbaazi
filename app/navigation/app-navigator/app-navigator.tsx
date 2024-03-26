@@ -10,7 +10,7 @@ import { PokerRushNavigator } from '@baazi-games/poker-rush'
 import { RootStore, useStores } from '@models'
 import { appOpenScript, Device, getTabOptions, hideSplash, mainTabBarListeners, schoolTabBarListeners, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors } from '@theme'
-import { ErrorHandler, Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import * as Screens from '@screens'
 import {
   ActiveTableBadge,
@@ -617,7 +617,6 @@ const SwitchTabsNavigator = observer((props) => {
 
   useEffect(() => {
     if (store.AuthStore.isLoggedIn) {
-      Sentry.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
       ErrorHandler.setUser({ id: String(store.AuthStore.userId), username: store.AuthStore.userNickname })
     }
   }, [store.AuthStore.isLoggedIn])

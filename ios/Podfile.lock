@@ -1593,9 +1593,6 @@ PODS:
   - RNScreens (3.29.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.12.0):
-    - React-Core
-    - Sentry/HybridSDK (= 8.14.2)
   - RNShare (9.4.1):
     - React-Core
   - RNSound (0.11.2):
@@ -1621,9 +1618,6 @@ PODS:
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
-  - Sentry/HybridSDK (8.14.2):
-    - SentryPrivate (= 8.14.2)
-  - SentryPrivate (8.14.2)
   - ShieldFraud (1.5.33)
   - SocketRocket (0.6.1)
   - sparkfabrik-react-native-idfa-aaid (1.0.2):
@@ -1778,7 +1772,6 @@ DEPENDENCIES:
   - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
-  - "RNSentry (from `../node_modules/@sentry/react-native`)"
   - RNShare (from `../node_modules/react-native-share`)
   - RNSound (from `../node_modules/react-native-sound`)
   - RNSVG (from `../node_modules/react-native-svg`)
@@ -1865,8 +1858,6 @@ SPEC REPOS:
     - Salvator
     - SDWebImage
     - SDWebImageWebPCoder
-    - Sentry
-    - SentryPrivate
     - ShieldFraud
     - SocketRocket
     - SSZipArchive
@@ -2085,8 +2076,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-reanimated"
   RNScreens:
     :path: "../node_modules/react-native-screens"
-  RNSentry:
-    :path: "../node_modules/@sentry/react-native"
   RNShare:
     :path: "../node_modules/react-native-share"
   RNSound:
@@ -2280,7 +2269,6 @@ SPEC CHECKSUMS:
   RNPermissions: 495257a1ba3a745dae1e30dbfc7e18f080efa736
   RNReanimated: c5a0074efffd21f4af324e86b19468758fe39fa2
   RNScreens: fa9b582d85ae5d62c91c66003b5278458fed7aaa
-  RNSentry: 22ec5cbcdfffeea7fae88695467a3af5f8d94790
   RNShare: 32e97adc8d8c97d4a26bcdd3c45516882184f8b6
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: d00c8f91c3cbf6d476451313a18f04d220d4f396
@@ -2289,8 +2277,6 @@ SPEC CHECKSUMS:
   Salvator: 97f82dc7c75b9bb52b41a74ac355c69443a2ecd1
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
-  Sentry: e0ea366f95ebb68f26d6030d8c22d6b2e6d23dd0
-  SentryPrivate: 949a21fa59872427edc73b524c3ec8456761d97f
   ShieldFraud: 0642f6bcd65f9aed38d9d2696f01b84ad1aa0e03
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   sparkfabrik-react-native-idfa-aaid: 6822d5752b64fd8dd004487220e892232a23974d
