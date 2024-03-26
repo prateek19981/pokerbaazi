@@ -70,6 +70,7 @@ import Clipboard from '@react-native-community/clipboard'
 import CopyIcon from '../../components/transaction-id/assets/copy-icon.svg'
 import { Lotties } from '@assets'
 import { useStores } from '@models'
+import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/auto-tds-deduction-breakup/auto-tds-deduction-breakup'
 
 const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
   const { colors, isDark } = useTheme()
@@ -480,6 +481,8 @@ export const TransactionDetails = (props) => {
   const isTypePersonalisedTarget =
     transactionDetails.subTypeKey === TransactionType.PERSONALISED_TARGET || transactionType === TransactionType.PERSONALISED_TARGET
 
+  const isAutoTdsDeducted = transaction.subTypeKey === 'Auto_TDS_Deduction'
+
   const showCashBreakup =
     (statusConfig.showCashBreakup || transactionDetails.subTypeKey === TransactionType.CASHBACK) &&
     (transactionDetails.coinsMade || transactionDetails.adjustedCashBack || transactionDetails.lbWinnings || transactionDetails.cashBack)
@@ -726,6 +729,7 @@ export const TransactionDetails = (props) => {
             </CustomView>
           </>
         )}
+        {isAutoTdsDeducted && <AutoTdsDeductionBreakup data={transactionDetails} />}
 
         {isSubTypeWithdraw && transactionDetails.withdrawType === WithdrawalType.INSTANT && isTransactionInProgress(status) && (
           <CustomView style={styles.InstantWithdrawMessageContainer}>
@@ -755,7 +759,7 @@ export const TransactionDetails = (props) => {
           </CustomView>
         )}
 
-        {transactionType === TransactionType.WITHDRAWALS &&
+        {isSubTypeWithdraw &&
         transactionDetails.withdrawType !== WithdrawalType.INSTANT &&
         !isWithdrawReverted ? (
           <StatusStepper

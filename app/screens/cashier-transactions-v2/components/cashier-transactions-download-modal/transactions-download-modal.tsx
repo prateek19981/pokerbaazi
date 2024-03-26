@@ -252,9 +252,9 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
               }
             </CustomView>
 
-            <CustomView style={styles.CheckListContainer}>
+            {/* <CustomView style={styles.CheckListContainer}>
               {checkList.map((item, index) => renderChecklistRow(item, index))}
-            </CustomView>
+            </CustomView> */}
 
             <CustomView style={styles.BottomCTAContainer}>
               <CustomTouchableOpacity onPress={onDownload} style={[styles.ApplyButton, !checkList.find(item => item.isSelected === true) && styles.DisableBg]} disabled={!(checkList.find(item => item.isSelected === true)) || isDownloading}>

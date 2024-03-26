@@ -10,19 +10,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 12,
     marginHorizontal: 15,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    // justifyContent: 'space-between',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
     alignItems: 'center'
   } as ViewStyle,
 
   Row: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 1
   },
 
   ButtonTextContainer: {
     marginLeft: 20,
-    justifyContent: 'center'
+    justifyContent: 'center',
+    flex: 1,
   },
 
   CardIconOffsetContainer: {

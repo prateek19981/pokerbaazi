@@ -33,6 +33,7 @@ import { PaymentTextInput } from './components/payment-text-input'
 import { ZoomIn } from 'react-native-reanimated'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 import { SVGS } from '@assets'
+import { translate } from '@translate'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -338,6 +339,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
 
   const horizontalListRef = useRef(null)
 
+  const { fyTdsSettlementSummary } = store.CashierStore
+  const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
+
   const { allPromoCards } = store.PromoCardStore
   const { totalBalance, minimumDeposit } = store.CashierStore
   const { isKycDone } = store.UserStore
@@ -591,6 +595,21 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     )
   }, [appliedDepositCode])
 
+  const tdsApplicableComponent = () => {
+    if (!amountToBeDeducted || isDeducted) return null
+    return (
+      <CustomTouchableOpacity onPress={() => navigation.navigate('TaxLedgerReset')} style={styles.TDSAlertRow}>
+        <CustomImage source={images['image_tds_applicable']} style={styles.TdsCardIconOffset} />
+        <View style={styles.TdsButtonTextContainer}>
+          <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
+          <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
+        </View>
+
+        <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
+      </CustomTouchableOpacity>
+    )
+  }
+
   const onBreakupModalHide = () => {
     setShowDepositBreakupModal(false)
   }
@@ -635,6 +654,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
         </CustomView>
         <Icon name={'table-arrow-up'} size={16} color={colors.palette.greyA6A} style={styles.RightIcon} />
       </CustomTouchableOpacity> : null}
+      {tdsApplicableComponent()}
       <CustomView style={styles.ContentContainer}>
         <View style={styles.CashBalanceHeader}>
           <View style={styles.CashBalanceTitle}>

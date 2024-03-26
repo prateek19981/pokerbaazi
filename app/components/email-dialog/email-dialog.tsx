@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import { Keyboard } from 'react-native'
 
 import { CustomTouchableOpacity, Icon, ModalBottomSlides } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -10,7 +11,6 @@ import { useStores } from '@models'
 import { EmailStep1 } from './email-step-1'
 import { EmailStep2 } from './email-step-2'
 import { EmailStep3 } from './email-step-3'
-import { Keyboard } from 'react-native'
 
 const screenId = 'kyc-verify-email'
 const OTP_PAYLOAD = { send_to: 'email', send_for: 'email-verify' }
@@ -19,19 +19,33 @@ interface EmailDialogProps {
   isVisible: boolean
   onModalHide: FunctionType
   onBackButtonPress: FunctionType
-  successCallback: FunctionType
+  successCallback?: FunctionType
   placeHolders: ObjectType
+  activeStep?: number
+  successModalType?: string
+  downloadStatementCallback?: () => Promise<void>
+  enableBackdrop?: boolean
 }
 
 export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { isVisible, onModalHide, onBackButtonPress, successCallback, placeHolders } = props
-  const [verificationState, setVerificationState] = useState(0)
+  const {
+    isVisible,
+    onModalHide,
+    onBackButtonPress,
+    successCallback,
+    placeHolders,
+    activeStep = 0,
+    successModalType = '',
+    downloadStatementCallback,
+    enableBackdrop,
+  } = props
+  const [verificationState, setVerificationState] = useState(0 || activeStep)
   const rootStore = useStores()
   const { sendingOTP } = rootStore.OtpStore
   const { personalInformation } = rootStore.UserStore
-  const enableSwipe = verificationState >= 2
+  const enableSwipe = verificationState >= 2 || enableBackdrop
 
   const onModalClose = useCallback(() => {
     if (enableSwipe) {
@@ -47,7 +61,13 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
   }
 
   const renderData = [
-    <EmailStep1 key={1} setVerificationState={setVerificationState} successCallback={successCallback} placeHolders={placeHolders} />,
+    <EmailStep1
+      key={1}
+      downloadStatementCallback={downloadStatementCallback}
+      setVerificationState={setVerificationState}
+      successCallback={successCallback}
+      placeHolders={placeHolders}
+    />,
     <EmailStep2
       key={2}
       email={personalInformation.email}
@@ -59,12 +79,13 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
       }}
       setVerificationState={setVerificationState}
       successCallback={successCallback}
+      downloadStatementCallback={downloadStatementCallback}
     />,
-    <EmailStep3 key={3} onModalHide={onModalHide} />,
+    <EmailStep3 key={3} onModalHide={onModalHide} successModalType={successModalType} />,
   ]
   return (
     <ModalBottomSlides
-      activeSlide={verificationState}
+      activeSlide={activeStep || verificationState}
       isVisible={isVisible}
       onModalHide={onModalClose}
       tag={'kyc-email-dailog'}
@@ -72,15 +93,17 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
       containerStyle={styles.Container}
       enableSwipe={enableSwipe}
     >
-      <CustomTouchableOpacity
-        style={styles.CrossContainer}
-        onPress={() => {
-          Keyboard.dismiss()
-          verificationState >= 2 ? onModalHide() : onBackButtonPress()
-        }}
-      >
-        <Icon name={'header-cross'} size={20} color={colors.palette.black00} />
-      </CustomTouchableOpacity>
+      {!enableBackdrop && (
+        <CustomTouchableOpacity
+          style={styles.CrossContainer}
+          onPress={() => {
+            Keyboard.dismiss()
+            verificationState >= 2 ? onModalHide() : onBackButtonPress()
+          }}
+        >
+          <Icon name={'header-cross'} size={20} color={colors.palette.black00} />
+        </CustomTouchableOpacity>
+      )}
     </ModalBottomSlides>
   )
 })

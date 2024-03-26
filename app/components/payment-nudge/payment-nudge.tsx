@@ -9,11 +9,12 @@ import { TRACK_EVENTS, getMillis, trackEventCleverTap } from '@utils'
 import { CustomLinearGradient } from '../../components/custom-linear-gradient'
 
 import { makeStyles } from './payment-nudge.styles'
+import { TdsDeductionNudge } from '../../screens/tax-ledger-reset/components/tds-deduction-nudge/tds-deduction-nudge'
 
 interface PaymentNudgeProps {
   transactions: any[]
   depositTimeout: number
-  onCloseNudgePress: any
+onCloseNudgePress: any
   isAppMinimized: boolean
   onNudgePress: any
   onRevertPress: FunctionType
@@ -110,6 +111,9 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) 
 
   const renderItem = useCallback(
     ({ item: pendingTransaction, carousalVisible }) => {
+      if (pendingTransaction?.type === 'TDS_DEDUCTION_PRE_NUDGE') {
+        return <TdsDeductionNudge carousalVisible={carousalVisible} />
+      }
       return (
         <NudgeItem
         carousalVisible={carousalVisible}
@@ -133,21 +137,17 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) 
     end={{ x: 0, y: 1 }}
     colors={[colors.palette.white00, colors.palette.white]}
     style={styles.CarousalContainer}>
-      {transactions.length > 1 ? (
-        <TinyCarouselReanimated
+      <TinyCarouselReanimated
           items={transactions}
           renderItem={({ item }) => renderItem({ item, carousalVisible: true })}
           autoplay={false}
-          showPaginationDots
+          showPaginationDots={transactions.length > 1}
           paginationStyle={styles.PaginationDots}
           height={78}
           loop={false}
           paginationDotActiveScale={1.2}
           paginationDotInactiveScale={0.9}
         />
-      ) : (
-        renderItem({ item: transactions[0], carousalVisible: false })
-      )}
     </CustomLinearGradient>
   )
 }

@@ -718,6 +718,7 @@ export const images = {
   'image_info': getSource(require('../../screens/cashier-main/assets/info.webp')),
   'releasable_deposit': getSource(require('../../screens/cashier-main/assets/deposit.webp')),
   'releasable_bonus': getSource(require('../../screens/cashier-main/assets/releasable-bonus-title.webp')),
+  'image_tds_applicable': getSource(require('../../screens/cashier-main/assets/other-sections/tds-applicable.webp')),
   'image_transactions': getSource(require('../../screens/cashier-main/assets/other-sections/my-transactions.webp')),
   'image_transactions_dark': getSource(require('../../screens/cashier-main/assets/other-sections/my-transactions-dark.webp')),
   'image_deposit_code_background': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/deposit-code-background.webp')),

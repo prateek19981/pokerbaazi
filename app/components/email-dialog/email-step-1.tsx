@@ -26,13 +26,14 @@ interface EmailStep1Props {
   setVerificationState: FunctionType
   successCallback: FunctionType
   placeHolders: ObjectType
+  downloadStatementCallback?: () => Promise<void>
 }
 export const EmailStep1 = observer((props: EmailStep1Props) => {
   const rootStore = useStores()
   const { personalInformation, handleGetEmailFromGoogle } = rootStore.UserStore
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { setVerificationState, successCallback, placeHolders } = props
+  const { setVerificationState, successCallback, placeHolders, downloadStatementCallback } = props
 
   const [email, setEmail] = useState(personalInformation.email)
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -88,6 +89,9 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
     if (!status.error) {
       if (successCallback) {
         successCallback()
+      }
+      if (downloadStatementCallback) {
+        await downloadStatementCallback()
       }
       setVerificationState(2)
     }

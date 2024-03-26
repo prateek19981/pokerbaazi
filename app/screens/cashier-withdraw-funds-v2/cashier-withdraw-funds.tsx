@@ -91,6 +91,7 @@ import SettingFilledIcon from "./assets/setting-filled-icon.svg"
 import { PaymentModes } from './components/FTW/payment-modes/payment-modes'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
 import ErrorInfoIcon from './assets/error-info-icon.svg'
+import { translate } from '@translate'
 
 const screenId = 'Withdraw.main'
 
@@ -202,6 +203,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   } = store.WithDrawStore
   const { sendingOTP, isOtpRequesting } = store.OtpStore
   const { account: bankDetails, personalInformation } = store.UserStore
+
+  const { fyTdsSettlementSummary } = store.CashierStore
+  const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
 
   const showWithdrawUpiBadge = store.AppStaticConfigStore?.cashierConfig?.showWithdrawUpiBadge || false
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
@@ -501,6 +505,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     return <Summary />
   }
 
+  const tdsApplicableComponent = () => {
+    if (!amountToBeDeducted || isDeducted) return null
+    return (
+      <CustomTouchableOpacity onPress={() => navigation.navigate('TaxLedgerReset')} style={styles.TDSAlertRow}>
+        <CustomImage source={images['image_tds_applicable']} style={styles.CardIconOffset} />
+        <View style={styles.TdsButtonTextContainer}>
+          <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
+          <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
+        </View>
+
+        <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
+      </CustomTouchableOpacity>
+    )
+  }
+
   const renderLimitItem = (item, index) => {
     const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
     const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
@@ -785,6 +804,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </CustomText>
               </CustomLinearGradient>
             )}
+            {tdsApplicableComponent()}
 
             <CustomView style={styles.CommonPadding}>
               <CustomView style={styles.WithdrawableBalanceContainer} testID="cashier-withdraw-funds-withdrawable-balance">

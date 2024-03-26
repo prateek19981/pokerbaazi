@@ -35,6 +35,7 @@ import { Storybook } from '../../../storybook'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
 import * as styles from './app-navigator.styles'
+import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 
 const MainTabsScreenOptions = {
   lazy: false,
@@ -215,6 +216,7 @@ const AppModals = observer(() => {
             <EnableNotification/>
             <Screens.HomeNavigationModal />
             <CashierPaymentPending />
+            <TdsDeductionModal />
             <ActiveTableBadge/>
             <Screens.LobbyDrawer />
           </>
@@ -318,6 +320,7 @@ const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierBankAccount" component={Screens.CashierBankAccount} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawTransactionSummary" component={Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AccountLedger" component={Screens.AccountLedger} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TaxLedgerReset" component={Screens.TaxLedgerReset} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistory" component={Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistorySession" component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />

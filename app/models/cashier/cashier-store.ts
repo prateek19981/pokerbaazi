@@ -3,9 +3,9 @@ import { cast, flow, types } from 'mobx-state-tree'
 import { DIALOG_STATE, NUDGE_INITIATED_DATE, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
 import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
-import { TUTORIAL_START_SCREEN } from '@screens'
-import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { Device, TRACK_EVENTS, delay, getDateDiffInMilliseconds, trackEventCleverTap } from '@utils'
+import { TUTORIAL_START_SCREEN } from '@screens'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -16,6 +16,7 @@ export const CashierModel = types
     closedTransactionIds: types.optional(types.array(types.string), []),
     depositTransactionIds: types.optional(types.array(types.string), []),
     withdrawTransactionIds: types.optional(types.array(types.string), []),
+    tdsDeductionNudge: types.optional(types.map(types.map(types.boolean)), {}),
   })
   .volatile(() => ({
     bonus: 0,
@@ -50,8 +51,9 @@ export const CashierModel = types
     availableCount: 0,
     practiceGameAutoJoinLoader: false,
     depositTransactionData: {},
-    withdrawTransactionData: {}
-
+    withdrawTransactionData: {},
+    fyTdsSettlementSummary: null,
+    tdsDeductionDetailsFetched: false
   }))
   .actions((self) => ({
     updateDepositTransactionIds: (ids) => {
@@ -129,6 +131,21 @@ export const CashierModel = types
       self.commission = balances.commission.withdrawable || 0
       self.ftdBonusAmount = balances.fpp_bonus?.total || 0
       self.showBonusEnquiry = !!balances.fpp_bonus?.have_fpp
+      if (balances.fy_tds_settlement_summary) {
+        self.fyTdsSettlementSummary = {
+          amountToBeDeducted: +balances.fy_tds_settlement_summary.amount_to_be_deducted?.toFixed(2),
+          balanceToBeCarryforwardNt: +balances.fy_tds_settlement_summary.balance_to_be_carryforward_nt?.toFixed(2),
+          isDeducted: balances.fy_tds_settlement_summary.is_deducted,
+          lastFyBalanceSummary: {
+            currentBalance: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.current_balance?.toFixed(2),
+            netWinnings: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.net_winnings?.toFixed(2),
+            netWinningsWithdrawal: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.net_winnings_withdrawal?.toFixed(2),
+            openingBalance: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.opening_balance?.toFixed(2),
+            totalDeposits: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.total_deposits?.toFixed(2),
+            totalWithdrawals: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.total_withdrawals?.toFixed(2),
+          }
+        }
+      }
 
       if (balances.pending_deposit?.list?.length) {
 
@@ -155,6 +172,21 @@ export const CashierModel = types
 
       self.rootStore.WithDrawStore.toggleTransferSuccessModal(false)
 
+    },
+
+    updateTdsDeductionNudge: (userId, val) => {
+      let tdsDeductionNudge = self.tdsDeductionNudge[userId]
+      if (tdsDeductionNudge) {
+        tdsDeductionNudge = {
+          ...tdsDeductionNudge,
+          [val]: true
+        }
+      } else {
+        tdsDeductionNudge = {
+          [val]: true
+        }
+      }
+      self.tdsDeductionNudge.set(userId, tdsDeductionNudge)
     },
 
     setShowPendingDeposit: (value) => {
@@ -219,6 +251,8 @@ export const CashierModel = types
       self.pendingBonuses = []
       self.neverShowBonusModal = false
       self.ftdBonusAmount = 0
+      self.fyTdsSettlementSummary = null
+      self.pendingDeposits = {}
       self.closedTransactionIds = cast([])
       self.depositTransactionIds = cast([])
       self.withdrawTransactionIds = cast([])
@@ -231,7 +265,14 @@ export const CashierModel = types
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
-        const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }]
+
+        const ledgerResetNudgesEndDate = self.rootStore.AppStaticConfigStore?.cashierConfig?.ledgerResetNudgesEndDate || "2024-04-10 00:00:00"
+        const fetchTaxLedgerResetDetails = getDateDiffInMilliseconds(Date.now(), ledgerResetNudgesEndDate) > 0
+        if (!fetchTaxLedgerResetDetails) {
+          self.tdsDeductionDetailsFetched = true
+        }
+        const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }, fetchTaxLedgerResetDetails && { key: 'is_tds_deducted_fy', value: true }]
+
         const withdrawPayload = [{ key: 'balance_types', value: 'pending_withdraws' }]
         const data = yield Api.getCashierBalancesV2(payload)
         const withdrawdata = yield Api.getCashierBalancesV2(withdrawPayload)
@@ -240,6 +281,7 @@ export const CashierModel = types
         if (data.msg.response) {
           self.updateCashierDetails(data.msg.response.data)
         }
+        self.tdsDeductionDetailsFetched = true
         if (withdrawdata.msg.response) {
           self.updateWithdrawDetails(withdrawdata.msg.response.data.pending_withdraws)
 
@@ -249,6 +291,7 @@ export const CashierModel = types
             error: 'accountApi.getCashierBalancesFailed',
           }) }
       } catch (error) {
+        self.tdsDeductionDetailsFetched = true
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
         if (showFailedError) {
@@ -344,44 +387,45 @@ export const CashierModel = types
         const depositPayload = { txn_id: depositId.join(','), }
         const withdrawPayload = { txn_id: withdrawId.join(','), type: TransactionType.WITHDRAWALS, with_bank_details: true }
         const nudgeDate = self.rootStore.AppStaticConfigStore?.cashierConfig?.nudgeInitiatedDate || NUDGE_INITIATED_DATE
+        const depositTransaction = { ...self.depositTransactionData }
+        const withdrawTransaction = { ...self.withdrawTransactionData }
+
         if (depositId.length > 0) {
           let updateData = false
           const depositResult = yield Api.getPaymentStatus(depositPayload)
-          const depositTransaction = { ...self.depositTransactionData }
           depositResult.msg.forEach(transaction => {
             if (transaction?.createdDate > nudgeDate) {
               depositTransaction[transaction.txnid] = { ...self.depositTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.DEPOSIT }
-              if (Object.keys(self.depositTransactionData).length === 0) {
-                updateData = true
-              }
-              else if (depositTransaction[transaction.txnid].paymentStatus !== self.depositTransactionData[transaction.txnid]?.paymentStatus) {
+              if (depositTransaction[transaction.txnid].paymentStatus !== self.depositTransactionData[transaction.txnid]?.paymentStatus) {
                 updateData = true
               }
             }
           })
-          if (updateData)
+          if (updateData && (Object.keys(self.depositTransactionData).length > 0 || Object.keys(self.withdrawTransactionData).length > 0)) {
             self.depositTransactionData = depositTransaction
+          }
         }
 
         if (withdrawId.length > 0) {
           const result = yield Api.getPaymentStatus(withdrawPayload)
-          const withdrawTransaction = { ...self.withdrawTransactionData }
           let updateData = false
           result.msg.forEach(transaction => {
             if (transaction?.createdDate > nudgeDate) {
               withdrawTransaction[transaction.txnid] = { ...self.withdrawTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.WITHDRAWALS }
-              if (Object.keys(self.withdrawTransactionData).length === 0) {
-                updateData = true
-              }
-              else if (withdrawTransaction[transaction.txnid].paymentStatus !== self.withdrawTransactionData[transaction.txnid]?.paymentStatus ||
+              if (withdrawTransaction[transaction.txnid].paymentStatus !== self.withdrawTransactionData[transaction.txnid]?.paymentStatus ||
                 withdrawTransaction[transaction.txnid].isRefunded !== self.withdrawTransactionData[transaction.txnid]?.isRefunded) {
                 updateData = true
               }
             }
           })
-          if (updateData)
+          if (updateData && (Object.keys(self.withdrawTransactionData).length > 0 || Object.keys(self.depositTransactionData).length > 0)) {
             self.withdrawTransactionData = withdrawTransaction
+          }
+        }
 
+        if (Object.keys(self.withdrawTransactionData).length === 0 && Object.keys(self.depositTransactionData).length === 0) {
+          self.depositTransactionData = depositTransaction
+          self.withdrawTransactionData = withdrawTransaction
         }
 
       } catch (error) {

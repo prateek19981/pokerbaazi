@@ -166,6 +166,11 @@ export const CashierPaymentPending = observer(() => {
   const isModalVisible = false
   const lottieRef = useRef(null)
 
+  const { userId } = store.AuthStore
+  const { fyTdsSettlementSummary, tdsDeductionNudge, tdsDeductionDetailsFetched } = store.CashierStore
+  const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
+  const showTdsDeductionPreNudge = amountToBeDeducted > 0 && !isDeducted && !(tdsDeductionNudge.get(userId) && tdsDeductionNudge.get(userId).get('pre'))
+
   const isAppMinimized = store.isAppMinimized
   const {
 
@@ -259,13 +264,15 @@ export const CashierPaymentPending = observer(() => {
     ) : null
   }, [isModalVisible, onHeaderIconPress])
 
-  if (depositTransactionIds.length < 1 && withdrawTransactionIds.length < 1) return null
+  if ((depositTransactionIds.length < 1 && withdrawTransactionIds.length < 1) && !showTdsDeductionPreNudge) return null
+
+  const tdsDeductionPreNudge = showTdsDeductionPreNudge ? [{ type: 'TDS_DEDUCTION_PRE_NUDGE' }] : []
 
   return (
     <>
     <NudgeStatusPolling/>
       {PaymentPending}
-      {homeScreenFocused && filteredPendingTransactions?.length > 0 ? (
+      {homeScreenFocused && tdsDeductionDetailsFetched && (filteredPendingTransactions?.length > 0 || showTdsDeductionPreNudge) ? (
         <PaymentNudge
           onRevertPress={(item) => {
             revertData.type = 'cash'
@@ -273,7 +280,7 @@ export const CashierPaymentPending = observer(() => {
             revertData.transactionType = item?.transactionType
             setIsVisibleRevertModal(true)
           }}
-          transactions={filteredPendingTransactions.length > 20 ? filteredPendingTransactions.slice(0, 20) : filteredPendingTransactions}
+          transactions={[...tdsDeductionPreNudge, ...(filteredPendingTransactions?.length > 20 ? filteredPendingTransactions.slice(0, 20) : (filteredPendingTransactions || []))]}
           onCloseNudgePress={onCloseNudgePress}
           depositTimeout={depositTimeout}
           isAppMinimized={isAppMinimized}

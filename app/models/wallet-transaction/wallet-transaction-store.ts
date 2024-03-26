@@ -184,6 +184,16 @@ export const WalletTransactionModel = types
         return { error: true }
       }
     }),
+    downloadFinancialStatement: flow(function* () {
+      try {
+        yield Api.getFinancialStatement()
+        return true
+      } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getWalletTransaction' })
+        return false
+      }
+    }),
+
     downloadTransactionReport: flow(function* (fromDate: string, toDate: string, type: string) {
 
       const params = {

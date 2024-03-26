@@ -34,6 +34,8 @@ export interface ModalOtpProps {
   setVerificationState: FunctionType
 
   successCallback: FunctionType
+
+  downloadStatementCallback?: () => Promise<void>
 }
 
 const screenId = 'email-verify-step-2'
@@ -42,7 +44,7 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { enabled, onResend, setVerificationState, successCallback } = props
+  const { enabled, onResend, setVerificationState, successCallback, downloadStatementCallback } = props
   const store = useStores()
   const { personalInformation } = store.UserStore
 
@@ -117,6 +119,9 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
       if (successCallback) {
         successCallback()
       } else {
+        if (downloadStatementCallback) {
+          await downloadStatementCallback()
+        }
         setVerificationState(2)
       }
     } else if (status.errorMessage) {

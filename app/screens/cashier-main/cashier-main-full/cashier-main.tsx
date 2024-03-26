@@ -14,6 +14,7 @@ import {
   CustomLottieView,
   CustomPressable,
   CustomShadowedView,
+  CustomText,
   CustomTouchableOpacity,
   FTDBonusTileView,
   HEADER_HEIGHT,
@@ -68,6 +69,13 @@ const NUMBER_ANIMATION_DURATION = 1000
 export interface CashierMainFullProps {}
 
 const otherSectionItems = [
+  {
+    title: translate('cashier.cashierTdsApplicableTitle'),
+    description: translate('cashier.cashierTdsApplicableSubText'),
+    icon: 'image_tds_applicable',
+    Icon1: TdsIcon,
+    navigateTo: 'TaxLedgerReset'
+  },
   {
     title: translate('cashier.cashierFAQ'),
     description: translate('cashier.cashierFaqDescription'),
@@ -147,7 +155,7 @@ const otherSectionItems = [
   },
 ]
 
-const CASHIER_SECTIONS = ['BANNERS', 'FTD', 'PENDING_BONUS', 'OTHER_BALANCE', 'OTHER_SECTION', 'FOOTER_IMAGE']
+const CASHIER_SECTIONS = ['TDS_APPLICABLE', 'BANNERS', 'FTD', 'PENDING_BONUS', 'OTHER_BALANCE', 'OTHER_SECTION', 'FOOTER_IMAGE']
 const CASHIER_LOADING_SECTIONS = ['LOADING']
 
 const getTitle = (bonusType: string) => {
@@ -244,6 +252,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.cashierConfig.showFTDBanner
+
+  const { fyTdsSettlementSummary } = store.CashierStore
+
+  const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
 
   const [total, setTotal] = useState(totalBalance)
   const [rewards, setRewards] = useState(commission)
@@ -698,7 +710,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             return (
               (item.navigateTo !== 'DrawerAccountSecurity' || passwordStatus) &&
               (item.navigateTo !== 'FTDBonusDetails' || showBonusEnquiry) &&
-              (item.navigateTo !== 'PostSignupBonus' || (isBonusApplicable && timer > 0))
+              (item.navigateTo !== 'PostSignupBonus' || (isBonusApplicable && timer > 0)) &&
+              (item.navigateTo !== 'TaxLedgerReset' || (fyTdsSettlementSummary && !isDeducted && !amountToBeDeducted))
             )
           })
           .map((item, index) => (
@@ -727,6 +740,23 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}</Animated.Text>
     </View>
   ), [isDark, total])
+
+  const tdsApplicableComponent = useMemo(() => {
+    if (!(!isDeducted && amountToBeDeducted)) return null
+    return (
+      <CustomShadowedView>
+        <CustomTouchableOpacity onPress={() => navigation.navigate('TaxLedgerReset')} style={styles.TDSAlertRow}>
+          <CustomImage source={images['image_tds_applicable']} style={styles.CardIconOffset} />
+          <View style={styles.ButtonTextContainer}>
+            <CustomText style={styles.OtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
+            <CustomText style={styles.OtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
+          </View>
+
+          <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
+        </CustomTouchableOpacity>
+      </CustomShadowedView>
+    )
+  }, [isDeducted, amountToBeDeducted])
 
   const snapPoints = useMemo(() => {
     const height = commission >= 1 ? 380 : 240
@@ -762,6 +792,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         return OthersSection
       case 'FOOTER_IMAGE':
         return <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
+      case 'TDS_APPLICABLE':
+        return tdsApplicableComponent
       case 'LOADING':
         return <LoaderOthers />
       default:

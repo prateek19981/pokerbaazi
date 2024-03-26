@@ -15,6 +15,28 @@ export const makeStyles = (colors: any) =>
       fontSize: 12,
     } as TextStyle,
 
+    EmailVerified: {
+      color: colors.palette.black80,
+      fontSize: 16,
+      lineHeight: 24,
+      fontFamily: fonts.medium,
+      marginBottom: 8,
+    } as TextStyle,
+
+    FinancialStatementText: {
+      color: colors.palette.black212,
+      fontSize: 16,
+      lineHeight: 24,
+    } as TextStyle,
+
+    SuccessfullySentText: {
+      color: colors.palette.black212,
+      fontSize: 16,
+      lineHeight: 24,
+      fontFamily: fonts.medium,
+      marginBottom: 20,
+    } as TextStyle,
+
     textAlignCenter: {
       textAlign: 'center',
     } as TextStyle,

@@ -106,7 +106,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
               </View>
             )}
           </CustomView>
-          {!isFailed && !isReverted && (
+          {!isFailed && !isReverted && !!bankTitle && (
             <CustomView style={styles.AccountContainer}>
 
                 <CustomText style={styles.AmountTitle}>
