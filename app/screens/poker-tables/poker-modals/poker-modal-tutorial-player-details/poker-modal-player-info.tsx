@@ -160,8 +160,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     const emojiConfig = store.AppStaticConfigStore.emojiConfig
     const [selectedSectionId, setSelectedSectionId] = useState(store.PokerTables.selectedEmojiSectionId)
 
-    const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
-    const emptyEmojiList = !emojiList?.length ? emojiData.map((emoji) => ({ ...emoji, disabled: true })) : []
+    const emojiList = emojiData?.filter(emoji => emojiConfig?.sections[selectedSectionId]?.emojis?.includes(emoji.id))
+    const emptyEmojiList = !emojiList?.length ? emojiData?.map((emoji) => ({ ...emoji, disabled: true })) : []
 
     const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
 

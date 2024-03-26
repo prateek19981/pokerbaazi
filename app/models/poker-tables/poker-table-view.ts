@@ -174,9 +174,11 @@ const pokerTableModelHooks = (self) => ({
       const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsGameStats(gameType, userIds, [self.gameId], statsPeriod, true)
 
       users.forEach(user => {
-        const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.gameId] || {} as ShotsGameStatsInterface
-        const vpip = data?.vpip || ''
-        self.c?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
+        if (user.userId !== self.rootStore.AuthStore.userId) {
+          const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.gameId] || {} as ShotsGameStatsInterface
+          const vpip = data?.vpip || ''
+          self.c?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
+        }
       })
     } catch (error) {
       ErrorHandler.log(`getGamePlayerStats error found: ${error}`)

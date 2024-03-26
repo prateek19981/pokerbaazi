@@ -2,9 +2,9 @@ import { TourneyConnector } from '../../connector'
 import { groupByAmountRankClubbing } from '@utils'
 
 function getUserEntriesList(this: TourneyConnector, tournamentPlayerList: any[], userTableMapping: any) {
-
-  return tournamentPlayerList?.map((entry) => {
-    return {
+  const result = []
+  tournamentPlayerList?.forEach((entry) => {
+    result.push({
       rank: this.parseInt(entry.rank),
       walletAmount: this.parseFloat(entry.walletAmount),
       userName: this.parseString(entry.userName),
@@ -12,8 +12,9 @@ function getUserEntriesList(this: TourneyConnector, tournamentPlayerList: any[],
       status: parseInt(entry.status),
       userId: this.parseInt(entry.userId),
       tableId: userTableMapping[entry.userId] || 0
-    }
+    })
   })
+  return result
 }
 
 function processMainTourneyDetails(this: TourneyConnector, response: any) {

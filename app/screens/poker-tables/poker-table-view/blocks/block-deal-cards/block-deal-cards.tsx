@@ -686,7 +686,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       seat.isUserCurrentValue = false
     })
 
-    handStrengthRefs.current.forEach((percentage) => percentage.hide())
+    handStrengthRefs.current.forEach((percentage) => percentage?.hide())
     showCardDetails.current = {}
 
     cardRefs.current.forEach((card) => {
@@ -811,7 +811,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     hidePercentage: () => {
-      handStrengthRefs.current.forEach((percentage) => percentage.hide())
+      handStrengthRefs.current.forEach((percentage) => percentage?.hide())
     },
 
     highlightCards: async (highlightCards) => {

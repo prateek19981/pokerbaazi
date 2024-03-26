@@ -30,16 +30,16 @@ export const Emojis = memo((props: EmojisProps) => {
   const emojiConfig = store.AppStaticConfigStore.emojiConfig
   const newTagList = store.AppStaticConfigStore.emojiConfig?.newTag
 
-  const isStoreEmojiSectionIdValid = Object.keys(emojiConfig?.sections)?.find(sectionKey => emojiConfig?.sections[sectionKey].enabled && sectionKey === store.PokerTables.selectedEmojiSectionId)
-  const defaultEmojiSectionId = Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey].enabled)[0] || store.PokerTables.selectedEmojiSectionId
+  const isStoreEmojiSectionIdValid = Object.keys(emojiConfig?.sections)?.find(sectionKey => emojiConfig?.sections[sectionKey]?.enabled && sectionKey === store.PokerTables.selectedEmojiSectionId)
+  const defaultEmojiSectionId = Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey]?.enabled)[0] || store.PokerTables.selectedEmojiSectionId
   const [selectedSectionId, setSelectedSectionId] = useState(isStoreEmojiSectionIdValid ? store.PokerTables.selectedEmojiSectionId : defaultEmojiSectionId)
 
   const emojis = UserInfoEmojiPreset.emojis
-    .filter(emoji => emojiConfig.sections[selectedSectionId]?.emojis?.includes(emoji.id))
+    .filter(emoji => emojiConfig?.sections[selectedSectionId]?.emojis?.includes(emoji.id))
     .sort((emoji1, emoji2) => {
-      if (newTagList?.includes(emoji1.id) && emojisUsed[`emojiId-${emoji1.id}`] < emojiConfig.newTagCount) {
+      if (newTagList?.includes(emoji1.id) && emojisUsed[`emojiId-${emoji1.id}`] < emojiConfig?.newTagCount) {
         return -1
-      } else if (newTagList?.includes(emoji2.id) && emojisUsed[`emojiId-${emoji2.id}`] < emojiConfig.newTagCount) {
+      } else if (newTagList?.includes(emoji2.id) && emojisUsed[`emojiId-${emoji2.id}`] < emojiConfig?.newTagCount) {
         return 1
       }
       const diff = emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
@@ -78,12 +78,12 @@ export const Emojis = memo((props: EmojisProps) => {
       <View style={styles.LottieHeaderContainer}>
         {
           Object.keys(emojiConfig?.sections).map(sectionKey => {
-            if (!emojiConfig?.sections[sectionKey].enabled) {
+            if (!emojiConfig?.sections[sectionKey]?.enabled) {
               return null
             }
-            let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
+            let imageUrl = emojiConfig?.sections[sectionKey]?.imageUrl
             if (!imageUrl) {
-              const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
+              const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey]?.imageId))
               imageUrl = sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image
             } else {
               imageUrl = { uri: imageUrl }
@@ -108,7 +108,7 @@ export const Emojis = memo((props: EmojisProps) => {
   }
 
   const LottieBody = () => {
-    if (emojis.length) {
+    if (emojis?.length) {
       return (
         <FlatList
           data={emojis}
@@ -124,7 +124,7 @@ export const Emojis = memo((props: EmojisProps) => {
         <View style={styles.EmptyEmojiContainer}>
           <EmojiListEmptyComponent />
           <FlatList
-            data={emptyEmojiList.slice(0, 8)}
+            data={emptyEmojiList?.slice(0, 8)}
             numColumns={4}
             renderItem={renderItem}
             keyExtractor={item => `${item.id}`}
