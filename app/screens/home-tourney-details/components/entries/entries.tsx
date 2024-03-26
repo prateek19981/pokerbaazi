@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
@@ -32,7 +32,7 @@ export interface PlayerEntries{
 }
 type PlayerEntriesList = PlayerEntries[] | []
 
-export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
+export const Entries = (props:EntriesScreenProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -68,12 +68,13 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
   }
 
   const [searchInput, setSearchInput] = useState('')
-  const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
+  const currentUser = playerEntriesList?.find((item: { userId: string }) => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
-  const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList.filter((item:PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase()))
+
+  const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList?.filter((item:PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase())) || []
   const isPlayerEntriesListEmpty = playerEntriesList.length === 0
   const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
-  let isSearchTappedOnce = false
+  const isSearchTappedOnce = useRef(false)
 
   const onSearchFilter = (text:string) => {
     const trimmedText = text.trim()
@@ -81,12 +82,12 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
   }
 
   const onSearchTapped = () => {
-    if (!isSearchTappedOnce) {
-      isSearchTappedOnce = true
+    if (!isSearchTappedOnce.current) {
+      isSearchTappedOnce.current = true
       trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH, store.AuthStore, {
         tournamentId: tourney?.tourneyId || '',
         tournamentName: tourney?.tourneyName || '',
-      }, true, false)
+      })
     }
     return false
   }
@@ -100,7 +101,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
     )
   }, [isDark, isPlayerEntriesListEmpty])
 
-  const openCareerProfile = (userId, userName) => {
+  const openCareerProfile = (userId: string | number, userName: string) => {
     navigation.navigate('DrawerMyCareer', { userId, userName })
   }
 
@@ -108,9 +109,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
     let userPrize = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
-        userPrize = winnerList?.find(prize => Number(item.rank) === Number(prize.rank))
+        userPrize = winnerList?.find((prize: { rank: any }) => Number(item.rank) === Number(prize.rank))
       } else if (Number(item.status === TOURNEY_LIST_STATUS.ANNOUNCED)) {
-        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+        userPrize = prizeList?.find((prize: { rank: any }) => Number(item.rank) === Number(prize.rank))
       }
     }
     const isBusted = item.status === 0 && item.walletAmount === 0
@@ -135,7 +136,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
     return renderItem({ item: { ...currentUser, isFooter: true } })
   }, [currentUser])
 
-  const emptyfilteredListProps = {
+  const emptyFilteredListProps = {
     detail: 'No player found',
     lottieSource: images['image_no_user'],
     style: styles.NoPlayerImageStyle
@@ -162,7 +163,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
                 ListEmptyComponent={() => (
                   <View style={styles.ErrorlottieTopMargin}>
                     <GenericErrorLottie
-                      { ...isFilterListAndEmpty ? emptyfilteredListProps : emptyPlayerListProps}
+                      { ...isFilterListAndEmpty ? emptyFilteredListProps : emptyPlayerListProps}
                       actionText={''}
                       onPress={null}
                       isLottie={false}
