@@ -1,6 +1,7 @@
 import { Device } from '@utils'
 import { WebViewProps } from 'react-native-webview'
 import { translate } from '@translate'
+import { colors } from '@theme'
 
 export const TRACK_EVENT_PROGRESS = [100, 75, 50, 25, 0]
 export const ANDROID_HARDWARE_LAYER_MIN_VERSION = 22
@@ -77,3 +78,5 @@ export const shareTemplate: { shareMessage: string; shareTitle: string } = {
   shareMessage: `Watched "__VIDEO_TITLE__" on PokerTV? \nWatch Now: __LINK__`,
   shareTitle: translate(`pokerTv.pokerTvMain`),
 }
+
+export const UpcomingContainerColor = [colors.palette.orangeA00, colors.palette.orangeA00, colors.palette.orange492]

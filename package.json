@@ -33,7 +33,7 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@baazi-games/js-api-services": "0.1.85",
+    "@baazi-games/js-api-services": "0.1.86",
     "@baazi-games/js-common-utils": "0.2.29",
     "@baazi-games/poker-rush": "0.0.7",
     "@baazi-games/rn-components-swipe-modal": "0.2.9",

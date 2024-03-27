@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { CustomView, TinyCarouselReanimated, VideoComponent } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { ArrayType } from 'i18n-js'
@@ -6,7 +6,7 @@ import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_S
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Device } from '@utils'
+import { Device, checkIsBefore } from '@utils'
 
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
@@ -21,10 +21,6 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const store = useStores()
   const paginateAndSwipe = items?.length > 1
 
-  const carouselItems = useMemo(() => {
-    return items?.filter((item: any) => item?.type !== POKER_TV_BANNER_CONTENT_TYPE.LIVE)
-  }, [items])
-
   const handleShortsRedirection = useRef((item) => {
     const params = {
       shortsItem: item?.short,
@@ -35,10 +31,10 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
     navigation.navigate('PokerTvShorts', params)
   }).current
 
-  const handleVideoRedirection = useRef((item) => {
+  const handleVideoRedirection = useRef((item, isLive = false) => {
     if (store?.isLobbyConnected) {
       const params = {
-        video: item?.video,
+        video: isLive ? item?.liveVideo : item?.video,
         from: POKER_VIDEO_DETAILS_FROM_TYPE.other,
       }
       navigation.navigate('PokerTvVideoDetails', params)
@@ -60,7 +56,13 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
     navigation.navigate('PokerTvSeriesDetails', params)
   }).current
 
-  const onPressCarouselItem = (item) => {
+  const handleLiveVideoRedirection = useRef((item, extraParams) => {
+    if (extraParams?.isLive) {
+      handleVideoRedirection(item, extraParams?.isLive)
+    }
+  }).current
+
+  const onPressCarouselItem = (item, extraParams = {}) => {
     switch (item?.type) {
       case POKER_TV_BANNER_CONTENT_TYPE.VIDEO:
         handleVideoRedirection(item)
@@ -71,26 +73,36 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
       case POKER_TV_BANNER_CONTENT_TYPE.SHORT:
         handleShortsRedirection(item)
         break
+      case POKER_TV_BANNER_CONTENT_TYPE.LIVE:
+        handleLiveVideoRedirection(item, extraParams)
+        break
       default:
         break
     }
   }
 
-  const renderItem = useCallback(
-    ({ item, index }) => {
-      const onPress = () => onPressCarouselItem(item)
-      if (item?.type === POKER_TV_BANNER_CONTENT_TYPE.LIVE) return null
-
-      return (
+  const renderItem = useCallback(({ item, index }) => {
+    const isLiveVideo = item?.type === POKER_TV_BANNER_CONTENT_TYPE.LIVE
+    const showLiveIcon = isLiveVideo && checkIsBefore(new Date(item?.liveVideo?.startingAt), new Date())
+    const onPress = () => onPressCarouselItem(item, isLiveVideo ? { isLive: showLiveIcon } : {})
+    return (
         <CustomView testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
           <VideoComponent
-            overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl }, overlayPressOpacity: 1, onOverlayPress: onPress }}
+            overlay={{
+              title: item?.title,
+              thumbnail: { uri: item?.thumbnailUrl },
+              overlayPressOpacity: 1,
+              showLiveIcon,
+              showUpcomingContainer: isLiveVideo && !showLiveIcon,
+              upcomingDateTime: (isLiveVideo && item?.liveVideo?.startingAt) || '',
+              onOverlayPress: onPress
+            }}
             type={'carousel'}
           />
         </CustomView>
-      )
-    },
-    [tab],
+    )
+  },
+  [tab],
   )
 
   return (
@@ -98,7 +110,7 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
       panGestureHandlerProps={panGestureHandlerProps}
       height={240 * (Device.screenWidth / 430)}
       paginationDotStyle={styles.PaginationDotStyle}
-      items={carouselItems}
+      items={items}
       renderItem={renderItem}
       paginationDotActiveScale={1.5}
       paginationDotInactiveScale={1}

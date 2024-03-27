@@ -16,11 +16,13 @@ export interface OverlayProps extends OverlayHiddenProps{
   showPlayIcon?: boolean
   showLiveIcon?: boolean
   showProgress?: boolean
-  showShare?: boolean
-  onShare?: () => void
   onOverlayPress?: ()=>void
   overlayPressOpacity?: number
   titleStyle?: TextStyle
+  showUpcomingContainer?: boolean
+  upcomingDateTime?: string
+  showPlayButton?: boolean
+  onPressPlayButton?: FunctionType
 }
 
 export interface VideoComponentProps {
@@ -50,15 +52,14 @@ export interface DescriptionRightComponentProps {
   numberOfVideos: string
   showLive: boolean
   isDescriptionBelowBigOverlay?: boolean
+  showUpcomingContainer?: boolean
+  upcomingDateTime?: string
+  showPlayButton?: boolean
+  onPressPlayButton?: FunctionType
 }
 
 /** progressValue from 0-100 */
 export interface ProgressProps {
   showProgress: boolean
   progressValue: number
-}
-
-export interface ShareVideoProps {
-  showShare: boolean
-  onShare: () => void
 }

@@ -1,8 +1,8 @@
 import React, { memo } from 'react'
 import { ActivityIndicator, Image, View, ViewProps } from 'react-native'
-import { CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomImage, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { styles, GRADIENT_COLORS } from './video-component.styles'
-import { images } from '@utils'
+import { DATE_FORMAT, formatDate, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import {
@@ -11,23 +11,14 @@ import {
   VideoComponentProps,
   DescriptionRightComponentProps,
   ProgressProps,
-  ShareVideoProps,
   VideoComponentType,
   LoadingIconProps,
   OverlayHiddenProps,
 } from './video-component.props'
+import { Lotties } from '@assets'
+import { UpcomingContainerColor } from '@constants'
 
 type ViewAllCardType = 'sub-series' | 'videos-horizontal-list' | 'shorts-horizontal-list'
-
-const ShareVideo = memo((props: ShareVideoProps) => {
-  return props?.showShare ? (
-    <CustomTouchableOpacity style={styles.ShareContainer} onPress={props?.onShare}>
-      <Image source={images.share_icon} resizeMode="cover" style={styles.PlayImage} />
-    </CustomTouchableOpacity>
-  ) : (
-    <></>
-  )
-})
 
 const Progress = memo((props: ProgressProps) => {
   const { progressValue = 0, showProgress = false } = props
@@ -56,6 +47,7 @@ const DescriptionRightComponent = memo((props: DescriptionRightComponentProps) =
     </CustomView>
   ) : props?.showLive ? (
     <CustomView style={styles.LiveContainer}>
+      <CustomLottieView source={Lotties.PokerTvLiveSignal} style={styles.LiveLottie} autoPlay={true} loop={true} />
       <CustomText style={styles.LiveStyle}>{translate('pokerTv.live')}</CustomText>
     </CustomView>
   ) : props?.numberOfVideos ? (
@@ -63,6 +55,16 @@ const DescriptionRightComponent = memo((props: DescriptionRightComponentProps) =
       <CustomImage source={images.series_icon} style={styles.SeriesIcon} />
       <CustomText style={styles.SeriesNumberStyle}>{props.numberOfVideos}</CustomText>
     </View>
+  ) : props?.showUpcomingContainer ? (
+    <CustomLinearGradient angle={-90} useAngle={true} colors={UpcomingContainerColor} style={styles.UpcomingContainer}>
+      <CustomText style={styles.Heading}>Upcoming</CustomText>
+      <CustomText style={styles.DateTime}>{formatDate(props?.upcomingDateTime, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomText>
+    </CustomLinearGradient>
+  ) : props?.showPlayButton ? (
+    <CustomTouchableOpacity onPress={props?.onPressPlayButton} style={[styles.LiveContainer, styles.PlayButtonContainer]}>
+      <Icon name={'loss'} style={styles.PlayIcon} />
+      <CustomText style={styles.PlayText}>Play</CustomText>
+    </CustomTouchableOpacity>
   ) : (
     <></>
   )
@@ -101,14 +103,15 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
     showLiveIcon = false,
     progress = 0,
     showProgress = false,
-    showShare = false,
     overlayPressOpacity,
-    onShare = () => {},
     onOverlayPress = null,
     titleStyle = {},
     showDescriptionOnBelowOverlay = false,
-    isDescriptionBelowBigOverlay = false
-
+    isDescriptionBelowBigOverlay = false,
+    showUpcomingContainer = false,
+    upcomingDateTime = '',
+    showPlayButton = false,
+    onPressPlayButton = () => {}
   } = props
 
   return (
@@ -124,7 +127,16 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
                   <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
                     {title}
                   </CustomText>
-                  <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.black00} />
+                  <DescriptionRightComponent
+                    duration={duration}
+                    numberOfVideos={numberOfVideos}
+                    showLive={showLiveIcon}
+                    durationBackgroundColor={colors.palette.black00}
+                    showUpcomingContainer={showUpcomingContainer}
+                    upcomingDateTime={upcomingDateTime}
+                    showPlayButton={showPlayButton}
+                    onPressPlayButton={onPressPlayButton}
+                  />
                 </View>
               </>
             : <>
@@ -144,7 +156,6 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
           </View>
         : <></>
       }
-      {/* <ShareVideo showShare={showShare} onShare={onShare} /> */}
     </CustomTouchableOpacity>
   )
 }

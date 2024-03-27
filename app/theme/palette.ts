@@ -1166,6 +1166,8 @@ export const palette = {
   orangeE9B: '#E9B000',
   orangeE7A: '#E7A500',
   orangeD1: '#D18A00',
+  orangeA00: '#311A00',
+  orange492: 'rgba(49, 26, 0, 0.00)',
 
   chalk: '#C7BE99',
   chalkDBD: '#DBD2B1',

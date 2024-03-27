@@ -359,7 +359,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
                   videoProgress={start}
                   onChangeStateCustom={onChangeStateCustom}
                   initialPlayerParams={{ start, loop: false }}
-                  trackEventsAndUserActivity={isRedirectedFromSeries}
+                  trackEventsAndUserActivity={true}
                   eventData={{
                     sectionTitle: sectionTitleToUse,
                     videoUrl: url,

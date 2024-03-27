@@ -63,12 +63,12 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
           if (trackEventsAndUserActivity) {
             trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
               video_completed: `${trackProgress}%`,
-              video_name: title,
-              youtube_video_id: videoId,
-              video_url: eventData?.videoUrl,
+              video_name: title || '',
+              youtube_video_id: videoId || '',
+              video_url: eventData?.videoUrl || '',
               quality: qualityRef.current || '',
-              series_name: eventData?.sectionTitle,
-              subseries_name: eventData?.subseriesName,
+              series_name: eventData?.sectionTitle || '',
+              subseries_name: eventData?.subseriesName || '',
               duration: eventElapsedSec,
             })
           }
@@ -81,10 +81,10 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
         videoStaticData.videoUrl = eventData?.videoUrl
         if (elapsedSec < lastDuration.current - 10) {
           trackEventCleverTap(TRACK_EVENTS.VIDEO_REWATCH, store.AuthStore, {
-            video_name: title,
-            video_url: eventData?.videoUrl,
-            subseries_name: eventData?.subseriesName,
-            series_name: eventData?.sectionTitle,
+            video_name: title || '',
+            video_url: eventData?.videoUrl || '',
+            subseries_name: eventData?.subseriesName || '',
+            series_name: eventData?.sectionTitle || '',
             screen_name: 'PokerTvVideoDetails',
             end_time: videoDuration,
             start_time: elapsedSec,

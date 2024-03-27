@@ -189,15 +189,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LiveContainer: {
-    height: 16,
-    justifyContent: 'center',
+    height: 20,
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 4,
-    paddingVertical: 1,
-    backgroundColor: colors.palette.red,
-    overflow: 'hidden',
+    paddingHorizontal: 8,
+    backgroundColor: colors.palette.redA80,
     borderRadius: 4,
-    marginLeft: 8
   } as ViewStyle,
 
   LiveStyle: {
@@ -206,6 +203,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     lineHeight: 12
   } as TextStyle,
+
+  LiveLottie: {
+    height: 20,
+    width: 20,
+  },
 
   ViewAllVideoContainer: {
     height: 166,
@@ -308,4 +310,32 @@ export const styles = StyleSheet.create({
   PokerTvContainer: {
     flexDirection: 'row',
   } as ViewStyle,
+
+  UpcomingContainer: {
+    height: 32,
+    paddingHorizontal: 5,
+    left: 10
+  },
+  Heading: {
+    fontSize: 12,
+    fontFamily: fonts.bold,
+    color: colors.palette.redF27
+  },
+  DateTime: {
+    fontSize: 8,
+    color: colors.palette.redF27
+  },
+  PlayButtonContainer: {
+    height: 24,
+    backgroundColor: colors.palette.white,
+  },
+  PlayIcon: {
+    transform: [{ rotateZ: '-90deg' }],
+    marginRight: 3
+  },
+  PlayText: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.palette.blue01F
+  }
 })
