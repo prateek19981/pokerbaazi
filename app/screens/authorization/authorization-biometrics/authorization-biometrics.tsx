@@ -3,8 +3,8 @@ import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomImage, CustomLottieView, CustomText, icons, SlideToUnlock, SlideToUnlockRef } from '@components'
-import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
+import { CustomImage, CustomLottieView, CustomText, SlideToUnlock, SlideToUnlockRef } from '@components'
+import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, getAvatarImage, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { ErrorHandler } from '@services'
@@ -16,11 +16,10 @@ export const AuthorizationBiometrics = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { avatarImage, userNickname } = store.AuthStore
 
   const slideToUnlockRef = useRef<SlideToUnlockRef>(null)
 
-  const avatarImageSource = icons[avatarImage.toLowerCase()]
+  const avatarImageSource = getAvatarImage(store.AuthStore.avatarImage)
 
   const [isVisible, setIsVisible] = useState(store.BiometricsStore.shouldCheckBiometrics)
 
@@ -60,7 +59,7 @@ export const AuthorizationBiometrics = observer(() => {
       <CustomImage source={images.image_biometrics_background} style={styles.BackgroundImage} />
       <View style={styles.UserContainer}>
         <CustomText style={styles.WelcomeBackText}>Welcome Back</CustomText>
-        <CustomText style={styles.UsernameText}>{userNickname}</CustomText>
+        <CustomText style={styles.UsernameText}>{store.AuthStore.userNickname}</CustomText>
         <View style={styles.UserAvatarContainer}>
           <CustomLottieView style={styles.UserAvatarLottie} source={require('./assets/avatar-background-lottie.json')} autoPlay loop speed={2} />
           <CustomImage source={avatarImageSource} style={styles.UserAvatar} />

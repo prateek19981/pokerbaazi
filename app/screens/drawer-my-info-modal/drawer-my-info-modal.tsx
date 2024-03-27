@@ -3,13 +3,14 @@ import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { AVATAR_BASE_RADIUS, makeStyles } from './drawer-my-info-modal.styles'
-import { Device } from '@utils'
+import { AvatarImageType, Device, getAvatarImage } from '@utils'
 import { BlurView } from '@react-native-community/blur'
+import { AllAvatarImages } from '../../utils/load-images/images-avatars'
 
 export interface DrawerMyInfoModalProps {
   route?: any
@@ -50,10 +51,14 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const disabledAvatars = store.AppStaticConfigStore.userAvatarConfig.disabledAvatars
   const currentAvatarImage = store.AuthStore.avatarImage
 
-  const [currentSelectedIcon, setCurrentSelectedIcon] = useState(currentAvatarImage)
+  const [currentSelectedIcon, setCurrentSelectedIcon] = useState<AvatarImageType>(currentAvatarImage)
 
-  const availableIcons = useMemo(() => {
-    return Object.keys(icons).filter(iconKey => !disabledAvatars.length || !disabledAvatars.includes(Number(iconKey.replace('image_avatar_', ''))))
+  const availableIcons: AvatarImageType[] = useMemo(() => {
+    return (
+      [...AllAvatarImages]
+        .filter((avatarImageType: AvatarImageType) => avatarImageType.startsWith('image_avatar_'))
+        .filter((avatarImageType: AvatarImageType) => !disabledAvatars.length || !disabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
+    )
   }, [disabledAvatars])
 
   const onBackButtonPress = useRef(() => {
@@ -83,7 +88,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   return (
     <View style={styles.Container}>
-      <CustomImage style={styles.SelectedAvatarBG} resizeMode={'cover'} source={icons[currentSelectedIcon.toLowerCase()]} />
+      <CustomImage style={styles.SelectedAvatarBG} resizeMode={'cover'} source={getAvatarImage(currentSelectedIcon)} />
       {Device.isIOS
         ? <BlurView style={styles.BlurView} blurType={'extraDark'} blurAmount={10}/>
         : <View style={styles.BlurViewAndroid}/>

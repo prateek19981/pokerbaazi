@@ -1,4 +1,4 @@
-import { Device, Logger, setAvatarImages } from '../../utils'
+import { Device, Logger } from '../../utils'
 import { isEmpty } from 'lodash'
 import { GAME_ID } from '../../constants'
 import { Card, Config } from '../../typings'
@@ -162,9 +162,5 @@ export function setConfig(config: Config) {
 
   if (config.Logger) {
     Logger.setLogger(config.Logger)
-  }
-
-  if (config.AvatarImages) {
-    setAvatarImages(config.AvatarImages)
   }
 }

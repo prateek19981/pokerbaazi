@@ -34,8 +34,6 @@ export const HandSummary = memo((props: HandSummaryProps) => {
   const store = useStores()
   const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], bigBlind = data.gameBigBlind || 1 } = data.handHistory[handIndex] || { }
 
-  console.log({ communityCards })
-
   return (
     <ScrollView style={styles.ScrollView}>
       {playerDetails.length > 0 && (

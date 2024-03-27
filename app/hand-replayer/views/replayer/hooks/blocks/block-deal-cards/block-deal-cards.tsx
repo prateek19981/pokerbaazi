@@ -3,12 +3,20 @@ import Animated, { Easing, Extrapolate, interpolate, SharedValue, useAnimatedSty
 
 import { CustomImage, ReanimatedCustomImage } from '../../../../../components'
 import { colors } from '../../../../../theme'
-import { animateTiming, AsyncQueue, Device } from '../../../../../utils'
+import {
+  animateTiming,
+  AsyncQueue,
+  CardFanType,
+  CardType,
+  DeckType,
+  Device,
+  getPokerDeckCardFanImage,
+  getPokerDeckCardImage,
+} from '../../../../../utils'
 
 import { StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { ALL_CARDS, ALL_DECKS, cardFans, cards, CardType, DeckType } from '../card.assets'
 
 import {
   CARD_HEIGHT,
@@ -22,8 +30,7 @@ import {
   styles,
 } from './block-deal-cards.styles'
 
-export { ALL_DECKS, ALL_CARDS, CARD_HEIGHT, CARD_WIDTH }
-export type { DeckType, CardType }
+export { CARD_HEIGHT, CARD_WIDTH }
 
 export interface BlockHandStrengthRef {
   reset: (animate?: boolean) => Promise<void>
@@ -44,7 +51,7 @@ export interface BlockCardsFanProps {
 export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref: ForwardedRef<BlockCardsFanRef>) => {
   const { numberOfCards, fanCardOpen } = props
 
-  const [source, setSource] = useState(cardFans['classic'][numberOfCards])
+  const [source, setSource] = useState(getPokerDeckCardFanImage('classic', numberOfCards as CardFanType))
 
   const cardStyle = useAnimatedStyle(() => {
     return {
@@ -54,7 +61,7 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref: Forward
   }, [fanCardOpen])
 
   useImperativeHandle(ref, () => ({
-    setDeck: (backDeckType) => setSource(cardFans[backDeckType][numberOfCards]),
+    setDeck: (backDeckType: DeckType) => setSource(getPokerDeckCardFanImage(backDeckType, numberOfCards as CardFanType)),
   }))
 
   return (
@@ -112,7 +119,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
   const positionY = useSharedValue(position.y)
   const showCardIconVisible = useSharedValue(0)
 
-  const [cardImageSource, setCardImageSource] = useState(cards[deckValueRef.current][cardValueRef.current])
+  const [cardImageSource, setCardImageSource] = useState(getPokerDeckCardImage(deckValueRef.current, cardValueRef.current))
 
   const dealRotate = 15
   const dealAlpha = (dealRotate * (numberOfCards - 1)) / 2
@@ -180,11 +187,11 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
         return
       }
       if (cardImageSource && value !== cardValueRef.current) {
-        if (!cards[deckValueRef.current] || !cards[deckValueRef.current][value]) {
+        if (!getPokerDeckCardImage(deckValueRef.current, value)) {
           return
         }
         cardValueRef.current = value as CardType
-        setCardImageSource(cards[deckValueRef.current][cardValueRef.current])
+        setCardImageSource(getPokerDeckCardImage(deckValueRef.current, cardValueRef.current))
       }
     },
 
@@ -195,7 +202,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
     setDeck: (value: DeckType) => {
       if (cardImageSource && value !== deckValueRef.current) {
         deckValueRef.current = value
-        setCardImageSource(cards[deckValueRef.current][cardValueRef.current])
+        setCardImageSource(getPokerDeckCardImage(deckValueRef.current, cardValueRef.current))
       }
     },
   }))

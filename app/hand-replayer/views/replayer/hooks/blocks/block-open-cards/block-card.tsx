@@ -3,9 +3,8 @@ import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { cancelAnimation, Extrapolate, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomImage } from '../../../../../components'
 import { colors } from '../../../../../theme'
-import { animateTiming, AnimationConfig, RANDOM, TOGGLE } from '../../../../../utils'
+import { animateTiming, AnimationConfig, CardType, DeckType, getPokerDeckCardImage, TOGGLE } from '../../../../../utils'
 import { StaticPoint } from '../../import/use-game-points'
-import { cards, CardType, DeckType } from '../card.assets'
 import { styles } from './block-card.styles'
 
 // Explicitly allow shadowOffset.
@@ -14,12 +13,9 @@ Animated.addWhitelistedUIProps({ shadowOffset: true })
 
 const VISIBILITY_SCALE = 0.5
 
-const ALL_DECKS = Object.keys(cards) as DeckType[]
-const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
 const BlockCardStyle = styles
 
-export { BlockCardStyle, ALL_DECKS, ALL_CARDS }
-export type { DeckType, CardType }
+export { BlockCardStyle }
 
 export enum BlockCardSize {
   Large = 'ContainerLarge',
@@ -65,9 +61,9 @@ export interface BlockCardVars {
 export interface BlockCardRef {
   getVariables?: () => BlockCardVars
   getCard?: () => CardType
-  setCard?: (card: CardType | typeof RANDOM) => void
+  setCard?: (card: CardType) => void
   getDeck?: () => DeckType
-  setDeck?: (backDeck: DeckType | typeof RANDOM, frontDeck?: DeckType) => void
+  setDeck?: (backDeck: DeckType, frontDeck?: DeckType) => void
   getPosition?: () => StaticPoint
   setPosition?: (point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
   getVisibility?: () => boolean
@@ -98,7 +94,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
   const { position = { x: 0, y: 0 }, visibility = true, angle = 0, scale = 1.0, flip = false } = props
 
-  const [cardImageSource, setCardImageSource] = useState(cards[deck][card])
+  const [cardImageSource, setCardImageSource] = useState(getPokerDeckCardImage(deck, card))
 
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
@@ -195,21 +191,17 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       return cardValueRef.current
     },
 
-    setCard: (card: CardType | typeof RANDOM) => {
+    setCard: (card: CardType) => {
       if (!cardImageSource) {
         return
       }
-      if (card === RANDOM) {
-        const allCards = ALL_CARDS.filter((item) => item !== cardValueRef.current)
-        card = allCards[Math.round(Math.random() * (allCards.length - 1))] as CardType
-      }
       if (cardImageSource && card !== cardValueRef.current) {
-        if (!cards[deckFrontValueRef.current] || !cards[deckFrontValueRef.current][card]) {
+        if (!getPokerDeckCardImage(deckFrontValueRef.current, card)) {
           return
         }
         cardValueRef.current = card
         if (!flipValueRef.current) {
-          setCardImageSource(cards[deckFrontValueRef.current][card])
+          setCardImageSource(getPokerDeckCardImage(deckFrontValueRef.current, card))
         }
       }
     },
@@ -218,18 +210,14 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       return deckBackValueRef.current
     },
 
-    setDeck: (backDeck: DeckType | typeof RANDOM, frontDeck?: DeckType) => {
-      if (backDeck === RANDOM) {
-        const allDecks = ALL_DECKS.filter((item) => item !== deckBackValueRef.current)
-        backDeck = allDecks[Math.round(Math.random() * (allDecks.length - 1))] as DeckType
-      }
+    setDeck: (backDeck: DeckType, frontDeck?: DeckType) => {
       if (cardImageSource && (backDeck !== deckBackValueRef.current || frontDeck !== deckFrontValueRef.current)) {
         deckBackValueRef.current = backDeck || deckBackValueRef.current
         deckFrontValueRef.current = frontDeck || backDeck || deckFrontValueRef.current
 
         const card = flipValueRef.current ? 'CB' : cardValueRef.current
         const deck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
-        setCardImageSource(cards[deck][card])
+        setCardImageSource(getPokerDeckCardImage(deck, card))
       }
     },
 
@@ -292,7 +280,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       flipType.value = animationType
       flipValueRef.current = value = value === TOGGLE ? !flipValueRef.current : value
       await animateTiming(flipProgress, 0.5, animationConfig)
-      const source = value ? cards[deckBackValueRef.current]['CB'] : cards[deckFrontValueRef.current][cardValueRef.current]
+      const source = value ? getPokerDeckCardImage(deckBackValueRef.current, 'CB') : getPokerDeckCardImage(deckFrontValueRef.current, cardValueRef.current)
       setCardImageSource(source)
       await animateTiming(flipProgress, toValue, animationConfig)
     },

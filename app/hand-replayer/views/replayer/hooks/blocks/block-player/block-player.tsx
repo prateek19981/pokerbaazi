@@ -5,7 +5,7 @@ import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 
 
 import { CustomImage, CustomTextInput } from '../../../../../components'
 import { colors } from '../../../../../theme'
-import { animateTiming, Device, getAvatarIcon, images, Logger } from '../../../../../utils'
+import { animateTiming, Device, getAvatarIcon, getAvatarImage, images, Logger } from '../../../../../utils'
 
 import { AnimatedPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -213,7 +213,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <View style={styles.AvatarContainer}>
-            <CustomImage style={styles.Avatar} resizeMode={'contain'} source={imageSource} />
+            <CustomImage style={styles.Avatar} resizeMode={'contain'} source={getAvatarImage(imageSource)} />
             <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={avatarRing} />
           </View>
           {highlightPlayer && <Timer />}

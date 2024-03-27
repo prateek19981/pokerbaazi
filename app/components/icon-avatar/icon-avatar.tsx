@@ -1,51 +1,45 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
-import { Animated, View } from 'react-native'
-
-import { images } from '@utils'
-
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { StyleProp, View } from 'react-native'
+import { AvatarImageType, getAvatarImage, images } from '@utils'
 import { CustomImage } from '../custom-native-components'
-
-import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
 
-const getUserAvatars = () => {
-  const avatars = {}
-  Object.keys(images).forEach(key => {
-    if (key.startsWith('image_avatar_')) {
-      avatars[key] = images[key]
-    }
-  })
-  return avatars
+interface IIconAvatarProps {
+  icon: AvatarImageType
+  style?: StyleProp<any>
+  showRing?: boolean
 }
 
-export const icons = getUserAvatars()
+export interface IIconAvatarRef {
+  setIcon: (icon: AvatarImageType) => void
+}
 
-export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
-  const { icon, style, animated, showRing = false } = props
-  const imageRef = useRef(null)
-  const iconSource = icons[icon.toLowerCase()]
+const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconAvatarRef>) => {
+  const { icon, style, showRing = false } = props
 
-  const setIcon = useCallback(icon => {
-    if (imageRef.current) {
-      const source = icons[icon]
-      imageRef.current.setNativeProps({ source })
-    }
-  }, [imageRef.current])
+  const [avatarIcon, setAvatarIcon] = useState<AvatarImageType>(icon)
+  const avatarIconRef = useRef<AvatarImageType>(icon)
+
+  const setIcon = useRef((icon: AvatarImageType) => {
+    setAvatarIcon(icon)
+    avatarIconRef.current = icon
+  }).current
 
   useImperativeHandle(ref, () => ({ setIcon }))
 
-  if (animated) {
-    return (
-      <Animated.View {...props} style={[styles.Container, style]}>
-        {iconSource ? <CustomImage ref={imageRef} style={styles.Avatar} source={iconSource}/> : null}
-      </Animated.View>
-    )
-  } else {
-    return (
-      <View {...props} style={[styles.Container, style]}>
-        {iconSource ? <CustomImage ref={imageRef} style={showRing ? styles.AvatarWithRing : styles.Avatar} source={iconSource}/> : null}
-        {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} /> : null}
-      </View>
-    )
-  }
+  useEffect(() => {
+    if (avatarIconRef.current !== icon) {
+      setAvatarIcon(icon)
+      avatarIconRef.current = icon
+    }
+  }, [icon])
+
+  return (
+    <View style={[styles.Container, style]}>
+      {avatarIcon ? <CustomImage style={showRing ? styles.AvatarWithRing : styles.Avatar} source={getAvatarImage(avatarIcon)}/> : null}
+      {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} /> : null}
+    </View>
+  )
 })
+
+export const IconAvatar = memo(IconAvatarComponent)
