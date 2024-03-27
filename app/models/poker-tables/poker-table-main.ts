@@ -201,6 +201,7 @@ const pokerTableMainActions = (self) => ({
   openTable: function (tableInfo: any) {
     // Check if table instance already exists
     try {
+      tableInfo.id = String(tableInfo.id)
       const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
       if (sameTable) return sameTable
 

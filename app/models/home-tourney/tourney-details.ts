@@ -96,6 +96,10 @@ export const TourneyDetailsModel = types
 
     setLoading: (value: boolean) => {
       self.isLoading !== value && (self.isLoading = value)
+    },
+
+    setSuccess: (value: boolean) => {
+      self.success !== value && (self.success = value)
     }
 
   }))
@@ -140,7 +144,7 @@ export const TourneyDetailsModel = types
           } else if (event === 'tourney-stake-details') {
             self.setData(data)
           }
-          self.success = true
+          self.setSuccess(true)
         }
 
         self.tourneyConnector?.on('connector', mainTourneyDetailsListener)
