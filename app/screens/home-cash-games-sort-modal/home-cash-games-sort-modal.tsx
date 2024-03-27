@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import cloneDeep from 'lodash/cloneDeep'
 
 import { AnimationType, CustomPressable, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal, Icon } from '@components'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
+import { CASH_SORT_BY } from '@constants'
 
 import { makeStyles } from './home-cash-games-sort-modal.styles'
-import { CASH_SORT_BY } from '@constants'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 interface SortSectionProps {
@@ -51,34 +49,25 @@ interface HomeCashGamesFilterModalProps {
 }
 
 export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalProps) => {
-  const store = useStores()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { isVisible, onModalClose, filterDetails } = props
 
-  const filter = filterDetails
-
-  const [form, setForm] = useState(cloneDeep(filter))
+  const [form, setForm] = useState({ ...filterDetails })
 
   const onSubmit = () => {
-    store.HomeCashGamesGroupsStore.filterDetails.applyFilter(form)
-    store.HomeCashGamesGroupsStore.aofFilterDetails.applyFilter(form)
-    store.HomeCashGamesGroupsStore.superHoldemFilterDetails.applyFilter(form)
-    store.HomeCashGamesGroupsStore.zoomFilterDetails.applyFilter(form)
+    filterDetails.applyFilter(form)
     onModalClose?.()
   }
 
   const onClear = useRef(() => {
-    store.HomeCashGamesGroupsStore.filterDetails.resetFilter()
-    store.HomeCashGamesGroupsStore.aofFilterDetails.resetFilter()
-    store.HomeCashGamesGroupsStore.superHoldemFilterDetails.resetFilter()
-    store.HomeCashGamesGroupsStore.zoomFilterDetails.applyFilter(form)
-    setForm(cloneDeep(filter))
+    filterDetails.resetFilter()
+    setForm({ ...filterDetails })
   }).current
 
-  const updateValue = useCallback((value) => {
+  const updateValue = useCallback((value: boolean) => {
     setForm(prevForm => {
       return {
         ...prevForm,
@@ -89,7 +78,7 @@ export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalPr
 
   useEffect(() => {
     if (isVisible) {
-      setForm(cloneDeep(filter))
+      setForm({ ...filterDetails })
     }
   }, [isVisible])
 
