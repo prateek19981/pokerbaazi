@@ -61,12 +61,16 @@ export const SelfieDetails: React.FunctionComponent<SelfieDetailsProps> = observ
     setActiveIndex(activeItemIndex)
   }
 
-  const onCaptureSelfie = async () => {
+  const onCaptureSelfie = async (attemptCount = 0, kycDoc) => {
     setLoading(true)
     let base64 = ''
-    if (kycDocDetails.selfie.faceMatch && kycDocDetails.address.imageUrl) {
-      const base641 = await imageUrlToBase64(kycDocDetails.address.imageUrl)
-      base64 = base641.toString().replace(/^data:(.*,)?/, '')
+    if (kycDoc.selfie.faceMatch && kycDoc.address.imageUrl) {
+      const linkBase64 = await imageUrlToBase64(kycDoc.address.imageUrl)
+      if (!String(linkBase64 || '').includes('data:image') && attemptCount < 4) {
+        const kycStatusData = await store.UserStore.getKycStatus()
+        return onCaptureSelfie(attemptCount + 1, kycStatusData?.kycDocDetails)
+      }
+      base64 = String(linkBase64 || '').replace(/^data:(.*,)?/, '')
     }
     const payload = {
       base64,
@@ -80,7 +84,7 @@ export const SelfieDetails: React.FunctionComponent<SelfieDetailsProps> = observ
   const launchSdk = async () => {
     const result = await checkPermissionCamera()
     if (result) {
-      onCaptureSelfie()
+      onCaptureSelfie(0, kycDocDetails)
     }
   }
   const Pagination = () => {

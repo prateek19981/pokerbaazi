@@ -51,12 +51,12 @@ const ScreenBlockerLobbyComponent = observer(forwardRef((props: ScreenBlockerLob
   }, [store.NavigationState.currentRouteName, isBlockerVisible, store.isAppMinimized])
 
   return useMemo(() => {
-    return isBlockerVisible ? (
+    return isBlockerVisible && !store.UserStore.isHyperKycFlowVisible ? (
       <Animated.View style={[styles.Container, containerStyle]}>
         <BlockerComponent />
       </Animated.View>
     ) : null
-  }, [isBlockerVisible])
+  }, [isBlockerVisible, store.UserStore.isHyperKycFlowVisible])
 
 }))
 
