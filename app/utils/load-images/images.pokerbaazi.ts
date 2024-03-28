@@ -86,6 +86,9 @@ export const remoteImages = {
   'image_run_meter_video_thumbnail': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/run-meter-video-thumbnail.webp`),
   'video_bad_beat_counter_anim': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/counter-animation.mp4`),
   'video_bad_beat_header_anim': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/list-header-animation.mp4`),
+  // Money Maker Banner
+  'money_maker_banner': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/money-maker/money-maker-banner.webp`),
+
 }
 
 export const images = {
@@ -965,4 +968,15 @@ export const images = {
   'private_plus_icon': getSource(require('../../screens/home-private-games-v2/assets/create-plus-icon.webp')),
   'private_searchbar': getSource(require('../../screens/home-private-games-v2/assets/search-bar.webp')),
   'private_delete_icon': getSource(require('../../screens/home-private-games-v2/assets/delete-icon.webp')),
+
+  // Money Maker Images
+  'medal_rank_1': getSource(require('../../screens/money-maker/assets/medal-rank-1.webp')),
+  'medal_rank_2': getSource(require('../../screens/money-maker/assets/medal-rank-2.webp')),
+  'medal_rank_3': getSource(require('../../screens/money-maker/assets/medal-rank-3.webp')),
+  'money_maker_gold_ring': getSource(require('../../screens/money-maker/assets/money-maker-gold-ring.webp')),
+  'money_maker_silver_ring': getSource(require('../../screens/money-maker/assets/money-maker-silver-ring.webp')),
+  'money_maker_bronze_ring': getSource(require('../../screens/money-maker/assets/money-maker-bronze-ring.webp')),
+  'silver_label': getSource(require('../../screens/money-maker/assets/silver-label.webp')),
+  'bronze_label': getSource(require('../../screens/money-maker/assets/bronze-label.webp')),
+  'gold_label': getSource(require('../../screens/money-maker/assets/gold-label.webp')),
 }

@@ -131,5 +131,6 @@ export const Lotties = {
 
   Bell: { uri: 'bell_lottie.lottie' },
   CoinRupee: { uri: 'coin_rupee.lottie' },
-  PokerTvLiveSignal: require('./json/poker-tv-live.json')
+  PokerTvLiveSignal: require('./json/poker-tv-live.json'),
+  MoneyMakerBracelet: require('./json/money-maker-bracelet.json')
 }

@@ -23,6 +23,7 @@ import {
   TITLE_TYPE,
   shareTemplate,
   POKER_TV_SERIES_CONTENT_TYPE,
+  POKER_TV_SERIES_NAVIGATION_TYPE,
 } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -434,6 +435,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
               sectionId={sectionIdToUse}
               sectionTitle={sectionTitleToUse}
               tab={''}
+              navigateTo={POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES}
             />
           ) : (
             <></>

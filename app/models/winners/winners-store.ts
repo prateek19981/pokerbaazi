@@ -78,6 +78,15 @@ const winnersActions = (self) => ({
     self.isUserDetailLoading = false
     return self.winnersData
   }),
+
+  fetchMoneyMakersList: flow(function* () {
+    try {
+      const { msg } = yield Api.getWinners({ tournament_promotion_type: "1" })
+      return msg
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'moneyMakerListFailed', sentryLogText: 'getWinners' })
+    }
+  })
 })
 export const WinnersModel = types
   .model('Winners')

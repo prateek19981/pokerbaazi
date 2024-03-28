@@ -160,6 +160,12 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
+            <CustomTouchableOpacity testID={'lobby-drawer-moneymaker'} style={styles.Button} onPress={() => onPressNavigateToScreen('MoneyMaker')}>
+              <Icon name={'money-maker'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>The MoneyMaker</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (
             <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('Referral')}>
               <Icon name={'refer-friends-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Invite & Earn</CustomText>

@@ -161,21 +161,21 @@ const GenericList = (props: GenericListProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const navigateToShortsListing = useRef(() => {
+  const navigateToShortsListing = () => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_ALL, store.AuthStore, {
       series_name: sectionTitle,
       subseries_name: item.title,
     })
     navigation.navigate('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id })
-  }).current
+  }
 
-  const navigateToVideoListing = useRef(() => {
+  const navigateToVideoListing = () => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_ALL, store.AuthStore, {
       series_name: sectionTitle,
       subseries_name: item.title,
     })
     navigation.navigate('PokerTvVideosList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id })
-  }).current
+  }
 
   const handleNavigation = () => {
     if (navigateTo === POKER_TV_SERIES_NAVIGATION_TYPE.SERIES) {

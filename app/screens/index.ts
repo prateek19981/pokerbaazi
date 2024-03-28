@@ -170,3 +170,6 @@ export * from './drawer-leaderboard-v2'
 
 // Txn Nudge Modal for dashboard
 export * from './nudge-modal/nudge-modal'
+
+// Money Maker Screen
+export * from './money-maker'

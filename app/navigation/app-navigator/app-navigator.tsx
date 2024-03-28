@@ -385,6 +385,7 @@ const LobbyStackNavigator = !Device.isFull
           {!Device.isRelease && store.DebuggerStore.storyBookEnabled ? (
             <LobbyStack.Screen name={'Storybook'} component={Storybook} />
           ) : null}
+          <LobbyStack.Screen name="MoneyMaker" component={Screens.MoneyMaker} options={styles.mainScreenConfig} />
         </LobbyStack.Navigator>
         <AppModals/>
       </>
