@@ -13,6 +13,7 @@ import {
   GameSoundsStory,
   GetInstalledAppsStory,
   LottieJsonStory,
+  LottiePerf,
   NewTableAnimationStory,
   Notifications,
   PieChartStory,
@@ -54,4 +55,5 @@ export const Stories = [
   { name: 'Reminder', component: ReminderStory },
   { name: 'Animated Number', component: AnimatedNumberStory },
   { name: 'Notifications', component: Notifications },
+  { name: 'Lottie Performance', component: LottiePerf },
 ]
