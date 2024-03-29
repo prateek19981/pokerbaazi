@@ -35,8 +35,8 @@ export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = obser
   return (
     <CustomShadowedView style={styles.Container}>
       <CustomView style={styles.TitleContainer}>
-        <CustomFastText style={styles.TournamentName}>{tournamentName}</CustomFastText>
-        <CustomFastText style={styles.Date}>{moment(date).format('Do MMMM')}</CustomFastText>
+        <CustomFastText numberOfLines={1} style={styles.TournamentName}>{tournamentName}</CustomFastText>
+        <CustomFastText numberOfLines={1} style={styles.Date}>{moment(date).format('Do MMMM')}</CustomFastText>
       </CustomView>
       {renderWinners}
     </CustomShadowedView>

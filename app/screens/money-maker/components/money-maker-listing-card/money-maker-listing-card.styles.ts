@@ -35,11 +35,14 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.bold,
+    width: '70%',
+    paddingRight: 5,
   } as TextStyle,
   Date: {
     color: colors.palette.grey646,
     fontSize: 12,
     lineHeight: 14,
     fontFamily: fonts.semibold,
+    maxWidth: '30%',
   } as TextStyle,
 })
