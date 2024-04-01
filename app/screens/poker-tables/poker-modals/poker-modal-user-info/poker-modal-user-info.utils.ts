@@ -90,14 +90,11 @@ export const PokerModalUserInfoUtils = {
 
     const data = badBeatSummaryData?.[userIds[0]] || {}
 
-    let runMeterValue = data ? data['runMeterValue'] || 1 : 1
-    runMeterValue = Math.round(Number(runMeterValue) * 10) / 10
-
     return {
       showdownHands: data ? data['showdownHands'] || 0 : 0,
       badBeatsReceived: data ? data['badBeatsReceived'] || 0 : 0,
       badBeatsGiven: data ? data['badBeatsGiven'] || 0 : 0,
-      runMeterValue,
+      runMeterValue: data ? data['runMeterValue'] || 0 : 1,
       showAnimation: true,
     } as BadBeatSummaryData
   },
