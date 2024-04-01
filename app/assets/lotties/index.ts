@@ -145,3 +145,7 @@ export const Lotties = {
   PokerTvLiveSignal: require('./json/poker-tv-live.json'),
   MoneyMakerBracelet: require('./json/money-maker-bracelet.json')
 }
+
+export const getEmojiSource = (lottieId: number, required = false) => {
+  return Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
+}
