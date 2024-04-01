@@ -9,10 +9,11 @@ import Reanimated, {
   useSharedValue,
 } from 'react-native-reanimated'
 
-import { animateTiming, AnimationConfig, CardType, DeckType, Device, getPokerDeckCardImage, images, TOGGLE } from '@utils'
+import { animateTiming, AnimationConfig, Device, images, TOGGLE } from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
 
 import { styles } from './block-card.styles'
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 
 const BlockCardStyle = styles
 

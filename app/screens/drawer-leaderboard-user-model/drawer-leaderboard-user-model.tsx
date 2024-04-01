@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CardView, Header, IconAvatar, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images, isNumber } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, isNumber } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
@@ -16,6 +16,7 @@ import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 
 import { makeStyles } from './drawer-leaderboard-user-model.styles'
+import { getAvatarIcon } from '@assets'
 
 export interface DrawerLeaderboardUserProps {
   route: {

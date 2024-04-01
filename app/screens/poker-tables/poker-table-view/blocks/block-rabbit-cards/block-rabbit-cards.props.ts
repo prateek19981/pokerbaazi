@@ -1,6 +1,6 @@
 import { Ref } from 'react'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { CardType } from '@utils'
+import { CardType } from '@assets'
 
 export interface RabbitData {
   cards: Array<CardType>

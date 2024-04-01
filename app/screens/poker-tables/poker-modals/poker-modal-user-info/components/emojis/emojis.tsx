@@ -1,4 +1,5 @@
-import { EmojiPreset as UserInfoEmojiPreset, FlatList, getEmojiImage } from '@utils'
+import { FlatList } from '@utils'
+import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'

@@ -10,12 +10,13 @@ import {
   ModalType,
   SwipeModal
 } from '@components'
-import { EmojiPreset, FlatList, getAvatarIcon, getEmojiImage, images } from '@utils'
+import { FlatList, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { POPUP_WIDTH } from '../constants'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-tutorial-player-details.styles'
+import { EmojiPreset, getAvatarIcon, getEmojiImage } from '@assets'
 
 interface PlayerInfoProps {
   hideModal: any

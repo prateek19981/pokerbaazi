@@ -1,11 +1,12 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 
 import { CustomImage } from '@components'
-import { getAvatarIcon, getAvatarImage, images } from '@utils'
+import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { useStores } from '@models'
 import { View } from 'react-native'
+import { getAvatarIcon, getAvatarImage } from '@assets'
 
 const avatarRing = images.image_frame_avatar
 const defaultAvatarImage = getAvatarImage(getAvatarIcon())

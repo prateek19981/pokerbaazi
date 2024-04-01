@@ -4,12 +4,13 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomPressable, CustomText, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { CardType, DeckType, delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { CardType, DeckType } from '@assets'
 
 enum TAB_ITEMS {
   THEMES = 'Themes',

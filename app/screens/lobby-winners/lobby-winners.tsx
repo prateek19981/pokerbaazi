@@ -5,11 +5,12 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomPressable, CustomShimmerPlaceholder, CustomText, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
+import { getAvatarIcon } from '@assets'
 
 export interface LobbyWinnersInterface {}
 

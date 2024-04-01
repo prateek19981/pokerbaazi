@@ -21,6 +21,7 @@ import { ForgetPassword } from 'app/services/firebase-oauth/types/legacy-user/fo
 import { ChangePassword } from 'app/services/firebase-oauth/types/legacy-user/change-password'
 import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-otp'
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
+import { getAvatarIcon } from '@assets'
 
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),

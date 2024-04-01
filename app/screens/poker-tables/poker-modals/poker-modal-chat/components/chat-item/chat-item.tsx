@@ -12,7 +12,7 @@ import Animated, {
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 
 import { useStores } from '@models'
-import { AudioRecorderPlayer, Device, getAvatarIcon, images } from '@utils'
+import { AudioRecorderPlayer, Device, images } from '@utils'
 import { CustomImage, CustomText, IconAvatar } from '@components'
 import { colors } from '@theme'
 
@@ -24,6 +24,7 @@ import { MESSAGE_TYPE } from '../../poker-modal-chat.props'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { Timestamp } from '../timestamp/timestamp'
 import { EmojiMessage } from '../emoji-message/emoji-message'
+import { getAvatarIcon } from '@assets'
 
 const usernameColors = [
   colors.palette.greenF00,

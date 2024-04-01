@@ -2,12 +2,12 @@ import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { RunMeterProps } from './run-meter.props'
 import { View } from 'react-native'
 import { CustomImageBackground, ReanimatedCustomImage } from '../../custom-native-components'
-import { images } from '@utils'
 import { RUN_METER_CIRCULAR_BG_RATIO, RUN_METER_CIRCULAR_NEEDLE_RATIO, styles } from './run-meter.styles'
 import { CircularProgress, CircularProgressRef } from '@components'
 import { colors } from '@theme'
 import { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { withAnchorPointWorklet } from '@baazi-games/rn-utils-anchor-point'
+import { getImage } from '@assets'
 
 const AnimDuration = 350
 
@@ -79,9 +79,9 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
           arcSweepAngle={180}
         />
       </View>
-      <CustomImageBackground source={images.image_run_meter_circular_bg} style={[styles.RunMeterBgImage, runMeterBgImageStyle]}>
+      <CustomImageBackground source={getImage('image_run_meter_circular_bg')} style={[styles.RunMeterBgImage, runMeterBgImageStyle]}>
         <ReanimatedCustomImage
-          source={images.image_run_meter_circular_needle}
+          source={getImage('image_run_meter_circular_needle')}
           style={[styles.RunMeterNeedleImage, runMeterNeedleImageStyle, needleStyle]}
         />
       </CustomImageBackground>

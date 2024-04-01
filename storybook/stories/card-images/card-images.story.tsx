@@ -2,11 +2,11 @@ import React, { useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { makeStyles } from './card-images.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { CardType, DeckType, Device } from '@utils'
+import { Device } from '@utils'
 import { makeTopTabBarScreenOptions } from '@navigation'
 import { colors, darkColors } from '@theme'
 import { CustomFastText, IconCard, Switch } from '@components'
-import { AllCards } from '../../../app/utils/load-images/images-poker-cards'
+import { AllCards, CardType, DeckType } from '../../../app/assets/images/images-poker-cards'
 
 const CardImagesTabs = createMaterialTopTabNavigator()
 

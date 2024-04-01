@@ -92,15 +92,15 @@ export const images = {
   ...remoteImages,
 
   // Common Assets
-  'image_games_tournament_prize': getSource(require('../../assets/images/tournament-prize-icon.webp')),
-  'image_games_tournament_entry': getSource(require('../../assets/images/tournament-entry-icon.webp')),
-  'image_games_tournament_players': getSource(require('../../assets/images/tournament-players-icon.webp')),
-  'image_games_rupee': getSource(require('../../assets/images/rupee.webp')),
-  'image_games_recommended': getSource(require('../../assets/images/recommended.webp')),
-  'image_table_link': getSource(require('../../assets/images/table-link-image.webp')),
-  'logo_pb_blue_white': getSource(require('../../assets/images/pb-logo-blue-white.webp')),
-  'logo_pb_blue_black': getSource(require('../../assets/images/pb-logo-blue-black.webp')),
-  'logo_pb_white_white': getSource(require('../../assets/images/pb-logo-white-white.webp')),
+  'image_games_tournament_prize': getSource(require('../../assets/images/others/tournament-prize-icon.webp')),
+  'image_games_tournament_entry': getSource(require('../../assets/images/others/tournament-entry-icon.webp')),
+  'image_games_tournament_players': getSource(require('../../assets/images/others/tournament-players-icon.webp')),
+  'image_games_rupee': getSource(require('../../assets/images/others/rupee.webp')),
+  'image_games_recommended': getSource(require('../../assets/images/others/recommended.webp')),
+  'image_table_link': getSource(require('../../assets/images/others/table-link-image.webp')),
+  'logo_pb_blue_white': getSource(require('../../assets/images/others/pb-logo-blue-white.webp')),
+  'logo_pb_blue_black': getSource(require('../../assets/images/others/pb-logo-blue-black.webp')),
+  'logo_pb_white_white': getSource(require('../../assets/images/others/pb-logo-white-white.webp')),
 
   // Home Screen
   'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/nps-icon.webp')),
@@ -878,17 +878,6 @@ export const images = {
   'image_translate_hindi': getSource(require('../../screens/poker-tv-video-details/assets/translate-hindi.webp')),
   'image_poker_shorts_play': getSource(require('../../screens/poker-tv-shorts/assets/play.webp')),
   'image_poker_tv_no_content': getSource(require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')),
-
-  'image_run_meter_very_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-very-cold.webp')),
-  'image_run_meter_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-cold.webp')),
-  'image_run_meter_neutral': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-neutral.webp')),
-  'image_run_meter_hot': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-hot.webp')),
-  'image_run_meter_very_hot': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-very-hot.webp')),
-  'image_bb_given': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/bbc-game-given.webp')),
-  'image_bb_received': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/bbc-game-received.webp')),
-  'image_run_meter_needle': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-needle.webp')),
-  'image_run_meter_circular_bg': getSource(require('../../components/bad-beat-counter/run-meter/assets/run-meter-circular-bg.webp')),
-  'image_run_meter_circular_needle': getSource(require('../../components/bad-beat-counter/run-meter/assets/run-meter-circular-needle.webp')),
 
   'image_kyc_shield': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/shield.webp')),
   'image_kyc_flash': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/flash-icon.webp')),

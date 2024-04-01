@@ -8,9 +8,9 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { AVATAR_BASE_RADIUS, makeStyles } from './drawer-my-info-modal.styles'
-import { AvatarImageType, Device, getAvatarImage } from '@utils'
+import { Device } from '@utils'
 import { BlurView } from '@react-native-community/blur'
-import { AllAvatarImages } from '../../utils/load-images/images-avatars'
+import { AllAvatarImages, AvatarImageType, getAvatarImage } from '../../assets/images/images-avatars'
 
 export interface DrawerMyInfoModalProps {
   route?: any

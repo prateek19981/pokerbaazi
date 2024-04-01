@@ -2,11 +2,12 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } f
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { CustomImage } from '@components'
-import { getAvatarIcon, getAvatarImage, images } from '@utils'
+import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
+import { getAvatarIcon, getAvatarImage } from '@assets'
 
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 

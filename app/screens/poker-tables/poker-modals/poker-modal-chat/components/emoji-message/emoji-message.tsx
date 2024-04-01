@@ -5,7 +5,7 @@ import { CustomImage, CustomText } from '@components'
 import { styles } from '../chat-item/chat-item.style'
 import { EmojiMessageProps } from './emoji-message.props'
 import { Timestamp } from '../timestamp/timestamp'
-import { EmojiPreset, getEmojiImage } from '@utils'
+import { EmojiPreset, getEmojiImage } from '@assets'
 
 const EmojiMessageComponent = memo((props: EmojiMessageProps) => {
   const { timestamp, isSelf, message, usernameColor, username } = props

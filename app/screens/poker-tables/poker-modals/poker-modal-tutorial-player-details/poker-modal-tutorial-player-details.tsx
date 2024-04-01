@@ -1,11 +1,12 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 
-import { convertNumberToCommasKLC, EmojiPreset } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { EmojiPreset } from '@assets'
 
 interface PokerModalPlayerDetailsProps {
 }

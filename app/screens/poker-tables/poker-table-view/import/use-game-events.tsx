@@ -4,7 +4,6 @@ import { autorun } from 'mobx'
 import {
   AppHaptics,
   AudioPlayer,
-  CardType,
   convertNumberToCommasKLC,
   getGameListType,
   images,

@@ -2,10 +2,11 @@ import React, { memo } from 'react'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar } from '@components'
 import { styles } from './user-info.styles'
 import { View } from 'react-native'
-import { getAvatarIcon, getSuperScript, images } from '@utils'
+import { getSuperScript, images } from '@utils'
 import { useStores } from '@models'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { colors } from '@theme'
+import { getAvatarIcon } from '@assets'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
@@ -13,7 +14,7 @@ const ContextMenuActionsKYC: Array<ContextMenuAction> = [
 ]
 
 // const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
-
+//
 // const getRunMeterImage = (value: number) => {
 //
 //   if (value === -1) {
@@ -26,15 +27,15 @@ const ContextMenuActionsKYC: Array<ContextMenuAction> = [
 //
 //   switch (closest) {
 //     case runMeterValues[0]:
-//       return images.image_run_meter_very_cold
+//       return getImage('image_run_meter_very_cold')
 //     case runMeterValues[1]:
-//       return images.image_run_meter_cold
+//       return getImage('image_run_meter_cold')
 //     case runMeterValues[3]:
-//       return images.image_run_meter_hot
+//       return getImage('image_run_meter_hot')
 //     case runMeterValues[4]:
-//       return images.image_run_meter_very_hot
+//       return getImage('image_run_meter_very_hot')
 //     default:
-//       return images.image_run_meter_neutral
+//       return getImage('image_run_meter_neutral')
 //   }
 // }
 

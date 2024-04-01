@@ -9,7 +9,7 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated'
 
-import { animateTiming, AsyncQueue, CardType, DeckType, Device, getPokerDeckCardImage, images } from '@utils'
+import { animateTiming, AsyncQueue, Device, images } from '@utils'
 import { CustomImage, CustomReanimatedShadowedView, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
@@ -29,6 +29,7 @@ import {
   styles,
 } from './block-deal-cards.styles'
 import { BlockCardsFan, BlockCardsFanRef, HandEquity, HandEquityRef } from './components'
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 
 export { CARD_HEIGHT, CARD_WIDTH }
 

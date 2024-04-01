@@ -4,11 +4,12 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { getAvatarIcon, images } from '@utils'
+import { images } from '@utils'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity } from '../custom-native-components'
 
 import { styles } from './update-username-banner.styles'
+import { getAvatarIcon } from '@assets'
 
 interface UpdateUsernameTileViewProps {
   containerStyle: ViewStyle | ViewStyle[]

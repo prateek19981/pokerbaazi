@@ -1,8 +1,9 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View } from 'react-native'
-import { AvatarImageType, getAvatarImage, images } from '@utils'
+import { images } from '@utils'
 import { CustomImage } from '../custom-native-components'
 import { styles } from './icon-avatar.styles'
+import { AvatarImageType, getAvatarImage } from '@assets'
 
 interface IIconAvatarProps {
   icon: AvatarImageType

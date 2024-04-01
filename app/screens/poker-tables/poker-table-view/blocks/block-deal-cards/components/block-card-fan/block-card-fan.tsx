@@ -3,7 +3,7 @@ import { CustomImage } from '@components'
 import { styles } from './block-card-fan.styles'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { BlockCardsFanProps, BlockCardsFanRef } from './block-card-fan.props'
-import { CardFanType, getPokerDeckCardFanImage } from '@utils'
+import { CardFanType, getPokerDeckCardFanImage } from '@assets'
 
 export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :ForwardedRef<BlockCardsFanRef>) => {
 

@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { styles } from './block-rabbit-cards.styles'
-import { AppHaptics, CardType, DeckType, getPokerDeckCardImage, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
@@ -18,6 +18,7 @@ import { View } from 'react-native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { BlockRabbitCardsProps, BlockRabbitCardsRef, InitialRabbitData, RabbitData } from './block-rabbit-cards.props'
 import { Device } from '@baazi-games/rn-utils-device'
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 
 interface RabbitCardRef {
   spreadRabbit: () => void

@@ -1,11 +1,12 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomImage } from '@components'
-import { getAvatarIcon, getAvatarImage, images } from '@utils'
+import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
 import { View } from 'react-native'
+import { getAvatarIcon, getAvatarImage } from '@assets'
 
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 

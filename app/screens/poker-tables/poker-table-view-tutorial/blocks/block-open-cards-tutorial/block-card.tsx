@@ -4,7 +4,8 @@ import Animated, { Extrapolate, interpolate, SharedValue, useAnimatedStyle, useS
 import { colors } from '@theme'
 import { styles } from './block-open-cards-tutorial.styles'
 import { StaticPoint } from '../../import/use-game-points'
-import { animateTiming, AnimationConfig, CardType, DeckType, Device, getPokerDeckCardImage, images, TOGGLE } from '@utils'
+import { animateTiming, AnimationConfig, Device, images, TOGGLE } from '@utils'
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 import { CustomImage } from '@components'
 
 // Explicitly allow shadowOffset.

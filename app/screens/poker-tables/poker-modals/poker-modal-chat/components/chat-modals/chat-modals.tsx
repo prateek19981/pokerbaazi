@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo
 import { Keyboard, View } from 'react-native'
 
 import { useStores } from '@models'
-import { FlatList, getAvatarIcon, images } from '@utils'
+import { FlatList, images } from '@utils'
 import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, SwipeModal } from '@components'
 import { colors } from '@theme'
 
@@ -11,6 +11,7 @@ import { ChatModalsProps, ChatModalsRef } from './chat-modals.props'
 import { ChatModalType, getChatOptionItemLayout } from '../../poker-modal-chat.props'
 import { CancelButton } from '../cancel-button/cancel-button'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { getAvatarIcon } from '@assets'
 
 const chatOptionsList = [
   { id: 1, label: 'Mute spectator chat', key: 'muteSpectator' },

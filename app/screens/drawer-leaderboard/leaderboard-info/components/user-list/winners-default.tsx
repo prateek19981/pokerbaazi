@@ -1,10 +1,10 @@
 import React, { ReactElement, useEffect, useRef } from 'react'
 import { AppState, AppStateStatus, ImageBackground, View, ViewStyle } from 'react-native'
 
-import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, getAvatarIcon, images, isNumber } from '@utils'
+import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, images, isNumber } from '@utils'
 import { CustomFastText, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
-import { Lotties } from '@assets'
+import { getAvatarIcon, getAvatarImage, Lotties } from '@assets'
 
 import Podium from '../../../assets/leaderboard-podium.svg'
 
@@ -32,6 +32,7 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15 }
   const lottieStyle = { height: size + lottieSize, width: size + lottieSize, position: 'absolute' } as ViewStyle
+  console.log(avatar?.img)
   const userImage = getAvatarIcon(avatar?.img)
 
   const isPrizeNumber = isNumber(winning)
@@ -55,7 +56,7 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
           <View style={styles.AvatarInner}>
             <View style={styles.AvatarContainer}>
               <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
-              <CustomImage source={images[userImage]} style={avatarImage} />
+              <CustomImage source={getAvatarImage(userImage)} style={avatarImage} />
             </View>
             <CustomText style={styles.NameText}>{avatar?.username?.toUpperCase()}</CustomText>
             <CustomText style={styles.PointsText}>{points}</CustomText>

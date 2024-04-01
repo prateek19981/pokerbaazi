@@ -1,9 +1,10 @@
-import { EmojiPreset as UserInfoEmojiPreset, FlatList, getEmojiImage } from '@utils'
+import { FlatList } from '@utils'
 import React, { memo, useRef } from 'react'
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { styles } from './throwing-objects.styles'
 import { View } from 'react-native'
+import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
 
 interface ThrowingObjectsProps {
   onThrowingObjectPress: any

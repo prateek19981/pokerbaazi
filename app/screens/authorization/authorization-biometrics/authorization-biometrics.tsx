@@ -4,12 +4,13 @@ import { observer } from 'mobx-react-lite'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CustomImage, CustomLottieView, CustomText, SlideToUnlock, SlideToUnlockRef } from '@components'
-import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, getAvatarImage, images } from '@utils'
+import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { ErrorHandler } from '@services'
 
 import { makeStyles } from './authorization-biometrics.styles'
+import { getAvatarImage } from '@assets'
 
 export const AuthorizationBiometrics = observer(() => {
   const { colors, isDark } = useTheme()

@@ -7,11 +7,6 @@ import {
   animateTiming,
   AsyncQueue,
   images,
-  DeckType,
-  getPokerDeckCardFanImage,
-  CardFanType,
-  CardType,
-  getPokerDeckCardImage,
 } from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
@@ -23,6 +18,7 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards-tutorial.styles'
+import { CardFanType, CardType, DeckType, getPokerDeckCardFanImage, getPokerDeckCardImage } from '@assets'
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)

@@ -1,4 +1,4 @@
-import { CardType } from '@utils'
+import { CardType } from '@assets'
 
 export interface PokerTableChatHistoryItemModel {
   seatId: number,

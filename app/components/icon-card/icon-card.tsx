@@ -1,10 +1,11 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, StyleProp, View, ViewStyle } from 'react-native'
 
-import { CardType, DeckType, getPokerDeckCardImage, isNumber } from '@utils'
+import { isNumber } from '@utils'
 import { CustomImage } from '../custom-native-components'
 
 import { styles } from './icon-card.styles'
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 
 interface IconCardProps {
   cardType?: CardType

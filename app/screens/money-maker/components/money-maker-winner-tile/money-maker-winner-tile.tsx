@@ -4,9 +4,10 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomImageBackground, CustomFastText, CustomView, CustomImage, IconAvatar, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { getAvatarIcon, images, convertNumberToCommasKLC } from '@utils'
+import { images, convertNumberToCommasKLC } from '@utils'
 
 import { styles } from './money-maker-winner-tile.styles'
+import { getAvatarIcon } from '@assets'
 
 interface MoneyMakerWinnerTileProps {
   prizeAmount: string

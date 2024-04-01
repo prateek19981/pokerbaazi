@@ -10,7 +10,6 @@ import {
   CustomTouchableOpacity,
   ReanimatedCustomImage,
 } from '@components'
-import { images } from '@utils'
 import Animated, {
   Extrapolation,
   interpolate,
@@ -27,6 +26,7 @@ import { translate } from '@translate'
 import { ContextMenuAction } from 'react-native-context-menu-view'
 import { BadBeatSummaryData, InfoIconCustomData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
+import { getImage, ImageType } from '@assets'
 
 interface BadBeatCounterGameProps {
   badBeatSummaryData: BadBeatSummaryData
@@ -41,7 +41,14 @@ interface BadBeatCounterGameProps {
 
 const TIMING_DURATION = 600
 
-const RunMeterConfig = [
+interface IRunMeterConfig {
+  image: ImageType
+  label: string
+  key: string
+  color: string
+}
+
+const RunMeterConfig: IRunMeterConfig[] = [
   { image: "image_run_meter_very_cold", label: "Ice Cold", key: "iceCold", color: RunMeterColors[0] },
   { image: "image_run_meter_cold", label: "Cold", key: "cold", color: RunMeterColors[1] },
   { image: "image_run_meter_neutral", label: "Neutral", key: "neutral", color: RunMeterColors[2] },
@@ -146,7 +153,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     <View style={styles.StatisticContainer}>
       <View style={styles.BBImageContainer}>
         <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCGiven', true, { message: bbGivenMessage, header: bbGivenHeader }) }}>
-          <CustomImageBackground source={images.image_bb_given} style={styles.BBImage}>
+          <CustomImageBackground source={getImage('image_bb_given')} style={styles.BBImage}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsGiven}
               numberStyle={{ ...styles.BBText, ...styles.BBTextGiven }}
@@ -165,7 +172,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           <InfoField fieldName={'Showdowns'} />
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCReceived', true, { message: bbReceivedMessage, header: bbReceivedHeader }) }}>
-          <CustomImageBackground source={images.image_bb_received} style={styles.BBImage}>
+          <CustomImageBackground source={getImage('image_bb_received')} style={styles.BBImage}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsReceived}
               numberStyle={{ ...styles.BBText, ...styles.BBTextReceived }}
@@ -183,13 +190,13 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
         <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterProgressInnerContainer}>
           <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />
           <View style={styles.RunMeterNeedleContainer}>
-            <ReanimatedCustomImage source={images.image_run_meter_needle} style={[styles.RunMeterNeedle, needleStyle]} />
+            <ReanimatedCustomImage source={getImage('image_run_meter_needle')} style={[styles.RunMeterNeedle, needleStyle]} />
             <Animated.View style={[styles.RunMeterBar, needlePositionStyle]}/>
            </View>
           <View style={styles.RunMeterImagesContainer}>
           {RunMeterConfig.map(item => (
             <View key={item.key}>
-              <CustomImage source={images[item.image]} style={styles.RunMeterNeedleImage} />
+              <CustomImage source={getImage(item.image)} style={styles.RunMeterNeedleImage} />
               <CustomFastText style={[styles.RunMeterLabel, { color: item.color }]}>{item.label}</CustomFastText>
             </View>
           ))}
