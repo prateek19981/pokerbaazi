@@ -25,6 +25,8 @@ const SceneContainerStyle = {
 }
 
 const MainTabs = createMaterialTopTabNavigator()
+let DebugModal = null
+let ResourceUsageModal = null
 
 export const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
@@ -43,11 +45,13 @@ export const SwitchTabsNavigator = observer((props) => {
   }, [store.AuthStore.isLoggedIn])
 
   const DebugModals = useMemo(() => {
-    let DebugModal = null
-    let ResourceUsageModal = null
     if (!Device.isRelease) {
-      DebugModal = getScreen('DebugModal')
-      ResourceUsageModal = getScreen('ResourceUsageModal')
+      if (DebugModal === null) {
+        DebugModal = getScreen('DebugModal')
+      }
+      if (ResourceUsageModal === null) {
+        ResourceUsageModal = getScreen('ResourceUsageModal')
+      }
       return (
         <>
           <DebugModal />

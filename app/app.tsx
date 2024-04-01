@@ -38,6 +38,8 @@ LogBox.ignoreLogs([
   'firebase.perf.HttpMetric'
 ])
 
+let NetworkLogsComponent = null
+
 const apiTraces = new RequestTrace()
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
@@ -174,7 +176,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const NetworkLogs = useMemo(() => {
     if (!Device.isRelease) {
-      const NetworkLogsComponent = getScreen('NetworkLogs')
+      if (NetworkLogsComponent === null) {
+        NetworkLogsComponent = getScreen('NetworkLogs')
+      }
       return <NetworkLogsComponent />
     }
     return null

@@ -164,6 +164,7 @@ const AppModals = observer(() => {
   )
 })
 
+let StoryBookComponent = null
 export const LobbyStackNavigator = !Device.isFull
   ? null
   : observer((props) => {
@@ -171,8 +172,10 @@ export const LobbyStackNavigator = !Device.isFull
 
     const StoryBook = useMemo(() => {
       if (!Device.isRelease && store.DebuggerStore.storyBookEnabled) {
-        const Component = require('../../../storybook/storybook').Storybook
-        return <LobbyStack.Screen name={'Storybook'} getComponent={() => Component} />
+        if (StoryBookComponent === null) {
+          StoryBookComponent = require('../../../storybook/storybook').Storybook
+        }
+        return <LobbyStack.Screen name={'Storybook'} getComponent={() => StoryBookComponent} />
       }
       return null
     }, [store.DebuggerStore.storyBookEnabled])
