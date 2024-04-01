@@ -1,6 +1,5 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { fonts } from '@theme'
-import { ImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -9,7 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    backgroundColor: colors.headerColor
   } as ViewStyle,
 
   HeaderRightComponentContainer: {

@@ -20,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   LeftContainerLarge: {

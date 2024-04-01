@@ -83,7 +83,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     )
   } else {
     return (
-      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.Container, addChipsButtonStyle]} onPress={addPracticeChips}>
+      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.FreeContainer, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
         <View style={styles.AmountContainer}>
           {

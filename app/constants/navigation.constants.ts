@@ -226,7 +226,8 @@ export const FooterTabsMain: TabItemsData = {
 export const FooterTabsFree: TabItemsData = {
   Home: FooterTabsMain.Home,
   Profile: {
-    icon: 'footer-profile',
+    iconActive: 'footer-profile-active',
+    iconInactive: 'footer-profile-inactive',
     label: 'Profile',
     key: 'profile',
   },

@@ -102,7 +102,7 @@ export const HomePracticeGames = props => {
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance={!Device.isFull} addChipsButtonStyle={!Device.isFull ? styles.AddCashButtonFree : null} amountTextStyle={Device.isFull || Device.isSchool ? null : styles.AmountText}/>
-      {!Device.isSchool && <Tooltip
+      {Device.isFull && <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}

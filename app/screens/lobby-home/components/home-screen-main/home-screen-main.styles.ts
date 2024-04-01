@@ -92,7 +92,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddCashButtonFree: {
     backgroundColor: colors.palette.transparent,
-    borderRadius: 4,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.palette.greyB3,
     flexDirection: 'row',

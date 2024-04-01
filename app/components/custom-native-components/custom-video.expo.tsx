@@ -52,6 +52,10 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
     // }
   }))
 
+  const exitFullScreen = () => {
+    videoRef.current?.dismissFullscreenPlayer()
+  }
+
   const onProgress = (event: any) => {
     if (sendVideoProgressEvent) {
       const currentTime = event.currentTime
@@ -84,6 +88,7 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
       onProgress={onProgress}
       onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
       onLoad={onLoad}
+      onFullscreenPlayerWillDismiss={() => { exitFullScreen() }}
       {...rest}
     />
   )

@@ -19,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainerFree: {
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   AddCashButtonFree: {

@@ -14,6 +14,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     minWidth: 120,
   } as ViewStyle,
 
+  FreeContainer: {
+    borderRadius: 20,
+    backgroundColor: colors.palette.red,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
   WalletImage: {
     height: 20,
     width: 20,
@@ -24,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    minWidth: 70,
+    minWidth: 60,
   } as TextStyle,
 
   AmountText: {
@@ -38,13 +46,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 5,
+    marginRight: 4,
   } as ViewStyle,
 
   ChipIcon: {
     width: 23,
     height: 23,
-    marginEnd: 5
   } as ViewStyle,
 
   TableRoundButton: {

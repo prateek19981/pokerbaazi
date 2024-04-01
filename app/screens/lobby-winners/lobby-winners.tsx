@@ -158,7 +158,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        title={Device.isFull ? 'Winners' : ''}
+        title={'Winners'}
         // titleColor={colors.headerTitleColor}
         // avatarImage={specialSeriesEnabled ? '' : avatarImage}
         // containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
