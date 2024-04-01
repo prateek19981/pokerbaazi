@@ -53,11 +53,11 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
       return (<LobbyTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={{ ...getTabOptions(FooterTabsMain.Cashier, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'PokerTV': {
-      return (<LobbyTabs.Screen key={tabItem.name} name="PokerTV" component={Screens.PokerTvHome} options={{ ...getTabOptions(FooterTabsMain.PokerTV, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.pokerTv.name }} />)
+      return (<LobbyTabs.Screen key={tabItem.name} name="PokerTV" getComponent={() => getScreen('PokerTvHome')} options={{ ...getTabOptions(FooterTabsMain.PokerTV, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.pokerTv.name }} />)
     }
     case 'LearnPoker': {
       return (
-        <LobbyTabs.Screen key={tabItem.name} name="PokerTV" component={Screens.PokerTvHome} options={{ ...getTabOptions(FooterTabsMain.LearnPoker, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.learn.name }} />
+        <LobbyTabs.Screen key={tabItem.name} name="PokerTV" getComponent={() => getScreen('PokerTvHome')} options={{ ...getTabOptions(FooterTabsMain.LearnPoker, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.learn.name }} />
       )
     }
     case 'More': {
@@ -205,17 +205,17 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="HomeCashGamesItemModal" getComponent={() => Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
           {store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled ? (
             <>
-              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => Screens.HomePrivateGamesV2} options={styles.mainScreenConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => Screens.HomePrivateGamesJoinTable} options={styles.mainScreenConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => Screens.HomePrivateGamesCreateTable} options={styles.mainScreenConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => Screens.HomePrivateGamesShareTable} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => getScreen('HomePrivateGamesV2')} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => getScreen('HomePrivateGamesJoinTable')} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => getScreen('HomePrivateGamesCreateTable')} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => getScreen('HomePrivateGamesShareTable')} options={styles.mainScreenConfig} />
             </>
           ) : (
             <>
-              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => Screens.HomePrivateGames} options={styles.mainScreenConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
-              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
+              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => getScreen('HomePrivateGames')} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => getScreen('HomePrivateGamesJoinTableModal')} options={styles.baseModalConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => getScreen('HomePrivateGamesCreateTableModal')} options={styles.baseModalConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => getScreen('HomePrivateGamesShareTableModal')} options={styles.baseModalConfig} />
             </>
           )}
           <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
@@ -316,12 +316,12 @@ export const LobbyStackNavigator = !Device.isFull
           ) : null}
 
           { /** Poker TV */ }
-          <LobbyStack.Screen name="PokerTvHome" getComponent={() => Screens.PokerTvHome} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvVideoDetails" getComponent={() => Screens.PokerTvVideoDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvSeriesDetails" getComponent={() => Screens.PokerTvSeriesDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvShorts" getComponent={() => Screens.PokerTvShorts} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => Screens.PokerTvShortsList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => Screens.PokerTvVideosList} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvVideoDetails" getComponent={() => getScreen('PokerTvVideoDetails')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvSeriesDetails" getComponent={() => getScreen('PokerTvSeriesDetails')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
 
           <LobbyStack.Screen name="MoneyMaker" getComponent={() => Screens.MoneyMaker} options={styles.mainScreenConfig} />
 

@@ -3,7 +3,7 @@ import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 
 import { styles } from './poker-modal-game-info.style'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { SnackbarData } from '../../../../models/toaster'
@@ -64,9 +64,9 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
 
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onGameInfoPress}>
-      <CustomText style={[styles.GameInfoText, styles.HandIdText]}>{handId}</CustomText>
-      {table?.newGameEngine && server ? <CustomText style={styles.GameInfoText}>{` ${server}`}</CustomText> : null}
-      {serverLatency ? <CustomText style={[styles.GameInfoText, styles.GameLatencyInfo]}>{` ${serverLatency}ms`}</CustomText> : null}
+      <CustomFastText style={[styles.GameInfoText, styles.HandIdText]}>{handId}</CustomFastText>
+      {(table?.newGameEngine && server) ? <CustomFastText style={styles.GameInfoText}>{` ${server}`}</CustomFastText> : null}
+      {serverLatency ? <CustomFastText style={[styles.GameInfoText, styles.GameLatencyInfo]}>{` ${serverLatency}ms`}</CustomFastText> : null}
     </CustomTouchableOpacity>
   )
 }), () => true)

@@ -25,10 +25,12 @@ import { translate } from '@translate'
 import { ListItem } from './components/list-item/list-item'
 
 import { IMAGE_RATIO, makeStyles } from './home-private-games.style'
-import { CreateButton, InviteCodeJoin, PrivateTablesLoader, WelcomePrivateTables } from './components'
+import { CreateButton } from './components/create-button/create-button'
+import { InviteCodeJoin } from './components/invite-code-join/invite-code-join'
+import { PrivateTablesLoader } from './components/private-tables-loader/private-tables-loader'
+import { WelcomePrivateTables } from './components/welcome-private-table/welcome-private-table'
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { delay, GameLobbyUtils, images } from '@utils'
-import { config } from '@config'
 
 export interface HomePrivateGamesPropsV2 {
   navigation: any
