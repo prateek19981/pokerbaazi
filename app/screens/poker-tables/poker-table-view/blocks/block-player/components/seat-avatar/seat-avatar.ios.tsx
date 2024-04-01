@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } f
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { CustomImage } from '@components'
-import { getAvatarIcon, images } from '@utils'
+import { getAvatarIcon, getAvatarImage, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
@@ -15,7 +15,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const flipProgress = useSharedValue(0, true)
 
   const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
-  const [seatAvatarImage, setSeatAvatarImage] = useState(images[getAvatarIcon(avatar, store)])
+  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar, store)))
   const lbRankRef = useRef(0)
   const avatarIdRef = useRef(0)
 
@@ -30,7 +30,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   })
 
   const setAvatar = useRef((avatarId: number) => {
-    const avatarImage = images[getAvatarIcon(avatarId, store)]
+    const avatarImage = getAvatarImage(getAvatarIcon(avatarId, store))
     avatarIdRef.current = avatarId
     setSeatAvatarImage(avatarImage)
   }).current

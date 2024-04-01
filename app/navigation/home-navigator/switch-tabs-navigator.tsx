@@ -2,7 +2,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import React, { useEffect, useMemo } from 'react'
 import { appOpenScript, Device, hideSplash, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { ErrorHandler, Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
@@ -66,7 +66,6 @@ export const SwitchTabsNavigator = observer((props) => {
 
   useEffect(() => {
     if (store.AuthStore.isLoggedIn) {
-      Sentry.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
       ErrorHandler.setUser({ id: String(store.AuthStore.userId), username: store.AuthStore.userNickname })
     }
   }, [store.AuthStore.isLoggedIn])

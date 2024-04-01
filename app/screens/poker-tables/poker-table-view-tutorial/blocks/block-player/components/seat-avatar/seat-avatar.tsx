@@ -1,14 +1,14 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 
 import { CustomImage } from '@components'
-import { getAvatarIcon, images } from '@utils'
+import { getAvatarIcon, getAvatarImage, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { useStores } from '@models'
 import { View } from 'react-native'
 
 const avatarRing = images.image_frame_avatar
-const defaultAvatarImage = images[getAvatarIcon()]
+const defaultAvatarImage = getAvatarImage(getAvatarIcon())
 
 export interface SeatAvatarRef {
   setAvatar?: (avatarId: number) => void
@@ -34,7 +34,7 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
       Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)
       if (avatarImageRef.current && (avatarId !== avatarValueRef.current)) {
         Logger.log(`setting avatar`)
-        const source = images[getAvatarIcon(avatarId, store)]
+        const source = getAvatarImage(getAvatarIcon(avatarId, store))
         avatarValueRef.current = avatarId
         avatarImageRef.current?.setNativeProps({ source })
       }

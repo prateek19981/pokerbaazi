@@ -28,6 +28,7 @@ import {
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
+import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 
 const LobbyStack = createNativeStackNavigator()
 const LobbyTabs = createBottomTabNavigator()
@@ -150,6 +151,7 @@ const AppModals = observer(() => {
             <EnableNotification/>
             <Screens.HomeNavigationModal />
             <CashierPaymentPending />
+            <TdsDeductionModal />
             <ActiveTableBadge/>
             <Screens.LobbyDrawer />
           </>
@@ -198,11 +200,22 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="HomeCashGamesAof" getComponent={() => Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGamesFlash" getComponent={() => Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGamesItemModal" getComponent={() => Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGames" getComponent={() => Screens.HomePrivateGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
+          {store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled ? (
+            <>
+              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => Screens.HomePrivateGamesV2} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => Screens.HomePrivateGamesJoinTable} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => Screens.HomePrivateGamesCreateTable} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => Screens.HomePrivateGamesShareTable} options={styles.mainScreenConfig} />
+            </>
+          ) : (
+            <>
+              <LobbyStack.Screen name="HomePrivateGames" getComponent={() => Screens.HomePrivateGames} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
+              <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
+            </>
+          )}
           <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeSitAndGo" getComponent={() => Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
@@ -258,6 +271,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierBankAccount" getComponent={() => Screens.CashierBankAccount} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawTransactionSummary" getComponent={() => Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AccountLedger" getComponent={() => Screens.AccountLedger} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TaxLedgerReset" getComponent={() => Screens.TaxLedgerReset} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistory" getComponent={() => Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistorySession" getComponent={() => Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistoryItemModal" getComponent={() => Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
@@ -301,7 +315,12 @@ export const LobbyStackNavigator = !Device.isFull
           { /** Poker TV */ }
           <LobbyStack.Screen name="PokerTvHome" getComponent={() => Screens.PokerTvHome} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvVideoDetails" getComponent={() => Screens.PokerTvVideoDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvVideoListing" getComponent={() => Screens.PokerTvVideoListing} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvSeriesDetails" getComponent={() => Screens.PokerTvSeriesDetails} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShorts" getComponent={() => Screens.PokerTvShorts} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => Screens.PokerTvShortsList} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => Screens.PokerTvVideosList} options={styles.mainScreenConfig} />
+
+          <LobbyStack.Screen name="MoneyMaker" getComponent={() => Screens.MoneyMaker} options={styles.mainScreenConfig} />
 
           { /** Storybook for non-release modes */ }
           {StoryBook}
