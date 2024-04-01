@@ -1,7 +1,6 @@
 import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { avatarImages } from './images-avatars'
 
 const REMOTE_ASSETS_BASE_URL = Device.isRelease ? config.REMOTE_ASSETS_URL : config.REMOTE_ASSETS_URL_STAGING
 
@@ -91,7 +90,6 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  ...avatarImages,
 
   // Common Assets
   'image_games_tournament_prize': getSource(require('../../assets/images/tournament-prize-icon.webp')),
