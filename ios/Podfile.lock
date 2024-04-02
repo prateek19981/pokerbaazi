@@ -1025,23 +1025,23 @@ PODS:
     - GTMSessionFetcher/Core (< 4.0, >= 1.5)
   - GTMSessionFetcher/Core (3.3.1)
   - hermes-engine (0.70.14)
-  - HPWebKit (1.5.1)
-  - hyper-sdk-react (3.0.16):
-    - HyperSDK (= 2.1.30)
+  - HPWebKit (1.5.0)
+  - hyper-sdk-react (3.0.20):
+    - HyperSDK (= 2.1.36)
     - React-Core
-  - HyperKYC (0.20.0):
-    - HyperKYC/Core (= 0.20.0)
-  - HyperKYC/Core (0.20.0):
-    - HyperSnapSDK (= 4.19.0)
+  - HyperKYC (0.21.0):
+    - HyperKYC/Core (= 0.21.0)
+  - HyperKYC/Core (0.21.0):
+    - HyperSnapSDK (= 4.20.0)
     - "MaterialComponents/TextControls+OutlinedTextAreas"
     - "MaterialComponents/TextControls+OutlinedTextFields"
-  - HyperSDK (2.1.30):
-    - JuspaySafeBrowser (= 0.1.78)
-    - Salvator (= 1.0.3)
-  - HyperSnapSDK (4.19.0):
-    - HyperSnapSDK/Core (= 4.19.0)
-  - HyperSnapSDK/Core (4.19.0)
-  - JuspaySafeBrowser (0.1.78)
+  - HyperSDK (2.1.36):
+    - JuspaySafeBrowser (= 0.1.81)
+    - Salvator (= 1.0.5)
+  - HyperSnapSDK (4.20.0):
+    - HyperSnapSDK/Core (= 4.20.0)
+  - HyperSnapSDK/Core (4.20.0)
+  - JuspaySafeBrowser (0.1.81)
   - JWT (3.0.0-beta.14):
     - Base64 (~> 1.1.2)
   - leveldb-library (1.22.3)
@@ -1383,8 +1383,8 @@ PODS:
     - React-Core
   - react-native-flipper (0.164.0):
     - React-Core
-  - react-native-hyperkyc-sdk (0.20.0):
-    - HyperKYC (= 0.20.0)
+  - react-native-hyperkyc-sdk (0.21.0):
+    - HyperKYC (= 0.21.0)
     - React-Core
   - react-native-image-picker (7.0.2):
     - React-Core
@@ -1607,7 +1607,7 @@ PODS:
   - RNZipArchive/Core (6.1.0):
     - React-Core
     - SSZipArchive (~> 2.2)
-  - Salvator (1.0.3)
+  - Salvator (1.0.5)
   - SDWebImage (5.11.1):
     - SDWebImage/Core (= 5.11.1)
   - SDWebImage/Core (5.11.1)
@@ -2156,12 +2156,12 @@ SPEC CHECKSUMS:
   GTMAppAuth: 99fb010047ba3973b7026e45393f51f27ab965ae
   GTMSessionFetcher: 8a1b34ad97ebe6f909fb8b9b77fba99943007556
   hermes-engine: af3982923f6d1af884ece80592bd40be2c62e064
-  HPWebKit: a51058ff8e7bb6207dc83b33bb7918ceeb7ccc8f
-  hyper-sdk-react: 1c39cb6297b452141bcf23814a83e36b11af60f1
-  HyperKYC: 788e3a774469d4da660e1d2927365793a9fd84bf
-  HyperSDK: 5447b52093505ac97cbbc471c064cd8bc7333d5f
-  HyperSnapSDK: 0e3badc299532f909a7db564fe3a9c80e0956c02
-  JuspaySafeBrowser: 33435cefcf2874f7386230005b29c063c4723890
+  HPWebKit: 3be14bc43c6ef6aad1bcc8bdc586a50a224e91d8
+  hyper-sdk-react: a4b604f64a7c2f785a510eae69dba6e6bff8ab3d
+  HyperKYC: f2e400d27633e94a19f8da2f8b742c02827b30ff
+  HyperSDK: 2ef3064f212abb4ab4f766bba431b17bafcf6ba5
+  HyperSnapSDK: 2be03cb1f6d9774a23bdcb419f9ef3bb8861e5f9
+  JuspaySafeBrowser: 0e144664ce747e96675749d36ef1df1ec6da13fb
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   leveldb-library: e74c27d8fbd22854db7cb467968a0b8aa1db7126
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
@@ -2206,7 +2206,7 @@ SPEC CHECKSUMS:
   react-native-document-picker: 3599b238843369026201d2ef466df53f77ae0452
   react-native-fbsdk-next: 42229cf278a44c0f7249179c9b2d084109d8e2bd
   react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
-  react-native-hyperkyc-sdk: 10f745593cf4fd60e2e64e06d5fb2fdba197b5f4
+  react-native-hyperkyc-sdk: 9dbea3fe96bb1ae05e547738fbc5fe2b4197b5f4
   react-native-image-picker: 2e2e82aba9b6a91a7c78f7d9afde341a2659c7b8
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-netinfo: 8a7fd3f7130ef4ad2fb4276d5c9f8d3f28d2df3d
@@ -2266,7 +2266,7 @@ SPEC CHECKSUMS:
   RNSVG: d00c8f91c3cbf6d476451313a18f04d220d4f396
   RNVectorIcons: fcc2f6cb32f5735b586e66d14103a74ce6ad61f8
   RNZipArchive: ef9451b849c45a29509bf44e65b788829ab07801
-  Salvator: 97f82dc7c75b9bb52b41a74ac355c69443a2ecd1
+  Salvator: 90f77a49b9a7e2b512088d0091ba540bdb5de0b1
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   ShieldFraud: 0642f6bcd65f9aed38d9d2696f01b84ad1aa0e03
@@ -2278,6 +2278,6 @@ SPEC CHECKSUMS:
   Yoga: 56413d530d1808044600320ced5baa883acedc44
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: f4cbba8ee867dfc19437bd5c8205eb418ccd2c2f
+PODFILE CHECKSUM: fb3948ebf44e87708b318e45e660a4b0b2191dd7
 
 COCOAPODS: 1.15.2

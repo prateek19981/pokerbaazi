@@ -90,7 +90,7 @@
     "expo-modules-autolinking": "1.0.2",
     "expo-modules-core": "1.0.3",
     "expo-store-review": "6.6.0",
-    "hyper-sdk-react": "3.0.16",
+    "hyper-sdk-react": "^3.0.20",
     "i18n-js": "4.4.3",
     "lodash": "4.17.21",
     "lottie-react-native": "6.7.0",
@@ -231,5 +231,6 @@
     "sharp-cli": "4.1.1",
     "solidarity": "3.0.4",
     "typescript": "5.2.2"
-  }
+  },
+  "hyperSdkIOSVersion": "2.1.36"
 }
