@@ -41,7 +41,8 @@ export const WalletTransactionModel = types
     fetchDynamicTab: true,
     totalRecordDetails: null,
     apiError: false,
-    latestApiCallTime: 0
+    latestApiCallTime: 0,
+    isModalVisible: false
   }))
   .actions((self) => ({
     toggleRevertStatus: (status: boolean) => {
@@ -50,6 +51,12 @@ export const WalletTransactionModel = types
 
     updateTotalPages: (transactionType, totalPages) => {
       self.totalPages = { ...self.totalPages, [transactionType]: totalPages }
+    },
+
+    setIsModalVisible: (value: boolean) => {
+      if (self.isModalVisible !== value) {
+        self.isModalVisible = value
+      }
     },
 
     updateTransactionData: (transactionType, transactionItems, pendingTransactions) => {

@@ -4,7 +4,7 @@ import { DIALOG_STATE, NUDGE_INITIATED_DATE, PaymentStatus, SNACKBAR_STATUS, Tra
 import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Device, TRACK_EVENTS, delay, getDateDiffInMilliseconds, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, getDateDiffInMilliseconds, trackEventCleverTap } from '@utils'
 import { TUTORIAL_START_SCREEN } from '@screens'
 
 export const CashierModel = types
@@ -85,7 +85,7 @@ export const CashierModel = types
         }
 
         if (id && self.closedTransactionIds.includes(id)) {
-          const closedId = self.withdrawTransactionIds.filter((item) => item !== id)
+          const closedId = self.closedTransactionIds.filter((item) => item !== id)
           self.closedTransactionIds = closedId.length > 0 ? cast([...closedId]) : cast([])
         }
       })
@@ -152,7 +152,7 @@ export const CashierModel = types
         const depositId = []
         const pendingDeposits = { ...self.pendingDeposits };
 
-        (balances.pending_deposit.list.forEach((pendingDeposit, idx) => {
+        (balances.pending_deposit.list.forEach((pendingDeposit) => {
           depositId.push(pendingDeposit?.txnid)
           if (!pendingDeposits[pendingDeposit?.txnid]) {
             pendingDeposits[pendingDeposit.txnid] = {
@@ -271,19 +271,16 @@ export const CashierModel = types
         if (!fetchTaxLedgerResetDetails) {
           self.tdsDeductionDetailsFetched = true
         }
-        const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }, fetchTaxLedgerResetDetails && { key: 'is_tds_deducted_fy', value: true }]
-
-        const withdrawPayload = [{ key: 'balance_types', value: 'pending_withdraws' }]
+        const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }, { key: 'balance_types', value: 'pending_withdraws,commission,practice,real,fpp_bonus,pending_deposit' }, fetchTaxLedgerResetDetails && { key: 'is_tds_deducted_fy', value: true }]
         const data = yield Api.getCashierBalancesV2(payload)
-        const withdrawdata = yield Api.getCashierBalancesV2(withdrawPayload)
         self.isLoading = false
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           self.updateCashierDetails(data.msg.response.data)
         }
         self.tdsDeductionDetailsFetched = true
-        if (withdrawdata.msg.response) {
-          self.updateWithdrawDetails(withdrawdata.msg.response.data.pending_withdraws)
+        if (data.msg.response) {
+          self.updateWithdrawDetails(data.msg.response.data.pending_withdraws)
 
         } else {
           self.rootStore.ToasterStore.showSnackbar({
@@ -422,14 +419,13 @@ export const CashierModel = types
             self.withdrawTransactionData = withdrawTransaction
           }
         }
-
         if (Object.keys(self.withdrawTransactionData).length === 0 && Object.keys(self.depositTransactionData).length === 0) {
           self.depositTransactionData = depositTransaction
           self.withdrawTransactionData = withdrawTransaction
         }
 
       } catch (error) {
-        self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
+        // self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       }
     }),
 

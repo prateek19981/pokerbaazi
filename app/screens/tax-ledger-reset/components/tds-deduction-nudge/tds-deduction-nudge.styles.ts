@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean, carousalVisible: boolea
   },
 
   ShadowStyle: {
-    shadowOpacity: Device.isIOS ? 0.1 : 0.05,
+    shadowOpacity: Device.isIOS ? 0.1 : 0.02,
   } as ViewStyle,
 
   NudgeWrapper: {

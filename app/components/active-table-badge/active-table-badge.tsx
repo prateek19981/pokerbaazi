@@ -36,7 +36,7 @@ const NormalScreens = [
   ...POKER_SCHOOL_SCREENS,
   'CashierOffers', // Deposit Offers
   'DrawerMyCareer', // My Career
-  'Deposits', 'Withdrawals', 'Fantasy Cricket', 'Commission', 'TDS', 'Bonus', 'Rewards', 'Tournament Figures', // My Transactions
+  'CashierTransactions', // My Transactions
   'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
   LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
   HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
@@ -116,7 +116,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isFiltersVisible =
     store.HomeCashGamesGroupsStore.isFilterModalVisible ||
     store.HomeTourneysListStore.isFilterModalVisible ||
-    store.PersonalisedTargetStore.isFilterModalVisible
+    store.PersonalisedTargetStore.isFilterModalVisible ||
+    store.WalletTransactionStore.isModalVisible
   const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !store.isTableFocused
 
   const openGameTables = useCallback(() => {

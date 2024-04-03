@@ -159,7 +159,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   return (
     <View style={containerStyle || styles.DepositContainerStatus}>
       <View style={styles.DepositRequestedContainer}>
-        <CustomText style={styles.GstApplicableHeading}>Deposit Request</CustomText>
+        <CustomText style={styles.GstApplicableHeading}>Add to PB Wallet</CustomText>
         <CustomView style={styles.TaxComputationIndex}>
           <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
         </CustomView>

@@ -60,7 +60,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
               </CustomView>
             </>)}
           </>
-            : <><CustomText style={styles.AmountAddedText}>{'Deposit Request'}</CustomText>
+            : <><CustomText style={styles.AmountAddedText}>{'Add to PB Wallet'}</CustomText>
             <CustomView style={styles.TaxComputationIndex}>
               <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
             </CustomView>

@@ -131,6 +131,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       revertDetails.current = { transId, transactionType, type }
       setIsVisibleRevertModal(true)
       setShowRevertModal(true)
+      store.WalletTransactionStore.setIsModalVisible(true)
     } else {
       onRevert(transId, transactionType, type)
     }
@@ -168,12 +169,14 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     setIsVisibleRevertModal(false)
     setTimeout(() => {
       setShowRevertModal(false)
+      store.WalletTransactionStore.setIsModalVisible(false)
     }, 1000)
   }
 
   const closeFilterModal = () => {
     setTimeout(() => {
       setIsVisibleFilterModal(false)
+      store.WalletTransactionStore.setIsModalVisible(false)
     }, 250)
   }
 
@@ -183,6 +186,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     setTimeout(() => {
       setShowDownloadModal(false)
       setIsDownloadSuccess(false)
+      store.WalletTransactionStore.setIsModalVisible(false)
     }, 250)
   }
 
@@ -259,6 +263,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         filters={CASHIER_TRANSACTIONS_FILTERS}
         onViewAllFiltersPress={() => {
           setIsVisibleFilterModal(true)
+          store.WalletTransactionStore.setIsModalVisible(true)
         }}
         filterDetails={{ applyFilter }}
         mainFilterTitle={'Filter'}
@@ -275,6 +280,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
           onPressDownload={() => {
             setIsVisibleDownloadModal(true)
             setShowDownloadModal(true)
+            store.WalletTransactionStore.setIsModalVisible(true)
           }}
         />
       )}

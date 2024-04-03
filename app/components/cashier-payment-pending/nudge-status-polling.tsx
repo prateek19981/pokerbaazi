@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 const NudgeStatusPolling = observer(() => {
   const store = useStores()
   const { withdrawTransactionIds, depositTransactionIds } = store.CashierStore
-  const { homeScreenFocused } = store.AppStateStore
+  const { homeScreenFocused, showPendingTransactionModal } = store.AppStateStore
   const { account } = store.UserStore
 
   const timer = useRef(null)
@@ -36,7 +36,7 @@ const NudgeStatusPolling = observer(() => {
     } else {
       stopPaymentStatusPolling()
     }
-  }, [withdrawTransactionIds.length, depositTransactionIds.length, homeScreenFocused, account.upiStatus, account.bankStatus])
+  }, [withdrawTransactionIds.length, depositTransactionIds.length, homeScreenFocused, account.upiStatus, account.bankStatus, showPendingTransactionModal])
 
   return null
 })

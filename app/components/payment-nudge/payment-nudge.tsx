@@ -1,4 +1,3 @@
-import { useNavigation } from '@react-navigation/native'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { NudgeV2, TinyCarouselReanimated } from '@components'
@@ -8,24 +7,22 @@ import { useTheme } from '@theme'
 import { TRACK_EVENTS, getMillis, trackEventCleverTap } from '@utils'
 import { CustomLinearGradient } from '../../components/custom-linear-gradient'
 
-import { makeStyles } from './payment-nudge.styles'
 import { TdsDeductionNudge } from '../../screens/tax-ledger-reset/components/tds-deduction-nudge/tds-deduction-nudge'
+import { makeStyles } from './payment-nudge.styles'
 
 interface PaymentNudgeProps {
   transactions: any[]
   depositTimeout: number
-onCloseNudgePress: any
   isAppMinimized: boolean
   onNudgePress: any
   onRevertPress: FunctionType
 }
 
-export const NudgeItem = ({ carousalVisible, pendingTransaction, depositTimeout, currentTimestamp, onCloseNudgePress, onNudgePress, onRevertPress }) => {
+export const NudgeItem = ({ onCloseNudge, carousalVisible, pendingTransaction, depositTimeout, currentTimestamp, onNudgePress, onRevertPress }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   const store = useStores()
-  const navigation = useNavigation()
 
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
@@ -61,7 +58,7 @@ export const NudgeItem = ({ carousalVisible, pendingTransaction, depositTimeout,
       ? trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_RETRY_CLOSE_CLICK, store.AuthStore)
       : trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_PROCESSING_CLOSED_CLICK, store.AuthStore)
     store.CashierStore.addClosedTransactionId(pendingTransaction?.txnid)
-
+    onCloseNudge(pendingTransaction?.txnid)
   }
 
   useEffect(() => {
@@ -72,18 +69,22 @@ export const NudgeItem = ({ carousalVisible, pendingTransaction, depositTimeout,
 
   return (
     <NudgeV2
-    carousalVisible={carousalVisible}
+      carousalVisible={carousalVisible}
       title={
-        transactionType === TransactionType.WITHDRAWALS && paymentStatus === PaymentStatus.REJECTED && pendingTransaction?.previousStatus === PaymentStatus.PENDING
-          ? nudgePaymentStatus.rejectedTitle : nudgePaymentStatus.title}
+        transactionType === TransactionType.WITHDRAWALS &&
+        paymentStatus === PaymentStatus.REJECTED &&
+        pendingTransaction?.previousStatus === PaymentStatus.PENDING
+          ? nudgePaymentStatus.rejectedTitle
+          : nudgePaymentStatus.title
+      }
       pendingTransaction={pendingTransaction}
-      actionText={(isPending && totalSecondsRemaining > 0) ? time : ''}
+      actionText={isPending && totalSecondsRemaining > 0 ? time : ''}
       onClose={onClosePress}
       containerStyle={styles.UpdateNudgeContainer}
-
       onContainerPress={onNudgePress}
       onRevert={() => {
-        onRevertPress() }}
+        onRevertPress()
+      }}
       revertTab={
         pendingTransaction?.transactionType === TransactionType.WITHDRAWALS &&
         pendingTransaction?.processType === WithdrawalType.NORMAL &&
@@ -93,33 +94,34 @@ export const NudgeItem = ({ carousalVisible, pendingTransaction, depositTimeout,
   )
 }
 export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) => {
-  const { transactions, depositTimeout, isAppMinimized, onCloseNudgePress, onNudgePress, onRevertPress } = props
+  const { transactions, depositTimeout, isAppMinimized, onNudgePress, onRevertPress } = props
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-
+  const carouselRef = useRef(null)
   const timer = useRef(null)
   const [currentTimestamp, setCurrentTimeStamp] = useState(Date.now())
+  const [activeIndex, setActiveIndex] = useState(0)
+
   useEffect(() => {
-
     timer.current = setInterval(() => {
-
       setCurrentTimeStamp(Date.now())
     }, 1000)
-
   }, [])
 
   const renderItem = useCallback(
-    ({ item: pendingTransaction, carousalVisible }) => {
+    ({ item: pendingTransaction, carousalVisible, onCloseNudge }) => {
       if (pendingTransaction?.type === 'TDS_DEDUCTION_PRE_NUDGE') {
         return <TdsDeductionNudge carousalVisible={carousalVisible} />
       }
       return (
         <NudgeItem
-        carousalVisible={carousalVisible}
-        onRevertPress={() => { onRevertPress(pendingTransaction) }}
+        onCloseNudge={onCloseNudge}
+          carousalVisible={carousalVisible}
+          onRevertPress={() => {
+            onRevertPress(pendingTransaction)
+          }}
           pendingTransaction={pendingTransaction}
-          onCloseNudgePress={onCloseNudgePress}
           currentTimestamp={currentTimestamp}
           depositTimeout={depositTimeout}
           onNudgePress={() => onNudgePress(pendingTransaction)}
@@ -129,25 +131,38 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) 
     [currentTimestamp, isAppMinimized],
   )
 
+  useEffect(() => {
+    setActiveIndex(carouselRef.current?.getCurrentIndex())
+  }, [carouselRef.current?.getCurrentIndex()])
+
+  const onCloseNudge = (id) => {
+    const filterArr = transactions.filter(item => item.txnid === id && transactions[transactions.length - 1].txnid === id)
+    if (filterArr.length > 0) {
+      carouselRef.current?.prev()
+    }
+  }
   if (!transactions?.length) return null
 
   return (
     <CustomLinearGradient
-    start={{ x: 0, y: 0 }}
-    end={{ x: 0, y: 1 }}
-    colors={[colors.palette.white00, colors.palette.white]}
-    style={styles.CarousalContainer}>
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      colors={[colors.palette.white00, colors.palette.white]}
+      style={styles.CarousalContainer}
+    >
       <TinyCarouselReanimated
-          items={transactions}
-          renderItem={({ item }) => renderItem({ item, carousalVisible: true })}
-          autoplay={false}
-          showPaginationDots={transactions.length > 1}
-          paginationStyle={styles.PaginationDots}
-          height={78}
-          loop={false}
-          paginationDotActiveScale={1.2}
-          paginationDotInactiveScale={0.9}
-        />
+        carouselRef={carouselRef}
+        items={transactions}
+        renderItem={({ item }) => renderItem({ item, carousalVisible: true, onCloseNudge })}
+        autoplay={false}
+        showPaginationDots={transactions.length > 1}
+        paginationStyle={styles.PaginationDots}
+        height={78}
+        loop={false}
+        paginationDotActiveScale={1.2}
+        paginationDotInactiveScale={0.9}
+        activeIndex={activeIndex}
+      />
     </CustomLinearGradient>
   )
 }

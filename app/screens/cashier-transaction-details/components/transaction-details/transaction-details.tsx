@@ -952,7 +952,7 @@ export const TransactionDetails = (props) => {
         </CardView>
       )}
 
-      {isSubTypeWithdraw && isTransactionInProgress(status) && transactionDetails.withdrawType === WithdrawalType.NORMAL && (
+      {isSubTypeWithdraw && statusConfig.showRevert && !transaction.isFraud && transactionDetails.withdrawType === WithdrawalType.NORMAL && (
         <CardView style={styles.BottomCTAContainer}>
           {
             <CustomTouchableOpacity style={styles.RepeatButton} onPress={onRevert}>

@@ -23,7 +23,7 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
   } as ViewStyle,
 
   ShadowStyle: {
-    shadowOpacity: Device.isIOS ? 0.1 : 0.1,
+    shadowOpacity: Device.isIOS ? 0.1 : 0.02,
   } as ViewStyle,
   GreenAmount: { color: colors.palette.green0F, } as TextStyle,
 

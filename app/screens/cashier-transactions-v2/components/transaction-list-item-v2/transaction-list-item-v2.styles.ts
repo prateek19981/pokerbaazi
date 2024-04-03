@@ -250,6 +250,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   LBTitle: {
+    textTransform: 'capitalize',
     marginLeft: 4,
     color: colors.palette.black212,
     fontSize: 12,

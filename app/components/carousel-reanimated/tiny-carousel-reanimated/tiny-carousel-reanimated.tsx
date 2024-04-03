@@ -40,6 +40,8 @@ export interface TinyCarouselReanimatedComponentProps {
   paginationDotActiveScale?: number
   paginationDotInactiveScale?: number
   panGestureHandlerProps?: Partial<Omit<PanGestureHandlerProps, "onHandlerStateChange" | "enabled">>
+  carouselRef?: any,
+  activeIndex?: number
 }
 
 const LEADERBOARD_TYPE = [
@@ -96,7 +98,9 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     paginationDotStyle = {},
     paginationDotActiveScale = 1.5,
     paginationDotInactiveScale = 0.9,
-    panGestureHandlerProps
+    panGestureHandlerProps,
+    carouselRef,
+    activeIndex
   } = props
 
   const itemHeight = height || (width / 5)
@@ -148,6 +152,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
       return (
         <>
           <ReanimatedCarousel
+           ref={carouselRef}
             panGestureHandlerProps={panGestureHandlerProps}
             loop={loop}
             width={Device.screenWidth}
@@ -171,6 +176,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
                 activeOpacity={paginationActiveOpacity}
                 inactiveOpacity={paginationInactiveOpacity}
                 dotStyle={paginationDotStyle}
+                activeIndex={activeIndex}
               />
             </View>
           ) : null}

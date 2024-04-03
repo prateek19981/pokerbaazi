@@ -237,7 +237,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     PaginationDots: {
       position: 'absolute',
-      bottom: Device.isIOS ? Device.insetBottom : Device.insetBottom + 28,
+      bottom: Device.isIOS ? Device.insetBottom + 4 : Device.insetBottom + 28,
       right: 0,
       left: 0,
     } as ViewStyle,

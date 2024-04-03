@@ -120,7 +120,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
   const styles = makeStyles(colors, isDark)
 
   const [showRupeeIcon, setShowRupeeIcon] = useState<boolean>(false)
-  const [showLessAmountErrorMessage, setShowLessAmountErrorMessage] = useState<boolean>(false)
+  const [showLessAmountErrorMessage, setShowLessAmountErrorMessage] = useState<boolean>(amount > 0)
   const [commaSepratedAmount, setCommaSepratedAmount] = useState(getCommaSeparatedAmount(amount + ''))
 
   const { appliedDepositCode, minDepositForAppliedCode, amountSuggestions, gatewayFee, depositLimits, gstRate, gstRefundRate, userGstCollectionRate } = store.PaymentStore

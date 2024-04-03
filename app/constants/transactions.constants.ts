@@ -597,13 +597,13 @@ export const CASHIER_TRANSACTIONS_FILTERS = [
   { title: TransactionsConfig[TransactionType.ALL].title, key: TransactionType.ALL, enabled: true, order: 1, width: 39 },
   { title: TransactionsConfig[TransactionType.DEPOSIT].title, key: TransactionType.DEPOSIT, enabled: true, order: 2, width: 72 },
   { title: TransactionsConfig[TransactionType.WITHDRAWALS].title, key: TransactionType.WITHDRAWALS, enabled: true, order: 3, width: 92 },
-  { title: TransactionsConfig[TransactionType.BONUS].title, key: TransactionType.BONUS, enabled: true, order: 4, width: 58 },
-  { title: TransactionsConfig[TransactionType.CASHBACK].title, key: TransactionType.CASHBACK, enabled: true, order: 5, width: 76 },
+  { title: TransactionsConfig[TransactionType.GAMEPLAY].title, key: TransactionType.GAMEPLAY, enabled: true, order: 4, width: 78 },
+  { title: TransactionsConfig[TransactionType.BONUS].title, key: TransactionType.BONUS, enabled: true, order: 5, width: 58 },
+  { title: TransactionsConfig[TransactionType.CASHBACK].title, key: TransactionType.CASHBACK, enabled: true, order: 6, width: 76 },
   // { title: TransactionsConfig[TransactionType.TDS].title, key: TransactionType.TDS, enabled: true, order: 6 },
   { title: TransactionsConfig[TransactionType.LEADERBOARD].title, key: TransactionType.LEADERBOARD, enabled: true, order: 7, width: 94 },
   { title: TransactionsConfig[TransactionType.REWARDS].title, key: TransactionType.REWARDS, enabled: true, order: 8, width: 71 },
   { title: TransactionsConfig[TransactionType.TOURNEY_WIN_REFUND].title, key: TransactionType.TOURNEY_WIN_REFUND, enabled: true, order: 9, width: 130 },
-  { title: TransactionsConfig[TransactionType.GAMEPLAY].title, key: TransactionType.GAMEPLAY, enabled: true, order: 10, width: 78 },
   { title: TransactionsConfig[TransactionType.PERSONALISED_TARGET].title, key: TransactionType.PERSONALISED_TARGET, enabled: true, order: 11, width: 131 }
 ]
 

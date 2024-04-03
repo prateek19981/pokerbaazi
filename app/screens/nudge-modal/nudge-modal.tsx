@@ -19,7 +19,7 @@ import {
   Icon,
   StatusStepper,
   TinyCarouselReanimated,
-  TransactionCtaModal
+  TransactionCtaModal,
 } from '@components'
 import {
   DEPOSIT_TIMEOUT,
@@ -28,34 +28,23 @@ import {
   PaymentStatus,
   TransactionType,
   WithdrawalType,
-  getTransactionStatusConfig
+  getTransactionStatusConfig,
 } from '@constants'
 import { useNavigation } from '@react-navigation/core'
-import {
-  DATE_FORMAT,
-  Device,
-  ScrollView,
-  TIME_HANDS,
-  TRACK_EVENTS,
-  addWithDate,
-  getMillis,
-  trackEventCleverTap,
-  transformDateTime
-} from '@utils'
+import { DATE_FORMAT, Device, TIME_HANDS, TRACK_EVENTS, addWithDate, getMillis, trackEventCleverTap, transformDateTime } from '@utils'
 
 import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
 
-import { TouchableOpacity } from '@gorhom/bottom-sheet'
 import moment from 'moment'
 import RepeatIcon from '../cashier-transaction-details/assets/repeat-icon.svg'
 import { makeStyles } from './nudge-modal.styles'
 import { RenderAmountDetails } from './render-amount-details'
 
- interface ModalProps {
+interface ModalProps {
   transactions: any
   onClose: any
   onRevert?: FunctionType
-  }
+}
 
 export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: ModalProps) => {
   const { transactions } = props
@@ -80,7 +69,6 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
       props.onClose()
       store.AppStateStore.setNudgeModalData({})
     }, 300)
-
   }).current
 
   const onBackPress = useRef(() => {
@@ -178,7 +166,11 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
     const isReverted = paymentStatus === PaymentStatus.REVERTED
 
     const isPending = paymentStatus === PaymentStatus.PENDING || paymentStatus === PaymentStatus.IN_PROCESS
-    const isFailed = paymentStatus === PaymentStatus.FAILED || paymentStatus === PaymentStatus.REJECTED || paymentStatus === PaymentStatus.REFUND_INITIATED || paymentStatus === PaymentStatus.REFUND_SUCCESS
+    const isFailed =
+      paymentStatus === PaymentStatus.FAILED ||
+      paymentStatus === PaymentStatus.REJECTED ||
+      paymentStatus === PaymentStatus.REFUND_INITIATED ||
+      paymentStatus === PaymentStatus.REFUND_SUCCESS
     const isSuccess = paymentStatus === PaymentStatus.SUCCESS
     const transactionType = item?.transactionType
     const withdrawalType = item?.processType
@@ -205,18 +197,26 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
       // desc: PaymentNudgeConfig[paymentStatus]?.desc?.replace('__AMOUNT__', convertNumberToCommasKLC(pendingTransaction.amount)),
     }
 
+    const stopTimer = () => {
+      clearInterval(timer.current)
+      timer.current = null
+    }
     const copiedTimer = useRef(null)
     const [currentTimestamp, setCurrentTimeStamp] = useState(Date.now())
     useEffect(() => {
-      if ((isPending && withdrawalType === WithdrawalType.INSTANT && !item?.isRefunded) ||
-      (isPending && transactionType === TransactionType.DEPOSIT)) {
+      if (
+        (isPending && withdrawalType === WithdrawalType.INSTANT && !item?.isRefunded) ||
+        (isPending && transactionType === TransactionType.DEPOSIT)
+      ) {
         timer.current = setInterval(() => {
           setCurrentTimeStamp(Date.now())
         }, 1000)
+      } else {
+        stopTimer()
       }
+
       return () => {
-        clearInterval(timer.current)
-        timer.current = null
+        stopTimer()
       }
     }, [])
     const depositTimeout = store.AppStaticConfigStore?.cashierConfig?.depositTimeout || DEPOSIT_TIMEOUT
@@ -264,10 +264,9 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
 
     const showDepositTxnId = isFailed && transactionType === TransactionType.DEPOSIT && item?.paymentGatewayTxnId
     return (
-      <TouchableOpacity onPress={onModalHide} activeOpacity={1} style={styles.parentView}>
-        <TouchableOpacity activeOpacity={1} style={[styles.Container, showBlur && styles.ContainerBlur]}>
+      <CustomTouchableOpacity onPress={onModalHide} activeOpacity={1} style={styles.parentView}>
+        <CustomTouchableOpacity activeOpacity={1} style={[styles.Container, showBlur && styles.ContainerBlur]}>
           <View>
-            <ScrollView>
               <View>
                 <View style={styles.Header}>
                   <View style={styles.Nudge} />
@@ -284,16 +283,21 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                     autoPlay={true}
                   />
                 )}
-                <CustomFastText style={styles.PaymentStatusText}>{
-                 transactionType === TransactionType.WITHDRAWALS && paymentStatus === PaymentStatus.REJECTED && item?.previousStatus === PaymentStatus.PENDING
-                   ? nudgePaymentStatus.rejectedTitle : nudgePaymentStatus.title}</CustomFastText>
+                <CustomFastText style={styles.PaymentStatusText}>
+                  {transactionType === TransactionType.WITHDRAWALS &&
+                  paymentStatus === PaymentStatus.REJECTED &&
+                  item?.previousStatus === PaymentStatus.PENDING
+                    ? nudgePaymentStatus.rejectedTitle
+                    : nudgePaymentStatus.title}
+                </CustomFastText>
                 <CustomFastText style={styles.PaymentDateText}>{transactionDateAndTime}</CustomFastText>
                 {transactionType === TransactionType.WITHDRAWALS && withdrawalType !== WithdrawalType.INSTANT && !isReverted ? (
                   <StatusStepper
-                  transactionTimeout={transactionTimeout}
-                  previousStatus={item?.previousStatus}
-                  paymentStatus={item?.paymentStatus}
-                  processedDate={processedDate} />
+                    transactionTimeout={transactionTimeout}
+                    previousStatus={item?.previousStatus}
+                    paymentStatus={item?.paymentStatus}
+                    processedDate={processedDate}
+                  />
                 ) : null}
                 {(isPending && withdrawalType === WithdrawalType.INSTANT) ||
                 (withdrawalType === WithdrawalType.NORMAL && transactionTimeout && isPending) ||
@@ -310,31 +314,34 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                           : { backgroundColor: colors.palette.orange242 },
                     ]}
                   >
-
-                    <View
-                      style={[styles.AlignStart, showTimerComponent ? styles.Width75 : styles.Width100]}
-                    >
-                      {showDepositTxnId && <View style={styles.DepositIdContainer}>
-                        <CustomText style={styles.FailedTxnID}>Transaction ID: {item?.paymentGatewayTxnId}</CustomText>
-                        <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
-                          <CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
-                          {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
-                        </CustomTouchableOpacity>
-                      </View>}
-                      {showDepositTxnId && <View style={styles.DashContainer}>
-                        {Array(40)
-                          .fill(0)
-                          .map((_, i) => (
-                            <View key={`dash-${i}`} style={styles.Dash} />
-                          ))}
-                      </View>}
+                    <View style={[styles.AlignStart, showTimerComponent ? styles.Width75 : styles.Width100]}>
+                      {showDepositTxnId && (
+                        <View style={styles.DepositIdContainer}>
+                          <CustomText style={styles.FailedTxnID}>Transaction ID: {item?.paymentGatewayTxnId}</CustomText>
+                          <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
+                            <CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+                            {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
+                          </CustomTouchableOpacity>
+                        </View>
+                      )}
+                      {showDepositTxnId && (
+                        <View style={styles.DashContainer}>
+                          {Array(40)
+                            .fill(0)
+                            .map((_, i) => (
+                              <View key={`dash-${i}`} style={styles.Dash} />
+                            ))}
+                        </View>
+                      )}
 
                       <CustomText style={[styles.pendingMsgText, showTimerComponent ? styles.LeftAlignText : {}]}>
                         {isPending &&
                         withdrawalType === WithdrawalType.INSTANT &&
                         (item?.discountAppliedOnFeeAmount === 0 || item?.isRefunded)
                           ? nudgePaymentStatus.descWithoutFee
-                          : transactionType === TransactionType.WITHDRAWALS && paymentStatus === PaymentStatus.REJECTED && item?.previousStatus === PaymentStatus.PENDING
+                          : transactionType === TransactionType.WITHDRAWALS &&
+                            paymentStatus === PaymentStatus.REJECTED &&
+                            item?.previousStatus === PaymentStatus.PENDING
                             ? nudgePaymentStatus.rejectedDesc
                             : showDepositTxnId
                               ? nudgePaymentStatus.descWithID
@@ -357,7 +364,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                   isSuccess={isSuccess}
                   isPending={isPending}
                 />
-                {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && (
+                {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud && (
                   <View>
                     <CustomTouchableOpacity onPress={() => navigateToDetail(item)} style={styles.ViewDetailContainer}>
                       <CustomText style={styles.ViewDetailText}>View Details</CustomText>
@@ -367,11 +374,10 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                   </View>
                 )}
 
-                {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING
+                {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud
                   ? RevertButton
                   : ViewDetailButton(item)}
               </View>
-            </ScrollView>
             {showRevertModal && (
               <TransactionCtaModal
                 tag={'CashierTransactionRevertDialogue'}
@@ -387,8 +393,8 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
               />
             )}
           </View>
-        </TouchableOpacity>
-      </TouchableOpacity>
+        </CustomTouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

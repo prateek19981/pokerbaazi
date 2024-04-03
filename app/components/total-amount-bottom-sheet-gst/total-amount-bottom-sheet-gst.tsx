@@ -176,7 +176,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
           <View style={styles.DepositSummaryContianer}>
             <View style={styles.DefaultSummaryContainer}>
               <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
-                Deposit Request
+                Add to PB Wallet
               </CustomText>
               <CustomView style={styles.TaxComputationIndex}>
                 <CustomText style={styles.TaxComputationIndexText}>A</CustomText>

@@ -1,6 +1,5 @@
-import { PokerSchoolWelcomeModal } from '@components'
-import React from 'react'
-import { View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Animated, View } from 'react-native'
 
 import { useTheme } from '@theme'
 import { DATE_FORMAT, TIME_HANDS, addWithDate, transformDateTime } from '@utils'
@@ -57,7 +56,6 @@ function standardTimeout(processedDate, currentDate): boolean {
 
 export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
   const { carousalVisible, title, actionText, containerStyle, showLoader, onContainerPress, onClose, revertTab, pendingTransaction } = props
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(carousalVisible, colors, isDark, revertTab, pendingTransaction?.processType === WithdrawalType.INSTANT)
   const date = pendingTransaction?.createdDate
@@ -68,55 +66,93 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
 
   const processedStandardDate = moment(date).add(1, TIME_HANDS.DAYS).hour(23).minute(59)
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
+  const [initiateAnimation, setInitiateAnimation] = useState(false)
+  const translateYAnim = useRef(new Animated.Value(0)).current
+
+  useEffect(() => {
+    if (initiateAnimation) {
+
+      Animated.timing(
+        translateYAnim,
+        {
+          toValue: -400,
+          duration: 500,
+          useNativeDriver: true,
+        }
+
+      ).start(() => {
+        translateYAnim.setValue(0)
+        setInitiateAnimation(false)
+        onClose()
+
+      })
+
+    }
+  }, [initiateAnimation])
+
   return (
-    <View style={styles.ParentContainer}>
+    <Animated.View style={[styles.ParentContainer, { transform: [{ translateX: translateYAnim }], }]}>
       <CustomShadowedView style={styles.ShadowStyle}>
-        <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
+        <CustomTouchableOpacity
+          style={[styles.NudgeContainer, containerStyle]}
+          onPress={onContainerPress}
+          activeOpacity={1}
+        >
           {showLoader ? (
             <NudgeLoader styles={styles} />
           ) : (
-            <View style={styles.NudgeWrapper}>
-              {(pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
-              pendingTransaction?.processType === WithdrawalType.INSTANT) && actionText !== '' ? (
-                <TimerContainer style={styles.TimerContainer} />
-                  ) : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS &&
-                  pendingTransaction?.processType === WithdrawalType.NORMAL && !transactionTimeout ? (
-                <DateContainer style={styles.TimerContainer} />
-                      ) : null}
-              <CustomText style={styles.TimerTextStyle}>
-                {(pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
-                pendingTransaction?.processType === WithdrawalType.INSTANT)
-                  ? actionText
-                  : !transactionTimeout ? 'Processed by ' + processedDate + ', 11:00 PM' : ''}
-              </CustomText>
 
-              <View style={styles.NudgeTextContainer}>
-                <View style={styles.rowStyle}>
-                <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
-                <RightArrow/>
-                </View>
-                <CustomText style={styles.PaymentNudgeDesc}>{transactionDateAndTime}</CustomText>
-              </View>
-              <View style={styles.CenteredRow}>
-                <CustomText style={[styles.PaymentAmount, pendingTransaction?.transactionType === TransactionType.DEPOSIT ? styles.GreenAmount : {}]}>
-                  {'\u20B9'}
-                  {Number(pendingTransaction?.amount)}
+              <View style={styles.NudgeWrapper}>
+                {(pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
+                  pendingTransaction?.processType === WithdrawalType.INSTANT) &&
+                actionText !== '' ? (
+                  <TimerContainer style={styles.TimerContainer} />
+                    ) : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS &&
+                  pendingTransaction?.processType === WithdrawalType.NORMAL &&
+                  !transactionTimeout ? (
+                  <DateContainer style={styles.TimerContainer} />
+                        ) : null}
+                <CustomText style={styles.TimerTextStyle}>
+                  {pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
+                  pendingTransaction?.processType === WithdrawalType.INSTANT
+                    ? actionText
+                    : !transactionTimeout
+                        ? 'Processed by ' + processedDate + ', 11:59 PM'
+                        : ''}
                 </CustomText>
 
-                <CustomTouchableOpacity
-                  style={styles.CloseIcon}
-                  onPress={onClose}
-                  disabled={!onClose}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                >
-                  <Cross />
-                </CustomTouchableOpacity>
-              </View>
-            </View>
-          )}
+                <View style={styles.NudgeTextContainer}>
+                  <View style={styles.rowStyle}>
+                    <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
+                    <RightArrow />
+                  </View>
+                  <CustomText style={styles.PaymentNudgeDesc}>{transactionDateAndTime}</CustomText>
+                </View>
+                <View style={styles.CenteredRow}>
+                  <CustomText
+                    style={[
+                      styles.PaymentAmount,
+                      pendingTransaction?.transactionType === TransactionType.DEPOSIT ? styles.GreenAmount : {},
+                    ]}
+                  >
+                    {'\u20B9'}
+                    {Number(pendingTransaction?.amount)}
+                  </CustomText>
 
+                  <CustomTouchableOpacity
+                    style={styles.CloseIcon}
+                    onPress={() => {
+                      setInitiateAnimation(true)
+                    }}
+                    hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+                  >
+                    <Cross />
+                  </CustomTouchableOpacity>
+                </View>
+              </View>
+          )}
         </CustomTouchableOpacity>
       </CustomShadowedView>
-    </View>
+    </Animated.View>
   )
 }
