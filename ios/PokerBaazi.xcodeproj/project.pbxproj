@@ -381,9 +381,6 @@
 		2480DCA42BA02C6C00E4E1EE /* emoji_lottie_111.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_111.lottie; sourceTree = "<group>"; };
 		2480DCA52BA02C6C00E4E1EE /* emoji_lottie_112.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_112.lottie; sourceTree = "<group>"; };
 		2480DCA62BA02C6C00E4E1EE /* emoji_lottie_113.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_113.lottie; sourceTree = "<group>"; };
-		24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_114.lottie; sourceTree = "<group>"; };
-		24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_200.lottie; sourceTree = "<group>"; };
-		24FC05F62BAD4CE800DF2796 /* emoji_lottie_201.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_201.lottie; sourceTree = "<group>"; };
 		2480DCA72BA02C6C00E4E1EE /* footer_cashier_dark.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_cashier_dark.lottie; sourceTree = "<group>"; };
 		2480DCA82BA02C6C00E4E1EE /* footer_cashier_light.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_cashier_light.lottie; sourceTree = "<group>"; };
 		2480DCA92BA02C6C00E4E1EE /* footer_home_dark.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = footer_home_dark.lottie; sourceTree = "<group>"; };
@@ -1314,7 +1311,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";		};
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+		};
 		08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;

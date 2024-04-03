@@ -1,11 +1,12 @@
 import React from 'react'
 import { View } from 'react-native'
+import LinearGradient from 'react-native-linear-gradient'
 
 import { CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, IconHeader } from '@components'
-import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, useTheme } from '@theme'
+
 import { makeStyles } from './entries-row.styles'
-import LinearGradient from 'react-native-linear-gradient'
 
 export interface EntriesScreenRowProps {
   item: {
@@ -72,7 +73,6 @@ const PrizeContainer = (props: any) => {
           false,
           true,
         )}`}</CustomText>
-        <CustomText style={[styles.TextPrimaryPercent, isCurrentUser && styles.LinearGradientText]}>{`(${fixedToDecimal(userPrize.winPercent, 3, true, false)}%)`}</CustomText>
       </>
     )
   }
