@@ -16,6 +16,7 @@ import { images } from '@utils'
 import { Lotties } from '@assets'
 import { styles } from './money-maker.styles'
 import { useNavigation } from '@react-navigation/native'
+import { translate } from '@translate'
 
 interface MoneyMakerProps {}
 
@@ -65,7 +66,7 @@ export const MoneyMaker: React.FC<MoneyMakerProps> = observer(() => {
               autoPlay={true}
             />
             <CustomFastText style={styles.CountDownNumber}>{`${30 - dataList.length}`}</CustomFastText>
-            <CustomFastText style={styles.CountDownText}>More Bracelets to be Won</CustomFastText>
+            <CustomFastText style={styles.CountDownText}>{translate(`moneyMaker.moreBracelets`)}</CustomFastText>
           </CustomView>
         )}
       </CustomView>

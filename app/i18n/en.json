@@ -1228,5 +1228,8 @@
     "noContentAvailable": "Please refresh the feed in a bit.",
     "noInternetConnection": "No Internet Connection!",
     "noConnectionDescription": "Please check your internet connection or connect to wifi"
+  },
+  "moneyMaker": {
+    "moreBracelets": "MORE BRACELETS TO BE WON"
   }
 }
