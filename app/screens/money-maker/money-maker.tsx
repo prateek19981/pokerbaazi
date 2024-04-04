@@ -1,63 +1,50 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import {
-  CustomFlatList,
-  CustomImage,
-  CustomLottieView,
-  CustomFastText,
-  CustomTouchableOpacity,
-  CustomView,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
+import { useNavigation } from '@react-navigation/native'
+
+import { CustomFlatList, CustomImage, CustomLottieView, CustomFastText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { MoneyMakerListingCard } from './components'
 import { images } from '@utils'
 import { Lotties } from '@assets'
-import { styles } from './money-maker.styles'
-import { useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 
-interface MoneyMakerProps {}
+import { MoneyMakerListingCard } from './components'
 
-const keyExtractor = (item) => `${item.tournamentName}`
+import { styles } from './money-maker.styles'
 
-export const MoneyMaker: React.FC<MoneyMakerProps> = observer(() => {
+const keyExtractor = (item : { tournamentName: string }) => `${item.tournamentName}`
+
+export const MoneyMaker = observer(() => {
+
   const store = useStores()
   const [dataList, setDataList] = useState([])
   const [isLoading, setLoading] = useState(true)
   const navigation = useNavigation()
 
-  async function fetchData() {
+  const fetchData = useRef(async () => {
     try {
       const response = await store.WinnersStore.fetchMoneyMakersList()
       setDataList(response.winnersListData)
       setLoading(false)
     } catch (error) {}
-  }
+  }).current
 
   useEffect(() => {
     fetchData()
   }, [])
 
-  const renderItem = ({ item }) => {
+  const renderItem = useRef(({ item }) => {
     return <MoneyMakerListingCard date={item.date} winnersList={item.winners} tournamentName={item.tournamentName} />
-  }
+  }).current
 
   const renderHeader = useMemo(() => {
     return (
       <CustomView>
-        <CustomTouchableOpacity
-          onPress={() =>
-            navigation.navigate('HomeTourney', {
-              screen: 'TAB3',
-            })
-          }
-        >
+        <CustomTouchableOpacity onPress={() => navigation.navigate('HomeTourney', { screen: 'TAB3' })}>
           <CustomImage source={images.money_maker_banner} style={styles.BannerImage} />
         </CustomTouchableOpacity>
         {!isLoading && (
-          <CustomView style={styles.CountDownCotainer}>
+          <CustomView style={styles.CountDownContainer}>
             <CustomLottieView
               style={styles.BraceletLottie}
               source={Lotties.MoneyMakerBracelet}
@@ -78,7 +65,7 @@ export const MoneyMaker: React.FC<MoneyMakerProps> = observer(() => {
       <ScreenHeader title="The MoneyMaker" />
       <CustomFlatList
         data={dataList}
-        contentContainerStyle={styles.FlatlistContainer}
+        contentContainerStyle={styles.FlatListContainer}
         ListHeaderComponent={renderHeader}
         renderItem={renderItem}
         keyExtractor={keyExtractor}

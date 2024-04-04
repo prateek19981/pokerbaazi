@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+
 import { CustomImageBackground, CustomFastText, CustomView, CustomImage, IconAvatar, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { styles } from './money-maker-winner-tile.styles'
 import { getAvatarIcon, images, convertNumberToCommasKLC } from '@utils'
-import { useNavigation } from '@react-navigation/native'
+
+import { styles } from './money-maker-winner-tile.styles'
 
 interface MoneyMakerWinnerTileProps {
   prizeAmount: string
@@ -19,22 +21,14 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
   const store = useStores()
   const navigation = useNavigation()
 
-  // console.log(prizeAmount)
-
-  const onPress = () => {
-    navigation.navigate('DrawerMyCareer', {
-      userId: winnerId,
-      userName: winnerName,
-    })
-  }
+  const onPress = useCallback(() => {
+    navigation.navigate('DrawerMyCareer', { userId: winnerId, userName: winnerName })
+  }, [winnerId, winnerName])
 
   switch (rank.toString()) {
     case '1':
       return (
-        <CustomTouchableOpacity
-          onPress={() => onPress()}
-          style={styles.GoldenContainer}
-        >
+        <CustomTouchableOpacity onPress={onPress} style={styles.GoldenContainer}>
           <CustomImage style={styles.GoldenMedal} source={images.medal_rank_1} />
           <CustomImageBackground style={styles.GoldenAvatarRing} source={images.money_maker_gold_ring}>
             <CustomView style={styles.GoldenAvatarContainer}>
@@ -54,10 +48,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
       )
     case '2':
       return (
-        <CustomTouchableOpacity
-          onPress={() => onPress()}
-          style={styles.SilverContainer}
-        >
+        <CustomTouchableOpacity onPress={onPress} style={styles.SilverContainer}>
           <CustomImage style={styles.SilverMedal} source={images.medal_rank_2} />
           <CustomImageBackground style={styles.SmallAvatarRings} source={images.money_maker_silver_ring}>
             <CustomView style={styles.SmallAvatarContainer}>
@@ -77,12 +68,9 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
       )
     case '3':
       return (
-        <CustomTouchableOpacity
-          onPress={() => onPress()}
-          style={styles.BronzeContaioner}
-        >
+        <CustomTouchableOpacity onPress={onPress} style={styles.BronzeContainer}>
           <CustomImage style={styles.BronzeMedal} source={images.medal_rank_3} />
-          <CustomImageBackground style={styles.SmallAvatarRings} source={images.money_maker__ring}>
+          <CustomImageBackground style={styles.SmallAvatarRings} source={images.money_maker_bronze_ring}>
             <CustomView style={styles.SmallAvatarContainer}>
               <IconAvatar style={styles.SmallAvatarImage} icon={getAvatarIcon(avatarId, store)} />
             </CustomView>

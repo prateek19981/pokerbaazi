@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   } as ViewStyle,
+
   SilverContainer: {
     width: Device.windowWidth * 0.244,
     marginLeft: 12,
@@ -21,7 +22,8 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   } as ViewStyle,
-  BronzeContaioner: {
+
+  BronzeContainer: {
     width: Device.windowWidth * 0.244,
     marginLeft: 12,
     borderWidth: 1,
@@ -30,6 +32,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   } as ViewStyle,
+
   GoldenMedal: {
     height: 40,
     width: 88,
@@ -37,32 +40,37 @@ export const styles = StyleSheet.create({
     zIndex: 1,
     top: -20,
   } as ImageStyle,
+
   SilverMedal: {
     height: 24,
     width: 28,
     position: 'absolute',
     zIndex: 1,
-    top: -4,
+    top: -6,
     alignSelf: 'flex-start',
   } as ImageStyle,
+
   BronzeMedal: {
     height: 22,
     width: 20,
     position: 'absolute',
     zIndex: 1,
-    top: -4,
+    top: -7,
     alignSelf: 'flex-start',
   } as ImageStyle,
+
   GoldenAvatarRing: {
     height: 54,
     width: 54,
     marginTop: 8,
   } as ImageStyle,
+
   SmallAvatarRings: {
     height: 50,
     width: 50,
     marginTop: 8,
   } as ImageStyle,
+
   GoldenAvatarContainer: {
     height: 54,
     width: 54,
@@ -72,6 +80,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: -1,
   } as ViewStyle,
+
   SmallAvatarContainer: {
     height: 50,
     width: 50,
@@ -81,14 +90,17 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: -1,
   } as ViewStyle,
+
   GoldenAvatarImage: {
     width: 44,
     height: 44,
   } as ImageStyle,
+
   SmallAvatarImage: {
     width: 42,
     height: 42,
   } as ImageStyle,
+
   GoldenNameContainer: {
     width: 80,
     height: 20,
@@ -97,6 +109,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   } as ImageStyle,
+
   SmallNameContainer: {
     width: 72,
     height: 18,
@@ -105,24 +118,28 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   } as ImageStyle,
+
   GoldenWinnerName: {
     color: colors.palette.goldDE,
     fontFamily: fonts.semibold,
     fontSize: 10,
     lineHeight: 12,
   } as TextStyle,
+
   SilverWinnerName: {
     color: colors.palette.white,
     fontFamily: fonts.semibold,
     fontSize: 9,
     lineHeight: 12,
   } as TextStyle,
+
   BronzeWinnerName: {
     color: colors.palette.pinkFE,
     fontFamily: fonts.semibold,
     fontSize: 9,
     lineHeight: 12,
   } as TextStyle,
+
   GoldenPrizeContainer: {
     backgroundColor: colors.palette.goldF5,
     alignItems: 'center',
@@ -135,6 +152,7 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
   } as ViewStyle,
+
   SilverPrizeContainer: {
     backgroundColor: colors.palette.greyDB,
     alignItems: 'center',
@@ -146,6 +164,7 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
   } as ViewStyle,
+
   BronzePrizeContainer: {
     backgroundColor: colors.palette.pinkEE,
     alignItems: 'center',
@@ -157,16 +176,19 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
   } as ViewStyle,
+
   GoldenPrizeAmount: {
     color: colors.palette.brown61,
     fontFamily: fonts.bold,
     fontSize: 16,
     lineHeight: 20,
   } as TextStyle,
+
   SmallPrizeAmount: {
     color: colors.palette.brown76,
     fontFamily: fonts.bold,
     fontSize: 14,
     lineHeight: 16,
   } as TextStyle,
+
 })
