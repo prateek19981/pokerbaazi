@@ -126,7 +126,7 @@ export const Lotties = {
 
   /** Others */
   AppUpdates: { uri: 'update.lottie' },
-  AppMaintenance: { uri: 'maintenance' },
+  AppMaintenance: { uri: 'maintenance.lottie' },
   AppNoInternet: { uri: 'no_internet.lottie' },
 
   Bell: { uri: 'bell_lottie.lottie' },

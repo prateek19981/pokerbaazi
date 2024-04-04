@@ -1,9 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black1C,
@@ -13,17 +12,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   MaintenanceDataContainer: {
-    justifyContent: 'center',
+    flex: 1,
+    justifyContent: 'space-between',
+    alignItems: 'center'
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.transparent
+    backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   MaintenanceDialogTitle: {
     fontFamily: fonts.medium,
     fontSize: 24,
-    paddingVertical: 12,
     color: colors.palette.white,
     textAlign: 'center',
   } as TextStyle,
@@ -31,17 +31,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MaintenanceDialogDescription: {
     fontFamily: fonts.regular,
     fontSize: 16,
-    lineHeight: 24,
     marginHorizontal: 20,
     color: colors.palette.white,
     textAlign: 'center',
   } as TextStyle,
-
-  MaintenanceImageContainer: {
-    paddingVertical: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
 
   MaintenanceImage: {
     width: 280,
@@ -52,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 60,
+    marginTop: 40,
   } as ViewStyle,
 
   TryAgainText: {

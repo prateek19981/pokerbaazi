@@ -19,18 +19,14 @@ export const AppLaunchMaintenance: FunctionComponent<AppLaunchMaintenanceProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const restartApp = useRef(() => {
-    CodePush.restartApp(false)
-  }).current
+  const restartApp = useRef(() => CodePush.restartApp(false)).current
 
   return (
     <View style={styles.Container}>
+      <ScreenHeader leftComponent={<></>} containerStyle={styles.HeaderContainer}/>
       <View style={styles.MaintenanceDataContainer}>
-        <ScreenHeader leftComponent={<></>} containerStyle={styles.HeaderContainer}/>
         <CustomText style={styles.MaintenanceDialogTitle}>{maintenanceData?.messageTitle}</CustomText>
-        <View style={styles.MaintenanceImageContainer}>
-          <CustomLottieView style={styles.MaintenanceImage} source={Lotties.AppMaintenance} autoPlay loop />
-        </View>
+        <CustomLottieView style={styles.MaintenanceImage} source={Lotties.AppMaintenance} autoPlay loop />
         <CustomText style={styles.MaintenanceDialogDescription}>{maintenanceData?.messageDescription}</CustomText>
       </View>
       <CustomPressable buttonType={ButtonType.LARGE} style={styles.TryAgain} onPress={restartApp}>
