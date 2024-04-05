@@ -61,7 +61,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     (async () => {
       if (transactionType) {
         setIsLoading(true)
-        const { msg: result, error } = await store.WalletTransactionStore.fetchTransactionDetails(transactionType, transaction.transId, transaction.subTypeKey, transaction.date)
+        const { msg: result, error } = await store.WalletTransactionStore.fetchTransactionDetails(transactionType, transaction.transId, transaction.subTypeKey, transaction.date, transaction.recordId)
         setTransactionDetails(result)
         setDetailApiError(error)
         setIsLoading(false)

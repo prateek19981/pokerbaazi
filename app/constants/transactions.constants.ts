@@ -269,6 +269,12 @@ const TourneyWinRefundConfig = {
         transType: 'win'
       },
       {
+        label: 'Tournament Bounty Win',
+        subLabel: 'Congratulations! You have won Bounty in __TOURNAMENT__',
+        active: true,
+        transType: 'bounty_win'
+      },
+      {
         label: 'Unused Ticket Refund',
         subLabel: 'Refund amount of __TOURNAMENT__ has been credited to your PokerBaazi wallet',
         active: true,

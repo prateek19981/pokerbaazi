@@ -171,14 +171,15 @@ export const WalletTransactionModel = types
         self.rootStore.onApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getWalletTransaction' })
       }
     }),
-    fetchTransactionDetails: flow(function* (transactionType: string, txnId, subTypeKey, date) {
+    fetchTransactionDetails: flow(function* (transactionType: string, txnId, subTypeKey, date, recordId) {
       const transactionConfig = TransactionsConfig[transactionType]
 
       const params = {
         type: transactionConfig.requestType,
         subtype: subTypeKey,
         id: txnId,
-        date
+        date,
+        record_id: recordId
       }
 
       try {

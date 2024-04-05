@@ -815,7 +815,7 @@ export const TransactionDetails = (props) => {
           </CustomView>
         ) : null}
 
-        {isTourneyRefund && (
+        {isTourneyRefund && transaction.transType !== 'bounty_win' && (
           <TourneyDetails data={transactionDetails} transType={transaction.transType} isReward={isReward} statusConfig={statusConfig} />
         )}
 

@@ -43,7 +43,7 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
   const currencySymbol = '₹'
   const { data, transaction, StatusTextStyle } = props
 
-  const isTourneyWin = transaction.transType === 'win' || transaction.transType === TransactionType.TOURNEY_WIN_REFUND
+  const isTourneyWin = transaction.transType === 'win' || transaction.transType === TransactionType.TOURNEY_WIN_REFUND || transaction.transType === 'bounty_win'
   const isTournamentBuyIn = TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION || transaction.txnType === TransactionType.REWARDS
 
