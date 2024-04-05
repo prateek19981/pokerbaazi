@@ -7,6 +7,7 @@ import { View } from 'react-native'
 import { CustomText } from '../custom-native-components'
 import CompletedCheck from './assets/completed-check.svg'
 import { makeStyles } from './status-stepper.styles'
+import { DATE_FORMAT, formatDate } from '@utils'
 export const StatusStepper = ({ transactionTimeout, previousStatus, paymentStatus, processedDate }) => {
   const styles = makeStyles(colors)
 
@@ -19,7 +20,7 @@ export const StatusStepper = ({ transactionTimeout, previousStatus, paymentStatu
         {stepperData[2] && !transactionTimeout && (
           <View style={styles.ProcessedTextContainer}>
             <CustomText style={styles.ProcessedText}>Processed by </CustomText>
-            <CustomText style={styles.ProcessedDateText}>{processedDate}, 11:59PM</CustomText>
+            <CustomText style={styles.ProcessedDateText}>{formatDate(processedDate, DATE_FORMAT.Do_MMM) + ', ' + formatDate(processedDate, DATE_FORMAT.hh_mm_A)}</CustomText>
           </View>
         )}
         <View style={styles.StepperContainer}>

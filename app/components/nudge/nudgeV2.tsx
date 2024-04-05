@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
 import { useTheme } from '@theme'
-import { DATE_FORMAT, TIME_HANDS, addWithDate, transformDateTime } from '@utils'
+import { DATE_FORMAT, TIME_HANDS, addWithDate, formatDate, transformDateTime } from '@utils'
 
 import { CustomShadowedView, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import RightArrow from './assets/chevron-right.svg'
@@ -61,7 +61,6 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
   const date = pendingTransaction?.createdDate
   const transactionDate = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMM)
   const transactionTime = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
-  const processedDate = addWithDate(date, 1, TIME_HANDS.DAYS, DATE_FORMAT.Do_MMM)
   const transactionDateAndTime = `${transactionDate} ${transactionTime}`
 
   const processedStandardDate = moment(date).add(1, TIME_HANDS.DAYS).hour(23).minute(59)
@@ -71,7 +70,9 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
 
   useEffect(() => {
     if (initiateAnimation) {
-
+      if (carousalVisible) {
+        onClose()
+      }
       Animated.timing(
         translateYAnim,
         {
@@ -83,8 +84,9 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
       ).start(() => {
         translateYAnim.setValue(0)
         setInitiateAnimation(false)
-        onClose()
-
+        if (!carousalVisible) {
+          onClose()
+        }
       })
 
     }
@@ -117,7 +119,7 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
                   pendingTransaction?.processType === WithdrawalType.INSTANT
                     ? actionText
                     : !transactionTimeout
-                        ? 'Processed by ' + processedDate + ', 11:59 PM'
+                        ? 'Processed by ' + formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.Do_MMM) + ', ' + formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.hh_mm_A)
                         : ''}
                 </CustomText>
 

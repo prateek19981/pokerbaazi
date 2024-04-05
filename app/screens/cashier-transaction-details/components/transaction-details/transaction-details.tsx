@@ -44,7 +44,6 @@ import {
   TransactionType,
   TransactionsConfig,
   WITHDRAW_FETCH_TIMEOUT,
-  WITHDRAW_MESSAGES,
   WithdrawalType,
   getTransactionDetailIconType,
   isTransactionFailed,
@@ -359,7 +358,7 @@ const WithdrawalBreakup = ({ transaction }) => {
         <CustomView style={styles.TaxesContainer}>
           <CustomText style={styles.WithdrawBreakupKey}>{'Taxes'}</CustomText>
           <CustomText style={styles.WithdrawBreakupValue}>
-            {`- ₹`}
+            {transaction.tdsDeducted > 0 ? '-' : ''}{` ₹`}
             {transaction.tdsDeducted}
           </CustomText>
         </CustomView>
@@ -468,6 +467,7 @@ export const TransactionDetails = (props) => {
     navigateToPersonalisedTarget,
     ticketRedirection,
     isCtaButtonLoading,
+    instantWithdrawMessages
   } = props || {}
   const availableBalance = addIndianLocaleToNumber(transactionDetails?.balance)
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION
@@ -560,10 +560,8 @@ export const TransactionDetails = (props) => {
 
   useEffect(() => {
     if (transactionDetails.withdrawType === WithdrawalType.NORMAL) {
-      const txnDate = new Date(transaction.date)
+      const txnDate = new Date(transactionDetails.feeRefundTime)
       const curTime = Date.now()
-      txnDate.setDate(txnDate.getDate() + 1)
-      txnDate.setHours(23, 59, 59, 999)
       const timer = txnDate.getTime() - curTime
       const totalSecondsRemaining = Math.max(Math.round(timer / 1000), 0)
       if (totalSecondsRemaining > 0) {
@@ -596,8 +594,8 @@ export const TransactionDetails = (props) => {
     if (shouldFetchTransactionStatus(transaction)) {
       const timeout = isSubTypeDeposit
         ? DEPOSIT_FETCH_TIMEOUT
-        : transaction.withdrawTimeout
-          ? getDateDiffInMilliseconds(transaction.date, transaction.withdrawTimeout)
+        : transactionDetails.feeRefundTime
+          ? getDateDiffInMilliseconds(transactionDetails.date, transactionDetails.feeRefundTime)
           : WITHDRAW_FETCH_TIMEOUT
       const timer = timeout - getDateDiffInMilliseconds(transaction.date, currentTimestamp)
 
@@ -736,9 +734,9 @@ export const TransactionDetails = (props) => {
             <CustomText style={styles.WithdrawMessageText}>
               {transactionDetails.feeDeducted > 0
                 ? transactionDetails.isRefunded
-                  ? WITHDRAW_MESSAGES.FEE_REFUNDED_INSTANT_WITHDRAW
-                  : WITHDRAW_MESSAGES.FEE_INSTANT_WITHDRAW
-                : WITHDRAW_MESSAGES.NO_FEE_INSTANT_WITHDRAW}
+                  ? instantWithdrawMessages.feeRefunded
+                  : instantWithdrawMessages.fee
+                : instantWithdrawMessages.noFee}
             </CustomText>
             {!!depositTimer && (
               <CustomView style={styles.Timer}>
@@ -766,7 +764,7 @@ export const TransactionDetails = (props) => {
             transactionTimeout={transactionTimeout}
             paymentStatus={status.toLowerCase()}
             previousStatus={transactionDetails?.previousStatus}
-            processedDate={processedDate}
+            processedDate={transactionDetails?.feeRefundTime}
           />
             ) : null}
 

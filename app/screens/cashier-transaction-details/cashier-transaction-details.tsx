@@ -1,4 +1,4 @@
-import { CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader, SwipeModal, TransactionCtaModal } from '@components'
+import { CustomLottieView, CustomText, CustomView, LoadProgress, ScreenHeader, TransactionCtaModal } from '@components'
 import React, { useEffect, useRef, useState } from 'react'
 import { TransactionDetails } from './components/transaction-details/transaction-details'
 import { useTheme } from '@theme'
@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { DATE_FORMAT, REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, formatDate, trackEventCleverTap } from '@utils'
 import { Linking } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
-import { TransactionType } from '@constants'
+import { TransactionType, WITHDRAW_MESSAGES } from '@constants'
 import { Lotties } from '@assets'
 
 export interface CashierTransactionDetailsProps {
@@ -29,6 +29,8 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
+
+  const instantWithdrawMessages = rootStore.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
 
   const [isVisible, setIsVisible] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -341,6 +343,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
                 setIsVisibleRevertModal(true)
                 setShowRevertModal(true)
               }}
+              instantWithdrawMessages={instantWithdrawMessages}
             />
             {renderBottomCTASwipeModal()}
 

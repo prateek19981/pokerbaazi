@@ -777,9 +777,9 @@ export const TRANSACTIONS_FILTERS_DEFAULT_STATE = {
 }
 
 export const WITHDRAW_MESSAGES = {
-  'NO_FEE_INSTANT_WITHDRAW': `Withdrawal has been approved and is under process from bank's end.`,
-  'FEE_INSTANT_WITHDRAW': `If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.`,
-  'FEE_REFUNDED_INSTANT_WITHDRAW': `Instant withdraw fee has been refunded to your PB wallet as transaction took longer than 30 min. Transaction pending from bank's end.`
+  'noFee': `Withdrawal has been approved and is under process from bank's end.`,
+  'fee': `If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.`,
+  'feeRefunded': `Instant withdraw fee has been refunded to your PB wallet as transaction took longer than 30 min. Transaction pending from bank's end.`
 }
 
 export const DEPOSIT_FETCH_TIMEOUT = 10 * 60 * 1000
@@ -787,11 +787,11 @@ export const DEPOSIT_FETCH_TIMEOUT = 10 * 60 * 1000
 export const WITHDRAW_FETCH_TIMEOUT = 30 * 60 * 1000
 
 export const shouldFetchTransactionStatus = (transaction) => {
-  const { status, date, txnType, withdrawType, withdrawTimeout, feeDeducted } = transaction
+  const { status, date, txnType, withdrawType, feeRefundTime, feeDeducted } = transaction
   if (!isTransactionInProgress(status) || !(txnType === TransactionType.DEPOSIT || (txnType === TransactionType.WITHDRAWALS && withdrawType === 'instant' && feeDeducted > 0))) {
     return false
   }
-  const timeout = txnType === TransactionType.DEPOSIT ? DEPOSIT_FETCH_TIMEOUT : (withdrawTimeout ? getDateDiffInMilliseconds(date, withdrawTimeout) : WITHDRAW_FETCH_TIMEOUT)
+  const timeout = txnType === TransactionType.DEPOSIT ? DEPOSIT_FETCH_TIMEOUT : (feeRefundTime ? getDateDiffInMilliseconds(date, feeRefundTime) : WITHDRAW_FETCH_TIMEOUT)
   return getDateDiffInMilliseconds(date, Date.now()) < timeout
 }
 

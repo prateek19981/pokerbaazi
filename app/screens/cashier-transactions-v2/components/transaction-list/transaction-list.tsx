@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Switch } from '@components'
 import { useStores } from '@models'
-import { TRANSACTIONS_FILTERS_DEFAULT_STATE, TRANSACTIONS_FILTER_TYPE, TransactionType } from '@constants'
+import { TRANSACTIONS_FILTERS_DEFAULT_STATE, TRANSACTIONS_FILTER_TYPE, TransactionType, WITHDRAW_MESSAGES } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-list.styles'
@@ -40,6 +40,8 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
   const store = useStores()
 
   const { pendingTransactions, apiError, totalRecordDetails, isTdsEnable } = store.WalletTransactionStore
+
+  const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
 
   const { transactionType, onRevert, shouldFetchLastTransaction, onScroll, resetFilters, navigateToAddCash } = props
 
@@ -133,6 +135,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
           showWithdrawRevertedAnimation={showWithdrawRevertedAnimationId === item.transId}
           setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId}
           refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading}
+          instantWithdrawMessages={instantWithdrawMessages}
         />
       </CustomView>
     )

@@ -84,6 +84,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
 
   const store = useStores()
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
+  const standardWithdrawDesc = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
 
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
@@ -272,7 +273,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           <WithdrawMode
             testId={'withdraw-type-standard'}
             title={'Standard Withdrawal'}
-            subtitle={'Processed by the end of next calendar day'}
+            subtitle={standardWithdrawDesc}
             applicableFee={normalWithdrawDetails.applicableFeeAmount}
             fee={normalWithdrawDetails.finalFeeAmount}
             feeText={normalWithdrawDetails.finalFeeAmount > 0 && 'Fee Applicable'}

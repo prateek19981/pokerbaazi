@@ -52,12 +52,11 @@ const PaymentPendingContent = ({ totalSecondsRemaining, time, animationTimeline,
       bottom: BOTTOM_OFFSET + animationTimeline.value * (50 + (Device.screenHeight - 725)),
       height: 72 + animationTimeline.value * 340,
       transform: [{ translateX: (animationTimeline.value * 80) / 2 }],
-      
     }
   })
 
   const lottieStyle = useAnimatedStyle(() => {
-    const size =   animationTimeline.value > 0.5 ? 50 + 150 * animationTimeline.value : 0
+    const size = animationTimeline.value > 0.5 ? 50 + 150 * animationTimeline.value : 0
     return {
       height: size,
       width: size,
@@ -372,7 +371,7 @@ export const CashierPaymentPending = observer(() => {
             }}
           />
         </Animated.View>
-      ) : null}
+          ) : null}
 
       {homeScreenFocused &&
       !isModalVisible &&
@@ -397,7 +396,7 @@ export const CashierPaymentPending = observer(() => {
               : filteredCompletedTransactions
           }
         />
-      ) : null}
+          ) : null}
       <TransactionCtaModal
         tag={'CashierTransactionRevertDialogue'}
         isVisible={isVisibleRevertModal}

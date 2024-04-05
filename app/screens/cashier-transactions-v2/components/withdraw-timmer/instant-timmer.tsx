@@ -31,8 +31,8 @@ const InstantTimer = observer((props: IDepositTimer) => {
 
   useEffect(() => {
     // if (shouldFetchTransactionStatus(transaction)) {
-    const { withdrawTimeout, date } = transaction
-    const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : (withdrawTimeout ? getDateDiffInMilliseconds(date, withdrawTimeout) : WITHDRAW_FETCH_TIMEOUT)
+    const { feeRefundTime, date } = transaction
+    const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : (feeRefundTime ? getDateDiffInMilliseconds(date, feeRefundTime) : WITHDRAW_FETCH_TIMEOUT)
     // const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : WITHDRAW_FETCH_TIMEOUT
     const timer = timeout - getDateDiffInMilliseconds(transaction.date, Date.now())
 

@@ -13,6 +13,7 @@ import {
   CardView,
   CustomFastText,
   CustomLottieView,
+  CustomScrollView,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
@@ -23,15 +24,15 @@ import {
 } from '@components'
 import {
   DEPOSIT_TIMEOUT,
-  INSTANT_WITHDRAWAL_TIMEOUT,
   PaymentNudgeConfig,
   PaymentStatus,
   TransactionType,
+  WITHDRAW_MESSAGES,
   WithdrawalType,
-  getTransactionStatusConfig,
+  getTransactionStatusConfig
 } from '@constants'
 import { useNavigation } from '@react-navigation/core'
-import { DATE_FORMAT, Device, TIME_HANDS, TRACK_EVENTS, addWithDate, getMillis, trackEventCleverTap, transformDateTime } from '@utils'
+import { DATE_FORMAT, Device, TIME_HANDS, TRACK_EVENTS, addWithDate, getDateDiffInMilliseconds, getMillis, trackEventCleverTap, transformDateTime } from '@utils'
 
 import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
 
@@ -52,6 +53,8 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
+
+  const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
 
   const styles = makeStyles(colors, isDark)
   const [showRevertModal, setShowRevertModal] = useState(false)
@@ -158,6 +161,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
       status: transaction?.paymentStatus.toUpperCase(),
       amount: transaction?.amount,
       onRevert: () => {},
+      feeRefundTime: item?.feeRefundTime
     })
   }
 
@@ -228,7 +232,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
         item?.transactionType === TransactionType.DEPOSIT
           ? depositTimeout - (timestamp - startedTime)
           : item?.transactionType === TransactionType.WITHDRAWALS
-            ? INSTANT_WITHDRAWAL_TIMEOUT - (timestamp - startedTime)
+            ? getDateDiffInMilliseconds(timestamp, item?.feeRefundTime)
             : 0
       const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
       const seconds = Math.max(totalSecondsRemaining % 60, 0)
@@ -267,6 +271,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
       <CustomTouchableOpacity onPress={onModalHide} activeOpacity={1} style={styles.parentView}>
         <CustomTouchableOpacity activeOpacity={1} style={[styles.Container, showBlur && styles.ContainerBlur]}>
           <View>
+            <CustomScrollView>
               <View>
                 <View style={styles.Header}>
                   <View style={styles.Nudge} />
@@ -296,7 +301,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                     transactionTimeout={transactionTimeout}
                     previousStatus={item?.previousStatus}
                     paymentStatus={item?.paymentStatus}
-                    processedDate={processedDate}
+                    processedDate={item?.feeRefundTime}
                   />
                 ) : null}
                 {(isPending && withdrawalType === WithdrawalType.INSTANT) ||
@@ -345,7 +350,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                             ? nudgePaymentStatus.rejectedDesc
                             : showDepositTxnId
                               ? nudgePaymentStatus.descWithID
-                              : nudgePaymentStatus.desc}
+                              : nudgePaymentStatus.title === 'Withdrawal In Progress' ? instantWithdrawMessages.fee : nudgePaymentStatus.desc}
 
                         {isReverted ? '\n' + transactionUpdatedDateAndTime : ''}
                       </CustomText>
@@ -378,6 +383,7 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
                   ? RevertButton
                   : ViewDetailButton(item)}
               </View>
+              </CustomScrollView>
             {showRevertModal && (
               <TransactionCtaModal
                 tag={'CashierTransactionRevertDialogue'}

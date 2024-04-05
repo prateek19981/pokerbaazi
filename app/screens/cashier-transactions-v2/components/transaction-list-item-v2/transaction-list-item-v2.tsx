@@ -1,5 +1,5 @@
 import { CustomText, CustomView, CashierTransactionListItem, CashierTransactionGameplayListItem, CustomImage, CustomImageBackground, GameTypeBadge, GameplayListItemHeader, CustomTouchableOpacity, Icon, CustomLottieView } from '@components'
-import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, WITHDRAW_MESSAGES, getTransactionDetailIconType, getTransactionStatusConfig, isTransactionFailed, isTransactionInProgress, isTransactionSuccess, shouldFetchTransactionStatus } from '@constants'
+import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, getTransactionDetailIconType, getTransactionStatusConfig, isTransactionFailed, isTransactionInProgress, isTransactionSuccess, shouldFetchTransactionStatus } from '@constants'
 import { useTheme } from '@theme'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { makeStyles } from './transaction-list-item-v2.styles'
@@ -59,6 +59,7 @@ interface DepositTransactionListItemProps {
   showWithdrawRevertedAnimation: boolean
   setShowWithdrawRevertedAnimationId: FunctionType
   refreshTransactionListWithoutLoading: FunctionType
+  instantWithdrawMessages: ObjectType
 }
 
 interface RewardAnimationProps {
@@ -384,7 +385,7 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
 
-  const { transaction, transactionType, onRevertPress, showWithdrawRevertedAnimation, setShowWithdrawRevertedAnimationId, refreshTransactionListWithoutLoading } = props
+  const { transaction, transactionType, onRevertPress, showWithdrawRevertedAnimation, setShowWithdrawRevertedAnimationId, refreshTransactionListWithoutLoading, instantWithdrawMessages } = props
   // const showWithdrawRevertedAnimation = true
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
   const status = transaction.status?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
@@ -580,7 +581,7 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
       {isSubTypeWithdraw && transaction.withdrawType === 'instant' && isTransactionInProgress(status) && (
         <CustomView style={styles.InstantWithdrawMessageContainer}>
           <CustomText style={styles.WithdrawRefundText}>
-            {transaction.feeDeducted > 0 ? (transaction.isRefunded ? WITHDRAW_MESSAGES.FEE_REFUNDED_INSTANT_WITHDRAW : WITHDRAW_MESSAGES.FEE_INSTANT_WITHDRAW) : WITHDRAW_MESSAGES.NO_FEE_INSTANT_WITHDRAW}
+            {transaction.feeDeducted > 0 ? (transaction.isRefunded ? instantWithdrawMessages.feeRefunded : instantWithdrawMessages.fee) : instantWithdrawMessages.noFee}
           </CustomText>
 
           {showTimer && <InstantTimer source={'item'} transaction={transaction} refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading} setIsInstantTimer={setShowTimer} />}

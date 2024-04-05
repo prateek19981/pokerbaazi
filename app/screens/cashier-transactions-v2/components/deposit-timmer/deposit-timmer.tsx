@@ -29,7 +29,6 @@ const DepositTimer = observer((props: IDepositTimer) => {
   const { transaction, source, refreshTransactionListWithoutLoading, setIsTimerRunning, isTimerRunning, setShowTimer } = props
   const rootStore = useStores()
   const { startTimer, stopTimer, timerValue } = rootStore.TimerStore
-  const isSubTypeDeposit = transaction.subTypeKey === TransactionSubType.DEPOSIT
   const [depositTimer, setDepositTimer] = useState('')
 
   useEffect(() => {
@@ -39,9 +38,7 @@ const DepositTimer = observer((props: IDepositTimer) => {
 
   useEffect(() => {
     // if (shouldFetchTransactionStatus(transaction)) {
-    const { withdrawTimeout, date } = transaction
-    const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : (withdrawTimeout ? getDateDiffInMilliseconds(date, withdrawTimeout) : WITHDRAW_FETCH_TIMEOUT)
-    // const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : WITHDRAW_FETCH_TIMEOUT
+    const timeout = DEPOSIT_FETCH_TIMEOUT
     const timer = timeout - getDateDiffInMilliseconds(transaction.date, Date.now())
 
     const totalSecondsRemaining = Math.max(Math.round(timer / 1000), 0)
@@ -64,7 +61,7 @@ const DepositTimer = observer((props: IDepositTimer) => {
 
   return (
     <>
-      {isSubTypeDeposit && !!depositTimer && isTransactionInProgress(transaction.status) && (
+      {!!depositTimer && isTransactionInProgress(transaction.status) && (
         <CustomImageBackground source={images.image_deposit_timer_background} style={styles.DepositTimerBackground} resizeMode={'stretch'}>
           <CustomText style={styles.DepositTimer}>{depositTimer}</CustomText>
         </CustomImageBackground>

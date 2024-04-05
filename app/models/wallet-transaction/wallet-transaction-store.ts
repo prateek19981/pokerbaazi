@@ -10,12 +10,12 @@ const getTransformedData = (list = []) => {
   const pendingTransactions = []
   list.forEach((item) => {
     const status = item.status
-    if (shouldFetchTransactionStatus({ status, date: item.date, withdrawTimeout: item.withdrawTimeout, txnType: item.txnType, withdrawType: item.withdrawType, feeDeducted: item.feeDeducted })) {
+    if (shouldFetchTransactionStatus({ status, date: item.date, feeRefundTime: item.feeRefundTime, txnType: item.txnType, withdrawType: item.withdrawType, feeDeducted: item.feeDeducted })) {
       pendingTransactions.push({
         transId: item.transId,
         status,
         date: item.date,
-        withdrawTimeout: item.withdrawTimeout,
+        feeRefundTime: item.feeRefundTime,
         txnType: item.txnType,
         withdrawType: item.withdrawType,
         feeDeducted: item.feeDeducted

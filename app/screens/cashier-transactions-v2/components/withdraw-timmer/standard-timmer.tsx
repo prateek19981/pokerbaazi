@@ -29,10 +29,8 @@ const StandardTimer = observer((props: IDepositTimer) => {
 
   useEffect(() => {
     if (transaction.withdrawType === 'normal') {
-      const txnDate = new Date(transaction.date)
+      const txnDate = new Date(transaction.feeRefundTime)
       const curTime = Date.now()
-      txnDate.setDate(txnDate.getDate() + 1)
-      txnDate.setHours(23, 59, 59, 999)
       const timer = txnDate.getTime() - curTime
       const totalSecondsRemaining = Math.max(Math.round(timer / 1000), 0)
       if (totalSecondsRemaining > 0) {

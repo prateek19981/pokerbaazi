@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { NudgeV2, TinyCarouselReanimated } from '@components'
-import { INSTANT_WITHDRAWAL_TIMEOUT, PaymentNudgeConfig, PaymentStatus, TransactionType, WithdrawalType } from '@constants'
+import { PaymentNudgeConfig, PaymentStatus, TransactionType, WithdrawalType } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { TRACK_EVENTS, getMillis, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, getDateDiffInMilliseconds, getMillis, trackEventCleverTap } from '@utils'
 import { CustomLinearGradient } from '../../components/custom-linear-gradient'
 
 import { TdsDeductionNudge } from '../../screens/tax-ledger-reset/components/tds-deduction-nudge/tds-deduction-nudge'
@@ -31,7 +31,7 @@ export const NudgeItem = ({ onCloseNudge, carousalVisible, pendingTransaction, d
       pendingTransaction?.transactionType === TransactionType.DEPOSIT
         ? depositTimeout - (timestamp - startedTime)
         : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS
-          ? INSTANT_WITHDRAWAL_TIMEOUT - (timestamp - startedTime)
+          ? getDateDiffInMilliseconds(timestamp, pendingTransaction?.feeRefundTime)
           : 0
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)
@@ -153,7 +153,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) 
       <TinyCarouselReanimated
         carouselRef={carouselRef}
         items={transactions}
-        renderItem={({ item }) => renderItem({ item, carousalVisible: true, onCloseNudge })}
+        renderItem={({ item }) => renderItem({ item, carousalVisible: transactions.length > 1, onCloseNudge })}
         autoplay={false}
         showPaginationDots={transactions.length > 1}
         paginationStyle={styles.PaginationDots}
