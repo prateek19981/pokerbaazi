@@ -749,8 +749,6 @@ dependencies {
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
-  // Required for PayU payment gateway
-  implementation 'in.payu:payu-checkout-pro:1.8.2'
   implementation 'com.facebook.android:facebook-android-sdk:latest.release'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
