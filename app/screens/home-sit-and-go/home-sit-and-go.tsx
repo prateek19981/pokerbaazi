@@ -3,18 +3,7 @@ import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } fro
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  FilterButtonsNew,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  Icon,
-  IconHeader,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, LOBBY_TYPE, SNG_FILTERS } from '@constants'
@@ -23,10 +12,10 @@ import { translate } from '@translate'
 import { config } from '@config'
 
 import { SngList } from './components/sng-list/sng-list'
+import { HomeSNGNavigator } from '../../navigation/home-sng-navigator'
 
 import { HomeSitAndGoProps } from './home-sit-and-go.props'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-sit-and-go.styles'
-import { HomeSNGNavigator } from '../../navigation/home-sng-navigator'
 
 const customProps = {
   title: 'Sit & Go',
@@ -162,14 +151,14 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
       if (store.isLobbyConnected) {
         fetchTourneyList(false)
       }
-    }, [store.isLobbyConnected, onlyCompleted]),
+    }, [store.isLobbyConnected]),
   )
 
   useEffect(() => {
     if (store.isLobbyConnected) {
       fetchTourneyList(false)
     }
-  }, [store.isLobbyConnected, onlyCompleted])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
     return () => {
@@ -240,22 +229,19 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     }
   }).current
 
-  const AnimatedFilters = useMemo(
-    () => (
-      <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
-        <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
-          <FilterButtonsNew
-            filterDetails={store.HomeSitAndGoListStore.filterDetails}
-            showViewAll={false}
-            filters={SNG_FILTERS}
-            eventName={TRACK_EVENTS.SNG_FILTER_APPLIED}
-            isSng={true}
-          />
-        </Animated.View>
-      </View>
-    ),
-    [isDark],
-  )
+  const AnimatedFilters = useMemo(() => (
+    <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
+      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+        <FilterButtonsNew
+          filterDetails={store.HomeSitAndGoListStore.filterDetails}
+          showViewAll={false}
+          filters={SNG_FILTERS}
+          eventName={TRACK_EVENTS.SNG_FILTER_APPLIED}
+          isSng={true}
+        />
+      </Animated.View>
+    </View>
+  ), [isDark])
 
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {

@@ -1,18 +1,29 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef } from "react"
-import { ScrollView, View } from "react-native"
+import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
+import { ScrollView, View, ViewStyle } from 'react-native'
 import { observer } from "mobx-react-lite"
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
-import { FilterButton } from "./filter-button.nonanimated"
 import { useTheme } from "@theme"
 import { useStores } from "@models"
 import { AppHaptics, trackCustomEventFirebase } from '@utils'
 import { buyInDropDownFilters, LOBBY_TYPE } from "@constants"
-import { makeStyles } from "./filter-buttons-new.styles"
-import { useNavigation } from "@react-navigation/native"
+
+import { FilterButton } from "./filter-button.nonanimated"
 import { DropdownButton } from './dropdown-button'
 
+import { makeStyles } from "./filter-buttons-new.styles"
+
+interface FilterType {
+  key?: string
+  enabled?: boolean
+  order?: number
+  title?: string
+  icon?: string
+  iconStyle?: ViewStyle
+}
+
 export interface FilterButtonsProps {
-  filters: any
+  filters?: FilterType[]
   filterDetails: any
   onViewAllFiltersPress?: () => void | null
   eventName?: string
@@ -34,37 +45,26 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<any>({}).current
 
-  const getFilterPrams = (filter) => ({ ...filter, value: !!filterDetails[filter.key] })
+  const filterValues = useMemo(() => filters
+    .map((filter: FilterType) => ({ ...filter, value: !!filterDetails[filter.key] }))
+    .sort((a:FilterType, b:FilterType) => {
+      if (filterDetails[a.key] && !filterDetails[b.key]) {
+        return -1
+      }
+      if (filterDetails[b.key] && !filterDetails[a.key]) {
+        return 1
+      }
+      return a.order - b.order
+    }), [])
 
-  const filterValues = useMemo(() => {
-    return (
-      filters
-        .map(getFilterPrams)
-        .sort((a, b) => {
-          if (filterDetails[a.key] && !filterDetails[b.key]) {
-            return -1
-          }
-          if (filterDetails[b.key] && !filterDetails[a.key]) {
-            return 1
-          }
-          return a.order - b.order
-        })
-    )
-  }, [])
+  const filterOrder = useMemo(() => filterValues.map((filter) => filter.order).join(''), [filterValues])
 
-  const filterOrder = filterValues.map((filter) => filter.order).join('')
-
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
+    filterValues.forEach((el) => childButtonsRef[el.key]?.toggleFilter(filterDetails[el.key] ? 1 : 0))
     mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0)
-  }, [])
+  }, [totalFilterCount]))
 
-  useEffect(() => {
-    filterValues.forEach((el) => {
-      childButtonsRef[el.key]?.toggleFilter(el.value ? 1 : 0)
-    })
-  }, [filterValues])
-
-  const onPressButtonFilter = async (filterKey, value) => {
+  const onPressButtonFilter = async (filterKey: string, value: boolean) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     if (filterKey === 'categoryMyTourneys') {
