@@ -93,7 +93,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         gameTitle,
       })
 
-      if (item.newGameEngine) await store.AuthStore.joinMainLobby()
     }
 
     navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
