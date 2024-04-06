@@ -114,7 +114,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (item.newGameEngine) {
       (async () => {
         CASH_TABLES_FILTERS.map((filter, index) => buttonsRef[index]?.toggleFilter(filterDetails[filter.key] ? 1 : 0))
-        store.AuthStore.joinMainLobby()
         if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
           await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
         } else {

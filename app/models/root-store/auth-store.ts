@@ -1,15 +1,14 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams, parseBool } from '@utils'
-import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { ApiService, ChatBot, Firestore, Logger, SfsConnector, Api, ERROR_CODES, API_OK, updateFirebaseConfig, ErrorHandler, connectorConfig } from '@services'
-import { config } from '@config'
+import { addLoginEvent, Device, FlowType, getAppInstanceId, getAvatarIcon, getCommonParams, getGameLoginLocationCheckParams, getGameLoginParams, getSignInParams, parseBool, parseJwt, SignInMethods, Storage, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
+import { Api, API_OK, ApiService, ChatBot, connectorConfig, ERROR_CODES, ErrorHandler, Firestore, Logger, SfsConnector, updateFirebaseConfig, } from '@services'
 import { translate } from '@translate'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { getFirebaseUser, getFirebaseCustomClaimsUserId, getFirebaseInstance, initFirebase, signOutFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { getFirebaseCustomClaimsUserId, getFirebaseInstance, getFirebaseUser, initFirebase, signOutFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from '../../services/firebase-oauth/config'
 import { signInMfaRequiredType, SignUpFlowTypes } from '../../services/firebase-oauth/api-types'
 import { MfaChannels } from '../../services/firebase-oauth/types/others/mfa-helper'
@@ -178,12 +177,13 @@ const authSessionActions = (self: any) => ({
       }
       return sfsConnector
     } catch (e) {
+      console.log('MAIN LOBBY CONNECTION EXCEPTION', e)
       Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
-      throw e
     }
   }),
 
   joinZoomLobbies: flow(function* (userJoinedLobbies: ObjectType) {
+    // TODO: Bhavya - Is main lobby joining required for joining a zoom lobby ?
     try {
       Logger.log('joinZoomLobbies', userJoinedLobbies)
       if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
@@ -207,41 +207,6 @@ const authSessionActions = (self: any) => ({
       }
     } catch (e) {
       Logger.log('joinZoomLobbies EXCEPTION', e)
-    }
-  }),
-
-  getUserJoinedRooms: flow(function* () {
-    const userJoinedLobbies = {}
-    try {
-      const response = yield Api.getUserJoinedRooms({})
-      const { msg } = response
-      Object.keys(msg).forEach((lobbyId) => {
-        if (Object.keys(msg[lobbyId]).length > 0) {
-          Object.keys(msg[lobbyId]).forEach((serverAddress) => {
-            msg[lobbyId][serverAddress].forEach((roomName) => {
-              const [address] = serverAddress.split(';')
-              if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
-                if (!userJoinedLobbies[address]) {
-                  userJoinedLobbies[address] = [{ roomName }]
-                } else {
-                  userJoinedLobbies[address].push({ roomName })
-                }
-              }
-            })
-          })
-        }
-      })
-
-      if (Object.keys(userJoinedLobbies).length) {
-        const sfsConnector = self.env.getSfsLobbyConnector()
-        if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-          yield self.joinMainLobby()
-        } else {
-          sfsConnector.handleUserJoinedRooms(userJoinedLobbies)
-        }
-      }
-    } catch (e) {
-      ErrorHandler.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
     }
   }),
 
@@ -351,7 +316,6 @@ const authSessionActions = (self: any) => ({
                   }
                 }
               })
-              self.getUserJoinedRooms().then(() => {})
               try {
                 // Now we're using an update token check on the server side (when client tries to
                 // establish a connection). For now, we assume that same approach is used at the backend,

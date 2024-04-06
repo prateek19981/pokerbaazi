@@ -115,7 +115,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       activeTable.toggleTutorialPlay(false)
     }
     store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-    store.AuthStore.getUserJoinedRooms()
+    store.PokerTables.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
@@ -219,6 +219,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 
   useEffect(() => {
+    store.PokerTables.getUserJoinedRooms()
     Logger.log(`PokerTableMain - MOUNT`)
     return () => {
       Logger.log(`PokerTableMain - UNMOUNT`)

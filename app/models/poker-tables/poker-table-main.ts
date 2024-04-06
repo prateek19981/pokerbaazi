@@ -1,8 +1,9 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
+import { StackActions } from '@react-navigation/native'
 
-import { AppHaptics } from '@utils'
+import { AppHaptics, RootNavigation } from '@utils'
 import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
-import { Logger, connectorConfig } from '@services'
+import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -194,6 +195,31 @@ const pokerTableMainActions = (self) => ({
       yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
       Logger.warn('Could not fetch auto-open table info: ', err)
+    }
+  }),
+
+  getUserJoinedRooms: flow(function* () {
+    try {
+      const response = yield Api.getUserJoinedRooms()
+      const { uniqueLobbyNames, userJoinedLobbies, userJoinedTables } = response.msg
+
+      roomManager.getAllRooms().forEach((room) => {
+        if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
+          room.roomHandler.fireAnimationEvent('table-closed', {})
+        }
+      })
+
+      self.rootStore.AuthStore.joinZoomLobbies(userJoinedLobbies)
+
+      const openTableIds = userJoinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
+      if (openTableIds.length) {
+        RootNavigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
+        if (self.rootStore.NavigationState.currentRouteName !== 'Home') {
+          RootNavigation.dispatch(StackActions.popToTop())
+        }
+      }
+    } catch (e) {
+      ErrorHandler.log(`Error in fetching smartfox joined rooms - ${e}`)
     }
   }),
 

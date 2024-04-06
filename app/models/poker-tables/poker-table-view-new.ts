@@ -931,6 +931,7 @@ const pokerTableEventActions = (self) => ({
       if (self.userKickedOut) {
         return { navigateToLobby: true }
       } else {
+        await self.rootStore.AuthStore.joinMainLobby()
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
         const defaultBuyInPreference = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
         const isDefaultBuyInEnabled = self.rootStore.AppStaticConfigStore.gameSettingsConfig.defaultBuyinEnabled
@@ -950,6 +951,7 @@ const pokerTableEventActions = (self) => ({
         })
       }
     } else {
+      await self.rootStore.AuthStore.joinMainLobby()
       self.c.joinSimilar()
       const result = await self.rootStore.ngeMainLobbyConnector.joinGameRequest({ sendRequest: false, isJoinSimilar: true })
       if (result.roomId === self.roomId) {

@@ -452,7 +452,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
   const onBlockerButtonPress = useRef(() => {
     store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-    store.AuthStore.getUserJoinedRooms()
+    store.PokerTables.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
