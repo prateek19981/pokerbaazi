@@ -279,7 +279,7 @@ const userActions = (self) => ({
       }
       self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
     } catch (error) {
-      self.rootStore.onApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierData' })
+      self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetailsFailed' })
     }
   }),
 
