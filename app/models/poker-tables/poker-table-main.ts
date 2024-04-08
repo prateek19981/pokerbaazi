@@ -202,7 +202,6 @@ const pokerTableMainActions = (self) => ({
     try {
       const response = yield Api.getUserJoinedRooms()
       const { uniqueLobbyNames, userJoinedLobbies, userJoinedTables } = response.msg
-
       roomManager.getAllRooms().forEach((room) => {
         if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})
@@ -682,16 +681,20 @@ const newServerTableMainActions = (self) => ({
     self.zoomLobbyName = name
   },
 
-  joinZoomLobbyServer: flow(function* (zoomLobbyAddress) {
-    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+  joinZoomLobbyServer: flow(function*(zoomLobbyAddress) {
     const isZoomLobbyAddressSame = connectorConfig.SFS_SERVER.address === zoomLobbyAddress
-
-    const ngeLobbyConnector = isZoomLobbyAddressSame ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
-    if (isZoomLobbyAddressSame && !self.env.sfsConnector[zoomLobbyAddress]) {
-      self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
+    let ngeLobbyConnector
+    if (isZoomLobbyAddressSame) {
+      const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+      ngeLobbyConnector = sfsConnector
+      if (!self.env.sfsConnector[zoomLobbyAddress]) {
+        self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
+      }
+    } else {
+      ngeLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
     }
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
-    yield ngeLobbyConnector.makeConnectionToServer()
+    yield ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
     return ngeLobbyConnector
   }),
 
@@ -739,7 +742,7 @@ const newServerTableMainActions = (self) => ({
           bigBlind
         })
       } else {
-      // Join the Zoom lobby before sending the request for game table in case of bust out
+        // Join the Zoom lobby before sending the request for game table in case of bust out
         const onRoomJoined = async ({ _roomName }) => {
           if (_roomName === roomName) {
             const v = await ngeLobbyConnector.joinZoomGameRequest({

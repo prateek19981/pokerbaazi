@@ -183,27 +183,25 @@ const authSessionActions = (self: any) => ({
   }),
 
   joinZoomLobbies: flow(function* (userJoinedLobbies: ObjectType) {
-    // TODO: Bhavya - Is main lobby joining required for joining a zoom lobby ?
     try {
       Logger.log('joinZoomLobbies', userJoinedLobbies)
       if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
-        const sfsConnector = self.env.getSfsLobbyConnector()
-        Logger.log('joinZoomLobbies sfsConnector', sfsConnector.sfs?.isConnected, sfsConnector.isConnected)
-        if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-          yield self.joinMainLobby()
-        } else {
-          Object.keys(userJoinedLobbies).forEach(async (address) => {
-            const ngeLobbyConnector = connectorConfig.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
-            if (connectorConfig.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
-              self.env.sfsConnector[address] = sfsConnector
+        const firebaseToken = yield self.getFirebaseIdToken()
+        Object.keys(userJoinedLobbies).forEach(async (address) => {
+          let ngeLobbyConnector
+          if (connectorConfig.SFS_SERVER.address === address) {
+            ngeLobbyConnector = self.env.getSfsLobbyConnector()
+            self.rootStore.setSfsMainLobbyConnector(ngeLobbyConnector)
+            if (!self.env.sfsConnector[address]) {
+              self.env.sfsConnector[address] = ngeLobbyConnector
             }
-            self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
-            if (!ngeLobbyConnector?.sfs?.isConnected || !ngeLobbyConnector?.isConnected) {
-              await ngeLobbyConnector.makeConnectionToServer()
-            }
-            ngeLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
-          })
-        }
+          } else {
+            ngeLobbyConnector = self.env.getSfsConnector(address)
+          }
+          self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
+          await ngeLobbyConnector.makeConnectionToServer(self.userNickname, firebaseToken)
+          ngeLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
+        })
       }
     } catch (e) {
       Logger.log('joinZoomLobbies EXCEPTION', e)

@@ -642,7 +642,7 @@ const pokerTableModelHooks = (self: any) => ({
       if (self.connector.connected && self.connector.sfs?.isConnected) {
         self.connectedListener()
       } else {
-        self.connector.initSFS()
+        self.connector.initSFS(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
       }
     } catch (e) {
       ErrorHandler.addBreadcrumb(`TableStore::connect - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)

@@ -178,7 +178,7 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.AuthStore.isLoggedIn && store.isNgeMainLobbyConnected) {
+      if (store.AuthStore.isLoggedIn) {
         if (Object.keys(store.ngeLobbyConnector).length > 0) {
           Object.keys(store.ngeLobbyConnector).forEach((address) => {
             if (store.isNgeLobbyConnected[address] || store.isNgeLobbyConnected[address] === undefined) {
@@ -200,7 +200,7 @@ export const PokerSetTables = observer(() => {
       }
 
     })()
-  }, [store.AuthStore.isLoggedIn, store.isNgeMainLobbyConnected, store.ngeLobbyCount])
+  }, [store.AuthStore.isLoggedIn, store.ngeLobbyCount])
 
   useEffect(() => {
     (async () => {
