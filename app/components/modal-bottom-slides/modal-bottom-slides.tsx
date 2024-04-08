@@ -48,6 +48,7 @@ export const ModalBottomSlides: React.FunctionComponent<ModalBottomSlidesProps> 
           scrollEnabled={false}
           showsHorizontalScrollIndicator={false}
           ref={scrollViewRef}
+          keyboardShouldPersistTaps={'always'}
           horizontal
         >
           {renderData.map((RenderItem: any, index: number) => (

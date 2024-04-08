@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 
 export const CustomFastText = (props: FastTextProps) => {
   const { style, ...rest } = props
-  return <Text style={[styles.Default, style]} {...rest} />
+  return <Text ellipsizeMode='tail' style={[styles.Default, style]} {...rest} />
 }
 
 export const CustomReanimatedFastText = (props: FastTextProps) => {

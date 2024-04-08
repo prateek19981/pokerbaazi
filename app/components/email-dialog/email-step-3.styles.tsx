@@ -15,6 +15,15 @@ export const makeStyles = (colors: any) =>
       fontSize: 12,
     } as TextStyle,
 
+    RABEmailVerified: {
+      color: colors.palette.black80,
+      fontSize: 20,
+      lineHeight: 24,
+      fontFamily: fonts.medium,
+      marginBottom: 8,
+      alignSelf: 'center'
+    } as TextStyle,
+
     EmailVerified: {
       color: colors.palette.black80,
       fontSize: 16,

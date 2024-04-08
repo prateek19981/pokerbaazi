@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomText, Icon, OverlapCardHolder, ScreenHeader } from '@components'
-import { API_GAME_NAME_TYPES } from '@constants'
+import { API_GAME_NAME_TYPES, RAISE_A_BUG_NAVIGATION_FROM, RAI_GAME_VARIANT } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/core'
 import { HandReplayButton } from '../poker-table-replayer'
 import { makeStyles } from './drawer-hand-history-item-modal.styles'
 import { PokerGameUtils } from '../poker-tables/poker-table-main/utils'
+import { RaiseABugIngressButton } from '../raise-a-bug/components'
 
 interface DrawerHandHistoryItemModalProps {
   route: {
@@ -23,6 +24,8 @@ interface DrawerHandHistoryItemModalProps {
       index: number
       tableId: any
       miniGamesTypeId: any
+      gameVariant?: RAI_GAME_VARIANT
+      tournamentId?: string
     }
   }
 }
@@ -34,13 +37,15 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
   const navigation = useNavigation()
 
   const [isLoading, setLoading] = useState(true)
-  const { internalRef, hands, index, tableId, miniGamesTypeId } = props?.route?.params || {}
+  const { internalRef, hands, index, tableId, miniGamesTypeId, gameVariant, tournamentId } = props?.route?.params || {}
   const handData = hands?.[index]
   const sessionData = store.GamingHistoryStore.sessionData[internalRef] || {}
 
   const { handId, bigBlind, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handData
   const gameName = API_GAME_NAME_TYPES[sessionData.gameName] || 'tournament'
   const isWinning = +winLoss > 0
+  const playerDetails = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+
   useEffect(() => {
     (async () => {
       setLoading(true)
@@ -63,9 +68,37 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
 
   const showHandPlayButton = store.AppStaticConfigStore?.handReplayerConfig?.enabledForAPI
 
+  const gameInfo = {
+    isCashGame: RAI_GAME_VARIANT.CASH === gameVariant || RAI_GAME_VARIANT.RING === gameVariant,
+    isPrivateTable: RAI_GAME_VARIANT.PRIVATE === gameVariant,
+    isSng: RAI_GAME_VARIANT.SNG === gameVariant,
+    isFreeRollTourney: RAI_GAME_VARIANT.FREEROLLS === gameVariant,
+    isTournament: RAI_GAME_VARIANT.TOURNAMENT === gameVariant,
+    isAllInFold: RAI_GAME_VARIANT.AOF === gameVariant,
+    isPracticeGame: RAI_GAME_VARIANT.PRACTICE === gameVariant,
+    isZoomGame: RAI_GAME_VARIANT.ZOOM === gameVariant,
+    isOfc: RAI_GAME_VARIANT.OFC === gameVariant, // TODO : find data.
+  }
+
+  const handInfo = {
+    gameInfo,
+    handId: handData?.handId || '',
+    stakeBB: bigBlind,
+    tableId,
+    miniGamesTypeId,
+    gameType: PokerGameUtils.getGameNameFromGameState(gameInfo),
+  }
+
+  if (tournamentId) { handInfo['tournamentId'] = tournamentId }
+
+  const RightComponent = <RaiseABugIngressButton handInfo={handInfo}
+      variant={RAISE_A_BUG_NAVIGATION_FROM.HAND_HISTORY}
+      playerDetails={playerDetails}
+      />
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={`Hand ID: ${handId}`} />
+      <ScreenHeader title={`Hand History`} rightComponent={RightComponent} />
       <View style={styles.ItemContainer}>
         <View style={styles.ItemHeader}>
           <CustomText style={styles.ItemLeftText}>Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText></CustomText>

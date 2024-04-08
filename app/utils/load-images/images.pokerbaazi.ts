@@ -881,4 +881,12 @@ export const images = {
   'image_mission_dart': getSource(require('../../screens/lobby-drawer/assets/mission-dart.webp')),
   'image_mission_dart_light': getSource(require('../../screens/lobby-drawer/assets/mission-dart-light.webp')),
   'image_no_missions': getSource(require('../../screens/missions/assets/no-missions.webp')),
+
+  // Raise A Bug Images
+  'image_technical_issue': getSource(require('../../screens/raise-a-bug/components/raise-a-bug-category-list/assets/technical-issue.webp')),
+  'image_unfair_gameplay': getSource(require('../../screens/raise-a-bug/components/raise-a-bug-category-list/assets/unfair-gameplay.webp')),
+  'image_report_issue': getSource(require('../../screens/raise-a-bug/components/raise-a-bug-ingress-button/assets/report-issue.webp')),
+  'image_success_icon': getSource(require('../../screens/raise-a-bug/assets/success.webp')),
+  'image_failed_icon': getSource(require('../../screens/raise-a-bug/assets/error.webp')),
+  'image_warning_icon': getSource(require('../../screens/raise-a-bug/assets/warning.webp')),
 }

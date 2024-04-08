@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, SwipeModal } from '@components'
-import { GameVariants } from '@constants'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -22,6 +22,7 @@ import { translate } from '@translate'
 import { ModalType } from '@baazi-games/rn-components-swipe-modal'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { HandReplayButton } from '../../../poker-table-replayer'
+import { RaiseABugIngressButton } from '../../../raise-a-bug/components'
 
 const Loader = () => (
   <View style={styles.LoaderContainer}>
@@ -133,6 +134,7 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const table = store.PokerTables.activeTable
+  const gameState = table?.c?.gameState
   const { handReplayerConfig } = store.AppStaticConfigStore
   const handReplayerEnabled =
     (table?.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table?.newGameEngine && handReplayerConfig?.enabledForOGE)
@@ -141,6 +143,34 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
 
   const showLeftArrow = (data.handHistory?.length && handIndex < data.handHistory.length - 1)
   const showRightArrow = (data.handHistory?.length && handIndex !== 0)
+
+  const selectedHandHistory = data.handHistory[handIndex]
+
+  const gameInfo = {
+    isCashGame: gameState?.isCashGame || false,
+    isPrivateTable: gameState?.isPrivateTable || false,
+    isSng: gameState?.isSng || false,
+    isFreeRollTourney: gameState?.isFreeRollTourney || false,
+    isTournament: gameState?.isTourney || false,
+    isAllInFold: gameState?.isAllInFold || false,
+    isPracticeGame: gameState?.isPracticeGame || false,
+    isZoomGame: gameState?.isZoomGame || false,
+    isOfc: false
+  }
+  const tableIdSplitted = String(table?.roomId || '')?.split(' ')
+  const tableId = tableIdSplitted?.[tableIdSplitted?.length - 1]
+  const handInfo = {
+    gameInfo,
+    handId: selectedHandHistory?.handId || '',
+    stakeBB: selectedHandHistory?.bigBlind,
+    tableId,
+    miniGamesTypeId: gameState?.gameId,
+    gametype: PokerGameUtils.getGameNameFromGameState(gameState),
+  }
+
+  if (table?.tournamentId) { handInfo['tournamentId'] = table.tournamentId }
+
+  const playerDetails = selectedHandHistory?.playerDetails || []
 
   const TabContent = useMemo(() => {
     if (selectedTab === TAB_ITEMS.DETAILS) {
@@ -216,7 +246,18 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
                   isImage={true}
                 />
               </View>
-            : <View style={[styles.SafeAreaContainer, { paddingTop: Device.isAndroid ? StatusBar.currentHeight : Device.insetTop }]}>
+            : <View style={styles.SafeAreaContainer}>
+                <View style={styles.HeaderTextContainer}>
+                  <View style={styles.CardHistoryContainer}>
+                    <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+                    <CustomText style={styles.HeaderText}>Hand History</CustomText>
+                  </View>
+                  <RaiseABugIngressButton
+                    handInfo={handInfo}
+                    variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE}
+                    playerDetails={playerDetails}
+                    />
+                </View>
                 <View style={styles.HeaderContainer}>
                   <View style={styles.StakeContainer}>
                     <CustomText style={styles.StakeText}>Stakes</CustomText>

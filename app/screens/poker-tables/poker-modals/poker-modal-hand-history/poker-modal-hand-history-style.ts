@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle, StatusBar } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
   SafeAreaContainer: {
     height: '100%',
     backgroundColor: colors.modalHeaderBackgroundColor,
+    paddingTop: Device.isAndroid ? StatusBar.currentHeight : Math.max(Device.insetTop, 20)
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -34,6 +35,28 @@ export const styles = StyleSheet.create({
     width: 30,
     resizeMode: 'contain'
   } as ImageStyle,
+
+  CardHistoryContainer: {
+    flexDirection: "row"
+  } as ViewStyle,
+
+  HeaderTextContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+    paddingRight: 8,
+    paddingLeft: 14,
+  } as ViewStyle,
+
+  HeaderText: {
+    marginTop: 4,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 17,
+    lineHeight: 23,
+    marginLeft: 6,
+  } as TextStyle,
 
   HeaderContainer: {
     backgroundColor: colors.modalHeaderBackgroundColor,

@@ -374,6 +374,13 @@ export const AppDebug = observer(() => {
 
   const navigationItems = [
     {
+      key: 'raise-a-bug',
+      type: 'navigation',
+      title: 'Raise a Bug Feature',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
+      redirectionParams: { redirectionUrl: 'RaiseABug' }
+    },
+    {
       key: 'storybooks',
       type: 'navigation',
       title: 'Storybooks',

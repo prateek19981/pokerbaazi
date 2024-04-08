@@ -176,6 +176,9 @@ export const AllScreens = [
   'GuestVerifyMobile',
   'GuestWelcome',
 
+  // Raise a bug
+  'RaiseABug',
+
   // PokerSchool Screens
   'PokerSchoolChapter',
   'PokerSchoolCourses',
@@ -302,6 +305,10 @@ const getScreenResource = (key: ScreenType) => {
       return require('./welcome-user/welcome-user').WelcomeUser
     case 'LoadingExperience':
       return require('./loading-experience/loading-experience').LoadingExperience
+
+    // Raise a bug
+    case 'RaiseABug':
+      return require('./raise-a-bug/raise-a-bug').RaiseABug
 
     // PokerSchool Screens
     case 'PokerSchoolChapter':

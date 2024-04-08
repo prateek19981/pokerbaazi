@@ -1,9 +1,11 @@
-import { CustomButton, CustomImage, CustomText, CustomView } from '@components'
+import { CustomButton, CustomFastText, CustomImage, CustomText, CustomView } from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React from 'react'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './email-step-3.styles'
+import { translate } from '@translate'
+import { EMAIL_SUCCESS_MODAL_TYPE } from '@constants'
 
 interface EmailStep3Props {
   onModalHide: FunctionType
@@ -16,7 +18,9 @@ export const EmailStep3 = (props: EmailStep3Props) => {
   const { onModalHide, successModalType } = props
 
   const renderSuccessContent = () => {
-    if (successModalType === 'download-statement' || successModalType === 'download-statement-email') {
+    if (successModalType === EMAIL_SUCCESS_MODAL_TYPE) {
+      return <CustomFastText style={styles.RABEmailVerified}>{translate(`raiseABug.emailVerified`)}</CustomFastText>
+    } else if (successModalType === 'download-statement' || successModalType === 'download-statement-email') {
       return (
         <>
           {successModalType === 'download-statement-email' && (

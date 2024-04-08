@@ -478,7 +478,10 @@ export const TRACK_EVENTS = {
   // facebook picture
   FB_PIC_INITIATED: 'fb_pic_initiated',
   AVATAR_CHANGED: 'avatar_changed',
-
+  // Report issue
+  REPORT_ISSUE_SUBMIT_CLICKED: 'report_issue_submit_clicked',
+  REPORT_ISSUE_SUBMITTED: 'report_issue_submitted',
+  REPORT_ISSUE_CLICKED: 'report_issue_clicked',
   // Dialog Events
   BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',
   SNACKBAR_FOOTER_BUTTON_PRESS: 'snackbar_footer_button_press',

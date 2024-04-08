@@ -6,7 +6,7 @@ import { CustomImagePreload, CustomImageSource } from '@components'
 import { withRootStore } from '../extensions'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : 'free'
 
 const getActiveBanners = (banners: DeeplinkNavigationDataType[]) => {
   return banners.filter((banner) => {

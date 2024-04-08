@@ -14,7 +14,6 @@ export const envSchool = {
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-static-config-school.json',
-    stagingConfigFileName: 'app-static-config-school.json',
     timeout: 5000,
   },
 

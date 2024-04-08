@@ -162,6 +162,7 @@ export const Lotties = {
   MoneyMakerBracelet: require('./json/money-maker-bracelet.json'),
   NotificationBell: require('./json/notification-bell.json'),
   NewTag: require('./dot-lottie/new-tag.lottie'),
+  Uploading: { uri: 'uploading.lottie' },
 
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },

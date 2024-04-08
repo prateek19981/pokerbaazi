@@ -279,6 +279,7 @@
 		BB8712942B9B369000917BEB /* ofc_foul_hand.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB8712932B9B368F00917BEB /* ofc_foul_hand.mp3 */; };
 		BB99C9902BCA524D00D189CE /* winner_new.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BB99C98F2BCA524D00D189CE /* winner_new.lottie */; };
 		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
+		BC247ABC2C3D4F4E007BF487 /* uploading.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC247ABB2C3D4F4E007BF487 /* uploading.lottie */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -602,6 +603,7 @@
 		BB8712932B9B368F00917BEB /* ofc_foul_hand.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = ofc_foul_hand.mp3; sourceTree = "<group>"; };
 		BB99C98F2BCA524D00D189CE /* winner_new.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = winner_new.lottie; sourceTree = "<group>"; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		BC247ABB2C3D4F4E007BF487 /* uploading.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = uploading.lottie; sourceTree = "<group>"; };
 		EB6C05C7FEFB851D8ADD2120 /* Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
 		ED050E20077B27C005901820 /* Pods-PokerBaazi.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtestschool.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -780,6 +782,7 @@
 		2480DCCF2BA02C6C00E4E1EE /* Lotties */ = {
 			isa = PBXGroup;
 			children = (
+				BC247ABB2C3D4F4E007BF487 /* uploading.lottie */,
 				B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */,
 				2480DC672BA02C6C00E4E1EE /* bbc_unlock.lottie */,
 				2480DC682BA02C6C00E4E1EE /* bell_lottie.lottie */,
@@ -1195,6 +1198,7 @@
 				2480DD032BA02C6C00E4E1EE /* emoji_lottie_101.lottie in Resources */,
 				B75093AD2A3247BE0020800E /* h1d24_en.mp3 in Resources */,
 				B75093D42A3247BE0020800E /* h1d27_hi.mp3 in Resources */,
+				BC247ABC2C3D4F4E007BF487 /* uploading.lottie in Resources */,
 				2459E9BD29A24F81009CFC5E /* player_action_zoom_fast_fold.mp3 in Resources */,
 				2480DCF22BA02C6C00E4E1EE /* emoji_lottie_23.lottie in Resources */,
 				2480DD2C2BA02C6C00E4E1EE /* tutorial_pulse.lottie in Resources */,

@@ -53,7 +53,8 @@ const NormalScreens = [
   'PokerTvHome',
   'PokerTvVideoDetails',
   'PokerTvSeriesDetails',
-  POKER_TV_TABS.pokerTv.name, POKER_TV_TABS.learn.name, // Poker TV
+  POKER_TV_TABS.pokerTv.name,
+  POKER_TV_TABS.learn.name, // Poker TV
   'Leaderboards',
   'LeaderboardGameDashboard',
   'LeaderboardList',
@@ -75,7 +76,13 @@ const NormalScreens = [
   'OFC_STAKE_8',
   'OFC_STAKE_9',
   'OFC_STAKE_10',
-  MISSIONS_TABS.active.name, MISSIONS_TABS.rewards.name, MISSIONS_TABS.faq.name // Missions Tabs
+  MISSIONS_TABS.active.name,
+  MISSIONS_TABS.rewards.name,
+  MISSIONS_TABS.faq.name, // Missions Tabs
+  'DrawerHandHistorySession',
+  'SUMMARY',
+  'DETAILS',
+  'RaiseABug',
 ]
 
 const MinimisedScreens = [
@@ -97,7 +104,15 @@ const MinimisedScreens = [
   'OfcPromotionScreen',
   'OfcAllCashRewards',
   'OfcRewardsCoinBalance',
+  'DrawerHandHistorySession',
+  'SUMMARY',
+  'DETAILS',
+  'RaiseABug',
 ]
+
+const ScreensWithCustomBottomSpace = {
+  'RaiseABug': -90
+}
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {
   const { colors, isDark } = useTheme()
@@ -116,6 +131,14 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     withdrawTransactionIds,
     depositTransactionIds,
   } = store.CashierStore
+
+  const emailVerified = store?.UserStore?.personalInformation?.emailVerified || 0
+  const {
+    isUploading = false,
+    isGoBackModalVisible = false,
+    isDescriptionFilled = false
+  } = store?.RaiseABugStore || {}
+
   const isPendingNudge = useMemo(() => {
     if (Object.keys(withdrawTransactionData).length > 0 || Object.keys(depositTransactionData).length > 0) {
       const allTransactionIds = [...depositTransactionIds, ...withdrawTransactionIds]
@@ -152,6 +175,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter((table) => table.userTabTimer).length > 0
 
+  const hasCustomBottomSpace = Object.keys(ScreensWithCustomBottomSpace).includes(currentRouteName)
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
   const isFiltersVisible =
@@ -160,11 +184,16 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     store.PersonalisedTargetStore.isFilterModalVisible ||
     store.WalletTransactionStore.isModalVisible
   const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !store.isTableFocused
+  const isNavigationStoppedForReportIssue = currentRouteName === 'RaiseABug' && isDescriptionFilled && !isGoBackModalVisible
 
   const openGameTables = useCallback(() => {
     if ((handReplayer || isMinimizedMode) && !isBadgeOpen.current) {
       openBadge()
       autoCloseBadge()
+      return
+    }
+    if (isNavigationStoppedForReportIssue) {
+      store?.RaiseABugStore?.updateIsGoBackModalVisible(true)
       return
     }
 
@@ -183,7 +212,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     if (store.NavigationState.currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())
     }
-  }, [handReplayer, isMinimizedMode])
+  }, [handReplayer, isMinimizedMode, isNavigationStoppedForReportIssue])
 
   const openBadge = useCallback(() => {
     isBadgeOpen.current = true
@@ -204,6 +233,13 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       }).start()
     }, time)
   }).current
+
+  const getBottomSpacing = useCallback(() => {
+    if ((!emailVerified && currentRouteName === 'RaiseABug') || isUploading || isGoBackModalVisible) {
+      return 100 // out of viewport
+    }
+    return isBottomTab ? -45 : hasCustomBottomSpace ? ScreensWithCustomBottomSpace[currentRouteName] : 0
+  }, [emailVerified, currentRouteName, isBottomTab, hasCustomBottomSpace, isUploading, isGoBackModalVisible])
 
   const containerStyle = { transform: [{ translateY }, { translateX }] }
 
@@ -241,14 +277,15 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [isUserTurn, isMinimizedMode, handReplayer])
 
   useEffect(() => {
+    const toValue = getBottomSpacing()
     if (currentRouteName !== 'PokerTableMain') {
       Animated.timing(translateY, {
-        toValue: isBottomTab ? -45 : 0,
+        toValue,
         duration: 250,
         useNativeDriver: true,
       }).start()
     }
-  }, [isBottomTab, isAllowedScreen, store.isAppMinimized])
+  }, [isBottomTab, isAllowedScreen, store.isAppMinimized, hasCustomBottomSpace, emailVerified, isUploading, isGoBackModalVisible])
 
   useEffect(() => {
     if (isUserTurn && isVibrationSelected) {
@@ -272,5 +309,5 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
         </View> : null}
       </CustomPressable>
     ) : null
-  }, [isVisible, activeTablesCount, isUserTurn, isMinimizedMode])
+  }, [isVisible, activeTablesCount, isUserTurn, isMinimizedMode, isNavigationStoppedForReportIssue])
 })

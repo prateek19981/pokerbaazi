@@ -560,6 +560,19 @@ export const apiErrorConfig = {
   "PACO422101": {
     "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
   },
+  "PAV04290001": {
+    "fallbackMessage": "Something went wrong. Please try again",
+    "maximum3TimesBugCanBeRaisedIn24Hours": "Maximum 3 times Bug can be raised in 24 hours",
+  },
+  "PAV04220001": {
+    "fallbackMessage": "Something went wrong. Please try again",
+    "videoSizeExceededThan500MB": "Video size exceeded than 500MB",
+    "imageSizeExceededThan20MB": "Image size exceeded than 20MB",
+  },
+  "PAV04220002": {
+    "fallbackMessage": "Something went wrong. Please try again",
+  },
+
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",

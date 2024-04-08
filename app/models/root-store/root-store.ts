@@ -67,6 +67,7 @@ import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
 import { OfcRewardsModel } from '../ofc-rewards'
+import { RaiseABugModel } from '../raise-a-bug'
 
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 
@@ -140,7 +141,8 @@ const rootStoreProps = {
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
   PokerTvStore: types.optional(PokerTvModel, {}),
   PlotlineStore: types.optional(PlotlineStore, {}),
-  AppInboxStore: types.optional(AppInboxModel, {})
+  AppInboxStore: types.optional(AppInboxModel, {}),
+  RaiseABugStore: types.optional(RaiseABugModel, {})
 }
 
 const rootStoreVolatileProps = () => ({
@@ -407,7 +409,6 @@ const rootCommonAppActions = (self: any) => {
       } = params || {}
 
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
-
       const sentryErrorMessage = `${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message, errorText })}`
       if (IGNORE_KEYWORDS_REGEX.test(sentryErrorMessage.toLowerCase())) {
         ErrorHandler.addBreadcrumb(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
