@@ -191,11 +191,11 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
           <CustomView style={styles.ProcessingFeeContiainer}>
             <CustomView style={styles.Row}>
-              <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
+              <CustomText style={styles.ProcessingFeesHeading}>{`Processing Fee${paymentMode ? '' : ' (Incl. of GST)'}`}</CustomText>
               <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={onInfoIconPress}>
                 <Info />
               </CustomTouchableOpacity>
-              {paymentMode && <>
+              {!!paymentMode && <>
                 <CustomView style={styles.FlexGap} />
                 {totalProcessingFeeToBePaid && totalProcessingFeeToBePaid > totalProcessingFee ? <CustomText style={styles.ProcessingFeesActual}>
                   +{currencySymbol}
@@ -208,7 +208,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                 </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }</>
               }
             </CustomView>
-            {!paymentMode && <CustomText style={styles.ProcessingFeeNote}>{'Processing fee is based on payment method'}</CustomText>}
+            <CustomText style={styles.ProcessingFeeNote}>{paymentMode ? 'Incl. of GST' : 'Processing fee is based on payment method'}</CustomText>
           </CustomView>
           </CustomView>
       </Collapsible>

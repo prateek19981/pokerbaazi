@@ -112,7 +112,7 @@ const getCommaSeparatedAmount = (text) => {
   }
 }
 
-const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRouteParams, amountPlaceholder, value, onChangeText, isLimitExceeded, isLimitExceededInitiallly, isKycVerified, isValidDepositAmount, appliedCodeError, setIsDepositLoading, isDepositLoading, setShowDepositBreakupModal }: any) => {
+const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRouteParams, amountPlaceholder, value, onChangeText, isLimitExceeded, isLimitExceededInitiallly, isKycVerified, isValidDepositAmount, appliedCodeError, setIsDepositLoading, isDepositLoading, setShowDepositBreakupModal, gatewayFeeComponent = {} }: any) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -123,7 +123,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
   const [showLessAmountErrorMessage, setShowLessAmountErrorMessage] = useState<boolean>(amount > 0)
   const [commaSepratedAmount, setCommaSepratedAmount] = useState(getCommaSeparatedAmount(amount + ''))
 
-  const { appliedDepositCode, minDepositForAppliedCode, amountSuggestions, gatewayFee, depositLimits, gstRate, gstRefundRate, userGstCollectionRate } = store.PaymentStore
+  const { appliedDepositCode, minDepositForAppliedCode, amountSuggestions, depositLimits, gstRate, gstRefundRate, userGstCollectionRate } = store.PaymentStore
 
   const { available, consumed, availableCount, consumedCount, typeAmount, typeCount, perTxnLimit } = depositLimits
   const { suggestedAddCashAmounts } = store.AppStaticConfigStore
@@ -215,7 +215,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
         </CustomView>
         {isValidDepositAmount && <CustomView>
           <CustomView style={styles.DepositBreakupContainer}>
-            {<DepositDynamicBreakup userGstCollectionRate={userGstCollectionRate} amount={value} gstRate={gstRate} gstRefundRate={gstRefundRate} gatewayFee={gatewayFee} paymentMode={!!paymentMode && gatewayFee?.paymentModeKey} onInfoIconPress={onInfoIconPress} />}
+            {<DepositDynamicBreakup userGstCollectionRate={userGstCollectionRate} amount={value} gstRate={gstRate} gstRefundRate={gstRefundRate} gatewayFee={gatewayFeeComponent} paymentMode={!!paymentMode} onInfoIconPress={onInfoIconPress} />}
           </CustomView>
         </CustomView>}
         {isError && <CustomView style={styles.ErrorContainer}>
@@ -347,7 +347,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const { isKycDone } = store.UserStore
 
   const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees } = store.PaymentStore
-  const { discFeeRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
+  const { lastPaymentMode, lastPaymentModeDetails } = gatewayFee
 
   const { available, consumed, availableCount, consumedCount, typeCount, typeAmount, perTxnLimit } = depositLimits
 
@@ -359,6 +359,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const [paymentMode, setPaymentMode] = useState(null)
   const [paymentModeDeatils, setPaymentModeDeatils] = useState(null)
   const [paymentModeKey, setPaymentModeKey] = useState(null)
+  const [gatewayFeeComponent, setGatewayFeeComponent] = useState(null)
 
   const { showSnackbar } = store.ToasterStore
 
@@ -380,10 +381,11 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   }, [appliedDepositCode])
 
   useEffect(() => {
-    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
+    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey, gatewayFee: toUpdateGatewayFee } = getPaymentModeDetails()
     setPaymentMode(toUpdatePaymentMode)
     setPaymentModeDeatils(toUpdatePaymentModeDeatils)
     setPaymentModeKey(toUpdatePaymentModeKey)
+    setGatewayFeeComponent(toUpdateGatewayFee)
   }, [bankList.length, upiList.length, walletsList.length, savedCardsList, lastPaymentMode, transactionPaymentModeDetails])
 
   useEffect(() => {
@@ -483,7 +485,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     if (transactionPaymentModeDetails) {
       const mode = getPaymentMode(transactionPaymentModeDetails.paymentMethod, transactionPaymentModeDetails.details, upiList, bankList, walletsList, savedCardsList)
       if (mode) {
-        return { paymentMode: mode, paymentModeDeatils: transactionPaymentModeDetails.details, paymentModeKey: getPaymentModeKey(transactionPaymentModeDetails.paymentMethod) }
+        return { paymentMode: mode, paymentModeDeatils: transactionPaymentModeDetails.details, paymentModeKey: getPaymentModeKey(transactionPaymentModeDetails.paymentMethod), gatewayFee: transactionPaymentModeDetails.gatewayFee }
       }
     }
 
@@ -492,7 +494,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     if (transactionPaymentModeDetails && !!mode) {
       showTxnPaymentModeUnaviableSnackbar()
     }
-    return { paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode }
+    return { paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode, gatewayFee }
   }
 
   const handleDeposit = async () => {
@@ -622,8 +624,10 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const gstToBePaid = +((valueInNum * gstRate) / (100 + gstRate)).toFixed(2)
   const gstToBeRefunded = +((gstToBePaid * gstRefundRate) / 100).toFixed(2)
 
-  const processingFeeActuallyPaid = +((valueInNum * discFeeRate) / 100).toFixed(2)
-  const netPayAmount = +(valueInNum + processingFeeActuallyPaid).toFixed(2)
+  const { maxCap = 0 } = gatewayFeeComponent || {}
+  const processingFeeActuallyPaid = +((valueInNum * gatewayFeeComponent?.discFeeRate) / 100).toFixed(2)
+  const processingFeeWithMaxCapCheck = processingFeeActuallyPaid > maxCap ? maxCap : processingFeeActuallyPaid
+  const netPayAmount = +(valueInNum + processingFeeWithMaxCapCheck).toFixed(2)
 
   const isCountLimitAboutToReach = availableCount - consumedCount < count && availableCount > consumedCount
   const isAmountLimitAboutToReach = available && available > consumed && (consumed / available) * 100 > limitPercentage
@@ -667,7 +671,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             </CustomText>
           </View>
         </View>
-        <AddCashCardView setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
+        <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
         {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
         {
           promoCards?.length ? (
