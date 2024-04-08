@@ -4,16 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
-import {
-  AppHaptics,
-  checkIsAfter,
-  Device,
-  Logger,
-  parseString,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTapWithJustExtraParams,
-} from '@utils'
+import { AppHaptics, checkIsAfter, Device, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -31,6 +22,7 @@ import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@s
 import { PortalHost } from '@gorhom/portal'
 import { PokerGameUtils } from './utils'
 import { TableStub, TableTabs } from './components'
+import { ErrorHandler } from '../../../services/error-handler'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -133,7 +125,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.AudioPlayerStore.setForcePause(true)
 
       const openTableIds = props?.route?.params?.openTableIds?.filter(id => id) || []
-      Logger.log(`${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
+      ErrorHandler.addBreadcrumb(`PokerTableMain::OPENING_TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
 
       if (openTableIds.length) {
         const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
@@ -220,9 +212,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     store.PokerTables.getUserJoinedRooms()
-    Logger.log(`PokerTableMain - MOUNT`)
+    ErrorHandler.addBreadcrumb(`PokerTableMain::MOUNT`)
     return () => {
-      Logger.log(`PokerTableMain - UNMOUNT`)
+      ErrorHandler.addBreadcrumb(`PokerTableMain::UNMOUNT`)
     }
   }, [])
 
@@ -238,11 +230,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
-      Logger.log(`PokerTableMain - FOCUS`)
+      ErrorHandler.addBreadcrumb(`PokerTableMain::FOCUS`)
       store.PokerTables.setFocused(true)
 
       return () => {
-        Logger.log(`PokerTableMain - BLUR`)
+        ErrorHandler.addBreadcrumb(`PokerTableMain::BLUR`)
         store.PokerTables.setFocused(false)
       }
     }, []),
@@ -284,7 +276,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        Logger.log(`PokerTableMain - BLOCK`)
+        ErrorHandler.addBreadcrumb(`PokerTableMain::BLOCK`)
         if (store.PokerTables.isReplacingTable) {
           blockerRef.current?.show('Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
@@ -304,7 +296,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current?.show('Joining a table...')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-        Logger.log(`PokerTableMain - UNBLOCK`)
+        ErrorHandler.addBreadcrumb(`PokerTableMain::UNBLOCK`)
         store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
         blockerRef.current?.hide()
       }

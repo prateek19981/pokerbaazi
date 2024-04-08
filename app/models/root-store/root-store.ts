@@ -1,16 +1,7 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import {
-  getActiveRouteName,
-  TRACK_EVENTS,
-  trackScreenView,
-  Logger,
-  trackClevertapScreenViewedEvent,
-  RootNavigation,
-  TUTORIAL_TABLE_JOINED,
-  trackPlotlineScreenViewedEvent,
-} from '@utils'
+import { getActiveRouteName, TRACK_EVENTS, trackScreenView, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent, } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
@@ -156,13 +147,13 @@ const rootStoreVolatileProps = () => ({
   isTableOpening: false
 })
 
-const rootAppStateActions = (self) => {
+const rootAppStateActions = (self: any) => {
   return {
     setAppMinimized: flow(function* (value: boolean) {
-      Logger.info(value ? 'APP_MINIMIZED ----------------->' : 'APP_MAXIMIZED ----------------->')
+      ErrorHandler.addBreadcrumb(`RootStore::setAppMinimized - isAppMinimized: ${value}`)
       if (self.isAppMinimized !== value) self.isAppMinimized = value
     }),
-    setLobbyConnector: (value) => {
+    setLobbyConnector: (value: any) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
         self.lobbyConnector.on('connected', () => {
@@ -173,32 +164,30 @@ const rootAppStateActions = (self) => {
         })
       }
     },
-    setLobbyConnected: (value) => {
+    setLobbyConnected: (value: boolean) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
     },
-    setIsTableOpening: (value) => {
+    setIsTableOpening: (value: boolean) => {
       if (self.isTableOpening !== value) self.isTableOpening = value
     },
-    reInitializeZoomLobby: () => {
-      self.ngeLobbyConnector = {}
-    },
-    setSfsMainLobbyConnector: (value) => {
+    setSfsMainLobbyConnector: (value: any) => {
       if (self.ngeMainLobbyConnector !== value) {
         self.ngeMainLobbyConnector = value
         if (value) {
           self.ngeMainLobbyConnector?.on('login_success', () => {
             self.setNgeMainLobbyConnected(true)
-            Logger.log(`Main Lobby login success root store`)
+            ErrorHandler.addBreadcrumb(`RootStore::setSfsMainLobbyConnector - login_success`)
           })
-          self.ngeMainLobbyConnector?.on('login_failure', (data) => {
+          self.ngeMainLobbyConnector?.on('login_failure', (data: ObjectType) => {
+            ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
             if (data.errorCode === 7) {
               self.setZoomServerFull(true)
             }
           })
-          self.ngeMainLobbyConnector?.on('disconnected', async (reason) => {
+          self.ngeMainLobbyConnector?.on('disconnected', async (reason: string) => {
             self.setNgeMainLobbyConnected(false)
-            Logger.log(`Main Lobby Disconnected - ${reason}`)
-            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - disconnected, reason: ${reason}`)
+            const isNewGameTableOpened = self.PokerTables.openTables.find((table:CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
@@ -207,7 +196,7 @@ const rootAppStateActions = (self) => {
                 self.ngeMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
-              Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
+              ErrorHandler.addBreadcrumb(`RootStore::setSfsMainLobbyConnector - Trying to reconnect, isAppMinimized: ${self.isAppMinimized}`)
               self.ngeMainLobbyConnector?.onReconnect()
             } else if (reason === SFS_IDLE_DISCONNECTION) {
               self.ngeMainLobbyConnector.removeAllListeners()
@@ -222,30 +211,8 @@ const rootAppStateActions = (self) => {
               self.setSfsMainLobbyConnector(null)
             }
           })
-          self.ngeMainLobbyConnector?.on('restore-zoom-lobby', (data) => {
-            // Delete previous zoom lobby connectors
-            // Object.keys(self.ngeLobbyConnector).forEach(address => {
-            //   delete self.ngeLobbyConnector[address]
-            // })
-            // self.reInitializeZoomLobby()
-            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
-            const newZoomLobbyAddress = [...new Set(addressArr)]
 
-            newZoomLobbyAddress.forEach((address:string) => {
-              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
-              const connector = self.env.getSfsConnector(address)
-              self.setNgeLobbyConnector(connector, address)
-              if (!connector.sfs?.isConnected || !connector.isConnected) {
-                connector.initSFS()
-              } else {
-                connector.setZoomLobbyData(self.restoredZoomLobby[address], true)
-                delete self.restoredZoomLobby[address]
-              }
-            })
-
-          })
-
-          self.ngeMainLobbyConnector?.on('join-zoom-lobby', (data) => {
+          self.ngeMainLobbyConnector?.on('join-zoom-lobby', (data: ObjectType) => {
 
             try {
               /** Exiting the tutorial if user has already joined rooms for new game server  */
@@ -269,20 +236,20 @@ const rootAppStateActions = (self) => {
               }
               self.AppStateStore.setShowAllGamesModal(false)
               self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
-            } catch (err) {
-              Logger.error('ERROR IN [join-zoom-lobby]', err)
+            } catch (error) {
+              ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`)
             }
           })
         }
       }
     },
-    setNgeMainLobbyConnected: (value) => {
+    setNgeMainLobbyConnected: (value: boolean) => {
       if (self.isNgeMainLobbyConnected !== value) self.isNgeMainLobbyConnected = value
     },
     incrementNgeLobbyCount: () => {
       self.ngeLobbyCount++
     },
-    setNgeLobbyConnector: (connector, address) => {
+    setNgeLobbyConnector: (connector: any, address: string) => {
       if (!self.ngeLobbyConnector[address] || self.ngeLobbyConnector[address] !== connector) {
         self.ngeLobbyConnector[address] = connector
         self.incrementNgeLobbyCount()
@@ -295,10 +262,10 @@ const rootAppStateActions = (self) => {
               delete self.restoredZoomLobby[address]
             }
           })
-          self.ngeLobbyConnector[address].on('disconnected', async (reason) => {
+          self.ngeLobbyConnector[address].on('disconnected', async (reason: string) => {
             self.isNgeLobbyConnected[address] = false
-            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
-            Logger.log(`Disconnected root-store ${address} - ${reason}`)
+            const isNewGameTableOpened = self.PokerTables.openTables.find((table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            ErrorHandler.log(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}`)
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
@@ -307,7 +274,7 @@ const rootAppStateActions = (self) => {
                 self.ngeLobbyConnector[address]?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
-              Logger.log(`Trying to reconnect nge lobby - app minimized value - ${self.isAppMinimized}`)
+              ErrorHandler.addBreadcrumb(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}, isAppMinimized: ${self.isAppMinimized}`)
               self.ngeLobbyConnector[address]?.onReconnect()
             } else if (reason === SFS_IDLE_DISCONNECTION) {
               self.ngeLobbyConnector[address]?.removeAllListeners()
@@ -329,16 +296,16 @@ const rootAppStateActions = (self) => {
         self.setForceHideAppModals(false)
       }
     },
-    setZoomServerFull: (value) => {
+    setZoomServerFull: (value: boolean) => {
       if (self.isNewServerFull !== value) self.isNewServerFull = value
     },
   }
 }
 
-const rootNavStateActions = (self) => {
+const rootNavStateActions = (self: any) => {
   const routeName = { current: null }
   return {
-    onNavStateChange: (navState) => {
+    onNavStateChange: (navState: any) => {
       const previousRouteName = routeName.current
       let currentRouteName = getActiveRouteName(navState)
       if (currentRouteName && previousRouteName !== currentRouteName) {
@@ -365,7 +332,6 @@ const rootNavStateActions = (self) => {
         previousRouteName,
       }
       const screenViewLog = `Screen View - ${JSON.stringify({ currentRouteName, previousRouteName })}`
-      Logger.info(screenViewLog)
       ErrorHandler.addBreadcrumb(screenViewLog)
     },
     resetNavState: flow(function* () {
@@ -402,7 +368,7 @@ const IGNORE_KEYWORDS = ['network', 'internet']
 
 const IGNORE_KEYWORDS_REGEX = new RegExp(IGNORE_KEYWORDS.join('|'), 'g')
 
-const rootCommonAppActions = (self) => {
+const rootCommonAppActions = (self: any) => {
   return {
     onApiError: (params: ShowApiErrorParams) => {
       const {
@@ -432,7 +398,7 @@ const rootCommonAppActions = (self) => {
   }
 }
 
-const rootNavStateViews = (self) => ({
+const rootNavStateViews = (self: any) => ({
   get isTableFocused() {
     return self.NavigationState.currentRouteName?.startsWith('table-') || self.NavigationState.currentRouteName?.includes('PokerTableMain')
   },

@@ -3,8 +3,13 @@ import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
-import { useStores } from '@models'
+import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { GameVariants, TOURNEY_TYPE } from '@constants'
+import { useStores } from '@models'
+import { ErrorHandler } from '@services'
+import { translate } from '@translate'
+import { colors } from '@theme'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -13,25 +18,28 @@ import { useGameEvents } from './import/use-game-events'
 
 import { tableBackgrounds, tableDesks } from './assets'
 
-import { PokerTableViewProps } from './poker-table-view.props'
-import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
-import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
-import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
-import { translate } from '@translate'
-import { colors } from '@theme'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 import { useGameTests } from './import/use-game-tests'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+
+import { styles } from './poker-table-view.styles'
+
+interface PokerTableViewProps {
+  roomId: number|string
+  sharedComponents: SharedComponentsRef,
+  handleJoinSimilarTable: FunctionType
+  hideAllModals: FunctionType
+}
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -44,7 +52,7 @@ const TableDebugButtons = ({ points, blocks, modals, table }) => {
   return null
 }
 
-export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo(props => {
+export const PokerTableView = memo((props: PokerTableViewProps) => {
 
   const { roomId, sharedComponents, handleJoinSimilarTable, hideAllModals } = props
   const store = useStores()
@@ -86,6 +94,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
 
+    ErrorHandler.addBreadcrumb(`TableView::handleEvent - roomId: ${table.serverAddress}|${table.roomId}, type: ${type} event: ${event}`)
     const gameState = table?.c?.gameState
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
@@ -218,34 +227,28 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
     table.setPointsReady(true)
 
-    Logger.log(`PokerTableView - MOUNT`)
+    ErrorHandler.addBreadcrumb(`TableView - MOUNT - roomId: ${table.serverAddress}|${table.roomId}`)
 
     const disposer1 = autorun(() => {
 
       (async (_) => {
 
-        // Added setTimeout so that we navigate first and then render the blocks
-        // TODO: DO we need this now ?
-        // if (table.connected) {
-        //   setTimeout(() => {
-        //     blocks.setAreBlocksVisible(true)
-        //   }, 60)
-        // }
-
+        ErrorHandler.addBreadcrumb(`TableView::disposer1 - roomId: ${table.serverAddress}|${table.roomId}, connected: ${table.connected}, initialized: ${table.initialized}, blocksReady: ${table.blocksReady}, hideBlocker: ${table.hideBlocker}`)
+        // table.connected && table.initialized && table.blocksReady && table.hideBlocker
         if (store.isAppMinimized) {}
 
         // 00 - If isReconnecting is false, do nothing
         else if (table.isReconnecting) {
           // table.newGameEngine && store.isNgeMainLobbyConnected && table.connect()
 
-          Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
+          ErrorHandler.addBreadcrumb(`TableView::disposer1 - isReconnecting - do nothing, - roomId: ${table.serverAddress}|${table.roomId}`)
 
         }
 
         // 01 - Connecting game table socket
         else if (!table.connected && !table.initialized) {
 
-          Logger.log(`PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
+          ErrorHandler.addBreadcrumb(`TableView::disposer1 - Connecting game table socket, roomId: ${table.serverAddress}|${table.roomId}`)
 
           await table.connect()
 
@@ -254,13 +257,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         // 02 - Initializing game table
         else if (table.connected && !table.initialized) {
 
-          Logger.log(`PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
+          ErrorHandler.addBreadcrumb(`TableView::disposer1 - Initializing game table, roomId: ${table.serverAddress}|${table.roomId}`)
 
           await table.initialize()
 
         } else if (table.connected && table.initialized && table.blocksReady && !table.hideBlocker) {
 
-          Logger.log(`PokerTableView - 03 - Everything's ready, roomId:  ${table.roomId}`)
+          ErrorHandler.addBreadcrumb(`TableView::disposer1 - Everything's ready, roomId: ${table.serverAddress}|${table.roomId}`)
 
           table.setHideBlocker(true)
 
@@ -283,7 +286,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
         } else if (table.connected && table.initialized && table.blocksReady && table.hideBlocker) {
 
-          Logger.log(`PokerTableView - 04 - Blocker is hidden, roomId:  ${table.roomId}`)
+          ErrorHandler.addBreadcrumb(`TableView::disposer1 - Blocker is hidden, roomId:  ${table.serverAddress}|${table.roomId}`)
 
           table.eventQueueManager.executeEventQueue(false)
 
@@ -302,6 +305,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       (async (_) => {
 
+        ErrorHandler.addBreadcrumb(`TableView::disposer2 - roomId: ${table.serverAddress}|${table.roomId}`)
         if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
 
           // Updating handler when the room id changes due to exiting or replacing a table
@@ -310,7 +314,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
           // Hide animation blocks (user feedback first).
           // blocks.hideBlocks().then(() => {})
 
-          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          ErrorHandler.addBreadcrumb(`TableView::disposer2 - Detaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
           // When our game table screen unmounts, we should stop event handling ASAP,
           // before DOM stops being unavailable and this results in an exception.
           table.eventQueueManager.detachQueueHandler()
@@ -319,7 +323,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
           // Pass events from connector to event queue
           table.c.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          ErrorHandler.addBreadcrumb(`TableView::disposer2 - Attaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
         }
@@ -335,14 +339,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         if (table.c) {
 
           // This is to make sure we have updated handleMain registered by attachQueueHandler
-          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          ErrorHandler.addBreadcrumb(`TableView::disposer3 - Detaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
           table.eventQueueManager.detachQueueHandler()
           table.c.detachEventHandler()
 
           // Pass events from connector to event queue
           table.c.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          ErrorHandler.addBreadcrumb(`TableView::disposer3 - Attaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
 
@@ -354,11 +358,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
     const disposer4 = autorun(() => {
       ((_) => {
-        if (
-          table.isReady &&
-          table.c?.gameState?.isTableActive &&
-          table.isAnimationShiftSeatsFinished
-        ) {
+        ErrorHandler.addBreadcrumb(`TableView::disposer4 - Detaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, isReady: ${table?.isReady}, isAnimationShiftSeatsFinished: ${table?.isAnimationShiftSeatsFinished}, isTableActive: ${table.c?.gameState?.isTableActive}`)
+
+        if (table.isReady && table.c?.gameState?.isTableActive && table.isAnimationShiftSeatsFinished) {
           table.eventQueueManager.executeEventQueue(false)
 
           if (table.isAnimationShiftSeatsFinished) {
@@ -370,7 +372,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
     return () => {
 
-      Logger.log(`PokerTableView - UNMOUNT`)
+      ErrorHandler.addBreadcrumb(`TableView::UNMOUNT - roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
       appStateListener?.remove()
 
       // Dispose autorun listeners
@@ -382,7 +384,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
 
-      Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+      ErrorHandler.addBreadcrumb(`TableView::UNMOUNT - Detaching Event Listener, roomId: ${table.serverAddress}|${table.roomId}, uniquePlayerId: ${table?.uniquePlayerId} `)
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
       table.eventQueueManager.detachQueueHandler()

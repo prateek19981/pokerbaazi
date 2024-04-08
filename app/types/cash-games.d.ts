@@ -71,4 +71,5 @@ interface CashGameTableType {
   uniquePlayerId: number
   zoomConfigId: number
   showFlashFooter?: boolean
+  tableName?: string
 }

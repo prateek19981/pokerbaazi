@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ErrorHandler, Firestore, Logger } from '@services'
+import { ErrorHandler, Firestore } from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { withRootStore } from '../extensions'
@@ -13,8 +13,329 @@ export enum AppLanguage {
   HINDI = 'hi',
 }
 
+const appStateActions = (self: any) => ({
+  setFlopFlip: (value: number) => {
+    self.flopFlip = value
+  },
+
+  setFlopDelay: (value: number) => {
+    self.flopDelay = value
+  },
+
+  setFlopSpread: (value: number) => {
+    self.flopSpread = value
+  },
+
+  setTurnFlip: (value: number) => {
+    self.turnFlip = value
+  },
+
+  setGameAuthNetworkError: (value: boolean) => {
+    self.isGameAuthNetworkError = value
+  },
+
+  incrementNotificationShow: () => {
+    self.notificationShowAttempts = self.notificationShowAttempts + 1
+  },
+
+  resetNotificationValues: () => {
+    // for app debug only
+    self.lastNotificationShownTimestamp = ''
+    self.notificationShowAttempts = 0
+  },
+
+  setLastNotificationShownTimestamp() {
+    self.lastNotificationShownTimestamp = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
+  },
+
+  setFirstHandPlayed: () => {
+    if (!self.firstHandPlayed) {
+      self.firstHandPlayed = true
+    }
+  },
+
+  updateLastSessionDate: (newDate: string) => {
+    self.lastSessionDate = newDate
+  },
+
+  setShowPendingTransactionModal: (value: boolean) => {
+    if (self.showPendingTransactionModal !== value) {
+      self.showPendingTransactionModal = value
+    }
+  },
+  setIsBadBeatsUnlocked: (value: boolean) => {
+    if (self.isBadBeatsUnlocked !== value) {
+      self.isBadBeatsUnlocked = value
+    }
+  },
+  updateAppSessionCount: flow(function* () {
+    const date = Date.now()
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.appSessionCount > 0) {
+        self.appSessionCount = firebaseUserData.appSessionCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateAppSessionCount ERROR ${e}`)
+    }
+    const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+    if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+      self.lastSessionTimeStamp = date
+      self.appSessionCount += 1
+      yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
+    }
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateAppSessionCount - appSessionCount: ${self.appSessionCount}`)
+  }),
+
+  setAppSessionCount: flow(function* (value: number) {
+    try {
+      if (self.appSessionCount !== value) {
+        self.appSessionCount = value
+      }
+      yield Firestore.updateUserData({ appSessionCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateAoFBuyInCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.aofBuyInCount > 0) {
+        self.aofBuyInCount = firebaseUserData.aofBuyInCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateAoFBuyInCount ERROR ${e}`)
+    }
+    self.aofBuyInCount += 1
+    yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateAoFBuyInCount - aofBuyInCount: ${self.aofBuyInCount}`)
+  }),
+
+  setAoFBuyInCount: flow(function* (value: number) {
+    try {
+      if (self.aofBuyInCount !== value) {
+        self.aofBuyInCount = value
+      }
+      yield Firestore.updateUserData({ aofBuyInCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateAoFStackInfoPopUpCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.aofStackInfoPopUpCount > 0) {
+        self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
+    }
+    self.aofStackInfoPopUpCount += 1
+    yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateAoFStackInfoPopUpCount - aofStackInfoPopUpCount: ${self.aofStackInfoPopUpCount}`)
+  }),
+
+  setAoFStackInfoPopUpCount: flow(function* (value: number) {
+    try {
+      if (self.aofStackInfoPopUpCount !== value) {
+        self.aofStackInfoPopUpCount = value
+      }
+      yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateSuperHoldemStackInfoPopUpCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.superHoldemStackInfoPopUpCount > 0) {
+        self.superHoldemStackInfoPopUpCount = firebaseUserData.superHoldemStackInfoPopUpCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
+    }
+    self.superHoldemStackInfoPopUpCount += 1
+    yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateSuperHoldemStackInfoPopUpCount - superHoldemStackInfoPopUpCount: ${self.superHoldemStackInfoPopUpCount}`,
+    )
+  }),
+
+  setSuperHoldemStackInfoPopUpCount: flow(function* (value: number) {
+    try {
+      if (self.superHoldemStackInfoPopUpCount !== value) {
+        self.superHoldemStackInfoPopUpCount = value
+      }
+      yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  setShowVideoPlayer: (value: boolean, videoUrl: string) => {
+    if (self.showVideoPlayer !== value) {
+      self.showVideoPlayer = value
+    }
+    if (self.showVideoPlayer) {
+      self.lastPlayedVideoUrl = videoUrl
+    }
+  },
+
+  updateVideoPlayedCount: (reset = false) => {
+    if (reset) {
+      self.videoPlayedCount = 1
+    } else {
+      self.videoPlayedCount++
+    }
+  },
+
+  showFloatingVideoPlayer: (isVisible: boolean, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
+    self.floatingVideoPlayerDetails = {
+      isVisible,
+      videoUrl,
+      videoWidth,
+      videoHeight,
+    }
+  },
+
+  setAppLanguage: (value: AppLanguage) => {
+    if (value !== self.appLanguage) {
+      self.appLanguage = value
+      trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore, {
+        appLanguage: value,
+        screenName: self.rootStore?.NavigationState.currentRouteName,
+      })
+    }
+  },
+
+  toggleAppLanguage: () => {
+    self.setAppLanguage(self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
+  },
+
+  closeAppDrawer: () => {
+    self.isDrawerOpen = false
+  },
+
+  openAppDrawer: () => {
+    self.isDrawerOpen = true
+  },
+
+  hideHowToUnlockFtdBonus: () => {
+    self.showHowToUnlockFtd = false
+  },
+
+  setAchievedMilestone: (targetId: number, milestoneId: number) => {
+    const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find((target: { targetId: number }) => target.targetId === Number(targetId))
+    if (target) {
+      const achievedMilestone = target.milestones?.find((milestone: { milestoneId: number }) => milestone.milestoneId === Number(milestoneId))
+      if (achievedMilestone) {
+        self.achievedMilestone = { ...achievedMilestone, targetId, targetName: target.targetName }
+      }
+    }
+  },
+
+  setMuteTutorialAudio: (status: boolean) => {
+    self.muteTutorialAudio = status
+  },
+
+  setProPlayerStatus: (status: boolean) => {
+    self.isProPlayer = status
+  },
+
+  setTutorialCompleted: (status: boolean) => {
+    self.tutorialCompleted = status
+  },
+
+  setShowNpsShortVideo: (status: boolean) => {
+    self.showNpsShortVideo = status
+  },
+
+  setAppLaunchChecksComplete: (value: boolean) => {
+    if (self.appLaunchChecksComplete !== value) {
+      self.appLaunchChecksComplete = value
+    }
+  },
+
+  clearAchievedMilestone: () => {
+    self.achievedMilestone = null
+  },
+
+  setHomeScreenNpsVideoSliderPlaying: (value: boolean) => {
+    self.homeScreenNpsVideoSliderPlaying = value
+  },
+
+  setHomeScreenFocused: (value: any) => {
+    self.homeScreenFocused = value
+  },
+
+  setCurrentlyActiveListenerTutorial: (value: string) => {
+    self.currentlyActiveListenerTutorial = value
+  },
+
+  setTutorialMiniJourneyEvent: (value: string) => {
+    self.tutorialMiniJourneyEvent = value
+  },
+
+  setUserEligibilityForMissions(value: boolean) {
+    self.isUserEligibleForMissions = value
+  },
+
+  incrementBadBeatPageVisitCount: () => {
+    self.badBeatPageVisitCount += 1
+  },
+
+  setBadBeatPageVisitCount: (value: number) => {
+    self.badBeatPageVisitCount = value
+  },
+
+  setShowAllGamesModal: (value: boolean) => {
+    if (self.showAllGamesModal !== value) {
+      self.showAllGamesModal = value
+    }
+  },
+  setNudgeModalData: (value: any) => {
+    if (self.nudgeModalData !== value) {
+      self.nudgeModalData = value
+    }
+  },
+  setOutageDismissedScreens: (screens: string[]) => {
+    self.outageDismissedScreens = screens
+  },
+})
+
+const appStateViews = (self: any) => ({
+  get isM0M3User() {
+    return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
+  },
+  get userSessionType() {
+    if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
+      return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
+    }
+    return DEFAULT_SEGMENT_KEY
+  },
+
+  get showAofInfoStackPopUp() {
+    return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
+  },
+
+  get showSuperHoldemInfoStackPopUp() {
+    return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemGameConfig?.maxInfoPopUpCount || 3)
+  },
+
+  get isLastNotificationShownToday() {
+    const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
+    return self.lastNotificationShownTimestamp === today
+  }
+})
 export const AppStateModel = types
-  .model('AppStateModel', {
+  .model('AppStateModel')
+  .extend(withRootStore)
+  .views(appStateViews)
+  .actions(appStateActions)
+  .props({
     appSessionCount: types.optional(types.number, 0),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ''),
@@ -65,357 +386,5 @@ export const AppStateModel = types
     currentlyActiveListenerTutorial: '',
     tutorialMiniJourneyEvent: '',
     nudgeModalData: {},
-    outageDismissedScreens: [],
-
-  }))
-  .extend(withRootStore)
-  .views((self) => ({
-    get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
-    },
-    get userSessionType() {
-      if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
-        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
-      }
-      return DEFAULT_SEGMENT_KEY
-    },
-
-    get showAofInfoStackPopUp() {
-      return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
-    },
-
-    get showSuperHoldemInfoStackPopUp() {
-      return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemGameConfig?.maxInfoPopUpCount || 3)
-    },
-
-    get isLastNotificationShownToday() {
-      const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
-      return self.lastNotificationShownTimestamp === today
-    }
-  }))
-  .actions((self) => ({
-    setOutageDismissedScreens: (screens) => {
-      self.outageDismissedScreens = screens
-    },
-    setFlopFlip: (value: number) => {
-      self.flopFlip = value
-    },
-
-    setFlopDelay: (value: number) => {
-      self.flopDelay = value
-    },
-
-    setFlopSpread: (value: number) => {
-      self.flopSpread = value
-    },
-
-    setTurnFlip: (value: number) => {
-      self.turnFlip = value
-    },
-
-    setGameAuthNetworkError: (value) => {
-      self.isGameAuthNetworkError = value
-    },
-
-    isNotificationRequestLessThanMaxAttempts: (maxAttempts: number) => {
-      return self.notificationShowAttempts < maxAttempts
-    },
-
-    incrementNotificationShow: () => {
-      self.notificationShowAttempts = self.notificationShowAttempts + 1
-    },
-
-    resetNotificationValues: () => {
-      // for app debug only
-      self.lastNotificationShownTimestamp = ''
-      self.notificationShowAttempts = 0
-    },
-
-    setLastNotificationShownTimestamp() {
-      const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
-      self.lastNotificationShownTimestamp = today
-    },
-
-    setFirstHandPlayed: () => {
-      if (!self.firstHandPlayed) {
-        self.firstHandPlayed = true
-      }
-    },
-
-    setAnimatedHandHistoryIconShown: () => {
-      if (!self.animatedHandHistoryIconShown) {
-        self.animatedHandHistoryIconShown = true
-      }
-    },
-
-    updateLastSessionDate: (newDate) => {
-      self.lastSessionDate = newDate
-    },
-
-    setHowItWorksCardSeen: (value: boolean) => {
-      self.isHowItWorksCardSeen = value
-    },
-
-    setShowHowToPlayPokerModal: (value: boolean) => {
-      if (self.showHowToPlayPokerModal !== value) {
-        self.showHowToPlayPokerModal = value
-      }
-    },
-    setShowPendingTransactionModal: (value: boolean) => {
-      if (self.showPendingTransactionModal !== value) {
-        self.showPendingTransactionModal = value
-      }
-    },
-    setIsBadBeatsUnlocked: (value: boolean) => {
-      if (self.isBadBeatsUnlocked !== value) {
-        self.isBadBeatsUnlocked = value
-      }
-    },
-    updateAppSessionCount: flow(function* () {
-      const date = Date.now()
-      try {
-        const firebaseUserData = yield Firestore.getUserData()
-        if (firebaseUserData?.appSessionCount > 0) {
-          self.appSessionCount = firebaseUserData.appSessionCount
-        }
-      } catch (e) {
-        ErrorHandler.log(`updateAppSessionCount ERROR ${e}`)
-      }
-      const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
-      if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
-        self.lastSessionTimeStamp = date
-        self.appSessionCount += 1
-        yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
-      }
-      Logger.info('updateAppSessionCount', JSON.stringify({ appSessionCount: self.appSessionCount }, null, 2))
-    }),
-
-    setAppSessionCount: flow(function* (value: number) {
-      try {
-        if (self.appSessionCount !== value) {
-          self.appSessionCount = value
-        }
-        yield Firestore.updateUserData({ appSessionCount: value })
-      } catch (e) {
-        ErrorHandler.log(e)
-      }
-    }),
-
-    updateAoFBuyInCount: flow(function* () {
-      try {
-        const firebaseUserData = yield Firestore.getUserData()
-        if (firebaseUserData?.aofBuyInCount > 0) {
-          self.aofBuyInCount = firebaseUserData.aofBuyInCount
-        }
-      } catch (e) {
-        ErrorHandler.log(`updateAoFBuyInCount ERROR ${e}`)
-      }
-      self.aofBuyInCount += 1
-      yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
-      Logger.info('updateAoFBuyInCount', JSON.stringify({ aofBuyInCount: self.aofBuyInCount }, null, 2))
-    }),
-
-    setAoFBuyInCount: flow(function* (value: number) {
-      try {
-        if (self.aofBuyInCount !== value) {
-          self.aofBuyInCount = value
-        }
-        yield Firestore.updateUserData({ aofBuyInCount: value })
-      } catch (e) {
-        ErrorHandler.log(e)
-      }
-    }),
-
-    updateAoFStackInfoPopUpCount: flow(function* () {
-      try {
-        const firebaseUserData = yield Firestore.getUserData()
-        if (firebaseUserData?.aofStackInfoPopUpCount > 0) {
-          self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
-        }
-      } catch (e) {
-        ErrorHandler.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
-      }
-      self.aofStackInfoPopUpCount += 1
-      yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
-      Logger.info('updateAoFStackInfoPopUpCount', JSON.stringify({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount }))
-    }),
-
-    setAoFStackInfoPopUpCount: flow(function* (value: number) {
-      try {
-        if (self.aofStackInfoPopUpCount !== value) {
-          self.aofStackInfoPopUpCount = value
-        }
-        yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
-      } catch (e) {
-        ErrorHandler.log(e)
-      }
-    }),
-
-    updateSuperHoldemStackInfoPopUpCount: flow(function* () {
-      try {
-        const firebaseUserData = yield Firestore.getUserData()
-        if (firebaseUserData?.superHoldemStackInfoPopUpCount > 0) {
-          self.superHoldemStackInfoPopUpCount = firebaseUserData.superHoldemStackInfoPopUpCount
-        }
-      } catch (e) {
-        ErrorHandler.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
-      }
-      self.superHoldemStackInfoPopUpCount += 1
-      yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount })
-      Logger.info('updateSuperHoldemStackInfoPopUpCount', JSON.stringify({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount }))
-    }),
-
-    setSuperHoldemStackInfoPopUpCount: flow(function* (value: number) {
-      try {
-        if (self.superHoldemStackInfoPopUpCount !== value) {
-          self.superHoldemStackInfoPopUpCount = value
-        }
-        yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: value })
-      } catch (e) {
-        ErrorHandler.log(e)
-      }
-    }),
-
-    setSplashVisible: (value: boolean) => {
-      if (self.isSplashVisible !== value) {
-        self.isSplashVisible = value
-      }
-    },
-
-    setShowVideoPlayer: (value: boolean, videoUrl: string) => {
-      if (self.showVideoPlayer !== value) {
-        self.showVideoPlayer = value
-      }
-      if (self.showVideoPlayer) {
-        self.lastPlayedVideoUrl = videoUrl
-      }
-    },
-
-    updateVideoPlayedCount: (reset = false) => {
-      if (reset) {
-        self.videoPlayedCount = 1
-      } else {
-        self.videoPlayedCount++
-      }
-    },
-
-    showFloatingVideoPlayer: (isVisible, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
-      self.floatingVideoPlayerDetails = {
-        isVisible, videoUrl, videoWidth, videoHeight
-      }
-    },
-
-    setAppLanguage: (value: AppLanguage) => {
-      if (value !== self.appLanguage) {
-        self.appLanguage = value
-        trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
-          {
-            appLanguage: value,
-            screenName: self.rootStore?.NavigationState.currentRouteName
-          }
-        )
-      }
-    },
-
-    toggleAppLanguage: () => {
-      self.setAppLanguage(self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
-    },
-
-    toggleAppDrawer: () => {
-      self.isDrawerOpen = !self.isDrawerOpen
-    },
-
-    closeAppDrawer: () => {
-      self.isDrawerOpen = false
-    },
-
-    openAppDrawer: () => {
-      self.isDrawerOpen = true
-    },
-
-    hideHowToUnlockFtdBonus: () => {
-      self.showHowToUnlockFtd = false
-    },
-
-    setAchievedMilestone: (targetId, milestoneId) => {
-      const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find((target) => target.targetId === Number(targetId))
-      if (target) {
-        const achievedMilestone = target.milestones?.find((milestone) => milestone.milestoneId === Number(milestoneId))
-        if (achievedMilestone) {
-          self.achievedMilestone = { ...achievedMilestone, targetId, targetName: target.targetName }
-        }
-      }
-    },
-
-    setMuteTutorialAudio: (status: boolean) => {
-      self.muteTutorialAudio = status
-    },
-
-    setProPlayerStatus: (status: boolean) => {
-      self.isProPlayer = status
-    },
-
-    setTutorialCompleted: (status: boolean) => {
-      self.tutorialCompleted = status
-    },
-
-    setShowNpsShortVideo: (status: boolean) => {
-      self.showNpsShortVideo = status
-    },
-
-    setAppLaunchChecksComplete: (value: boolean) => {
-      if (self.appLaunchChecksComplete !== value) {
-        self.appLaunchChecksComplete = value
-      }
-    },
-
-    clearAchievedMilestone: () => {
-      self.achievedMilestone = null
-    },
-
-    clearAppData: () => {
-      self.showHowToUnlockFtd = true
-      self.achievedMilestone = null
-      self.tutorialCompleted = false
-    },
-
-    setHomeScreenNpsVideoSliderPlaying: (value: boolean) => {
-      self.homeScreenNpsVideoSliderPlaying = value
-    },
-    setHomeScreenNpsVideoSliderLayout: (layout: any) => {
-      self.homeScreenNpsVideoSliderLayout = layout
-    },
-    setHomeScreenFocused: (value: any) => {
-      self.homeScreenFocused = value
-    },
-    setCurrentlyActiveListenerTutorial: (value: string) => {
-      self.currentlyActiveListenerTutorial = value
-    },
-
-    setTutorialMiniJourneyEvent: (value: string) => {
-      self.tutorialMiniJourneyEvent = value
-    },
-
-    setUserEligibilityForMissions (value: boolean) {
-      self.isUserEligibleForMissions = value
-    },
-
-    incrementBadBeatPageVisitCount: () => {
-      self.badBeatPageVisitCount += 1
-    },
-
-    setBadBeatPageVisitCount: (value: number) => {
-      self.badBeatPageVisitCount = value
-    },
-
-    setShowAllGamesModal: (value: boolean) => {
-      if (self.showAllGamesModal !== value) {
-        self.showAllGamesModal = value
-      }
-    },
-    setNudgeModalData: (value: any) => {
-      if (self.nudgeModalData !== value) {
-        self.nudgeModalData = value
-      }
-    },
+    outageDismissedScreens: []
   }))

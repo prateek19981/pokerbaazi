@@ -1,10 +1,8 @@
 import RNSound from 'react-native-sound'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { Device } from '@baazi-games/rn-utils-device'
 
 import { config } from '@config'
-
 import { ErrorHandler } from '@services'
-import { Device } from '@baazi-games/rn-utils-device'
 
 if (Device.isIOS) {
   RNSound.setCategory('Ambient', true)
@@ -227,7 +225,7 @@ export const releaseSounds = async () => {
       sound.release()
       delete assets[id]
     } else {
-      Logger.error('Audio was not found: ', id)
+      ErrorHandler.log(`LoadSounds::releaseSounds, Audio was not found, id: ${id} `)
     }
   })
 }

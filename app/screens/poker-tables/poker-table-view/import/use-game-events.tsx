@@ -1,33 +1,23 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { autorun } from 'mobx'
 
-import {
-  AppHaptics,
-  AudioPlayer,
-  convertNumberToCommasKLC,
-  getGameListType,
-  images,
-  PLOTLINE_EVENTS,
-  ReanimatedUtils,
-  SoundType,
-  trackPlotlineEvent,
-} from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, Logger } from '@services'
 import { translate } from '@translate'
+import { colors } from '@theme'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { autorun } from 'mobx'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableBackgrounds, tableDesks } from '../assets'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
-import { colors } from '@theme'
 
 const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
@@ -40,7 +30,7 @@ const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): stri
   return finalPots
 }
 
-const getBetRoundNameForRabbitCards = (cardLength) => {
+const getBetRoundNameForRabbitCards = (cardLength: number) => {
   switch (cardLength) {
     case 5:
       return 'pre_flop'
@@ -182,7 +172,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       }
 
     } catch (error) {
-      console.log('Error Status Update', error)
+      ErrorHandler.log(`UseGameEvents::statusUpdate - error: ${error}`)
     }
   }
 
@@ -358,7 +348,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (table?.isZoom && !params.isGameStarted) {
       // Don't show blocks yet. We expect next event as 'table-zoom-players-show' in which we will show all blocks
-      Logger.error('-------------> Table Init isGameStarted is false')
+      ErrorHandler.addBreadcrumb(`UseGameEvents::tableInit - isGameStarted: ${params.isGameStarted}`)
     } else {
       await blocks.showHideBlocks(true, true)
       blocks.hidePlaceholder()
@@ -405,8 +395,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             blocks.openCards?.current?.updateCards(frontCardType, backCardType)
             blocks.dealCards?.current?.updateCards(frontCardType, backCardType)
           }
-        } catch (err) {
-          console.log('updateCards ', err)
+        } catch (error) {
+          ErrorHandler.log(`UseGameEvents::disposer1 - updateCards error: ${error}`)
         }
       })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
     })
@@ -449,8 +439,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             usersBalance?.forEach(({ seatId, balance }) => {
               blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
             })
-          } catch (err) {
-            console.log('betChips Error', err)
+          } catch (error) {
+            ErrorHandler.log(`UseGameEvents::disposer2 - betChips,  error: ${error}`)
           }
         }
       })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
@@ -508,13 +498,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       // const time = params.timestamp ? Date.now() - params.timestamp : null
       // QUEUED EVENTS FROM THE MODEL:
-      Logger.log(`Params gameHandId - ${params?.gameHandId} gameState gameHandId - ${gameState?.gameHandId} lastGameResetHandId - ${gameState?.lastGameResetHandId}`)
+      ErrorHandler.addBreadcrumb(`UseGameEvents::handleMain - paramsGameHandId: ${params?.gameHandId}, gameStateGameHandId: ${gameState?.gameHandId}, lastGameResetHandId: ${gameState?.lastGameResetHandId}`)
       // Below check is to always sync the game state on basis of handIds from BE, probably remove this once all related bugs gets fixed.
       if (params?.gameHandId) {
         if (gameState?.gameHandId) {
           if (gameState?.gameHandId !== params.gameHandId) {
             if (gameState?.lastGameResetHandId !== gameState?.gameHandId) { // Checking if last table-reset is called or not
-              Logger.log(`===== REINITIALIZING, syncTable = true: ${event} previous hand - ${gameState?.gameHandId}, new hand - ${params.gameHandId}`)
+              ErrorHandler.addBreadcrumb(`UseGameEvents::handleMain - REINITIALIZING, ${params?.gameHandId}, event ${event}`)
               syncTable = true
             }
             gameState?.setState({ gameHandId: params.gameHandId })
@@ -1476,7 +1466,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {
-            console.log('ERROR leaveSeatAction', error)
+            ErrorHandler.log(`UseGameEvents::leaveSeatAction - error: ${error}`)
           }
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction

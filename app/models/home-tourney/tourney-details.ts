@@ -1,7 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler, Logger } from '@services'
-import { translate } from '@translate'
+import { Api, ErrorHandler } from '@services'
 
 import { withEnvironment, withRootStore } from '../extensions'
 
@@ -183,15 +182,15 @@ export const TourneyDetailsModel = types
             const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
 
             if (!maxPlayers) {
-              Logger.warn(translate('tourney.canNotOpenEmptyTable'))
+              ErrorHandler.log(`TourneyDetails::observeTable - Cannot Open Empty Table, maxPlayers:${maxPlayers} `)
             } else if (maxPlayers <= 8) {
               return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
             } else {
-              Logger.warn(translate('tourney.doesNotSupportNinePlayer'))
+              ErrorHandler.log(`TourneyDetails::observeTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
             }
           }
         } else {
-          Logger.warn('tourney.nonEmptyTableNotFound')
+          ErrorHandler.log(`TourneyDetails:: Table not found - not supported`)
         }
 
         return null
@@ -204,7 +203,7 @@ export const TourneyDetailsModel = types
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId: self.tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers, }
           } else {
-            Logger.warn('Current app does not support 9-player tables!')
+            ErrorHandler.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
           }
         }
         return null
