@@ -27,6 +27,7 @@ export const moreConfig = Device.isFull ? {
         { key: 'responsible-gaming', title: "Responsible Gaming", iconColor: colors.palette.blueAFE, iconName: "more_responsible_icon", navigateTo: "ResponsibleGaming", navigationParams: {} },
         { key: 'baazi-fair-play', title: "Baazi Fair Play", iconColor: colors.palette.blueAFE, iconName: "more_fairplay_icon", navigateTo: "BrowserView", navigationParams: { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false } },
         { key: 'helpdesk', title: "Helpdesk", iconColor: colors.palette.purple57, iconName: "more_helpdesk_icon", navigateTo: "BrowserView", navigationParams: { uri: config.HELP_DESK, title: 'Helpdesk', showHeader: false } },
+        { key: 'system-status', title: "System Status", iconColor: colors.palette.green00C, iconName: "heart_attack_icon", navigateTo: "BrowserView", navigationParams: { uri: config.SYSTEM_STATUS_URL, title: 'System Status' } },
         { key: 'poker-school', title: "Poker School", iconColor: colors.palette.purple57, iconName: "more_poker_school_icon", navigateTo: "BrowserView", navigationParams: { uri: Device.isIOS ? config.POKERBAAZI_SCHOOL : config.POKERBAAZI_SCHOOL_PLAY_STORE, title: 'PokerBaazi School' } },
       ]
     },

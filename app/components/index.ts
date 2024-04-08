@@ -164,3 +164,4 @@ export * from './two-line-header'
 // Add main poker app components above
 export * from './radial-gradient-background'
 export * from './transaction-status-stepper'
+export * from './outage-nudge'

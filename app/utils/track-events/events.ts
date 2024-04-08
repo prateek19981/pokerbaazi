@@ -474,6 +474,10 @@ export const TRACK_EVENTS = {
   // Dialog Events
   BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',
 
+  OUTAGE_NUDGE_CLICKED: 'outage_nudge_clicked',
+  OUTAGE_NUDGE_CLOSED: 'outage_nudge_closed',
+  OUTAGE_NUDGE_VIEWED: 'outage_nudge_viewed',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

@@ -8,7 +8,7 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, Toaster } from '@components'
+import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -195,6 +195,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                   </NavigationContainer>
                 </PortalProvider>
                 <Toaster navigationRef={appNavRef} />
+                <OutageNudge navigationRef={appNavRef} />
                 <NetworkLogs />
                 <FloatingVideo />
               </CustomSafeAreaAssets.SafeAreaProvider>

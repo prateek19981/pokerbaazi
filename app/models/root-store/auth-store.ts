@@ -449,6 +449,7 @@ const authSessionActions = (self: any) => ({
 
   clearUserSessionData: () => {
     try {
+      self.rootStore.AppStateStore.setOutageDismissedScreens([])
       self.rootStore.PaymentStore.clearPaymentData()
       self.rootStore.CashierStore.clearCashierData()
       self.rootStore.UserStore.clearUserData()

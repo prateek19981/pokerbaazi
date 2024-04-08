@@ -433,6 +433,7 @@ export const images = {
   'more_rng_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-rng-icon.webp')),
   'more_terms_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-terms-icon.webp')),
   'more_about_us_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
+  'heart_attack_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/heart-attack.webp')),
   'more_how_to_play_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
   'more_fairplay_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-fairplay-icon.webp')),
   'released_bonus': getSource(require('../../screens/ftd-bonus-details/assets/bonus-released.webp')),

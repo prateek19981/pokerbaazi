@@ -1,5 +1,5 @@
 import firestore from '@react-native-firebase/firestore'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { ErrorHandler } from '../index'
 
 const CACHE_AGE_MILLIS = 5 * 1000
 
@@ -19,7 +19,7 @@ export class Firestore {
   }
 
   static init = (rootStore: any) => {
-    Logger.info('Initialising root store for Firestore')
+    ErrorHandler.addBreadcrumb('Initialising root store for Firestore')
     Firestore.rootStore = rootStore
     firestore().settings({ persistence: true })
   }
@@ -43,14 +43,14 @@ export class Firestore {
           }
           return userData.data()
         } else {
-          Logger.error('user data for firestore not found')
+          ErrorHandler.addBreadcrumb('user data for firestore not found')
         }
       }
 
       return Firestore.cache.userData.data
 
     } catch (error) {
-      Logger.error('getUserData', error)
+      ErrorHandler.log('getUserData', error)
     }
     return null
   }
@@ -71,13 +71,13 @@ export class Firestore {
               dataExpiry: Date.now() + CACHE_AGE_MILLIS
             }
           } else {
-            Logger.error('global data for firestore not found')
+            ErrorHandler.addBreadcrumb('global data for firestore not found')
           }
         }
       }
       return Firestore.cache.globalData.data
     } catch (error) {
-      Logger.error('getGlobalGameData', error)
+      ErrorHandler.log('getGlobalGameData', error)
     }
     return null
   }
@@ -89,11 +89,26 @@ export class Firestore {
         if (userDoc) {
           await userDoc.set(userData, { merge })
         } else {
-          Logger.error('userDoc for firestore not found')
+          ErrorHandler.addBreadcrumb('userDoc for firestore not found')
         }
       }
     } catch (error) {
-      Logger.error('updateUserData', error)
+      ErrorHandler.log('updateUserData', error)
     }
+  }
+
+  static getOutageData(onResult) {
+    const onResultHandler = (documentSnapshot) => {
+      const outageData = documentSnapshot?.exists && documentSnapshot?.data()
+      if (outageData) {
+        ErrorHandler.log(`Firestore::getOutageData - ${JSON.stringify(outageData)}`)
+        onResult(outageData)
+      }
+    }
+    const onError = (error) => {
+      ErrorHandler.log(`Firestore::getOutageData - error: ${error}`)
+    }
+
+    return firestore().collection('outages').doc('mobile').onSnapshot(onResultHandler, onError)
   }
 }

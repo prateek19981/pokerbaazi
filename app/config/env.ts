@@ -108,5 +108,5 @@ export default {
   },
 
   FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
-
+  SYSTEM_STATUS_URL: 'https://statuspage.pokerbaazi.com',
 }

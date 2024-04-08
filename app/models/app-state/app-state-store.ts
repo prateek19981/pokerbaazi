@@ -65,6 +65,7 @@ export const AppStateModel = types
     currentlyActiveListenerTutorial: '',
     tutorialMiniJourneyEvent: '',
     nudgeModalData: {},
+    outageDismissedScreens: [],
 
   }))
   .extend(withRootStore)
@@ -93,6 +94,9 @@ export const AppStateModel = types
     }
   }))
   .actions((self) => ({
+    setOutageDismissedScreens: (screens) => {
+      self.outageDismissedScreens = screens
+    },
     setFlopFlip: (value: number) => {
       self.flopFlip = value
     },
