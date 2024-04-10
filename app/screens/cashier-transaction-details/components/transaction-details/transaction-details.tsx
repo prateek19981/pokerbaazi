@@ -923,7 +923,7 @@ export const TransactionDetails = (props) => {
 
       {isSubTypeDeposit && !isTransactionInProgress(status) && (
         <CardView style={styles.BottomCTAContainer}>
-          {isTransactionSuccess(status) && (
+          {isTransactionSuccess(status) && getDateDiffInMilliseconds('2023-10-01 00:00:00', transaction.date) > 0 && (
             <CustomTouchableOpacity style={styles.InvoiceButton} onPress={downloadInvoice}>
               {downloadingInvoice ? (
                 <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
