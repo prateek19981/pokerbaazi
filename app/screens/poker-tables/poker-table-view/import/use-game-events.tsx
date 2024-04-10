@@ -10,7 +10,8 @@ import {
   PLOTLINE_EVENTS,
   ReanimatedUtils,
   SoundType,
-  trackPlotlineEvent} from '@utils'
+  trackPlotlineEvent
+} from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'

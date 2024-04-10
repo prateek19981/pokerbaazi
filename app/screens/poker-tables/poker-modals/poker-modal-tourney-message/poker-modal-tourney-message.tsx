@@ -3,12 +3,12 @@ import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, u
 import { GameMessage } from '@components'
 
 import { styles } from './poker-modal-tourney-message.styles'
-import { PokerModalCommon } from '@screens'
 import { images } from '@utils'
 import { TOURNEY_MESSAGES } from '@constants'
 import { translate } from '@translate'
-import { TourneyMessageInterface } from '../../../../services/connector-ws/constants'
 import { View } from 'react-native'
+import { TourneyMessageInterface } from '@baazi-games/connector-services'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 export interface TourneyMessageDataInterface {
   messageId: number
