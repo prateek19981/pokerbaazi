@@ -21,6 +21,7 @@ import {
   PokerModalTopup,
   PokerModalUserInfo,
   PokerModalUserInfoRef,
+  PokerModalTransferWinnings
 } from '../../poker-modals'
 
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
@@ -70,6 +71,7 @@ export interface SharedComponentsRef {
   ofcMenu: MutableRefObject<MenuModalOFC>
   ofcRules: MutableRefObject<Modal>
   ofcHandHistory: MutableRefObject<ModalHandHistoryOFCRef>
+  transferWinnings: MutableRefObject<Modal>
 }
 
 export const useGameSharedComponents = function() {
@@ -102,6 +104,7 @@ export const useGameSharedComponents = function() {
     ofcMenu: useRef<MenuModalOFC>(null),
     ofcRules: useRef<Modal>(null),
     ofcHandHistory: useRef<ModalHandHistoryOFCRef>(null),
+    transferWinnings: useRef<Modal>(null),
   }
 
   const modals = useMemo(() => (
@@ -109,6 +112,7 @@ export const useGameSharedComponents = function() {
       {(Device.isRelease || gameTableComponentsConfig.modalMissions) && <PokerModalMissions ref={componentsRef.missions}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMenu) && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalSettings) && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTransferWinnings) && <PokerModalTransferWinnings ref={componentsRef.transferWinnings} componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTheme) && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
       {/* {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>} */}
       {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo} componentsRef={componentsRef}/>}
@@ -148,6 +152,7 @@ export const useGameSharedComponents = function() {
     componentsRef.ofcMenu?.current?.hide()
     componentsRef.ofcRules?.current?.hide()
     componentsRef.ofcHandHistory?.current?.hide()
+    componentsRef.transferWinnings?.current?.hide()
   }).current
 
   return {

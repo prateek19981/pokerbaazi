@@ -41,6 +41,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   } as ViewStyle,
 
+  HeaderText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    textAlign: 'center',
+    marginLeft: 6,
+  } as TextStyle,
+
   PlayerCountText: {
     color: colors.palette.white,
     fontFamily: fonts.semibold,
@@ -63,6 +71,8 @@ export const styles = StyleSheet.create({
   AntiBankingTimeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 5
   } as ViewStyle,
 
   AntiBankingTimeText: {

@@ -71,6 +71,7 @@ export const gameTableComponentsConfig = {
   modalPersonalisedTarget: true,
   modalTutorialPlayerDetails: true,
   modalMissions: true,
+  modalTransferWinnings: true,
 
   // Modal Blocks
   modalBlocksGameMessage: true,

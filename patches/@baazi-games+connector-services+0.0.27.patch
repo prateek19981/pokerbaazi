@@ -1,0 +1,208 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index bb02b15..e3a6e7a 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -62,6 +62,7 @@ import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
+ import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
+ import zoomLobbyLeaveGame from './methods/game-table/zoom-lobby-leave-game'
+ import removeUserChips from './methods/game-table/remove-chips-request'
++import offloadUserChips from './methods/game-table/offload-chips-request'
+ import joinGameRequest from './methods/game-table/join-game-request'
+ import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
+ import { roomManager } from './room-manager'
+@@ -72,6 +73,7 @@ import ConnectorService from '../connector'
+ import { GAME_TYPE, LOBBY_ID } from '../constants'
+ import joinPrivateTable from './methods/game-table/join-private-table'
+ import privateTableConfig from './methods/game-table/private-table-config'
++import processTransactionWinnings from './methods/game-table/table-transaction-winnings'
+ 
+ const RESPONSE_TIMEOUT = 5000
+ export const joinedZoomLobby = new Map()
+@@ -471,6 +473,7 @@ export class RoomHandler extends SfSBaseConnector {
+   getProfitLossDetails = userProfitLoss.requestMethod
+   getUserStatistics = userStatistics.requestMethod
+   removeUserChips = removeUserChips.requestMethod
++  offloadUserChips = offloadUserChips.requestMethod
+   rabbitRunCardsRequest = rabbitRunCards.requestMethod
+   evChopActionRequest = tableEvChopAction.requestMethod
+   preflopExtraTimeRequest = userTurn.requestMethod
+@@ -518,11 +521,13 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.USER_BALANCE]: tableGameBalance,
+       [ZOOM_LOBBY_EVENT.PLAYER_STATUS]: zoomLobbyPlayerStatus,
+       [TABLE_EVENT.AOF_REMOVE_CHIPS]: removeUserChips,
++      [TABLE_EVENT.OFFLOAD_CHIPS]: offloadUserChips,
+       [TABLE_EVENT.STRADDLE]: straddle,
+       [TABLE_EVENT.MESSAGE]: tableGameMessage,
+       [TABLE_EVENT.EV_CHOP_ACTION]: tableEvChopAction,
+       [TABLE_EVENT.REVEAL_CARDS_REQUEST]: revealCards,
+-      [TABLE_EVENT.SHOW_CARDS_REQUEST]: showCardsRequest
++      [TABLE_EVENT.SHOW_CARDS_REQUEST]: showCardsRequest,
++      [TABLE_EVENT.TRANSACTION_WINNINGS]: processTransactionWinnings
+     }
+   }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/offload-chips-request.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/offload-chips-request.ts
+new file mode 100644
+index 0000000..9d4a4d6
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/offload-chips-request.ts
+@@ -0,0 +1,34 @@
++import { TABLE_EVENT } from '../sfs-connector-methods'
++import { RoomHandler } from '../../connector'
++
++/**
++ * requests the server to remove the chips of the user
++ * @param enableAutoBuyout boolean
++ * @param buyoutAmount number
++ */
++async function offloadUserChips(this: RoomHandler, enableAutoBuyout: boolean, buyoutAmount: number) {
++  const params = { enableAutoBuyout, buyoutAmount }
++  this.sendExtensionRequest(TABLE_EVENT.OFFLOAD_CHIPS, params, this.room)
++}
++
++/**
++ * processes the response of the request to remove the chips of the user and updates the game state
++ * @param response any
++ */
++async function processOffloadUserChips(this: RoomHandler, response: any) {
++  const gameState = {
++    removeChips: false
++  }
++  if (response) {
++    gameState.removeChips = response.autoBuyoutEnabled
++  }
++  this.gameState.setState(gameState)
++}
++
++export default {
++  requestMethod: offloadUserChips,
++  responseHandlers: [{
++    triggerAction: TABLE_EVENT.OFFLOAD_CHIPS,
++    processMethod: processOffloadUserChips
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
+index cff3423..00ff52c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
+@@ -19,7 +19,7 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     this.fireAnimationEvent('table-maintenance-message-show', { message: response.message })
+   } else if (messageId === GAME_MESSAGES.EV_CHOP) {
+     const isShowMessage = response.isShowMessage
+-    gameMessage.id = response?.messageID
++    gameMessage.id = messageId
+     gameMessage.message = response?.message
+ 
+     if (isShowMessage) {
+@@ -27,6 +27,14 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     } else {
+       this.fireAnimationEvent('table-game-message-hide', gameMessage)
+     }
++  } else if (messageId === GAME_MESSAGES.HAND_END_BUYOUT_SUCCESS || messageId === GAME_MESSAGES.HAND_END_BUYOUT_FAILED) {
++    const isShowMessage = response.isShowMessage
++    gameMessage.id = messageId
++    gameMessage.message = response?.message
++
++    console.log("messageeee", gameMessage)
++
++    if (isShowMessage) this.fireAnimationEvent('table-buyout-status-show', gameMessage)
+   }
+ }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 9484cc6..9d1a210 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -596,6 +596,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+     gameRitAllowed: this.parseBool(this.roomProperties.isRit),
+     gameStraddleAllowed: this.parseBool(this.roomProperties.isStraddle),
+     gameAntiBankingTime: this.parseInt(this.roomProperties.antiBankingTime),
++    gameTransferLimit: this.parseInt(this.roomProperties.thresholdBuyout),
+     // In case if zoom
+     isAutoSitout: this.parseBool(false),
+     isTourney: false,
+@@ -835,6 +836,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       gameAnonymous,
+       gameOptionRitChecked,
+       gameAntiBankingTime,
++      gameTransferLimit,
+       gameOptionStraddleChecked,
+       gameRitAllowed,
+       gameStraddleAllowed,
+@@ -931,6 +933,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     gameState.gameBigBlind = gameBigBlind
+     gameState.gameSmallBlind = gameSmallBlind
+     gameState.gameAntiBankingTime = gameAntiBankingTime
++    gameState.gameTransferLimit = gameTransferLimit
+     gameState.tableShifting = isShiftingTable
+     gameState.timestamp = params.timestamp
+     gameState.isChatBlocked = false
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-transaction-winnings.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-transaction-winnings.ts
+new file mode 100644
+index 0000000..35cfb9f
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-transaction-winnings.ts
+@@ -0,0 +1,24 @@
++import { TABLE_EVENT } from '../sfs-connector-methods'
++import { RoomHandler } from '../../connector'
++
++/**
++ * processes the information of the transaction winnings and throws relevant events with data in desired format
++ * @param this RoomHandler
++ * @param response any
++ */
++function processTransactionWinnings(this: RoomHandler, response: any) {
++  this.fireAnimationEvent('topup-arrow-animate', {
++    isTransactionWinnings : response.isTransactionWinnings,
++    transferableStack: response.currentChips,
++    timestamp: response.initTimeStamp,
++  })
++}
++
++export default {
++  responseHandlers: [
++    {
++      triggerAction: TABLE_EVENT.TRANSACTION_WINNINGS,
++      processMethod: processTransactionWinnings,
++    },
++  ],
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+index 4b13136..cfc0588 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+@@ -49,6 +49,8 @@ export enum TABLE_EVENT {
+   AOF_REMOVE_CHIPS = 'afgame.hand_end_buyout',
+   EV_CHOP_ACTION = 'game.ev_chop_action',
+   REVEAL_CARDS_REQUEST = 'game.reveal_cards',
++  TRANSACTION_WINNINGS = 'game.transaction_winnings',
++  OFFLOAD_CHIPS = 'game.hand_end_buy_out',
+ }
+ 
+ export enum ZOOM_LOBBY_EVENT {
+diff --git a/node_modules/@baazi-games/connector-services/constants/game.constants.ts b/node_modules/@baazi-games/connector-services/constants/game.constants.ts
+index f33a371..97b8ef0 100644
+--- a/node_modules/@baazi-games/connector-services/constants/game.constants.ts
++++ b/node_modules/@baazi-games/connector-services/constants/game.constants.ts
+@@ -109,5 +109,7 @@ export const CARD_SUITS = {
+ export enum GAME_MESSAGES {
+   SERVER_MAINTENANCE = 5,
+   EV_CHOP = 6,
++  HAND_END_BUYOUT_SUCCESS = 9,
++  HAND_END_BUYOUT_FAILED = 10,
+   UNKNOWN = 999,
+ }
+\ No newline at end of file
+diff --git a/node_modules/@baazi-games/connector-services/utils/gamestate.ts b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+index f5c27a8..8fbe9ac 100644
+--- a/node_modules/@baazi-games/connector-services/utils/gamestate.ts
++++ b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+@@ -163,6 +163,8 @@ export class GameState {
+ 
+   seatId: number = null
+ 
++  gameTransferLimit: number = null
++
+   get currentUser(): any {
+     return this.userSeats.find(user => this.userSeatId === user.seatId)
+   }

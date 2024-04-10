@@ -511,6 +511,8 @@ export const TRACK_EVENTS = {
   APP_STORE_REVIEW_SELECTED: 'app_store_review_selected',
   APP_STORE_GIVE_FEEDBACK_SELECTED: 'app_store_give_feedback_selected',
 
+  TRANSFER_WINNINGS_CLICKED: 'transfer_winnings_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

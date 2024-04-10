@@ -63,6 +63,7 @@ export enum InfoType {
   SUPER_HOLDEM = 'superholdem',
   AOF = 'aof',
   TIME_BANK = 'timebank',
+  CHIPS_OFFLOADING = 'offloadchips',
 }
 
 const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
@@ -362,6 +363,20 @@ export const PokerGameUtils = {
       imageHeight = 71.2
       headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
       noteContainerStyle = { marginTop: -16, } as ViewStyle
+    } else if (infoType === InfoType.CHIPS_OFFLOADING) {
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+      note = translate('pokerTable.chipsOffloadNote')
+      description = [
+        {
+          image: images['image_transfer_winnings'],
+          text: translate('pokerTable.chipsOffloadDesc').replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
+        },
+      ]
+      header = translate('pokerTable.chipsOffloadHeader')
+      imageRatio = 1
+      imageWidth = 35
+      imageHeight = 35
+      headerStyle = { backgroundColor: colors.palette.black111 } as ViewStyle
     }
 
     sharedComponents?.commonModalTableInfo?.current?.show({

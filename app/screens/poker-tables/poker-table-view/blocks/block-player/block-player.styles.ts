@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
@@ -18,6 +17,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: PLAYER_WIDTH,
     height: PLAYER_HEIGHT,
+  },
+
+  HitSlop: {
+    right: 15,
   },
 
   TypesDivider: {

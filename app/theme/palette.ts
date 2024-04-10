@@ -322,6 +322,7 @@ export const palette = {
   black090: '#090909',
   black1a1: "#1A1C23",
   black262: "#262832",
+  black111: '#11161A',
 
   black494: '#49454F',
   black141: '#141414',
@@ -1251,6 +1252,7 @@ export const palette = {
   blue001: '#001154',
   blueLight: '#012098',
   blueDark: '#011667',
+  blue0D: '#0D1C23',
 
   orangeE9: '#FFF4E9',
   orangeE5: '#E55A1B',
@@ -1269,6 +1271,7 @@ export const palette = {
   orangeBB: '#BB9014',
   orangeCA: '#CA7E20',
   orangeD9: '#D9B881',
+  orange1F: '#FF621F',
 
   chalk: '#C7BE99',
   chalkDBD: '#DBD2B1',

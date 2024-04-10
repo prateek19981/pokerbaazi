@@ -26,6 +26,7 @@ enum ResetCountType {
   OFP_TIP_GT = 'ofp-tip-game-type-count',
   OFP_TIP_RF = 'ofp-tip-re-fantasy-count',
   OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
+  CHIPS_INFO = 'chips-offload-info-popup-count',
 }
 
 const ResetCountItems = [
@@ -38,6 +39,7 @@ const ResetCountItems = [
   ResetCountType.OFP_TIP_GT,
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
+  ResetCountType.CHIPS_INFO,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -224,13 +226,6 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.AOF_INFO,
-      type: 'toggle',
-      title: 'Reset AoF Pop Count',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
       key: ResetCountType.RABBIT_TAP,
       type: 'toggle',
       title: 'Rabbit Tap Count',
@@ -252,9 +247,9 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.SH_INFO,
+      key: ResetCountType.CHIPS_INFO,
       type: 'toggle',
-      title: 'Reset Super Holdem Popup',
+      title: 'Reset Chips Offload Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -569,13 +564,8 @@ export const AppDebug = observer(() => {
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
   }
 
-  const resetAofPopUpCount = () => {
-    store.AppStateStore.setAoFStackInfoPopUpCount(0)
-    store.AppStateStore.setAoFBuyInCount(0)
-  }
-
-  const resetSuperHoldemPopUpCount = () => {
-    store.AppStateStore.setSuperHoldemStackInfoPopUpCount(0)
+  const resetChipsOffloadPopUpCount = () => {
+    store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
   }
 
   const resetOFCTipGameTypeCount = () => {
@@ -612,17 +602,14 @@ export const AppDebug = observer(() => {
   const ResetContent = ({ type }) => {
     let onPress
     switch (type) {
-      case ResetCountType.AOF_INFO:
-        onPress = resetAofPopUpCount
-        break
       case ResetCountType.PF_ET:
         onPress = resetPreflopExtraTimerInfo
         break
       case ResetCountType.PF_ET_SHEET:
         onPress = resetPreflopExtraTimerSheet
         break
-      case ResetCountType.SH_INFO:
-        onPress = resetSuperHoldemPopUpCount
+      case ResetCountType.CHIPS_INFO:
+        onPress = resetChipsOffloadPopUpCount
         break
       case ResetCountType.RABBIT_TAP:
         onPress = resetRabbitTapEmoji

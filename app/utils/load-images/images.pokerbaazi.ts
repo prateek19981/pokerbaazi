@@ -943,5 +943,8 @@ export const images = {
   'bronze_label': getSource(require('../../screens/money-maker/assets/bronze-label.webp')),
   'gold_label': getSource(require('../../screens/money-maker/assets/gold-label.webp')),
   'image_chip_icon': getSource(require('../../components/header-add-cash-button/assets/chip.webp')),
-  'image_no_notifications': getSource(require('../../screens/app-inbox/assets/no-notifications.webp'))
+  'image_no_notifications': getSource(require('../../screens/app-inbox/assets/no-notifications.webp')),
+
+  'image_transfer_winnings': getSource(require('../../screens/poker-tables/poker-table-view/assets/transfer-winnings.webp')),
+  'image_double_arrow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-transfer-winnings/assets/double-arrow.webp')),
 }

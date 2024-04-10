@@ -16,6 +16,7 @@ export interface StatsDataRef {
   roomId: any
   gameBigBlind: number
   isZoom: boolean
+  gameTransferLimit: number
 }
 
 export const InitialStatsData: StatsDataRef = {
@@ -25,5 +26,6 @@ export const InitialStatsData: StatsDataRef = {
   gameAntiBankingTime: 0,
   roomId: null,
   gameBigBlind: null,
-  isZoom: false
+  isZoom: false,
+  gameTransferLimit: 0
 }

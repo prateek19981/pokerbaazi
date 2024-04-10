@@ -1,5 +1,7 @@
 export const cashGameConfig = {
   tagsEnabled: true,
+  maxInfoPopUpCount: 3,
+  maxInfoTooltipCount: 3,
   tagInfo: [
     {
       gameId: 1,

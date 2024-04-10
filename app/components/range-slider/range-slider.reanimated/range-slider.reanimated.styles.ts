@@ -81,4 +81,44 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     color: colors.palette.green22,
     fontFamily: fonts.semibold,
   } as TextStyle,
+  TransferSliderText: {
+    paddingVertical: 16,
+    paddingHorizontal: 8,
+    fontSize: 12,
+    color: colors.palette.greyBDB,
+  } as TextStyle,
+  StackTextHeader: {
+    color: colors.palette.greyBDB,
+    fontSize: 12,
+    lineHeight: 20
+  } as TextStyle,
+  RangeValues: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: -26,
+    marginHorizontal: 10
+  } as ViewStyle,
+  StackContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16
+  } as ViewStyle,
+  CurrentStack: {
+    borderRadius: 8,
+    backgroundColor: colors.palette.black111,
+    overflow: 'hidden',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    height: 72,
+    flex: 1,
+    paddingHorizontal: 16
+  } as ViewStyle,
+  StackText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    lineHeight: 20,
+  } as TextStyle,
 })

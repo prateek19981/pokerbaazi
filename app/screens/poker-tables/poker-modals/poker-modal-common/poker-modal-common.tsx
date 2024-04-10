@@ -10,6 +10,7 @@ import { PokerTableView } from '../../../../models/poker-tables/poker-table-view
 import { delay, Device, EVENT_INITIATIONS, parseBool } from '@utils'
 import { useStores } from '@models'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { FastTextProps } from 'react-native-fast-text'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -57,6 +58,7 @@ interface ModalData {
   descriptionAlignment?: TEXT_ALIGNMENT
   hideOnBackdropPress?: boolean
   descriptionStyle?: StyleProp<TextStyle>
+  descriptionComponent?: React.ReactNode
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref: Ref<PokerModalCommonRef>) => {
@@ -101,7 +103,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         secondDescription: data.secondDescription || '',
         footerText: data.footerText || ''
       },
-      descriptionStyle: data.messageStyle || {}
+      descriptionStyle: data.messageStyle || {},
+      descriptionComponent: data?.messageComponent || null
     }
 
     hideOnBackdropClick.current = !(data.hideOnBackdropPress === false)
@@ -152,7 +155,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       <View style={styles.Header} >
         <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
       </View>
-      <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }, modalData.descriptionStyle]}>{modalData.description}</CustomFastText>
+      {modalData?.descriptionComponent}
+      {modalData.description && <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }, modalData.descriptionStyle]}>{modalData.description}</CustomFastText>}
       {modalData.secondHeaderData.secondHeader ? <CustomFastText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomFastText> : null}
       {modalData.secondHeaderData.secondDescription ? <CustomFastText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomFastText> : null}
       {modalData.secondHeaderData.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomFastText> : null}

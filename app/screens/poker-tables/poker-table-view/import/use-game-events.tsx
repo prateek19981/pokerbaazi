@@ -12,7 +12,7 @@ import {
   SoundType,
   trackPlotlineEvent
 } from '@utils'
-import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, Logger } from '@services'
@@ -1227,6 +1227,25 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             error: `${params.topUpMessage}`,
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
+      } else if (event === 'topup-arrow-animate') {
+        if (params?.isTransactionWinnings) {
+          sharedComponents?.topUpButton?.current[table.roomId]?.setArrow(true, params?.transferableStack)
+        } else {
+          sharedComponents?.topUpButton?.current[table.roomId]?.setArrow(false, params?.transferableStack)
+        }
+      } else if (event === 'table-buyout-status-show') {
+        if (params?.id === GAME_MESSAGES.HAND_END_BUYOUT_SUCCESS) {
+          sharedComponents?.topUpButton?.current[table.roomId]?.chipsOffloadSuccess()
+          store.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.SUCCESS,
+            error: 'Winnings successfully credited to your wallet!',
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        } else {
+          store.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.FAILURE,
+            error: `${params?.message}`,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
       } else if (event === 'table-rebuy-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
@@ -1540,10 +1559,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           store.PokerTables.incrementPreflopExtraTimerSheetCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.TIME_BANK)
         }
-        // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
-        //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-        //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
-        // }
+        if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp) {
+          store.AppStateStore.updateChipsOffloadInfoPopUpCount()
+          PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.CHIPS_OFFLOADING)
+        }
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState?.finalTableThemeId || 0
         sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })

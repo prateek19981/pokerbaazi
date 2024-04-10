@@ -1,5 +1,5 @@
 import React, { FunctionComponent, forwardRef, useLayoutEffect, useImperativeHandle, useState } from 'react'
-import { StyleProp, View, ViewStyle } from 'react-native'
+import { StyleProp, View, ViewStyle, TextStyle } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
@@ -8,9 +8,10 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated'
 import { makeStyles } from './range-slider.reanimated.styles'
-import { CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
-import { Device, debounce, images } from '@utils'
+import { CustomFastText, CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
+import { Device, convertNumberToCommasKLC, debounce, images } from '@utils'
 import { useTheme } from '@theme'
+import { translate } from '@translate'
 
 export interface RangeSliderReanimatedProps {
   ref?: React.Ref<any>
@@ -43,6 +44,8 @@ export interface RangeSliderReanimatedProps {
   minLabelStyle?: StyleProp<ViewStyle>
   maxLabelStyle?: StyleProp<ViewStyle>
   containerStyle?: StyleProp<ViewStyle>
+  labelTextStyle?: StyleProp<TextStyle>
+  currentStack?: number
 }
 
 const SLIDER_OFFSET = 26
@@ -78,7 +81,9 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       getPointerTextValue,
       minLabelStyle,
       maxLabelStyle,
-      containerStyle
+      containerStyle,
+      labelTextStyle,
+      currentStack = 0
     }: RangeSliderReanimatedProps,
     ref: React.Ref<any>,
   ) => {
@@ -109,7 +114,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       setMinValue(minIntValue)
       setMaxValue(maxIntValue)
       setSliderValue(validatedRange)
-    }, [min, max, minIntValue, maxIntValue, sliderWidth, rangeValue])
+    }, [min, max, minIntValue, maxIntValue, sliderWidth])
 
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDarkTheme || isDark, thumbWidth, thumbHeight)
@@ -342,6 +347,17 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
     return (
       <View style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
+        {sliderId === 'transfer-winnings' && <View style={styles.StackContainer}>
+          <View style={styles.CurrentStack}>
+            <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.currentStack')}</CustomFastText>
+            <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack)}</CustomFastText>
+          </View>
+          <CustomImage source={images['image_double_arrow']} width={20} height={20} />
+          <View style={styles.CurrentStack}>
+              <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
+              <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
+          </View>
+        </View>}
         <TouchableHighlight>
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
             <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
@@ -371,7 +387,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
                   <CustomImage source={images[maxThumb]} style={[styles.ThumbImage, isVertical && styles.RaiseThumb]} />
                   {showMaxValue && <Animated.View style={[styles.MaxLabel, maxLabelStyle, single && showMinValue && styles.SingleMaxLabel]}>
                     <CustomTextInput
-                      style={[styles.MaxLabelText, single && styles.NormalText]}
+                      style={[styles.MaxLabelText, single && styles.NormalText, labelTextStyle]}
                       editable={editable}
                       defaultValue={`${single ? validatedRange : maxIntValue}${unit}`}
                       value={typeof getPointerTextValue === 'function' ? getPointerTextValue(false, minValue, maxValue, single, sliderValue) : `${Math.round((single ? sliderValue : maxValue) * 100) / 100}${unit}`}
@@ -384,8 +400,13 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
             </Animated.View>
           </PanGestureHandler>
         </TouchableHighlight>
+        {sliderId === 'transfer-winnings' && <View style={styles.RangeValues}>
+          <CustomFastText style={styles.StackTextHeader}>₹{convertNumberToCommasKLC(min)}</CustomFastText>
+          <CustomFastText style={styles.StackTextHeader}>₹{convertNumberToCommasKLC(max)}</CustomFastText>
+        </View>}
         {sliderId === 'default-buy-in' && <CustomText style={styles.SliderText}>{`You will be seated with ${sliderValue}${unit} of the table max buy-in`}</CustomText>}
         {sliderId === 'auto-top-up' && <CustomText style={styles.SliderText}>If your stack drops below <CustomText style={styles.MinimumValueText}>{minValue}{unit}</CustomText> of the table max buy-in, your stack will automatically be topped up to <CustomText style={styles.MaximumValueText}>{maxValue}{unit}</CustomText> of the table max buy-in</CustomText>}
+        {sliderId === 'transfer-winnings' && <CustomText style={styles.TransferSliderText}>{`₹${convertNumberToCommasKLC(sliderValue)} chips will be removed from your current stack and will be credited to your wallet`}</CustomText>}
       </View>
     )
   },

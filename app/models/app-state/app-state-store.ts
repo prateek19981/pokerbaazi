@@ -126,53 +126,28 @@ const appStateActions = (self: any) => ({
     }
   }),
 
-  updateAoFStackInfoPopUpCount: flow(function* () {
+  updateChipsOffloadInfoPopUpCount: flow(function* () {
     try {
       const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.aofStackInfoPopUpCount > 0) {
-        self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
+      if (firebaseUserData?.chipsOffloadInfoPopUpCount > 0) {
+        self.chipsOffloadInfoPopUpCount = firebaseUserData.chipsOffloadInfoPopUpCount
       }
     } catch (e) {
-      ErrorHandler.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
+      ErrorHandler.log(`updateChipsOffloadInfoPopUpCount ERROR ${e}`)
     }
-    self.aofStackInfoPopUpCount += 1
-    yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateAoFStackInfoPopUpCount - aofStackInfoPopUpCount: ${self.aofStackInfoPopUpCount}`)
-  }),
-
-  setAoFStackInfoPopUpCount: flow(function* (value: number) {
-    try {
-      if (self.aofStackInfoPopUpCount !== value) {
-        self.aofStackInfoPopUpCount = value
-      }
-      yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
-    }
-  }),
-
-  updateSuperHoldemStackInfoPopUpCount: flow(function* () {
-    try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.superHoldemStackInfoPopUpCount > 0) {
-        self.superHoldemStackInfoPopUpCount = firebaseUserData.superHoldemStackInfoPopUpCount
-      }
-    } catch (e) {
-      ErrorHandler.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
-    }
-    self.superHoldemStackInfoPopUpCount += 1
-    yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount })
+    self.chipsOffloadInfoPopUpCount += 1
+    yield Firestore.updateUserData({ chipsOffloadInfoPopUpCount: self.chipsOffloadInfoPopUpCount })
     ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateSuperHoldemStackInfoPopUpCount - superHoldemStackInfoPopUpCount: ${self.superHoldemStackInfoPopUpCount}`,
+      `AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`,
     )
   }),
 
-  setSuperHoldemStackInfoPopUpCount: flow(function* (value: number) {
+  setChipsOffloadInfoPopUpCount: flow(function* (value: number) {
     try {
-      if (self.superHoldemStackInfoPopUpCount !== value) {
-        self.superHoldemStackInfoPopUpCount = value
+      if (self.chipsOffloadInfoPopUpCount !== value) {
+        self.chipsOffloadInfoPopUpCount = value
       }
-      yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: value })
+      yield Firestore.updateUserData({ chipsOffloadInfoPopUpCount: value })
     } catch (e) {
       ErrorHandler.log(e)
     }
@@ -254,6 +229,33 @@ const appStateActions = (self: any) => ({
         self.ofcTipGameTypeCount = value
       }
       yield Firestore.updateUserData({ ofcTipGameTypeCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateChipsOffloadInfoTooltipCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.chipsOffloadInfoTooltipCount > 0) {
+        self.chipsOffloadInfoTooltipCount = firebaseUserData.chipsOffloadInfoTooltipCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateChipsOffloadInfoTooltipCount ERROR ${e}`)
+    }
+    self.chipsOffloadInfoTooltipCount += 1
+    yield Firestore.updateUserData({ chipsOffloadInfoTooltipCount: self.chipsOffloadInfoTooltipCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`,
+    )
+  }),
+
+  setChipsOffloadInfoTooltipCount: flow(function* (value: number) {
+    try {
+      if (self.chipsOffloadInfoTooltipCount !== value) {
+        self.chipsOffloadInfoTooltipCount = value
+      }
+      yield Firestore.updateUserData({ chipsOffloadInfoTooltipCount: value })
     } catch (e) {
       ErrorHandler.log(e)
     }
@@ -409,12 +411,12 @@ const appStateViews = (self: any) => ({
     return DEFAULT_SEGMENT_KEY
   },
 
-  get showAofInfoStackPopUp() {
-    return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
+  get showChipsOffloadInfoPopUp() {
+    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount || 3)
   },
 
-  get showSuperHoldemInfoStackPopUp() {
-    return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemGameConfig?.maxInfoPopUpCount || 3)
+  get showChipsOffloadInfoTooltip() {
+    return self.chipsOffloadInfoTooltipCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoTooltipCount || 3)
   },
 
   get isLastNotificationShownToday() {
@@ -467,7 +469,8 @@ export const AppStateModel = types
     lastSessionDate: types.optional(types.string, ''),
     isHowItWorksCardSeen: types.optional(types.boolean, false),
     isUserEligibleForMissions: types.optional(types.boolean, true),
-    superHoldemStackInfoPopUpCount: types.optional(types.number, 0),
+    chipsOffloadInfoPopUpCount: types.optional(types.number, 0),
+    chipsOffloadInfoTooltipCount: types.optional(types.number, 0),
     lastNotificationShownTimestamp: types.optional(types.string, ''),
     notificationShowAttempts: types.optional(types.number, 0),
     isBadBeatsUnlocked: types.optional(types.boolean, false),
