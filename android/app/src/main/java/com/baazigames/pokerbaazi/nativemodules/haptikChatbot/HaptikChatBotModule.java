@@ -58,6 +58,7 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
     String isFraud = options.getString("isFraud");
     String depositCode = options.getString("depositCode");
     String launchMessage = options.getString("launchMessage");
+    String email =  options.getString("email");
     JSONObject customDataObject = new JSONObject();
     customDataObject.put("firstName", firstName);
     customDataObject.put("lastName", lastName);
@@ -69,6 +70,7 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
     customDataObject.put("status", status);
     customDataObject.put("is_fraud", isFraud);
     customDataObject.put("deposit_code", depositCode);
+    customDataObject.put("email", email);
     initialiseHaptikChatBot(options);
 
     SignupData signupData = new SignupData();
