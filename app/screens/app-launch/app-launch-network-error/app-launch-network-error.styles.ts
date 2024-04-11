@@ -1,13 +1,23 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    justifyContent: 'flex-end',
+    alignContent: 'center',
+    alignItems: 'center',
+    paddingBottom: Device.insetBottom + 10,
+  } as ViewStyle,
+
+  ContentContainer: {
+    ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   NoInternetLottie: {
@@ -27,10 +37,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  NetworkText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    textAlign: 'center'
+  } as TextStyle,
+
   RetryText: {
     color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     textAlign: 'center'
   } as TextStyle,
 

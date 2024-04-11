@@ -1,5 +1,6 @@
 import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
+import { ErrorHandler } from '../../error-handler'
 
 const CHECK_FIREBASE_USER_TIMEOUT = 10000
 
@@ -7,14 +8,24 @@ export const getFirebaseInstance = () => firebaseApp
 
 export const getFirebaseCustomClaimsUserId = async (user) => {
   if (!user) return null
-  const idTokenResult = await user.getIdTokenResult()
-  return idTokenResult?.claims?.['cst_uid']?.toString()
+  try {
+    const idTokenResult = await user.getIdTokenResult()
+    return idTokenResult?.claims?.['cst_uid']?.toString()
+  } catch (error) {
+    ErrorHandler.log(`getFirebaseCustomClaimsUserId error - ${error}`)
+    return null
+  }
 }
 
 export const getFirebaseCustomClaimsUsername = async (user) => {
   if (!user) return null
-  const idTokenResult = await user.getIdTokenResult()
-  return idTokenResult?.claims?.['cst_uname']?.toString()
+  try {
+    const idTokenResult = await user.getIdTokenResult()
+    return idTokenResult?.claims?.['cst_uname']?.toString()
+  } catch (error) {
+    ErrorHandler.log(`getFirebaseCustomClaimsUsername error - ${error}`)
+    return null
+  }
 }
 
 export function getFirebaseUser () {
@@ -49,18 +60,8 @@ export const getDecodedToken: any = () => {
 export async function initFirebase() {
   return new Promise((resolve) => {
     const auth = firebaseAuth()
-
-    auth.onAuthStateChanged(async (user) => {
-      if (user && user.isAnonymous) {
-        // user is an anon user
-        // used by the SDK to protect some endpoints
-        // do nothing
-      } else {
-        // Check if user signed in using custom token
-        if (await getFirebaseCustomClaimsUserId(user)) {
-          resolve(user)
-        }
-      }
+    auth.onAuthStateChanged(user => {
+      getFirebaseCustomClaimsUserId(user)
       resolve(null)
     })
   })

@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
@@ -18,11 +18,15 @@ import { LoadProgress } from '../load-progress'
 import { makeStyles } from './app-updater.style'
 import { Lotties } from '@assets'
 
-interface UpdateChangeLogProps {
+export interface IAppUpdaterRef {
+  checkForUpdate: () => Promise<any>
+}
+
+interface IAppUpdaterProps {
   type: 'modal' | 'screen'
   enabled?: boolean
   onUpdateLaterPress?: any
-  ref: any
+  ref: IAppUpdaterRef
 }
 
 const enableUpdates = !Device.isDebug
@@ -247,7 +251,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   )
 })
 
-export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) => {
+export const AppUpdater = observer(forwardRef((props:IAppUpdaterProps, ref: Ref<IAppUpdaterRef>) => {
 
   const { type, enabled = true } = props
   const store = useStores()
@@ -264,7 +268,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
       try {
         updateInfoResponse = await update.checkForUpdate(type === 'screen')
       } catch (err) {
-        ErrorHandler.log(`Error updating the app: ${err}`)
+        ErrorHandler.log(`Error in checkForUpdate: ${err}`)
       }
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {

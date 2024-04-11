@@ -212,7 +212,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 
   useEffect(() => {
-    store.PokerTables.getUserJoinedRooms()
     ErrorHandler.addBreadcrumb(`PokerTableMain::MOUNT`)
     return () => {
       ErrorHandler.addBreadcrumb(`PokerTableMain::UNMOUNT`)

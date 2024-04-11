@@ -140,6 +140,7 @@ const authSessionActions = (self: any) => ({
 
         return { success: true }
       } catch (error) {
+        ErrorHandler.log(`checkFirebaseSession failed :${error}`)
         if (error?.code === 'auth/user-token-expired') {
           // Token expired/invalidated from backend, showing custom message
           self.rootStore.ToasterStore.showSnackbar(
@@ -149,6 +150,8 @@ const authSessionActions = (self: any) => ({
             },
             { priority: ToasterPriority.HIGH },
           )
+        } else if (error?.code === 'auth/network-request-failed') {
+          return { success: false, networkError: true }
         } else if (!Device.isRelease && error.message) {
           self.rootStore.ToasterStore.showSnackbar(
             {

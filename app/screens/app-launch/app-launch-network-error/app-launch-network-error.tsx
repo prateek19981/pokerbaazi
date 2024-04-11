@@ -1,26 +1,33 @@
-import React, { FunctionComponent } from 'react'
-import { View } from 'react-native'
+import React, { FunctionComponent, useEffect } from 'react'
 
-import { CustomLottieView, CustomPressable, CustomText } from '@components'
-import { useTheme } from '@theme'
+import { CustomFastText, CustomLottieView, CustomTouchableOpacity } from '@components'
+import { darkColors } from '@theme'
 
 import { makeStyles } from './app-launch-network-error.styles'
-import { CodePush } from '@services'
+import { restartApp } from '@services'
 import { Lotties } from '@assets'
+import Reanimated, { StretchInY } from 'react-native-reanimated'
+import { StatusBar, View } from 'react-native'
 
 interface AppLaunchMainProps {}
 
 export const AppLaunchNetworkError: FunctionComponent<AppLaunchMainProps> = () => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(darkColors, true)
+
+  useEffect(() => {
+    StatusBar.setHidden(false)
+    StatusBar.setBarStyle('light-content', true)
+  }, [])
 
   return (
     <View style={styles.Container}>
-      <CustomLottieView style={styles.NoInternetLottie} source={Lotties.AppNoInternet} autoPlay loop />
-      <CustomText style={styles.RetryText}>Network Error</CustomText>
-      <CustomPressable style={styles.RetryContainer} onPress={() => CodePush.restartApp(false)}>
-        <CustomText style={styles.RetryText}>Retry</CustomText>
-      </CustomPressable>
+      <Reanimated.View style={styles.ContentContainer} entering={StretchInY.springify()}>
+        <CustomLottieView style={styles.NoInternetLottie} source={Lotties.AppNoInternet} autoPlay loop />
+        <CustomFastText style={styles.NetworkText}>There seems to be a network error. Please check your internet connection and try again</CustomFastText>
+      </Reanimated.View>
+      <CustomTouchableOpacity style={styles.RetryContainer} onPress={() => restartApp() }>
+        <CustomFastText style={styles.RetryText}>Retry</CustomFastText>
+      </CustomTouchableOpacity>
     </View>
   )
 }

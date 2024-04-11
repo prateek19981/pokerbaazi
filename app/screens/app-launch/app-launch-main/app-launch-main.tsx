@@ -3,8 +3,32 @@ import { StatusBar, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 
-import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images, hideSplash, TraceUtils } from '@utils'
+import {
+  AppLogo,
+  AppUpdater,
+  CustomImage,
+  CustomLottieView,
+  CustomText,
+  CustomVideo,
+  initIcons,
+  ProgressBar,
+  ResizeMode,
+} from '@components'
+import {
+  AndroidUtils,
+  animateTiming,
+  appTrackingTransparency,
+  delay,
+  Device,
+  getCommonParams,
+  hideSplash,
+  images,
+  initSounds,
+  PACK_VERSION,
+  pushNotificationPermission,
+  Storage,
+  TraceUtils,
+} from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
@@ -118,7 +142,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   const isAppLaunched = useRef<boolean>(false)
   const appLaunchTimerRef = useRef(null)
-  const appUpdaterRef = useRef(null)
+  const appUpdaterRef = useRef<IAppUpdaterRef>(null)
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
   const imageSplashRef = useRef(null)
@@ -150,6 +174,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const networkError = useRef(async (from = '') => {
+    Logger.info(`Redirecting to Network Error Screen due to ${from}`)
     await isWait()
     await delay(250)
     navigation.navigate('AppLaunchNetworkError')
