@@ -22,6 +22,7 @@
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
 #import <TrueSDK/TrueSDK.h>
 #import <HPWebKit/HPWebKit.h>
+#import "AppPerformance.h"
 
 #ifdef FB_SONARKIT_ENABLED
   #import <FlipperKit/FlipperClient.h>

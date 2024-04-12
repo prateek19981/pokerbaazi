@@ -11,6 +11,7 @@ import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 
+import com.baazigames.pokerbaazi.nativemodules.appPerformance.AppPerformanceModule;
 import com.baazigames.pokerbaazi.utils.Logger;
 import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.clevertap.android.sdk.CleverTapAPI;
@@ -57,6 +58,7 @@ public class MainActivity extends ReactActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(null);
+    AppPerformanceModule.startSplashTrace();
     switch (BuildConfig.APP_TYPE) {
 
       case "free" :

@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, NativeEventSubscription, StatusBar, View } from 'react-native'
+import { Alert, BackHandler, NativeEventSubscription, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AndroidUtils, deeplinkNavigate, Device, getAppInstanceId, initBranch, initPlotline, IOSUtils, logoutPlotline, pendingDeeplink, pushNotificationPermission, Storage, trackScreenView, } from '@utils'
+import { AndroidUtils, deeplinkNavigate, Device, getAppInstanceId, initBranch, initPlotline, IOSUtils, logoutPlotline, pendingDeeplink, pushNotificationPermission, RequestTrace, Storage, trackScreenView, } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -32,7 +32,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-
   const { fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
   const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
@@ -125,6 +124,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
+
       }
     })()
   }, [isBiometricVerified])
@@ -147,6 +147,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       try {
+        const requestTrace = new RequestTrace()
+        const homePageTrace = await requestTrace.startTrace("HOME_PAGE_LOAD_TIME")
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
@@ -157,6 +159,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
 
         handleDeviceLanguage()
+        requestTrace.endTrace(homePageTrace)
 
       } catch (err) {
         ErrorHandler.log('ERROR', err)

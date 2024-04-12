@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
@@ -213,6 +213,7 @@ export const AOFModalBuyIn = observer(() => {
   const loaderContainerRef = useRef<View>(null)
   const aofGameSelected = useRef(null)
   const buyInEnabledRef = useRef(true)
+  const requestTrace = new RequestTrace()
 
   const store = useStores()
   const { aofModalData } = store.BuyinModalStore
@@ -335,6 +336,7 @@ export const AOFModalBuyIn = observer(() => {
     )
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
+      await requestTrace.startTableTrace(GAME_LIST_TYPE.All_IN_OR_FOLD, aofGameSelected?.current?.bigBlind)
       await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')
     }
     store.BuyinModalStore.setAofModalData(null)

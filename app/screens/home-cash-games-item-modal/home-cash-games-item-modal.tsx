@@ -4,7 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader, FilterButton } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, Device, GameLobbyUtils, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -33,6 +33,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId, newGameEngine, listType } = item || {}
 
   const store = useStores()
+  const requestTrace = new RequestTrace()
 
   const { flashGameList } = store.HomeCashGamesGroupsStore
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
@@ -66,6 +67,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const openTableIds = []
 
     if (item) {
+      await requestTrace.startTableTrace(listType, item.bigBlind)
       trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
           averageStack: item.averageStack,

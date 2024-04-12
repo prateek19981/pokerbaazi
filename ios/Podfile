@@ -66,6 +66,18 @@ target 'PokerBaazi' do
           config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
         end
       end
+
+      # Xcode 15.3 fix - https://github.com/facebook/react-native/issues/43335
+      if target.name == 'Flipper'
+        file_path = 'Pods/Flipper/xplat/Flipper/FlipperTransportTypes.h'
+        contents = File.read(file_path)
+        unless contents.include?('#include <functional>')
+          File.open(file_path, 'w') do |file|
+            file.puts('#include <functional>')
+            file.puts(contents)
+          end
+        end
+      end
     end
 
     installer.pods_project.build_configurations.each do |config|
@@ -126,6 +138,7 @@ target 'PokerBaazi' do
   pod 'GoogleUtilities', :modular_headers => true
   pod 'FirebaseRemoteConfig', :modular_headers => true
   pod 'FirebaseABTesting', :modular_headers => true
+  pod 'FirebasePerformance', :modular_headers => true
   pod 'nanopb', :modular_headers => true
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive','HyperKYC', 'HyperSnapSDK', 'MaterialComponents', 'MDFInternationalization'] # <- swift libraries names

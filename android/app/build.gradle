@@ -707,6 +707,10 @@ dependencies {
   implementation 'com.clevertap.android:clevertap-android-sdk:5.2.1'
   implementation 'com.google.android.gms:play-services-base:18.2.0'
   implementation 'com.google.firebase:firebase-messaging:23.4.0'// No version!
+  // Import the BoM for the Firebase platform
+  implementation(platform("com.google.firebase:firebase-bom:32.7.3"))
+  // When using the BoM, you don't specify versions in Firebase library dependencies
+  implementation("com.google.firebase:firebase-perf")
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   //Mandatory for haptik chatbot

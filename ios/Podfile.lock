@@ -1653,6 +1653,7 @@ DEPENDENCIES:
   - FirebaseCoreExtension
   - FirebaseCoreInternal
   - FirebaseInstallations
+  - FirebasePerformance
   - FirebaseRemoteConfig
   - Flipper (= 0.164.0)
   - Flipper-Boost-iOSX (= 1.76.0.1.11)
@@ -2278,6 +2279,6 @@ SPEC CHECKSUMS:
   Yoga: 56413d530d1808044600320ced5baa883acedc44
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: f4cbba8ee867dfc19437bd5c8205eb418ccd2c2f
+PODFILE CHECKSUM: 1789cee4bfbec401ee1f86b6467d72ce76dcef2b
 
 COCOAPODS: 1.15.2

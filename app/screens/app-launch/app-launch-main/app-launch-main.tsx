@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useNavigation } from '@react-navigation/native'
 
 import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images, hideSplash } from '@utils'
+import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images, hideSplash, TraceUtils } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
@@ -300,6 +300,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   useEffect(() => {
     Logger.log(`AppLaunchMain Mounted, isAppLaunched.current - ${isAppLaunched.current}`)
+    TraceUtils.stopSplashTrace()
     appLaunchTimerRef.current = setTimeout(() => {
       if (!isAppLaunched.current) {
         Logger.log(`Calling appLaunchTasks from setTimeout`)

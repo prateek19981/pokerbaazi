@@ -4,7 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CircularProgress, CustomButton, CustomHorizontalList, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon, LoadProgress, ScreenHeader, SwipeModal, TinyCarouselReanimated } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
@@ -759,6 +759,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
   const headerTitle = userFirstNameAvailable ? 'Deposit' : 'Enter Name'
+  const requestTrace = new RequestTrace()
 
   const {
     couponApplied = isLastDepositFailed ? paymentStatusInfo.depositCode : '',
@@ -840,6 +841,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const onPaymentGatewayResponse = async (juspayResponse?: any) => {
     const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
+    requestTrace.stopDepositTrace(store.PaymentStore.paymentParameters.txnId)
     if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
       navigation.dispatch(StackActions.pop())
     } else {

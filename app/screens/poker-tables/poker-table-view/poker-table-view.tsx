@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
-import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { ErrorHandler } from '@services'
@@ -70,9 +70,12 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const appMinimizeTime = useRef(null)
   const appMaximizeTime = useRef(null)
   const isEventSent = useRef(false)
+  const requestTrace = new RequestTrace()
 
-  const trackTableOpened = useCallback(() => {
+  const trackTableOpened = useCallback(async () => {
     const gameState = table?.c?.gameState
+    const listType = getGameListType(gameState)
+    await requestTrace.stopTableTrace(listType, gameState.gameBigBlind)
     let eventName
     if (Device.isFree) {
       eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
@@ -81,7 +84,6 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     }
     if (eventName) {
       trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
-      const listType = getGameListType(gameState)
       trackEventCleverTap(eventName, store.AuthStore, {
         roomId: table.roomId,
         gameType: GameVariants[table.gameId],

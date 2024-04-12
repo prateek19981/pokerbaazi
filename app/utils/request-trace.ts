@@ -1,4 +1,7 @@
+import { NativeModules } from 'react-native'
 import perf, { FirebasePerformanceTypes } from '@react-native-firebase/perf'
+
+const AppPerformance = NativeModules.AppPerformance
 
 interface ResponseAttributes {
   status?: number
@@ -7,11 +10,12 @@ interface ResponseAttributes {
 }
 
 class RequestTrace {
-  _maxAttributeValueLength = 99
-  _addAttributesToTrace = (
-    requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric,
-    attributes: { [k: string]: string|number },
-  ) => {
+
+  maxAttributeValueLength = 99
+  tableOpeningTrace = {}
+  depositTrace = {}
+
+  addAttributesToTrace = (requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric, attributes: ObjectType) => {
     for (const key in attributes) {
       let value = attributes[key]
       if (value) {
@@ -19,18 +23,41 @@ class RequestTrace {
           value = JSON.stringify(value)
         }
         if (value !== '') {
-          value = value.length > this._maxAttributeValueLength ? value.slice(0, this._maxAttributeValueLength) : value
+          value = value.length > this.maxAttributeValueLength ? value.slice(0, this.maxAttributeValueLength) : value
           requestTrace.putAttribute(key, value)
         }
       }
     }
   }
 
-  startTrace = async (requestUrlWithoutQuery: string, attributes: { [k: string]: string } = {}) => {
+  startTableTrace = async (gameType: string, bigBlind: number) => {
+    try {
+      const requestTrace = perf().newTrace(`TABLE_JOINING_${gameType}_${bigBlind}`)
+      await requestTrace.start()
+      this.tableOpeningTrace[`TABLE_JOINING_${gameType}_${bigBlind}`] = requestTrace
+      return true
+    } catch (e) {
+      // ErrorHandler.log(`Error in starting trace for api, ${e}`)
+    }
+    return null
+  }
+
+  stopTableTrace = async (gameType: string, bigBlind: number) => {
+    try {
+      if (this.tableOpeningTrace[`TABLE_JOINING_${gameType}_${bigBlind}`]) {
+        await this.tableOpeningTrace[`TABLE_JOINING_${gameType}_${bigBlind}`].stop()
+        delete this.tableOpeningTrace[`TABLE_JOINING_${gameType}_${bigBlind}`]
+      }
+    } catch (e) {
+      // ErrorHandler.log(`Error in stopping trace, ${e}`)
+    }
+  }
+
+  startTrace = async (requestUrlWithoutQuery: string, attributes: ObjectType) => {
     try {
       const requestTrace = perf().newTrace(requestUrlWithoutQuery)
       await requestTrace.start()
-      this._addAttributesToTrace(requestTrace, attributes)
+      this.addAttributesToTrace(requestTrace, attributes)
       return requestTrace
     } catch (e) {
       // ErrorHandler.log(`Error in starting trace for api, ${e}`)
@@ -38,14 +65,10 @@ class RequestTrace {
     return null
   }
 
-  startNetworkTrace = async (
-    requestUrlWithoutQuery: string,
-    httpMethod: FirebasePerformanceTypes.HttpMethod,
-    attributes: { [k: string]: string } = {},
-  ) => {
+  startNetworkTrace = async (requestUrlWithoutQuery: string, httpMethod: FirebasePerformanceTypes.HttpMethod, attributes: ObjectType) => {
     try {
-      const requestTrace = await perf().newHttpMetric(requestUrlWithoutQuery, httpMethod)
-      this._addAttributesToTrace(requestTrace, attributes)
+      const requestTrace = perf().newHttpMetric(requestUrlWithoutQuery, httpMethod)
+      this.addAttributesToTrace(requestTrace, attributes)
       await requestTrace.start()
       return requestTrace
     } catch (e) {
@@ -54,25 +77,19 @@ class RequestTrace {
     return null
   }
 
-  endTrace = async (
-    requestTrace: FirebasePerformanceTypes.Trace,
-    attributes: ResponseAttributes = {},
-  ) => {
+  endTrace = async (requestTrace: FirebasePerformanceTypes.Trace, attributes: ResponseAttributes) => {
     try {
-      this._addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
+      attributes?.extraParams && this.addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
       await requestTrace.stop()
     } catch (e) {
       // ErrorHandler.log(`Error in stopping trace, ${e}`)
     }
   }
 
-  endNetworkTrace = async (
-    requestTrace: FirebasePerformanceTypes.HttpMetric,
-    attributes: { [k: string]: string|number } = {},
-  ) => {
+  endNetworkTrace = async (requestTrace: FirebasePerformanceTypes.HttpMetric, attributes: ObjectType) => {
     try {
-      this._addAttributesToTrace(requestTrace, attributes)
-      attributes.status && requestTrace.setHttpResponseCode(Number(attributes?.status))
+      this.addAttributesToTrace(requestTrace, attributes)
+      attributes?.status && requestTrace.setHttpResponseCode(Number(attributes.status))
       await requestTrace.stop()
     } catch (e) {
       // ErrorHandler.log(`Error in stopping trace, ${e}`)
@@ -108,17 +125,53 @@ class RequestTrace {
         }
       }
       const socketUrlWithStatus = requestUrlWithoutQuery + connectionStatus
-      const requestTrace = await perf().newHttpMetric(socketUrlWithStatus, 'GET')
+      const requestTrace = perf().newHttpMetric(socketUrlWithStatus, 'GET')
       await requestTrace.start()
-      // appending a static status code as sockets dont give response code.// warning fix
+      // appending a static status code as sockets don't give response code.// warning fix
       requestTrace.setHttpResponseCode(200)
-      this._addAttributesToTrace(requestTrace, attributes)
+      this.addAttributesToTrace(requestTrace, attributes)
       await requestTrace.stop()
     } catch (e) {
       // ErrorHandler.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
     }
     return null
   }
+
+  startDepositTrace = async (txnId: number) => {
+    try {
+      const requestTrace = perf().newTrace("DEPOSIT_TIME")
+      await requestTrace.start()
+      this.depositTrace[txnId] = requestTrace
+      return true
+    } catch (e) {
+      // ErrorHandler.log(`Error in starting trace for api, ${e}`)
+    }
+    return null
+  }
+
+  stopDepositTrace = async (
+    txnId: number
+  ) => {
+    try {
+      if (this.depositTrace[txnId]) {
+        await this.depositTrace[txnId].stop()
+        delete this.depositTrace[txnId]
+      }
+    } catch (e) {
+      // ErrorHandler.log(`Error in stopping trace, ${e}`)
+    }
+  }
 }
 
-export { RequestTrace }
+const TraceUtils = {
+  stopAppInitTrace: () => {
+    AppPerformance.stopAppInitTrace()
+  },
+
+  stopSplashTrace: () => {
+    AppPerformance.stopSplashTrace()
+  },
+
+}
+
+export { RequestTrace, TraceUtils }

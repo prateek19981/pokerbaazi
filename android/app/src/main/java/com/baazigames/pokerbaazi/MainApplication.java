@@ -7,6 +7,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 
+import com.baazigames.pokerbaazi.nativemodules.appPerformance.AppPerformanceModule;
+import com.baazigames.pokerbaazi.nativemodules.appPerformance.AppPerformancePackage;
 import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage;
@@ -66,6 +68,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         packages.add(new TrueCallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
         packages.add(new AppUtilPackage());
+        packages.add(new AppPerformancePackage());
 
         return packages;
       }
@@ -131,6 +134,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     super.onCreate();
     // If you opted-in for the New Architecture, we enable the TurboModule system
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
+    AppPerformanceModule.startAppInitTrace();
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
 

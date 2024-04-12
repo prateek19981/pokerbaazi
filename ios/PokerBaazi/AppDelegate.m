@@ -45,6 +45,8 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
   }
+  
+  [AppPerformance startAppInitTrace];
 
   #ifdef FB_SONARKIT_ENABLED
     InitializeFlipper(application);
@@ -98,6 +100,8 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   } else {
     [RNBootSplash initWithStoryboard:@"PokerBaaziSplash" rootView:rootView];
   }
+  
+  [AppPerformance startSplashTrace];
 
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
 

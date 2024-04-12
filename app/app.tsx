@@ -12,8 +12,8 @@ import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, OutageNudge, T
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, Shield, ConnectorService } from '@services'
+import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
@@ -160,6 +160,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     (async () => {
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
+      TraceUtils.stopAppInitTrace()
 
       // For handling CleverTap Notification when ios app is in killed state
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
