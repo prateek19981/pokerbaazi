@@ -6,8 +6,7 @@ export * from '@baazi-games/js-api-services'
 
 const getDecodedTokenResult = async () => {
   try {
-    await getDecodedToken()
-    return ''
+    return await getDecodedToken()
   } catch (error) {
     Logger.log('failed to get decodedToken', error)
     return {}
