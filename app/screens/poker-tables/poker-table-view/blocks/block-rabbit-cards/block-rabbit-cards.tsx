@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { styles } from './block-rabbit-cards.styles'
-import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
@@ -18,7 +18,7 @@ import { View } from 'react-native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { BlockRabbitCardsProps, BlockRabbitCardsRef, InitialRabbitData, RabbitData } from './block-rabbit-cards.props'
 import { Device } from '@baazi-games/rn-utils-device'
-import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
+import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
 
 interface RabbitCardRef {
   spreadRabbit: () => void
@@ -76,7 +76,7 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
         <CustomImage source={cardImageSource} style={styles.Card} resizeMode={'contain'} />
         <Animated.View style={[styles.CardBack, upperCardAnimatedStyle]} />
         <Animated.View style={[styles.CardBack, lowerCardAnimatedStyle]} />
-        <ReanimatedCustomImage source={images['image_rabbit']} style={[styles.Rabbit, styles.RabbitStyle, rabbitAnimatedStyle]} resizeMode={'contain'} />
+        <ReanimatedCustomImage source={getImage('rabbit_icon')} style={[styles.Rabbit, styles.RabbitStyle, rabbitAnimatedStyle]} resizeMode={'contain'} />
       </Animated.View>
   )
 }))
@@ -157,7 +157,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     eventName.current = TRACK_EVENTS.RABBIT_BUTTON_CLICKED
 
     const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: [], translateX })
+    setRabbitData({ cards: [''], translateX })
     animateRabbit()
     clearTimeout(hideRabbitTimeout.current)
     hideRabbitTimeout.current = setTimeout(() => {

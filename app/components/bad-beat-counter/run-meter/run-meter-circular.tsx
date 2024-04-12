@@ -79,9 +79,9 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
           arcSweepAngle={180}
         />
       </View>
-      <CustomImageBackground source={getImage('image_run_meter_circular_bg')} style={[styles.RunMeterBgImage, runMeterBgImageStyle]}>
+      <CustomImageBackground source={getImage('bbc_circular_bg')} style={[styles.RunMeterBgImage, runMeterBgImageStyle]}>
         <ReanimatedCustomImage
-          source={getImage('image_run_meter_circular_needle')}
+          source={getImage('speedometer_needle')}
           style={[styles.RunMeterNeedleImage, runMeterNeedleImageStyle, needleStyle]}
         />
       </CustomImageBackground>

@@ -3,7 +3,7 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { CardType } from '@assets'
 
 export interface RabbitData {
-  cards: Array<CardType>
+  cards: Array<CardType | ''>
   translateX: number
 }
 

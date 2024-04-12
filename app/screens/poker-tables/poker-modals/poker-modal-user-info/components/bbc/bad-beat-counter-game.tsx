@@ -49,11 +49,11 @@ interface IRunMeterConfig {
 }
 
 const RunMeterConfig: IRunMeterConfig[] = [
-  { image: "image_run_meter_very_cold", label: "Ice Cold", key: "iceCold", color: RunMeterColors[0] },
-  { image: "image_run_meter_cold", label: "Cold", key: "cold", color: RunMeterColors[1] },
-  { image: "image_run_meter_neutral", label: "Neutral", key: "neutral", color: RunMeterColors[2] },
-  { image: "image_run_meter_hot", label: "Hot", key: "hot", color: RunMeterColors[3] },
-  { image: "image_run_meter_very_hot", label: "Fiery Hot", key: "fieryHot", color: RunMeterColors[4] }
+  { image: "bbc_very_cold", label: "Ice Cold", key: "iceCold", color: RunMeterColors[0] },
+  { image: "bbc_cold", label: "Cold", key: "cold", color: RunMeterColors[1] },
+  { image: "bbc_neutral", label: "Neutral", key: "neutral", color: RunMeterColors[2] },
+  { image: "bbc_hot", label: "Hot", key: "hot", color: RunMeterColors[3] },
+  { image: "bbc_very_hot", label: "Fiery Hot", key: "fieryHot", color: RunMeterColors[4] }
 ]
 
 const InitialRunMeterPosition = RunMeterInnerProgressWidth - RunMeterNeedleWidth
@@ -153,7 +153,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     <View style={styles.StatisticContainer}>
       <View style={styles.BBImageContainer}>
         <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCGiven', true, { message: bbGivenMessage, header: bbGivenHeader }) }}>
-          <CustomImageBackground source={getImage('image_bb_given')} style={styles.BBImage}>
+          <CustomImageBackground source={getImage('bbc_given_bg')} style={styles.BBImage}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsGiven}
               numberStyle={{ ...styles.BBText, ...styles.BBTextGiven }}
@@ -172,7 +172,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           <InfoField fieldName={'Showdowns'} />
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCReceived', true, { message: bbReceivedMessage, header: bbReceivedHeader }) }}>
-          <CustomImageBackground source={getImage('image_bb_received')} style={styles.BBImage}>
+          <CustomImageBackground source={getImage('bbc_received_bg')} style={styles.BBImage}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsReceived}
               numberStyle={{ ...styles.BBText, ...styles.BBTextReceived }}
@@ -190,7 +190,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
         <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterProgressInnerContainer}>
           <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />
           <View style={styles.RunMeterNeedleContainer}>
-            <ReanimatedCustomImage source={getImage('image_run_meter_needle')} style={[styles.RunMeterNeedle, needleStyle]} />
+            <ReanimatedCustomImage source={getImage('down_triangle_filled')} style={[styles.RunMeterNeedle, needleStyle]} />
             <Animated.View style={[styles.RunMeterBar, needlePositionStyle]}/>
            </View>
           <View style={styles.RunMeterImagesContainer}>
