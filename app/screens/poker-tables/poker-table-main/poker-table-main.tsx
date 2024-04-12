@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { PortalHost } from '@gorhom/portal'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
 import { AppHaptics, checkIsAfter, Device, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams } from '@utils'
@@ -9,20 +10,19 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
+import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS, ErrorHandler } from '@services'
+
+import { CustomTabView } from '../../../components/custom-tab-view'
+import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableViewTutorial } from '../poker-table-view-tutorial/poker-table-view-tutorial'
-import { useGameSharedComponents } from './import/use-game-shared-components'
 
+import { useGameSharedComponents } from './import/use-game-shared-components'
+import { TableStub, TableTabs } from './components'
+import { PokerGameUtils } from './utils'
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
-import { CustomTabView } from '../../../components/custom-tab-view'
-import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
-import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@services'
-import { PortalHost } from '@gorhom/portal'
-import { PokerGameUtils } from './utils'
-import { TableStub, TableTabs } from './components'
-import { ErrorHandler } from '../../../services/error-handler'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -36,6 +36,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
+  const isSwitchTableReconnecting = useRef<boolean>(false)
 
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -218,7 +219,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }, [])
 
-  // Incase of PokerTable launched from hand player
+  // Handling of reconnection for switch tables
+  // Calling the getUserJoinedRooms which will get latest tables for switch
+  useEffect(() => {
+    if (store.PokerTables.isSwitchTableReconnecting) {
+      store.PokerTables.getUserJoinedRooms(true)
+    }
+  }, [store.PokerTables.isSwitchTableReconnecting])
+
+  // In case of PokerTable launched from hand player
   // Hand history modal must be visible, hide it to show poker table
   useFocusEffect(
     useCallback(() => {

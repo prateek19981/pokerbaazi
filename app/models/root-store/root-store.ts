@@ -235,7 +235,6 @@ const rootAppStateActions = (self: any) => {
                 }
               }
               self.AppStateStore.setShowAllGamesModal(false)
-              self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
             } catch (error) {
               ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`)
             }

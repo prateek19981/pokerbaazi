@@ -7,8 +7,8 @@ import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@servic
 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { PokerTableViewNewModel } from './poker-table-view-new'
+import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table-view'
+import { PokerTableViewNew, PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
 
@@ -33,6 +33,8 @@ interface PokerTableChatOptions {
   muteAll: boolean
 }
 
+type TableType = PokerTableViewNew | PokerTableView
+
 export enum SETTINGS_OPTIONS {
   showHandStrength,
   showStackInBB,
@@ -40,12 +42,6 @@ export enum SETTINGS_OPTIONS {
   sounds,
   dealerVoice,
   vibration
-}
-
-export enum CHAT_OPTIONS {
-  muteSpectator,
-  hideChatBubble,
-  muteAll
 }
 
 export enum BUY_IN_OPTIONS {
@@ -188,18 +184,49 @@ const FORMAT_BALANCE_TOASTER_OPTIONS: SnackbarOptions = {
   duration: SnackbarDuration.LONG
 }
 
-const pokerTableMainActions = (self) => ({
+const MAX_RETRIES = 5
+const RETRY_DURATION = 5000
+
+const pokerTableMainActions = (self: ObjectType) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try {
+      ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenTables`)
       yield self.env.lobbyConnector.getUserOpenTableList(1)
-    } catch (err) {
-      Logger.warn('Could not fetch auto-open table info: ', err)
+    } catch (error) {
+      ErrorHandler.log(`PokerTableMain::fetchAutoOpenTables - error: ${error}`)
     }
   }),
 
-  getUserJoinedRooms: flow(function* () {
+  joinZoomLobbies: flow(function* (userJoinedLobbies: string[]) {
     try {
+      ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomLobbies - userJoinedLobbies: ${JSON.stringify(userJoinedLobbies)}`)
+      if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
+        const firebaseToken = yield self.rootStore.AuthStore.getFirebaseIdToken()
+        Object.keys(userJoinedLobbies).forEach(async (address) => {
+          let ngeLobbyConnector: any
+          if (connectorConfig.SFS_SERVER.address === address) {
+            ngeLobbyConnector = self.env.getSfsLobbyConnector()
+            self.rootStore.setSfsMainLobbyConnector(ngeLobbyConnector)
+            if (!self.env.sfsConnector[address]) {
+              self.env.sfsConnector[address] = ngeLobbyConnector
+            }
+          } else {
+            ngeLobbyConnector = self.env.getSfsConnector(address)
+          }
+          self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
+          await ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, firebaseToken)
+          ngeLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
+        })
+      }
+    } catch (error) {
+      ErrorHandler.log(`PokerTableMain::joinZoomLobbies - error: ${error}`)
+    }
+  }),
+
+  getUserJoinedRooms: flow(function* (reconnectSwitchTables: boolean = false, retryCount: number = 0) {
+    try {
+      ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - userJoinedLobbies: ${reconnectSwitchTables}, retryCount:${retryCount}`)
       const response = yield Api.getUserJoinedRooms()
       const { uniqueLobbyNames, userJoinedLobbies, userJoinedTables } = response.msg
       roomManager.getAllRooms().forEach((room) => {
@@ -208,17 +235,24 @@ const pokerTableMainActions = (self) => ({
         }
       })
 
-      self.rootStore.AuthStore.joinZoomLobbies(userJoinedLobbies)
+      self.joinZoomLobbies(userJoinedLobbies)
 
-      const openTableIds = userJoinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
+      if (reconnectSwitchTables) return
+
+      const openTableIds = userJoinedTables.filter((table: TableType) => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
       if (openTableIds.length) {
         RootNavigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
         if (self.rootStore.NavigationState.currentRouteName !== 'Home') {
           RootNavigation.dispatch(StackActions.popToTop())
         }
       }
-    } catch (e) {
-      ErrorHandler.log(`Error in fetching smartfox joined rooms - ${e}`)
+    } catch (error) {
+      if (retryCount < MAX_RETRIES) {
+        ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - retryCount: ${retryCount}, reconnectSwitchTables: ${reconnectSwitchTables}, error: ${error}`)
+        setTimeout(() => self.getUserJoinedRooms(reconnectSwitchTables, ++retryCount), RETRY_DURATION)
+      } else {
+        ErrorHandler.log(`PokerTableMain::getUserJoinedRooms - error: ${error}`)
+      }
     }
   }),
 
@@ -226,25 +260,24 @@ const pokerTableMainActions = (self) => ({
     // Check if table instance already exists
     try {
       tableInfo.id = String(tableInfo.id)
-      const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+      const sameTable = self.openTables.find((table: TableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
       if (sameTable) return sameTable
 
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
 
-      let table
+      let table: TableType
       if (tableInfo.showTutorial) {
         table = PokerTableViewTutorialModel.create(tableInfo)
-      }
-      else {
+      } else {
         table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       }
       self.openTables.push(table)
       return table
 
-    } catch (e) {
-      Logger.error('main error', e)
+    } catch (error) {
+      ErrorHandler.log(`PokerTableMain::openTable - error: ${error}, tableInfo:${tableInfo}`)
     }
   },
 
@@ -253,7 +286,7 @@ const pokerTableMainActions = (self) => ({
     if (!self.activeTable) return null
     const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
-    const sameTable = self.openTables.find(table => {
+    const sameTable = self.openTables.find((table: TableType) => {
       return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
     })
     if (sameTable) return null
@@ -285,10 +318,8 @@ const pokerTableMainActions = (self) => ({
   }),
 
   clearNotReadyTables: function() {
-    self.openTables.forEach(table => {
-      if (!table.isReady) {
-        self.removeTable(table)
-      }
+    self.openTables.forEach((table: TableType) => {
+      if (!table.isReady) self.removeTable(table)
     })
   },
 
@@ -296,20 +327,20 @@ const pokerTableMainActions = (self) => ({
     if (self.openTables.length) {
       self.setActiveTable(null)
       if (quitTable) {
-        yield Promise.all(self.openTables.map(table => table.exit()))
+        yield Promise.all(self.openTables.map((table: TableType) => table.exit()))
       }
-      self.openTables.forEach(table => detach(table))
-      self.openTables.forEach(table => table.setWillDestroy(true))
+      self.openTables.forEach((table: TableType) => detach(table))
+      self.openTables.forEach((table: TableType) => table.setWillDestroy(true))
     }
     return null
   }),
 
-  getNextActiveTable: (currentlyActiveTable: any) => {
+  getNextActiveTable: (currentlyActiveTable: TableType) => {
     if (self.openTables.length === 1) {
       return null
     }
 
-    const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
+    const oldActiveTableIndex = self.openTables.findIndex((table: TableType) => table === currentlyActiveTable)
     // Flash table can auto exit, so exiting table might not be an active table
     if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
       return self.activeTable
@@ -318,15 +349,10 @@ const pokerTableMainActions = (self) => ({
     return self.openTables[newActiveTableIndex] ?? null
   },
 
-  getNextActiveTableIndex: (tableToExit) => {
-    const oldActiveTableIndex = self.openTables.findIndexOf(table => tableToExit === table)
-    return Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
-  },
-
-  setActiveTable: (table) => {
+  setActiveTable: (table: TableType) => {
     if (self.activeTable !== table) {
       self.activeTable = table || undefined
-      self.openTables.forEach(table => table.setForceActive(false))
+      self.openTables.forEach((table: TableType) => table.setForceActive(false))
     }
   },
 
@@ -347,31 +373,31 @@ const pokerTableMainActions = (self) => ({
   },
 
   reconnectTables: () => {
-    self.openTables.forEach(table => !table.newGameEngine && table.reconnectTable())
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.reconnectTable())
   },
 
   disconnectTables: () => {
-    self.openTables.forEach(table => !table.newGameEngine && table.setConnectStatus(-1))
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.setConnectStatus(-1))
   },
 
 })
 
-const pokerTableMainViews = (self) => ({
+const pokerTableMainViews = (self: ObjectType) => ({
   // IMPORTANT: Reactive updates DOESN'T COUNT VALUES!
   // This means that under the hood MobX will invalidate reactive state
   // everytime hideBlocker of any table changes. Even though resulting
   // value is still the same. For example, if we have 3 tables loading:
-  // - false false false => false (initial reactive state)
-  // - false true false => false (invalidate state)
-  // - true true false => false (invalidate state)
-  // - true true true => false (invalidate state + reactive update isReady)
+  // - false, false, false => false (initial reactive state)
+  // - false, true, false => false (invalidate state)
+  // - true, true, false => false (invalidate state)
+  // - true, true, true => false (invalidate state + reactive update isReady)
   //
   get openTablesRoomIds() {
-    return self.openTables.map((table) => table.roomId)
+    return self.openTables.map((table: TableType) => table.roomId)
   },
 
   get openTablesConfigIds() {
-    return self.openTables?.filter((table) => table.blocksReady).map((table) => table?.configId || -1) || []
+    return self.openTables?.filter((table: TableType) => table.blocksReady).map((table: TableType) => table?.configId || -1) || []
   },
 
   get isReady() {
@@ -385,7 +411,7 @@ const pokerTableMainViews = (self) => ({
       return false
     }
 
-    return !self.openTables.map((table) => table.isReady).includes(false)
+    return !self.openTables.map((table: TableType) => table.isReady).includes(false)
   },
 
   get blocksReady() {
@@ -399,6 +425,14 @@ const pokerTableMainViews = (self) => ({
   get isReconnecting() {
     let result = false
     self.openTables.forEach((table: any) => {
+      result = result || table.isReconnecting
+    })
+    return result
+  },
+
+  get isSwitchTableReconnecting() {
+    let result = false
+    self.openTables.filter((table:PokerTableViewNew) => table.lobbyId === LOBBY_ID.ZOOM_GAME).forEach((table: PokerTableViewNew) => {
       result = result || table.isReconnecting
     })
     return result
@@ -430,14 +464,6 @@ const pokerTableMainViews = (self) => ({
 
   get canJoinTables() {
     return self.openTables.length < MAX_OPEN_TABLES
-  },
-
-  get hasOpenTables() {
-    return self.openTables.length > 0
-  },
-
-  get openTableCount() {
-    return self.openTables.length
   },
 
   get isBBTourneySelected() {
@@ -505,7 +531,7 @@ const pokerTableModalProps = {
   preflopExtraTimerSheetCount: types.optional(types.number, 0),
 }
 
-const pokerTableSettingsActions = self => ({
+const pokerTableSettingsActions = (self: ObjectType) => ({
 
   setTableSettings: flow(function*(settingOptions, buyInPreferences) {
     const requiredBuyInPreferences = {
@@ -530,7 +556,7 @@ const pokerTableSettingsActions = self => ({
       avatarId,
     )
 
-    // TODO: since the listner on OGE for change in settings has been removed
+    // TODO: since the listener on OGE for change in settings has been removed
     // self.setSettingsData(false)
   }),
 
@@ -539,9 +565,9 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions, buyInPreferences)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
-      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
+      self.openTables.forEach((table: TableType) => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide', null))
     } else {
-      self.openTables.forEach(table => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
+      self.openTables.forEach((table: TableType) => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
     }
   }),
 
@@ -580,12 +606,10 @@ const pokerTableSettingsActions = self => ({
   },
 
   setUserAvatar: (avatarId: number) => {
-    self.openTables.forEach(table => {
-      table.setUserAvatar(avatarId)
-    })
+    self.openTables.forEach((table: TableType) => table.setUserAvatar(avatarId))
   },
 
-  setEmojiFrequency: (id) => {
+  setEmojiFrequency: (id: number) => {
     self.emojiUsed.counter = ++self.emojiUsed.counter
     self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
   },
@@ -614,28 +638,24 @@ const pokerTableSettingsActions = self => ({
     self.preflopExtraTimerSheetCount = 0
   },
 
-  showNewTagOnThrowable: (id) => {
+  showNewTagOnThrowable: (id: number) => {
     const throwableConfig = self.rootStore.AppStaticConfigStore.throwableConfig
     return throwableConfig?.newTag?.includes(id) && self.throwableUsed[`emojiId-${id}`] < throwableConfig.newTagCount
   },
 
-  showNewTagOnEmoji: (id) => {
+  showNewTagOnEmoji: (id: number) => {
     const emojiConfig = self.rootStore.AppStaticConfigStore.emojiConfig
     return emojiConfig?.newTag?.includes(id) && self.emojiUsed[`emojiId-${id}`] < emojiConfig.newTagCount
   },
 
-  setThrowableFrequency: (id) => {
+  setThrowableFrequency: (id: number) => {
     self.throwableUsed.counter = ++self.throwableUsed.counter
     self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
   },
 
-  setCashGamesRecentlyPlayedFrequency: (
-    gameType, smallBlind, bigBlind,
-    isCashGame = true, isPracticeGame = false,
-    lobbyId = LOBBY_ID.RING_GAME
-  ) => {
+  setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME) => {
     if (isCashGame && !isPracticeGame) {
-      const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
+      const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
         item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
       ))
       if (cashGamesItemIndex > -1) {
@@ -644,7 +664,7 @@ const pokerTableSettingsActions = self => ({
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind, lobbyId })
     }
   },
-  setSelectedEmojiSectionId: (selectedId) => {
+  setSelectedEmojiSectionId: (selectedId: number) => {
     if (self.selectedEmojiSectionId !== selectedId) {
       self.selectedEmojiSectionId = selectedId
     }
@@ -675,15 +695,15 @@ const pokerTableSettingsActions = self => ({
   },
 })
 
-const newServerTableMainActions = (self) => ({
-  setZoomLobby: function (name, address) {
+const newServerTableMainActions = (self: ObjectType) => ({
+  setZoomLobby: function (name: string, address: string) {
     self.zoomLobbyAddress = address
     self.zoomLobbyName = name
   },
 
   joinZoomLobbyServer: flow(function*(zoomLobbyAddress) {
     const isZoomLobbyAddressSame = connectorConfig.SFS_SERVER.address === zoomLobbyAddress
-    let ngeLobbyConnector
+    let ngeLobbyConnector: ObjectType
     if (isZoomLobbyAddressSame) {
       const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
       ngeLobbyConnector = sfsConnector
@@ -745,7 +765,7 @@ const newServerTableMainActions = (self) => ({
         // Join the Zoom lobby before sending the request for game table in case of bust out
         const onRoomJoined = async ({ _roomName }) => {
           if (_roomName === roomName) {
-            const v = await ngeLobbyConnector.joinZoomGameRequest({
+            const value = await ngeLobbyConnector.joinZoomGameRequest({
               buyInAmount,
               roomName,
               reJoin,
@@ -754,16 +774,16 @@ const newServerTableMainActions = (self) => ({
               prevUniquePlayerId,
               bigBlind
             })
-            Logger.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
+            ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomGameRequest - onRoomJoined, roomName: ${roomName}, value:${value}`)
           }
         }
         ngeLobbyConnector.once('room_joined', onRoomJoined)
-        Logger.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
+        ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomGameRequest - roomName: ${roomName}`)
         const value = yield ngeLobbyConnector.joinRoomRequest(roomName)
-        Logger.log(`${value} - value in JOINZOOMGAMEREQUEST`)
+        ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomGameRequest - value: ${value}`)
       }
-    } catch (e) {
-      Logger.log(e, 'Error in Joining game')
+    } catch (error) {
+      ErrorHandler.log(`PokerTableMain::joinZoomGameRequest - error: ${error}`)
       return { errorMessage: 'Error in Joining game' }
     }
   }),
