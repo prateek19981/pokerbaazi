@@ -23,6 +23,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   },
 
+  AOFButtonContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AOFCheckbox: {
+    maxWidth: 150
+  } as ViewStyle,
+
   ButtonCommon: {
     flex: 1,
     marginHorizontal: 5 * Device.tableScale,

@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 
 import { CheckboxButtonGlow } from '@components'
 
@@ -7,13 +7,24 @@ import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '@services'
 import { ActionButton } from '../poker-modal-player-action/components'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { animateTiming } from '@utils'
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 
-const ADVANCE_OPTIONS = {
+interface IAdvanceOption {
+  key: number
+  title: string
+  amount: number
+  isSelected: boolean
+}
+
+export interface IAdvanceOptions {
+  [key: string]: IAdvanceOption
+}
+
+const ADVANCE_OPTIONS: IAdvanceOptions = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
   FOLD_ANY: { key: 2, title: 'F/C', amount: 0, isSelected: false },
   CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
@@ -23,7 +34,7 @@ const ADVANCE_OPTIONS = {
   ALL_IN: { key: 0, title: 'All In', amount: 0, isSelected: false },
 }
 
-const NEW_SERVER_ADVANCE_OPTIONS = {
+const NEW_SERVER_ADVANCE_OPTIONS: IAdvanceOptions = {
   FOLD: { key: 7, title: 'Fold', amount: 0, isSelected: false },
   FOLD_ANY: { key: 8, title: 'F/C', amount: 0, isSelected: false },
   // FOLD_ANY:{ key: 10, title: 'F/C', amount: 0, isSelected: false },
@@ -34,11 +45,51 @@ const NEW_SERVER_ADVANCE_OPTIONS = {
   ALL_IN: { key: 6, title: 'All In', amount: 0, isSelected: false },
 }
 
+interface IAoFAdvanceActionButtonsProps {
+  selectedKey: any
+  actionButtonPositionStyle: StyleProp<ViewStyle>
+  advanceActionRequest: (action: IAdvanceOption) => void
+}
+
+const AoFAdvanceActionButtons = memo((props: IAoFAdvanceActionButtonsProps) => {
+
+  const { selectedKey, advanceActionRequest, actionButtonPositionStyle } = props
+
+  const onAofAllinPress = useRef(() => {
+    advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.ALL_IN)
+  }).current
+
+  const onAofFoldPress = useRef(() => {
+    advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.FOLD)
+  }).current
+
+  return (
+    <Reanimated.View style={[styles.Container, actionButtonPositionStyle]}>
+      <View style={styles.AOFButtonContainer}>
+        <CheckboxButtonGlow
+          isChecked={NEW_SERVER_ADVANCE_OPTIONS.FOLD.key === selectedKey}
+          title={NEW_SERVER_ADVANCE_OPTIONS.FOLD.title}
+          onPress={onAofFoldPress}
+          containerStyle={styles.AOFCheckbox}
+        />
+      </View>
+      <View style={styles.AOFButtonContainer}>
+        <CheckboxButtonGlow
+          isChecked={NEW_SERVER_ADVANCE_OPTIONS.ALL_IN.key === selectedKey}
+          title={NEW_SERVER_ADVANCE_OPTIONS.ALL_IN.title}
+          onPress={onAofAllinPress}
+          containerStyle={styles.AOFCheckbox}
+        />
+      </View>
+    </Reanimated.View>
+  )
+})
+
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
   const { table } = props
-  const gameState = table?.c?.gameState || {} as any
+
   const advanceOptions = useRef(table.newGameEngine ? NEW_SERVER_ADVANCE_OPTIONS : ADVANCE_OPTIONS).current
-  const [buttonsData, setButtonsData] = useState([])
+  const [buttonsData, setButtonsData] = useState<IAdvanceOption[]>([])
   const [selectedKey, setSelectedKey] = useState(-1)
   const [zoomGameActions, setZoomGameActions] = useState([])
 
@@ -56,7 +107,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     setZoomGameActions([])
   }).current
 
-  const advanceActionRequest = useCallback(action => {
+  const advanceActionRequest = useCallback((action: IAdvanceOption) => {
     const requestedKey = action.key === selectedKey ? -1 : action.key
     setSelectedKey(requestedKey)
     table.c.setUserAdvanceAction(requestedKey, action.amount)
@@ -128,25 +179,30 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     setZoomGameActions(actionIdList)
   }).current
 
-  const onFastFoldPress = () => {
+  const onFastFoldPress = useRef(() => {
     table.c.gameFoldAction(1)
-  }
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
 
-  const getCheckboxTitle = (title, amount) => {
+  const getCheckboxTitle = useRef((title, amount) => {
+    const gameState = table?.c?.gameState || {} as any
     const amountText = amount
       ? ` ${PokerGameUtils.getFormattedGameBalance(amount, gameState?.gameBigBlind, table?.isStackBB)}`
       : ''
     return `${title}${amountText}`
-  }
+  }).current
 
-  if (table?.isTableAllInFold || (!buttonsData.length && !zoomGameActions?.includes(1))) {
+  if (!buttonsData.length && !zoomGameActions?.includes(1)) {
     return null
   }
 
+  if (table?.isTableAllInFold) {
+    return <AoFAdvanceActionButtons selectedKey={selectedKey} actionButtonPositionStyle={actionButtonPositionStyle} advanceActionRequest={advanceActionRequest} />
+  }
+
   return (
-    <Animated.View style={[styles.Container, actionButtonPositionStyle]}>
+    <Reanimated.View style={[styles.Container, actionButtonPositionStyle]}>
       <View style={styles.ButtonContainer}>
         {zoomGameActions?.includes(1) ? (
           <ActionButton title={`Fast Fold`} onPress={onFastFoldPress} customStyle={styles.ButtonFastFold} />
@@ -160,7 +216,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
           />
         ))}
       </View>
-    </Animated.View>
+    </Reanimated.View>
   )
 }),
 () => true)
