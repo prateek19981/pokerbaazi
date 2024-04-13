@@ -56,7 +56,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   const [isButton, setIsButton] = useState(false)
 
   const lottieSource = useMemo(() => {
-    return isButton ? Lotties.WinnerButton : Lotties.Winner
+    return isButton ? Lotties.WinnerButton : Lotties.WinnerNew
   }, [isButton])
 
   const lottieStyle = useMemo(() => {
@@ -148,7 +148,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
       <WinnerAmount ref={winnerAmountRef} />
       {!isButton ? <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} /> : null}
-      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} renderMode={'SOFTWARE'}/>
+      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
     </Reanimated.View>
   )
 

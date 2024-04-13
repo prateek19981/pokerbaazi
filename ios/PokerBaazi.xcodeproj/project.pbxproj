@@ -262,6 +262,7 @@
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
 		BB7C26BF2B176FC0003FD89B /* big_winner.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */; };
 		BB7FB9512B8347F800EF218A /* chip_distribution_opponent.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */; };
+		BB99C9902BCA524D00D189CE /* winner_new.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BB99C98F2BCA524D00D189CE /* winner_new.lottie */; };
 		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -571,6 +572,7 @@
 		BB7BE2842664A29800DDE3EF /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
 		BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = big_winner.mp3; sourceTree = "<group>"; };
 		BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = chip_distribution_opponent.mp3; sourceTree = "<group>"; };
+		BB99C98F2BCA524D00D189CE /* winner_new.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = winner_new.lottie; sourceTree = "<group>"; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EB6C05C7FEFB851D8ADD2120 /* Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
 		ED050E20077B27C005901820 /* Pods-PokerBaazi.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtestschool.xcconfig"; sourceTree = "<group>"; };
@@ -860,6 +862,7 @@
 				2480DCCC2BA02C6C00E4E1EE /* winner_popup_tourney_rank_3.lottie */,
 				2480DCCD2BA02C6C00E4E1EE /* winner_popup_trophy.lottie */,
 				2480DCCE2BA02C6C00E4E1EE /* winner.lottie */,
+				BB99C98F2BCA524D00D189CE /* winner_new.lottie */,
 			);
 			name = Lotties;
 			path = PokerBaazi/Lotties;
@@ -1142,6 +1145,7 @@
 				24FC05FB2BADAA6700DF2796 /* emoji_lottie_114.lottie in Resources */,
 				2459E99629A24F81009CFC5E /* card_deal_flip_card.mp3 in Resources */,
 				2459E98A29A24F81009CFC5E /* table_open_zoom.mp3 in Resources */,
+				BB99C9902BCA524D00D189CE /* winner_new.lottie in Resources */,
 				B75093B42A3247BE0020800E /* h2d11_hi.mp3 in Resources */,
 				2459E97B29A24F81009CFC5E /* player_action_check.mp3 in Resources */,
 				BB05681D2BAC02F700E586FE /* kyc_pan_scan.lottie in Resources */,

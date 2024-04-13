@@ -2,6 +2,7 @@ export const Lotties = {
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },
   Winner: { uri: 'winner.lottie' },
+  WinnerNew: { uri: 'winner_new.lottie' },
   WinnerButton: { uri: 'winner_button.lottie' },
 
   /** Game Modals */
