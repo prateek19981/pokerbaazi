@@ -20,6 +20,7 @@ interface AnimatedDropdownButtonProps {
   icon?: any
   iconStyle?: ViewStyle
   isSng?: boolean
+  filterDetails: any
 }
 
 const customProps = {
@@ -30,9 +31,8 @@ const customProps = {
 export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { index, displayTitle, dropDownData, icon, iconStyle, isSng = false } = props
+  const { index, displayTitle, dropDownData, icon, iconStyle, filterDetails } = props
   const store = useStores()
-  const filterDetails = isSng ? store.HomeSitAndGoListStore.filterDetails : store.HomeTourneysListStore.filterDetails
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const totalFilters = filterDetails.buyInCounter
   const buyInFiltered = filterDetails.isBuyInFilterEnabled

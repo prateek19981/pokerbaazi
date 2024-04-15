@@ -47,27 +47,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
 
-  FooterContainer: {
-    marginTop: 16,
-    marginBottom: 100,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
   FooterButton: {
-    height: 44,
-    width: 240,
-    borderRadius: 8,
     borderWidth: 1,
-    borderColor: colors.inverseBlackWhiteColor,
+    borderRadius: 8,
+    borderColor: colors.palette.greyC1C1,
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'center',
+    height: 40,
+    marginTop: 12,
+    marginBottom: (25 + Device.insetBottom / 2) + 50,
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   FooterText: {
-    fontSize: 13,
-    fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
   } as TextStyle
 
 })

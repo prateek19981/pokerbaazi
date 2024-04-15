@@ -1,6 +1,6 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from "react"
 import { RefreshControl, View } from "react-native"
-import { useNavigation } from "@react-navigation/native"
+import { useNavigation } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
 
 import { colors, useTheme } from "@theme"
@@ -75,7 +75,7 @@ const titleDetails = [
     }
   },
   {
-    title: 'Started/Finished',
+    title: 'Started',
     icon: 'started-finished-icon',
     lightStyle: {
       background: [colors.palette.redAE40, colors.palette.redAE10, colors.palette.transparent, colors.palette.transparent],
@@ -87,6 +87,22 @@ const titleDetails = [
     }
   }
 ]
+
+const FooterComponent = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const navigation = useNavigation()
+
+  const onViewCompletedTournaments = useRef(() => {
+    navigation.navigate('HomeTourneyFinished')
+  }).current
+
+  return (
+    <CustomTouchableOpacity style={styles.FinishedContainer} onPress={onViewCompletedTournaments}>
+      <CustomFastText style={styles.FinishedText}>{translate('tourney.viewFinishedTour')}</CustomFastText>
+    </CustomTouchableOpacity>
+  )
+}
 
 const SngListComponent = observer((props: any) => {
   const { styles, onHeaderPress, colors } = props
@@ -150,7 +166,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     onScrollListener,
     banners,
     registeredTourneyList,
-    lobbyType = LOBBY_TYPE.TOURNEY
+    lobbyType = LOBBY_TYPE.TOURNEY,
+    onlyCompleted = false,
   } = props
 
   const store = useStores()
@@ -170,9 +187,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const titleIndexes = []
-
   const data = useMemo(() => {
+    if (onlyCompleted) {
+      const finished = []
+      tourneyList.forEach((item: { status: number; startTime: number }) => {
+        finished.push({ itemType: TITLE.NO_TITLE, ...item })
+      })
+      return finished.sort((a, b) => a.status - b.status)
+    }
+
     const lateReg = []
     const startingNext = []
     const startingLater = []
@@ -204,22 +227,18 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     const mergedData = []
 
     if (lateReg.length) {
-      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
     }
 
     if (startingNext.length) {
-      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.STARTING_NEXT }, ...startingNext])
     }
 
     if (startingLater.length) {
-      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.STARTING_LATER }, ...startingLater])
     }
 
     if (finished.length) {
-      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
@@ -350,10 +369,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           />
         }
         onScroll={onScrollListener}
-        keyExtractor={(item, index) => `${item.id}-${index}`}
+        keyExtractor={item => `${item.itemType}-${item.tourneyId}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         ListHeaderComponent={HeaderComponent as any}
+        ListFooterComponent={onlyCompleted ? null : FooterComponent}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

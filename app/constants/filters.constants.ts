@@ -53,6 +53,11 @@ export const TOURNEY_FILTERS = [
   { title: 'Finished', key: 'categoryFinished', enabled: true, order: 7 },
 ]
 
+export const TOURNEY_FINISHED_FILTERS = [
+  { title: 'Buy In', key: 'buyIn', enabled: true, order: 1 },
+  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true, order: 5 },
+]
+
 export const SNG_FILTERS = [
   { title: 'Holdem', key: 'holdem', enabled: true, order: 1 },
   { title: 'PLO', key: 'plo', enabled: true, order: 2 },

@@ -11,4 +11,6 @@ export interface TourneysListProps {
   listType?: string
   onScrollListener?: FunctionType
   tabFocused: boolean
+  isSearchFilterEnabled?: boolean
+  onlyCompleted?: boolean
 }

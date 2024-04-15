@@ -43,7 +43,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ClearSearchContainer: {
-    display: 'none',
     borderLeftWidth: 2,
     borderLeftColor: isDark ? colors.palette.blue1C : colors.palette.greyEDE,
     paddingLeft: 8,

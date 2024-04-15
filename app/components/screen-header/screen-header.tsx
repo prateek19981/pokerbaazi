@@ -1,5 +1,5 @@
 import React, { memo, ReactNode, useRef } from 'react'
-import { StatusBarProps, View } from 'react-native'
+import { StatusBarProps, StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -18,6 +18,7 @@ import { CustomLinearGradient } from '../custom-linear-gradient'
 
 export interface ScreenHeaderProps extends HeaderProps {
   title?: string
+  titleStyle?: StyleProp<TextStyle>
   showBackButton?: boolean
   onBackButtonPress?: () => void
   avatarImage?: any
@@ -154,13 +155,13 @@ const HeaderRightComponent = ({ styles, rightComponent }) => (
   </View>
 )
 
-const HeaderCenterComponent = ({ styles, title, titleIcon }) => {
+const HeaderCenterComponent = ({ styles, title, titleIcon, titleStyle }) => {
 
   if (titleIcon) {
     return (
       <View style={styles.CenterContainer}>
         <CustomImage style={styles.HeaderIcon} source={images[titleIcon]} height={35} width={35} />
-        <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
+        <CustomText style={[commonStyles.HeaderTitle, titleStyle]}>{title}</CustomText>
       </View>
     )
   }
@@ -171,15 +172,15 @@ const HeaderCenterComponent = ({ styles, title, titleIcon }) => {
       onPress={() => {
         StoreRef.store.AppStateStore.setShowAllGamesModal(true)
       }}>
-      <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
+      <CustomText style={[commonStyles.HeaderTitle, titleStyle]}>{title}</CustomText>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>
   )
 }
 
-const getTitleComponent = (titleColor: any, title, styles) => ({
+const getTitleComponent = (titleColor: any, title, styles, titleStyle) => ({
   text: title,
-  style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth, { color: titleColor }],
+  style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth, { color: titleColor }, titleStyle],
 })
 
 const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
@@ -190,6 +191,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
   const {
     containerStyle,
     title,
+    titleStyle,
     leftComponent,
     centerComponent,
     rightComponent,
@@ -216,7 +218,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
       statusBarProps={statusBarProps}
       leftComponent={leftComponent || <HeaderLeftComponent styles={styles} {...props} />}
       rightComponent={<HeaderRightComponent styles={styles} rightComponent={rightComponent} />}
-      centerComponent={centerComponent || ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleIcon={titleIcon} />) || getTitleComponent(titleColor, title, styles)}
+      centerComponent={centerComponent || ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleStyle={titleStyle} titleIcon={titleIcon} />) || getTitleComponent(titleColor, title, styles, titleStyle)}
     />
   )
 })

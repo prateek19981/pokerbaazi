@@ -221,6 +221,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeTourneyFinished" getComponent={() => getScreen('HomeTourneyFinished')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeSitAndGo" getComponent={() => Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeTourneyDetails" getComponent={() => Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TourneySatelliteListing" getComponent={() => Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />

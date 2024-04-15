@@ -67,15 +67,11 @@ const SectionTitle = ({ title }) => {
 }
 
 const FooterComponent = ({ styles, onPress, onlyCompleted }) => {
-  if (onlyCompleted) {
-    return null
-  }
+  if (onlyCompleted) { return null }
   return (
-    <View style={styles.FooterContainer}>
-      <CustomTouchableOpacity style={styles.FooterButton} onPress={onPress}>
-        <CustomText style={styles.FooterText}>View Past Sit & Go's</CustomText>
-      </CustomTouchableOpacity>
-    </View>
+    <CustomTouchableOpacity style={styles.FooterButton} onPress={onPress}>
+      <CustomText style={styles.FooterText}>{translate('tourney.viewFinishedSNG')}</CustomText>
+    </CustomTouchableOpacity>
   )
 }
 

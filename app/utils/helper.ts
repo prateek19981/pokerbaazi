@@ -91,7 +91,7 @@ export const getTextHeight = (text : string, charsPerLine: number, lineHeight: n
 
 export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listType: string, itemType = PLOTLINE_WIDGET_TYPE) => {
   indexes.forEach((item, index) => {
-    list.splice(item, 0, { itemType, testID: `${PLOTLINE_WIDGET_KEY_PREFIX[listType]}_${index + 1}` })
+    list.splice(item, 0, { itemType, tourneyId: index, testID: `${PLOTLINE_WIDGET_KEY_PREFIX[listType]}_${index + 1}` })
   })
   return list
 }

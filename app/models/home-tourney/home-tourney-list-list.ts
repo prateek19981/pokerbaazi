@@ -11,6 +11,7 @@ export const HomeTourneyListModel = types
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
+    filterDetailsFinished: types.optional(HomeTourneyFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
     list: [],
@@ -22,24 +23,24 @@ export const HomeTourneyListModel = types
     isFilterModalVisible: false,
   }))
   .views(self => ({
-    get rtList() {
-      return self.filterDetails.filter(self.registeredTourneyList)
+    get finishedList() {
+      return self.filterDetailsFinished.filter(self.list, TOURNEY_VARIANT.ALL, true)
     },
 
     get filteredList() {
-      return self.filterDetails.filter(self.list)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.ALL, false)
     },
 
     get satelliteList() {
-      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SATELLITE)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SATELLITE, false)
     },
 
     get nlpList() {
-      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL1)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL1, false)
     },
 
     get plsList() {
-      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL2)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL2, false)
     }
   }))
   .actions(self => ({

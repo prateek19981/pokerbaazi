@@ -1,12 +1,12 @@
-import React, { useEffect, useRef } from "react"
-import { View } from "react-native"
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { TextInput, View } from 'react-native'
 
-import { AnimationType, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon } from "@components"
-import { useTheme } from "@theme"
+import { CustomTextInput, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 
-import FilterSearchIcon from "../assets/lobby-filter-search-icon.svg"
+import FilterSearchIcon from '../assets/lobby-filter-search-icon.svg'
 
-import { makeStyles } from "./filter-search-input.styles"
+import { makeStyles } from './filter-search-input.styles'
 
 interface FilterSearchInputProps {
   onSearchFilter: any
@@ -14,44 +14,37 @@ interface FilterSearchInputProps {
   eventOnSearchTap?: () => boolean
 }
 
-const showProps = { display: 'flex', style: { position: 'relative' } }
-const hideProps = { display: 'none', style: { position: 'relative' } }
 const removeExtraWhiteSpaces = text => text.replace(/\s/g, '')
 
-export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> = (props) => {
+const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { onSearchFilter, placeholder = '', eventOnSearchTap = null } = props
-  const searchQueryRef = useRef(null)
-  const clearSearchRef = useRef(null)
 
-  const handleSearchTextChange = (text) => {
-    clearSearchRef.current?.setNativeProps(text ? showProps : hideProps)
-    onSearchFilter(removeExtraWhiteSpaces(text))
-  }
+  const searchQueryRef = useRef<TextInput>(null)
+  const [clearButtonVisible, setClearButtonVisible] = useState(false)
+
+  const handleSearchTextChange = useRef((text) => {
+    setClearButtonVisible(!!text)
+    onSearchFilter(text.trim())
+  }).current
 
   const handleClearSearchButton = useRef(() => {
     // Keyboard.dismiss()
-    clearSearchRef.current?.setNativeProps(hideProps)
-    searchQueryRef?.current?.setNativeProps({ text: '' })
+    setClearButtonVisible(false)
+    searchQueryRef.current?.clear()
     onSearchFilter('')
   }).current
 
-  const focusInput = () => searchQueryRef?.current?.focus()
   useEffect(() => {
     handleClearSearchButton()
   }, [])
 
   return (
     <View onStartShouldSetResponderCapture={eventOnSearchTap && eventOnSearchTap} style={styles.SearchInputContainer }>
-      <CustomTouchableOpacity onPress={focusInput} activeOpacity={1} style={styles.IconContainer}>
-      <FilterSearchIcon
-        height={22}
-        width={22}
-        style={styles.FilterOverlayIcon}
-        fill={isDark ? colors.palette.greyB0B : colors.palette.gray39}
-        />
+      <CustomTouchableOpacity onPress={searchQueryRef?.current?.focus} activeOpacity={1} style={styles.IconContainer}>
+        <FilterSearchIcon height={22} width={22} style={styles.FilterOverlayIcon} fill={isDark ? colors.palette.greyB0B : colors.palette.gray39} />
       </CustomTouchableOpacity>
       <View style={styles.InputContainer}>
         <CustomTextInput
@@ -64,9 +57,16 @@ export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> 
           placeholderTextColor={colors.palette.grey69}
         />
       </View>
-      <CustomPressable hitSlop={styles.ClearSearchContainerHitSlop} style={styles.ClearSearchContainer} ref={clearSearchRef} useRn={true} animationType={AnimationType.OPACITY} onPress={handleClearSearchButton}>
-        <Icon name={'header-cross-filled'} size={18} color={isDark ? colors.palette.greyB0B : colors.palette.gray} />
-      </CustomPressable>
+      {clearButtonVisible
+        ? (
+            <CustomTouchableOpacity hitSlop={styles.ClearSearchContainerHitSlop} style={styles.ClearSearchContainer} onPress={handleClearSearchButton}>
+              <Icon name={'header-cross-filled'} size={18} color={isDark ? colors.palette.greyB0B : colors.palette.gray} />
+            </CustomTouchableOpacity>
+          )
+        : null
+      }
     </View>
   )
 }
+
+export const FilterSearchInput = memo(FilterSearchInputComponent)

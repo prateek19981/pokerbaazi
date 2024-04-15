@@ -154,6 +154,9 @@ export const AllScreens = [
   'PokerTvShortsList',
   'PokerTvVideosList',
 
+  // Game Listing Screens
+  'HomeTourneyFinished',
+
   // Guest Screens
   'GuestActivateLegacyUser',
   'GuestAutoLogout',
@@ -239,6 +242,10 @@ const getScreenResource = (key: ScreenType) => {
       return require('./poker-tv-shorts-list/poker-tv-shorts-list').PokerTvShortsList
     case 'PokerTvVideosList':
       return require('./poker-tv-videos-list/poker-tv-videos-list').PokerTvVideosList
+
+    // Game Listing Screens
+    case 'HomeTourneyFinished':
+      return require('./home-tourney/home-tourney-finished').HomeTourneyFinished
 
     // Debug Screens
     case 'DebugModal':

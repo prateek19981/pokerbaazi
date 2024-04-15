@@ -458,7 +458,9 @@
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
     "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed",
     "searchInputPlaceholder": "Search tournaments...",
-    "searchPlaceholderEntries": "Search Player"
+    "searchPlaceholderEntries": "Search Player",
+    "viewFinishedTour": "VIEW ALL FINISHED TOURNAMENTS",
+    "viewFinishedSNG": "VIEW ALL FINISHED SIT & GO'S"
   },
 
   "tourneyWinnerMessages": {

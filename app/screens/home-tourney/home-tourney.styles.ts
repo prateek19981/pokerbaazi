@@ -29,6 +29,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   } as ViewStyle,
 
+  FiltersContainerFinished: {
+    top: 0,
+  } as ViewStyle,
+
   FiltersAnimatedContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     width: Device.screenWidth,
@@ -282,4 +286,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+
+  FinishedTitleStyle: {
+    fontSize: 14
+  } as TextStyle
 })

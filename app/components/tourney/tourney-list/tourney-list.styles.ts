@@ -125,4 +125,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
+
+  FinishedContainer: {
+    borderWidth: 1,
+    borderRadius: 8,
+    borderColor: colors.palette.greyC1C1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    height: 40,
+    marginTop: 12,
+    marginBottom: (25 + Device.insetBottom / 2) + 50,
+    paddingHorizontal: 20,
+  } as ViewStyle,
+
+  FinishedText: {
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+  } as TextStyle,
 })

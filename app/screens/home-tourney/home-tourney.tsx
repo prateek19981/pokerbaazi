@@ -321,6 +321,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                       banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
                       registeredTourneyList={registeredTourneyList}
                       lobbyType={LOBBY_TYPE.TOURNEY}
+                      isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
                     />
                     )
               }

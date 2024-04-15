@@ -72,6 +72,11 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       return
     }
 
+    if (filterKey === 'categoryFinished') {
+      navigation.navigate('HomeTourneyFinished')
+      return
+    }
+
     const newValue = !value
 
     if (eventName) {
@@ -100,7 +105,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
                 dropDownData={buyInDropDownFilters}
                 icon={filter.icon}
                 iconStyle={filter.iconStyle}
-                isSng={isSng}
+                filterDetails={filterDetails}
               />
             )
           if (filter.enabled) {

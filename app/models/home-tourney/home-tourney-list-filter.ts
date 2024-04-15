@@ -1,6 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -249,7 +249,7 @@ export const HomeTourneyFilterModel = types
     },
   }))
   .views((self) => ({
-    filter: (list = [], type?: number) => {
+    filter: (list = [], type?: number, onlyCompleted = false) => {
       const isGameTypeFilterEnabled = self.isGameTypeFilterEnabled
       const isFormatFilterEnabled = self.isFormatFilterEnabled
       const isCategoryFilterEnabled = self.isCategoryFilterEnabled
@@ -260,6 +260,7 @@ export const HomeTourneyFilterModel = types
 
       const filteredList = list.filter((item) => {
         let isAllowed = true
+        if (isAllowed && onlyCompleted) isAllowed = item.status === TOURNEY_LIST_STATUS.FINISHED
         if (isAllowed && isGameTypeFilterEnabled) isAllowed = self.getGameTypeFilteredResult(item)
         if (isAllowed && isFormatFilterEnabled) isAllowed = self.getFormatFilteredResult(item)
         if (isAllowed && isCategoryFilterEnabled) isAllowed = self.getCategoryFilteredResult(item)
@@ -267,10 +268,11 @@ export const HomeTourneyFilterModel = types
         if (isAllowed && isHideSatellitesFilterEnabled) isAllowed = self.getHideSatellitesFilteredResult(item)
         if (isAllowed && isBuyInFilterEnabled) isAllowed = self.getBuyInFilteredResult(item)
         if (isAllowed && isSearchFilterEnabled) isAllowed = self.getSearchFilteredResult(item)
+        if (isAllowed && !onlyCompleted && !isSearchFilterEnabled) isAllowed = item.status !== TOURNEY_LIST_STATUS.FINISHED
         return isAllowed
       })
       self.sortList(filteredList)
-      return typeof type === 'undefined' ? filteredList : filteredList.filter((item) => item.type.includes(type))
+      return (typeof type === 'undefined' || type === TOURNEY_VARIANT.ALL) ? filteredList : filteredList.filter((item) => item.type.includes(type))
     },
   }))
   .actions((self) => ({
