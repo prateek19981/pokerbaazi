@@ -1,10 +1,10 @@
 import React from 'react'
 
 import { POKER_TV_SERIES_LISTING_TABS, POKER_TV_SERIES_TAB_BAR_HEIGHT } from '@constants'
-import { PokerTvShortsList, PokerTvVideosList } from '@screens'
 import { styles, TabBarOptions } from './poker-tv-series-navigator.styles'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { TabBar } from './components'
+import { getScreen, ScreenType } from '@screens'
 
 const PokerTVSeriesListingTabs = createBottomTabNavigator()
 
@@ -24,8 +24,8 @@ export interface PokerTvSeriesNavigatorProps {
 
 const initialProps = { showHeader: false, listStyle: { ...{ paddingTop: POKER_TV_SERIES_TAB_BAR_HEIGHT } } }
 const tabs: any[] = [
-  { name: POKER_TV_SERIES_LISTING_TABS.videos.name, label: POKER_TV_SERIES_LISTING_TABS.videos.label, component: PokerTvVideosList, props: initialProps },
-  { name: POKER_TV_SERIES_LISTING_TABS.shorts.name, label: POKER_TV_SERIES_LISTING_TABS.shorts.label, component: PokerTvShortsList, props: initialProps },
+  { name: POKER_TV_SERIES_LISTING_TABS.videos.name, label: POKER_TV_SERIES_LISTING_TABS.videos.label, component: 'PokerTvVideosList' as ScreenType, props: initialProps },
+  { name: POKER_TV_SERIES_LISTING_TABS.shorts.name, label: POKER_TV_SERIES_LISTING_TABS.shorts.label, component: 'PokerTvShortsList' as ScreenType, props: initialProps },
 ]
 
 export const PokerTvSeriesListingNavigator = (props: PokerTvSeriesNavigatorProps) => {
@@ -39,16 +39,19 @@ export const PokerTvSeriesListingNavigator = (props: PokerTvSeriesNavigatorProps
       initialRouteName={initialTab}
       tabBar={(props) => <TabBar {...props} />}
     >
-      {tabs.map(({ name, label, component: Screen, props: initialProps }) => (
-        <PokerTVSeriesListingTabs.Screen
-          key={name}
-          name={name}
-          options={{ label }}
-          initialParams={{ getSeriesData, seriesId, subSeriesId }}
-        >
-          {props => <Screen {...props} {...initialProps} />}
-        </PokerTVSeriesListingTabs.Screen>)
-      )}
+      {tabs.map(({ name, label, component, props: initialProps }) => {
+        const Component = getScreen(component)
+        return (
+          <PokerTVSeriesListingTabs.Screen
+            key={name}
+            name={name}
+            options={{ label }}
+            initialParams={{ getSeriesData, seriesId, subSeriesId }}
+          >
+            {props => <Component {...props} {...initialProps} />}
+          </PokerTVSeriesListingTabs.Screen>
+        )
+      })}
     </PokerTVSeriesListingTabs.Navigator>
   )
 }
