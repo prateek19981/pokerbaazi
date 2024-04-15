@@ -1,9 +1,12 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const HandInfoCardHeight = 338.58 * Device.tableScale
 export const HandInfoCardMargin = 25 * Device.tableScale
+
+const CardWidth = 28 * Device.tableScale
+const CardHeight = CardWidth / (174 / 258)
 
 export const styles = StyleSheet.create({
   Main: {
@@ -76,35 +79,32 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20 * Device.tableScale,
+    paddingHorizontal: 10 * Device.tableScale,
     marginVertical: 10 * Device.tableScale,
   },
   GameStakesIcon: {
-    height: 20 * Device.tableScale,
-    width: 20 * Device.tableScale,
+    height: 14 * Device.tableScale,
+    width: 14 * Device.tableScale,
+    marginTop: 2,
   },
   GameStakesTitle: {
-    fontWeight: '500',
-    fontSize: 16 * Device.tableScale,
-    color: colors.palette.greyD3D,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
     marginHorizontal: 6,
     marginTop: 2,
     maxWidth: Device.windowWidth * 0.28
   },
   blindDetails: {
-    fontWeight: '500',
-    fontSize: 16 * Device.tableScale,
-    color: colors.palette.greyD3D,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.palette.white,
   },
   GameWinAmount: {
-    fontWeight: '500',
+    fontFamily: fonts.medium,
     fontSize: 16 * Device.tableScale,
-    color: colors.palette.greyE9E,
+    color: colors.palette.white,
     marginHorizontal: 4,
-  },
-  GameWinArrowIcon: {
-    height: 24 * Device.tableScale,
-    width: 24 * Device.tableScale,
   },
 
   CardsContainer: {
@@ -129,8 +129,8 @@ export const styles = StyleSheet.create({
     marginTop: 12,
   },
   CardImageContainer: {
-    marginRight: 3,
-    borderRadius: 3,
+    marginRight: 3 * Device.tableScale,
+    borderRadius: 3 * Device.tableScale,
     shadowOpacity: 1,
     elevation: 17,
     shadowOffset: { height: 0, width: 0 },
@@ -138,8 +138,8 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-start'
   },
   CardImage: {
-    width: 30.2 * Device.tableScale,
-    height: 40.8 * Device.tableScale,
+    width: CardWidth,
+    height: CardHeight,
   },
   Center: {
     alignSelf: 'center'
@@ -161,7 +161,8 @@ export const styles = StyleSheet.create({
   FlexRow: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   LargeTitle: {
     width: '70%',
   },
@@ -169,11 +170,16 @@ export const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     position: 'absolute',
-    backgroundColor: colors.palette.black60,
+    backgroundColor: colors.palette.black50,
   },
-  DefaultCardStyle: { borderWidth: 2, opacity: 1, shadowRadius: 10, borderColor: colors.palette.black75 },
+  DefaultCardStyle: {
+    borderWidth: 1.5 * Device.tableScale,
+    opacity: 1,
+    shadowRadius: 10,
+    borderColor: colors.palette.transparent
+  },
   HighlightedCardStyle: {
-    borderWidth: 1.5,
+    borderWidth: 1.5 * Device.tableScale,
     padding: 0.5,
     shadowRadius: 10,
   },

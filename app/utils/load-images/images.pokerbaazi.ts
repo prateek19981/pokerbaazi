@@ -790,11 +790,7 @@ export const images = {
   'image_bad_beat_allin-flop': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-flop.webp')),
   'image_bad_beat_allin_pre_flop': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-pre-flop.webp')),
   'image_bad_beat_allin_turn': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-turn.webp')),
-  'image_bad_beat_coin': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/coin.webp')),
-  'image_bad_beat_cup': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cup.webp')),
   'image_bad_beat_hand_info_footer_bg': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/footer-bg.webp')),
-  'image_bad_beat_arrow_green': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/arrow_green.webp')),
-  'image_bad_beat_arrow_red': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/arrow_red.webp')),
   'image_bad_beat_bg_win_loss': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/ic_won_or_lost_bg.webp')),
 
   // BBC game type icons

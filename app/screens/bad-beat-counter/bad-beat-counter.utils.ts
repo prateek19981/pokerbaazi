@@ -1,3 +1,5 @@
+import { CardType } from '@assets'
+
 export const getGameTypeBanner = (gametype: string) => {
   switch (gametype) {
     case 'Cash':
@@ -58,7 +60,7 @@ export const getHandRankIcon = (rank: string) => {
   }
 }
 
-export const getDeckCardIcon = (card: { cardSuit: string; cardValue: any }) => {
+export const getCardType = (card: { cardSuit: string; cardValue: any }): CardType => {
   const suit = card?.cardSuit?.charAt(0)?.toLocaleLowerCase()
   let val = card?.cardValue
 
@@ -71,7 +73,7 @@ export const getDeckCardIcon = (card: { cardSuit: string; cardValue: any }) => {
   } else if (val === 14) {
     val = 'a'
   }
-  return `image_deck_1_${val}${suit}`
+  return `${val}${suit}`.toUpperCase() as CardType
 }
 
 export const getRunMeterData = (runMeterScore: number, runMeterStates: any, defaultRunMeterState: any) => {

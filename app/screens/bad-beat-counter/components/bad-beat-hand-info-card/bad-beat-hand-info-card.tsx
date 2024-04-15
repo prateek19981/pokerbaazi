@@ -1,13 +1,15 @@
-import { CustomImage, CustomImageBackground, CustomText } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, Icon } from '@components'
 import { images } from '@utils'
 import React, { useEffect, useState } from 'react'
 import { Image, ImageBackground, View } from 'react-native'
-import { getAllInTypeIcon, getDeckCardIcon, getGameTypeBanner, getHandRankIcon, handWinner } from '../../bad-beat-counter.utils'
+import { getAllInTypeIcon, getCardType, getGameTypeBanner, getHandRankIcon, handWinner } from '../../bad-beat-counter.utils'
 import { styles } from './bad-beat-hand-info-card.styles'
 import { addKLCToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { BAD_BEAT_CARD_TYPES } from '@constants'
+import { getPokerDeckCardImage } from '@assets'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface CardProps {
   card: { cardSuit: string; cardValue: string; selected: boolean }
@@ -25,9 +27,9 @@ const Card: React.FC<CardProps> = ({ card, index, isStacked, isWin }) => {
   return (
     <View style={[stackStyle, styles.CardImageContainer, cardStyle]}>
       {card?.selected ? (
-        <CustomImage style={styles.CardImage} resizeMode={'cover'} source={images[getDeckCardIcon(card)]} />
+        <CustomImage style={styles.CardImage} resizeMode={'stretch'} source={getPokerDeckCardImage('bigFoot', getCardType(card))} />
       ) : (
-        <CustomImageBackground source={images[getDeckCardIcon(card)]} style={styles.CardImage} resizeMode={'cover'}>
+        <CustomImageBackground source={getPokerDeckCardImage('bigFoot', getCardType(card))} style={styles.CardImage} resizeMode={'stretch'}>
           <View style={styles.Overlay}></View>
         </CustomImageBackground>
       )}
@@ -87,9 +89,8 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
   const gameTypeBanner = images[getGameTypeBanner(gameType)]
   const isPlayerAHandWinnner = handWinner(isUserBadBeats, selectedBadBeatType, playerAUsername, badBeatGivenBy, profitLoss)
 
-  const gameStakeIcon = tournamentTitle ? 'image_bad_beat_cup' : 'image_bad_beat_coin'
+  const gameStakeIcon = tournamentTitle ? 'image_games_tournament_prize' : 'image_games_chip'
   const gameStakesTitle = tournamentTitle || `${smallBlind}/${bigBlind}`
-  const arrowIcon = profitLoss > 0 ? 'image_bad_beat_arrow_green' : 'image_bad_beat_arrow_red'
 
   useEffect(() => {
     Image.getSize(gameTypeBanner?.uri, (w, h) => {
@@ -104,7 +105,7 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
     return (
       <View style={styles.CardContainer}>
         {cards?.map((card: any, index: number) => {
-          const key = `${getDeckCardIcon(card)} + ${index}`
+          const key = `${getCardType(card)} + ${index}`
           return <Card key={key} index={index} isStacked={isStacked} card={card} isWin={isPlayerAHandWinnner} />
         })}
       </View>
@@ -155,7 +156,7 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
           <CustomText style={styles.GameWinAmount}>
             {Math.abs(profitLoss) > 999 ? addKLCToNumber(Math.round(Math.abs(profitLoss))) : Math.abs(profitLoss)}
           </CustomText>
-          <CustomImage source={images[arrowIcon]} style={styles.GameWinArrowIcon} />
+          <Icon name={profitLoss > 0 ? 'profit' : 'loss'} color={profitLoss > 0 ? colors.palette.green04A : colors.palette.redA00} size={12 * Device.tableScale} />
         </View>
       </View>
       <View style={[styles.CardsContainer, styles.Center]}>
