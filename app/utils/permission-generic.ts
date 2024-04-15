@@ -1,7 +1,9 @@
 import { Platform } from 'react-native'
 import { request, check, RESULTS, PERMISSIONS, checkNotifications, Permission } from 'react-native-permissions'
 import { Device } from '@baazi-games/rn-utils-device'
-import { ErrorHandler, Logger } from '@services'
+
+import { ErrorHandler } from '@services'
+
 import { trackEventCleverTap, TRACK_EVENTS } from './track-events'
 
 export const requestPermission = async (permission: Permission, authStore = null) => {
@@ -31,7 +33,7 @@ export const checkPermission = async (permission: Permission, authStore = null) 
       }
     })
     .catch((error) => {
-      ErrorHandler.log(`Exception in checkPermission: ${JSON.stringify({ error })}, Tried permission: ${JSON.stringify({ permission })}`)
+      ErrorHandler.log(`Permissions::checkPermission - permission: ${permission}, error: ${error}`)
     })
 }
 
@@ -59,7 +61,7 @@ export const checkNotificationPermission = async (grantedCallback: ()=>void, blo
       }
     })
     .catch((error) => {
-      ErrorHandler.log(`Exception in check Notification: ${JSON.stringify({ error })}, Tried permission: notification permission`)
+      ErrorHandler.log(`Permissions::checkNotificationPermission - permission: Notification, error: ${error}`)
     })
 }
 export const appTrackingTransparency = async () => {
@@ -72,14 +74,9 @@ export const pushNotificationPermission = async (authStore = null) => {
 
 export const debugNotificationPermissionGranted = async () => {
   try {
-    if (Platform.OS === 'android') {
-      const checkRequest = await checkNotifications()
-      Logger.log('Checking Notification permission', Device.OS, Platform.Version, checkRequest)
-    } else {
-      const checkRequest = await checkNotifications()
-      Logger.log('Checking Notification permission', Device.OS, Platform.Version, checkRequest)
-    }
-  } catch (e) {
-    console.log(e)
+    const checkRequest = await checkNotifications()
+    ErrorHandler.addBreadcrumb(`Permissions::debugNotificationPermissionGranted - device: ${Device.OS}, version: ${Platform.Version}, checkRequest: ${JSON.stringify(checkRequest)}`)
+  } catch (error) {
+    ErrorHandler.log(`Permissions::debugNotificationPermissionGranted - error: ${error}`)
   }
 }

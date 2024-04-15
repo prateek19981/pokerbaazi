@@ -1,13 +1,15 @@
 import React, { useEffect, useRef } from 'react'
 import { BackHandler } from 'react-native'
-import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
-import { TabItem } from '@constants'
-import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
 import RNBootSplash from 'react-native-bootsplash'
+import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
+
+import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
+import { TabItem } from '@constants'
+
 import { getBranchInstallParams, TRACK_EVENTS, trackCustomEventFirebase } from './track-events'
 import { trackPokerSchoolEvent } from './poker-school-event'
+import { ErrorHandler } from '../services/error-handler'
 import { AppHaptics } from './index'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 export const RootNavigation = {
   navigate: (name: string, params?: any) => ({ name, params }),
@@ -113,8 +115,8 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = 
 export const hideSplash = () => {
   try {
     RNBootSplash.hide({ fade: true })
-  } catch (err) {
-    Logger.log(`Exception in hiding RNBootSplash - e - ${err}`)
+  } catch (error) {
+    ErrorHandler.log(`Navigation::hideSplash - error: ${error}`)
   }
 }
 
