@@ -58,7 +58,7 @@ const RightComponent = observer(({ item }: MenuComponentType) => {
     case 'app-updates':
       return (
         <View style={styles.TabBarNudgeContainer}>
-          {parseBool(store?.AppUpdateStore?.updateInfo?.enabled) && isFocused ? (
+          {parseBool(store.AppUpdateStore.showUpdateNudge) && isFocused ? (
             <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
           ) : null}
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
