@@ -8,7 +8,6 @@ import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { delay, Device, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { config } from '@config'
 import { CASH_GAME_FILTERS, GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 
 import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home-cash-games-sort-modal'
@@ -121,11 +120,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
-      await delay(300)
+      await delay(200)
       await GameLobbyUtils.fetchCashListing(false, store, gameListType)
       setFetchingData(false)
     }) ()
-  }, [store.isLobbyConnected, gameListType])
+  }, [store.HomeCashGamesGroupsStore.isOGEListingEnabled, gameListType])
 
   useEffect(() => {
     if (Device.isFree) {

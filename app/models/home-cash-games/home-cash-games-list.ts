@@ -114,6 +114,10 @@ export const HomeCashGamesGroupsListModel = types
       beginnerGameList.sort((item1, item2) => item2.playersCount - item1.playersCount)
       return beginnerGameList
     },
+    get isOGEListingEnabled () {
+      const { ogeListingEnabled } = self.rootStore.AppStaticConfigStore.cashGameConfig
+      return ogeListingEnabled && self.rootStore.isLobbyConnected
+    },
   }))
   .actions((self) => ({
     setInitialization: (initialization) => {
@@ -303,7 +307,7 @@ export const HomeCashGamesGroupsListModel = types
           fetchNGE = true
         }
 
-        const { ngeListingEnabled, ogeListingEnabled } = self.rootStore.AppStaticConfigStore.cashGameConfig
+        const { ngeListingEnabled } = self.rootStore.AppStaticConfigStore.cashGameConfig
 
         if (ngeListingEnabled && lobbyId.length && coinTypeId.length) {
           fetchListArr.push(new Promise((resolve) => self.fetchNGELobbyList(lobbyId, coinTypeId, listType).then(resolve)))
@@ -313,7 +317,7 @@ export const HomeCashGamesGroupsListModel = types
           fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(lobbyId, coinTypeId, listType).then(resolve)))
         }
 
-        if (ogeListingEnabled && fetchOGE && self.rootStore.isLobbyConnected) {
+        if (self.isOGEListingEnabled && fetchOGE) {
           fetchListArr.push(new Promise((resolve) => self.fetchOGECashGameList(listType).then(resolve)))
         }
 
