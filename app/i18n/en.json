@@ -526,7 +526,7 @@
     "player": "Player",
     "winnings": "Winnings",
     "gameResults": "Game Results",
-    "antiBankingTime": "Anti Banking Time: __TIME__ mins",
+    "antiBankingTime": "Anti Banking Time: __TIME__ min(s)",
     "onSB": "On SB",
     "onBB": "On BB",
     "others": "Others",

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, SwipeModal } from '@components'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -218,23 +218,17 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
               </View>
             : <View style={[styles.SafeAreaContainer, { paddingTop: Device.isAndroid ? StatusBar.currentHeight : Device.insetTop }]}>
                 <View style={styles.HeaderContainer}>
-                  <View style={styles.HeaderTextContainer}>
-                    <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
-                    <CustomText style={styles.HeaderText}>Hand History</CustomText>
+                  <View style={styles.StakeContainer}>
+                    <CustomText style={styles.StakeText}>Stakes</CustomText>
+                    <CustomText style={styles.IdText}>
+                      {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
+                    </CustomText>
                   </View>
-                  <View style={styles.HeaderInfoContainer}>
-                    <View style={styles.StakeContainer}>
-                      <CustomText style={styles.StakeText}>Stakes</CustomText>
-                      <CustomText style={styles.IdText}>
-                        {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
-                      </CustomText>
-                    </View>
-                    <View style={styles.IdContainer}>
-                      <CustomText style={styles.StakeText}>Hand ID</CustomText>
-                      <CustomText style={styles.IdText}>
-                        {`${data.handHistory[handIndex]?.handId || ''}`}
-                      </CustomText>
-                    </View>
+                  <View style={styles.IdContainer}>
+                    <CustomText style={styles.StakeText}>Hand ID</CustomText>
+                    <CustomText style={styles.IdText}>
+                      {`${data.handHistory[handIndex]?.handId || ''}`}
+                    </CustomText>
                   </View>
                 </View>
 

@@ -12,27 +12,28 @@ import { LOBBY_ID } from '@constants'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { InitialStatsData, PokerModalStatsProps, PokerModalStatsRef, StatsDataRef } from './poker-modal-stats.props'
 
-const AntiBankingContainer = ({ time, onInfoIconPress }) => {
-  const text = translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))
-  return (
-    <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onInfoIconPress} hitSlop={styles.InfoIconContainerHitSlop}>
-      <CustomFastText style={styles.AntiBankingTimeText}>{text}</CustomFastText>
-      <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
-    </CustomTouchableOpacity>
-  )
-}
-
-const HeaderContainer = ({ userTotalCount }) => {
+const HeaderContainer = ({ userTotalCount, antiBankingTime, onInfoIconPress, isZoom = false }) => {
+  const antiBankingText = translate('pokerTable.antiBankingTime').replace('__TIME__', String(antiBankingTime))
   return (
     <View style={styles.HeaderContainer}>
-      <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      <CustomFastText style={styles.HeaderText}>
-        {translate('pokerTable.gameResults')}
-      </CustomFastText>
-      <View style={styles.PlayerCountContainer}>
-        <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-        <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
-      </View>
+      {!isZoom
+        ? (
+          <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onInfoIconPress} hitSlop={styles.InfoIconContainerHitSlop}>
+            <CustomFastText style={styles.AntiBankingTimeText}>{antiBankingText}</CustomFastText>
+            <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+          </CustomTouchableOpacity>
+          )
+        : (<View/>)
+      }
+      { userTotalCount > 0
+        ? (
+          <View style={styles.PlayerCountContainer}>
+            <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+            <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
+          </View>
+          )
+        : null
+      }
     </View>
   )
 }
@@ -241,8 +242,7 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
         ? <Loader />
         : <View style={styles.StatsContainer}>
             <View style={styles.GameResultContainer}>
-              <HeaderContainer userTotalCount={data.userTotalCount}/>
-              {data.isZoom ? null : <AntiBankingContainer time={data.gameAntiBankingTime} onInfoIconPress={onInfoIconPress} />}
+              <HeaderContainer userTotalCount={data.userTotalCount} antiBankingTime={data.gameAntiBankingTime} onInfoIconPress={onInfoIconPress} isZoom={data.isZoom} />
               <ListHeader />
               <View style={styles.StatsContainer}>
                 <FlatList

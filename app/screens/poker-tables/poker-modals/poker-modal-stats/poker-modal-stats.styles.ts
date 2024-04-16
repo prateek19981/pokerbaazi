@@ -36,61 +36,40 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     flexDirection: 'row',
     marginBottom: 10,
-    justifyContent: 'center',
+    paddingHorizontal: 6,
     alignItems: 'center',
+    justifyContent: 'space-between',
   } as ViewStyle,
-
-  StatsIcon: {
-    height: 40,
-    width: 40,
-    marginRight: 5,
-  } as ViewStyle,
-
-  HeaderText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 18,
-    textAlign: 'center',
-    marginLeft: 6,
-  } as TextStyle,
 
   PlayerCountText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     fontSize: 16,
     textAlign: 'center',
     marginLeft: 6,
   } as TextStyle,
 
   PlayerCountContainer: {
-    position: 'absolute',
-    right: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    alignContent: 'center',
-    alignSelf: 'center',
-    justifyContent: 'center',
   } as ViewStyle,
 
   Icon: {
-    width: 12,
-    height: 12,
+    width: 14,
+    height: 14,
     resizeMode: 'contain'
   } as ImageStyle,
 
   AntiBankingTimeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 6,
-    marginHorizontal: 10,
   } as ViewStyle,
 
   AntiBankingTimeText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 11,
-    lineHeight: 12,
+    marginRight: 4,
   } as TextStyle,
 
   InfoIconContainerHitSlop: {

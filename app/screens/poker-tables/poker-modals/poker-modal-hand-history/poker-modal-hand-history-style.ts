@@ -35,30 +35,10 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain'
   } as ImageStyle,
 
-  HeaderTextContainer: {
-    flexDirection: 'row',
-    marginLeft: Device.horizontalScale(71),
-    marginBottom: 16,
-  } as ViewStyle,
-
-  HeaderText: {
-    marginTop: 4,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 17,
-    lineHeight: 23,
-    marginLeft: 6,
-  } as TextStyle,
-
   HeaderContainer: {
-    // height: 95,
-    // paddingTop: 20,
     backgroundColor: colors.modalHeaderBackgroundColor,
     justifyContent: 'space-between',
-    borderBottomWidth: 1
-  } as ViewStyle,
-
-  HeaderInfoContainer: {
+    borderBottomWidth: 1,
     flexDirection: 'row',
     marginBottom: 2
   } as ViewStyle,
