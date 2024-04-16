@@ -1,43 +1,45 @@
 import React, { memo } from 'react'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getSuperScript, images } from '@utils'
 import { useStores } from '@models'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { colors } from '@theme'
-import { getAvatarIcon } from '@assets'
+import { getAvatarIcon, getImage } from '@assets'
+import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
   { title: "KYC verified", systemIcon: 'checkmark.seal.fill' },
 ]
 
-// const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
-//
-// const getRunMeterImage = (value: number) => {
-//
-//   if (value === -1) {
-//     return undefined
-//   }
-//
-//   const closest = runMeterValues.reduce((prev, curr) => {
-//     return (Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev)
-//   })
-//
-//   switch (closest) {
-//     case runMeterValues[0]:
-//       return getImage('image_run_meter_very_cold')
-//     case runMeterValues[1]:
-//       return getImage('image_run_meter_cold')
-//     case runMeterValues[3]:
-//       return getImage('image_run_meter_hot')
-//     case runMeterValues[4]:
-//       return getImage('image_run_meter_very_hot')
-//     default:
-//       return getImage('image_run_meter_neutral')
-//   }
-// }
+const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
+
+const getRunMeterImage = (value: number) => {
+
+  if (value === -1) {
+    return undefined
+  }
+
+  const closest = runMeterValues.reduce((prev, curr) => {
+    return (Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev)
+  })
+
+  switch (closest) {
+    case runMeterValues[0]:
+      return getImage('bbc_very_cold')
+    case runMeterValues[1]:
+      return getImage('bbc_cold')
+    case runMeterValues[3]:
+      return getImage('bbc_hot')
+    case runMeterValues[4]:
+      return getImage('bbc_very_hot')
+    default:
+      return getImage('bbc_neutral')
+  }
+}
 
 export const getLbRankImage = (lbRank = 0) => {
   switch (lbRank) {
@@ -73,7 +75,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const {
     onEditAvatar,
-    // onRunMeterPress,
+    onRunMeterPress,
     isOpponent = false,
     username = '',
     location = '',
@@ -82,7 +84,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
     stakeInBB = '',
     device = '',
     avatarId = 0,
-    // runMeterValue = 1,
+    runMeterValue = 1,
     lbRank = 0
   } = props
 
@@ -110,12 +112,12 @@ export const UserInfo = memo((props: UserInfoProps) => {
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
-            {/* <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}> */}
-            {/*  {runMeterValue > -1 */}
-            {/*    ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} /> */}
-            {/*    : <View style={styles.BadgeImage} /> */}
-            {/*  } */}
-            {/* </CustomTouchableOpacity> */}
+             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
+              {runMeterValue > -1
+                ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
+                : <View style={styles.BadgeImage} />
+              }
+             </CustomTouchableOpacity>
             {isKycComplete === 1
               ? <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
                 <CustomImage source={VerifiedImage} style={styles.BadgeImage} />
