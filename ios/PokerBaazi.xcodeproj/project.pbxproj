@@ -295,6 +295,7 @@
 		221E2B867885A36DBF9B38FB /* Pods-PokerBaazi.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprod.xcconfig"; sourceTree = "<group>"; };
 		2424FE252BC96480002CE421 /* AppPerformance.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppPerformance.m; sourceTree = "<group>"; };
 		2424FE272BC96481002CE421 /* AppPerformance.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppPerformance.h; sourceTree = "<group>"; };
+		2436B51E2BCE142F00734298 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = PokerBaazi/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2459E90E29A24F80009CFC5E /* chip_distribution.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = chip_distribution.mp3; sourceTree = "<group>"; };
 		2459E91729A24F80009CFC5E /* tourney_theme.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = tourney_theme.mp3; sourceTree = "<group>"; };
 		2459E91829A24F80009CFC5E /* card_deal_river.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = card_deal_river.mp3; sourceTree = "<group>"; };
@@ -589,6 +590,7 @@
 		13B07FAE1A68108700A75B9A /* PokerBaazi */ = {
 			isa = PBXGroup;
 			children = (
+				2436B51E2BCE142F00734298 /* PrivacyInfo.xcprivacy */,
 				8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */,
 				8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */,
 				A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */,
