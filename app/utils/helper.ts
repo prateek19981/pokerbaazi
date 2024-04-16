@@ -1,16 +1,7 @@
 import { Buffer } from 'buffer'
 import { ErrorHandler } from '@services'
-import { Device, convertNumberToCommasKLC, isNumber } from '@utils'
+import { Device } from '@utils'
 import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
-
-type TournamentPrizeItemType = {
-  amount: string
-  isPrizeTicket: number
-  rank: string
-  winPercent: number
-}
-
-type TournamentPrizeListType = Array<TournamentPrizeItemType>
 
 export const camelize = (str: string) => {
   return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
@@ -94,35 +85,6 @@ export const getTextHeight = (text : string, charsPerLine: number, lineHeight: n
   }
 }
 
-/*
-  This method takes the tournament Prize List array and clubs the user ranks by Prize Amount
- */
-
-export const groupByAmountRankClubbing = (tourneyPrizeList : TournamentPrizeListType) => {
-  const mergedPrizes: TournamentPrizeListType = []
-  if (!tourneyPrizeList.length) {
-    return mergedPrizes
-  }
-  let currentPrize = { ...tourneyPrizeList[0] }
-  for (let i = 1; i < tourneyPrizeList.length; i++) {
-    const prize = { ...tourneyPrizeList[i] }
-    if (prize.amount === currentPrize.amount) {
-      currentPrize.rank += `-${prize.rank}`
-    } else {
-      mergedPrizes.push(currentPrize)
-      currentPrize = prize
-    }
-  }
-  mergedPrizes.push(currentPrize)
-  mergedPrizes.forEach(item => {
-    const ranks = item?.rank?.split('-')
-    if (ranks.length > 1) {
-      item.rank = `${ranks[0]}-${ranks[ranks.length - 1]}`
-    }
-  })
-  return mergedPrizes
-}
-
 /**
  * This method takes the lobby listing and plotline widget indexes and inserts the widgets on the given indexes
  */
@@ -139,31 +101,4 @@ export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listTyp
  */
 export const getTestId = (...args:string[]) => {
   return args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
-}
-
-/**
- * this function takes klc utils function output and inserts space between number and klc.
- */
-export const addSpaceInNumberAndKLC = (
-  value: number | string,
-  forceKLC = false,
-  forceComma = false,
-  forceRound = false,
-  allowTrailingZeros = true) => {
-  try {
-    const klcNumber = convertNumberToCommasKLC(value, forceKLC, forceComma, forceRound, allowTrailingZeros)
-
-    let spacedNumber = ""
-    if (typeof klcNumber === "string") {
-      spacedNumber = klcNumber
-      if (klcNumber.includes('K')) { spacedNumber = klcNumber.replace('K', ' K') }
-      if (klcNumber.includes('L')) { spacedNumber = klcNumber.replace('L', ' L') }
-      if (klcNumber.includes('C')) { spacedNumber = klcNumber.replace('C', ' C') }
-      return spacedNumber
-    } else {
-      return klcNumber
-    }
-  } catch (e) {
-    return value
-  }
 }

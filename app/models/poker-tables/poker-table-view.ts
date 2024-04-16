@@ -1,13 +1,13 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
-import { ErrorHandler, Logger, TableConnector } from '@services'
+import { ErrorHandler, TableConnector } from '@services'
 import { COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
-import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { StatsUsersInterface } from './index'
 
 const pokerTableProps = {
@@ -78,7 +78,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    Logger.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
+    ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
@@ -91,6 +91,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initializeConnector: flow(function*() {
+    ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverAddress}|${self.roomId}}`)
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -103,6 +104,7 @@ const pokerTableModelHooks = (self) => ({
     )
 
     self.connector.on('connected', () => {
+      ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverAddress}|${self.roomId}}`)
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
@@ -111,6 +113,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', (data) => {
+      ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
@@ -121,18 +124,21 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('reconnect_attempt', () => {
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverAddress}|${self.roomId}}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
     self.connector.on('reconnect_failed', () => {
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverAddress}|${self.roomId}}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', (data) => {
+      ErrorHandler.addBreadcrumb(`TableStore::error - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -142,6 +148,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
+      ErrorHandler.addBreadcrumb(`TableStore::connect_error - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -167,6 +174,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+    ErrorHandler.addBreadcrumb(`TableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     try {
       const userIds = users.map(user => user.userId)
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
@@ -181,7 +189,7 @@ const pokerTableModelHooks = (self) => ({
         }
       })
     } catch (error) {
-      ErrorHandler.log(`getGamePlayerStats error found: ${error}`)
+      ErrorHandler.log(`TableStore::getGamePlayerStats - error: ${error}`)
     }
   }),
 
