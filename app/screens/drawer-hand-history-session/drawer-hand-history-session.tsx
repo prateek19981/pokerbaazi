@@ -1,12 +1,12 @@
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, View } from 'react-native'
 
 import {
-  CardView,
-  CustomImage, CustomShadowedView,
-  CustomText,
+  CustomFastText,
+  CustomImage,
+  CustomShadowedView,
   CustomTouchableOpacity,
   GenericErrorLottie,
   Icon,
@@ -14,65 +14,99 @@ import {
   OverlapCardHolder,
   ScreenHeader,
 } from '@components'
-import { GameVariantColorPresets, GameVariants } from '@constants'
+import { GameVariantColorPresets, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
+import Clipboard from '@react-native-community/clipboard'
+import { SnackbarData } from '../../models/toaster'
+import { PokerGameUtils } from '../poker-tables/poker-table-main/utils'
 
 const ITEM_HEIGHT = 127
 const HIT_SLOP = { top: 20, right: 20, bottom: 20, left: 20 }
 
-const covertToBB = (value, bb) => {
-  return convertNumberToCommasKLC((value / bb) || 0, false, true, false) + 'BB'
+const convertToBB = (value, bb) => {
+  return PokerGameUtils.getFormattedGameBalance(value, bb, true, Number(value) >= Number(bb))
+}
+
+const TOASTER_DATA: SnackbarData = {
+  status: SNACKBAR_STATUS.SUCCESS,
+  error: 'Hand ID Copied',
+}
+
+const TOASTER_OPTIONS: SnackbarOptions = {
+  translate: false,
+  priority: ToasterPriority.HIGH
 }
 
 const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, evUsed = false } = data
 
   const isWinning = winLoss > 0
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
+  const copyHandID = useRef(() => {
+    Clipboard.setString(handId)
+    store.ToasterStore.showSnackbar(TOASTER_DATA, TOASTER_OPTIONS)
+  }).current
+
   return (
     <CustomShadowedView>
       <CustomTouchableOpacity style={styles.ItemContainer} onPress={onItemPress}>
         <View style={styles.ItemHeader}>
-          <View style={styles.ItemHandIdContainer}>
-            {showHandPlayIcon && <TouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-              <Icon name="media-play" size={8} color={colors.palette.white} />
-            </TouchableOpacity>}
-            <CustomText style={styles.ItemLeftText}>
-              Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText>
-            </CustomText>
-          </View>
+          <CustomTouchableOpacity style={styles.ItemHandIdContainer} onPress={copyHandID}>
+            <CustomFastText style={styles.ItemLeftText}>
+              Hand ID: <CustomFastText style={[styles.ItemLeftText, styles.HandIdText]}>{handId}</CustomFastText>
+            </CustomFastText>
+            <Icon name={'copy-icon'} size={12} color={colors.palette.gre7A7} style={styles.CopyIcon} />
+          </CustomTouchableOpacity>
           <View style={styles.TimeContainer}>
-            {evUsed && <View style={styles.EVBadge}>
-            <CustomText style={styles.EVUsed}>EV Used</CustomText>
-          </View>}<Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon} />
-            <CustomText style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
+            {evUsed && (
+              <View style={styles.EVBadge}>
+                <CustomFastText style={styles.EVUsed}>EV Used</CustomFastText>
+              </View>
+            )}
+            <Icon size={12} name={'watch'} color={colors.palette.gre7A7} style={styles.IconWatch} />
+            <CustomFastText style={styles.ItemRightText}>{`${formatDate(startDateTime, 'Do MMM')}, ${formatDate(startDateTime, 'h:mm A')}`}</CustomFastText>
           </View>
         </View>
         <View style={styles.ItemBody}>
           <View>
             <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard && styles.OverlappedCard} />
-            <CustomText style={styles.CardInfoDescText}>My Cards</CustomText>
+            <CustomFastText style={styles.CardInfoDescText}>My Cards</CustomFastText>
           </View>
           <View>
             <OverlapCardHolder cards={[tableCards, tableRitCards]} />
-            <CustomText style={styles.CardInfoDescText}>Board Cards</CustomText>
+            <CustomFastText style={styles.CardInfoDescText}>Board Cards</CustomFastText>
           </View>
           <View>
             <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
-              <CustomText style={[styles.AmountInfoText, styles.IconTextRightMargin, !isWinning && styles.LossText]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-              <CustomText style={[styles.BbAmountInfoText, !isWinning && styles.LossText]}>{bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : ''}</CustomText>
+              <CustomFastText style={[styles.AmountInfoText, !isWinning && styles.LossText]}>
+                {convertNumberToCommasKLC(winLoss, true)}
+                <CustomFastText style={[styles.AmountInfoText, styles.BbAmountInfoText, !isWinning && styles.LossText]}>{bigBlind ? `(${convertToBB(winLoss, bigBlind)})` : ''}</CustomFastText>
+              </CustomFastText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
             </View>
-            <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
+            <CustomFastText style={styles.CardInfoDescText}>Profit/Loss</CustomFastText>
           </View>
+        </View>
+        <View style={styles.ItemFooter}>
+          <View/>
+          {showHandPlayIcon
+            ? (
+              <CustomTouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+                <Icon name="media-play" size={10} color={colors.palette.white} />
+                <CustomFastText style={styles.ReplayText}>REPLAY HAND</CustomFastText>
+              </CustomTouchableOpacity>
+              )
+            : <View />
+          }
         </View>
       </CustomTouchableOpacity>
     </CustomShadowedView>
@@ -193,7 +227,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           key: 'totalBuyIn',
           label: 'Total Buy-in',
           value: convertNumberToCommasKLC(buyIn, true),
-          subValue: bigBlind ? `(${covertToBB(buyIn, bigBlind)})` : '',
+          subValue: bigBlind ? `(${convertToBB(buyIn, bigBlind)})` : '',
           imageSrc: images.image_games_tournament_entry,
           style: { flex: 1, alignItems: 'center' },
         },
@@ -203,7 +237,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: convertNumberToCommasKLC(winLoss, true),
           icon: +winLoss > 0 ? 'profit' : 'loss',
           iconColor: +winLoss > 0 ? colors.palette.green04A : colors.palette.redA00,
-          subValue: bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : '',
+          subValue: bigBlind ? `(${convertToBB(winLoss, bigBlind)})` : '',
           imageSrc: images.image_games_tournament_entry,
           style: { flex: 1, alignItems: 'flex-end' },
         },
@@ -217,15 +251,15 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           <View style={styles.HeaderContainer}>
             <View style={styles.ItemHeader}>
               {tournamentName ? (
-                <CustomText style={styles.TournamentNameText}>{tournamentName}</CustomText>
+                <CustomFastText style={styles.TournamentNameText}>{tournamentName}</CustomFastText>
               ) : (
-                <CustomText style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>
+                <CustomFastText style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>
                   {GameVariants[miniGamesTypeId]}
-                </CustomText>
+                </CustomFastText>
               )}
-              <CustomText style={styles.HeaderRightText}>
+              <CustomFastText style={styles.HeaderRightText}>
                 {formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}
-              </CustomText>
+              </CustomFastText>
             </View>
             <View style={styles.ItemBody}>
               {headerItems.map((item) => {
@@ -233,11 +267,11 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                   <View key={item.key} style={item.style}>
                     <View style={styles.RowCenter}>
                       {item.imageSrc ? <CustomImage style={styles.Coin} source={item.imageSrc} /> : null}
-                      <CustomText style={styles.CardInfoText}>{item.value}</CustomText>
-                      {item.subValue ? <CustomText style={styles.BbInfoText}>{item.subValue}</CustomText> : null}
+                      <CustomFastText style={styles.CardInfoText}>{item.value}</CustomFastText>
+                      {item.subValue ? <CustomFastText style={styles.BbInfoText}>{item.subValue}</CustomFastText> : null}
                       {item.icon ? <Icon name={item.icon} color={item.iconColor} style={styles.Icon}/> : null}
                     </View>
-                    <CustomText style={styles.CardInfoDescText}>{item.label}</CustomText>
+                    <CustomFastText style={styles.CardInfoDescText}>{item.label}</CustomFastText>
                   </View>
                 )
               })}

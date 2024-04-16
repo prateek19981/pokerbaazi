@@ -94,7 +94,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
         </View>
       </View>
       <DrawerHandHistoryItemModalTopNavigator handData={handData} sessionData={sessionData} miniGamesTypeId={miniGamesTypeId} tableId={tableId} isLoading={isLoading}/>
-      {showHandPlayButton && <HandReplayButton onPress={handleHandReplay} style={styles.HandReplayButton} shortButton/>}
+      {showHandPlayButton && <HandReplayButton onPress={handleHandReplay} style={styles.HandReplayButton} shortButton={false}/>}
     </View>
   )
 })

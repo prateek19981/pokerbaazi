@@ -14,10 +14,11 @@ interface IconCardProps {
   animated?: boolean
   supportDim?: boolean
   supportHighlight?: boolean
+  resizeMode?: any
 }
 
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
-  const { animated, supportHighlight, supportDim, deckType = 'classic', cardType = 'CB', style } = props
+  const { animated, supportHighlight, supportDim, deckType = 'classic', cardType = 'CB', style, resizeMode = 'contain' } = props
 
   const iconSource = getPokerDeckCardImage(deckType, cardType)
 
@@ -112,10 +113,10 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     <>
       {animated
         ? <Animated.View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-          {iconSource ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+          {iconSource ? <CustomImage resizeMode={resizeMode} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
         </Animated.View>
         : <View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-          {iconSource ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+          {iconSource ? <CustomImage resizeMode={resizeMode} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
         </View>
       }
 

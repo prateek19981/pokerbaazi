@@ -29,14 +29,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     paddingHorizontal: 10,
     paddingTop: 14,
-    backgroundColor: colors.inverseWhiteBlackColor
+    backgroundColor: isDark ? colors.inverseWhiteBlackColor : colors.palette.blue2SK,
   } as ViewStyle,
 
   ItemContainer: {
     marginHorizontal: 8,
     marginTop: 14,
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    overflow: 'hidden',
   } as ViewStyle,
 
   ItemHeader: {
@@ -77,6 +81,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
     flexDirection: 'row',
     alignSelf: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   HeaderRightText: {
@@ -88,22 +93,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemLeftText: {
     fontSize: 10,
-    lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.greyA9A,
+    color: colors.palette.gre7A7,
   } as TextStyle,
 
   HandIdText: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyB3,
+    fontFamily: fonts.semibold,
   } as TextStyle,
+
+  CopyIcon: {
+    marginLeft: 4,
+  } as ViewStyle,
+
+  IconWatch: {
+    alignSelf: 'center'
+  } as ViewStyle,
 
   ItemRightText: {
     fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.gre7A7,
     marginLeft: 4
   } as TextStyle,
 
@@ -129,10 +138,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AmountInfoText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 13,
     color: colors.palette.green8B,
-    marginHorizontal: 2
+    marginLeft: 2
   } as TextStyle,
 
   LossText: {
@@ -154,7 +163,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardInfoDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.inverseBlackWhiteColor,
+    marginTop: 6,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.gre7A7,
     textAlign: 'center'
   } as TextStyle,
 
@@ -190,17 +200,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HandPlayButton: {
-    height: 18,
-    aspectRatio: 1,
-    borderRadius: 10,
-    borderWidth: 0.5,
+    height: 24,
+    borderRadius: 6,
     borderColor: colors.palette.white,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.blueFD5,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingLeft: 2,
-    marginRight: 10,
+    paddingHorizontal: 12,
+    flexDirection: 'row'
   } as ViewStyle,
+
+  ReplayText: {
+    color: colors.palette.white,
+    marginLeft: 6,
+    fontSize: 12,
+    fontFamily: fonts.medium
+  } as TextStyle,
 
   EVBadge: {
     borderColor: isDark ? colors.palette.grey16 : colors.palette.orange32,
@@ -219,5 +234,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 12,
     paddingVertical: 2,
     paddingHorizontal: 4
-  } as TextStyle
+  } as TextStyle,
+
+  ItemFooter: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: 40,
+    flex: 1,
+    flexDirection: 'row',
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 10,
+  } as ViewStyle
 })

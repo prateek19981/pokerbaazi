@@ -7,7 +7,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 8,
     marginTop: 14,
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   HeaderContainer: {

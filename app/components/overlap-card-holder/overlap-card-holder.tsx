@@ -21,11 +21,11 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 37, cardWidth = 24, style = {} } = props
+  const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 34, cardWidth = 23, style = {} } = props
   if (cards[0]?.length <= 0) {
     return (
       <View style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>
-        <CustomText style={styles.NoCardText}>NO CARDS</CustomText>
+        <CustomText style={styles.NoCardText}>No Cards</CustomText>
       </View>
     )
   }
@@ -43,6 +43,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
         <IconCard
           key={`key${i}`}
           cardType={cards[row][i]}
+          deckType={'classic'}
+          resizeMode={'stretch'}
           style={[styles.CardIcon, styles.AbsolutePosition,
             { width: cardWidth, height: cardHeight },
             { left: i * cardOverlapLeftMargin, top: row * cardOverlapTopMargin }

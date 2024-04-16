@@ -26,7 +26,7 @@ export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHi
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
+      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorHigh }}
     >
       {tabs.map(({ name, initialProps, component: Screen, options }) => (
         <Tab.Screen key={name} name={name} options={options}>

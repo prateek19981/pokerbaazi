@@ -155,7 +155,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   HandReplayButton: {
     position: 'absolute',
-    width: 48,
     right: 24,
     bottom: 54,
   }

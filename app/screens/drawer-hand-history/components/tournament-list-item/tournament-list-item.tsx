@@ -1,7 +1,7 @@
 import React from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { CardView, CustomImage, CustomText, Icon } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 
@@ -17,7 +17,7 @@ export const TournamentListItem = (props) => {
   const displayConfig = [
     {
       key: 'totalBuyIn',
-      imageSource: images['image_cash'],
+      imageSource: images.image_games_tournament_entry,
       label: 'Total Buy-in',
       value: convertNumberToCommasKLC(buyIn, true),
       style: { flex: 1, alignItems: 'flex-start' },
@@ -42,12 +42,13 @@ export const TournamentListItem = (props) => {
   ]
 
   return (
-    <CardView style={styles.Container} isTouchable={true} onPress={onItemPress}>
+    <CustomShadowedView>
+      <CustomTouchableOpacity style={styles.Container} onPress={onItemPress}>
       <View style={styles.HeaderContainer}>
-        <CustomText numberOfLines={1} style={styles.TourneyName}>{tournamentName}</CustomText>
+        <CustomFastText numberOfLines={1} style={styles.TourneyName}>{tournamentName}</CustomFastText>
         <View style={styles.TimeIconContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <CustomText style={styles.StartDate}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
+          <CustomFastText style={styles.StartDate}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomFastText>
         </View>
       </View>
       <View style={styles.ContentContainer}>
@@ -56,15 +57,16 @@ export const TournamentListItem = (props) => {
             <View key={item.key} style={item.style as ViewStyle}>
               <View style={styles.DataItemContainer}>
                 {item.imageSource ? <CustomImage style={styles.DataItemImage} source={item.imageSource} /> : null}
-                <CustomText style={styles.DataItemValue}>{item.value}</CustomText>
+                <CustomFastText style={styles.DataItemValue}>{item.value}</CustomFastText>
                 {item.showIcon ? <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.DataItemIcon} /> : null}
               </View>
-              <CustomText style={styles.DataItemLabel}>{item.label}</CustomText>
+              <CustomFastText style={styles.DataItemLabel}>{item.label}</CustomFastText>
             </View>
           )
         })}
         <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>
-    </CardView>
+    </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }
