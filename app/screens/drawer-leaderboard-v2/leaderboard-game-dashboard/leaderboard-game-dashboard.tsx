@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { getLeaderboardDetails, getTitle, leaderboardStakeFilters } from '../drawer-leaderboard.utils'
 import { LeaderboardListCardScaled } from '../components/leaderboard-list-card-scaled/leaderboard-list-card-scaled'
 import { useNavigation } from '@react-navigation/native'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { getDateDiffInMilliseconds, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { GAME_TILES } from '@constants'
 import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
@@ -92,6 +92,9 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
   const { activeLeaderboard, upcomingLeaderboard } = leaderboardSections
   const { text, countDownTime, interval } = getLeaderboardDetails(activeLeaderboard) || {}
 
+  const nanoStakeStartDate = store.AppStaticConfigStore?.leaderboardConfig?.nanoStakeStartDate || "2024-04-17 00:00:00"
+  const showNanoStake = getDateDiffInMilliseconds(nanoStakeStartDate, Date.now()) > 0
+
   return (
     <>
       <ScreenHeader title={title} />
@@ -101,7 +104,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
           <Filter
             defaultFilter={selectedStake}
             filterItemStyle={styles.FilterItem}
-            filters={leaderboardStakeFilters(gameType)}
+            filters={leaderboardStakeFilters(gameType, showNanoStake)}
             onFilterChange={onFilterChange}
             ref={scrollRef}
           />

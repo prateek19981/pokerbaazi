@@ -146,15 +146,16 @@ export const getTitle = (leaderboardData): string => {
   }
 }
 
-export const leaderboardStakeFilters = (gameType: GAME_TILES) =>
-  Object.keys(STAKE_TYPES).map((stake) => {
+export const leaderboardStakeFilters = (gameType: GAME_TILES, showNanoStake : boolean) => {
+  return Object.keys(STAKE_TYPES).map((stake) => {
     return {
       id: STAKE_TYPES[stake],
       title: stake,
       subTitle:
         gameType === GAME_TILES.TEXAS ? TEXAS_STAKE_GROUPS[STAKE_TYPES[stake]].join(', ') : PLO_STAKE_GROUPS[STAKE_TYPES[stake]].join(', '),
     }
-  })
+  }).filter((e) => (e.id === STAKE_TYPES.NANO ? showNanoStake : true))
+}
 
 export const formatRank = (rank: number): string => {
   return rank < 10 ? `0${rank}` : String(rank)

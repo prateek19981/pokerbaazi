@@ -7,6 +7,7 @@ export enum LeaderboardGameType {
 }
 
 export const STAKE_TYPES = {
+  NANO: 'nano',
   MICRO: 'micro',
   LOW: 'low',
   MID: 'mid',
@@ -15,6 +16,7 @@ export const STAKE_TYPES = {
 }
 
 export const TEXAS_STAKE_GROUPS = {
+  [STAKE_TYPES.NANO]: ["0.5/1", "1/2"],
   [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
   [STAKE_TYPES.LOW]: ["10/25", "25/50"],
   [STAKE_TYPES.MID]: ["50/100", "100/200"],
@@ -23,6 +25,7 @@ export const TEXAS_STAKE_GROUPS = {
 }
 
 export const PLO_STAKE_GROUPS = {
+  [STAKE_TYPES.NANO]: ["0.5/1", "1/2"],
   [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
   [STAKE_TYPES.LOW]: ["10/25", "25/50"],
   [STAKE_TYPES.MID]: ["50/100", "100/200"],
@@ -39,6 +42,11 @@ export const LEADERBOARD_RANK_TOOLTIP =
   'Users earn Coins by participating in Cash Game hands where the Operator charges a commission for game services.'
 
 export const STAKES_IMAGE_BACKGROUND = {
+  nano: {
+    winnerBackground: 'image_nano_stake_background',
+    rankBackground: 'image_user_rank_winning_nano',
+    backgroundContainer: 'nano-stake-container',
+  },
   micro: {
     winnerBackground: 'image_micro_stake_background',
     rankBackground: 'image_user_rank_winning_micro',
@@ -67,6 +75,13 @@ export const STAKES_IMAGE_BACKGROUND = {
 }
 
 export const STAKES_COLOR_CONFIG = {
+  nano: {
+    gradient: ['#000000', '#CE3E10'],
+    backgroundColor: colors.palette.lightBlue,
+    dark: colors.palette.lightBlue + '70',
+    listDivider: colors.palette.grey331,
+    primaryColor: colors.palette.lightBlue
+  },
   micro: {
     gradient: ['#000000', '#CE3E10'],
     backgroundColor: colors.palette.redE0E,
@@ -107,6 +122,13 @@ export const STAKES_COLOR_CONFIG = {
 export const MY_LEADERBOARD_LOADER_COLORS = ['#262626', '#252325', '#2b2b2b']
 
 export const CONGRATULATIONS_MODAL_CONFIG = {
+  nano: {
+    backgroundColor: colors.palette.blue083E,
+    dark: colors.palette.darkBlue82 + '70',
+    headerImage: 'nano-header-image',
+    borderGradient: [colors.palette.blue0F6D + '51', colors.palette.blue0F6C + 'ED', colors.palette.blue0F69 + '00'],
+    rankBackground: colors.palette.blue1677,
+  },
   micro: {
     backgroundColor: colors.palette.red401,
     dark: colors.palette.red303 + '70',
@@ -145,6 +167,17 @@ export const CONGRATULATIONS_MODAL_CONFIG = {
 }
 
 export const LEADERBOARD_INFO_COLOR_CONFIG = {
+  nano: {
+    gradient: ['#2A80DF', '#073DA1'],
+    containerBack: colors.palette.blue0814,
+    infoBack: '#0D346C',
+    dateContainer: colors.palette.blue439,
+    timeContainer: colors.palette.purpleC26,
+    userContainer: colors.palette.blue083E,
+    userListRankContainer: colors.palette.blue0B5B,
+    userRankGradient: [colors.palette.blue127F, `${colors.palette.white437E}`],
+    headerColor: colors.palette.transparent,
+  },
   micro: {
     gradient: ['#000000', '#CE3E10'],
     containerBack: colors.palette.brownA00,

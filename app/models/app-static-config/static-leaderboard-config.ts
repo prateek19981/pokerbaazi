@@ -1,4 +1,5 @@
 export const leaderboardConfig = {
+  nanoStakeStartDate: "2024-04-17 00:00:00",
   leaderboardCommissionDiscontinueTimestamp: 1685557800000,
   faq: [
     {

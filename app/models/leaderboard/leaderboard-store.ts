@@ -90,7 +90,7 @@ const leaderboardActions = (self) => ({
     return null
   },
   fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError = false) {
-    const params = { leaderboard_type: gameType }
+    const params = { leaderboard_type: gameType, version: '3' }
     try {
       self.isLoading = true
       if (gameType === 'cash') {
@@ -193,7 +193,7 @@ const leaderboardActions = (self) => ({
   },
 
   fetchMyLeaderboards: flow(function* () {
-    const params = { filter_type: 'recently,currently,mostly' }
+    const params = { filter_type: 'recently,currently,mostly', version: '3' }
     try {
       self.isLoading = true
       const { msg } = yield Api.getMyLeaderboards(params)

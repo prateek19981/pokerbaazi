@@ -778,6 +778,7 @@ const leaderboardWinningActions = (self) => ({
         self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings
           .filter(
             (item) =>
+              item.stake === STAKE_TYPES.NANO ||
               item.stake === STAKE_TYPES.HIGH ||
               item.stake === STAKE_TYPES.MID ||
               item.stake === STAKE_TYPES.LOW ||

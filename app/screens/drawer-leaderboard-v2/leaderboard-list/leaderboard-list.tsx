@@ -12,6 +12,7 @@ import { LeaderboardListProps } from './leaderboard-list.props'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
+import { getDateDiffInMilliseconds } from '@utils'
 
 export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
   ({
@@ -82,6 +83,9 @@ export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
     }, [])
 
     const renderHeader = () => {
+      const nanoStakeStartDate = store.AppStaticConfigStore?.leaderboardConfig?.nanoStakeStartDate || "2024-04-17 00:00:00"
+      const showNanoStake = getDateDiffInMilliseconds(nanoStakeStartDate, Date.now()) > 0
+
       return (
         <View style={styles.Container}>
           <ScrollView
@@ -93,7 +97,7 @@ export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
             <Filter
               defaultFilter={selectedStake}
               filterItemStyle={styles.FilterItem}
-              filters={leaderboardStakeFilters(gameType)}
+              filters={leaderboardStakeFilters(gameType, showNanoStake)}
               onFilterChange={onFilterChange}
             />
           </ScrollView>
