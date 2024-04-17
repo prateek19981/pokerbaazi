@@ -58,6 +58,12 @@ const NormalScreens = [
   'MyLeaderboards'
 ]
 
+const MinimisedScreens = [
+  'PokerShots',
+  'poker_tv',
+  'learn'
+]
+
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -96,17 +102,17 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     withdrawTransactionIds.length,
   ])
 
+  const isVibrationSelected = store.PokerTables.isVibrationSelected
+  const currentRouteName = store.NavigationState.currentRouteName
+  const openTables = store.PokerTables?.openTables?.filter((table) => !table.isTableExiting)
+
   const { activeMissions, isMissionEnabledForUser, isMissionNudgeActive } = store.MissionsStore
   const missions = activeMissions?.missions || []
-  const isMinimizedMode = (homeScreenFocused && (isPendingNudge || (missions.length && isMissionEnabledForUser) || isMissionNudgeActive || updateNudgeVisible))
+  const isMinimizedMode = MinimisedScreens.includes(currentRouteName) || (homeScreenFocused && (isPendingNudge || (missions.length && isMissionEnabledForUser) || isMissionNudgeActive || updateNudgeVisible))
 
   const translateY = useRef(new Animated.Value(0)).current
   const translateX = useRef(new Animated.Value(0)).current
   const isBadgeOpen = useRef(false) // used for hand player
-
-  const isVibrationSelected = store.PokerTables.isVibrationSelected
-  const currentRouteName = store.NavigationState.currentRouteName
-  const openTables = store.PokerTables?.openTables?.filter((table) => !table.isTableExiting)
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter((table) => table.userTabTimer).length > 0
