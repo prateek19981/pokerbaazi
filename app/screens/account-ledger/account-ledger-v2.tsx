@@ -40,7 +40,7 @@ export const AccountLedger: FunctionComponent = observer(() => {
   }
 
   const renderHeader = () => {
-    if (isDeducted) return null
+    if (!fyTdsSettlementSummary || isDeducted) return null
     return isWinningPlayer ? (
       <>
         <CustomView style={styles.HeaderContainer}>
