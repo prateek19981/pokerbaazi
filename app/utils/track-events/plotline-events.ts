@@ -65,26 +65,25 @@ const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
 }
 
 export const initPlotline = async (navigation: any, store: any) => {
-  if (Device.isFull) {
-    Plotline.init(Device.plotlineKey, String(store.AuthStore.userId))
-    Plotline.setPlotlineRedirectListener((keyValuePairs) => {
-      handlePlotlineDeeplink(navigation, store, keyValuePairs)
-    })
+  Plotline.init(Device.plotlineKey, String(store.AuthStore.userId))
+  Plotline.identify({ appType: Device.appType })
+  Plotline.setPlotlineRedirectListener((keyValuePairs) => {
+    handlePlotlineDeeplink(navigation, store, keyValuePairs)
+  })
 
-    Plotline.setPlotlineEventsListener((eventName, properties) => {
-      trackEventCleverTap(eventName, store.AuthStore, properties, false)
-    })
-  }
+  Plotline.setPlotlineEventsListener((eventName, properties) => {
+    trackEventCleverTap(eventName, store.AuthStore, properties, false)
+  })
 }
 
 export const logoutPlotline = () => {
-  Device.isFull && Plotline.logout()
+  Plotline.logout()
 }
 
 export const trackPlotlineScreenViewedEvent = (eventName: string) => {
-  Device.isFull && Plotline.trackPage(eventName)
+  Plotline.trackPage(eventName)
 }
 
 export const trackPlotlineEvent = (eventName: string, params = {}) => {
-  Device.isFull && Plotline.track(eventName, params)
+  Plotline.track(eventName, params)
 }
