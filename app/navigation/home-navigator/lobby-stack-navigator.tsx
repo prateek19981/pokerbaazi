@@ -65,7 +65,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
 
       let updateCount = 0
       if (isBiometricsEnabled && !hasUserEnrolledForBiometrics) updateCount++
-      if (store.AppUpdateStore.updateInfo?.enabled) updateCount++
+      if (store.AppUpdateStore.showUpdateNudge) updateCount++
       return (<LobbyTabs.Screen key={tabItem.name} name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsMain.More, updateCount || null)} listeners={mainTabBarListeners} />)
 
     }
