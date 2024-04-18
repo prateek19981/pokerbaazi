@@ -13,7 +13,7 @@ export const getGameTypeBanner = (gametype: string) => {
     case 'Freeroll':
       return 'image_bad_beat_freeroll'
     case 'Fast':
-      return 'image_bad_beat_fast'
+      return 'image_bad_beat_switch'
     case 'Sit and go':
       return 'image_bad_beat_sng'
     default:

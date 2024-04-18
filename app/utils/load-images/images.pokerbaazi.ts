@@ -797,7 +797,7 @@ export const images = {
   'image_bad_beat_cash_blue': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cash-blue.webp')),
   'image_bad_beat_cash': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cash.webp')),
   'image_bad_beat_freeroll': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/freeroll.webp')),
-  'image_bad_beat_fast': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/fast.webp')),
+  'image_bad_beat_switch': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/switch.webp')),
   'image_bad_beat_practice': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/practice.webp')),
   'image_bad_beat_sng': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/sng.webp')),
   'image_bad_beat_tournament': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/tournament.webp')),

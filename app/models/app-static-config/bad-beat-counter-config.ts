@@ -63,7 +63,7 @@ export const badBeatCounterConfig = {
       id: 5,
       title: 'For which game variant(s) is the bad beat counter live?',
       content:
-        "Currently, the bad beat counter is only available for Texas Hold'em, PLO - 4,5,6 games - cash, tournaments, sit n go's, practice games, free rolls, fast and all-in or fold.",
+        "Currently, the bad beat counter is only available for Texas Hold'em, PLO - 4,5,6 games - cash, tournaments, sit n go's, practice games, free rolls, switch and all-in or fold.",
     },
     {
       id: 6,
