@@ -10,11 +10,12 @@ import { useGameControls } from './hooks/import/use-game-controls'
 import { setConfig, validateHandHistory } from './utils'
 
 import { styles } from './replayer.styles'
+import { ShareButton } from '../../components/share-button'
 
 type ActionType = 'backward' | 'forward' | 'play' | 'pause'
 
 interface ReplayerProps {
-  style?: any,
+  style?: ViewStyleType
   disableNext?: boolean
   disablePrev?: boolean
   onPreviousPress?: () => void
@@ -57,7 +58,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
     style,
     gameNameType,
     onRoundPress,
-    onActionPress
+    onActionPress,
   } = props
   const flatListRef = useRef<any>(undefined)
   const [tableInitialised, setTableInitialised] = useState(false)
@@ -116,7 +117,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
     const opacity = interpolate(translateY.value, [0, Device.controlerHeight / 2, Device.controlerHeight], [1, 0, 0])
     return {
       transform: [{ translateY: translateY.value }],
-      opacity
+      opacity,
     }
   }, [translateY])
 
@@ -182,6 +183,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
         </View>
       </View>
       <Animated.View style={[styles.ControlsContainer, animatedStyle]}>
+        <ShareButton gameNameType={gameNameType} handDetails={handDetails} handlePause={togglePlay} isPlaying={playing} />
         <TouchableOpacity activeOpacity={1}>
           <View style={styles.TopContainer}>
             <TouchableOpacity onPress={onPreviousPress} activeOpacity={ActiveOpacity} hitSlop={HIT_SLOP} disabled={disablePrev}>
@@ -197,12 +199,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
               <CustomImage source={images['backward']} style={[styles.Icon, disablePrevAction && styles.IconDisabled]} />
             </TouchableOpacity>
             <View style={styles.IconPlayPlaceholder} />
-            <TouchableOpacity
-              onPress={handleNextActionPress}
-              activeOpacity={ActiveOpacity}
-              hitSlop={HIT_SLOP}
-              disabled={disableNextAction}
-            >
+            <TouchableOpacity onPress={handleNextActionPress} activeOpacity={ActiveOpacity} hitSlop={HIT_SLOP} disabled={disableNextAction}>
               <CustomImage source={images['forward']} style={[styles.Icon, disableNextAction && styles.IconDisabled]} />
             </TouchableOpacity>
             <TouchableOpacity onPress={onNextPress} activeOpacity={ActiveOpacity} hitSlop={HIT_SLOP} disabled={disableNext}>

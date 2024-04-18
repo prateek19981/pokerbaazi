@@ -159,7 +159,7 @@ export const trackEventBranchLogin = async (userId, username, method, user, devi
 //   await branchUniversalObject.showShareSheet(shareOptions)
 // }
 
-export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
+export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl, webUrl = null) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
     title,
@@ -174,7 +174,13 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     campaign,
   }
   const controlParams = {
-    $desktop_url: desktopUrl
+    $desktop_url: webUrl ?? desktopUrl,
+    $ios_url: webUrl,
+    $android_url: webUrl,
+    $samsung_url: webUrl,
+    $ipad_url: webUrl,
+    $mobile_web_only: !!webUrl,
+    $web_only: !!webUrl,
   }
   // generateShortUrl is defined as void but it is returning URL object
   const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)

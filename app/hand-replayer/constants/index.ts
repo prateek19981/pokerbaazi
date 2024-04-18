@@ -22,3 +22,8 @@ export enum NUMBER_OF_CARDS {
   HOLD_EM = 2,
   SUPER_HOLD_EM = 3
 }
+
+export const SHARE_TEMPLATE = {
+  shareTitle: 'Checkout this hand on Pokerbaazi',
+  shareMessage: 'Checkout this hand on Pokerbaazi __LINK__',
+}

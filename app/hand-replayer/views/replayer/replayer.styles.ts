@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     maxWidth: Device.controlerWidth,
     height: Device.controlerHeight,
+    position: 'relative'
   },
   TopContainer: {
     height: 40 * Device.tableScale,
