@@ -1,6 +1,6 @@
-import { Device, getTabOptions } from '@utils'
+import { Device, getTabOptions, mainTabBarListeners } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
+import { useStores, RootStore } from '@models'
 import React, { useEffect, useMemo, useRef } from 'react'
 import {
   ActiveTableBadge,
@@ -17,27 +17,44 @@ import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
 import * as styles from '../app-navigator/app-navigator.styles'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { FooterTabsFree } from '@constants'
+import { FooterTabsFree, POKER_TV_TABS } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { getScreen } from '@screens'
 
 const LobbyFreeStack = createNativeStackNavigator()
 const LobbyFreeTabs = createBottomTabNavigator()
 
+const DEFAULT_TABS_FREE = [{ name: 'Home' }, { name: 'LearnPoker' }, { name: 'Cashier' }, { name: 'More' }]
+
+const getBottomTabItemFree = (tabItem: TabItemType, store: RootStore) => {
+  switch (tabItem.name) {
+    case 'Home':
+      return <LobbyFreeTabs.Screen key={tabItem.name} name="Home" component={Screens.LobbyHome} options={getTabOptions(FooterTabsFree.Home, null)} listeners={mainTabBarListeners} />
+    case 'LearnPoker':
+      return <LobbyFreeTabs.Screen key={tabItem.name} name="PokerTV" getComponent={() => getScreen('PokerTvHome')} options={{ ...getTabOptions(FooterTabsFree.LearnPoker, null) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.learn.name }} />
+    case 'PokerTV':
+      return <LobbyFreeTabs.Screen key={tabItem.name} name="PokerTV" getComponent={() => getScreen('PokerTvHome')} options={{ ...getTabOptions(FooterTabsFree.PokerTV, null) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.pokerTv.name }} />
+    case 'Cashier':
+      return <LobbyFreeTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={getTabOptions(FooterTabsFree.Cashier, null)} listeners={mainTabBarListeners} />
+    case 'Winners':
+      return !store.AppStaticConfigStore.playStoreHideDetails ? (<LobbyFreeTabs.Screen key={tabItem.name} name="Winners" component={Screens.LobbyWinners} options={getTabOptions(FooterTabsFree.Winners, null)} listeners={mainTabBarListeners} />) : null
+    case 'More':
+      return <LobbyFreeTabs.Screen key={tabItem.name} name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsFree.More, null)} listeners={mainTabBarListeners} />
+    default:
+      return <LobbyFreeTabs.Screen key={tabItem.name} name={tabItem.name} component={Screens[tabItem.component || tabItem.name]} options={getTabOptions(FooterTabsFree.Home, null)} listeners={mainTabBarListeners} />
+  }
+}
+
 const LobbyFreeTabsNavigator = !Device.isFree
   ? null
   : observer((props) => {
     const store = useStores()
-    const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
+    const homeBottomTabsFree = store.AppStaticConfigStore.bottomTabsConfig.tabsFree || DEFAULT_TABS_FREE
 
     return (
       <>
         <LobbyFreeTabs.Navigator{...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-          <LobbyFreeTabs.Screen name="Home" component={Screens.LobbyHome} options={getTabOptions(FooterTabsFree.Home, null)} />
-          <LobbyFreeTabs.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={getTabOptions(FooterTabsFree.Profile, null)} />
-          {!playStoreHideDetails && (<LobbyFreeTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions(FooterTabsFree.Winners, null)} />)}
-          <LobbyFreeTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions(FooterTabsFree.Cashier, null)} />
-          <LobbyFreeTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsFree.More, null)} />
+          {homeBottomTabsFree.map((bottomTab: TabItemType) => getBottomTabItemFree(bottomTab, store))}
         </LobbyFreeTabs.Navigator>
         <Screens.LobbyDrawer />
       </>
@@ -108,9 +125,11 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
         <LobbyFreeStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="HomeFreerollGames" getComponent={() => getScreen('HomeFreerollGames')} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="DrawerUpdateUserAvatar" component={Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
         <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />
@@ -120,6 +139,15 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
         <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
+
+        { /** Poker TV */ }
+        <LobbyFreeStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="PokerTvVideoDetails" getComponent={() => getScreen('PokerTvVideoDetails')} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="PokerTvSeriesDetails" getComponent={() => getScreen('PokerTvSeriesDetails')} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
+
       </LobbyFreeStack.Navigator>
       <ActiveTableBadge />
       <AppBlockModal />

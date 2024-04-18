@@ -97,7 +97,7 @@ export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((pro
         {WelcomeTutorial}
         <LobbySchoolStack.Screen name="LobbyNavigator" getComponent={() => LobbySchoolTabsNavigator} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="DrawerMyInfo" getComponent={() => Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name="DrawerMyInfoModal" getComponent={() => Screens.DrawerMyInfoModal} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name="DrawerUpdateUserAvatar" getComponent={() => Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
         <LobbySchoolStack.Screen name="DrawerAccountSecurity" getComponent={() => Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="DrawerChangePassword" getComponent={() => Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="PokerSchoolIndividualCourse" getComponent={() => getScreen('PokerSchoolIndividualCourse')} options={styles.mainScreenConfig} />

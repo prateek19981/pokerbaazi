@@ -233,6 +233,8 @@ export const FooterTabsFree: TabItemsData = {
   Winners: FooterTabsMain.Winners,
   Cashier: FooterTabsMain.Cashier,
   More: FooterTabsMain.More,
+  PokerTV: FooterTabsMain.PokerTV,
+  LearnPoker: FooterTabsMain.LearnPoker,
 }
 export const FooterTabsSchool: TabItemsData = {
   Home: {

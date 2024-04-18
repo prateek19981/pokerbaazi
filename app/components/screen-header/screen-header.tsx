@@ -59,15 +59,14 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal, styl
 }
 
 const FreeUserAvatarComponent = observer((props: any) => {
-
   const { styles, onAvatarPress, avatarImage, isUsernameChangeAllowed, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = props
-
   const store = useStores()
   const navigation = useNavigation()
   const { homeScreenBanner } = store.AppBannersStore
+
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` }, true)
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, {}, true, true)
     trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
     homeScreenBanner?.redirectionParams?.redirectionUrl && navigation.navigate('BrowserView', {
       uri: homeScreenBanner.redirectionParams.redirectionUrl,

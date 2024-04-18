@@ -44,8 +44,8 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     },
     showWalletIcon = true
   } = props || {}
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
 
   if (!showBalance) {
@@ -84,7 +84,9 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
   } else {
     return (
       <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.FreeContainer, addChipsButtonStyle]} onPress={addPracticeChips}>
-        <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
+        <View style={styles.ChipIconContainer}>
+          <CustomImage style={styles.ChipIcon} source={images['image_chip_icon']}/>
+        </View>
         <View style={styles.AmountContainer}>
           {
             isBalanceInitiallyFetched

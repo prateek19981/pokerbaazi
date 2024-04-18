@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react'
+import React, { FunctionComponent, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { palette, useTheme } from '@theme'
 
-import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomPressable, CustomText } from '../custom-native-components'
 import { CardView } from '../card-view'
 import { IconAvatar } from '../icon-avatar'
 import { Icon } from '../icon'
@@ -31,8 +31,10 @@ export const ProfileCard: FunctionComponent<ProfileCardProps> = observer((props)
     helperText1 += ` - ${personalInformation.email}`
   }
 
+  const onPressMyInfo = useRef(() => navigation.navigate('DrawerMyInfo')).current
+
   return (
-    <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerMyInfo')} key={'profile-card'}>
+    <CustomPressable onPress={onPressMyInfo} key={'profile-card'}>
       <CardView style={[styles.ProfileContainer, containerStyle]}>
         <View style={styles.ProfileAvatarInformationContainer}>
           <View style={styles.ProfileAvatarContainer}>
@@ -50,6 +52,6 @@ export const ProfileCard: FunctionComponent<ProfileCardProps> = observer((props)
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
         </View>
       </CardView>
-    </CustomTouchableOpacity>
+    </CustomPressable>
   )
 })

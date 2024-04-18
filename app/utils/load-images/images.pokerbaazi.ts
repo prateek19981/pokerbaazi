@@ -958,4 +958,5 @@ export const images = {
   'silver_label': getSource(require('../../screens/money-maker/assets/silver-label.webp')),
   'bronze_label': getSource(require('../../screens/money-maker/assets/bronze-label.webp')),
   'gold_label': getSource(require('../../screens/money-maker/assets/gold-label.webp')),
+  'image_chip_icon': getSource(require('../../components/header-add-cash-button/assets/chip.webp')),
 }

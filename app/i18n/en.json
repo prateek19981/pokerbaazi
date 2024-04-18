@@ -460,7 +460,8 @@
     "searchInputPlaceholder": "Search tournaments...",
     "searchPlaceholderEntries": "Search Player",
     "viewFinishedTour": "VIEW ALL FINISHED TOURNAMENTS",
-    "viewFinishedSNG": "VIEW ALL FINISHED SIT & GO'S"
+    "viewFinishedSNG": "VIEW ALL FINISHED SIT & GO'S",
+    "freeroll": "Free Entry Tournaments"
   },
 
   "tourneyWinnerMessages": {

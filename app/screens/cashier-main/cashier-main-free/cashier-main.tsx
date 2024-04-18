@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-
 import {
   CardView,
   CustomImage,
@@ -19,7 +18,6 @@ import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleve
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
-import { SNACKBAR_STATUS } from '@constants'
 
 import { makeStyles } from './cashier-main.styles'
 
@@ -70,18 +68,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const onWithdrawPress = () => {
     const mobile = store.UserStore.personalInformation.mobile
-
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    if (totalBalance < store.WithDrawStore.minimumWithdrawLimit) {
-      store.ToasterStore.showSnackbar(
-        {
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postWithdrawAmountInsufficientAmount',
-          dynamicValues: { '__AMOUNT__': store.WithDrawStore.minimumWithdrawLimit }
-        })
-    } else {
-      store.AppBannersStore.showBanner(true)
-    }
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` }, true, true)
   }
 
   const onClaimPracticeChipsPress = () => {
@@ -169,7 +156,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
                   : (
                     <>
                       <TinyCarousel items={cashierBanners} from={screenId}/>
-                      <CashBalanceSection/>
+                      {totalBalance >= 10 ? <CashBalanceSection/> : <></>}
                     </>
                     )
               }

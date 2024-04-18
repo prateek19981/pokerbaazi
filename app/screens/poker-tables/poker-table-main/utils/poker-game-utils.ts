@@ -101,7 +101,11 @@ export const PokerGameUtils = {
     let screen = 'HomeCashGames'
     if (gameState) {
       if (gameState.isFreeRollTourney) {
-        screen = 'HomePracticeGames'
+        if (Device.isFree) {
+          screen = 'HomeFreerollGames'
+        } else {
+          screen = 'HomePracticeGames'
+        }
       } else if (gameState.isSng) {
         screen = 'HomeSitAndGo'
       } else if (gameState.isTourney) {
@@ -109,8 +113,12 @@ export const PokerGameUtils = {
       } else if (gameState.isPrivateTable) {
         screen = 'HomePrivateGames'
       } else if (gameState.isPracticeGame) {
-        screen = 'HomePracticeGames'
-        navigationParams.screen = FREEROLL_PRACTICE_TABS.practice.name
+        if (Device.isFree) {
+          screen = 'Home'
+        } else {
+          screen = 'HomePracticeGames'
+          navigationParams.screen = FREEROLL_PRACTICE_TABS.practice.name
+        }
       } else if (gameState.isAllInFold) {
         screen = 'HomeCashGamesAof'
         navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD

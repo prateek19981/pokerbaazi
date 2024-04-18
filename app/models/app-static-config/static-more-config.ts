@@ -67,9 +67,8 @@ export const moreConfig = Device.isFull ? {
     {
       key: 'more-options-1',
       items: [
-        { key: 'how-to-play', title: "How To Play Poker", iconColor: colors.palette.orangeFE, iconName: "more_how_to_play_icon", navigateTo: "BrowserView", navigationParams: { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
+        { key: 'how-to-play', title: "How To Play Poker", iconColor: colors.palette.orangeFE, iconName: "more_how_to_play_icon", navigateTo: "TutorialStartScreen" },
         { key: 'baazi-fair-play', title: "Baazi Fair Play", iconColor: colors.palette.blueAFE, iconName: "more_fairplay_icon", navigateTo: "BrowserView", navigationParams: { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false } },
-        { key: 'poker-school', title: "Poker School", iconColor: colors.palette.purple57, iconName: "more_poker_school_icon", navigateTo: "BrowserView", navigationParams: { uri: Device.isIOS ? config.POKERBAAZI_SCHOOL : config.POKERBAAZI_SCHOOL_PLAY_STORE, title: 'PokerBaazi School', browserRedirection: 'external' } },
       ]
     },
     {

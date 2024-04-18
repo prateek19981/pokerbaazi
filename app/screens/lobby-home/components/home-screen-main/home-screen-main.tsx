@@ -168,7 +168,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       lobby_name: 'Home Screen',
       redirection: data,
       banner_type: sectionName,
-    })
+    }, true, true)
 
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
       bannerName,

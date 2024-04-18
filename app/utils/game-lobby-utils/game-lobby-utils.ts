@@ -10,6 +10,7 @@ import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
 import { RootStore } from '@models'
+import { Device } from '@utils'
 
 interface PracticeTableConfigType {
   configId: number,
@@ -176,7 +177,7 @@ export const GameLobbyUtils = {
     const { isPracticeChipsClaimed, practiceChips } = store.CashierStore
     const { practiceTableConfig } = store.AppStaticConfigStore?.cashGameConfig || {}
     const { autoJoinPracticeTableMinSessionCount, autoJoinPracticeTableMinBuyInAmount } = practiceTableConfig || {}
-    if (appSessionCount <= autoJoinPracticeTableMinSessionCount) {
+    if (Device.isFree || appSessionCount <= autoJoinPracticeTableMinSessionCount) {
       if (practiceChips < autoJoinPracticeTableMinBuyInAmount) {
         if (isPracticeChipsClaimed) {
           navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })

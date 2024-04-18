@@ -158,8 +158,8 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
     if (isTutorialScreen(item)) {
       handleCleverTapEvent(store, source)
     }
-    item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl.trim()
-    const navigationScreen = SCREEN_MAPPING[item.redirectionParams.redirectionUrl] || item.redirectionParams.redirectionUrl
+    const trimmedRedirectionUrl = item.redirectionParams?.["redirectionUrl"]?.trim()
+    const navigationScreen = SCREEN_MAPPING[trimmedRedirectionUrl] || trimmedRedirectionUrl
     navigation.navigate(
       navigationScreen, {
         source,

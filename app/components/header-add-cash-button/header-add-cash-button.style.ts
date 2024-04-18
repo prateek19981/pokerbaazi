@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
 
   Container: {
     borderRadius: 20,
@@ -50,8 +50,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ChipIcon: {
-    width: 23,
-    height: 23,
+    width: 20,
+    height: 20,
+    padding: 4
   } as ViewStyle,
 
   TableRoundButton: {
@@ -62,5 +63,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 20,
     marginLeft: 18,
   } as ViewStyle,
+  ChipIconContainer: {
+    height: 24,
+    width: 24,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle
 
 })

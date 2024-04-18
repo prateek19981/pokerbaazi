@@ -123,7 +123,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 24,
     alignItems: 'center',
     height: 75,
-    // backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HelpIconText: {

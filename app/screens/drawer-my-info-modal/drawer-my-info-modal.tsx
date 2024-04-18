@@ -17,7 +17,7 @@ import { Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, images, Logger, 
 import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
 import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
-import { DrawerMyInfoModalProps, AvatarImageBackgroundProps, FooterProps, ConnectFacebookProps } from './drawer-my-info-modal.props'
+import { DrawerUpdateUserAvatarProps, AvatarImageBackgroundProps, FooterProps, ConnectFacebookProps } from './drawer-my-info-modal.props'
 
 /**
  * Change avatar button
@@ -100,7 +100,8 @@ const ConnectFacebook = React.memo((props: ConnectFacebookProps) => {
 
 const COLUMNS = Math.floor(Device.screenWidth / (AVATAR_BASE_RADIUS + 24))
 
-export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
+export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarProps) => {
+  const { route } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

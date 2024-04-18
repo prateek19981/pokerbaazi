@@ -6,7 +6,7 @@ export const envFree = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBannerFree/',
+    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/v3/free/',
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
@@ -17,15 +17,9 @@ export const envFree = {
   },
 
   APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    configFileName: 'app-static-config-free.json',
-    stagingConfigFileName: 'app-static-config-free.json',
-    timeout: 5000,
-  },
-
-  APP_STATIC_CONFIG_STAGING: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    configFileName: 'app-static-config-free.json',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/v3/free/',
+    configFileName: 'app-static-config.json',
+    stagingConfigFileName: 'app-static-config-staging.json',
     timeout: 5000,
   },
 

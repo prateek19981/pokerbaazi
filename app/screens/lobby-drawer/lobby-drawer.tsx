@@ -90,6 +90,8 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
     onPressNavigateToScreen('DrawerHandHistory')
   }).current
 
+  const onPressHowToPlay = useRef(() => navigation.navigate('TutorialStartScreen')).current
+
   if (!isDrawerOpen) {
     return null
   }
@@ -276,24 +278,13 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           }
           {Device.isFree && (
-            <>
               <CustomTouchableOpacity
                 style={styles.Button}
-                onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' })}
+                onPress={onPressHowToPlay}
               >
                 <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
                 <CustomText style={styles.MenuItemText}>How To Play Poker</CustomText>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={styles.Button}
-                onPress={() =>
-                  Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE).then(() => {})
-                }
-              >
-                <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
-                <CustomText style={styles.MenuItemText}>Poker School</CustomText>
-              </CustomTouchableOpacity>
-            </>
           )}
           {(Device.isFree || Device.isSchool) && (
             <CustomTouchableOpacity
@@ -320,11 +311,15 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
         <SocialMediaIcons/>
 
         <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
-          <View testID='lobby-drawer-chat-with-us' style={styles.HelpIconText}>
-            <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
-            <CustomText style={styles.HelpText}>Chat with us</CustomText>
-            <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
-          </View>
+          {
+            !Device.isFree ? (
+              <View testID='lobby-drawer-chat-with-us' style={styles.HelpIconText}>
+                <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
+                <CustomText style={styles.HelpText}>Chat with us</CustomText>
+                <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
+              </View>
+            ) : <></>
+          }
           <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={openDebugModal} disabled={Device.isRelease}>
             <CustomText style={styles.AppVersionText}>App Version: {PACK_VERSION}</CustomText>
             {Device.isIOS &&

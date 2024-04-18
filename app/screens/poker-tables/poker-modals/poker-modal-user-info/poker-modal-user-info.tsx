@@ -169,7 +169,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const onEditAvatar = useRef(() => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfoModal', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+    navigation.navigate('HomeNavigator', { screen: 'DrawerUpdateUserAvatar', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
   }).current
 
   const onPressShotsLogo = useRef(() => {

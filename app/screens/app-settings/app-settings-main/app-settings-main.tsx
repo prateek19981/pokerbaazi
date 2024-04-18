@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
+import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, CustomPressable } from '@components'
 import { Device, images, parseBool } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
@@ -156,7 +156,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
   const item = menuSection.items[0]
 
   return (
-    <CustomTouchableOpacity onPress={() => handleNavigate(item)} key={item.key}>
+    <CustomPressable onPress={() => handleNavigate(item)} key={item.key}>
       <CardView testID={item.key} style={styles.ProfileContainer}>
         <View style={styles.ProfileAvatarInformationContainer}>
           <View style={styles.ProfileAvatarContainer}>
@@ -174,7 +174,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
         </View>
       </CardView>
-    </CustomTouchableOpacity>
+    </CustomPressable>
   )
 })
 

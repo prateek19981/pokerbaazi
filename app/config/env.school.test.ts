@@ -17,12 +17,6 @@ export const envSchool = {
     timeout: 5000,
   },
 
-  APP_STATIC_CONFIG_STAGING: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-static-config-school.json',
-    timeout: 5000,
-  },
-
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_SCHOOL_TEST',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi School Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School Test',

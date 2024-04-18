@@ -8,7 +8,6 @@ import {
   CustomImage,
   CustomSafeAreaView,
   CustomTouchableOpacity,
-  HeaderAddCashButton,
   IconAvatar,
   LoadProgress,
   OtpView,
@@ -19,7 +18,7 @@ import {
   Icon,
   CustomView,
 } from '@components'
-import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, REDIRECTION_TYPE } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, useTheme } from '@theme'
@@ -510,30 +509,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setIsUpdatingUsername(true)
   }
 
-  const getRightComponent = () => (
-    <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
-    </View>
-  )
-
   const isEmailVerified = !!personalInformation.emailVerified
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      {
-        Device.isFree
-          ? <ScreenHeader
-              rightComponent={getRightComponent()}
-              centerComponent={<></>}
-              avatarImage={avatarImage}
-              activeAvatar={activeAvatar}
-              avatarExternalImage={avatarExternalImage}
-              containerStyle={styles.HeaderContainer}
-              showUsername={false}
-              leftContainerStyle={styles.LeftContainerLarge}
-            />
-          : <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
-      }
+       <ScreenHeader
+         containerStyle={styles.ScreenHeader}
+         title={'My Info'}
+         onBackButtonPress={onBackButtonPress}
+       />
+
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {sendingOTP ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
@@ -552,8 +537,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               <CustomText style={styles.HeadingText}>Personal Information</CustomText>
               <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
                 <View style={styles.AvatarWrapper}>
-                  <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
-                    <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+                  <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerUpdateUserAvatar', { goBackRoute: null })}>
+                  <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
                     <EditAvatarIcon style={styles.AvatarIcon} />
                   </CustomTouchableOpacity>
                   <Field label={'Name'}
@@ -630,11 +615,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         setIsUpdatingPhoneNumber(false)
                       }
                     }} />}
-                <Field label={'Email Address'}
-                  value={personalInformation.email}
-                  actionCompleted={isEmailVerified}
-                  actionText={isEmailVerified ? 'VERIFIED' : 'COMPLETE KYC'}
-                  onPress={() => { !isEmailVerified && navigation.navigate('DrawerKycWrapper') }} />
+                {
+                  !Device.isFree ? (
+                    <Field label={'Email Address'}
+                      value={personalInformation.email}
+                      actionCompleted={isEmailVerified}
+                      actionText={isEmailVerified ? 'VERIFIED' : 'COMPLETE KYC'}
+                      onPress={() => { !isEmailVerified && navigation.navigate('DrawerKycWrapper') }}
+                    />
+                  ) : null
+                }
                 {
                   Device.isFull &&
                   <Field

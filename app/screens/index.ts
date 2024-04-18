@@ -132,6 +132,7 @@ export const AllScreens = [
   'HomePrivateGamesJoinTableModal',
   'HomePrivateGamesCreateTableModal',
   'HomePrivateGamesShareTableModal',
+  'HomeFreerollGames',
 
   // Debug Screens
   'DebugModal',
@@ -222,6 +223,8 @@ const getScreenResource = (key: ScreenType) => {
       return require('./home-private-games/components/create-table/create-table').HomePrivateGamesCreateTableModal
     case 'HomePrivateGamesShareTableModal':
       return require('./home-private-games/components/share-table/share-table').HomePrivateGamesShareTableModal
+    case 'HomeFreerollGames':
+      return require('./home-freeroll-games/home-freeroll-games').HomeFreerollGames
 
     // Others
     case 'PostSignupBonus':

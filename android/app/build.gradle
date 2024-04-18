@@ -478,7 +478,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaazi.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
@@ -496,7 +495,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
       resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
@@ -514,7 +512,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
@@ -533,7 +530,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaaziqa.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
       resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
@@ -556,7 +552,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'

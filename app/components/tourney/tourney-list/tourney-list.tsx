@@ -373,7 +373,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         ListHeaderComponent={HeaderComponent as any}
-        ListFooterComponent={onlyCompleted ? null : FooterComponent}
+        ListFooterComponent={Device.isFree || onlyCompleted ? null : FooterComponent}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

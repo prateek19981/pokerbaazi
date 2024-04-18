@@ -1,4 +1,4 @@
-export interface DrawerMyInfoModalProps {
+export interface DrawerUpdateUserAvatarProps {
   route?: any
 }
 
