@@ -68,7 +68,7 @@ export const LeaderboardInfoType2: React.FunctionComponent<LeaderboardInfoType2P
       refreshUserList(gameType, groupId, filter)
     })()
     return () => {
-      store.LeaderboardStore.resetLeaderboardUser()
+      // store.LeaderboardStore.resetLeaderboardUser()
     }
   }, [])
 
