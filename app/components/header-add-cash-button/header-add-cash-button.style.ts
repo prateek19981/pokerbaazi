@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     marginRight: 5,
     paddingHorizontal: 5,
-    minWidth: 120,
+    minWidth: 100,
   } as ViewStyle,
 
   FreeContainer: {
@@ -26,13 +26,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 20,
     width: 20,
     marginTop: -2,
-    marginEnd: 5,
+    marginLeft: 2,
+    marginRight: 5,
   } as ImageStyle,
 
   AmountContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    minWidth: 60,
   } as TextStyle,
 
   AmountText: {
@@ -42,11 +42,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AddIconWrapper: {
-    borderRadius: 7,
+    borderRadius: 7.5,
     backgroundColor: colors.palette.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 4,
+    marginHorizontal: 4,
   } as ViewStyle,
 
   ChipIcon: {
