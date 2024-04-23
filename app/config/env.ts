@@ -57,45 +57,49 @@ export default {
 
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://msite.pokerbaazi.com/depositwithdrawfaq',
-  HOW_TO_PLAY_POKER: 'https://mobile.pokerbaazi.com/static-web/how-to-play.html',
-  HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+  HOW_TO_PLAY_POKER: 'https://msite.pokerbaazi.com/howtoplay',
+  APT_SPECIAL_SERIES: 'https://msite.pokerbaazi.com/aptindia',
+  BAAZI_FAIR_PLAY: 'https://msite.pokerbaazi.com/fairplay',
+  SATELLITE_EXPLANATION: 'https://msite.pokerbaazi.com/satelite',
+  FTD_BONUS_DETAILS: 'https://msite.pokerbaazi.com/ftdbonus',
+  LEADERBOARD_DETAILS: 'https://msite.pokerbaazi.com/leaderboard',
+  LEADERBOARD_COIN_MSITE: 'https://msite.pokerbaazi.com/coinsdetail',
+  TOURNAMENT_SCHEDULE: 'https://msite.pokerbaazi.com/tschedule',
+  FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
+
   FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
-  APT_SPECIAL_SERIES: 'https://mobile.pokerbaazi.com/static-web/apt-india.html',
+  HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   CHAT_WITH_US: 'https://mobile.pokerbaazi.com/static-web/faq.html',
-  BAAZI_FAIR_PLAY: 'https://mobile.pokerbaazi.com/static-web/fairplay.html',
-  SATELLITE_EXPLANATION: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
-  FTD_BONUS_DETAILS: 'https://mobile.pokerbaazi.com/static-web/ftd-msite.html',
-  LEADERBOARD_DETAILS: 'https://mobile.pokerbaazi.com/static-web/leaderboard-msite.html',
   CHAT_BOT_URL: 'https://mobile.alphabetabox.com/static-web/faq-test.html?username=__USERNAME__&auth_id=__AUTH_ID__&auth_code=__AUTH_CODE__&mobile_no=__MOBILE__&email=__EMAIL__',
   DEPOSIT_SUCCESS_EVENT_URL: 'https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=__DEPOSIT_AMOUNT__&transaction_id=__TRANSACTION_ID__&is_ftd=__IS_FTD__',
-  LEADERBOARD_COIN_MSITE: 'https://mobile.pokerbaazi.com/static-web/coins-msite.html',
-  TOURNAMENT_SCHEDULE: 'https://msite.pokerbaazi.com/tschedule',
+
   // WEBSITE PAGES
   TDS_POLICY: 'https://www.pokerbaazi.com/tds-policy?type=app',
   SECURITY_PRIVACY_POLICY: 'https://www.pokerbaazi.com/privacy-policy?type=app',
   RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification?type=app',
   JOBS: 'https://www.pokerbaazi.com/careers?type=app',
   ABOUT_US: 'https://www.pokerbaazi.com/our-story?type=app',
-  TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
-  TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use?type=app',
   LEGALITY: 'https://www.pokerbaazi.com/legality?type=app',
   SUPPORT: 'https://www.pokerbaazi.com/support?type=app',
-  SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',
   CASH_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/promotions/cash-smash-extreme?type=app',
   TOURNAMENT_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/tournaments?type=app',
-
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
-  TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
-
-  // Payment return url
+  TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
+  RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
 
-  RESPONSIBLE_GAMING_URL: "https://www.pokerbaazi.com/responsible-gaming",
+  // Poker Practice App
+  SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',
+  TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use?type=app',
+
+  // App Status Page
+  SYSTEM_STATUS_URL: 'https://statuspage.pokerbaazi.com',
 
   // APP DEEP-LINKS
   HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',
 
-  // PLAY STORE URLS
+  // Poker School App
+  TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
   POKERBAAZI_SCHOOL_PLAY_STORE: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school',
 
   SUPPORT_CONFIG: {
@@ -107,6 +111,4 @@ export default {
     EMAIL_ID: '__USERID__@mobile.com'
   },
 
-  FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
-  SYSTEM_STATUS_URL: 'https://statuspage.pokerbaazi.com',
 }
