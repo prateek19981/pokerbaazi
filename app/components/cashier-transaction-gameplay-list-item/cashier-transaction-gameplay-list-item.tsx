@@ -10,6 +10,7 @@ import { GAME_ID, GameVariantColorPresets, GameVariants } from '../../constants/
 
 import ClockIcon from './assets/clock-icon.svg'
 import WarningIcom from './assets/warning-icon.svg'
+import { addCommasToNumber } from '@baazi-games/js-common-utils'
 
 export const GameTypeBadge = React.memo(({ gameId = 1, styles, miniGameTypeIds = [] } : { gameId: GAME_ID, styles: { GameTypeBadge, GameTypeBadgeSuperHoldem, GameTypeBadgeText }, miniGameTypeIds?: any }) => {
   let replaceText
@@ -35,10 +36,6 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
 
   const { buyOut, buyIn, netWinnings, amountType, gameProgressStatus } = transaction
 
-  const addIndianLocaleToNumber = (number:number) => {
-    return number.toLocaleString('en-In')
-  }
-
   return (
     <CustomView style={containerStyle}>
       <CustomView style={styles.DetailsContainer}>
@@ -46,11 +43,11 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
           <CustomView style={styles.Heading}>
             <BuyOutIcon style={styles.BuyInIcon} />
             <CustomText style={styles.HeadingText}>{buyOut.action}</CustomText>
-            <CustomText style={[styles.AmountText, buyOut.amount > 0 && styles.BuyOutColor]}>{isNumber(buyOut.amount) ? `${buyOut.amount > 0 ? '+' : ''}${'\u20B9'}${buyOut.amount || 0}` : 'NA'}</CustomText>
+            <CustomText style={[styles.AmountText, buyOut.amount > 0 && styles.BuyOutColor]}>{isNumber(buyOut.amount) ? `${buyOut.amount > 0 ? '+' : ''}${'\u20B9'}${addCommasToNumber(buyOut.amount || 0)}` : 'NA'}</CustomText>
           </CustomView>
           {(!!buyOut.date_time || !!buyOut.closing_balance) && <CustomView style={styles.AmountDetails}>
             <CustomText style={styles.TransactionTimeText}>{buyOut.date_time ? getFormattedDate(buyOut.date_time, DATE_FORMAT.MMM_DD_H_MM_A) : ''}</CustomText>
-            {!!buyOut.closing_balance && <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addIndianLocaleToNumber(buyOut.closing_balance) || 0}</CustomText>}
+            {!!buyOut.closing_balance && <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addCommasToNumber(buyOut.closing_balance) || 0}</CustomText>}
           </CustomView>}
         </CustomView>
       </CustomView>
@@ -59,18 +56,18 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
           <CustomView style={styles.Heading}>
             <BuyInIcon style={styles.BuyInIcon} />
             <CustomText style={styles.HeadingText}>{buyIn.action}</CustomText>
-            <CustomText style={styles.AmountText}>{'-'}{'\u20B9'}{buyIn.amount}</CustomText>
+            <CustomText style={styles.AmountText}>{'-'}{'\u20B9'}{addCommasToNumber(buyIn.amount)}</CustomText>
           </CustomView>
           <CustomView style={styles.AmountDetails}>
             <CustomText style={styles.TransactionTimeText}>{getFormattedDate(buyIn.date_time, DATE_FORMAT.MMM_DD_H_MM_A)}</CustomText>
-            <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addIndianLocaleToNumber(buyIn.closing_balance)}</CustomText>
+            <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addCommasToNumber(buyIn.closing_balance)}</CustomText>
           </CustomView>
         </CustomView>
       </CustomView>
       {gameProgressStatus === 'ended' && <CustomView style={[styles.NetWinningsContainer, Number(netWinnings) > 0 && amountType === 'credit' && styles.NetWinCase]}>
         <CustomText style={[styles.NetWinningsText, Number(netWinnings) > 0 && amountType === 'credit' && styles.NetWinningsTextPositive]}>{'Net Winnings'}</CustomText>
         <CustomText style={[styles.NetWinningsAmount, Number(netWinnings) > 0 && amountType === 'credit' && styles.NetWinningsPositive, Number(netWinnings) > 0 && amountType === 'debit' && styles.NetWinningsNegative]}>
-          {Number(netWinnings) > 0 ? (amountType === 'debit' ? '-' : amountType === 'credit' ? '+' : '') : ''}{'₹'}{netWinnings}
+          {Number(netWinnings) > 0 ? (amountType === 'debit' ? '-' : amountType === 'credit' ? '+' : '') : ''}{'₹'}{addCommasToNumber(netWinnings)}
         </CustomText>
       </CustomView>}
     </CustomView>

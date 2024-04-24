@@ -5,7 +5,21 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
 import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE, downloadFile, fixedToDecimal } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  images,
+  TRACK_EVENTS,
+  DATE_FORMAT,
+  trackCustomEventFB,
+  trackEventFirebasePurchase,
+  trackEventCleverTap,
+  transformDateTime,
+  deeplinkNavigate,
+  REDIRECTION_TYPE,
+  downloadFile,
+  fixedToDecimal,
+  addCommasToNumber,
+} from '@utils'
 import { DIALOG_STATE, SnackbarStatus, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -108,7 +122,7 @@ export const DepositCodeDetails = (props) => {
               <CustomView style={styles.GstBonusAmount}>
                 <CustomText style={styles.GstBonusAmountText}>
                   {'₹'}
-                  {fppBonus > 0 ? Math.round(fppBonus) : Math.round(rcb)}
+                  {addCommasToNumber(fppBonus > 0 ? Math.round(fppBonus) : Math.round(rcb))}
                 </CustomText>
               </CustomView>
             )}

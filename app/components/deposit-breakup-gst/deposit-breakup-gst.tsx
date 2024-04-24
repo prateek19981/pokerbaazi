@@ -9,7 +9,7 @@ import { DownloadIcon, DownloadIconDark } from './assets'
 import CaretRight from '../../screens/cashier-add-cash/components/deposit-dynamic-breakup/assets/caret-right.svg'
 import { TransactionStatus } from '@constants'
 import { fixedToDecimal } from '@baazi-games/js-common-utils'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { addCommasToNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {}, containerStyle }: any) => {
@@ -112,7 +112,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText style={styles.GstApplicable}>
             -{currencySymbol}
-            {gstAmount}
+            {addCommasToNumber(gstAmount)}
           </CustomText>
         </View>
 
@@ -121,7 +121,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText style={styles.LimitedOffer}>
             +{currencySymbol}
-            {amountToBeRefunded}
+            {addCommasToNumber(amountToBeRefunded)}
           </CustomText>
         </View>}
 
@@ -130,7 +130,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           {depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFees}>
             +{currencySymbol}
-            {depositData.processingFeesTotalDisc }
+            {addCommasToNumber(depositData.processingFeesTotalDisc)}
           </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
         </View>
 
@@ -139,7 +139,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText style={styles.GstApplicable}>
             {currencySymbol}
-            {depositData.total }
+            {addCommasToNumber(depositData.total)}
           </CustomText>
         </View>
 
@@ -166,7 +166,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         <View style={styles.FlexGap} />
         <CustomText style={styles.DepositRequested}>
           {currencySymbol}
-          {depositData.depositRequested}
+          {addCommasToNumber(depositData.depositRequested)}
         </CustomText>
       </View>
 
@@ -181,7 +181,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText style={styles.GstApplicable}>
             {currencySymbol}
-            {gstAmount}
+            {addCommasToNumber(gstAmount)}
           </CustomText>
         </CustomView>
         <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
@@ -197,7 +197,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             <View style={styles.FlexGap} />
             <CustomText style={styles.GstApplicable}>
               {currencySymbol}
-              {gstPaid}
+              {addCommasToNumber(gstPaid)}
             </CustomText>
           </CustomView>
         </View>
@@ -213,7 +213,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             <View style={styles.FlexGap} />
             <CustomText style={styles.LimitedOffer}>
               {currencySymbol}
-              {amountToBeRefunded}
+              {addCommasToNumber(amountToBeRefunded)}
             </CustomText>
           </CustomView>
           <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{`Credited to your Deposit balance`}</CustomText>
@@ -231,7 +231,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText numberOfLines={1} style={styles.LimitedOffer}>
             {currencySymbol}
-            {amountToBeRefunded}
+            {addCommasToNumber(amountToBeRefunded)}
           </CustomText>
         </CustomView>
         <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
@@ -262,7 +262,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
 
           <CustomText style={styles.AmountYouWillGet}>
             {' '}{currencySymbol}
-            {amountYouWillGet}
+            {addCommasToNumber(amountYouWillGet)}
           </CustomText>
         </View>
       </CustomLinearGradient>
@@ -279,7 +279,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         {
         depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFees}>
           +{currencySymbol}
-          {depositData.processingFeesTotalDisc}
+          {addCommasToNumber(depositData.processingFeesTotalDisc)}
         </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
       </View>
 
@@ -292,7 +292,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             <View style={styles.FlexGap} />
             <CustomText numberOfLines={1} style={styles.LimitedOffer}>
               -{currencySymbol}
-              {depositData.limitedOffer}
+              {addCommasToNumber(depositData.limitedOffer)}
             </CustomText>
           </View>
         </CustomLinearGradient>
@@ -311,7 +311,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         ) : null}
         <CustomText style={styles.TotalDebited}>
           {currencySymbol}
-          {depositData.total}
+          {addCommasToNumber(depositData.total)}
         </CustomText>
       </View>
     </View>

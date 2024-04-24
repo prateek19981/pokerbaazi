@@ -34,6 +34,7 @@ import {
   images,
   TIME_HANDS,
   addWithDate,
+  convertNumberToCommasKLC,
 } from '@utils'
 import {
   DEPOSIT_FETCH_TIMEOUT,
@@ -192,7 +193,7 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
             <TrophyIcon style={styles.TourneyItemsIcon} />
             <CustomText style={styles.TourneyDetailsValue}>
               {'₹'}
-              {prizePool}
+              {convertNumberToCommasKLC(prizePool)}
             </CustomText>
             <CustomText style={styles.TourneyDetailsSubHeading}>{'Prize Pool'}</CustomText>
           </CustomView>
@@ -211,7 +212,7 @@ const LeaderboardDetails = (props) => {
   return (
     <CustomView style={styles.LeaderBoardDetailsContainer}>
       <CustomView style={styles.TourneyItemsContainer}>
-        <CustomView style={[styles.TourneyItems, styles.TotalEntries]}>
+        <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
           <CoinsIcon style={styles.LBCoinsIcon} />
           <CustomText style={styles.TourneyDetailsValue}>{transactionDetails.myCoins}</CustomText>
           <CustomText style={styles.TourneyDetailsSubHeading}>{'My Coins'}</CustomText>
@@ -223,7 +224,7 @@ const LeaderboardDetails = (props) => {
           <CustomText style={styles.TourneyDetailsSubHeading}>{'My Rank'}</CustomText>
         </CustomView>
         <CustomView style={styles.TourneyItemsGap} />
-        <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
+        <CustomView style={[styles.TourneyItems, styles.MyWinnings]}>
           <MoneyIcon style={styles.LBMoneyIcon} />
           <CustomText style={styles.TourneyDetailsValue}>₹{transactionDetails.amount}</CustomText>
           <CustomText style={styles.TourneyDetailsSubHeading}>{isReward ? 'My Rewards' : 'My Winnings'}</CustomText>
@@ -241,7 +242,7 @@ const LeaderboardDetails = (props) => {
         <CustomView style={[styles.LBSubItems, styles.PrizePool]}>
           <TrophyIcon />
           <CustomView style={styles.LBSubItemDetails}>
-            <CustomText style={styles.TourneyDetailsValue}>₹{transactionDetails.prizePool}</CustomText>
+            <CustomText style={styles.TourneyDetailsValue}>₹{convertNumberToCommasKLC(transactionDetails.prizePool)}</CustomText>
             <CustomText style={styles.TourneyDetailsSubHeading}>{'Prize Pool'}</CustomText>
           </CustomView>
         </CustomView>
@@ -289,14 +290,14 @@ const GameplayStackResetDetails = (props) => {
             <CustomText style={styles.HeadingText}>{item.action}</CustomText>
             <CustomText style={styles.AmountText}>
               {`${item.amount > 0 ? (item.type === 'buy_in' ? '-' : '+') : ''}₹`}
-              {item.amount}
+              {addCommasToNumber(item.amount)}
             </CustomText>
           </CustomView>
           <CustomView style={styles.AmountDetails}>
             <CustomText style={styles.TransactionTimeText}>{item.date_time}</CustomText>
             <CustomText style={styles.ProcessingFeeText}>
               {'Closing balance ₹'}
-              {item.closing_balance}
+              {addCommasToNumber(item.closing_balance)}
             </CustomText>
           </CustomView>
         </CustomView>
@@ -352,7 +353,7 @@ const WithdrawalBreakup = ({ transaction, status }) => {
     <CustomView style={styles.WithdrawBreakupContainer}>
       <CustomView style={styles.WithdrawRequestedContainer}>
         <CustomText style={styles.WithdrawBreakupKey}>{'Withdrawal Requested'}</CustomText>
-        <CustomText style={styles.WithdrawBreakupValue}>₹{transaction.amount}</CustomText>
+        <CustomText style={styles.WithdrawBreakupValue}>₹{addCommasToNumber(transaction.amount)}</CustomText>
       </CustomView>
       <CustomView style={styles.WithdrawBreakupDetailsContainer}>
         <CustomView style = {styles.DeductionContainer}>
@@ -365,14 +366,15 @@ const WithdrawalBreakup = ({ transaction, status }) => {
           } withdrawal fee ${transaction.feeRate ? '@' + transaction.feeRate + '%' : ''}`}</CustomText>
           <CustomText style={styles.WithdrawBreakupValue}>
             {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && (
-              <CustomText style={styles.FeeRefunded}>{`-₹${addCommasToNumber(transaction.feeAmount)}`}</CustomText>
+              <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeAmount}`}</CustomText>
             )}
             {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Free'}</CustomText>}
-            {Number(transaction.feeDeducted) > 0 && (
-              <CustomText style={!!transaction.isRefunded && styles.FeeRefunded}>{`-₹${addCommasToNumber(
-                transaction.feeDeducted,
-              )}`}</CustomText>
-            )}
+            {Number(transaction.feeDeducted) > 0 &&
+              (transaction.isRefunded ? (
+                <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeDeducted}`}</CustomText>
+              ) : (
+                <CustomText>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>
+              ))}
             {!!transaction.isRefunded && Number(transaction.feeDeducted) > 0 && (
               <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>
             )}
@@ -381,7 +383,7 @@ const WithdrawalBreakup = ({ transaction, status }) => {
         <CustomView style={styles.TaxesContainer}>
           <CustomText style={styles.WithdrawBreakupKey}>{transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? 'TDS Applicable' : 'TDS Deducted' }</CustomText>
           <CustomText style={styles.WithdrawBreakupValue}>
-            {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? "To be calculated" : transaction.tdsDeducted > 0 ? '- ₹' + transaction.tdsDeducted : ' ₹' + transaction.tdsDeducted }
+            {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? "To be calculated" : transaction.tdsDeducted > 0 ? '- ₹' + addCommasToNumber(transaction.tdsDeducted) : ' ₹' + addCommasToNumber(transaction.tdsDeducted) }
           </CustomText>
         </CustomView>
         {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? <CustomView style={styles.TdsApplicable}>
@@ -404,7 +406,7 @@ const WithdrawalBreakup = ({ transaction, status }) => {
       </CustomView>
       <CustomView style={styles.TotalAmountContainer}>
         <CustomText style={styles.TotalAmountPaidText}>{isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === Mode.instant ? 'Net Paid' : "Net Payable"}</CustomText>
-        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? <CustomText style = {styles.ToBeCalculatedText}>To be calculated </CustomText> : <CustomText style={styles.TotalAmountPaidValueText}>₹{transaction.creditedAmount}</CustomText>}
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? <CustomText style = {styles.ToBeCalculatedText}>To be calculated </CustomText> : <CustomText style={styles.TotalAmountPaidValueText}>₹{addCommasToNumber(transaction.creditedAmount)}</CustomText>}
       </CustomView>
 
       {transaction.withdrawType === WithdrawalType.INSTANT && (
@@ -432,7 +434,7 @@ const BonusRewardDetails = (props) => {
     } else if (subTypeKey === 'mission') {
       return { title: 'Mission name', value: source }
     } else if (subTypeKey === 'deposit' && transactionType !== TransactionType.DEPOSIT) {
-      return { title: 'Applied Promo code', value: source, extra: { title: 'Deposited amount', value: '\u20B9' + depositAmount } }
+      return { title: 'Applied Promo code', value: source, extra: { title: 'Deposited amount', value: '\u20B9' + addCommasToNumber(depositAmount) } }
     }
     return null
   }

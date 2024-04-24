@@ -348,6 +348,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.redFFF
   },
 
+  MyWinnings: {
+    backgroundColor: colors.palette.greenF9
+  },
+
   TicketContainer: {
     marginTop: 16,
     padding: 5
