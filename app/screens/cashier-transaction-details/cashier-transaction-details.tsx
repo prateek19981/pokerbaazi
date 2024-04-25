@@ -62,7 +62,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       if (transactionType) {
         setIsLoading(true)
         const { msg: result, error } = await store.WalletTransactionStore.fetchTransactionDetails(transactionType, transaction.transId, transaction.subTypeKey, transaction.date, transaction.recordId)
-        setTransactionDetails(result)
+        setTransactionDetails({ ...result, subTypeKey: result.subTypeKey || transaction.subTypeKey })
         setDetailApiError(error)
         setIsLoading(false)
       }
@@ -365,7 +365,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
                 tag={'CashierTransactionTourneyDetailsUnavailable'}
                 isVisible={isVisibleTourneyDetailsUnavailable}
                 closeModal={closeTourneyDetailsUnavaiableModal}
-                message={'Previously applied tournament ticket has expired and is no longer available'}
+                message={'This tournament no longer exists.'}
                 onProceed={closeTourneyDetailsUnavaiableModal}
                 proceedText={'Okay'}
               />
