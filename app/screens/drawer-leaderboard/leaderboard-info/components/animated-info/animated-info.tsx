@@ -33,7 +33,7 @@ export const AnimatedInfo = React.memo(
       if (animated) {
         width.value = withDelay(
           500,
-          withTiming(Device.screenWidth * 0.72, {}, () => {
+          withTiming(Device.screenWidth * 0.67, {}, () => {
             width.value = withDelay(3000, withTiming(0, { duration: 200 }))
           }),
         )
