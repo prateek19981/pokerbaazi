@@ -80,6 +80,10 @@ const authInstance = () => ({
   isDeviceParamsAllowed: true,
   referralCode: '',
   autoOpenTrueCallerModal: true,
+  ogeLoginError: {
+    isError: false,
+    errorMessage: ""
+  },
 })
 
 const authViews = (self: any) => ({
@@ -184,6 +188,27 @@ const authSessionActions = (self: any) => ({
       self.totalPlayersOGE = value
     }
   },
+
+  setOGELoginError: (value: boolean, message: string) => {
+    self.ogeLoginError = {
+      isError: value,
+      errorMessage: message
+    }
+  },
+
+  checkSessionAndLocation: flow(function* () {
+    const checkSession = yield self.checkPokerSession(true, true)
+    if (checkSession?.networkError) {
+      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.noInternetAvailable2`))
+    } else if (!checkSession?.success) {
+      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
+    } else if (checkSession?.success) {
+      self.setOGELoginError(false, '.')
+      !Device.isDebug && Device.isFull && self.checkUserLocation()
+    } else {
+      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
+    }
+  }),
 
   getTotalPlayersNGE: flow(function* () {
     const gameData = yield Firestore.getGlobalGameData()

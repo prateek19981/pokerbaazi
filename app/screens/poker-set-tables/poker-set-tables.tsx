@@ -226,5 +226,9 @@ export const PokerSetTables = observer(() => {
     })()
   }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
 
+  useEffect(() => {
+    store.PokerTables.getUserJoinedRooms()
+  }, [])
+
   return null
 })

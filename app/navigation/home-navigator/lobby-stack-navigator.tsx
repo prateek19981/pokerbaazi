@@ -16,11 +16,11 @@ import {
   BonusModal,
   CashierPaymentPending,
   EnableNotification,
+  IOGEAuthorizationRef,
   MissionsDailyTaskModal,
+  OGEAuthorization,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
-  ScreenBlockerLobby,
-  ScreenBlockerLobbyType,
   ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -103,7 +103,7 @@ const AppModals = observer(() => {
   const { isBiometricVerified } = store.BiometricsStore
 
   const blockerRef = useRef<ScreenBlockerType>(null)
-  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
+  const blockerLobbyRef = useRef<IOGEAuthorizationRef>(null)
 
   const show = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(true)).current
 
@@ -143,7 +143,7 @@ const AppModals = observer(() => {
             <UsernameUpdateModal />
             <UsernameUpdateConfirmationModal/>
             <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
-            <ScreenBlockerLobby ref={blockerLobbyRef} />
+            <OGEAuthorization ref={blockerLobbyRef} />
             <Screens.PokerSetTables />
             <VideoHome />
             <PersonalisedTargetsMilestoneAchievedModal />
@@ -159,7 +159,6 @@ const AppModals = observer(() => {
         ) : null
       }
       <AppBlockModal />
-      <Screens.AuthorizationGame />
       <Screens.AuthorizationBiometrics />
     </>
   )

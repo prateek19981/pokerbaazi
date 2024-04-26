@@ -2,30 +2,23 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
-export const BAR_HEIGHT = 44
-export const FOOTER_HEIGHT = Device.isIOS ? 44 : 58
-export const INSET_BOTTOM = Device.isIOS ? Device.insetBottom : 0
+const BAR_HEIGHT = 44
+const INSET_BOTTOM = Device.isIOS ? Device.insetBottom : 0
 
 export const styles = StyleSheet.create({
+
   Container: {
     position: 'absolute',
     left: 0,
-    flex: 1,
+    right: 0,
     bottom: 0,
-    width: Device.screenWidth,
     alignItems: 'center',
-    justifyContent: 'flex-start',
     paddingHorizontal: 16,
     backgroundColor: colors.palette.red56,
-    height: BAR_HEIGHT,
-  } as ViewStyle,
-
-  InnerContainer: {
-    width: '100%',
-    height: BAR_HEIGHT,
-    alignItems: 'center',
+    height: BAR_HEIGHT + INSET_BOTTOM,
     justifyContent: 'space-between',
     flexDirection: 'row',
+    paddingBottom: INSET_BOTTOM,
   } as ViewStyle,
 
   LottieTextContainer: {
@@ -42,14 +35,32 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BlockerMessage: {
+    flex: 1,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    marginLeft: 10,
+    marginHorizontal: 10,
   } as TextStyle,
 
   ActivityIndicator: {
     marginLeft: 10,
-  }
+  },
+
+  ButtonContainerSecondary: {
+    height: 30,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: colors.palette.white,
+    borderWidth: 1,
+    flexDirection: 'row',
+    width: 60,
+  } as ViewStyle,
+
+  ButtonText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  } as TextStyle,
 
 })

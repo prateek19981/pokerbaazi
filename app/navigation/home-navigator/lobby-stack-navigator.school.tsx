@@ -6,8 +6,8 @@ import {
   ActiveTableBadge,
   AppBlockModal,
   BannerModal,
-  ScreenBlockerLobby,
-  ScreenBlockerLobbyType,
+  IOGEAuthorizationRef,
+  OGEAuthorization,
   ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -45,7 +45,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool
 export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
-  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
+  const blockerLobbyRef = useRef<IOGEAuthorizationRef>(null)
 
   const show = useRef(() => {
     blockerLobbyRef.current?.setIsBlockerVisible(true)
@@ -136,9 +136,8 @@ export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((pro
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal />
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
-      <ScreenBlockerLobby ref={blockerLobbyRef} />
+      <OGEAuthorization ref={blockerLobbyRef} />
       <Screens.PokerSetTables />
-      <Screens.AuthorizationGame />
       <VideoHome />
     </>
   )

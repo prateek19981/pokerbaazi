@@ -398,7 +398,7 @@ export const images = {
   'image_satellite_step_satty': getSource(require('../../screens/home-tourney-satellite-explanation/assets/step-satty.webp')),
   'image_satellite_tickets': getSource(require('../../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
   'image_satellite_multi_flight': getSource(require('../../screens/home-tourney-satellite-explanation/assets/multi-flight.webp')),
-  'image_no_internet_icon': getSource(require('../../components/screen-blocker-lobby/assets/no-internet.webp')),
+  'image_no_internet_icon': getSource(require('../../components/oge-authorization/assets/no-internet.webp')),
   'image_bulb': getSource(require('../../components/screen-blocker/assets/bulb.webp')),
   'baazi_fair_play': getSource(require('../../components/screen-blocker/assets/baazi-fair-play.webp')),
   'image_zoom_list': getSource(require('../../screens/home-cash-games/assets/zoom-card-icon.png')),
