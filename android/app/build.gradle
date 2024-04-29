@@ -699,7 +699,7 @@ dependencies {
 
   // Clevertap dependencies
   implementation 'com.clevertap.android:push-templates:1.2.3'
-  implementation 'com.clevertap.android:clevertap-android-sdk:5.2.1'
+  implementation 'com.clevertap.android:clevertap-android-sdk:6.2.1'
   implementation 'com.google.android.gms:play-services-base:18.2.0'
   implementation 'com.google.firebase:firebase-messaging:23.4.0'// No version!
   // Import the BoM for the Firebase platform

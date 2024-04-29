@@ -645,10 +645,10 @@ PODS:
   - BranchSDK (3.4.1)
   - BVLinearGradient (2.8.3):
     - React-Core
-  - CleverTap-iOS-SDK (5.2.1):
+  - CleverTap-iOS-SDK (6.2.1):
     - SDWebImage (~> 5.11)
-  - clevertap-react-native (1.2.1):
-    - CleverTap-iOS-SDK (= 5.2.1)
+  - clevertap-react-native (2.2.1):
+    - CleverTap-iOS-SDK (= 6.2.1)
     - React-Core
   - CocoaAsyncSocket (7.6.5)
   - CocoaLumberjack (3.8.5):
@@ -2107,8 +2107,8 @@ SPEC CHECKSUMS:
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
   BranchSDK: e674e6c93ae509e9f12472a0dd060be1db821cfe
   BVLinearGradient: 880f91a7854faff2df62518f0281afb1c60d49a3
-  CleverTap-iOS-SDK: 183b2f5c52ecfcb0d4cc97e0cdfcf080562026f3
-  clevertap-react-native: a98a5d6decf8689f084f7a37ec069861d9fd9dda
+  CleverTap-iOS-SDK: 78ea6d752d84918f0426f7b3959777d862bcb348
+  clevertap-react-native: 34c3acaf46e7f8cd4f349dd5a1f851580d410be3
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
   CodePush: dce1b253fde81078249ea9cd4b948e4ac7b761a9
