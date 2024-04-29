@@ -311,7 +311,7 @@ const leaderboardActions = (self) => ({
             if (item.startDate && item.endDate) {
               const startTime = item.startTime ?? '12:00:00'
               const endTime = item.endTime ?? '23:59:59'
-              const currentDate = getDateInUTC(new Date(), true)
+              const currentDate = getDateInUTC(new Date())
               const startDate = getDateInUTC(new Date(`${item.startDate} ${startTime}`))
               const endDate = getDateInUTC(new Date(`${item.endDate} ${endTime}`))
               if (checkDateInBetween(startDate, endDate, currentDate)) {

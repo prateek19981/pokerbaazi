@@ -130,7 +130,7 @@ export const LeaderboardListFilterModel = types
     getActivePromotion(promotionData) {
       const getActiveIndex = promotionData?.findIndex((promotions) => {
         const { promotionStartDate, promotionEndDate } = promotions
-        const currentDate = getDateInUTC(new Date(), true)
+        const currentDate = getDateInUTC(new Date())
         const startDate = getDateInUTC(new Date(promotionStartDate))
         const endDate = getDateInUTC(new Date(promotionEndDate))
         return checkDateInBetween(startDate, endDate, currentDate)
@@ -219,7 +219,7 @@ export const LeaderboardListFilterModel = types
         isActive: false,
       }
 
-      const currentDate = getDateInUTC(new Date(), true)
+      const currentDate = getDateInUTC(new Date())
       const startDate = getDateInUTC(new Date(promotionStartDate))
       const endDate = getDateInUTC(new Date(promotionEndDate))
       promotionData['isActive'] = checkDateInBetween(startDate, endDate, currentDate)
