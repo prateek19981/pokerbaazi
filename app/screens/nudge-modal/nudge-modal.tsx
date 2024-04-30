@@ -177,7 +177,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
       transaction,
       transactionType: transaction?.transactionType as TransactionType,
       statusConfig,
-      status: transaction?.paymentStatus.toUpperCase(),
+      status: transaction?.paymentStatus?.toUpperCase(),
       amount: transaction?.amount,
       onRevert: () => {},
       feeRefundTime: item?.feeRefundTime
@@ -387,7 +387,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
                   isFailed={isFailed}
                   isSuccess={isSuccess}
                   isPending={isPending}
-                  status={paymentStatus.toUpperCase()}
+                  status={paymentStatus?.toUpperCase()}
                 />
                 {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud && (
                   <View>
