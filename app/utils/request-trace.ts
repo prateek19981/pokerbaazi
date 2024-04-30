@@ -53,7 +53,7 @@ class RequestTrace {
     }
   }
 
-  startTrace = async (requestUrlWithoutQuery: string, attributes: ObjectType) => {
+  startTrace = async (requestUrlWithoutQuery: string, attributes?: ObjectType) => {
     try {
       const requestTrace = perf().newTrace(requestUrlWithoutQuery)
       await requestTrace.start()
@@ -77,7 +77,7 @@ class RequestTrace {
     return null
   }
 
-  endTrace = async (requestTrace: FirebasePerformanceTypes.Trace, attributes: ResponseAttributes) => {
+  endTrace = async (requestTrace: FirebasePerformanceTypes.Trace, attributes?: ResponseAttributes) => {
     try {
       attributes?.extraParams && this.addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
       await requestTrace.stop()

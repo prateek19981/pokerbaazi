@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeEventSubscription, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -7,6 +7,7 @@ import {
   AndroidUtils,
   deeplinkNavigate,
   Device,
+  ExpoAudioPlayer,
   getAppInstanceId,
   initBranch,
   initPlotline,
@@ -46,7 +47,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-  const { fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
+  const { homeMusicConfig, fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
   const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
@@ -91,6 +92,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }
 
+  const playHomeMusic = useCallback(() => {
+    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl) {
+      ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, true)
+    }
+  }, [homeMusicConfig])
+
   const onBackPress = useRef(() => {
     if (isExitingApp.current) {
       BackHandler.exitApp()
@@ -113,6 +120,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       if (isBiometricVerified) {
+        playHomeMusic()
         trackScreenView('Home')
         branchUnsubscribe.current = await initBranch(navigation, store)
 

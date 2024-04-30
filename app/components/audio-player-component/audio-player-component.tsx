@@ -175,6 +175,6 @@ export const CustomAudio = {
 }
 
 CustomAudio.Manager.setAudioModeAsync({
-  playsInSilentModeIOS: true,
+  playsInSilentModeIOS: false,
   interruptionModeIOS: InterruptionModeIOS.MixWithOthers,
 })

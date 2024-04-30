@@ -6,9 +6,9 @@ const AudioPlayer = {
 
   playerInstance,
 
-  load: async (audioUrl: string, isLooping :boolean) => {
+  load: async (audioUrl: string, isLooping = false, autoPlay = false) => {
     if (!loadedSounds[audioUrl]) {
-      loadedSounds[audioUrl] = await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: false, isLooping })
+      loadedSounds[audioUrl] = await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: autoPlay, isLooping })
     }
     return loadedSounds[audioUrl]
   },

@@ -61,6 +61,7 @@ import { notificationConfig } from './notification-config'
 import { badBeatCounterConfig } from './bad-beat-counter-config'
 import { gameAllConfig } from './game-all-config'
 import { bottomTabsConfig } from './bottom-tabs-config'
+import { homeMusicConfig } from './static-home-music-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
@@ -133,7 +134,8 @@ export const AppStaticConfigData = {
   badBeatCounterConfig,
   gameAllConfig,
   pokerTvConfig,
-  facebookPictureConfig
+  facebookPictureConfig,
+  homeMusicConfig
 }
 
 export enum AppTheme {
@@ -243,6 +245,8 @@ const staticConfigActions = (self) => ({
         if (data.pokerTvConfig) self.pokerTvConfig = data.pokerTvConfig
 
         if (data.facebookPictureConfig) self.facebookPictureConfig = data.facebookPictureConfig
+
+        if (data.homeMusicConfig) self.homeMusicConfig = data.homeMusicConfig
 
         const homeConfig = data.homeConfig
 
@@ -402,7 +406,8 @@ export const AppStaticConfigModel = types
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
     pokerTvConfig: types.frozen<any>(AppStaticConfigData.pokerTvConfig),
-    facebookPictureConfig: types.frozen<any>(AppStaticConfigData.facebookPictureConfig)
+    facebookPictureConfig: types.frozen<any>(AppStaticConfigData.facebookPictureConfig),
+    homeMusicConfig: types.frozen<any>(AppStaticConfigData.homeMusicConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
