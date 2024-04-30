@@ -1,18 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Keyboard, View } from 'react-native'
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
 
 import {
-  AppLogo,
+  CustomFastText,
   CustomImage,
   CustomKeyboardAvoidingView,
   CustomPressable,
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
-  ReanimatedCustomImage,
   ScreenHeader,
   TruecallerAuth,
 } from '@components'
@@ -37,6 +36,7 @@ import { config } from '@config'
 import { translate } from '@translate'
 
 import { styles } from './guest-login-mobile-number.styles'
+import { getImage } from '@assets'
 
 interface Props {
   navigation: any
@@ -261,8 +261,13 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
-            <ReanimatedCustomImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, imageStyle]} />
-            <AppLogo containerStyle={[styles.TitleLogo, imageLogoStyle]} animated={true} />
+            <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
+              <CustomImage resizeMode={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
+            </Reanimated.View>
+            <Reanimated.View style={[styles.TitleLogoContainer, imageLogoStyle]}>
+              <CustomImage resizeMode={'contain'} source={images.logo_pb_white_white} style={styles.TitleLogo} />
+              <CustomFastText style={styles.SubLogoText}>India's Biggest Poker Platform</CustomFastText>
+            </Reanimated.View>
           </CustomTouchableOpacity>
 
           {

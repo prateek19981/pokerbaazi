@@ -19,5 +19,4 @@ export const remoteImages = {
 export const images = {
   ...remoteImages,
   'image_app_launch_splash_placeholder': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image-free.webp')),
-  'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
 }

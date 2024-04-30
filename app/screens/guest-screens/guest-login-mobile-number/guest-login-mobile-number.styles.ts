@@ -7,18 +7,25 @@ const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.inset
 const BORDER_RADIUS = 12
 const BUTTON_HEIGHT = 54
 
+const LOGO_WIDTH = 200
+const LOGO_HEIGHT = LOGO_WIDTH / (863 / 240)
+
 export const styles = StyleSheet.create({
   BackgroundImageContainer: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.screenBackgroundColorGuest,
+    backgroundColor: colors.palette.blue04,
   } as ViewStyle,
 
   LoginContainer: {
     minHeight: Device.isIOS ? 200 : 200,
     borderTopRightRadius: 40,
     borderTopLeftRadius: 40,
-    backgroundColor: colors.palette.black2EE6,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderColor: colors.palette.blue48,
+    backgroundColor: colors.modalBackgroundColor,
     paddingHorizontal: 30,
     paddingTop: PADDING_TOP,
     paddingBottom: PADDING_BOTTOM,
@@ -141,9 +148,9 @@ export const styles = StyleSheet.create({
 
   BgImageContainer: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
-  },
+  } as ViewStyle,
 
   BgImage: {
     width: 175,
@@ -154,13 +161,29 @@ export const styles = StyleSheet.create({
     marginTop: -150,
   } as ViewStyle,
 
+  BrandLogoContainer: {
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  } as ViewStyle,
+
   TitleImage: {
     height: '85%',
     width: '100%',
   },
 
-  TitleLogo: {
+  TitleLogoContainer: {
     position: 'absolute',
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TitleLogo: {
+    height: LOGO_HEIGHT,
+    width: LOGO_WIDTH,
   },
 
   MainLogo: {

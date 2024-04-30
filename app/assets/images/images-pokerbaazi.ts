@@ -13,6 +13,7 @@ export const AllImages = [
 
   'speedometer_needle',
   'down_triangle_filled',
+  'shahid_cards_pb_logo',
 
   'rabbit_icon',
 ] as const
@@ -30,6 +31,7 @@ const getImageResource = (key: ImageType) => {
     case 'bbc_circular_bg': return getSource(require('./bbc/bbc-circular-bg.webp'))
     case 'down_triangle_filled': return getSource(require('./others/down-triangle-filled.webp'))
     case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
+    case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
     case 'rabbit_icon': return getSource(require('./others/rabbit-icon.webp'))
     default:
       return null

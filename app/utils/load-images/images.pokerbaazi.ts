@@ -451,7 +451,6 @@ export const images = {
   'image_heads_up_tag_dark': getSource(require('../../screens/home-cash-games-item-modal/assets/heads-up-tag-dark.webp')),
 
   'secure_check': getSource(require('../../screens/guest-screens/guest-login-credentials/assets/secure_check.png')),
-  'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
   'update_username_background': getSource(require('../../components/update-username-banner/assets/update-username-background.webp')),
   'update_username_avatar_background': getSource(require('../../components/update-username-banner/assets/update-username-avatar-background.webp')),
   'username_update_success': getSource(require('../../screens/guest-screens/guest-reset-password-success/assets/verified.png')),
