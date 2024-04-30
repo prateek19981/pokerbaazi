@@ -18,7 +18,6 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  'image_app_launch_splash_placeholder': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image-school.webp')),
   'image_quiz_placeholder': getSource(require('../../components/poker-school-quiz-card/assets/quiz.png')),
 
   'image_filled_star': getSource(require('../../screens/poker-school-video-player/assets/star-filled.png')),

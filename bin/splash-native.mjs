@@ -5,7 +5,7 @@ import path from 'path'
 import chalk from 'chalk'
 
 const __dirname = path.dirname('./') + '/new-poker-base'
-const sourceSplashScreen = path.resolve(__dirname, '../assets/splash-screen.png')
+const sourceSplashScreen = path.resolve(__dirname, '../assets/splash-screen.webp')
 const sourceSchoolSplashScreen = path.resolve(__dirname, '../assets/splash-screen-school.png')
 const sourceFreeSplashScreen = path.resolve(__dirname, '../assets/splash-screen-free.png')
 
