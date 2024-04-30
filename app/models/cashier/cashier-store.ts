@@ -1,6 +1,6 @@
 import { cast, flow, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE, NUDGE_INITIATED_DATE, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
+import { DIALOG_STATE, NUDGE_INITIATED_DATE, NUDGE_TYPES, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
 import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -53,7 +53,9 @@ export const CashierModel = types
     depositTransactionData: {},
     withdrawTransactionData: {},
     fyTdsSettlementSummary: null,
-    tdsDeductionDetailsFetched: false
+    tdsDeductionDetailsFetched: false,
+    txnNudgesFetched: false
+
   }))
   .actions((self) => ({
     updateDepositTransactionIds: (ids) => {
@@ -258,6 +260,8 @@ export const CashierModel = types
       self.withdrawTransactionIds = cast([])
       self.withdrawTransactionData = {}
       self.depositTransactionData = {}
+      self.tdsDeductionDetailsFetched = false
+      self.txnNudgesFetched = false
     },
   }))
   .actions((self) => ({
@@ -392,13 +396,14 @@ export const CashierModel = types
           const depositResult = yield Api.getPaymentStatus(depositPayload)
           depositResult.msg.forEach(transaction => {
             if (transaction?.createdDate > nudgeDate) {
-              depositTransaction[transaction.txnid] = { ...self.depositTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.DEPOSIT }
+              depositTransaction[transaction.txnid] = { ...self.depositTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.DEPOSIT, nudgeType: NUDGE_TYPES.TXN_NUDGE }
               if (depositTransaction[transaction.txnid].paymentStatus !== self.depositTransactionData[transaction.txnid]?.paymentStatus) {
                 updateData = true
               }
             }
           })
           if (updateData && (Object.keys(self.depositTransactionData).length > 0 || Object.keys(self.withdrawTransactionData).length > 0)) {
+            self.txnNudgesFetched = true
             self.depositTransactionData = depositTransaction
           }
         }
@@ -408,7 +413,7 @@ export const CashierModel = types
           let updateData = false
           result.msg.forEach(transaction => {
             if (transaction?.createdDate > nudgeDate) {
-              withdrawTransaction[transaction.txnid] = { ...self.withdrawTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.WITHDRAWALS }
+              withdrawTransaction[transaction.txnid] = { ...self.withdrawTransactionData[transaction.txnid], ...transaction, transactionType: TransactionType.WITHDRAWALS, nudgeType: NUDGE_TYPES.TXN_NUDGE }
               if (withdrawTransaction[transaction.txnid].paymentStatus !== self.withdrawTransactionData[transaction.txnid]?.paymentStatus ||
                 withdrawTransaction[transaction.txnid].isRefunded !== self.withdrawTransactionData[transaction.txnid]?.isRefunded) {
                 updateData = true
@@ -416,10 +421,12 @@ export const CashierModel = types
             }
           })
           if (updateData && (Object.keys(self.withdrawTransactionData).length > 0 || Object.keys(self.depositTransactionData).length > 0)) {
+            self.txnNudgesFetched = true
             self.withdrawTransactionData = withdrawTransaction
           }
         }
         if (Object.keys(self.withdrawTransactionData).length === 0 && Object.keys(self.depositTransactionData).length === 0) {
+          self.txnNudgesFetched = true
           self.depositTransactionData = depositTransaction
           self.withdrawTransactionData = withdrawTransaction
         }

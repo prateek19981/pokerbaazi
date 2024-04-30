@@ -4,18 +4,6 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
 
-  CarousalContainer: {
-    position: 'absolute',
-    bottom: Device.isIOS ? Device.insetBottom + 45 : 58,
-  } as ViewStyle,
-
-  PaginationDots: {
-    position: 'absolute',
-    bottom: 4,
-    right: 0,
-    left: 0
-  } as ViewStyle,
-
   Timer: {
     color: colors.palette.white,
     fontSize: 16,

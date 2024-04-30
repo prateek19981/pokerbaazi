@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
+import React, { ReactElement, useEffect, useRef, useState } from 'react'
+import { Animated, TextStyle, View } from 'react-native'
 
 import { useTheme } from '@theme'
 import { DATE_FORMAT, TIME_HANDS, addWithDate, formatDate, transformDateTime } from '@utils'
 
-import { CustomShadowedView, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomFastText, CustomShadowedView, CustomTouchableOpacity } from '../custom-native-components'
 import RightArrow from './assets/chevron-right.svg'
 import Cross from './assets/cross.svg'
 import DateContainer from './assets/date-container.svg'
@@ -13,20 +13,28 @@ import TimerContainer from './assets/timer-container.svg'
 import { makeStyles } from './nudgeV2.style'
 
 import { TransactionType, WithdrawalType } from '@constants'
-import moment from 'moment'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 interface NudgeProps {
-  carousalVisible: boolean
+  carousalVisible?: boolean
   title: string
   actionText: string
   containerStyle?: any
   showLoader?: boolean
   onContainerPress?: () => void
   onClose?: () => void
-  revertTab?: boolean
   pendingTransaction?: any
-  onRevert: FunctionType
+  LeftIconComponent?: () => ReactElement
+  showDetailArrow?: boolean
+  transactionTimeout?: boolean
+  processedDate?: string
+  description?: string
+  txnNudge?: boolean
+  ActionComponent?: () => ReactElement
+  showActionItem?: boolean
+  showDismissIcon?: boolean
+  onActionItemPress?: () => void
+  actionTextStyle?: TextStyle
 }
 
 const NudgeTimerPlaceholder = ({ styles }) => {
@@ -50,21 +58,35 @@ const NudgeLoader = ({ styles }) => {
   )
 }
 
-function standardTimeout(processedDate, currentDate): boolean {
-  return processedDate <= currentDate
-}
-
 export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
-  const { carousalVisible, title, actionText, containerStyle, showLoader, onContainerPress, onClose, revertTab, pendingTransaction } = props
+  const {
+    carousalVisible = false,
+    title,
+    actionText,
+    containerStyle,
+    showLoader,
+    onContainerPress,
+    onClose,
+    pendingTransaction,
+    LeftIconComponent,
+    showDetailArrow = false,
+    transactionTimeout,
+    processedDate,
+    description,
+    txnNudge = false,
+    ActionComponent,
+    showDismissIcon = true,
+    showActionItem = false,
+    onActionItemPress,
+    actionTextStyle,
+  } = props
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(carousalVisible, colors, isDark, revertTab, pendingTransaction?.processType === WithdrawalType.INSTANT)
+  const styles = makeStyles(carousalVisible, colors, isDark, pendingTransaction?.processType === WithdrawalType.INSTANT)
   const date = pendingTransaction?.createdDate
   const transactionDate = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMM)
   const transactionTime = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
   const transactionDateAndTime = `${transactionDate} ${transactionTime}`
 
-  const processedStandardDate = moment(date).add(1, TIME_HANDS.DAYS).hour(23).minute(59)
-  const transactionTimeout = standardTimeout(processedStandardDate, new Date())
   const [initiateAnimation, setInitiateAnimation] = useState(false)
   const translateYAnim = useRef(new Animated.Value(0)).current
 
@@ -73,39 +95,30 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
       if (carousalVisible) {
         onClose()
       }
-      Animated.timing(
-        translateYAnim,
-        {
-          toValue: -400,
-          duration: 500,
-          useNativeDriver: true,
-        }
-
-      ).start(() => {
+      Animated.timing(translateYAnim, {
+        toValue: -400,
+        duration: 500,
+        useNativeDriver: true,
+      }).start(() => {
         translateYAnim.setValue(0)
         setInitiateAnimation(false)
         if (!carousalVisible) {
           onClose()
         }
       })
-
     }
   }, [initiateAnimation])
 
   return (
-    <Animated.View style={[styles.ParentContainer, { transform: [{ translateX: translateYAnim }], }]}>
+    <Animated.View style={[styles.ParentContainer, { transform: [{ translateX: translateYAnim }] }]}>
       <CustomShadowedView style={styles.ShadowStyle}>
-        <CustomTouchableOpacity
-          style={[styles.NudgeContainer, containerStyle]}
-          onPress={onContainerPress}
-          activeOpacity={1}
-        >
+        <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
           {showLoader ? (
             <NudgeLoader styles={styles} />
           ) : (
-
-              <View style={styles.NudgeWrapper}>
-                {(pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
+            <View style={styles.NudgeWrapper}>
+              {txnNudge &&
+                ((pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
                   pendingTransaction?.processType === WithdrawalType.INSTANT) &&
                 actionText !== '' ? (
                   <TimerContainer style={styles.TimerContainer} />
@@ -113,25 +126,51 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
                   pendingTransaction?.processType === WithdrawalType.NORMAL &&
                   !transactionTimeout ? (
                   <DateContainer style={styles.TimerContainer} />
-                        ) : null}
-                <CustomText style={styles.TimerTextStyle}>
+                        ) : null)}
+
+              {txnNudge &&
+                ((pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
+                  pendingTransaction?.processType === WithdrawalType.INSTANT) &&
+                actionText !== '' ? (
+                  <TimerContainer style={styles.TimerContainer} />
+                    ) : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS &&
+                  pendingTransaction?.processType === WithdrawalType.NORMAL &&
+                  !transactionTimeout ? (
+                  <DateContainer style={styles.TimerContainer} />
+                        ) : null)}
+
+              {txnNudge && (
+                <CustomFastText style={styles.TimerTextStyle}>
                   {pendingTransaction?.transactionType === TransactionType.DEPOSIT ||
                   pendingTransaction?.processType === WithdrawalType.INSTANT
                     ? actionText
                     : !transactionTimeout
-                        ? 'Processed by ' + formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.Do_MMM) + ', ' + formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.hh_mm_A)
+                        ? 'Processed by ' +
+                      formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.Do_MMM) +
+                      ', ' +
+                      formatDate(pendingTransaction?.feeRefundTime, DATE_FORMAT.hh_mm_A)
                         : ''}
-                </CustomText>
+                </CustomFastText>
+              )}
+              {LeftIconComponent && <LeftIconComponent />}
 
-                <View style={styles.NudgeTextContainer}>
-                  <View style={styles.rowStyle}>
-                    <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
-                    <RightArrow />
-                  </View>
-                  <CustomText style={styles.PaymentNudgeDesc}>{transactionDateAndTime}</CustomText>
+              <View style={styles.NudgeTextContainer}>
+                <View style={styles.rowStyle}>
+                  <CustomFastText style={styles.PaymentNudgeTitle}>{title}</CustomFastText>
+                  {showDetailArrow && <RightArrow />}
                 </View>
-                <View style={styles.CenteredRow}>
-                  <CustomText
+                {description && <CustomFastText style={styles.PaymentNudgeDesc}>{description}</CustomFastText>}
+              </View>
+              <View style={styles.CenteredRow}>
+                {ActionComponent ? (
+                  <ActionComponent />
+                ) : showActionItem && !!actionText ? (
+                  <CustomTouchableOpacity style={styles.ActionButtonContainer} onPress={onActionItemPress} disabled={!onActionItemPress}>
+                    <CustomFastText style={[styles.ActionButtonText, actionTextStyle]}>{actionText}</CustomFastText>
+                  </CustomTouchableOpacity>
+                ) : null}
+                {txnNudge && (
+                  <CustomFastText
                     style={[
                       styles.PaymentAmount,
                       pendingTransaction?.transactionType === TransactionType.DEPOSIT ? styles.GreenAmount : {},
@@ -139,19 +178,23 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
                   >
                     {'\u20B9'}
                     {Number(pendingTransaction?.amount)}
-                  </CustomText>
+                  </CustomFastText>
+                )}
 
+                {showDismissIcon && (
                   <CustomTouchableOpacity
                     style={styles.CloseIcon}
                     onPress={() => {
                       setInitiateAnimation(true)
                     }}
-                    hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+                    disabled={!onClose}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                   >
                     <Cross />
                   </CustomTouchableOpacity>
-                </View>
+                )}
               </View>
+            </View>
           )}
         </CustomTouchableOpacity>
       </CustomShadowedView>

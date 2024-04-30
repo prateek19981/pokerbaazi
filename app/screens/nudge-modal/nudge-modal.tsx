@@ -4,7 +4,7 @@ import { useStores } from '@models'
 import Clipboard from '@react-native-community/clipboard'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
-import { BackHandler, View } from 'react-native'
+import { BackHandler, ScrollView, View } from 'react-native'
 import CopyIcon from './assets/copy-icon.svg'
 
 import { Lotties } from '@assets'
@@ -32,7 +32,7 @@ import {
   getTransactionStatusConfig
 } from '@constants'
 import { useNavigation } from '@react-navigation/core'
-import { DATE_FORMAT, Device, TIME_HANDS, TRACK_EVENTS, addWithDate, getDateDiffInMilliseconds, getMillis, trackEventCleverTap, transformDateTime } from '@utils'
+import { DATE_FORMAT, Device, TIME_HANDS, TRACK_EVENTS, addWithDate, getDateDiffInMilliseconds, getMillis, trackCustomEventFirebase, trackEventCleverTap, transformDateTime } from '@utils'
 
 import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
 
@@ -41,17 +41,12 @@ import RepeatIcon from '../cashier-transaction-details/assets/repeat-icon.svg'
 import { makeStyles } from './nudge-modal.styles'
 import { RenderAmountDetails } from './render-amount-details'
 
-interface ModalProps {
-  transactions: any
-  onClose: any
-  onRevert?: FunctionType
-}
-
-export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: ModalProps) => {
-  const { transactions } = props
+export const NudgeModal: React.FunctionComponent = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+  const { showPendingTransactionModal, homeScreenFocused, nudgeModalData, completedTxnNudgeModalData } = store.AppStateStore
 
+  const transactions = completedTxnNudgeModalData?.length > 0 ? completedTxnNudgeModalData : nudgeModalData
   const { colors, isDark } = useTheme()
 
   const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
@@ -60,19 +55,27 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
   const [showRevertModal, setShowRevertModal] = useState(false)
   const [isVisibleRevertModal, setIsVisibleRevertModal] = useState(false)
 
-  const showNudgeModal = transactions?.length > 0
+  const showNudgeModal = !showPendingTransactionModal && homeScreenFocused && transactions?.length > 0
   const showBlur = Device.isIOS
   const modalRef = useRef(null)
   const hide = useRef(() => modalRef.current?.hide()).current
+  const revertData = useRef({ type: '', transactionId: '', transactionType: '' }).current
+  const screenId = 'TransactionNudgeSheet'
 
-  const onModalHide = useRef(() => {
+  const onModalHide = () => {
     modalRef.current?.hide()
-    // store.AppStateStore.setNudgeModalData({})
     setTimeout(() => {
-      props.onClose()
-      store.AppStateStore.setNudgeModalData({})
+      if (completedTxnNudgeModalData?.length > 0) {
+        const txnidArray = completedTxnNudgeModalData.map((item) => item.txnid)
+
+        store.CashierStore.removeTransactionIds(txnidArray)
+        store.CashierStore.removeTransactionData(txnidArray)
+        store.AppStateStore.setCompletedTxnNudgeModalData([])
+      }
+
+      store.AppStateStore.setNudgeModalData([])
     }, 300)
-  }).current
+  }
 
   const onBackPress = useRef(() => {
     hide()
@@ -99,7 +102,14 @@ export const NudgeModal: React.FunctionComponent<ModalProps> = observer((props: 
 
     closeRevertModal()
     onModalHide()
-    props.onRevert?.(item)
+    revertData.type = 'cash'
+    revertData.transactionId = item?.txnid
+    revertData.transactionType = item?.transactionType
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
+      clicked_item_text: 'REVERT',
+      withdraw_transaction_id: String(revertData.transactionId),
+    })
+    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, '')
   }
 
   const RevertButton = (

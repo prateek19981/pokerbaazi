@@ -304,6 +304,11 @@ const appStateActions = (self: any) => ({
   setOutageDismissedScreens: (screens: string[]) => {
     self.outageDismissedScreens = screens
   },
+  setCompletedTxnNudgeModalData: (value: boolean) => {
+    if (self.completedTxnNudgeModalData !== value) {
+      self.completedTxnNudgeModalData = value
+    }
+  },
 })
 
 const appStateViews = (self: any) => ({
@@ -386,5 +391,7 @@ export const AppStateModel = types
     currentlyActiveListenerTutorial: '',
     tutorialMiniJourneyEvent: '',
     nudgeModalData: {},
-    outageDismissedScreens: []
+    outageDismissedScreens: [],
+    completedTxnNudgeModalData: {}
+
   }))

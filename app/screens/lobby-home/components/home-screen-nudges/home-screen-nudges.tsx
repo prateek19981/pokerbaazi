@@ -1,97 +1,165 @@
-import React, { useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import React, { useEffect, useRef, useState } from 'react'
 
-import { CustomLottieView, Nudge } from '@components'
-import { Lotties } from '@assets'
-import { useStores } from '@models'
+import { CustomLinearGradient, PaymentNudge, ReanimatedCarouselRef, TinyCarouselReanimated } from '@components'
+import { StoreRef, useStores } from '@models'
 import { parseBool } from '@utils'
 
+import { NUDGE_TYPES } from '@constants'
+import { colors } from '@theme'
+import NudgeStatusPolling from '../../../../components/cashier-payment-pending/nudge-status-polling'
+import { AppUpdateNudge } from './app-update-nudge'
 import { styles } from './home-screen-nudges.styles'
+import { MissionAvailableNudge } from './mission-nudge'
+import { TransactionNudge } from './transaction-nudge'
 
 interface HomeScreenNudgesProps {
   onMissionNudgePress: FunctionType
 }
 
-interface MissionAvailableNudgeProps {
-  onPress: FunctionType
-}
-
-const NudgeLeftIcon = () => {
-  const isFocused = useIsFocused()
-  if (isFocused) {
-    return <CustomLottieView style={styles.LottieView} source={Lotties.Bell} loop={true} autoPlay={true} />
-  } else {
-    return <View style={styles.LottieView} />
-  }
-}
-
-const AppUpdateNudge = observer(() => {
-  const navigation = useNavigation()
-
+export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = observer((props: HomeScreenNudgesProps) => {
+  const carouselRef = useRef<ReanimatedCarouselRef>(null)
   const store = useStores()
-  const { updateNudgeVisible, setUpdateNudgeVisible } = store.AppUpdateStore
+
+  const {
+
+    tdsDeductionDetailsFetched,
+    txnNudgesFetched
+
+  } = store.CashierStore
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [nudgeList, setNudgeList] = useState([])
+
+  const { isMissionNudgeActive } = store.MissionsStore
+  const { updateNudgeVisible, setUpdateNudgeVisible, showUpdateNudge } = store.AppUpdateStore
 
   useEffect(() => {
-    setUpdateNudgeVisible(parseBool(store.AppUpdateStore.showUpdateNudge))
+    setUpdateNudgeVisible(parseBool(showUpdateNudge))
   }, [])
 
-  const onPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
+  useEffect(() => {
+    setNudgeList(prevNudgeList => {
+      let homeNudge = [...prevNudgeList]
 
-  const closeNudge = () => setUpdateNudgeVisible(false)
+      const missionNudgeExists = homeNudge.some(item => item.nudgeType === NUDGE_TYPES.MISSION_NUDGE)
 
-  return updateNudgeVisible ? (
-    <Nudge
-      title={'New Update Available'}
-      description={`Check out what's new`}
-      actionText={'View Details'}
-      onContainerPress={onPress}
-      onActionItemPress={onPress}
-      onClose={closeNudge}
-      containerStyle={styles.UpdateNudgeContainer}
-      showDismissIcon={true}
-      LeftIconComponent={() => <NudgeLeftIcon />}
-    />
-  ) : null
-})
+      if (isMissionNudgeActive && !missionNudgeExists) {
+        homeNudge.push({ nudgeType: NUDGE_TYPES.MISSION_NUDGE })
+      } else if (!isMissionNudgeActive && missionNudgeExists) {
+        homeNudge = homeNudge.filter(item => item.nudgeType !== NUDGE_TYPES.MISSION_NUDGE)
+      }
+      return sortList(homeNudge)
 
-const MissionAvailableNudge = observer((props : MissionAvailableNudgeProps) => {
+    })
 
-  const { onPress } = props
-  const store = useStores()
-  const { isMissionNudgeActive } = store.MissionsStore
+  }, [isMissionNudgeActive])
+  useEffect(() => {
+    setNudgeList(prevNudgeList => {
+      let homeNudge = [...prevNudgeList]
 
-  const onContainerPress = () => {
-    onClose()
-    onPress?.()
+      const appUpdateNudgeExists = homeNudge.some(item => item.nudgeType === NUDGE_TYPES.APP_UPDATE_NUDGE)
+
+      if (updateNudgeVisible && !appUpdateNudgeExists) {
+        homeNudge.push({ nudgeType: NUDGE_TYPES.APP_UPDATE_NUDGE })
+      } else if (!updateNudgeVisible && appUpdateNudgeExists) {
+        homeNudge = homeNudge.filter(item => item.nudgeType !== NUDGE_TYPES.APP_UPDATE_NUDGE)
+      }
+      return sortList(homeNudge)
+    })
+
+  }, [updateNudgeVisible])
+
+  const updateTransactionsList:FunctionType = (items) => {
+    setNudgeList(nudges => {
+      const updatedNudgeList = nudges.filter(item => item.nudgeType !== NUDGE_TYPES.TXN_NUDGE)
+      return sortList([...updatedNudgeList, ...items])
+    })
   }
 
-  const onClose = () => store.MissionsStore.setShowDailyTaskNudge(false)
+  TransactionNudge(updateTransactionsList, store.CashierStore)
 
-  if (isMissionNudgeActive) {
-    return (
-      <Nudge
-        title={'You have been assigned a task for today'}
-        description={''}
-        actionText={'View'}
-        onContainerPress={onContainerPress}
-        onActionItemPress={onContainerPress}
-        onClose={onClose}
-        containerStyle={styles.MissionNudgeContainer}
-        showDismissIcon={true}
-        LeftIconComponent={() => null}
-      />
-    )
+  const onCloseNudge = (data) => {
+    let filterArr = []
+    if (data.type === NUDGE_TYPES.APP_UPDATE_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.APP_UPDATE_NUDGE) {
+
+      carouselRef.current?.prev()
+
+    }
+    else if (data.type === NUDGE_TYPES.MISSION_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.MISSION_NUDGE) {
+      carouselRef.current?.prev()
+
+    }
+    else if (data.type === NUDGE_TYPES.TXN_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.TXN_NUDGE) {
+      filterArr = nudgeList.filter(item => item.txnid === data?.id && nudgeList[nudgeList.length - 1].txnid === data?.id)
+      if (filterArr.length > 0) {
+        carouselRef.current?.prev()
+
+      }
+    }
+
   }
-  return null
-})
 
-export const HomeScreenNudges = (props: HomeScreenNudgesProps) => {
+  const sortList = (list) => {
+    const typeOrder = [NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE, NUDGE_TYPES.TXN_NUDGE, NUDGE_TYPES.APP_UPDATE_NUDGE, NUDGE_TYPES.MISSION_NUDGE]
+    const sortedList = [...list]
+    sortedList.sort((item1, item2) =>
+      typeOrder.indexOf(item1.nudgeType) - typeOrder.indexOf(item2.nudgeType))
+    return sortedList
+
+  }
+
+  useEffect(() => {
+    setActiveIndex(carouselRef.current?.getCurrentIndex())
+  }, [carouselRef])
+
+  const isAppMinimized = store.isAppMinimized
+
   return (
     <>
-      <AppUpdateNudge />
-      <MissionAvailableNudge onPress={props.onMissionNudgePress}/>
+      <NudgeStatusPolling />
+
+      {nudgeList && nudgeList.length > 0 && tdsDeductionDetailsFetched && txnNudgesFetched && <CustomLinearGradient
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        colors={[colors.palette.white00, colors.palette.white]}
+        style={styles.CarousalContainer}
+      >
+        <TinyCarouselReanimated
+          carouselRef={carouselRef}
+          items={nudgeList}
+          renderItem={({ item }) => {
+
+            if (item?.nudgeType === NUDGE_TYPES.TXN_NUDGE || item?.nudgeType === NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE) {
+
+              return (
+                <PaymentNudge
+                  onCloseNudge={onCloseNudge}
+                  transaction={item}
+                  isAppMinimized={isAppMinimized}
+                  onNudgePress={(transaction) => {
+                    StoreRef.store.AppStateStore.setNudgeModalData([transaction])
+                  }}
+                />
+              )
+            }
+            else if (item?.nudgeType === NUDGE_TYPES.MISSION_NUDGE) {
+
+              return (<MissionAvailableNudge onCloseNudge={onCloseNudge} onPress={props.onMissionNudgePress} />)
+            } else if (item?.nudgeType === NUDGE_TYPES.APP_UPDATE_NUDGE) {
+              return (<AppUpdateNudge onCloseNudge={onCloseNudge} />)
+            }
+            return (<></>)
+          }}
+          autoplay={false}
+          showPaginationDots={nudgeList.length > 1}
+          paginationStyle={styles.PaginationDots}
+          height={78}
+          loop={false}
+          paginationDotActiveScale={1.2}
+          paginationDotInactiveScale={0.9}
+          activeIndex={activeIndex}
+        />
+      </CustomLinearGradient>}
     </>
   )
-}
+})

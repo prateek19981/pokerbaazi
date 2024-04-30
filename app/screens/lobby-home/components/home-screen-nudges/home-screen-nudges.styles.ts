@@ -3,14 +3,19 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
+  PaginationDots: {
+    position: 'absolute',
+    bottom: 4,
+    right: 0,
+    left: 0
+  } as ViewStyle,
+
   UpdateNudgeContainer: {
-    paddingRight: 10,
-    bottom: Device.isIOS ? Device.insetBottom + 54 : 68
+    bottom: 0,
   } as ViewStyle,
 
   MissionNudgeContainer: {
-    padding: 10,
-    bottom: Device.isIOS ? Device.insetBottom + 54 : 68
+    bottom: 0,
   } as ViewStyle,
 
   LottieView: {
@@ -18,5 +23,8 @@ export const styles = StyleSheet.create({
     width: 60,
     transform: [{ scale: 0.85 }]
   } as ViewStyle,
-
+  CarousalContainer: {
+    position: 'absolute',
+    bottom: Device.isIOS ? Device.insetBottom + 45 : 58,
+  } as ViewStyle,
 })

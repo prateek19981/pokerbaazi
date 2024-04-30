@@ -3,7 +3,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { fonts } from '@theme'
 
 const NUDGE_WIDTH = Device.screenWidth - 32
-export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean, revertTab: boolean, instant: boolean) => StyleSheet.create({
+export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean, instant: boolean) => StyleSheet.create({
   ParentContainer: {
     flex: 1,
     paddingBottom: 4,
@@ -32,6 +32,7 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
+    paddingHorizontal: 4,
   } as ViewStyle,
 
   NudgeWrapperPlaceholder: {
@@ -130,7 +131,8 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
     fontSize: 14,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
-    paddingEnd: 2
+    paddingEnd: 2,
+    lineHeight: 18
   } as TextStyle,
 
   PaymentAmount: {
@@ -153,7 +155,7 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
   PaymentNudgeDesc: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey33
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey33,
   } as TextStyle,
 
   CloseIcon: {
@@ -165,8 +167,6 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
   IconContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: 24,
-    marginHorizontal: 15
   } as ViewStyle,
 
   CenteredRow: {
@@ -185,8 +185,8 @@ export const makeStyles = (carousalVisible:boolean, colors: any, isDark: boolean
   NudgeTextContainer: {
     justifyContent: 'center',
     flex: 1,
-    paddingHorizontal: 15,
-    // marginTop: 2
+    paddingHorizontal: 6,
+    paddingVertical: 2
   } as ViewStyle,
 
   NudgeTextContainerPlaceholder: {

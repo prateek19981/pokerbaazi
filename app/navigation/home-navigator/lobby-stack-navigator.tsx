@@ -150,6 +150,7 @@ const AppModals = observer(() => {
             <MissionsDailyTaskModal />
             <EnableNotification/>
             <Screens.HomeNavigationModal />
+            <Screens.NudgeModal />
             <CashierPaymentPending />
             <TdsDeductionModal />
             <ActiveTableBadge/>
