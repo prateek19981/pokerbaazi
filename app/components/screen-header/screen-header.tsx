@@ -91,7 +91,7 @@ const FreeUserAvatarComponent = observer((props: any) => {
         <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
-      {Device.isAndroid && <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
+      {Device.isAndroid && <CustomTouchableOpacity testID={'upgrade_pro_free'} style={styles.VipContainer} onPress={onPressJoinVip}>
         <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']} />
       </CustomTouchableOpacity>}
     </View>
