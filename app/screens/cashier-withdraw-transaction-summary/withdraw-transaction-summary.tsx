@@ -318,7 +318,7 @@ export const WithdrawTransactionSummary = observer(() => {
                   <CustomText style={styles.PopUpHeaderText}>Coins Generated</CustomText>
                 </CustomView>
                 <CustomView style={styles.PopUpSecondColumnHeader}>
-                  <CustomText style={styles.PopUpHeaderText}>Limit</CustomText>
+                  <CustomText style={styles.PopUpHeaderText}>Withdrawal Limit</CustomText>
                 </CustomView>
               </CustomView>
               {withdrawLimits && (

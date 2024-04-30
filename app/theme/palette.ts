@@ -888,6 +888,8 @@ export const palette = {
   blueCFF: '#B5BCFF',
   blue08: '#08082C',
   blue19: '#19042E',
+  blueEE: '#EEF1FF',
+  blueF4F: '#F4F6FF00',
 
   red213: 'rgba(213, 54, 73, 0.08)',
   redEC: '#EC6F66',

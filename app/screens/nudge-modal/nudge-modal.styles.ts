@@ -197,6 +197,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginLeft: 60,
     },
 
+    ModalContainer: { maxHeight: '100%' },
     RevertedIcon: {
       marginRight: 8,
       alignSelf: 'center'
@@ -224,12 +225,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginTop: 10,
     } as ViewStyle,
 
-    lineContainer: {
-      height: 1,
-      width: '100%',
-      backgroundColor: colors.palette.greyF2,
-      marginBottom: 20
-    } as ViewStyle,
     CarousalContainer: {
       position: 'absolute',
       bottom: 0
@@ -265,6 +260,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     StatusText: { fontSize: 12, color: colors.palette.green0F, fontFamily: fonts.medium, letterSpacing: 0.018, width: 80, textAlign: 'center' } as TextStyle,
     StatusLine: { height: 2, backgroundColor: colors.palette.green0F, flex: 5 / 5, top: 10 } as ViewStyle,
     BottomCTAContainer: {
+      paddingTop: 16,
       paddingHorizontal: 8,
       paddingBottom: 50,
       flexDirection: 'row',
@@ -278,7 +274,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      marginHorizontal: 8,
+      marginHorizontal: 16,
       minHeight: 48
     },
 
@@ -337,4 +333,23 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.greyD0,
       marginRight: 3
     } as ViewStyle,
+    RevertContainer: {
+      flex: 1,
+      paddingBottom: 50,
+    },
+    RevertMessageContainer: {
+      paddingBottom: 4,
+    },
+    PaddingReset: {
+      paddingTop: 0,
+      paddingHorizontal: 0,
+    },
+    RevertMsgText: {
+      textAlign: "center",
+      fontFamily: fonts.medium,
+      fontSize: 12,
+      paddingVertical: 8,
+      paddingHorizontal: 16,
+      color: colors.palette.blue04,
+    }
   })

@@ -6,6 +6,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     flex: 1
   },
+  SupportMailText: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.medium,
+  } as TextStyle,
   BankDetailsContainer: {
     backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 16,
@@ -64,7 +68,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 8,
+    marginHorizontal: 16,
     minHeight: 48
   },
   Gap: {
@@ -841,4 +845,61 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12
   },
 
+  TdsText: {
+    color: colors.palette.black80,
+    fontSize: 10,
+    flex: 1,
+    lineHeight: 15
+  },
+  TdsApplicable: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: "center",
+    backgroundColor: colors.palette.white,
+    paddingVertical: 8,
+    marginHorizontal: 16,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+    // marginTop: 10,
+    borderColor: colors.palette.greyE9E,
+    borderWidth: 1,
+    marginBottom: 4,
+  },
+  TdsApplicableIcon: {
+    marginRight: 4,
+  },
+  DeductionContainer: {
+    paddingTop: 9,
+    paddingLeft: 16,
+    flexDirection: "row",
+    // alignItems:"center"
+  },
+  DeductionText: {
+    color: colors.palette.grey909,
+    fontSize: 12,
+    paddingRight: 4
+  },
+  ToBeCalculatedText: {
+    fontSize: 14,
+    color: colors.palette.black212,
+  },
+  RevertContainer: {
+    flex: 1,
+    paddingBottom: 50,
+  },
+  RevertMessageContainer: {
+    paddingBottom: 4,
+  },
+  PaddingReset: {
+    paddingTop: 0,
+    paddingHorizontal: 0,
+  },
+  RevertMsgText: {
+    textAlign: "center",
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    color: colors.palette.blue04,
+  }
 })

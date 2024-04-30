@@ -12,6 +12,7 @@ import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-component
 import {
   CardView,
   CustomFastText,
+  CustomLinearGradient,
   CustomLottieView,
   CustomScrollView,
   CustomText,
@@ -113,8 +114,14 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
   }
 
   const RevertButton = (
-    <CardView style={styles.BottomCTAContainer}>
-      {
+    <CardView style={[styles.BottomCTAContainer, styles.PaddingReset]}>
+    {
+      <CustomView style={styles.RevertContainer}>
+         <CustomLinearGradient colors={[colors.palette.blueEE, colors.palette.blueF4F]} style= {styles.RevertMessageContainer}>
+            <CustomText style={styles.RevertMsgText}>
+                {'Full amount will be refunded on revert'}
+            </CustomText>
+        </CustomLinearGradient>
         <CustomTouchableOpacity
           style={styles.RepeatButton}
           onPress={() => {
@@ -122,11 +129,13 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
             setShowRevertModal(true)
           }}
         >
+
           <RepeatIcon />
           <CustomText style={styles.RepeatText}>{'Revert'}</CustomText>
         </CustomTouchableOpacity>
-      }
-    </CardView>
+      </CustomView>
+    }
+  </CardView>
   )
 
   const ViewDetailButton = (item) => (
@@ -280,24 +289,24 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
     return (
       <CustomTouchableOpacity onPress={onModalHide} activeOpacity={1} style={styles.parentView}>
         <CustomTouchableOpacity activeOpacity={1} style={[styles.Container, showBlur && styles.ContainerBlur]}>
-          <View>
+          <View style={styles.ModalContainer}>
             <CustomScrollView>
-              <View>
+              <View onStartShouldSetResponder={() => true}>
                 <View style={styles.Header}>
                   <View style={styles.Nudge} />
                 </View>
-                {isReverted ? (
-                  <WithdrawFeeRefundIcon style={styles.RevertedIcon} />
-                ) : (
-                  <CustomLottieView
-                    style={isSuccess ? styles.SuccessLottieView : styles.LottieView}
-                    source={
-                      isSuccess ? Lotties.CashierPaymentSuccess : isFailed ? Lotties.CashierPaymentFailed : Lotties.CashierPaymentPending
-                    }
-                    loop={true}
-                    autoPlay={true}
-                  />
-                )}
+                  {isReverted ? (
+                    <WithdrawFeeRefundIcon style={styles.RevertedIcon} />
+                  ) : (
+                    <CustomLottieView
+                      style={isSuccess ? styles.SuccessLottieView : styles.LottieView}
+                      source={
+                        isSuccess ? Lotties.CashierPaymentSuccess : isFailed ? Lotties.CashierPaymentFailed : Lotties.CashierPaymentPending
+                      }
+                      loop={true}
+                      autoPlay={true}
+                    />
+                  )}
                 <CustomFastText style={styles.PaymentStatusText}>
                   {transactionType === TransactionType.WITHDRAWALS &&
                   paymentStatus === PaymentStatus.REJECTED &&
@@ -378,6 +387,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
                   isFailed={isFailed}
                   isSuccess={isSuccess}
                   isPending={isPending}
+                  status={paymentStatus.toUpperCase()}
                 />
                 {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud && (
                   <View>
@@ -385,21 +395,21 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
                       <CustomText style={styles.ViewDetailText}>View Details</CustomText>
                       <Icon name={'more-arrow'} size={12} color={colors.palette.black80} />
                     </CustomTouchableOpacity>
-                    <View style={styles.lineContainer} />
                   </View>
                 )}
-
-                {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud
-                  ? RevertButton
-                  : ViewDetailButton(item)}
               </View>
               </CustomScrollView>
+
+            {transactionType === TransactionType.WITHDRAWALS && withdrawalType === WithdrawalType.NORMAL && paymentStatus === PaymentStatus.PENDING && !item.isFraud
+              ? RevertButton
+              : ViewDetailButton(item)}
+
             {showRevertModal && (
               <TransactionCtaModal
                 tag={'CashierTransactionRevertDialogue'}
                 isVisible={isVisibleRevertModal}
                 closeModal={closeRevertModal}
-                message={'Do you really want to revert this transactions?'}
+                message={'Do you really want to revert this transaction?'}
                 onCancel={closeRevertModal}
                 cancelText={'No'}
                 onProceed={() => {
@@ -427,7 +437,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
       inOutAnimation={ModalAnimation.SLIDE}
       animationOffset={-200}
       showHeader={false}
-      enableSwipe={true}
+      enableSwipe={false}
     >
       {transactions?.length > 1 ? (
         <TinyCarouselReanimated

@@ -1,5 +1,5 @@
 import { CustomText, CustomView, CashierTransactionListItem, CashierTransactionGameplayListItem, CustomImage, CustomImageBackground, GameTypeBadge, GameplayListItemHeader, CustomTouchableOpacity, Icon, CustomLottieView } from '@components'
-import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, getTransactionDetailIconType, getTransactionStatusConfig, isTransactionFailed, isTransactionInProgress, isTransactionSuccess, shouldFetchTransactionStatus } from '@constants'
+import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, getTransactionDetailIconType, getTransactionStatusConfig, isTdsDeducted, isTransactionFailed, isTransactionInProgress, isTransactionSuccess, shouldFetchTransactionStatus } from '@constants'
 import { useTheme } from '@theme'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { makeStyles } from './transaction-list-item-v2.styles'
@@ -83,8 +83,12 @@ interface TransactionItemFooterProps {
   onRevertPress?: FunctionType
 }
 
-const TransactionItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {} }: TransactionItemFooterProps) => {
+const Mode = {
+  instant: "instant",
+  normal: "normal"
+}
 
+const TransactionItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {} }: TransactionItemFooterProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -104,17 +108,22 @@ const TransactionItemFooter = React.memo(({ transaction, isStandardTimer = false
           <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
         </CustomView>
         <CustomView style={styles.ColumnContainer}>
-          <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
-          <CustomText style={styles.DeductionTitle}>{isTransactionSuccess(status) ? 'TDS Deducted' : 'TDS Applicable'}</CustomText>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? <CustomText style={styles.DeductionValue}>To be calculated</CustomText> : <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText> }
+          <CustomText style={styles.DeductionTitle}>{isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}</CustomText>
         </CustomView>
-        {/* <CustomView style={styles.AmountDetailSeparator} /> */}
-        <CustomView style={styles.AmountCreditContainer}>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? "" : <CustomView style={styles.AmountCreditContainer}>
           <CustomView>
             <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
-            <CustomText style={styles.DeductionTitle}>Net Payable</CustomText>
+            <CustomText style={styles.DeductionTitle}>
+            {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : "Net Payable"}
+              </CustomText>
           </CustomView>
-        </CustomView>
+        </CustomView> }
       </CustomView>
+      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+              </CustomView>}
       <CustomView style={styles.WithdrawBankDetailsContainer}>
         <CustomText style={styles.BankDetailsSubText}>
           {isTransactionSuccess(status) ? 'Paid To ' : 'Paying To '}
@@ -514,7 +523,7 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
     })
   }, [transaction, transactionType, statusConfig, status, amount])
 
-  const getFeeType = transactionType !== TransactionType.WITHDRAWALS ? '' : isTransactionInProgress(status) ? 'Fee Applicable' : 'Fee Deducted'
+  const getFeeType = transactionType !== TransactionType.WITHDRAWALS ? '' : !isTdsDeducted(transaction.status) && transaction.withdrawType === Mode.normal ? 'Fee Applicable' : 'Fee Deducted'
 
   const cashierTransactionListItemData = useMemo(() => {
     const title = transaction.subType

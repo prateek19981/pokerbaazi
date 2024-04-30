@@ -21,7 +21,7 @@ import InstantSuccessful from '../../assets/instant-successful.svg'
 import VerifiedIcon from '../../assets/verified-icon.svg'
 
 import Clipboard from '@react-native-community/clipboard'
-import { TransactionType, WithdrawPaymentStatus } from '@constants'
+import { TransactionType, WithdrawPaymentStatus, WithdrawalType } from '@constants'
 import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'react-native'
 
 import ArrowDownIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down.svg'
@@ -82,7 +82,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     onPressNeedHelp,
     requestedAmount,
     onBackButtonPress,
-    openDeductionInfo
+    openDeductionInfo,
   } = props
   const [showBreakup, setShowBreakup] = useState(false)
   const scrollViewRef = useRef()
@@ -119,7 +119,11 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       navigation.navigate('CashierWithdrawPaymentMode')
     } else {
       sendEventsOnTap?.({ tabs: 'my_transactions' })
-      navigation.navigate('CashierTransactions', { tab: TransactionType.WITHDRAWALS, shouldFetchLastTransaction: true, goBackRoute: 'Home' })
+      navigation.navigate('CashierTransactions', {
+        tab: TransactionType.WITHDRAWALS,
+        shouldFetchLastTransaction: true,
+        goBackRoute: 'Home',
+      })
     }
   }, [isFailedTransaction])
 
@@ -154,15 +158,24 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     const time = Date.now()
     await onRefresh()
     const currentTime = Date.now()
-    setTimeout(() => {
-      setIsFetchingStatus(false)
-    }, 3000 - (currentTime - time > 3000 ? 3000 : currentTime - time))
+    setTimeout(
+      () => {
+        setIsFetchingStatus(false)
+      },
+      3000 - (currentTime - time > 3000 ? 3000 : currentTime - time),
+    )
     setRefreshing(false)
   }
 
   const onTaxBreakupPress = () => {
     setTaxCollapsed(!isTaxCollapsed)
-    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT,
+      store.AuthStore,
+      { screenName: store.NavigationState.currentRouteName || '' },
+      true,
+      true,
+    )
   }
 
   const Breakup = () => {
@@ -173,7 +186,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomText style={styles.BoldText}>{'Requested Amount '}</CustomText>
             <CustomText style={styles.BoldText}>₹{requestedAmount}</CustomText>
           </CustomView>
-          <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DottedLine}>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
             ------------------------------------------------------------------------------------------------------------------------------
           </CustomText>
           <CustomView style={styles.RowCentered}>
@@ -183,62 +196,74 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             </CustomTouchableOpacity>
           </CustomView>
           <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
-              <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
-              <CustomText style={styles.BreakupTexts}>
-                {(Number(taxes) > 0 ? '-' : '') + '\u20B9' }
-                {taxes}
-              </CustomText>
-            </CustomView>
+            <CustomText style={styles.BreakupTexts}>TDS Applicable </CustomText>
+            <CustomText style={styles.BreakupTexts}>
+              {modeType === WithdrawalType.INSTANT ? `${Number(taxes) > 0 ? '-' : ''} \u20B9${taxes}` : 'To be calculated'}
+            </CustomText>
+          </CustomView>
+
+          {modeType === WithdrawalType.INSTANT ? (
             <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onTaxBreakupPress}>
               <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
-              {isDark ? <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
-                : <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180}/>}
+              {isDark ? (
+                <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
+              ) : (
+                <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
+              )}
             </CustomTouchableOpacity>
+          ) : <CustomView style={styles.TdsApplicable}>
+          <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+          <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+        </CustomView>
+          }
         </CustomView>
 
-        <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
-          {breakup.map(({ info, value, isNegative }, index) => (
-            <Fragment key={`info-${index}`}>
-              <CustomView style={styles.TaxesItemContainer}>
-                <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
-                <CustomText style={styles.BreakupDetailTexts}>
-                  {isNegative ? '-' : ''}{'\u20B9'}
-                  {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
-                </CustomText>
-              </CustomView>
-            </Fragment>
-          ))}
-        </Collapsible>
+        {modeType === WithdrawalType.INSTANT ? (
+          <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
+            {breakup.map(({ info, value, isNegative }, index) => (
+              <Fragment key={`info-${index}`}>
+                <CustomView style={styles.TaxesItemContainer}>
+                  <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
+                  <CustomText style={styles.BreakupDetailTexts}>
+                    {isNegative ? '-' : ''}
+                    {'\u20B9'}
+                    {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
+                  </CustomText>
+                </CustomView>
+              </Fragment>
+            ))}
+          </Collapsible>
+        ) : null}
 
         <CustomView style={styles.HorizontalPadding}>
           <CustomView style={styles.BreakupItemContainer}>
             <CustomText style={styles.BreakupTexts}>
-              {`${modeType === 'instant' ? 'Instant' : 'Standard'} withdrawal fee ${
+              {`${modeType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal fee ${
                 withdrawBreakupDetails.applicableFeeRate ? '@' + withdrawBreakupDetails.applicableFeeRate + '%' : ''
               }`}
             </CustomText>
             <CustomView style={styles.RowCentered}>
-              {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount && withdrawBreakupDetails.applicableFeeAmount > 0 && (
-                <CustomText style={[styles.LineThrough, styles.LightGreySmallText]}>-₹{withdrawBreakupDetails.applicableFeeAmount}</CustomText>
+              {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount &&
+                withdrawBreakupDetails.applicableFeeAmount > 0 && (
+                  <CustomText style={[styles.LineThrough, styles.LightGreySmallText]}>
+                    -₹{withdrawBreakupDetails.applicableFeeAmount}
+                  </CustomText>
               )}
-              {/* <CustomText style={styles.BlueText}>
-                {withdrawBreakupDetails.finalFeeAmount > 0 ? '\u20B9' + withdrawBreakupDetails.finalFeeAmount : 'FREE'}
-              </CustomText> */}
-              {withdrawBreakupDetails?.finalFeeAmount > 0 ? <CustomText style={styles.RedText}>
-                {'-' + '\u20B9' + withdrawBreakupDetails?.finalFeeAmount}
-              </CustomText> : <CustomText style={styles.GreenText}>
-                FREE
-              </CustomText>}
+              {withdrawBreakupDetails?.finalFeeAmount > 0 ? (
+                <CustomText style={styles.RedText}>{'-' + '\u20B9' + withdrawBreakupDetails?.finalFeeAmount}</CustomText>
+              ) : (
+                <CustomText style={styles.GreenText}>FREE</CustomText>
+              )}
             </CustomView>
           </CustomView>
 
-          <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DottedLine}>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
             ------------------------------------------------------------------------------------------------------------------------------
           </CustomText>
 
           <CustomView style={styles.TobePaidContainer}>
-            <CustomText style={styles.BoldText}>{'Withdrawal Amount'}</CustomText>
-            <CustomText style={styles.BoldText}>₹{`${amount}`}</CustomText>
+            <CustomText style={styles.BoldText}>{`${modeType !== WithdrawalType.INSTANT ? 'Net Payable' : "Net Paid"}`}</CustomText>
+            <CustomText style={styles.BoldText}>{`${modeType === WithdrawalType.INSTANT ? '₹' + amount : "To be calculated"}`} </CustomText>
           </CustomView>
         </CustomView>
       </CustomView>
@@ -258,11 +283,13 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           <CustomView>
             <CustomText style={styles.AmountTitle}>{utrNumber ? 'UTR Number' : 'Transaction ID'}</CustomText>
             <CustomView style={styles.UserInteractionSubTitle}>
-              <CustomText style={styles.TransactionNumber}>{utrNumber ? `${getShortString(utrNumber)}` : `${getShortString(txnId)}`}</CustomText>
+              <CustomText style={styles.TransactionNumber}>
+                {utrNumber ? `${getShortString(utrNumber)}` : `${getShortString(txnId)}`}
+              </CustomText>
               <CustomTouchableOpacity onPress={onCopyTransactionIdPress}>
                 <Icon name={'copy-icon'} size={15} color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
               </CustomTouchableOpacity>
-              {isCopied && <CustomText style={styles.CopiedText}>{' COPIED'}</CustomText> }
+              {isCopied && <CustomText style={styles.CopiedText}>{' COPIED'}</CustomText>}
             </CustomView>
             <CustomView style={styles.AmountDetailsSeparator} />
           </CustomView>
@@ -270,9 +297,13 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
         <CustomView style={styles.FlexDirectionRow}>
           <CustomView>
             <CustomText style={styles.AmountTitle}>
-              {statusType === WithdrawPaymentStatus.SUCCESS ? 'Amount paid' : 'To be paid'}
+              {modeType === WithdrawalType.INSTANT
+                ? statusType === WithdrawPaymentStatus.SUCCESS
+                  ? 'Amount paid'
+                  : 'To be paid'
+                : 'Requested Amount'}
             </CustomText>
-            <CustomText style={styles.Amount}>₹{`${amount}`}/-</CustomText>
+            <CustomText style={styles.Amount}>{`₹${modeType === WithdrawalType.INSTANT ? amount : requestedAmount}`}/-</CustomText>
           </CustomView>
           <CustomView style={styles.PaymentDetails}>
             <CustomText style={styles.AmountTitle}>
@@ -317,45 +348,58 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
         <CustomView>
           {enablePullDownToRefresh && (
             <CustomView style={styles.PullDownToRefreshContainer}>
-              {isFetchingStatus ? <CustomText style={styles.PullDownToRefreshText}>{'Fetching payment status...'}</CustomText>
-                : <>
-                <Icon
-                  name={'arrow-up'}
-                  color={isDark ? colors.palette.grey909 : colors.palette.gre7A7}
-                  size={12}
-                  style={styles.ArrowDown}
-                />
-                <CustomText style={styles.PullDownToRefreshText}>{'Pull down to refresh'}</CustomText>
+              {isFetchingStatus ? (
+                <CustomText style={styles.PullDownToRefreshText}>{'Fetching payment status...'}</CustomText>
+              ) : (
+                <>
+                  <Icon
+                    name={'arrow-up'}
+                    color={isDark ? colors.palette.grey909 : colors.palette.gre7A7}
+                    size={12}
+                    style={styles.ArrowDown}
+                  />
+                  <CustomText style={styles.PullDownToRefreshText}>{'Pull down to refresh'}</CustomText>
                 </>
-              }
+              )}
             </CustomView>
           )}
 
-          {userInteractionDetail?.title && !(statusType === WithdrawPaymentStatus.SUCCESS && !(userInteractionDetail?.time > 0 && userInteractionDetail?.time < 31)) ? (
-            showUserInteractionDetails(userInteractionDetail)
-          ) : (
+          {userInteractionDetail?.title &&
+          !(statusType === WithdrawPaymentStatus.SUCCESS && !(userInteractionDetail?.time > 0 && userInteractionDetail?.time < 31)) ? (
+                showUserInteractionDetails(userInteractionDetail)
+              ) : (
             <CustomView style={styles.HeadingEmptyView} />
-          )}
+              )}
 
           {!enablePullDownToRefresh && (
             <CustomView style={styles.LottieContainer}>
-              {lottieSource ? (isSuccessLottie() ? <CustomLottieView
-                  ref = {lottieRef}
-                  style={styles.LottieView}
-                  source={lottieSource}
-                  autoPlay={true}
-                  loop={true}
-                  // onAnimationFinish={() => isSuccessLottie() && setIsLottieAnimationFinished(true)}
-                />
-                : <ActivityIndicator size={'large'} style={styles.ImageView} color={Device.isAndroid ? (isDark ? colors.palette.lightblue : colors.palette.blue67) : colors.palette.grey999 } />
-              ) : ImageSource && <ImageSource />}
+              {lottieSource ? (
+                isSuccessLottie() ? (
+                  <CustomLottieView
+                    ref={lottieRef}
+                    style={styles.LottieView}
+                    source={lottieSource}
+                    autoPlay={true}
+                    loop={true}
+                    // onAnimationFinish={() => isSuccessLottie() && setIsLottieAnimationFinished(true)}
+                  />
+                ) : (
+                  <ActivityIndicator
+                    size={'large'}
+                    style={styles.ImageView}
+                    color={Device.isAndroid ? (isDark ? colors.palette.lightblue : colors.palette.blue67) : colors.palette.grey999}
+                  />
+                )
+              ) : (
+                ImageSource && <ImageSource />
+              )}
             </CustomView>
           )}
           <CustomView style={styles.StatusTitleContainer}>
             <CustomText style={styles.Title}>{statusTitle}</CustomText>
-            { (statusType === WithdrawPaymentStatus.PROCESSING || statusType === WithdrawPaymentStatus.PENDING) &&
-            <Dots style={styles.DotStyle} />
-            }
+            {(statusType === WithdrawPaymentStatus.PROCESSING || statusType === WithdrawPaymentStatus.PENDING) && (
+              <Dots style={styles.DotStyle} />
+            )}
           </CustomView>
           <CustomText style={styles.Description}>{statusSubTitle}</CustomText>
 

@@ -352,7 +352,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
                 tag={'CashierTransactionRevertDialogue'}
                 isVisible={isVisibleRevertModal}
                 closeModal={closeRevertModal}
-                message={'Do you really want to revert this transactions?'}
+                message={'Do you really want to revert this transaction?'}
                 onCancel={closeRevertModal}
                 cancelText={'No'}
                 onProceed={onClickRevert}

@@ -624,7 +624,10 @@ export const isTransactionSuccess = (status) => {
 export const isTransactionInProgress = (status) => {
   return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.PENDING || status === TransactionStatus.INITIATED
 }
-
+export const isTdsDeducted = (statusLower) => {
+  const status = (statusLower || "").toUpperCase()
+  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.APPROVED || status === TransactionStatus.SUCCESS
+}
 export const TRANSACTIONS_FILTER_TYPE = {
   SORT: 'SORT',
   CATEGORY: 'CATEGORY',

@@ -3,6 +3,7 @@ import {
   CashierTransactionGameplayListItem,
   CashierTransactionListItem,
   CustomImageBackground,
+  CustomLinearGradient,
   CustomLottieView,
   CustomScrollView,
   CustomText,
@@ -36,6 +37,7 @@ import {
 } from '@utils'
 import {
   DEPOSIT_FETCH_TIMEOUT,
+  DIALOG_STATE,
   PRIZE_TYPES,
   PaymentStatus,
   TOURNAMENT_BUY_IN_KEYS,
@@ -46,6 +48,7 @@ import {
   WITHDRAW_FETCH_TIMEOUT,
   WithdrawalType,
   getTransactionDetailIconType,
+  isTdsDeducted,
   isTransactionFailed,
   isTransactionInProgress,
   isTransactionSuccess,
@@ -70,7 +73,11 @@ import CopyIcon from '../../components/transaction-id/assets/copy-icon.svg'
 import { Lotties } from '@assets'
 import { useStores } from '@models'
 import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/auto-tds-deduction-breakup/auto-tds-deduction-breakup'
-
+import DeductionModalSummary from '../../../nudge-modal/deduction-modal'
+const Mode = {
+  instant: "instant",
+  normal: "normal"
+}
 const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -242,7 +249,7 @@ const LeaderboardDetails = (props) => {
     </CustomView>
   )
 }
-
+const screenId = 'CashierTransactionDetails'
 const GameplayStackResetDetails = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -310,10 +317,22 @@ const GameplayStackResetDetails = (props) => {
   )
 }
 
-const WithdrawalBreakup = ({ transaction }) => {
+const WithdrawalBreakup = ({ transaction, status }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
+  const { withdrawLimits } = store.WithDrawStore
+  const openDeductionInfo = async () => {
+    if (!withdrawLimits.length) await store.WithDrawStore.getWithdrawLimits()
 
+    store.ToasterStore.showDialogWithView({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.DeductionsInfoHeader',
+      style: styles.SupportMailText,
+      renderCustomView: DeductionModalSummary,
+    })
+  }
   const taxBreakup = [
     {
       info: 'TDS Exempted Limit',
@@ -332,10 +351,14 @@ const WithdrawalBreakup = ({ transaction }) => {
   return (
     <CustomView style={styles.WithdrawBreakupContainer}>
       <CustomView style={styles.WithdrawRequestedContainer}>
-        <CustomText style={styles.WithdrawBreakupKey}>{'Withdrawal requested'}</CustomText>
+        <CustomText style={styles.WithdrawBreakupKey}>{'Withdrawal Requested'}</CustomText>
         <CustomText style={styles.WithdrawBreakupValue}>₹{transaction.amount}</CustomText>
       </CustomView>
       <CustomView style={styles.WithdrawBreakupDetailsContainer}>
+        <CustomView style = {styles.DeductionContainer}>
+        <CustomText style = {styles.DeductionText}>Deductions</CustomText>
+        <Icon name={'info-icon-cashier'} onPress={openDeductionInfo} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA6A}/>
+        </CustomView>
         <CustomView style={styles.WithdrawFeeContainer}>
           <CustomText style={styles.WithdrawBreakupKey}>{`${
             transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'
@@ -356,13 +379,15 @@ const WithdrawalBreakup = ({ transaction }) => {
           </CustomText>
         </CustomView>
         <CustomView style={styles.TaxesContainer}>
-          <CustomText style={styles.WithdrawBreakupKey}>{'Taxes'}</CustomText>
+          <CustomText style={styles.WithdrawBreakupKey}>{transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? 'TDS Applicable' : 'TDS Deducted' }</CustomText>
           <CustomText style={styles.WithdrawBreakupValue}>
-            {transaction.tdsDeducted > 0 ? '-' : ''}{` ₹`}
-            {transaction.tdsDeducted}
+            {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? "To be calculated" : transaction.tdsDeducted > 0 ? '- ₹' + transaction.tdsDeducted : ' ₹' + transaction.tdsDeducted }
           </CustomText>
         </CustomView>
-        <CustomView style={styles.TaxesBreakupContainer}>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+              </CustomView> : <CustomView style={styles.TaxesBreakupContainer}>
           {taxBreakup.map(({ info, value, isNegative }, index) => (
             <Fragment key={`info-${index}`}>
               <CustomView style={styles.TaxesItemContainer}>
@@ -375,11 +400,11 @@ const WithdrawalBreakup = ({ transaction }) => {
               </CustomView>
             </Fragment>
           ))}
-        </CustomView>
+        </CustomView> }
       </CustomView>
       <CustomView style={styles.TotalAmountContainer}>
-        <CustomText style={styles.TotalAmountPaidText}>{'Total Amount Paid'}</CustomText>
-        <CustomText style={styles.TotalAmountPaidValueText}>₹{transaction.creditedAmount}</CustomText>
+        <CustomText style={styles.TotalAmountPaidText}>{isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === Mode.instant ? 'Net Paid' : "Net Payable"}</CustomText>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction?.paymentStatus) ? <CustomText style = {styles.ToBeCalculatedText}>To be calculated </CustomText> : <CustomText style={styles.TotalAmountPaidValueText}>₹{transaction.creditedAmount}</CustomText>}
       </CustomView>
 
       {transaction.withdrawType === WithdrawalType.INSTANT && (
@@ -625,7 +650,7 @@ export const TransactionDetails = (props) => {
         : transaction.amountType === 'credit'
           ? '+'
           : Number(amount) > 0
-            ? isTransactionFailed(status)
+            ? isTransactionFailed(status) || isWithdrawReverted
               ? ''
               : isTournamentBuyIn
                 ? '-'
@@ -709,7 +734,6 @@ export const TransactionDetails = (props) => {
               ]
             }
             amountType={cashierTransactionListItemData.amountType}
-            // isReward={isReward}
             leaderboardDetails={isTypeLeaderboard && leaderboardDetails}
           />
         )}
@@ -846,8 +870,6 @@ export const TransactionDetails = (props) => {
             <DepositCodeDetails data={transactionDetails} ticketRedirection={ticketRedirection} />
           </>
         )}
-        {/* need to add logic for tickets */}
-
         {isSubTypeDeposit && isTransactionFailed(status) && (
           <CustomView style={styles.FailedTextContainer}>
             {!!transactionDetails.paymentGatewayTxnId && (
@@ -877,7 +899,7 @@ export const TransactionDetails = (props) => {
           </CustomView>
         )}
 
-        {isSubTypeWithdraw && status !== TransactionStatus.FAILED && <WithdrawalBreakup transaction={transactionDetails} />}
+        {isSubTypeWithdraw && status !== TransactionStatus.FAILED && !isWithdrawReverted && <WithdrawalBreakup transaction={transactionDetails} status={status} />}
 
         {showCashBreakup ? (
           <CustomView style={styles.CashbackContainer}>
@@ -951,12 +973,19 @@ export const TransactionDetails = (props) => {
       )}
 
       {isSubTypeWithdraw && statusConfig.showRevert && !transaction.isFraud && transactionDetails.withdrawType === WithdrawalType.NORMAL && (
-        <CardView style={styles.BottomCTAContainer}>
+        <CardView style={[styles.BottomCTAContainer, styles.PaddingReset]}>
           {
-            <CustomTouchableOpacity style={styles.RepeatButton} onPress={onRevert}>
-              <RepeatIcon />
-              <CustomText style={styles.RepeatText}>{'Revert'}</CustomText>
-            </CustomTouchableOpacity>
+            <CustomView style={styles.RevertContainer}>
+               <CustomLinearGradient colors={[colors.palette.blueEE, colors.palette.blueF4F]} style= {styles.RevertMessageContainer}>
+                  <CustomText style={styles.RevertMsgText}>
+                      {'Full amount will be refunded on revert'}
+                  </CustomText>
+              </CustomLinearGradient>
+              <CustomTouchableOpacity style={styles.RepeatButton} onPress={onRevert}>
+                <RepeatIcon />
+                <CustomText style={styles.RepeatText}>{'Revert'}</CustomText>
+              </CustomTouchableOpacity>
+            </CustomView>
           }
         </CardView>
       )}

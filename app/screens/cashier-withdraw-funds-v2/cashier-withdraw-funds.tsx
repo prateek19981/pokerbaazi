@@ -567,7 +567,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     <CustomText style={styles.PopUpHeaderText}>Coins Generated</CustomText>
                   </View>
                   <View style={styles.PopUpSecondColumnHeader}>
-                    <CustomText style={styles.PopUpHeaderText}>Limit</CustomText>
+                    <CustomText style={styles.PopUpHeaderText}>Withdrawal Limit</CustomText>
                   </View>
                 </View>
                 {withdrawLimits && (
@@ -772,8 +772,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     normalWithdraw: normal,
     selectedMethod: 'normal',
     withdrawalCountLimits,
+    withdrawalAmount
   }
-
   return (
     <CustomView style={styles.Flex}>
       <ScreenHeader title={'Withdraw'} rightComponent={withdrawalCountLimits && HeaderRightComponent} />

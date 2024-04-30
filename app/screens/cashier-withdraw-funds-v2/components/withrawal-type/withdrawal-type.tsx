@@ -41,7 +41,8 @@ export type WithdrawTypeModalProps = {
   openDeductionInfo: FunctionType
   isInstantWithdrawLimitUnavailable: boolean
   withdrawalCountLimits: any
-  isOpenedFromFTW?: boolean
+  isOpenedFromFTW?: boolean,
+  withdrawalAmount?:string
 }
 
 const Mode = {
@@ -57,6 +58,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     instantWithdraw = {},
     normalWithdraw = {},
     isOpenedFromFTW,
+    withdrawalAmount,
   } = props
   // const isInstantWithdrawLimitExhausted = false
   const {
@@ -180,12 +182,6 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                   <CustomView style={styles.RowCentered}>
                     <CustomText style={styles.ModeTitle}>
                       {title}
-                      {/* { type === Mode.instant && <CustomImage
-                      source={images['image_flash_icon']}
-                      style={styles.FlashIcon}
-                      resizeMode='contain'
-                    /> } */}
-                      {/* {type === Mode.instant && <ThunderboltIcon style={{ transform: [{ translateY: -15 }, { translateX: 10 }] }}/> } */}
                     </CustomText>
                     {type === Mode.instant && <ThunderboltIcon style={styles.LottieView}/> }
                   </CustomView>
@@ -264,7 +260,6 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const instantWithdrawDetails = getInstantWithdrawDetails()
   const normalWithdrawDetails = getNormalWithdrawDetails()
   const withdrawDetails = mode === Mode.instant ? instantWithdrawDetails : normalWithdrawDetails
-
   const renderContent = (
       <CustomView style={styles.ContentContainer}>
         <CustomScrollView>
@@ -301,6 +296,12 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
 
           <CustomView style={styles.BreakupContainer} testID="withdraw-type-deductions">
             <CustomView style={styles.HorizontalPadding}>
+
+            <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
+                <CustomText style={styles.BreakupTexts}>Requested Amount</CustomText>
+               <CustomText style={ styles.BlackMediumText}>₹{withdrawalAmount}</CustomText>
+              </CustomView>
+
               <CustomView style={styles.RowCentered}>
                 <CustomText style={styles.BreakupHeaderText}>Deductions </CustomText>
                 <CustomTouchableOpacity onPress={openDeductionInfo} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
@@ -308,13 +309,20 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
-                <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
-                <CustomText style={styles.BreakupTexts}>
-                  {(Number(taxes) > 0 ? '-' : '') + '\u20B9'}
-                  {taxes}
-                </CustomText>
+                <CustomText style={styles.BreakupTexts}>TDS Applicable </CustomText>
+                {mode === Mode.normal ? <CustomText style={ styles.BlackMediumText}>To be calculated</CustomText>
+                  : <CustomText style={styles.BreakupTexts}>
+                {(Number(taxes) > 0 ? '-' : '') + '\u20B9'}
+                {taxes}
+              </CustomText>
+                }
+
               </CustomView>
-              <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
+              {mode === Mode.normal ? <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+
+              </CustomView> : <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
                 <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
                 {isDark ? (
                   <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
@@ -322,9 +330,10 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                   <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
                 )}
               </CustomTouchableOpacity>
+}
             </CustomView>
 
-            <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
+            {mode === Mode.instant ? <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
               {taxBreakup.map(({ info, value, isNegative }, index) => (
                 <Fragment key={`info-${index}`}>
                   <CustomView style={styles.TaxesItemContainer}>
@@ -337,7 +346,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                   </CustomView>
                 </Fragment>
               ))}
-            </Collapsible>
+            </Collapsible> : null}
 
             <CustomView style={styles.HorizontalPadding}>
               <CustomView style={styles.BreakupItemContainer}>
@@ -365,8 +374,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
               </CustomText>
 
               <CustomView style={styles.TobePaidContainer}>
-                <CustomText style={styles.BoldText}>{'Withdrawal Amount'}</CustomText>
-                <CustomText style={styles.BoldText}>₹{withdrawDetails.amount}</CustomText>
+                <CustomText style={styles.BoldText}>{'Net Payable'}</CustomText>
+                <CustomText style={styles.BoldText}>{`${mode === Mode.instant ? "₹" + withdrawDetails.amount : "To be calculated"}`}</CustomText>
               </CustomView>
             </CustomView>
           </CustomView>
@@ -375,7 +384,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
         <CustomButton
           testID={'withdraw-type-withdraw-button'}
           onPress={onProceed}
-          title={`WITHDRAW ₹${withdrawDetails.amount}`}
+          title={`WITHDRAW ${mode === Mode.instant ? "₹" + withdrawDetails.amount : ""}`}
           type="solid"
           style={styles.WithdrawButton}
           titleStyle={styles.WithdrawButtonText}

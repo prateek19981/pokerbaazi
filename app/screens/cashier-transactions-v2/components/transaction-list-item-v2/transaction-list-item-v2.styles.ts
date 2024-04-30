@@ -178,7 +178,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ColumnContainer: {
-    flex: 0.33,
+    flex: 1,
     justifyContent: 'flex-end'
   } as ViewStyle,
 
@@ -208,7 +208,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountCreditContainer: {
     // borderLeftWidth: 1,
     // borderColor: colors.palette.greyD3D,
-    flex: 0.33,
+    flex: 1,
     paddingLeft: 16,
     alignItems: 'center',
     justifyContent: 'flex-end'
@@ -523,5 +523,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '100%',
     height: '100%',
     transform: [{ scale: 1.7 }, { translateY: -30 }],
+  },
+
+  TdsText: {
+    color: colors.palette.black80,
+    fontSize: 10,
+    flex: 1,
+    lineHeight: 15
+  },
+  TdsApplicable: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: "center",
+    backgroundColor: colors.palette.white,
+    paddingVertical: 8,
+    marginHorizontal: 16,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+    borderColor: colors.palette.greyE9E,
+    borderWidth: 1,
+    marginBottom: 12,
+  },
+  TdsApplicableIcon: {
+    marginRight: 4,
   },
 })

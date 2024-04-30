@@ -22,6 +22,27 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 5,
       marginTop: 20
     },
+    TdsText: {
+      color: colors.palette.black80,
+      fontSize: 10,
+      flex: 1,
+      lineHeight: 15
+
+    },
+    TdsApplicable: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: "center",
+      backgroundColor: colors.palette.white,
+      paddingVertical: 8,
+      paddingHorizontal: 8,
+      borderRadius: 8,
+      marginTop: 10,
+    },
+    TdsApplicableIcon: {
+      marginRight: 4,
+
+    },
     RowCentered: {
       flexDirection: 'row',
       alignItems: 'center',
