@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@baazi-games/connector-services": "0.0.27",
-    "@baazi-games/js-api-services": "0.1.92",
+    "@baazi-games/js-api-services": "0.1.93",
     "@baazi-games/js-common-utils": "0.2.30",
     "@baazi-games/poker-rush": "0.0.7",
     "@baazi-games/rn-components-swipe-modal": "0.2.9",
@@ -134,7 +134,7 @@
     "react-native-modal": "13.0.1",
     "react-native-modal-datetime-picker": "17.1.0",
     "react-native-network-logger": "1.15.0",
-    "react-native-otp-verify": "1.1.6",
+    "react-native-otp-verify": "1.1.8",
     "react-native-pager-view": "6.2.2",
     "react-native-performance-stats": "0.2.3",
     "react-native-permissions": "3.10.1",
