@@ -332,8 +332,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     ;(async () => {
       try {
-        await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
-        await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType, true, false)
+        await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType)
+        await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, false)
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && await blocks.dealCards?.current?.highlightCards(gameState?.userBestHand)
       } catch (err) {
         onCatch(err)
@@ -1124,7 +1124,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
 
         statusClean(false, true)
-        blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, true, params.isShowDown)
+        blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, theme.backCardType, true, params.isShowDown)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
@@ -1139,15 +1139,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         ;(async () => {
           try {
-            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
-            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, true, false, setTableTabCards)
+            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType)
+            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, false, setTableTabCards)
           } catch (err) {
             onCatch(err)
           }
         })()
 
       } else if (event === 'table-deal-cards-show-cards') {
-        await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.frontCardType)
+        await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.frontCardType, theme.backCardType)
       } else if (event === 'table-deal-cards-remove-cards') {
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
