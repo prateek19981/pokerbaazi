@@ -40,8 +40,6 @@ LogBox.ignoreLogs([
 
 let NetworkLogsComponent = null
 
-const apiTraces = new RequestTrace()
-
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
@@ -112,20 +110,20 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       error: (message) => {
         ErrorHandler.log(message)
       },
-      onRequest: async (request) => {
+      onRequest: (request) => {
         try {
-          const requestUrlWithoutQuery = apiTraces.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
+          const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
           const userAttributes = {
             userId: store?.AuthStore?.userId ?? '',
             packVersion: PACK_VERSION ?? '',
           }
-          const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
+          const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
         } catch (e) {
           ErrorHandler.log(e.message)
         }
       },
-      onResponse: async (response) => {
+      onResponse: (response) => {
         try {
           const extraParams = {
             metadata: true,
@@ -140,7 +138,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             extraParams: JSON.stringify(extraParams),
           }
           const { requestTrace } = response.config.metadata
-          await apiTraces.endNetworkTrace(requestTrace, responseAttributes)
+          RequestTrace.endNetworkTrace(requestTrace, responseAttributes)
         } catch (e) {
           ErrorHandler.log(e.message)
         }
@@ -160,6 +158,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   useEffect(() => {
     (async () => {
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
+      TraceUtils.stopAppLoadTrace()
+      TraceUtils.startAppInitTrace()
       await appInitialize()
       TraceUtils.stopAppInitTrace()
 

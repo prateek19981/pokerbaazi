@@ -4,7 +4,7 @@ import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
 import { RootStore } from '@models'
-import { Device } from '@utils'
+import { Device, RequestTrace } from '@utils'
 
 interface PracticeTableConfigType {
   configId: number,
@@ -170,6 +170,7 @@ export const GameLobbyUtils = {
           },
         )
       }
+      RequestTrace.startTableTrace(item.serverAddress)
       GameLobbyUtils.navigateToTableNavigator(store, navigation, openTableIds, item, clickEvent)
     } else {
       Alert.alert(

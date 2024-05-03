@@ -13,7 +13,6 @@ export const useDeposit = () => {
   const store = useStores()
   const { amount, selectedPaymentMode, customerId, appliedDepositCode } = store.PaymentStore
   const { userId } = store.AuthStore
-  const requestTrace = new RequestTrace()
 
   const onDeposit = async (paymentMethod: string, cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
@@ -26,7 +25,7 @@ export const useDeposit = () => {
     })
     paymentMethod = (paymentMethod === PaymentMethodModes.NETBANKING) ? 'nb' : paymentMethod.toLowerCase()
     const orderInfo = await store.PaymentStore.depositCash(paymentMethod)
-    requestTrace.startDepositTrace(orderInfo.txnId)
+    RequestTrace.startDepositTrace(orderInfo.txnId)
     if (selectedPaymentMode === PaymentModes.JUSPAY) {
       // Order info is different for different payment gateway
       const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = orderInfo

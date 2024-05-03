@@ -171,8 +171,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       try {
-        const requestTrace = new RequestTrace()
-        const homePageTrace = await requestTrace.startTrace("HOME_PAGE_LOAD_TIME")
+        const homePageTrace = RequestTrace.startTrace("HOME_PAGE_LOAD_TIME")
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
@@ -183,7 +182,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
 
         handleDeviceLanguage()
-        requestTrace.endTrace(homePageTrace)
+        RequestTrace.endTrace(homePageTrace)
 
       } catch (err) {
         ErrorHandler.log('ERROR', err)

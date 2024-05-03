@@ -1,4 +1,5 @@
 package com.baazigames.pokerbaazi.nativemodules.appPerformance;
+import com.baazigames.pokerbaazi.BuildConfig;
 
 import androidx.annotation.NonNull;
 
@@ -15,33 +16,59 @@ public class AppPerformanceModule extends ReactContextBaseJavaModule {
   private final ReactApplicationContext appContext;
   private static Trace appLoadTrace;
   private static Trace splashTrace;
+  private static Trace appInitTrace;
   AppPerformanceModule(ReactApplicationContext context) {
     super(context);
     appContext = context;
   }
   @ReactMethod
-  public void stopAppInitTrace() {
-    try {
-      appLoadTrace.stop();
-    } catch(Exception e) {
-      e.printStackTrace();
+  public void stopAppLoadTrace() {
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      try{
+        appLoadTrace.stop();
+      } catch(Exception e){
+        e.printStackTrace();
+      }
     }
   }
+  public static void startAppLoadTrace(){
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      appLoadTrace = FirebasePerformance.getInstance().newTrace("APP_LOAD_TIME");
+      appLoadTrace.start();
+    }
+  }
+  @ReactMethod
+  public void stopAppInitTrace() {
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      try {
+        appInitTrace.stop();
+      } catch(Exception e) {
+        e.printStackTrace();
+      }
+    }
+  }
+  @ReactMethod
   public static void startAppInitTrace() {
-    appLoadTrace = FirebasePerformance.getInstance().newTrace("APP_INIT_TIME");
-    appLoadTrace.start();
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      appInitTrace = FirebasePerformance.getInstance().newTrace("APP_INIT_TIME");
+      appInitTrace.start();
+    }
   }
   @ReactMethod
   public void stopSplashTrace() {
-    try {
-      splashTrace.stop();
-    } catch(Exception e) {
-      e.printStackTrace();
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      try {
+        splashTrace.stop();
+      } catch(Exception e) {
+        e.printStackTrace();
+      }
     }
   }
   public static void startSplashTrace() {
-    splashTrace = FirebasePerformance.getInstance().newTrace("SPLASH_LOAD_TIME");
-    splashTrace.start();
+    if (BuildConfig.BUILD_TYPE != "debug") {
+      splashTrace = FirebasePerformance.getInstance().newTrace("SPLASH_LOAD_TIME");
+      splashTrace.start();
+    }
   }
   @NonNull
   @Override

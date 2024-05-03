@@ -2,6 +2,11 @@
 
 @implementation BuildConfig
 
++ (NSString *) buildType {
+  NSBundle *mainBundle = [NSBundle mainBundle];
+  return (NSString *) [mainBundle objectForInfoDictionaryKey:@"BUILD_TYPE"] ?: @"";
+}
+
 RCT_EXPORT_MODULE()
 
 -(NSDictionary *)constantsToExport {

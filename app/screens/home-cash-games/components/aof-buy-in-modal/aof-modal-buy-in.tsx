@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState, useCallback } from 'react'
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -213,7 +213,6 @@ export const AOFModalBuyIn = observer(() => {
   const loaderContainerRef = useRef<View>(null)
   const aofGameSelected = useRef(null)
   const buyInEnabledRef = useRef(true)
-  const requestTrace = new RequestTrace()
 
   const store = useStores()
   const { aofModalData } = store.BuyinModalStore
@@ -324,7 +323,7 @@ export const AOFModalBuyIn = observer(() => {
     store.BuyinModalStore.setAofModalData(null)
   }).current
 
-  const onBuyInPress = useRef(async () => {
+  const onBuyInPress = useCallback(async () => {
     showLoader()
     store.PokerTables.setCashGamesRecentlyPlayedFrequency(
       aofGameSelected?.current?.gameId || 0,
@@ -336,11 +335,11 @@ export const AOFModalBuyIn = observer(() => {
     )
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
-      await requestTrace.startTableTrace(GAME_LIST_TYPE.All_IN_OR_FOLD, aofGameSelected?.current?.bigBlind)
+      RequestTrace.startTableTrace(aofModalData.serverAddress)
       await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')
     }
     store.BuyinModalStore.setAofModalData(null)
-  }).current
+  }, [aofModalData])
 
   useEffect(() => {
     if (aofModalData) {

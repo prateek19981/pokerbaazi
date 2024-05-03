@@ -1,29 +1,53 @@
 #import "AppPerformance.h"
+#import "BuildConfig.h"
 
 @implementation AppPerformance
 
 FIRTrace *initTrace;
 FIRTrace *splashTrace;
+FIRTrace *loadTrace;
 
 RCT_EXPORT_MODULE(AppPerformance);
 
 
 RCT_EXPORT_METHOD(stopSplashTrace)
 {
-    [splashTrace stop];
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        [splashTrace stop];
+    }
 }
 
 + (void)startSplashTrace {
-    splashTrace = [FIRPerformance startTraceWithName:@"SPLASH_LOAD_TIME"];
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        splashTrace = [FIRPerformance startTraceWithName:@"SPLASH_LOAD_TIME"];
+    }
 }
 
-+ (void)startAppInitTrace {
-    initTrace = [FIRPerformance startTraceWithName:@"APP_INIT_TIME"];
+RCT_EXPORT_METHOD(startAppInitTrace){
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        initTrace = [FIRPerformance startTraceWithName:@"APP_INIT_TIME"];
+    }
 }
 
 RCT_EXPORT_METHOD(stopAppInitTrace)
 {
-  [initTrace stop];
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        [initTrace stop];
+    }
+}
+
++ (void)startAppLoadTrace 
+{
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        loadTrace = [FIRPerformance startTraceWithName:@"APP_LOAD_TIME"];
+    }
+}
+
+RCT_EXPORT_METHOD(stopAppLoadTrace)
+{
+    if(![[BuildConfig buildType] isEqual: @"debug"]){
+        [loadTrace stop];
+    }
 }
 
 @end

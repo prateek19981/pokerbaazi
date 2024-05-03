@@ -46,7 +46,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
     [FIRApp configure];
   }
   
-  [AppPerformance startAppInitTrace];
+  [AppPerformance startAppLoadTrace];
 
   #ifdef FB_SONARKIT_ENABLED
     InitializeFlipper(application);

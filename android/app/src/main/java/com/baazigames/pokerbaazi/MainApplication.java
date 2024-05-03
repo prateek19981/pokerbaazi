@@ -134,7 +134,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     super.onCreate();
     // If you opted-in for the New Architecture, we enable the TurboModule system
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
-    AppPerformanceModule.startAppInitTrace();
+    AppPerformanceModule.startAppLoadTrace();
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
 

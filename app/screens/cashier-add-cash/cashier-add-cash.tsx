@@ -787,7 +787,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
   const headerTitle = userFirstNameAvailable ? 'Deposit' : 'Enter Name'
-  const requestTrace = new RequestTrace()
 
   const {
     couponApplied = isLastDepositFailed ? paymentStatusInfo.depositCode : '',
@@ -869,7 +868,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const onPaymentGatewayResponse = async (juspayResponse?: any) => {
     const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
-    requestTrace.stopDepositTrace(store.PaymentStore.paymentParameters.txnId)
+    RequestTrace.stopDepositTrace(store.PaymentStore.paymentParameters.txnId)
     if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
       navigation.dispatch(StackActions.pop())
     } else {

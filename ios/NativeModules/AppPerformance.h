@@ -4,6 +4,6 @@
 @interface AppPerformance : NSObject<RCTBridgeModule>
 
  + (void)startSplashTrace;
- + (void)startAppInitTrace;
+ + (void)startAppLoadTrace;
 
 @end

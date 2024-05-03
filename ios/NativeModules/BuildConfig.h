@@ -2,4 +2,6 @@
 
 @interface BuildConfig : NSObject<RCTBridgeModule>
 
++ (NSString*) buildType;
+
 @end

@@ -71,12 +71,11 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const appMinimizeTime = useRef(null)
   const appMaximizeTime = useRef(null)
   const isEventSent = useRef(false)
-  const requestTrace = new RequestTrace()
 
-  const trackTableOpened = useCallback(async () => {
+  const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
     const listType = getGameListType(gameState)
-    await requestTrace.stopTableTrace(listType, gameState.gameBigBlind)
+    RequestTrace.stopTableTrace(table.serverAddress)
     let eventName
     if (Device.isFree) {
       eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
@@ -252,8 +251,9 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         else if (!table.connected && !table.initialized) {
 
           ErrorHandler.addBreadcrumb(`TableView::disposer1 - Connecting game table socket, roomId: ${table.serverAddress}|${table.roomId}`)
-
+          RequestTrace.startTableConnectTrace(table.serverAddress)
           await table.connect()
+          RequestTrace.stopTableConnectTrace(table.serverAddress)
 
         }
 
@@ -261,8 +261,9 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         else if (table.connected && !table.initialized) {
 
           ErrorHandler.addBreadcrumb(`TableView::disposer1 - Initializing game table, roomId: ${table.serverAddress}|${table.roomId}`)
-
+          RequestTrace.startTableInitTrace(table.serverAddress)
           await table.initialize()
+          RequestTrace.stopTableInitTrace(table.serverAddress)
 
         } else if (table.connected && table.initialized && table.blocksReady && !table.hideBlocker) {
 
