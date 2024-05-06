@@ -57,7 +57,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
 
-  const showBannersOnListing = store.AppStaticConfigStore.cashGameConfig?.showBanners
+  const showBannersOnListing = store.AppStaticConfigStore.ofcGameConfig?.showBanners
   const showBanners = showBannersOnListing && !store.AppStaticConfigStore.playStoreHideDetails
   const listBanners = store?.AppConfigStore?.ofcGamesList
 
