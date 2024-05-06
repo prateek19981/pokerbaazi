@@ -183,7 +183,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     const buttonVisible = blocks.button.current.getVisibility()
     const type = showButton ? PlayerButtonType.Confirm : PlayerButtonType.None
 
-    if (buttonVisible && showButton && showPopup) {
+    if (buttonVisible && showButton && showPopup && !table?.isFantasyHand) {
       blocks.popupMessage.current.show(translate('ofc.invalidDragMessage'))
     }
 

@@ -1,3 +1,93 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts
+index 5852d93..3e646c9 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts
+@@ -35,7 +35,10 @@ function processChatMessages(this: OFCConnector, response: any) {
+   result.timestamp = null
+ 
+   this.fireAnimationEvent(OpenFaceEvents.ChatMessage, result)
+-  this.fireAnimationEvent(OpenFaceEvents.ChatBubble, result)
++
++  if (response.seatIndex >= 0) {
++    this.fireAnimationEvent(OpenFaceEvents.ChatBubble, result)
++  }
+ 
+   return result
+ }
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
+index e8c03ad..7e88d99 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
+@@ -1,9 +1,10 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents, Player } from './modals'
++import { OpenFaceEvents, Player, PlayerStatus, PlayerStatusType } from './modals'
+ 
+ function getUserSeatInfo(this: OFCConnector, response: any) {
+ 
+-  const result = { userSeats: [], timestamp: 0, userInGame: false, userSeated: false, userSeatId: null, userStake: null, sitOutNextHand: false, exitNextHand: false, autoReady: false }
++  const seatInfo = { userSeats: [], timestamp: 0, userInGame: false, userSeated: false, userSeatId: null, userStake: null, sitOutNextHand: false, exitNextHand: false, autoReady: false }
++  const statuses: Array<PlayerStatus> = []
+ 
+   if (response?.playerDetails) {
+     const playerDetails = ([]).concat(response.playerDetails)
+@@ -14,17 +15,17 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+       const stake = this.parseFloat(user.currentBalance)
+       const playerId = this.parseInt(user.playerId)
+       if (playerId === this.playerId) {
+-        result.userInGame = true
+-        result.userSeated = true
+-        result.userSeatId = seatId
+-        result.userStake = stake
+-        result.sitOutNextHand = this.parseBool(user.sitOutCheckBox)
+-        result.exitNextHand = this.parseBool(user.isExitNextHand)
+-        result.autoReady = this.parseBool(user.autoReady)
++        seatInfo.userInGame = true
++        seatInfo.userSeated = true
++        seatInfo.userSeatId = seatId
++        seatInfo.userStake = stake
++        seatInfo.sitOutNextHand = this.parseBool(user.sitOutCheckBox)
++        seatInfo.exitNextHand = this.parseBool(user.isExitNextHand)
++        seatInfo.autoReady = this.parseBool(user.autoReady)
+       }
+       const location = user.state && user.state !== 'none' ? this.parseString(user.state) : ''
+       const device = this.parseInt(user.deviceType) === 1 ? 'PC' : 'Mobile'
+-      result.userSeats.push({
++      seatInfo.userSeats.push({
+         seatId,
+         userId: playerId,
+         avatarId: this.parseInt(user.avatarNo),
+@@ -38,16 +39,19 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+         cards: '',
+         isKycComplete: user.isKYCComplete ? 1 : 0
+       })
++      statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: this.parseBool(user.isDisconnect) })
++      statuses.push({ type: PlayerStatusType.SittingOut, seatId, show: this.parseBool(user.isSitOut) })
+     }
+   }
+ 
+-  result.timestamp = response.timestamp
++  seatInfo.timestamp = response.timestamp
+ 
+-  return result
++  return { seatInfo, statuses }
+ }
+ 
+ function processSeatInfoResponse(this: OFCConnector, response: any) {
+-  const seatInfo = getUserSeatInfo.call(this, response)
++  const { seatInfo, statuses } = getUserSeatInfo.call(this, response)
++
+   this.gameState.setState(seatInfo)
+   const players: Array<Player> = []
+ 
+@@ -64,6 +68,7 @@ function processSeatInfoResponse(this: OFCConnector, response: any) {
+       players.push(player)
+     }
+     this.fireAnimationEvent(OpenFaceEvents.Players, players)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+   }
+ }
+ 
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts
 index a3b18cf..185ce39 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts

@@ -144,13 +144,11 @@ function testCanDropCardsInRow(cells, cards): {card: any, cell: any}[] {
   return null
 }
 
-function resetCardPositionConfig(draggable: any, card: any, col: number) {
+function resetCardPositionConfig(card: any, col: number) {
   'worklet'
 
   // reset initialPosition and previous
-  const bottomCard = draggable.bottomCells.find((cell: { col: number }) => cell.col === col)
   card.initialPosition = {
-    ...bottomCard,
     row: 0,
     col,
     cell: 0,
@@ -205,7 +203,7 @@ function rearrangeFantasyCards(roomId: number) {
         card.scaleProgress.value = 1
         card.zIndexProgress.value = col
 
-        resetCardPositionConfig(draggable, card, col)
+        resetCardPositionConfig(card, col)
       }
     }
   })
@@ -276,19 +274,19 @@ export async function setDraggableBoardCards(roomId: number, callbackFinish: (sh
   if (!draggable.draggableCards.length) return
 
   draggable.draggableCards.forEach((card, key) => {
-    const bottomCard = draggable.bottomCells.find(cell => !cell.card?.card && cell.empty)
-    if (bottomCard) {
 
+    const cell = draggable.max > 5 ? draggable.fantasyCells[key] : draggable.bottomCells[4 - key]
+
+    if (cell) {
       /* Setting the initial position for a card already on the board, ensuring that if it is dragged outside,
         it will return to the bottom cells, which represent its initial position. */
       const initialPosition = {
-        ...bottomCard,
         row: 0,
-        col: bottomCard.col,
+        col: cell.col || key,
         cell: card.cell || 0,
-        positionX: bottomCard?.positionX?.value,
-        positionY: bottomCard?.positionY?.value,
-        angleProgress: card?.angleProgress.value,
+        positionX: cell?.positionX?.value || cell.x,
+        positionY: cell?.positionY?.value || cell.y,
+        angleProgress: card?.angleProgress.value || cell.angle,
         scale: card?.scaleProgress.value,
       }
 
@@ -301,8 +299,8 @@ export async function setDraggableBoardCards(roomId: number, callbackFinish: (sh
         angle: card?.angleProgress.value,
         scale: card?.scaleProgress.value,
       }
+
       draggable.count++
-      bottomCard.empty = false
       draggable.cards.push({ key, previous, initialPosition, ...card })
     }
   })
@@ -320,7 +318,7 @@ export async function dealCards(roomId: number, cards: Array<GameCardVars>, cell
   runOnUI(function (cards: Array<GameCardVars>) {
     'worklet'
 
-    const bottomCells = [...getDraggable(roomId).bottomCells]
+    const draggable = getDraggable(roomId)
 
     const draggableData = Object.assign({}, getDraggable(roomId), {
       max,
@@ -329,10 +327,9 @@ export async function dealCards(roomId: number, cards: Array<GameCardVars>, cell
       actives: [],
       isTapActive: false,
       tappedCards: [],
-      cells: cells.map((active, index) => ({ ...getDraggable(roomId).cells[index], active })),
-      bottomCells: bottomCells.map((active, index) => ({ ...getDraggable(roomId).bottomCells[index], active, card: cards[index], empty: true })),
+      cells: cells.map((active, index) => ({ ...draggable.cells[index], active })),
       cards: cards.map((card, key) => ({ key, previous: {}, initialPosition: {}, ...card })),
-      userCardsDraggable: true
+      userCardsDraggable: true,
     })
 
     setDraggable(roomId, draggableData)
@@ -364,7 +361,7 @@ export async function tapCards(roomId: number, cards: Array<string>) {
       const col = Number.isInteger(card?.previous?.col) ? card?.previous.col : card?.key || 0
 
       // setting initial and previous position of card
-      resetCardPositionConfig(draggable, card, col)
+      resetCardPositionConfig(card, col)
 
       // scale new tapped cards
       card.scaleProgress.value = withTiming(draggable.max > 5 ? DRAG_ZOOM_FACTOR_FANTASY : DRAG_ZOOM_FACTOR, { duration: DRAG_ZOOM_DURATION })
@@ -571,9 +568,7 @@ function dragBegin(id: string, roomId: number, onDragBeginCallback) {
 
       // setting initial position of card only for the first time when previous is not set
       if (card?.previous && !Object.keys(card.previous).length) {
-        const bottomCard = draggable.bottomCells.find(cell => cell.col === col)
         card.initialPosition = {
-          ...bottomCard,
           row: 0,
           col,
           cell: 0,

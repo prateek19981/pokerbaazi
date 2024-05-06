@@ -632,7 +632,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         const isPlayerFantasy = param.isFantasy && param.isPlayer
         // in case of non player's fantasy cards to be placed in pickedCardCells
-        const cells = isPlayerFantasy
+        let cells = isPlayerFantasy
           ? generateCardFantasy(PointPosition.Bottom, param.cards.length)
           : param.isPlayer
             ? bottomCardCells[param.seatId]
@@ -640,6 +640,13 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         if (isPlayerFantasy) {
           runOnUI(setFantasyCells)(table.roomId, cells)
+
+          // if some fantasy cards are dealt(rest in board) position them in middle
+          if (param.cards.length > filterEmptyCards.length) {
+            const startPos = Math.ceil((param.cards.length - filterEmptyCards.length) / 2)
+            cells = cells.slice(startPos)
+          }
+
         }
 
         const cards = filterEmptyCards.map((value, index) => {

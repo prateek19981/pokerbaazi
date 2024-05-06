@@ -74,6 +74,7 @@ export const useGameEvents = (
         modals.buyIn.current?.hide()
         blocks.button.current.setButtonType(PlayerButtonType.None)
       }
+      blocks.players.current?.getByIndex(seatId)?.getStatus()?.hide(PlayerStatusType.None)
 
       const player = blocks.players?.current?.getByIndex(seatId)
       const { userSeated, userSeatId } = table.connector.gameState
@@ -419,7 +420,11 @@ export const useGameEvents = (
             blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.show(param.type)
           } else {
             blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.hide(param.type)
-            if (param.type === PlayerStatusType.SittingOut && blocks.button.current?.getButtonType() === PlayerButtonType.Returned) {
+            if (
+              param.seatId === gameState?.userSeatId &&
+              param.type === PlayerStatusType.SittingOut &&
+              blocks.button.current?.getButtonType() === PlayerButtonType.Returned
+            ) {
               blocks.button.current.setButtonType(PlayerButtonType.None)
             }
           }
