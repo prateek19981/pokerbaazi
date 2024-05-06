@@ -119,53 +119,40 @@ export const CashierModel = types
   .actions((self) => ({
 
     updateCashierDetails: (balances) => {
-      self.bonus = balances.real.bonus
-      self.totalBalance = balances.real.derived_total_balance
-      self.lockedAmount = balances.real.locked
-      self.practiceChips = balances.practice.total
-      self.withdrawableAmount = balances.real.withdrawable || 0
-      self.availableLimit = balances.real.available_limit
-      self.minimumDeposit = +balances.real.minimum_deposit
-      self.winAmount = balances.real.derived_win_amount || 0
-      self.depositAmount = balances.real.derived_deposit_amount || 0
-      self.availableCount = balances.real.available_count || 0
-      self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
-      self.commission = balances.commission.withdrawable || 0
-      self.ftdBonusAmount = balances.fpp_bonus?.total || 0
-      self.showBonusEnquiry = !!balances.fpp_bonus?.have_fpp
-      if (balances.fy_tds_settlement_summary) {
-        self.fyTdsSettlementSummary = {
-          amountToBeDeducted: +balances.fy_tds_settlement_summary.amount_to_be_deducted?.toFixed(2),
-          balanceToBeCarryforwardNt: +balances.fy_tds_settlement_summary.balance_to_be_carryforward_nt?.toFixed(2),
-          isDeducted: balances.fy_tds_settlement_summary.is_deducted,
-          lastFyBalanceSummary: {
-            currentBalance: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.current_balance?.toFixed(2),
-            netWinnings: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.net_winnings?.toFixed(2),
-            netWinningsWithdrawal: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.net_winnings_withdrawal?.toFixed(2),
-            openingBalance: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.opening_balance?.toFixed(2),
-            totalDeposits: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.total_deposits?.toFixed(2),
-            totalWithdrawals: +balances.fy_tds_settlement_summary.last_fy_balance_summary?.total_withdrawals?.toFixed(2),
-          }
-        }
+      self.commission = balances.commission
+
+      if (balances.real) {
+        self.bonus = balances.real.bonus
+        self.totalBalance = balances.real.totalBalance
+        self.lockedAmount = balances.real.lockedAmount
+        self.withdrawableAmount = balances.real.withdrawableAmount
+        self.availableLimit = balances.real.availableLimit
+        self.minimumDeposit = balances.real.minimumDeposit
+        self.winAmount = balances.real.winAmount
+        self.depositAmount = balances.real.depositAmount
+        self.availableCount = balances.real.availableCount
+      }
+      if (balances.fppBonus) {
+        self.ftdBonusAmount = balances.fppBonus.total
+        self.showBonusEnquiry = !!balances.fppBonus.haveFpp
+      }
+      if (balances.practice) {
+        self.practiceChips = balances.practice.total
+        self.isPracticeChipsClaimed = balances.practice.isPracticeChipsClaimed
+      }
+      if (balances.fyTdsSettlementSummary) {
+        self.fyTdsSettlementSummary = balances.fyTdsSettlementSummary
       }
 
-      if (balances.pending_deposit?.list?.length) {
-
+      if (balances.pendingDeposits) {
         const depositId = []
         const pendingDeposits = { ...self.pendingDeposits };
 
-        (balances.pending_deposit.list.forEach((pendingDeposit) => {
-          depositId.push(pendingDeposit?.txnid)
-          if (!pendingDeposits[pendingDeposit?.txnid]) {
-            pendingDeposits[pendingDeposit.txnid] = {
-              paymentStatus: pendingDeposit.status,
-              txnId: pendingDeposit.txnid,
-              amount: pendingDeposit.amount,
-              createdDate: pendingDeposit.created_date,
-              updatedDate: pendingDeposit.updated_date,
-            }
+        (balances.pendingDeposits.forEach((pendingDeposit) => {
+          depositId.push(pendingDeposit?.txnId)
+          if (!pendingDeposits[pendingDeposit?.txnId]) {
+            pendingDeposits[pendingDeposit.txnId] = pendingDeposit
           }
-
         }))
         self.updateDepositTransactionIds(depositId)
         self.pendingDeposits = pendingDeposits
@@ -279,18 +266,15 @@ export const CashierModel = types
         const data = yield Api.getCashierBalancesV2(payload)
         self.isLoading = false
         self.isBalanceInitiallyFetched = true
-        if (data.msg.response) {
-          self.updateCashierDetails(data.msg.response.data)
-        }
-        self.tdsDeductionDetailsFetched = true
-        if (data.msg.response) {
-          self.updateWithdrawDetails(data.msg.response.data.pending_withdraws)
-
+        if (data.msg) {
+          self.updateCashierDetails(data.msg)
+          data.msg.pendingWithdraws && self.updateWithdrawDetails(data.msg.pendingWithdraws)
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.getCashierBalancesFailed',
           }) }
+        self.tdsDeductionDetailsFetched = true
       } catch (error) {
         self.tdsDeductionDetailsFetched = true
         self.isLoading = false

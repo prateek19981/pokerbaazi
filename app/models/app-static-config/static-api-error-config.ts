@@ -456,16 +456,16 @@ export const apiErrorConfig = {
     "fallbackMessage": "There was an unexpected technical issue. Please try again."
   },
   "GBFA422001": {
-    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+    "fallbackMessage": "Session expired, please login again to continue playing.",
   },
   "GBFA422002": {
-    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+    "fallbackMessage": "Session expired, please login again to continue playing.",
   },
   "GBFA422003": {
-    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+    "fallbackMessage": "Session expired, please login again to continue playing.",
   },
   "GBFA422004": {
-    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+    "fallbackMessage": "Session expired, please login again to continue playing.",
   },
   "PACO422118": {
     "fallbackMessage": "There was an unexpected technical issue. Please try again."
@@ -480,7 +480,7 @@ export const apiErrorConfig = {
     "fallbackMessage": "There was an unexpected technical issue. Please try again."
   },
   "PACO500102": {
-    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
   },
   "PAUP422022": {
     "fallbackMessage": "There was an unexpected technical issue. Please contact us from your registered email ID at playerrelations@pokerbaazi.com."
@@ -508,6 +508,57 @@ export const apiErrorConfig = {
   },
   "PAUP422030": {
     "fallbackMessage": "There was an unexpected technical issue. Please contact us from your registered email ID at playerrelations@pokerbaazi.com."
+  },
+  "PACH422231": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422232": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422233": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422234": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422235": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422236": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422237": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422238": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422227": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422228": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422229": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422239": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422240": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422241": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACH422242": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACO422001": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
+  },
+  "PACO422101": {
+    "fallbackMessage": "Apologies, we've faced an unexpected error. Please reach us at playerrelations@pokerbaazi.com"
   },
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
