@@ -120,8 +120,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     setVisibility: (value: boolean) => {
       playerSeatRef.current?.setVisibility(value)
+      statusRef.current?.setVisibility(value)
       if (!value) {
-        statusRef.current?.reset()
         bountyChipRef.current.hide()
         playerSeatRef.current?.setLbRank(0)
         statusRef.current?.setLbRank(0)

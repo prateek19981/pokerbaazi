@@ -3,7 +3,7 @@ import { StyleProp, View, ViewStyle } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 import { CustomFastText, CustomImage } from '@components'
-import { images } from '@utils'
+import { images, TOGGLE } from '@utils'
 
 import { styles } from './status-labels.styles'
 import { VpipBadge, VpipBadgeRef } from '../components'
@@ -52,6 +52,7 @@ export interface StatusLabelsRef {
   reset: () => void
   hide: ()=> void
   setVpipValue: (value: string) => void
+  setVisibility: (value: boolean) => void
 }
 
 export interface StatusLabelsProps {
@@ -89,6 +90,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const [isBlackOut, setIsBlackOut] = useState<boolean>(false)
   const [statusIcon, setStatusIcon] = useState(null)
   const [blackOutImage, setBlackOutImage] = useState(images.image_player_blackout)
+
+  const visibilityValueRef = useRef<boolean>(false)
 
   const reset = useRef(() => {
     setStatusIcon(null)
@@ -129,7 +132,16 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   }).current
 
   const setVpipValue = useRef((value: string) => {
-    vpipBadgeRef.current?.show(value)
+    if (visibilityValueRef.current) {
+      vpipBadgeRef.current?.show(value)
+    }
+  }).current
+
+  const setVisibility = useRef((value: boolean | typeof TOGGLE) => {
+    visibilityValueRef.current = value
+    if (!value) {
+      reset()
+    }
   }).current
 
   useImperativeHandle(ref, () => ({
@@ -159,6 +171,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       vpipBadgeRef.current?.setIsBlackout(false)
     },
     setVpipValue,
+    setVisibility,
   }))
 
   return (

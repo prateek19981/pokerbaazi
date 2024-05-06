@@ -101,8 +101,8 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
 
   const setVisibility = (value: boolean) => {
     playerSeatRef.current?.setVisibility(value)
+    statusRef.current?.setVisibility(value)
     if (!value) {
-      statusRef.current?.clean()
       playerSeatRef.current?.setUsername('')
       playerSeatRef.current?.setBalance('')
     }
