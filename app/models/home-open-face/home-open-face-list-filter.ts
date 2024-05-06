@@ -6,16 +6,14 @@ const midLowerBlinds = { pointValue: 11 }
 const midUpperBlinds = { pointValue: 99 }
 const highBlinds = { pointValue: 100 }
 
-export enum SortByEnum {
-  PLAYERS_HIGH_TO_LOW = 'Players: High to Low',
-  PLAYERS_LOW_TO_HIGH = 'Players: Low to High',
+export enum OFCSortByEnum {
+  RELEVANCE = 'Relevance',
   STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
   STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
 }
 
 export const defaultFilterValues = {
-  sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
-  gameTypeRegular: false,
+  sortBy: OFCSortByEnum.RELEVANCE,
   gameTypeUltimate: false,
   gameTypeProgressive: false,
   hideFullTables: false,
@@ -25,10 +23,29 @@ export const defaultFilterValues = {
   totalFilterCount: 0,
 }
 
+const playerSortComparator = (a, b) => {
+
+  if (b.playersCount === 0) return -1
+  if (a.playersCount === 0) return 1
+
+  if (b.playersCount > a.playersCount) {
+    return -1
+  } else if (a.playersCount > b.playersCount) {
+    return 1
+  } else {
+    if (b.maxPlayers > a.maxPlayers) {
+      return 1
+    } else if (a.maxPlayers > b.maxPlayers) {
+      return -1
+    } else {
+      return 0
+    }
+  }
+}
+
 export const HomeOpenFaceListFilterModel = types
   .model('OpenFaceGroupFilter', {
-    sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
-    gameTypeRegular: false,
+    sortBy: types.enumeration<OFCSortByEnum>(Object.values(OFCSortByEnum)),
     gameTypeUltimate: false,
     gameTypeProgressive: false,
     hideFullTables: false,
@@ -43,7 +60,7 @@ export const HomeOpenFaceListFilterModel = types
 
     get gameTypeCounter () {
       let counter = 0
-      if (self.gameTypeRegular || self.gameTypeUltimate || self.gameTypeProgressive) {
+      if (self.gameTypeUltimate || self.gameTypeProgressive) {
         counter++
       }
       return counter
@@ -80,38 +97,31 @@ export const HomeOpenFaceListFilterModel = types
     },
 
     sortList(filteredArray) {
-      if (self.sortBy === 'Players: Low to High') {
+      if (self.sortBy === OFCSortByEnum.RELEVANCE) {
+        return filteredArray.sort(playerSortComparator)
+      } else if (self.sortBy === OFCSortByEnum.STAKES_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => {
-          if (b.playersCount === a.playersCount) {
-            if (b.pointValue === a.pointValue) {
-              return a.minBuyIn - b.minBuyIn
-            }
-            return a.pointValue - b.pointValue
+          if (a.pointValue === b.pointValue) {
+            return playerSortComparator(a, b)
           }
-          return a.playersCount - b.playersCount
+          return a.pointValue - b.pointValue
         })
-      } else if (self.sortBy === 'Players: High to Low') {
+      } else if (self.sortBy === OFCSortByEnum.STAKES_HIGH_TO_LOW) {
         return filteredArray.sort((a, b) => {
-          if (b.playersCount === a.playersCount) {
-            if (b.pointValue === a.pointValue) {
-              return a.minBuyIn - b.minBuyIn
-            }
-            return a.pointValue - b.pointValue
+          if (a.pointValue === b.pointValue) {
+            return playerSortComparator(a, b)
           }
-          return b.playersCount - a.playersCount
+          return b.pointValue - a.pointValue
         })
-      } else if (self.sortBy === 'Stakes: Low to High') {
-        return filteredArray.sort((a, b) => a.minBuyIn - b.minBuyIn)
-      } else if (self.sortBy === 'Stakes: High to Low') {
-        return filteredArray.sort((a, b) => b.minBuyIn - a.minBuyIn)
       }
     },
 
     getGameTypeFilteredResult(item) {
-      if (self.gameTypeRegular || self.gameTypeUltimate || self.gameTypeProgressive) {
-        return (self.gameTypeRegular && item.fantasyGroupId === OFC_VARIANTS.REGULAR) ||
-        (self.gameTypeUltimate && item.fantasyGroupId === OFC_VARIANTS.ULTIMATE) ||
-        (self.gameTypeProgressive && item.fantasyGroupId === OFC_VARIANTS.PROGRESSIVE)
+      if (self.gameTypeUltimate || self.gameTypeProgressive) {
+        return (
+          (self.gameTypeUltimate && item.fantasyGroupId === OFC_VARIANTS.ULTIMATE) ||
+          (self.gameTypeProgressive && item.fantasyGroupId === OFC_VARIANTS.PROGRESSIVE)
+        )
       } else {
         return true
       }

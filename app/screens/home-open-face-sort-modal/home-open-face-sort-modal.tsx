@@ -8,12 +8,12 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './home-open-face-sort-modal.styles'
+import { OFCSortByEnum } from '../../models/home-open-face/home-open-face-list-filter'
 
 const sortByValues = [
-  { label: 'Players: Low to High', value: 0, enabled: true },
-  { label: 'Players: High to Low', value: 1, enabled: true },
-  { label: 'Stakes: Low to High', value: 2, enabled: true },
-  { label: 'Stakes: High to Low', value: 3, enabled: true },
+  { label: OFCSortByEnum.RELEVANCE },
+  { label: OFCSortByEnum.STAKES_LOW_TO_HIGH },
+  { label: OFCSortByEnum.STAKES_HIGH_TO_LOW },
 ]
 
 interface SortSectionProps {

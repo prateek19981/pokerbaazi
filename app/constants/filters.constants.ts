@@ -12,7 +12,6 @@ export const CASH_GAME_FILTERS = [
 ]
 
 export const OPEN_FACE_FILTERS = [
-  { title: 'Regular', key: 'gameTypeRegular', enabled: true, order: 1 },
   { title: 'Progressive', key: 'gameTypeProgressive', enabled: true, order: 2 },
   { title: 'Ultimate', key: 'gameTypeUltimate', enabled: true, order: 3 },
   { title: 'Hide Full', key: 'hideFullTables', enabled: true, order: 4 },
