@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
     marginVertical: 8,
     marginHorizontal: 16,
@@ -152,6 +152,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16
   },
 
+  OfcGameTypeBadge: {
+    minWidth: 90,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    paddingVertical: 2,
+    paddingHorizontal: 11
+  },
+
   GameTypeBadge: {
     minWidth: 60,
     borderRadius: 2,
@@ -234,6 +243,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NetWinningsNegative: {
     color: colors.palette.redA80
-  }
+  },
+
+  GameTypeText: {
+    fontSize: 9,
+    color: colors.palette.white,
+    fontFamily: fonts.semibold,
+    textTransform: 'uppercase',
+    letterSpacing: 0.42
+  },
+
+  GameTypeContainer: {
+    // marginLeft: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // paddingHorizontal: 16,
+    minWidth: 89,
+    minHeight: 20,
+    // paddingVertical: 2,
+    borderRadius: 4
+  },
+
+  OfcRewardsStakeText: {
+    lineHeight: 15,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase'
+  },
+
+  StakeContainer: {
+    // minWidth: 60,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    paddingVertical: 2,
+    paddingHorizontal: 11,
+    backgroundColor: colors.palette.green2D,
+  },
 
 })

@@ -1,5 +1,5 @@
 import { CustomFastText, CustomImage, CustomText, CustomView } from '@components'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import React from 'react'
 import { makeStyles } from './cashier-transaction-gameplay-list-item.styles'
 
@@ -8,9 +8,21 @@ import BuyInIcon from './assets/buyin_icon.svg'
 import { DATE_FORMAT, getFormattedDate, images, isNumber } from '@utils'
 import { GAME_ID, GameVariantColorPresets, GameVariants } from '../../constants/games.contants'
 
+import { addCommasToNumber } from '@baazi-games/js-common-utils'
 import ClockIcon from './assets/clock-icon.svg'
 import WarningIcom from './assets/warning-icon.svg'
-import { addCommasToNumber } from '@baazi-games/js-common-utils'
+
+export const ofcGameTypeConfig = {
+  'regular': {
+    backgroundColor: colors.palette.blue04
+  },
+  'ultimate': {
+    backgroundColor: colors.palette.green35
+  },
+  'progressive': {
+    backgroundColor: colors.palette.redA80
+  },
+}
 
 export const GameTypeBadge = React.memo(({ gameId = 1, styles, miniGameTypeIds = [] } : { gameId: GAME_ID, styles: { GameTypeBadge, GameTypeBadgeSuperHoldem, GameTypeBadgeText }, miniGameTypeIds?: any }) => {
   let replaceText
@@ -29,8 +41,8 @@ export const GameTypeBadge = React.memo(({ gameId = 1, styles, miniGameTypeIds =
 })
 
 export const CashierTransactionGameplayListItem = React.memo((props: { containerStyle, transaction }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const { containerStyle, transaction } = props
 
@@ -45,7 +57,7 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
             <CustomText style={styles.HeadingText}>{buyOut.action}</CustomText>
             <CustomText style={[styles.AmountText, buyOut.amount > 0 && styles.BuyOutColor]}>{isNumber(buyOut.amount) ? `${buyOut.amount > 0 ? '+' : ''}${'\u20B9'}${addCommasToNumber(buyOut.amount || 0)}` : 'NA'}</CustomText>
           </CustomView>
-          {(!!buyOut.date_time || !!buyOut.closing_balance) && <CustomView style={styles.AmountDetails}>
+          {(!!buyOut.date_time || !!buyOut.closing_balance) && isNumber(buyOut.amount) && <CustomView style={styles.AmountDetails}>
             <CustomText style={styles.TransactionTimeText}>{buyOut.date_time ? getFormattedDate(buyOut.date_time, DATE_FORMAT.MMM_DD_H_MM_A) : ''}</CustomText>
             {!!buyOut.closing_balance && <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addCommasToNumber(buyOut.closing_balance) || 0}</CustomText>}
           </CustomView>}
@@ -75,13 +87,15 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
 })
 
 export const GameplayListItemHeader = React.memo((props: { transaction }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const { transaction } = props
 
   const isStuckBuyOut = transaction.gameProgressStatus === 'stuck'
-  const { subTypeKey } = transaction || {}
+  const { subTypeKey, fantasyGroup } = transaction || {}
+
+  const fantasyGroupContainerStyle = ofcGameTypeConfig[fantasyGroup]
 
   return (
     <CustomView>
@@ -90,11 +104,17 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
           : subTypeKey === 'zoom' ? <CustomView style={styles.ZoomBadge}>
               <CustomFastText style={styles.GameTypeBadgeText}>SWITCH</CustomFastText>
             </CustomView>
-            : <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>}
+            : subTypeKey === 'ofc' ? <CustomView style={styles.StakeContainer}>
+                <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
+            </CustomView>
+              : <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>}
         <CustomView style={styles.RowCenter}>
           <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.GameBlindsIcon} />
           <CustomText style={styles.GameBlinds}>{transaction.stakes}</CustomText>
-          <GameTypeBadge gameId={transaction.miniGameTypeId} styles={styles} />
+          {subTypeKey === 'ofc' ? !!fantasyGroupContainerStyle && <CustomView style={[styles.OfcGameTypeBadge, fantasyGroupContainerStyle]}>
+              <CustomText style={styles.GameTypeBadgeText}>{fantasyGroup}</CustomText>
+            </CustomView>
+            : <GameTypeBadge gameId={transaction.miniGameTypeId} styles={styles} />}
         </CustomView>
       </CustomView>
       {transaction.gameProgressStatus === 'ended' ? <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.GameDottedLine}>
@@ -110,6 +130,6 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
   )
 })
 
-// gameProgressStatus -> 'ended', 'stuck', 'running'
+// gameProgressStatus -> possible values -> 'ended', 'stuck', 'running'
 
-// subTypeKey -> 'zoom', 'ring', 'all_in_fold'
+// subTypeKey -> possible values -> 'zoom', 'ring', 'all_in_fold', 'ofc'
