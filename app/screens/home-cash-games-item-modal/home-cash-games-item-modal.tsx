@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, View, Alert } from 'react-native'
-import { useNavigation, StackActions } from '@react-navigation/native'
+import { ActivityIndicator, FlatList, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader, FilterButton } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, GameLobbyUtils, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, FilterButton, ScreenHeader } from '@components'
+import { AppHaptics, convertNumberToCommasKLC, GameLobbyUtils, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CASH_TABLES_FILTERS, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
@@ -13,7 +13,6 @@ import { SVGS } from '@assets'
 import { QuickJoin } from './components/quick-join/quick-join'
 
 import { makeStyles } from './home-cash-games-item-modal.styles'
-import { translate } from '@translate'
 
 interface CashGamesModalProps {
   route: {
@@ -33,7 +32,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId, newGameEngine, listType } = item || {}
 
   const store = useStores()
-  const requestTrace = new RequestTrace()
 
   const { flashGameList } = store.HomeCashGamesGroupsStore
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
@@ -53,55 +51,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const buttonsRef = useRef(CASH_TABLES_FILTERS.map(() => null)).current
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
-
-  const navigateToTableNavigator = async (item?: CashGameTableType) => {
-
-    store.setIsTableOpening(true)
-
-    if (item?.isPrivate) {
-      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
-      store.setIsTableOpening(false)
-      return
-    }
-
-    const openTableIds = []
-
-    if (item) {
-      await requestTrace.startTableTrace(listType, item.bigBlind)
-      trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
-        {
-          averageStack: item.averageStack,
-          bigBlind: item.bigBlind,
-          currentPlayersCount: item.currentPlayersCount,
-          maxPlayersCount: item.maxPlayersCount,
-          miniGameTypeId: item.gameType,
-          runItTwice: item.runItTwice,
-          straddle: item.straddle,
-          isPrivate: item.isPrivate,
-          isAnonymous: item.isAnonymous,
-          gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
-          screenName: store.NavigationState.currentRouteName || "",
-          listType
-        },
-      )
-
-      openTableIds.push({
-        ...item,
-        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
-        numberOfSeats: item.maxPlayersCount,
-        isSitOutDummyTable: false,
-        isDummy: false,
-        startingPlayerChips: 0,
-        gameTitle,
-      })
-
-    }
-
-    navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
-    if (store.NavigationState.currentRouteName !== 'Home') {
-      navigation.dispatch(StackActions.popToTop())
-    }
-  }
 
   useEffect(() => {
     (async () => {
@@ -237,6 +186,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               onPress={() => onFilterButtonPress(key, index) }
               totalFilterCount={0}
               iconPosition={'right'}
+              isInitialSelected={store.HomeCashGamesTables.filterDetails[key]}
             />
           )
         })}

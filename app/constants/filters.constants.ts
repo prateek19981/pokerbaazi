@@ -14,10 +14,15 @@ export const CASH_GAME_FILTERS = [
 export const OPEN_FACE_FILTERS = [
   { title: 'Progressive', key: 'gameTypeProgressive', enabled: true, order: 2 },
   { title: 'Ultimate', key: 'gameTypeUltimate', enabled: true, order: 3 },
-  { title: 'Hide Full', key: 'hideFullTables', enabled: true, order: 4 },
   { title: 'Low', key: 'blindsLow', enabled: true, order: 5 },
   { title: 'Mid', key: 'blindsMid', enabled: true, order: 6 },
   { title: 'High', key: 'blindsHigh', enabled: true, order: 7 },
+]
+
+export const OPEN_FACE_TABLES_FILTERS = [
+  { title: 'Heads Up', key: 'headsUp' },
+  { title: 'Hide Full', key: 'hideFullTables' },
+  { title: 'Hide Empty', key: 'hideEmptyTables' }
 ]
 
 export const AOF_FILTERS = [

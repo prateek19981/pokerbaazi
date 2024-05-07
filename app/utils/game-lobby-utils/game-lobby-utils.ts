@@ -183,6 +183,12 @@ export const GameLobbyUtils = {
     }
   },
 
+  onOFCGroupItemPress: (ofcGameGroupItem, navigation, store) => {
+    const eventName = TRACK_EVENTS.OFC_GROUP_SELECTED
+    trackCustomEventFirebase(eventName, store.AuthStore, { ...ofcGameGroupItem })
+    navigation.navigate('HomeOpenFaceItemModal', { ofcGameGroupItem })
+  },
+
   onOFCItemPress: (item, navigation, store) => {
     if (!item) return
 
@@ -273,11 +279,19 @@ export const GameLobbyUtils = {
     }
   },
 
-  fetchOFCListing: async (isRefreshing = false, store) => {
+  fetchOFCGroupListing: async (isRefreshing = false, store) => {
     try {
       await store.HomeOpenFaceGroupsStore.fetch()
     } catch (err) {
-      console.log('fetchOFCListing', err)
+      console.log('fetchOFCGroupListing', err)
+    }
+  },
+
+  fetchOFCTableListing: async (pointValue, fantasyGroupId, store) => {
+    try {
+      await store.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId)
+    } catch (err) {
+      console.log('fetchOFCTableListing', err)
     }
   },
 

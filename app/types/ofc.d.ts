@@ -15,3 +15,11 @@ type OpenFaceItemType = {
   imageWidth?: number
   imageHeight?: number
 }
+
+type OFCGameGroupType = {
+  pointValue: number
+  playersCount: number
+  fantasyGroupId: number
+  minBuyIn: number
+  newGameEngine?: boolean
+}

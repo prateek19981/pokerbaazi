@@ -11,9 +11,10 @@ import { makeStyles } from './home-open-face-sort-modal.styles'
 import { OFCSortByEnum } from '../../models/home-open-face/home-open-face-list-filter'
 
 const sortByValues = [
-  { label: OFCSortByEnum.RELEVANCE },
-  { label: OFCSortByEnum.STAKES_LOW_TO_HIGH },
+  { label: OFCSortByEnum.PLAYERS_HIGH_TO_LOW },
+  { label: OFCSortByEnum.PLAYERS_LOW_TO_HIGH },
   { label: OFCSortByEnum.STAKES_HIGH_TO_LOW },
+  { label: OFCSortByEnum.STAKES_LOW_TO_HIGH },
 ]
 
 interface SortSectionProps {

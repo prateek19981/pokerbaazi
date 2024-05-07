@@ -1,9 +1,8 @@
-import { GAME_LIST_TYPE } from '@constants'
 import { ViewStyle } from 'react-native'
 
 export interface OpenFaceItemProps {
   onPress?: (item: object) => void
-  item?: OpenFaceItemType
+  item?: OFCGameGroupType
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean

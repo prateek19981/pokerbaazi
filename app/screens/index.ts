@@ -132,6 +132,7 @@ export const AllScreens = [
   'HomeFreerollGames',
   // OFC
   'HomeOpenFace',
+  'HomeOpenFaceItemModal',
   'HomeOpenFaceHtp',
 
   // Debug Screens
@@ -229,6 +230,8 @@ const getScreenResource = (key: ScreenType) => {
       return require('./home-freeroll-games/home-freeroll-games').HomeFreerollGames
     case 'HomeOpenFace':
       return require('./home-open-face/home-open-face').HomeOpenFace
+    case 'HomeOpenFaceItemModal':
+      return require('./home-open-face-item-modal/home-open-face-item-modal').HomeOpenFaceItemModal
     // OFC
     case 'HomeOpenFaceHtp':
       return require('./home-open-face-htp/home-open-face-htp').HomeOpenFaceHtp

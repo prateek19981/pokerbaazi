@@ -1,10 +1,15 @@
-import { flow, Instance, types } from 'mobx-state-tree'
-import { defaultFilterValues, HomeOpenFaceTablesFilterModel } from './home-open-face-tables-filter'
+import { flow, types } from 'mobx-state-tree'
+
+import { LOBBY_TYPE } from '@constants'
+
 import { withEnvironment } from '../extensions/with-environment'
-import { Api } from '@services'
+import { withRootStore } from '../extensions/with-root-store'
+
+import { defaultFilterValues, HomeOpenFaceTablesFilterModel } from './home-open-face-tables-filter'
 
 export const HomeOpenFaceTablesListModel = types
   .model('HomeOpenFaceTablesListModel')
+  .extend(withRootStore)
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeOpenFaceTablesFilterModel, defaultFilterValues),
@@ -12,85 +17,53 @@ export const HomeOpenFaceTablesListModel = types
   .volatile(() => ({
     list: [],
     isLoading: true,
+    isFailed: false,
   }))
-  .views(self => ({
-    get filteredList() {
-
-      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice || self.filterDetails.turbo) {
-        const filteredListData = self.list.filter(item => {
+  .views((self) => ({
+    get ofcTableList() {
+      let filteredTableListData = self.list
+      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.hideEmptyTables) {
+        filteredTableListData = self.list.filter(item => {
           let isAllowed = true
-
           if (self.filterDetails.headsUp) {
             isAllowed = self.filterDetails.getHeadsUpFilteredResult(item)
           }
-
-          if (self.filterDetails.turbo) {
-            isAllowed = self.filterDetails.getTurboFilteredResult(item)
-          }
-
-          if (isAllowed && self.filterDetails.runItTwice) {
-            isAllowed = self.filterDetails.getRunItTwiceFilteredResult(item)
-          }
-
           if (isAllowed && self.filterDetails.hideFullTables) {
             isAllowed = self.filterDetails.getHideFullTablesFilteredResult(item)
           }
-
+          if (isAllowed && self.filterDetails.hideEmptyTables) {
+            isAllowed = self.filterDetails.getHideEmptyTablesFilteredResult(item)
+          }
           return isAllowed
         })
-
-        return filteredListData
       }
-      return self.list
+      self.filterDetails.sortTableList(filteredTableListData)
+      return filteredTableListData
     },
-
-    get filteredListNewGame() {
-      return self.list
-    },
-
   }))
-  .actions(self => ({
-    setList: list => {
-      self.list = list
-      self.isLoading = false
+  .actions((self) => ({
+    setList: (list) => {
+      self.list = list || []
     },
-
     clearList: () => {
       self.list = []
-    }
-
+    },
   }))
-  .actions(self => ({
-
-    getCashGameTableList: flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
-
+  .actions((self) => ({
+    fetch: flow(function* (pointValue = undefined, fantasyGroupId = undefined) {
       self.isLoading = true
+      self.isFailed = false
 
-      const response = yield self.env.lobbyConnectorOFC.getCashGameTableList(gameId, gameType, coinType, bigBlind)
+      const response = yield self.env.lobbyConnectorOFC.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
 
-      if (response?.success) {
-        self.setList(response.list)
-        return response.list
+      if (response && response.success) {
+        self.setList(response.list.filter(item =>
+          item.pointValue === pointValue && item.fantasyGroupId === fantasyGroupId
+        ))
+        self.isFailed = false
+      } else {
+        self.isFailed = true
       }
-
       self.isLoading = false
     }),
-
-    getTableList: flow(function*(configId, lobbyId) {
-      self.isLoading = true
-      try {
-        const response = yield Api.getTableList({ lobbyId, configId })
-        const list = response?.msg?.list
-        self.setList(list)
-        return list
-      } catch (e) {
-        self.setList([])
-      }
-      self.isLoading = false
-    })
-
   }))
-
-type OpenFaceTableListType = Instance<typeof HomeOpenFaceTablesListModel>
-
-export interface OpenFaceTableList extends OpenFaceTableListType {}

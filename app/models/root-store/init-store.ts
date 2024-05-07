@@ -34,6 +34,7 @@ const storesToBackup = [
   'AppConfigStore',
   'HomeTourneysListStore',
   'HomeCashGamesGroupsStore',
+  'HomeCashGamesTables',
   'HomeSitAndGoListStore',
   'CashierStore',
   'ReferralStore',
@@ -46,7 +47,9 @@ const storesToBackup = [
   'PaymentStore',
   'BadBeatCounterStore',
   'WithDrawStore',
-  'MissionsStore'
+  'MissionsStore',
+  'HomeOpenFaceGroupsStore',
+  'HomeOpenFaceTables',
 ]
 
 if (!Device.isRelease) {

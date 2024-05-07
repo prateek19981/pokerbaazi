@@ -67,6 +67,9 @@ const pokerTableGameState = (self) => ({
   /** @param fantasyGroupId: {types.integer} */
   fantasyGroupId: 1,
 
+  /** @param pointValue: {types.integer} */
+  pointValue: 1
+
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -298,10 +301,6 @@ const pokerTableModelHooks = (self) => ({
   serverPingListener: ({ pingDropped } : {pingDropped: boolean}) => {
     self.setPingDisconnect(pingDropped)
   },
-
-  async getGameHandHistory() {
-    return await self.c.getGameHandHistory()
-  },
 })
 
 const pokerTableSetActions = (self) => ({
@@ -404,6 +403,12 @@ const pokerTableEventActions = (self) => ({
   setFantasyGroupId(fantasyGroupId: number) {
     if (self.fantasyGroupId !== fantasyGroupId) {
       self.fantasyGroupId = fantasyGroupId
+    }
+  },
+
+  setPointValue(pointValue: number) {
+    if (self.pointValue !== pointValue) {
+      self.pointValue = pointValue
     }
   },
 })

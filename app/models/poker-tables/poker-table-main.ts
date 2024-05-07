@@ -430,6 +430,16 @@ const pokerTableMainViews = (self: ObjectType) => ({
     return self.openTables?.filter((table: TableType) => table.blocksReady).map((table: TableType) => table?.configId || -1) || []
   },
 
+  get openTablesOFCFantasyPoint() {
+    const result = []
+    self.openTables?.forEach((table: TableType) => {
+      if (table.blocksReady && table.isOFC) {
+        result.push(`F${table.fantasyGroupId}-P${table.pointValue}`)
+      }
+    })
+    return result
+  },
+
   get isReady() {
     // let result = true
     // self.openTables.forEach((table: any) => {

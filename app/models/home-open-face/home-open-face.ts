@@ -17,35 +17,25 @@ export const HomeOpenFaceGroupsListModel = types
   .volatile(() => ({
     list: [],
     isLoading: true,
-    initialization: false,
     isFailed: false,
-    openSelectedTable: {},
-    activeLeaderboards: {},
     isFilterModalVisible: false,
   }))
   .views((self) => ({
-    get filteredList() {
-      const filteredListData = self.filterDetails.filter(self.list)
-      self.filterDetails.sortList(filteredListData)
-      return filteredListData
+    get ofcGroupList() {
+      const filteredGroupListData = self.filterDetails.filter(self.list)
+      self.filterDetails.sortList(filteredGroupListData)
+      return filteredGroupListData
     },
   }))
   .actions((self) => ({
     setList: (list) => {
       self.list = list || []
-      self.filterDetails.setBuyInRange(list)
-    },
-    setInitialization: (initialization: boolean) => {
-      self.initialization = initialization || false
     },
     clearList: () => {
       self.list = []
     },
     clearSelectedOFCFilters: () => {
       self.filterDetails.resetFilter()
-    },
-    setOpenSelectedTable: function (data) {
-      self.openSelectedTable = data
     },
     setIsFilterModalVisible: (value: boolean) => {
       if (self.isFilterModalVisible !== value) {
@@ -61,7 +51,24 @@ export const HomeOpenFaceGroupsListModel = types
       const response = yield self.env.lobbyConnectorOFC.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
 
       if (response && response.success) {
-        self.setList(response.list)
+        const ofcGroups: {[key: string]: OFCGameGroupType} = {}
+        response.list?.forEach(item => {
+          const key = `P-${item.pointValue}-F-${item.fantasyGroupId}`
+          if (ofcGroups[key]) {
+            ofcGroups[key].playersCount = ofcGroups[key].playersCount + item.playersCount
+            if (ofcGroups[key].minBuyIn > item.minBuyIn) {
+              ofcGroups[key].minBuyIn = item.minBuyIn
+            }
+          } else {
+            ofcGroups[key] = {
+              fantasyGroupId: item.fantasyGroupId,
+              minBuyIn: item.minBuyIn,
+              playersCount: item.playersCount,
+              pointValue: item.pointValue
+            }
+          }
+        })
+        self.setList(Object.values(ofcGroups))
         self.isFailed = false
       } else {
         self.isFailed = true

@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, OpenFaceList, ScreenHeader } from '@components'
@@ -52,7 +52,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { isLoading, isFailed, filteredList, filterDetails, isFilterModalVisible, } = store.HomeOpenFaceGroupsStore
+  const { isFailed, filterDetails, isFilterModalVisible, ofcGroupList } = store.HomeOpenFaceGroupsStore
 
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
@@ -64,13 +64,13 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const onGamePress = useRef((item) => {
-    GameLobbyUtils.onOFCItemPress(item, navigation, store)
+  const onGameGroupPress = useRef((ofcGameGroupItem) => {
+    GameLobbyUtils.onOFCGroupItemPress(ofcGameGroupItem, navigation, store)
   }).current
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchOFCListing(true, store)
+    await GameLobbyUtils.fetchOFCGroupListing(true, store)
     setRefreshing(false)
   }
 
@@ -93,15 +93,17 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
     }
   }, [store.PokerTables.isFocused])
 
-  useEffect(() => {
-    (async () => {
-      if (store.isLobbyOfcConnected) {
-        await delay(300)
-        await GameLobbyUtils.fetchOFCListing(false, store)
-        setFetchingData(false)
-      }
-    }) ()
-  }, [store.isLobbyOfcConnected])
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        if (store.isLobbyOfcConnected) {
+          await delay(300)
+          await GameLobbyUtils.fetchOFCGroupListing(false, store)
+          setFetchingData(false)
+        }
+      }) ()
+    }, [store.isLobbyOfcConnected]),
+  )
 
   useEffect(() => {
     return () => {
@@ -149,17 +151,17 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
               lottieSource={images['image_no_internet']}
               isLottie={false}
               isImage={true}
-              onPress={() => GameLobbyUtils.fetchOFCListing(false, store)}
+              onPress={() => GameLobbyUtils.fetchOFCGroupListing(false, store)}
             />
           ) : (
             <OpenFaceList
-              isLoading={isFetchingData || isLoading}
+              isLoading={isFetchingData}
               isRefreshing={isRefreshing}
-              list={filteredList}
+              list={ofcGroupList}
               onRefresh={onRefresh}
-              onItemPress={onGamePress}
+              onItemPress={onGameGroupPress}
               banners={(listBanners && showBanners) ? listBanners : null}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+              openTablesConfigIds={store.PokerTables.openTablesOFCFantasyPoint}
             />
           )
         }

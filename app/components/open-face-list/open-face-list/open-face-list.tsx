@@ -14,9 +14,9 @@ import { useStores } from '@models'
 export interface OpenFaceListProps {
   isLoading: boolean
   isRefreshing: boolean
-  list
-  onRefresh
-  onItemPress
+  list: OFCGameGroupType[]
+  onRefresh: any
+  onItemPress: any
   openTablesConfigIds?: any
   banners: any
 }
@@ -30,10 +30,7 @@ const EmptyComponent = () => (
   />
 )
 
-const keyExtractor = (item: { itemType: string; gameId: any; pointValue: any; lobbyId: any; coinType: any; ofcId: any; maxPlayers: any; tournamentName: any }) =>
-  item.itemType === 'FUN_FORMATS'
-    ? `FUN_FORMATS`
-    : `ofc-item-${item.gameId}-${item.pointValue}-${item.lobbyId}-${item.coinType}-${item.ofcId}-${item.maxPlayers}-${item.tournamentName}`
+const keyExtractor = (item: OFCGameGroupType) => `ofc-item-${item.pointValue}-${item.fantasyGroupId}`
 
 const Loader = () => (
   config.ENABLE_SHIMMER_PLACEHOLDER
@@ -46,6 +43,10 @@ const Loader = () => (
     />
     : <LoadProgress visible={true} />
 )
+
+const countOFCOccurrences = (openTablesConfigIds, item: OFCGameGroupType) => {
+  return openTablesConfigIds ? countOccurrences(openTablesConfigIds, `F${item.fantasyGroupId}-P${item.pointValue}`) : 0
+}
 
 const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, openTablesConfigIds, banners } = props
@@ -74,7 +75,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
   }, [banners])
 
   const renderItem = useCallback(({ item }) => {
-    return <OpenFaceItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.ofcId) : 0} />
+    return <OpenFaceItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} />
   }, [openTablesConfigIds?.length])
 
   return (

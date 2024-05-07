@@ -10,6 +10,7 @@ import {
   CASH_LOBBY_LISTING_SCREENS,
   HAND_HISTORY_TABS,
   LEADERBOARD_TABS,
+  OFC_LISTING_SCREENS,
   PaymentStatus,
   POKER_SCHOOL_SCREENS,
   POKER_TV_TABS,
@@ -31,6 +32,7 @@ interface ActiveTableBadgeProps {
 
 const NormalScreens = [
   ...CASH_LOBBY_LISTING_SCREENS,
+  ...OFC_LISTING_SCREENS,
   ...TOURNEY_LISTING_SCREENS,
   ...PRACTICE_LOBBY_LISTING_SCREENS,
   ...POKER_SCHOOL_SCREENS,
@@ -57,7 +59,6 @@ const NormalScreens = [
   'LeaderboardList',
   'MyLeaderboards',
   'HomeFreerollGames',
-  'HomeOpenFace'
 ]
 
 const MinimisedScreens = [

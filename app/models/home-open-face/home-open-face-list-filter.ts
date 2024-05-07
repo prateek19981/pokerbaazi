@@ -7,40 +7,20 @@ const midUpperBlinds = { pointValue: 99 }
 const highBlinds = { pointValue: 100 }
 
 export enum OFCSortByEnum {
-  RELEVANCE = 'Relevance',
-  STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
-  STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
+  PLAYERS_HIGH_TO_LOW = 'Players: High To Low',
+  PLAYERS_LOW_TO_HIGH = 'Players: Low To High',
+  STAKES_HIGH_TO_LOW = 'Stakes: High To Low',
+  STAKES_LOW_TO_HIGH = 'Stakes: Low To High',
 }
 
 export const defaultFilterValues = {
-  sortBy: OFCSortByEnum.RELEVANCE,
+  sortBy: OFCSortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeUltimate: false,
   gameTypeProgressive: false,
-  hideFullTables: false,
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
   totalFilterCount: 0,
-}
-
-const playerSortComparator = (a, b) => {
-
-  if (b.playersCount === 0) return -1
-  if (a.playersCount === 0) return 1
-
-  if (b.playersCount > a.playersCount) {
-    return -1
-  } else if (a.playersCount > b.playersCount) {
-    return 1
-  } else {
-    if (b.maxPlayers > a.maxPlayers) {
-      return 1
-    } else if (a.maxPlayers > b.maxPlayers) {
-      return -1
-    } else {
-      return 0
-    }
-  }
 }
 
 export const HomeOpenFaceListFilterModel = types
@@ -48,12 +28,9 @@ export const HomeOpenFaceListFilterModel = types
     sortBy: types.enumeration<OFCSortByEnum>(Object.values(OFCSortByEnum)),
     gameTypeUltimate: false,
     gameTypeProgressive: false,
-    hideFullTables: false,
     blindsLow: false,
     blindsMid: false,
     blindsHigh: false,
-    minBuyIn: 0,
-    maxBuyIn: 300000,
     totalFilterCount: types.integer,
   })
   .views(self => ({
@@ -74,13 +51,6 @@ export const HomeOpenFaceListFilterModel = types
       return counter
     },
 
-    getHideFullTablesFilteredResult: (item) => {
-      if (!self.hideFullTables) {
-        return true
-      }
-      return item.playersCount !== item.maxPlayers
-    },
-
     getBlindsFilteredResult(item) {
       if (!self.blindsLow && !self.blindsMid && !self.blindsHigh) {
         return true
@@ -96,23 +66,37 @@ export const HomeOpenFaceListFilterModel = types
       )
     },
 
-    sortList(filteredArray) {
-      if (self.sortBy === OFCSortByEnum.RELEVANCE) {
-        return filteredArray.sort(playerSortComparator)
+    sortList(filteredArray: OFCGameGroupType[]) {
+      if (self.sortBy === OFCSortByEnum.PLAYERS_LOW_TO_HIGH) {
+        return filteredArray.sort((a, b) => {
+          if (a.playersCount === b.playersCount) {
+            return a.pointValue - b.pointValue
+          }
+          return a.playersCount - b.playersCount
+        })
+      } else if (self.sortBy === OFCSortByEnum.PLAYERS_HIGH_TO_LOW) {
+        return filteredArray.sort((a, b) => {
+          if (a.playersCount === b.playersCount) {
+            return a.pointValue - b.pointValue
+          }
+          return b.playersCount - a.playersCount
+        })
       } else if (self.sortBy === OFCSortByEnum.STAKES_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => {
           if (a.pointValue === b.pointValue) {
-            return playerSortComparator(a, b)
+            return a.minBuyIn - b.minBuyIn
           }
           return a.pointValue - b.pointValue
         })
       } else if (self.sortBy === OFCSortByEnum.STAKES_HIGH_TO_LOW) {
         return filteredArray.sort((a, b) => {
           if (a.pointValue === b.pointValue) {
-            return playerSortComparator(a, b)
+            return b.minBuyIn - a.minBuyIn
           }
           return b.pointValue - a.pointValue
         })
+      } else {
+        return filteredArray
       }
     },
 
@@ -132,11 +116,10 @@ export const HomeOpenFaceListFilterModel = types
     get numberOfFilters() {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = []) => {
+    filter: (list: OFCGameGroupType[] = []): OFCGameGroupType[] => {
       return list.filter(item => {
         let isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.getHideFullTablesFilteredResult(item)
         return isAllowed
       })
     }
@@ -146,23 +129,9 @@ export const HomeOpenFaceListFilterModel = types
     setSortBy: (key) => {
       self.sortBy = key
     },
-
-    setBuyInRange: (list) => {
-      let maxBuyIn = 50000
-      let minBuyIn = 20
-      // eslint-disable-next-line array-callback-return
-      list.map((ele) => {
-        ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
-        ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
-      })
-      self.minBuyIn = minBuyIn
-      self.maxBuyIn = maxBuyIn
-    },
-
     resetFilter: () => {
       Object.assign(self, defaultFilterValues)
     },
-
     applyFilter: (filter) => {
       Object.assign(self, filter)
     },

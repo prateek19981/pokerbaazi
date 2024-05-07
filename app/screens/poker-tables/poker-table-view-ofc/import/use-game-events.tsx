@@ -227,6 +227,9 @@ export const useGameEvents = (
         if (params.fantasyGroupId) {
           table.setFantasyGroupId(params.fantasyGroupId)
         }
+        if (params.gamePoints) {
+          table.setPointValue(params.gamePoints)
+        }
       }
 
       else if (event === OpenFaceEvents.Start) {

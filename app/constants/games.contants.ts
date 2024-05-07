@@ -1,5 +1,6 @@
 import { colors } from '@theme'
 import { getImage } from '@assets'
+import { convertNumberToCommasKLC } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -246,4 +247,8 @@ export const getOFCGameTypeImage = (fantasyGroupId: number) => {
     default:
       return getImage('ofc_game_card_regular')
   }
+}
+
+export const getPointsText = (pointValue: number) => {
+  return `${convertNumberToCommasKLC(pointValue || 1, true, false, false, false)}`
 }
