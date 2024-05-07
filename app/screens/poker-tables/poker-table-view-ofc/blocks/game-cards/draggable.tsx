@@ -197,8 +197,10 @@ function rearrangeFantasyCards(roomId: number) {
     if (col >= startPos) {
       const card = bottomCards[col - startPos]
       if (card) {
-        card.positionX.value = withTiming(cell.x, { duration: REARRANGE_DURATION })
-        card.positionY.value = withTiming(cell.y, { duration: REARRANGE_DURATION })
+        runOnJS(card.setPosition)({
+          x: cell.x,
+          y: cell.y
+        }, true, 0, REARRANGE_DURATION)
         card.angleProgress.value = cell.angle
         card.scaleProgress.value = 1
         card.zIndexProgress.value = col
@@ -273,35 +275,48 @@ export async function setDraggableBoardCards(roomId: number, callbackFinish: (sh
 
   if (!draggable.draggableCards.length) return
 
+  const isFantasy = draggable.max > 5
+
+  const emptyDealPositions = []
+
+  if (!isFantasy) {
+    draggable.dealtCards.forEach((card: any, index: number) => {
+      if (!card) {
+        emptyDealPositions.push(index)
+      }
+    })
+  }
+
   draggable.draggableCards.forEach((card, key) => {
 
-    const cell = draggable.max > 5 ? draggable.fantasyCells[key] : draggable.bottomCells[4 - key]
+    const cell = isFantasy ? draggable.fantasyCells[key] : draggable.bottomCells[emptyDealPositions[key]]
+    const col = isFantasy ? key : emptyDealPositions[key]
 
     if (cell) {
       /* Setting the initial position for a card already on the board, ensuring that if it is dragged outside,
         it will return to the bottom cells, which represent its initial position. */
       const initialPosition = {
         row: 0,
-        col: cell.col || key,
+        col: cell.col ?? key,
         cell: card.cell || 0,
-        positionX: cell?.positionX?.value || cell.x,
-        positionY: cell?.positionY?.value || cell.y,
-        angleProgress: card?.angleProgress.value || cell.angle,
-        scale: card?.scaleProgress.value,
+        positionX: cell.positionX?.value ?? cell.x,
+        positionY: cell.positionY?.value ?? cell.y,
+        angleProgress: card.angleProgress.value ?? cell.angle,
+        scale: card.scaleProgress.value,
       }
 
       const previous = {
         row: card.row,
         col: card.col || 0,
         cell: card.cell || 0,
-        x: card?.positionX.value,
-        y: card?.positionY.value,
-        angle: card?.angleProgress.value,
-        scale: card?.scaleProgress.value,
+        x: card.positionX.value,
+        y: card.positionY.value,
+        angle: card.angleProgress.value,
+        scale: card.scaleProgress.value,
       }
 
       draggable.count++
-      draggable.cards.push({ key, previous, initialPosition, ...card })
+      draggable.cards.push({ key: col, previous, initialPosition, ...card })
     }
   })
 
@@ -314,11 +329,17 @@ export async function setDraggableBoardCards(roomId: number, callbackFinish: (sh
   draggable.draggableCards = []
 }
 
-export async function dealCards(roomId: number, cards: Array<GameCardVars>, cells: Array<boolean>, max = 5, callbackFinish: (showButton: boolean) => void) {
+export async function dealCards(roomId: number, cards: Array<GameCardVars>, cells: Array<boolean>, max = 5, dealtCards: string[], callbackFinish: (showButton: boolean) => void) {
   runOnUI(function (cards: Array<GameCardVars>) {
     'worklet'
 
     const draggable = getDraggable(roomId)
+    const finalCards = []
+    cards.forEach((card, key) => {
+      if (card) {
+        finalCards.push({ key, previous: {}, initialPosition: {}, ...card })
+      }
+    })
 
     const draggableData = Object.assign({}, getDraggable(roomId), {
       max,
@@ -328,7 +349,8 @@ export async function dealCards(roomId: number, cards: Array<GameCardVars>, cell
       isTapActive: false,
       tappedCards: [],
       cells: cells.map((active, index) => ({ ...draggable.cells[index], active })),
-      cards: cards.map((card, key) => ({ key, previous: {}, initialPosition: {}, ...card })),
+      cards: finalCards,
+      dealtCards,
       userCardsDraggable: true,
     })
 
@@ -434,8 +456,10 @@ export function dropTappedCards(
 
         // move card to cell
         card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
-        card.positionX.value = withTiming(cell.positionX?.value, { duration: DROP_DURATION })
-        card.positionY.value = withTiming(cell.positionY?.value, { duration: DROP_DURATION })
+        runOnJS(card.setPosition)({
+          x: cell.positionX?.value,
+          y: cell.positionY?.value
+        }, true, 0, DROP_DURATION)
         card.angleProgress.value = withTiming(0, { duration: DRAG_ANGLE_DURATION })
 
         const from = {
@@ -501,8 +525,10 @@ export function dropBoardCards(roomId: number, row: number, callback: (dragged) 
         const to = { row, col, cell }
 
         card.scaleProgress.value = withTiming(scale, { duration: DROP_DURATION })
-        card.positionX.value = withTiming(positionX, { duration: DROP_DURATION })
-        card.positionY.value = withTiming(positionY, { duration: DROP_DURATION })
+        runOnJS(card.setPosition)({
+          x: positionX,
+          y: positionY
+        }, true, 0, DROP_DURATION)
         card.angleProgress.value = withTiming(angleProgress, { duration: DRAG_ANGLE_DURATION })
 
         card.previous = {
@@ -643,8 +669,10 @@ function dragUpdate(id: string, roomId: number) {
         y = draggable.active.previous.y
       }
 
-      card.positionX.value = x + shift.translationX
-      card.positionY.value = y + shift.translationY
+      runOnJS(card.setPosition)({
+        x: x + shift.translationX,
+        y: y + shift.translationY
+      }, true, 0, 0)
 
       // update card angle on drag
       if (card.angleProgress.value !== 0) {
@@ -770,8 +798,10 @@ function dragFinalize(id: string, roomId: number, callback: (dragged) => void, c
       const cellPositionY = cell.positionY?.value ?? cell.positionY
       const cellAngleProgress = cell.angleProgress?.value ?? cell.angleProgress
       card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
-      card.positionX.value = withTiming(notRevert ? cellPositionX : card.previous?.x, { duration: DROP_DURATION })
-      card.positionY.value = withTiming(notRevert ? cellPositionY : card.previous?.y, { duration: DROP_DURATION })
+      runOnJS(card.setPosition)({
+        x: notRevert ? cellPositionX : card.previous?.x,
+        y: notRevert ? cellPositionY : card.previous?.y
+      }, true, 0, DROP_DURATION)
       card.angleProgress.value = withTiming(notRevert ? cellAngleProgress : card.previous.angle, { duration: DRAG_ANGLE_DURATION })
 
       if (!notRevert) continue
@@ -792,8 +822,10 @@ function dragFinalize(id: string, roomId: number, callback: (dragged) => void, c
       const sameCardDropPosition = JSON.stringify(to) === JSON.stringify(from)
 
       if (swap && !sameCardDropPosition) {
-        swap.positionX.value = withTiming(card.previous?.x, { duration: DROP_DURATION })
-        swap.positionY.value = withTiming(card.previous?.y, { duration: DROP_DURATION })
+        runOnJS(swap.setPosition)({
+          x: card.previous?.x,
+          y: card.previous?.y
+        }, true, 0, DROP_DURATION)
         swap.angleProgress.value = withTiming(card.previous.angle, { duration: DROP_DURATION })
         swap.previous.row = from.row
         swap.previous.col = from.col

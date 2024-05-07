@@ -166,6 +166,14 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
     }
   })
 
+  const setPosition = (value: GamePoint, animate = true, delay = 0, duration = MOVE_DURATION) => {
+    if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
+      positionValueRef.current = { x: value.x, y: value.y }
+      positionX.value = animate ? withDelay(delay, withTiming(value.x, { duration })) : value.x
+      positionY.value = animate ? withDelay(delay, withTiming(value.y, { duration })) : value.y
+    }
+  }
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -181,6 +189,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
         angleProgress,
         scaleProgress,
         zIndexProgress,
+        setPosition,
       }
     },
 
@@ -242,13 +251,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
       return positionValueRef.current
     },
 
-    setPosition: (value: GamePoint, animate = true, delay = 0) => {
-      if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
-        positionValueRef.current = { x: value.x, y: value.y }
-        positionX.value = animate ? withDelay(delay, withTiming(value.x, { duration: MOVE_DURATION })) : value.x
-        positionY.value = animate ? withDelay(delay, withTiming(value.y, { duration: MOVE_DURATION })) : value.y
-      }
-    },
+    setPosition,
 
     getVisibility: () => {
       return visibilityValueRef.current
@@ -467,8 +470,10 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
             .filter((card, index) => index % numberOfSeats === seatId && card.status === BoardCardStatus.Disabled)
             .forEach((card, index) => {
               const point = unusedCardCells[seatId][index]
-              card.setPosition(point, true)
-              card.setSize(false, point, CardCellType.DISCARDS)
+              if (point && card) {
+                card.setPosition(point, true)
+                card.setSize(false, point, CardCellType.DISCARDS)
+              }
             })
 
           // refresh deal cards position for opponents on board and for self in bottom cell
@@ -489,7 +494,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
               dealCards.forEach((card, index) => {
                 const point = cell[availableBoardCardIndex[index]]
-                if (point) {
+                if (point && card) {
                   card.setPosition(point, true)
                   card.setSize(false, point, CardCellType.PICKED)
                 }
@@ -626,11 +631,13 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
           return seatId === param.seatId && [BoardCardStatus.None, BoardCardStatus.Hand].includes(card.status)
         })
 
-        // Filtering out cards that are having null value
-        const filterEmptyCards = param.cards?.filter((card) => card)
-        if (available.length < filterEmptyCards.length) return
-
         const isPlayerFantasy = param.isFantasy && param.isPlayer
+
+        // Filtering out cards that are having null value
+        const filteredCards = param.cards?.filter((card) => card)
+        const dealUserCards = isPlayerFantasy ? filteredCards : param.cards
+        if (available.length < filteredCards.length) return
+
         // in case of non player's fantasy cards to be placed in pickedCardCells
         let cells = isPlayerFantasy
           ? generateCardFantasy(PointPosition.Bottom, param.cards.length)
@@ -642,42 +649,49 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
           runOnUI(setFantasyCells)(table.roomId, cells)
 
           // if some fantasy cards are dealt(rest in board) position them in middle
-          if (param.cards.length > filterEmptyCards.length) {
-            const startPos = Math.ceil((param.cards.length - filterEmptyCards.length) / 2)
+          if (param.cards.length > filteredCards.length) {
+            const startPos = Math.ceil((param.cards.length - filteredCards.length) / 2)
             cells = cells.slice(startPos)
           }
 
         }
 
-        const cards = filterEmptyCards.map((value, index) => {
-          const card = available[index]
+        let counter = 0
+        const cards = []
 
-          const delay = 100 * index
-          const point = cells?.[index] as GamePointWithAngle
+        dealUserCards.forEach((value, index) => {
+          const card = available[counter]
+          if (value && card) {
+            const delay = 100 * index
+            const point = cells?.[index] as GamePointWithAngle
 
-          if (point) {
-            card.setPosition(dealer, false)
-            card.setCard(value as CardType)
-            card.setAngle(point.angle || 0)
-            card.setVisibility(true, true, delay)
-            card.setPosition(point, true, delay)
-            setCardDeck(card, frontDeckType, backDeckType)
+            if (point) {
+              card.setPosition(dealer, false)
+              card.setCard(value as CardType)
+              card.setAngle(point.angle || 0)
+              card.setVisibility(true, true, delay)
+              card.setPosition(point, true, delay)
+              setCardDeck(card, frontDeckType, backDeckType)
 
-            card.setSize(true, point, CardCellType.PICKED)
-            card.status = BoardCardStatus.Hand
-            card.active = true
+              card.setSize(true, point, CardCellType.PICKED)
+              card.status = BoardCardStatus.Hand
+              card.active = true
+            }
+            cards.push(card)
+            counter++
+          } else {
+            cards.push(null)
           }
-
-          return card
         })
 
         if (param.isPlayer && param.cells.length) {
           // delay added to avoid cards getting dragged while they are being dealt
           dealCards(
             table.roomId,
-            cards.map((card) => card.getVariables()),
+            cards.map((card) => card?.getVariables()),
             param.cells,
             param.maxCard,
+            dealUserCards,
             onDragFinalize
           )
           await delay(300)

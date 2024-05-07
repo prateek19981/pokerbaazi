@@ -57,7 +57,7 @@ export const GameChatBubble: React.FunctionComponent<GameChatBubbleProps> = forw
       const x =
         position.x -
         interpolate(position.x, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
-      const y = position.y - 60 * Device.tableScale
+      const y = position.y - 70 * Device.tableScale
       positionX.value = x - 5
       positionY.value = y + 20
 
