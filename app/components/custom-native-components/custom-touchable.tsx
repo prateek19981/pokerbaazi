@@ -31,6 +31,7 @@ export interface CustomTouchableProps {
   children?: any
   testID?: any
   hitSlop?: any
+  onLayout?: any
 }
 
 const ReanimatedTouchable = Reanimated.createAnimatedComponent(TouchableOpacity)

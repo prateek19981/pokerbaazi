@@ -16,6 +16,12 @@ export const PLOTLINE_EVENTS = {
   MY_BAD_BEATS_UNLOCKED: 'my_bad_beats_unlocked',
 }
 
+const handlePlotlineAutoScroll = (store: any, params: any) => {
+  const screenLayouts = store.PlotlineStore.screenLayouts
+  const scrollValue = screenLayouts[params?.layoutName?.toUpperCase()]
+  scrollValue && store.PlotlineStore.autoScrollScreenRef?.current?._listRef?._scrollRef?.scrollTo({ x: 0, y: scrollValue, animated: true })
+}
+
 const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
   if (Object.keys(params).length) {
     const plotlineDeepLinkItem = {
@@ -68,7 +74,11 @@ export const initPlotline = async (navigation: any, store: any) => {
   Plotline.init(Device.plotlineKey, String(store.AuthStore.userId))
   Plotline.identify({ appType: Device.appType })
   Plotline.setPlotlineRedirectListener((keyValuePairs) => {
-    handlePlotlineDeeplink(navigation, store, keyValuePairs)
+    if (keyValuePairs?.scroll) {
+      handlePlotlineAutoScroll(store, keyValuePairs)
+    } else {
+      handlePlotlineDeeplink(navigation, store, keyValuePairs)
+    }
   })
 
   Plotline.setPlotlineEventsListener((eventName, properties) => {

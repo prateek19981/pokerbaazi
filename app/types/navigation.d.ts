@@ -5,6 +5,7 @@ type TabItemType = {
 }
 
 type ExtraParamsType = {
+  plotlineLayoutId?: string
   lang?: string
   title?: string
   headerColor?: string

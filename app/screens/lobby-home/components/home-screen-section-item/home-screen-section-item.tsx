@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useRef } from 'react'
-import { View } from 'react-native'
+import { View, LayoutChangeEvent } from 'react-native'
 
 import { AnimationType, CustomFastText, CustomImage, CustomTouchable } from '@components'
 import { DATE_FORMAT, Device, getDateDifferenceWithInputFormat, getTestId, secondsToDhms, TIME_HANDS } from '@utils'
@@ -7,6 +7,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './home-screen-section-item.styles'
 import { config } from '@config'
+import { useStores } from '@models'
 
 export interface HomeScreenSectionItemProps {
   item: DeeplinkNavigationDataType
@@ -90,6 +91,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const { item, section, appLanguage, screenMargin, customButtonTextStyle, navigateTo } = props
 
   const { colors, isDark } = useTheme()
+  const store = useStores()
   const styles = makeStyles(colors, isDark)
   const extraParams = item.redirectionParams?.extraParams || {} as ExtraParamsType
 
@@ -132,6 +134,18 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
 
   const { width, height, margins } = getDimensions(extraParams, section, screenMargin)
 
+  const onLayout = (e:LayoutChangeEvent) => {
+    e.target.measure((_x, _y, _width, _height, _pageX, pageY) => {
+
+      const layoutY = pageY - Device.screenHeight / 2
+
+      if (section.key === "HOME_POPULAR_FORMATS") {
+        const plotlineLayoutId = item.redirectionParams?.extraParams?.plotlineLayoutId || ''
+        plotlineLayoutId && store.PlotlineStore.addScreenLayout(plotlineLayoutId, layoutY)
+      }
+    })
+  }
+
   return (
     <CustomTouchable
       useRn={Device.isIOS}
@@ -139,6 +153,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
       animationType={animationType}
       onPress={onItemPress}
       activeOpacity={activeOpacity}
+      onLayout={onLayout}
       style={[styles.SectionBanner, section.itemShadow && styles.SectionBannerShadow, margins]}
     >
       <CustomImage testID={testID} style={{ width, height, borderRadius }} resizeMode={imageResizeMode} source={{ uri: item.imageUri }} />

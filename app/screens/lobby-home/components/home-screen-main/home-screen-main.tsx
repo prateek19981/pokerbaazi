@@ -217,6 +217,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }, []),
   )
 
+  useFocusEffect(React.useCallback(() => {
+    store.PlotlineStore?.setAutoscrollRef(homeScrollRef)
+    return () => {
+      store.PlotlineStore?.clearAutoscrollRef()
+    }
+  }, [homeScrollRef.current]))
+
   useEffect(() => {
     trackPlotlineEvent(PLOTLINE_EVENTS.HOME_SCREEN_LOADED)
   }, [])
