@@ -42,7 +42,7 @@ const HandContent = ({ data }) => {
   return (
     <View style={styles.HandContentContainer}>
       <View style={styles.HandContentHeader}>
-        <CustomFastText style={styles.HandContentHeaderText}>Open Face Poker Bottom and middle hand score sheet</CustomFastText>
+        <CustomFastText style={styles.HandContentHeaderText}>{data.title || 'Open Face Poker Hands Score Sheet'}</CustomFastText>
         <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.OFCPineappleLogo} />
       </View>
       <CustomShadowedView style={styles.ScoresContainerShadow}>

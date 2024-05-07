@@ -110,6 +110,7 @@ export const ofcGameConfig = {
       }
     },
     "middleBottomRowData": {
+      "title": "Open Face Poker Bottom & Middle Hands Score Sheet",
       "header": ["Hand", "Bottom Hand", "Middle Hand"],
       "content": [
         ["Trips", "0 Points", "2 Points"],
@@ -122,6 +123,7 @@ export const ofcGameConfig = {
       ]
     },
     "topRowData": {
+      "title": "Open Face Poker Top Hands Score Sheet",
       "header": ["Hand", "Pair", "Trips"],
       "content": [
         ["2s", "0 Points", "10 Points"],
