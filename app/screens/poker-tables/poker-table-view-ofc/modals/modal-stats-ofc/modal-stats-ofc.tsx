@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomFastText, CustomImage, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, GenericErrorLottie, SwipeModal } from '@components'
 import { FlatList, images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -38,7 +38,8 @@ const ListHeader = memo(() => {
         {translate('pokerTable.player')}
       </CustomFastText>
       <CustomFastText numberOfLines={1} style={styles.ListHeaderTextRight}>
-        {translate('pokerTable.buyIn')}
+        {/* TODO: Don't show buy-in in OFC, add number of hands here instead once server sends it */}
+        {/* {translate('pokerTable.buyIn')} */}
       </CustomFastText>
       <CustomFastText numberOfLines={1} style={styles.ListHeaderTextRight}>
         {translate('pokerTable.winnings')}
@@ -134,7 +135,8 @@ const ModalStatsOFCComponent = forwardRef((props: ModalStatsOFCProps, ref: Ref<M
           {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
         </CustomFastText>
         <CustomFastText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
-          {PokerGameUtils.getFormattedGameBalance(item.buyIn, 1, false)}
+          {/* TODO: Don't show buy-in in OFC, add number of hands here instead once server sends it */}
+          {/* {PokerGameUtils.getFormattedGameBalance(item.buyIn, 1, false)} */}
         </CustomFastText>
         <CustomFastText
           numberOfLines={1}
