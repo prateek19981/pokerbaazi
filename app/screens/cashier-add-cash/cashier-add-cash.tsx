@@ -359,7 +359,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const [paymentMode, setPaymentMode] = useState(null)
   const [paymentModeDeatils, setPaymentModeDeatils] = useState(null)
   const [paymentModeKey, setPaymentModeKey] = useState(null)
-  const [gatewayFeeComponent, setGatewayFeeComponent] = useState(null)
+  const [gatewayFeeComponent, setGatewayFeeComponent] = useState({})
 
   const { showSnackbar } = store.ToasterStore
 
@@ -381,7 +381,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   }, [appliedDepositCode])
 
   useEffect(() => {
-    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey, gatewayFee: toUpdateGatewayFee } = getPaymentModeDetails()
+    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
+    const toUpdateGatewayFee = getGatewayFeeComponent(toUpdatePaymentModeKey, toUpdatePaymentMode)
+    if (!toUpdateGatewayFee) return
     setPaymentMode(toUpdatePaymentMode)
     setPaymentModeDeatils(toUpdatePaymentModeDeatils)
     setPaymentModeKey(toUpdatePaymentModeKey)
@@ -474,6 +476,29 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     }
   }
 
+  const getGatewayFeeComponent = useCallback((paymentMethodKey, mode) => {
+    if (!mode || !paymentMethodKey) return null
+    switch (paymentMethodKey) {
+      case PaymentMethodSections.UPI:
+        return gatewayFees?.upi
+      case PaymentMethodSections.WALLET:
+        return gatewayFees?.wallet
+      case PaymentMethodSections.NETBANKING:
+      case 'NB':
+        return gatewayFees?.nb
+      case 'DC':
+      case 'DEBIT CARD':
+        return gatewayFees?.dc
+      case 'CC':
+      case 'CREDIT CARD':
+        return gatewayFees?.cc
+      case PaymentMethodSections.CARD:
+        return mode.cardType === SelectionPaymentType.CREDIT ? gatewayFees?.cc : gatewayFees?.dc
+      default:
+        return null
+    }
+  }, [gatewayFees])
+
   const showTxnPaymentModeUnaviableSnackbar = () => {
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
@@ -485,16 +510,15 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     if (transactionPaymentModeDetails) {
       const mode = getPaymentMode(transactionPaymentModeDetails.paymentMethod, transactionPaymentModeDetails.details, upiList, bankList, walletsList, savedCardsList)
       if (mode) {
-        return { paymentMode: mode, paymentModeDeatils: transactionPaymentModeDetails.details, paymentModeKey: getPaymentModeKey(transactionPaymentModeDetails.paymentMethod), gatewayFee: transactionPaymentModeDetails.gatewayFee }
+        return { paymentMode: mode, paymentModeDeatils: transactionPaymentModeDetails.details, paymentModeKey: getPaymentModeKey(transactionPaymentModeDetails.paymentMethod) }
       }
     }
 
     const mode = getPaymentMode(lastPaymentMode, lastPaymentModeDetails, upiList, bankList, walletsList, savedCardsList)
-    // console.log({ paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode })
     if (transactionPaymentModeDetails && !!mode) {
       showTxnPaymentModeUnaviableSnackbar()
     }
-    return { paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode, gatewayFee }
+    return { paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode }
   }
 
   const handleDeposit = async () => {
@@ -547,7 +571,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             deposit_code: appliedDepositCode || '',
           })
           await onDeposit(
-            paymentModeDeatils?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC,
+            paymentMode?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC,
             async (clientAuthToken, orderId) => {
               return await PaymentService.payWithCard(orderId, clientAuthToken, { ...paymentMode, cvv })
             },

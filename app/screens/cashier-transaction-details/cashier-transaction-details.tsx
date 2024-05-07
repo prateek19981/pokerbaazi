@@ -260,7 +260,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
   }
 
   const navigateToAddCash = (couponCode = null, couponMinDeposit = null) => {
-    navigation.navigate('CashierAddCash', { couponApplied: couponCode, couponMinDeposit, amount: transaction.amount || '', transactionPaymentModeDetails: { paymentMethod: transactionDetails?.paymentMethod, details: transactionDetails?.paymentMethodDetails, gatewayFee: transactionDetails?.gatewayFees } })
+    navigation.navigate('CashierAddCash', { couponApplied: couponCode, couponMinDeposit, amount: transaction.amount || '', transactionPaymentModeDetails: { paymentMethod: transactionDetails?.paymentMethod, details: transactionDetails?.paymentMethodDetails } })
   }
 
   const onRepeatDeposit = async () => {
