@@ -658,7 +658,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
               card.setCard(value as CardType)
               card.setAngle(point.angle || 0)
               card.setVisibility(true, true, delay)
-              card.setPosition(point, true, delay)
+              card.setPosition(point, !!param.shouldAnimate, delay)
               setCardDeck(card, frontDeckType, backDeckType)
 
               card.setSize(true, point, CardCellType.PICKED)

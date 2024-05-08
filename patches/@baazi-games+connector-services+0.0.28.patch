@@ -1,3 +1,81 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
+index 3cc57df..84e0f94 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
+@@ -68,7 +68,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+     isFantasy,
+     maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+     cards: tableCards,
+-    cells: board.cells
++    cells: board.cells,
++    shouldAnimate: true
+   })
+ 
+   const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
+index d27d56a..754fdb1 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
+@@ -1,5 +1,6 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents } from './modals'
++import { OpenFaceEvents, HAND_TYPES, DealCards } from './modals'
++import { SNACKBAR_STATUS } from '../../../constants'
+ 
+ const formattedRank = (value: string): string => {
+   switch (value) {
+@@ -40,7 +41,50 @@ export function getFormattedCard(value: string, defaultValue = ''): string {
+ }
+ 
+ function processCardArrangeResponse(this: OFCConnector, response: any) {
+-  const { handStrength = {}, isFantasy } = response.handDetails
++  const { handDetails, playerId } = response
++  const { handStrength = {}, isFantasy } = handDetails
++
++  // Rearranging all deal and board cards on table in case of an error
++  if (response.errorCode !== 100) {
++   const seatId = this.parseInt(response.seatIndex)
++   const isPlayer = playerId === this.playerId
++   const round = this.parseInt(response.gameRoundNo, 0)
++   const dealCards: Array<DealCards> = []
++
++   const tableCards = ([]).concat(response.handDetails?.tableCards).map((card) => this.parseCard(card))
++
++   const discards = ([]).concat(response.handDetails?.discardCards).map((card) => this.parseCard(card))
++
++   const board = HAND_TYPES.reduce((previous, type) => {
++     const hand = response.handDetails[type]
++     const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
++     const _cards = (hand?.cards || []).map(value => this.parseCard(value, null))
++
++     Array.prototype.push.apply(previous.cards, _cards)
++     Array.prototype.push.apply(previous.cells, _cells)
++
++     return previous
++   }, { seatId, cards: [], cells: [], discards, isPlayer })
++
++   dealCards.push({
++     seatId,
++     round,
++     isPlayer,
++     isFantasy,
++     maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
++     cards: tableCards,
++     cells: board.cells,
++     shouldAnimate: false
++   })
++
++   this.fireAnimationEvent(OpenFaceEvents.ShowSnackBar, {
++    status: SNACKBAR_STATUS.ERROR,
++    message: 'ofc.cardArrangeError',
++   })
++
++   this.fireAnimationEvent(OpenFaceEvents.Board, [board])
++   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
++ }
+ 
+   if (isFantasy) {
+     this.fireAnimationEvent(OpenFaceEvents.Fantasy, handStrength)
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts
 index 5852d93..3e646c9 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/chat-message.ts
@@ -14,6 +92,58 @@ index 5852d93..3e646c9 100644
  
    return result
  }
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
+index 1e2039e..f33f9bf 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
+@@ -166,6 +166,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+       maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+       cards: tableCards,
+       cells: board.cells,
++      shouldAnimate: true
+     })
+ 
+     playerTurn.push({
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts
+index 3d39b92..87eb220 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts
+@@ -85,7 +85,8 @@ function processJoinSeatResponse(this: OFCConnector, response: any) {
+     isFantasy,
+     maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+     cards: tableCards,
+-    cells: board.cells
++    cells: board.cells,
++    shouldAnimate: true
+   })
+ 
+   if (this.playerId === response.playerId) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
+index cf747f8..282613c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
+@@ -53,6 +53,7 @@ export interface DealCards {
+   isFantasy: boolean,
+   cards: Array<string>
+   cells: Array<boolean>
++  shouldAnimate: boolean
+ }
+ 
+ export interface Board {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts
+index ed940e0..5fe6d5f 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts
+@@ -65,7 +65,8 @@ function processRoundResponse(this: OFCConnector, response: any) {
+       isFantasy,
+       maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+       cards: tableCards,
+-      cells: board.cells
++      cells: board.cells,
++      shouldAnimate: true
+     })
+ 
+   }
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
 index e8c03ad..7e88d99 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
@@ -123,10 +253,18 @@ index 974b905..84acb56 100644
      // for player show returned button
      if (showHideButton) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-index b68a352..a357190 100644
+index b68a352..f3ccaa6 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-@@ -115,6 +115,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -100,6 +100,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+       maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+       cards: tableCards,
+       cells: board.cells,
++      shouldAnimate: true
+     })
+ 
+     if (isPlayer) {
+@@ -115,6 +116,7 @@ function processStartResponse(this: OFCConnector, response: any) {
  
        this.fireAnimationEvent(OpenFaceEvents.ShowExtraTiming, extraTimings)
        this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
@@ -134,3 +272,17 @@ index b68a352..a357190 100644
      } else {
        if (isFantasy) {
          this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+index 0ac2eb8..fc8f896 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+@@ -108,7 +108,8 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+       isFantasy,
+       maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+       cards: tableCards,
+-      cells: board.cells
++      cells: board.cells,
++      shouldAnimate: true
+     })
+   }
+ 

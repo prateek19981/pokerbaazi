@@ -174,7 +174,13 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
 
   const onDrag = useRef((dragged) => {
     if (dragged) {
-      table.connector?.cardArrange(dragged)
+      let sendCardArrangeRequest = true
+      dragged.forEach(card => {
+        if (card.from.cell === card.to.cell && card.from.col === card.to.col && card.from.row === card.to.row) {
+          sendCardArrangeRequest = false
+        }
+      })
+      sendCardArrangeRequest && table.connector?.cardArrange(dragged)
     }
     showCardSelectButtons()
   }).current

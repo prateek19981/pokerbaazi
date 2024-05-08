@@ -1256,6 +1256,7 @@
     "lessBalance": "Your balance is less than minimum buying amount",
     "somethingWentWrong": "Something went wrong!",
     "autoReadyPending": "Auto ready is pending",
-    "cardsRevealingShortly": "Cards will be revealed shortly"
+    "cardsRevealingShortly": "Cards will be revealed shortly",
+    "cardArrangeError": "Cards not arranged, Please try again"
   }
 }
