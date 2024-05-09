@@ -197,10 +197,8 @@ function rearrangeFantasyCards(roomId: number) {
     if (col >= startPos) {
       const card = bottomCards[col - startPos]
       if (card) {
-        runOnJS(card.setPosition)({
-          x: cell.x,
-          y: cell.y
-        }, true, 0, REARRANGE_DURATION)
+        card.positionX.value = withTiming(cell.x, { duration: REARRANGE_DURATION })
+        card.positionY.value = withTiming(cell.y, { duration: REARRANGE_DURATION })
         card.angleProgress.value = cell.angle
         card.scaleProgress.value = 1
         card.zIndexProgress.value = col
@@ -456,10 +454,8 @@ export function dropTappedCards(
 
         // move card to cell
         card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
-        runOnJS(card.setPosition)({
-          x: cell.positionX?.value,
-          y: cell.positionY?.value
-        }, true, 0, DROP_DURATION)
+        card.positionX.value = withTiming(cell.positionX?.value, { duration: DROP_DURATION })
+        card.positionY.value = withTiming(cell.positionY?.value, { duration: DROP_DURATION })
         card.angleProgress.value = withTiming(0, { duration: DRAG_ANGLE_DURATION })
 
         const from = {
@@ -525,10 +521,8 @@ export function dropBoardCards(roomId: number, row: number, callback: (dragged) 
         const to = { row, col, cell }
 
         card.scaleProgress.value = withTiming(scale, { duration: DROP_DURATION })
-        runOnJS(card.setPosition)({
-          x: positionX,
-          y: positionY
-        }, true, 0, DROP_DURATION)
+        card.positionX.value = withTiming(positionX, { duration: DROP_DURATION })
+        card.positionY.value = withTiming(positionY, { duration: DROP_DURATION })
         card.angleProgress.value = withTiming(angleProgress, { duration: DRAG_ANGLE_DURATION })
 
         card.previous = {
@@ -669,10 +663,8 @@ function dragUpdate(id: string, roomId: number) {
         y = draggable.active.previous.y
       }
 
-      runOnJS(card.setPosition)({
-        x: x + shift.translationX,
-        y: y + shift.translationY
-      }, true, 0, 0)
+      card.positionX.value = x + shift.translationX
+      card.positionY.value = y + shift.translationY
 
       // update card angle on drag
       if (card.angleProgress.value !== 0) {
@@ -798,10 +790,8 @@ function dragFinalize(id: string, roomId: number, callback: (dragged) => void, c
       const cellPositionY = cell.positionY?.value ?? cell.positionY
       const cellAngleProgress = cell.angleProgress?.value ?? cell.angleProgress
       card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
-      runOnJS(card.setPosition)({
-        x: notRevert ? cellPositionX : card.previous?.x,
-        y: notRevert ? cellPositionY : card.previous?.y
-      }, true, 0, DROP_DURATION)
+      card.positionX.value = withTiming(notRevert ? cellPositionX : card.previous?.x, { duration: DROP_DURATION })
+      card.positionY.value = withTiming(notRevert ? cellPositionY : card.previous?.y, { duration: DROP_DURATION })
       card.angleProgress.value = withTiming(notRevert ? cellAngleProgress : card.previous.angle, { duration: DRAG_ANGLE_DURATION })
 
       if (!notRevert) continue
@@ -822,10 +812,8 @@ function dragFinalize(id: string, roomId: number, callback: (dragged) => void, c
       const sameCardDropPosition = JSON.stringify(to) === JSON.stringify(from)
 
       if (swap && !sameCardDropPosition) {
-        runOnJS(swap.setPosition)({
-          x: card.previous?.x,
-          y: card.previous?.y
-        }, true, 0, DROP_DURATION)
+        swap.positionX.value = withTiming(card.previous?.x, { duration: DROP_DURATION })
+        swap.positionY.value = withTiming(card.previous?.y, { duration: DROP_DURATION })
         swap.angleProgress.value = withTiming(card.previous.angle, { duration: DROP_DURATION })
         swap.previous.row = from.row
         swap.previous.col = from.col

@@ -80,7 +80,6 @@ export interface GameCardRef {
   setCard?: (card: CardType) => void
   getDeck?: () => DeckType
   setDeck?: (backDeck: DeckType, frontDeck?: DeckType) => void
-  getPosition?: () => GamePoint
   setPosition?: (value: GamePoint, animate?: boolean, delay?: number) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean, animate?: boolean, delay?: number) => Promise<void>
@@ -133,7 +132,6 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
   const cardValueRef = useRef<CardType>('CB' as CardType)
   const deckBackValueRef = useRef<DeckType>('classic' as DeckType)
   const deckFrontValueRef = useRef<DeckType>('classic' as DeckType)
-  const positionValueRef = useRef<GamePoint>({ x: 0, y: 0 })
   const visibilityValueRef = useRef<boolean>(false)
 
   const cardContainerStyle = useAnimatedStyle(() => {
@@ -166,14 +164,6 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
     }
   })
 
-  const setPosition = (value: GamePoint, animate = true, delay = 0, duration = MOVE_DURATION) => {
-    if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
-      positionValueRef.current = { x: value.x, y: value.y }
-      positionX.value = animate ? withDelay(delay, withTiming(value.x, { duration })) : value.x
-      positionY.value = animate ? withDelay(delay, withTiming(value.y, { duration })) : value.y
-    }
-  }
-
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -189,7 +179,6 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
         angleProgress,
         scaleProgress,
         zIndexProgress,
-        setPosition,
       }
     },
 
@@ -247,11 +236,10 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
       }
     },
 
-    getPosition: () => {
-      return positionValueRef.current
+    setPosition: (value: GamePoint, animate = true, delay = 0) => {
+      positionX.value = animate ? withDelay(delay, withTiming(value.x, { duration: MOVE_DURATION })) : value.x
+      positionY.value = animate ? withDelay(delay, withTiming(value.y, { duration: MOVE_DURATION })) : value.y
     },
-
-    setPosition,
 
     getVisibility: () => {
       return visibilityValueRef.current
