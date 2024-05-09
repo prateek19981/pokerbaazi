@@ -11,7 +11,6 @@ import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view
 import { AudioPlayer, RANDOM, SoundType } from '@utils'
 
 import {
-  ALL_CARDS,
   BlockRit, BlockRitRef,
   BlockEmojis, BlockEmojisRef,
   BlockDealers, BlockDealersRef,
@@ -24,10 +23,10 @@ import {
   BlockChatsBubble, BlockChatsBubbleRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra,
-  DeckType, BlockTimeExtraRef,
+  BlockTimeExtraRef,
 } from '../../../app/screens/poker-tables/poker-table-view/blocks'
 
-const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
+import { DeckType, AllCards } from '@assets'
 
 const play = (sound: SoundType, force = false) => {
   AudioPlayer.playSound(sound, force)
@@ -348,7 +347,7 @@ export const NewTableAnimationStory = (props) => {
             title="Flop"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 4))}
+            onPress={() => blocks.openCards.current.open(true, AllCards.slice(1, 4))}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -356,7 +355,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 4))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 4))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -367,7 +366,7 @@ export const NewTableAnimationStory = (props) => {
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             onPress={() => {
-              blocks.openCards.current.open(true, ALL_CARDS.slice(1, 5))
+              blocks.openCards.current.open(true, AllCards.slice(1, 5))
             }}
             containerStyle={styles.ButtonContainer}
           />
@@ -376,7 +375,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 5))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 5))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -386,7 +385,7 @@ export const NewTableAnimationStory = (props) => {
             title="River"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 6))}
+            onPress={() => blocks.openCards.current.open(true, AllCards.slice(1, 6))}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -394,7 +393,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 6))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 6))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -404,7 +403,7 @@ export const NewTableAnimationStory = (props) => {
             title="Flop 2"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 9))}
+            onPress={() => blocks.openCards.current.open(true, AllCards.slice(1, 9))}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -412,7 +411,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 9))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 9))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -422,7 +421,7 @@ export const NewTableAnimationStory = (props) => {
             title="Turn 2"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 10))}
+            onPress={() => blocks.openCards.current.open(true, AllCards.slice(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -430,7 +429,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 10))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -440,7 +439,7 @@ export const NewTableAnimationStory = (props) => {
             title="River 2"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 11))}
+            onPress={() => blocks.openCards.current.open(true, AllCards.slice(1, 11))}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -448,7 +447,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 11))}
+            onPress={() => blocks.openCards.current.open(false, AllCards.slice(1, 11))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -562,7 +561,7 @@ export const NewTableAnimationStory = (props) => {
                 true,
                 USERS.map((user, i) => ({
                   ...user,
-                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                  cards: AllCards.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
                 })),
                 0,
                 'classic',

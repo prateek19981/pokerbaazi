@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle, Platform } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -36,13 +36,20 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ShadowView: {
-    shadowColor: colors.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: Device.isIOS ? 7 : 0,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: Device.isIOS ? 8 : 16,
+    ...Platform.select({
+      android: {
+        elevation: 7,
+      },
+      ios: {
+        shadowColor: colors.shadowColor,
+        shadowOffset: {
+          width: 0,
+          height: 7,
+        },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+      }
+    }),
   } as ViewStyle,
 
   Card: {

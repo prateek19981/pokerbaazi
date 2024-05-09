@@ -9,8 +9,8 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated'
 
-import { animateTiming, AsyncQueue, delay, Device, images } from '@utils'
-import { CustomImage, CustomReanimatedShadowedView, ReanimatedCustomImage } from '@components'
+import { animateTiming, AsyncQueue, Device, images } from '@utils'
+import { CustomImage, CustomPressable, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
@@ -31,6 +31,7 @@ import {
 import { BlockCardsFan, BlockCardsFanRef, HandEquity, HandEquityRef } from './components'
 import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 import { useStores } from '@models'
+import { Pressable } from 'react-native'
 
 export { CARD_HEIGHT, CARD_WIDTH }
 
@@ -102,6 +103,8 @@ export interface BlockDealCardProps {
 }
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
+
+const ReanimatedPressable = Animated.createAnimatedComponent(Pressable)
 
 export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: ForwardedRef<BlockDealCardRef>) => {
   const {
@@ -328,7 +331,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   }, [showCardVisible])
 
   return (
-    <CustomReanimatedShadowedView testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onTouchStart={onHandlerPress}>
+    <ReanimatedPressable testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onPress={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       {showCardVisible && <CustomImage source={images.show_card_icon} style={styles.ShowCardIcon} />}
       {showBezel &&
@@ -336,7 +339,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
           <CustomImage style={[styles.BorderStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
         </Animated.View>
       }
-    </CustomReanimatedShadowedView>
+    </ReanimatedPressable>
   )
 })
 
