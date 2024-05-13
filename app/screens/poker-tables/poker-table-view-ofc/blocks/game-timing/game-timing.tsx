@@ -16,8 +16,8 @@ export interface GameTimingsComponentProps {
 }
 
 export interface GameTimingsComponentRef {
-  show: (milliseconds: number, callback: (value: number) => void) => Promise<void>
-  hide: () => Promise<void>
+  show: (milliseconds: number, callback: (value: number) => void) => void
+  hide: () => void
   timerRunning: () => MutableRefObject<any>
   setPosition: (pos: GamePoint) => void
 }
@@ -42,10 +42,6 @@ export const GameTimingsComponent = memo(
     const positionX = useSharedValue(position.x)
     const positionY = useSharedValue(position.y)
     const timestampRef = useRef(null)
-
-    const isLock = useRef<boolean>(false)
-    const queueRef = useRef<((value: unknown) => void)[]>([])
-    const isWait = () => (isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve())
 
     const stopLottieTimer = useRef(() => {
       lottieTimerRef.current?.pause()
@@ -84,16 +80,7 @@ export const GameTimingsComponent = memo(
       return { text: timerText.value } as TextInputProps
     })
 
-    const show = useRef(async (milliseconds: number, callback: (value: number) => void) => {
-      /**
-       * TODO: [MANISH] check if there are any issues due to this?
-       * Events are not in sync in time on disconnection,
-       * this intervalReference is not getting reset hence extra timer interval was not being displayed.
-       * if (intervalRef.current !== null) {
-       *   return
-       * }
-       */
-      await isWait()
+    const show = useRef((milliseconds: number, callback: (value: number) => void) => {
 
       const endingTimestamp = Date.now() + milliseconds
       let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
@@ -103,8 +90,6 @@ export const GameTimingsComponent = memo(
       visibilityRef.current = false
       tickCallback.current = callback
 
-      isLock.current = true
-
       stopLottieTimer()
       if (appStateRef.current === 'active') {
         lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / milliseconds)
@@ -113,10 +98,10 @@ export const GameTimingsComponent = memo(
       updateCallback(timingTextValue)
 
       /**
-     The work of setInterval in JS is not always consistent and there
-     might be dozens of milliseconds delays. Therefore, we want to
-     compensate these potential delays, assuming it'll be up to 50 ms.
-     **/
+       The work of setInterval in JS is not always consistent and there
+       might be dozens of milliseconds delays. Therefore, we want to
+       compensate these potential delays, assuming it'll be up to 50 ms.
+       **/
       setTimeout(() => {
         clearInterval(intervalRef.current)
         intervalRef.current = setInterval(() => {
@@ -137,34 +122,16 @@ export const GameTimingsComponent = memo(
 
       visibilityRef.current = true
 
-      queueRef.current.forEach((resolve) => resolve(true))
-      queueRef.current = []
-      isLock.current = false
     }).current
 
-    const hide = useRef(async () => {
-      /**
-       * TODO: [MANISH] hide everytime, interval time is not getting to 0
-       * and hence not resetting it in some rare scenarios
-       * if (!visibilityRef.current) return
-       */
-
-      await isWait()
-
+    const hide = useRef(() => {
+      timerText.value = ''
       clearInterval(intervalRef.current)
       intervalRef.current = null
-
-      isLock.current = true
-
       timestampRef.current = null
-      timerText.value = ''
       visibilityRef.current = false
       stopLottieTimer()
       tickCallback.current = null
-
-      queueRef.current.forEach((resolve) => resolve(true))
-      queueRef.current = []
-      isLock.current = false
     }).current
 
     const timerRunning = () => {

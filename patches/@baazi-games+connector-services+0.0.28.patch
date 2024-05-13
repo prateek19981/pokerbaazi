@@ -1,8 +1,32 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
-index 3cc57df..84e0f94 100644
+index 3cc57df..bf60b74 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
-@@ -68,7 +68,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+@@ -9,7 +9,9 @@ import {
+   OpenFaceEvents,
+   PlayerStatusType,
+   PlayerStatus,
++  PlayerTurn,
+   RankMessageType,
++  TIMER_STATE,
+ } from './modals'
+ 
+ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+@@ -30,6 +32,13 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+   const players: Array<Player> = []
+   const dealCards: Array<DealCards> = []
+   const rankMessages: Array<RankMessage> = []
++  const playerTurn: Array<PlayerTurn> = [{
++    seatId,
++    show: false,
++    state: TIMER_STATE.RESET_TIMER,
++    duration: 0,
++    isExtraTimer: false
++  }]
+ 
+   players.push({
+     seatId,
+@@ -68,7 +77,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
      isFantasy,
      maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
      cards: tableCards,
@@ -12,6 +36,14 @@ index 3cc57df..84e0f94 100644
    })
  
    const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+@@ -109,6 +119,7 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+     }
+   }
+ 
++  this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
+   this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+   this.fireAnimationEvent(OpenFaceEvents.Players, players)
+   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 index d27d56a..754fdb1 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts

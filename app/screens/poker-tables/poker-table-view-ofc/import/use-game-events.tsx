@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { ErrorHandler, Logger, AvailableEvent, HAND_STRENGTH, HandStrength, OpenFaceEvents, TIMER_STATE, PlayerStatusType, delay } from '@services'
+import { ErrorHandler, Logger, AvailableEvent, HAND_STRENGTH, HandStrength, OpenFaceEvents, TIMER_STATE, PlayerStatusType } from '@services'
 import { UseGamePoints } from './use-game-points'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { UseGameBlocks } from './use-game-blocks'
@@ -271,7 +271,7 @@ export const useGameEvents = (
               if (param.isExtraTimer) {
                 blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.show(PlayerStatusType.ExtraTime)
               }
-              timing.show(param.duration, function (currentTime) {
+              const callback = (currentTime) => {
                 if (selfTimer) {
                   if (currentTime === 5) {
                     play('timeEnding', true).then(() => {})
@@ -281,7 +281,8 @@ export const useGameEvents = (
                     blocks.timeExtra?.current?.tick(currentTime)
                   }
                 }
-              })
+              }
+              timing.show(param.duration, callback)
             } else {
               timing.hide()
               sharedComponents?.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
