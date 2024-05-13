@@ -18,6 +18,8 @@ export const GuestStackNavigator = observer((props) => {
 
   useEffect(() => {
     if (isLoaded && store.AuthStore.autoLogout) {
+      // hide bottom sheet if visible on auto logout
+      store.ToasterStore.removeAllBottomSheets()
       navigation.navigate('GuestAutoLogout')
     }
   }, [isLoaded, store.AuthStore.autoLogout])

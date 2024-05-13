@@ -161,6 +161,10 @@ const toasterActions = (self) => ({
     self.bottomSheetDialogs = self.bottomSheetDialogs.filter((bottomSheetDialog: { id: string }) => bottomSheetDialog.id !== id)
   },
 
+  removeAllBottomSheets: () => {
+    self.bottomSheetDialogs = []
+  },
+
   addNotification: (props: NotificationData) => {
     const alreadyExist = self.notifications.find((notification: { messageId: string; sentTime: number }) => notification.messageId === props.messageId && notification.sentTime === props.sentTime)
     if (!alreadyExist) {
