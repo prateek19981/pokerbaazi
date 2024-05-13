@@ -38,7 +38,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
-  const isSwitchTableReconnecting = useRef<boolean>(false)
 
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -125,7 +124,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
-  const onActiveIndexChange = (index) => {
+  const onActiveIndexChange = (index: string) => {
     store.PokerTables.setActiveTable(store.PokerTables.openTables[index])
   }
 
@@ -198,6 +197,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.MissionsStore.updateUserMissionsInfo(JSON.parse(eventData?.data))
   }).current
 
+  const processPusherCurrentOfcStats = useRef((eventData: any) => {
+    store.MissionsStore.updateOfcRewardsStatus(JSON.parse(eventData?.data))
+  }).current
+
   useEffect(() => {
     const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
     if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
@@ -209,6 +212,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
+          if (store.PokerTables.activeTable.lobbyId === LOBBY_ID.OPEN_FACE) {
+            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_CURRENT_OFC_STATS, processPusherCurrentOfcStats)
+            service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_JOIN_TABLE_OFC, {})
+          }
         }
         if (missionsEnabled && isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)

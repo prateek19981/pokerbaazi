@@ -22,4 +22,5 @@ type OFCGameGroupType = {
   fantasyGroupId: number
   minBuyIn: number
   newGameEngine?: boolean
+  testID?: string
 }

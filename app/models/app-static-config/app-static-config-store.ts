@@ -70,6 +70,7 @@ import { pokerRushConfig } from "./static-poker-config"
 import { pokerTvConfig } from './poker-tv-config'
 import { facebookPictureConfig } from './facebook-picture-config'
 import { ofcGameConfig } from './ofc-game-config'
+import { ofcRewardsConfig } from './ofc-rewards-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -139,7 +140,8 @@ export const AppStaticConfigData = {
   pokerTvConfig,
   facebookPictureConfig,
   homeMusicConfig,
-  ofcGameConfig
+  ofcGameConfig,
+  ofcRewardsConfig
 }
 
 export enum AppTheme {
@@ -254,6 +256,8 @@ const staticConfigActions = (self) => ({
         if (data.homeMusicConfig) self.homeMusicConfig = data.homeMusicConfig
 
         if (data.ofcGameConfig) self.ofcGameConfig = data.ofcGameConfig
+
+        if (data.ofcRewardsConfig) self.ofcRewardsConfig = data.ofcRewardsConfig
 
         const homeConfig = data.homeConfig
 
@@ -417,6 +421,7 @@ export const AppStaticConfigModel = types
     facebookPictureConfig: types.frozen<any>(AppStaticConfigData.facebookPictureConfig),
     homeMusicConfig: types.frozen<any>(AppStaticConfigData.homeMusicConfig),
     ofcGameConfig: types.frozen<any>(AppStaticConfigData.ofcGameConfig),
+    ofcRewardsConfig: types.frozen<any>(AppStaticConfigData.ofcRewardsConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

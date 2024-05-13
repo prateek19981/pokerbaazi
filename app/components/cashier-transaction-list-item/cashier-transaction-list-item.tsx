@@ -1,9 +1,9 @@
-import { CustomImage, CustomText, CustomView, GameTypeBadge, Icon } from '@components'
+import { getImage } from '@assets'
+import { CustomImage, CustomText, CustomView, GameTypeBadge } from '@components'
 import { useTheme } from '@theme'
+import { translate } from '@translate'
 import React from 'react'
 import { makeStyles } from './cashier-transaction-list-item.styles'
-import { images } from '@utils'
-import { translate } from '@translate'
 
 interface CashierTransactionListItemProps {
   title: string
@@ -31,7 +31,7 @@ export const CashierTransactionListItem = React.memo((props: CashierTransactionL
           <CustomView style={styles.Heading}>
             <CustomText style={styles.HeadingText}>{title}</CustomText>
             {leaderboardDetails ? <>
-                <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.GameBlindsIcon} />
+                <CustomImage source={getImage('blinds_icon')} style={styles.GameBlindsIcon} />
                 <CustomText style={styles.GameBlinds}>{leaderboardDetails.stakes}</CustomText>
                 <GameTypeBadge gameId={leaderboardDetails.miniGameTypeId} styles={styles} miniGameTypeIds={leaderboardDetails.miniGameTypeIds} />
               </>

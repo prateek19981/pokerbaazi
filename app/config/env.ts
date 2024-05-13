@@ -87,6 +87,7 @@ export default {
   TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
   RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
+  OFC_REWARDS_FAQ: "https://msite.pokerbaazi.com/ofcrewardfaq",
 
   // Poker Practice App
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',

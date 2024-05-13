@@ -149,7 +149,8 @@ export const Lotties = {
   NewTag: require('./dot-lottie/new-tag.lottie'),
 
   /** OFC */
-  OFCFantasy: { uri: 'fantasy_lottie.lottie' }
+  OFCFantasy: { uri: 'fantasy_lottie.lottie' },
+  OfcConfettie: require('./json/ofc-confetti.json'),
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => {

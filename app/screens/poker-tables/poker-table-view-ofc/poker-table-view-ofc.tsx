@@ -351,7 +351,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
     >
       <CustomPressable style={styles.TableContainer} animated={false} onPress={handleScreenPress}>
         <ChatButtonOFC sharedComponents={sharedComponents} table={table} />
-        <RewardsButtonOFC table={table} />
+        <RewardsButtonOFC sharedComponents={sharedComponents} table={table} />
         <RulesInfoButtonOFC sharedComponents={sharedComponents} table={table} />
         <HandHistoryButtonOFC sharedComponents={sharedComponents} table={table} />
         {blocks.renderBlocks()}

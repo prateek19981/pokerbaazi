@@ -75,10 +75,12 @@ import { Lotties } from '@assets'
 import { useStores } from '@models'
 import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/auto-tds-deduction-breakup/auto-tds-deduction-breakup'
 import DeductionModalSummary from '../../../nudge-modal/deduction-modal'
+import { OfcRewardDetails } from '../ofc-reward-details/ofc-reward-details'
 const Mode = {
   instant: "instant",
   normal: "normal"
 }
+
 const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -294,9 +296,9 @@ const GameplayStackResetDetails = (props) => {
             </CustomText>
           </CustomView>
           <CustomView style={styles.AmountDetails}>
-            <CustomText style={styles.TransactionTimeText}>{item.date_time}</CustomText>
+            <CustomText style={styles.TransactionTimeText}>{item.date_time ? getFormattedDate(item.date_time, DATE_FORMAT.MMM_DD_H_MM_A) : ''}</CustomText>
             <CustomText style={styles.ProcessingFeeText}>
-              {'Closing balance ₹'}
+              {'Closing Bal. ₹'}
               {addCommasToNumber(item.closing_balance)}
             </CustomText>
           </CustomView>
@@ -518,6 +520,7 @@ export const TransactionDetails = (props) => {
   const isTourneyWin = isTourneyRefund && (transaction.transType === 'win' || isReward || isBonus)
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isWithdrawReverted = status === TransactionStatus.REVERTED
+  const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
 
   const [currentTimestamp, setCurrentTimeStamp] = useState(Date.now())
   const [depositTimer, setDepositTimer] = useState('')
@@ -846,6 +849,8 @@ export const TransactionDetails = (props) => {
         )}
 
         {isTypeGameplay && <GameplayStackResetDetails transactions={transactionDetails.transactions} />}
+
+        {isTypeOfc && <OfcRewardDetails data={transactionDetails} />}
 
         {isSubTypeDeposit && !isTransactionFailed(status) && (
           <>

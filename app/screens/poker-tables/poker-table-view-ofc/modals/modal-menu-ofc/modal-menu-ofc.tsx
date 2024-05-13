@@ -167,9 +167,9 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
   }
 
-  const onRewardsPress = () => {
+  const onRewardsPress = async () => {
     hide()
-    navigation.navigate('AllOfcPromotions')
+    navigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain' })
   }
 
   const handleSitoutNextHand = () => {
@@ -205,12 +205,12 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           <CustomFastText style={styles.MenuItemText}>Back to Lobby</CustomFastText>
         </CustomTouchableOpacity>
 
-        {/* {PokerGameUtils.showMenuLeaderboard(gameState) ? ( */}
-        {/*  <CustomTouchableOpacity onPress={onRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}> */}
-        {/*    <Icon name={'ofc-pineapple'} color={colors.palette.white} size={20} /> */}
-        {/*    <CustomFastText style={styles.MenuItemText}>Rewards</CustomFastText> */}
-        {/*  </CustomTouchableOpacity> */}
-        {/* ) : null} */}
+         {PokerGameUtils.showMenuLeaderboard(gameState) && store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled ? (
+          <CustomTouchableOpacity onPress={onRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+            <Icon name={'ofc-pineapple'} color={colors.palette.white} size={20} />
+            <CustomFastText style={styles.MenuItemText}>Rewards</CustomFastText>
+          </CustomTouchableOpacity>
+         ) : null}
 
         {gameState?.userSeated ? (
           <>

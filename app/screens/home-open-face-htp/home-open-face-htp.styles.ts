@@ -2,6 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
+const BANNER_WIDTH = Device.screenWidth - 32
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -25,8 +26,8 @@ export const styles = StyleSheet.create({
   ListContainer: {
     backgroundColor: colors.palette.whiteFF,
     paddingHorizontal: 16,
-    paddingTop: 30,
-    paddingBottom: 100
+    paddingTop: 22,
+    paddingBottom: 22
   } as ViewStyle,
 
   IntroText: {
@@ -44,8 +45,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   VideoImage: {
-    width: 324,
-    height: 182
+    width: BANNER_WIDTH,
+    height: (BANNER_WIDTH * 184) / 328,
   },
 
   HandContentContainer: {

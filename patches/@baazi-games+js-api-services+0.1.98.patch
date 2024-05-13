@@ -1,0 +1,62 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-ofc-rewards-promotions-detail.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-ofc-rewards-promotions-detail.ts
+index 5682c97..e1defd4 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-ofc-rewards-promotions-detail.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-ofc-rewards-promotions-detail.ts
+@@ -3,7 +3,7 @@ import { API_PATH, API_OK } from '../network/api-constants'
+ import { getQueryString } from '../utils'
+ import { config } from'../config'
+ 
+-export class getOfcRewardsPromotionsDetail implements BaseApiHandler {
++export class GetOfcRewardsPromotionsDetail implements BaseApiHandler {
+   /**
+    * Function to invoke GET API to fetch OFC detail
+    * @param payload
+@@ -61,9 +61,14 @@ export class getOfcRewardsPromotionsDetail implements BaseApiHandler {
+     )
+     });
+ 
++    const activeCategories = {}
++      Object.keys(active_categories).forEach((key) => {
++        activeCategories[key] = active_categories[key]?.split(',')
++      })
+     return {
+       coinBalance,
+       ofcRewardEndsAt,
++      activeCategories,
+       slabsList: newSlabsList,
+       categoriesList: newCategoriesList,
+       eligibleBlindsList:eligible_blinds,
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index e56a543..e4280e0 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -202,7 +202,7 @@ import { UpdateInternalAvatar } from '../api-invokes/update-internal-avatar'
+ import { GetTableHandHistoryOFC } from '../api-invokes/get-table-hand-history-ofc'
+ import { GetOfcRewardsPromotions } from '../api-invokes/get-ofc-rewards-promotions'
+ import { PostClaimOfcRewards } from '../api-invokes/post-claim-ofc-rewards'
+-import { getOfcRewardsPromotionsDetail } from '../api-invokes/get-ofc-rewards-promotions-detail'
++import { GetOfcRewardsPromotionsDetail } from '../api-invokes/get-ofc-rewards-promotions-detail'
+ import { GetOfcRewardCoins } from '../api-invokes/get-ofc-reward-coins'
+ import { GetOfcRewardCashback } from '../api-invokes/get-ofc-reward-cashback'
+ import { GetOfcPromotionNudges } from '../api-invokes/get-ofc-promotion-nudges'
+@@ -660,7 +660,7 @@ export class Api {
+   /* Get OFC rewards promotions detail
+  */
+   static async getOfcRewardsPromotionsDetail(payload: OfcPromotionsDetailRequestType , transformResponse?: TransformResponseType): Promise<APIResult> {
+-    return new getOfcRewardsPromotionsDetail().invoke(payload,transformResponse)
++    return new GetOfcRewardsPromotionsDetail().invoke(payload,transformResponse)
+   }
+ 
+   /**
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index d3add9f..f473d63 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -291,6 +291,7 @@ interface OfcPromotionsDetailDataResponse {
+   }[]
+   vInitialProgress: number
+   eligibleBlindsList: number[]
++  activeCategories: {[key:'nano'|'micro'|'low'|'mid'|'high'|'vip']: number[]}
+ }
+ 
+ interface OfcPromotionsDetailRequestType {

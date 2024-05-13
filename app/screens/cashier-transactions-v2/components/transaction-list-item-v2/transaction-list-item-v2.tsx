@@ -1,39 +1,39 @@
-import { CustomText, CustomView, CashierTransactionListItem, CashierTransactionGameplayListItem, CustomImage, CustomImageBackground, GameTypeBadge, GameplayListItemHeader, CustomTouchableOpacity, Icon, CustomLottieView } from '@components'
+import { CashierTransactionGameplayListItem, CashierTransactionListItem, CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GameTypeBadge, GameplayListItemHeader, Icon } from '@components'
 import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, getTransactionDetailIconType, getTransactionStatusConfig, isTdsDeducted, isTransactionFailed, isTransactionInProgress, isTransactionSuccess, shouldFetchTransactionStatus } from '@constants'
 import { useTheme } from '@theme'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { makeStyles } from './transaction-list-item-v2.styles'
 
-import DepositSuccessIcon from './assets/deposit-success-icon.svg'
-import DepositInProgressIcon from './assets/deposit-in-progress.svg'
 import DepositFailed from './assets/deposit-failed.svg'
-import WithdrawSuccessIcon from './assets/withdraw-success.svg'
-import WithdrawRevertedIcon from './assets/withdraw-reverted.svg'
-import OffersIcon from './assets/offers-icon.svg'
-import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
+import DepositInProgressIcon from './assets/deposit-in-progress.svg'
+import DepositSuccessIcon from './assets/deposit-success-icon.svg'
 import FirstRankIcon from './assets/first-rank-icon.svg'
+import OffersIcon from './assets/offers-icon.svg'
+import RepeatIcon from './assets/repeat-icon.svg'
 import SecondRankIcon from './assets/second-rank-icon.svg'
 import ThirdRankIcon from './assets/third-rank-icon.svg'
-import RepeatIcon from './assets/repeat-icon.svg'
+import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
+import WithdrawRevertedIcon from './assets/withdraw-reverted.svg'
+import WithdrawSuccessIcon from './assets/withdraw-success.svg'
 
+import { Lotties, getImage } from '@assets'
+import { useStores } from '@models'
+import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
 import {
   DATE_FORMAT,
   Device,
+  TRACK_EVENTS,
   addCommasToNumber,
   getFormattedDate,
   images,
   trackEventCleverTap,
-  TRACK_EVENTS,
 } from '@utils'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { TransactionStatusBreakup } from '../transaction-status-breakup/transaction-status-breakup'
-import { BlurView } from '@react-native-community/blur'
-import { Lotties } from '@assets'
 import DepositTimer from '../deposit-timmer/deposit-timmer'
+import { TransactionStatusBreakup } from '../transaction-status-breakup/transaction-status-breakup'
 import InstantTimer from '../withdraw-timmer/instant-timmer'
 import StandardTimer from '../withdraw-timmer/standard-timmer'
-import { useStores } from '@models'
 
 export const TransactionIconConfig = {
   [TransactionSubType.DEPOSIT]: {
@@ -170,7 +170,7 @@ const LeaderBoardTransactionItem = React.memo((props: { transaction }) => {
     <CustomView>
       <CustomView style={styles.LBItemContainer}>
         <CustomView style={styles.RowCenter}>
-          <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.LBBlindsIcon} />
+          <CustomImage source={getImage('blinds_icon')} style={styles.LBBlindsIcon} />
           <CustomText style={styles.LBTitle}>{transaction.stakesGroup} ({transaction.leaderboardBlinds?.join(', ')})</CustomText>
         </CustomView>
         <CustomView style={styles.JustifyRight}>
@@ -413,6 +413,7 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
   const isTourneyRefundWithGst = (isTourneyRefund && transaction.subTypeKey === TransactionSubType.WINNINGS && processingFee)
   const isTourneyWin = isTourneyRefund && (transaction.transType === 'win' || isReward || isBonus)
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
+  const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
 
   const isWithdrawReverted = status === TransactionStatus.REVERTED
 
@@ -538,7 +539,7 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
 
   return (
     <CustomTouchableOpacity
-      style={[styles.Container, (!!depositCode || isTimerRunning || isInstantWithdraw) && styles.PaddingGap, isTypeLeaderboard && styles.GameBadgeMargin, isReward && styles.RewardContainer]}
+      style={[styles.Container, (!!depositCode || isTimerRunning || isInstantWithdraw) && styles.PaddingGap, (isTypeLeaderboard || isTypeOfc) && styles.GameBadgeMargin, isReward && styles.RewardContainer]}
       onPress={navigateToTransactionDetails}
       testID={`${transactionType + transaction.transId}`}
     >
@@ -554,6 +555,20 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
       />}
       {isTypeLeaderboard && <LeaderBoardTransactionItem transaction={transaction} />}
       {isTypeGameplay && <GameplayListItemHeader transaction={transaction} />}
+
+      {isTypeOfc && <CustomView>
+        <CustomView style={styles.OfcDetailsContainer}>
+          <CustomImage source={getImage('blinds_icon')} style={styles.OfcBlindsIcon} />
+          <CustomText style={styles.OfcBlindsText}>{`${transaction.category} (${transaction.ofcBlinds})`}</CustomText>
+        </CustomView>
+        <CustomView style={styles.DashContainer}>
+          {Array(50)
+            .fill(0)
+            .map((_, i) => (
+              <CustomView key={`dash-${i}`} style={styles.Dash} />
+            ))}
+        </CustomView>
+      </CustomView>}
 
       {isTypeGameplay ? (
         <CashierTransactionGameplayListItem
@@ -647,6 +662,12 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
       {isInstantWithdraw && <InstantWithdrawTagAnimation showLineThrough={isTransactionFailed(status) || transaction.isRefunded} />}
 
       {isTypeLeaderboard && <GameTypeBadge gameId={transaction.miniGameTypeIds?.[0]} styles={styles} miniGameTypeIds={transaction.miniGameTypeIds} />}
+
+      {isTypeOfc &&
+        <CustomView style={styles.StakeContainer}>
+            <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
+        </CustomView>
+      }
 
       {(statusConfig.showDropDown || isTourneyRefund) ? (
         <TransactionStatusBreakup data={statusConfig} transaction={transaction} />

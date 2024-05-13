@@ -50,6 +50,38 @@ export const AllImages = [
   'ofc_game_card_progressive',
   'ofc_game_card_ultimate',
   'ofc_pineapple_logo',
+  'image_rupee_coin',
+  'image_pineapple_card',
+  'image_rupee_box',
+  'image_emoji_thumbsup',
+  'image_double_rupee',
+  'image_ofc_micro',
+  'image_ofc_low',
+  'image_ofc_mid',
+  'image_ofc_high',
+  'image_ofc_vip',
+  'image_ofc_nano',
+  'image_ofc_right_arrow',
+  'image_cash_money_rupee',
+  'progress_value_bg',
+  'ofc_expiry_time_bg',
+  'chevron_left',
+  'currency',
+  'info',
+  'lock',
+  'money_med',
+  'coin_balance',
+  'no_data',
+  'cash_money',
+  'money_light_icon',
+  'money_double',
+  'note',
+  'red_clock',
+  'stars',
+  'sparkling',
+  'stopwatch',
+  'upgraded',
+  'blinds_icon'
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -96,6 +128,38 @@ const getImageResource = (key: ImageType) => {
     case 'ofc_game_card_progressive': return getSource(require('./ofc/ofc-game-card-progressive.webp'))
     case 'ofc_game_card_ultimate': return getSource(require('./ofc/ofc-game-card-ultimate.webp'))
     case 'ofc_pineapple_logo': return getSource(require('./ofc/ofc-pineapple-logo.webp'))
+    case 'image_rupee_coin' : return getSource(require('./ofc/rupee-coin.webp'))
+    case 'image_pineapple_card': return getSource(require('./ofc/pineapple-card.webp'))
+    case 'image_rupee_box': return getSource(require('./ofc/rupee-box.webp'))
+    case 'image_emoji_thumbsup': return getSource(require('./ofc/emoji-thumbsup.webp'))
+    case 'image_double_rupee': return getSource(require('./ofc/double-rupee.webp'))
+    case 'image_ofc_micro': return getSource(require('./ofc/ofc-micro.webp'))
+    case 'image_ofc_nano': return getSource(require('./ofc/ofc-nano.webp'))
+    case 'image_ofc_low': return getSource(require('./ofc/ofc-low.webp'))
+    case 'image_ofc_mid': return getSource(require('./ofc/ofc-mid.webp'))
+    case 'image_ofc_high': return getSource(require('./ofc/ofc-high.webp'))
+    case 'image_ofc_vip': return getSource(require('./ofc/ofc-vip.webp'))
+    case 'image_ofc_right_arrow': return getSource(require('./ofc/right-arrow.webp'))
+    case 'image_cash_money_rupee': return getSource(require('./ofc/cash-money-rupee.webp'))
+    case 'progress_value_bg': return getSource(require('./ofc/progress-value-bg.webp'))
+    case 'ofc_expiry_time_bg': return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
+    case 'chevron_left': return getSource(require('./ofc/chevron-left.webp'))
+    case 'currency': return getSource(require('./ofc/currency.webp'))
+    case 'info': return getSource(require('./ofc/info.webp'))
+    case 'lock': return getSource(require('./ofc/lock.webp'))
+    case 'money_med': return getSource(require('./ofc/money-med.webp'))
+    case 'coin_balance': return getSource(require('./ofc/coin-balance.webp'))
+    case 'no_data': return getSource(require('./ofc/no-data.webp'))
+    case 'money_light_icon': return getSource(require('./ofc/money-light-icon.webp'))
+    case 'money_double': return getSource(require('./ofc/money-double.webp'))
+    case 'cash_money': return getSource(require('./ofc/cash-money.webp'))
+    case 'note': return getSource(require('./ofc/money.webp'))
+    case 'red_clock': return getSource(require('./ofc/red-clock.webp'))
+    case 'stars': return getSource(require('./ofc/stars.webp'))
+    case 'sparkling': return getSource(require('./ofc/sparkling.webp'))
+    case 'stopwatch': return getSource(require('./ofc/stopwatch.webp'))
+    case 'upgraded': return getSource(require('./ofc/upgraded.webp'))
+    case 'blinds_icon': return getSource(require('./ofc/blinds_icon.webp'))
     default:
       return null
   }

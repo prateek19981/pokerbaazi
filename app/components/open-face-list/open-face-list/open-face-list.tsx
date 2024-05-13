@@ -1,13 +1,13 @@
 import React, { memo, useCallback, useMemo } from 'react'
 import { FlatList } from 'react-native'
 
-import { CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, TinyCarouselReanimated } from '@components'
+import { CustomPlotlineWidget, CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, TinyCarouselReanimated } from '@components'
 import { countOccurrences, images, insertPlotlineWidgets } from '@utils'
 import { translate } from '@translate'
 
 import { OpenFaceItem } from '../open-face-item/open-face-item'
 import { styles } from './open-face-list.styles'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 import { config } from '@config'
 import { useStores } from '@models'
 
@@ -30,7 +30,7 @@ const EmptyComponent = () => (
   />
 )
 
-const keyExtractor = (item: OFCGameGroupType) => `ofc-item-${item.pointValue}-${item.fantasyGroupId}`
+const keyExtractor = (item: OFCGameGroupType) => `ofc-item-${item.pointValue || item.testID}-${item.fantasyGroupId}`
 
 const Loader = () => (
   config.ENABLE_SHIMMER_PLACEHOLDER
@@ -53,7 +53,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
 
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
-  const { ofcListWidgets = [] } = plotlineWidgetConfig
+  const { ofcListWidgets = [0, 1] } = plotlineWidgetConfig
 
   const data = useMemo(() => {
     const mergedData = [...list]
@@ -75,6 +75,9 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
   }, [banners])
 
   const renderItem = useCallback(({ item }) => {
+    if (item.itemType === PLOTLINE_WIDGET_TYPE) {
+      return <CustomPlotlineWidget testID={item.testID}/>
+    }
     return <OpenFaceItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} />
   }, [openTablesConfigIds?.length])
 

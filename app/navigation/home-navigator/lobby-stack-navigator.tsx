@@ -224,6 +224,9 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PanVerifySuccessBonus" getComponent={() => Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerKycDetailsModal" getComponent={() => Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="CashierWithdrawFunds" getComponent={() => Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OfcAllCashRewards" getComponent={() => Screens.OfcAllCashRewards} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OfcRewardsCoinBalance" getComponent={() => Screens.OfcRewardsCoinBalance} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OfcClaimRewardPopup" getComponent={() => Screens.OfcClaimRewardPopup} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawPaymentMode" getComponent={() => Screens.CashierWithdrawPaymentMode} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierEditPaymentMode" getComponent={() => Screens.CashierEditPaymentMode} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCard" getComponent={() => Screens.CashierAddCard} options={styles.mainScreenConfig} />
@@ -294,6 +297,8 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="MyBadBeatList" getComponent={() => Screens.MyBadBeatList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerShots" getComponent={() => Screens.PokerShots} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TutorialStartScreen" getComponent={() => Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
+          <LobbyStack.Screen name='OfcPromotionScreen' component={Screens.OfcPromotionScreen} options={styles.mainScreenConfig}/>
+          <LobbyStack.Screen name='AllOfcPromotions' component={Screens.AllOfcScreen} options={styles.mainScreenConfig}/>
 
           {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled ? (
             <LobbyStack.Screen name="LobbyWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />

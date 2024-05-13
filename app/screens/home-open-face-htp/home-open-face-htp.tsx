@@ -80,6 +80,12 @@ export const HomeOpenFaceHtp = () => {
     }
   }).current
 
+  const onBannerPress = useRef(() => {
+    if (ofcHowToPlay?.headerImageRedirection) {
+      deeplinkNavigate(navigation, ofcHowToPlay.headerImageRedirection, store)
+    }
+  }).current
+
   const onPlayPress = useRef(() => {
     navigation.navigate('HomeOpenFace')
   }).current
@@ -93,13 +99,15 @@ export const HomeOpenFaceHtp = () => {
         bounces={true}
         alwaysBounceVertical={true}
       >
-        <ScreenHeaderScrollableImage
-          scrollY={scrollY}
-          imageSource={{ uri: ofcHowToPlay.headerImageUri || "" }}
-          imageRatio={ofcHowToPlay.headerImageRatio}
-          imageContainerStyle={styles.HeaderImageContainer}
-          resizeMode={'cover'}
-        />
+        <CustomTouchableOpacity activeOpacity={1} onPress={onBannerPress}>
+          <ScreenHeaderScrollableImage
+            scrollY={scrollY}
+            imageSource={{ uri: ofcHowToPlay.headerImageUri || "" }}
+            imageRatio={ofcHowToPlay.headerImageRatio}
+            imageContainerStyle={styles.HeaderImageContainer}
+            resizeMode={'cover'}
+          />
+        </CustomTouchableOpacity>
         <View style={styles.ListContainer}>
           <CustomFastText style={styles.IntroText}>{ofcHowToPlay.introText || ""}</CustomFastText>
           <CustomShadowedView>

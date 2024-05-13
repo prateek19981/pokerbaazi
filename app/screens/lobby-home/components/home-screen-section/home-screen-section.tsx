@@ -19,6 +19,7 @@ import { HomeScreenLeaderboard } from '../home-screen-leaderboard'
 import { HomeScreenKyc } from '../home-screen-kyc'
 import { HomeScreenFtd } from '../home-screen-ftd'
 import { SharedValue } from 'react-native-reanimated'
+import { HomeScreenOfcRewards } from '../home-screen-ofc-rewards'
 
 export interface HomeScreenSectionProps {
   section: HomeSectionType
@@ -119,6 +120,17 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
       case HOME_SECTIONS.MISSIONS:
         return (
           <MissionsHomeProgressCard
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
+          />
+        )
+
+      case HOME_SECTIONS.OFC_MISSIONS:
+        return (
+          <HomeScreenOfcRewards
             key={itemKey}
             HeaderComponent={HeaderComponent}
             containerStyle={[styles.SectionContainer, section.sectionStyle]}

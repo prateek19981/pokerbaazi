@@ -264,5 +264,11 @@ export const homeConfig = {
         color: '#767676',
       },
     },
+    {
+      key: 'OFC_MISSIONS',
+      order: 1,
+      mainTitle: 'Daily OFC Missions',
+      itemsKey: 'homeOfcMissions',
+    },
   ],
 }

@@ -393,8 +393,7 @@ export const AppStateModel = types
     homeScreenFocused: false,
     currentlyActiveListenerTutorial: '',
     tutorialMiniJourneyEvent: '',
-    nudgeModalData: {},
+    nudgeModalData: [],
     outageDismissedScreens: [],
-    completedTxnNudgeModalData: {}
-
+    completedTxnNudgeModalData: {},
   }))

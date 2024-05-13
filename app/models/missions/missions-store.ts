@@ -5,6 +5,7 @@ import { TOURNEY_TYPE } from '@constants'
 import { Api } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
+import { OFCRewardSavedData } from '../../screens/poker-tables/poker-table-view-ofc/components'
 
 const transformMissionItem = (missionItem) => {
   return {
@@ -183,12 +184,37 @@ const missionsActions = (self) => ({
     self.activeMissions.missions = self.activeMissions.missions.filter(item => item.id !== missionId)
   },
 
+  updateOfcCategoryRewards: (category: string, rewardData: OFCRewardSavedData) => {
+    const currentRewardsData = self.ofcRewards[category]
+
+    if (rewardData.slabNumber !== currentRewardsData?.slabNumber) {
+      rewardData.hideUpcomingSlab = false
+      rewardData.hideResetMessage = false
+    }
+
+    self.ofcRewards = { ...self.ofcRewards, [category]: { ...currentRewardsData, ...rewardData } }
+  },
+
+  updateOfcRewardsStatus: (data: ObjectType[]) => {
+    const ofcRewardsStatus = {}
+    data.forEach(item => {
+      ofcRewardsStatus[item.category] = item
+    })
+    self.ofcRewardsStatus = { ...self.ofcRewardsStatus, ...ofcRewardsStatus }
+  },
+
   clearMissionsData: () => {
     self.activeMissions = {}
     self.rewardsWon = {}
     self.showDailyTaskModal = false
     self.showDailyTaskNudge = false
     self.modalLastSeenTimestamp = ''
+    self.ofcRewardsStatus = {}
+    self.ofcRewards = {}
+  },
+
+  updateCurrentCoins: (coins: number) => {
+    self.currentCoins = coins
   }
 
 })
@@ -212,7 +238,12 @@ const missionsViews = (self: InstanceType<any>) => ({
 export const MissionsModel = types
   .model('MissionsStore', {
     showDailyTaskNudge: types.optional(types.boolean, false),
-    modalLastSeenTimestamp: types.optional(types.string, '')
+    modalLastSeenTimestamp: types.optional(types.string, ''),
+    lastDateOfcReward: types.optional(types.string, ''),
+    hideUpcomingSlab: types.optional(types.boolean, true),
+    hideResetMessageNotification: types.optional(types.boolean, true),
+    currentCoins: types.optional(types.number, 0),
+    ofcRewards: types.frozen({}),
   })
   .extend(withRootStore)
   .actions(missionsActions)
@@ -220,5 +251,6 @@ export const MissionsModel = types
   .volatile(() => ({
     activeMissions: {},
     rewardsWon: {},
-    showDailyTaskModal: false
+    showDailyTaskModal: false,
+    ofcRewardsStatus: {}
   }))

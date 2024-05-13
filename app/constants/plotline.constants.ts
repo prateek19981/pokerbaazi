@@ -5,6 +5,7 @@ export enum PLOTLINE_WIDGET_KEY_PREFIX {
   tournament = 'Tournament_lobby',
   sitAndGo = 'SnG_lobby',
   Allinfold = 'AoF_lobby',
+  openFace = 'Open_Face'
 }
 
 export const PLOTLINE_WIDGET_TYPE = 'PLOTLINE_WIDGET'

@@ -1,4 +1,5 @@
-import { PusherService } from "@services"
+import { PusherService } from '@services'
+
 export interface IPubSubService {
   connect: () => void
   disconnect: () => void
@@ -18,12 +19,16 @@ export enum PUSHER_EVENT_CONSTANTS {
   PUSHER_MY_MISSION_EARNED_COINS = 'my_mission_earned_coins',
   PUSHER_MISSIONS_PROGRESS = 'user_mission_progress',
   PUSHER_NEW_MISSION_ASSIGNED = 'user-mission-assigned-task',
-  PUSHER_GET_MISSION_INFO='all-user-mission-info'
+  PUSHER_GET_MISSION_INFO = 'all-user-mission-info',
+  PUSHER_JOIN_TABLE_OFC = 'join_table_ofc',
+  PUSHER_CURRENT_OFC_STATS = 'current_ofc_stats'
 }
+
 export enum PUSHER_PREFIX {
   CHANNEL_PREFIX = 'private-',
   CLIENT_EVENT_PREFIX = 'client-'
 }
+
 export const ACTIVE_SERVICE = 'PUSHER'
 
 // Service Implementation

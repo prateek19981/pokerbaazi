@@ -50,7 +50,8 @@ const storesToBackup = [
   'MissionsStore',
   'HomeOpenFaceGroupsStore',
   'HomeOpenFaceTables',
-  'AppInboxStore'
+  'AppInboxStore',
+  'OfcRewardsStore'
 ]
 
 if (!Device.isRelease) {

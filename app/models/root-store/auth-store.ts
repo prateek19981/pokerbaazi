@@ -461,7 +461,6 @@ const authSessionActions = (self: any) => ({
 
             if (!gameAuthToken) {
               gameLoginParams = yield getGameLoginParams()
-              console.log('GameLogin', gameLoginParams)
               const gameTokenResponse = yield Api.gameLogin(gameLoginParams)
 
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
@@ -551,11 +550,14 @@ const authSessionActions = (self: any) => ({
   clearUserSessionData: () => {
     try {
       self.rootStore.AppStateStore.setOutageDismissedScreens([])
+      self.rootStore.AppStateStore.setNudgeModalData([])
+      self.rootStore.AppStateStore.setCompletedTxnNudgeModalData([])
       self.rootStore.PaymentStore.clearPaymentData()
       self.rootStore.CashierStore.clearCashierData()
       self.rootStore.UserStore.clearUserData()
       self.rootStore.FTDBonusStore.clearFtdData()
       self.rootStore.WalletTransactionStore.clearTransactionsData()
+      self.rootStore.OfcRewardsStore.clearRewardData()
       self.rootStore.PaymentStore.clearPaymentData()
       self.rootStore.OtpStore.clearOtpData()
       self.rootStore.BiometricsStore.toggleBiometrics(false, false)

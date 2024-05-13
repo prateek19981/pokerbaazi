@@ -73,5 +73,5 @@ export const gameTableConfig = {
   },
   preflopExtraTimerMaxCount: 5,
   preflopExtraTimerMaxSheetCount: 3,
-  preflopExtraTimerEnabled: true,
+  preflopExtraTimerEnabled: true
 }

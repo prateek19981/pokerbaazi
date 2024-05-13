@@ -156,6 +156,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (isFocused) {
       store.UserStore.fetchLeaderboardWinnings()
       store.AppInboxStore.clearStore()
+      store.OfcRewardsStore.getOfcPromotionNudges()
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
       hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)

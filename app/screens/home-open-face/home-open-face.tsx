@@ -3,8 +3,8 @@ import { View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, OpenFaceList, ScreenHeader } from '@components'
-import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
+import { CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, OpenFaceList, ScreenHeader, Tooltip } from '@components'
+import { delay, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { OPEN_FACE_FILTERS } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -23,26 +23,26 @@ const customProps = {
   dropDownWidth: 180,
 }
 
-// const dropDownData = [
-//   {
-//     title: 'OFP Rewards',
-//     IconName: 'ofc-pineapple',
-//     navigateTo: 'AllOfcPromotions',
-//     navigationParams: {
-//       screen: 'Open Face',
-//       goBackRoute: 'HomeOpenFace',
-//     },
-//   },
-//   {
-//     title: 'How to play OFP',
-//     IconName: 'more-about',
-//     navigateTo: 'HomeOpenFaceHtp',
-//     navigationParams: {
-//       screen: 'Open Face',
-//       goBackRoute: 'HomeOpenFace',
-//     },
-//   }
-// ]
+const dropDownData = [
+  {
+    title: 'OFP Rewards',
+    IconName: 'ofc-pineapple',
+    navigateTo: 'AllOfcPromotions',
+    navigationParams: {
+      screen: 'Open Face',
+      goBackRoute: 'HomeOpenFace',
+    },
+  },
+  {
+    title: 'How to play OFP',
+    IconName: 'more-about',
+    navigateTo: 'HomeOpenFaceHtp',
+    navigationParams: {
+      screen: 'Open Face',
+      goBackRoute: 'HomeOpenFace',
+    },
+  }
+]
 
 export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((props) => {
   const { route } = props
@@ -51,6 +51,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const tooltipRef = useRef(null)
 
   const { isFailed, filterDetails, isFilterModalVisible, ofcGroupList } = store.HomeOpenFaceGroupsStore
 
@@ -115,15 +116,47 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
     navigation.navigate('HomeOpenFaceHtp')
   }).current
 
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
+        <CustomTouchableOpacity
+          key={`key-${index}`}
+          style={styles.DropDownItem}
+          onPress={async() => {
+            await tooltipRef.current.toggleTooltip()
+            if (navigateTo === 'AllOfcPromotions') {
+              trackEventCleverTap(TRACK_EVENTS.OFC_DAILYMISSIONS_CLICKED, store.AuthStore, {
+                source: 'hamburger'
+              })
+            }
+            navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+          }}
+        >
+          <Icon style={styles.IconStyle} name={IconName} size={16} />
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
+        </CustomTouchableOpacity>
+      ))}
+    </View>
+  )
+
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
-      <IconHeader icon="header-question"
-        color={colors.palette.white}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconMore]}
-        onPress={onHelpPress}
-      />
+      <Tooltip
+        skipAndroidStatusBar={true}
+        ref={tooltipRef}
+        containerStyle={styles.DropDownContainer}
+        backgroundColor={colors.inverseWhiteBlackColor}
+        overlayColor={colors.palette.transparent}
+        popover={renderPopover()}
+        height={customProps.dropDownHeight}
+        width={customProps.dropDownWidth}
+      >
+        <IconHeader icon="header-more"
+          color={colors.palette.white}
+          size={24}
+          style={[styles.TableRoundButton, styles.IconMore]}/>
+      </Tooltip>
     </View>
   )
 

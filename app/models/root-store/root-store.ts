@@ -66,6 +66,7 @@ import { TimerModel } from "../timer"
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
+import { OfcRewardsModel } from '../ofc-rewards'
 
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 
@@ -134,6 +135,7 @@ const rootStoreProps = {
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),
   TimerStore: types.optional(TimerModel, {}),
+  OfcRewardsStore: types.optional(OfcRewardsModel, {}),
 
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
   PokerTvStore: types.optional(PokerTvModel, {}),

@@ -113,6 +113,8 @@ export const DURATION_BLOCKS = {
   RESET: 350,
 
   STRADDLE_IDLE_TIMEOUT: 3500,
+
+  OFC_REWARDS_SHOW: 5000,
 }
 
 export const Z_INDEX_BLOCKS = {
@@ -167,6 +169,8 @@ export const Z_INDEX_BLOCKS = {
   COMMON_BUTTON: 15,
 
   COMMON_MODAL: 21,
+
+  OFC_REWARDS_BUTTON: -1,
 }
 
 export const Z_INDEX_MODALS = {

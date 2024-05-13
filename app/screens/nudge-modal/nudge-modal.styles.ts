@@ -15,8 +15,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       overflow: 'hidden',
       position: 'absolute',
       bottom: Device.isIOS ? 0 : -20,
-    } as ViewStyle,
+    }as ViewStyle,
 
+    OfcContainer: { justifyContent: 'flex-end', flex: 1 }as ViewStyle,
     Header: {
       justifyContent: 'center',
       paddingBottom: 11,

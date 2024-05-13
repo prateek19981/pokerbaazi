@@ -3,26 +3,16 @@ import { colors, useTheme } from '@theme'
 import React from 'react'
 import { makeStyles } from './cashier-transaction-gameplay-list-item.styles'
 
-import BuyOutIcon from './assets/buyout_icon.svg'
-import BuyInIcon from './assets/buyin_icon.svg'
 import { DATE_FORMAT, getFormattedDate, images, isNumber } from '@utils'
 import { GAME_ID, GameVariantColorPresets, GameVariants } from '../../constants/games.contants'
+import BuyInIcon from './assets/buyin_icon.svg'
+import BuyOutIcon from './assets/buyout_icon.svg'
 
 import { addCommasToNumber } from '@baazi-games/js-common-utils'
+import { ofcGameTypeConfig } from '@screens'
 import ClockIcon from './assets/clock-icon.svg'
 import WarningIcom from './assets/warning-icon.svg'
-
-export const ofcGameTypeConfig = {
-  'regular': {
-    backgroundColor: colors.palette.blue04
-  },
-  'ultimate': {
-    backgroundColor: colors.palette.green35
-  },
-  'progressive': {
-    backgroundColor: colors.palette.redA80
-  },
-}
+import { getImage } from '@assets'
 
 export const GameTypeBadge = React.memo(({ gameId = 1, styles, miniGameTypeIds = [] } : { gameId: GAME_ID, styles: { GameTypeBadge, GameTypeBadgeSuperHoldem, GameTypeBadgeText }, miniGameTypeIds?: any }) => {
   let replaceText
@@ -109,7 +99,7 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
             </CustomView>
               : <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>}
         <CustomView style={styles.RowCenter}>
-          <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.GameBlindsIcon} />
+          <CustomImage source={getImage('blinds_icon')} style={styles.GameBlindsIcon} />
           <CustomText style={styles.GameBlinds}>{transaction.stakes}</CustomText>
           {subTypeKey === 'ofc' ? !!fantasyGroupContainerStyle && <CustomView style={[styles.OfcGameTypeBadge, fantasyGroupContainerStyle]}>
               <CustomText style={styles.GameTypeBadgeText}>{fantasyGroup}</CustomText>

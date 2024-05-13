@@ -96,7 +96,13 @@ export const ofcGameConfig = {
   },
   "ofcHowToPlay": {
     "headerImageUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-header.webp",
-    "headerImageRatio": 0.822,
+    "headerImageRatio": 0.966,
+    "headerImageRedirection": {
+      "redirectionType": "SCREEN",
+      "redirectionParams": {
+        "redirectionUrl": "AllOfcPromotions"
+      }
+    },
     "introText": "In Open Face Poker, you get 17 cards in a set of 5 rounds. The goal is to arrange 13 cards in 3 rows and discard 4 in successive rounds. The bottom row must have 5 cards with the strongest hand, middle row 5 cards with 2nd best hand and top row 3 cards with 3rd best hand. Hand ranking is the same as Texas Hold’em and the winner is decided on a row-by-row comparison based on a point-based system.",
     "videoImageUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-video-thumb.webp",
     "videoImageRedirection": {

@@ -1,0 +1,70 @@
+import { CustomSvg } from '@utils'
+import React, { useEffect } from 'react'
+import { View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { makeStyles } from './ofc-child-component.styles'
+
+import { getImage } from '@assets'
+import { CustomImage } from '@components'
+import { colors } from '@theme'
+import { REWARD_STATUS } from './ofc-promotion-screen'
+
+const AnimatedSvg = Animated.createAnimatedComponent(CustomSvg.Svg)
+
+export const VerticalProgressBar = ({ item, index, lastIndex, vProgressPercentage }) => {
+  const animatedGreen1Width = useSharedValue(0)
+  const animatedGrey1Width = useSharedValue(0)
+
+  const scale = useSharedValue(1)
+  const styles = makeStyles(colors)
+
+  const animatedGreen1ProgressStyle = useAnimatedStyle(() => {
+    return {
+      flex: withDelay(1500, withTiming(animatedGreen1Width.value, { duration: 1000 })),
+    }
+  })
+  const animatedGrey1ProgressStyle = useAnimatedStyle(() => {
+    return {
+      flex: withTiming(animatedGrey1Width.value, { duration: 0 }),
+    }
+  })
+
+  const animateProgressBar = () => {
+    animatedGreen1Width.value = withTiming(vProgressPercentage, { duration: 0 })
+    animatedGrey1Width.value = withTiming(100 - vProgressPercentage, { duration: 0 })
+    scale.value = withDelay(1000, withTiming(1.6, { duration: 500 }))
+  }
+  useEffect(() => {
+    animateProgressBar()
+  }, [vProgressPercentage])
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ scale: withTiming(scale.value, { duration: 200 }) }], // Animate scale from 1 to 2 over 500 milliseconds
+    }
+  })
+
+  const isUnlocked = () => {
+    return item.status !== REWARD_STATUS.LOCKED
+  }
+  return (
+    <View style={[styles.VerticalProgress, { top: index * 118, }]}>
+
+         {!lastIndex && <View style={styles.ProgressLine}>
+              {isUnlocked() && <Animated.View style={[styles.GreenProgress, animatedGreen1ProgressStyle]} />}
+              <Animated.View style={[styles.GreyProgress, animatedGrey1ProgressStyle]} />
+              <View style={styles.GreyProgressPlaceholder} />
+            </View> }
+
+              <AnimatedSvg
+                key={index}
+                style={[
+                  item.status === REWARD_STATUS.UNLOCKED ? animatedStyle : null,
+                  styles.PBCoinContainer,
+                ]}
+              >
+                <CustomImage style={styles.PBIcon} source={getImage('coin_balance')} />
+              </AnimatedSvg>
+   </View>
+  )
+}
