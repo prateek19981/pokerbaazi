@@ -159,20 +159,24 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
           <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
             <CustomView style={styles.LimitedOfferContainer}>
-              <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
-                <CustomView style={styles.TaxComputationIndex}>
-                  <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+              <CustomView>
+                <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
+                <CustomView style={[styles.LimitedOfferContainer, styles.MarginTop4]}>
+                  <CustomView style={[styles.TaxComputationIndex, styles.MarginLeft0]}>
+                    <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+                  </CustomView>
+                  <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+                  <CustomView style={styles.TaxComputationIndex}>
+                    <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+                  </CustomView>
+                  {((!!userGstCollectionRate && userGstCollectionRate < gstRate) || !userGstCollectionRate) && (<>
+                    <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+                    <CustomView style={styles.TaxComputationIndex}>
+                      <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                    </CustomView>
+                  </>)}
                 </CustomView>
-              <CustomText style={styles.GstApplicableHeading}>-</CustomText>
-              <CustomView style={styles.TaxComputationIndex}>
-                <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
               </CustomView>
-              {((!!userGstCollectionRate && userGstCollectionRate < gstRate) || !userGstCollectionRate) && (<>
-                <CustomText style={styles.GstApplicableHeading}>+</CustomText>
-                <CustomView style={styles.TaxComputationIndex}>
-                  <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
-                </CustomView>
-              </>)}
               <CustomView style={styles.FlexGap} />
 
               {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.GstApplicableActual}>

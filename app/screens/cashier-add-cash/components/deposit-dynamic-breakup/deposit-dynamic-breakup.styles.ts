@@ -17,6 +17,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     GreenGradientContainer: { width: '100%', paddingVertical: 10, marginVertical: 5, paddingHorizontal: 16 },
     LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
     PaddingGapHorizontal: { paddingHorizontal: 15 },
+    MarginTop4: { marginTop: 4 },
+    MarginLeft0: { marginLeft: 0 },
     TotalDebitedContainer: {
       flexDirection: 'row',
       alignItems: 'center',

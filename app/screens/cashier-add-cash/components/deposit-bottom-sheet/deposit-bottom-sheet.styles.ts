@@ -104,6 +104,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontFamily: fonts.medium,
       fontSize: 14,
+      marginLeft: 5,
     },
     VerticalLine: {
       height: 12,

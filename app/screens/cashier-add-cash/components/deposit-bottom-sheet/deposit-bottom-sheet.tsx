@@ -79,7 +79,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
                 <CustomView style={styles.RowCenter}>
                   {CardImage ? <CardImage style={styles.CardImage}/> : <CustomImage height={20} width={20} source={imageSource} resizeMode={'contain'} /> }
                   <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
-                    {' ' + (paymentMode?.cardNo || paymentMode?.name)}
+                    {paymentMode?.cardNo ? `**${paymentMode?.cardNo.substr(-4)}` : paymentMode?.name}
                   </CustomText>
                   {cvvLessSupport && (
                     <>
