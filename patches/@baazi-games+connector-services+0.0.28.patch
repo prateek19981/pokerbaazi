@@ -45,7 +45,7 @@ index 3cc57df..bf60b74 100644
    this.fireAnimationEvent(OpenFaceEvents.Players, players)
    this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
-index d27d56a..754fdb1 100644
+index d27d56a..c175e6d 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 @@ -1,5 +1,6 @@
@@ -65,46 +65,46 @@ index d27d56a..754fdb1 100644
 +  const { handStrength = {}, isFantasy } = handDetails
 +
 +  // Rearranging all deal and board cards on table in case of an error
-+  if (response.errorCode !== 100) {
-+   const seatId = this.parseInt(response.seatIndex)
-+   const isPlayer = playerId === this.playerId
-+   const round = this.parseInt(response.gameRoundNo, 0)
-+   const dealCards: Array<DealCards> = []
++//   if (response.errorCode !== 100) {
++//    const seatId = this.parseInt(response.seatIndex)
++//    const isPlayer = playerId === this.playerId
++//    const round = this.parseInt(response.gameRoundNo, 0)
++//    const dealCards: Array<DealCards> = []
 +
-+   const tableCards = ([]).concat(response.handDetails?.tableCards).map((card) => this.parseCard(card))
++//    const tableCards = ([]).concat(response.handDetails?.tableCards).map((card) => this.parseCard(card))
 +
-+   const discards = ([]).concat(response.handDetails?.discardCards).map((card) => this.parseCard(card))
++//    const discards = ([]).concat(response.handDetails?.discardCards).map((card) => this.parseCard(card))
 +
-+   const board = HAND_TYPES.reduce((previous, type) => {
-+     const hand = response.handDetails[type]
-+     const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
-+     const _cards = (hand?.cards || []).map(value => this.parseCard(value, null))
++//    const board = HAND_TYPES.reduce((previous, type) => {
++//      const hand = response.handDetails[type]
++//      const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
++//      const _cards = (hand?.cards || []).map(value => this.parseCard(value, null))
 +
-+     Array.prototype.push.apply(previous.cards, _cards)
-+     Array.prototype.push.apply(previous.cells, _cells)
++//      Array.prototype.push.apply(previous.cards, _cards)
++//      Array.prototype.push.apply(previous.cells, _cells)
 +
-+     return previous
-+   }, { seatId, cards: [], cells: [], discards, isPlayer })
++//      return previous
++//    }, { seatId, cards: [], cells: [], discards, isPlayer })
 +
-+   dealCards.push({
-+     seatId,
-+     round,
-+     isPlayer,
-+     isFantasy,
-+     maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
-+     cards: tableCards,
-+     cells: board.cells,
-+     shouldAnimate: false
-+   })
++//    dealCards.push({
++//      seatId,
++//      round,
++//      isPlayer,
++//      isFantasy,
++//      maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
++//      cards: tableCards,
++//      cells: board.cells,
++//      shouldAnimate: false
++//    })
 +
-+   this.fireAnimationEvent(OpenFaceEvents.ShowSnackBar, {
-+    status: SNACKBAR_STATUS.ERROR,
-+    message: 'ofc.cardArrangeError',
-+   })
++//    this.fireAnimationEvent(OpenFaceEvents.ShowSnackBar, {
++//     status: SNACKBAR_STATUS.ERROR,
++//     message: 'ofc.cardArrangeError',
++//    })
 +
-+   this.fireAnimationEvent(OpenFaceEvents.Board, [board])
-+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
-+ }
++//    this.fireAnimationEvent(OpenFaceEvents.Board, [board])
++//    this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
++//  }
  
    if (isFantasy) {
      this.fireAnimationEvent(OpenFaceEvents.Fantasy, handStrength)
