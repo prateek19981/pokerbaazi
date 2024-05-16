@@ -8,6 +8,8 @@ const SLIDER_WIDTH = Device.screenWidth - 40
 const OFC_GAME_TYPE_HEIGHT = 80
 const OFC_GAME_TYPE_WIDTH = OFC_GAME_TYPE_HEIGHT * (132 / 60)
 
+const CLOSE_BUTTON_SIZE = 54
+
 export const styles = StyleSheet.create({
 
   AddCashProgressContainer: {
@@ -509,4 +511,17 @@ export const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1.5 },
     textShadowRadius: 0,
   } as TextStyle,
+
+  CrossButton: {
+    position: 'absolute',
+    top: -(OFC_GAME_TYPE_HEIGHT / 2) - (CLOSE_BUTTON_SIZE) - 10,
+    marginLeft: ((POPUP_WIDTH - CLOSE_BUTTON_SIZE) / 2),
+    width: CLOSE_BUTTON_SIZE,
+    height: CLOSE_BUTTON_SIZE,
+    borderRadius: CLOSE_BUTTON_SIZE / 2,
+    backgroundColor: colors.palette.black50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  }
 })

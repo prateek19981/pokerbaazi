@@ -363,7 +363,6 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     <SwipeModal
       tag={'PokerModalBuyIn'}
       ref={buyInRef}
-      onBackdropPress={closeModal}
       onModalHide={closeModal}
       onModalShow={onModalShow}
       showHeader={false}
@@ -377,6 +376,9 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       animationDuration={150}
     >
       <OFCGameTypeHeader pointValue={pointValue} fantasyGroupId={fantasyGroupId} />
+      <CustomTouchableOpacity onPress={closeModal} style={styles.CrossButton} >
+        <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+      </CustomTouchableOpacity>
       <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
         {loading ? (
           <ActivityIndicator style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={true} />
