@@ -18,8 +18,8 @@ export const OfcRewardInfoDialog: React.FunctionComponent<OfcRewardInfoDialogPro
   const styles = makeStyles(colors)
   const { isVisible, onModalHide } = props
   const handleContinue = () => {
-    trackEventCleverTap(TRACK_EVENTS.OFCM_BS_UNDERSTOOD_CLICKED, store.AuthStore)
     onModalHide()
+    trackEventCleverTap(TRACK_EVENTS.OFCM_BS_UNDERSTOOD_CLICKED, store.AuthStore, {}, true, true)
   }
   return (
     <SwipeModal
