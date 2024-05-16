@@ -1,18 +1,46 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/burst-out.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/burst-out.ts
+index d0aa7e8..9b9f75c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/burst-out.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/burst-out.ts
+@@ -24,7 +24,11 @@ function processBurstOutResponse(this: OFCConnector, response: any): any {
+     seatId,
+     show: true,
+   }]
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
++
++  this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, {
++    type: PlayerStatusType.SittingOut,
++    seatId,
++  })
+ 
+ }
+ 
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
-index 3cc57df..bf60b74 100644
+index 3cc57df..5d47bf1 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
-@@ -9,7 +9,9 @@ import {
+@@ -1,15 +1,16 @@
+ import { OFCConnector } from '../../connector'
+ import { getFormattedCard } from './card-arrange'
+ import {
+-  Player,
++  DealCards,
+   Dealer,
+   HAND_TYPES,
+-  RankMessage,
+-  DealCards,
    OpenFaceEvents,
++  Player,
    PlayerStatusType,
-   PlayerStatus,
+-  PlayerStatus,
 +  PlayerTurn,
++  RankMessage,
    RankMessageType,
 +  TIMER_STATE,
  } from './modals'
  
  function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
-@@ -30,6 +32,13 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+@@ -30,6 +31,13 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
    const players: Array<Player> = []
    const dealCards: Array<DealCards> = []
    const rankMessages: Array<RankMessage> = []
@@ -26,7 +54,7 @@ index 3cc57df..bf60b74 100644
  
    players.push({
      seatId,
-@@ -68,7 +77,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+@@ -68,7 +76,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
      isFantasy,
      maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
      cards: tableCards,
@@ -36,16 +64,39 @@ index 3cc57df..bf60b74 100644
    })
  
    const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
-@@ -109,6 +119,7 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+@@ -94,14 +103,15 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+   rankMessages.push({ seatId, messages })
+ 
+   const isFoul = this.parseBool(handDetails.isFoul, false)
+-  const statuses: Array<PlayerStatus> = [{
+-    type: PlayerStatusType.Foul,
++
++
++  this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, {
++    type: isFoul ? PlayerStatusType.Foul : PlayerStatusType.None,
+     seatId,
+-    show: isFoul,
+-  }]
++  })
+ 
+   if (isPlayer) {
+-    this.fireAnimationEvent(OpenFaceEvents.ReadyButton, { show: false })
++    this.fireAnimationEvent(OpenFaceEvents.ConfirmButton, { show: false })
+     if (isFantasy) {
+       const handStrength = handDetails?.handStrength || {}
+       this.fireAnimationEvent(OpenFaceEvents.Fantasy, handStrength)
+@@ -109,7 +119,8 @@ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
      }
    }
  
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
++  this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, { type: PlayerStatusType.None, seatId })
 +  this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
-   this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
    this.fireAnimationEvent(OpenFaceEvents.Players, players)
    this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
+   dealer && this.fireAnimationEvent(OpenFaceEvents.Dealer, dealer)
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
-index d27d56a..c175e6d 100644
+index d27d56a..27ba308 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 @@ -1,5 +1,6 @@
@@ -56,55 +107,56 @@ index d27d56a..c175e6d 100644
  
  const formattedRank = (value: string): string => {
    switch (value) {
-@@ -40,7 +41,50 @@ export function getFormattedCard(value: string, defaultValue = ''): string {
+@@ -40,7 +41,51 @@ export function getFormattedCard(value: string, defaultValue = ''): string {
  }
  
  function processCardArrangeResponse(this: OFCConnector, response: any) {
 -  const { handStrength = {}, isFantasy } = response.handDetails
 +  const { handDetails, playerId } = response
-+  const { handStrength = {}, isFantasy } = handDetails
++  const { handStrength = {}, isFantasy } = handDetails || {}
 +
 +  // Rearranging all deal and board cards on table in case of an error
-+//   if (response.errorCode !== 100) {
-+//    const seatId = this.parseInt(response.seatIndex)
-+//    const isPlayer = playerId === this.playerId
-+//    const round = this.parseInt(response.gameRoundNo, 0)
-+//    const dealCards: Array<DealCards> = []
++  if (response.errorCode !== 100) {
++   const seatId = this.parseInt(response.seatIndex)
++   const isPlayer = playerId === this.playerId
++   const round = this.parseInt(response.gameRoundNo, 0)
++   const dealCards: Array<DealCards> = []
 +
-+//    const tableCards = ([]).concat(response.handDetails?.tableCards).map((card) => this.parseCard(card))
++   const tableCards = ([]).concat(response.handDetails?.tableCards).map((card) => this.parseCard(card))
 +
-+//    const discards = ([]).concat(response.handDetails?.discardCards).map((card) => this.parseCard(card))
++   const discards = ([]).concat(response.handDetails?.discardCards).map((card) => this.parseCard(card))
 +
-+//    const board = HAND_TYPES.reduce((previous, type) => {
-+//      const hand = response.handDetails[type]
-+//      const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
-+//      const _cards = (hand?.cards || []).map(value => this.parseCard(value, null))
++   const board = HAND_TYPES.reduce((previous, type) => {
++     const hand = response.handDetails[type]
++     const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
++     const _cards = (hand?.cards || []).map(value => this.parseCard(value, null))
 +
-+//      Array.prototype.push.apply(previous.cards, _cards)
-+//      Array.prototype.push.apply(previous.cells, _cells)
++     Array.prototype.push.apply(previous.cards, _cards)
++     Array.prototype.push.apply(previous.cells, _cells)
 +
-+//      return previous
-+//    }, { seatId, cards: [], cells: [], discards, isPlayer })
++     return previous
++   }, { seatId, cards: [], cells: [], discards, isPlayer })
 +
-+//    dealCards.push({
-+//      seatId,
-+//      round,
-+//      isPlayer,
-+//      isFantasy,
-+//      maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
-+//      cards: tableCards,
-+//      cells: board.cells,
-+//      shouldAnimate: false
-+//    })
++   dealCards.push({
++     seatId,
++     round,
++     isPlayer,
++     isFantasy,
++     maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
++     cards: tableCards,
++     cells: board.cells,
++     shouldAnimate: false
++    })
 +
-+//    this.fireAnimationEvent(OpenFaceEvents.ShowSnackBar, {
-+//     status: SNACKBAR_STATUS.ERROR,
-+//     message: 'ofc.cardArrangeError',
-+//    })
++   this.fireAnimationEvent(OpenFaceEvents.ShowSnackBar, {
++    status: SNACKBAR_STATUS.ERROR,
++    message: 'ofc.cardArrangeError',
++   })
 +
-+//    this.fireAnimationEvent(OpenFaceEvents.Board, [board])
-+//    this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
-+//  }
++   this.fireAnimationEvent(OpenFaceEvents.ResetDealCardsStatus, { dealCards: tableCards })
++   this.fireAnimationEvent(OpenFaceEvents.Board, [board])
++   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
++  }
  
    if (isFantasy) {
      this.fireAnimationEvent(OpenFaceEvents.Fantasy, handStrength)
@@ -125,10 +177,35 @@ index 5852d93..3e646c9 100644
    return result
  }
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
-index 1e2039e..f33f9bf 100644
+index 1e2039e..f61dfb1 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
-@@ -166,6 +166,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+@@ -6,11 +6,15 @@ import {
+   HAND_TYPES,
+   OpenFaceEvents,
+   Player,
+-  PlayerStatus,
++  PlayerBadgeStatus,
++  PlayerCellBadgeStatus,
++  PlayerDisconnectStatus,
++  PlayerSitoutStatus,
+   PlayerStatusType,
+   PlayerTurn,
+   RankMessage,
+   RankMessageType,
++  READY_STATES,
+   Reserved,
+   TableInit,
+   TIMER_STATE,
+@@ -104,7 +108,6 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   const players: Array<Player> = []
+   const dealCards: Array<DealCards> = []
+   const boards: Array<Board> = []
+-  const statuses: Array<PlayerStatus> = []
+   const rankMessages: Array<RankMessage> = []
+   const playerTurn: Array<PlayerTurn> = []
+ 
+@@ -166,6 +169,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
        maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
        cards: tableCards,
        cells: board.cells,
@@ -136,6 +213,90 @@ index 1e2039e..f33f9bf 100644
      })
  
      playerTurn.push({
+@@ -176,9 +180,48 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+       isExtraTimer: timerState === TIMER_STATE.EXTRA_TIMER
+     })
+ 
+-    statuses.push({ type: PlayerStatusType.ExtraTime, seatId, show: isStartTimer && timerState === TIMER_STATE.EXTRA_TIMER })
+-    statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: isStartTimer && timerState === TIMER_STATE.DISCONNECTED_TIMER })
+-    statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: this.parseBool(detail.isDisconnect) })
++    let badgeStatus: PlayerBadgeStatus
++    let cellBadgeStatus: PlayerCellBadgeStatus
++    let sitoutStatus: PlayerSitoutStatus
++    let disconnectStatus: PlayerDisconnectStatus
++
++    // Handling Avatar Icon Status
++    disconnectStatus = {
++      type: this.parseBool(detail.isDisconnect) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
++      seatId,
++    }
++    sitoutStatus = {
++      type: this.parseBool(detail.isSitOut) ? PlayerStatusType.SittingOut : PlayerStatusType.None,
++      seatId,
++    }
++
++    // Handling Cell Badge Status
++    if (detail.readyStatus === READY_STATES.WAITING_FOR_READY || detail.readyButton) {
++      cellBadgeStatus = { type: PlayerStatusType.WaitingForReady, seatId }
++    } else if (detail.readyStatus === READY_STATES.PLAYER_IS_READY) {
++      cellBadgeStatus = { type: PlayerStatusType.Ready, seatId }
++    } else if (this.parseBool(detail.isWaitingForRebuy)) {
++      cellBadgeStatus = { type: PlayerStatusType.WaitingForRebuy, seatId }
++    } else {
++      cellBadgeStatus = { type: PlayerStatusType.None, seatId }
++    }
++
++    // Handling Badge Status
++    if (isStartTimer && timerState === TIMER_STATE.EXTRA_TIMER) {
++      badgeStatus = { type: PlayerStatusType.ExtraTime, seatId }
++    } else {
++      badgeStatus = { type: PlayerStatusType.None, seatId }
++    }
++
++    this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, badgeStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, sitoutStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, cellBadgeStatus)
++
++    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
++      seatId,
++      show: isFantasy && !isPlayer
++    })
+ 
+     if (isPlayer) {
+       if (isShiftSeats) {
+@@ -204,23 +247,8 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+         this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
+       }
+ 
+-    } else {
+-      statuses.push({
+-        seatId,
+-        type: PlayerStatusType.WaitingReady,
+-        show: this.parseBool(detail.readyButton),
+-      })
+-      if (isFantasy) {
+-        this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
+-      }
+     }
+ 
+-    statuses.push({
+-      type: PlayerStatusType.SittingOut,
+-      seatId: this.parseInt(detail.seatIndex),
+-      show: this.parseBool(detail.isSitOut),
+-    })
+-
+     const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+       const hand = handDetails[type]
+       if (response.winnerDeclared) {
+@@ -307,7 +335,6 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   this.fireAnimationEvent(OpenFaceEvents.Players, players)
+   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+   this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
+   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
+   this.fireAnimationEvent(OpenFaceEvents.TableInit, tableInfo)
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts
 index 3d39b92..87eb220 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/join-seat.ts
@@ -150,11 +311,56 @@ index 3d39b92..87eb220 100644
    })
  
    if (this.playerId === response.playerId) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/mid-buy-in.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/mid-buy-in.ts
+index 6b94a0a..1ae07aa 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/mid-buy-in.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/mid-buy-in.ts
+@@ -26,26 +26,6 @@ function processMidBuyInResponse(this: OFCConnector, response: any): any {
+     }
+   }
+ 
+-  // For opponent
+-  if (response.playerId !== this.playerId) {
+-    // Show 'Waiting' badge if `showPopup` is true
+-    if (response.showPopup) {
+-      statuses.push({
+-        type: PlayerStatusType.WaitingReady,
+-        seatId: response.seatIndex,
+-        show: true,
+-      })
+-      this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+-    } else {
+-      // Hide status badge if `showPopup` is false
+-      statuses.push({
+-        type: PlayerStatusType.None,
+-        seatId: response.seatIndex,
+-        show: false,
+-      })
+-      this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+-    }
+-  }
+ }
+ 
+ export default {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
-index cf747f8..282613c 100644
+index cf747f8..477d493 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
-@@ -53,6 +53,7 @@ export interface DealCards {
+@@ -11,6 +11,13 @@ export const TIMER_STATE = {
+   'RESET_TIMER': 3
+ }
+ 
++export const READY_STATES = {
++  'GAME_STARTED': -1,
++  'PLAYER_IS_NOT_READY': 0,
++  'PLAYER_IS_READY': 1,
++  'WAITING_FOR_READY': 2,
++}
++
+ export enum HandStrength {
+   OnePair = 'ONE_PAIR',
+   TwoPairs = 'TWO_PAIR',
+@@ -53,6 +60,7 @@ export interface DealCards {
    isFantasy: boolean,
    cards: Array<string>
    cells: Array<boolean>
@@ -162,6 +368,253 @@ index cf747f8..282613c 100644
  }
  
  export interface Board {
+@@ -130,17 +138,38 @@ export interface ReadyStatus {
+ 
+ export enum PlayerStatusType {
+   SittingOut = 'SITTING_OUT',
+-  WaitingReady = 'WAITING',
++  WaitingForReady = 'WAITING_FOR_READY',
++  WaitingForRebuy = 'WAITING_FOR_REBUY',
++  Ready = 'READY',
+   ExtraTime = 'EXTRA_TIME',
++  DisconnectTime = 'DISCONNECT_TIME',
+   Disconnected = 'DISCONNECTED',
+   Foul = 'FOUL',
+   None = 'NONE',
+ }
+ 
+-export interface PlayerStatus {
+-  type: PlayerStatusType,
++export type PlayerBadgeStatusType = PlayerStatusType.ExtraTime | PlayerStatusType.DisconnectTime | PlayerStatusType.None
++export interface PlayerBadgeStatus {
++  type: PlayerBadgeStatusType,
++  seatId: number
++}
++
++export type PlayerDisconnectStatusType = PlayerStatusType.Disconnected | PlayerStatusType.None
++export interface PlayerDisconnectStatus {
++  type: PlayerDisconnectStatusType,
++  seatId: number
++}
++
++export type PlayerSitoutStatusType = PlayerStatusType.SittingOut | PlayerStatusType.None
++export interface PlayerSitoutStatus {
++  type: PlayerSitoutStatusType,
++  seatId: number
++}
++
++export type PlayerCellBadgeStatusType = PlayerStatusType.Foul | PlayerStatusType.WaitingForReady | PlayerStatusType.WaitingForRebuy | PlayerStatusType.Ready | PlayerStatusType.None
++export interface PlayerCellBadgeStatus {
++  type: PlayerCellBadgeStatusType,
+   seatId: number
+-  show: boolean
+ }
+ 
+ export interface Quit {
+@@ -183,9 +212,8 @@ export interface StartFantasy {
+ }
+ 
+ export interface ShowFantasyBadge {
+-  seatId?: number,
+-  show?: boolean,
+-  reset?: boolean
++  seatId: number
++  show: boolean
+ }
+ 
+ export interface CardTracker {
+@@ -240,6 +268,14 @@ export interface ShowOFCMenu {
+   show: boolean
+ }
+ 
++export interface ResetDealCardsStatus {
++  dealCards: Array<string>
++}
++
++export interface ConfirmButton {
++  show: boolean
++}
++
+ export interface Empty {}
+ 
+ export enum OpenFaceEvents {
+@@ -259,7 +295,10 @@ export enum OpenFaceEvents {
+   ReturnedButton = 'table-returned-button',
+   WaitingList = 'table-waiting-list',
+   RankMessages = 'table-rank-messages',
+-  PlayerStatus = 'table-player-status',
++  PlayerBadgeStatus = 'table-player-badge-status',
++  PlayerSitoutStatus = 'table-player-sitout-status',
++  PlayerDisconnectStatus = 'table-player-disconnect-status',
++  PlayerCellBadgeStatus = 'table-player-cell-badge-status',
+   Fantasy = 'table-fantasy',
+   ShiftSeats= 'shift-seats',
+   TableInit= 'table-init',
+@@ -281,47 +320,54 @@ export enum OpenFaceEvents {
+   ShowCardSwitch = 'table-show-hide-card-switch',
+   ShowOFCMenu = 'table-show-ofc-menu',
+   SetUserAvatar = 'table-set-user-avatar',
++  ResetDealCardsStatus = 'table-reset-deal-cards-status',
++  ConfirmButton = 'table-confirm-button',
+ }
+ 
+ export type AvailableEvent = {
+-  [OpenFaceEvents.Start]: Empty;
+-  [OpenFaceEvents.Dealer]: Dealer;
+-  [OpenFaceEvents.Players]: Array<Player>;
+-  [OpenFaceEvents.Reserve]: Reserved;
+-  [OpenFaceEvents.Leave]: Leave;
+-  [OpenFaceEvents.Quit]: Quit;
+-  [OpenFaceEvents.Reset]: Empty;
+-  [OpenFaceEvents.Round]: Round;
+-  [OpenFaceEvents.DealCards]: Array<DealCards>;
+-  [OpenFaceEvents.Board]: Array<Board> ;
+-  [OpenFaceEvents.Winner]: Array<Winner>;
+-  [OpenFaceEvents.PlayerTurn]: Array<PlayerTurn>;
+-  [OpenFaceEvents.ReadyButton]: ReadyStatus;
+-  [OpenFaceEvents.ReturnedButton]: ReadyStatus;
+-  [OpenFaceEvents.WaitingList]: WaitingList;
+-  [OpenFaceEvents.RankMessages]: Array<RankMessage>;
+-  [OpenFaceEvents.PlayerStatus]: Array<PlayerStatus>;
+-  [OpenFaceEvents.Fantasy]: Array<string>;
+-  [OpenFaceEvents.ShiftSeats]: ShiftSeats;
+-  [OpenFaceEvents.TableInit]: TableInit;
+-  [OpenFaceEvents.ShowExtraTiming]: Empty;
+-  [OpenFaceEvents.TableConnect]: Empty;
+-  [OpenFaceEvents.ChatMessage]: ChatMessage;
+-  [OpenFaceEvents.ChatBubble]: ChatMessage;
+-  [OpenFaceEvents.ShowEmoji]: ShowEmoji;
+-  [OpenFaceEvents.ThrowObject]: ThrowObject;
+-  [OpenFaceEvents.StartFantasy]: StartFantasy;
+-  [OpenFaceEvents.ShowFantasyBadge]: ShowFantasyBadge;
+-  [OpenFaceEvents.CardCounter]: CardCounter;
+-  [OpenFaceEvents.ShowCardCounter]: CardTracker;
+-  [OpenFaceEvents.OpenBuyInModal]: BuyIn;
+-  [OpenFaceEvents.ShowHideBlocks]: ShowHideBlocks;
+-  [OpenFaceEvents.ThrowObjectMessage]: ThrowObjectMessage;
+-  [OpenFaceEvents.ShowSnackBar]: ShowSnackBar;
+-  [OpenFaceEvents.BurstOutMessageShow]: any;
+-  [OpenFaceEvents.ShowCardSwitch]: ShowCardSwitch;
+-  [OpenFaceEvents.ShowOFCMenu]: ShowOFCMenu;
+-  [OpenFaceEvents.SetUserAvatar]: number;
++  [OpenFaceEvents.Start]: Empty
++  [OpenFaceEvents.Dealer]: Dealer
++  [OpenFaceEvents.Players]: Array<Player>
++  [OpenFaceEvents.Reserve]: Reserved
++  [OpenFaceEvents.Leave]: Leave
++  [OpenFaceEvents.Quit]: Quit
++  [OpenFaceEvents.Reset]: Empty
++  [OpenFaceEvents.Round]: Round
++  [OpenFaceEvents.DealCards]: Array<DealCards>
++  [OpenFaceEvents.Board]: Array<Board>
++  [OpenFaceEvents.Winner]: Array<Winner>
++  [OpenFaceEvents.PlayerTurn]: Array<PlayerTurn>
++  [OpenFaceEvents.ReadyButton]: ReadyStatus
++  [OpenFaceEvents.ReturnedButton]: ReadyStatus
++  [OpenFaceEvents.WaitingList]: WaitingList
++  [OpenFaceEvents.RankMessages]: Array<RankMessage>
++  [OpenFaceEvents.PlayerBadgeStatus]: PlayerBadgeStatus
++  [OpenFaceEvents.PlayerSitoutStatus]: PlayerSitoutStatus
++  [OpenFaceEvents.PlayerDisconnectStatus]: PlayerDisconnectStatus
++  [OpenFaceEvents.PlayerCellBadgeStatus]: PlayerCellBadgeStatus
++  [OpenFaceEvents.Fantasy]: Array<string>
++  [OpenFaceEvents.ShiftSeats]: ShiftSeats
++  [OpenFaceEvents.TableInit]: TableInit
++  [OpenFaceEvents.ShowExtraTiming]: Empty
++  [OpenFaceEvents.TableConnect]: Empty
++  [OpenFaceEvents.ChatMessage]: ChatMessage
++  [OpenFaceEvents.ChatBubble]: ChatMessage
++  [OpenFaceEvents.ShowEmoji]: ShowEmoji
++  [OpenFaceEvents.ThrowObject]: ThrowObject
++  [OpenFaceEvents.StartFantasy]: StartFantasy
++  [OpenFaceEvents.ShowFantasyBadge]: ShowFantasyBadge
++  [OpenFaceEvents.CardCounter]: CardCounter
++  [OpenFaceEvents.ShowCardCounter]: CardTracker
++  [OpenFaceEvents.OpenBuyInModal]: BuyIn
++  [OpenFaceEvents.ShowHideBlocks]: ShowHideBlocks
++  [OpenFaceEvents.ThrowObjectMessage]: ThrowObjectMessage
++  [OpenFaceEvents.ShowSnackBar]: ShowSnackBar
++  [OpenFaceEvents.BurstOutMessageShow]: any
++  [OpenFaceEvents.ShowCardSwitch]: ShowCardSwitch
++  [OpenFaceEvents.ShowOFCMenu]: ShowOFCMenu
++  [OpenFaceEvents.SetUserAvatar]: number
++  [OpenFaceEvents.ResetDealCardsStatus]: ResetDealCardsStatus
++  [OpenFaceEvents.ConfirmButton]: ConfirmButton
+ };
+ 
+ export type FireEvent = <Type extends OpenFaceEvents>(event: Type, params: AvailableEvent[Type]) => any;
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/player-turn.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/player-turn.ts
+index 9b99ab3..fdeaac3 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/player-turn.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/player-turn.ts
+@@ -1,12 +1,11 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents, Player, PlayerStatusType, PlayerStatus, PlayerTurn, TIMER_STATE } from './modals'
++import { OpenFaceEvents, Player, PlayerBadgeStatus, PlayerStatusType, PlayerTurn, TIMER_STATE } from './modals'
+ 
+ function processTurnResponse(this: OFCConnector, response: any) {
+   const playerDetails = ([]).concat(response.playerDetails)
+ 
+   const players: Array<Player> = []
+   const playerTurn: Array<PlayerTurn> = []
+-  const statuses: Array<PlayerStatus> = []
+ 
+   for (const detail of playerDetails) {
+     const seatId = this.parseInt(detail.seatIndex)
+@@ -31,18 +30,20 @@ function processTurnResponse(this: OFCConnector, response: any) {
+       isExtraTimer: timerState === TIMER_STATE.EXTRA_TIMER
+     })
+ 
++    let badgeStatus: PlayerBadgeStatus
++
+     if (timerState === TIMER_STATE.EXTRA_TIMER) {
+-      statuses.push({ type: PlayerStatusType.ExtraTime, seatId, show })
++      badgeStatus = { type: PlayerStatusType.ExtraTime, seatId }
+     } else if (timerState === TIMER_STATE.DISCONNECTED_TIMER) {
+-      statuses.push({ type: PlayerStatusType.Disconnected, seatId, show })
+-    } else if (timerState === TIMER_STATE.RESET_TIMER) {
+-      statuses.push({ type: PlayerStatusType.None, seatId, show: false })
++      badgeStatus = { type: PlayerStatusType.DisconnectTime, seatId }
++    } else {
++      badgeStatus = { type: PlayerStatusType.None, seatId }
+     }
++    this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, badgeStatus)
+   }
+ 
+   this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
+   this.fireAnimationEvent(OpenFaceEvents.Players, players)
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+ }
+ 
+ export default {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/ready-button.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/ready-button.ts
+index 4b6217b..c9f6f1d 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/ready-button.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/ready-button.ts
+@@ -1,23 +1,6 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents, PlayerStatus, PlayerStatusType, ReadyStatus } from './modals'
+ 
+ function processReady(this: OFCConnector, response: any) {
+-  const seatId = this.parseInt(response.seatIndex)
+-  const show = this.parseBool(response.readyButton)
+-  const playerId = this.parseInt(response.playerId)
+-
+-  if (playerId === this.playerId) {
+-    const ready: ReadyStatus = { show }
+-    this.fireAnimationEvent(OpenFaceEvents.ReadyButton, ready)
+-  } else {
+-    const statuses: Array<PlayerStatus> = [{
+-      type: PlayerStatusType.WaitingReady,
+-      seatId,
+-      show,
+-    }]
+-    this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+-  }
+-
+ }
+ 
+ async function requestMethod(this: OFCConnector, seatId, isReady = true) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts
 index ed940e0..5fe6d5f 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/round.ts
@@ -176,26 +629,63 @@ index ed940e0..5fe6d5f 100644
      })
  
    }
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
+index b93c150..8bf652d 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
+@@ -1,14 +1,13 @@
+ import { OFCConnector } from '../../connector'
+-import { PlayerStatus, PlayerStatusType, OpenFaceEvents } from './modals'
++import { OpenFaceEvents, PlayerStatusType } from './modals'
+ 
+ function processUserSeatActionResponse(this: OFCConnector, response: any) {
+-  const statuses: Array<PlayerStatus> = [{
+-    type: PlayerStatusType.Disconnected,
++
++  this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, {
++    type: this.parseBool(response.isDisconnect, false) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
+     seatId: this.parseInt(response.seatIndex),
+-    show: this.parseBool(response.isDisconnect, false),
+-  }]
++  })
+ 
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+ }
+ 
+ export default {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
-index e8c03ad..7e88d99 100644
+index e8c03ad..0969a18 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-info.ts
-@@ -1,9 +1,10 @@
+@@ -1,9 +1,18 @@
  import { OFCConnector } from '../../connector'
 -import { OpenFaceEvents, Player } from './modals'
-+import { OpenFaceEvents, Player, PlayerStatus, PlayerStatusType } from './modals'
++import {
++  OpenFaceEvents,
++  Player,
++  PlayerCellBadgeStatus,
++  PlayerDisconnectStatus,
++  PlayerSitoutStatus,
++  PlayerStatusType,
++  READY_STATES,
++  ReadyStatus,
++} from './modals'
  
  function getUserSeatInfo(this: OFCConnector, response: any) {
  
 -  const result = { userSeats: [], timestamp: 0, userInGame: false, userSeated: false, userSeatId: null, userStake: null, sitOutNextHand: false, exitNextHand: false, autoReady: false }
 +  const seatInfo = { userSeats: [], timestamp: 0, userInGame: false, userSeated: false, userSeatId: null, userStake: null, sitOutNextHand: false, exitNextHand: false, autoReady: false }
-+  const statuses: Array<PlayerStatus> = []
  
    if (response?.playerDetails) {
      const playerDetails = ([]).concat(response.playerDetails)
-@@ -14,17 +15,17 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+@@ -13,18 +22,22 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+ 
        const stake = this.parseFloat(user.currentBalance)
        const playerId = this.parseInt(user.playerId)
++      const isPlayer = this.parseBool(playerId === this.playerId)
++      const showReadyButton = this.parseBool(user.readyButton)
++      const isPlayerInGame = this.parseBool(user.isPlayerInGame)
++
        if (playerId === this.playerId) {
 -        result.userInGame = true
 -        result.userSeated = true
@@ -219,12 +709,50 @@ index e8c03ad..7e88d99 100644
          seatId,
          userId: playerId,
          avatarId: this.parseInt(user.avatarNo),
-@@ -38,16 +39,19 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+@@ -38,16 +51,57 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
          cards: '',
          isKycComplete: user.isKYCComplete ? 1 : 0
        })
-+      statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: this.parseBool(user.isDisconnect) })
-+      statuses.push({ type: PlayerStatusType.SittingOut, seatId, show: this.parseBool(user.isSitOut) })
++
++      let cellBadgeStatus: PlayerCellBadgeStatus
++      let sitoutStatus: PlayerSitoutStatus
++      let disconnectStatus: PlayerDisconnectStatus
++
++      // Handling Avatar Icon Status
++      disconnectStatus = {
++        type: this.parseBool(user.isDisconnect) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
++        seatId,
++      }
++      sitoutStatus = {
++        type: this.parseBool(user.isSitOut) ? PlayerStatusType.SittingOut : PlayerStatusType.None,
++        seatId,
++      }
++
++      // Handling Cell Badge Status
++      if (user.readyStatus === READY_STATES.WAITING_FOR_READY) {
++        cellBadgeStatus = { type: PlayerStatusType.WaitingForReady, seatId }
++      } else if (user.readyStatus === READY_STATES.PLAYER_IS_READY) {
++        cellBadgeStatus = { type: PlayerStatusType.Ready, seatId }
++      } else if (this.parseBool(user.isWaitingForRebuy)) {
++        cellBadgeStatus = { type: PlayerStatusType.WaitingForRebuy, seatId }
++      } else {
++        cellBadgeStatus = { type: PlayerStatusType.None, seatId }
++      }
++
++      this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
++      this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, sitoutStatus)
++      this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, cellBadgeStatus)
++
++      if (isPlayer) {
++        const isSitOut = this.parseBool(user.isSitOut)
++        const status: ReadyStatus = { show: showReadyButton || isSitOut}
++        if (isSitOut) {
++          this.fireAnimationEvent(OpenFaceEvents.ReturnedButton, status)
++        } else if (!isPlayerInGame) {
++          this.fireAnimationEvent(OpenFaceEvents.ReadyButton, status)
++        }
++      }
++
      }
    }
  
@@ -232,23 +760,15 @@ index e8c03ad..7e88d99 100644
 +  seatInfo.timestamp = response.timestamp
  
 -  return result
-+  return { seatInfo, statuses }
++  return { seatInfo }
  }
  
  function processSeatInfoResponse(this: OFCConnector, response: any) {
 -  const seatInfo = getUserSeatInfo.call(this, response)
-+  const { seatInfo, statuses } = getUserSeatInfo.call(this, response)
++  const { seatInfo } = getUserSeatInfo.call(this, response)
 +
    this.gameState.setState(seatInfo)
    const players: Array<Player> = []
- 
-@@ -64,6 +68,7 @@ function processSeatInfoResponse(this: OFCConnector, response: any) {
-       players.push(player)
-     }
-     this.fireAnimationEvent(OpenFaceEvents.Players, players)
-+    this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
-   }
- }
  
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts
 index a3b18cf..185ce39 100644
@@ -271,9 +791,16 @@ index a3b18cf..185ce39 100644
        errorMsg: this.parseString(response.errorMsg),
        autoReady: this.parseBool(response.autoReady),
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
-index 974b905..84acb56 100644
+index 974b905..646ea1c 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
+@@ -1,5 +1,5 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents, PlayerStatus, PlayerStatusType, ReadyStatus } from './modals'
++import { OpenFaceEvents, PlayerStatusType, ReadyStatus } from './modals'
+ 
+ function processSitOutDetails(this: OFCConnector, response: any, showHideButton = true) {
+   const showRebuyMenu = this.parseBool(response.showRebuyMenu)
 @@ -9,7 +9,8 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
  
    // for self player update sitout next hand
@@ -284,31 +811,125 @@ index 974b905..84acb56 100644
  
      // for player show returned button
      if (showHideButton) {
+@@ -30,12 +31,10 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
+     }
+   }
+ 
+-  const statuses: Array<PlayerStatus> = [{
+-    type: PlayerStatusType.SittingOut,
++  this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, {
++    type: show ? PlayerStatusType.SittingOut : PlayerStatusType.None,
+     seatId,
+-    show,
+-  }]
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
++  })
+ }
+ 
+ async function userSitOut(this: OFCConnector, seatId: number, sitOut = false, showHideButton = true) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-index b68a352..f3ccaa6 100644
+index b68a352..f5c5a79 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-@@ -100,6 +100,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -1,5 +1,20 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents, Board, Start, DealCards, Player, Dealer, HAND_TYPES } from './modals'
++import {
++  Board,
++  DealCards,
++  Dealer,
++  HAND_TYPES,
++  OpenFaceEvents,
++  Player,
++  PlayerBadgeStatus,
++  PlayerCellBadgeStatus,
++  PlayerDisconnectStatus,
++  PlayerSitoutStatus,
++  PlayerStatusType,
++  READY_STATES,
++  Start,
++} from './modals'
++
+ 
+ function getUserSeatInfo(this: OFCConnector, response: any) {
+ 
+@@ -100,6 +115,46 @@ function processStartResponse(this: OFCConnector, response: any) {
        maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
        cards: tableCards,
        cells: board.cells,
 +      shouldAnimate: true
++    })
++
++    let badgeStatus: PlayerBadgeStatus
++    let cellBadgeStatus: PlayerCellBadgeStatus
++    let sitoutStatus: PlayerSitoutStatus
++    let disconnectStatus: PlayerDisconnectStatus
++
++    // Handling Avatar Icon Status
++    disconnectStatus = {
++      type: this.parseBool(detail.isDisconnect) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
++      seatId,
++    }
++    sitoutStatus = {
++      type: this.parseBool(detail.isSitOut) ? PlayerStatusType.SittingOut : PlayerStatusType.None,
++      seatId,
++    }
++
++    // Handling Cell Badge Status
++    if (detail.readyStatus === READY_STATES.WAITING_FOR_READY || detail.readyButton) {
++      cellBadgeStatus = { type: PlayerStatusType.WaitingForReady, seatId }
++    } else if (detail.readyStatus === READY_STATES.PLAYER_IS_READY) {
++      cellBadgeStatus = { type: PlayerStatusType.Ready, seatId }
++    } else if (this.parseBool(detail.isWaitingForRebuy)) {
++      cellBadgeStatus = { type: PlayerStatusType.WaitingForRebuy, seatId }
++    } else {
++      cellBadgeStatus = { type: PlayerStatusType.None, seatId }
++    }
++
++    // Handling Badge Status
++    badgeStatus = { type: PlayerStatusType.None, seatId }
++
++    this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, badgeStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, sitoutStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, cellBadgeStatus)
++
++    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
++      seatId,
++      show: isFantasy && !isPlayer
      })
  
      if (isPlayer) {
-@@ -115,6 +116,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -115,10 +170,7 @@ function processStartResponse(this: OFCConnector, response: any) {
  
        this.fireAnimationEvent(OpenFaceEvents.ShowExtraTiming, extraTimings)
        this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
+-    } else {
+-      if (isFantasy) {
+-        this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
+-      }
 +      this.fireAnimationEvent(OpenFaceEvents.ReadyButton, { show: false })
-     } else {
-       if (isFantasy) {
-         this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
+     }
+   }
+ 
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
-index 0ac2eb8..fc8f896 100644
+index 0ac2eb8..fc7aa7f 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
-@@ -108,7 +108,8 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+@@ -34,6 +34,12 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+     const isPlayer = playerId === this.playerId
+     const handDetails = detail?.handDetails || {}
+     const isFantasy = this.parseBool(handDetails?.isFantasy)
++    const nextRoundFantasy = this.parseBool(handDetails?.nextRoundFantasy)
++
++    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
++      seatId,
++      show: nextRoundFantasy
++    })
+ 
+     const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+       const hand = handDetails[type]
+@@ -108,7 +114,8 @@ function processWinnerResponse(this: OFCConnector, response: any) {
        isFantasy,
        maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
        cards: tableCards,
@@ -318,3 +939,11 @@ index 0ac2eb8..fc8f896 100644
      })
    }
  
+@@ -122,7 +129,6 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
+   dealer && this.fireAnimationEvent(OpenFaceEvents.Dealer, dealer)
+-  this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { reset: true })
+ }
+ 
+ export default {

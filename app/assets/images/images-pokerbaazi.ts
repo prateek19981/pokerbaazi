@@ -36,11 +36,14 @@ export const AllImages = [
 
   // OFC Images
   'background_ofc_1',
-  'ofc_foul_hand',
+  'ofc_cell_badge_foul',
+  'ofc_cell_badge_ready',
+  'ofc_cell_badge_waiting_rebuy',
+  'ofc_cell_badge_waiting_ready',
   'ofc_fantasy_screen_left',
   'ofc_fantasy_screen_right',
   'ofc_fantasy_screen_center',
-  'image_fantasy_badge_shadow',
+  'ofc_fantasy_badge',
   'image_fantasy_badge_hand_history',
   'image_card_tracker_heart',
   'image_card_tracker_diamond',
@@ -122,11 +125,14 @@ const getImageResource = (key: ImageType) => {
     case 'table_switch_normal_ofc': return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
 
     case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
-    case 'ofc_foul_hand': return getSource(require('./ofc/foul-hand.webp'))
+    case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
+    case 'ofc_cell_badge_ready': return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
+    case 'ofc_cell_badge_waiting_ready': return getSource(require('./ofc/ofc-cell-badge-waiting-ready.webp'))
+    case 'ofc_cell_badge_waiting_rebuy': return getSource(require('./ofc/ofc-cell-badge-waiting-rebuy.webp'))
     case 'ofc_fantasy_screen_left': return getSource(require('./ofc/fantasy-start-left-screen.webp'))
     case 'ofc_fantasy_screen_right': return getSource(require('./ofc/fantasy-start-right-screen.webp'))
     case 'ofc_fantasy_screen_center': return getSource(require('./ofc/fantasy-start-center-screen.webp'))
-    case 'image_fantasy_badge_shadow': return getSource(require('./ofc/badge-shadow.webp'))
+    case 'ofc_fantasy_badge': return getSource(require('./ofc/ofc-fantasy-badge.webp'))
     case 'image_fantasy_badge_hand_history': return getSource(require('./ofc/fantasy-badge.webp'))
     case 'image_ofc_button_cross': return getSource(require('./others/cross-orange-filled-gradient.webp'))
     case 'image_ofc_button_tick': return getSource(require('./others/tick-yellow-filled-gradient.webp'))

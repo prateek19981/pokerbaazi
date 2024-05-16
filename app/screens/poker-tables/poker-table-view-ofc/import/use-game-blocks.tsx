@@ -135,10 +135,10 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
 
   const handleConfirmPress = useCallback(() => {
     const { disabled, board } = blocks.cards.current.getVariables()
-    const buttonVisible = blocks.button.current.getVisibility()
+    const buttonVisible = blocks.button.current.getConfirmButtonVisibility()
 
     if (buttonVisible) {
-      blocks.button.current.setButtonType(PlayerButtonType.None)
+      blocks.button.current.setShowHideConfirmButton(false)
       table.connector?.cardArrangeConfirm(disabled, board)
     }
   }, [])
@@ -186,14 +186,17 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
   }).current
 
   const onDragFinalize = useRef((showButton: boolean, showPopup = false) => {
-    const buttonVisible = blocks.button.current.getVisibility()
-    const type = showButton ? PlayerButtonType.Confirm : PlayerButtonType.None
+    const buttonVisible = blocks.button.current.getConfirmButtonVisibility()
 
     if (buttonVisible && showButton && showPopup && !table?.isFantasyHand) {
       blocks.popupMessage.current.show(translate('ofc.invalidDragMessage'))
     }
 
-    blocks.button.current.setButtonType(type)
+    if (showButton) {
+      blocks.button.current.setShowHideConfirmButton(true)
+    } else {
+      blocks.button.current.setButtonType(PlayerButtonType.None)
+    }
     showCardSelectButtons()
   }).current
 
@@ -282,8 +285,8 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
       blocks.cards.current?.dropTappedCards(row + 1)
     } else {
       blocks.cards.current?.dropBoardCards(row + 1, () => {
-        // hide OK button
-        blocks.button.current.setButtonType(PlayerButtonType.None)
+        // hide Confirm button
+        blocks.button.current.setShowHideConfirmButton(false)
       })
     }
   }).current

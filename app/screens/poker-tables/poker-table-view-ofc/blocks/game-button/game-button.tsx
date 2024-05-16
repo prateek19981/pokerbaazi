@@ -1,12 +1,11 @@
 import React, { forwardRef, useCallback, useImperativeHandle, ForwardedRef, useState, memo } from 'react'
-import { styles } from './game-button.styles'
 import { PokerTableViewOFC } from 'app/models/poker-tables/poker-table-view-ofc'
-import { CustomFastText, CustomLinearGradient, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
 import { config } from '@config'
 import { ErrorHandler } from '@services'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { translate } from '@translate'
+import OFCActionButton from './action-button/action-button'
 
 export interface GameButtonProps {
   table: PokerTableViewOFC
@@ -18,13 +17,14 @@ export interface GameButtonProps {
 export enum PlayerButtonType {
   Ready = 'READY',
   Returned = 'RETURNED',
-  Confirm = 'CONFIRM',
   None = 'NONE',
 }
 
 export interface GameButtonRef {
   getVisibility?: () => boolean
+  getConfirmButtonVisibility?: () => boolean
   setButtonType(status?: PlayerButtonType): void
+  setShowHideConfirmButton(status: boolean): void
   getButtonType(): PlayerButtonType
 }
 
@@ -38,18 +38,13 @@ const DEFAULT_BUTTON_TYPE: IBadge = { value: PlayerButtonType.None, title: '' }
 const badges: IBadge[] = [
   { value: PlayerButtonType.Ready, title: 'Ready' },
   { value: PlayerButtonType.Returned, title: 'Join Back' },
-  { value: PlayerButtonType.Confirm, title: 'Confirm' },
   { ...DEFAULT_BUTTON_TYPE },
 ]
-
-const GRADIENT_START = { x: 0, y: 0 }
-const GRADIENT_END = { x: 0, y: 1 }
-const GRADIENT_COLORS = [colors.palette.yellowF5C, colors.palette.orangeC86]
-const GRADIENT_LOCATIONS = [0, 1]
 
 const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRef<GameButtonRef>) => {
   const { table, onReady, onReturned, onConfirm } = props
   const [buttonData, setButtonData] = useState<IBadge>(DEFAULT_BUTTON_TYPE)
+  const [showConfirmButton, setShowConfirmButton] = useState(false)
   const store = useStores()
 
   const play = useCallback(async (sound: SoundType, force = false) => {
@@ -69,13 +64,15 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
         return onReady(userSeatId)
       case PlayerButtonType.Returned:
         return onReturned(userSeatId)
-      case PlayerButtonType.Confirm:
-        play('ofcSend')
-        return onConfirm()
       default:
         return null
     }
   }, [buttonData.value])
+
+  const onPressConfirmButton = useCallback(() => {
+    play('ofcSend')
+    onConfirm()
+  }, [])
 
   const getButtonType = useCallback(() => {
     return buttonData.value
@@ -93,16 +90,24 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
         setButtonData(badge)
       }
     },
+    getConfirmButtonVisibility: () => {
+      return showConfirmButton
+    },
+    setShowHideConfirmButton: (status: boolean) => {
+      if (status !== showConfirmButton) {
+        setShowConfirmButton(status)
+      }
+    }
   }))
 
-  if (!buttonData.title) return null
-
   return (
-  <CustomTouchableOpacity style={styles.Container} onPress={onPress} hitSlop={styles.HitSlop}>
-    <CustomLinearGradient colors={GRADIENT_COLORS} locations={GRADIENT_LOCATIONS} start={GRADIENT_START} end={GRADIENT_END} style={styles.ContainerGradient}>
-      <CustomFastText style={styles.ButtonTitle}>{buttonData.title}</CustomFastText>
-    </CustomLinearGradient>
-  </CustomTouchableOpacity>
+    <>
+    {/* Status badges */}
+    {buttonData.title ? <OFCActionButton title={buttonData.title} onPress={onPress} /> : null }
+
+    {/* Confirm Button */}
+    {showConfirmButton ? <OFCActionButton title={translate('ofc.confirm')} onPress={onPressConfirmButton} /> : null }
+  </>
   )
 })
 

@@ -73,11 +73,11 @@ const FANTASY_BOTTOM_POSITION: GamePoint = {
   position: PointPosition.Bottom,
 }
 
-const FOUL_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Left }
-const FOUL_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Center }
-const FOUL_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Right }
-const FOUL_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 20 * Device.tableScale, y: 115 * Device.tableScale, position: PointPosition.Bottom }
-const FOUL_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 20 * Device.tableScale, y: 100 * Device.tableScale, position: PointPosition.Bottom }
+const CELL_BADGE_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Left }
+const CELL_BADGE_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Center }
+const CELL_BADGE_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Right }
+const CELL_BADGE_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 20 * Device.tableScale, y: 115 * Device.tableScale, position: PointPosition.Bottom }
+const CELL_BADGE_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 20 * Device.tableScale, y: 100 * Device.tableScale, position: PointPosition.Bottom }
 
 const FANTASY_BADGE_LEFT_POSITION: GamePoint = { x: -99 * Device.tableScale, y: -235 * Device.tableScale, position: PointPosition.Left }
 const FANTASY_BADGE_CENTER_POSITION: GamePoint = { x: -20, y: -235 * Device.tableScale, position: PointPosition.Center }
@@ -102,7 +102,7 @@ export interface GamePoints {
   fantasyCards?: GamePointWithAngle[][]
   players?: GamePoint[][]
   dealers?: GamePoint[][]
-  foulStatus?: GamePoint[][]
+  cellBadgeStatus?: GamePoint[][]
   rankMessages?: GamePoint[][]
   fantasyBadges?: GamePoint[][]
 }
@@ -162,7 +162,7 @@ export class PlayerPoints {
   private _fantasyCards: GamePointWithAngle[][] = null
   private _dealers: GamePoint[][] = null
   private _players: GamePoint[][] = null
-  private _foulStatus: GamePoint[][] = null
+  private _cellBadgeStatus: GamePoint[][] = null
   private _rankMessages: GamePoint[][] = null
   private _fantasyBadges: GamePoint[][] = null
 
@@ -188,8 +188,8 @@ export class PlayerPoints {
   public get players(): GamePoint[][] { return this._players }
   public set players(players) { this._players = players }
 
-  public get foulStatus(): GamePoint[][] { return this._foulStatus }
-  public set foulStatus(foulStatus) { this._foulStatus = foulStatus }
+  public get cellBadgeStatus(): GamePoint[][] { return this._cellBadgeStatus }
+  public set cellBadgeStatus(cellBadgeStatus) { this._cellBadgeStatus = cellBadgeStatus }
 
   public get fantasyBadges(): GamePoint[][] { return this._fantasyBadges }
   public set fantasyBadges(fantasyBadges) { this._fantasyBadges = fantasyBadges }
@@ -237,7 +237,7 @@ export class PlayerPoints {
     this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Bottom, FANTASY_CARDS_COUNT, FANTASY_BOTTOM_POSITION, FANTASY_BOTTOM_RADIUS, FANTASY_BOTTOM_ANGLE)
     this.dealers[seatId] = [DEALER_BOTTOM_POSITION_DEFAULT]
     this.players[seatId] = [PLAYER_BOTTOM_POSITION_DEFAULT]
-    this.foulStatus[seatId] = [FOUL_BOTTOM_POSITION_DEFAULT]
+    this.cellBadgeStatus[seatId] = [CELL_BADGE_BOTTOM_POSITION_DEFAULT]
     this.fantasyBadges[seatId] = [FANTASY_BADGE_BOTTOM_POSITION_DEFAULT]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Bottom, RANK_MESSAGES_COUNT, RANK_MESSAGES_BOTTOM_POSITION_DEFAULT, GameCardSize.Larger, RANK_MESSAGES_COLUMN_COUNT)
   }
@@ -248,7 +248,7 @@ export class PlayerPoints {
     this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Left, FANTASY_CARDS_COUNT, FANTASY_LEFT_POSITION, FANTASY_CARDS_RADIUS, FANTASY_CARDS_ANGLE)
     this.dealers[seatId] = [DEALER_LEFT_POSITION]
     this.players[seatId] = [PLAYER_LEFT_POSITION]
-    this.foulStatus[seatId] = [FOUL_LEFT_POSITION]
+    this.cellBadgeStatus[seatId] = [CELL_BADGE_LEFT_POSITION]
     this.fantasyBadges[seatId] = [FANTASY_BADGE_LEFT_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Left, RANK_MESSAGES_COUNT, RANK_MESSAGES_LEFT_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
   }
@@ -259,7 +259,7 @@ export class PlayerPoints {
     this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Right, FANTASY_CARDS_COUNT, FANTASY_RIGHT_POSITION, FANTASY_CARDS_RADIUS, FANTASY_CARDS_ANGLE)
     this.dealers[seatId] = [DEALER_RIGHT_POSITION]
     this.players[seatId] = [PLAYER_RIGHT_POSITION]
-    this.foulStatus[seatId] = [FOUL_RIGHT_POSITION]
+    this.cellBadgeStatus[seatId] = [CELL_BADGE_RIGHT_POSITION]
     this.fantasyBadges[seatId] = [FANTASY_BADGE_RIGHT_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Right, RANK_MESSAGES_COUNT, RANK_MESSAGES_RIGHT_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
   }
@@ -270,7 +270,7 @@ export class PlayerPoints {
     this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Center, FANTASY_CARDS_COUNT, FANTASY_CENTER_POSITION, FANTASY_CARDS_RADIUS, FANTASY_CARDS_ANGLE)
     this.dealers[seatId] = [DEALER_CENTER_POSITION]
     this.players[seatId] = [PLAYER_CENTER_POSITION]
-    this.foulStatus[seatId] = [FOUL_CENTER_POSITION]
+    this.cellBadgeStatus[seatId] = [CELL_BADGE_CENTER_POSITION]
     this.fantasyBadges[seatId] = [FANTASY_BADGE_CENTER_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Center, RANK_MESSAGES_COUNT, RANK_MESSAGES_CENTER_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
 
@@ -283,7 +283,7 @@ export class PlayerPoints {
     this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Bottom, FANTASY_CARDS_COUNT, FANTASY_BOTTOM_POSITION, FANTASY_BOTTOM_RADIUS, FANTASY_BOTTOM_ANGLE)
     this.dealers[seatId] = [DEALER_BOTTOM_POSITION_FANTASY_HAND]
     this.players[seatId] = [PLAYER_BOTTOM_POSITION_FANTASY_HAND]
-    this.foulStatus[seatId] = [FOUL_BOTTOM_POSITION_FANTASY_HAND]
+    this.cellBadgeStatus[seatId] = [CELL_BADGE_BOTTOM_POSITION_FANTASY_HAND]
     this.fantasyBadges[seatId] = [FANTASY_BADGE_BOTTOM_POSITION_FANTASY_HAND]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Bottom, RANK_MESSAGES_COUNT, RANK_MESSAGES_BOTTOM_POSITION_FANTASY_HAND, GameCardSize.Larger, RANK_MESSAGES_COLUMN_COUNT)
   }
@@ -325,7 +325,7 @@ export class PlayerPoints {
     this.fantasyCards = []
     this.dealers = []
     this.players = []
-    this.foulStatus = []
+    this.cellBadgeStatus = []
     this.fantasyBadges = []
     this.rankMessages = []
 
@@ -341,7 +341,7 @@ export class PlayerPoints {
       { color: '#FFBF00', id: 'fantasyCards' },
       { color: '#CCCCFF', id: 'dealers' },
       { color: '#FF23AA', id: 'players' },
-      { color: '#530912', id: 'foulStatus' },
+      { color: '#530912', id: 'cellBadgeStatus' },
       { color: '#d11f35', id: 'fantasyBadges' },
       { color: '#236710', id: 'rankMessages' },
     ]

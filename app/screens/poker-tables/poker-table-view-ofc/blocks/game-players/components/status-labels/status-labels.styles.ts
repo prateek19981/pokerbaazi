@@ -53,7 +53,23 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.white,
   } as TextStyle,
 
-  WaitingReady: {
+  WaitingForReady: {
+    backgroundColor: colors.palette.grey42B,
+    color: colors.palette.white,
+    borderColor: colors.palette.white,
+    left: -6 * Device.tableScale,
+    width: 75 * Device.tableScale
+  } as TextStyle,
+
+  WaitingForRebuy: {
+    backgroundColor: colors.palette.grey42B,
+    color: colors.palette.white,
+    borderColor: colors.palette.white,
+    left: -6 * Device.tableScale,
+    width: 75 * Device.tableScale
+  } as TextStyle,
+
+  Ready: {
     backgroundColor: colors.palette.grey42B,
     color: colors.palette.white,
     borderColor: colors.palette.white,

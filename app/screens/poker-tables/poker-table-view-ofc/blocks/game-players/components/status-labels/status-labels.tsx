@@ -1,101 +1,83 @@
-import React, { forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 import { CustomFastText, CustomImage } from '@components'
 
 import { styles } from './status-labels.styles'
-import { PlayerStatusType } from '@services'
+import {
+  PlayerBadgeStatusType,
+  PlayerCellBadgeStatusType,
+  PlayerDisconnectStatusType,
+  PlayerSitoutStatusType,
+  PlayerStatusType,
+} from '@services'
 import { images, SoundType, TOGGLE } from '@utils'
 import { GamePoint } from '../../../common/common'
-import { FoulHand, FoulHandRef } from '../foul-hand/foul-hand'
+import { CellBadge, CellBadgeRef } from '../cell-badge/cell-badge'
 
-const DEFAULT_STATUS = PlayerStatusType.None
 export interface StatusLabelsRef {
-  show: (status: PlayerStatusType, isSelf?: boolean) => void
-  hide: (status: PlayerStatusType) => void
+  updateCellBadge: (type: PlayerCellBadgeStatusType) => void
+  updateBadge: (params: PlayerBadgeStatusType) => void
+  updateSitoutStatus: (params: PlayerSitoutStatusType) => void
+  updateDisconnectStatus: (params: PlayerDisconnectStatusType) => void
   clean: (foulVisibility?: boolean) => void
-  setFoulPoint: (foulPoint: GamePoint) => void
+  setCellBadgePoint: (foulPoint: GamePoint) => void
   setVisibility: (value: boolean) => void
 }
 
 export interface StatusLabelsProps {
   style: StyleProp<ViewStyle>
   ref: Ref<StatusLabelsRef>
-  foulPoint: GamePoint
+  initialCellBadgePoint: GamePoint
   play: (sound: SoundType, force?: boolean) => Promise<void>
 }
 
-const badges = {
+const statusBadges = {
   [PlayerStatusType.None]: { title: '', style: {} },
-  [PlayerStatusType.SittingOut]: { title: 'Sitting Out', style: styles.SittingOut },
-  [PlayerStatusType.WaitingReady]: { title: 'Waiting', style: styles.WaitingReady },
   [PlayerStatusType.ExtraTime]: { title: 'Extra Time', style: styles.ExtraTime },
-  [PlayerStatusType.Disconnected]: { title: 'Disconnect', style: styles.Disconnected },
+  [PlayerStatusType.DisconnectTime]: { title: 'Disconnect Time', style: styles.ExtraTime },
 }
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
-  const { play, style, foulPoint } = props
+  const { play, style, initialCellBadgePoint } = props
 
-  const foulHandRef = useRef<FoulHandRef>(null)
+  const cellBadgeRef = useRef<CellBadgeRef>(null)
 
-  const [badgeStatus, setBadgeStatus] = useState<PlayerStatusType>(DEFAULT_STATUS)
   const [isSittingOut, setIsSittingOut] = useState(false)
   const [isDisconnected, setIsDisconnected] = useState(false)
-
+  const [playerBadgeStatus, setPlayerBadgeStatus] = useState<PlayerBadgeStatusType>(PlayerStatusType.None)
   const visibilityValueRef = useRef<boolean>(false)
 
-  const setDisconnectedSittingOut = useRef((status: PlayerStatusType, show) => {
-    switch (status) {
-      case PlayerStatusType.Disconnected:
-        setIsDisconnected(show)
-        break
-      case PlayerStatusType.SittingOut:
-        setIsSittingOut(show)
-        break
-      default:
-        break
-    }
-  }).current
-
-  const setBadgeStatusData = useRef((status: PlayerStatusType) => {
-    switch (status) {
-      case PlayerStatusType.Disconnected:
-        break
-      case PlayerStatusType.SittingOut:
-        break
-      default:
-        setBadgeStatus(badges[status] ? status : DEFAULT_STATUS)
-    }
-  }).current
-
-  const show = useCallback((status: PlayerStatusType) => {
+  const updateBadge = useRef((type: PlayerBadgeStatusType) => {
     if (visibilityValueRef.current) {
-      if (status !== badgeStatus) {
-        if (status === PlayerStatusType.Foul) {
-          setBadgeStatusData(PlayerStatusType.None)
-          foulHandRef.current?.setIsFoul(true)
-          return
-        }
-        setBadgeStatusData(status)
-        setDisconnectedSittingOut(status, true)
-      }
+      setPlayerBadgeStatus(type)
     }
-  }, [badgeStatus])
+  }).current
 
-  const hide = useRef((status: PlayerStatusType) => {
-    if (status === PlayerStatusType.Foul) {
-      foulHandRef.current?.setIsFoul(false)
+  const updateCellBadge = useRef((type: PlayerCellBadgeStatusType) => {
+    if (visibilityValueRef.current) {
+      cellBadgeRef.current?.updateCellBadge(type)
     }
-    setBadgeStatusData(PlayerStatusType.None)
-    setDisconnectedSittingOut(status, false)
+  }).current
+
+  const updateDisconnectStatus = useRef((type: PlayerDisconnectStatusType) => {
+    if (visibilityValueRef.current) {
+      setIsDisconnected(type === PlayerStatusType.Disconnected)
+    }
+  }).current
+
+  const updateSitoutStatus = useRef((type: PlayerSitoutStatusType) => {
+    if (visibilityValueRef.current) {
+      setIsSittingOut(type === PlayerStatusType.SittingOut)
+    }
   }).current
 
   const clean = useRef((hideFoul = true) => {
-    if (hideFoul) {
-      foulHandRef.current?.setIsFoul(false)
+    if (hideFoul || cellBadgeRef.current?.getCellBadge() !== PlayerStatusType.Foul) {
+      cellBadgeRef.current?.updateCellBadge(PlayerStatusType.None)
     }
-    setBadgeStatusData(PlayerStatusType.None)
+    setPlayerBadgeStatus(PlayerStatusType.None)
     setIsSittingOut(false)
     setIsDisconnected(false)
   }).current
@@ -107,14 +89,22 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, clean, setFoulPoint: foulHandRef.current?.setFoulPoint, setVisibility }))
+  useImperativeHandle(ref, () => ({
+    updateBadge,
+    updateCellBadge,
+    updateDisconnectStatus,
+    updateSitoutStatus,
+    clean,
+    setCellBadgePoint: cellBadgeRef.current?.setCellBadgePoint,
+    setVisibility,
+  }))
 
-  const FoulHandComponent = useMemo(() => {
-    return <FoulHand ref={foulHandRef} foulPoint={foulPoint} play={play} />
+  const CellBadgeComponent = useMemo(() => {
+    return <CellBadge ref={cellBadgeRef} initialCellBadgePoint={initialCellBadgePoint} play={play} />
   }, [])
 
   const BadgeComponent = useMemo(() => {
-    const { title, style } = badges[badgeStatus] || {}
+    const { title, style } = statusBadges[playerBadgeStatus] || {}
     return (
       !!title && (
         <CustomFastText style={[styles.Badge, style]} numberOfLines={1}>
@@ -122,14 +112,14 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
         </CustomFastText>
       )
     )
-  }, [badgeStatus])
+  }, [playerBadgeStatus])
 
   return (
     <>
-      {FoulHandComponent}
+      {CellBadgeComponent}
       <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
+        {isDisconnected && !isSittingOut ? <CustomImage source={images.image_disconnected} style={styles.Icon} pointerEvents={'none'} /> : null}
         {isSittingOut ? <CustomImage source={images.image_sitting_out} style={styles.Icon} pointerEvents={'none'} /> : null}
-        {isDisconnected ? <CustomImage source={images.image_disconnected} style={styles.Icon} pointerEvents={'none'} /> : null}
         {BadgeComponent}
       </Animated.View>
     </>

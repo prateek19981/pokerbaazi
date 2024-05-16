@@ -1273,6 +1273,8 @@
     "somethingWentWrong": "Something went wrong!",
     "autoReadyPending": "Auto ready is pending",
     "cardsRevealingShortly": "Cards will be revealed shortly",
-    "cardArrangeError": "Cards not arranged, Please try again"
+    "cardArrangeError": "Cards not arranged, Please try again",
+    "ready": "Ready",
+    "confirm": "Confirm"
   }
 }

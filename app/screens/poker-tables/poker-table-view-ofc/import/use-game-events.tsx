@@ -31,12 +31,6 @@ export const useGameEvents = (
     })
   }
 
-  const resetFantasyBadge = () => {
-    Array(table.numberOfSeats).fill(0).map((_, index) => {
-      return blocks.fantasyBadges.current.getByIndex(index).hide()
-    })
-  }
-
   const sortFantasyCards = (cards) => {
     if (Array.isArray(cards)) {
       // sort by suits by default
@@ -73,8 +67,9 @@ export const useGameEvents = (
         modals.commonMessage.current?.hide()
         modals.buyIn.current?.hide()
         blocks.button.current.setButtonType(PlayerButtonType.None)
+        blocks.button.current.setShowHideConfirmButton(false)
       }
-      blocks.players.current?.getByIndex(seatId)?.getStatus()?.hide(PlayerStatusType.None)
+      blocks.players.current?.getByIndex(seatId)?.getStatus()?.clean()
 
       const player = blocks.players?.current?.getByIndex(seatId)
       const { userSeated, userSeatId } = table.connector.gameState
@@ -183,11 +178,12 @@ export const useGameEvents = (
         blocks.cardTracker.current?.reset()
         blocks.cardSelectButtons.current.reset()
         table?.setIsFantasyHand(false)
-        resetFantasyBadge()
+        blocks.fantasyBadges.current.getAll()?.forEach(fantasyBadge => fantasyBadge?.hide())
         blocks.cardTracker.current?.cardTrackerVisibility(false)
         blocks.timings.current?.getAll()?.forEach(timing => timing.hide())
         blocks.button.current?.setButtonType(PlayerButtonType.None)
         blocks.winners.current?.getAll()?.forEach(winner => winner.reset())
+        blocks.button.current?.setShowHideConfirmButton(false)
 
         if (hardReset) {
           blocks.players.current?.getAll()?.forEach(player => player.setVisibility(false))
@@ -270,7 +266,7 @@ export const useGameEvents = (
                 play('playerTurn').then(() => {})
               }
               if (param.isExtraTimer) {
-                blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.show(PlayerStatusType.ExtraTime)
+                blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.updateBadge(PlayerStatusType.ExtraTime)
               }
               const callback = (currentTime) => {
                 if (selfTimer) {
@@ -419,21 +415,27 @@ export const useGameEvents = (
         }
       }
 
-      else if (event === OpenFaceEvents.PlayerStatus) {
-        params.forEach((param) => {
-          if (param.show) {
-            blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.show(param.type)
-          } else {
-            blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.hide(param.type)
-            if (
-              param.seatId === gameState?.userSeatId &&
-              param.type === PlayerStatusType.SittingOut &&
-              blocks.button.current?.getButtonType() === PlayerButtonType.Returned
-            ) {
-              blocks.button.current.setButtonType(PlayerButtonType.None)
-            }
-          }
-        })
+      else if (event === OpenFaceEvents.PlayerDisconnectStatus) {
+        blocks.players.current?.getByIndex(params.seatId)?.getStatus()?.updateDisconnectStatus(params.type)
+      }
+
+      else if (event === OpenFaceEvents.PlayerSitoutStatus) {
+        blocks.players.current?.getByIndex(params.seatId)?.getStatus()?.updateSitoutStatus(params.type)
+        if (
+          params.type === PlayerStatusType.None &&
+          params.seatId === gameState?.userSeatId &&
+          blocks.button.current?.getButtonType() === PlayerButtonType.Returned
+        ) {
+          blocks.button.current.setButtonType(PlayerButtonType.None)
+        }
+      }
+
+      else if (event === OpenFaceEvents.PlayerBadgeStatus) {
+        blocks.players.current?.getByIndex(params.seatId)?.getStatus()?.updateBadge(params.type)
+      }
+
+      else if (event === OpenFaceEvents.PlayerCellBadgeStatus) {
+        blocks.players.current?.getByIndex(params.seatId)?.getStatus()?.updateCellBadge(params.type)
       }
 
       else if (event === OpenFaceEvents.ReadyButton) {
@@ -444,6 +446,10 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ReturnedButton) {
         const type = params.show ? PlayerButtonType.Returned : PlayerButtonType.None
         blocks.button.current.setButtonType(type)
+      }
+
+      else if (event === OpenFaceEvents.ConfirmButton) {
+        blocks.button.current.setShowHideConfirmButton(params.show)
       }
 
       else if (event === OpenFaceEvents.WaitingList) {
@@ -523,22 +529,12 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ShowFantasyBadge) {
-        const { show, seatId, reset } = params
-
-        if (reset) {
-          return resetFantasyBadge()
-        }
-
-        // Not showing badge to current user
-        if (seatId === table.connector.gameState.userSeatId) return
-
+        const { show, seatId } = params
         if (show) {
           blocks.fantasyBadges.current.getByIndex(seatId).show()
-        }
-        else {
+        } else {
           blocks.fantasyBadges.current.getByIndex(seatId).hide()
         }
-
       }
 
       else if (event === OpenFaceEvents.CardCounter) {

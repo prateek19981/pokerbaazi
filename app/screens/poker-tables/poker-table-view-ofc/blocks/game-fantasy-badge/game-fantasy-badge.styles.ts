@@ -1,41 +1,25 @@
 import { StyleSheet } from 'react-native'
-import { Device } from '@utils'
-import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
-export const FANTASY_GRADIENT_COLORS = ['#FFFFFF', '#FFF1AA', '#F0D77E', '#AD7F06']
+const FantasyBadgeRatio = 760 / 172
+const FantasyBadgeWidth = 180 * Device.tableScale
+const FantasyBadgeHeight = FantasyBadgeWidth / FantasyBadgeRatio
+const FantasyBadgeSmallWidth = 130 * Device.tableScale
+const FantasyBadgeSmallHeight = FantasyBadgeSmallWidth / FantasyBadgeRatio
 
 export const styles = StyleSheet.create({
 
-  BadgeContainer: {
+  FantasyBadgeImage: {
     position: 'absolute',
     justifyContent: 'center',
+    width: FantasyBadgeWidth,
+    height: FantasyBadgeHeight,
+    zIndex: 20,
   },
 
-  Fantasy: {
-    fontFamily: fonts.bold,
-    letterSpacing: 1,
+  FantasyBadgeImageSmall: {
+    width: FantasyBadgeSmallWidth,
+    height: FantasyBadgeSmallHeight,
   },
-
-  FoulSmall: {
-    position: 'absolute',
-    alignSelf: 'center',
-    height: 28 * Device.tableScale,
-    width: 170 * Device.tableScale,
-  },
-
-  FoulBig: {
-    position: 'absolute',
-    alignSelf: 'center',
-    height: 40 * Device.tableScale,
-    width: 250 * Device.tableScale,
-  },
-
-  FontSizeBig: {
-    fontSize: 30
-  },
-
-  FontSizeSmall: {
-    fontSize: 23
-  }
 
 })

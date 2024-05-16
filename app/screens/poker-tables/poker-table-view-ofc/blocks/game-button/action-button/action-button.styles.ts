@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
-import { GAME_BUTTON_POSITION_DEFAULT } from '../../import/use-game-points'
-import { LARGER_CARD_SIZE } from '../game-cards/game-cards.styles'
+import { LARGER_CARD_SIZE } from '../../game-cards/game-cards.styles'
+import { GAME_BUTTON_POSITION_DEFAULT } from '../../../import/use-game-points'
 
 const WIDTH = 80 * Device.tableScale
 const HEIGHT = 30 * Device.tableScale

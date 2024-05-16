@@ -17,7 +17,7 @@ export interface GamePlayerProps {
   onPress: (seatIndex: number, lbRank: number) => void
   seatIndex: number
   blocksNotInitialized: Animated.SharedValue<boolean>
-  foulPoint: GamePoint
+  initialCellBadgePoint: GamePoint
   play: (sound: SoundType, force?: boolean) => Promise<void>
 }
 
@@ -31,7 +31,7 @@ export interface GamePlayerRef {
   setVisibility: (value: boolean) => void
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
-  setPosition: (value: GamePoint, foulPoint: GamePoint) => void
+  setPosition: (value: GamePoint, cellBadgePoint: GamePoint) => void
 }
 
 export interface GamePlayersProps {
@@ -50,7 +50,7 @@ export interface GamePlayersRef {
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<GamePlayerRef>) => {
-  const { onPress, blocksNotInitialized, position = { x: 0, y: 0 }, seatIndex = -1, foulPoint, play } = props
+  const { onPress, blocksNotInitialized, position = { x: 0, y: 0 }, seatIndex = -1, initialCellBadgePoint, play } = props
 
   const seatRef = useRef<SeatButtonRef>(null)
   const statusRef = useRef<StatusLabelsRef>(null)
@@ -112,14 +112,14 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
 
   const getStatus = () => statusRef.current
 
-  const setPosition = (value: GamePoint, foulPoint: GamePoint) => {
+  const setPosition = useRef((value: GamePoint, cellBadgePoint: GamePoint) => {
     if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
       positionValueRef.current = { x: value.x, y: value.y }
       positionX.value = withTiming(value.x, { duration: MOVE_DURATION })
       positionY.value = withTiming(value.y, { duration: MOVE_DURATION })
     }
-    statusRef.current?.setFoulPoint(foulPoint)
-  }
+    statusRef.current?.setCellBadgePoint(cellBadgePoint)
+  }).current
 
   useImperativeHandle(ref, () => ({
     getUsername,
@@ -144,7 +144,7 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
         <SeatButton ref={seatRef} />
         <Seat ref={playerSeatRef} />
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} foulPoint={foulPoint} play={play} />
+      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} initialCellBadgePoint={initialCellBadgePoint} play={play} />
     </>
   )
 })
@@ -160,8 +160,8 @@ export const GamePlayers = forwardRef((props: GamePlayersProps, ref: Ref<GamePla
     reposition: () => {
       playerRefs.current.forEach((player, index) => {
         const [position] = points.players[index]
-        const foulPoint = points.foulStatus[index][0]
-        player.setPosition(position, foulPoint)
+        const cellBadgePoint = points.cellBadgeStatus[index][0]
+        player.setPosition(position, cellBadgePoint)
       })
     },
   }))
@@ -169,7 +169,7 @@ export const GamePlayers = forwardRef((props: GamePlayersProps, ref: Ref<GamePla
   return (
     <>
       {points.players.map((seatPoints, seatIndex) => (
-        <GamePlayer position={seatPoints[0]} foulPoint={points.foulStatus[seatIndex][0]} key={seatIndex} seatIndex={seatIndex} onPress={onPress} ref={(ref) => { playerRefs.current[seatIndex] = ref }} blocksNotInitialized={blocksNotInitialized} play={play} />
+        <GamePlayer position={seatPoints[0]} initialCellBadgePoint={points.cellBadgeStatus[seatIndex][0]} key={seatIndex} seatIndex={seatIndex} onPress={onPress} ref={(ref) => { playerRefs.current[seatIndex] = ref }} blocksNotInitialized={blocksNotInitialized} play={play} />
       ))}
     </>
   )
