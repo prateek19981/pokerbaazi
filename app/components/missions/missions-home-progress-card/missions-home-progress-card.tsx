@@ -3,7 +3,7 @@ import { ActivityIndicator, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomLottieView, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomLottieView, CustomShadowedView, CustomFastText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
 import { convertNumberToCommasKLC, COUNTDOWN_FORMAT, Device, getCountDownInDHMSFormat, getDateDiffInMilliseconds, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -13,6 +13,7 @@ import { Lotties } from '@assets'
 import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
 
 import { styles } from './missions-home-progress-card.styles'
+import { MISSIONS_TASK_TYPES } from '@constants'
 
 const TASK_TYPE = {
   FTD: 'ftd',
@@ -53,6 +54,7 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
   } = mission || {}
 
   const isFTD = taskType === TASK_TYPE.FTD
+  const hideActionButton = taskType !== TASK_TYPE.HAND && !isFTD
 
   const onCardPress = useRef(() => navigation.navigate('Missions')).current
 
@@ -68,7 +70,7 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
     )
     if (isFTD) {
       navigation.navigate('CashierAddCash')
-    } else {
+    } else if (taskType === MISSIONS_TASK_TYPES.HAND) {
       setIsLoading(true)
       await navigateToGameTable(cashGameTypeId, bigBlind, miniGamesTypeId)
       setIsLoading(false)
@@ -93,13 +95,13 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
       <CustomTouchable style={styles.Container} onPress={onCardPress} animated={false}>
         <View style={styles.EndsInContainer}>
           <View style={styles.EndsInTextContainer}>
-            <CustomText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomText>
+            <CustomFastText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomFastText>
           </View>
           <View style={styles.RibbonBackground}>
             <View style={styles.RibbonView} />
           </View>
         </View>
-        <CustomText style={styles.TitleText} numberOfLines={2}>{title}</CustomText>
+        <CustomFastText style={styles.TitleText} numberOfLines={2}>{title}</CustomFastText>
         {
           isFTD ? null : (
             <View style={styles.ProgressContainer}>
@@ -108,10 +110,10 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
                 <View style={[styles.ProgressBarFill, { width: progressPercentageFill }]}/>
                 </View>
                 <View style={[styles.ProgressTextContainer, { start: progressPercentageFill }]}>
-                  <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
+                  <CustomFastText style={styles.ProgressText}>{progressPercentage}%</CustomFastText>
                 </View>
               </View>
-              <CustomText style={styles.MissionProgressText}>{currentProgress}/{targetValue}</CustomText>
+              <CustomFastText style={styles.MissionProgressText}>{currentProgress}/{targetValue}</CustomFastText>
             </View>
           )
         }
@@ -120,25 +122,29 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
           <View style={styles.FooterSubContainer}>
             <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
             <View>
-              <CustomText style={styles.PrizeLabelText}>
+              <CustomFastText style={styles.PrizeLabelText}>
                 {`${translate(isFTD ? `missions.getTextFTD` : `missions.getText`)}`}
                 {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
-              </CustomText>
-              <CustomText style={styles.PrizeValueText}>
+              </CustomFastText>
+              <CustomFastText style={styles.PrizeValueText}>
                 {translate('common.rupee')}{convertNumberToCommasKLC(rewardsAmount)}
-              </CustomText>
+              </CustomFastText>
             </View>
           </View>
-          <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
-            <CustomText style={styles.ActionButtonText}>
-              {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
-            </CustomText>
-            {isLoading ? (
-              <CustomView style={styles.ActionButtonLoader}>
-                <ActivityIndicator size={'small'} color={colors.palette.white} />
-              </CustomView>
-            ) : null}
-          </CustomTouchableOpacity>
+          {
+            hideActionButton ? null : (
+              <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
+                <CustomFastText style={styles.ActionButtonText}>
+                  {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
+                </CustomFastText>
+                {isLoading ? (
+                  <CustomView style={styles.ActionButtonLoader}>
+                    <ActivityIndicator size={'small'} color={colors.palette.white} />
+                  </CustomView>
+                ) : null}
+              </CustomTouchableOpacity>
+            )
+          }
         </View>
       </CustomTouchable>
     </CustomShadowedView>

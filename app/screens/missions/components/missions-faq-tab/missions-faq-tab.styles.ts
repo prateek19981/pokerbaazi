@@ -1,7 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { colors } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const styles = StyleSheet.create({
   FAQContainer: {
     borderRadius: 10,
     marginHorizontal: 8,
@@ -35,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AnswerContainer: {
     paddingBottom: 10,
-    borderColor: isDark ? colors.palette.grayD4 : colors.palette.greyE2,
+    borderColor: colors.palette.grayD4,
     backgroundColor: colors.palette.blue927,
   } as ViewStyle,
 

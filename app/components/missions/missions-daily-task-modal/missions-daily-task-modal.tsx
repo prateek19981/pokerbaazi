@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
 
-import { CustomLinearGradient, CustomText, CustomTouchableOpacity, GestureFlatList, GradientText, MissionDailyTaskCard } from '@components'
+import { CustomLinearGradient, CustomFastText, CustomTouchableOpacity, GestureFlatList, GradientText, MissionDailyTaskCard } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -40,9 +40,9 @@ export const MissionsDailyTaskModal = observer(() => {
           </GradientText>
         <CustomLinearGradient colors={[colors.palette.orangeE9B, colors.palette.yellowFFE1]} style={styles.HeaderBar}/>
       </View>
-      <CustomText style={styles.SubHeaderText}>
+      <CustomFastText style={styles.SubHeaderText}>
         You have been assigned new task
-      </CustomText>
+      </CustomFastText>
     </CustomLinearGradient>
   ), [])
 

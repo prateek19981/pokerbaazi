@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomLinearGradient, CustomText, CustomView } from '@components'
+import { CustomLinearGradient, CustomFastText, CustomView } from '@components'
 import { styles } from './missions-progress-bar.styles'
 
 type ProgressBarProps = {
@@ -17,7 +17,7 @@ export const MissionsProgressBar = (props: ProgressBarProps) => {
 
   const ProgressIndicator = () => (
     <CustomView style={[styles.ProgressIndicator, progress > 90 ? styles.ProgressIndicatorMargin : styles.ProgressIndicatorLeftMargin]}>
-      <CustomText style={styles.ProgressIndicatorText}>{`${progress}%`}</CustomText>
+      <CustomFastText style={styles.ProgressIndicatorText}>{`${progress}%`}</CustomFastText>
     </CustomView>
   )
 

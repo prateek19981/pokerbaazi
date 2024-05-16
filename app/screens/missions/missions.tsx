@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
-
-import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable, CustomFastText,
+  CustomView, GenericErrorLottie,
+  LoadProgress, ScreenHeader
+} from '@components'
 import { fixedToDecimal, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { Shield } from '@services'
-
-import { MissionsRewardsWonTab } from './missions-tabs/missions-rewards-won-tab/missions-rewards-won-tab'
-import { MissionsActiveTab } from './missions-tabs/missions-active-tab/missions-active-tab'
-import { MissionsFaqTab } from './missions-tabs/missions-faq-tab/missions-faq-tab'
-
-import { makeStyles } from './missions.styles'
+import { MissionsActiveTab, MissionsRewardsWonTab, MissionsFaqTab } from './components'
+import { styles } from './missions.styles'
 
 type MissionsTabID = 'active' | 'rewards' | 'faq'
-
 const MissionsTabs: { id: MissionsTabID; label: string }[] = [
   {
     id: 'active',
@@ -31,26 +31,30 @@ const MissionsTabs: { id: MissionsTabID; label: string }[] = [
   },
 ]
 
+type ShieldDeviceResultType = {
+  device_intelligence?:
+    {
+      device_score?: number
+    }
+}
 export const Missions = observer(() => {
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
   const [activeTab, setActiveTab] = useState<MissionsTabID>('active')
   const [isLoading, setIsLoading] = useState(false)
-
   const store = useStores()
   const { rewardInfo = {}, minShieldScore } = store.MissionsStore.activeMissions
   const { totalEarnedCoins = 0 } = rewardInfo || {}
   const { isUserEligibleForMissions } = store.AppStateStore
 
-  const getShieldScore = async () => {
-    const result = await Shield.getShieldLatestDeviceResult()
+  const getShieldScore = useRef(async () => {
+    const result: ShieldDeviceResultType = await Shield.getShieldLatestDeviceResult()
     if (result) {
-      const deviceScore = result.device_intelligence?.device_score
+      const deviceScore = result?.device_intelligence?.device_score
       if (deviceScore !== undefined && deviceScore !== null && deviceScore < minShieldScore) {
         store.AppStateStore.setUserEligibilityForMissions(false)
       }
     }
-  }
+  }).current
 
   useEffect(() => {
     (async () => {
@@ -84,13 +88,12 @@ export const Missions = observer(() => {
     )
   }
 
-  const handlePress = (item) => {
+  const handlePress = useRef((item) => {
     setActiveTab(item)
-  }
+  }).current
 
-  const renderTabTitle = (item) => {
+  const renderTabTitle = useCallback((item) => {
     const selected = item.id === activeTab
-
     return (
       <CustomPressable
         key={item.id}
@@ -98,12 +101,12 @@ export const Missions = observer(() => {
         onPress={() => handlePress(item.id)}
         style={[styles.Button, selected && styles.Active]}
       >
-        <CustomText style={[styles.ButtonLabel, selected && styles.ActiveLabel]}>{item.label}</CustomText>
+        <CustomFastText style={[styles.ButtonLabel, selected && styles.ActiveLabel]}>{item.label}</CustomFastText>
       </CustomPressable>
     )
-  }
+  }, [activeTab])
 
-  const renderActiveTab = () => {
+  const renderActiveTab = useCallback(() => {
     switch (activeTab) {
       case 'active':
         return <MissionsActiveTab />
@@ -114,7 +117,7 @@ export const Missions = observer(() => {
       default:
         return <></>
     }
-  }
+  }, [activeTab])
 
   return (
     <CustomView style={styles.Container}>
@@ -127,9 +130,9 @@ export const Missions = observer(() => {
             <CustomView style={styles.TotalReward}>
               <CustomView style={styles.RewardContainer}>
                 <CustomImage source={images['image_missions_coins_icon']} style={styles.CashIcon} />
-                <CustomText style={styles.Amount}>{`\u20B9${fixedToDecimal(totalEarnedCoins, 2, true, true)} `}</CustomText>
+                <CustomFastText style={styles.Amount}>{`\u20B9${fixedToDecimal(totalEarnedCoins, 2, true, true)} `}</CustomFastText>
               </CustomView>
-              <CustomText style={styles.EarnText}>{translate('missions.totalCashEarned')}</CustomText>
+              <CustomFastText style={styles.EarnText}>{translate('missions.totalCashEarned')}</CustomFastText>
             </CustomView>
           </CustomImageBackground>
           <CustomView style={styles.Tabs}>{MissionsTabs.map(renderTabTitle)}</CustomView>

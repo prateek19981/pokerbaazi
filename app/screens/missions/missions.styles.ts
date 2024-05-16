@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { fonts, colors } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.blue724,
     flex: 1
@@ -82,19 +82,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium
   },
   NotEligibleContainer: {
-    backgroundColor: isDark ? colors.palette.blue724 : colors.palette.white,
+    backgroundColor: colors.palette.blue724,
     flex: 1
   },
   NotEligibleHeader: {
-    backgroundColor: isDark ? colors.palette.transparent : colors.palette.black
+    backgroundColor: colors.palette.transparent
   },
   ErrorDetail: {
     fontSize: 24,
-    color: isDark ? colors.palette.white : colors.palette.black,
+    color: colors.palette.white,
     fontFamily: fonts.bold
   },
   ErrorInfo: {
     fontSize: 14,
-    color: isDark ? colors.palette.greyBDB : colors.palette.grey373
+    color: colors.palette.greyBDB
   }
 })

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
+import { fonts, colors } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const styles = StyleSheet.create({
   ErrorDetail: {
     fontSize: 24,
     color: colors.palette.white,

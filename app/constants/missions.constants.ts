@@ -18,3 +18,28 @@ export const MoneyTextGradientColors = [colors.palette.yellow221, colors.palette
 
 export const MissionsTimerShimmerPlaceholderColors = [colors.palette.blueD48, colors.palette.blueD48, colors.palette.blue25]
 export const MissionsGameTableTimerShimmerColors = [colors.palette.blueC2B, colors.palette.blueC2B, colors.palette.gre7A7]
+
+export enum MISSIONS_TASK_TYPES {
+  HAND = 'hand',
+  FTD = 'ftd'
+}
+
+export enum MISSIONS_REWARD_TYPES {
+  RCC = 'rcc',
+  RCB = 'rcb',
+}
+
+export enum MISSIONS_TOOLTIP_POPOVER_TYPES {
+  DEFAULT = 'default',
+  COIN = 'coin'
+}
+
+export enum MISSIONS_REDIRECTION_FROM {
+  MODAL= 'Daily Task UI',
+  SCREEN= 'Daily Tasks'
+}
+
+export enum MISSIONS_TOOLTIP_VARIANTS {
+  TnC = 'tnc',
+  ICON = 'icon'
+}

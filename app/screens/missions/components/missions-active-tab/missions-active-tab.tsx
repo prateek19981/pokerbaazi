@@ -1,23 +1,18 @@
-import React from 'react'
-
-import { MissionsActiveTaskCard, CustomFlatList, GenericErrorLottie, CustomView } from '@components'
+import React, { useRef, useCallback } from 'react'
+import { MissionsActiveTaskCard, CustomFlatList, GenericErrorLottie, CustomView, MissionsActiveTaskCardProps } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
-import { useTheme } from '@theme'
-
-import { makeStyles } from './missions-active-tab.styles'
+import { styles } from './missions-active-tab.styles'
 
 export const MissionsActiveTab = () => {
   const store = useStores()
   const { activeMissions = {} } = store.MissionsStore
-  const { colors } = useTheme()
   const missions = activeMissions?.missions
-  const styles = makeStyles(colors)
 
-  const keyExtractor = (item, index) => `missions-active-tab-item-${item.id}-${index}`
+  const keyExtractor = (item: MissionsActiveTaskCardProps, index: number) => `missions-active-tab-item-${item.id}-${index}`
 
-  const renderItem = ({ item }) => {
+  const renderItem = useCallback(({ item }) => {
     return (
       <MissionsActiveTaskCard
         id={item.id}
@@ -33,9 +28,9 @@ export const MissionsActiveTab = () => {
         description={item.description}
         miniGamesTypeId={item.miniGamesTypeId} />
     )
-  }
+  }, [])
 
-  const EmptyComponent = () => (
+  const EmptyComponent = useRef(() => (
     <CustomView style={styles.ErrorContainer}>
       <GenericErrorLottie
         detail={translate("missions.noMissionsAssigned")}
@@ -45,7 +40,7 @@ export const MissionsActiveTab = () => {
         isImage={true}
       />
     </CustomView>
-  )
+  )).current
 
   return (
     <CustomFlatList

@@ -1,5 +1,5 @@
-import React from 'react'
-import { CustomText, CustomView, Divider, CustomLinearGradient, CustomFlatList, GenericErrorLottie } from '@components'
+import React, { useRef, memo, useCallback } from 'react'
+import { CustomFastText, CustomView, Divider, CustomLinearGradient, CustomFlatList, GenericErrorLottie } from '@components'
 import { makeStyles } from './missions-rewards-won-tab.styles'
 import { useStores } from '@models'
 import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
@@ -7,7 +7,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-interface MissionsRewardsWonItemProps {
+interface MissionsRewardsWonItem {
   creditDate: string,
   referenceNo: string,
   title: string,
@@ -15,34 +15,35 @@ interface MissionsRewardsWonItemProps {
   rewardAmount: number,
 }
 const styles = makeStyles(colors)
-const MissionRewardsWonItem = (props: MissionsRewardsWonItemProps) => {
+
+const MissionRewardsWonItem = memo((props: MissionsRewardsWonItem) => {
   const { creditDate = '', referenceNo = '', title = '', rewardType, rewardAmount = 0 } = props
   return (
     <CustomView style={styles.Container}>
       <CustomView style={styles.DateAndRefContainer}>
-        <CustomText style={styles.Text}>{formatDate(creditDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomText>
-        <CustomText style={styles.Text}>{`Ref no: ${referenceNo}`}</CustomText>
+        <CustomFastText style={styles.Text}>{formatDate(creditDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomFastText>
+        <CustomFastText style={styles.Text}>{`Ref no: ${referenceNo}`}</CustomFastText>
       </CustomView>
       <Divider/>
       <CustomView style={styles.TitleContainer}>
-        <CustomText numberOfLines={1} style={styles.Title}>{title}</CustomText>
+        <CustomFastText numberOfLines={1} style={styles.Title}>{title}</CustomFastText>
       </CustomView>
       <CustomLinearGradient angle={90} useAngle={true} style={styles.RewardContainer} colors={[colors.palette.brown412, colors.palette.brown422, colors.palette.blue161]}>
-        <CustomText style={styles.CashText}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
-        <CustomText style={styles.Amount}>{`+\u20B9${rewardAmount} `}</CustomText>
+        <CustomFastText style={styles.CashText}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomFastText>
+        <CustomFastText style={styles.Amount}>{`+\u20B9${rewardAmount} `}</CustomFastText>
       </CustomLinearGradient>
     </CustomView>
   )
-}
+})
 
 export const MissionsRewardsWonTab = () => {
   const store = useStores()
   const { rewardsWon = {} } = store.MissionsStore
   const earnedRewards = rewardsWon.earnedRewards
 
-  const keyExtractor = (item, index) => `leaderboard-item-${item.title}-${index}`
+  const keyExtractor = (item: MissionsRewardsWonItem, index: number) => `missions-reward-item-${item.title}-${index}`
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = useCallback(({ item, index }) => {
     return (
       <MissionRewardsWonItem key={index} creditDate={item.creditDate}
         referenceNo={item.referenceNo}
@@ -51,9 +52,9 @@ export const MissionsRewardsWonTab = () => {
         rewardAmount={item.rewardAmount}
       />
     )
-  }
+  }, [])
 
-  const EmptyComponent = () => (
+  const EmptyComponent = useRef(() => (
     <CustomView style={styles.ErrorContainer}>
       <GenericErrorLottie
         detail={translate("missions.noRewardsEarned")}
@@ -63,7 +64,7 @@ export const MissionsRewardsWonTab = () => {
         isImage={true}
       />
     </CustomView>
-  )
+  )).current
 
   return (
     <CustomFlatList

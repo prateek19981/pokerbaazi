@@ -23,22 +23,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 16,
   } as ViewStyle,
 
-  TnCText: {
-    fontSize: 10,
-    color: colors.palette.greyF2,
-    textDecorationLine: 'underline',
-  } as TextStyle,
-
-  EndsIn: {
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-  } as TextStyle,
-
-  HighlightedText: {
-    color: colors.palette.redF27,
-  } as TextStyle,
-
   CardMiddle: {
     paddingHorizontal: 16,
     marginVertical: 16,
@@ -69,7 +53,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   EarnText: {
     fontSize: 14,
     color: colors.palette.white,
-    textTransform: 'capitalize'
   } as TextStyle,
 
   ToolTipIcon: {
@@ -122,39 +105,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  DropDownContainer: {
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    borderWidth: 1,
-    borderColor: colors.palette.blueA62,
-  } as ViewStyle,
-
-  ToolTipContentContainer: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-  } as ViewStyle,
-
-  ToolTipContent: {
-    fontSize: 10,
-    color: colors.palette.white,
-    letterSpacing: 0.4,
-  } as TextStyle,
-
   InnerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: Device.isAndroid ? 0 : 5,
-  } as ViewStyle,
-
-  Shimmer: {
-    height: 20,
-    width: 150,
-    borderRadius: 100,
   } as ViewStyle,
 })

@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomLinearGradient, CustomImage, CustomText, CustomView, Icon } from '@components'
+import { CustomLinearGradient, CustomImage, CustomFastText, CustomView, Icon } from '@components'
 import { makeStyles } from './missions-how-it-works-card.styles'
 import { useTheme } from '@theme'
 import { images } from '@utils'
@@ -17,7 +17,7 @@ export const MissionsHowItWorksCard = () => {
           colors={[colors.palette.grey18, colors.palette.greyBC]}
           style={styles.Strike}
         />
-        <CustomText style={styles.Heading}>{translate("missions.howItWorks")}</CustomText>
+        <CustomFastText style={styles.Heading}>{translate("missions.howItWorks")}</CustomFastText>
         <CustomLinearGradient
           angle={-90}
           useAngle={true}
@@ -30,7 +30,7 @@ export const MissionsHowItWorksCard = () => {
           <CustomView style={styles.Icon}>
             <CustomImage source={images['image_missions_target_icon']} style={styles.TargetIcon} />
           </CustomView>
-          <CustomText style={styles.Text}>{ translate("missions.completeTask")}</CustomText>
+          <CustomFastText style={styles.Text}>{ translate("missions.completeTask")}</CustomFastText>
         </CustomView>
         <CustomView style={styles.ArrowIcon}>
           <Icon name={'table-arrow-up'} size={20} color={colors.palette.grey635}/>
@@ -39,7 +39,7 @@ export const MissionsHowItWorksCard = () => {
           <CustomView style={styles.Icon}>
             <CustomImage source={images['image_missions_coins_icon']} style={styles.TargetIcon} />
           </CustomView>
-          <CustomText style={styles.Text}>{translate("missions.earnRCB")}</CustomText>
+          <CustomFastText style={styles.Text}>{translate("missions.earnRCB")}</CustomFastText>
         </CustomView>
       </CustomView>
     </CustomView>

@@ -1,38 +1,36 @@
-import React, { useCallback, useState } from 'react'
-import { CustomText, CustomView, Icon } from '@components'
-import { makeStyles } from './missions-faq-tab.styles'
-import { palette, useTheme } from '@theme'
+import React, { useCallback, useState, useRef, memo } from 'react'
+import { CustomFastText, CustomView, Icon } from '@components'
+import { styles } from './missions-faq-tab.styles'
+import { palette } from '@theme'
 import Accordion from 'react-native-collapsible/Accordion'
 import { ScrollView } from 'react-native'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-export const MissionsFaqTab = () => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+export const MissionsFaqTab = memo(() => {
   const [activeSections, setActiveSections] = useState([])
   const store = useStores()
   const { faq = [] } = store.AppStaticConfigStore?.missionsConfig || {}
 
-  const _renderHeader = useCallback((section, index: number, isActive: boolean) => {
+  const _renderHeader = useCallback((section: any, index: number, isActive: boolean) => {
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
-      <CustomView style={styles.QuestionContainer}>
-        <CustomText style={styles.QuestionText}>{section?.title}</CustomText>
-        <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={isDark ? palette.white : palette.blue04}/>
+      <CustomView key={index} style={styles.QuestionContainer}>
+        <CustomFastText style={styles.QuestionText}>{section?.title}</CustomFastText>
+        <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={palette.white}/>
       </CustomView>
     )
-  }, [isDark])
+  }, [])
 
-  const _renderContent = useCallback((section) => {
+  const _renderContent = useCallback((section: any) => {
     return (
       <CustomView style={styles.AnswerContainer}>
-        <CustomText style={styles.AnswerText}>{section?.content}</CustomText>
+        <CustomFastText style={styles.AnswerText}>{section?.content}</CustomFastText>
       </CustomView>
     )
-  }, [isDark])
+  }, [])
 
-  const _updateSections = (indexes: number[]) => {
+  const _updateSections = useRef((indexes: number[]) => {
     if (indexes.length) {
       trackEventCleverTap(TRACK_EVENTS.MISSIONS_FAQ_CLICKED, store.AuthStore, {
         FAQ_name: faq[indexes[0]]?.title,
@@ -40,7 +38,7 @@ export const MissionsFaqTab = () => {
       }, true)
     }
     setActiveSections(indexes)
-  }
+  }).current
 
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={styles.FAQContainer}>
@@ -56,4 +54,4 @@ export const MissionsFaqTab = () => {
       />
     </ScrollView>
   )
-}
+})
