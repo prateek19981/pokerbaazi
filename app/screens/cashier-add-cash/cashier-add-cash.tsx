@@ -449,7 +449,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     const lastFourCard2 = card2?.last_four_digit
     const card2Expiry = card2?.expiry_month + '/' + card2?.expiry_year?.slice(2, 4)
 
-    if (lastFourCard1 === lastFourCard2 && card1?.expiry === card2Expiry && card1?.name === card2?.name_on_card) {
+    if (lastFourCard1 === lastFourCard2 && card1?.expiry === card2Expiry) {
       return true // Cards have the same last 4 digits, expiry date, and name on card
     }
 
