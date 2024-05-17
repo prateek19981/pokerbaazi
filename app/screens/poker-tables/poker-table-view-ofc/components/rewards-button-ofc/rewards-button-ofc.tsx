@@ -99,7 +99,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
   const getOfcTableCategory = useRef(async (points: number): Promise<string> => {
     if (!activeCategories.current) {
       const response = await store.OfcRewardsStore.fetchActiveCategories('micro')
-      if (!response.error) activeCategories.current = response
+      if (!response?.error) activeCategories.current = response
     }
     if (activeCategories.current) {
       return Object.keys(activeCategories.current).find((item) => activeCategories.current[item].includes(String(points))) || ''

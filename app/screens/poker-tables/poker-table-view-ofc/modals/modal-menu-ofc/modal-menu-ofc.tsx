@@ -18,7 +18,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { ThemeConfigData } from '../../../poker-modals'
@@ -49,6 +49,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const exitNextHandImageRef = useRef<CustomImageRef>(null)
   const autoReadyImageRef = useRef<CustomImageRef>(null)
+  const { ofcHowToPlayVideoUrl } = store.AppStaticConfigStore.ofcGameConfig || {}
 
   const handleExitNextHand = () => {
     const checked = !gameState.exitNextHand
@@ -185,6 +186,20 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
+  const onPressHowToPlay = () => {
+    hide()
+    const navigationItem = {
+      redirectionType: REDIRECTION_TYPE.MODAL,
+      redirectionParams: {
+        redirectionUrl: 'FloatingVideo',
+        extraParams: {
+          videoUrl: ofcHowToPlayVideoUrl
+        }
+      }
+    }
+    deeplinkNavigate(navigation, navigationItem, store)
+  }
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -273,6 +288,16 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
             </CustomTouchableOpacity>
           </>
         ) : null}
+          <CustomTouchableOpacity
+            testID="game-table-how-to-play-ofp"
+            onPress={onPressHowToPlay}
+            style={styles.Button}
+            debounceDelay={DEBOUNCE_DELAY}
+          >
+            <Icon name={'more-about'} color={colors.palette.white} size={20} />
+            <CustomFastText style={styles.MenuItemText}>How to play OFP</CustomFastText>
+          </CustomTouchableOpacity>
+
         <Divider style={styles.Divider} />
 
         {store.PokerTables.openTables.length ? (

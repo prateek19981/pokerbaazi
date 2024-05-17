@@ -1,6 +1,7 @@
 export const ofcGameConfig = {
   "showBanners": false,
   "enableCardTracker": false,
+  "ofcHowToPlayVideoUrl": "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/ofp-tutorial.mp4",
   "ofcRules": {
     "basicPlay": {
       "points": {
