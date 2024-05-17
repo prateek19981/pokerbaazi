@@ -43,10 +43,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   },
 
-  SwipeContentStyle: {
-    // paddingTop: 580,
-  },
-
   SwipeContainerStyle: {
     flex: 1,
     justifyContent: 'flex-end'
@@ -106,7 +102,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   TextContainer: {
     marginTop: 15
-    // marginLeft: 5
   },
 
   CancelRevertButton: {

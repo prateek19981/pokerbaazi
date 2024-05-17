@@ -10,9 +10,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './transaction-list.styles'
 import { TransactionListItemV2 } from '../transaction-list-item-v2/transaction-list-item-v2'
 
-import TaxIcon from '../../assets/tax-icon.svg'
-import NoDataIcon from '../../assets/no-data-icon.svg'
-import { Lotties } from '@assets'
+import { Lotties, SVGS } from '@assets'
 import { DATE_FORMAT, getFormattedDate, isSameDate } from '@baazi-games/js-common-utils'
 import PaymentPolling from '../payment-polling/payment-polling'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -28,22 +26,16 @@ export interface TransactionListProps{
   navigateToAddCash?: FunctionType
 }
 
-const ITEM_HEIGHT = 103
-
-const getItemLayout = (data, index) => {
-  return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-}
-
 export const TransactionList: React.FunctionComponent<TransactionListProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { pendingTransactions, apiError, totalRecordDetails, isTdsEnable } = store.WalletTransactionStore
+  const { apiError, totalRecordDetails, isTdsEnable } = store.WalletTransactionStore
 
   const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
 
-  const { transactionType, onRevert, shouldFetchLastTransaction, onScroll, resetFilters, navigateToAddCash } = props
+  const { transactionType, onRevert, onScroll, resetFilters, navigateToAddCash } = props
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
@@ -69,18 +61,10 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
         await store.WalletTransactionStore.fetchTransactions(filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY], 0)
         setIsPageLoading(false)
       }
-
-      // if (transactionType === 'WITHDRAWALS' && shouldFetchLastTransaction) {
-      //   const result = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId) : {}
-      //   const paymentStatus = result?.paymentStatus
-      //   store.WithDrawStore.toggleShowCashierRafModal(paymentStatus === 'success')
-      // }
-
     })()
   }, [filterValues])
 
   const refreshTransactionListWithoutLoading = useCallback(async() => {
-    // return
     await store.WalletTransactionStore.fetchTransactions(transactionType, 0, false)
     setRefreshedTransactionList(!refreshedTransactionList)
   }, [transactionType, refreshedTransactionList])
@@ -162,7 +146,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     const showDepositCta = (isDefaultFilterActive() && !transactions.length) || (transactionType === TransactionType.DEPOSIT && totalRecordDetails?.[TransactionType.DEPOSIT] < 1)
     return (
       <CustomView style={styles.EmptyViewContainer}>
-        <NoDataIcon />
+        <SVGS.NoDataIcon />
         <CustomText style={styles.NoTransactionsHeading}>{showDepositCta ? 'You have no transactions yet' : 'No transaction found for applied filter'}</CustomText>
         <CustomText style={styles.NoTransactionsSubHeading}>{showDepositCta ? 'Make your first deposit and get exclusive offers' : 'Modify filter and try again'}</CustomText>
         <CustomTouchableOpacity style={showDepositCta ? styles.DepositCtaButton : styles.ClearFiltersButton} onPress={showDepositCta ? navigateToAddCash : resetFilters}>
@@ -207,7 +191,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     return (
       <CustomView style={styles.TDSToggleContainer}>
         <CustomView style={styles.TaxIconContainer}>
-          <TaxIcon />
+          <SVGS.TaxIcon />
         </CustomView>
         <CustomText style={styles.TDSOnlyText}>{'View TDS only'}</CustomText>
         <Switch
@@ -222,7 +206,6 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     )
   }
 
-  // return useMemo(() => {
   return (
     <CustomView style={styles.Container}>
       <PaymentPolling refreshTransactionList={refreshTransactionListWithoutLoading} transactionType={transactionType} />
@@ -237,7 +220,6 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
             renderItem={renderItem}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.7}
-            // getItemLayout={getItemLayout}
             onRefresh={onRefresh}
             refreshing={isRefreshing}
             ListEmptyComponent={(isPageLoading) ? null : ListEmptyComponent}
@@ -253,5 +235,4 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
     </CustomView>
   )
-  // }, [transactions[transactionType], isRefreshing, isRefreshingFromBottom, isLoading, isDark, transactionType])
 })

@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import { STATUS_POLLING_INTERVAL, shouldFetchTransactionStatus } from '@constants'
 import { useStores } from '@models'
-import { shouldFetchTransactionStatus, STATUS_POLLING_INTERVAL } from '@constants'
+import { observer } from 'mobx-react-lite'
+import { useEffect, useRef } from 'react'
 
 interface IDepositTimer {
   refreshTransactionList: FunctionType

@@ -9,17 +9,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListingContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    // paddingVertical: 8,
     flex: 1,
-    // flexGrow: 1
   } as ViewStyle,
 
   ListingContentContainer: {
-    // backgroundColor: colors.screenBackgroundColorHigh,
-    // flexGrow: 1,
-    // flex: 1,
-    // paddingTop: 8,
-    // paddingBottom: 50,
     paddingVertical: 8,
   },
 

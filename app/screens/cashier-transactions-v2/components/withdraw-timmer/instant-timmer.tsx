@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { DEPOSIT_FETCH_TIMEOUT, shouldFetchTransactionStatus, TransactionSubType, WITHDRAW_FETCH_TIMEOUT } from '@constants'
+import { DEPOSIT_FETCH_TIMEOUT, TransactionSubType, WITHDRAW_FETCH_TIMEOUT } from '@constants'
 import { CustomText, CustomView } from '@components'
 import { getDateDiffInMilliseconds } from '@utils'
 import { useTheme } from '@theme'
@@ -30,10 +30,8 @@ const InstantTimer = observer((props: IDepositTimer) => {
   }, [])
 
   useEffect(() => {
-    // if (shouldFetchTransactionStatus(transaction)) {
     const { feeRefundTime, date } = transaction
     const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : (feeRefundTime ? getDateDiffInMilliseconds(date, feeRefundTime) : WITHDRAW_FETCH_TIMEOUT)
-    // const timeout = isSubTypeDeposit ? DEPOSIT_FETCH_TIMEOUT : WITHDRAW_FETCH_TIMEOUT
     const timer = timeout - getDateDiffInMilliseconds(transaction.date, Date.now())
 
     const totalSecondsRemaining = Math.max(Math.round(timer / 1000), 0)
@@ -47,11 +45,6 @@ const InstantTimer = observer((props: IDepositTimer) => {
     } else {
       setDepositTimer(time)
     }
-    // }
-    // else {
-    //   setDepositTimer('')
-    //   refreshTransactionListWithoutLoading()
-    // }
   }, [timerValue])
 
   return (

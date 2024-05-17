@@ -9,7 +9,7 @@ import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
+import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup-gst/assets'
 import Info from './assets/info-icon.svg'
 
 import { makeStyles } from './total-amount-bottom-sheet.styles'

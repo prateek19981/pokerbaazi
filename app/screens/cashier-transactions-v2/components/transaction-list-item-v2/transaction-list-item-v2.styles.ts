@@ -145,10 +145,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     borderColor: colors.palette.redF27,
     backgroundColor: colors.palette.redFFF,
-    // paddingHorizontal: 12,
     paddingVertical: 5,
     marginLeft: 16,
-    // width: 69,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 13
@@ -161,17 +159,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DottedLine: {
     color: colors.palette.greyD0,
-    // fontSize: 20,
     marginTop: -7,
     opacity: 0.5
   },
 
   FooterContainer: {
     flexDirection: 'row',
-    // borderTopWidth: 1,
-    // borderColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     justifyContent: 'space-between',
-    // alignItems: 'center',
     paddingHorizontal: 16,
     paddingTop: 6,
     paddingBottom: 16
@@ -206,8 +200,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   AmountCreditContainer: {
-    // borderLeftWidth: 1,
-    // borderColor: colors.palette.greyD3D,
     flex: 1,
     paddingLeft: 16,
     alignItems: 'center',
@@ -350,7 +342,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   GameDottedLine: {
     color: colors.palette.greyD0,
-    // fontSize: 20,
     marginTop: -7,
     marginHorizontal: 16
   },

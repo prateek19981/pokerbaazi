@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
+import { CustomImageBackground, CustomText } from '@components'
 import {
   DEPOSIT_FETCH_TIMEOUT,
-  isTransactionInProgress,
-  shouldFetchTransactionStatus,
-  TransactionSubType,
-  WITHDRAW_FETCH_TIMEOUT,
+  isTransactionInProgress
 } from '@constants'
-import { CustomImageBackground, CustomText } from '@components'
-import { getDateDiffInMilliseconds, images } from '@utils'
+import { useStores } from '@models'
 import { useTheme } from '@theme'
+import { getDateDiffInMilliseconds } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useEffect, useState } from 'react'
 import { makeStyles } from './deposit-timmer.styles'
+import { getImage } from '@assets'
 
 interface IDepositTimer {
   transaction: any
@@ -37,7 +35,6 @@ const DepositTimer = observer((props: IDepositTimer) => {
   }, [])
 
   useEffect(() => {
-    // if (shouldFetchTransactionStatus(transaction)) {
     const timeout = DEPOSIT_FETCH_TIMEOUT
     const timer = timeout - getDateDiffInMilliseconds(transaction.date, Date.now())
 
@@ -54,15 +51,12 @@ const DepositTimer = observer((props: IDepositTimer) => {
       setDepositTimer(time)
       !isTimerRunning && setIsTimerRunning(true)
     }
-    // } else {
-    //   setDepositTimer('')
-    // }
   }, [timerValue])
 
   return (
     <>
       {!!depositTimer && isTransactionInProgress(transaction.status) && (
-        <CustomImageBackground source={images.image_deposit_timer_background} style={styles.DepositTimerBackground} resizeMode={'stretch'}>
+        <CustomImageBackground source={getImage("deposit_timer_background")} style={styles.DepositTimerBackground} resizeMode={'stretch'}>
           <CustomText style={styles.DepositTimer}>{depositTimer}</CustomText>
         </CustomImageBackground>
       )}

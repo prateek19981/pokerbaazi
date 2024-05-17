@@ -148,7 +148,11 @@ export const AllImages = [
 
   'pineapple',
   'ofp_reward_block',
-  'arrow_send'
+  'arrow_send',
+  'deposit_code_background',
+  'deposit_timer_background',
+  'instant_withdraw_background',
+  'reverted_image'
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -375,6 +379,10 @@ const getImageResource = (key: ImageType) => {
     case 'casino_chip': return getSource(require('./ftd-bonus-details/casino-chip.webp'))
     case 'image_gift_card': return getSource(require('./wallet/gift-card.webp'))
 
+    case 'instant_withdraw_background': return getSource(require('./others/instant-withdraw-background.webp'))
+    case 'deposit_code_background': return getSource(require('./others/deposit-code-background.webp'))
+    case 'deposit_timer_background': return getSource(require('./others/deposit-timer-background.webp'))
+    case 'reverted_image': return getSource(require('./others/reverted-image.png'))
     default:
       return null
   }

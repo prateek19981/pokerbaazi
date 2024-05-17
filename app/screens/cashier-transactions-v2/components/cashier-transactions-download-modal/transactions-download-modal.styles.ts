@@ -56,7 +56,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center'
   },
   ApplyButton: {
-    // paddingVertical: 12,
     flex: 1,
     backgroundColor: colors.palette.blue67,
     borderRadius: 8,
@@ -99,7 +98,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   SelectedFilterLine: {
     width: 4,
-    // height: '100%',
     borderTopRightRadius: 8,
     borderBottomRightRadius: 8,
     backgroundColor: colors.palette.blue67,

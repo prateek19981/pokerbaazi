@@ -49,7 +49,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 0
   },
   InvoiceButton: {
-    // paddingVertical: 12,
     flex: 1,
     borderColor: colors.palette.blue67,
     borderWidth: 1,
@@ -61,7 +60,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     minHeight: 48
   },
   RepeatButton: {
-    // paddingVertical: 12,
     flex: 1,
     backgroundColor: colors.palette.blue67,
     borderRadius: 8,
@@ -297,7 +295,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ConfettiLottieContainer: {
     position: 'absolute',
-    // bottom: 0,
     transform: [{ scale: 2 }],
     zIndex: 1,
     width: '100%',
@@ -822,7 +819,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     borderColor: colors.palette.redF27,
     backgroundColor: colors.palette.redFFF,
-    // paddingHorizontal: 12,
     paddingVertical: 5,
     marginLeft: 16,
     width: 69,
@@ -835,10 +831,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     borderColor: colors.palette.redF27,
     backgroundColor: colors.palette.redFFF,
-    // paddingHorizontal: 12,
     paddingVertical: 5,
     marginLeft: 16,
-    // width: 69,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 13
@@ -864,7 +858,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
     paddingHorizontal: 14,
     borderRadius: 8,
-    // marginTop: 10,
     borderColor: colors.palette.greyE9E,
     borderWidth: 1,
     marginBottom: 4,
@@ -876,7 +869,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: 9,
     paddingLeft: 16,
     flexDirection: "row",
-    // alignItems:"center"
   },
   DeductionText: {
     color: colors.palette.grey909,

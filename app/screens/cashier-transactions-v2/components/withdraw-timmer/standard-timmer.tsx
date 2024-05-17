@@ -17,7 +17,7 @@ const StandardTimer = observer((props: IDepositTimer) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { transaction, source, refreshTransactionListWithoutLoading, setIsStandardTimer, isStandardTimer } = props
+  const { transaction, source, refreshTransactionListWithoutLoading, setIsStandardTimer } = props
   const rootStore = useStores()
   const { startTimer, stopTimer, timerValue } = rootStore.TimerStore
   const [standardWithdrawTimer, setStandardWithdrawTimer] = useState('')

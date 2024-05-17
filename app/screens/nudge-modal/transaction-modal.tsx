@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import { View } from 'react-native'
 import CopyIcon from './assets/copy-icon.svg'
 
-import { Lotties } from '@assets'
+import { Lotties, SVGS } from '@assets'
 import {
   CardView,
   CustomFastText,
@@ -45,10 +45,8 @@ import {
 import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
 
 import moment from 'moment'
-import RepeatIcon from '../cashier-transaction-details/assets/repeat-icon.svg'
 import { makeStyles } from './nudge-modal.styles'
 import { RenderAmountDetails } from './render-amount-details'
-
 export const SwipeDetailModal = ({ item, hide }) => {
   const store = useStores()
   const navigation = useNavigation()
@@ -115,7 +113,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
               setShowRevertModal(true)
             }}
           >
-            <RepeatIcon />
+            <SVGS.RepeatIcon />
             <CustomText style={styles.RepeatText}>{'Revert'}</CustomText>
           </CustomTouchableOpacity>
         </CustomView>

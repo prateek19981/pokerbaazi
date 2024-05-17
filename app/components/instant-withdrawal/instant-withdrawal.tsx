@@ -1,9 +1,9 @@
 import { CustomImageBackground, CustomView } from '@components'
 import { useTheme } from '@theme'
-import { images } from '@utils'
 import React, { useCallback, useEffect } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { makeStyles } from './instant-withdrawal.styles'
+import { getImage } from '@assets'
 
 export const InstantWithdrawTagAnimation = ({ showLineThrough }) => {
   const { colors, isDark } = useTheme()
@@ -37,7 +37,7 @@ export const InstantWithdrawTagAnimation = ({ showLineThrough }) => {
     <CustomView style={styles.InstantWithdrawTagContainer}>
       <Animated.View style={animatedStyle}>
         <CustomImageBackground
-          source={images.image_instant_withdraw_background}
+          source={getImage('instant_withdraw_background') }
           style={styles.InstantWithdrawBackground}
           resizeMode={'stretch'}
         >

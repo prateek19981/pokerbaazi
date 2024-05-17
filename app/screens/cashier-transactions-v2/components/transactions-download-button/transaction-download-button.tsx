@@ -5,8 +5,7 @@ import { animateTiming } from '@utils'
 
 import { styles } from './transaction-download-button.styles'
 import { CustomPressable, CustomReanimatedText } from '@components'
-import DownloadIcon from '../../assets/download-icon.svg'
-
+import { SVGS } from '@assets'
 const BUTTON_STATE = {
   SMALL: 0,
   LARGE: 1,
@@ -48,7 +47,7 @@ export const TransactionDownloadButton = ({ isFullButtonVisible = true, onPressD
       style={styles.SupportButtonContainer}
       testID={'cashier-transactions-download-button'}
     >
-      <DownloadIcon />
+      <SVGS.DownloadIcon2 />
       <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Download</CustomReanimatedText>
     </CustomPressable>
   )

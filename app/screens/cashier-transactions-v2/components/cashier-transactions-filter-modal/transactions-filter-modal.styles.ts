@@ -80,7 +80,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   FilterHeadingText: {
     color: colors.palette.black80,
-    // flex: 1
   },
 
   TickIcon: {
@@ -99,7 +98,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   SelectedFilterLine: {
     width: 4,
-    // height: '100%',
     borderTopRightRadius: 8,
     borderBottomRightRadius: 8,
     backgroundColor: colors.palette.blue67,
@@ -135,13 +133,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomWidth: 0.5
   },
   FilterHeadingContainer: {
-    // flex: 0.3,
     backgroundColor: colors.palette.greyF2,
     borderWidth: 1,
     borderColor: colors.palette.whiteO1
   },
   FilterRowContainer: {
-    // flex: 0.7
     flex: 1
   },
 

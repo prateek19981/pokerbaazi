@@ -2,14 +2,12 @@ import { useTheme } from '@theme'
 import { makeStyles } from './account-ledger-item.styles'
 import { View } from 'react-native'
 import { CustomText, CustomView } from '@components'
-import DepositSuccessIcon from '../cashier-transactions-v2/components/transaction-list-item-v2/assets/deposit-success-icon.svg'
-import WithdrawSuccessIcon from '../cashier-transactions-v2/components/transaction-list-item-v2/assets/withdraw-success.svg'
 import ErrorInfoIcon from '../../components/transactions-cta-modal/assets/error-info-icon.svg'
 import { addCommasToNumber, DATE_FORMAT, getFormattedDate } from '@utils'
 import React from 'react'
 import AmountIncrease from '../../assets/svgs/amount-increase.svg'
 import AmountDecrease from '../../assets/svgs/amount-decrease.svg'
-
+import { SVGS } from '@assets'
 export const AccountLedgerItem = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -37,14 +35,14 @@ export const AccountLedgerItem = (props) => {
     LEDGER_RESET: 'Ledger Reset',
   }
   const itemLogo = {
-    DEPOSIT: <DepositSuccessIcon />,
-    WITHDRAWAL: <WithdrawSuccessIcon />,
+    DEPOSIT: <SVGS.DepositSuccessIcon />,
+    WITHDRAWAL: <SVGS.WithdrawSuccess />,
     LEDGER_RESET: <ErrorInfoIcon height={40} width={40} />,
   }
   return (
     <CustomView style={styles.Container}>
       <View style={styles.ItemHeader}>
-        {itemLogo[props.transactionType] || <DepositSuccessIcon />}
+        {itemLogo[props.transactionType] || <SVGS.DepositSuccessIcon />}
         <View style={styles.HeaderTitle}>
           <CustomText style={styles.HeaderTitleText}>{nameMapping[props.transactionType]}</CustomText>
           <CustomText style={styles.HeaderSubTitleText}>{getFormattedDate(props.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomText>

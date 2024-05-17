@@ -7,9 +7,6 @@ import { formatNumber } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const withdrawActions = (self) => ({
-  toggleShowCashierRafModal: (status: boolean) => {
-    self.showCashierRafModal = status
-  },
 
   toggleTDSDialog: (status = false): void => {
     self.isTDSDialogOpen = status
@@ -102,7 +99,6 @@ const withdrawActions = (self) => ({
     // }
     // to hold the error message which is to be used in catch block
     self.toggleWithdrawDoneStatus(false)
-    self.toggleShowCashierRafModal(false)
     self.rootStore.OtpStore.setOtpError(false)
     try {
       self.isWithdrawAmountLoading = true
@@ -161,7 +157,6 @@ const withdrawActions = (self) => ({
   transferRewardsToWithdrawable: flow(function* () {
 
     self.toggleWithdrawDoneStatus(false)
-    self.toggleShowCashierRafModal(false)
     const payload = {
       amount: self.rootStore.CashierStore.commission,
       type: 'commission',
@@ -255,7 +250,6 @@ export const WithdrawModel = types
     perTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitUsedCommission: 0,
-    showCashierRafModal: false,
     lastWithdrawTxnId: null,
     withdrawProcessedBy: '',
     depositBalance: 0,

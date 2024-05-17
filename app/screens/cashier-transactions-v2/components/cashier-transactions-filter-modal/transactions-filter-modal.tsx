@@ -46,7 +46,7 @@ export const CashierTransactionFilterModal: React.FunctionComponent<CashierTrans
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
 
-  const { visible, closeModal, transactionType, filters, updateFilterValues, resetFilters, totalRecordDetails } = props
+  const { closeModal, transactionType, filters, updateFilterValues, resetFilters, totalRecordDetails } = props
 
   const [isVisible, setIsVisible] = useState(true)
   const [filterColumn, setFilterColumn] = useState(TRANSACTIONS_FILTER_TYPE.SORT)

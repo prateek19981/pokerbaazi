@@ -4,19 +4,7 @@ import { useTheme } from '@theme'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { makeStyles } from './transaction-list-item-v2.styles'
 
-import DepositFailed from './assets/deposit-failed.svg'
-import DepositInProgressIcon from './assets/deposit-in-progress.svg'
-import DepositSuccessIcon from './assets/deposit-success-icon.svg'
-import FirstRankIcon from './assets/first-rank-icon.svg'
-import OffersIcon from './assets/offers-icon.svg'
-import RepeatIcon from './assets/repeat-icon.svg'
-import SecondRankIcon from './assets/second-rank-icon.svg'
-import ThirdRankIcon from './assets/third-rank-icon.svg'
-import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
-import WithdrawRevertedIcon from './assets/withdraw-reverted.svg'
-import WithdrawSuccessIcon from './assets/withdraw-success.svg'
-
-import { Lotties, getImage } from '@assets'
+import { Lotties, getImage, SVGS } from '@assets'
 import { useStores } from '@models'
 import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
@@ -26,7 +14,6 @@ import {
   TRACK_EVENTS,
   addCommasToNumber,
   getFormattedDate,
-  images,
   trackEventCleverTap,
 } from '@utils'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
@@ -37,18 +24,18 @@ import StandardTimer from '../withdraw-timmer/standard-timmer'
 
 export const TransactionIconConfig = {
   [TransactionSubType.DEPOSIT]: {
-    [TransactionStatus.PENDING]: DepositInProgressIcon,
-    [TransactionStatus.SUCCESS]: DepositSuccessIcon,
-    [TransactionStatus.FAILED]: DepositFailed
+    [TransactionStatus.PENDING]: SVGS.DepositInProgress,
+    [TransactionStatus.SUCCESS]: SVGS.DepositSuccessIcon,
+    [TransactionStatus.FAILED]: SVGS.DepositFailed
   },
   [TransactionSubType.WITHDRAW]: {
-    [TransactionStatus.PENDING]: DepositInProgressIcon,
-    [TransactionStatus.SUCCESS]: WithdrawSuccessIcon,
-    [TransactionStatus.FAILED]: DepositFailed,
-    [TransactionStatus.REVERTED]: WithdrawRevertedIcon,
+    [TransactionStatus.PENDING]: SVGS.DepositInProgress,
+    [TransactionStatus.SUCCESS]: SVGS.WithdrawSuccess,
+    [TransactionStatus.FAILED]: SVGS.DepositFailed,
+    [TransactionStatus.REVERTED]: SVGS.WithdrawReverted,
   },
   [TransactionSubType.WITHDRAW_FEE_REFUND]: {
-    [TransactionStatus.SUCCESS]: WithdrawFeeRefundIcon,
+    [TransactionStatus.SUCCESS]: SVGS.WithdrawFeeRefund,
   }
 }
 
@@ -137,7 +124,7 @@ const TransactionItemFooter = React.memo(({ transaction, isStandardTimer = false
             style={styles.RevertButton}
             onPress={onRevertPress}
           >
-            <RepeatIcon />
+            <SVGS.RepeatIcon1 />
             <CustomText style={styles.RevertText}>{'Revert'}</CustomText>
           </CustomTouchableOpacity>
         </CustomView>
@@ -259,7 +246,7 @@ const InstantWithdrawTagAnimation = React.memo(({ showLineThrough }: { showLineT
     <CustomView style={styles.InstantWithdrawTagContainer}>
       <Animated.View style={animatedStyle}>
         <CustomImageBackground
-          source={images.image_instant_withdraw_background}
+          source={getImage('instant_withdraw_background')}
           style={styles.InstantWithdrawBackground}
           resizeMode={'stretch'}
         >
@@ -358,7 +345,7 @@ const RevertedAnimation = React.memo((props: RewardAnimationProps) => {
           )}
         </BlurComponent>
         <CustomView style={styles.RevertedIconContainer}>
-          <ImageComponent source={images.image_withdraw_revert} style={[styles.RevertedImage, showWithdrawRevertedAnimation && revertedImageAnimatedStyle]} />
+          <ImageComponent source={getImage("reverted_image")} style={[styles.RevertedImage, showWithdrawRevertedAnimation && revertedImageAnimatedStyle]} />
         </CustomView>
       </CustomView>
       <BlurComponent style={showWithdrawRevertedAnimation && revertedItemAnimatedStyle}>
@@ -385,7 +372,7 @@ export const TournamentRankBadge = ({ rank }) => {
 
   if (rank > 3 || rank < 1) return null
   return (<CustomView style={styles.TournamentRankBadge}>
-    {rank === 1 ? <FirstRankIcon /> : rank === 2 ? <SecondRankIcon /> : <ThirdRankIcon />}
+    {rank === 1 ? <SVGS.FirstRankIcon /> : rank === 2 ? <SVGS.SecondRankIcon /> : <SVGS.ThirdRankIcon />}
   </CustomView>)
 }
 
@@ -395,23 +382,19 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
   const rootStore = useStores()
 
   const { transaction, transactionType, onRevertPress, showWithdrawRevertedAnimation, setShowWithdrawRevertedAnimationId, refreshTransactionListWithoutLoading, instantWithdrawMessages } = props
-  // const showWithdrawRevertedAnimation = true
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
   const status = transaction.status?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
 
-  const { gstApplicableOnDeposit = false, processingFee = 0 } = transaction || {}
+  const { processingFee = 0 } = transaction || {}
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION
-  const isBonus = transactionType === TransactionType.BONUS
   const isSubTypeDeposit = transactionType === TransactionType.DEPOSIT
   const isSubTypeWithdraw = transaction.subTypeKey === TransactionSubType.WITHDRAW
   const isTypeLeaderboard = transactionType === TransactionType.LEADERBOARD || transaction.subTypeKey === TransactionType.LEADERBOARD
   const isTypeGameplay = transactionType === TransactionType.GAMEPLAY
   const isSubTypeWithdrawFeeRefund = transaction.subTypeKey === TransactionSubType.WITHDRAW_FEE_REFUND
   const isDeposit = transactionType === TransactionType.DEPOSIT
-  const isDepositNeft = isDeposit && transaction?.gatewayFees?.totalAmountWithFeeGst === 0 // gateway breakup null case.
   const isTourneyRefund = transactionType === TransactionType.TOURNEY_WIN_REFUND || transaction.subTypeKey === TransactionType.TOURNEY_WIN_REFUND
   const isTourneyRefundWithGst = (isTourneyRefund && transaction.subTypeKey === TransactionSubType.WINNINGS && processingFee)
-  const isTourneyWin = isTourneyRefund && (transaction.transType === 'win' || isReward || isBonus)
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
 
@@ -423,21 +406,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
   const [isTimerRunning, setIsTimerRunning] = useState(false)
   const [isStandardTimer, setIsStandardTimer] = useState(false)
   const [showTimer, setShowTimer] = useState(shouldFetchTransactionStatus(transaction))
-
-  // const [isInstantWithdrawTagVisible, setIsInstantWithdrawTagVisible] = useState(true)
-  // const animatedValue = useSharedValue(0)
-
-  // const instantWithdrawTagStyle = useAnimatedStyle(() => {
-  //   return {
-  //     // width: animatedValue.value * 140
-  //   }
-  // })
-
-  // useFocusEffect(() => {
-  //   if (!animatedValue.value) {
-  //     animateTiming(animatedValue, 1, { duration: 500 })
-  //   }
-  // })
 
   useEffect(() => {
     if (transaction.withdrawType === 'normal' && isTransactionInProgress(status)) {
@@ -488,7 +456,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
         game_type: transformedMiniGameTypeIds?.length ? transformedMiniGameTypeIds[0] : transaction.miniGameTypeId || '',
         big_blind: transaction?.leaderboardBlinds?.join(', ') || '',
         reward: transaction.amount || '',
-        // prizepool: transaction.stakesGroup || '',
         list_type: transaction?.txnType || '',
       }
     } else if (transactionType === TransactionType.REWARDS) {
@@ -502,7 +469,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
         game_type: transformedMiniGameTypeIds?.length ? transformedMiniGameTypeIds[0] : transaction.miniGameTypeId || '',
         big_blind: transaction?.leaderboardBlinds?.join(', ') || '',
         reward: transaction?.amount || 0,
-        // prizepool: transaction.stakesGroup || '',
         list_type: transaction?.txnType || '',
       }
     }
@@ -534,8 +500,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
     const amountSubText = isDeposit ? (transaction.gatewayFeeRate ? `${transaction.gatewayFeeRate}% Processing fee` : '') : (isTransactionSuccess(status) || status === TransactionStatus.REVERTED ? `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}` : '')
     return { title, time, amountText, amountSubText, amountType }
   }, [transaction, transactionType])
-
-  // const cashierTransactionListItemData = getCashierTransactionListItemData()
 
   return (
     <CustomTouchableOpacity
@@ -591,7 +555,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
       {isSubTypeWithdraw && statusConfig.showBreakup && (
         <TransactionItemFooter
           transaction={transaction}
-          // showBreakup={showBreakup}
           feeType={getFeeType}
           showRevert={statusConfig.showRevert && !transaction.isFraud && transaction.withdrawType !== 'instant'}
           onRevertPress={onRevertPress}
@@ -629,9 +592,6 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
           <CustomText style={styles.FailedText}>
             {`If money was deducted from your bank account, kindly contact your bank${transaction.paymentGatewayTxnId ? ' with the Transaction ID' : ''}.`}
           </CustomText>
-          {/* <CustomView style={styles.Timer}>
-            <CustomText style={styles.TimerText}>{'00:28:38'}</CustomText>
-          </CustomView> */}
         </CustomView>
       ) : ((transaction.paymentMethod !== 'NA' && isTransactionInProgress(status)) || !isTransactionInProgress(status)) && (
         <CustomView style={styles.BankDetailsContainer}>
@@ -651,8 +611,8 @@ export const TransactionListItemV2 = React.memo((props: DepositTransactionListIt
       ))}
 
       {!!depositCode && (
-        <CustomImageBackground source={images.image_deposit_code_background} style={styles.DepositCodeBackground} resizeMode={'stretch'}>
-          <OffersIcon />
+        <CustomImageBackground source={getImage('deposit_code_background')} style={styles.DepositCodeBackground} resizeMode={'stretch'}>
+          <SVGS.OfferIcon />
           <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
         </CustomImageBackground>
       )}

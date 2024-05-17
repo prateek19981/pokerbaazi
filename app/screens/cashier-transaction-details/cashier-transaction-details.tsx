@@ -1,16 +1,15 @@
 import { CustomLottieView, CustomText, CustomView, LoadProgress, ScreenHeader, TransactionCtaModal } from '@components'
-import React, { useEffect, useRef, useState } from 'react'
-import { TransactionDetails } from './components/transaction-details/transaction-details'
 import { useTheme } from '@theme'
+import React, { useEffect, useRef, useState } from 'react'
 import { makeStyles } from './cashier-transaction-details.styles'
+import { TransactionDetails } from './components/transaction-details/transaction-details'
 
-import ErrorInfoIcon from './assets/error-info-icon.svg'
+import { Lotties } from '@assets'
+import { TransactionType, WITHDRAW_MESSAGES } from '@constants'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/core'
 import { DATE_FORMAT, REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, formatDate, trackEventCleverTap } from '@utils'
 import { Linking } from 'react-native'
-import { useNavigation } from '@react-navigation/core'
-import { TransactionType, WITHDRAW_MESSAGES } from '@constants'
-import { Lotties } from '@assets'
 
 export interface CashierTransactionDetailsProps {
   route: {
@@ -96,7 +95,6 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       setDownloadingInvoice(true)
       const url = await store.PaymentStore.getGstInvoiceUrl(transactionDetails.txnId)
       if (!url) {
-        // showDownloadFailed()
         setDownloadingInvoice(false)
         return
       }
@@ -137,21 +135,21 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
         balance: String(transaction.buyIn?.closing_balance || ''),
       }
     }
-    const customData = {
+    // const customData = {
 
-      "subType": String(transaction.subType),
+    //   "subType": String(transaction.subType),
 
-      "txnId": String(transaction.transId) || '',
+    //   "txnId": String(transaction.transId) || '',
 
-      "amount": String(transaction.amount) || '',
+    //   "amount": String(transaction.amount) || '',
 
-      "date": String(transaction.date),
+    //   "date": String(transaction.date),
 
-      "balance": String(transaction.balance),
+    //   "balance": String(transaction.balance),
 
-      ...extraData
+    //   ...extraData
 
-    }
+    // }
     let launchMessage = ""
     if (transactionType === TransactionType.DEPOSIT) {
       launchMessage = `Report_issue_deposit{api_name:report_issue, status:“${String(transaction.status)}"}`
@@ -186,7 +184,6 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       startingIn: 'Finished',
       leaderBoardFinished: true,
       isAfterStartTime: true,
-      // overrideParams,
       stakesGroup: transaction.stakesGroup,
       name: transaction.subType,
       startDate: formatDate(leaderboardStartTime, DATE_FORMAT.YYYY_MM_DD),
@@ -241,11 +238,6 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     })
     const { targetId } = transactionDetails
     navigation.navigate('PersonalisedTargetDetails', { targetId })
-    // if (targetStatus === 0) {
-    //   navigation.navigate('PersonalisedTargetExpiredTargetsList')
-    // } else {
-    //   navigation.navigate('PersonalisedTargetDetails', { targetId })
-    // }
   }
 
   const navigateToHandHistory = () => {

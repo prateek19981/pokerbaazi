@@ -1,9 +1,9 @@
-import { CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
 import React, { useRef, useState } from 'react'
 import { makeStyles } from './transaction-id.styles'
-import CopyIcon from './assets/copy-icon.svg'
 import Clipboard from '@react-native-community/clipboard'
+import { SVGS } from '@assets'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
@@ -40,7 +40,7 @@ export const TransactionId = (props) => {
         </CustomView>
         <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
           {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText> }
-          <CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+          <SVGS.CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
         </CustomTouchableOpacity>
       </CustomView>
       <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>

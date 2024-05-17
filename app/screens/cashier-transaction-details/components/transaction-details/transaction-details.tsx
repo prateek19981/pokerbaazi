@@ -20,9 +20,6 @@ import moment from 'moment'
 
 import { makeStyles } from './transaction-details.styles'
 import { TransactionId } from '../transaction-id'
-
-import DownloadIcon from '../../assets/download-icon.svg'
-import RepeatIcon from '../../assets/repeat-icon.svg'
 import {
   DATE_FORMAT,
   addCommasToNumber,
@@ -31,9 +28,7 @@ import {
   getFormattedDate,
   trackEventCleverTap,
   TRACK_EVENTS,
-  images,
   TIME_HANDS,
-  addWithDate,
   convertNumberToCommasKLC,
 } from '@utils'
 import {
@@ -58,20 +53,10 @@ import {
 import { TransactionIconConfig } from '../../../cashier-transactions-v2/components/transaction-list-item-v2/transaction-list-item-v2'
 import { DepositCodeDetails } from '../../../cashier-payment-status/cashier-payment-status'
 
-import TicketIcon from '../../assets/ticket-icon.svg'
-import CoinsIcon from '../../assets/coins.svg'
-import MoneyIcon from '../../assets/money.svg'
-import PlayersIcon from '../../assets/ic-player.svg'
-import RankIcon from '../../assets/rank.svg'
-import TrophyIcon from '../../assets/trophy.svg'
-import FirstRankIcon from '../../assets/first-rank.svg'
-import SecondRankIcon from '../../assets/second-rank.svg'
-import ThirdRankIcon from '../../assets/third-rank.svg'
 import { ActivityIndicator } from 'react-native'
 import { TransactionStatusBreakup } from '../../../cashier-transactions-v2/components/transaction-status-breakup/transaction-status-breakup'
 import Clipboard from '@react-native-community/clipboard'
-import CopyIcon from '../../components/transaction-id/assets/copy-icon.svg'
-import { Lotties } from '@assets'
+import { Lotties, SVGS, getImage } from '@assets'
 import { useStores } from '@models'
 import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/auto-tds-deduction-breakup/auto-tds-deduction-breakup'
 import DeductionModalSummary from '../../../nudge-modal/deduction-modal'
@@ -91,22 +76,17 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
     tournamentTotalBuyIn,
     tournamentTotalBuyInCount,
     tournamentTicketSource,
-    tournament,
     amount,
     prizePool,
-    tournamentUserRank,
   } = data
   const isTourneyWin = transType === 'win' || transType === TransactionType.TOURNEY_WIN_REFUND
   const isTournamentBuyIn = TOURNAMENT_BUY_IN_KEYS.find((value) => transType === value) !== undefined // transType === 'buy_in' || transType === 'rebuy_in'
-
-  const date = Date.now()
-  const gradient = isDark ? [colors.palette.grey81, colors.palette.grey81] : [colors.palette.lighterGrey, colors.palette.offWhite]
 
   const renderTournamentRankBadge = (rank) => {
     if (rank > 3 || rank < 1) return null
     return (
       <CustomView style={styles.TournamentRankBadge}>
-        {rank === 1 ? <FirstRankIcon /> : rank === 2 ? <SecondRankIcon /> : <ThirdRankIcon />}
+        {rank === 1 ? <SVGS.FirstRank /> : rank === 2 ? <SVGS.SecondRank /> : <SVGS.ThirdRank />}
       </CustomView>
     )
   }
@@ -118,7 +98,7 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
           {tournamentTicketSource !== 'BuyIn' && isTourneyWin && (
             <>
               <CustomView style={styles.TourneyTickets}>
-                <TicketIcon />
+                <SVGS.TicketIcon />
                 <CustomView style={styles.TourneyTicketDetails}>
                   <CustomText style={styles.TourneyTicketSubHeading}>{'Registered with ticket'}</CustomText>
                   <CustomText style={styles.TourneyDetailsHeading}>
@@ -136,7 +116,7 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
           )}
           {(!!tournamentTotalBuyIn || isTournamentBuyIn) && (
             <CustomView style={[styles.TourneyBuyIn, styles.MarginTop]}>
-              <CoinsIcon />
+              <SVGS.Coins />
               <CustomView style={styles.BuyInDetails}>
                 <CustomText style={styles.TourneyDetailsValue}>
                   {'₹'}
@@ -156,7 +136,7 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
       )}
       {!isTournamentBuyIn && (
         <CustomView style={styles.MyWinningsContainer}>
-          <MoneyIcon />
+          <SVGS.Money />
           <CustomView style={styles.MyWinningDetails}>
             <CustomText style={styles.TourneyDetailsValue}>
               {'₹'}
@@ -171,13 +151,13 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
       {!!tournamentTotalEntries && !!tournamentRank && !!prizePool && (
         <CustomView style={styles.TourneyItemsContainer}>
           <CustomView style={[styles.TourneyItems, styles.TotalEntries]}>
-            <PlayersIcon style={styles.TourneyItemsIcon} />
+            <SVGS.IcPlayer style={styles.TourneyItemsIcon} />
             <CustomText style={styles.TourneyDetailsValue}>{tournamentTotalEntries}</CustomText>
             <CustomText style={styles.TourneyDetailsSubHeading}>{'Total Entries'}</CustomText>
           </CustomView>
           <CustomView style={styles.TourneyItemsGap} />
           <CustomView style={[styles.TourneyItems, styles.MyRank]}>
-            <RankIcon style={styles.TourneyItemsIcon} />
+            <SVGS.Rank style={styles.TourneyItemsIcon} />
             <CustomText style={styles.TourneyDetailsValue}>
               {'#'}
               {tournamentRank}
@@ -192,7 +172,7 @@ const TourneyDetails = ({ data, transType, isReward, statusConfig }) => {
           </CustomView>
           <CustomView style={styles.TourneyItemsGap} />
           <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
-            <TrophyIcon style={styles.TourneyItemsIcon} />
+            <SVGS.Trophy style={styles.TourneyItemsIcon} />
             <CustomText style={styles.TourneyDetailsValue}>
               {'₹'}
               {convertNumberToCommasKLC(prizePool)}
@@ -215,26 +195,26 @@ const LeaderboardDetails = (props) => {
     <CustomView style={styles.LeaderBoardDetailsContainer}>
       <CustomView style={styles.TourneyItemsContainer}>
         <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
-          <CoinsIcon style={styles.LBCoinsIcon} />
+          <SVGS.Coins style={styles.LBCoinsIcon} />
           <CustomText style={styles.TourneyDetailsValue}>{transactionDetails.myCoins}</CustomText>
           <CustomText style={styles.TourneyDetailsSubHeading}>{'My Coins'}</CustomText>
         </CustomView>
         <CustomView style={styles.TourneyItemsGap} />
         <CustomView style={[styles.TourneyItems, styles.MyRank]}>
-          <RankIcon style={styles.TourneyItemsIcon} />
+          <SVGS.Rank style={styles.TourneyItemsIcon} />
           <CustomText style={styles.TourneyDetailsValue}>#{transactionDetails.rank}</CustomText>
           <CustomText style={styles.TourneyDetailsSubHeading}>{'My Rank'}</CustomText>
         </CustomView>
         <CustomView style={styles.TourneyItemsGap} />
         <CustomView style={[styles.TourneyItems, styles.MyWinnings]}>
-          <MoneyIcon style={styles.LBMoneyIcon} />
+          <SVGS.Money style={styles.LBMoneyIcon} />
           <CustomText style={styles.TourneyDetailsValue}>₹{transactionDetails.amount}</CustomText>
           <CustomText style={styles.TourneyDetailsSubHeading}>{isReward ? 'My Rewards' : 'My Winnings'}</CustomText>
         </CustomView>
       </CustomView>
       <CustomView style={styles.LBSubDetailsContainer}>
         <CustomView style={[styles.LBSubItems, styles.TotalEntries]}>
-          <PlayersIcon />
+          <SVGS.IcPlayer />
           <CustomView style={styles.LBSubItemDetails}>
             <CustomText style={styles.TourneyDetailsValue}>{transactionDetails.totalPlayers}</CustomText>
             <CustomText style={styles.TourneyDetailsSubHeading}>{'Total Players'}</CustomText>
@@ -242,7 +222,7 @@ const LeaderboardDetails = (props) => {
         </CustomView>
         <CustomView style={styles.TourneyItemsGap} />
         <CustomView style={[styles.LBSubItems, styles.PrizePool]}>
-          <TrophyIcon />
+          <SVGS.Trophy />
           <CustomView style={styles.LBSubItemDetails}>
             <CustomText style={styles.TourneyDetailsValue}>₹{convertNumberToCommasKLC(transactionDetails.prizePool)}</CustomText>
             <CustomText style={styles.TourneyDetailsSubHeading}>{'Prize Pool'}</CustomText>
@@ -320,7 +300,7 @@ const GameplayStackResetDetails = (props) => {
   )
 }
 
-const WithdrawalBreakup = ({ transaction, status }) => {
+const WithdrawalBreakup = ({ transaction }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -413,7 +393,7 @@ const WithdrawalBreakup = ({ transaction, status }) => {
 
       {transaction.withdrawType === WithdrawalType.INSTANT && (
         <CustomImageBackground
-          source={images.image_instant_withdraw_background}
+          source={getImage('instant_withdraw_background')}
           style={styles.InstantWithdrawBackground}
           resizeMode={'stretch'}
         >
@@ -500,13 +480,11 @@ export const TransactionDetails = (props) => {
   } = props || {}
   const availableBalance = addIndianLocaleToNumber(transactionDetails?.balance)
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION
-  const isBonus = transactionType === TransactionType.BONUS
   const isSubTypeDeposit = transactionType === TransactionType.DEPOSIT
   const isSubTypeWithdraw = transactionDetails.subTypeKey === TransactionSubType.WITHDRAW
   const isTypeLeaderboard = transactionType === TransactionType.LEADERBOARD || transactionDetails.subTypeKey === TransactionType.LEADERBOARD
   const isTypeGameplay = transactionType === TransactionType.GAMEPLAY
   const isSubTypeWithdrawFeeRefund = transactionDetails.subTypeKey === TransactionSubType.WITHDRAW_FEE_REFUND
-  const isDeposit = transactionType === TransactionType.DEPOSIT
   const isTypePersonalisedTarget =
     transactionDetails.subTypeKey === TransactionType.PERSONALISED_TARGET || transactionType === TransactionType.PERSONALISED_TARGET
 
@@ -517,7 +495,6 @@ export const TransactionDetails = (props) => {
     (transactionDetails.coinsMade || transactionDetails.adjustedCashBack || transactionDetails.lbWinnings || transactionDetails.cashBack)
   const isTourneyRefund =
     transactionType === TransactionType.TOURNEY_WIN_REFUND || transactionDetails.subTypeKey === TransactionType.TOURNEY_WIN_REFUND
-  const isTourneyWin = isTourneyRefund && (transaction.transType === 'win' || isReward || isBonus)
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isWithdrawReverted = status === TransactionStatus.REVERTED
   const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
@@ -528,7 +505,6 @@ export const TransactionDetails = (props) => {
   const [isCopied, setCopied] = useState(false)
   const copiedTimer = useRef()
   const [standardWithdrawTimer, setStandardWithdrawTimer] = useState('')
-  // const standardWithdrawTimeStamp = useRef(0)
   const standardWithdrawTimerRef = useRef()
   const [standardCurrentTime, setStandardCurrentTime] = useState(Date.now())
 
@@ -537,7 +513,6 @@ export const TransactionDetails = (props) => {
     .hour(23)
     .minute(59)
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
-  const processedDate = addWithDate(transactionDetails?.createdDate, 1, TIME_HANDS.DAYS, DATE_FORMAT.Do_MMM)
 
   const onCopyTransactionIdPress = () => {
     if (timer.current) {
@@ -886,7 +861,7 @@ export const TransactionDetails = (props) => {
                     Transaction ID: {transactionDetails.paymentGatewayTxnId}
                   </CustomText>
                   <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.RowCenter}>
-                    <CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+                    <SVGS.CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
                     {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
                   </CustomTouchableOpacity>
                 </CustomView>
@@ -900,9 +875,6 @@ export const TransactionDetails = (props) => {
                 transactionDetails.paymentGatewayTxnId ? ' with the Transaction ID' : ''
               }.`}
             </CustomText>
-            {/* <CustomView style={styles.Timer}>
-            <CustomText style={styles.TimerText}>{'00:28:38'}</CustomText>
-          </CustomView> */}
           </CustomView>
         )}
 
@@ -958,7 +930,7 @@ export const TransactionDetails = (props) => {
                 <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
               ) : (
                 <>
-                  <DownloadIcon />
+                  <SVGS.DownloadIcon1 />
                   <CustomText style={styles.InvoiceText}>{'Invoice'}</CustomText>
                 </>
               )}
@@ -970,7 +942,7 @@ export const TransactionDetails = (props) => {
                 <ActivityIndicator size={'small'} color={colors.palette.white} />
               ) : (
                 <>
-                  <RepeatIcon />
+                  <SVGS.RepeatIcon />
                   <CustomText style={styles.RepeatText}>{isTransactionFailed(status) ? 'Retry' : 'Repeat'}</CustomText>
                 </>
               )}
@@ -989,7 +961,7 @@ export const TransactionDetails = (props) => {
                   </CustomText>
               </CustomLinearGradient>
               <CustomTouchableOpacity style={styles.RepeatButton} onPress={onRevert}>
-                <RepeatIcon />
+                <SVGS.RepeatIcon />
                 <CustomText style={styles.RepeatText}>{'Revert'}</CustomText>
               </CustomTouchableOpacity>
             </CustomView>

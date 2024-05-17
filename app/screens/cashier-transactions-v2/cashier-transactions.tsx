@@ -1,29 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import React, { useEffect, useRef, useState } from 'react'
 
 import { CustomView, EmailDialog, LoadProgress, OtpModal, ScreenHeader, TransactionCtaModal } from '@components'
 import { useStores } from '@models'
 
-import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
-import { CashierRafModal, TransactionList } from './components'
+import { TransactionList } from './components'
 
-import { makeStyles } from './cashier-transactions.styles'
-import { useTheme } from '@theme'
-import { trackCustomEventFirebase, TRACK_EVENTS, delay } from '@utils'
 import {
   CASHIER_TRANSACTIONS_FILTERS,
-  DIALOG_STATE,
   TRANSACTIONS_FILTERS_DEFAULT_STATE,
   TRANSACTIONS_FILTER_TYPE,
   TransactionType,
 } from '@constants'
-import { CashierTransactionsFilterButtons } from './components/cashier-transactions-filter-buttons'
-import { CashierTransactionFilterModal } from './components/cashier-transactions-filter-modal'
+import { useTheme } from '@theme'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
-import { TransactionDownloadButton } from './components/transactions-download-button'
+import { makeStyles } from './cashier-transactions.styles'
 import { CashierTransactionDownloadModal } from './components/cashier-transactions-download-modal'
-import { Keyboard } from 'react-native'
+import { CashierTransactionsFilterButtons } from './components/cashier-transactions-filter-buttons'
+import { TransactionDownloadButton } from './components/transactions-download-button'
+import { CashierTransactionFilterModal } from './components/cashier-transactions-filter-modal'
 
 const screenId = 'MyTransaction'
 
@@ -48,13 +45,11 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const { personalInformation } = store.UserStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
   const { isRevertSuccessful, filterValues, totalRecordDetails, transactions, apiError } = store.WalletTransactionStore
-  const { showCashierRafModal } = store.WithDrawStore
 
   const goBackRoute = props.route.params?.goBackRoute
   const goBackRouteParams = props.route.params?.goBackRouteParams
 
   const revertData = useRef({ type: '', transactionId: '', transactionType: '' }).current
-  // const selectedFilter = filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY]
   const [selectedFilter, setSelectedFilter] = useState(props.route.params?.tab || filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY])
   const [isVisibleRevertModal, setIsVisibleRevertModal] = useState(false)
   const [showRevertModal, setShowRevertModal] = useState(false)
@@ -108,10 +103,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
 
   const scrollPosition = useSharedValue(0)
 
-  const onRafModalClose = useRef(() => {
-    store.WithDrawStore.toggleShowCashierRafModal(false)
-  }).current
-
   const sendOtpRequest = useRef(() => {
     const payload = { send_for: 'revert-withdraw' }
     store.OtpStore.requestOtp(screenId, payload)
@@ -121,12 +112,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     store.OtpStore.toggleOTPDialog(screenId, false)
   }).current
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
-  }
-
   const onClickRevert = useRef((transId, transactionType, type = 'cash', showRevertModal = true) => {
-    // console.log({ showRevertModal })
     if (showRevertModal) {
       revertDetails.current = { transId, transactionType, type }
       setIsVisibleRevertModal(true)
@@ -141,7 +127,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     revertData.type = type
     revertData.transactionId = transId
     revertData.transactionType = transactionType
-    // sendOtpRequest()
     onOtpSubmit('')
   }).current
 
@@ -252,13 +237,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     <CustomView style={styles.Container}>
       <ScreenHeader title={'My Transactions'} onBackButtonPress={onBackButtonPress} />
       {(sendingOTP || isRevertSuccessful) && <LoadProgress visible={true} containerStyle={styles.LoaderContainer} />}
-      {/* <View style={styles.NavigationContainer}>
-        <CashierTransactionsTopNavigator
-          {...props}
-          onRevert={onClickRevert}
-          ListComponent={TransactionList}
-        />
-      </View> */}
       {!isPageLoading && <CashierTransactionsFilterButtons
         filters={CASHIER_TRANSACTIONS_FILTERS}
         onViewAllFiltersPress={() => {
@@ -294,7 +272,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         isIncorrectOtp={otpError}
       />
 
-      <CashierRafModal visible={showCashierRafModal} onClose={onRafModalClose} />
       {isVisibleFilterModal && (
         <CashierTransactionFilterModal
           visible={isVisibleFilterModal}

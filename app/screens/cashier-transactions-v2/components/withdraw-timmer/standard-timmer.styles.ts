@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Timer: {
@@ -6,10 +6,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     borderColor: colors.palette.redF27,
     backgroundColor: colors.palette.redFFF,
-    // paddingHorizontal: 12,
     paddingVertical: 5,
     marginLeft: 16,
-    // width: 69,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 13

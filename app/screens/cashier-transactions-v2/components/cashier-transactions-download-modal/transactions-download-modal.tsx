@@ -43,12 +43,10 @@ function getCurrentFinancialYear() {
 
 function getLastFinancialYear() {
   const today = new Date()
-  const currentMonth = today.getMonth() + 1 // Months are zero-based in JavaScript
+  const currentMonth = today.getMonth() + 1
 
-  // Determine the start date of the last financial year (April 1st of the previous year)
   const lastFinancialYearStart = new Date(today.getFullYear() - 1, currentMonth >= 4 ? 3 : -9, 1)
 
-  // Determine the end date of the last financial year (March 31st of the current year)
   const lastFinancialYearEnd = new Date(today.getFullYear(), currentMonth >= 4 ? 2 : -10, 31)
 
   lastFinancialYearStart.setHours(0, 0, 0)
@@ -65,7 +63,7 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
 
-  const { visible, closeModal, onProceed, isDownloading, isDownloadSuccess, email, totalRecordDetails, transactionType } = props
+  const { closeModal, onProceed, isDownloading, isDownloadSuccess, email, totalRecordDetails, transactionType } = props
 
   const [isVisible, setIsVisible] = useState(true)
 
@@ -131,9 +129,6 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
   }).current
 
   const onValueChange = useCallback((itemValue, index) => {
-    const { label, value } = items?.[index] || {}
-    // setIsDatePicked(label === CUSTOM)
-    // label && store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption({ label, value })
     Device.isAndroid && setSelectedOption(items?.[index])
     setPickerOption(items?.[index])
   }, [items])
@@ -141,12 +136,6 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
   const onModalClose = () => {
     setIsVisible(false)
     closeModal()
-  }
-
-  const onClickCheckListRow = (index) => {
-    const list = [...checkList]
-    list[index].isSelected = !list[index].isSelected
-    setCheckList(list)
   }
 
   const onDownload = () => {
@@ -180,32 +169,7 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
           <CustomText style={[styles.SubHeading, styles.textAlignCenter]}>
             {`Email Id: ${email}`}
           </CustomText>
-          {/* <CustomButton
-            onPress={() => {
-              trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_SUCCESS_BUTTON_CLICKED, rootStore?.AuthStore, {})
-              onModalHide()
-            }}
-            title={'Okay'}
-            type="solid"
-            style={styles.OkayButton}
-            titleStyle={styles.OkayButtonText}
-          /> */}
         </CustomView>
-      </CustomView>
-    )
-  }
-
-  const renderChecklistRow = (item, index) => {
-    const isSelected = item.isSelected
-    if (!item.show) {
-      return null
-    }
-    return (
-      <CustomView key={item.type}>
-        <CustomTouchableOpacity onPress={() => onClickCheckListRow(index)} style={styles.CheckListRow}>
-            <Icon name={isSelected ? 'checkbox-checked' : 'checkbox-unchecked'} size={20} color={isSelected ? colors.palette.blue67 : colors.palette.gre7A7}/>
-            <CustomText style={styles.CheckListRowText}>{item.title}</CustomText>
-        </CustomTouchableOpacity>
       </CustomView>
     )
   }
@@ -252,10 +216,6 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
               }
             </CustomView>
 
-            {/* <CustomView style={styles.CheckListContainer}>
-              {checkList.map((item, index) => renderChecklistRow(item, index))}
-            </CustomView> */}
-
             <CustomView style={styles.BottomCTAContainer}>
               <CustomTouchableOpacity onPress={onDownload} style={[styles.ApplyButton, !checkList.find(item => item.isSelected === true) && styles.DisableBg]} disabled={!(checkList.find(item => item.isSelected === true)) || isDownloading}>
                 {isDownloading ? <ActivityIndicator size={'small'} color={colors.palette.white}/>
@@ -296,7 +256,6 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
         }}
         showPickerText={true}
         onPress={() => {
-          // onCloseSelectPicker()
           setShowItemPicker(false)
           setSelectedOption(pickerOption)
         }}

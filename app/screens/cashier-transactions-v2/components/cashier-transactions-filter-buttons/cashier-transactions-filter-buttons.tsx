@@ -1,15 +1,12 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from "react"
-import { ScrollView } from "react-native"
-import { observer } from "mobx-react-lite"
+import React, { FunctionComponent, useEffect, useMemo, useRef } from "react"
 
-import { CashierTransactionFilterButton } from "./cashier-transaction-filter-button.nonanimated"
-import { useTheme } from "@theme"
-import { useStores } from "@models"
-import { AppHaptics, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { makeStyles } from "./cashier-transactions-filter-buttons-new.styles"
-import { useNavigation } from "@react-navigation/native"
 import { CardView, CustomHorizontalList } from "@components"
 import { CASHIER_TRANSACTIONS_FILTERS, DYNAMIC_CATEGORIES, TRANSACTIONS_FILTER_TYPE, TransactionType } from '@constants'
+import { useStores } from "@models"
+import { useTheme } from "@theme"
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { CashierTransactionFilterButton } from "./cashier-transaction-filter-button.nonanimated"
+import { makeStyles } from "./cashier-transactions-filter-buttons-new.styles"
 
 export interface FilterButtonsProps {
   filters: any
@@ -30,8 +27,7 @@ export interface FilterButtonsProps {
 }
 
 export const CashierTransactionsFilterButtons: FunctionComponent<FilterButtonsProps> = (props) => {
-  const { filterDetails, activeFilterValues, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter', selectedFilter, filterCount, resetFilters, totalRecordDetails } = props
-  // console.log({ totalRecordDetails })
+  const { filterDetails, activeFilterValues, onViewAllFiltersPress, filters, mainFilterTitle = 'Filter', selectedFilter, filterCount, resetFilters, totalRecordDetails } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -41,7 +37,6 @@ export const CashierTransactionsFilterButtons: FunctionComponent<FilterButtonsPr
 
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<any>({}).current
-  const scrollRef = useRef(null)
   const horizontalListRef = useRef(null)
   const cumulativeHeight = useRef([])
 
@@ -97,18 +92,12 @@ export const CashierTransactionsFilterButtons: FunctionComponent<FilterButtonsPr
   }, [filterValues])
 
   const onPressButtonFilter = async (filterKey) => {
-    // store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-
-    // const newValue = !value
-
-    // await childButtonsRef[filterKey]?.toggleFilter(newValue ? 1 : 0)
     trackEventCleverTap(TRACK_EVENTS.FILTER_APPLIED, rootStore?.AuthStore, {
       sort: activeFilterValues[TRANSACTIONS_FILTER_TYPE.SORT],
       category: filterKey,
       duration: activeFilterValues[TRANSACTIONS_FILTER_TYPE.DURATION],
     })
     filterDetails.applyFilter(filterKey)
-    // scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }
 
   const renderFilterItem = ({ item: filter, index }) => {
@@ -140,37 +129,8 @@ export const CashierTransactionsFilterButtons: FunctionComponent<FilterButtonsPr
         showIndicator={false}
         keyExtractor={(filter, index) => (filter?.key || index)}
         ref={horizontalListRef}
-        // style={Device.isIOS && styles.OverflowVisible}
       />
     )
-    // return (
-    //   <ScrollView
-    //     showsHorizontalScrollIndicator={false}
-    //     overScrollMode={'always'}
-    //     horizontal={true}
-    //     contentContainerStyle={styles.FilterButtonsScroll}
-    //     ref={scrollRef}
-    //   >
-    //     { filterValues.map((filter, index) => {
-    //       // console.log(filter.enabled && !(totalRecordDetails && DYNAMIC_CATEGORIES.find((item) => item === filter.key) && !totalRecordDetails[filter.key]))
-    //       if (filter.enabled && !(totalRecordDetails && DYNAMIC_CATEGORIES.find((item) => item === filter.key) && !totalRecordDetails[filter.key])) {
-    //         return (
-    //           <CashierTransactionFilterButton
-    //             key={filter.key}
-    //             filterKey={filter.key}
-    //             title={filter.title}
-    //             onPress={onPressButtonFilter}
-    //             iconPosition={'right'}
-    //             icon={filter.icon}
-    //             iconStyle={filter.iconStyle}
-    //             isSelected={selectedFilter === filter.key}
-    //           />
-    //         )
-    //       }
-    //       return null
-    //     }) }
-    //   </ScrollView>
-    // )
   }, [filterValues, filters, filterOrder])
 
   return (

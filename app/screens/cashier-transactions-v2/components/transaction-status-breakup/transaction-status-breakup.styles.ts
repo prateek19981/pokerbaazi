@@ -3,11 +3,6 @@ import { StyleSheet, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
-  ViewStatusInnerContainer: {
-    // marginTop: 14,
-    // paddingBottom: 2,
-  } as ViewStyle,
-
   ItemContainer: {
     backgroundColor: colors.palette.grayF9,
     justifyContent: 'center',
@@ -101,7 +96,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SubLabelText: {
     fontSize: 12,
     color: colors.palette.grey373,
-    // top: -5
   },
 
   InnerPadding: {
@@ -116,7 +110,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   WinningRowContainer: {
     width: '100%',
-    // backgroundColor: colors.palette.red,
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 12
@@ -134,14 +127,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ProcessingRowContainer: {
     width: '100%',
-    // backgroundColor: colors.palette.red,
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 16
   },
   NetAmountRowContainer: {
     width: '100%',
-    // backgroundColor: colors.palette.red,
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 8

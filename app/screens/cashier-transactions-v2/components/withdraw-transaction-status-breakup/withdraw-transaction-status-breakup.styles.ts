@@ -5,7 +5,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ViewStatusInnerContainer: {
-    // marginTop: 14,
     borderTopWidth: 1,
     borderColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     paddingVertical: 7,

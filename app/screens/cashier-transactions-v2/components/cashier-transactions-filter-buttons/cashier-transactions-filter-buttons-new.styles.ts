@@ -6,9 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     zIndex: 1,
     flexDirection: 'row',
-    // height: 48,
     alignItems: 'center',
-    // backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   FilterButtonsScroll: {
@@ -121,7 +119,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    // height: 36,
     paddingVertical: 8,
     justifyContent: 'center',
   } as ViewStyle,
@@ -143,7 +140,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
     fontSize: 12,
-    // fontFamily: fonts.medium,
   } as TextStyle,
 
   TableButtonTitleMain: {
@@ -161,7 +157,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   IconContainer: {
-    // width: 16,
   } as ViewStyle,
 
   TableRoundButton: {
