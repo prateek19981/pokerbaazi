@@ -1,6 +1,6 @@
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import { useGameSharedComponents } from '../../../../app/screens/poker-tables/poker-table-main/import/use-game-shared-components'
 import { useGameModals } from '../../../../app/screens/poker-tables/poker-table-view-ofc/import/use-game-modals'
 import React, { useEffect } from 'react'
@@ -79,6 +79,7 @@ export const GameDesk: React.FunctionComponent = () => {
         round: 0,
         cards,
         cells: [true, true, true, true, true, true, true, true, true, true, true, true, true],
+        shouldAnimate: true,
       },
     ], frontCardType, backCardType)
 
@@ -155,11 +156,20 @@ export const GameDesk: React.FunctionComponent = () => {
           "JD",
           "KC"
         ],
-        seatId
-      },
+        seatId,
+        isPlayer: seatId === 0,
+      }
     ]
     const dealerPosition = blocks.dealer.current?.getPosition()
     blocks.cards.current.board(dealerPosition, params, frontCardType, backCardType)
+  }
+
+  const winnerShow = (seatId = 0) => {
+    blocks.winners?.current?.getByIndex(seatId).show(true, '24.58K', false)
+  }
+
+  const winnerReset = () => {
+    blocks.winners?.current?.getAll().forEach(winner => winner.reset())
   }
 
   return (
@@ -177,6 +187,8 @@ export const GameDesk: React.FunctionComponent = () => {
           <TestButton onPress={() => boardCards()} title="Board P0" />
           <TestButton onPress={() => boardCards(1)} title="Board P1" />
           <TestButton onPress={resetDealCards} title="Reset" />
+          <TestButton onPress={() => winnerShow(1)} title="Winner Show" />
+          <TestButton onPress={winnerReset} title="Winner Reset" />
         </TestContainer>
       </UseCase>
   )

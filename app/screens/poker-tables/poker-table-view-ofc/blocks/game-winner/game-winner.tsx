@@ -1,8 +1,8 @@
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, ViewStyle } from 'react-native'
-import { animateTiming, Device, images } from '@utils'
-import { CustomFastText, CustomImage, CustomLottieView } from '@components'
+import React, { ForwardedRef, forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import Reanimated, { Easing, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { StyleProp, View, ViewStyle } from 'react-native'
+import { animateTiming, delay, Device } from '@utils'
+import { CustomLottieView, CustomReanimatedFastText } from '@components'
 import { styles } from './game-winner.styles'
 import { UseGamePoints } from '../../import/use-game-points'
 
@@ -18,134 +18,138 @@ export interface GameWinnerProps {
 
 export interface GameWinnerRef {
   show: (animate: boolean, amount: string, isLoser: boolean) => Promise<void>
-  hide: (animate: boolean) => Promise<void>
-  reset: (animate?: boolean) => Promise<void>
-  setPosition: (pos: GamePoint) => void
+  hide: () => void
+  reset: () => void
+  setPosition: (gamePoint: GamePoint) => void
 }
 
-interface AmountDataInterface {
+interface WinnerDataInterface {
   amount: string
   isLoser: boolean
+  animate: boolean
+  isLottieVisible: boolean
+  isAmountVisible: boolean
 }
 
-const DefaultAmountData: AmountDataInterface = { amount: '', isLoser: false }
-
-export interface WinnerAmountRef {
-  setAmountData: (data: AmountDataInterface) => void
-}
+const DefaultWinnerData: WinnerDataInterface = { amount: '', isLoser: false, animate: false, isLottieVisible: false, isAmountVisible: false }
 
 export interface WinnerAmountProps {
-
+  blocksNotInitialized: SharedValue<boolean>
+  point: GamePoint
+  amount: string | number
+  isLoser: boolean
+  animate: boolean
+  reset: () => void
 }
 
-const glowSource = images['image_winner_top_glow']
+const WinnerAmountComponent = (props: WinnerAmountProps) => {
+  const {
+    blocksNotInitialized,
+    point,
+    amount = '',
+    isLoser = true,
+    animate = false,
+    reset
+  } = props
 
-const WinnerAmount = forwardRef((props: WinnerAmountProps, ref: Ref<WinnerAmountRef>) => {
-  const [amountData, setAmountData] = useState<AmountDataInterface>(DefaultAmountData)
+  const visibility = useSharedValue(0, true)
 
-  useImperativeHandle(ref, () => ({ setAmountData }))
+  const amountStyle = useAnimatedStyle(() => {
+    const translateY = interpolate(visibility.value, [0, 1], [point.y, point.y - (49 * Device.tableScale)])
+    const opacity = interpolate(visibility.value, [0, 0.5, 1], [0, 1, 1])
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity,
+      transform: [
+        { translateX: point.x },
+        { translateY },
+        { scale: 0.9 },
+      ],
+    } : {
+      opacity,
+      translateX: point.x,
+      translateY,
+      scaleX: 0.9,
+      scaleY: 0.9,
+    }
+  }, [point])
 
-  if (!amountData.amount || amountData.amount === "0") return null
+  const showAmount = async () => {
+    visibility.value = 0
+    if (animate) {
+      await animateTiming(visibility, 1, { duration: DURATION_BLOCKS.WINNER_SHOW, easing: Easing.bezier(0.25, 0.1, 0.25, 1) })
+    } else {
+      visibility.value = 1
+      await delay(DURATION_BLOCKS.WINNER_SHOW)
+    }
+    await delay(DURATION_BLOCKS.WINNER_ANIMATION_DURATION)
+    await animateTiming(visibility, 0, { duration: DURATION_BLOCKS.WINNER_HIDE })
+    reset()
+  }
+
+  useEffect(() => {
+    showAmount()
+  }, [])
 
   return (
-    <CustomFastText style={[styles.AmountText, amountData.isLoser && styles.AmountTextLoser]}>{amountData.amount}</CustomFastText>
+    <CustomReanimatedFastText style={[amountStyle, styles.AmountText, isLoser && styles.AmountTextLoser]}>{amount}</CustomReanimatedFastText>
   )
-})
-
-export interface WinnerLottieRef {
-  setIsVisible: (visible: boolean) => void
 }
+
+const WinnerAmount = memo(WinnerAmountComponent)
 
 export interface WinnerLottieProps {
+  point: GamePoint
 }
 
-const WinnerLottie = forwardRef((props: WinnerLottieProps, ref: Ref<WinnerLottieRef>) => {
-  const [isVisible, setIsVisible] = useState(false)
-  useImperativeHandle(ref, () => ({ setIsVisible }))
+const WinnerLottieComponent = (props: WinnerLottieProps) => {
+  const { point } = props
 
-  if (!isVisible) return null
+  const lottieStyle = useMemo(() => {
+    return {
+      transform: [
+        { translateX: point.x },
+        { translateY: point.y - (14 * Device.tableScale) },
+        { scale: 0.75 },
+      ],
+    }
+  }, [point])
 
   return (
-    <>
-      <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} />
-      <CustomLottieView style={styles.LottieContainer} source={Lotties.Winner} autoPlay={true} loop={true} />
-    </>
+    <View style={[styles.Container, lottieStyle]} pointerEvents={'none'}>
+      <CustomLottieView style={styles.LottieContainer} speed={1.2} source={Lotties.WinnerNew} autoPlay={true} loop={true} />
+    </View>
   )
-})
+}
+
+const WinnerLottie = memo(WinnerLottieComponent)
 
 export const GameWinner = forwardRef((props: GameWinnerProps, ref: ForwardedRef<GameWinnerRef>) => {
   const { position, blocksNotInitialized } = props
 
-  const visibility = useSharedValue(0, true)
-
-  const winnerAmountRef = useRef<WinnerAmountRef>(null)
-  const winnerLottieRef = useRef<WinnerLottieRef>(null)
-
+  const [winnerData, setWinnerData] = useState<WinnerDataInterface>(DefaultWinnerData)
   const [point, setPoint] = useState<GamePoint>(position)
 
-  const containerStyle = useAnimatedStyle(() => {
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: visibility.value,
-      transform: [
-        { translateX: point.x },
-        { translateY: point.y - (14 * Device.tableScale) },
-        { scale: visibility.value * 0.9 },
-      ],
-    } : {
-      opacity: visibility.value,
-      translateX: point.x,
-      translateY: point.y - (14 * Device.tableScale),
-      scaleX: visibility.value * 0.9,
-      scaleY: visibility.value * 0.9,
-    }
-  }, [point])
-
-  const resetWinnerLottie = useRef(() => {
-    winnerLottieRef.current?.setIsVisible(false)
+  const reset = useRef(() => {
+    setWinnerData(DefaultWinnerData)
   }).current
 
   const show = useRef(async (animate: boolean, amount = '', isLoser = false) => {
-    // Any amount greater than zero will be considered as winning amount
-    const isWinningAmount = +amount > 0
-    visibility.value = 0
-
-    resetWinnerLottie()
-
-    winnerAmountRef.current?.setAmountData({ amount, isLoser })
-    if (isWinningAmount) {
-      winnerLottieRef.current?.setIsVisible(true)
-    }
-    await animateTiming(visibility, 1, animate && { duration: DURATION_BLOCKS.WINNER_SHOW })
-    await animateTiming(visibility, 0, { duration: DURATION_BLOCKS.WINNER_HIDE, delay: DURATION_BLOCKS.WINNER_ANIMATION_DURATION - DURATION_BLOCKS.WINNER_SHOW })
-    resetWinnerLottie()
-    winnerAmountRef.current?.setAmountData(DefaultAmountData)
+    const isAmountVisible = amount && amount !== "0"
+    const isLottieVisible = isAmountVisible && !isLoser
+    setWinnerData({ amount, isLoser, animate, isAmountVisible, isLottieVisible })
   }).current
 
-  const hideReset = useRef(async (animate: boolean, duration: number) => {
-    await animateTiming(visibility, 0, animate && { duration })
-    resetWinnerLottie()
-    winnerAmountRef.current?.setAmountData(DefaultAmountData)
+  const setPosition = useRef((gamePoint: GamePoint) => {
+    setPoint(gamePoint)
   }).current
 
-  const hide = useRef(async (animate: boolean) => {
-    hideReset(animate, DURATION_BLOCKS.WINNER_HIDE)
-  }).current
-
-  const reset = useRef(async (animate: boolean) => {
-    hideReset(animate, DURATION_BLOCKS.RESET)
-  }).current
-
-  const setPosition = useRef((pos: GamePoint) => {
-    setPoint(pos)
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide, reset, setPosition }))
+  useImperativeHandle(ref, () => ({ show, hide: reset, reset, setPosition }))
 
   return (
-    <Reanimated.View style={[styles.Container, containerStyle]} pointerEvents={'none'}>
-      <WinnerLottie ref={winnerLottieRef} />
-      <WinnerAmount ref={winnerAmountRef} />
-    </Reanimated.View>
+    <>
+      {winnerData.isLottieVisible && winnerData.animate ? <WinnerLottie point={point} /> : null}
+      {winnerData.isAmountVisible ? <WinnerAmount point={point} blocksNotInitialized={blocksNotInitialized} amount={winnerData.amount} isLoser={winnerData.isLoser} animate={winnerData.animate} reset={reset} /> : null}
+    </>
   )
 })
 

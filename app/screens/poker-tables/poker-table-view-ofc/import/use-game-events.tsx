@@ -187,11 +187,11 @@ export const useGameEvents = (
         blocks.cardTracker.current?.cardTrackerVisibility(false)
         blocks.timings.current?.getAll()?.forEach(timing => timing.hide())
         blocks.button.current?.setButtonType(PlayerButtonType.None)
+        blocks.winners.current?.getAll()?.forEach(winner => winner.reset())
 
         if (hardReset) {
           blocks.players.current?.getAll()?.forEach(player => player.setVisibility(false))
           blocks.players.current?.getAll()?.forEach(player => player.getSeat()?.setType(SeatType.None))
-          blocks.winners.current?.getAll()?.forEach(winner => winner.reset(false))
           blocks.dealer.current?.setVisibility(false, false)
           blocks.popupMessage.current?.hide()
           blocks.chatBubble.current?.getAll()?.forEach(bubble => bubble.hide())
