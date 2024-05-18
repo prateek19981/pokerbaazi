@@ -22,7 +22,10 @@ export const AllImages = [
   'fox_calm_greyscale',
   'fox_crying_greyscale',
   'shark_angry_greyscale',
-
+  'play_white_outline',
+  'info_white_outline',
+  'gift_white_outline',
+  'hand_history_white_outline',
   'rabbit_icon',
 
   // Poker Table
@@ -107,6 +110,10 @@ const getImageResource = (key: ImageType) => {
     case 'fox_calm_greyscale': return getSource(require('./others/fox-calm-greyscale.webp'))
     case 'fox_crying_greyscale': return getSource(require('./others/fox-crying-greyscale.webp'))
     case 'shark_angry_greyscale': return getSource(require('./others/shark-angry-greyscale.webp'))
+    case 'play_white_outline': return getSource(require('./others/play-white-outline.webp'))
+    case 'info_white_outline': return getSource(require('./others/info-white-outline.webp'))
+    case 'gift_white_outline': return getSource(require('./others/gift-white-outline.webp'))
+    case 'hand_history_white_outline': return getSource(require('./others/hand-history-white-outline.webp'))
 
     // Poker Table
     case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))

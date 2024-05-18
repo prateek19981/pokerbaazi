@@ -72,6 +72,11 @@ export const styles = StyleSheet.create({
     marginRight: 24
   } as ImageStyle,
 
+  IconImage: {
+    height: 20,
+    width: 20,
+  } as ImageStyle,
+
   Button: {
     flexDirection: 'row',
     paddingLeft: 24,

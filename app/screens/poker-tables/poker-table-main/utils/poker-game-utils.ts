@@ -1,7 +1,7 @@
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, TransactionType } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Alert, ViewStyle } from 'react-native'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { translate } from '@translate'
@@ -74,6 +74,25 @@ export const PokerGameUtils = {
       screen: 'DrawerMyInfo',
       params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
     })
+  },
+
+  handleOFPRewards: (navigation, store, initiationPoint = "",) => {
+    navigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain' })
+  },
+
+  handleOFPHowToPlay: (navigation, store, initiationPoint = "", ofcHowToPlayVideoUrl = '') => {
+    if (ofcHowToPlayVideoUrl) {
+      const navigationItem = {
+        redirectionType: REDIRECTION_TYPE.MODAL,
+        redirectionParams: {
+          redirectionUrl: 'FloatingVideo',
+          extraParams: {
+            videoUrl: ofcHowToPlayVideoUrl
+          }
+        }
+      }
+      deeplinkNavigate(navigation, navigationItem, store)
+    }
   },
 
   handleTransactions: (navigation, store, initiationPoint = "",) => {

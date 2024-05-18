@@ -18,7 +18,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
+import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { ThemeConfigData } from '../../../poker-modals'
@@ -34,13 +34,24 @@ interface ModalMenuOFCComponentProps {
   settingsRef: MutableRefObject<{ show: () => void }>
   themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
+  ofcHandHistoryRef: any
+  ofcRulesRef: any
   gameState: any
 }
 
 const DEBOUNCE_DELAY = 1000
 
 const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps> = memo((props) => {
-  const { activeTable, hide, settingsRef, themeRef, commonModalRef, gameState } = props
+  const {
+    activeTable,
+    hide,
+    settingsRef,
+    themeRef,
+    commonModalRef,
+    ofcHandHistoryRef,
+    ofcRulesRef,
+    gameState
+  } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -168,11 +179,6 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
   }
 
-  const onRewardsPress = async () => {
-    hide()
-    navigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain' })
-  }
-
   const handleSitoutNextHand = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState?.sitOutNextHand
@@ -186,19 +192,29 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
-  const onPressHowToPlay = () => {
+  const onOFPRewardsPress = useRef(async () => {
     hide()
-    const navigationItem = {
-      redirectionType: REDIRECTION_TYPE.MODAL,
-      redirectionParams: {
-        redirectionUrl: 'FloatingVideo',
-        extraParams: {
-          videoUrl: ofcHowToPlayVideoUrl
-        }
-      }
-    }
-    deeplinkNavigate(navigation, navigationItem, store)
-  }
+    await delay(MODAL_CLOSING_DURATION)
+    PokerGameUtils.handleOFPRewards(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
+  }).current
+
+  const onPressHowToPlay = useRef(async () => {
+    hide()
+    await delay(MODAL_CLOSING_DURATION)
+    PokerGameUtils.handleOFPHowToPlay(navigation, store, EVENT_INITIATIONS.TABLE_MENU, ofcHowToPlayVideoUrl)
+  }).current
+
+  const onOFPHandHistoryPress = useRef(async () => {
+    hide()
+    await delay(MODAL_CLOSING_DURATION)
+    ofcHandHistoryRef?.current?.show()
+  }).current
+
+  const onOFPRulesPress = useRef(async () => {
+    hide()
+    await delay(MODAL_CLOSING_DURATION)
+    ofcRulesRef?.current?.show()
+  }).current
 
   return (
     <View style={styles.Container}>
@@ -219,13 +235,6 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <CustomFastText style={styles.MenuItemText}>Back to Lobby</CustomFastText>
         </CustomTouchableOpacity>
-
-         {PokerGameUtils.showMenuLeaderboard(gameState) && store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled ? (
-          <CustomTouchableOpacity onPress={onRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'ofc-pineapple'} color={colors.palette.white} size={20} />
-            <CustomFastText style={styles.MenuItemText}>Rewards</CustomFastText>
-          </CustomTouchableOpacity>
-         ) : null}
 
         {gameState?.userSeated ? (
           <>
@@ -288,15 +297,26 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
             </CustomTouchableOpacity>
           </>
         ) : null}
-          <CustomTouchableOpacity
-            testID="game-table-how-to-play-ofp"
-            onPress={onPressHowToPlay}
-            style={styles.Button}
-            debounceDelay={DEBOUNCE_DELAY}
-          >
-            <Icon name={'more-about'} color={colors.palette.white} size={20} />
-            <CustomFastText style={styles.MenuItemText}>How to play OFP</CustomFastText>
+        <CustomTouchableOpacity testID="game-table-how-to-play-ofp" onPress={onOFPHandHistoryPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+          <CustomImage style={styles.IconImage} source={getImage('hand_history_white_outline')} />
+          <CustomFastText style={styles.MenuItemText}>Hand History</CustomFastText>
+        </CustomTouchableOpacity>
+        {PokerGameUtils.showMenuLeaderboard(gameState) && store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled ? (
+          <CustomTouchableOpacity onPress={onOFPRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+            <CustomImage style={styles.IconImage} source={getImage('gift_white_outline')} />
+            <CustomFastText style={styles.MenuItemText}>OFP Rewards</CustomFastText>
           </CustomTouchableOpacity>
+        ) : null}
+
+        <CustomTouchableOpacity testID="game-table-how-to-play-ofp" onPress={onPressHowToPlay} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+          <CustomImage style={styles.IconImage} source={getImage('play_white_outline')} />
+          <CustomFastText style={styles.MenuItemText}>Video Tutorial</CustomFastText>
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity testID="game-table-rules-ofp" onPress={onOFPRulesPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+          <CustomImage style={styles.IconImage} source={getImage('info_white_outline')} />
+          <CustomFastText style={styles.MenuItemText}>OFP Rules</CustomFastText>
+        </CustomTouchableOpacity>
 
         <Divider style={styles.Divider} />
 
@@ -352,7 +372,13 @@ export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { settings, theme, commonModal } = props.componentsRef || {}
+  const {
+    settings,
+    theme,
+    commonModal,
+    ofcHandHistory,
+    ofcRules
+  } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
   const [ofcMenuData, setOfcMenuData] = useState<OFCMenuDataInterface>(InitialOFCMenuData)
 
@@ -410,6 +436,8 @@ export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
         hide={hide}
         settingsRef={settings}
         themeRef={theme}
+        ofcHandHistoryRef={ofcHandHistory}
+        ofcRulesRef={ofcRules}
         commonModalRef={commonModal}
         gameState={ofcMenuData.gameState}
       />
