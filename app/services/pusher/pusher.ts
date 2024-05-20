@@ -155,7 +155,8 @@ export class PusherService implements IPubSubService {
           channel_name: channelName,
         }),
       })
-      const body = (await response.json()) as PusherAuthorizerResult
+      const apiResponse = await response.json()
+      const body = apiResponse?.response?.data as PusherAuthorizerResult
       Logger.log(`PUSHER: Authorizer Response ${JSON.stringify(body)}`)
       return body
     } catch (error) {

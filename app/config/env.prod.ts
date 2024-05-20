@@ -115,7 +115,7 @@ export const coreEnv = {
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
-    AUTH_ENDPOINT: 'https://026mrnma9i.execute-api.ap-south-1.amazonaws.com/PB-PROD-PUB-SUB-CHANNEL-AUTHORIZOR-LAMBDA'
+    AUTH_ENDPOINT: 'https://nxtgenapi.pokerbaazi.com/promotion/v1/leaderboard/pusher/auth'
   },
 
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config',
