@@ -133,7 +133,6 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
         <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />
-        <LobbyFreeStack.Screen name="DrawerAddEmail" component={Screens.DrawerAddEmail} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="HomeTourneySatelliteExplanation" component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="AppSettingsTheme" component={Screens.AppSettingsTheme} options={styles.baseModalConfig} />
         <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />

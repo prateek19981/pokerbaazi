@@ -32,6 +32,7 @@ export const makeStyles = (colors: any, isDark) =>
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontSize: 20,
       fontFamily: fonts.medium,
+      textAlign: 'center',
     } as TextStyle,
 
     TitleMarginStyle: {

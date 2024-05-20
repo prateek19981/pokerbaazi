@@ -1,7 +1,5 @@
-import { DEFAULT_FETCHING_STEPS, KycDocStatus, KycScreenComponentKey } from '@constants'
+import { DEFAULT_FETCHING_STEPS } from '@constants'
 import { subtractFromDate, TIME_HANDS } from '@utils'
-
-import { KYC_BUTTON } from '../../screens/drawer-kyc/kyc-status'
 
 export const defaultFilterValues = {
   blindsFrom: 0,
@@ -33,12 +31,6 @@ export const userInitialData = {
     appInstanceId: ''
   },
   addressProof: {
-    documents: {
-      documentType: '',
-      documentNumber: 0,
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
     address: {
       addressFirst: '',
       addressSecond: '',
@@ -49,11 +41,6 @@ export const userInitialData = {
       verificationStatus: 0,
       docUpdatedDate: '',
     },
-  },
-  panCard: {
-    panNumber: '',
-    verificationStatus: 0,
-    docUpdatedDate: '',
   },
   account: {
     accountHolderName: '',
@@ -83,43 +70,7 @@ export const userInitialData = {
       createAt: '',
     }
   },
-
-  kycUrl: {
-    url: '',
-    expiredOn: '',
-    message: ''
-  },
   kycStatus: true,
-  kycRemainingSteps: {
-    kycRemainingStep: 4,
-    kycStepStatus: '',
-    docDetails: {
-      address: {
-        documentNumber: '',
-        documentSubType: '',
-        documentStatus: '',
-        documentComment: ''
-      },
-      pan: {
-        documentNumber: '',
-        documentStatus: '',
-        documentComment: ''
-      },
-      bankDetails: {
-        accountNumber: '',
-        ifscCode: '',
-        documentStatus: '',
-        documentComment: '',
-        upi: '',
-        defaultMethod: '',
-        bankName: ''
-      }
-    },
-    message: '',
-    invoidFail: false,
-    activeMethod: '',
-    addressDocuments: []
-  },
   personalisedTargets: {},
   isPersonalisedTargetModalSeen: true,
   personalisedTargetModalData: {},
@@ -127,7 +78,6 @@ export const userInitialData = {
   isLoadingPersonalisedTargetTablePopupData: true,
   isModalDataLoading: true,
   totalCoins: '',
-  supportedDocuments: [],
   dailyLbWinnings: 0,
   lifetimeLbWinnings: 0,
   isLoadingProfileDetails: true,
@@ -135,35 +85,6 @@ export const userInitialData = {
   isUpdatingProfileDetails: false,
   isLoadingCoinsEnquiry: false,
   isPersonalisedTargetAvailable: false,
-  kycSteps: [
-    { title: 'Address', status: 'pending' },
-    { title: 'PAN Card', status: 'pending-next' },
-    { title: 'Bank Account', status: 'pending-next' },
-  ],
-  kycInfo: {
-    [KycScreenComponentKey.PAN]: {
-      isDisabled: false,
-      documentStatus: KycDocStatus.NOT_STARTED,
-      documentNumber: '',
-      documentComment: '',
-    },
-    [KycScreenComponentKey.ADDRESS]: {
-      isDisabled: false,
-      documentStatus: KycDocStatus.NOT_STARTED,
-      documentNumber: '',
-      documentSubType: '',
-      documentComment: '',
-    },
-    [KycScreenComponentKey.BANK]: {
-      isDisabled: false,
-      documentStatus: KycDocStatus.NOT_STARTED,
-      accountNumber: '',
-      ifscCode: '',
-      documentComment: '',
-      bankName: ''
-    },
-  },
-  kycButton: KYC_BUTTON.START,
   states: [],
   selectedStateName: '',
   ftdBonus: {
@@ -239,10 +160,4 @@ export const userInitialData = {
   isHyperKycFlowVisible: false,
   isKycDone: false,
   isPermissionPopupVisible: false,
-}
-
-export const KycStep = {
-  address: 0,
-  pan: 1,
-  bank: 2
 }

@@ -569,7 +569,6 @@ export const apiErrorConfig = {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "practiceChipsClaimFailed": "Unable to claim your practice chips. Please try again",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
-    "getKycRemainingStepsFailed": "Unable to fetch KYC status. Please try again or contact support",
     "getKycUrlFailed": "Failed to initiate your KYC request. Please try again or contact support",
     "emailVerificationFailed": "We could not verify your email address. Please try again or contact support",
     "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",

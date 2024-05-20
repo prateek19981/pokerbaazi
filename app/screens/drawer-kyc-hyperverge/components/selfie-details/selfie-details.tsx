@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomView, ReanimatedCarousel, CustomScrollView, CustomButton } from '@components'
+import { CustomButton, CustomImage, CustomScrollView, CustomText, CustomView, ReanimatedCarousel } from '@components'
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 

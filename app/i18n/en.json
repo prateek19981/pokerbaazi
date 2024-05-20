@@ -164,7 +164,6 @@
     "addCashDailyTransactionLimitExceeded": "Your daily deposit limit has exceeded",
     "addCashTransactionAmountLimitExceeded": "Your deposit amount per transaction has exceeded",
     "invalidCvv": "Invalid CVV",
-    "getKycRemainingStepsFailed": "Unable to fetch KYC status. Please try again or contact support",
     "userTicketFailed": "Unable to fetch data. Please try again or contact support",
     "cvvInfoHeader": "CVV NUMBER",
     "cvvInfoMessage": "The CVV/CVC is used to help validate that a genuine card is being used during a transaction. The credit card company uses those codes to verify that the person making this purchase actually has the credit card in their possession.\nWith a Visa or MasterCard the CVV/CVC is a three-digit security code printed on the back side of the card. On a American Express card, the number is four digits shown on the front of the card.",

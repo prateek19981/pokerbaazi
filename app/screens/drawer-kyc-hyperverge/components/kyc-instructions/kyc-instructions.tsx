@@ -1,21 +1,22 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import {
   CustomImage,
+  CustomLinearGradient,
   CustomLottieView,
+  CustomScrollView,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
   ReanimatedCarousel,
-  CustomScrollView,
-  CustomLinearGradient,
 } from '@components'
 import { Device, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-instructions.styles'
-import { View, AppState, AppStateStatus } from 'react-native'
+import { AppState, AppStateStatus, View } from 'react-native'
 import { Lotties } from '@assets'
+
 interface KycInstructionsProps {
   onClickLetsBegin: FunctionType
 }

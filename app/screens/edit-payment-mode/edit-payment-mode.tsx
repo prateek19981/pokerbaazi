@@ -15,7 +15,7 @@ import {
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { KycDocStatus, KycPaymentMethods } from '@constants'
+import { KYC_DOC_STATUS, KYC_PAYMENT_METHODS } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 
 import { CashierBankAccount } from './components/cashier-withdraw-bank-account'
@@ -65,7 +65,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   const bankAccountRef = useRef(null)
   const { upiStatus, upi, accountNumber, ifscCode } = account
 
-  const verifiedUpi = upiStatus === KycDocStatus.SUCCESS ? upi : ''
+  const verifiedUpi = upiStatus === KYC_DOC_STATUS.SUCCESS ? upi : ''
   const [upiValue, setUpiValue] = useState(verifiedUpi)
 
   const [fetchingUpi, setFetchingUpi] = useState(false)
@@ -125,7 +125,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_EDIT_CLICK, store.AuthStore, {
       payment_mode: selectedMode
     }, true, true)
-    if (selectedMode === KycPaymentMethods.BANK) {
+    if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       setIsLoading(true)
       const result = await bankAccountRef.current?.onEditSubmit()
       setIsLoading(false)
@@ -138,13 +138,13 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   }
 
   const onEditbank = useCallback(() => {
-    if (selectedMode === KycPaymentMethods.BANK) {
+    if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       unsavedChanges.current = true
       setButtonDisabled(bankAccountRef.current?.disableSubmit())
     }
   }, [])
 
-  const isUpi = selectedMode === KycPaymentMethods.UPI
+  const isUpi = selectedMode === KYC_PAYMENT_METHODS.UPI
 
   const title = isUpi ? 'Enter UPI ID' : "Enter Bank Account Details"
   return (
@@ -155,7 +155,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
 
         <CustomText style={styles.Heading}>{title}</CustomText>
 
-        {selectedMode === KycPaymentMethods.UPI ? (
+        {selectedMode === KYC_PAYMENT_METHODS.UPI ? (
           <CustomView style={styles.UpiContainer}>
             <BetterInput
               placeholder={'UPI ID'}

@@ -33,7 +33,7 @@ import {
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
-import { AccountStatus, DIALOG_STATE, KycDocStatus, KycPaymentMethods, TransactionType, WithdrawConfig, WithdrawType } from '@constants'
+import { ACCOUNT_STATUS, DIALOG_STATE, KYC_DOC_STATUS, KYC_PAYMENT_METHODS, TransactionType, WithdrawConfig, WithdrawType } from '@constants'
 
 import SummaryIcon from './assets/withdraw-summary.svg'
 import InstantWithdrawIcon from './assets/thurnder-bolt-icon.svg'
@@ -210,11 +210,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const showWithdrawUpiBadge = store.AppStaticConfigStore?.cashierConfig?.showWithdrawUpiBadge || false
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
 
-  const verifiedUpi = bankDetails?.upiStatus === KycDocStatus.SUCCESS ? bankDetails?.upi : ''
+  const verifiedUpi = bankDetails?.upiStatus === KYC_DOC_STATUS.SUCCESS ? bankDetails?.upi : ''
   const isDefaultMethodPending =
     bankDetails.defaultMethod === 'upi'
-      ? bankDetails?.upiStatus === AccountStatus.PENDING
-      : bankDetails?.bankStatus === AccountStatus.PENDING
+      ? bankDetails?.upiStatus === ACCOUNT_STATUS.PENDING
+      : bankDetails?.bankStatus === ACCOUNT_STATUS.PENDING
   const isInvalidBank = bankDetails?.defaultMethod === 'bank' && bankDetails?.invalidBank
 
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
@@ -232,7 +232,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
 
-  const isFTWUser = !(bankDetails?.upiStatus === AccountStatus.SUCCESS || bankDetails?.bankStatus === AccountStatus.SUCCESS)
+  const isFTWUser = !(bankDetails?.upiStatus === ACCOUNT_STATUS.SUCCESS || bankDetails?.bankStatus === ACCOUNT_STATUS.SUCCESS)
 
   useEffect(() => {
     if (isFTWUser && isTDSDialogOpen) {
@@ -397,7 +397,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdraw = async () => {
     Keyboard.dismiss()
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_ATTEMPT, store.AuthStore, { payment_mode: isUPIDefault() ? 'upi' : 'bank', amount: Number(withdrawalAmount) }, true, true)
-    if (AccountStatus.PENDING === bankDetails.bankStatus && AccountStatus.PENDING === bankDetails.upiStatus) {
+    if (ACCOUNT_STATUS.PENDING === bankDetails.bankStatus && ACCOUNT_STATUS.PENDING === bankDetails.upiStatus) {
       store.ToasterStore.showDialog({
         status: DIALOG_STATE.NONE,
         header: 'cashier.bothBankAndUpiPending',
@@ -921,13 +921,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   </CustomView>}
                 </CustomView>
 
-                {showWithdrawUpiBadge && !(verifiedUpi || bankDetails?.upiStatus === AccountStatus.PENDING) && (
+                {showWithdrawUpiBadge && !(verifiedUpi || bankDetails?.upiStatus === ACCOUNT_STATUS.PENDING) && (
                   <CustomView>
                     <Divider />
                     <LinkUpiTile
                       containerStyle={styles.LinkUpiTileContianer}
                       onActionPress={() =>
-                        navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
+                        navigation.navigate('CashierEditPaymentMode', { selectedMode: KYC_PAYMENT_METHODS.UPI, editing: false })
                       }
                       animated={true}
                     />

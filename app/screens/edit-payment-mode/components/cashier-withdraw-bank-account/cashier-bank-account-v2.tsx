@@ -8,12 +8,13 @@ import {
   SNACKBAR_STATUS,
   bankAccountConstraints,
   bankAccountDefaultForm,
-  formReducer, ToasterPriority, AccountPendingErrorCodes,
+  formReducer, ToasterPriority, ACCOUNT_PENDING_ERROR_CODES,
 } from '@constants'
 import { useStores } from '@models'
 
 import { makeStyles } from './cashier-bank-account-v2.styles'
 import { useTheme } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'KycBankAccount'
 
@@ -32,6 +33,7 @@ export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, 
   const { isEditable = false, defaultFormState, onEditFields } = props || {}
   const { account } = store.UserStore
   const { bankStatus: documentStatus } = account
+  const navigation = useNavigation()
 
   const cAccountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
@@ -88,7 +90,7 @@ export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, 
     })
     const kycResponse = await store.UserStore.initKyc(screenId, data || payload)
     if (kycResponse) {
-      if (kycResponse.code) {
+      if (kycResponse.code || kycResponse?.error) {
         store.ToasterStore.showSnackbar(
           {
             status: SNACKBAR_STATUS.ERROR,
@@ -96,9 +98,10 @@ export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, 
           },
           { translate: false, priority: ToasterPriority.HIGH },
         )
-        const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
+        const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
         if (isStatusPending) {
           await store.UserStore.getCashierRelatedData()
+          navigation && navigation.goBack()
         }
         return false
       } else if (kycResponse.message) {

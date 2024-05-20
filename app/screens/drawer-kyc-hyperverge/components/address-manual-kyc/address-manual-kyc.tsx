@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'

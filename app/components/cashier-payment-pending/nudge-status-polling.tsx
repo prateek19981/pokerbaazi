@@ -1,4 +1,4 @@
-import { AccountStatus, STATUS_POLLING_INTERVAL } from '@constants'
+import { ACCOUNT_STATUS, STATUS_POLLING_INTERVAL } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useEffect, useRef } from 'react'
@@ -13,7 +13,7 @@ const NudgeStatusPolling = observer(() => {
 
   const startPaymentStatusPolling = async () => {
 
-    if (timer.current || (account?.upiStatus !== AccountStatus.SUCCESS && account?.bankStatus !== AccountStatus.SUCCESS && withdrawTransactionIds.length > 0)) return null
+    if (timer.current || (account?.upiStatus !== ACCOUNT_STATUS.SUCCESS && account?.bankStatus !== ACCOUNT_STATUS.SUCCESS && withdrawTransactionIds.length > 0)) return null
     store.CashierStore.getPendingDepositsStatus()
     timer.current = setInterval(async () => {
       store.CashierStore.getPendingDepositsStatus()

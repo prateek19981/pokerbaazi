@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput } from '@components'
 import { TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
 import {
-  AccountErrorStatesErrorCodes,
-  AccountPendingErrorCodes,
+  ACCOUNT_ERROR_STATES_ERROR_CODES,
+  ACCOUNT_PENDING_ERROR_CODES,
   bankAccountConstraints,
   bankAccountDefaultForm,
   formReducer,
@@ -89,17 +89,17 @@ export const PaymentMethodDetails = observer(
       })
       updateUnsavedChanges({ accountNumber, ifscNumber })
       const kycResponse = await store.UserStore.initKyc(screenId, data || payload, true)
-      const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
-      if (!kycResponse?.code || isStatusPending) {
+      const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
+      if (!kycResponse?.code || !kycResponse?.error || isStatusPending) {
         await store.UserStore.getCashierRelatedData()
       }
       if (isStatusPending) {
         handelSlide(3)
         setLastAttemptStatusData({ status: PaymentStatusType.PENDING, mode: 'bank' })
-      } else if (AccountErrorStatesErrorCodes.includes(kycResponse.code)) {
+      } else if (ACCOUNT_ERROR_STATES_ERROR_CODES.includes(kycResponse.code)) {
         handelSlide(3)
         setLastAttemptStatusData({ status: PaymentStatusType.FAILED, mode: 'bank' })
-      } else if (kycResponse.code) {
+      } else if (kycResponse.code || kycResponse?.error) {
         store.ToasterStore.showSnackbar(
           {
             status: SNACKBAR_STATUS.ERROR,

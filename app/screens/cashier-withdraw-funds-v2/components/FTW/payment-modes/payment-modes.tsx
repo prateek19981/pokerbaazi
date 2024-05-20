@@ -8,7 +8,7 @@ import { makeStyles } from './payment-modes.styles'
 import { CashierEditPaymentMode } from '../edit-payment-mode'
 import { PaymentStatus } from '../payment-status/payment-status'
 import { WithdrawTypeModal, WithdrawTypeModalProps } from '../../withrawal-type'
-import { AccountStatus } from '@constants'
+import { ACCOUNT_STATUS } from '@constants'
 import { useStores } from '@models'
 import Verified from '../../../../withdraw-payment-mode/assets/verified.svg'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -49,7 +49,7 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
   const handelSlide = (index: number) => {
     setActiveSlide(index)
   }
-  const verifiedUpi = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(account.upiStatus) ? account.upi : ''
+  const verifiedUpi = [ACCOUNT_STATUS.SUCCESS, ACCOUNT_STATUS.PENDING].includes(account.upiStatus) ? account.upi : ''
 
   const renderData = [
     <>
@@ -66,7 +66,7 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
         animated={false}
         UpiIconContainerStyle={styles.UpiIconContainerStyle}
         iconWidth={32}
-        isUnderVerification={AccountStatus.PENDING === account.upiStatus}
+        isUnderVerification={ACCOUNT_STATUS.PENDING === account.upiStatus}
         RenderContent={
           <>
             <CustomText style={styles.ModeTitle}>{firstName + ' ' + lastName}</CustomText>
@@ -91,8 +91,8 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
         }}
         BankIconContainerStyle={styles.UpiIconContainerStyle}
         iconWidth={32}
-        bankIfscCode={AccountStatus.PENDING === account.bankStatus ? account.ifscCode : ''}
-        isUnderVerification={AccountStatus.PENDING === account.bankStatus}
+        bankIfscCode={ACCOUNT_STATUS.PENDING === account.bankStatus ? account.ifscCode : ''}
+        isUnderVerification={ACCOUNT_STATUS.PENDING === account.bankStatus}
         RenderContent={(
           <>
             <CustomText style={styles.ModeTitle}>{account.bankName}</CustomText>

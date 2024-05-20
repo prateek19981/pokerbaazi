@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 36 36">
-  <g id="tick-with-green-insides" transform="translate(-42 -418)">
-    <circle id="Ellipse_209" data-name="Ellipse 209" cx="18" cy="18" r="18" transform="translate(42 418)"
-            fill="#16a365"/>
-    <path id="done-white-check"
-          d="M36.563,18.563a18,18,0,1,1-18-18A18,18,0,0,1,36.563,18.563ZM16.48,28.093,29.835,14.739a1.161,1.161,0,0,0,0-1.642l-1.642-1.642a1.161,1.161,0,0,0-1.642,0L15.659,22.345,10.574,17.26a1.161,1.161,0,0,0-1.642,0L7.29,18.9a1.161,1.161,0,0,0,0,1.642l7.548,7.548a1.161,1.161,0,0,0,1.642,0Z"
-          transform="translate(41.437 417.438)" fill="#fff"/>
-  </g>
-</svg>

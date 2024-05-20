@@ -334,10 +334,6 @@ export const images = {
   'image_sng_heads_up_icon': getSource(require('../../screens/home-sit-and-go/assets/heads-up-icon.webp')),
   'image_sng_multi_way_icon': getSource(require('../../screens/home-sit-and-go/assets/multi-way-icon.webp')),
   'image_prize_ticket_icon': getSource(require('../../screens/home-sit-and-go/assets/prize-ticket/prize-ticket.png')),
-  'image_kyc_failed_alert_icon': getSource(require('../../screens/drawer-kyc/assets/failed-step-kyc.png')),
-  'image_kyc_pending_icon': getSource(require('../../screens/drawer-kyc/assets/pending.png')),
-  'image_kyc_pending_next_icon': getSource(require('../../screens/drawer-kyc/assets/pending-next-step.png')),
-  'image_kyc_done_icon': getSource(require('../../screens/drawer-kyc/assets/green-tick.png')),
   'image_exclusive_ribbon_icon': getSource(require('../../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
   'image_gift_card': getSource(require('../../screens/cashier-gift-card/assets/gift-card.webp')),
 
@@ -358,13 +354,6 @@ export const images = {
   'image_filter_upcoming': getSource(require('../../components/filter-buttons-new/assets/filter-icon-upcoming.webp')),
   'image_filter_buy_in': getSource(require('../../components/filter-buttons-new/assets/filter-icon-buy-in.webp')),
   'image_filter_my_tourney': getSource(require('../../components/filter-buttons-new/assets/filter-icon-my-tourney.webp')),
-
-  'image_kyc_header_bank_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-header-bank.png')),
-  'image_kyc_header_address_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-header-address.png')),
-  'image_kyc_header_pan_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
-  'image_kyc_form_pan_address_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
-  'image_kyc_form_bank_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
-  'image_payment_verified': getSource(require('../../screens/drawer-kyc-stepwise/assets/verified.webp')),
 
   'image_refer_invite_banner': getSource(require('../../screens/lobby-more-refer-a-friend/invite-banner/assets/refer-invite-banner.png')),
   'image_code_copy': getSource(require('../../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),

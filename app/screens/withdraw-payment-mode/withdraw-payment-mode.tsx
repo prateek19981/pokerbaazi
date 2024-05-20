@@ -19,7 +19,7 @@ import EditIcon from './assets/edit-icon.svg'
 import RedCross from './assets/red-cross.svg'
 import Verified from './assets/verified.svg'
 import { useStores } from '@models'
-import { AccountStatus, DIALOG_STATE, KycPaymentMethods } from '@constants'
+import { ACCOUNT_STATUS, DIALOG_STATE, KYC_PAYMENT_METHODS } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
 import { config } from '@config'
@@ -51,8 +51,8 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
   const bankAccountRef = useRef(null)
   const { upiStatus, bankStatus: documentStatus, upi, defaultMethod, accountNumber, bankName, ifscCode, bankUpdate, upiUpdate, invalidBank } = account
 
-  const verifiedUpi = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(upiStatus) ? upi : ''
-  const verifiedBankAccount = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(documentStatus) ? accountNumber : ''
+  const verifiedUpi = [ACCOUNT_STATUS.SUCCESS, ACCOUNT_STATUS.PENDING].includes(upiStatus) ? upi : ''
+  const verifiedBankAccount = [ACCOUNT_STATUS.SUCCESS, ACCOUNT_STATUS.PENDING].includes(documentStatus) ? accountNumber : ''
   const [upiValue, setUpiValue] = useState(verifiedUpi)
 
   const [selectedMode, setSelectedMode] = useState(defaultMethod)
@@ -168,7 +168,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     }, true, true)
 
     let payload
-    if (selectedMode === KycPaymentMethods.BANK) {
+    if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       setIsLoading(true)
       payload = {
         doc_type: 'bank',
@@ -215,11 +215,11 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     resetUpi()
   }
 
-  const isUpiUnderVerification = AccountStatus.PENDING === upiStatus
-  const isBankUnderVerification = AccountStatus.PENDING === documentStatus
+  const isUpiUnderVerification = ACCOUNT_STATUS.PENDING === upiStatus
+  const isBankUnderVerification = ACCOUNT_STATUS.PENDING === documentStatus
 
-  const isUpiUpdatePending = upiStatus === AccountStatus.SUCCESS && upiUpdate.upiStatus === AccountStatus.PENDING
-  const isBankUpdatePending = documentStatus === AccountStatus.SUCCESS && bankUpdate.bankStatus === AccountStatus.PENDING
+  const isUpiUpdatePending = upiStatus === ACCOUNT_STATUS.SUCCESS && upiUpdate.upiStatus === ACCOUNT_STATUS.PENDING
+  const isBankUpdatePending = documentStatus === ACCOUNT_STATUS.SUCCESS && bankUpdate.bankStatus === ACCOUNT_STATUS.PENDING
 
   const UpiSubtitle = verifiedUpi || withdrawalsUptoMessage
   const bankModeTitle = verifiedBankAccount ? bankName ? (bankName + ' ') : '' : '+ Add Bank Account Details'
@@ -233,7 +233,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           {!verifiedUpi ? (
             <LinkUpiTile
               containerStyle={styles.LinkUpiContainer}
-              onActionPress={() => navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })}
+              onActionPress={() => navigation.navigate('CashierEditPaymentMode', { selectedMode: KYC_PAYMENT_METHODS.UPI, editing: false })}
             />
           ) : (
             <Mode
@@ -252,9 +252,9 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                     dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
                   })
                 } else if (verifiedUpi) {
-                  setSelectedMode(KycPaymentMethods.UPI)
+                  setSelectedMode(KYC_PAYMENT_METHODS.UPI)
                 } else {
-                  navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
+                  navigation.navigate('CashierEditPaymentMode', { selectedMode: KYC_PAYMENT_METHODS.UPI, editing: false })
                 }
                 setButtonDisabled(false)
               }}
@@ -288,8 +288,8 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               }}
               disabled={upiDisabled}
               isUnderVerification={isUpiUnderVerification}
-              selected={selectedMode === KycPaymentMethods.UPI}
-              defaultMode={defaultMethod === KycPaymentMethods.UPI}
+              selected={selectedMode === KYC_PAYMENT_METHODS.UPI}
+              defaultMode={defaultMethod === KYC_PAYMENT_METHODS.UPI}
               showIntroducing={isUpiCollapsed && showWithdrawUpiBadge && !verifiedUpi}
             />
           )}
@@ -344,9 +344,9 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                   dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
                 })
               } else if (verifiedBankAccount) {
-                setSelectedMode(KycPaymentMethods.BANK)
+                setSelectedMode(KYC_PAYMENT_METHODS.BANK)
               } else {
-                navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.BANK, editing: false })
+                navigation.navigate('CashierEditPaymentMode', { selectedMode: KYC_PAYMENT_METHODS.BANK, editing: false })
               }
               setButtonDisabled(false)
               resetUpi()
@@ -380,12 +380,12 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               }
             }}
             editable={!isBankCollapsed}
-            selected={selectedMode === KycPaymentMethods.BANK}
-            defaultMode={defaultMethod === KycPaymentMethods.BANK}
+            selected={selectedMode === KYC_PAYMENT_METHODS.BANK}
+            defaultMode={defaultMethod === KYC_PAYMENT_METHODS.BANK}
             isUnderVerification={isBankUnderVerification}
           />
         </CustomView>
-        {invalidBank && selectedMode === KycPaymentMethods.BANK && <CustomView style={styles.InvalidBankAccountContainer}>
+        {invalidBank && selectedMode === KYC_PAYMENT_METHODS.BANK && <CustomView style={styles.InvalidBankAccountContainer}>
           <ErrorInfoIcon />
           <CustomText style={styles.InvalidBankAccountText}>{'Invalid bank account! Change bank account to proceed'}</CustomText>
         </CustomView>}
@@ -419,7 +419,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
         )}
       </CustomView>
 
-      {(defaultMethod !== selectedMode) && !(selectedMode === KycPaymentMethods.BANK && invalidBank) && (
+      {(defaultMethod !== selectedMode) && !(selectedMode === KYC_PAYMENT_METHODS.BANK && invalidBank) && (
         <CustomButton
           testID={'withdraw-payment-mode-change-default-button'}
           onPress={onProceed}

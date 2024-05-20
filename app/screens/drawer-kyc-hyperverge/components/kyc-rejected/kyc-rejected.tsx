@@ -2,7 +2,7 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomView, CustomScrollView, CustomButton } from '@components'
+import { CustomButton, CustomImage, CustomScrollView, CustomText, CustomView } from '@components'
 import { deeplinkNavigate, images, REDIRECTION_TYPE } from '@utils'
 import { useTheme } from '@theme'
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomView, CustomScrollView, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import {
   DATE_FORMAT,
   deeplinkNavigate,
@@ -17,7 +17,8 @@ import { useTheme } from '@theme'
 import { makeStyles } from './kyc-pending.styles'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { GAME_LIST_TYPE, addressTypeMap } from '@constants'
+import { ADDRESS_TYPE_MAP, GAME_LIST_TYPE } from '@constants'
+
 interface KycPendingProps {
   kycLastAttemptTime: string
 }
@@ -30,7 +31,7 @@ export const KycPending: React.FunctionComponent<KycPendingProps> = observer((pr
   const navigation = useNavigation()
   const { kycDocDetails } = store.UserStore
   const isTakingLonger = getDateDifferenceWithInputFormat(kycLastAttemptTime, null, TIME_HANDS.HOURS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) < -24
-  const activeAddressType = addressTypeMap[kycDocDetails.address.type]
+  const activeAddressType = ADDRESS_TYPE_MAP[kycDocDetails.address.type]
 
   return (
     <CustomScrollView contentContainerStyle={styles.KycPending}>

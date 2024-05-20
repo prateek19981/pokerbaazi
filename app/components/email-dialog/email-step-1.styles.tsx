@@ -12,6 +12,11 @@ export const makeStyles = (colors: any) =>
       paddingHorizontal: 16,
     } as ViewStyle,
 
+    HiddenInput: {
+      height: 0.01,
+      opacity: 0.01,
+    } as ViewStyle,
+
     Heading: {
       color: colors.palette.black212,
       fontSize: 16,

@@ -96,6 +96,7 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
       setVerificationState(2)
     }
   }
+  const handlePassword = () => {}
 
   return (
     <CustomView style={styles.DetailsContainer}>
@@ -121,6 +122,13 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
         autoFocus={false}
         editable={!isLoading}
       />
+      <CustomView style={styles.HiddenInput}>
+        <BetterInput
+          value={''}
+          secureTextEntry={true}
+          onChangeText={handlePassword}
+        />
+      </CustomView>
       <CustomButton
         onPress={onSubmit}
         title={'Send OTP'}

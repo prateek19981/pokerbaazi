@@ -1,35 +1,12 @@
-export enum KycStatus {
-  KYC_COMPLETED = 0,
-  ONLY_BANK_NOT_VERIFIED = 1,
-  BANK_AND_PAN_NOT_VERIFIED = 2,
-  ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 3,
-  EMAIL_ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 4,
-}
-
-export enum KycScreenComponentKey {
-  PAN = 'PAN',
-  ADDRESS = 'ADDRESS',
-  BANK = 'BANK'
-}
-
-export enum BonusReleaseDocType {
-  KYC = 'kyc',
-  PAN = 'pan',
-  AADHAR = 'aadhaar',
-  DRIVER_LICENCE = 'dl',
-  VOTER_ID = 'voter_id',
-  BANK = 'bank'
-}
-
-export enum AccountStatus {
+export enum ACCOUNT_STATUS {
   SUCCESS = 'success',
   PENDING = 'pending'
 }
 
-export const AccountPendingErrorCodes = [422338, 422314]
-export const AccountErrorStatesErrorCodes = [422353, 422354]
+export const ACCOUNT_PENDING_ERROR_CODES = [422338, 422314]
+export const ACCOUNT_ERROR_STATES_ERROR_CODES = [422353, 422354]
 
-export enum KycDocStatus {
+export enum KYC_DOC_STATUS {
   KYC_NOT_STARTED = 'not started',
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
@@ -39,54 +16,18 @@ export enum KycDocStatus {
   PENDING = 'review'
 }
 
-export const PanButtonAndErrorText = (status) => {
-  switch (status) {
-    case KycDocStatus.REJECTED:
-    case KycDocStatus.FAILED: return {
-      buttonText: 'Retry Pan Card Verification',
-      errorText: ''
-    }
-    case KycDocStatus.PENDING: return {
-      buttonText: 'Retry Pan Card Verification',
-      errorText: 'Your PAN verification is in-process.'
-    }
-    default: return {
-      buttonText: 'Submit PAN',
-      errorText: ''
-    }
-  }
-}
-
-export const AddressButtonAndErrorText = (status) => {
-  switch (status) {
-    case KycDocStatus.REJECTED:
-    case KycDocStatus.FAILED: return {
-      buttonText: 'Retry Address Verification',
-      errorText: ''
-    }
-    case KycDocStatus.PENDING: return {
-      buttonText: 'Retry Address Verification',
-      errorText: 'Your address verification is in-process.'
-    }
-    default: return {
-      buttonText: 'Submit Address proof',
-      errorText: ''
-    }
-  }
-}
-
 export const BankButtonAndErrorText = (status) => {
   switch (status) {
-    case KycDocStatus.REJECTED:
-    case KycDocStatus.FAILED: return {
+    case KYC_DOC_STATUS.REJECTED:
+    case KYC_DOC_STATUS.FAILED: return {
       buttonText: 'Retry Bank Verification',
       errorText: ''
     }
-    case KycDocStatus.PENDING: return {
+    case KYC_DOC_STATUS.PENDING: return {
       buttonText: 'Retry Bank Verification',
       errorText: 'Your bank details are being verified.'
     }
-    case KycDocStatus.UPDATE: return {
+    case KYC_DOC_STATUS.UPDATE: return {
       buttonText: 'VERIFY AND UPDATE BANK DETAILS',
       errorText: ''
     }
@@ -95,36 +36,6 @@ export const BankButtonAndErrorText = (status) => {
       errorText: ''
     }
   }
-}
-
-export const addressDefaultForm = {
-  inputValues: {
-    documentType: '',
-    documentNumber: '',
-    frontImageName: '',
-    backImageName: '',
-    dob: '',
-    stateName: ''
-  },
-  inputValidities: {
-    documentType: '',
-    documentNumber: '',
-    frontImageName: '',
-    backImageName: '',
-    dob: '',
-    stateName: ''
-  },
-}
-
-export const panCardDefaultForm = {
-  inputValues: {
-    panNumber: '',
-    frontImageName: '',
-  },
-  inputValidities: {
-    panNumber: '',
-    frontImageName: '',
-  },
 }
 
 export const bankAccountDefaultForm = {
@@ -157,62 +68,6 @@ export const formReducer = (state, action) => {
     inputValidities: updatedValidities,
   }
 }
-
-export const addressValidationConstraints = {
-  documentType: {
-    presence: {
-      allowEmpty: false,
-      message: '^Invalid document type',
-    },
-  },
-  stateName: {
-    presence: {
-      allowEmpty: false,
-      message: '^Invalid state name',
-    },
-  },
-  documentNumber: {
-    length: {
-      minimum: 10,
-      maximum: 17,
-      message: '^Invalid document number',
-    },
-  },
-  frontImageName: {
-    length: {
-      minimum: 1,
-      message: '^No front image loaded!',
-    },
-  },
-  backImageName: {
-    length: {
-      minimum: 1,
-      message: '^No back image loaded!',
-    },
-  },
-  dob: {
-    length: {
-      minimum: 8,
-      message: '^Invalid date of birth',
-    },
-  }
-}
-
-export const panNumberConstraints = {
-  panNumber: {
-    format: {
-      pattern: "([A-Z]){5}([0-9]){4}([A-Z]){1}$",
-      message: "^Invalid pan number"
-    }
-  },
-  frontImageName: {
-    length: {
-      minimum: 1,
-      message: '^No front image loaded!',
-    },
-  }
-}
-
 export const bankAccountConstraints = {
   accountNumber: {
     length: {
@@ -255,17 +110,7 @@ export const bankAccountConstraints = {
   },
 }
 
-export const uploadDocConstraints = {
-  maxSize: 5, // in Mb
-  validFormats: ['jpg', 'jpeg', 'png']
-}
-
-export const formErrors = {
-  biggerSizeImage: `File size is greater than ${uploadDocConstraints.maxSize} MB`,
-  invalidFileType: 'File type is not supported'
-}
-
-export enum KycPaymentMethods {
+export enum KYC_PAYMENT_METHODS {
   UPI = 'upi',
   BANK = 'bank',
 }
@@ -298,7 +143,7 @@ export enum KYC_FETCHING_TYPE {
   AADHAAR_FETCHED = 'aadhaarFetched',
 }
 
-export const AddressDocType = {
+export const ADDRESS_DOC_TYPE = {
   AADHAAR: 'Aadhaar',
   DL: 'DL',
   VOTER: 'Voter ID',
@@ -306,13 +151,13 @@ export const AddressDocType = {
   BANNED_USER: 'Address',
 }
 
-export const addressTypeMap = {
-  aadhar: AddressDocType.AADHAAR,
-  voter: AddressDocType.VOTER,
-  passport: AddressDocType.PASSPORT,
-  dl: AddressDocType.DL,
-  support: AddressDocType.BANNED_USER,
-  econsent: AddressDocType.BANNED_USER,
+export const ADDRESS_TYPE_MAP = {
+  aadhar: ADDRESS_DOC_TYPE.AADHAAR,
+  voter: ADDRESS_DOC_TYPE.VOTER,
+  passport: ADDRESS_DOC_TYPE.PASSPORT,
+  dl: ADDRESS_DOC_TYPE.DL,
+  support: ADDRESS_DOC_TYPE.BANNED_USER,
+  econsent: ADDRESS_DOC_TYPE.BANNED_USER,
 }
 
 export const DEFAULT_FETCHING_STEPS = {
@@ -347,4 +192,27 @@ export const FETCHING_FOR_BACK = {
 export const SELFIE_FETCHING_STEPS = {
   steps: [KYC_FETCHING_TYPE.SELFIE],
   loadingStep: 0,
+}
+
+export const ALL_SCREEN = {
+  MAIN_LOADING: 'main_loading',
+  LOADING: 'loading',
+  DONE: 'done',
+  REJECTED: 'rejected',
+  INSTRUCTION: 'instruction',
+  ADDRESS_OCR: 'address_ocr',
+  DIGILOCKER: 'digilocker',
+  BANNED_STATE: 'banned_state',
+  PAN_OCR: 'pan_ocr',
+  SELFIE_CAPTURE: 'selfie_capture',
+  PENDING: 'pending',
+}
+
+export enum SUPPORT_DOC_TYPE {
+  electricity_bill = 'Electricity Bill',
+  gas_connection = 'Gas Connection Copy',
+  water_bill = 'Water Bill',
+  broadband = 'Broadband/Postpaid Bill',
+  affidavit = 'Notarized Affidavit',
+  affidavit_rent_agreement = 'Notarized Affidavit + Rent Agreement (1 file)',
 }

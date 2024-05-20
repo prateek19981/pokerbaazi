@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomLottieView, CustomText, CustomView, CustomScrollView, CustomButton, EmailDialog } from '@components'
+import { CustomButton, CustomImage, CustomLottieView, CustomScrollView, CustomText, CustomView, EmailDialog } from '@components'
 import { images } from '@utils'
 import { useTheme } from '@theme'
 

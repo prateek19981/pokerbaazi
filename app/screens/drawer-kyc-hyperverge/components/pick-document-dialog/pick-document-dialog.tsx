@@ -1,7 +1,7 @@
 import React from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFilePicker, CustomImage, CustomText, CustomView, SwipeModal, CustomImagePicker, DocumentPicker } from '@components'
+import { CustomFilePicker, CustomImage, CustomImagePicker, CustomText, CustomView, DocumentPicker, SwipeModal } from '@components'
 import { images } from '@utils'
 import { useTheme } from '@theme'
 

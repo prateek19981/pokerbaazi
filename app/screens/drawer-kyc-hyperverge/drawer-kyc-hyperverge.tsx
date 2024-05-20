@@ -3,12 +3,12 @@ import { BackHandler, NativeEventSubscription, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, ScreenHeader, CustomTouchableOpacity, CustomImage, IconHeader } from '@components'
+import { CustomImage, CustomTouchableOpacity, IconHeader, LoadProgress, ScreenHeader } from '@components'
 
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
-import { DIALOG_STATE, HYPER_KYC_STATUS, KYC_WORKFLOWS } from '@constants'
+import { ALL_SCREEN, DIALOG_STATE, HYPER_KYC_STATUS, KYC_WORKFLOWS } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './drawer-kyc-hyperverge.styles'
@@ -21,7 +21,7 @@ import { SelfieDetails } from './components/selfie-details/selfie-details'
 import { KycCompletion } from './components/kyc-completion/kyc-completion'
 import { KycRejected } from './components/kyc-rejected/kyc-rejected'
 import { KycPending } from './components/kyc-pending/kyc-pending'
-import { BannedState } from './components/banned-state/banned-state'
+import { BannedState } from './components/banned-state'
 import { AddressManualKyc } from './components/address-manual-kyc/address-manual-kyc'
 import { UnableToFetchDialog } from './components/unable-to-fetch-dialog/unable-to-fetch-dialog'
 
@@ -105,9 +105,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
       }
 
       if (kycStatusData?.kycDocDetails?.email?.status !== 'verified') {
-        trackEventCleverTap(TRACK_EVENTS.KYC_INTRO_SCREEN_VIEWED, store?.AuthStore,
-          { source: store?.NavigationState.previousRouteName }
-        )
+        trackEventCleverTap(TRACK_EVENTS.KYC_INTRO_SCREEN_VIEWED, store?.AuthStore, { source: store?.NavigationState.previousRouteName })
       }
       setLoading(false)
     })()
@@ -188,19 +186,6 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     setIsLetsBegin(true)
   }
 
-  const ALL_SCREEN = {
-    MAIN_LOADING: 'main_loading',
-    LOADING: 'loading',
-    DONE: 'done',
-    REJECTED: 'rejected',
-    INSTRUCTION: 'instruction',
-    ADDRESS_OCR: 'address_ocr',
-    DIGILOCKER: 'digilocker',
-    BANNED_STATE: 'banned_state',
-    PAN_OCR: 'pan_ocr',
-    SELFIE_CAPTURE: 'selfie_capture',
-    PENDING: 'pending',
-  }
   const getKycScreenName = () => {
     let activeScreen = ALL_SCREEN.INSTRUCTION
     if (isLoading || !isMountedAndDataFetched) {

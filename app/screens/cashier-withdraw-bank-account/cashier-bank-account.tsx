@@ -10,7 +10,7 @@ import {
   bankAccountDefaultForm,
   BankButtonAndErrorText,
   formReducer,
-  KycDocStatus, AccountPendingErrorCodes,
+  KYC_DOC_STATUS, ACCOUNT_PENDING_ERROR_CODES,
 } from '@constants'
 import { useStores } from '@models'
 import { makeStyles } from './cashier-bank-account.styles'
@@ -70,7 +70,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     }
     return isValid
   }
-  const { errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
+  const { errorText } = BankButtonAndErrorText(isEditable ? KYC_DOC_STATUS.UPDATE : documentStatus)
   const onSuccess = () => {
     navigation.goBack()
   }
@@ -92,7 +92,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
+      const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
       if (isStatusPending) {
         await store.UserStore.getCashierRelatedData()
       }

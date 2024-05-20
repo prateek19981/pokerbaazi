@@ -6,7 +6,7 @@ import { BetterInput, CustomButton, CustomText, CustomTouchableOpacity, CustomVi
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { AccountErrorStatesErrorCodes, AccountPendingErrorCodes, KycDocStatus, KycPaymentMethods, SNACKBAR_STATUS } from '@constants'
+import { ACCOUNT_ERROR_STATES_ERROR_CODES, ACCOUNT_PENDING_ERROR_CODES, KYC_DOC_STATUS, KYC_PAYMENT_METHODS, SNACKBAR_STATUS } from '@constants'
 import { Device, getAppInstanceId, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { PaymentMethodDetails } from '../payment-method-details'
@@ -48,7 +48,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   const bankAccountRef = useRef(null)
   const { upiStatus, upi } = account
 
-  const verifiedUpi = upiStatus === KycDocStatus.SUCCESS ? upi : ''
+  const verifiedUpi = upiStatus === KYC_DOC_STATUS.SUCCESS ? upi : ''
   const [upiValue, setUpiValue] = useState(verifiedUpi || formState.upi)
 
   const [fetchingUpi, setFetchingUpi] = useState(false)
@@ -97,7 +97,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     }
     setIsLoading(true)
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload, true)
-    const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
+    const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
     if (!kycResponse?.code || isStatusPending) {
       await store.UserStore.getCashierRelatedData()
     }
@@ -105,10 +105,10 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     if (isStatusPending) {
       handelSlide(3)
       setLastAttemptStatusData({ status: PaymentStatusType.PENDING, mode: 'upi' })
-    } else if (AccountErrorStatesErrorCodes.includes(kycResponse.code)) {
+    } else if (ACCOUNT_ERROR_STATES_ERROR_CODES.includes(kycResponse.code)) {
       handelSlide(3)
       setLastAttemptStatusData({ status: PaymentStatusType.FAILED, mode: 'upi' })
-    } else if (kycResponse.code) {
+    } else if (kycResponse.code || kycResponse?.error) {
       store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse?.message }, { translate: false })
     } else {
       handelSlide(3)
@@ -119,7 +119,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
 
   const onProceedFunction = async () => {
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_EDIT_CLICK, store.AuthStore, { payment_mode: selectedMode }, true, true)
-    if (selectedMode === KycPaymentMethods.BANK) {
+    if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       setIsLoading(true)
       await bankAccountRef.current?.onEditSubmit()
       setIsLoading(false)
@@ -129,20 +129,20 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   }
 
   const onEditBank = useCallback(() => {
-    if (selectedMode === KycPaymentMethods.BANK) {
+    if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       unsavedChanges.current = true
       setButtonDisabled(bankAccountRef.current?.disableSubmit())
     }
   }, [])
 
-  const isUpi = selectedMode === KycPaymentMethods.UPI
+  const isUpi = selectedMode === KYC_PAYMENT_METHODS.UPI
 
   const title = isUpi ? 'Enter UPI ID' : 'Enter Bank Account Details'
   return (
     <CustomView style={styles.Container}>
       <CustomText style={styles.Heading}>{title}</CustomText>
 
-      {selectedMode === KycPaymentMethods.UPI ? (
+      {selectedMode === KYC_PAYMENT_METHODS.UPI ? (
         <CustomView style={styles.UpiContainer}>
           <BetterInput
             placeholder={'UPI ID'}

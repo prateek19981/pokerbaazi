@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated'
-import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, CustomScrollView, CustomLottieView } from '@components'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { CustomImage, CustomLottieView, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { DATE_FORMAT, deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 
@@ -11,7 +11,7 @@ import Collapsible from 'react-native-collapsible'
 import { useStores } from '@models'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { formatDate } from '@baazi-games/js-common-utils/src/date'
-import { HYPER_KYC_STATUS, addressTypeMap, AddressDocType, KycDocStatus } from '@constants'
+import { ADDRESS_DOC_TYPE, ADDRESS_TYPE_MAP, HYPER_KYC_STATUS, KYC_DOC_STATUS, SUPPORT_DOC_TYPE } from '@constants'
 import { AppState, AppStateStatus, Linking } from 'react-native'
 import { Lotties } from '@assets'
 
@@ -19,15 +19,6 @@ interface KycCompletionProps {
   onClickSkip?: FunctionType
   isShowingFromMyInfo?: boolean
   isOpenedFromMyInfoAfterKYC?: boolean
-}
-
-export enum supportDocType {
-  electricity_bill = 'Electricity Bill',
-  gas_connection = 'Gas Connection Copy',
-  water_bill = 'Water Bill',
-  broadband = 'Broadband/Postpaid Bill',
-  affidavit = 'Notarized Affidavit',
-  affidavit_rent_agreement = 'Notarized Affidavit + Rent Agreement (1 file)',
 }
 
 export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observer((props) => {
@@ -53,7 +44,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
     }
   }, [])
 
-  const activeAddressType = addressTypeMap[address.type]
+  const activeAddressType = ADDRESS_TYPE_MAP[address.type]
 
   const [isAddressCollapsed, setIsAddressCollapsed] = useState(false)
   const addressAnimation = useSharedValue(180)
@@ -85,6 +76,20 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
     }
   }
 
+  const handleDocRedirection = async () => {
+    const supported = await Linking.canOpenURL(address.docUrl)
+    if (supported) {
+      deeplinkNavigate(
+        navigation,
+        {
+          redirectionType: REDIRECTION_TYPE.WEBLINK,
+          redirectionParams: { redirectionUrl: address.docUrl, browserRedirection: 'external' },
+        },
+        store,
+      )
+    }
+  }
+
   useEffect(() => {
     setShowConfettiLottie(true)
     let timeoutID = null
@@ -97,25 +102,25 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
   }, [])
   const getHeaderComponent = () => {
     switch (activeAddressType) {
-      case AddressDocType.PASSPORT:
+      case ADDRESS_DOC_TYPE.PASSPORT:
         return (
           <CustomView style={[styles.DocCardHeaderStyle, styles.DocPassportCardHeaderStyle]}>
             <CustomImage source={images['image_kyc_passport_head']} style={styles.PassportStyle} />
           </CustomView>
         )
-      case AddressDocType.DL:
+      case ADDRESS_DOC_TYPE.DL:
         return (
           <CustomView style={[styles.DocCardHeaderStyle, styles.DocDLCardHeaderStyle]}>
             <CustomText style={styles.DlHeaderTitle}>Transport Department Govt. of India</CustomText>
           </CustomView>
         )
-      case AddressDocType.VOTER:
+      case ADDRESS_DOC_TYPE.VOTER:
         return (
           <CustomView style={styles.DocCardHeaderStyle}>
             <CustomImage source={images['image_kyc_voter_card_head']} style={styles.VoterIdStyle} />
           </CustomView>
         )
-      case AddressDocType.AADHAAR:
+      case ADDRESS_DOC_TYPE.AADHAAR:
       default:
         return (
           <CustomView style={styles.DocCardHeaderStyle}>
@@ -184,25 +189,16 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
             </Animated.View>
           </CustomTouchableOpacity>
           <Collapsible collapsed={isAddressCollapsed}>
-            {activeAddressType === AddressDocType.BANNED_USER ? (
-              <CustomTouchableOpacity
-                onPress={async () => {
-                  const supported = await Linking.canOpenURL(address.docUrl)
-                  if (supported) {
-                    Linking.openURL(address.docUrl)
-                  }
-                }}
-                style={styles.BannedRow}
-              >
+            {activeAddressType === ADDRESS_DOC_TYPE.BANNED_USER ? (
+              <CustomTouchableOpacity onPress={handleDocRedirection} style={styles.BannedRow}>
                 <CustomText
                   style={[styles.BannedDocText, address.supportDocType === 'affidavit_rent_agreement' && styles.DocNameLargeText]}
                 >
-                  {address.type === 'support' ? supportDocType[address.supportDocType] : 'E-Consent'}
+                  {address.type === 'support' ? SUPPORT_DOC_TYPE[address.supportDocType] : 'E-Consent'}
                 </CustomText>
                 <CustomView style={styles.BannedUploadBox}>
                   <CustomImage source={images['image_kyc_download_icon']} style={styles.BannedUploadIcon} />
                 </CustomView>
-
               </CustomTouchableOpacity>
             ) : (
               <CustomView style={styles.DocCardStyle}>
@@ -283,7 +279,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
         )}
       </CustomView>
 
-      {!(bankDetails?.upiStatus === KycDocStatus.SUCCESS || bankDetails?.bankStatus === KycDocStatus.SUCCESS) && (
+      {!(bankDetails?.upiStatus === KYC_DOC_STATUS.SUCCESS || bankDetails?.bankStatus === KYC_DOC_STATUS.SUCCESS) && (
         <>
           <CustomImage source={images['image_kyc_bank_icon']} style={styles.BankIconStyle} />
           <CustomText style={styles.BankIconText}>{'Add your bank account details to make unlimited withdrawals.'}</CustomText>
