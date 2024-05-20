@@ -1,5 +1,5 @@
 import { palette } from '../palette'
-import { Device } from '@utils'
+import { Device } from '@baazi-games/rn-utils-device'
 import { pokerTableColors } from './poker-table/colors.pokertable'
 
 const colorsSchool = Device.isSchool ? require('./school/colors.school').colors : {}

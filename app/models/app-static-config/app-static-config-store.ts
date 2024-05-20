@@ -71,12 +71,14 @@ import { pokerTvConfig } from './poker-tv-config'
 import { facebookPictureConfig } from './facebook-picture-config'
 import { ofcGameConfig } from './ofc-game-config'
 import { ofcRewardsConfig } from './ofc-rewards-config'
+import { appReviewConfig } from './app-review-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
   allinOrFoldGameConfig,
   apiErrorConfig,
   appInboxConfig,
+  appReviewConfig,
   baseHomeConfig: {
     homeConfig,
     homeBanners: {},
@@ -164,6 +166,8 @@ const staticConfigActions = (self) => ({
         self.homeFaqConfig = data.homeFaqConfig || AppStaticConfigData.homeFaqConfig
         self.supportConfig = data.supportConfig || AppStaticConfigData.supportConfig
         self.appInboxConfig = data.appInboxConfig || AppStaticConfigData.appInboxConfig
+
+        if (data.appReviewConfig) self.appReviewConfig = data.appReviewConfig
 
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
@@ -356,6 +360,7 @@ export const AppStaticConfigModel = types
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
     allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
     appInboxConfig: types.frozen<any>(AppStaticConfigData.appInboxConfig),
+    appReviewConfig: types.frozen<any>(AppStaticConfigData.appReviewConfig),
     apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     appTheme: types.optional(
       types.enumeration(Object.values(AppTheme)),

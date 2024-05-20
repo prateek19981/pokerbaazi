@@ -507,6 +507,9 @@ export const TRACK_EVENTS = {
   TABLE_OFP_REWARDS_CLICKED: 'table_ofp_rewards_clicked',
   TABLE_OFP_REWARDS_NUDGE_TRIGGERED: 'table_ofp_rewards_nudge_triggered',
 
+  APP_STORE_REVIEW_SELECTED: 'app_store_review_selected',
+  APP_STORE_GIVE_FEEDBACK_SELECTED: 'app_store_give_feedback_selected',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
