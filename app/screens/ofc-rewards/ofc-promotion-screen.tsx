@@ -136,10 +136,12 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
               }, '')
               .slice(0, -1),
           })
-          navigation.goBack()
+          navigation.navigate('OfcPromotionScreen', { selectedCategory: selectedRedeemCategory })
         },
       })
-      await fetchDetail(selectedRedeemCategory || selectedCategory)
+      if (selectedCategory === selectedRedeemCategory) {
+        await fetchDetail(selectedRedeemCategory || selectedCategory)
+      }
       updateLoaderValue(false)
     }
     else {

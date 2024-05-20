@@ -39,18 +39,17 @@ export const StakesTopNavigator: React.FunctionComponent<StakesTopNavigatorProps
     if (category) {
       updateLoaderValue(true)
       const promotionsResponse = await fetchPromotionsDetail(category)
-      const coins = promotionsResponse.msg.coinBalance
-      const slab = getSlabsValue(promotionsResponse.msg.slabsList)
-      const stakeCategory = category
-      trackEventCleverTap(TRACK_EVENTS.OFCM_TAB_CLICKED, store.AuthStore, {
-        coins,
-        slabs: slab,
-        stake_category: stakeCategory,
-      })
       if (promotionsResponse?.msg) {
         updatePromotionData(promotionsResponse.msg)
         updateLoaderValue(false)
-
+        const coins = promotionsResponse.msg.coinBalance
+        const slab = getSlabsValue(promotionsResponse.msg.slabsList)
+        const stakeCategory = category
+        trackEventCleverTap(TRACK_EVENTS.OFCM_TAB_CLICKED, store.AuthStore, {
+          coins,
+          slabs: slab,
+          stake_category: stakeCategory,
+        })
       }
     }
   }

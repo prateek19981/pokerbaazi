@@ -35,7 +35,7 @@ interface OfcPromotionsDataResponse {
   }[]
 }
 
-export const AllOfcScreen = () => {
+export const AllOfcScreen = (props) => {
   const { colors } = useTheme()
   const navigation = useNavigation()
   const store = useStores()
@@ -52,9 +52,15 @@ export const AllOfcScreen = () => {
   const lottieRef = useRef<CustomLottieViewRef>(null)
 
   const styles = makeStyles(colors)
+  const { goBackRouteParams, goBackRoute } = props?.route?.params || {}
 
   const onBackButtonPress = () => {
-    navigation.goBack()
+    if (goBackRoute) {
+      navigation.goBack()
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
   }
 
   const onPressLifetimeCashback = () => {
