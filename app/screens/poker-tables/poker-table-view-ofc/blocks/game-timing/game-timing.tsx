@@ -82,6 +82,8 @@ export const GameTimingsComponent = memo(
 
     const show = useRef((milliseconds: number, callback: (value: number) => void) => {
 
+      if (!milliseconds) return
+
       const endingTimestamp = Date.now() + milliseconds
       let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
 

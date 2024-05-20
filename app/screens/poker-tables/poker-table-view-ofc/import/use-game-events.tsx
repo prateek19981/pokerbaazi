@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { ErrorHandler, Logger, AvailableEvent, HAND_STRENGTH, HandStrength, OpenFaceEvents, TIMER_STATE, PlayerStatusType } from '@services'
+import { AvailableEvent, ErrorHandler, HAND_STRENGTH, HandStrength, Logger, OpenFaceEvents, PlayerStatusType, TIMER_STATE } from '@services'
 import { UseGamePoints } from './use-game-points'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { UseGameBlocks } from './use-game-blocks'
@@ -144,6 +144,10 @@ export const useGameEvents = (
   const handleMain = useCallback<(event: keyof AvailableEvent, params: any) => any>(
     (event, params): void => {
       Logger.log('OFC Frontend Event - ' + event + ' params - ', JSON.stringify(params))
+
+      if (!table.initialized && ![OpenFaceEvents.TableInit, OpenFaceEvents.Reset].includes(event)) {
+        return
+      }
 
       const shiftSeats = async (seatId: number) => {
         if (seatId === undefined || seatId === null || seatId < 0) {
@@ -585,6 +589,11 @@ export const useGameEvents = (
           sharedComponents.ofcMenu.current?.hide()
         }
       }
+
+      else if (event === OpenFaceEvents.TableReInit) {
+        table.setInitialized(false)
+      }
+
     },
   [table],
   )
