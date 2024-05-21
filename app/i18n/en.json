@@ -1272,7 +1272,7 @@
     "lessBalance": "Your balance is less than minimum buying amount",
     "somethingWentWrong": "Something went wrong!",
     "autoReadyPending": "Auto ready is pending",
-    "cardsRevealingShortly": "Cards will be revealed shortly",
+    "cardsRevealingShortly": "Waiting for other players to play their hand",
     "cardArrangeError": "Cards not arranged, Please try again",
     "ready": "Ready",
     "confirm": "Confirm"

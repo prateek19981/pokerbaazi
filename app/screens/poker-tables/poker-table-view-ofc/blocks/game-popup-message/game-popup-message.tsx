@@ -4,7 +4,7 @@ import { styles } from './game-popup-message.styles'
 import { CustomFastText } from '@components'
 
 export interface GamePopupMessageRef {
-  show: (message: string) => void
+  show: (message: string, autoHide?: boolean) => void
   hide: () => void
 }
 
@@ -25,10 +25,10 @@ const GamePopupMessageComponent = forwardRef((props: GamePopupMessageProps, ref:
     }
   }, [message])
 
-  const show = useRef((message: string) => {
+  const show = useRef((message: string, autoHide = true) => {
     if (message) {
       setMessage(message)
-      if (!timerRef.current) {
+      if (!timerRef.current && autoHide) {
         timerRef.current = setTimeout(hide, 2500)
       }
     }

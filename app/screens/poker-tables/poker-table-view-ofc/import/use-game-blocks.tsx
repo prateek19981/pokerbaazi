@@ -201,7 +201,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
   }).current
 
   const dragBeginCallback = useRef(() => {
-    blocks.popupMessage.current.show(translate('ofc.cardsRevealingShortly'))
+    blocks.popupMessage.current.show(translate('ofc.cardsRevealingShortly'), false)
   }).current
 
   const onPlayerImagePress = useCallback((seatId, lbRank = 0) => {

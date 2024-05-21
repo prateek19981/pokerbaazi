@@ -13,6 +13,7 @@ import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
+import { translate } from '@translate'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -592,6 +593,14 @@ export const useGameEvents = (
 
       else if (event === OpenFaceEvents.TableReInit) {
         table.setInitialized(false)
+      }
+
+      else if (event === OpenFaceEvents.ShowDelayedCardReveal) {
+        if (params.show) {
+          blocks.popupMessage.current?.show(translate('ofc.cardsRevealingShortly'), false)
+        } else {
+          blocks.popupMessage.current?.hide()
+        }
       }
 
     },
