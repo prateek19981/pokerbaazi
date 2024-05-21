@@ -98,7 +98,7 @@
     "mobx-react-lite": "4.0.6",
     "mobx-state-tree": "5.4.1",
     "moment": "2.30.1",
-    "plotline-engage": "4.2.8",
+    "plotline-engage": "^4.3.9",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-native": "0.70.14",
