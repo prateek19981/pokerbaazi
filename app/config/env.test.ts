@@ -46,7 +46,7 @@ export const coreEnv = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/v3/',
+    baseUrl: 'https://devbaazi.alphabetabox.com/miniBanner/v3/',
     configFileName: 'miniBanner.json',
     timeout: 15000,
   },
@@ -80,7 +80,7 @@ export const coreEnv = {
   },
 
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
+    baseUrl: 'https://devbaazi.alphabetabox.com/miniBanner/',
     configFileName: 'mSite.json',
     timeout: 15000,
   },

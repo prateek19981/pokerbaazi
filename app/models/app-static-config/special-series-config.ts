@@ -9,7 +9,7 @@ export const specialSeriesConfig = {
           {
             name: 'Tournament',
             buttonText: 'Tournament',
-            imageUri: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/banner/images/01182023161748581c.webp',
+            imageUri: 'https://devbaazi.alphabetabox.com/banner/images/01182023161748581c.webp',
             redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'TOURNAMENT',
@@ -25,7 +25,7 @@ export const specialSeriesConfig = {
           {
             name: 'Tournament',
             buttonText: 'Tournament',
-            imageUri: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/banner/images/01182023161748581c.webp',
+            imageUri: 'https://devbaazi.alphabetabox.com/banner/images/01182023161748581c.webp',
             redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'TOURNAMENT',
@@ -41,11 +41,11 @@ export const specialSeriesConfig = {
         isHorizontal: false,
         items: [
           {
-            imageUri: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/banner/images/08082022174253554i.webp',
+            imageUri: 'https://devbaazi.alphabetabox.com/banner/images/08082022174253554i.webp',
             videoId: 'JEsdjKuCc8I'
           },
           {
-            imageUri: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/banner/images/01182023161748581c.webp',
+            imageUri: 'https://devbaazi.alphabetabox.com/banner/images/01182023161748581c.webp',
             videoId: 'hRj3dsWvfOA'
           }
         ]

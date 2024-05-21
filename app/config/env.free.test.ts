@@ -7,7 +7,7 @@ export const envFree = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/miniBanner/v3/free/',
+    baseUrl: 'https://devbaazi.alphabetabox.com/miniBanner/v3/free/',
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },

@@ -25,7 +25,7 @@ export const envSchool = {
   SCHOOL_API: 'https://vidyalaya.alphabetabox.com/qa/v1',
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/pokerSchoolAllApps/',
+    baseUrl: 'https://devbaazi.alphabetabox.com/pokerSchoolAllApps/',
     configFileName: 'miniBanner.json',
     timeout: 5000,
   },
