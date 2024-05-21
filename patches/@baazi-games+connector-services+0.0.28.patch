@@ -976,3 +976,15 @@ index 0ac2eb8..fc7aa7f 100644
  }
  
  export default {
+diff --git a/node_modules/@baazi-games/connector-services/utils/gamestate-ofc.ts b/node_modules/@baazi-games/connector-services/utils/gamestate-ofc.ts
+index dab70ad..0c35ee5 100644
+--- a/node_modules/@baazi-games/connector-services/utils/gamestate-ofc.ts
++++ b/node_modules/@baazi-games/connector-services/utils/gamestate-ofc.ts
+@@ -127,7 +127,6 @@ export class GameStateOFC {
+       autoReady: false,
+       fantasy: {},
+       isTableActive: false,
+-      chatMessages: [],
+       pointValue: 0,
+       userSeats: [],
+     }
