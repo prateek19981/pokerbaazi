@@ -132,7 +132,7 @@ index 5852d93..3e646c9 100644
    return result
  }
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
-index 1e2039e..9b8d601 100644
+index 1e2039e..1de56f8 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
 @@ -6,11 +6,15 @@ import {
@@ -196,13 +196,68 @@ index 1e2039e..9b8d601 100644
      })
  
      playerTurn.push({
-@@ -176,9 +191,48 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+@@ -176,9 +191,10 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
        isExtraTimer: timerState === TIMER_STATE.EXTRA_TIMER
      })
  
 -    statuses.push({ type: PlayerStatusType.ExtraTime, seatId, show: isStartTimer && timerState === TIMER_STATE.EXTRA_TIMER })
 -    statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: isStartTimer && timerState === TIMER_STATE.DISCONNECTED_TIMER })
 -    statuses.push({ type: PlayerStatusType.Disconnected, seatId, show: this.parseBool(detail.isDisconnect) })
++    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
++      seatId,
++      show: isFantasy && !isPlayer
++    })
+ 
+     if (isPlayer) {
+       if (isShiftSeats) {
+@@ -204,23 +220,8 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+         this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
+       }
+ 
+-    } else {
+-      statuses.push({
+-        seatId,
+-        type: PlayerStatusType.WaitingReady,
+-        show: this.parseBool(detail.readyButton),
+-      })
+-      if (isFantasy) {
+-        this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
+-      }
+     }
+ 
+-    statuses.push({
+-      type: PlayerStatusType.SittingOut,
+-      seatId: this.parseInt(detail.seatIndex),
+-      show: this.parseBool(detail.isSitOut),
+-    })
+-
+     const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+       const hand = handDetails[type]
+       if (response.winnerDeclared) {
+@@ -297,20 +298,56 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+     joined: position >= 0,
+   }
+ 
+-  const tableInfo: TableInit = {
+-    fantasyGroupId: this.parseInt(table.fantasyGroup),
+-    tableName: this.parseString(table.tableName),
+-    gamePoints: this.parseFloat(table.pointValue)
+-  }
+-
+   this.fireAnimationEvent(OpenFaceEvents.WaitingList, event)
+   this.fireAnimationEvent(OpenFaceEvents.Players, players)
+   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
+-  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
+   this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
+   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
+-  this.fireAnimationEvent(OpenFaceEvents.TableInit, tableInfo)
++
++  for (const detail of playerDetails) {
++    const seatId = this.parseInt(detail.seatIndex)
++    const timerState = this.parseInt(detail.timerState)
++    const isStartTimer = this.parseBool(detail.isStartTimer)
++
 +    let badgeStatus: PlayerBadgeStatus
 +    let cellBadgeStatus: PlayerCellBadgeStatus
 +    let sitoutStatus: PlayerSitoutStatus
@@ -240,56 +295,7 @@ index 1e2039e..9b8d601 100644
 +    this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
 +    this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, sitoutStatus)
 +    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, cellBadgeStatus)
-+
-+    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
-+      seatId,
-+      show: isFantasy && !isPlayer
-+    })
- 
-     if (isPlayer) {
-       if (isShiftSeats) {
-@@ -204,23 +258,8 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
-         this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
-       }
- 
--    } else {
--      statuses.push({
--        seatId,
--        type: PlayerStatusType.WaitingReady,
--        show: this.parseBool(detail.readyButton),
--      })
--      if (isFantasy) {
--        this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })
--      }
-     }
- 
--    statuses.push({
--      type: PlayerStatusType.SittingOut,
--      seatId: this.parseInt(detail.seatIndex),
--      show: this.parseBool(detail.isSitOut),
--    })
--
-     const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
-       const hand = handDetails[type]
-       if (response.winnerDeclared) {
-@@ -297,20 +336,12 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
-     joined: position >= 0,
-   }
- 
--  const tableInfo: TableInit = {
--    fantasyGroupId: this.parseInt(table.fantasyGroup),
--    tableName: this.parseString(table.tableName),
--    gamePoints: this.parseFloat(table.pointValue)
--  }
--
-   this.fireAnimationEvent(OpenFaceEvents.WaitingList, event)
-   this.fireAnimationEvent(OpenFaceEvents.Players, players)
-   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
-   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
--  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
-   this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
-   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
--  this.fireAnimationEvent(OpenFaceEvents.TableInit, tableInfo)
++  }
  
    dealer && this.fireAnimationEvent(OpenFaceEvents.Dealer, dealer)
  
