@@ -623,7 +623,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         // Filtering out cards that are having null value
         const filteredCards = param.cards?.filter((card) => card)
-        const dealUserCards = isPlayerFantasy ? filteredCards : param.cards
+        const dealUserCards = param.isFantasy ? filteredCards : param.cards
         if (available.length < filteredCards.length) return
 
         // in case of non player's fantasy cards to be placed in pickedCardCells
