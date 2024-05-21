@@ -195,6 +195,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     if (showButton) {
       blocks.button.current.setShowHideConfirmButton(true)
     } else {
+      blocks.button.current.setShowHideConfirmButton(false)
       blocks.button.current.setButtonType(PlayerButtonType.None)
     }
     showCardSelectButtons()
