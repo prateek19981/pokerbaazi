@@ -654,26 +654,32 @@ index ed940e0..7e43e15 100644
  
    }
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
-index b93c150..8bf652d 100644
+index b93c150..23191c3 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/seat-action.ts
-@@ -1,14 +1,13 @@
+@@ -1,14 +1,18 @@
  import { OFCConnector } from '../../connector'
 -import { PlayerStatus, PlayerStatusType, OpenFaceEvents } from './modals'
-+import { OpenFaceEvents, PlayerStatusType } from './modals'
++import { OpenFaceEvents, PlayerStatusType, PlayerDisconnectStatus } from './modals'
  
  function processUserSeatActionResponse(this: OFCConnector, response: any) {
 -  const statuses: Array<PlayerStatus> = [{
 -    type: PlayerStatusType.Disconnected,
-+
-+  this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, {
-+    type: this.parseBool(response.isDisconnect, false) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
-     seatId: this.parseInt(response.seatIndex),
+-    seatId: this.parseInt(response.seatIndex),
 -    show: this.parseBool(response.isDisconnect, false),
 -  }]
-+  })
  
 -  this.fireAnimationEvent(OpenFaceEvents.PlayerStatus, statuses)
++  const seatId = this.parseInt(response.seatIndex)
++  let disconnectStatus: PlayerDisconnectStatus = { type: PlayerStatusType.None, seatId }
++  if (this.parseBool(response.isDisconnect)) {
++    disconnectStatus = {
++      type: PlayerStatusType.Disconnected,
++      seatId,
++    }
++    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, { type: PlayerStatusType.None, seatId })
++  }
++  this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
  }
  
  export default {
@@ -815,34 +821,46 @@ index a3b18cf..185ce39 100644
        errorMsg: this.parseString(response.errorMsg),
        autoReady: this.parseBool(response.autoReady),
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
-index 974b905..646ea1c 100644
+index 974b905..d9ba77b 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
-@@ -1,5 +1,5 @@
+@@ -1,19 +1,20 @@
  import { OFCConnector } from '../../connector'
 -import { OpenFaceEvents, PlayerStatus, PlayerStatusType, ReadyStatus } from './modals'
 +import { OpenFaceEvents, PlayerStatusType, ReadyStatus } from './modals'
  
  function processSitOutDetails(this: OFCConnector, response: any, showHideButton = true) {
    const showRebuyMenu = this.parseBool(response.showRebuyMenu)
-@@ -9,7 +9,8 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
+-  const show = this.parseBool(response.isSitOut)
++  const isSitout = this.parseBool(response.isSitOut)
+   const playerId = this.parseInt(response.playerId)
+   const seatId = this.parseInt(response.seatIndex)
  
    // for self player update sitout next hand
    if (playerId === this.playerId) {
 -    this.gameState.setState({ sitOutNextHand: this.parseBool(response.sitOutCheckBox) })
 +
-+    this.gameState.setState({ sitOutNextHand: show || this.parseBool(response.sitOutCheckBox) })
++    this.gameState.setState({ sitOutNextHand: isSitout || this.parseBool(response.sitOutCheckBox) })
  
      // for player show returned button
      if (showHideButton) {
-@@ -30,12 +31,10 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
+-      const ready: ReadyStatus = { show }
++      const ready: ReadyStatus = { show: isSitout }
+       this.fireAnimationEvent(OpenFaceEvents.ReturnedButton, ready)
+     }
+ 
+@@ -30,12 +31,14 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
      }
    }
  
 -  const statuses: Array<PlayerStatus> = [{
 -    type: PlayerStatusType.SittingOut,
++  if (isSitout) {
++    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, { type: PlayerStatusType.None, seatId })
++  }
++
 +  this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, {
-+    type: show ? PlayerStatusType.SittingOut : PlayerStatusType.None,
++    type: isSitout ? PlayerStatusType.SittingOut : PlayerStatusType.None,
      seatId,
 -    show,
 -  }]
