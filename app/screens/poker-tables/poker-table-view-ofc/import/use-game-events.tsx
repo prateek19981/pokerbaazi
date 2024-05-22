@@ -8,7 +8,7 @@ import { PlayerButtonType } from '../blocks/game-button/game-button'
 import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
 import { useStores } from '@models'
-import { AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, ReanimatedUtils, SoundType } from '@utils'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { autorun } from 'mobx'
@@ -237,6 +237,7 @@ export const useGameEvents = (
 
       else if (event === OpenFaceEvents.Reset) {
         resetTable(params.hardReset)
+        ReanimatedUtils.garbageCollection(params.hardReset)
       }
 
       else if (event === OpenFaceEvents.Dealer) {
