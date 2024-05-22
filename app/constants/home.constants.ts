@@ -27,5 +27,6 @@ export const NUDGE_TYPES = {
   APP_UPDATE_NUDGE: 'APP_UPDATE_NUDGE',
   TDS_DEDUCTION_PRE_NUDGE: 'TDS_DEDUCTION_PRE_NUDGE',
   AUTO_CLAIMED: 'autoClaimed'
-
 }
+
+export const REVIEW_POKER_SEGMENT = 'review-poker-users'

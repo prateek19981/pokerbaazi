@@ -676,10 +676,10 @@
     "downloadFailed": "Downloaded Failed",
     "featureLocked": "Coming Soon",
     "installAppMessage": "We are glad you are interested in this feature. This feature will be coming soon in our future updates",
-    "appReviewHeader": "Enjoying PokerBaazi?",
-    "appReviewMessage": "Has your experience been good so far?",
+    "appReviewHeader": "We would love to know",
+    "appReviewMessage": "Has your experience on PokerBaazi been good so far?",
     "appReviewNegativeFeedbackHeader": "",
-    "appReviewNegativeFeedbackMessage": "We are sorry to hear that your experience hasn't been good. Would you like to leave us a feedback?"
+    "appReviewNegativeFeedbackMessage": "We would love to make your PokerBaazi experience better. Would you like to leave us a feedback?"
   },
 
   "auth": {

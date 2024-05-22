@@ -6,7 +6,18 @@ import { colors } from '@theme'
 
 import { styles } from './poker-modal-winner-popup.styles'
 import { useStores } from '@models'
-import { AudioPlayer, generateBranchObjectLink, images, Logger, REDIRECTION_TYPE, SoundType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import {
+  APP_REVIEW_MODULES,
+  AppReview,
+  AudioPlayer,
+  generateBranchObjectLink,
+  images,
+  Logger,
+  REDIRECTION_TYPE,
+  SoundType,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+} from '@utils'
 import ViewShot from 'react-native-view-shot'
 import { config } from '@config'
 import {
@@ -17,7 +28,7 @@ import {
   WinnerPopupType,
 } from './poker-modal-winner-popup.types'
 import { PokerModalWinnerPopupUtils } from './poker-modal-winner-popup.utils'
-import { FooterButton, HandStrengthWinner, PotWinner, TourneyRankWinner, TourneyBustOut, TourneyBounty } from './components'
+import { FooterButton, HandStrengthWinner, PotWinner, TourneyBounty, TourneyBustOut, TourneyRankWinner } from './components'
 import { Lotties } from '@assets'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '@services'
@@ -46,6 +57,15 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const { winnerPopupSharingMessages, tournamentPrizePools } = store.AppStaticConfigStore.gameTableConfig
 
   const onModalHide = useRef(() => {
+    if (winnerData.winnerPopupType === WinnerPopupType.BIG_POT) {
+      AppReview.reviewApp(APP_REVIEW_MODULES.CASH_GAME_BIG_POT_WINNER)
+    } else if (winnerData.winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
+      AppReview.reviewApp(APP_REVIEW_MODULES.CASH_GAME_BIG_RANK_WINNER)
+    } else if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
+      if ((winnerData.winAmount && winnerData.winAmount > 0) || (winnerData.isChildTournament && winnerData.ticket)) {
+        AppReview.reviewApp(APP_REVIEW_MODULES.TOURNAMENT_WINNER)
+      }
+    }
     setWinnerData(InitialWinnerData)
   }).current
 

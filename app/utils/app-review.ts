@@ -10,6 +10,19 @@ import { config } from '@config'
 import { BottomSheetDialogFooterButtonsInterface, BottomSheetDialogProps } from '@components'
 import { colors } from '../theme/colors/colors'
 
+export enum APP_REVIEW_MODULES {
+  DEPOSIT_SUCCESS_TOUR_TICKET = 'DEPOSIT_SUCCESS_TOUR_TICKET',
+  CASH_GAME_BIG_RANK_WINNER = 'CASH_GAME_BIG_RANK_WINNER',
+  CASH_GAME_BIG_POT_WINNER = 'CASH_GAME_BIG_POT_WINNER',
+  TOURNAMENT_WINNER = 'TOURNAMENT_WINNER',
+  STORYBOOK = 'STORYBOOK',
+  ACCOUNT_SECURITY = 'ACCOUNT_SECURITY',
+  CASHIER_TRANSFER_WINNINGS = 'CASHIER_TRANSFER_WINNINGS',
+  OFP_REWARD_CLAIM = 'OFP_REWARD_CLAIM',
+}
+
+let eventInitiationModule = ''
+
 export const styles = StyleSheet.create({
 
   LaterStyle: {
@@ -29,19 +42,12 @@ interface AppReviewDataInterface {
   lastReviewAction: REVIEW_ACTION
 }
 
-const FUTURE_DAYS_YES = Device.isRelease
-  ? 7 // 7 Days
-  : (0.2 / 24 / 60) // 12 seconds
-const FUTURE_DAYS_NO = Device.isRelease
-  ? 4 // 7 Days
-  : (0.2 / 24 / 60) // 12 seconds
-
 let firebaseUserData = null
 
 enum REVIEW_ACTION {
   YES = 'Yes',
   NO = 'No',
-  GIVE_FEEDBACK = 'Give Feedback',
+  GIVE_FEEDBACK = 'Share Feedback',
   SKIP_FEEDBACK = 'Skip'
 }
 
@@ -49,7 +55,8 @@ const BottomSheetID = 'APP_REVIEW_GIVE_FEEDBACK'
 
 const onReviewAction = async (reviewSelected: REVIEW_ACTION) => {
   trackEventCleverTap(TRACK_EVENTS.APP_STORE_REVIEW_SELECTED, StoreRef.store.AuthStore, {
-    selection: reviewSelected
+    selection: reviewSelected,
+    eventInitiationModule,
   })
   const appReviewData: AppReviewDataInterface = {
     lastRequestedTimestamp: Date.now(),
@@ -60,8 +67,11 @@ const onReviewAction = async (reviewSelected: REVIEW_ACTION) => {
   await Firestore.updateUserData({ appReviewData })
 }
 
-const shouldRequestReview = async () => {
-  if (StoreRef.store.AppStaticConfigStore.appReviewConfig?.enabled) {
+const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
+  const appReviewConfig = StoreRef?.store?.AppStaticConfigStore?.appReviewConfig
+  const isForced = appReviewConfig?.forcedModules?.includes(reviewModule)
+  Logger.log({ appReviewConfig, isForced })
+  if (!isForced && !appReviewConfig?.enabled) {
     Logger.log('review is not enabled for user')
     return false
   }
@@ -77,12 +87,19 @@ const shouldRequestReview = async () => {
   }
 
   const currentTimeStamp = Date.now()
-  const FUTURE_DAYS_MULTIPLIER =
+  const FUTURE_MINUTES_YES = Device.isRelease
+    ? Number(appReviewConfig?.futureMinutesYes) || 43200 // 43200 Minutes || 720 Hours || 30 Days
+    : 0.5 // 0.5 Minutes
+  const FUTURE_MINUTES_NO = Device.isRelease
+    ? Number(appReviewConfig?.futureMinutesNo) || 14400 // 14400 Minutes || 240 Hours || 10 Days
+    : 0.5 // 0.5 Minutes
+
+  const FUTURE_MILLI_SECONDS =
     (appReviewData.lastReviewAction === REVIEW_ACTION.NO
-      ? FUTURE_DAYS_NO
-      : FUTURE_DAYS_YES
-    ) * 24 * 60 * 60 * 1000
-  const futureTimestamp = appReviewData.lastRequestedTimestamp + FUTURE_DAYS_MULTIPLIER
+      ? FUTURE_MINUTES_NO
+      : FUTURE_MINUTES_YES
+    ) * 60 * 1000
+  const futureTimestamp = appReviewData.lastRequestedTimestamp + FUTURE_MILLI_SECONDS
 
   Logger.log(JSON.stringify({
     currentTimeStamp,
@@ -106,14 +123,16 @@ const openReviewDialog = async () => {
 
 const onGiveFeedbackPress = () => {
   trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store.AuthStore, {
-    selection: REVIEW_ACTION.GIVE_FEEDBACK
+    selection: REVIEW_ACTION.GIVE_FEEDBACK,
+    eventInitiationModule,
   })
   Linking.openURL('mailto:' + config.SUPPORT_CONFIG.EMAIL_ID)
 }
 
 const onLaterPress = () => {
   trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store.AuthStore, {
-    selection: REVIEW_ACTION.SKIP_FEEDBACK
+    selection: REVIEW_ACTION.SKIP_FEEDBACK,
+    eventInitiationModule,
   })
   StoreRef.store.ToasterStore.removeBottomSheetDialog(BottomSheetID)
 }
@@ -137,8 +156,9 @@ const onNegativeReview = () => {
   StoreRef.store.ToasterStore.showBottomSheetDialog(data, { translate: false })
 }
 
-const reviewApp = async () => {
-  if (Device.isIOS && await shouldRequestReview()) {
+const reviewApp = async (reviewModule: APP_REVIEW_MODULES) => {
+  eventInitiationModule = reviewModule
+  if (Device.isIOS && await shouldRequestReview(reviewModule)) {
     Logger.log('Date is valid for review and review is enabled for user')
     Alert.alert(
       translate(`commonMessages.appReviewHeader`),

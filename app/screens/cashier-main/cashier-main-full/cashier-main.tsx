@@ -20,10 +20,12 @@ import {
   HEADER_HEIGHT,
   Icon,
   ReanimatedCustomImage,
-  TinyCarouselReanimated
+  TinyCarouselReanimated,
 } from '@components'
 import {
   animateTiming,
+  APP_REVIEW_MODULES,
+  AppReview,
   convertNumberToCommasKLC,
   DATE_FORMAT,
   delay,
@@ -475,6 +477,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   useEffect(() => {
     if (isAmountTransferred) {
+      AppReview.reviewApp(APP_REVIEW_MODULES.CASHIER_TRANSFER_WINNINGS)
       setRewardsTransferSuccess(true)
       store.WithDrawStore.toggleTransferSuccessModal(false, true)
     }

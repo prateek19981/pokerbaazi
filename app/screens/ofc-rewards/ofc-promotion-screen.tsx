@@ -14,7 +14,7 @@ import { OfcRewardEligibleGamesDialog } from './ofc-reward-eligible-games'
 import { OfcRewardInfoDialog } from './ofc-reward-info'
 import { ShortOnCoinsModal } from './short-on-coins-modal'
 import { StakesTopNavigator } from './stakes-top-navigator'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { APP_REVIEW_MODULES, AppReview, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DailyMissionsShimmer } from './components/daily-missions-shimmer'
 
 export interface OfcPromotionScreenProps {
@@ -124,6 +124,7 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
 
     const response = await claimOfcRewards(selectedRedeemCategory || selectedCategory)
     if (response) {
+      AppReview.reviewApp(APP_REVIEW_MODULES.OFP_REWARD_CLAIM)
       navigation.navigate('OfcClaimRewardPopup', {
         amount: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.availableCashback || 0,
         continueAction: () => {

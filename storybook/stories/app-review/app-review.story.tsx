@@ -4,12 +4,12 @@ import { Story, UseCase } from '../../views'
 import { CustomPressable, CustomText } from '@components'
 import { styles } from './app-review.styles'
 import { View } from 'react-native'
-import { AppReview } from '@utils'
+import { APP_REVIEW_MODULES, AppReview } from '@utils'
 
 export const AppReviewStory = () => {
 
   const onPress = async () => {
-    AppReview.reviewApp()
+    AppReview.reviewApp(APP_REVIEW_MODULES.STORYBOOK)
   }
 
   return (

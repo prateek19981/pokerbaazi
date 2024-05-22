@@ -17,12 +17,13 @@ import {
   Tooltip,
 } from '@components'
 import { useTheme } from '@theme'
-import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device, images } from '@utils'
+import { APP_REVIEW_MODULES, AppReview, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device, images } from '@utils'
 import { useStores } from '@models'
 
 import TwoFAIcon from './assets/two-fa.svg'
 
 import { makeStyles } from './drawer-account-security.styles'
+import { REVIEW_POKER_SEGMENT } from '@constants'
 
 const screenId = 'DrawerAccountSecurity'
 
@@ -48,6 +49,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const { twoStepStatus, otpError } = store.TwoFactorVerificationStore
   const { passwordStatus } = store.ChangePasswordStore
   const { hasUserEnrolledForBiometrics, isBiometricsEnabled } = store.BiometricsStore
+  const { segmentKey } = store.AppConfigStore.userCurrentSegment
 
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -139,6 +141,12 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     }
     return null
   }
+
+  useEffect(() => {
+    if (segmentKey === REVIEW_POKER_SEGMENT) {
+      AppReview.reviewApp(APP_REVIEW_MODULES.ACCOUNT_SECURITY)
+    }
+  }, [segmentKey])
 
   return (
     <View style={styles.Container}>
