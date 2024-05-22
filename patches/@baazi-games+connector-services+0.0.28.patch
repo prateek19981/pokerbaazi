@@ -852,10 +852,10 @@ index 974b905..646ea1c 100644
  
  async function userSitOut(this: OFCConnector, seatId: number, sitOut = false, showHideButton = true) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-index b68a352..0be3c64 100644
+index b68a352..55cb814 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-@@ -1,5 +1,20 @@
+@@ -1,5 +1,19 @@
  import { OFCConnector } from '../../connector'
 -import { OpenFaceEvents, Board, Start, DealCards, Player, Dealer, HAND_TYPES } from './modals'
 +import {
@@ -873,11 +873,10 @@ index b68a352..0be3c64 100644
 +  READY_STATES,
 +  Start,
 +} from './modals'
-+
  
  function getUserSeatInfo(this: OFCConnector, response: any) {
  
-@@ -78,6 +93,10 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -78,6 +92,10 @@ function processStartResponse(this: OFCConnector, response: any) {
  
      const tableCards = ([]).concat(handDetails?.tableCards).map((card) => this.parseCard(card))
  
@@ -888,46 +887,25 @@ index b68a352..0be3c64 100644
      const board = HAND_TYPES.reduce((previous, type) => {
        const hand = handDetails[type]
        const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
-@@ -100,6 +119,46 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -100,6 +118,25 @@ function processStartResponse(this: OFCConnector, response: any) {
        maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
        cards: tableCards,
        cells: board.cells,
 +      shouldAnimate: true
 +    })
 +
-+    let badgeStatus: PlayerBadgeStatus
-+    let cellBadgeStatus: PlayerCellBadgeStatus
-+    let sitoutStatus: PlayerSitoutStatus
-+    let disconnectStatus: PlayerDisconnectStatus
-+
++    let disconnectStatus: PlayerDisconnectStatus = { type: PlayerStatusType.None, seatId }
 +    // Handling Avatar Icon Status
-+    disconnectStatus = {
-+      type: this.parseBool(detail.isDisconnect) ? PlayerStatusType.Disconnected : PlayerStatusType.None,
-+      seatId,
++    if (this.parseBool(detail.isDisconnect)) {
++      disconnectStatus = {
++        type: PlayerStatusType.Disconnected,
++        seatId,
++      }
 +    }
-+    sitoutStatus = {
-+      type: this.parseBool(detail.isSitOut) ? PlayerStatusType.SittingOut : PlayerStatusType.None,
-+      seatId,
-+    }
-+
-+    // Handling Cell Badge Status
-+    if (detail.readyStatus === READY_STATES.WAITING_FOR_READY || detail.readyButton) {
-+      cellBadgeStatus = { type: PlayerStatusType.WaitingForReady, seatId }
-+    } else if (detail.readyStatus === READY_STATES.PLAYER_IS_READY) {
-+      cellBadgeStatus = { type: PlayerStatusType.Ready, seatId }
-+    } else if (this.parseBool(detail.isWaitingForRebuy)) {
-+      cellBadgeStatus = { type: PlayerStatusType.WaitingForRebuy, seatId }
-+    } else {
-+      cellBadgeStatus = { type: PlayerStatusType.None, seatId }
-+    }
-+
-+    // Handling Badge Status
-+    badgeStatus = { type: PlayerStatusType.None, seatId }
-+
-+    this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, badgeStatus)
++    this.fireAnimationEvent(OpenFaceEvents.PlayerBadgeStatus, { type: PlayerStatusType.None, seatId })
++    this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, { type: PlayerStatusType.None, seatId })
++    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, { type: PlayerStatusType.None, seatId })
 +    this.fireAnimationEvent(OpenFaceEvents.PlayerDisconnectStatus, disconnectStatus)
-+    this.fireAnimationEvent(OpenFaceEvents.PlayerSitoutStatus, sitoutStatus)
-+    this.fireAnimationEvent(OpenFaceEvents.PlayerCellBadgeStatus, cellBadgeStatus)
 +
 +    this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
 +      seatId,
@@ -935,7 +913,7 @@ index b68a352..0be3c64 100644
      })
  
      if (isPlayer) {
-@@ -115,10 +174,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -115,10 +152,7 @@ function processStartResponse(this: OFCConnector, response: any) {
  
        this.fireAnimationEvent(OpenFaceEvents.ShowExtraTiming, extraTimings)
        this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
