@@ -262,7 +262,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const withdrawDetails = mode === Mode.instant ? instantWithdrawDetails : normalWithdrawDetails
   const renderContent = (
       <CustomView style={styles.ContentContainer}>
-        <CustomScrollView>
+        <CustomScrollView nestedScrollEnabled>
           <CustomText style={styles.Heading}>Select withdrawal type</CustomText>
           {withdrawalCountLimits && renderWithdrawLimits()}
           <WithdrawMode

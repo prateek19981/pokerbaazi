@@ -20,8 +20,4 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SlideContainer: {
       width: Device.screenWidth - 4,
     },
-
-    AnimatedSlide: {
-      flexDirection: 'row',
-    } as ViewStyle,
   })
