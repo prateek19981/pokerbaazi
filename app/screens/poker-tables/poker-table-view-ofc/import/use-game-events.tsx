@@ -14,6 +14,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
+import { OFCNotificationType, PokerGameUtils } from '../../poker-table-main/utils'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -71,6 +72,7 @@ export const useGameEvents = (
         blocks.button.current.setShowHideConfirmButton(false)
       }
       blocks.players.current?.getByIndex(seatId)?.getStatus()?.clean()
+      sharedComponents.tableTabs.current?.hideTabTimer(table.tableIndex)
 
       const player = blocks.players?.current?.getByIndex(seatId)
       const { userSeated, userSeatId } = table.connector.gameState
@@ -234,6 +236,9 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.Start) {
+        if (!table.isActive) {
+          PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.GAME_STARTING, true)
+        }
       }
 
       else if (event === OpenFaceEvents.Reset) {
@@ -287,7 +292,7 @@ export const useGameEvents = (
               timing.show(param.duration, callback)
             } else {
               timing.hide()
-              sharedComponents?.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
+              sharedComponents?.tableTabs?.current?.hideTabTimer(table.tableIndex)
             }
           }
         })
@@ -446,6 +451,17 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ReadyButton) {
         const type = params.show ? PlayerButtonType.Ready : PlayerButtonType.None
         blocks.button.current.setButtonType(type)
+        if (params.show) {
+          sharedComponents.tableTabs?.current?.setTabTimer(table.tableIndex, '!')
+          table.setTableTabTimer(true)
+          if (!table.isActive) {
+            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.READY_BUTTON, true)
+          }
+        } else {
+          PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.READY_BUTTON, false)
+          sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
+          table.setTableTabTimer(false)
+        }
       }
 
       else if (event === OpenFaceEvents.ReturnedButton) {

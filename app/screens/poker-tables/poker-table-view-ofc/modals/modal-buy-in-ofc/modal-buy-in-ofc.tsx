@@ -627,7 +627,6 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
       modalVisible.current = true
 
       gameState.setState({ isBuyInOpen: true })
-      // sharedComponents.tableTabs?.current?.toggleTabTimer(tableIndex, true)
       // sharedComponents.tableTabs?.current?.setTabTimer(tableIndex, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
@@ -694,7 +693,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
 
     const tableIndex = store.PokerTables.openTables.findIndex((currTable: PokerTableViewOFC) => currTable === table)
     if (tableIndex >= 0) {
-      sharedComponents.tableTabs.current?.toggleTabTimer(tableIndex, false)
+      sharedComponents.tableTabs.current?.hideTabTimer(tableIndex)
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()

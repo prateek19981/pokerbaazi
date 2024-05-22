@@ -5,6 +5,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { Device } from '@utils'
 import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
+import { SnackbarProps } from '../../components/toaster/component/snackbar/snackbar'
 
 const generateID = (customKey = 'toaster-key') => {
   let first: any = (Math.random() * 46656) | 0
@@ -28,10 +29,8 @@ const getTranslation = (key = '') => {
   return translate(key) || key
 }
 
-export interface SnackbarData {
-  id?: string,
-  status: string,
-  error: string,
+export interface SnackbarData extends Omit<SnackbarProps, 'remove'|'autoHide'|'duration'|'message'> {
+  error: string
   dynamicValues?: any
 }
 
@@ -92,17 +91,6 @@ interface BottomSheetOptions {
 }
 
 const toasterActions = (self) => ({
-  addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
-    const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
-    if (alreadyExistIndex === -1) {
-      const id = generateID()
-      self.snackbars = [...self.snackbars, { id, message, status, autoHide, duration }]
-      return id
-    } else {
-      return ''
-    }
-  },
-
   removeSnackbar: (id) => {
     self.snackbars = self.snackbars.filter((s) => s.id !== id)
   },
@@ -199,7 +187,7 @@ const toasterActions = (self) => ({
   },
 
   showSnackbar: (data: SnackbarData, option: SnackbarOptions = {}) => {
-    let { status, error, dynamicValues = {} } = data
+    let { error, dynamicValues = {} } = data
     const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && (stack?.[0] === 'GuestStack' || self.rootStore.isTableFocused) && priority !== ToasterPriority.HIGH) {
@@ -210,8 +198,15 @@ const toasterActions = (self) => ({
         error = getTranslation(error)
       }
       const updatedMessage = updateDynamicValues(error, dynamicValues)
-      self.addSnackbar(updatedMessage, status, autoHide, duration)
+      const id = data.id || generateID()
+      const alreadyExistIndex = self.snackbars.findIndex(s => (s.message === error || s.id === id))
+
+      if (alreadyExistIndex === -1) {
+        self.snackbars = [...self.snackbars, { ...data, message: updatedMessage, autoHide, duration, id } || {} as SnackbarProps]
+        return id
+      }
     }
+    return ''
   },
 
   showDialog: (data: DialogData, option: DialogOptions = {}) => {

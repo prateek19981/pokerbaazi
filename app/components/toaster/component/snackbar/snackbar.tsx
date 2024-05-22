@@ -1,25 +1,30 @@
-import React, { useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import React, { useEffect } from 'react'
+import { StyleProp, View, ViewStyle } from 'react-native'
 
-import { CustomLottieView, CustomText } from '@components'
+import { CustomFastText, CustomLottieView, CustomTouchableOpacity, DefaultFooterButtons, ToasterFooterButtonsInterface } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, Device } from '@utils'
-import { SnackbarStatus, SnackbarStatusColor, SnackbarStatusVibration } from '@constants'
+import { AppHaptics, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { SNACKBAR_STATUS, SnackbarStatus, SnackbarStatusColor, SnackbarStatusVibration } from '@constants'
 
 import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { makeStyles } from './snackbar.style'
 import { BlurView } from '@react-native-community/blur'
 
-interface ToastProps {
-  remove: FunctionType,
-  message: string,
-  duration: number,
-  autoHide: boolean,
-  status: SnackbarStatus
+export interface SnackbarProps {
+  id?: string
+  remove: FunctionType
+  message: string
+  messageStyle?: StyleProp<ViewStyle>
+  duration: number
+  autoHide: boolean
+  error: string
+  status: SnackbarStatus | SNACKBAR_STATUS
+  dynamicValues?: any
+  actionButton?: ToasterFooterButtonsInterface
 }
 
-const getToasterLottie = (status: SnackbarStatus) => {
+const getToasterLottie = (status: SnackbarStatus | SNACKBAR_STATUS) => {
   switch (status) {
     case SnackbarStatus.DONE:
     case SnackbarStatus.SUCCESS:
@@ -33,11 +38,48 @@ const getToasterLottie = (status: SnackbarStatus) => {
   }
 }
 
-export const Snackbar = (props: ToastProps) => {
-  const { status, message, remove, autoHide, duration } = props
+const CustomBlurView = Device.isIOS ? BlurView : View
+
+interface FooterButtonProps extends ToasterFooterButtonsInterface {
+  message: string
+  close: FunctionType
+}
+
+const FooterButton = (props: FooterButtonProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const removeRef = useRef(null)
-  removeRef.current = remove
+
+  const { buttonStyle, textStyle, onPress, text, close, message } = props
+
+  const pressData = { 'footer_text': text, 'message_text': message, }
+  const onButtonPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.SNACKBAR_FOOTER_BUTTON_PRESS, store?.AuthStore, pressData)
+    onPress?.()
+    close()
+  }
+
+  if (!text) return null
+
+  return (
+    <CustomTouchableOpacity style={[styles.FooterButton, buttonStyle]} onPress={onButtonPress}>
+      <CustomFastText style={[styles.FooterText, textStyle]}>{text}</CustomFastText>
+    </CustomTouchableOpacity>
+  )
+}
+
+export const Snackbar = (props: SnackbarProps) => {
+  const {
+    id,
+    status,
+    message,
+    messageStyle,
+    remove,
+    autoHide,
+    duration,
+    actionButton = DefaultFooterButtons[0],
+  } = props
+  const store = useStores()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -47,14 +89,12 @@ export const Snackbar = (props: ToastProps) => {
       AppHaptics.notificationAsync(SnackbarStatusVibration[status])
     }
     if (autoHide) {
-      const id = setTimeout(() => removeRef.current(), duration)
+      const id = setTimeout(remove, duration)
       return () => clearTimeout(id)
     } else {
       return () => {}
     }
   }, [])
-
-  const CustomBlurView = Device.isIOS ? BlurView : View
 
   return (
     <SwipeModal
@@ -62,21 +102,22 @@ export const Snackbar = (props: ToastProps) => {
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.ModalContainerStyle}
-      contentContainerStyle={{}}
+      contentContainerStyle={[styles.ContentContainer, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContentContainerAndroid]}
       isVisible={true}
       showHeader={false}
       enableSwipe={true}
-      onModalHide={() => remove}
-      onBackdropPress={() => removeRef.current()}
+      onModalHide={remove}
+      onBackdropPress={remove}
       modalStyle={styles.ModalStyle}
       modalType={ModalType.REANIMATED}
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.5 }}
     >
-      <CustomBlurView style={[styles.Container, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContainerAndroid]} pointerEvents={'none'}>
-        <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} loop={true}/>
-        <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]} />
-        <CustomText style={styles.Message}>{message}</CustomText>
+      <CustomBlurView style={styles.InnerContainer}>
+        <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} loop={false} />
+        <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]}/>
+        <CustomFastText style={[styles.Message, messageStyle]}>{message}</CustomFastText>
+        {actionButton ? <FooterButton key={`footer-button-snackbar-${id}`} close={remove} message={message} {...actionButton} /> : null}
       </CustomBlurView>
     </SwipeModal>
   )

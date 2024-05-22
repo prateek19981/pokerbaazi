@@ -468,9 +468,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           }
           if ((gameState?.turnSeatId || gameState?.turnSeatId === 0) && (gameState?.turnSeatId === gameState?.userSeatId)) {
-            sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, true)
+
           } else {
-            sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
+            sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
           }
         }
       })(`${table.tableIndex}`)
@@ -617,7 +617,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           blocks.hidePlaceholder()
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate(`tableTourneyMessages.tableClosed`), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
-          sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
+          sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
           modals.handStrengthMeter.current?.hide()
           modals.reJoin?.current?.hide()
           store.BuyinModalStore.setBuyInModalData(null)
@@ -1517,11 +1517,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-making-message-hide') {
         modals.dealMessage?.current?.hide()
       } else if (event === 'table-player-tab-timer-show') {
-        sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, true)
         table.setTableTabTimer(true)
       } else if (event === 'table-player-tab-timer-hide') {
         if (!gameState?.isBuyInOpen) {
-          sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
+          sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
         }
         table.setTableTabTimer(false)
       } else if (event === 'table-player-tab-cards-show') {

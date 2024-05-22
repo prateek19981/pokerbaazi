@@ -6,7 +6,6 @@ const CONTAINER_MARGIN_TOP = Device.statusBarHeight
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - 30
 const MODAL_HEIGHT = 100
-const MODAL_MIN_HEIGHT = 120
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 

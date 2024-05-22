@@ -1,7 +1,15 @@
-import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, TransactionType } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { convertNumberToCommasKLC, deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  deeplinkNavigate,
+  images,
+  REDIRECTION_TYPE,
+  RootNavigation,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+} from '@utils'
 import { Alert, ViewStyle } from 'react-native'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { translate } from '@translate'
@@ -9,6 +17,25 @@ import { sfsLoginDetails } from '@services'
 import { colors } from '@theme'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
+import { SnackbarData } from '../../../../models/toaster'
+
+export enum OFCNotificationType {
+  READY_BUTTON = 'ready-button',
+  GAME_STARTING = 'game-starting',
+}
+
+const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
+const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
+
+const ofcReadySnackbarData: SnackbarData = {
+  status: SNACKBAR_STATUS.PENDING,
+  error: "A new player has joined on your OFP table",
+}
+
+const ofcGameStartingSnackbarData: SnackbarData = {
+  status: SNACKBAR_STATUS.SUCCESS,
+  error: "Your OFP game is starting now",
+}
 
 export enum InfoType {
   SUPER_HOLDEM = 'superholdem',
@@ -354,6 +381,34 @@ export const PokerGameUtils = {
     }
 
     return gameName
+  },
+
+  showOFCNotification: (store: any, tableId, ofcNotificationType: OFCNotificationType, show: boolean) => {
+    let snackbarData: SnackbarData
+    let readyOptions: SnackbarOptions
+    const id = `${ofcNotificationType}-${tableId}`
+    const navigateToTable = () => {
+      RootNavigation.navigate('PokerTableMain', { openTableIds: [{ id: tableId }], disableAnimation: true })
+    }
+    const snackbarActionData = { text: 'Join Now', onPress: navigateToTable }
+
+    if (ofcNotificationType === OFCNotificationType.READY_BUTTON) {
+      snackbarData = ofcReadySnackbarData
+      readyOptions = ofcReadySnackbarOptions
+    } else if (ofcNotificationType === OFCNotificationType.GAME_STARTING) {
+      snackbarData = ofcGameStartingSnackbarData
+      readyOptions = ofcGameStartingSnackbarOptions
+    }
+
+    if (!id || !snackbarData) {
+      return
+    }
+
+    if (show) {
+      store.ToasterStore.showSnackbar({ ...snackbarData, id, actionButton: snackbarActionData }, readyOptions)
+    } else {
+      store.ToasterStore.removeSnackbar(id)
+    }
   }
 
 }

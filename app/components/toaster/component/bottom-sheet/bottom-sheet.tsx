@@ -8,7 +8,7 @@ import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity 
 import { AppHaptics, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
-export interface BottomSheetDialogFooterButtonsInterface {
+export interface ToasterFooterButtonsInterface {
   text: string,
   textStyle?: StyleProp<TextStyle>
   buttonStyle?: StyleProp<ViewStyle>
@@ -29,10 +29,10 @@ export interface BottomSheetDialogProps extends BottomSheetProps {
   backdropStyle?: ViewStyle | ViewStyle[]
   appearsOnIndex?: number
   disappearsOnIndex?: number,
-  footerButtons?: BottomSheetDialogFooterButtonsInterface[]
+  footerButtons?: ToasterFooterButtonsInterface[]
 }
 
-interface FooterButtonProps extends BottomSheetDialogFooterButtonsInterface {
+interface FooterButtonProps extends ToasterFooterButtonsInterface {
   header: string
   message: string
   closeBottomSheet: FunctionType
@@ -64,7 +64,7 @@ const FooterButton = (props: FooterButtonProps) => {
   )
 }
 
-const DefaultFooterButtons = [{ text: 'Okay' }]
+export const DefaultFooterButtons = [{ text: 'Okay' }]
 
 export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> = (props) => {
   const { scale } = useWindowDimensions()

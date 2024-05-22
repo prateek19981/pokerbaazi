@@ -141,6 +141,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (openTableIds.length) {
         const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
         store.PokerTables.setActiveTable(tables[tables.length - 1])
+        handleOpenTable(tables[tables.length - 1])
       }
       store.PokerTables.setOpenTablesInProgress(false)
 

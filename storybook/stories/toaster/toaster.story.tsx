@@ -12,7 +12,7 @@ export const ToasterStory = observer(() => {
 
   const store = useStores()
   const onPress = async (status = SNACKBAR_STATUS.SUCCESS, error = 'Hello') => {
-    store.ToasterStore.showSnackbar({ status, error }, { translate: false, priority: ToasterPriority.HIGH, autoHide: true })
+    store.ToasterStore.showSnackbar({ status, error }, { translate: false, priority: ToasterPriority.HIGH, autoHide: false })
   }
 
   return (

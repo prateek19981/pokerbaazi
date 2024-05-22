@@ -13,7 +13,7 @@ import { CardType, getImage } from '@assets'
 
 export interface TableTabsRef {
   setTabTimer: (index: number, time: string | number) => void
-  toggleTabTimer: (index: number, showTimer: boolean) => void
+  hideTabTimer: (index: number) => void
   showTabCards: (index: number, cards: string[]) => void
   hideTabCards: (index: number) => void
   updateTotalPotAmount: (index: number, totalPotAmount: string, hidePot?: boolean) => void
@@ -60,17 +60,12 @@ export const TableTabs = observer(
     const [pots, setPots] = useState([])
     const [turnTimers, setTurnTimers] = useState<string[]>([])
 
-    const toggleTabTimer = useCallback(
-      (index: number, showTimer: boolean) => {
-        if (!showTimer) {
-          if (turnTimers[index] !== '') {
-            turnTimers[index] = ''
-            setTurnTimers([...turnTimers])
-          }
-        }
-      },
-      [turnTimers],
-    )
+    const hideTabTimer = useCallback((index: number) => {
+      if (turnTimers[index] !== '') {
+        turnTimers[index] = ''
+        setTurnTimers([...turnTimers])
+      }
+    }, [turnTimers])
 
     const setTabTimer = useCallback(
       (index: number, time: number | string) => {
@@ -111,7 +106,7 @@ export const TableTabs = observer(
     )
 
     useImperativeHandle(ref, () => ({
-      toggleTabTimer,
+      hideTabTimer,
       setTabTimer,
       showTabCards,
       hideTabCards,
