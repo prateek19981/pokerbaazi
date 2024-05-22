@@ -56,7 +56,7 @@ const WinnerAmountComponent = (props: WinnerAmountProps) => {
 
   const amountStyle = useAnimatedStyle(() => {
     const translateY = interpolate(visibility.value, [0, 1], [point.y, point.y - (49 * Device.tableScale)])
-    const opacity = interpolate(visibility.value, [0, 0.5, 1], [0, 1, 1])
+    const opacity = interpolate(visibility.value, [0, 0.1, 1], [0, 1, 1])
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
