@@ -133,6 +133,8 @@ interface HomeSectionType {
   mainTitleStyle?: TextStyleType
   subTitleStyle?: TextStyleType
   sectionRedirection?: SectionRedirectionType
+  titleImageUrl?: string
+  titleImageStyle?: any
   isTabView?: boolean
   isCarousel?: boolean
   itemsPerRow?: number

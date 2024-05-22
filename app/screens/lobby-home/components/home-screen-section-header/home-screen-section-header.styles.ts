@@ -65,4 +65,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 16,
     transform: [{ rotate: '180deg' }]
   } as ViewStyle,
+
+  TitleImageStyle: {
+    width: 50,
+    height: 50,
+    marginLeft: 16,
+    marginRight: -16,
+  },
 })

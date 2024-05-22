@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { AnimationType, CustomFastText, CustomTouchable, Icon, IconHeader, LangToggle } from '@components'
+import { AnimationType, CustomFastText, CustomImage, CustomTouchable, Icon, IconHeader, LangToggle } from '@components'
 import { Device, getTestId, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
@@ -27,6 +27,7 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
   const styles = makeStyles(colors, isDark)
 
   const showHelper = section.sectionRedirection?.showHelper && section.sectionRedirection?.helperMessageList?.length
+  const titleImageUrl = section.titleImageUrl
 
   const onTitlePress = useRef(() => {
     if (showHelper) {
@@ -52,6 +53,7 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
         animationType={AnimationType.OPACITY}
         style={styles.SectionMainTitleContainer}
       >
+        {titleImageUrl ? <CustomImage source={{ uri: titleImageUrl }} style={[styles.TitleImageStyle, section.titleImageStyle]} resizeMode={'contain'} /> : null}
         <CustomFastText style={[styles.SectionMainTitle, customMainTitleStyle, section.mainTitleStyle]}>{section.mainTitle}</CustomFastText>
         {showHelper
           ? <Icon
