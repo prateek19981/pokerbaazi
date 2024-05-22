@@ -13,7 +13,7 @@ export interface PlayerInfoData {
   isOFC: boolean
   isTourney: boolean
   username: string
-  userId: string | number
+  userId: number
   location: string
   stake: number | string
   stakeInBB: number | string

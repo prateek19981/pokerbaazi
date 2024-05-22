@@ -7,7 +7,7 @@ import {
   ScreenId,
   StatsData,
 } from '../poker-modal-user-info/poker-modal-user-info.props'
-import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GAME_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { CareerStatsInterface, CareerStatsType, DefaultCareerData, UserCareerStatsData } from '@models'
 
@@ -110,12 +110,12 @@ export const PokerModalUserInfoUtils = {
     }
   },
 
-  saveNotes: async (table, seatId, newGameEngine, oldNote, oldColorIndex, note: string, color: string, toasterStore, username, userId): Promise<boolean> => {
+  saveNotes: async (table, seatId, newGameEngine, oldNote, oldColorIndex, note: string, color: string, toasterStore, username, userId, pokerTableStore): Promise<boolean> => {
     if (table) {
       const userInfo = newGameEngine ? username : userId
-      const userNote = note === null && newGameEngine ? oldNote : note
+      const userNote = note === null ? oldNote : note
       const selectedColor = oldColorIndex ? NoteColorTags[oldColorIndex] : ''
-      const noteColor = color === null && newGameEngine ? selectedColor : color
+      const noteColor = color === null ? selectedColor : color
       const response = await table?.c?.updatePlayerNotes(userInfo, userNote, noteColor)
       if (response?.success) {
         return true
@@ -127,6 +127,34 @@ export const PokerModalUserInfoUtils = {
       error: 'pokerTable.playerNotesUpdateFail'
     }, { priority: ToasterPriority.HIGH })
     return false
-  }
+  },
 
+  getPlayerNotes: async (userIds: number[], pokerTableStore: any, gameType: GAME_TYPE): Promise<any> => {
+    const response = await pokerTableStore.getPlayerNotes(userIds, gameType)
+    const result = {}
+    Object.keys(response)?.forEach((userId: string) => {
+      const { note = '', color = NoteColorTags[0] } = response[userId] || {}
+      result[userId] = {
+        note,
+        activeColorIndex: color ? NoteColorTags.findIndex(cl => color.toUpperCase() === cl.toUpperCase()) : 0
+      }
+    })
+    return result
+  },
+
+  savePlayerNotes: async (oldNote: string, oldColorIndex: number, note: string, color: string, toasterStore: any, userId: number, pokerTableStore: any): Promise<boolean> => {
+    const userNote = note === null ? oldNote : note
+    const selectedColor = oldColorIndex ? NoteColorTags[oldColorIndex] : ''
+    const noteColor = color === null ? selectedColor : color
+    const response = await pokerTableStore.updatePlayerNotes(userId, userNote, noteColor)
+    if (response?.success) {
+      return true
+    }
+    toasterStore.showSnackbar({
+      id: ScreenId,
+      status: SNACKBAR_STATUS.ERROR,
+      error: 'pokerTable.playerNotesUpdateFail'
+    }, { priority: ToasterPriority.HIGH })
+    return false
+  },
 }

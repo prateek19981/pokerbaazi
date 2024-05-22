@@ -1,0 +1,217 @@
+diff --git a/node_modules/@baazi-games/js-api-services/history.json b/node_modules/@baazi-games/js-api-services/history.json
+index 60f1594..ba81b39 100644
+--- a/node_modules/@baazi-games/js-api-services/history.json
++++ b/node_modules/@baazi-games/js-api-services/history.json
+@@ -1,9 +1,9 @@
+ [
+   {
+-    "time": "2024-05-31T06:18:45.115Z",
+-    "version": "0.1.100",
++    "time": "2024-05-13T13:15:04.298Z",
++    "version": "0.1.98",
+     "changes": [
+-      "KYC old api removal and timeout update"
++      "Fix: blind value in  getHandHistory transform response"
+     ]
+   }
+ ]
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-player-notes.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-player-notes.ts
+new file mode 100644
+index 0000000..777c287
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-player-notes.ts
+@@ -0,0 +1,45 @@
++import ApiService from '@baazi-games/js-api-services/src/network/api-service'
++import { API_PATH, API_OK } from '@baazi-games/js-api-services/src/network/api-constants'
++import { decodeBase64, getQueryString } from '@baazi-games/js-common-utils'
++import { config } from '../config'
++
++export class GetPlayerNotes implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch player notes
++   */
++  async invoke(payload: ObjectType, transformResponse?: TransformResponseType): Promise<APIResult> {
++    const result = await ApiService.getInstance().get(
++      `${API_PATH.PLAYER_NOTES}`,
++      {
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++        baseURL: config.PLAYER_NOTES_API,
++        extras: {
++            params: payload
++        }
++      },
++    )
++
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++        return { kind, msg: data }
++    } else {
++        throw new Error(result)
++    }
++  }
++
++  transformResponse = ({ response }): PlayerNotesResponse => {
++    const data = response.data
++    const result = {
++      playerNotes: {}
++    }
++
++    data?.list?.forEach((item: PlayerNote) => {
++      result.playerNotes[item.userId] = {
++        color: item.color ? decodeBase64(String(item.color)) : '',
++        note: item.note ? decodeBase64(String(item.note)) : '',
++      }
++    })
++
++    return result
++  }
++}
+\ No newline at end of file
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/put-player-notes.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/put-player-notes.ts
+new file mode 100644
+index 0000000..6474f72
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/put-player-notes.ts
+@@ -0,0 +1,41 @@
++import ApiService from '../network/api-service'
++import { API_OK, API_PATH } from '../network/api-constants'
++import { encodeBase64, decodeBase64 } from '@baazi-games/js-common-utils'
++import { config } from '../config'
++
++export class PutPlayerNotes implements BaseApiHandler {
++  /**
++   * Function to invoke PUT API for updating the player notes
++   */
++  async invoke(payload: PutUserNotesRequest, transformResponse?: TransformResponseType): Promise<AuthResult> {
++    payload.color = encodeBase64(String(payload.color))
++    payload.note = encodeBase64(String(payload.note))
++
++    const result = await ApiService.getInstance().put(
++      `${API_PATH.PLAYER_NOTES}/${payload.userId}`,
++      { note: payload.note, color: payload.color },
++      {
++        baseURL: config.PLAYER_NOTES_API,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++
++  transformResponse = ({ response }): PlayerNote => {
++    const data = response.data
++    const result = {
++      note: data.note ? decodeBase64(String(data.note)) : '',
++      color: data.color ? decodeBase64(String(data.color)) : '',
++      userId: data.userId
++    }
++
++    return result
++  }
++}
+\ No newline at end of file
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index bd8d1af..bfea5e6 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -234,7 +234,9 @@ export const API_PATH = {
+   // fb pic api moderation.
+   PRESIGNED_FB_IMAGE_UPLOAD_URL: '/gwmsn/v1/user/profile/presigned-url',
+   IMAGE_UPLOAD_TO_PROFILE: '/gwmsn/v1/user/profile/store-url',
+-  UPDATE_INTERNAL_AVATAR: '/gwmsn/v1/user/profile/update-internal-avatar'
++  UPDATE_INTERNAL_AVATAR: '/gwmsn/v1/user/profile/update-internal-avatar',
++
++  PLAYER_NOTES: '/v1/notes',
+ 
+ }
+ 
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+index b049856..03b31a3 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+@@ -54,8 +54,9 @@ interface Options {
+   transformResponse?: FunctionTypeObject
+   baseURL?: string
+   extras?: {
+-    timeout: number
++    timeout?: number
+     app_instance_id?: string
++    params?: ObjectType
+   }
+ }
+ 
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index b2233c5..b68eefb 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -201,6 +201,8 @@ import { GetOfcRewardCoins } from '../api-invokes/get-ofc-reward-coins'
+ import { GetOfcRewardCashback } from '../api-invokes/get-ofc-reward-cashback'
+ import { GetOfcPromotionNudges } from '../api-invokes/get-ofc-promotion-nudges'
+ import { ShotsGameStatsRequest, TableHandHistoryOFCRequest } from '../types'
++import { GetPlayerNotes } from '../api-invokes/get-player-notes'
++import { PutPlayerNotes } from '../api-invokes/put-player-notes'
+ 
+ /**
+  * Manages all requests to the API.
+@@ -1624,4 +1626,18 @@ export class Api {
+   static async updateInternalAvatar(payload: UpdateInternalAvatarPayload, transformResponse?: TransformResponseType) {
+       return new UpdateInternalAvatar().invoke(payload, transformResponse)
+   }
++
++  /**
++ * Get user notes
++ */
++  static async getPlayerNotes(payload: UserNotesRequest, transformResponse?: TransformResponseType) {
++    return new GetPlayerNotes().invoke(payload, transformResponse)
++  }
++  
++  /**
++   * add or update user notes
++   */
++  static async putPlayerNotes(payload: PutUserNotesRequest, transformResponse?: TransformResponseType) {
++    return new PutPlayerNotes().invoke(payload, transformResponse)
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index f9144f7..7fceb43 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -2803,6 +2803,33 @@ interface PokerShuffleResponse {
+   publicData: PokerShufflePublicData
+ }
+ 
++interface PlayerNotesResponse {
++  playerNotes: {
++    userId?: {
++      note?: string
++      color?: string
++    }
++  }
++}
++
++interface PlayerNote {
++  userId: string
++  color: string
++  note: string
++}
++
++interface UserNotesRequest {
++  userId: number[]
++}
++
++interface PutUserNotesRequest {
++  userId: number
++  note?: string
++  color?: string
++}
++
++type TransformRequestType = (...args) => ObjectInterface
++
+ type GetDataArrayRequest = GetRequestArrayInterface<'offset'| 'limit', number>
+ 
+ type PendingBonusRequest = GetRequestArrayInterface<'bonus_type'| 'txn_status_type', string>

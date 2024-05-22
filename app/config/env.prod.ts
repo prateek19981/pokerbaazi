@@ -131,5 +131,6 @@ export const coreEnv = {
   // Private Table API
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.pokerbaazi.com/',
 
-  HAND_REPLAYER_URL: 'https://hrweb.pokerbaazi.com/'
+  HAND_REPLAYER_URL: 'https://hrweb.pokerbaazi.com/',
+  PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
 }

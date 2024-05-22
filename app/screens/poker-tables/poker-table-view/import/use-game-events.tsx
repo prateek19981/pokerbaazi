@@ -12,7 +12,7 @@ import {
   SoundType,
   trackPlotlineEvent
 } from '@utils'
-import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GAME_TYPE, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, Logger } from '@services'
@@ -28,6 +28,8 @@ import { tableBackgrounds, tableDesks } from '../assets'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
+import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { Notes } from '../../poker-table-main/poker-table-main-state'
 
 const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
@@ -104,7 +106,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
   }
 
-  const updateBorder = (seatId: number, notes = [], username = '', userId?: number) => {
+  const updateBorder = (seatId: number, notes : {[key: string]: Notes}, username = '', userId?: number, notesAPIenabled: boolean = true) => {
     const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
 
     const gameState = table?.c?.gameState
@@ -115,19 +117,34 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     const player = blocks.player?.current?.getByIndex(seatId)
     if (!player) return
-    const note = table?.newGameEngine ? notes.find(user => user.userName === username) : notes.find(user => user.userId === userId)
+    if (!notesAPIenabled) {
+      const note = table?.newGameEngine ? Object.values(notes).find(user => user?.userName === username) : Object.values(notes).find(user => user?.userId === userId)
+      if (note) {
 
-    if (note) {
+        if (note.color && colorRegex.test(note.color)) {
+          player.updateBorder(note.color)
+        } else if (note?.color === '') {
+          player.updateBorder()
+        }
 
-      if (note.color && colorRegex.test(note.color)) {
-        player.updateBorder(note.color)
-      } else if (note?.color === '') {
+        player.getStatus().setNoteVisibility(!!note.message)
+      } else {
         player.updateBorder()
       }
-
-      player.getStatus().setNoteVisibility(!!note.message)
     } else {
-      player.updateBorder()
+      const note = store.PokerTables.playerNotes[userId]
+      if (note) {
+
+        if (note.color && colorRegex.test(note.color)) {
+          player.updateBorder(note.color)
+        } else if (note?.color === '') {
+          player.updateBorder()
+        }
+
+        player.getStatus().setNoteVisibility(!!note.note)
+      } else {
+        player.updateBorder()
+      }
     }
   }
 
@@ -233,9 +250,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     const gameState = table?.c?.gameState
 
     const theme = store.PokerTables.pokerTableSettings.currentTheme
+    const sittingUserIds = []
 
     // Formatting users balances
     const seats = params.userSeats.map(user => {
+      sittingUserIds.push(user.userId)
       const stake = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
       return { ...user, stake }
     })
@@ -307,7 +326,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.setBalance(user.stake)
           player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
           player.setVisibility(true)
-          updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
+          const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
+          const notesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+          if (!notesAPIenabled) {
+            updateBorder(user.seatId, gameState?.playerUserNotes, user.username, user.userId, false)
+          } else {
+            PokerModalUserInfoUtils.getPlayerNotes(sittingUserIds, store.PokerTables, gameState.gameType)
+          }
           statusUpdate(user.seatId, user.state, user.isSitOut)
         } else {
           ErrorHandler.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
@@ -706,7 +731,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         player.setBalance(joinSeat.stake)
         player.setAvatar(joinSeat.avatarId, joinSeat.activeAvatar, joinSeat.avatarExternalImage)
         player.setVisibility(true)
-        updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
+        const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
+        const notesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+        if (!notesAPIenabled) {
+          updateBorder(joinSeat.seatId, gameState?.playerUserNotes, joinSeat.username, joinSeat.userId, false)
+        } else {
+          PokerModalUserInfoUtils.getPlayerNotes([joinSeat.userId], store.PokerTables, gameState?.gameType)
+        }
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
 
       } else if (event === 'table-player-status') {
@@ -776,8 +807,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             return
           }
           player.setVisibility(true)
+          const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
+          const notesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+          if (!notesAPIenabled) {
+            updateBorder(user.seatId, gameState?.playerUserNotes, user.username, user.userId, notesAPIenabled)
+          }
           statusUpdate(user.seatId, user.state, user.isSitOut)
-          updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
           player.setUsername(user.username)
           player.setBalance(user.stake)
           player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
@@ -815,7 +850,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.setVisibility(true)
           statusUpdate(user.seatId, user.state, user.isSitOut)
           player.handStrength([])
-          updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
+          updateBorder(user.seatId, gameState?.playerUserNotes, user.username, user.userId)
         })
 
       } else if (event === 'table-player-update') {
@@ -855,7 +890,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
             player.setVisibility(true)
-            updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
+            const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
+            const notesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+            if (!notesAPIenabled) {
+              updateBorder(user.seatId, gameState?.playerUserNotes, user.username, user.userId, false)
+            } else {
+              PokerModalUserInfoUtils.getPlayerNotes([user.userId], store.PokerTables, gameState?.gameType)
+            }
             statusUpdate(user.seatId, user.state, user.isSitOut)
           } else {
             player.setVisibility(false)
@@ -1257,11 +1298,22 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           error: `${params.addOnMessage}`,
         }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-user-update-player-notes') {
-        const { userName, userId, userNotes } = params
+        const { userName, userId, userNotes, notesAPIenabled } = params
         const { userSeats = [] } = gameState
+        const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
+        const currentNotesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
         const currentUser = userName ? userSeats.find(seat => seat.username === userName) : userSeats.find(seat => seat.userId === userId)
-        // blocks.player?.current?.updateBorder(currentUser?.seatId, params)
-        updateBorder(currentUser?.seatId, userNotes, userName, userId)
+        if (notesAPIenabled === currentNotesAPIenabled) {
+          updateBorder(currentUser?.seatId, userNotes, userName, userId, currentNotesAPIenabled)
+        } else if (currentNotesAPIenabled === false) {
+          // update user notes for OGE
+          userNotes && updateBorder(currentUser?.seatId, userNotes, userName, userId, currentNotesAPIenabled)
+        } else {
+          // fetch user notes for NGE
+          userId && userId !== store.AuthStore.userId &&
+          store.PokerTables.getPlayerNotes([userId], gameState.gameType, true)
+        }
+
       } else if (event === 'table-set-user-avatar') {
         if (table.userSeated && gameState?.userSeats) {
           const currentUser = gameState?.userSeats.find(seat => seat.seatId === gameState?.userSeatId)

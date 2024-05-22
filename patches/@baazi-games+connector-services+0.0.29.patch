@@ -1,0 +1,323 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 9484cc6..389e374 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -192,7 +192,7 @@ function getPlayerStatus(this: RoomHandler, params: any) {
+  * @returns `{ seats: Array<any>, timestamp: number }`
+  */
+ function getUserSeatInfo(this: RoomHandler, params: any) {
+-  const result = { seats: [], timestamp: 0, isGameStarted: true }
++  const result = { seats: [], userIds: [], timestamp: 0, isGameStarted: true }
+ 
+   const currentUserCards = params.playerInfoResponseData?.playerCards || []
+ 
+@@ -233,6 +233,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
+         state,
+         cards,
+       })
++      result.userIds.push(this.parseInt(user.userId))
+     })
+   }
+ 
+@@ -804,7 +805,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     const gamePots = getSplitPotsInfo.call(this, params)
+     const gamePotsRit = getSplitPotsRitInfo.call(this, params)
+     const userSeats = getUserSeatInfo.call(this, params)
+-    const userNotes = getUserNotesInfo.call(this, params)
++    // const userNotes = getUserNotesInfo.call(this, params)
+     const allUserNotes = getUserNotes.call(this, params)
+     const openCards = getOpenCardsInfo.call(this, params)
+     const gameChips = getGameChipsInfo.call(this, params)
+@@ -891,7 +892,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     gameState.userSeats = userSeats.seats
+     gameState.userSeated = userSeated
+     gameState.userInGame = userInGame
+-    gameState.userNotes = userNotes
++    // gameState.userNotes = userNotes
+     gameState.isFolded = isFolded
+     gameState.isSitOut = isSitOut
+     gameState.flopState = flopState
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-player-notes.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-player-notes.ts
+index 292f0ad..5abf8d4 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-player-notes.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-player-notes.ts
+@@ -8,19 +8,13 @@ import { RoomHandler } from '../../connector'
+  * @returns `{ userNotes: Array<any>, timestamp: number, userName: string | null }`
+  */
+ function processPlayerNotes(this: RoomHandler, response: any) {
+-  const result = { userNotes: [], timestamp: 0, userName: null }
+-  const notes = {}
++  const result = { userNotes: {}, timestamp: 0, userName: null }
+ 
+   if (response.isSuccess) {
+     const players: any = Object.values(response.notes)
+     for (const player of players) {
+       const userName = this.parseString(player.opponentUsername)
+-      result.userNotes.push({
+-        userName,
+-        color: this.decodeBase64(player.color),
+-        message: this.decodeBase64(this.parseString(player.message)),
+-      })
+-      notes[userName] = {
++      result.userNotes[userName] = {
+         userName,
+         color: this.decodeBase64(player.color),
+         message: this.decodeBase64(this.parseString(player.message)),
+@@ -28,8 +22,8 @@ function processPlayerNotes(this: RoomHandler, response: any) {
+     }
+     result.userName = response?.userName || players[0]?.opponentUsername
+     result.timestamp = response.timestamp
+-    this.gameState.updateGameState('table-update-user-notes', { _userNotes: result.userNotes, _playerUserNotes: notes })
+-    this.fireAnimationEvent('table-user-update-player-notes', result)
++    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: result.userNotes })
++    this.fireAnimationEvent('table-user-update-player-notes', { ...result, notesAPIenabled: false })
+   }
+ 
+   return result
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
+index 3a468b9..b0158e0 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
+@@ -495,9 +495,14 @@ async function processGameSeatInfo(this: RoomHandler, params: any) {
+   }
+ 
+   let refreshNotes = false
++  const newUsers = []
+ 
+   seatDataList.forEach((user: any) => {
+-    refreshNotes = refreshNotes || !!this.userList.find(existingUser => existingUser.username === user.username && existingUser.state !== user.caption && user.caption === 'Inuse')
++    const newUser = this.userList.find(existingUser => existingUser.username === user.username && existingUser.state !== user.caption && user.caption === 'Inuse')
++    refreshNotes = refreshNotes || !!newUser
++    if (!!newUser) {
++      newUsers.push(newUser.userId)
++    }
+ 
+     const state = getUserCaption.call(this, user)
+     const userData = getUserData.call(this, user.userName)
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-init.ts
+index a586186..f3fc969 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-init.ts
+@@ -87,7 +87,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
+   const session = lobbyConnector.getSession()
+ 
+   const source = response.classObj
+-  const result = { seats: [], timestamp: 0 }
++  const result = { seats: [], userIds: [], timestamp: 0 }
+ 
+   const flopState = getFlopStateInfo.call(this, response)
+ 
+@@ -133,6 +133,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
+         cards,
+         isKycComplete: user.isKYCComplete ? 1 : 0
+       })
++      result.userIds.push(this.parseInt(user.userId))
+     }
+   }
+ 
+@@ -141,29 +142,6 @@ function getUserSeatInfo(this: TableConnector, response: any) {
+   return result
+ }
+ 
+-/**
+- * returns notes of a user on the table
+- * @param this TableConnector
+- * @param response any
+- * @returns `Array<any>`
+- */
+-function getUserNotesInfo(this: TableConnector, response: any) {
+-  const source = response.classObj
+-  const result = []
+-
+-  if (source.players) {
+-    const userInfo: any = Object.values(source.players)
+-    for (const user of userInfo) {
+-      result.push({
+-        userId: this.parseInt(user.userId),
+-        color: this.decodeBase64(this.parseString(user.color)),
+-        message: this.decodeBase64(this.parseString(user.message))
+-      })
+-    }
+-  }
+-  return result
+-}
+-
+ /**
+  * returns notes of all users on the table
+  * @param this TableConnector
+@@ -913,7 +891,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
+   const gamePots = getSplitPotsInfo.call(this, response)
+   const gamePotsRit = getSplitPotsRitInfo.call(this, response)
+   const userSeats = getUserSeatInfo.call(this, response)
+-  const userNotes = getUserNotesInfo.call(this, response)
+   const allUserNotes = getUserNotes.call(this, response)
+   const openCards = getOpenCardsInfo.call(this, response)
+   const gameChips = getGameChipsInfo.call(this, response)
+@@ -1005,7 +982,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
+   gameState.userSeats = userSeats.seats
+   gameState.userSeated = userSeated
+   gameState.userInGame = userInGame
+-  gameState.userNotes = userNotes
++  gameState.playerUserNotes = allUserNotes
+   gameState.isFolded = isFolded
+   gameState.isSitOut = isSitOut
+   gameState.flopState = flopState
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-join-game.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-join-game.ts
+index a6c4250..69bc267 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-join-game.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-join-game.ts
+@@ -16,29 +16,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
+   return result
+ }
+ 
+-/**
+- * returns the information about notes of a user in the game
+- * @param this TableConnector
+- * @param response any
+- * @returns `Array<any>`
+- */
+-function getUserNotesInfo(this: TableConnector, response: any) {
+-  const source = response.classObj
+-  const result = []
+-
+-  if (source.players) {
+-    const userInfo: any = Object.values(source.players)
+-    for (const user of userInfo) {
+-      result.push({
+-        userId: this.parseInt(user.userId),
+-        color: this.decodeBase64(this.parseString(user.color)),
+-        message: this.decodeBase64(this.parseString(user.message))
+-      })
+-    }
+-  }
+-  return result
+-}
+-
+ /**
+  * returns the information about notes of all users in the game
+  * @param this TableConnector
+@@ -76,7 +53,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
+     ? this.parseString(source.state)
+     : ''
+ 
+-  const userNotes = getUserNotesInfo.call(this, response)
++  const userNotes = getUserNotes.call(this, response)
+ 
+   result.joinSeat = {
+     seatId: this.parseInt(source.tableIndex),
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-update-player-notes.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-update-player-notes.ts
+index 94d956c..4aa3a6e 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-update-player-notes.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-update-player-notes.ts
+@@ -8,18 +8,12 @@ import { TableConnector } from '../../connector'
+  */
+ function processPlayerNotes(this: TableConnector, response: any) {
+   const source = response.classObj
+-  const result = { userNotes: [], timestamp: 0, userId: null }
+-  const notes = {}
++  const result = { userNotes: {}, timestamp: 0, userId: null }
+ 
+   if (source.players) {
+     const players: any = Object.values(source.players)
+     for (const player of players) {
+-      result.userNotes.push({
+-        userId: this.parseInt(player.userId),
+-        color: this.decodeBase64(this.parseString(player.color)),
+-        message: this.decodeBase64(this.parseString(player.message))
+-      })
+-      notes[this.parseInt(player.userId)] = {
++      result.userNotes[this.parseInt(player.userId)] = {
+         userId: this.parseInt(player.userId),
+         color: this.decodeBase64(this.parseString(player.color)),
+         message: this.decodeBase64(this.parseString(player.message))
+@@ -28,9 +22,8 @@ function processPlayerNotes(this: TableConnector, response: any) {
+ 
+     result.userId = source.opponentUserId
+     result.timestamp = response.timestamp
+-    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: notes })
+-    this.gameState.setState(result)
+-    this.fireAnimationEvent('table-user-update-player-notes', result)
++    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: result.userNotes })
++    this.fireAnimationEvent('table-user-update-player-notes', {...result, notesAPIenabled: false})
+   }
+ 
+   return result
+diff --git a/node_modules/@baazi-games/connector-services/history.json b/node_modules/@baazi-games/connector-services/history.json
+index 0873114..48237a0 100644
+--- a/node_modules/@baazi-games/connector-services/history.json
++++ b/node_modules/@baazi-games/connector-services/history.json
+@@ -1,9 +1,9 @@
+ [
+   {
+-    "time": "2024-05-24T08:00:36.909Z",
+-    "version": "0.0.29",
++    "time": "2024-05-02T07:40:15.080Z",
++    "version": "0.0.28",
+     "changes": [
+-      "OFP Performance improvements & bug fixes"
++      "Connector Services with Open Face Poker"
+     ]
+   }
+ ]
+diff --git a/node_modules/@baazi-games/connector-services/utils/gamestate.ts b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+index f5c27a8..5f98390 100644
+--- a/node_modules/@baazi-games/connector-services/utils/gamestate.ts
++++ b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+@@ -1,8 +1,10 @@
+ import ConnectorService from '../connector'
+ 
+-interface Notes {
+-  _userNotes?,
+-  _playerUserNotes
++export interface Notes {
++  color: string
++  message: string
++  userId?: number
++  userName?: string
+ }
+ 
+ /**
+@@ -10,7 +12,7 @@ interface Notes {
+  */
+ export class GameState {
+ 
+-  playerUserNotes: object = {}
++  playerUserNotes: {[key: string] : Notes} = {}
+ 
+   gameId: number = 2
+ 
+@@ -173,21 +175,11 @@ export class GameState {
+   setGameState = this.setState
+ 
+   /**
+-   * TODO - Handle notes using only one variable either userNotes or playerUserNotes
+    * updates the notes for all the users at table initialization
+    * @param _userNotes any
+    * @param _playerUserNotes any
+    */
+-  updatePlayerUserNotes({ _userNotes, _playerUserNotes } : Notes) {
+-    // Handling for NGE
+-    if (_userNotes?.length) {
+-      const existingNoteIndex = this.userNotes.findIndex(note => note.userName === _userNotes[0].userName)
+-      if (existingNoteIndex > -1) {
+-        this.userNotes.splice(existingNoteIndex, 1, _userNotes[0])
+-      } else {
+-        this.userNotes = [...this.userNotes, ..._userNotes]
+-      }
+-    }
++  updatePlayerUserNotes({ _playerUserNotes } : {[key: string]: Notes}) {
+     Object.keys(_playerUserNotes).forEach((key) => {
+       this.playerUserNotes[key] = _playerUserNotes[key]
+     })
+@@ -250,7 +242,10 @@ export class GameState {
+       }
+     } else if (event === 'table-join-seat') {
+       this.userSeats.push(params.joinSeat)
+-      this.userNotes = [...this.userNotes, ...params.joinSeat.userNotes]
++      this.playerUserNotes[params?.joinSeat?.userNotes?.userId] = {
++        color: params?.joinSeat?.userNotes?.color,
++        message: params?.joinSeat?.userNotes?.message
++      }
+     } else if (event === 'table-free-seat') {
+       const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
+       userPosition >= 0 && this.userSeats.splice(userPosition, 1)

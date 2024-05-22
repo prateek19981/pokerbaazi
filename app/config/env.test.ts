@@ -154,5 +154,7 @@ export const coreEnv = {
   // Private Table API
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.alphabetabox.com/',
 
-  HAND_REPLAYER_URL: 'https://hrweb.alphabetabox.com/'
+  HAND_REPLAYER_URL: 'https://hrweb.alphabetabox.com/',
+  // Player Notes API
+  PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
 }

@@ -561,6 +561,7 @@ const pokerTableMainInstances = () => ({
   zoomLobbyAddress: '',
 
   showTutorialErrorMessage: true,
+  playerNotes: {}
 })
 
 const pokerTableModalProps = {
@@ -882,6 +883,56 @@ const newServerTableMainActions = (self: ObjectType) => ({
     }
     return table
   }),
+
+  getPlayerNotes: flow(function* (userIds: number[], gameType: GAME_TYPE, force: boolean = false) {
+    const notesConfig = self.rootStore.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled || {
+      'Ring': true,
+      'Tournament': false,
+      'Allinfold': true,
+      'Zoom': true
+    }
+    const notesAPIenabled = gameType ? notesConfig[gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+    if (!notesAPIenabled) {
+      self.openTables.forEach(table => table.c?.getPlayerNotes())
+    } else {
+      const filteredUserIds = force ? userIds : userIds.filter(userId => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId)
+      if (filteredUserIds.length) {
+        const params = { userId: filteredUserIds }
+        const response = yield Api.getPlayerNotes(params)
+        const newPlayerNotes = response?.msg?.playerNotes
+        if (newPlayerNotes) self.playerNotes = { ...self.playerNotes, ...newPlayerNotes }
+      }
+    }
+    userIds.forEach(userId => {
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, notesAPIenabled: true }))
+    })
+    return self.playerNotes
+  }),
+  updatePlayerNotes: flow(function* (userId: number = 0, note: string = '', color: string = '') {
+    try {
+      const data: any = { userId, note, color }
+      const response = yield Api.putPlayerNotes(data)
+      self.playerNotes[userId] = { note: response.msg.note, color: response.msg.color }
+      // self.playerNotes[userId].note = data.note
+      // self.playerNotes[userId].color = data.color
+      const playerNote = {}
+      playerNote[userId] = {
+        userId,
+        color: response.msg.color,
+        message: response.msg.note
+      }
+      self.openTables.forEach(table => {
+        table.c?.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: playerNote })
+        table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, userNotes: playerNote, notesAPIenabled: true })
+      })
+      return { success: true }
+    } catch (err) {
+      return { success: false }
+    }
+  }),
+  clearPlayerNotes: function () {
+    self.playerNotes = {}
+  },
 })
 
 export const PokerTableMainModel = types

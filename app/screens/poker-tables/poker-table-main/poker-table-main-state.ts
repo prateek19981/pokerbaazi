@@ -1,8 +1,10 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
-interface Notes {
-  _userNotes?,
-  _playerUserNotes
+export interface Notes {
+  color: string
+  message: string
+  userId?: number
+  userName?: string
 }
 
 export class GameState {
@@ -165,16 +167,7 @@ export class GameState {
 
   setGameState = this.setState
   // TODO - Handle notes using only one variable either userNotes or playerUserNotes
-  updatePlayerUserNotes({ _userNotes, _playerUserNotes } : Notes) {
-    // Handling for NGE
-    if (_userNotes?.length) {
-      const existingNoteIndex = this.userNotes.findIndex(note => note.userName === _userNotes[0].userName)
-      if (existingNoteIndex > -1) {
-        this.userNotes.splice(existingNoteIndex, 1, _userNotes[0])
-      } else {
-        this.userNotes = [...this.userNotes, ..._userNotes]
-      }
-    }
+  updatePlayerUserNotes({ _playerUserNotes } : {[key: string]: Notes}) {
     Object.keys(_playerUserNotes).forEach((key) => {
       this.playerUserNotes[key] = _playerUserNotes[key]
     })
@@ -229,7 +222,11 @@ export class GameState {
       }
     } else if (event === 'table-join-seat') {
       this.userSeats.push(params.joinSeat)
-      this.userNotes = [...this.userNotes, ...params.joinSeat.userNotes]
+      this.playerUserNotes[params?.joinSeat?.userNotes?.userId] = {
+        color: params?.joinSeat?.userNotes?.color,
+        message: params?.joinSeat?.userNotes?.message
+      }
+      // this.userNotes = [...this.userNotes, ...params.joinSeat.userNotes].
     } else if (event === 'table-free-seat') {
       const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
       userPosition >= 0 && this.userSeats.splice(userPosition, 1)

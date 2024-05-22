@@ -568,6 +568,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.BadBeatCounterStore.resetBadBeatCounterData(true)
       self.rootStore.MissionsStore.clearMissionsData()
       self.rootStore.AppInboxStore.resetStore()
+      self.rootStore.PokerTables.clearPlayerNotes()
     } catch (error) {
       Logger.log(error)
     }

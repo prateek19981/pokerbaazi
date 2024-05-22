@@ -25,7 +25,7 @@ import {
 import { styles } from './poker-modal-user-info.styles'
 import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { GameVariants } from '@constants'
+import { GAME_TYPE, GameVariants } from '@constants'
 import { PLAYER_STATS_TAB_ITEMS, PlayerStatsRef } from './components/player-stats/player-stats'
 
 let UserInfo = null
@@ -58,6 +58,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const userInfoModalRef = useRef(null)
   const playerStatsRef = useRef<PlayerStatsRef>(null)
+  const notesConfig = store.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled
 
   const currentTable = useRef(null)
   const [playerInfoModalData, setPlayerInfoModalData] = useState<PlayerInfoData>(InitialPlayerInfoData)
@@ -70,11 +71,20 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const [editMode, setEditMode] = useState<boolean>(false)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
 
-  const getPlayerNote = useRef(() => {
+  const getPlayerNote = useRef(async (notesAPIenabled: boolean, gameType: GAME_TYPE) => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
-      const userNotes = PokerModalUserInfoUtils.getNotes(currentTable.current, playerInfoModalDataRef.current?.username, playerInfoModalDataRef.current?.userId)
-      setNoteData(userNotes)
-      noteDataRef.current = userNotes
+      if (!notesAPIenabled) {
+        const userNotes = PokerModalUserInfoUtils.getNotes(currentTable.current, playerInfoModalDataRef.current?.username, playerInfoModalDataRef.current?.userId)
+        setNoteData(userNotes)
+        noteDataRef.current = userNotes
+      } else {
+        const userId = playerInfoModalDataRef.current?.userId
+        const userNotes = await PokerModalUserInfoUtils.getPlayerNotes([userId], store.PokerTables, gameType)
+        if (userNotes[userId]) {
+          setNoteData(userNotes[userId])
+          noteDataRef.current = userNotes[userId]
+        }
+      }
     }
   }).current
 
@@ -123,7 +133,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const show = useRef((seatId: number, table, lbRank = 0) => {
     currentTable.current = table
     const gameState = table?.c?.gameState
-    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = gameState
+    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame, isAllInFold } = gameState
     const userInfo = userSeats?.find(user => user.seatId === seatId)
     const { userId, username, avatarId, activeAvatar, avatarExternalImage, location, isKycComplete = 0, device, stake } = userInfo || {}
     const isOpponent = userSeatId !== seatId
@@ -146,20 +156,22 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       activeAvatar,
       avatarExternalImage,
       gameAnonymous,
-      isAllInFold: table?.isTableAllInFold,
+      isAllInFold,
       isOFC: table?.isOFC,
       isTourney,
       newGameEngine: table?.newGameEngine,
       userSeated,
       gameId,
-      isZoom: table?.isZoom,
+      isZoom: isZoomGame,
       runMeterValue: -1,
       lbRank,
     }
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
+    const gameType = isTourney ? GAME_TYPE.TOURNAMENT : isZoomGame ? GAME_TYPE.ZOOM_GAME : isAllInFold ? GAME_TYPE.All_IN_OR_FOLD : GAME_TYPE.RING_GAME
+    const notesAPIenabled = gameType ? notesConfig[gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+    getPlayerNote(notesAPIenabled, gameType)
 
-    getPlayerNote()
     getGameStats()
     getCareerStats()
     getGameBBCData()
@@ -206,7 +218,14 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const updatePlayerNotes = useRef(async (note: string, color: string): Promise<boolean> => {
     const playerInfoModalCurrentData = playerInfoModalDataRef.current
     const noteCurrentData = noteDataRef.current
-    return await PokerModalUserInfoUtils.saveNotes(currentTable.current, playerInfoModalCurrentData?.seatId, playerInfoModalCurrentData?.newGameEngine, noteCurrentData?.note, noteCurrentData?.activeColorIndex, note, color, store.ToasterStore, playerInfoModalCurrentData?.username, playerInfoModalCurrentData?.userId)
+    const table = currentTable.current
+    const gameState = table?.c?.gameState
+    const notesAPIenabled = gameState.gameType ? notesConfig[gameState.gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
+    if (!notesAPIenabled) {
+      return await PokerModalUserInfoUtils.saveNotes(currentTable.current, playerInfoModalCurrentData?.seatId, playerInfoModalCurrentData?.newGameEngine, noteCurrentData?.note, noteCurrentData?.activeColorIndex, note, color, store.ToasterStore, playerInfoModalCurrentData?.username, playerInfoModalCurrentData?.userId, store.PokerTables)
+    } else {
+      return await PokerModalUserInfoUtils.savePlayerNotes(noteCurrentData?.note, noteCurrentData?.activeColorIndex, note, color, store.ToasterStore, playerInfoModalCurrentData?.userId, store.PokerTables)
+    }
   }).current
 
   const onColorTagPress = useRef(async (index) => {
@@ -259,21 +278,22 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const onSavePress = useCallback(async (newNote: string) => {
     const currentNoteData = noteDataRef.current
-    noteDataRef.current = { ...currentNoteData, note: newNote }
-    setNoteData({ ...currentNoteData, note: newNote })
     setEditMode(false)
-
-    const table = currentTable.current
-    const gameState = table?.c?.gameState
-    const isSuccess = await updatePlayerNotes(newNote, null)
-    trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
-      note: newNote,
-      clicked_item_text: 'SAVE',
-      table_id: table?.roomId,
-      listType: getGameListType(gameState),
-      gameType: GameVariants[gameState?.gameId],
-      isSuccess
-    })
+    if (newNote !== currentNoteData?.note) {
+      noteDataRef.current = { ...currentNoteData, note: newNote }
+      setNoteData({ ...currentNoteData, note: newNote })
+      const table = currentTable.current
+      const gameState = table?.c?.gameState
+      const isSuccess = await updatePlayerNotes(newNote, null)
+      trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
+        note: newNote,
+        clicked_item_text: 'SAVE',
+        table_id: table?.roomId,
+        listType: getGameListType(gameState),
+        gameType: GameVariants[gameState?.gameId],
+        isSuccess
+      })
+    }
   }, [])
 
   const onCancelPress = useRef(() => {

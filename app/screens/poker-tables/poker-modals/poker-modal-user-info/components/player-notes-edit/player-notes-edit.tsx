@@ -28,7 +28,7 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
   const [noteText, onChangeNoteText] = useState<string>(noteData.note)
 
   const onSave = useCallback(() => {
-    onSavePress(noteText)
+    onSavePress(noteText.trim())
   }, [noteText])
 
   const onElseWherePress = useRef(async () => {
