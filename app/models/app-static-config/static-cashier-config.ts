@@ -68,7 +68,7 @@ export const cashierConfig = {
   withdrawPlacedHeadingSubtitle: "Amount will be credited to your bank account by the end of next calendar day.",
   withdrawFailedMessage: 'Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account.',
   withdrawProcessingMessage: "This usually takes less than 10 seconds.",
-  withdrawPendingMessage: "Please allow us some time as your bank server is not responding. If the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.",
+  withdrawPendingMessage: "Please allow us some time as your bank server is not responding. If the amount does not get credited to your bank account in 10 minutes, we will return the withdrawal fee to your PokerBaazi wallet.",
   withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
   noBankAddedMessage: 'Currently there are no bank account details\nlinked to your PokerBaazi account.',
   depositLimitNudge: {

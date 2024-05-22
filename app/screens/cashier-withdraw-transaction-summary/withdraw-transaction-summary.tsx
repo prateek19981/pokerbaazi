@@ -76,7 +76,7 @@ export const WithdrawStatusConfig: WithdrawStatusConfigType = {
   [WithdrawPaymentStatus.PENDING]: {
     type: WithdrawPaymentStatus.PENDING,
     title: 'Taking longer than usual',
-    desc: 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.',
+    desc: 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 10 minutes, we will return the withdrawal fee to your PokerBaazi wallet.',
     lottieSource: Lotties.CashierWithdrawTxInProgress,
     ImageSource: '',
   },
@@ -110,7 +110,7 @@ export const WithdrawStatusConfig: WithdrawStatusConfigType = {
   },
 }
 
-const withdrawPendingMessageNoFee = 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 30 minutes, please contact customer support.'
+const withdrawPendingMessageNoFee = 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 10 minutes, please contact customer support.'
 
 export const WithdrawTransactionSummary = observer(() => {
   const { colors, isDark } = useTheme()
