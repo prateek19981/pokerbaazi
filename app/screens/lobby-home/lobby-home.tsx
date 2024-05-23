@@ -93,7 +93,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   const playHomeMusic = useCallback(() => {
-    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl) {
+    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch) {
       ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, true)
     }
   }, [homeMusicConfig])

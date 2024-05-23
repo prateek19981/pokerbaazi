@@ -37,6 +37,7 @@ export const sounds = {
   ofcFantasy: { file: 'ofc_fantasy.mp3', title: 'OFC Send', icon: '', count: 1 },
   ofcDeal: { file: 'ofc_deal.mp3', title: 'OFC Send', icon: '', count: 1 },
   ofcFoulHand: { file: 'ofc_foul_hand.mp3', title: 'OFC Foul Hand', icon: '', count: 1 },
+  shahid1: { file: 'shahid1.mp3', title: 'Shahid Theme 2024', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds

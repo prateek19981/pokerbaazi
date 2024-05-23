@@ -1,8 +1,7 @@
 import { NativeModules } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
-import { config } from '@config'
 import { ErrorHandler } from '../error-handler'
-
+import { StoreRef } from '@models'
 const CTNotification = NativeModules.CTNotification
 
 export const CleverTap = {
@@ -21,22 +20,16 @@ export const CleverTap = {
   },
 
   createNotificationChannel: () => {
-    CleverTapService.createNotificationChannelWithSound(
-      config.NOTIFICATION_CHANNEL_ID,
-      config.NOTIFICATION_CHANNEL_NAME,
-      config.NOTIFICATION_CHANNEL_DESC,
-      3,
-      true,
-      'generic.mp3'
-    )
-    CleverTapService.createNotificationChannelWithSound(
-      config.NOTIFICATION_TOURNEY_CHANNEL_ID,
-      config.NOTIFICATION_TOURNEY_CHANNEL_NAME,
-      config.NOTIFICATION_TOURNEY_CHANNEL_DESC,
-      3,
-      true,
-      'tourney_theme.mp3'
-    )
+    StoreRef?.store.AppStaticConfigStore.notificationConfig?.notificationChannels?.forEach(item => {
+      CleverTapService.createNotificationChannelWithSound(
+        item.channelId,
+        item.channelName,
+        item.channelDescription,
+        item.importance,
+        item.showBadge,
+        item.soundFileName
+      )
+    })
   },
 
   addNotificationClickedListener: (listener) => {
@@ -117,9 +110,6 @@ export const CleverTap = {
   },
   markReadInboxMessageForId: (messageId: string) => {
     CleverTapService.markReadInboxMessageForId(messageId)
-  },
-  markReadInboxMessagesForIDs: (messages: string[]) => {
-    CleverTapService.markReadInboxMessagesForIDs(messages)
   },
   pushInboxNotificationViewed: (id: string) => {
     CleverTap.pushInboxNotificationViewedEventForId(id)
