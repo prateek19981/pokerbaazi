@@ -1374,6 +1374,8 @@ PODS:
     - React-Core
   - react-native-context-menu-view (1.14.1):
     - React
+  - react-native-create-thumbnail (2.0.0):
+    - React-Core
   - react-native-customui (2.2.3):
     - razorpay-customui-pod
     - React
@@ -1723,6 +1725,7 @@ DEPENDENCIES:
   - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
   - react-native-context-menu-view (from `../node_modules/react-native-context-menu-view`)
+  - react-native-create-thumbnail (from `../node_modules/react-native-create-thumbnail`)
   - react-native-customui (from `../node_modules/react-native-customui`)
   - react-native-document-picker (from `../node_modules/react-native-document-picker`)
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
@@ -1968,6 +1971,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-camera-roll/camera-roll"
   react-native-context-menu-view:
     :path: "../node_modules/react-native-context-menu-view"
+  react-native-create-thumbnail:
+    :path: "../node_modules/react-native-create-thumbnail"
   react-native-customui:
     :path: "../node_modules/react-native-customui"
   react-native-document-picker:
@@ -2218,6 +2223,7 @@ SPEC CHECKSUMS:
   react-native-branch: 7b2bc2b465629b1c06512464fe1185e80e9d472d
   react-native-cameraroll: 2a5be165d8799664f658569496f1e08178dc3eab
   react-native-context-menu-view: ea9e2d0f86859a143f1fd73a96a062ced5159567
+  react-native-create-thumbnail: ab55d24aea01723cf386f18b0b542aabb1982f27
   react-native-customui: 9dba346bc2889b1983ae56f5d5e6faf2164de99c
   react-native-document-picker: 3599b238843369026201d2ef466df53f77ae0452
   react-native-fbsdk-next: 42229cf278a44c0f7249179c9b2d084109d8e2bd
