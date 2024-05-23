@@ -345,10 +345,10 @@ index 6b94a0a..1ae07aa 100644
  
  export default {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
-index cf747f8..9ccba43 100644
+index cf747f8..652ef46 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
-@@ -11,6 +11,13 @@ export const TIMER_STATE = {
+@@ -11,6 +11,21 @@ export const TIMER_STATE = {
    'RESET_TIMER': 3
  }
  
@@ -359,10 +359,18 @@ index cf747f8..9ccba43 100644
 +  'WAITING_FOR_READY': 2,
 +}
 +
++export enum OFCNotificationType {
++  READY_BUTTON = 'ready-button',
++  GAME_STARTING = 'game-starting',
++  OFC_TIP_RE_FANTASY = 'ofc-tip-re-fantasy',
++  OFC_TIP_GAME_TYPE = 'ofc-tip-game-type',
++  OFC_TIP_ENTER_FANTASY = 'ofc-tip-enter-fantasy',
++}
++
  export enum HandStrength {
    OnePair = 'ONE_PAIR',
    TwoPairs = 'TWO_PAIR',
-@@ -53,6 +60,7 @@ export interface DealCards {
+@@ -53,6 +68,7 @@ export interface DealCards {
    isFantasy: boolean,
    cards: Array<string>
    cells: Array<boolean>
@@ -370,7 +378,16 @@ index cf747f8..9ccba43 100644
  }
  
  export interface Board {
-@@ -130,17 +138,38 @@ export interface ReadyStatus {
+@@ -122,6 +138,8 @@ export interface Start {
+   round: number
+   state: number
+   running: boolean
++  isSelfPlayerFantasy: boolean
++  isPlayerInGame: boolean
+ }
+ 
+ export interface ReadyStatus {
+@@ -130,17 +148,38 @@ export interface ReadyStatus {
  
  export enum PlayerStatusType {
    SittingOut = 'SITTING_OUT',
@@ -413,7 +430,7 @@ index cf747f8..9ccba43 100644
  }
  
  export interface Quit {
-@@ -183,9 +212,8 @@ export interface StartFantasy {
+@@ -183,9 +222,8 @@ export interface StartFantasy {
  }
  
  export interface ShowFantasyBadge {
@@ -425,7 +442,7 @@ index cf747f8..9ccba43 100644
  }
  
  export interface CardTracker {
-@@ -240,6 +268,19 @@ export interface ShowOFCMenu {
+@@ -240,6 +278,23 @@ export interface ShowOFCMenu {
    show: boolean
  }
  
@@ -441,11 +458,15 @@ index cf747f8..9ccba43 100644
 +  show: boolean
 +}
 +
++export interface ShowOFCTip {
++  notificationType: OFCNotificationType
++}
++
 +
  export interface Empty {}
  
  export enum OpenFaceEvents {
-@@ -259,7 +300,10 @@ export enum OpenFaceEvents {
+@@ -259,7 +314,10 @@ export enum OpenFaceEvents {
    ReturnedButton = 'table-returned-button',
    WaitingList = 'table-waiting-list',
    RankMessages = 'table-rank-messages',
@@ -457,7 +478,7 @@ index cf747f8..9ccba43 100644
    Fantasy = 'table-fantasy',
    ShiftSeats= 'shift-seats',
    TableInit= 'table-init',
-@@ -281,47 +325,60 @@ export enum OpenFaceEvents {
+@@ -281,47 +339,62 @@ export enum OpenFaceEvents {
    ShowCardSwitch = 'table-show-hide-card-switch',
    ShowOFCMenu = 'table-show-ofc-menu',
    SetUserAvatar = 'table-set-user-avatar',
@@ -465,6 +486,7 @@ index cf747f8..9ccba43 100644
 +  ConfirmButton = 'table-confirm-button',
 +  TableReInit = 'table-re-init',
 +  ShowDelayedCardReveal = 'table-show-delayed-card-reveal',
++  ShowOFCTip = 'table-show-ofc-tip',
 +
  }
  
@@ -507,7 +529,7 @@ index cf747f8..9ccba43 100644
 -  [OpenFaceEvents.ShowCardSwitch]: ShowCardSwitch;
 -  [OpenFaceEvents.ShowOFCMenu]: ShowOFCMenu;
 -  [OpenFaceEvents.SetUserAvatar]: number;
-+  [OpenFaceEvents.Start]: Empty
++  [OpenFaceEvents.Start]: Start
 +  [OpenFaceEvents.Dealer]: Dealer
 +  [OpenFaceEvents.Players]: Array<Player>
 +  [OpenFaceEvents.Reserve]: Reserved
@@ -552,6 +574,7 @@ index cf747f8..9ccba43 100644
 +  [OpenFaceEvents.ConfirmButton]: ConfirmButton
 +  [OpenFaceEvents.TableReInit]: Empty
 +  [OpenFaceEvents.ShowDelayedCardReveal]: ShowDelayedCardReveal
++  [OpenFaceEvents.ShowOFCTip]: ShowOFCTip
 +
  };
  
@@ -870,10 +893,10 @@ index 974b905..d9ba77b 100644
  
  async function userSitOut(this: OFCConnector, seatId: number, sitOut = false, showHideButton = true) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-index b68a352..55cb814 100644
+index b68a352..75e2fe7 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
-@@ -1,5 +1,19 @@
+@@ -1,5 +1,16 @@
  import { OFCConnector } from '../../connector'
 -import { OpenFaceEvents, Board, Start, DealCards, Player, Dealer, HAND_TYPES } from './modals'
 +import {
@@ -881,20 +904,46 @@ index b68a352..55cb814 100644
 +  DealCards,
 +  Dealer,
 +  HAND_TYPES,
++  OFCNotificationType,
 +  OpenFaceEvents,
 +  Player,
-+  PlayerBadgeStatus,
-+  PlayerCellBadgeStatus,
 +  PlayerDisconnectStatus,
-+  PlayerSitoutStatus,
 +  PlayerStatusType,
-+  READY_STATES,
 +  Start,
 +} from './modals'
  
  function getUserSeatInfo(this: OFCConnector, response: any) {
  
-@@ -78,6 +92,10 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -47,6 +58,8 @@ function processStartResponse(this: OFCConnector, response: any) {
+     round,
+     state: this.parseInt(response.gameState),
+     running: this.parseBool(response.gameRunning, false),
++    isSelfPlayerFantasy: false,
++    isPlayerInGame: false
+   }
+ 
+   const userSeats = getUserSeatInfo.call(this, response)
+@@ -57,10 +70,19 @@ function processStartResponse(this: OFCConnector, response: any) {
+     const playerId = this.parseInt(detail.playerId)
+     const isPlayer = playerId === this.playerId
+     const availableExtraTime = this.parseInt(detail.availableExtraTime)
++    const isPlayerInGame = this.parseBool(detail.isPlayerInGame)
+ 
+     const handDetails = detail?.handDetails || {}
+     const isFantasy = this.parseBool(handDetails?.isFantasy)
+ 
++    if (isPlayer && isPlayerInGame) {
++      start.isPlayerInGame = true
++    }
++
++    if (isPlayer && isPlayerInGame && isFantasy) {
++      start.isSelfPlayerFantasy = true
++    }
++
+     if (this.parseBool(detail.dealer)) {
+       dealer = { seatId }
+     }
+@@ -78,6 +100,10 @@ function processStartResponse(this: OFCConnector, response: any) {
  
      const tableCards = ([]).concat(handDetails?.tableCards).map((card) => this.parseCard(card))
  
@@ -905,7 +954,7 @@ index b68a352..55cb814 100644
      const board = HAND_TYPES.reduce((previous, type) => {
        const hand = handDetails[type]
        const _cells = (hand?.disableCards || []).map(cell => !this.parseBool(cell, false))
-@@ -100,6 +118,25 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -100,6 +126,25 @@ function processStartResponse(this: OFCConnector, response: any) {
        maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
        cards: tableCards,
        cells: board.cells,
@@ -931,7 +980,7 @@ index b68a352..55cb814 100644
      })
  
      if (isPlayer) {
-@@ -115,10 +152,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+@@ -115,10 +160,7 @@ function processStartResponse(this: OFCConnector, response: any) {
  
        this.fireAnimationEvent(OpenFaceEvents.ShowExtraTiming, extraTimings)
        this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })

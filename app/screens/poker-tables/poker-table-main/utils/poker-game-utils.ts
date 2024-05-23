@@ -13,28 +13,49 @@ import {
 import { Alert, ViewStyle } from 'react-native'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { translate } from '@translate'
-import { sfsLoginDetails } from '@services'
+import { OFCNotificationType, sfsLoginDetails } from '@services'
 import { colors } from '@theme'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 import { SnackbarData } from '../../../../models/toaster'
-
-export enum OFCNotificationType {
-  READY_BUTTON = 'ready-button',
-  GAME_STARTING = 'game-starting',
-}
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
 
 const ofcReadySnackbarData: SnackbarData = {
   status: SNACKBAR_STATUS.PENDING,
-  error: "A new player has joined on your OFP table",
+  error: translate('ofc.readySnackbarMessage'),
 }
 
 const ofcGameStartingSnackbarData: SnackbarData = {
   status: SNACKBAR_STATUS.SUCCESS,
-  error: "Your OFP game is starting now",
+  error: translate('ofc.gameStartingSnackbarMessage'),
+}
+
+const ofcNotificationData = {
+  imageUrl: 'https://mobile.pokerbaazi.com/config/assets/ofc/ofc_pineapple_logo.webp',
+  data: '',
+  messageId: '',
+  duration: 10000,
+  redirectionData: {},
+}
+
+const ofcTipReFantasyNotificationData = {
+  ...ofcNotificationData,
+  title: translate('ofc.ofcTipReFantasyHeader'),
+  description: translate('ofc.ofcTipReFantasyMessage'),
+}
+
+const ofcTipGameTypeNotificationData = {
+  ...ofcNotificationData,
+  title: translate('ofc.ofcTipGameTypeHeader'),
+  description: translate('ofc.ofcTipGameTypeMessage'),
+}
+
+const ofcTipEnterFantasyNotificationData = {
+  ...ofcNotificationData,
+  title: translate('ofc.ofcTipEnterFantasyHeader'),
+  description: translate('ofc.ofcTipEnterFantasyMessage'),
 }
 
 export enum InfoType {
@@ -387,9 +408,31 @@ export const PokerGameUtils = {
     let snackbarData: SnackbarData
     let readyOptions: SnackbarOptions
     const id = `${ofcNotificationType}-${tableId}`
+
+    if (ofcNotificationType === OFCNotificationType.OFC_TIP_RE_FANTASY) {
+      if (store.AppStateStore.showOFCTipReFantasy) {
+        store.ToasterStore.showNotification({ ...ofcTipReFantasyNotificationData, id })
+        store.AppStateStore.updateOFCTipReFantasyCount()
+      }
+      return
+    } else if (ofcNotificationType === OFCNotificationType.OFC_TIP_GAME_TYPE) {
+      if (store.AppStateStore.showOFCTipGameType) {
+        store.ToasterStore.showNotification({ ...ofcTipGameTypeNotificationData, id })
+        store.AppStateStore.updateOFCTipGameTypeCount()
+      }
+      return
+    } else if (ofcNotificationType === OFCNotificationType.OFC_TIP_ENTER_FANTASY) {
+      if (store.AppStateStore.showOFCTipEnterFantasy) {
+        store.ToasterStore.showNotification({ ...ofcTipEnterFantasyNotificationData, id })
+        store.AppStateStore.updateOFCTipEnterFantasyCount()
+      }
+      return
+    }
+
     const navigateToTable = () => {
       RootNavigation.navigate('PokerTableMain', { openTableIds: [{ id: tableId }], disableAnimation: true })
     }
+
     const snackbarActionData = { text: 'Join Now', onPress: navigateToTable }
 
     if (ofcNotificationType === OFCNotificationType.READY_BUTTON) {

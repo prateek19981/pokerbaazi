@@ -16,9 +16,33 @@ import { translate } from '@translate'
 import { AppTheme } from '../../models/app-static-config'
 import { makeStyles } from './app-debug.styles'
 
+enum ResetCountType {
+  SESSION = 'app-session-count',
+  AOF_INFO = 'aof-info-popup-count',
+  RABBIT_TAP = 'rabbit-tap-count',
+  PF_ET = 'preflop-extra-timer',
+  PF_ET_SHEET = 'preflop-extra-timer-sheet',
+  SH_INFO = 'super-holdem-info-popup-count',
+  OFP_TIP_GT = 'ofp-tip-game-type-count',
+  OFP_TIP_RF = 'ofp-tip-re-fantasy-count',
+  OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
+}
+
+const ResetCountItems = [
+  ResetCountType.SESSION,
+  ResetCountType.AOF_INFO,
+  ResetCountType.RABBIT_TAP,
+  ResetCountType.PF_ET,
+  ResetCountType.PF_ET_SHEET,
+  ResetCountType.SH_INFO,
+  ResetCountType.OFP_TIP_GT,
+  ResetCountType.OFP_TIP_EF,
+  ResetCountType.OFP_TIP_RF,
+]
+
 interface MenuItem extends DeeplinkNavigationDataType {
   disabled?: boolean
-  key?: string
+  key?: ResetCountType | string
   onPress?: FunctionType
   title?: string
   subTitle?: string
@@ -37,20 +61,12 @@ export const AppDebug = observer(() => {
   const [nativeData, setNativeData] = useState(null)
 
   const appSessionCountRef = useRef(null)
-  const flopFlipRef = useRef(null)
-  const flopDelayRef = useRef(null)
-  const flopSpreadRef = useRef(null)
-  const turnFlipRef = useRef(null)
 
   const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
-  const flopFlipValueRef = useRef(flopFlip || 0)
-  const flopDelayValueRef = useRef(flopDelay || 0)
-  const flopSpreadValueRef = useRef(flopSpread || 0)
-  const turnFlipValueRef = useRef(turnFlip || 0)
 
   const navigateTo = useRef((item: MenuItem) => {
     deeplinkNavigate(navigation, item, store)
@@ -61,10 +77,10 @@ export const AppDebug = observer(() => {
     store.DebuggerStore.setShowNetworkLogs(true)
   }).current
 
-  const handleOpenPokerRush = useRef(() => {
-    store.DebuggerStore.setShowDebugModal(false)
-    navigation.navigate('PokerPuzzle')
-  }).current
+  // const handleOpenPokerRush = useRef(() => {
+  //   store.DebuggerStore.setShowDebugModal(false)
+  //   navigation.navigate('PokerPuzzle')
+  // }).current
 
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
@@ -201,72 +217,65 @@ export const AppDebug = observer(() => {
       value: networkLoggingEnabled
     },
     {
-      key: 'flop-flip',
-      type: 'toggle',
-      title: 'Flop Flip',
-      onPress: undefined,
-      value: undefined
-    },
-    {
-      key: 'flop-delay',
-      type: 'toggle',
-      title: 'Flop Delay',
-      onPress: undefined,
-      value: undefined
-    },
-    {
-      key: 'flop-spread',
-      type: 'toggle',
-      title: 'Flop Spread',
-      onPress: undefined,
-      value: undefined
-    },
-    {
-      key: 'turn-flip',
-      type: 'toggle',
-      title: 'Turn Flip',
-      onPress: undefined,
-      value: undefined
-    },
-    {
-      key: 'app-session-count',
+      key: ResetCountType.SESSION,
       type: 'toggle',
       title: 'App Session Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
-      key: 'aof-info-popup-count',
+      key: ResetCountType.AOF_INFO,
       type: 'toggle',
       title: 'Reset AoF Pop Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
-      key: 'rabbit-tap-count',
+      key: ResetCountType.RABBIT_TAP,
       type: 'toggle',
       title: 'Rabbit Tap Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
-      key: 'preflop-extra-timer',
+      key: ResetCountType.PF_ET,
       type: 'toggle',
       title: 'Preflop Extra Timer Tooltip',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
-      key: 'preflop-extra-timer-sheet',
+      key: ResetCountType.PF_ET_SHEET,
       type: 'toggle',
       title: 'Preflop Extra Timer Sheet',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
-      key: 'super-holdem-info-popup-count',
+      key: ResetCountType.SH_INFO,
       type: 'toggle',
       title: 'Reset Super Holdem Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_TIP_GT,
+      type: 'toggle',
+      title: 'Reset OFP TIP GameType Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_TIP_EF,
+      type: 'toggle',
+      title: 'Reset OFP TIP EnterFantasy Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_TIP_RF,
+      type: 'toggle',
+      title: 'Reset OFP TIP ReFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -555,41 +564,9 @@ export const AppDebug = observer(() => {
     appSessionCountValueRef.current = Number(text)
   }
 
-  const handleFlopFlipChange = (text: string) => {
-    flopFlipValueRef.current = Number(text)
-  }
-
-  const handleFlopDelayChange = (text: string) => {
-    flopDelayValueRef.current = Number(text)
-  }
-
-  const handleFlopSpreadChange = (text: string) => {
-    flopSpreadValueRef.current = Number(text)
-  }
-
-  const handleTurnFlipChange = (text: string) => {
-    turnFlipValueRef.current = Number(text)
-  }
-
   const onPressAppSessionCountSave = () => {
     store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
-  }
-
-  const onPressFlopFlipSave = () => {
-    store.AppStateStore.setFlopFlip(Number(flopFlipValueRef.current))
-  }
-
-  const onPressFlopDelaySave = () => {
-    store.AppStateStore.setFlopDelay(Number(flopDelayValueRef.current))
-  }
-
-  const onPressFlopSpreadSave = () => {
-    store.AppStateStore.setFlopSpread(Number(flopSpreadValueRef.current))
-  }
-
-  const onPressTurnFlipSave = () => {
-    store.AppStateStore.setTurnFlip(Number(turnFlipValueRef.current))
   }
 
   const resetAofPopUpCount = () => {
@@ -599,6 +576,18 @@ export const AppDebug = observer(() => {
 
   const resetSuperHoldemPopUpCount = () => {
     store.AppStateStore.setSuperHoldemStackInfoPopUpCount(0)
+  }
+
+  const resetOFCTipGameTypeCount = () => {
+    store.AppStateStore.setOFCTipGameTypeCount(0)
+  }
+
+  const resetOFCTipReFantasyCount = () => {
+    store.AppStateStore.setOFCTipReFantasyCount(0)
+  }
+
+  const resetOFCTipEnterFantasyCount = () => {
+    store.AppStateStore.setOFCTipEnterFantasyCount(0)
   }
 
   useEffect(() => {
@@ -621,52 +610,41 @@ export const AppDebug = observer(() => {
   }
 
   const ResetContent = ({ type }) => {
-    if (['aof-info-popup-count', 'rabbit-tap-count', 'preflop-extra-timer', 'preflop-extra-timer-sheet', 'super-holdem-info-popup-count'].includes(type)) {
+    let onPress
+    switch (type) {
+      case ResetCountType.AOF_INFO:
+        onPress = resetAofPopUpCount
+        break
+      case ResetCountType.PF_ET:
+        onPress = resetPreflopExtraTimerInfo
+        break
+      case ResetCountType.PF_ET_SHEET:
+        onPress = resetPreflopExtraTimerSheet
+        break
+      case ResetCountType.SH_INFO:
+        onPress = resetSuperHoldemPopUpCount
+        break
+      case ResetCountType.RABBIT_TAP:
+        onPress = resetRabbitTapEmoji
+        break
+      case ResetCountType.OFP_TIP_RF:
+        onPress = resetOFCTipReFantasyCount
+        break
+      case ResetCountType.OFP_TIP_EF:
+        onPress = resetOFCTipEnterFantasyCount
+        break
+      case ResetCountType.OFP_TIP_GT:
+        onPress = resetOFCTipGameTypeCount
+        break
+      default:
+        break
+    }
+    if (ResetCountItems.includes(type) && onPress) {
       return (
         <View style={styles.AppSessionContainer}>
-          <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : type === 'preflop-extra-timer' ? resetPreflopExtraTimerInfo : type === 'preflop-extra-timer-sheet' ? resetPreflopExtraTimerSheet : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
+          <CustomTouchableOpacity onPress={onPress} style={styles.AppSessionSave}>
             <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
-          </CustomPressable>
-        </View>
-      )
-    } else if (['flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(type)) {
-      let onChangeText = handleFlopFlipChange
-      let onPress = onPressFlopFlipSave
-      let ref = flopFlipRef
-      let placeholder = flopFlipValueRef.current
-
-      if (type === 'flop-delay') {
-        onChangeText = handleFlopDelayChange
-        onPress = onPressFlopDelaySave
-        ref = flopDelayRef
-        placeholder = flopDelayValueRef.current
-      }
-      else if (type === 'flop-spread') {
-        onChangeText = handleFlopSpreadChange
-        onPress = onPressFlopSpreadSave
-        ref = flopSpreadRef
-        placeholder = flopSpreadValueRef.current
-      }
-      else if (type === 'turn-flip') {
-        onChangeText = handleTurnFlipChange
-        onPress = onPressTurnFlipSave
-        ref = turnFlipRef
-        placeholder = turnFlipValueRef.current
-      }
-      return (
-        <View style={styles.AppSessionContainer}>
-          <CustomTextInput
-            placeholder={String(placeholder)}
-            onChangeText={onChangeText}
-            ref={ref}
-            style={styles.MenuItemInput}
-            keyboardType={'number-pad'}
-            maxLength={4}
-            placeholderTextColor={colors.inverseBlackWhiteColor}
-          />
-          <CustomPressable onPress={onPress} style={styles.AppSessionSave}>
-            <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
-          </CustomPressable>
+          </CustomTouchableOpacity>
         </View>
       )
     }
@@ -728,15 +706,12 @@ export const AppDebug = observer(() => {
                   {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
-                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'preflop-extra-timer', 'preflop-extra-timer-sheet', 'super-holdem-info-popup-count', 'flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(
-                  menuItem.key,
-                ) ? (
-                  <ResetContent type={menuItem.key} />
-                    ) : isToggle ? (
-                  <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                    ) : (
-                  <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-                    )}
+                {ResetCountItems.includes(menuItem.key as ResetCountType)
+                  ? <ResetContent type={menuItem.key} />
+                  : isToggle
+                    ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+                }
               </CustomTouchableOpacity>
             )
           },

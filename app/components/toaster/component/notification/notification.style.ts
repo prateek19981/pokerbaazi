@@ -5,36 +5,42 @@ import { Device } from '@utils'
 const CONTAINER_MARGIN_TOP = Device.statusBarHeight
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - 30
-const MODAL_HEIGHT = 100
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalContainerStyle: {
     alignSelf: 'center',
     alignItems: 'center',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-end',
     paddingTop: CONTAINER_MARGIN_TOP,
-    height: MODAL_HEIGHT + (CONTAINER_MARGIN_TOP),
+    paddingBottom: 20,
   } as ViewStyle,
 
   ModalStyle: {
-    height: MODAL_HEIGHT + CONTAINER_MARGIN_TOP + 40
+    height: null,
   } as ViewStyle,
 
-  Container: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  ContentContainer: {
     width: MODAL_WIDTH,
-    borderRadius: 24,
+    overflow: 'hidden',
     borderWidth: 1,
+    borderRadius: 12,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
     borderColor: colors.palette.yellow42,
     flexDirection: 'row',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
   } as ViewStyle,
 
-  ContainerAndroid: {
+  ContentContainerAndroid: {
     backgroundColor: colors.palette.blackT80,
+  } as ViewStyle,
+
+  InnerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 12,
   } as ViewStyle,
 
   ContainerPress: {

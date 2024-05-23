@@ -1,5 +1,15 @@
 import { useCallback, useEffect } from 'react'
-import { AvailableEvent, ErrorHandler, HAND_STRENGTH, HandStrength, Logger, OpenFaceEvents, PlayerStatusType, TIMER_STATE } from '@services'
+import {
+  AvailableEvent,
+  ErrorHandler,
+  HAND_STRENGTH,
+  HandStrength,
+  Logger,
+  OFCNotificationType,
+  OpenFaceEvents,
+  PlayerStatusType,
+  TIMER_STATE,
+} from '@services'
 import { UseGamePoints } from './use-game-points'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { UseGameBlocks } from './use-game-blocks'
@@ -14,7 +24,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
-import { OFCNotificationType, PokerGameUtils } from '../../poker-table-main/utils'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -233,11 +243,19 @@ export const useGameEvents = (
         if (params.gamePoints) {
           table.setPointValue(params.gamePoints)
         }
+        PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.OFC_TIP_GAME_TYPE, true)
       }
 
       else if (event === OpenFaceEvents.Start) {
-        if (!table.isActive) {
-          PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.GAME_STARTING, true)
+        if (params.isPlayerInGame) {
+          if (!table.isActive) {
+            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.GAME_STARTING, true)
+          } else {
+            const notificationType: OFCNotificationType = params.isSelfPlayerFantasy
+              ? OFCNotificationType.OFC_TIP_RE_FANTASY
+              : OFCNotificationType.OFC_TIP_ENTER_FANTASY
+            PokerGameUtils.showOFCNotification(store, table.id, notificationType, true)
+          }
         }
       }
 
@@ -616,6 +634,12 @@ export const useGameEvents = (
           blocks.popupMessage.current?.show(translate('ofc.cardsRevealingShortly'), false)
         } else {
           blocks.popupMessage.current?.hide()
+        }
+      }
+
+      else if (event === OpenFaceEvents.ShowOFCTip) {
+        if (params.notificationType) {
+          PokerGameUtils.showOFCNotification(store, table.id, params.notificationType, true)
         }
       }
 

@@ -150,5 +150,11 @@ export const ofcGameConfig = {
     },
     "fantasyImageUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-fantasy-htp.webp",
     "fantasyImageRatio": 1.8
+  },
+  "ofcTipConfig": {
+    "enabled": true,
+    "ofcTipEnterFantasyMaxCount": 2,
+    "ofcTipGameTypeMaxCount": 2,
+    "ofcTipReFantasyMaxCount": 2
   }
 }

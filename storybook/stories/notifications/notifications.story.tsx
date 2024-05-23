@@ -10,8 +10,6 @@ export const Notification = ({ image = false }) => {
   const title = image ? `SERVER MAINTENANCE TILL 9:00 AM` : `Server Maintenance Till 9:00 AM`
   const message = image ? `For a better experience, we will start updating our servers in 30 minutes. We request you to close any active table(s) before time.` : `We are updating our servers for a better gaming experience, because you deserve the best.`
 
-  console.log({ image })
-
   return (
     <View style={styles.Container}>
       {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} resizeMode={'contain'} style={styles.DangerImage} />}
@@ -37,6 +35,7 @@ export const Notifications = () => {
     store.ToasterStore.showNotification({
       title: titleText,
       description: descText,
+      numberOfLinesDescription: 10,
       imageUrl: image ? 'https://web.pokerbaazicdn.com/asset/images/sppe-2.webp' : null,
       data: '',
       messageId: '',

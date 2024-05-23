@@ -178,6 +178,87 @@ const appStateActions = (self: any) => ({
     }
   }),
 
+  updateOFCTipEnterFantasyCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.ofcTipEnterFantasyCount > 0) {
+        self.ofcTipEnterFantasyCount = firebaseUserData.ofcTipEnterFantasyCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateOFCTipEnterFantasyCount ERROR ${e}`)
+    }
+    self.ofcTipEnterFantasyCount = (self.ofcTipEnterFantasyCount || 0) + 1
+    yield Firestore.updateUserData({ ofcTipEnterFantasyCount: self.ofcTipEnterFantasyCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`,
+    )
+  }),
+
+  setOFCTipEnterFantasyCount: flow(function* (value: number) {
+    try {
+      if (self.ofcTipEnterFantasyCount !== value) {
+        self.ofcTipEnterFantasyCount = value
+      }
+      yield Firestore.updateUserData({ ofcTipEnterFantasyCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateOFCTipReFantasyCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.ofcTipReFantasyCount > 0) {
+        self.ofcTipReFantasyCount = firebaseUserData.ofcTipReFantasyCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateOFCTipEnterFantasyCount ERROR ${e}`)
+    }
+    self.ofcTipReFantasyCount = (self.ofcTipReFantasyCount || 0) + 1
+    yield Firestore.updateUserData({ ofcTipReFantasyCount: self.ofcTipReFantasyCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateOFCTipReFantasyCount - ofcTipReFantasyCount: ${self.ofcTipReFantasyCount}`,
+    )
+  }),
+
+  setOFCTipReFantasyCount: flow(function* (value: number) {
+    try {
+      if (self.ofcTipReFantasyCount !== value) {
+        self.ofcTipReFantasyCount = value
+      }
+      yield Firestore.updateUserData({ ofcTipReFantasyCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
+  updateOFCTipGameTypeCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.ofcTipGameTypeCount > 0) {
+        self.ofcTipGameTypeCount = firebaseUserData.ofcTipGameTypeCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateOFCTipGameTypeCount ERROR ${e}`)
+    }
+    self.ofcTipGameTypeCount = (self.ofcTipGameTypeCount || 0) + 1
+    yield Firestore.updateUserData({ ofcTipGameTypeCount: self.ofcTipGameTypeCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`,
+    )
+  }),
+
+  setOFCTipGameTypeCount: flow(function* (value: number) {
+    try {
+      if (self.ofcTipGameTypeCount !== value) {
+        self.ofcTipGameTypeCount = value
+      }
+      yield Firestore.updateUserData({ ofcTipGameTypeCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
   setShowVideoPlayer: (value: boolean, videoUrl: string) => {
     if (self.showVideoPlayer !== value) {
       self.showVideoPlayer = value
@@ -299,14 +380,17 @@ const appStateActions = (self: any) => ({
       self.showAllGamesModal = value
     }
   },
+
   setNudgeModalData: (value: any) => {
     if (self.nudgeModalData !== value) {
       self.nudgeModalData = value
     }
   },
+
   setOutageDismissedScreens: (screens: string[]) => {
     self.outageDismissedScreens = screens
   },
+
   setCompletedTxnNudgeModalData: (value: boolean) => {
     if (self.completedTxnNudgeModalData !== value) {
       self.completedTxnNudgeModalData = value
@@ -336,8 +420,27 @@ const appStateViews = (self: any) => ({
   get isLastNotificationShownToday() {
     const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
     return self.lastNotificationShownTimestamp === today
+  },
+
+  get showOFCTipEnterFantasy() {
+    const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
+    if (!ofcTipConfig.enabled) return false
+    return (self.ofcTipEnterFantasyCount || 0) < (ofcTipConfig?.ofcTipEnterFantasyMaxCount || 2)
+  },
+
+  get showOFCTipReFantasy() {
+    const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
+    if (!ofcTipConfig.enabled) return false
+    return (self.ofcTipReFantasyCount || 0) < (ofcTipConfig?.ofcTipReFantasyMaxCount || 2)
+  },
+
+  get showOFCTipGameType() {
+    const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
+    if (!ofcTipConfig.enabled) return false
+    return (self.ofcTipGameTypeCount || 0) < (ofcTipConfig?.ofcTipGameTypeMaxCount || 2)
   }
 })
+
 export const AppStateModel = types
   .model('AppStateModel')
   .extend(withRootStore)
@@ -354,6 +457,10 @@ export const AppStateModel = types
     isProPlayer: types.optional(types.boolean, false),
     aofBuyInCount: types.optional(types.number, 0),
     aofStackInfoPopUpCount: types.optional(types.number, 0),
+    // ofc tips count
+    ofcTipGameTypeCount: types.optional(types.number, 0),
+    ofcTipEnterFantasyCount: types.optional(types.number, 0),
+    ofcTipReFantasyCount: types.optional(types.number, 0),
     // states used for hand replayer
     firstHandPlayed: types.optional(types.boolean, false),
     animatedHandHistoryIconShown: types.optional(types.boolean, false),

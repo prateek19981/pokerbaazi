@@ -18,6 +18,7 @@ interface NotificationProps {
     imageUrl: string,
     duration?: number
     redirectionData?: any
+    numberOfLinesDescription?: number
   }
   navigationRef?: any
 }
@@ -27,7 +28,7 @@ const CustomBlurView = Device.isIOS ? BlurView : View
 export const Notification: React.FunctionComponent<NotificationProps> = (props) => {
 
   const { notificationData, navigationRef } = props
-  const { messageId, title, description, imageUrl, duration = 3000, redirectionData } = notificationData
+  const { messageId, title, description, imageUrl, duration = 3000, redirectionData, numberOfLinesDescription = 4 } = notificationData
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -71,6 +72,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
       tag={'ToasterNotification'}
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
+      contentContainerStyle={[styles.ContentContainer, Device.isAndroid && styles.ContentContainerAndroid]}
       containerStyle={styles.ModalContainerStyle}
       isVisible={isVisible}
       showHeader={false}
@@ -82,7 +84,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.5 }}
     >
-      <CustomBlurView style={[styles.Container, Device.isAndroid && styles.ContainerAndroid]} pointerEvents={'none'}>
+      <CustomBlurView style={styles.InnerContainer}>
         <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={styles.ContainerPress} disabled={!redirectionData}>
           {imageUrl
             ? <CustomImage source={{ uri: imageUrl }} style={styles.IconImage} />
@@ -90,7 +92,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
           }
           <View style={styles.BodyContainer}>
             <CustomFastText style={styles.Title} numberOfLines={1} ellipsizeMode={'tail'}>{title}</CustomFastText>
-            <CustomFastText style={styles.Body} numberOfLines={4} ellipsizeMode={'tail'}>{description}</CustomFastText>
+            <CustomFastText style={styles.Body} numberOfLines={Number(numberOfLinesDescription || 4) || 4} ellipsizeMode={'tail'}>{description}</CustomFastText>
           </View>
         </CustomTouchableOpacity>
       </CustomBlurView>
