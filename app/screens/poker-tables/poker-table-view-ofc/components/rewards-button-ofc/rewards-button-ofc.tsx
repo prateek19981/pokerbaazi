@@ -247,6 +247,18 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
     }
   }, [ofcRewardsStatus])
 
+  useEffect(() => {
+    (async () => {
+      if (table.pointValue) {
+        const ofcTableCategory: string = await getOfcTableCategory(table.pointValue || 0)
+        if (ofcTableCategory) {
+          setOfcRewardVisible(true)
+        }
+      }
+    })()
+
+  }, [table.pointValue])
+
   if (!ofcRewardVisible || table.isFantasyHand) return null
 
   return (
