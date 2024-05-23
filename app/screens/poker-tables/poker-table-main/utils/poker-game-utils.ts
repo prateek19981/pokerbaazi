@@ -36,6 +36,7 @@ const ofcNotificationData = {
   imageUrl: 'https://mobile.pokerbaazi.com/config/assets/ofc/ofc_pineapple_logo.webp',
   data: '',
   messageId: '',
+  numberOfLinesDescription: 12,
   duration: 10000,
   redirectionData: {},
 }
