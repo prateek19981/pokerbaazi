@@ -515,7 +515,10 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
           if (value === null) return
 
-          if (card && value === card.getCard() && card.getVisibility()) return
+          if (card && value === card.getCard() && card.getVisibility()) {
+            card.setPosition(point, true)
+            return
+          }
 
           // if value is CB this must be case of non player fantasy, in that case no need to update card position
           const cardIndex = value === 'CB' ? -1 : boards.current[param.seatId].findIndex((c) => c && c.getCard() === value)
