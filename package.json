@@ -39,7 +39,7 @@
     "@baazi-games/poker-rush": "0.0.7",
     "@baazi-games/rn-components-swipe-modal": "0.2.9",
     "@baazi-games/rn-services-logger": "0.1.9",
-    "@baazi-games/rn-services-updater": "0.2.7",
+    "@baazi-games/rn-services-updater": "0.3.1",
     "@baazi-games/rn-utils-anchor-point": "0.1.2",
     "@baazi-games/rn-utils-biometrics": "0.1.9",
     "@baazi-games/rn-utils-device": "0.3.4",
