@@ -10,7 +10,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { animateTiming, AsyncQueue, Device, images } from '@utils'
-import { CustomImage, CustomPressable, ReanimatedCustomImage } from '@components'
+import { CustomImage, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
@@ -269,13 +269,10 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
       if (!cardImageRef.current) {
         return
       }
-      if (cardImageRef.current && value !== cardValueRef.current) {
-        if (!getPokerDeckCardImage(getCardDeckByValue(value), value)) {
-          return
-        }
-        cardValueRef.current = value as CardType
-        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(getCardDeckByValue(cardValueRef.current), cardValueRef.current) })
-      }
+      const source = getPokerDeckCardImage(getCardDeckByValue(value), value)
+      if (!source) { return }
+      cardValueRef.current = value as CardType
+      cardImageRef.current?.setNativeProps({ source })
     },
 
     setDeck,
@@ -298,17 +295,16 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
 
     showCard: async (value: CardType, animate = true, isReveal = false) => {
       isRevealCard.value = isReveal
+      const source = getPokerDeckCardImage(getCardDeckByValue(value), value)
       if (animate) {
         showCardRotation.value = 0
-
         // 90deg rotation of current card
         await animateTiming(showCardRotation, 1, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
-
-        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(getCardDeckByValue(value), value) })
+        cardImageRef.current?.setNativeProps({ source })
         showCardRotation.value = 2 // 270deg rotation
         await animateTiming(showCardRotation, 3, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
       } else {
-        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(getCardDeckByValue(value), value) })
+        cardImageRef.current?.setNativeProps({ source })
       }
       cardValueRef.current = value as CardType
       showCardRotation.value = isReveal ? 0 : 3
@@ -487,8 +483,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     // set all card value to CB initially, this will fix the issue previous hands cards were showing
     cardRefs.current.forEach(cardRef => {
-      cardRef.setDeck(frontDeckType, backDeckType)
-      cardRef.setCard('CB')
+      cardRef?.setDeck(frontDeckType, backDeckType)
+      cardRef?.setCard('CB')
     })
 
     seatIds.forEach(seatId => {

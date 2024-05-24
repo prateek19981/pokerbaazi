@@ -1,3 +1,5 @@
+import { Device } from '@baazi-games/rn-utils-device'
+
 export const gameTableComponentsConfig = {
   // Blocks
   blockTimeExtra: true,
@@ -9,7 +11,7 @@ export const gameTableComponentsConfig = {
   blockRabbitCards: true,
   blockDealers: true,
   blockDealCards: true,
-  blockDealCardsFan: true,
+  blockDealCardsFan: Device.isAndroid,
   blockUserChips: true,
   blockPlayers: true,
   blockTimings: true,
