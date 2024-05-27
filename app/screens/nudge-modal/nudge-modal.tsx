@@ -98,7 +98,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
                 </View>
               )
             } else {
-              return <SwipeDetailModal hide={hide} item={item} />
+              return item ? <SwipeDetailModal hide={hide} item={item} /> : null
             }
           }}
           autoplay={false}
@@ -113,7 +113,7 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
         </View>
       ) : (
         <View style={{ height: Device.screenHeight }}>
-          <SwipeDetailModal hide={() => { hide() }} item={transactions?.[0]} />
+           {transactions?.[0] ? <SwipeDetailModal hide={() => { hide() }} item={transactions?.[0]} /> : null}
         </View>
       )}
     </SwipeModal>
