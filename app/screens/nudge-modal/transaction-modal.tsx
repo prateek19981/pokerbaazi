@@ -185,7 +185,6 @@ export const SwipeDetailModal = ({ item, hide }) => {
   const updatedDate = item?.updatedDate
   const [isCopied, setCopied] = useState(false)
   const timer = useRef(null)
-
   const transactionDate = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
   const transactionTime = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
   const transactionDateAndTime = `${transactionDate} ${transactionTime}`
@@ -250,7 +249,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
   }, [transactionTimedOut])
 
   const showTimerComponent =
-    (isPending && withdrawalType === WithdrawalType.INSTANT && !item?.isRefunded && totalSecondsRemaining > 0) ||
+    (isPending && withdrawalType === WithdrawalType.INSTANT && +item?.discountAppliedOnFeeAmount && !item?.isRefunded && totalSecondsRemaining > 0) ||
     (isPending && transactionType === TransactionType.DEPOSIT)
 
   const onCopyTransactionIdPress = () => {

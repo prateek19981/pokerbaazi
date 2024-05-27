@@ -23,16 +23,14 @@ export const NudgeItem = ({ onCloseNudge, carousalVisible, pendingTransaction, c
   const styles = makeStyles(colors)
 
   const store = useStores()
-
   const depositTimeout = store.AppStaticConfigStore?.cashierConfig?.depositTimeout || DEPOSIT_TIMEOUT
-
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
     const startedTime = Number(getMillis(pendingTransaction?.createdDate))
     const remainingTime =
       pendingTransaction?.transactionType === TransactionType.DEPOSIT
         ? depositTimeout - (timestamp - startedTime)
-        : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS
+        : pendingTransaction?.transactionType === TransactionType.WITHDRAWALS && +pendingTransaction?.discountAppliedOnFeeAmount
           ? getDateDiffInMilliseconds(timestamp, pendingTransaction?.feeRefundTime)
           : 0
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
