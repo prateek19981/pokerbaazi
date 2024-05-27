@@ -9,6 +9,9 @@ import { TransactionList } from './components'
 
 import {
   CASHIER_TRANSACTIONS_FILTERS,
+  DIALOG_STATE,
+  SNACKBAR_STATUS,
+  SnackbarDuration,
   TRANSACTIONS_FILTERS_DEFAULT_STATE,
   TRANSACTIONS_FILTER_TYPE,
   TransactionType,
@@ -31,6 +34,7 @@ export interface CashierTransactionsProps {
       goBackRoute?: string
       goBackRouteParams?: any
       shouldFetchLastTransaction?: boolean
+      errorMessage?: string
     }
   }
 }
@@ -86,6 +90,15 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     resetFilters()
     if (props.route.params?.tab) {
       applyFilter(props.route.params?.tab)
+      const errorMessage = props.route?.params?.errorMessage
+      if (errorMessage) {
+        store.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: errorMessage,
+
+        }, { translate: false, duration: SnackbarDuration.LONG },)
+      }
     }
     setIsPageLoading(false)
   }, [])
@@ -222,7 +235,8 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     updateFilterValues({ ...filterValues, [TRANSACTIONS_FILTER_TYPE.CATEGORY]: filterKey })
   }
 
-  const showDownloadButton = (selectedFilter === TransactionType.DEPOSIT || selectedFilter === TransactionType.WITHDRAWALS) && transactions?.length > 0 && !apiError
+  const showDownloadButton =
+    (selectedFilter === TransactionType.DEPOSIT || selectedFilter === TransactionType.WITHDRAWALS) && transactions?.length > 0 && !apiError
 
   return (
     <CustomView style={styles.Container}>
@@ -292,26 +306,28 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
           proceedText={'Yes'}
         />
       )}
-      {isRenderedEmailDialog && <EmailDialog
-        isVisible={showEmail}
-        onModalHide={() => {
-          setShowEmail(false)
-          setTimeout(() => {
-            setIsRenderedEmailDialog(false)
-          }, 250)
-        }}
-        onBackButtonPress={() => {
-          setShowEmail(false)
-          setTimeout(() => {
-            setIsRenderedEmailDialog(false)
-          }, 250)
-        }}
-        successCallback={onDownloadAfterEmailVerification}
-        placeHolders={{
-          heading: 'Verify your Email ID',
-          subHeading: 'Get timely your statement on registered mail ID'
-        }}
-      />}
+      {isRenderedEmailDialog && (
+        <EmailDialog
+          isVisible={showEmail}
+          onModalHide={() => {
+            setShowEmail(false)
+            setTimeout(() => {
+              setIsRenderedEmailDialog(false)
+            }, 250)
+          }}
+          onBackButtonPress={() => {
+            setShowEmail(false)
+            setTimeout(() => {
+              setIsRenderedEmailDialog(false)
+            }, 250)
+          }}
+          successCallback={onDownloadAfterEmailVerification}
+          placeHolders={{
+            heading: 'Verify your Email ID',
+            subHeading: 'Get timely your statement on registered mail ID',
+          }}
+        />
+      )}
     </CustomView>
   )
 })

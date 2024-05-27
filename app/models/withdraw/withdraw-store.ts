@@ -146,10 +146,16 @@ const withdrawActions = (self) => ({
       //     error: errorMessage,
       //   })
       // }
+      return false
     } catch (error) {
       console.log(error?.code, error?.message)
       self.isWithdrawAmountLoading = false
-      return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+      if (error?.code === 1 || error?.code === 0) {
+        return true
+      } else {
+        self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+        return false
+      }
     }
   }),
 

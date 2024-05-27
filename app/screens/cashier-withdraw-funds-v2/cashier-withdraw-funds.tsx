@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-
 import {
   BetterInput,
   CardView,
@@ -444,7 +443,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     }
   }, [withdrawDone])
 
-  const onTdsProceed = (isInstantWithdraw, isTaxesBreakupExpanded) => {
+  const onTdsProceed = async (isInstantWithdraw, isTaxesBreakupExpanded) => {
     trackEventCleverTap(
       TRACK_EVENTS.WITHDRAWAL_MODE_SELECTED,
       store.AuthStore,
@@ -459,7 +458,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       true
     )
     closeWithdrawTypeModal()
-    store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
+    const resp = await store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
+    if (resp) {
+      navigation.navigate('CashierTransactions', {
+        errorMessage: "We have faced an unexpected error. Please check your withdrawal transaction history before placing another one.",
+        tab: TransactionType.WITHDRAWALS,
+        shouldFetchLastTransaction: true,
+      })
+    }
   }
 
   const goToWithdrawalSummary = () => {
