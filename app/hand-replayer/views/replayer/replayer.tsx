@@ -26,6 +26,7 @@ interface ReplayerProps {
   gameNameType?: string
   onRoundPress?: (name: string) => void
   onActionPress?: (name: ActionType) => void
+  sharingEnabled?: boolean
 }
 
 const AnimationDuration = 400
@@ -59,6 +60,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
     gameNameType,
     onRoundPress,
     onActionPress,
+    sharingEnabled
   } = props
   const flatListRef = useRef<any>(undefined)
   const [tableInitialised, setTableInitialised] = useState(false)
@@ -183,7 +185,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
         </View>
       </View>
       <Animated.View style={[styles.ControlsContainer, animatedStyle]}>
-        <ShareButton gameNameType={gameNameType} handDetails={handDetails} handlePause={togglePlay} isPlaying={playing} />
+        {sharingEnabled && <ShareButton gameNameType={gameNameType} handDetails={handDetails} handlePause={togglePlay} isPlaying={playing} />}
         <TouchableOpacity activeOpacity={1}>
           <View style={styles.TopContainer}>
             <TouchableOpacity onPress={onPreviousPress} activeOpacity={ActiveOpacity} hitSlop={HIT_SLOP} disabled={disablePrev}>

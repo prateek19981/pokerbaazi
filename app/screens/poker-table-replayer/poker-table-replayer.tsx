@@ -10,14 +10,19 @@ import { Logger } from '@services'
 import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
-import { parseAPIHandHistory, PokerTableReplayer as PTReplayer, transformHandHistory, parseAPIResponseHandHistory } from '../../hand-replayer'
+import {
+  parseAPIHandHistory,
+  PokerTableReplayer as PTReplayer,
+  transformHandHistory,
+  parseAPIResponseHandHistory,
+} from '../../hand-replayer'
 import { getGameListName, getGameNameType, getUserAvatar } from './utils'
 
 import { CrossIconSize, styles } from './poker-table-replayer.styles'
 
 const Config: any = {
   Device,
-  Logger
+  Logger,
 }
 
 interface RouteParams {
@@ -38,7 +43,6 @@ interface PokerTableReplayerProps {
 }
 
 export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route }) => {
-
   const index = route?.params?.index ?? -1
 
   const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName } = route?.params || {}
@@ -51,6 +55,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
 
   const store = useStores()
   const { userNickname, avatarId, activeAvatar, avatarExternalImage } = store.AuthStore
+  const { handReplayerConfig } = store.AppStaticConfigStore
   Config.AvatarImages = getUserAvatar(avatarId)
 
   function getCommonEventParams() {
@@ -67,7 +72,9 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     // In case of Player launched from PokerTable Hand History,
     // navigation.goBack() was causing issue and hiding Hand History Modal
     // navigation.navigate works fine with params hideHandHistoryModal:false
-    (isAPIHandHistory || isPokerShotsHandHistory) ? navigation.goBack() : navigation.navigate('PokerTableMain', { hideHandHistoryModal: false })
+    isAPIHandHistory || isPokerShotsHandHistory
+      ? navigation.goBack()
+      : navigation.navigate('PokerTableMain', { hideHandHistoryModal: false })
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_CLOSED, store.AuthStore, getCommonEventParams())
   }
 
@@ -79,7 +86,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     if (currentHandIndex > 0) {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
         ...getCommonEventParams(),
-        action: 'previous'
+        action: 'previous',
       })
 
       playHandIndex(currentHandIndex - 1)
@@ -90,7 +97,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     if (currentHandIndex < (handHistoryList?.length || 0) - 1) {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
         ...getCommonEventParams(),
-        action: 'next'
+        action: 'next',
       })
 
       playHandIndex(currentHandIndex + 1)
@@ -100,14 +107,14 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   function handleActionPress(action: string) {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
       ...getCommonEventParams(),
-      action
+      action,
     })
   }
 
   function handleRoundPress(round: string) {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_BETTING_ROUND_BUTTON_CLICK, store.AuthStore, {
       ...getCommonEventParams(),
-      betting_round: round
+      betting_round: round,
     })
   }
 
@@ -116,7 +123,8 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
       setLoading(true)
       let hand = handHistoryList?.[currentHandIndex] || handData
 
-      if (isAPIHandHistory) { // if Hand history is from api
+      if (isAPIHandHistory) {
+        // if Hand history is from api
         const { handId } = hand
         const type = API_GAME_NAME_TYPES[gameName] || 'tournament'
         await store.GamingHistoryStore.getHandHistoryDetail(type, handId)
@@ -177,6 +185,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
             gameNameType={getGameNameType(gameName)}
             onRoundPress={handleRoundPress}
             onActionPress={handleActionPress}
+            sharingEnabled={handReplayerConfig?.sharingEnabled}
           />
           <ActiveTableBadge handReplayer style={styles.ActiveTableStyle} />
         </>
