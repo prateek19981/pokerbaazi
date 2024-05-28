@@ -42,12 +42,12 @@ export const coreEnv = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/v3/',
+    baseUrl: 'https://resources.pokerbaazi.com/prod/miniBanner/v3/',
     configFileName: 'miniBanner.json?V=10',
     timeout: 15000,
   },
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
-    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/',
+    baseUrl: 'https://resources.pokerbaazi.com/prod/miniBanner/',
     configFileName: 'mSite.json',
     timeout: 15000,
   },

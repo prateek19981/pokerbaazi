@@ -26,7 +26,7 @@ export const envSchool = {
   SCHOOL_API: 'https://vidyalaya.pokerschool.co.in/prod/v1',
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/pokerSchoolAllApps/',
+    baseUrl: 'https://resources.pokerbaazi.com/prod/pokerSchoolAllApps/',
     configFileName: 'miniBanner.json',
     timeout: 5000,
   },
