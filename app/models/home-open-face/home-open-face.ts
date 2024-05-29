@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -26,6 +26,19 @@ export const HomeOpenFaceGroupsListModel = types
       self.filterDetails.sortList(filteredGroupListData)
       return filteredGroupListData
     },
+    get ofcGroupPracticeList () {
+      return self.list
+        ?.filter(item => item.coinType === COIN_TYPE.PRACTICE)
+        ?.sort((a, b) => {
+          if (a.playersCount === b.playersCount) {
+            return b.fantasyGroupId - a.fantasyGroupId
+          }
+          return b.playersCount - a.playersCount
+        })
+    },
+    get isOFCOGEEnabled () {
+      return self.rootStore.isLobbyOfcConnected
+    },
   }))
   .actions((self) => ({
     setList: (list) => {
@@ -44,7 +57,7 @@ export const HomeOpenFaceGroupsListModel = types
     },
   }))
   .actions((self) => ({
-    fetch: flow(function* () {
+    fetch: flow(function* (listType: GAME_LIST_TYPE = GAME_LIST_TYPE.OPEN_FACE) {
       self.isLoading = true
       self.isFailed = false
 
@@ -52,13 +65,15 @@ export const HomeOpenFaceGroupsListModel = types
 
       if (response && response.success) {
         const ofcGroups: {[key: string]: OFCGameGroupType} = {}
+
         response.list?.forEach(item => {
-          const key = `P-${item.pointValue}-F-${item.fantasyGroupId}`
+          const key = `P-${item.pointValue}-F-${item.fantasyGroupId}-Coin-${item.coinType}`
           if (ofcGroups[key]) {
             ofcGroups[key].playersCount = ofcGroups[key].playersCount + item.playersCount
             if (ofcGroups[key].minBuyIn > item.minBuyIn) {
               ofcGroups[key].minBuyIn = item.minBuyIn
             }
+            ofcGroups[key].tableIds.push(item.ofcId)
           } else {
             ofcGroups[key] = {
               fantasyGroupId: item.fantasyGroupId,
@@ -66,14 +81,20 @@ export const HomeOpenFaceGroupsListModel = types
               playersCount: item.playersCount,
               pointValue: item.pointValue,
               coinType: item.coinType,
+              lobbyId: LOBBY_ID.OPEN_FACE,
+              tableIds: [item.ofcId],
+              listType,
             }
           }
         })
-        self.setList(Object.values(ofcGroups))
+        const formattedList = Object.values(ofcGroups)
+        self.setList(formattedList)
         self.isFailed = false
+        return formattedList
       } else {
         self.isFailed = true
       }
       self.isLoading = false
+      return []
     }),
   }))

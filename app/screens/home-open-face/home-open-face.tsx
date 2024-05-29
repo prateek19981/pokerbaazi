@@ -3,9 +3,20 @@ import { View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, OpenFaceList, ScreenHeader, Tooltip } from '@components'
+import {
+  CustomFastText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  Icon,
+  IconHeader,
+  OpenFaceList,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { delay, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { OPEN_FACE_FILTERS } from '@constants'
+import { GAME_LIST_TYPE, OPEN_FACE_FILTERS } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -66,12 +77,12 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const [isFetchingData, setFetchingData] = useState(true)
 
   const onGameGroupPress = useRef((ofcGameGroupItem) => {
-    GameLobbyUtils.onOFCGroupItemPress(ofcGameGroupItem, navigation, store)
+    GameLobbyUtils.onOFCGroupItemPress(ofcGameGroupItem, navigation)
   }).current
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchOFCGroupListing(true, store)
+    await GameLobbyUtils.fetchOFCGroupListing(GAME_LIST_TYPE.OPEN_FACE)
     setRefreshing(false)
   }
 
@@ -99,7 +110,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
       (async () => {
         if (store.isLobbyOfcConnected) {
           await delay(300)
-          await GameLobbyUtils.fetchOFCGroupListing(false, store)
+          await GameLobbyUtils.fetchOFCGroupListing(GAME_LIST_TYPE.OPEN_FACE)
           setFetchingData(false)
         }
       }) ()
@@ -111,10 +122,6 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
       store.HomeOpenFaceGroupsStore.clearList()
     }
   }, [])
-
-  const onHelpPress = useRef(() => {
-    navigation.navigate('HomeOpenFaceHtp')
-  }).current
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -133,7 +140,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
           }}
         >
           <Icon style={styles.IconStyle} name={IconName} size={16} />
-          <CustomText style={styles.DropDownText}>{title}</CustomText>
+          <CustomFastText style={styles.DropDownText}>{title}</CustomFastText>
         </CustomTouchableOpacity>
       ))}
     </View>
@@ -184,7 +191,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
               lottieSource={images['image_no_internet']}
               isLottie={false}
               isImage={true}
-              onPress={() => GameLobbyUtils.fetchOFCGroupListing(false, store)}
+              onPress={() => GameLobbyUtils.fetchOFCGroupListing(GAME_LIST_TYPE.OPEN_FACE)}
             />
           ) : (
             <OpenFaceList
@@ -194,7 +201,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
               onRefresh={onRefresh}
               onItemPress={onGameGroupPress}
               banners={(listBanners && showBanners) ? listBanners : null}
-              openTablesConfigIds={store.PokerTables.openTablesOFCFantasyPoint}
+              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
             />
           )
         }

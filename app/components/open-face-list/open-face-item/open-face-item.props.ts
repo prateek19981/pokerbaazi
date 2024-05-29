@@ -5,7 +5,6 @@ export interface OpenFaceItemProps {
   item?: OFCGameGroupType
   isLoading?: boolean
   index?: number
-  isPlaceholder: boolean
   activeTableCount?: number
   isRecentlyPlayed?: boolean
   containerStyle?: ViewStyle

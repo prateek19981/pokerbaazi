@@ -8,13 +8,18 @@ import { makeStyles } from './open-face-item.styles'
 import { useTheme } from '@theme'
 import { FadeInLeft } from 'react-native-reanimated'
 import { OpenFaceGameTypeImage } from '../open-face-game-type-image/open-face-game-type-image'
-import { getPointsText } from '@constants'
+import { COIN_TYPE, getPointsText } from '@constants'
 
-export const OFCActiveTableBadge = memo(() => {
+interface IOFCActiveTableBadge {
+  activeTableCount: number
+}
+export const OFCActiveTableBadge = memo((props: IOFCActiveTableBadge) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const { activeTableCount } = props
   return (
     <View style={styles.PlayingIconWrapper}>
+      {activeTableCount ? <CustomFastText style={styles.PlayingIconCount}>{activeTableCount}</CustomFastText> : null}
       <CustomImage style={styles.PlayingIcon} source={images.image_open_table_white} />
     </View>
   )
@@ -74,7 +79,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
         style={[styles.Container, containerStyle]}
       >
         <View style={styles.DetailsContainer}>
-          <OpenFaceGameTypeImage points={getPointsText(item.pointValue)} fantasyGroupId={fantasyGroupId} />
+          <OpenFaceGameTypeImage points={getPointsText(item.pointValue)} fantasyGroupId={fantasyGroupId} scaleDown={isRecentlyPlayed || item.coinType === COIN_TYPE.PRACTICE} />
           <View style={styles.ContentItemContainer}>
             <View style={styles.ContentValueContainer}>
               <CustomImage style={styles.ContentIcon} source={dataItems[0].ImageSource} />
@@ -86,15 +91,22 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
           </View>
           <View style={styles.ContentItemContainer}>
             <View style={styles.ContentValueContainer}>
-              <CustomImage style={styles.ContentIcon} source={dataItems[1].ImageSource} />
-              <CustomFastText testID={`${testID}-${dataItems[1].label}-${dataItems[1].value}`} style={styles.ContentValue}>
-                {dataItems[1].value}
-              </CustomFastText>
+              {item.coinType === COIN_TYPE.PRACTICE
+                ? <View style={styles.FreeContainer}>
+                    <CustomFastText style={styles.FreeText}>FREE</CustomFastText>
+                  </View>
+                : <>
+                    <CustomImage style={styles.ContentIcon} source={dataItems[1].ImageSource} />
+                    <CustomFastText testID={`${testID}-${dataItems[1].label}-${dataItems[1].value}`} style={styles.ContentValue}>
+                      {dataItems[1].value}
+                    </CustomFastText>
+                  </>
+              }
             </View>
             <CustomFastText style={styles.ContentLabel}>{dataItems[1].label}</CustomFastText>
           </View>
         </View>
-        {(activeTableCount && activeTableCount) > 0 ? <OFCActiveTableBadge /> : null}
+        {activeTableCount ? <OFCActiveTableBadge activeTableCount={activeTableCount} /> : null}
       </Container>
     </CustomShadowedView>
   )

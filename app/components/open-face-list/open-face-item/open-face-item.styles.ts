@@ -80,10 +80,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PlayingIconWrapper: {
     position: 'absolute',
+    flexDirection: 'row',
     right: 0,
     top: 0,
-    height: 24,
-    width: 24,
+    height: 22,
+    paddingHorizontal: 6,
     backgroundColor: colors.palette.green35,
     alignItems: 'center',
     justifyContent: 'center',
@@ -91,9 +92,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomLeftRadius: 10,
   } as ViewStyle,
 
+  PlayingIconCount: {
+    fontSize: 11,
+    marginRight: 3,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white,
+  } as TextStyle,
+
   PlayingIcon: {
     height: 8,
     width: 8,
   } as ImageStyle,
+
+  FreeContainer: {
+    backgroundColor: colors.palette.green04,
+    borderRadius: 4,
+    paddingVertical: 4,
+    paddingHorizontal: 12
+  } as ViewStyle,
+
+  FreeText: {
+    textAlign: 'center',
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.white
+  } as TextStyle,
 
 })

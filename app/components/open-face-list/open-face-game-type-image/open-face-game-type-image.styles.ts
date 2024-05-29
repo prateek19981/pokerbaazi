@@ -1,14 +1,26 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const ASPECT_RATIO = 132 / 60
+const NORMAL_WIDTH = 132
+const NORMAL_HEIGHT = NORMAL_WIDTH / ASPECT_RATIO
+const RP_WIDTH = 110
+const RP_HEIGHT = RP_WIDTH / ASPECT_RATIO
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OFCTypeImage: {
-    width: 132,
-    height: 60,
+    width: NORMAL_WIDTH,
+    height: NORMAL_HEIGHT,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center'
+  },
+
+  OFCTypeImageSmall: {
+    width: RP_WIDTH,
+    height: RP_HEIGHT,
+    marginLeft: -6,
   },
 
   ContentItemContainerPoints: {

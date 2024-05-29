@@ -73,3 +73,9 @@ interface CashGameTableType {
   showFlashFooter?: boolean
   tableName?: string
 }
+
+interface OFPGameTableType {
+  fantasyGroupId: number
+  pointValue: number
+  lobbyId: number
+}

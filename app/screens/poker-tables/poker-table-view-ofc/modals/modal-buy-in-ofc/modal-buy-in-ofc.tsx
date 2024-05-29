@@ -2,9 +2,32 @@ import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHand
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CheckBox, CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, EVENT_INITIATIONS, images, PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, Device } from '@utils'
-import { GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, OFPGameVariants } from '@constants'
+import {
+  ButtonType,
+  CheckBox,
+  CustomFastText,
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable,
+  CustomShadowedView,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Icon,
+  SwipeModal,
+} from '@components'
+import {
+  AppHaptics,
+  convertNumberToCommasKLC,
+  Device,
+  EVENT_INITIATIONS,
+  images,
+  PLOTLINE_EVENTS,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  trackPlotlineEvent,
+} from '@utils'
+import { COIN_TYPE, GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, LOBBY_ID, OFPGameVariants } from '@constants'
 import { ErrorHandler, Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
 import { getImage, ImageType } from '@assets'
 import { translate } from '@translate'
@@ -546,6 +569,13 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
       }
 
       if (isSuccess) {
+        store.PokerTables.setOFCGamesRecentlyPlayedFrequency(
+          table.fantasyGroupId || 1,
+          table.pointValue || 2,
+          true || currGameState?.current?.coinType === COIN_TYPE.CASH,
+          false && currGameState?.current?.coinType === COIN_TYPE.PRACTICE,
+          LOBBY_ID.OPEN_FACE,
+        )
         table.connector?.autoReady?.(buyInStateRef.current.autoReady, buyInStateRef.current.reservedSeatId)
         resetTimer()
       }

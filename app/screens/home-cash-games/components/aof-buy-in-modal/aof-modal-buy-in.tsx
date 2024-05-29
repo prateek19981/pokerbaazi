@@ -8,7 +8,7 @@ import { CustomImage, CustomImageBackground, CustomPressable, CustomText, Custom
 import { convertNumberToCommasKLC, Device, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 import { ErrorHandler } from '@services'
 
@@ -331,7 +331,7 @@ export const AOFModalBuyIn = observer(() => {
       aofGameSelected?.current?.bigBlind || 0,
       aofGameSelected?.current?.coinTypeId === COIN_TYPE.CASH,
       aofGameSelected?.current?.coinTypeId === COIN_TYPE.PRACTICE,
-      aofGameSelected?.current?.lobbyId
+      LOBBY_ID.ALL_IN_OR_FOLD
     )
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false

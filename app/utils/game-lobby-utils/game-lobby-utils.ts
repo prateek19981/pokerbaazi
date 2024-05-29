@@ -3,7 +3,7 @@ import { Alert } from 'react-native'
 import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
-import { RootStore } from '@models'
+import { RootStore, StoreRef } from '@models'
 import { Device, RequestTrace } from '@utils'
 
 interface PracticeTableConfigType {
@@ -184,20 +184,20 @@ export const GameLobbyUtils = {
     }
   },
 
-  onOFCGroupItemPress: (ofcGameGroupItem, navigation, store) => {
-    const eventName = TRACK_EVENTS.OFC_GROUP_SELECTED
-    trackCustomEventFirebase(eventName, store.AuthStore, { ...ofcGameGroupItem })
+  onOFCGroupItemPress: (ofcGameGroupItem: OFCGameGroupType, navigation) => {
+    const eventName = ofcGameGroupItem.coinType === COIN_TYPE.PRACTICE ? TRACK_EVENTS.OFC_PRACTICE_GROUP_SELECTED : TRACK_EVENTS.OFC_GROUP_SELECTED
+    trackCustomEventFirebase(eventName, StoreRef.store.AuthStore, { ...ofcGameGroupItem })
     navigation.navigate('HomeOpenFaceItemModal', { ofcGameGroupItem })
   },
 
-  onOFCItemPress: (item, navigation, store) => {
+  onOFCItemPress: (item, navigation) => {
     if (!item) return
 
-    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const openTablesRoomIds = StoreRef.store.PokerTables.openTablesRoomIds
     const isOpenTable = openTablesRoomIds.includes(item.ofcId)
 
-    if (store.PokerTables.canJoinTables || isOpenTable) {
-      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
+    if (StoreRef.store.PokerTables.canJoinTables || isOpenTable) {
+      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, StoreRef.store.AuthStore)
 
       const openTableIds = []
       openTableIds.push({
@@ -213,7 +213,7 @@ export const GameLobbyUtils = {
         numberOfSeats: item.maxPlayers,
       })
       const clickEvent = () => {
-        trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, store.AuthStore,
+        trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, StoreRef.store.AuthStore,
           {
             buyIn: item.minBuyIn,
             pointValue: item.pointValue,
@@ -224,18 +224,18 @@ export const GameLobbyUtils = {
             gameName: item.tournamentName,
             coinType: item.coinType,
             coinTypeId: item.coinType,
-            screenName: store.NavigationState.currentRouteName || "",
+            screenName: StoreRef.store.NavigationState.currentRouteName || "",
             listType: GAME_LIST_TYPE.OPEN_FACE
           },
         )
       }
-      GameLobbyUtils.navigateToTableNavigator(store, navigation, openTableIds, item, clickEvent)
+      GameLobbyUtils.navigateToTableNavigator(StoreRef.store, navigation, openTableIds, item, clickEvent)
     } else {
       Alert.alert(
         translate(`commonMessages.maximumTableOpened`),
         translate(`commonMessages.3TablesAllowed`),
         [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(store, navigation, []) } },
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(StoreRef.store, navigation, []) } },
           { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )
@@ -280,17 +280,17 @@ export const GameLobbyUtils = {
     }
   },
 
-  fetchOFCGroupListing: async (isRefreshing = false, store) => {
+  fetchOFCGroupListing: async (listType: GAME_LIST_TYPE = GAME_LIST_TYPE.OPEN_FACE) => {
     try {
-      await store.HomeOpenFaceGroupsStore.fetch()
+      await StoreRef.store.HomeOpenFaceGroupsStore.fetch(listType)
     } catch (err) {
       console.log('fetchOFCGroupListing', err)
     }
   },
 
-  fetchOFCTableListing: async (pointValue, fantasyGroupId, store) => {
+  fetchOFCTableListing: async (pointValue, fantasyGroupId, coinType: number) => {
     try {
-      await store.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId)
+      await StoreRef.store.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId, coinType)
     } catch (err) {
       console.log('fetchOFCTableListing', err)
     }

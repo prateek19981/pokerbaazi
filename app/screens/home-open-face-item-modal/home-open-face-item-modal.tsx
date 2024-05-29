@@ -42,12 +42,12 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyOfcConnected) {
-        await GameLobbyUtils.fetchOFCTableListing(ofcGameGroupItem.pointValue, ofcGameGroupItem.fantasyGroupId, store)
+      if (store.HomeOpenFaceGroupsStore.isOFCOGEEnabled) {
+        await GameLobbyUtils.fetchOFCTableListing(ofcGameGroupItem.pointValue, ofcGameGroupItem.fantasyGroupId, ofcGameGroupItem.coinType)
         setFetchingData(false)
       }
     })()
-  }, [store.isLobbyOfcConnected])
+  }, [store.HomeOpenFaceGroupsStore.isOFCOGEEnabled])
 
   useEffect(() => {
     return () => {
@@ -56,7 +56,7 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
   }, [])
 
   const onItemPress = useRef((item: OpenFaceItemType) => {
-    GameLobbyUtils.onOFCItemPress(item, navigation, store)
+    GameLobbyUtils.onOFCItemPress(item, navigation)
   }).current
 
   const onFilterButtonPress = useRef(async (key: string, index: number) => {

@@ -274,6 +274,7 @@ export const HomeCashGamesGroupsListModel = types
         const lobbyId: Array<number> = []
         const coinTypeId: Array<number> = []
         let fetchOGE = false
+        let fetchOGEOFC = false
         let fetchNGE = false
         const fetchListArr = []
         if (listType === GAME_LIST_TYPE.CASH_GAME) {
@@ -287,6 +288,7 @@ export const HomeCashGamesGroupsListModel = types
           lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
           fetchOGE = true
           fetchNGE = true
+          fetchOGEOFC = true
         } else if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
           coinTypeId.push(COIN_TYPE.CASH)
           lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
@@ -298,6 +300,7 @@ export const HomeCashGamesGroupsListModel = types
           lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
           lobbyId.push(LOBBY_ID.ZOOM_GAME)
           fetchOGE = true
+          fetchOGEOFC = true
           fetchNGE = true
         } else if (listType === GAME_LIST_TYPE.SUPER_HOLDEM) {
           coinTypeId.push(COIN_TYPE.CASH)
@@ -311,14 +314,26 @@ export const HomeCashGamesGroupsListModel = types
 
         if (ngeListingEnabled && lobbyId.length && coinTypeId.length) {
           fetchListArr.push(new Promise((resolve) => self.fetchNGELobbyList(lobbyId, coinTypeId, listType).then(resolve)))
+        } else {
+          fetchListArr.push(new Promise(resolve => resolve([])))
         }
 
         if (ngeListingEnabled && fetchNGE) {
           fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(lobbyId, coinTypeId, listType).then(resolve)))
+        } else {
+          fetchListArr.push(new Promise(resolve => resolve([])))
         }
 
         if (self.isOGEListingEnabled && fetchOGE) {
           fetchListArr.push(new Promise((resolve) => self.fetchOGECashGameList(listType).then(resolve)))
+        } else {
+          fetchListArr.push(new Promise(resolve => resolve([])))
+        }
+
+        if (self.rootStore.HomeOpenFaceGroupsStore.isOFCOGEEnabled && fetchOGEOFC) {
+          fetchListArr.push(new Promise((resolve) => self.rootStore.HomeOpenFaceGroupsStore.fetch(listType).then(resolve)))
+        } else {
+          fetchListArr.push(new Promise(resolve => resolve([])))
         }
 
         if (!fetchListArr.length) return
@@ -335,6 +350,7 @@ export const HomeCashGamesGroupsListModel = types
         if (ngeCashGameList?.length || ogeCashGameList?.length) {
           self.ringList = [...(ngeCashGameList || []), ...(ogeCashGameList || [])]
         }
+
       } catch (error) {
         ErrorHandler.log(`fetch listType: ${listType}, ERROR ${error}`)
       }

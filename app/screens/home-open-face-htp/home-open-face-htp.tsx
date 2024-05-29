@@ -1,12 +1,13 @@
 import React, { useMemo, useRef } from 'react'
-import { FlatList, View } from 'react-native'
+import { View } from 'react-native'
 
 import { styles } from './home-open-face-htp.styles'
 import {
   CustomFastText,
   CustomImage,
   CustomShadowedView,
-  CustomTouchableOpacity, IconHeader,
+  CustomTouchableOpacity,
+  IconHeader,
   ScreenHeaderScrollable,
   ScreenHeaderScrollableImage,
   ScreenHeaderScrollableOverflow,
@@ -32,7 +33,7 @@ const ListHeaderComponent = ({ header }) => {
 const HandContent = ({ data }) => {
 
   const renderItem = useRef(({ item, index }) => (
-    <View style={styles.RowContainer}>
+    <View style={styles.RowContainer} key={`${index}`}>
       {item.map((text, i) => (
         <CustomFastText key={`${text}-${index}-${i}`} style={[styles.EqualWidth, styles.ScoreText]}>{text}</CustomFastText>
       ))}

@@ -43,7 +43,7 @@ const OpenFaceTableListItemComponent: React.FunctionComponent<IOpenFaceTableList
           {!Device.isRelease && showDebugInfo ? (
             <CustomFastText style={styles.TestLabel}>{tournamentName} | {ofcId}</CustomFastText>
           ) : null}
-          {isOpenTable && <OFCActiveTableBadge />}
+          {isOpenTable && <OFCActiveTableBadge activeTableCount={0} />}
           <View style={[styles.TableDetailsContainer, styles.TableDetailsPineappleContainer]}>
             <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.PineappleImage}/>
           </View>

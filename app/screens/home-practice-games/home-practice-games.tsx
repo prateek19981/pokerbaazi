@@ -1,10 +1,9 @@
-import React, { FunctionComponent, useRef } from 'react'
-import { StatusBar, View } from 'react-native'
+import React, { useRef } from 'react'
+import { View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconHeader, Icon, ScreenHeader, Tooltip } from '@components'
+import { CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { useTheme } from '@theme'
-import { config } from '@config'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { ACTIVE_AVATAR, LOBBY_TYPE } from '@constants'
@@ -12,15 +11,6 @@ import { ACTIVE_AVATAR, LOBBY_TYPE } from '@constants'
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 
 import { makeStyles } from './home-practice-games.styles'
-
-export interface HomePracticeGamesProps {
-  route: {
-    params: {
-      tab?: string,
-      from?: string
-    }
-  }
-}
 
 const customProps = {
   title: Device.isFull ? 'Freerolls & Practice' : 'Free Games',

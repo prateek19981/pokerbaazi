@@ -50,7 +50,7 @@ export const HomeOpenFaceTablesListModel = types
     },
   }))
   .actions((self) => ({
-    fetch: flow(function* (pointValue = undefined, fantasyGroupId = undefined) {
+    fetch: flow(function* (pointValue = undefined, fantasyGroupId = undefined, coinType = 1) {
       self.isLoading = true
       self.isFailed = false
 
@@ -58,7 +58,7 @@ export const HomeOpenFaceTablesListModel = types
 
       if (response && response.success) {
         self.setList(response.list.filter(item =>
-          item.pointValue === pointValue && item.fantasyGroupId === fantasyGroupId
+          item.pointValue === pointValue && item.fantasyGroupId === fantasyGroupId && item.coinType === coinType
         ))
         self.isFailed = false
       } else {

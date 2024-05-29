@@ -56,7 +56,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, cashGameList, filterDetails: cashFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
+  const { isFailed, cashGameList, filterDetails: cashFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType || GAME_LIST_TYPE.CASH_GAME
   const goBackRoute = route?.params?.goBackRoute
@@ -117,14 +117,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
-
   useEffect(() => {
     (async () => {
       await delay(200)
       await GameLobbyUtils.fetchCashListing(false, store, gameListType)
       setFetchingData(false)
     }) ()
-  }, [store.HomeCashGamesGroupsStore.isOGEListingEnabled, gameListType])
+  }, [store.HomeCashGamesGroupsStore.isOGEListingEnabled, store.HomeOpenFaceGroupsStore.isOFCOGEEnabled, gameListType])
 
   useEffect(() => {
     if (Device.isFree) {
@@ -211,7 +210,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           ) : (
             <CashGameList
-              isLoading={isFetchingData || isLoading}
+              isLoading={isFetchingData}
               isRefreshing={isRefreshing}
               list={cashGameList}
               onRefresh={onRefresh}

@@ -10,15 +10,16 @@ import { getOFCGameTypeImage } from '@constants'
 interface IOpenFaceGameTypeImageProps {
   fantasyGroupId: number
   points: string
+  scaleDown?: boolean
 }
 
 const OpenFaceGameTypeImageComponent = (props: IOpenFaceGameTypeImageProps) => {
-  const { fantasyGroupId, points } = props
+  const { fantasyGroupId, points, scaleDown = false } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomImageBackground source={getOFCGameTypeImage(fantasyGroupId)} style={styles.OFCTypeImage} resizeMode={'cover'} >
+    <CustomImageBackground source={getOFCGameTypeImage(fantasyGroupId)} style={[styles.OFCTypeImage, scaleDown && styles.OFCTypeImageSmall]} resizeMode={'cover'} >
       <View style={styles.ContentItemContainerPoints}>
         <View style={styles.ContentValueContainerPoints}>
           <CustomImage style={styles.ContentIconPoints} source={images.image_games_chip} />

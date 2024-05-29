@@ -75,10 +75,10 @@ export const HomeCashGamesListFilterModel = types
     },
 
     sortList(filteredArray) {
-      if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH) {
-        return filteredArray.sort((a, b) => (a.playersCount + (a.flashItemPlayersCount || 0)) - (b.playersCount + (b.flashItemPlayersCount || 0)))
-      } else if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW) {
+      if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW || filteredArray[0]?.coinType === COIN_TYPE.PRACTICE) {
         return filteredArray.sort((a, b) => (b.playersCount + (b.flashItemPlayersCount || 0)) - (a.playersCount + (a.flashItemPlayersCount || 0)))
+      } else if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH) {
+        return filteredArray.sort((a, b) => (a.playersCount + (a.flashItemPlayersCount || 0)) - (b.playersCount + (b.flashItemPlayersCount || 0)))
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => a.bigBlind - b.bigBlind)
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW) {
@@ -102,7 +102,7 @@ export const HomeCashGamesListFilterModel = types
     get numberOfFilters() {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = [], flashList = [], aofList) => {
+    filter: (list = [], flashList = [], aofList = []) => {
       return [...flashList, ...aofList, ...list].filter(item => {
         // what is use case of isAllowed?
         let isAllowed = self.getBlindsFilteredResult(item)

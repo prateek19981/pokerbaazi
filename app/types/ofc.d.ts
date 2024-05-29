@@ -2,7 +2,8 @@ type OpenFaceItemType = {
   ofcId: number
   id?: number,
   gameId?: number,
-  coinType?: number,
+  coinType: number,
+  lobbyId: number,
   playersCount?: number,
   minBuyIn?: number,
   gameTitle? : string
@@ -21,7 +22,10 @@ type OFCGameGroupType = {
   playersCount: number
   fantasyGroupId: number
   minBuyIn: number
+  tableIds: number[]
   coinType: number
+  lobbyId: number
   newGameEngine?: boolean
   testID?: string
+  listType: string
 }

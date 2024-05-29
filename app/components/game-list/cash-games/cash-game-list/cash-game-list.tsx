@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { CustomPlotlineWidget } from '@components'
+import { CustomPlotlineWidget, OpenFacePracticeList } from '@components'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -63,7 +63,7 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners = CARD_HEIGHT_WITH_FOOTER } = props
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
   const {
@@ -75,7 +75,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const data = useMemo(() => {
     const mergedData = [...list]
 
-    let plotlineCashListWidgets = []
+    let plotlineCashListWidgets: any[]
     switch (gameListType) {
       case GAME_LIST_TYPE.CASH_GAME:
         plotlineCashListWidgets = cashGameListWidgets
@@ -121,6 +121,14 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     )
   }, [banners])
 
+  const FooterComponent = useMemo(() => {
+    return (
+      <>
+        <OpenFacePracticeList listType={gameListType}/>
+      </>
+    )
+  }, [])
+
   return (
     <>
       {
@@ -134,7 +142,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}
               ListHeaderComponent={HeaderComponent as any}
-              ListFooterComponent={Device.isFull ? null : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/> as any}
+              ListFooterComponent={Device.isFull ? FooterComponent : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}

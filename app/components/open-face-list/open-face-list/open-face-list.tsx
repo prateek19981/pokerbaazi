@@ -1,8 +1,15 @@
 import React, { memo, useCallback, useMemo } from 'react'
 import { FlatList } from 'react-native'
 
-import { CustomPlotlineWidget, CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, TinyCarouselReanimated } from '@components'
-import { countOccurrences, images, insertPlotlineWidgets } from '@utils'
+import {
+  CustomPlotlineWidget,
+  CustomShimmerPlaceholder,
+  GenericErrorLottie,
+  LoadProgress,
+  OpenFacePracticeList,
+  TinyCarouselReanimated,
+} from '@components'
+import { countOccurrencesArray, images, insertPlotlineWidgets } from '@utils'
 import { translate } from '@translate'
 
 import { OpenFaceItem } from '../open-face-item/open-face-item'
@@ -44,8 +51,8 @@ const Loader = () => (
     : <LoadProgress visible={true} />
 )
 
-const countOFCOccurrences = (openTablesConfigIds, item: OFCGameGroupType) => {
-  return openTablesConfigIds ? countOccurrences(openTablesConfigIds, `F${item.fantasyGroupId}-P${item.pointValue}`) : 0
+export const countOFCOccurrences = (openTablesConfigIds, item: OFCGameGroupType) => {
+  return openTablesConfigIds ? countOccurrencesArray(openTablesConfigIds, item.tableIds) : 0
 }
 
 const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) => {
@@ -64,21 +71,19 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
   }, [list])
 
   const HeaderComponent = useMemo(() => {
-    return banners ? (
-      <TinyCarouselReanimated
-        items={banners}
-        from={GAME_LIST_TYPE.OPEN_FACE}
-        showHowToPlay={true}
-        showLb={false}
-      />
-    ) : null
+    return (
+      <>
+        {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.OPEN_FACE} showHowToPlay={false} showLb={false} /> : null}
+        <OpenFacePracticeList listType={GAME_LIST_TYPE.OPEN_FACE}/>
+      </>
+    )
   }, [banners])
 
   const renderItem = useCallback(({ item }) => {
     if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID}/>
     }
-    return <OpenFaceItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} />
+    return <OpenFaceItem item={item} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} />
   }, [openTablesConfigIds?.length])
 
   return (

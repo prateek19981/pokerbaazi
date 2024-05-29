@@ -151,8 +151,8 @@ const ThrowableUsedModel = types.model({
 
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
-  smallBlind: types.number,
-  bigBlind: types.number,
+  smallBlind: types.optional(types.number, 0),
+  bigBlind: types.optional(types.number, 0),
   lobbyId: types.number,
 })
 
@@ -429,17 +429,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
   },
 
   get openTablesConfigIds() {
-    return self.openTables?.filter((table: TableType) => table.blocksReady).map((table: TableType) => table?.configId || -1) || []
-  },
-
-  get openTablesOFCFantasyPoint() {
-    const result = []
-    self.openTables?.forEach((table: TableType) => {
-      if (table.blocksReady && table.isOFC) {
-        result.push(`F${table.fantasyGroupId}-P${table.pointValue}`)
-      }
-    })
-    return result
+    return self.openTables?.filter((table: TableType) => table.blocksReady).map((table: TableType) => table?.configId || table?.roomId || -1) || []
   },
 
   get isReady() {
@@ -722,13 +712,22 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME) => {
     if (isCashGame && !isPracticeGame) {
       const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
-        item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
+        item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind && item.lobbyId === lobbyId
       ))
       if (cashGamesItemIndex > -1) {
         self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
       }
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind, lobbyId })
     }
+  },
+  setOFCGamesRecentlyPlayedFrequency: (fantasyGroupId: number, pointValue: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.OPEN_FACE) => {
+    const ofpGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
+      Number(item.gameType) === Number(fantasyGroupId) && item.bigBlind === pointValue && item.smallBlind === pointValue && item.lobbyId === lobbyId
+    ))
+    if (ofpGamesItemIndex > -1) {
+      self.recentlyPlayedCashGames.splice(ofpGamesItemIndex, 1)
+    }
+    self.recentlyPlayedCashGames.unshift({ gameType: fantasyGroupId, smallBlind: pointValue, bigBlind: pointValue, lobbyId })
   },
   setSelectedEmojiSectionId: (selectedId: number) => {
     if (self.selectedEmojiSectionId !== selectedId) {
