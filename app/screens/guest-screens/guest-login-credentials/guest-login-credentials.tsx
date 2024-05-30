@@ -78,6 +78,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       extras: { ...signInParams }
     }
     try {
+      console.log("HIT API===>", creds)
       const apiStatus = await store.AuthStore.signInCreds(creds)
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
@@ -111,7 +112,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
           } else if ('errCode' in apiStatus) {
             if (apiStatus.errCode === ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED) {
               const activateCreds = {
-                keyType: creds.key_type,
+                key_type: creds.key_type,
                 userKey: creds.userKey,
                 pass: creds.pass,
               }
@@ -144,7 +145,6 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
         setErrorMsgForPassword(error.password[0])
       }
     } else {
-      store.OtpStore.startListeningForOTP()
       submitLoginDetails(emailUsername, password)
       trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {

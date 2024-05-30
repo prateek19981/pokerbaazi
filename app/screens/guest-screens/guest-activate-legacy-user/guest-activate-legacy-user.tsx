@@ -1,31 +1,29 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, View } from 'react-native'
-
+import { ActivityIndicator, Keyboard, View } from 'react-native'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import {
-  BetterInput,
-  Button,
-  CardView,
   CustomKeyboardAvoidingView,
-  CustomSafeAreaView,
-  CustomText,
   CustomTouchableOpacity,
-  LoadProgress,
-  ScreenHeader,
+  CustomImage,
+  CustomFastText,
+  CustomPressable,
+  CustomTextInput,
 } from '@components'
-import { countryCode, Device, validate } from '@utils'
-import { config } from '@config'
+import { useIsFocused } from '@react-navigation/native'
+import { countryCode, validate } from '@utils'
 import { useStores } from '@models'
-
+import { colors } from '@theme'
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 import { styles } from './guest-activate-legacy-user.styles'
 import { translate } from '@translate'
+import { getImage } from '@assets'
 
 const MAX_LENGTH = 10
 
 export interface ActivateLegacyUserProps {
-  navigation: any,
+  navigation: any
   route: {
     params: {
       activateCreds: ActivateLegacy
@@ -46,17 +44,14 @@ const signInConstraints = {
 
 export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = ({ route, navigation }) => {
   const store = useStores()
+  const isFocused = useIsFocused()
 
   const { activateCreds } = route.params
-  const {
-    isLoading,
-    loadingInit,
-    submitDetails,
-    initActivateLegacyUser,
-    userInfo,
-  } = useActivateLegacyUserHook(activateCreds)
+  const { isLoading, submitDetails, initActivateLegacyUser, userInfo } = useActivateLegacyUserHook(activateCreds)
   const [mobile, setMobile] = useState<string>('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
+  const Container = isFocused ? CustomKeyboardAvoidingView : View
+  const keyboardStatus = useSharedValue(0, true)
 
   useEffect(() => {
     // initializing activate legacy user transaction
@@ -65,9 +60,9 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
 
   useEffect(() => {
     // Populating mobile number input with, legacy user's mobile number
-    if (userInfo?.phno?.number) {
-      setMobile(String(userInfo.phno.number))
-    }
+    // if (userInfo?.phno?.number) {
+    //   setMobile(String(userInfo.phno.number))
+    // }
   }, [userInfo])
 
   const onSubmit = async () => {
@@ -88,63 +83,69 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
     setErrorMsgForMobile('')
   }
 
-  const goToContactUs = () => {
-    navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
-      title: translate("auth.contactUs"),
-      showHeader: true,
-      avoidKeyboard: Device.isAndroid
-    })
-  }
+  const imageStyle = useAnimatedStyle(() => {
+    return { opacity: 1 - keyboardStatus.value }
+  })
+
+  const imageLogoStyle = useAnimatedStyle(() => {
+    return { opacity: 1 - keyboardStatus.value }
+  })
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Welcome Back! One more detail'} />
-      {
-        loadingInit
-          ? (
-              <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
-            )
-          : (
-            <CustomKeyboardAvoidingView style={styles.KeyboardView}>
-              <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-                <CardView style={styles.CardWrapper}>
-                  <View style={[styles.MarginH10, styles.MarginV15]}>
-                    <BetterInput
-                      placeholder={'Mobile No.'}
-                      leftIcon={countryCode}
-                      keyboardType={'number-pad'}
-                      maxLength={MAX_LENGTH}
-                      returnKeyType={'done'}
-                      descriptiveText="You'll receive an OTP for verification"
-                      isError={errorMsgForMobile}
-                      errorText={errorMsgForMobile}
-                      value={mobile}
-                      onChangeText={handleTextChange}
-                      onSubmitEditing={() => {
-                      }}
-                    />
-                  </View>
-                  <View style={styles.LoginButtonWrapperContainer}>
-                    <Button
-                      title='NEXT'
-                      type='solid'
-                      raised={true}
-                      buttonStyle={styles.NextButtonContainer}
-                      titleStyle={styles.NextText}
-                      onPress={onSubmit}
-                      disabled={!mobile || isLoading}
-                      loading={isLoading}
-                    />
-                  </View>
-                </CardView>
-                <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={goToContactUs}>
-                  <CustomText style={styles.ContactTextOne}>Need Help?</CustomText>
-                  <CustomText style={styles.ContactTextTwo}>Contact Us</CustomText>
-                </CustomTouchableOpacity>
-              </ScrollView>
-            </CustomKeyboardAvoidingView>)
-      }
-    </CustomSafeAreaView>
+    <View style={styles.BackgroundImageContainer}>
+      {/* {!loadingInit && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>} */}
+      <Container style={styles.KeyboardContainer} behavior={'padding'}>
+        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_bg')} style={styles.Infographic} />
+        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_left')} style={styles.InfographicLeft} />
+        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_right')} style={styles.InfographicRight} />
+        <View style={styles.Container}>
+          <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+            <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
+              <CustomImage resizeMode={'contain'} source={getImage('mobile_otp_infographic')} style={styles.TitleImage} />
+              <Reanimated.View style={[styles.TitleContainer, imageLogoStyle]}>
+                <Reanimated.Text style={styles.TitleText}>Add Mobile Number</Reanimated.Text>
+                <Reanimated.Text style={styles.SubTitleText}>Fast, secure login and enhanced data safety</Reanimated.Text>
+              </Reanimated.View>
+            </Reanimated.View>
+          </CustomTouchableOpacity>
+
+          <View style={styles.LoginContainer}>
+            <View>
+              <View style={styles.InputContainer}>
+                <View style={styles.CountryCodeContainer}>
+                  <CustomFastText style={styles.CountryCode}>{countryCode}</CustomFastText>
+                </View>
+                <CustomTextInput
+                  placeholder={'Enter Mobile number'}
+                  placeholderTextColor={colors.palette.greyCC}
+                  keyboardType={'number-pad'}
+                  onChangeText={handleTextChange}
+                  style={[styles.NumberInput, styles.InputCommonText]}
+                  maxLength={MAX_LENGTH}
+                  autoFocus={false}
+                  value={mobile}
+                />
+              </View>
+              <View style={styles.ReceiveOTPContainer}>
+                <CustomFastText style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</CustomFastText>
+                {errorMsgForMobile ? <CustomFastText style={styles.ErrorText}>{errorMsgForMobile}</CustomFastText> : null}
+              </View>
+              <CustomPressable
+                style={[styles.StartButtonContainer, mobile.length !== 10 && styles.DisabledButton]}
+                onPress={onSubmit}
+                debounceDelay={2000}
+                disabled={isLoading || mobile.length !== 10}
+              >
+                {isLoading ? (
+                  <ActivityIndicator color={colors.palette.white} />
+                ) : (
+                  <CustomFastText style={styles.NextText}>{translate('auth.verifyWithOTP')}</CustomFastText>
+                )}
+              </CustomPressable>
+            </View>
+          </View>
+        </View>
+      </Container>
+    </View>
   )
 }

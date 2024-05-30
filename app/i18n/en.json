@@ -714,7 +714,8 @@
     "cancelInviteCodeHeader": "Remove invite code?",
     "cancelInviteCodeMessage": "You can always add your invite code later on the cashier page",
     "loginUsing": "Login Using",
-    "password": "Password"
+    "password": "Password",
+    "verifyWithOTP": "Verify with OTP"
   },
 
   "bonusModal": {

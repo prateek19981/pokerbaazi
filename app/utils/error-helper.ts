@@ -70,6 +70,7 @@ export function getMessage(apiError): string {
     // Show error message from server
     return apiError?.errMessage
   } else if (apiError && 'name' in apiError && apiError.name === 'AjaxTimeoutError') {
+    console.log("ERRORRR NET", apiError)
     return 'Network Error. Please try again'
   } else
     return 'Something went wrong. Please try again'

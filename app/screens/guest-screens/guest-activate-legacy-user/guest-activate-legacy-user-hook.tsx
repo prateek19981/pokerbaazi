@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { countryCode, FlowType, getMessage, MfaType } from '@utils'
+import { countryCode, FlowType, MfaType } from '@utils'
 import { ActivateSendOtp } from '../../../services/firebase-oauth/types/legacy-user/activate-send-otp'
 import { ActivateLegacyReponse } from '../../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from '../../../services/firebase-oauth/config'
@@ -15,7 +15,6 @@ export const useActivateLegacyUserHook = (creds) => {
   const [userInfo, setUserInfo] = useState<ActivateLegacyReponse>()
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { showSnackbar } = rootStore.ToasterStore
   const { sendOtpLegacyUser, initLegacyUser } = rootStore.AuthStore
 
   const submitDetails = async (phoneNumber) => {
@@ -36,17 +35,19 @@ export const useActivateLegacyUserHook = (creds) => {
       init(initCreds)
     } else if (apiStatus && typeof apiStatus === 'object') {
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
+        setLoading(false)
         navigation.navigate('GuestOneTimePassword', {
           flowType: FlowType.ActivateLegacyUser,
           mfaType: MfaType.CustomMfa,
           phoneNo: phoneNumber,
           userInfo: {
             ...userInfo,
-            phno: { 'number': userInfo.phno.number, 'country_code': userInfo.phno.country_code },
+            phno: { 'number': phoneNumber, 'country_code': countryCode },
           },
           creds,
         })
       } else {
+        setLoading(false)
         navigation.navigate('GuestOneTimePassword', {
           flowType: FlowType.ActivateLegacyUser,
           mfaType: MfaType.FirebaseMfa,
