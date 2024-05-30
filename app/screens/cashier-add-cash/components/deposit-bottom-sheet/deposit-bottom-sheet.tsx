@@ -20,15 +20,17 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const [enabled, setEnabled] = useState(false)
+  const [enabledKeyboardAvoiding, setEnabledKeyboardAvoiding] = useState(true)
 
   useEffect(() => {
-    const showSubscription = Keyboard.addListener('keyboardWillShow', () => {
-      setEnabled(true)
+    const showEventName = Device.isIOS ? 'keyboardWillShow' : 'keyboardDidShow'
+    const hideEventName = Device.isIOS ? 'keyboardWillHide' : 'keyboardDidHide'
+    const showSubscription = Keyboard.addListener(showEventName, () => {
+      setEnabledKeyboardAvoiding(true)
     })
 
-    const hideSubscription = Keyboard.addListener('keyboardWillHide', () => {
-      setEnabled(false)
+    const hideSubscription = Keyboard.addListener(hideEventName, () => {
+      setEnabledKeyboardAvoiding(false)
     })
 
     return () => {
@@ -53,7 +55,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const currencySymbol = '₹'
 
   return (
-    <CustomKeyboardAvoidingView behavior="padding" enabled={Device.isIOS ? enabled : true}>
+    <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
       {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
         <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
           {!!gstBonus && <CustomLinearGradient
