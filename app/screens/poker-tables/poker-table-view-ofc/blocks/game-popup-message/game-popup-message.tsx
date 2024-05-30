@@ -2,9 +2,10 @@ import React, { ForwardedRef, forwardRef, memo, useCallback, useImperativeHandle
 import Reanimated, { FadeInDown } from 'react-native-reanimated'
 import { styles } from './game-popup-message.styles'
 import { CustomFastText } from '@components'
+import { View } from 'react-native'
 
 export interface GamePopupMessageRef {
-  show: (message: string, autoHide?: boolean) => void
+  show: (message: string, autoHide?: boolean, hideTimeout?: number) => void
   hide: () => void
 }
 
@@ -25,11 +26,11 @@ const GamePopupMessageComponent = forwardRef((props: GamePopupMessageProps, ref:
     }
   }, [message])
 
-  const show = useRef((message: string, autoHide = true) => {
+  const show = useRef((message: string, autoHide = true, hideTimeout = 2500) => {
     if (message) {
       setMessage(message)
       if (!timerRef.current && autoHide) {
-        timerRef.current = setTimeout(hide, 2500)
+        timerRef.current = setTimeout(hide, hideTimeout)
       }
     }
   }).current
@@ -40,7 +41,9 @@ const GamePopupMessageComponent = forwardRef((props: GamePopupMessageProps, ref:
 
   return (
     <Reanimated.View style={styles.Container} entering={FadeInDown}>
-      <CustomFastText style={styles.Message}>{message}</CustomFastText>
+      <View style={styles.MessageContainer}>
+        <CustomFastText style={styles.Message} numberOfLines={3}>{message}</CustomFastText>
+      </View>
     </Reanimated.View>
   )
 })

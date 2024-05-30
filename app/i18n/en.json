@@ -1281,6 +1281,7 @@
     "somethingWentWrong": "Something went wrong!",
     "autoReadyPending": "Auto ready is pending",
     "cardsRevealingShortly": "Waiting for other players to play their hand",
+    "cardsAutoPlaced": "First 5 cards are automatically placed on the bottom row for you to arrange",
     "cardArrangeError": "Cards not arranged, Please try again",
     "ready": "Ready",
     "confirm": "Confirm",

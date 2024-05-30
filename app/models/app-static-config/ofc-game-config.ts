@@ -155,6 +155,16 @@ export const ofcGameConfig = {
     "enabled": true,
     "ofcTipEnterFantasyMaxCount": 2,
     "ofcTipGameTypeMaxCount": 2,
-    "ofcTipReFantasyMaxCount": 2
+    "ofcTipReFantasyMaxCount": 2,
+    "ofcTipAutomaticPlacementMaxCount": 2,
+    "readySnackbarMessage": "A new player has joined on your OFP table",
+    "gameStartingSnackbarMessage": "Your OFP game is starting now",
+    "ofcTipReFantasyHeader": "OFP Tip: Re-Fantasy",
+    "ofcTipReFantasyMessage": "In order to remain in Fantasy Land, set a valid hand along with any one of these combinations:\n\n  • 'Three of a Kind' in the top row\n  • 'Quads' or higher in the bottom row",
+    "ofcTipGameTypeHeader": "OFP Tip: Progressive & Ultimate",
+    "ofcTipGameTypeMessage": "• In Progressive OFP, players enter Fantasy Land with 14, 15, or 16 cards based on hand strength but receive only 14 cards in Re-Fantasy\n\n• In Ultimate OFP, players receive the same number of cards in Re-Fantasy as in their previous Fantasy Hand",
+    "ofcTipEnterFantasyHeader": "OFP Tip: Fantasy Land",
+    "ofcTipEnterFantasyMessage": "To enter Fantasy Land, set a valid hand with 'QQ' or above in the top row\n\nPlayers that enter Fantasy Land are dealt all cards at once in the next hand, as per below:\n  • 14 cards for 'QQ'\n  • 15 cards for 'KK'\n  • 16 cards for 'AA' and above",
+    "ofcTipAutoPlacementMessage": "First 5 cards are automatically placed on the bottom row for you to arrange"
   }
 }

@@ -7,22 +7,27 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
+    flex: 1,
     zIndex: Z_INDEX_BLOCKS.COMMON_MODAL,
     top: Device.screenHeight / 2.4,
-    maxWidth: Device.screenWidth - 32,
+  } as ViewStyle,
+
+  MessageContainer: {
+    maxWidth: Math.min(Device.screenWidth, 360) - 32,
     paddingHorizontal: 12 * Device.tableScale,
     paddingVertical: 12 * Device.tableScale,
     borderRadius: 8 * Device.tableScale,
     backgroundColor: colors.palette.black75,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   Message: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12 * Device.tableScale,
-    maxWidth: Device.screenWidth - 32,
+    lineHeight: 16 * Device.tableScale,
     textAlign: 'center',
-    overflow: 'hidden'
   } as TextStyle,
 
 })

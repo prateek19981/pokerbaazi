@@ -305,6 +305,7 @@ export interface GameCardsProps {
   table: PokerTableViewOFC
   blocksNotInitialized: Reanimated.SharedValue<boolean>,
   dragBeginCallback: () => void
+  showFirstDealTip: () => void
 }
 
 // const PLAYER_CARDS_COUNT = 14
@@ -325,7 +326,7 @@ export interface BoardCard extends GameCardRef {
 }
 
 const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<GameCardsRef>) => {
-  const { points, onDragFinalize, onDrag, onTap, table, blocksNotInitialized, dragBeginCallback } = props
+  const { points, onDragFinalize, onDrag, onTap, table, blocksNotInitialized, dragBeginCallback, showFirstDealTip } = props
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, setRerender] = useState(Date.now())
@@ -626,13 +627,16 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         // Filtering out cards that are having null value
         const filteredCards = param.cards?.filter((card) => card)
-        const dealUserCards = param.isFantasy ? filteredCards : param.cards
+        let dealUserCards = param.isFantasy ? filteredCards : param.cards
         if (available.length < filteredCards.length) return
 
+        const isFirstDeal = filteredCards.length === 5
+
         // in case of non player's fantasy cards to be placed in pickedCardCells
+        // in case of first time deal happens position all cards in bottom row of board
         let cells = isPlayerFantasy
           ? generateCardFantasy(PointPosition.Bottom, param.cards.length)
-          : param.isPlayer
+          : param.isPlayer && !isFirstDeal
             ? bottomCardCells[param.seatId]
             : pickedCardCells[param.seatId].filter((_, index) => param.cells[index])
 
@@ -648,7 +652,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
         }
 
         let counter = 0
-        const cards = []
+        let cards = []
 
         dealUserCards.forEach((value, index) => {
           const card = available[counter]
@@ -674,6 +678,20 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
             cards.push(null)
           }
         })
+
+        // in case of first time deal happens make board cards draggable and send event to BE
+        if (param.isPlayer && !param.isFantasy && isFirstDeal) {
+          showFirstDealTip()
+          const dragged = []
+          cards.forEach((card, index) => {
+            draggablBoardCard(table.roomId, { ...card.getVariables(), row: 1, col: index, cell: index })
+            dragged.push({ cardId: card.getVariables().id, to: { row: 1, cell: index, col: index }, from: { row: 0, cell: index, col: index } })
+          })
+
+          handleDragFinalize(dragged)
+          cards = []
+          dealUserCards = Array(5)
+        }
 
         if (param.isPlayer && param.cells.length) {
           // delay added to avoid cards getting dragged while they are being dealt

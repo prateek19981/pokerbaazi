@@ -261,6 +261,33 @@ const appStateActions = (self: any) => ({
     }
   }),
 
+  updateOFCTipAutomaticPlacementCount: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.ofcTipAutomaticPlacementCount > 0) {
+        self.ofcTipAutomaticPlacementCount = firebaseUserData.ofcTipAutomaticPlacementCount
+      }
+    } catch (e) {
+      ErrorHandler.log(`updateOFCTipAutomaticPlacementCount ERROR ${e}`)
+    }
+    self.ofcTipAutomaticPlacementCount = (self.ofcTipAutomaticPlacementCount || 0) + 1
+    yield Firestore.updateUserData({ ofcTipAutomaticPlacementCount: self.ofcTipAutomaticPlacementCount })
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`,
+    )
+  }),
+
+  setOFCTipAutomaticPlacementCount: flow(function* (value: number) {
+    try {
+      if (self.ofcTipAutomaticPlacementCount !== value) {
+        self.ofcTipAutomaticPlacementCount = value
+      }
+      yield Firestore.updateUserData({ ofcTipAutomaticPlacementCount: value })
+    } catch (e) {
+      ErrorHandler.log(e)
+    }
+  }),
+
   setShowVideoPlayer: (value: boolean, videoUrl: string) => {
     if (self.showVideoPlayer !== value) {
       self.showVideoPlayer = value
@@ -440,7 +467,13 @@ const appStateViews = (self: any) => ({
     const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
     if (!ofcTipConfig.enabled) return false
     return (self.ofcTipGameTypeCount || 0) < (ofcTipConfig?.ofcTipGameTypeMaxCount || 2)
-  }
+  },
+
+  get showOFCTipAutomaticPlacement() {
+    const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
+    if (!ofcTipConfig.enabled) return false
+    return (self.ofcTipAutomaticPlacementCount || 0) < (ofcTipConfig?.ofcTipAutomaticPlacementMaxCount || 2)
+  },
 })
 
 export const AppStateModel = types
@@ -463,6 +496,7 @@ export const AppStateModel = types
     ofcTipGameTypeCount: types.optional(types.number, 0),
     ofcTipEnterFantasyCount: types.optional(types.number, 0),
     ofcTipReFantasyCount: types.optional(types.number, 0),
+    ofcTipAutomaticPlacementCount: types.optional(types.number, 0),
     // states used for hand replayer
     firstHandPlayed: types.optional(types.boolean, false),
     animatedHandHistoryIconShown: types.optional(types.boolean, false),

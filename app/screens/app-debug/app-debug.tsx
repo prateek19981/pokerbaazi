@@ -27,9 +27,10 @@ enum ResetCountType {
   OFP_TIP_RF = 'ofp-tip-re-fantasy-count',
   OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
+  OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
 }
 
-const ResetCountItems = [
+const ResetCountItems: ResetCountType[] = [
   ResetCountType.SESSION,
   ResetCountType.AOF_INFO,
   ResetCountType.RABBIT_TAP,
@@ -40,6 +41,7 @@ const ResetCountItems = [
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
   ResetCountType.CHIPS_INFO,
+  ResetCountType.OFP_TIP_AP,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -256,21 +258,28 @@ export const AppDebug = observer(() => {
     {
       key: ResetCountType.OFP_TIP_GT,
       type: 'toggle',
-      title: 'Reset OFP TIP GameType Count',
+      title: 'Reset OFPTIP GameType Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_EF,
       type: 'toggle',
-      title: 'Reset OFP TIP EnterFantasy Count',
+      title: 'Reset OFPTIP EnterFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_RF,
       type: 'toggle',
-      title: 'Reset OFP TIP ReFantasy Count',
+      title: 'Reset OFPTIP ReFantasy Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_TIP_AP,
+      type: 'toggle',
+      title: 'Reset OFPTIP AutoPlace Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -580,6 +589,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setOFCTipEnterFantasyCount(0)
   }
 
+  const resetOFCTipAutomaticPlacementCount = () => {
+    store.AppStateStore.setOFCTipAutomaticPlacementCount(0)
+  }
+
   useEffect(() => {
     if (activeTab === 'segment') {
       getNativeDisplayData()
@@ -622,6 +635,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.OFP_TIP_GT:
         onPress = resetOFCTipGameTypeCount
+        break
+      case ResetCountType.OFP_TIP_AP:
+        onPress = resetOFCTipAutomaticPlacementCount
         break
       default:
         break

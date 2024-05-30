@@ -185,6 +185,15 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     showCardSelectButtons()
   }).current
 
+  const showFirstDealTip = useRef(() => {
+    if (store.AppStateStore.showOFCTipAutomaticPlacement) {
+      const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
+      const message = ofcTipConfig?.ofcTipAutoPlacementMessage || translate('ofc.cardsAutoPlaced')
+      blocks.popupMessage.current.show(message, true, 5000)
+      store.AppStateStore.updateOFCTipAutomaticPlacementCount()
+    }
+  }).current
+
   const onDragFinalize = useRef((showButton: boolean, showPopup = false) => {
     const buttonVisible = blocks.button.current.getConfirmButtonVisibility()
 
@@ -331,7 +340,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameCells ref={blocks.cells} points={points} blocksNotInitialized={blocksNotInitialized} />
         <GameDetails ref={blocks.details} />
         <GameTimeExtra ref={blocks.timeExtra} blocksNotInitialized={blocksNotInitialized}/>
-        <GameCards ref={blocks.cards} points={points} onDrag={onDrag} onDragFinalize={onDragFinalize} onTap={handleCardTap} table={table} blocksNotInitialized={blocksNotInitialized} dragBeginCallback={dragBeginCallback} />
+        <GameCards ref={blocks.cards} points={points} onDrag={onDrag} onDragFinalize={onDragFinalize} onTap={handleCardTap} table={table} blocksNotInitialized={blocksNotInitialized} dragBeginCallback={dragBeginCallback} showFirstDealTip={showFirstDealTip} />
         <GamePlayers ref={blocks.players} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized} play={play} />
         <GameTimings ref={blocks.timings} points={points} blocksNotInitialized={blocksNotInitialized}/>
         <GameWinners ref={blocks.winners} points={points} blocksNotInitialized={blocksNotInitialized} />

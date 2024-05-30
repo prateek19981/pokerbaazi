@@ -427,19 +427,28 @@ export const PokerGameUtils = {
 
     if (ofcNotificationType === OFCNotificationType.OFC_TIP_RE_FANTASY) {
       if (store.AppStateStore.showOFCTipReFantasy) {
-        store.ToasterStore.showNotification({ ...ofcTipReFantasyNotificationData, id })
+        const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
+        const title = ofcTipConfig?.ofcTipReFantasyHeader || translate('ofc.ofcTipReFantasyHeader')
+        const description = ofcTipConfig?.ofcTipReFantasyMessage || translate('ofc.ofcTipReFantasyMessage')
+        store.ToasterStore.showNotification({ ...ofcTipReFantasyNotificationData, id, title, description })
         store.AppStateStore.updateOFCTipReFantasyCount()
       }
       return
     } else if (ofcNotificationType === OFCNotificationType.OFC_TIP_GAME_TYPE) {
       if (store.AppStateStore.showOFCTipGameType) {
-        store.ToasterStore.showNotification({ ...ofcTipGameTypeNotificationData, id })
+        const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
+        const title = ofcTipConfig?.ofcTipGameTypeHeader || translate('ofc.ofcTipGameTypeHeader')
+        const description = ofcTipConfig?.ofcTipGameTypeMessage || translate('ofc.ofcTipGameTypeMessage')
+        store.ToasterStore.showNotification({ ...ofcTipGameTypeNotificationData, id, title, description })
         store.AppStateStore.updateOFCTipGameTypeCount()
       }
       return
     } else if (ofcNotificationType === OFCNotificationType.OFC_TIP_ENTER_FANTASY) {
       if (store.AppStateStore.showOFCTipEnterFantasy) {
-        store.ToasterStore.showNotification({ ...ofcTipEnterFantasyNotificationData, id })
+        const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
+        const title = ofcTipConfig?.ofcTipEnterFantasyHeader || translate('ofc.ofcTipEnterFantasyHeader')
+        const description = ofcTipConfig?.ofcTipEnterFantasyMessage || translate('ofc.ofcTipEnterFantasyMessage')
+        store.ToasterStore.showNotification({ ...ofcTipEnterFantasyNotificationData, id, title, description })
         store.AppStateStore.updateOFCTipEnterFantasyCount()
       }
       return
