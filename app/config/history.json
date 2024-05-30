@@ -1,18 +1,22 @@
 [
   {
-    "time": "2024-05-23T13:53:32.026Z",
-    "version": "4.31.0+release.soft",
+    "time": "2024-05-30T04:43:04.757Z",
+    "version": "4.32.0+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.31.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.32.0.apk"
   },
   {
     "time": "2024-05-15T12:22:22.919Z",
-    "version": "4.30.0+release.soft",
+    "version": "4.30.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Open face poker Rewards live now!!",
+      "More reasons to try out the new and exciting format!",
+      "Redeem your rewards anytime during the day",
+      "Forgot to claim? Don't worry, all winnings will be credited automatically at the day’s end",
+      "Head on to the OFP tables right away and claim your rewards!"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.30.0.apk"
