@@ -87,7 +87,8 @@ export const AllImages = [
   'sparkling',
   'stopwatch',
   'upgraded',
-  'blinds_icon'
+  'blinds_icon',
+  'image_cards_hand_history_ofp'
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -153,6 +154,7 @@ const getImageResource = (key: ImageType) => {
     case 'image_ofc_high': return getSource(require('./ofc/ofc-high.webp'))
     case 'image_ofc_vip': return getSource(require('./ofc/ofc-vip.webp'))
     case 'image_ofc_right_arrow': return getSource(require('./ofc/right-arrow.webp'))
+    case 'image_cards_hand_history_ofp': return getSource(require('./ofc/cards.webp'))
     case 'image_cash_money_rupee': return getSource(require('./ofc/cash-money-rupee.webp'))
     case 'progress_value_bg': return getSource(require('./ofc/progress-value-bg.webp'))
     case 'ofc_expiry_time_bg': return getSource(require('./ofc/ofc-expiry-time-bg.webp'))

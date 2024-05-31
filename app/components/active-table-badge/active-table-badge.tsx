@@ -41,7 +41,7 @@ const NormalScreens = [
   'CashierTransactions', // My Transactions
   'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
   LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
-  HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
+  HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, HAND_HISTORY_TABS.ofp.name, // Hand History
   'DrawerMyInfo',
   'CashLeaderboardListing',
   'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsAllTickets',

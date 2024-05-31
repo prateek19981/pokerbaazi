@@ -258,7 +258,9 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="TaxLedgerReset" getComponent={() => Screens.TaxLedgerReset} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistory" getComponent={() => Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistorySession" getComponent={() => Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OFPDrawerHandHistorySession" getComponent={() => Screens.OFPDrawerHandHistorySession} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistoryItemModal" getComponent={() => Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OFPDrawerHandHistoryItemModal" getComponent={() => Screens.OFPDrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierPaymentStatus" getComponent={() => Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig} />
           <LobbyStack.Screen name="CashierNetBanking" getComponent={() => Screens.CashierNetBanking} options={styles.mainScreenConfig} />

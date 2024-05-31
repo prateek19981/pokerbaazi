@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
+import { Api, ErrorHandler, OFPHandHistoryListResponse, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { API_GAME_TYPES } from '@constants'
 
@@ -45,6 +45,7 @@ export const GamingHistoryModel = types
     selectedFilters: {
       [API_GAME_TYPES.CASH]: 'today',
       [API_GAME_TYPES.TOURNAMENT]: 'today',
+      [API_GAME_TYPES.OFP]: 'today',
     },
     handsData: {},
     filters: {
@@ -158,7 +159,7 @@ export const GamingHistoryModel = types
     },
   }))
   .actions((self) => ({
-    getOFCTableHandHistory: flow(function* (tableId: number) {
+    getOFPTableHandHistory: flow(function* (tableId: number) {
       try {
         if (tableId) {
           const payload: TableHandHistoryOFCRequest = { tableId }
@@ -166,12 +167,81 @@ export const GamingHistoryModel = types
           const result: TableHandHistoryOFCResponse = data?.msg || {}
           return result?.hand_history || []
         } else {
-          ErrorHandler.log(` Invalid Table Id in getOFCTableHandHistory tableId-${tableId}`)
+          ErrorHandler.log(` Invalid Table Id in getOFPTableHandHistory tableId-${tableId}`)
           return null
         }
       } catch (error) {
-        self.rootStore.onApiError({ error, defaultError: 'getOFCTableHistoryFailed', sentryLogText: 'getOFCTableHandHistory' })
+        self.rootStore.onApiError({ error, defaultError: 'getOFCTableHistoryFailed', sentryLogText: 'getOFPTableHandHistory' })
         return null
+      }
+    }),
+    getOFPLobbyHistory: flow(function* (gameType: string, increaseOffset = false) {
+      try {
+        if (increaseOffset) {
+          self.offsets[gameType] = self.offsets[gameType] + 1
+        } else {
+          self.offsets[gameType] = 0
+        }
+
+        const payload = {
+          fromDate: self.filters[self.selectedFilters[gameType]]?.fromDate || '',
+          toDate: self.filters[self.selectedFilters[gameType]]?.toDate || '',
+          offset: self.offsets[gameType],
+          limit: 20,
+        }
+
+        const data = yield Api.getOFPLobbyHistory(payload)
+
+        const { list: tableList, totalRecords }: OFPHandHistoryListResponse = data.msg
+
+        self.totalRecords[gameType] = totalRecords
+        if (increaseOffset) {
+          self.tableHistory = { ...self.tableHistory, [gameType]: [...self.tableHistory[gameType], ...tableList] }
+        } else {
+          self.tableHistory = { ...self.tableHistory, [gameType]: tableList }
+        }
+      } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getOFPLobbyHistoryFailed', sentryLogText: 'getOFPLobbyHistory' })
+      }
+    }),
+    getOFPHandSession: flow(function* (gameType: string, internalRef: string, increaseOffset = false) {
+      try {
+        if (increaseOffset && self.offsets[internalRef]) {
+          self.offsets[internalRef] = self.offsets[internalRef] + 1
+        } else {
+          self.offsets[internalRef] = 0
+        }
+
+        const payload = {
+          internalRefNo: internalRef,
+          offset: self.offsets.session,
+          limit: 20
+        }
+        const data = yield Api.getOFPHandSession(payload)
+
+        if (increaseOffset) {
+          self.sessionData[internalRef] = {
+            gameName: gameType,
+            ...data.msg,
+            hands: [...self.sessionData[internalRef].hands, ...data.msg.handData],
+          }
+        } else {
+          self.sessionData[internalRef] = { ...initialSessionData, gameName: gameType, ...data.msg }
+        }
+      } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getOFPHandSessionFailed', sentryLogText: 'getOFPHandSession' })
+      }
+    }),
+
+    getOFPHandHistoryDetail: flow(function* (handId: string) {
+      try {
+        if (!self.handsData[handId]) {
+          const payload = { handId }
+          const data = yield Api.getOFPHandHistoryDetail(payload)
+          self.handsData = { ...self.handsData, [handId]: { ...data.msg } }
+        }
+      } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getOFPHandHistoryDetailFailed', sentryLogText: 'getOFPHandHistoryDetail' })
       }
     }),
   }))

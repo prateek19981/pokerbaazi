@@ -18,6 +18,8 @@ export * from './lobby-game-profile/lobby-game-profile'
 export * from './drawer-account-security/drawer-account-security'
 export * from './drawer-change-password/drawer-change-password'
 export * from './drawer-kyc-hyperverge/drawer-kyc-hyperverge'
+export * from './ofp-drawer-hand-history-session/ofp-drawer-hand-history-session'
+export * from './ofp-drawer-hand-history-item-modal/ofp-drawer-hand-history-item-modal'
 
 export * from './lobby-drawer'
 export * from './lobby-home'

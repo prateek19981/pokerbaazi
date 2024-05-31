@@ -22,6 +22,10 @@ export const HAND_HISTORY_TABS = {
     name: 'TournamentHandHistory',
     label: 'TOURNAMENTS',
   },
+  ofp: {
+    name: 'OFPHandHistory',
+    label: 'OFP'
+  }
 }
 
 export const LEADERBOARD_TABS = {

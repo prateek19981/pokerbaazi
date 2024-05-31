@@ -129,6 +129,7 @@ export * from './video-component'
 export * from './collapsible-text'
 export * from './transactions-cta-modal'
 export * from './open-face-list'
+export * from './open-face-hand-history-card'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

@@ -2,7 +2,7 @@ import React, { forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useR
 import { ActivityIndicator, StatusBar, View } from 'react-native'
 import { MODAL_WIDTH, styles } from './modal-hand-history-ofc.styles'
 
-import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, ModalType, SwipeModal } from '@components'
 import { Device, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -85,7 +85,7 @@ export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, 
 
   const getData = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const data: OFCHandHistoryHandInterface[] = await store.GamingHistoryStore.getOFCTableHandHistory(table?.roomId)
+    const data: OFCHandHistoryHandInterface[] = await store.GamingHistoryStore.getOFPTableHandHistory(table?.roomId)
     ofcHandHistoryDataRef.current = {
       loaded: true,
       handHistory: data

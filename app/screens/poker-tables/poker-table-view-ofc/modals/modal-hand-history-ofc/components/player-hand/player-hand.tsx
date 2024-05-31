@@ -10,7 +10,7 @@ interface PlayerHandProps {
   playerDetails: OFCHandHistoryPlayerDetailsInterface
 }
 
-const getCardRank = (rank: string) => {
+export const getOFPCardRank = (rank: string) => {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
@@ -21,7 +21,7 @@ const getCardRank = (rank: string) => {
   }
 }
 
-const getCardSuit = (suit: string) => {
+export const getOFPCardSuit = (suit: string) => {
   if (suit === CARD_SUITS.HEART) return 'H'
   else if (suit === CARD_SUITS.SPADE) return 'S'
   else if (suit === CARD_SUITS.CLUB) return 'C'
@@ -32,14 +32,14 @@ const getCardSuit = (suit: string) => {
   }
 }
 
-const getCardImage = (card) => {
+export const getOFPCardImage = (card) => {
   const cardsSplitted = card.split('_')
-  const cardSuit = getCardSuit(String(cardsSplitted[0]))
+  const cardSuit = getOFPCardSuit(String(cardsSplitted[0]))
   const cardRank = Number(cardsSplitted[1]) > 10
-    ? getCardRank(String(cardsSplitted[1]))
+    ? getOFPCardRank(String(cardsSplitted[1]))
     : String(cardsSplitted[1])
 
-  return getPokerDeckCardImage('fullColor', `${cardRank.toUpperCase()}${cardSuit.toUpperCase()}` as CardType)
+  return getPokerDeckCardImage('fourColor', `${cardRank.toUpperCase()}${cardSuit.toUpperCase()}` as CardType)
 
 }
 
@@ -80,8 +80,6 @@ const PlayerHandComponent = (props: PlayerHandProps) => {
   const { playerDetails } = props
 
   const {
-    userId = 0,
-    seatId = 0,
     userName = '',
     discardCards = [],
     bottomHand = [],
@@ -105,13 +103,13 @@ const PlayerHandComponent = (props: PlayerHandProps) => {
       <View style={styles.HandHistoryContainerItem}>
         <View style={styles.LeftHandHistoryItemContainer}>
           {bottomHand.map((card, index) => (
-            <CustomImage key={index} source={getCardImage(card)} style={styles.Card} />
+            <CustomImage key={index} source={getOFPCardImage(card)} style={styles.Card} />
           ))}
           {middleHand.map((card, index) => (
-            <CustomImage key={index} source={getCardImage(card)} style={styles.Card} />
+            <CustomImage key={index} source={getOFPCardImage(card)} style={styles.Card} />
           ))}
           {topHand.map((card, index) => (
-            <CustomImage key={index} source={getCardImage(card)} style={styles.Card} />
+            <CustomImage key={index} source={getOFPCardImage(card)} style={styles.Card} />
           ))}
           <CustomImage source={undefined} style={styles.Card} />
           <CustomImage source={undefined} style={styles.Card} />
@@ -125,7 +123,7 @@ const PlayerHandComponent = (props: PlayerHandProps) => {
         <View style={styles.RightHandHistoryItemContainer}>
         <View style={styles.DiscardCardsContainer}>
           {discardCards.map((card, index) => (
-            <CustomImage key={index} source={getCardImage(card)} style={styles.DiscardCard} />
+            <CustomImage key={index} source={getOFPCardImage(card)} style={styles.DiscardCard} />
           ))}
         </View>
       </View>

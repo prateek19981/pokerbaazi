@@ -22,10 +22,16 @@ export const GameVariantsShort = {
   '21': 'Super'
 }
 
-export const OFCGameVariants = {
+export const OFPGameVariants = {
   '1': 'Regular',
   '2': 'Progressive',
   '17': 'Ultimate',
+}
+
+export const OFPGameType = {
+  'regular': '1',
+  'progressive': '2',
+  'ultimate': '17',
 }
 
 export const GameVariantsCards = {
@@ -197,7 +203,7 @@ export const GAME_TYPES = {
 export const API_GAME_TYPES = {
   CASH: 'cash',
   TOURNAMENT: 'tournament',
-  OFC: 'ofc',
+  OFP: 'ofp',
   ZOOM: 'zoompoker',
   ALL_IN: 'zoompoker',
 }
@@ -205,7 +211,7 @@ export const API_GAME_TYPES = {
 export const API_GAME_NAME_TYPES = {
   cash: 'cash',
   tournament: 'tournament',
-  ofc: 'ofc',
+  ofp: 'ofp',
   zoom: 'zoompoker',
   all_in_fold: 'zoompoker',
   ring: 'zoompoker'

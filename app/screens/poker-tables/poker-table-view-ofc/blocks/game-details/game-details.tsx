@@ -3,7 +3,7 @@ import React, { forwardRef, Ref, useImperativeHandle, useState } from 'react'
 import { styles } from './game-details.style'
 import { CustomFastText } from '@components'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { OFCGameVariants } from '@constants'
+import { OFPGameVariants } from '@constants'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export interface GameDetailsRef {
@@ -30,6 +30,6 @@ export const GameDetails: React.FunctionComponent<GameDetailsProps> = forwardRef
   if (!detailsData.tableName || !detailsData.gamePoints) return null
 
   return (
-    <CustomFastText style={styles.TableName}>{`₹${convertNumberToCommasKLC(detailsData.gamePoints, true, false, false, false)}/Point (${OFCGameVariants[detailsData.fantasyGroupId || 1]})${Device.isDebug ? ` ${detailsData.tableName}` : ''}`}</CustomFastText>
+    <CustomFastText style={styles.TableName}>{`₹${convertNumberToCommasKLC(detailsData.gamePoints, true, false, false, false)}/Point (${OFPGameVariants[detailsData.fantasyGroupId || 1]})${Device.isDebug ? ` ${detailsData.tableName}` : ''}`}</CustomFastText>
   )
 })

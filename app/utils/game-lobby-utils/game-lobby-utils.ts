@@ -1,4 +1,4 @@
-import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFCGameVariants } from '@constants'
+import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
 import { Alert } from 'react-native'
 import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
@@ -220,7 +220,7 @@ export const GameLobbyUtils = {
             currentPlayersCount: item.playersCount,
             maxPlayersCount: item.maxPlayers,
             fantasyGroupId: item.fantasyGroupId,
-            gameType: OFCGameVariants[item.gameType] || OFCGameVariants[1],
+            gameType: OFPGameVariants[item.gameType] || OFPGameVariants[1],
             gameName: item.tournamentName,
             coinType: item.coinType,
             coinTypeId: item.coinType,

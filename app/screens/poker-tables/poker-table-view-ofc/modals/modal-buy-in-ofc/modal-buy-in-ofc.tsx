@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CheckBox, CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, EVENT_INITIATIONS, images, PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, Device } from '@utils'
-import { GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, OFCGameVariants } from '@constants'
+import { GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, OFPGameVariants } from '@constants'
 import { ErrorHandler, Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
 import { getImage, ImageType } from '@assets'
 import { translate } from '@translate'
@@ -306,14 +306,14 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     buyInButtonLoaderToggle(true)
     trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
       screenName: store.NavigationState.currentRouteName || '',
-      gameType: OFCGameVariants[gameId],
+      gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       buyinAmount: buyInModalData.inputText,
       roomId,
     })
     trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_BUY_IN, {
       listType: GAME_LIST_TYPE.OPEN_FACE,
-      gameType: OFCGameVariants[gameId],
+      gameType: OFPGameVariants[gameId],
     })
 
     await joinGame(buyInModalData.inputText, buyInData.itemsList[1].isActive)
@@ -324,7 +324,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
       clicked_item_text: 'ADD CASH',
       clicked_item_section: 'BuyIn Popup-Insufficient funds available',
-      gameType: OFCGameVariants[gameId],
+      gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       screenName: store.NavigationState.currentRouteName || '',
     })
@@ -337,7 +337,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
       clicked_item_text: 'ADD CASH',
       clicked_item_section: 'BuyIn Popup',
-      gameType: OFCGameVariants[gameId],
+      gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       screenName: store.NavigationState.currentRouteName || '',
     })

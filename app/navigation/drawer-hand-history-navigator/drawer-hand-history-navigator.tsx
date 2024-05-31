@@ -14,13 +14,14 @@ const Tab = createMaterialTopTabNavigator()
 const tabs: any[] = [
   { name: HAND_HISTORY_TABS.cashGames.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.cashGames.label }, initialProps: { gameType: API_GAME_TYPES.CASH } },
   { name: HAND_HISTORY_TABS.tournaments.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.tournaments.label }, initialProps: { gameType: API_GAME_TYPES.TOURNAMENT } },
+  { name: HAND_HISTORY_TABS.ofp.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.ofp.label }, initialProps: { gameType: API_GAME_TYPES.OFP } },
 ]
 
 export interface DrawerHandHistoryTopNavigatorProps {}
 
 export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHistoryTopNavigatorProps> = observer(() => {
   const { colors, isDark } = useTheme()
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3)
 
   return (
     <Tab.Navigator

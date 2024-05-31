@@ -7,7 +7,7 @@ import { CustomFastText, CustomImage, CustomText, FilterButton, OpenFaceTableLis
 import { AppHaptics, convertNumberToCommasKLC, GameLobbyUtils, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { getPointsText, OFCGameVariants, OPEN_FACE_TABLES_FILTERS } from '@constants'
+import { getPointsText, OFPGameVariants, OPEN_FACE_TABLES_FILTERS } from '@constants'
 
 import { makeStyles } from './home-open-face-item-modal.styles'
 import { OpenFaceGameTypeImage } from '../../components/open-face-list/open-face-game-type-image/open-face-game-type-image'
@@ -38,7 +38,7 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
 
   const buttonsRef = useRef(OPEN_FACE_TABLES_FILTERS.map(() => null)).current
 
-  const gameTitle = `₹${ofcGameGroupItem.pointValue} ${OFCGameVariants[ofcGameGroupItem.fantasyGroupId || 1] || OFCGameVariants[1]}`
+  const gameTitle = `₹${ofcGameGroupItem.pointValue} ${OFPGameVariants[ofcGameGroupItem.fantasyGroupId || 1] || OFPGameVariants[1]}`
 
   useEffect(() => {
     (async () => {
