@@ -52,6 +52,8 @@ const DEALER_RIGHT_POSITION: GamePoint = { x: 105 * Device.tableScale, y: -92 * 
 const DEALER_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 128 * Device.tableScale, y: 62 * Device.tableScale, position: PointPosition.Bottom }
 const DEALER_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 128 * Device.tableScale, y: 47 * Device.tableScale, position: PointPosition.Bottom }
 
+export const MID_HAND_ROYALTIES_POSITION: GamePoint = { x: -64 * Device.tableScale, y: 6 * Device.tableScale, position: PointPosition.Bottom }
+
 const BOTTOM_CELL_POSITION_DEFAULT: GamePoint = { x: 21 * Device.tableScale, y: 255 * Device.tableScale, position: PointPosition.Bottom }
 const BOTTOM_CELL_POSITION_FANTASY_HAND: GamePoint = { x: 21 * Device.tableScale, y: 240 * Device.tableScale, position: PointPosition.Bottom }
 export const GAME_BUTTON_POSITION_DEFAULT: GamePoint = { x: BOTTOM_CELL_POSITION_DEFAULT.x, y: BOTTOM_CELL_POSITION_DEFAULT.y }

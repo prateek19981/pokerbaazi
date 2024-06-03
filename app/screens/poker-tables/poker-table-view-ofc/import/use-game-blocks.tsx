@@ -27,6 +27,8 @@ import {
   GameFantasyBadgesRef,
   GameFooter,
   GameFooterRef,
+  GameMidHandRoyalties,
+  GameMidHandRoyaltiesRef,
   GamePlayers,
   GamePlayersRef,
   GamePopupMessage,
@@ -76,6 +78,7 @@ export interface GameBlocks {
   cards: React.MutableRefObject<GameCardsRef>
   cells: React.MutableRefObject<GameCellsRef>
   rankMessages: React.MutableRefObject<GameRankMessagesRef>
+  midHandRoyalties: React.MutableRefObject<GameMidHandRoyaltiesRef>
   button: React.MutableRefObject<GameButtonRef>
   details: React.MutableRefObject<GameDetailsRef>
   timeExtra: React.MutableRefObject<GameTimeExtraRef>
@@ -118,6 +121,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     cards: useRef(null),
     cells: useRef(null),
     rankMessages: useRef(null),
+    midHandRoyalties: useRef<GameMidHandRoyaltiesRef>(null),
     button: useRef(null),
     details: useRef(null),
     chatBubble: useRef(null),
@@ -345,6 +349,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameTimings ref={blocks.timings} points={points} blocksNotInitialized={blocksNotInitialized}/>
         <GameWinners ref={blocks.winners} points={points} blocksNotInitialized={blocksNotInitialized} />
         <GameDealer ref={blocks.dealer} points={points} blocksNotInitialized={blocksNotInitialized}/>
+        <GameMidHandRoyalties ref={blocks.midHandRoyalties} />
         <GameRankMessages ref={blocks.rankMessages} points={points} />
         <GameButton
           table={table}

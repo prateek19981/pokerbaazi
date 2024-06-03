@@ -189,6 +189,7 @@ export const useGameEvents = (
         // Reset Blocks
         blocks.cards.current.clean()
         blocks.rankMessages.current.getAll().forEach((status) => status.hide())
+        blocks.midHandRoyalties.current?.hide()
         blocks.footer.current.setVisibility(false, !hardReset)
         blocks.cardsSwitch.current?.setVisibility(false)
         blocks.timeExtra?.current?.hide(false)
@@ -509,6 +510,10 @@ export const useGameEvents = (
             }
           })
         })
+      }
+
+      else if (event === OpenFaceEvents.MidHandRoyalties) {
+        blocks.midHandRoyalties.current?.show(params)
       }
 
       else if (event === OpenFaceEvents.ShowExtraTiming) {

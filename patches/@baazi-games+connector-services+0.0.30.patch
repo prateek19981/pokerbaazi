@@ -1,0 +1,365 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
+index 964930f..ab9f8b9 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
+@@ -1,5 +1,5 @@
+ import { OFCConnector } from '../../connector'
+-import { OpenFaceEvents } from './modals'
++import { MidHandRoyalties, OpenFaceEvents } from './modals'
+ 
+ const formattedRank = (value: string): string => {
+   switch (value) {
+@@ -40,15 +40,33 @@ export function getFormattedCard(value: string, defaultValue = ''): string {
+ }
+ 
+ function processCardArrangeResponse(this: OFCConnector, response: any) {
+-  const { handDetails } = response
+-  const { handStrength = {}, isFantasy } = handDetails || {}
++  const errorCode = this.parseInt(response.errorCode)
++  const handDetails = response.handDetails || {}
++  const isFantasy = this.parseBool(handDetails?.isFantasy)
++
++  const midHandRoyalties: MidHandRoyalties = {
++    show: false,
++    totalMidHandRoyaltyPoints: 0,
++    isMidHandFoul: false,
++  }
+ 
+   // Rearranging all deal and board cards on table in case of an error
+   if (response.errorCode === 114) {
+    this.fireAnimationEvent(OpenFaceEvents.TableReInit, {})
+   } else if (isFantasy) {
++    const isPlayer = this.parseInt(response.playerId) === this.playerId
++    const totalMidHandRoyaltyPoints = this.parseInt(response.totalMidHandRoyaltyPoints)
++    if (isPlayer && (totalMidHandRoyaltyPoints || totalMidHandRoyaltyPoints === 0)) {
++      const isMidHandFoul = this.parseBool(response.isMidHandFoul)
++      midHandRoyalties.show = true
++      midHandRoyalties.totalMidHandRoyaltyPoints = totalMidHandRoyaltyPoints
++      midHandRoyalties.isMidHandFoul = isMidHandFoul
++    }
++    const handStrength = handDetails?.handStrength || {}
+     this.fireAnimationEvent(OpenFaceEvents.Fantasy, handStrength)
+   }
++
++  this.fireAnimationEvent(OpenFaceEvents.MidHandRoyalties, midHandRoyalties)
+ }
+ 
+ async function requestMethod(
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
+index 1de56f8..dbdb3ee 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/init.ts
+@@ -4,6 +4,7 @@ import {
+   DealCards,
+   Dealer,
+   HAND_TYPES,
++  MidHandRoyalties,
+   OpenFaceEvents,
+   Player,
+   PlayerBadgeStatus,
+@@ -23,11 +24,20 @@ import {
+ import { delay } from '../../../utils'
+ 
+ function getUserSeatInfo(this: OFCConnector, response: any) {
+-
+-  const result = { seats: [], timestamp: 0, userInGame: false, userSeated: false, userSeatId: null, userStake: null, sitOutNextHand: false, exitNextHand: false, autoReady: false }
++  const result = {
++    seats: [],
++    timestamp: 0,
++    userInGame: false,
++    userSeated: false,
++    userSeatId: null,
++    userStake: null,
++    sitOutNextHand: false,
++    exitNextHand: false,
++    autoReady: false,
++  }
+ 
+   if (response?.gameDetails?.playerDetails) {
+-    const playerDetails = ([]).concat(response.gameDetails.playerDetails)
++    const playerDetails = [].concat(response.gameDetails.playerDetails)
+     for (const user of playerDetails) {
+       const seatId = this.parseInt(user.seatIndex)
+       if (seatId === -1) continue
+@@ -57,7 +67,7 @@ function getUserSeatInfo(this: OFCConnector, response: any) {
+         location,
+         state: '',
+         cards: '',
+-        isKycComplete: user.isKYCComplete ? 1 : 0
++        isKycComplete: user.isKYCComplete ? 1 : 0,
+       })
+     }
+   }
+@@ -94,13 +104,13 @@ function getGameStateInfo(this: OFCConnector, response: any) {
+ async function processInitDetails(this: OFCConnector, response: any, isShiftSeats: boolean) {
+   const gameDetails = response.gameDetails || {}
+   const table = response.tableDetails || {}
+-  const playerDetails = ([]).concat(gameDetails.playerDetails)
+-  const reservedSeats = ([]).concat(gameDetails.reservedSeats)
++  const playerDetails = [].concat(gameDetails.playerDetails)
++  const reservedSeats = [].concat(gameDetails.reservedSeats)
+ 
+   const tableInfo: TableInit = {
+     fantasyGroupId: this.parseInt(table.fantasyGroup),
+     tableName: this.parseString(table.tableName),
+-    gamePoints: this.parseFloat(table.pointValue)
++    gamePoints: this.parseFloat(table.pointValue),
+   }
+ 
+   this.fireAnimationEvent(OpenFaceEvents.Reset, { hardReset: true })
+@@ -117,6 +127,11 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   const boards: Array<Board> = []
+   const rankMessages: Array<RankMessage> = []
+   const playerTurn: Array<PlayerTurn> = []
++  const midHandRoyalties: MidHandRoyalties = {
++    show: false,
++    totalMidHandRoyaltyPoints: 0,
++    isMidHandFoul: false,
++  }
+ 
+   const round = this.parseInt(gameDetails.gameRoundNo, 0)
+ 
+@@ -132,6 +147,16 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+     const isStartTimer = this.parseBool(detail.isStartTimer)
+     const availableExtraTime = this.parseInt(detail.availableExtraTime)
+ 
++    if (isPlayer && isFantasy) {
++      const totalMidHandRoyaltyPoints = this.parseInt(detail.totalMidHandRoyaltyPoints)
++      const isMidHandFoul = this.parseBool(detail.isMidHandFoul)
++      if (totalMidHandRoyaltyPoints || totalMidHandRoyaltyPoints === 0) {
++        midHandRoyalties.show = true
++        midHandRoyalties.totalMidHandRoyaltyPoints = totalMidHandRoyaltyPoints
++        midHandRoyalties.isMidHandFoul = isMidHandFoul
++      }
++    }
++
+     if (this.parseBool(detail.dealer)) {
+       dealer = { seatId }
+     }
+@@ -180,7 +205,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+       maxCard: isFantasy ? 13 : round > 1 ? 2 : 5,
+       cards: tableCards,
+       cells: board.cells,
+-      shouldAnimate: true
++      shouldAnimate: true,
+     })
+ 
+     playerTurn.push({
+@@ -188,12 +213,12 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+       state: timerState,
+       show: isStartTimer,
+       duration: this.parseInt(detail.remainingTurnTimer) * 1000,
+-      isExtraTimer: timerState === TIMER_STATE.EXTRA_TIMER
++      isExtraTimer: timerState === TIMER_STATE.EXTRA_TIMER,
+     })
+ 
+     this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, {
+       seatId,
+-      show: isFantasy && !isPlayer
++      show: isFantasy && !isPlayer,
+     })
+ 
+     if (isPlayer) {
+@@ -219,7 +244,6 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+       if (detail.isPlayerInGame) {
+         this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
+       }
+-
+     }
+ 
+     const messages: Array<RankMessageType> = HAND_TYPES.reduce((previous, type) => {
+@@ -228,18 +252,17 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+         const handPoints = this.parseInt(hand.handPoints, -1)
+         const message: RankMessageType = {
+           message: `${handPoints > 0 ? '+' : ''}${handPoints}`,
+-          isLoss: handPoints < 0
++          isLoss: handPoints < 0,
+         }
+         previous.push(message)
+       } else {
+-
+         const royaltyPoints = this.parseInt(hand.royaltyPoints, -1)
+         const winType = this.parseString(hand.winType, '')
+ 
+         if (royaltyPoints >= 0 && winType !== '') {
+           const message: RankMessageType = {
+             message: `${this.capitaliseFirstLetter(winType)} +${royaltyPoints}`,
+-            isLoss: false
++            isLoss: false,
+           }
+           previous.push(message)
+         } else {
+@@ -258,7 +281,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+ 
+       const message: RankMessageType = {
+         message: totalMessage,
+-        isLoss: totalHandPoints < 0
++        isLoss: totalHandPoints < 0,
+       }
+       messages.push(message)
+     } else {
+@@ -271,7 +294,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   for (const seat of reservedSeats) {
+     const event: Reserved = {
+       seatId: this.parseInt(seat),
+-      reserve: true
++      reserve: true,
+     }
+     this.fireAnimationEvent(OpenFaceEvents.Reserve, event)
+   }
+@@ -279,16 +302,16 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   for (let seatId = 0; seatId < table.maxPlayer; seatId++) {
+     const event: Reserved = {
+       seatId: this.parseInt(seatId),
+-      reserve: reservedSeats.includes(seatId)
++      reserve: reservedSeats.includes(seatId),
+     }
+     this.fireAnimationEvent(OpenFaceEvents.Reserve, event)
+   }
+ 
+   const waitingListDetails = response.waitingListDetails || {}
+-  const waitingListPlayerId = ([]).concat(waitingListDetails?.waitingListPlayerId)
++  const waitingListPlayerId = [].concat(waitingListDetails?.waitingListPlayerId)
+ 
+-  const list = waitingListPlayerId.map(playerId => this.parseInt(playerId))
+-  const position = list.findIndex(playerId => this.playerId === playerId)
++  const list = waitingListPlayerId.map((playerId) => this.parseInt(playerId))
++  const position = list.findIndex((playerId) => this.playerId === playerId)
+ 
+   const event: WaitingList = {
+     position,
+@@ -303,6 +326,7 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
+   this.fireAnimationEvent(OpenFaceEvents.PlayerTurn, playerTurn)
++  this.fireAnimationEvent(OpenFaceEvents.MidHandRoyalties, midHandRoyalties)
+   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
+ 
+   for (const detail of playerDetails) {
+@@ -352,29 +376,25 @@ async function processInitDetails(this: OFCConnector, response: any, isShiftSeat
+   dealer && this.fireAnimationEvent(OpenFaceEvents.Dealer, dealer)
+ 
+   this.fireAnimationEvent(OpenFaceEvents.ShowHideBlocks, { show: true, animate: true })
+-
+ }
+ 
+ async function init(this: OFCConnector, isShiftingTable?: boolean, isShiftSeats = true) {
+   const lobbyConnector = this.getLobbyConnector()
+   const session = lobbyConnector.getSession()
+   try {
+-    const response: any = await this.emitAsync(
+-      'InitRequest', {
+-        roomId: this.roomId,
+-        gameType: 10,
+-        sessionId: session.SESSION_ID,
+-        messageId: -1,
+-      },
+-    )
++    const response: any = await this.emitAsync('InitRequest', {
++      roomId: this.roomId,
++      gameType: 10,
++      sessionId: session.SESSION_ID,
++      messageId: -1,
++    })
+ 
+     processInitDetails.call(this, response, isShiftSeats)
+   } catch (err) {
+     // Handle Error
+   }
+-
+ }
+ 
+ export default {
+-  requestMethod: init
++  requestMethod: init,
+ }
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
+index 652ef46..57577ac 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
+@@ -60,6 +60,18 @@ export interface RankMessage {
+   messages: Array<RankMessageType>
+ }
+ 
++export interface MidHandRoyalties {
++  show: boolean
++  totalMidHandRoyaltyPoints: number
++  isMidHandFoul: boolean
++}
++
++export const HideMidHandRoyalties: MidHandRoyalties = {
++  show: false,
++  totalMidHandRoyaltyPoints: 0,
++  isMidHandFoul: false
++}
++
+ export interface DealCards {
+   seatId: number,
+   round: number,
+@@ -314,6 +326,7 @@ export enum OpenFaceEvents {
+   ReturnedButton = 'table-returned-button',
+   WaitingList = 'table-waiting-list',
+   RankMessages = 'table-rank-messages',
++  MidHandRoyalties = 'table-mid-hand-royalties',
+   PlayerBadgeStatus = 'table-player-badge-status',
+   PlayerSitoutStatus = 'table-player-sitout-status',
+   PlayerDisconnectStatus = 'table-player-disconnect-status',
+@@ -364,6 +377,7 @@ export type AvailableEvent = {
+   [OpenFaceEvents.ReturnedButton]: ReadyStatus
+   [OpenFaceEvents.WaitingList]: WaitingList
+   [OpenFaceEvents.RankMessages]: Array<RankMessage>
++  [OpenFaceEvents.MidHandRoyalties]: MidHandRoyalties
+   [OpenFaceEvents.PlayerBadgeStatus]: PlayerBadgeStatus
+   [OpenFaceEvents.PlayerSitoutStatus]: PlayerSitoutStatus
+   [OpenFaceEvents.PlayerDisconnectStatus]: PlayerDisconnectStatus
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
+index 75e2fe7..b54683e 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
+@@ -4,7 +4,7 @@ import {
+   DealCards,
+   Dealer,
+   HAND_TYPES,
+-  OFCNotificationType,
++  HideMidHandRoyalties,
+   OpenFaceEvents,
+   Player,
+   PlayerDisconnectStatus,
+@@ -169,6 +169,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+   this.fireAnimationEvent(OpenFaceEvents.Board, boards)
+   this.fireAnimationEvent(OpenFaceEvents.DealCards, dealCards)
+   dealer && this.fireAnimationEvent(OpenFaceEvents.Dealer, dealer)
++  this.fireAnimationEvent(OpenFaceEvents.MidHandRoyalties, HideMidHandRoyalties)
+ 
+ }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+index fc7aa7f..9a4adbb 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+@@ -1,5 +1,16 @@
+ import { OFCConnector, TableConnector } from '../../connector'
+-import { Winner, Board, Player, RankMessage, Dealer, DealCards, HAND_TYPES, OpenFaceEvents, RankMessageType } from './modals'
++import {
++  Board,
++  DealCards,
++  Dealer,
++  HAND_TYPES,
++  HideMidHandRoyalties,
++  OpenFaceEvents,
++  Player,
++  RankMessage,
++  RankMessageType,
++  Winner,
++} from './modals'
+ 
+ function getUserSeatInfo(this: TableConnector, response: any) {
+   const result = { seats: [], timestamp: 0 }
+@@ -123,6 +134,7 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+   const userSeats = getUserSeatInfo.call(this, response)
+   this.gameState.updateGameState('table-update-seat', userSeats)
+ 
++  this.fireAnimationEvent(OpenFaceEvents.MidHandRoyalties, HideMidHandRoyalties)
+   this.fireAnimationEvent(OpenFaceEvents.RankMessages, rankMessages)
+   this.fireAnimationEvent(OpenFaceEvents.Winner, winners)
+   this.fireAnimationEvent(OpenFaceEvents.Players, players)
