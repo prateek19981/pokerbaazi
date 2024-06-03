@@ -64,7 +64,8 @@ export const HomeOpenFaceGroupsListModel = types
               fantasyGroupId: item.fantasyGroupId,
               minBuyIn: item.minBuyIn,
               playersCount: item.playersCount,
-              pointValue: item.pointValue
+              pointValue: item.pointValue,
+              coinType: item.coinType,
             }
           }
         })

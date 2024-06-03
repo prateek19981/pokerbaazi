@@ -21,6 +21,7 @@ type OFCGameGroupType = {
   playersCount: number
   fantasyGroupId: number
   minBuyIn: number
+  coinType: number
   newGameEngine?: boolean
   testID?: string
 }

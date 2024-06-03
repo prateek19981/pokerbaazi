@@ -1,4 +1,4 @@
-import { OFC_VARIANTS } from '@constants'
+import { COIN_TYPE, OFC_VARIANTS } from '@constants'
 import { types } from 'mobx-state-tree'
 
 const lowBlinds = { pointValue: 10 }
@@ -118,7 +118,8 @@ export const HomeOpenFaceListFilterModel = types
     },
     filter: (list: OFCGameGroupType[] = []): OFCGameGroupType[] => {
       return list.filter(item => {
-        let isAllowed = self.getBlindsFilteredResult(item)
+        let isAllowed = item.coinType === COIN_TYPE.CASH
+        if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
         return isAllowed
       })
