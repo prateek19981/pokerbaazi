@@ -6,8 +6,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddedCardCVVContainer: {
     flexDirection: 'row',
-    // justifyContent: 'center',
-    // alignItems: 'flex-end'
   } as ViewStyle,
 
   DeleteButton: {
@@ -50,7 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AddedCardContainerSelected: {
-    // padding: 4,
     borderWidth: 1.5,
     borderRadius: 8,
     borderColor: colors.palette.blue100,

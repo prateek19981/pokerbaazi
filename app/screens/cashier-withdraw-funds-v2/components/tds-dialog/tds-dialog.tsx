@@ -6,8 +6,7 @@ import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 import { useTheme } from '@theme'
 
-import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
-
+import { SVGS } from '@assets'
 import { makeStyles } from './tds-dialog.style'
 
 interface DialogProps {
@@ -62,7 +61,7 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
     >
       <View style={styles.Container} >
         <View style={styles.AlertIconContainer}>
-          <TdsInfoIcon height={76} width={76} />
+          <SVGS.InfoIconTdsAlert height={76} width={76} />
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>

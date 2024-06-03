@@ -21,6 +21,67 @@ import BonusEnquiry from './bonus-enquiry.svg'
 import MyTransactionsIcon from './my-transactions.svg'
 import FaqIcon from './faq.svg'
 import TdsCertificate from './tds-certificate.svg'
+import AccountLedger from './account-ledger.svg'
+import AirtelPaymentsIcon from './airtel-payments-icon.svg'
+import AndhraIcon from './andhra-icon.svg'
+import BankIcon from './bank.svg'
+import AxisBankIcon from './axis-icon.svg'
+import BandhanBankIcon from './bandhan-icon.svg'
+import BankOfBarodaIcon from './bob-icon.svg'
+import BankOfMaharashtraIcon from './bom-icon.svg'
+import ArrowDownWhite from './arrow-down-white.svg'
+import ArrowDown from './arrow-down.svg'
+import CanaraIcon from './canara-icon.svg'
+import CbiIcon from './cbi-icon.svg'
+import DbsIcon from './dbs-icon.svg'
+import DhanlakshmiIcon from './dhanlakshmi-icon.svg'
+import EditIcon1 from './edit-icon1.svg'
+import ErrorIcon from './error-icon.svg'
+import FailedIconGradient from './failed-icon.svg'
+import FailedIcon from './failed-icon1.svg'
+import FederalIcon from './federal-icon.svg'
+import ForwardIcon from './forward-icon.svg'
+import HdfcIcon from './hdfc-icon.svg'
+import HsbcIcon from './hsbc-icon.svg'
+import IciciIcon from './icici-icon.svg'
+import IdbiIcon from './idbi-icon.svg'
+import IdfcIcon from './idfc-icon.svg'
+import IndianBankIcon from './indian-bank-icon.svg'
+import IndianOverseasBankIcon from './indian-overseas-icon.svg'
+import IndusindIcon from './indusind-icon.svg'
+import InfoIconTdsAlert from './info-icon-tds-alert.svg'
+import InstantSuccessful from './instant-successful.svg'
+import JammuAndKashmirBankIcon from './jammu-and-kashmir-bank-icon.svg'
+import JioPaymentBankIcon from './jio-payments-bank-icon.svg'
+import KarnatakaIcon from './karnataka-icon.svg'
+import KotakMahindraBankIcon from './kotak-mahindra-bank.svg'
+import KbvIcon from './kvb-icon.svg'
+import LakshmiVilasBankIcon from './lakshmi-vilas-bank.svg'
+import PaytmBankIcon from './paytm-bank.svg'
+import PendingIconNew from './pending-icon-new.svg'
+import PnbBankIcon from './pnb-bank.svg'
+import PsbBankIcon from './psb-bank.svg'
+import RblBankIcon from './rbl-bank.svg'
+import RedCross from './red-cross.svg'
+import SbiIcon from './sbi-icon.svg'
+import ScblIcon from './scbl-icon.svg'
+import SettingFilledIcon from './setting-filled-icon.svg'
+import SouthIndiaBankIcon from './south-india-bank.svg'
+import SummaryIcon from './summary-icon.svg'
+import TdsIcon from './tds-icon.svg'
+import ThunderBoltIcon from './thurnder-bolt-icon.svg'
+import UcoBankIcon from './uco-bank.svg'
+import UnionBankIcon from './union-bank.svg'
+import UsfbIcon from './usfb-icon.svg'
+import VerifiedIcon1 from './verified-icon1.svg'
+import VerifiedIcon from './verified-icon.svg'
+import WithdrawSummary from './withdraw-summary.svg'
+import AddCard from './add-card.svg'
+import CelebrationIcon from './celebration-icon.svg'
+import CheckedIcon from './checked.svg'
+import GstFreeIcon from './gst-free-icon.svg'
+import InfoIcon from './info.svg'
+import Search from './search.svg'
 import CashIcon from './cash.svg'
 import CoinIcon from './coin.svg'
 import GreenCouponTag from './green-coupon-tag.svg'
@@ -66,6 +127,31 @@ import WithdrawFeeRefund from './withdraw-fee-refund.svg'
 import WithdrawReverted from './withdraw-reverted.svg'
 import WithdrawSuccess from './withdraw-success.svg'
 import SettingsPendingIcon from './settings-pending-icon.svg'
+import DepositCodeIcon from './deposit-code-icon.svg'
+import LockedBonusIcon from './locked-bonus-icon.svg'
+import TournamentTicketIcon from './tournament-icon.svg'
+import TicketIconDark from './tournament-icon-dark.svg'
+import GstIconDark from './gst-icon-dark.svg'
+import GstIcon from './gst-icon.svg'
+import KycShieldIcon from './kyc-shield-icon.svg'
+import LockIcon from './lock-icon.svg'
+import OfferIconNew from './offer-icon.svg'
+import PaymentMethodsDark from './payment-methods-dark.svg'
+import PaymentMethods from './payment-methods.svg'
+import RupeeCoin from './rupee-coin.svg'
+import RupeeEllipse from './rupee-ellipse.svg'
+import YellowInfo from './yellow-info.svg'
+import ShieldIcon from './shield-icon.svg'
+import ShieldIconBlue from './shield-icon-blue.svg'
+import Ticket from './ticket.svg'
+import CaretDown from './caret-down.svg'
+import CaretUp from './caret-up.svg'
+import CaretDownWhite from './caret-down-white.svg'
+import CaretUpWhite from './caret-up-white.svg'
+import CaretRight from './caret-right.svg'
+import DownloadIcon from './download-icon.svg'
+import DownloadIconDark from './download-icon-dark.svg'
+import Info from './info-icon.svg'
 
 export const SVGS = {
   ArrowLongRight,
@@ -136,4 +222,90 @@ export const SVGS = {
   WithdrawReverted,
   WithdrawSuccess,
   SettingsPendingIcon,
+  AccountLedger,
+  AirtelPaymentsIcon,
+  AndhraIcon,
+  ArrowDownWhite,
+  ArrowDown,
+  CanaraIcon,
+  CbiIcon,
+  DbsIcon,
+  DhanlakshmiIcon,
+  EditIcon1,
+  ErrorIcon,
+  FailedIcon,
+  FailedIconGradient,
+  FederalIcon,
+  ForwardIcon,
+  HdfcIcon,
+  HsbcIcon,
+  IciciIcon,
+  IdbiIcon,
+  IdfcIcon,
+  IndianBankIcon,
+  IndianOverseasBankIcon,
+  IndusindIcon,
+  InfoIconTdsAlert,
+  InstantSuccessful,
+  JammuAndKashmirBankIcon,
+  JioPaymentBankIcon,
+  KarnatakaIcon,
+  KotakMahindraBankIcon,
+  KbvIcon,
+  LakshmiVilasBankIcon,
+  PaytmBankIcon,
+  PendingIconNew,
+  PnbBankIcon,
+  RblBankIcon,
+  RedCross,
+  SbiIcon,
+  ScblIcon,
+  SettingFilledIcon,
+  SouthIndiaBankIcon,
+  SummaryIcon,
+  TdsIcon,
+  ThunderBoltIcon,
+  UcoBankIcon,
+  UnionBankIcon,
+  UsfbIcon,
+  VerifiedIcon,
+  VerifiedIcon1,
+  WithdrawSummary,
+  PsbBankIcon,
+  BankOfMaharashtraIcon,
+  BankOfBarodaIcon,
+  BandhanBankIcon,
+  AxisBankIcon,
+  BankIcon,
+  AddCard,
+  CelebrationIcon,
+  GstFreeIcon,
+  CheckedIcon,
+  InfoIcon,
+  Search,
+  DepositCodeIcon,
+  LockedBonusIcon,
+  TournamentTicketIcon,
+  TicketIconDark,
+  GstIconDark,
+  GstIcon,
+  KycShieldIcon,
+  LockIcon,
+  OfferIconNew,
+  PaymentMethodsDark,
+  PaymentMethods,
+  RupeeCoin,
+  RupeeEllipse,
+  YellowInfo,
+  ShieldIcon,
+  ShieldIconBlue,
+  Ticket,
+  CaretDown,
+  CaretUp,
+  CaretDownWhite,
+  CaretUpWhite,
+  DownloadIcon,
+  DownloadIconDark,
+  CaretRight,
+  Info
 }

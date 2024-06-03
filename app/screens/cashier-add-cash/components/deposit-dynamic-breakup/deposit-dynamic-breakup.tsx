@@ -6,12 +6,8 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import { CaretRight } from './assets'
-import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
-import CoinIcon from '../../assets/rupee-ellipse.svg'
-import Info from '../../../../components/total-amount-bottom-sheet-gst/assets/info-icon.svg'
-
 import { makeStyles } from './deposit-dynamic-breakup.styles'
+import { SVGS } from '@assets'
 
 export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress }: any) => {
 
@@ -81,8 +77,8 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
           }
         }}>
           <CustomLinearGradient colors={ gstNoteColors } angle={180} style={styles.Gst100PercentContainer}>
-              {userGstCollectionRate ? <CoinIcon width={14} height={14} />
-                : <CelebrationIcon width={14} height={14} />}
+              {userGstCollectionRate ? <SVGS.CoinIcon width={14} height={14} />
+                : <SVGS.CelebrationIcon width={14} height={14} />}
               <CustomText style={styles.Gst100PercentText}>{userGstCollectionRate ? `${userGstCollectionRate}% of GST levied. Tap to see break down.` : 'Get 100% of requested amount as Deposit Balance'}</CustomText>
           </CustomLinearGradient>
         </CustomTouchableOpacity>
@@ -109,7 +105,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
           {!!userGstCollectionRate && userGstCollectionRate < gstRate && <>
             <CustomView style={styles.DepositRequestedContainer}>
               <CustomView style={styles.Row}>
-                <CaretRight style={styles.CaretRight} />
+                <SVGS.CaretRight style={styles.CaretRight} />
                 <CustomText style={styles.GstApplicableHeading}>
                   GST paid by you
                 </CustomText>
@@ -123,7 +119,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
             <CustomView style={styles.DepositRequestedContainer}>
               <CustomView style={styles.Row}>
-                <CaretRight style={styles.CaretRight} />
+                <SVGS.CaretRight style={styles.CaretRight} />
                 <CustomText style={styles.GstApplicableHeading}>
                   GST paid by PokerBaazi
                 </CustomText>
@@ -197,7 +193,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomView style={styles.Row}>
               <CustomText style={styles.ProcessingFeesHeading}>{`Processing Fee${paymentMode ? '' : ' (Incl. of GST)'}`}</CustomText>
               <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={onInfoIconPress}>
-                <Info />
+                <SVGS.Info />
               </CustomTouchableOpacity>
               {!!paymentMode && <>
                 <CustomView style={styles.FlexGap} />

@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './pay-option-new.styles'
-import Checked from './assets/checked.svg'
+import { SVGS, getImage } from '@assets'
 interface PayOptionProps {
   title: string
   optionList?: any
@@ -65,7 +65,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const options = optionList?.map((option, index) => {
 
     const imageUrl = paymentModesCustomIcons?.[option.code]?.[isDark ? 'dark' : 'light']
-    const imageSource = imageUrl ? { uri: imageUrl } : images[payOptionImageName(option.name, type)]
+    const imageSource = imageUrl ? { uri: imageUrl } : getImage(payOptionImageName(option.name, type))
 
     switch (type) {
       case PaymentMethodSections.RECOMMENDED: {
@@ -82,9 +82,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
               </View>
               <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
               <View style={styles.FlexGap}/>
-              {isSelected ? <Checked /> : null}
+              {isSelected ? <SVGS.CheckedIcon /> : null}
             </CustomTouchableOpacity>
-            {/* {index < optionList.length - 1 ? <DashLine /> : null} */}
           </Fragment>
         )
       }
@@ -102,7 +101,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
               {option.isDown ? <MaintenanceIcon /> : null}
               {isSelected ? (
                 <View style={styles.CheckedNB}>
-                  <Checked height={20} width={20} />
+                  <SVGS.CheckedIcon height={20} width={20} />
                 </View>
               ) : null}
             </CustomTouchableOpacity>
@@ -128,7 +127,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
               {option.isDown ? <MaintenanceIcon /> : null}
               {isSelected ? (
                 <View style={styles.CheckedNB}>
-                  <Checked height={20} width={20} />
+                  <SVGS.CheckedIcon height={20} width={20} />
                 </View>
               ) : null}
             </CustomTouchableOpacity>
@@ -158,7 +157,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
                 {option.name}
               </CustomText>
               <View style={styles.FlexGap}/>
-              {isSelected ? <Checked /> : null}
+              {isSelected ? <SVGS.CheckedIcon /> : null}
             </CustomTouchableOpacity>
           </Fragment>
         )
@@ -210,7 +209,6 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
               <DashLine/>
               <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
                 <CustomText style={styles.ViewAllText}>View All</CustomText>
-                {/* <Icon name={'more-arrow'} size={12} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/> */}
               </CustomTouchableOpacity>
             </>
           ) : null

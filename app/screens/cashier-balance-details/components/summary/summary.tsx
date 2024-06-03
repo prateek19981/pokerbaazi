@@ -2,7 +2,7 @@ import React, { FunctionComponent } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomText, LoadProgress } from '@components'
+import { CustomText, LoadProgress } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'

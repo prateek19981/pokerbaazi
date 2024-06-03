@@ -100,17 +100,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CashBalanceHeader: {
     flexDirection: 'row',
-    // height: 22,
     marginTop: 25,
     marginBottom: 8,
-    // marginHorizontal: 16
   } as ViewStyle,
 
   StaticText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
     fontSize: 16,
     fontFamily: fonts.medium,
-    // lineHeight: 19,
   } as TextStyle,
 
   RupeeText: {
@@ -120,7 +117,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BalanceText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
     fontSize: 16,
-    // lineHeight: 22,
     fontFamily: fonts.semibold,
   } as TextStyle,
 
@@ -213,12 +209,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SmallCardView: {
-    // marginBottom: 20,
     marginTop: 40,
-    // height: 66,
     paddingHorizontal: 16,
     paddingVertical: 15,
-    // marginHorizontal: 15,
     borderRadius: 8,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     borderWidth: 1,
@@ -333,7 +326,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     borderColor: isDark ? colors.palette.whiteO1 : colors.palette.black10,
     borderWidth: 1,
-    // marginBottom: 10,
     backgroundColor: isDark ? colors.palette.grey81C : colors.palette.white
   } as ViewStyle,
 
@@ -367,7 +359,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 12,
     textAlign: 'center',
     marginTop: 8,
-    // marginHorizontal: 16
   } as TextStyle,
 
   DescriptionCardContainer: {
@@ -515,7 +506,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-around',
-    // marginHorizontal: 16,
     marginTop: 30
   } as ViewStyle,
 
@@ -555,8 +545,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OverflowVisible: {
     overflow: 'visible',
-    // zIndex: 50,
-    // overflow: 'scroll'
   },
 
   FullWidthOffer: {
@@ -572,16 +560,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   WithdrawalInputBoxContainer: {
-    // marginTop: 10,
-    // borderTopLeftRadius: 18,
-    // borderTopRightRadius: 18,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.transparent : colors.palette.blue733,
-    // backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue733,
     borderRadius: 16,
-    // paddingBottom: 4,
-    // paddingBottom: 12,
     paddingVertical: 19
   } as ViewStyle,
 
@@ -589,9 +571,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     paddingHorizontal: 5,
-    // paddingVertical: 10,
-    // paddingTop: 5,
-    // backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue733
   } as ViewStyle,
 
   WithdrawInput: {
@@ -627,8 +606,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   placeHolderStyle: {
     fontSize: 20,
-    // marginTop: Device.OS === "android" ? 10 : 14,
-    // paddingHorizontal: 14,
     color: colors.palette.grey909
   } as TextStyle,
 
@@ -695,8 +672,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DisabledProceedButton: {
-    // padding: 14,
-    // margin: 14,
     borderRadius: 8,
     backgroundColor: isDark ? colors.palette.black80 : colors.palette.greyA6A,
   } as ViewStyle,
@@ -741,7 +716,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 10,
     marginTop: 14,
-    // marginBottom: 8
   },
 
   TriangleContainer: {
@@ -755,8 +729,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Triangle: {
     width: 14,
     height: 7,
-    // left: 80,
-    // zIndex: 1,
     backgroundColor: colors.palette.transparent,
     borderStyle: "solid",
     borderLeftWidth: 7,
@@ -774,7 +746,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TriangleInside: {
     width: 14,
     height: 7,
-    // left: 80,
     zIndex: 1,
     backgroundColor: colors.palette.transparent,
     borderStyle: "solid",
@@ -930,7 +901,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ShieldInfoDetailText: {
     color: colors.palette.grey909,
     fontSize: 12,
-    // justifyContent: 'center',
     marginLeft: 6
   },
 
@@ -996,7 +966,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DepositBreakupContainer: {
     marginHorizontal: -16,
-    // paddingHorizontal: 16
   },
 
   TDSAlertRow: {

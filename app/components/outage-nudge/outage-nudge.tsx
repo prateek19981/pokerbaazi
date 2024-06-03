@@ -36,7 +36,6 @@ export const OutageNudge = observer(() => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
   const nudgeStyles = {
     alert: styles.WarningStyle,
     warning: styles.ErrorStyle,

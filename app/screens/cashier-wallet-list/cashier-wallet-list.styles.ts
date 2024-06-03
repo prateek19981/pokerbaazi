@@ -5,7 +5,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   StripContainer: {
     backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F,
     paddingHorizontal: 16,
-    // marginHorizontal: -10,
     borderRadius: 4,
     paddingVertical: 4
   },

@@ -58,7 +58,6 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
         toValue: value ? 1 : 0,
         ...animatedConfig,
       }).start(() => {
-        // setFocused(value)
       })
     } else {
       setFocused(value)

@@ -68,7 +68,7 @@ export const DepositListItem = React.memo((props: DepositTransactionListItemProp
 
       {!!depositCode && (
         <CustomImageBackground source={getImage('deposit_code_background')} style={styles.DepositCodeBackground} resizeMode={'stretch'}>
-          <SVGS.OfferIcon />
+          <SVGS.OfferIconNew />
           <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
         </CustomImageBackground>
       )}

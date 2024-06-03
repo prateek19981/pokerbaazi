@@ -35,11 +35,6 @@ function validateUPI(upi) {
   // const upiRegex = /^[a-zA-Z0-9.-_]{2,80}@[a-zA-Z._]{2,20}$/
   const upiRegex = /^[a-zA-Z0-9._-]{2,80}@[a-zA-Z._]{2,20}$/
 
-  // Length should be between 5 and 50 characters
-  // if (upi.length < 5 || upi.length > 50) {
-  //   return false
-  // }
-
   // Check against the regex pattern
   if (!upi.match(upiRegex)) {
     return false
@@ -111,9 +106,6 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
       app_type: Device.appType,
     }
     setIsLoading(true)
-    // trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_SUBMITTED, store.AuthStore, {
-    //   status: documentStatus,
-    // })
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload)
     if (kycResponse) {
       navigation.pop()

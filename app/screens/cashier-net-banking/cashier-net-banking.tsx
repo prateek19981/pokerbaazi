@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { FlatList, Keyboard, Text, View } from 'react-native'
+import { FlatList, Keyboard, View } from 'react-native'
 import {
   CustomText,
   CustomTextInput,
@@ -20,8 +20,7 @@ import { BottomSpace, PaymentMethodModes, PaymentMethods, PaymentMethodSections,
 
 import { makeStyles } from './cashier-net-banking.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
-import Checked from './assets/checked.svg'
-import Search from './assets/search.svg'
+import { SVGS } from '@assets'
 import { BreakupInfoModal, PayOption } from '../cashier-add-cash-method/components'
 const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
@@ -86,7 +85,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         >
           <View style={styles.BankLabelContainer}>
             <CustomText style={styles.NameContainer}>{name}</CustomText>
-            {item.code === selectedBank?.code ? <Checked /> : null}
+            {item.code === selectedBank?.code ? <SVGS.CheckedIcon /> : null}
           </View>
           {isDown ? (
             <View style={styles.NoteContainer}>
@@ -112,7 +111,6 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   }
   const onInfoIconPress = () => {
     Keyboard.dismiss()
-    // setSelectedCashMethod(null) // breakup and popup overlapping resolution
     setShowDepositBreakupModal(true)
   }
   const onBreakupModalHide = () => {
@@ -128,7 +126,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       {depositInProcess && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
       <View style={styles.SearchBoxContainer}>
         <View style={styles.SearchIcon}>
-          <Search />
+          <SVGS.Search />
         </View>
         <CustomTextInput
           value={store.PaymentStore.searchedBankText}

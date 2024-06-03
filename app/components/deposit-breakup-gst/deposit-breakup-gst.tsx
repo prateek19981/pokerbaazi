@@ -5,13 +5,11 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './deposit-breakup-gst.styles'
 
-import { DownloadIcon, DownloadIconDark } from './assets'
-import CaretRight from '../../screens/cashier-add-cash/components/deposit-dynamic-breakup/assets/caret-right.svg'
 import { TransactionStatus } from '@constants'
 import { fixedToDecimal } from '@baazi-games/js-common-utils'
 import { addCommasToNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-
+import { SVGS } from '@assets'
 export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {}, containerStyle }: any) => {
   const getDepositDataFrom = (data: any) => {
     const gatewayFee: {
@@ -149,7 +147,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <CustomTouchableOpacity disabled={downloading} onPress={downloadFile} style={styles.DownloadInvoiceButton} hitSlop={hitSlop}>
             {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
             <CustomText style={styles.DownloadInvoiceText}>{downloading ? (downloadPrecentage > 0 && (downloadPrecentage + '%')) : 'Download Invoice'}</CustomText>
-            { !downloading && (isDark ? <DownloadIconDark /> : <DownloadIcon />)}
+            { !downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon />)}
           </CustomTouchableOpacity>
         </CustomView>}
       </View>
@@ -190,7 +188,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
       {isGstBorneByUser && !!amountToBeRefunded && <>
         <View style={styles.GstApplicableContainer}>
           <CustomView style={styles.Row}>
-            <CaretRight style={styles.CaretRight} />
+            <SVGS.CaretRight style={styles.CaretRight} />
             <CustomText style={styles.GstApplicableHeading}>
               GST paid by you
             </CustomText>
@@ -203,7 +201,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         </View>
         <View style={styles.GstApplicableContainer}>
           <CustomView style={styles.Row}>
-            <CaretRight style={styles.CaretRight} />
+            <SVGS.CaretRight style={styles.CaretRight} />
             <CustomText style={styles.GstApplicableHeading}>
               GST paid by PokerBaazi
             </CustomText>

@@ -12,8 +12,8 @@ import { BottomSpace, PaymentMethodModes, PaymentMethodSections, PaymentMethods,
 import { makeStyles } from './cashier-wallet-list.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
-import Checked from './assets/checked.svg'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
+import { SVGS } from '@assets'
 
 const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}
@@ -76,8 +76,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
        onPress={() => onWalletPress(item)}>
         <View style={styles.BankLabelContainer}>
           <CustomText style={styles.NameContainer}>{name}</CustomText>
-          {/* <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} /> */}
-          {item.code === selectedWallet?.code ? <Checked /> : null}
+          {item.code === selectedWallet?.code ? <SVGS.CheckedIcon /> : null}
 
         </View>
         {isDown ? (

@@ -17,14 +17,11 @@ import { useTheme } from '@theme'
 import { makeStyles } from './withdrawal-type.styles'
 import { observer } from 'mobx-react-lite'
 
-import ArrowDownIcon from '../../assets/arrow-down.svg'
-import ArrowDownWhiteIcon from '../../assets/arrow-down-white.svg'
-import ThunderboltIcon from '../../assets/thurnder-bolt-icon.svg'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { CaretDown, CaretDownWhite } from '../../../../components/deposit-breakup-gst/assets'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
+import { SVGS } from '@assets'
 import { WithdrawalType } from '@constants'
 import moment from 'moment/moment'
 
@@ -62,7 +59,6 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isOpenedFromFTW,
     withdrawalAmount,
   } = props
-  // const isInstantWithdrawLimitExhausted = false
   const {
     onClose,
     selectedMethod,
@@ -185,7 +181,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                     <CustomText style={styles.ModeTitle}>
                       {title}
                     </CustomText>
-                    {type === Mode.instant && <ThunderboltIcon style={styles.LottieView}/> }
+                    {type === Mode.instant && <SVGS.ThunderBoltIcon style={styles.LottieView}/> }
                   </CustomView>
                   <CustomView style={styles.RowCentered}>
                     <CustomText style={styles.ModeSubtitle}>{subtitle + ' '}</CustomText>
@@ -268,8 +264,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           </CustomView>
           <CustomText style={styles.ViewWithdrawCountText}>{'View your withdrawal count break down'}</CustomText>
           {isDark
-            ? <CaretDownWhite height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>
-            : <CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>}
+            ? <SVGS.CaretDownWhite height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>
+            : <SVGS.CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>}
         </CustomTouchableOpacity>
         <Collapsible collapsed={isWithdrawLimitTableCollapsed}>
           <WithdrawLimitTable containerStyle={styles.WithdrawLimitsTable} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
@@ -346,9 +342,9 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
               </CustomView> : <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
                 <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
                 {isDark ? (
-                  <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
+                  <SVGS.ArrowDownWhite style={!isTaxCollapsed && styles.Rotate180} />
                 ) : (
-                  <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
+                  <SVGS.ArrowDown style={!isTaxCollapsed && styles.Rotate180} />
                 )}
               </CustomTouchableOpacity>
 }

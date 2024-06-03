@@ -58,7 +58,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 15,
       backgroundColor: colors.inverseWhiteBlackColor,
       borderBottomWidth: 1,
-      // borderStyle: 'dashed',
       borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     } as ViewStyle,
 
@@ -165,14 +164,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: 20,
       marginRight: 8,
     },
-
-    // BankNameContainerSelected: {
-    //   paddingHorizontal: 20,
-    //   paddingVertical: 15,
-    //   backgroundColor: colors.green,
-    //   borderBottomWidth: 1,
-    //   // borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    // },
     ProcessingBreakupContainerNull: {
       height: 10,
     },
@@ -202,7 +193,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     LimitedOfferGradientContainer: {
       width: '100%',
-      // marginTop: 10,
       paddingBottom: 10,
       paddingTop: 7
     },
@@ -236,7 +226,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       fontSize: 12,
       lineHeight: 15,
-      // flex: 1,
     },
     ProcessingSummaryValue: {
       color: isDark ? colors.palette.grey909 : colors.palette.gre7A7,

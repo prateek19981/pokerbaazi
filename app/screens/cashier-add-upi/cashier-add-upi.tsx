@@ -13,14 +13,14 @@ import {
   TotalAmountBottomSheet,
   TotalAmountBottomSheetGst,
 } from '@components'
-import { Device, images, payOptionImageNameUpiList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, payOptionImageNameUpiList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { PaymentService } from '@services'
 
 import { makeStyles } from '../cashier-add-upi/cashier-add-upi.styles'
 import { BottomSpace, PaymentMethodModes, PaymentMethods } from '@constants'
 import { useTheme } from '@theme'
-import Checked from './assets/checked.svg'
+import { SVGS, getImage } from '@assets'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
@@ -78,11 +78,11 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
         <View style={styles.MoreOptionWrapper}>
           <View style={styles.RecommendedImageContainer}>
             <View style={styles.PaytmLogoContainer}>
-              <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
+              <CustomImage source={getImage(imgName)} style={styles.PaytmLogo}/>
             </View>
             <CustomText style={styles.UpiAppName}>{appName}</CustomText>
             <View style={styles.FlexGap} />
-            {item.code === selectedUpi?.code ? <Checked /> : null}
+            {item.code === selectedUpi?.code ? <SVGS.CheckedIcon /> : null}
           </View>
         </View>
         </CustomTouchableOpacity>

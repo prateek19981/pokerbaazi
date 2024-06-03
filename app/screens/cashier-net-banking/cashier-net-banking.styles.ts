@@ -6,7 +6,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     StripContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F, paddingHorizontal: 16, paddingVertical: 4 },
     AllBankContainer: {
-      // paddingHorizontal: 16,
       marginTop: -22,
       marginBottom: 16
     },
@@ -14,7 +13,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 14,
       marginBottom: 12,
-      // marginLeft: 14,
       color: colors.inverseBlackWhiteColor,
     },
     ListStyle: { paddingHorizontal: 14 },
@@ -50,7 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 15,
       backgroundColor: colors.inverseWhiteBlackColor,
       borderBottomWidth: 1,
-      // borderStyle: 'dashed',
       borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     } as ViewStyle,
 
@@ -140,13 +137,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginRight: 8,
     },
 
-    // BankNameContainerSelected: {
-    //   paddingHorizontal: 20,
-    //   paddingVertical: 15,
-    //   backgroundColor: colors.green,
-    //   borderBottomWidth: 1,
-    //   // borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    // },
     ProcessingBreakupContainerNull: {
       height: 10,
     },
@@ -172,7 +162,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     LimitedOfferGradientContainer: {
       width: '100%',
-      // marginTop: 10,
       paddingBottom: 10,
     },
     LimitedOfferHeadingStyle: {
@@ -206,7 +195,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       fontSize: 12,
       lineHeight: 15,
-      // flex: 1,
     },
     ProcessingSummaryValue: {
       color: colors.palette.gre7A7,
@@ -235,7 +223,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       fontSize: 12,
       lineHeight: 15,
-      // flex: 1,
     },
     DefaultSummaryValue: {
       color: colors.palette.black212,
@@ -273,11 +260,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: '100%',
       paddingBottom: 12 + 22, // bottom bar ios
       paddingTop: 5,
-      // borderTopWidth: 2,
       backgroundColor: colors.palette.white,
       borderTopLeftRadius: 12,
       borderTopRightRadius: 12,
-      // shadow
       elevation: 10,
       shadowOffset: { height: -4, width: 4 },
       shadowRadius: 20,

@@ -5,11 +5,9 @@ import { CustomView, CustomText, CustomButton, CustomLottieView } from '@compone
 import { useTheme } from '@theme'
 
 import { makeStyles } from './payment-status.styles'
-import PendingIcon from '../../../assets/pending-icon.svg'
-import FailedIcon from '../../../assets/failed-icon.svg'
 
 import { AppState, AppStateStatus } from 'react-native'
-import { Lotties } from '@assets'
+import { Lotties, SVGS } from '@assets'
 
 export const PaymentStatusType = {
   PENDING: 'pending',
@@ -48,7 +46,7 @@ export const PaymentStatus: React.FunctionComponent<PaymentStatusProps> = observ
       case PaymentStatusType.PENDING: {
         return (
           <>
-            <PendingIcon style={styles.IconStyle} />
+            <SVGS.PendingIconNew style={styles.IconStyle} />
             <CustomText style={styles.TitleStyle}>{`${modeText} details under verification`}</CustomText>
             <CustomText style={styles.SubTitleStyle}>
               {`Sit back and relax! Our team is verifying your ${
@@ -61,7 +59,7 @@ export const PaymentStatus: React.FunctionComponent<PaymentStatusProps> = observ
       case PaymentStatusType.FAILED: {
         return (
           <>
-            <FailedIcon style={styles.IconStyle} />
+            <SVGS.FailedIcon style={styles.IconStyle} />
             <CustomText style={styles.TitleStyle}>{`${
               lastUpdateMode === 'bank' ? 'Bank' : 'UPI'
             } details rejected due to mismatch`}</CustomText>

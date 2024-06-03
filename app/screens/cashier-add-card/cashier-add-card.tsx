@@ -9,8 +9,7 @@ import { Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, d
 import { BottomSpace, DIALOG_STATE, PaymentMethodModes, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
-import InfoIcon from './assets/info.svg'
-
+import { SVGS } from '@assets'
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
@@ -109,8 +108,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError:boolean
-    // const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
-    // expiry check validation extracted
     hasError = isExpiryInvalid(expiry)
     enableErrorHandle.current = false
 
@@ -344,7 +341,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                   secureTextEntry={true}
                   rightIcon={
                     <CustomTouchableOpacity onPress={openCvvInfoDialog}>
-                      <InfoIcon height={14} width={14} />
+                      <SVGS.InfoIcon height={14} width={14} />
                     </CustomTouchableOpacity>
                   }
                   onChangeText={handleCVVChanges}
@@ -377,9 +374,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 }}
               />
             )}
-            {/* <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
-            <CustomText style={styles.ButtonText}>PROCEED</CustomText>
-          </CustomTouchableOpacity> */}
             {showProcessingFeeStrip ? (
                 <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={cardType} onInfoIconPress={onInfoIconPress} />
             ) : null}

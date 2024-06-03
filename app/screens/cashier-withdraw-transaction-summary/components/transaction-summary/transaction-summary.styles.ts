@@ -73,12 +73,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     BreakupParentContainer: {
-      // flex: 0.45,
       backgroundColor: isDark ? colors.palette.grey91D : colors.palette.white,
     },
     BreakupContainer: {
       backgroundColor: isDark ? colors.palette.black00 : colors.palette.black212 + '08',
-      // paddingHorizontal: 15,
       paddingVertical: 12,
       borderRadius: 8,
     },
@@ -124,9 +122,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.green65 : colors.palette.green4E,
     },
     DottedLine: {
-      // borderStyle: 'dashed',
-      // borderWidth: 1,
-      // borderRadius: 1,
       color: isDark ? colors.palette.white03 : colors.palette.black212 + '1A',
       marginVertical: 5,
     } as TextStyle,
@@ -134,7 +129,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      // paddingVertical: 10,
     } as ViewStyle,
     BreakupSection: {
       flexDirection: 'row',
@@ -165,7 +159,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
     } as ViewStyle,
     ActionsContainer: {
-      // height: '100%',
       alignItems: 'center',
       paddingTop: 10,
       backgroundColor: isDark ? colors.palette.grey91D : colors.palette.white,
@@ -216,13 +209,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       position: 'absolute',
       alignSelf: 'center',
       top: -18,
-      // alignItems: 'center',
-      // alignSelf: 'center',
-      // marginVertical: 6,
-      // backgroundColor: 'green'
     },
     LottieContainer: {
-      // marginVertical: 30,
       marginTop: 40,
       height: 124,
       width: 124,
@@ -237,10 +225,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     ImageView: {
-      // width: 94,
-      // height: 94,
       transform: [{ scale: 1.5 }]
-      // position: 'absolute',
     },
 
     LoadingDescription: {
@@ -262,7 +247,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     BreakupRowContainer: {
-      // marginTop: 15,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -271,7 +255,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BreakupTitle: {
       fontFamily: fonts.medium,
       color: isDark ? colors.palette.white : colors.palette.black212,
-      // fontWeight: '500',
       fontSize: 14,
     } as TextStyle,
 
@@ -284,7 +267,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 12,
       color: isDark ? colors.palette.grey79 : colors.palette.gre7A7,
-      // fontWeight: '500',
       marginTop: 8,
     } as TextStyle,
 
@@ -293,7 +275,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 12,
       color: isDark ? colors.palette.red : colors.palette.redA80,
-      // fontWeight: '500',
       opacity: 0.6,
       marginTop: 8,
     } as TextStyle,
@@ -301,7 +282,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SeparatorView3: {
       backgroundColor: colors.palette.black25,
       height: 1,
-      // borderRadius: 2,
       marginVertical: 16,
     } as ViewStyle,
 

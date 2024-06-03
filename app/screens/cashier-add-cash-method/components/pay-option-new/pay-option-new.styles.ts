@@ -27,8 +27,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
       marginTop: 5,
       marginHorizontal: 16,
-      // borderRadius: 8,
-      // backgroundColor: colors.palette.white,
     } as ViewStyle,
     SubContainerUPI: {
       flexDirection: 'row',
@@ -40,12 +38,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     SubContainer: {
-      // flexDirection: 'row',
-      // justifyContent: 'space-between',
-      // marginTop: 5,
-      // marginHorizontal: 16,
       borderRadius: 8,
-      // backgroundColor: colors.palette.white,
     } as ViewStyle,
 
     LowSuccessRateImage: {
@@ -120,8 +113,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      // marginBottom: 10,
-      // marginTop: 5,
       borderWidth: 1,
     } as ViewStyle,
 
@@ -267,7 +258,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       padding: 8,
       alignItems: 'center',
       justifyContent: 'space-between',
-      // flexDirection: 'row',
     },
 
     ViewAllText: {

@@ -8,9 +8,8 @@ import {
   SNACKBAR_STATUS,
   bankAccountConstraints,
   bankAccountDefaultForm,
-  BankButtonAndErrorText,
   formReducer,
-  KYC_DOC_STATUS, ACCOUNT_PENDING_ERROR_CODES,
+  ACCOUNT_PENDING_ERROR_CODES,
 } from '@constants'
 import { useStores } from '@models'
 import { makeStyles } from './cashier-bank-account.styles'
@@ -32,7 +31,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   const styles = makeStyles(colors, isDark)
   const { isEditable = false } = props || {}
   const { account } = store.UserStore
-  const { bankStatus: documentStatus, documentComment } = account
+  const { bankStatus: documentStatus } = account
   const cAccountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
@@ -70,7 +69,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     }
     return isValid
   }
-  const { errorText } = BankButtonAndErrorText(isEditable ? KYC_DOC_STATUS.UPDATE : documentStatus)
   const onSuccess = () => {
     navigation.goBack()
   }
@@ -226,7 +224,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     />
   </View>
   }
-  const error = !documentComment && errorText ? errorText : documentComment
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Edit Bank Account'} />
@@ -246,13 +243,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
             />
             <CustomText style={styles.CheckboxText}>Save this as default withdrawal account</CustomText>
           </CustomView>
-            {/* {!documentComment ? (
-                !errorText ? null : (
-                  <CustomText style={styles.ErrorCommentText}>{errorText}</CustomText>
-                )
-              ) : (
-                <CustomText style={styles.ErrorCommentText}>{documentComment}</CustomText>
-              )} */}
           <View style={styles.ButtonContainer}>
             {bankAccountForm &&
             <CustomButton
@@ -270,7 +260,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
               containerStyle={styles.NextButtonContainer}
               disabledContainerStyle={styles.NextButtonDisabledContainer}
               titleStyle={styles.SubmitText}
-              // disabledTitleStyle={styles.SubmitTextDisabled}
               onPress={onEditSubmit}
             />
           </View>

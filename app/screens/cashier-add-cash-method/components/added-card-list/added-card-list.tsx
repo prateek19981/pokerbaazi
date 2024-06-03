@@ -6,8 +6,7 @@ import { getCardImage, getCardType, getCardTypeFormLogo, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './added-card-list.styles'
-import Checked from '../pay-option-new/assets/checked.svg'
-
+import { SVGS } from '@assets'
 export const BetterCVVInput = ({ shouldShowCVV, updateCvv } :{ shouldShowCVV:boolean, updateCvv:(cvv:string)=>void }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -137,7 +136,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                         </>
                       )}
                     </View>
-                    {isSelected ? <Checked /> : null}
+                    {isSelected ? <SVGS.CheckedIcon /> : null}
                   </View>
                 </View>
                 <BetterCVVInput shouldShowCVV={shouldShowCVV && !card?.cvvLessSupport} updateCvv={(cvv) => updateCvv(card, cvv)} />

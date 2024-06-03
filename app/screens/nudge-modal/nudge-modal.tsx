@@ -22,7 +22,6 @@ import { SwipeDetailModal } from './transaction-modal'
 export const NudgeModal: React.FunctionComponent = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-
   const {
     showPendingTransactionModal,
     homeScreenFocused,

@@ -7,7 +7,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    // marginBottom: 500
   } as ViewStyle,
 
   AlertIconContainer: {

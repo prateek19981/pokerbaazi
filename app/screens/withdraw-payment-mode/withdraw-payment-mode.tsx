@@ -14,16 +14,12 @@ import {
   ScreenHeader,
 } from '@components'
 import { observer } from 'mobx-react-lite'
-
-import EditIcon from './assets/edit-icon.svg'
-import RedCross from './assets/red-cross.svg'
-import Verified from './assets/verified.svg'
+import { SVGS } from '@assets'
 import { useStores } from '@models'
 import { ACCOUNT_STATUS, DIALOG_STATE, KYC_PAYMENT_METHODS } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
 import { config } from '@config'
-import ErrorInfoIcon from '../cashier-withdraw-funds-v2/assets/error-info-icon.svg'
 
 interface CashierWithdrawPaymentModeProps {
   navigation: any
@@ -90,7 +86,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
 
           {editable && (
             <CustomTouchableOpacity onPress={onCancelPress} style={styles.CancelContainer}>
-              <RedCross />
+              <SVGS.RedCross />
               <CustomText style={styles.CancelText}>{'  '}Cancel</CustomText>
             </CustomTouchableOpacity>
           )}
@@ -121,7 +117,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             {subtitle && (
               <CustomView style={styles.RowDirection}>
                 <CustomText style={styles.ModeSubtitle}>{subtitle} </CustomText>
-                <Verified />
+                <SVGS.VerifiedIcon1/>
               </CustomView>
             )}
           </CustomView>
@@ -134,12 +130,12 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               onPress={!isDisabled ? onEditPress : null}
               style={styles.EditContainer}
             >
-              <EditIcon fill={isDark ? colors.palette.white : colors.palette.black212} />
+              <SVGS.EditIcon1 fill={isDark ? colors.palette.white : colors.palette.black212} />
             </CustomTouchableOpacity>
           )}
           {editable && (
             <CustomTouchableOpacity onPress={onCancelPress} style={styles.CancelContainer}>
-              <RedCross />
+              <SVGS.RedCross/>
               <CustomText style={styles.CancelText}>{'  '}Cancel</CustomText>
             </CustomTouchableOpacity>
           )}
@@ -330,7 +326,6 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           <Mode
             testId={`withdraw-payment-mode-bank-${verifiedBankAccount ? 'default' : 'add'}`}
             mode={verifiedBankAccount ? 'default' : 'new'}
-            // title={verifiedBankAccount ? bankName : '+ Add Bank Account Details'}
             title={bankModeTitle}
             subtitle={verifiedBankAccount || noBankAddedMessage}
             borderColor={colors.palette.black212 + '1A'}
@@ -386,7 +381,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           />
         </CustomView>
         {invalidBank && selectedMode === KYC_PAYMENT_METHODS.BANK && <CustomView style={styles.InvalidBankAccountContainer}>
-          <ErrorInfoIcon />
+          <SVGS.ErrorIcon />
           <CustomText style={styles.InvalidBankAccountText}>{'Invalid bank account! Change bank account to proceed'}</CustomText>
         </CustomView>}
 

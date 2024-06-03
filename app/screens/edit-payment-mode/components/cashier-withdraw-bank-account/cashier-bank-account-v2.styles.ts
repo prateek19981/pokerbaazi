@@ -5,7 +5,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     paddingHorizontal: 10,
-    // height: 400,
     paddingBottom: 20
   } as ViewStyle,
 
@@ -13,7 +12,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 17,
     marginBottom: 10,
     marginTop: 10,
-    // minHeight: 150
   } as ViewStyle,
 
   CardTextContainer: {
@@ -106,7 +104,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    // textAlign: 'center',
     paddingLeft: 10
   } as TextStyle,
 
@@ -183,7 +180,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowDirection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    // alignItems: 'center'
   } as TextStyle,
   EditText: {
     fontFamily: fonts.medium,

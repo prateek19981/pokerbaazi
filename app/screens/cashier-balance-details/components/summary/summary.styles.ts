@@ -4,7 +4,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
-      // flex: 1,
       backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
       paddingVertical: 20,
       width: 300,
@@ -21,7 +20,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      // marginBottom: 18
     } as ViewStyle,
 
     TitleText: {

@@ -22,8 +22,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TopContainer: {
-    // backgroundColor: colors.palette.blue04,
-    // paddingVertical: 20,
     justifyContent: 'center',
   } as ViewStyle,
 

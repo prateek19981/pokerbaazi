@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { SVGS, Lotties, getImage } from '@assets'
 import {
   BetterInput,
   CardView,
@@ -33,141 +34,94 @@ import { useStores } from '@models'
 import { config } from '@config'
 import { ACCOUNT_STATUS, DIALOG_STATE, KYC_DOC_STATUS, KYC_PAYMENT_METHODS, TransactionType, WithdrawConfig, WithdrawType } from '@constants'
 
-import SummaryIcon from './assets/withdraw-summary.svg'
-import InstantWithdrawIcon from './assets/thurnder-bolt-icon.svg'
-import TDSIcon from './assets/tds-icon.svg'
-import AccountLedgerIcon from './assets/account-ledger.svg'
-
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { makeStyles } from './cashier-withdraw-funds.styles'
-import PulsingCircle from './assets/pulsing-circle.json'
 import { Summary } from '../cashier-balance-details/components/summary/summary'
-import Verified from './assets/verified-icon.svg'
 import { WithdrawTypeModal } from './components/withrawal-type'
 import UpiWhiteIcon from '../../components/link-upi-tile/assets/upi.svg'
-import BankIcon from './assets/bank.svg'
 import UpiBlackIcon from '../../components/link-upi-tile/assets/upi-black.svg'
-
-import AirtelPaymentsIcon from './assets/airtel-payments-icon.svg'
-import AndhraBankIcon from './assets/andhra-icon.svg'
-import AxisBankIcon from './assets/axis-icon.svg'
-import BandhanBankIcon from './assets/bandhan-icon.svg'
-import BankOfBarodaIcon from './assets/bob-icon.svg'
-import BankOfMaharashtraIcon from './assets/bom-icon.svg'
-import CentralBankIcon from './assets/cbi-icon.svg'
-import CanaraBankIcon from './assets/canara-icon.svg'
-import DBSBankIcon from './assets/dbs-icon.svg'
-import DhanlaxmiBankIcon from './assets/dhanlakshmi-icon.svg'
-import FederalBankIcon from './assets/federal-icon.svg'
-import HDFCBankIcon from './assets/hdfc-icon.svg'
-import HSBCBankIcon from './assets/hsbc-icon.svg'
-import ICICIBankIcon from './assets/icici-icon.svg'
-import IDBIBankIcon from './assets/idbi-icon.svg'
-import IDFCFirstBankIcon from './assets/idfc-icon.svg'
-import IndianBankIcon from './assets/indian-bank-icon.svg'
-import IndianOverseasBankIcon from './assets/indian-overseas-icon.svg'
-import IndusIndBankIcon from './assets/indusind-icon.svg'
-import JammuKashmirBankIcon from './assets/jammu-and-kashmir-bank-icon.svg'
-import JioPaymentsBankIcon from './assets/jio-payments-bank-icon.svg'
-import KarnatakaBankIcon from './assets/karnataka-icon.svg'
-import KarurVysyaBankIcon from './assets/kvb-icon.svg'
-import KotakMahindraBankIcon from './assets/kotak-mahindra-bank.svg'
-import LakshmiVilasBankIcon from './assets/lakshmi-vilas-bank.svg'
-import PaytmPaymentsBankIcon from './assets/paytm-bank.svg'
-import PunjabSindBankIcon from './assets/psb-bank.svg'
-import PunjabNationalBankIcon from './assets/pnb-bank.svg'
-import RBLBankIcon from './assets/rbl-bank.svg'
-import SBIIcon from './assets/sbi-icon.svg'
-import SouthIndianBankIcon from './assets/south-india-bank.svg'
-import StandardCharteredBankIcon from './assets/scbl-icon.svg'
-import UCOBankIcon from './assets/uco-bank.svg'
-import UjjivanSmallFinanceBankIcon from './assets/usfb-icon.svg'
-import UnionBankofIndiaIcon from './assets/union-bank.svg'
 import Collapsible from 'react-native-collapsible'
 import { WithdrawLimitTable } from './components/withdraw-limits-table'
-import SettingFilledIcon from "./assets/setting-filled-icon.svg"
 import { PaymentModes } from './components/FTW/payment-modes/payment-modes'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
-import ErrorInfoIcon from './assets/error-info-icon.svg'
 import { translate } from '@translate'
-import { getImage, SVGS } from '@assets'
 
 const screenId = 'Withdraw.main'
 
 export const getBankIcon = (value) => {
   switch (value) {
     case 'AIRP':
-      return AirtelPaymentsIcon
+      return SVGS.AirtelPaymentsIcon
     case 'ANDB':
-      return AndhraBankIcon
+      return SVGS.AndhraIcon
     case 'UTIB':
-      return AxisBankIcon
+      return SVGS.AxisBankIcon
     case 'BDBL':
-      return BandhanBankIcon
+      return SVGS.BandhanBankIcon
     case 'BARB':
-      return BankOfBarodaIcon
+      return SVGS.BankOfBarodaIcon
     case 'MAHB':
-      return BankOfMaharashtraIcon
+      return SVGS.BankOfMaharashtraIcon
     case 'CNRB':
-      return CanaraBankIcon
+      return SVGS.CanaraIcon
     case 'CBIN':
-      return CentralBankIcon
+      return SVGS.CbiIcon
     case 'DBSS':
-      return DBSBankIcon
+      return SVGS.DbsIcon
     case 'DLXB':
-      return DhanlaxmiBankIcon
+      return SVGS.DhanlakshmiIcon
     case 'FDRL':
-      return FederalBankIcon
+      return SVGS.FederalIcon
     case 'HDFC':
-      return HDFCBankIcon
+      return SVGS.HdfcIcon
     case 'HSBC':
-      return HSBCBankIcon
+      return SVGS.HsbcIcon
     case 'ICIC':
-      return ICICIBankIcon
+      return SVGS.IciciIcon
     case 'IBKL':
-      return IDBIBankIcon
+      return SVGS.IdbiIcon
     case 'IDFB':
-      return IDFCFirstBankIcon
+      return SVGS.IdfcIcon
     case 'IDIB':
-      return IndianBankIcon
+      return SVGS.IndianBankIcon
     case 'IOBA':
-      return IndianOverseasBankIcon
+      return SVGS.IndianOverseasBankIcon
     case 'INDB':
-      return IndusIndBankIcon
+      return SVGS.IndusindIcon
     case 'JAKA':
-      return JammuKashmirBankIcon
+      return SVGS.JammuAndKashmirBankIcon
     case 'JIOP':
-      return JioPaymentsBankIcon
+      return SVGS.JioPaymentBankIcon
     case 'KARB':
-      return KarnatakaBankIcon
+      return SVGS.KarnatakaIcon
     case 'KVBL':
-      return KarurVysyaBankIcon
+      return SVGS.KbvIcon
     case 'KKBK':
-      return KotakMahindraBankIcon
+      return SVGS.KotakMahindraBankIcon
     case 'LAVB':
-      return LakshmiVilasBankIcon
+      return SVGS.LakshmiVilasBankIcon
     case 'PYTM':
-      return PaytmPaymentsBankIcon
+      return SVGS.PaytmBankIcon
     case 'PSIB':
-      return PunjabSindBankIcon
+      return SVGS.PsbBankIcon
     case 'PUNB':
-      return PunjabNationalBankIcon
+      return SVGS.PnbBankIcon
     case 'RATN':
-      return RBLBankIcon
+      return SVGS.RblBankIcon
     case 'SBIN':
-      return SBIIcon
+      return SVGS.SbiIcon
     case 'SIBL':
-      return SouthIndianBankIcon
+      return SVGS.SouthIndiaBankIcon
     case 'SCBL':
-      return StandardCharteredBankIcon
+      return SVGS.ScblIcon
     case 'UCBA':
-      return UCOBankIcon
+      return SVGS.UcoBankIcon
     case 'UJVN':
-      return UjjivanSmallFinanceBankIcon
+      return SVGS.UsfbIcon
     case 'UBIN':
-      return UnionBankofIndiaIcon
+      return SVGS.UnionBankIcon
     default:
-      return BankIcon
+      return SVGS.BankIcon
   }
 }
 
@@ -557,7 +511,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <View>
             <CustomText style={styles.LeftTextStatus}>{`${withdrawDeductionDialogContent.subHeading}\n\n`}
             <CustomText style={styles.BoldText}>{''}</CustomText>
-            {/* {` As per section 194BA of the Income Tax Act, 1961, TDS is deducted at the rate of 30% on the net winnings and deposited to the Government.\n\n`} */}
             <CustomText style={styles.BoldText}>{'Withdrawal fee: '}</CustomText>
             {`${withdrawDeductionDialogContent.withdrawalFee}\n\n`}
             <CustomText style={styles.BoldText}>{'Fee structure:\n'}</CustomText>
@@ -636,15 +589,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             {convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)}
           </CustomText>
         </CustomView>
-
-        {/* <ProgressBar
-          progress={dailyLimitUsedPercent}
-          width={Device.screenWidth * 0.92}
-          style={styles.ProgressContainer}
-          progressStyle={styles.Progress}
-        /> */}
-
-        {/* <Divider style={styles.DividerMargin}/> */}
       </CustomView>
     )
   }
@@ -739,7 +683,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const HeaderRightComponent = (
     <CustomTouchableOpacity onPress={openWithdrawLimitsPopup}>
       <CustomView style={styles.SettingsIconContainer}>
-      <SettingFilledIcon/>
+      <SVGS.SettingFilledIcon/>
       </CustomView>
     </CustomTouchableOpacity>
   )
@@ -810,9 +754,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <CustomScrollView showsVerticalScrollIndicator={false}>
             {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
               <CustomLinearGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
-                <InstantWithdrawIcon width={12} height={14.5} />
+                <SVGS.ThunderBoltIcon width={12} height={14.5} />
                 <CustomText style={styles.IntroducingText}>
-                  {/* {'You get '}<CustomText style={styles.IntroducingSubText}>{'FIRST FREE'}</CustomText> {' instant withdrawal per day'} */}
                   {'Your first instant withdrawal of the day is '}
                   <CustomText style={styles.IntroducingSubText}>{'FREE!'}</CustomText>
                 </CustomText>
@@ -893,8 +836,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               {DailyTransactionLimitProgress()}
             </CustomView>
 
-            {/* <Divider /> */}
-
             {!isFTWUser ? (
               <>
                 <CustomView style={styles.PaymentModeContainer} testID="cashier-withdrawal-funds-default-payment-mode">
@@ -911,7 +852,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                         <CustomText style={styles.AccountNo}>
                           {isUPIDefault() ? bankDetails.upi : secureMobileNo(bankDetails.accountNumber, 0, 4)}
                         </CustomText>
-                        <Verified height={18} width={18} />
+                        <SVGS.VerifiedIcon height={18} width={18} />
                       </CustomView>
                     </CustomText>
                     {isDefaultMethodPending ? (
@@ -923,14 +864,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                         style={styles.CenteredRow}
                       >
                         {withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && (
-                          <CustomLottieView style={styles.LottieContainer} source={PulsingCircle} autoPlay={true} loop={false} />
+                          <CustomLottieView style={styles.LottieContainer} source={Lotties.PulsingCircle} autoPlay={true} loop={false} />
                         )}
                         <CustomText style={styles.ChangeText}>Change</CustomText>
                       </CustomTouchableOpacity>
                     )}
                   </CustomView>
                   {isInvalidBank && <CustomView style={styles.InvalidBankAccountContainer}>
-                    <ErrorInfoIcon />
+                    <SVGS.ErrorIcon />
                     <CustomText style={styles.InvalidBankAccountText}>{'Invalid Bank Account'}</CustomText>
                   </CustomView>}
                 </CustomView>
@@ -954,21 +895,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 onPress: goToWithdrawalSummary,
                 title: 'Withdrawal Summary',
                 description: 'View all withdrawal transactions',
-                Icon: SummaryIcon,
+                Icon: SVGS.WithdrawSummary,
                 key: 'withdraw_summary',
               })}
               {tab({
                 onPress: goToAccountLedger,
                 title: 'Tax Ledger',
                 description: 'View all account ledger details',
-                Icon: AccountLedgerIcon,
+                Icon: SVGS.AccountLedger,
                 key: 'tax_ledger',
               })}
               {tab({
                 onPress: goToBalanceMechanics,
                 title: 'Frequently Asked Questions',
                 description: 'All withdrawal related queries answered',
-                Icon: TDSIcon,
+                Icon: SVGS.TdsIcon,
                 key: 'faqs',
               })}
             </CustomView>

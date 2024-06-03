@@ -26,7 +26,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ReferenceCard: {
     justifyContent: 'center',
     alignItems: 'center',
-    // alignSelf: 'center',
     paddingTop: 20,
     paddingBottom: 15,
     width: Device.screenWidth - 30,
@@ -565,7 +564,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   DepositCodeIcon: {
-    // marginTop: 4
   },
 
   DepositCodeLabel: {
@@ -621,7 +619,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainerMain: {
     paddingVertical: 2,
     flexDirection: 'row',
-    // marginTop: 5,
     marginBottom: 3,
   } as ViewStyle,
 
@@ -978,10 +975,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RecentlyPlayedContainer: {
     marginVertical: 24,
-    // backgroundColor: isDark ? colors.palette.black25 : colors.palette.blue2SK,
-    // paddingVertical: 16,
-    // marginLeft: 16,
-    // flex: 1,
   } as ViewStyle,
 
   RecentlyPlayedText: {
@@ -1025,15 +1018,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MaskView: {
     position: 'absolute',
-    // top: 0,
-    // bottom: 0,
     left: 0,
-    // right: 0,
   },
 
   GstBonusHeadingContainer: {
     marginLeft: 8,
-    // marginVertical: 10
     flex: 1
   },
 
@@ -1066,7 +1055,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LearnMoreButton: {
     marginLeft: 48,
     marginTop: 4,
-    // marginBottom: 10
   },
 
   LearnMoreText: {
@@ -1081,7 +1069,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AmountLottieViewContainer: {
     flexDirection: 'row',
-    // alignItems: 'center',
     justifyContent: 'space-between'
   },
 
@@ -1089,7 +1076,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    // paddingVertical: 12,
     paddingHorizontal: 8,
     borderRadius: 6,
     minWidth: 76,
@@ -1105,7 +1091,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   DownloadInvoiceContainer: {
-    // alignItems: 'center',
     marginTop: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',

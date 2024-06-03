@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CircularProgress, CustomButton, CustomHorizontalList, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon, LoadProgress, ScreenHeader, SwipeModal, TinyCarouselReanimated } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
+import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions, PaymentMethods } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -14,16 +14,6 @@ import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-n
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
-
-import GstIconDark from './assets/gst-icon-dark.svg'
-import GstIcon from './assets/gst-icon.svg'
-import KycShieldIcon from './assets/kyc-shield-icon.svg'
-import OfferIcon from './assets/offer-icon.svg'
-import PaymentMethodsDark from './assets/payment-methods-dark.svg'
-import PaymentMethods from './assets/payment-methods.svg'
-import RupeeEllipseIcon from './assets/rupee-ellipse.svg'
-import ShieldIconBlue from './assets/shield-icon-blue.svg'
-import ShieldIcon from './assets/shield-icon.svg'
 
 import { getImage, SVGS } from '@assets'
 import { ErrorHandler, Logger, PaymentService } from '@services'
@@ -88,7 +78,7 @@ const OffersAndPromotionsCard = () => {
   return (
     <CustomTouchableOpacity style={styles.SmallCardView} onPress={() => navigation.navigate('CashierOffers')}>
       <View style={styles.Row}>
-            <OfferIcon />
+            <SVGS.OfferIconNew />
           <View style={styles.ButtonTextContainer}>
             <CustomText style={styles.CouponAndOffersText}>Coupons & Offers</CustomText>
           </View>
@@ -175,7 +165,6 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
   }
 
   const renderAmountValidations = () => {
-    // const valueInNum = parseInt(value) || 0
     const isError = isLimitExceeded || isLimitExceededInitiallly
     let errorMessageHeading = ''
     let errorMessageHeadingBoldPart = ''
@@ -357,7 +346,6 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
 
   const [promoCards, setPromoCards] = useState(featuredPromoCards)
   const [paymentMode, setPaymentMode] = useState(null)
-  const [, setPaymentModeDeatils] = useState(null)
   const [paymentModeKey, setPaymentModeKey] = useState(null)
   const [gatewayFeeComponent, setGatewayFeeComponent] = useState({})
 
@@ -381,11 +369,10 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   }, [appliedDepositCode])
 
   useEffect(() => {
-    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
+    const { paymentMode: toUpdatePaymentMode, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
     const toUpdateGatewayFee = getGatewayFeeComponent(toUpdatePaymentModeKey, toUpdatePaymentMode)
     if (!!toUpdatePaymentMode && !toUpdateGatewayFee) return
     setPaymentMode(toUpdatePaymentMode)
-    setPaymentModeDeatils(toUpdatePaymentModeDeatils)
     setPaymentModeKey(toUpdatePaymentModeKey)
     setGatewayFeeComponent(toUpdateGatewayFee || {})
   }, [bankList.length, upiList.length, walletsList.length, savedCardsList.length, lastPaymentMode, transactionPaymentModeDetails])
@@ -661,7 +648,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     <>
     <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps='handled'>
       {((!kycStatus || !isKycDone) && isDepositLimitAboutToReach) ? <CustomTouchableOpacity style={styles.CompleteKycContainer} onPress={() => navigation.navigate('DrawerKycWrapper')}>
-        <KycShieldIcon />
+        <SVGS.KycShieldIcon />
         <CustomView style={styles.CompleteKycInfo}>
           <CustomText style={styles.NudgeHeading}>{'Complete one-time KYC'}</CustomText>
           <CustomText style={styles.NudgeSubHeading}>{`KYC helps you enjoy hassle-free transactions`}</CustomText>
@@ -675,7 +662,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           tintColor={colors.palette.redF27}
           backgroundColor={colors.palette.greyD3D}
         />}
-        <RupeeEllipseIcon style={styles.RupeeEllipseIcon}/>
+        <SVGS.RupeeEllipse style={styles.RupeeEllipseIcon}/>
         <CustomView style={styles.CompleteKycInfo}>
           <CustomText style={styles.NudgeHeading}>{`You are about to reach your ${isCountLimitAboutToReach ? typeCount : typeAmount} deposit ${isCountLimitAboutToReach ? 'count' : 'limit'}`}</CustomText>
           <CustomText style={styles.NudgeSubHeading}>{isCountLimitAboutToReach ? `${availableCount - consumedCount}/${availableCount} remaining` : `₹${consumed} out of ₹${available} deposited already`}</CustomText>
@@ -727,7 +714,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             <OffersAndPromotionsCard/>
           )}
         <CustomTouchableOpacity testID='learn-more-gst-button' onPress={onClickGstDeposit} style={styles.GstVideoContainer}>
-          {isDark ? <GstIconDark /> : <GstIcon />}
+          {isDark ? <SVGS.GstIconDark /> : <SVGS.GstIcon />}
           <CustomView style={styles.GstInfoHeadingContainer}>
             <CustomText style={styles.GstInfoHeading}>{'GST on Deposits'}</CustomText>
             <CustomText style={styles.GstInfoSubHeading}>{'Know more about GST with a video & FAQs'}</CustomText>
@@ -738,7 +725,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
         </CustomTouchableOpacity>
         <CustomView style={styles.PaymentMethodsContainer}>
           <CustomText style={styles.PaySecurelyText}>{'PAY SECURELY USING'}</CustomText>
-          {isDark ? <PaymentMethodsDark /> : <PaymentMethods />}
+          {isDark ? <SVGS.PaymentMethodsDark /> : <SVGS.PaymentMethods />}
         </CustomView>
         <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage}/>
       </CustomView>
@@ -815,7 +802,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   useEffect(() => {
     (async () => {
-      // const time = Date.now()
       setLoadingStatus(true)
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
@@ -923,7 +909,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       onBackdropPress={onModalHide}
       slideDirection={'bottom'}
       onModalHide={onModalHide}
-      // onModalClosing={onModalHide}
       animationOffset={-500}
       showHeader={false}
       containerStyle={styles.ShieldInfoModalContainer}
@@ -933,7 +918,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <CustomView style={styles.Dragger} />
           <CustomView style={styles.Row}>
             <CustomView style={styles.ShieldIconContainer}>
-              <ShieldIconBlue />
+              <SVGS.ShieldIconBlue />
             </CustomView>
             <CustomView>
               <CustomText style={styles.ShieldInfoHeading}>{'Safe & Certified'}</CustomText>
@@ -969,7 +954,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       setVisible(true)
       trackEventCleverTap(TRACK_EVENTS.SHIELD_BUTTON_CLICKED, store.AuthStore, { source: store.NavigationState.currentRouteName || "" })
     }}>
-      <ShieldIcon fill={'blue'} />
+      <SVGS.ShieldIcon fill={'blue'} />
     </CustomTouchableOpacity>
   )
 

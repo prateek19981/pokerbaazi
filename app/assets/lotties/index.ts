@@ -136,6 +136,7 @@ export const Lotties = {
   CashierWithdrawTxInProgress: { uri: 'cashier_withdraw_tx_in_progress.lottie' },
   CashierTransactionApiFailed: require('./json/cashier-transaction-api-failed.json'),
   ConfettiLottie: require('./json/confetti.json'),
+  PulsingCircle: require('./json/pulsing-circle.json'),
 
   /** FooterIcons */
   FooterHomeDark: { uri: 'footer_home_dark.lottie' },
@@ -180,6 +181,10 @@ export const Lotties = {
   CoinAnimation: require('./json/coin-animation.json'),
   LoaderDots: require('./json/loader-dots.json'),
   StarBlink: require('./json/star-blink.json'),
+  CircularFlash: require('./json/circular-flash.json'),
+  GstConfetti: require('./json/gst-confetti.json'),
+  Heart: require('./json/heart.json'),
+  Hurray: require('./json/hurray.json'),
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => {

@@ -25,4 +25,14 @@ export const styles = StyleSheet.create({
     bottom: 0
   } as ViewStyle,
 
+  LoaderContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+
+  TopShimmer: { height: 32, width: 140, borderRadius: 14 }as ViewStyle,
+
+  BottomShimmer: { height: 32, width: 100, borderRadius: 14 } as ViewStyle,
+
+  Height120: { height: 120 } as ViewStyle,
+  Height100: { height: 100 } as ViewStyle,
+  Height240: { height: 240 } as ViewStyle,
+  Height80: { height: 80 } as ViewStyle,
 })

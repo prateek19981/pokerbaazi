@@ -3,12 +3,11 @@ import React, { useCallback, useRef, useState } from 'react'
 import { CustomImage, CustomPicker, CustomText, CustomTouchableOpacity, CustomView, Icon, RNDateTimePickerModal, SwipeModal } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './transactions-download-modal.styles'
-import { CaretDown } from '../../../../components/deposit-breakup-gst/assets'
 import { DATE_FORMAT, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { TransactionType } from '@constants'
 import { ActivityIndicator } from 'react-native'
 import { useStores } from '@models'
-
+import { SVGS } from '@assets'
 export interface CashierTransactionDownloadModalProps {
   visible: boolean
   closeModal: any
@@ -195,7 +194,7 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
               <CustomTouchableOpacity style={styles.DatePickerContainer} onPress={() => setShowItemPicker(true)}>
                 <CustomText>{selectedOption.label}</CustomText>
                 <CustomView style={styles.Flex1} />
-                <CaretDown width={8} height={8} />
+                <SVGS.CaretDown width={8} height={8} />
               </CustomTouchableOpacity>
               {selectedOption.value === CUSTOM &&
                 <CustomView style={styles.CustomDateContainer}>

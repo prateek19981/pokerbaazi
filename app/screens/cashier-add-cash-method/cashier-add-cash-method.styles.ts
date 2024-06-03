@@ -6,7 +6,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   StripContainer: {
     backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F,
     paddingHorizontal: 16,
-    // marginHorizontal: -10,
     borderRadius: 4,
     paddingVertical: 4
   },
@@ -27,7 +26,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ContainerMain: {
     flex: 1,
-    // backgroundColor: colors.screenBackgroundColorLow,
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
@@ -100,7 +98,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PayMethod: {
-    // marginTop: 12,
     marginHorizontal: 15,
     marginBottom: 35,
   } as ViewStyle,
@@ -112,7 +109,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   MethodImageWrapper: {
-    // flex: 1,
     alignItems: 'center',
   } as ViewStyle,
 
@@ -170,7 +166,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
-    // flexGrow: 1,
   },
 
   Form: {
@@ -213,7 +208,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
-    // marginBottom: 18,
   } as ViewStyle,
   InnerContainer: {
     paddingHorizontal: 15,
@@ -353,20 +347,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium
   } as TextStyle,
-
-  // GstPopupButtonContainer: {
-  //   height: 40,
-  //   borderRadius: 5,
-  //   flexDirection: 'row',
-  //   justifyContent: 'center',
-  //   alignItems: 'center',
-  //   backgroundColor: colors.palette.blue04,
-  //   marginVertical: 10
-  // } as ViewStyle,
-
-  // GstPopupButtonText: {
-  //   fontFamily: fonts.regular,
-  //   color: colors.palette.white,
-  //   fontSize: 16
-  // } as TextStyle,
 })

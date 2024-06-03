@@ -3,15 +3,14 @@ import { Keyboard, View } from 'react-native'
 import Animated, { SlideInDown } from 'react-native-reanimated'
 
 import { CustomButton, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { Device, getCardImage, getCardType, getCardTypeFormLogo, images, payOptionImageName } from '@utils'
+import { Device, getCardImage, getCardType, getCardTypeFormLogo, payOptionImageName } from '@utils'
 import { useTheme } from '@theme'
 import { PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 
 import { BetterCVVInput } from '../../../cashier-add-cash-method/components/added-card-list/added-card-list'
-import HurrayLottie from '../../../../components/total-amount-bottom-sheet-gst/assets/hurray.json'
-import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
 
+import { SVGS, getImage, Lotties } from '@assets'
 import { makeStyles } from './deposit-bottom-sheet.styles'
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
@@ -42,7 +41,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const { paymentModesCustomIcons } = store.AppStaticConfigStore.cashierConfig
 
   const imageUrl = paymentModesCustomIcons?.[paymentMode.code]?.[isDark ? 'dark' : 'light']
-  const imageSource = imageUrl ? { uri: imageUrl } : images[payOptionImageName(paymentMode?.name, '', isDark)]
+  const imageSource = imageUrl ? { uri: imageUrl } : getImage(payOptionImageName(paymentMode?.name, '', isDark))
 
   const CardImage = useMemo(() => {
     if (paymentMode?.cardNo) {
@@ -56,30 +55,27 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
 
   return (
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
-      {show ? (
-        <Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
-          <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
-            {!!gstBonus && (
-              <CustomLinearGradient
-                colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
-                angle={180}
-                style={styles.GstPaidContainer}
-              >
-                <CustomView>
-                  <CelebrationIcon />
-                  <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode={'contain'} autoPlay />
-                </CustomView>
-                <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
-              </CustomLinearGradient>
-            )}
-            <CustomView style={styles.AmountAndMethodContainer}>
-              <CustomView style={styles.TotalAmountContainer}>
-                <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
-                  <CustomView style={styles.RowCenter}>
-                    <CustomText numberOfLines={1} style={styles.TotalHeading}>
-                      Pay Using
-                    </CustomText>
-                    <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
+      {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
+          {!!gstBonus && <CustomLinearGradient
+            colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
+            angle={180}
+            style={styles.GstPaidContainer}
+          >
+            <CustomView>
+              <SVGS.CelebrationIcon />
+              <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
+            </CustomView>
+            <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
+          </CustomLinearGradient>}
+          <CustomView style={styles.AmountAndMethodContainer}>
+            <CustomView style={styles.TotalAmountContainer}>
+              <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
+                <CustomView style={styles.RowCenter}>
+                  <CustomText numberOfLines={1} style={styles.TotalHeading}>
+                    Pay Using
+                  </CustomText>
+                  <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
                   </CustomView>
                   <CustomView style={styles.RowCenter}>
                     {CardImage ? (

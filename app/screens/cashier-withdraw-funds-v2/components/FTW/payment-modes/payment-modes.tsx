@@ -10,9 +10,8 @@ import { PaymentStatus } from '../payment-status/payment-status'
 import { WithdrawTypeModal, WithdrawTypeModalProps } from '../../withrawal-type'
 import { ACCOUNT_STATUS } from '@constants'
 import { useStores } from '@models'
-import Verified from '../../../../withdraw-payment-mode/assets/verified.svg'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-
+import { SVGS } from '@assets'
 interface PaymentModesProps {
   isVisible: boolean
   onModalHide: FunctionType
@@ -73,7 +72,7 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
             {verifiedUpi && (
               <CustomView style={styles.RowDirection}>
                 <CustomText style={styles.ModeSubtitle}>{verifiedUpi} </CustomText>
-                <Verified />
+                <SVGS.VerifiedIcon1 />
               </CustomView>
             )}
           </>
@@ -98,7 +97,7 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
             <CustomText style={styles.ModeTitle}>{account.bankName}</CustomText>
             <CustomView style={styles.RowDirection}>
               <CustomText style={styles.ModeSubtitle}>{account.accountNumber} </CustomText>
-              <Verified />
+              <SVGS.VerifiedIcon1 />
             </CustomView>
           </>
         )}

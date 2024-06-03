@@ -4,18 +4,13 @@ import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, Custom
 import { useTheme } from '@theme'
 import { makeStyles } from './total-amount-bottom-sheet-gst.styles'
 import Animated, { SlideInDown } from 'react-native-reanimated'
-import Info from './assets/info-icon.svg'
 import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import Collapsible from 'react-native-collapsible'
-import { TRACK_EVENTS, convertNumberToCommasKLC, images, trackEventCleverTap } from '@utils'
-import CelebrationIcon from '../../screens/cashier-add-cash-method/assets/celebration-icon.svg'
-import HeartLottie from './assets/heart.json'
-import HurrayLottie from './assets/hurray.json'
-import CaretRight from '../../screens/cashier-add-cash/components/deposit-dynamic-breakup/assets/caret-right.svg'
-
+import { TRACK_EVENTS, convertNumberToCommasKLC, trackEventCleverTap } from '@utils'
+import { SVGS, getImage, Lotties } from '@assets'
 const emptyHeart = (isDark) => {
-  return isDark ? images.heart_empty_dark : images.heart_empty
+  return isDark ? getImage('heart_empty_dark') : getImage('heart_empty')
 }
 
 export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) => {
@@ -162,15 +157,14 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
 
         {
           !showTotalSummary && !!amountToBeRefunded
-            ? (
-              <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
-                <CustomView>
-                  <CelebrationIcon />
-                  <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode={'contain'} autoPlay/>
-                </CustomView>
-                <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
-              </CustomLinearGradient>
-            ) : null
+            ? <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
+              <CustomView>
+              <SVGS.CelebrationIcon />
+              <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode='contain' autoPlay/>
+              </CustomView>
+              <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
+            </CustomLinearGradient>
+            : null
         }
 
         <Collapsible collapsed={ !showTotalSummary}>
@@ -209,7 +203,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
             {isGstBorneByUser && !!amountToBeRefunded && <>
               <View style={styles.DefaultSummaryContainerWithoutRow}>
                 <CustomView style={styles.RowSpaceBetween}>
-                  <CaretRight style={styles.CaretRight} />
+                  <SVGS.CaretRight style={styles.CaretRight} />
                   <CustomText style={styles.DefaultSummaryHeading}>
                     GST paid by you
                   </CustomText>
@@ -223,7 +217,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
 
               <View style={styles.DefaultSummaryContainerWithoutRow}>
                 <CustomView style={styles.RowSpaceBetween}>
-                  <CaretRight style={styles.CaretRight} />
+                  <SVGS.CaretRight style={styles.CaretRight} />
                   <CustomText style={styles.DefaultSummaryHeading}>
                     GST paid by PokerBaazi
                   </CustomText>
@@ -262,8 +256,8 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                     lottieRef.current?.reset()
                   }
                 }} hitSlop={hitSlop}>
-                  <CustomImage source={heartSelected ? images.heart_selected : emptyHeart(isDark)} height={12} width={25} contentFit={'contain'}/>
-                  <CustomLottieView ref={lottieRef} source={HeartLottie} style={styles.HeartLottie} resizeMode={'contain'}/>
+                  <CustomImage source={heartSelected ? getImage('heart_selected') : emptyHeart(isDark)} height={12} width={25} resizeMode='contain'/>
+                  <CustomLottieView ref={lottieRef} source={Lotties.Heart} style={styles.HeartLottie} resizeMode='contain'/>
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
@@ -308,7 +302,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 Processing Fee (Incl. of GST)
               </CustomText>
               <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={props.onInfoIconPress}>
-                <Info />
+                <SVGS.Info />
               </CustomTouchableOpacity>
               <View style={styles.FlexGap} />
               { depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc ? <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>

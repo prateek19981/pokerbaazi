@@ -58,13 +58,6 @@ export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, 
     return isValid
   }
 
-  // const resetForm = () => {
-  //   for (const key in bankAccountDefaultForm.inputValues) {
-  //     dispatch({ value: bankAccountDefaultForm.inputValues[key], errorMsg: '', input: key })
-  //   }
-  //   setConfirmAccountError('')
-  // }
-
   const resetForm = () => {
     for (const key in defaultFormState.inputValues) {
       dispatch({ value: defaultFormState.inputValues[key], errorMsg: '', input: key })
@@ -160,8 +153,6 @@ export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, 
     }
     return flag
   }
-
-  // const buttonDisabled = disableSubmit()
 
   const getContainerStyle = useCallback((error, type) => {
     switch (type) {

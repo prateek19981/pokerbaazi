@@ -11,14 +11,12 @@ import {
   WithdrawPaymentStatus,
 } from '@constants'
 
-import FailedIcon from './assets/failed-icon.svg'
-
 import { REDIRECTION_TYPE, TRACK_EVENTS, addCommasToNumber, convertNumberToCommasKLC, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './withdraw-transaction-summary.styles'
 import { CustomScrollView, CustomText, CustomView } from '@components'
-import { Lotties } from '@assets'
+import { Lotties, SVGS } from '@assets'
 
 const screenId = 'WithdrawTransactionSummary'
 
@@ -92,7 +90,7 @@ export const WithdrawStatusConfig: WithdrawStatusConfigType = {
     title: 'Withdrawal Failed',
     desc: '"Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account by clicking on "Edit Bank Details" given below."',
     lottieSource: '',
-    ImageSource: FailedIcon,
+    ImageSource: SVGS.FailedIcon,
   },
   [WithdrawPaymentStatus.PROCESSING]: {
     type: WithdrawPaymentStatus.PROCESSING,
@@ -117,8 +115,6 @@ export const WithdrawTransactionSummary = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  // const lastWithdrawTxnId = '1131716435661230825131718385782994'
-  // const isInstantWithdraw = true
   const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, withdrawLimits, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
 
   const { account: bankDetails, personalInformation } = store.UserStore
@@ -138,7 +134,6 @@ export const WithdrawTransactionSummary = observer(() => {
     withdrawPlacedHeadingSubtitle = '',
     didYouKnowFacts = [],
   } = store.AppStaticConfigStore?.cashierConfig || {}
-  // cashierConfig
 
   const navigation = useNavigation()
 
@@ -159,12 +154,6 @@ export const WithdrawTransactionSummary = observer(() => {
       personalInformation.lastName !== 'none' ? personalInformation.lastName : ''
     }`
 
-  // useEffect(() => {
-  //   (async ()=>{
-  //     const result: WithdrawStatusResponseType = await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId)
-  //     setWithdrawStatusData(result);
-  //   })()
-  // }, [])
   function randomIntFromInterval(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min)
   }
@@ -269,9 +258,6 @@ export const WithdrawTransactionSummary = observer(() => {
   }
 
   const renderLimitItem = (item, index) => {
-    // if (item.coinsGeneratedMin > 1000000) {
-    //   return null
-    // }
     const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
     const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
     const separator = item.coinsGeneratedMin === 0 ? "Upto " : index === withdrawLimits.length - 1 ? " & Above" : " - "
@@ -323,10 +309,6 @@ export const WithdrawTransactionSummary = observer(() => {
               </CustomView>
               {withdrawLimits && (
                 withdrawLimits.map(renderLimitItem)
-                // <FlatList data={withdrawLimits}
-                //   renderItem={renderLimitItem}
-                //   showsVerticalScrollIndicator={false}
-                //   accessible={false} />
               )}
             </CustomView>
           </CustomView>
@@ -351,12 +333,6 @@ export const WithdrawTransactionSummary = observer(() => {
       style: styles.SupportMailText,
       renderCustomView: renderPopUpForTransactionLimitExceed,
     })
-    // store.ToasterStore.showDialog({
-    //   id: screenId,
-    //   status: DIALOG_STATE.NONE,
-    //   header: 'accountApi.DeductionsInfoHeader',
-    //   message: 'accountApi.DeductionsInfoMessage',
-    // })
   }
 
   const withdrawBreakupDetails = getWithdrawDetails()

@@ -24,7 +24,6 @@ export const makeStyles = (colors, isDark) =>
     },
     UpiMainRow: {
       flexDirection: 'row',
-      // justifyContent: 'space-between',
       alignItems: 'center',
     } as ViewStyle,
 
@@ -50,9 +49,6 @@ export const makeStyles = (colors, isDark) =>
     } as ViewStyle,
     UpiContainer: {
       paddingHorizontal: 10,
-      // paddingVertical: 10,
-      // backgroundColor: colors.palette.white,
-      // borderRadius: 10,
     } as ViewStyle,
     ParentContainer: {
       paddingVertical: 18,
@@ -71,20 +67,17 @@ export const makeStyles = (colors, isDark) =>
       opacity: 0.4
     } as ViewStyle,
     ModeTitle: {
-      // flex: 1,
       lineHeight: 18,
       color: isDark ? colors.palette.white : colors.palette.black,
     } as TextStyle,
     ModeSubtitle: {
       fontFamily: fonts.medium,
-      // lineHeight: 20,
       color: isDark ? colors.palette.white : colors.palette.black,
     } as TextStyle,
     NewModeCenterContainer: {
       flex: 1
     } as ViewStyle,
     NewModeTitle: {
-      // flex: 1,
       fontFamily: fonts.medium,
       lineHeight: 16,
       color: isDark ? colors.palette.white : colors.palette.black,

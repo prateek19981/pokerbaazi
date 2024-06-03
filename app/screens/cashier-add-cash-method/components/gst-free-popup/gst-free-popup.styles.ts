@@ -106,7 +106,6 @@ export const makeStyles = (isDark: boolean) => StyleSheet.create({
     alignSelf: 'center'
   },
   SavingsText: {
-    // color: '#FCF409',
     fontSize: 20,
     fontFamily: fonts.semibold
   },

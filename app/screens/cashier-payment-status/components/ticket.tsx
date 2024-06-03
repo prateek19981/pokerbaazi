@@ -6,10 +6,8 @@ import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, C
 import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 
-import TicketIcon from '../assets/tournament-icon.svg'
-import TicketIconDark from '../assets/tournament-icon-dark.svg'
-
 import { makeStyles } from './ticket.styles'
+import { SVGS, getImage } from '@assets'
 
 interface TicketProps {
   name: string
@@ -27,7 +25,7 @@ interface TicketProps {
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {}, ticketRedirection, displayEndTime, endDate } = props
+  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {}, ticketRedirection, endDate } = props
   const navigation = useNavigation()
   const date = new Date(time)
   const gradient = isDark ? [colors.palette.grey81, colors.palette.grey81] : [colors.palette.lighterGrey, colors.palette.offWhite]
@@ -60,9 +58,9 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
 
   return (
     <CustomTouchableOpacity onPress={onTicketPressNavigate}>
-    <CustomImageBackground source = {isDark ? images.tourney_item_background_dark : images.tourney_item_background} contentFit={'fill'} style={[styles.TicketContainer, containerStyle]}>
+    <CustomImageBackground source = {isDark ? getImage('tourney_item_background_dark') : getImage('tourney_item_background')} resizeMode={'stretch'} style={[styles.TicketContainer, containerStyle]}>
       <View style={styles.Rectangle}>
-        {isDark ? <TicketIconDark height={40} width={40} /> : <TicketIcon height={40} width={40}/>}
+        {isDark ? <SVGS.TicketIconDark height={40} width={40} /> : <SVGS.TournamentTicketIcon height={40} width={40}/>}
         <View style={styles.RightContainer}>
           <CustomText style={styles.TournamentName} numberOfLines={1}>{name}</CustomText>
           <View style={styles.Date}>

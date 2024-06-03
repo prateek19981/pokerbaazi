@@ -214,7 +214,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierOffers" getComponent={() => Screens.CashierOffers} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactions" getComponent={() => Screens.CashierTransactions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name='CashierTransactionDetails' getComponent={() => Screens.CashierTransactionDetails} options={styles.mainScreenConfig}/>
-          <LobbyStack.Screen name="CashierWithdrawLoading" getComponent={() => Screens.CashierWithdrawLoading} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerKycWrapper" getComponent={() => Screens.DrawerHyperKyc} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name="CashierWithdrawFunds" getComponent={() => Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="OfcAllCashRewards" getComponent={() => Screens.OfcAllCashRewards} options={styles.mainScreenConfig} />
@@ -250,7 +249,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierTdsCertificate" getComponent={() => Screens.CashierTdsCertificate} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="UserNotifications" getComponent={() => Screens.HomeNotifications} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AppInboxNotifications" getComponent={() => Screens.AppInbox} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierBalanceDetails" getComponent={() => Screens.CashierBalanceDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierBankAccount" getComponent={() => Screens.CashierBankAccount} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawTransactionSummary" getComponent={() => Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AccountLedger" getComponent={() => Screens.AccountLedger} options={styles.mainScreenConfig} />

@@ -17,18 +17,14 @@ import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import Collapsible from 'react-native-collapsible'
 
-import InstantSuccessful from '../../assets/instant-successful.svg'
-import VerifiedIcon from '../../assets/verified-icon.svg'
-
-import Clipboard from '@react-native-clipboard/clipboard'
+import Clipboard from '@react-native-community/clipboard'
 import { TransactionType, WithdrawPaymentStatus, WithdrawalType } from '@constants'
 import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'react-native'
 
-import ArrowDownIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down.svg'
-import ArrowDownWhiteIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down-white.svg'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { SVGS } from '@assets'
 
 interface TransactionSummaryProps {
   statusTitle: string
@@ -206,9 +202,9 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onTaxBreakupPress}>
               <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
               {isDark ? (
-                <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
+                <SVGS.ArrowDownWhite style={!isTaxCollapsed && styles.Rotate180} />
               ) : (
-                <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
+                <SVGS.ArrowDown style={!isTaxCollapsed && styles.Rotate180} />
               )}
             </CustomTouchableOpacity>
           ) : <CustomView style={styles.TdsApplicable}>
@@ -312,7 +308,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomText style={styles.BankName}>{bankDetails.title}</CustomText>
             <CustomView style={styles.AccountNoContainer}>
               <CustomText style={styles.AccountNo}>{bankDetails.subTitle}</CustomText>
-              <VerifiedIcon />
+              <SVGS.VerifiedIcon1 />
             </CustomView>
           </CustomView>
         </CustomView>
@@ -328,7 +324,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           <CustomText style={styles.DidYouKnowDetailText}>{subtitle}</CustomText>
           {time > 0 && (
             <CustomView>
-              <InstantSuccessful />
+              <SVGS.InstantSuccessful />
               <CustomText style={styles.InstantSuccessMessage}>{`IN JUST ${time} SECONDS`}</CustomText>
             </CustomView>
           )}
@@ -381,7 +377,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
                     source={lottieSource}
                     autoPlay={true}
                     loop={true}
-                    // onAnimationFinish={() => isSuccessLottie() && setIsLottieAnimationFinished(true)}
                   />
                 ) : (
                   <ActivityIndicator
@@ -409,8 +404,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomText style={styles.ViewDetails}>{showBreakup ? 'Hide' : 'View'} Details</CustomText>
             <Icon name={showBreakup ? 'table-arrow-up' : 'table-arrow-down'} color={colors.palette.grey909} />
           </CustomTouchableOpacity>
-          {/* </CustomView> */}
-          {/* </Animated.CustomView> */}
           <Collapsible collapsed={!showBreakup} duration={200}>
             {Breakup()}
           </Collapsible>

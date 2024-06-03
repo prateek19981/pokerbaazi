@@ -9,9 +9,7 @@ import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup-gst/assets'
-import Info from './assets/info-icon.svg'
-
+import { SVGS } from '@assets'
 import { makeStyles } from './total-amount-bottom-sheet.styles'
 
 export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
@@ -168,7 +166,7 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
                 Processing fee
               </CustomText>
             <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={props.onInfoIconPress}>
-              <Info />
+              <SVGS.Info />
             </CustomTouchableOpacity>
               <View style={styles.FlexGap} />
               { depositData.processingFees ? <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
@@ -183,14 +181,14 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
               {
               showProcessingSummary ? (
                 isDark ? (
-                  <CaretUpWhite style={styles.CaretIconStyle} />
+                  <SVGS.CaretUpWhite style={styles.CaretIconStyle} />
                 ) : (
-                  <CaretUp style={styles.CaretIconStyle} />
+                  <SVGS.CaretUp style={styles.CaretIconStyle} />
                 )
               ) : isDark ? (
-                <CaretDownWhite style={styles.CaretIconStyle} />
+                <SVGS.CaretDownWhite style={styles.CaretIconStyle} />
               ) : (
-                <CaretDown style={styles.CaretIconStyle} />
+                <SVGS.CaretDown style={styles.CaretIconStyle} />
               )
               }
             </CustomTouchableOpacity>

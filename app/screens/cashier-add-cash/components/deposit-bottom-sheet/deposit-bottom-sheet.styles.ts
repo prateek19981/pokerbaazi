@@ -5,11 +5,6 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     SheetContainer: {
-      // position: 'absolute',
-      // left: 0,
-      // right: 0,
-      // bottom: 0,
-      // zIndex: 100,
     } as ViewStyle,
 
     TransparentView: {
@@ -18,7 +13,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     EmptyView: {
-      // height: 10
     },
 
     AmountAndMethodContainer: {
@@ -28,14 +22,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     SheetView: {
-      // alignItems: 'center'
       width: '100%',
       paddingBottom: 22, // bottom bar ios
       borderTopLeftRadius: 12,
       borderTopRightRadius: 12,
       // shadow
       borderRadius: 6,
-      // ...isDark ? { borderWidth: 1, borderBottomWidth: 0, borderColor: colors.palette.grey373 } : {},
       backgroundColor: isDark ? colors.palette.black81C : colors.cardViewBackgroundColor,
       elevation: 25,
       shadowColor: isDark ? colors.palette.white : colors.shadowColor,
@@ -51,7 +43,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       } : {}
     },
     ButtonContainer: {
-      // width: '100%',
       height: 48,
       paddingHorizontal: 14,
       alignSelf: 'flex-end'
@@ -83,10 +74,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     TotalAmountContainer: {
-      // alignItems: 'center',
       paddingHorizontal: 14,
-      // paddingBottom: 15,
-      // paddingTop: 10,
       flex: 1
     },
     TotalValueWithoutDiscount: {
@@ -133,7 +121,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       padding: 6,
       borderTopLeftRadius: 16,
       borderTopRightRadius: 16,
-      // marginTop: -5,
       overflow: 'visible'
     } as ViewStyle,
 

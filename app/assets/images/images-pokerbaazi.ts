@@ -165,6 +165,49 @@ export const AllImages = [
   'rupee_coin_icon',
   'image_games_chip',
   'image_games_tournament_entry',
+
+  // cashier
+  'tourney_item_background',
+  'tourney_item_background_dark',
+  'image_pay_amazon',
+  'image_axis',
+  'image_pay_bhim',
+  'image_delete_icon',
+  'image_pay_federal',
+  'image_pay_generic_upi',
+  'image_pay_generic_wallet',
+  'image_gpay',
+  'image_icici',
+  'image_indian',
+  'image_indusind',
+  'image_kotak',
+  'image_mobikwik',
+  'image_pay_airtel',
+  'image_pay_cred',
+  'image_pay_freecharge',
+  'image_pay_gpay',
+  'image_pay_imobile',
+  'image_pay_jio',
+  'image_pay_ola',
+  'image_pay_paytm',
+  'image_pay_payzapp',
+  'image_phonepe',
+  'image_pay_yespay',
+  'image_paytm',
+  'image_pay_phonepe',
+  'image_sbi',
+  'image_pay_whatsapp',
+  'image_yes',
+  'gst_free_backdrop',
+  'gst_free_light_top_backdrop',
+  'gst_free_dark_top_backdrop',
+  'gst_free_bottom_backdrop',
+  'image_generic_bank',
+  'image_generic_bank_dark',
+  'heart_empty_dark',
+  'heart_selected',
+  'heart_empty'
+
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -413,6 +456,46 @@ const getImageResource = (key: ImageType) => {
     case 'image_games_chip': return getSource(require('../../screens/home-tourney-details/assets/games-chip.webp'))
     case 'image_games_tournament_entry': return getSource(require('../../assets/images/others/tournament-entry-icon.webp'))
 
+    case 'tourney_item_background': return getSource(require('./cashier/tourney-bg.webp'))
+    case 'tourney_item_background_dark': return getSource(require('./cashier/tourney-bg-dark.webp'))
+    case 'image_pay_amazon': return getSource(require('./cashier/amazon-pay-round.webp'))
+    case 'image_axis': return getSource(require('./cashier/axis.webp'))
+    case 'image_pay_bhim': return getSource(require('./cashier/bhim-round.webp'))
+    case 'image_delete_icon': return getSource(require('./cashier/delete-icon.webp'))
+    case 'image_pay_federal': return getSource(require('./cashier/federal-bank.webp'))
+    case 'image_pay_generic_upi': return getSource(require('./cashier/generic-upi-round.webp'))
+    case 'image_pay_generic_wallet': return getSource(require('./cashier/generic-wallet-round.webp'))
+    case 'image_gpay': return getSource(require('./cashier/gpay.webp'))
+    case 'image_icici': return getSource(require('./cashier/icici.webp'))
+    case 'image_indian': return getSource(require('./cashier/indian-bank.webp'))
+    case 'image_indusind': return getSource(require('./cashier/indusind-bank.webp'))
+    case 'image_kotak': return getSource(require('./cashier/kotak.webp'))
+    case 'image_mobikwik': return getSource(require('./cashier/mobikwik.webp'))
+    case 'image_pay_airtel': return getSource(require('./cashier/pay-airtel-round.webp'))
+    case 'image_pay_cred': return getSource(require('./cashier/pay-cred-round.webp'))
+    case 'image_pay_freecharge': return getSource(require('./cashier/pay-freecharge-round.webp'))
+    case 'image_pay_gpay': return getSource(require('./cashier/pay-gplay-round.webp'))
+    case 'image_pay_imobile': return getSource(require('./cashier/pay-imobile.webp'))
+    case 'image_pay_jio': return getSource(require('./cashier/pay-jio-round.webp'))
+    case 'image_pay_ola': return getSource(require('./cashier/pay-ola-round.webp'))
+    case 'image_pay_paytm': return getSource(require('./cashier/pay-paytm-round.webp'))
+    case 'image_pay_payzapp': return getSource(require('./cashier/pay-payzapp-round.webp'))
+    case 'image_phonepe': return getSource(require('./cashier/phonepe.webp'))
+    case 'image_pay_yespay': return getSource(require('./cashier/pay-yespay-round.webp'))
+    case 'image_paytm': return getSource(require('./cashier/paytm.webp'))
+    case 'image_pay_phonepe': return getSource(require('./cashier/pay-phonepe-round.webp'))
+    case 'image_sbi': return getSource(require('./cashier/sbi.webp'))
+    case 'image_pay_whatsapp': return getSource(require('./cashier/whatsapp-round.webp'))
+    case 'image_yes': return getSource(require('./cashier/yes.webp'))
+    case 'gst_free_backdrop': return getSource(require('./cashier/back-drop.webp'))
+    case 'gst_free_light_top_backdrop': return getSource(require('./cashier/light-top-drop.webp'))
+    case 'gst_free_dark_top_backdrop': return getSource(require('./cashier/dark-top-drop.webp'))
+    case 'gst_free_bottom_backdrop': return getSource(require('./cashier/bottom-drop.webp'))
+    case 'image_generic_bank': return getSource(require('./cashier/generic-bank.webp'))
+    case 'image_generic_bank_dark': return getSource(require('./cashier/generic-bank-dark.png'))
+    case 'heart_empty': return getSource(require('./others/heart.webp'))
+    case 'heart_selected': return getSource(require('./others/heart-selected.webp'))
+    case 'heart_empty_dark': return getSource(require('./others/heart-empty-dark.webp'))
     default:
       return null
   }

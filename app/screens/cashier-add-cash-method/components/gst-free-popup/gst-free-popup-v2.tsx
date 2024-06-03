@@ -1,14 +1,10 @@
 import * as React from 'react'
-import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
 
 import { makeStyles } from './gst-free-popup.styles'
 import { colors, useTheme } from '@theme'
 
-import GstFreeIcon from './assets/gst-free-icon.svg'
-import CofettiLottie from './assets/confetti.json'
-import CircularFlash from './assets/circular-flash.json'
-import { images } from '@utils'
-
+import { SVGS, getImage, Lotties } from '@assets'
 interface GstFreePopupProps {
   isAllGstRefunded: boolean
   refundRate: string
@@ -28,30 +24,26 @@ export const GstFreePopup = (props: GstFreePopupProps) => {
   if (!visible) return null
   return (
     <CustomView style={styles.ModalContainer} >
-      <CustomLottieView style={styles.CircularFlash} source={CircularFlash} autoPlay loop />
-      <CustomImageBackground source={images.gst_free_backdrop} style={styles.ContentContainer} contentFit={'contain'}>
-        <CustomImageBackground source={isDark ? images.gst_free_dark_top_backdrop : images.gst_free_light_top_backdrop} style={styles.TopContainer} contentFit={'contain'}>
+      <CustomLottieView style={styles.CircularFlash} source={Lotties.CircularFlash} autoPlay loop />
+      <CustomImageBackground source={getImage('gst_free_backdrop')} style={styles.ContentContainer} resizeMode="contain">
+        <CustomImageBackground source={isDark ? getImage('gst_free_dark_top_backdrop') : getImage('gst_free_light_top_backdrop')} style={styles.TopContainer} resizeMode="contain">
           <CustomView style={styles.PositionCenter}>
             <CustomText style={styles.GstFreeSubText}>{'You get'}</CustomText>
             <CustomView style={styles.RowCenter}>
-              <GstFreeIcon fill={isDark ? colors.palette.white : '#833E1D'}/>
+              <SVGS.GstFreeIcon fill={isDark ? colors.palette.white : '#833E1D'}/>
               <CustomText style={styles.GstFreeText}>{isAllGstRefunded ? 'GST FREE DEPOSITS' : `${refundRate}% Off on GST`}</CustomText>
-              <GstFreeIcon fill={isDark ? colors.palette.white : '#833E1D'} style={styles.GstFreeIcon} />
+              <SVGS.GstFreeIcon fill={isDark ? colors.palette.white : '#833E1D'} style={styles.GstFreeIcon} />
             </CustomView>
           </CustomView>
         </CustomImageBackground>
 
-        <CustomLottieView style={styles.ConfettiStyle} source={CofettiLottie} autoPlay loop={false}/>
-        <CustomImageBackground source={images.gst_free_bottom_backdrop} style={styles.BottomContainer} contentFit={'fill'}>
+        <CustomLottieView style={styles.ConfettiStyle} source={Lotties.GstConfetti} autoPlay loop={false}/>
+        <CustomImageBackground source={getImage('gst_free_bottom_backdrop')} style={styles.BottomContainer} resizeMode="stretch">
           <CustomView style={styles.GstAmountContainer}>
             <CustomText style={styles.GstAmountText}>{`You will get full ₹${amount} as Deposit Balance`}</CustomText>
-            {/* <CustomText style={styles.GstAmountSubText}>{`on your deposit request of ₹${totalRequestedAmountInKLC}`}</CustomText> */}
           </CustomView>
           <CustomView style={styles.SavingsContainer}>
             <GradientText gradientColors={['#ED9A18', '#FCF409']} style={styles.SavingsText}>{`SAVINGS : ₹${toBeRefundedAmountInKLC}`}</GradientText>
-            {/* <CustomText style={styles.SavingsText}>
-              {`SAVINGS : ₹${toBeRefundedAmountInKLC}`}
-            </CustomText> */}
           </CustomView>
           <CustomView style={styles.GstNoteContainer}>
             <CustomText style={styles.GstNoteText}>{`${rate}% GST will be paid by PokerBaazi on your behalf`}</CustomText>

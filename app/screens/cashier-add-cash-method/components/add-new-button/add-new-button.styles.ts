@@ -49,7 +49,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddNewCardDescriptionText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    // lineHeight: 17,
     color: colors.palette.grey8C,
     marginTop: 4
   } as TextStyle,
