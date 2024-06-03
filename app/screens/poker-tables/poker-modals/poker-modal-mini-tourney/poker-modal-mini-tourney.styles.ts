@@ -6,16 +6,16 @@ import { MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   BottomContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   BottomNavigator: {
     width: 300,
-    height: 100,
+    height: 100
   } as ViewStyle,
 
   TabBarIOS: {
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black
   } as ViewStyle,
 
   Modal: {
@@ -25,26 +25,26 @@ export const styles = StyleSheet.create({
   TabBarAndroid: {
     paddingBottom: 0,
     height: Device.tabBarHeight,
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black
   } as ViewStyle,
 
   Indicator: {
     height: 3,
     borderRadius: 4,
-    backgroundColor: colors.palette.blue,
+    backgroundColor: colors.palette.blue
   } as ViewStyle,
 
   TabBarLabel: {
     fontSize: 12,
     margin: 0,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as TextStyle,
 
   MiniTourneyContainer: {
     flex: 1,
     left: '20%',
-    width: '80%',
+    width: '80%'
   } as ViewStyle,
 
   LoaderContainer: {
@@ -61,32 +61,32 @@ export const styles = StyleSheet.create({
     top: 40,
     bottom: 0,
     left: 0,
-    right: 0,
+    right: 0
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   InsetTopView: {
     opacity: 0.6,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.palette.black11
   } as ViewStyle,
 
   ModalContainer: {
     height: Device.screenHeight,
     width: MODAL_WIDTH,
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-end'
   } as ViewStyle,
 
   MainContainer: {
     width: MODAL_WIDTH,
     backgroundColor: colors.modalBackgroundColor,
-    height: Device.screenHeight,
+    height: Device.screenHeight
   } as ViewStyle,
 
   FlexOne: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   LottieError: {
@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabsContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   TabBar: {
@@ -122,6 +122,6 @@ export const styles = StyleSheet.create({
     height: 3,
     width: 45,
     borderRadius: 4
-  } as ViewStyle,
+  } as ViewStyle
 
 })

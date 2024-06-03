@@ -1,32 +1,32 @@
-import React, { FunctionComponent, memo, useMemo, useRef } from "react"
-import { RefreshControl, View } from "react-native"
+import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
+import { RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { observer } from "mobx-react-lite"
+import { observer } from 'mobx-react-lite'
 
-import { colors, useTheme } from "@theme"
+import { colors, useTheme } from '@theme'
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { translate } from "@translate"
-import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
-import { config } from "@config"
+import { translate } from '@translate'
+import { useStores } from '@models'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
+import { config } from '@config'
 import { SVGS } from '@assets'
 
-import { CustomFlashList } from "../../custom-flash-list"
-import { SngListCompact } from "../../sng"
+import { CustomFlashList } from '../../custom-flash-list'
+import { SngListCompact } from '../../sng'
 import { CustomFastText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomPlotlineWidget } from '../../custom-plotline-widget'
-import { CustomShimmerPlaceholder } from "../../custom-shimmer-placeholder"
-import { TourneyListItem } from "../tourney-list-item/tourney-list-item"
-import { CustomLinearGradient } from "../../custom-linear-gradient"
-import { TinyCarouselReanimated } from "../../carousel-reanimated"
+import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
+import { TourneyListItem } from '../tourney-list-item/tourney-list-item'
+import { CustomLinearGradient } from '../../custom-linear-gradient'
+import { TinyCarouselReanimated } from '../../carousel-reanimated'
 import { Icon } from '../../icon'
 
 import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-compact'
 
-import { FILTERS_CONTAINER_HEIGHT } from "../../../screens/home-tourney/home-tourney.styles"
-import { TourneysListProps } from "./tourney-list.props"
-import { makeStyles } from "./tourney-list.styles"
-import { TourneyHighlightItem } from "../tourney-highlights-item"
+import { FILTERS_CONTAINER_HEIGHT } from '../../../screens/home-tourney/home-tourney.styles'
+import { TourneysListProps } from './tourney-list.props'
+import { makeStyles } from './tourney-list.styles'
+import { TourneyHighlightItem } from '../tourney-highlights-item'
 
 enum TITLE {
   MY_TOURNEY = -3,
@@ -190,7 +190,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const getSectionWithHighlight = useRef((tourneyList: any[] = [], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: TITLE) => {
+  const getSectionWithHighlight = useRef((tourneyList: any[], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: TITLE) => {
     const heading: any[] = []
     if (tourneyList.length) {
       heading.push({ itemType })
@@ -251,13 +251,13 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const isShowHighlight = showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights
 
-    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === "LATE_REG", tournamentHighlightsConfig, TITLE.LATE_REG))
+    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === 'LATE_REG', tournamentHighlightsConfig, TITLE.LATE_REG))
 
-    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTING_NEXT", tournamentHighlightsConfig, TITLE.STARTING_NEXT))
+    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_NEXT', tournamentHighlightsConfig, TITLE.STARTING_NEXT))
 
-    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTING_LATER", tournamentHighlightsConfig, TITLE.STARTING_LATER))
+    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_LATER', tournamentHighlightsConfig, TITLE.STARTING_LATER))
 
-    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTED", tournamentHighlightsConfig, TITLE.FINISHED))
+    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTED', tournamentHighlightsConfig, TITLE.FINISHED))
 
     if (tourneyList?.length) {
       if (
@@ -388,8 +388,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         }
         onScroll={onScrollListener}
         keyExtractor={item => `${item.itemType}-${item.tourneyId}`}
-        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+        emptyListTitle={translate('emptyStateMessages.noTournamentsAvailableHeading')}
+        emptyListMessage={translate('emptyStateMessages.noTournamentsAvailableText')}
         ListHeaderComponent={HeaderComponent as any}
         ListFooterComponent={Device.isFree || onlyCompleted ? null : FooterComponent}
         loaderComponent={

@@ -14,7 +14,7 @@ import {
   IconHeader,
   ScreenHeader,
   Tooltip,
-  TourneyList,
+  TourneyList
 } from '@components'
 import { images, PACK_VERSION, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { useStores } from '@models'
@@ -37,7 +37,7 @@ const FILTER_SHOW_HIDE_DURATION = 250
 const customProps = {
   title: 'Tournaments',
   dropDownHeight: 220,
-  dropDownWidth: 200,
+  dropDownWidth: 200
 }
 
 const dropDownData = [
@@ -45,25 +45,25 @@ const dropDownData = [
     title: 'My Tickets',
     IconName: 'my-tickets',
     navigateTo: 'DrawerMyTickets',
-    navigationParams: { uri: '' },
+    navigationParams: { uri: '' }
   },
   {
     title: 'Registered Tournaments',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
-    navigationParams: { lobbyType: LOBBY_TYPE.TOURNEY, uri: '' },
+    navigationParams: { lobbyType: LOBBY_TYPE.TOURNEY, uri: '' }
   },
   {
     title: 'Leaderboards',
     IconName: 'tournament-leaderboard',
     navigateTo: 'TournamentLeaderboard',
-    navigationParams: { listType: LEADERBOARD_TABS.tournaments.name, uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
+    navigationParams: { listType: LEADERBOARD_TABS.tournaments.name, uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null }
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
     navigateTo: 'TutorialStartScreen',
-    navigationParams: { },
+    navigationParams: { }
   },
   {
     title: TOURNAMENT_SCHEDULE,
@@ -72,9 +72,9 @@ const dropDownData = [
     navigationParams: {
       uri: config.TOURNAMENT_SCHEDULE,
       title: 'Tournament Schedule',
-      showHeader: true,
-    },
-  },
+      showHeader: true
+    }
+  }
 ]
 
 const TournamentTabIcon = ({ imageUri }) => {
@@ -86,7 +86,7 @@ const TournamentTabIcon = ({ imageUri }) => {
       <CustomImage style={styles.TabImage} source={
         imageUri
           ? { uri: imageUri }
-          : images['image_all_active_icon']
+          : images.image_all_active_icon
       } />
     </View>
   )
@@ -107,11 +107,9 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
 
   const positionY = useSharedValue<number>(0)
-  const filtersContainerStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: positionY.value }]
-    }
-  })
+  const filtersContainerStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: positionY.value }]
+  }))
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -140,7 +138,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     if (title === TOURNAMENT_SCHEDULE) {
       trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TOURNAMENT_SCHEDULE_CLICKED, store.AuthStore, {
         userId: store.AuthStore.userId,
-        packVersion: PACK_VERSION,
+        packVersion: PACK_VERSION
       }, true, false)
     }
   }).current
@@ -182,24 +180,23 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const tabs = [{
     name: 'TAB1',
     list: filteredList,
-    label: tournamentTabsData?.tab1?.name || "All",
-    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab1?.imageUri} />,
-    showSpecialHighlights: true,
+    label: tournamentTabsData?.tab1?.name || 'All',
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab1?.imageUri} />
   }, {
     name: 'TAB2',
     list: satelliteList,
-    label: tournamentTabsData?.tab2?.name || "Satellites",
-    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab2?.imageUri} />,
+    label: tournamentTabsData?.tab2?.name || 'Satellites',
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab2?.imageUri} />
   }, {
     name: 'TAB3',
     list: nlpList,
-    label: tournamentTabsData?.tab3?.name || "Specials",
-    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab3?.imageUri} />,
+    label: tournamentTabsData?.tab3?.name || 'Specials',
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab3?.imageUri} />
   }, {
     name: 'TAB4',
     list: plsList,
-    label: tournamentTabsData?.tab4?.name || "Events",
-    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab4?.imageUri} />,
+    label: tournamentTabsData?.tab4?.name || 'Events',
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab4?.imageUri} />
   }]
 
   const renderPopover = () => (
@@ -243,12 +240,12 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
       const direction = newScrollYPosition > scrollYPosition.current ? 'up' : 'down'
 
-      if (direction === "up") {
+      if (direction === 'up') {
         if (isFiltersVisible.current) {
           isFiltersVisible.current = false
           positionY.value = withTiming(-FILTERS_CONTAINER_HEIGHT, { duration: FILTER_SHOW_HIDE_DURATION })
         }
-      } else if (direction === "down") {
+      } else if (direction === 'down') {
         if (!isFiltersVisible.current) {
           isFiltersVisible.current = true
           positionY.value = withTiming(0, { duration: FILTER_SHOW_HIDE_DURATION })
@@ -264,7 +261,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   }).current
 
   const AnimatedFilters = useMemo(() => (
-    <View style={styles.FiltersContainer} pointerEvents={"box-none"}>
+    <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
       <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
         <FilterButtonsNew
           filterDetails={store.HomeTourneysListStore.filterDetails}
@@ -272,7 +269,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
           filters={TOURNEY_FILTERS}
           eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
         />
-        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={ translate(`tourney.searchInputPlaceholder`)} />
+        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={ translate('tourney.searchInputPlaceholder')} />
       </Reanimated.View>
     </View>
   ), [isDark])
@@ -304,19 +301,19 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                 isFailed
                   ? (
                     <GenericErrorLottie
-                      detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                      actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      lottieSource={images['image_no_internet']}
+                      detail={translate('emptyStateMessages.noInternetAvailable')}
+                      actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                      lottieSource={images.image_no_internet}
                       isLottie={false}
                       isImage={true}
                       onPress={fetchTourneyList}
                     />
-                    ) : (
+                  )
+                  : (
                     <TourneyList
                       onScrollListener={onScrollListener}
                       tabFocused={props.navigation.isFocused()}
                       tourneyList={tab.list}
-                      showSpecialHighlights={tab.showSpecialHighlights}
                       onRefresh={onTourneyRefresh}
                       isRefreshing={isRefreshing}
                       isPlaceholderVisible={isLoading}
@@ -326,7 +323,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                       lobbyType={LOBBY_TYPE.TOURNEY}
                       isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
                     />
-                    )
+                  )
               }
             </>
           )}

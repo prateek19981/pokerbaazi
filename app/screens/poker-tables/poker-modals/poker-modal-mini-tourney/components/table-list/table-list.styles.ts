@@ -20,12 +20,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     opacity: 0.5,
-    width: MODAL_WIDTH,
+    width: MODAL_WIDTH
   } as ViewStyle,
 
   CardContainer: {
     flexDirection: 'row',
-    height: 40,
+    height: 40
   } as ViewStyle,
 
   HeaderContainer: {
@@ -34,27 +34,27 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black11,
     justifyContent: 'center',
     alignItems: 'center',
-    width: MODAL_WIDTH,
+    width: MODAL_WIDTH
   } as ViewStyle,
 
   ContentContainer: {
     flexGrow: 1,
     justifyContent: 'flex-start',
-    paddingBottom: 35,
+    paddingBottom: 35
   } as ViewStyle,
 
   TableCircle: {
     backgroundColor: colors.palette.black2A,
     borderRadius: 15,
     height: 18,
-    width: 38,
+    width: 56,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TablesTextContainer: {
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TableContentIcon: {
@@ -66,19 +66,19 @@ export const styles = StyleSheet.create({
   TableDetailsContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.3,
+    flex: 0.3
   } as ViewStyle,
 
   TableDetailsContainerPlayers: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.2,
+    flex: 0.2
   } as ViewStyle,
 
   TableDetailsContainerMinMax: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.4,
+    flex: 0.4
   } as ViewStyle,
 
   TableDetails: {
@@ -89,13 +89,13 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AmountBB: {
-    fontSize: 9,
+    fontSize: 9
   } as TextStyle,
 
   TableDetailsValues: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as ViewStyle,
 
   Arrow: {
@@ -107,25 +107,25 @@ export const styles = StyleSheet.create({
     padding: 3,
     transform: [{ rotate: '-45deg' }],
     borderBottomColor: colors.palette.white,
-    borderRightColor: colors.palette.white,
+    borderRightColor: colors.palette.white
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   MR5: {
     marginRight: 5,
     height: 12,
-    width: 12,
+    width: 12
   } as ImageStyle,
 
   Flex01: {
-    flex: 0.1,
+    flex: 0.1
   } as ViewStyle,
 
   H30: {
-    height: 30,
+    height: 30
   } as ViewStyle,
 
   EmptyList: {
@@ -133,33 +133,33 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.white,
-    marginVertical: 30,
+    marginVertical: 30
   } as TextStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   FlashListContentContainer: {
-    paddingBottom: 30,
+    paddingBottom: 30
   } as ViewStyle,
 
   TableHeaderText: {
     flex: 0.3,
     alignSelf: 'center',
-    marginLeft: 18,
+    marginLeft: 18
   } as TextStyle,
 
   TableHeaderTextPlayers: {
     flex: 0.2,
-    alignSelf: 'center',
+    alignSelf: 'center'
     // marginLeft: 18,
   } as TextStyle,
 
   TableHeaderTextMinMax: {
     flex: 0.4,
     alignSelf: 'center',
-    marginLeft: 18,
+    marginLeft: 18
   } as TextStyle
 
 })

@@ -181,4 +181,55 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountText: {
     color: colors.palette.white,
   } as TextStyle,
+
+  // Free roll
+
+  FreeRollListContainer: {
+    flex: 1,
+    marginTop: 0,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  ContentIcon: {
+    marginLeft: 16,
+  },
+
+  ContentValue: {
+    marginLeft: 8,
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    color: colors.tournamentSectionHeaderTextColor,
+  } as TextStyle,
+
+  Content: {
+    flexDirection: 'row',
+    marginTop: 8,
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    marginBottom: 8,
+  } as ViewStyle,
+
+  FinishedContainer: {
+    borderWidth: 1,
+    borderRadius: 8,
+    borderColor: colors.palette.greyC1C1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    height: 40,
+    marginTop: 12,
+    marginBottom: 200,
+    paddingHorizontal: 20,
+  } as ViewStyle,
+
+  FinishedText: {
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+  } as TextStyle,
+
+  FlashListEmptyView: {
+    marginTop: 50,
+  } as ViewStyle,
 })

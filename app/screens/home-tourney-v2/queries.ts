@@ -1,0 +1,230 @@
+import gql from 'graphql-tag'
+
+export const GET_TOURNEY_LIST = gql`
+query ListTournaments($Tab: Tab, $Category: [Category], $Format: [Format], $GameType: [GameType], $BuyIn: [BuyIn], $SortBy: SortBy ) {
+    listTournaments(params: { tab: $Tab, category: $Category, format: $Format, gameType: $GameType, buyIn: $BuyIn, sortBy: $SortBy, lobbyType: TOURNAMENT }) {
+        initTimeStamp
+        tournamentList {
+            ANNOUNCED {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            STARTING_NEXT {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            STARTING_LATER {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            STARTED {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            FINISHED {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            LATE_REG {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+            REGISTERED {
+                tourneyId
+                tourneyName
+                tourneyShortName
+                lateRegEndTime
+                bountyTournament
+                multiDay
+                buyIn
+                startTime
+                gameId
+                status
+                firstRankPrize
+                serverUrl
+                lobbyName
+                playerCount
+                winAmount
+                isEntryTicket
+                isPrizeTicket
+                prizeTicketsCount
+                timerTournament
+                parentTournamentId
+                featured
+                completionTime
+                isNGE
+                serverId
+            }
+        }
+    }
+}
+`
+
+export const GET_FINISHED_TOURNEY = gql`
+query ListTournaments($Tab: Tab, $BuyIn: [BuyIn], $Category: [Category], $LobbyType: LobbyType) {
+    listTournaments(params: { tab: $Tab, buyIn: $BuyIn, category: $Category, lobbyType: $LobbyType })
+    {
+      initTimeStamp
+      tournamentList {
+        FINISHED {
+            tourneyId
+            tourneyName
+            tourneyShortName
+            lateRegEndTime
+            bountyTournament
+            multiDay
+            buyIn
+            startTime
+            gameId
+            status
+            firstRankPrize
+            serverUrl
+            lobbyName
+            playerCount
+            winAmount
+            isEntryTicket
+            isPrizeTicket
+            prizeTicketsCount
+            timerTournament
+            parentTournamentId
+            featured
+            completionTime
+            isNGE
+            serverId
+        }
+    }
+  }
+}
+`

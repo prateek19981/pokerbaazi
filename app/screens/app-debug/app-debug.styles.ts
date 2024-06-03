@@ -159,4 +159,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     right: 20,
   },
 
+  MenuItemHeaderContainer: {
+    width: '100%',
+    backgroundColor: colors.inverseBlackWhiteColor,
+  } as ViewStyle,
+
+  MenuItemHeader: {
+    fontSize: 15,
+    fontFamily: fonts.bold,
+    color: colors.inverseWhiteBlackColor,
+    marginVertical: 10,
+    textAlign: 'center',
+  } as TextStyle,
+
 })

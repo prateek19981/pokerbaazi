@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
+import { TOURNEY_LIST_STATUS } from '@constants'
 
 interface GameTableTournamentHeaderProps {
   tourneyDetails: {
@@ -53,7 +54,7 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
     nextLevel,
     prizeAmount,
     entrants,
-    tourneyStatus,
+    status,
     lateRegAvailable,
     reEntries,
     largestStake,
@@ -76,13 +77,14 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
 
+  const isFinished = Number(status) === TOURNEY_LIST_STATUS.FINISHED
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
       '/' +
       convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
     : '-'
 
-  const formattedNextLevel = nextLevel
+  const formattedNextLevel = nextLevel && !isFinished
     ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
       '/' +
       convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
@@ -92,17 +94,17 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
   const lateRegValue = lateRegAvailable ? `Ends in ${lateRegEndTime}m` : 'Registration closed'
 
   const isBB = table?.isStackBB
-  const formattedLargestStake = largestStake
+  const formattedLargestStake = largestStake && !isFinished
     ? PokerGameUtils.getFormattedGameBalance(largestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
-  const formattedAverageStake = averageStake
+  const formattedAverageStake = averageStake && !isFinished
     ? PokerGameUtils.getFormattedGameBalance(averageStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
-  const formattedSmallestStake = smallestStake
+  const formattedSmallestStake = smallestStake && !isFinished
     ? PokerGameUtils.getFormattedGameBalance(smallestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
 
-  const tourneyBadge = Preset[tourneyStatus] || Preset[1]
+  const tourneyBadge = Preset[status] || Preset[1]
 
   return (
     <View style={styles.Container}>
@@ -120,12 +122,12 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
             <CustomFastText style={styles.InnerHeader}>Blinds up in</CustomFastText>
             <View style={styles.BlindsUpContainer}>
               <CustomFastText style={[styles.Contents, styles.BlindsUpText]}>
-                {nextLevelIn || '-'}
+                {!isFinished && nextLevelIn || '-'}
                 <CustomFastText style={[styles.Contents, styles.BlindsUpText, styles.BlindsUpMinuteText]}>
-                  {nextLevelIn ? 'm' : ''}
+                  {nextLevelIn && !isFinished ? 'm' : ''}
                 </CustomFastText>
               </CustomFastText>
-              {nextLevelIn && <Icon name={'arrow-up'} style={styles.Arrow} size={26} />}
+              {nextLevelIn && !isFinished ? <Icon name={'arrow-up'} style={styles.Arrow} size={26} /> : null}
             </View>
           </View>
           <View style={styles.NextLevelContainer}>
@@ -139,20 +141,22 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
             <CustomFastText style={[styles.Contents, styles.MyRank]}>{rank}</CustomFastText>
           </View>
           <View style={styles.PrizeAmtContainer}>
-            <CustomImage style={styles.CupImage} source={images['image_cup']} />
+            <CustomImage style={styles.CupImage} source={images.image_cup} />
             <CustomFastText style={[styles.Contents, styles.ContentValue, styles.PrizeText]}>{formatPrizeAmount}</CustomFastText>
           </View>
           <View style={styles.EntrantsContainer}>
             <CustomFastText style={styles.InnerHeader}>Entrants</CustomFastText>
             <CustomFastText style={styles.Contents}>{entrants || '-'}</CustomFastText>
-            {remainingPlayers ? (
-              <View style={styles.RemainingPlayersContainer}>
-                <CustomFastText style={styles.RemainingPlayerText}>
-                  {`${remainingPlayers} `}
-                  <CustomFastText style={styles.RemainingPlayerText}>Remaining</CustomFastText>
-                </CustomFastText>
-              </View>
-            ) : null}
+            {remainingPlayers
+              ? (
+                <View style={styles.RemainingPlayersContainer}>
+                  <CustomFastText style={styles.RemainingPlayerText}>
+                    {`${remainingPlayers} `}
+                    <CustomFastText style={styles.RemainingPlayerText}>Remaining</CustomFastText>
+                  </CustomFastText>
+                </View>
+              )
+              : null}
           </View>
         </View>
         <View style={styles.InnerContainer}>
@@ -166,9 +170,11 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
                 <CustomFastText style={[styles.Contents, styles.PD0, styles.LateRegTitle]}>{tourneyBadge.title}</CustomFastText>
               </View>
               {lateRegAvailable ? <CustomFastText style={[styles.Contents, styles.FS11]}>{lateRegValue}</CustomFastText> : null}
-              {isTourneyOnBreak ? (
-                <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>
-              ) : null}
+              {isTourneyOnBreak
+                ? (
+                  <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>
+                )
+                : null}
             </>
           </View>
           <View style={styles.EntrantsContainer}>
@@ -205,14 +211,14 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
         </View>
         <View style={styles.InnerContainer}>
           <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
-            <CustomImage style={styles.CupImagePrize} source={images['image_first_prize']} />
+            <CustomImage style={styles.CupImagePrize} source={images.image_first_prize} />
             <View>
               <CustomFastText style={styles.InnerHeader}>1st Prize</CustomFastText>
               <CustomFastText style={styles.Contents}>{`₹${convertNumberToCommasKLC(firstPrize, false, true, true)}`}</CustomFastText>
             </View>
           </View>
           <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
-            <CustomImage style={styles.CupImageNextPrize} source={images['image_next_prize']} />
+            <CustomImage style={styles.CupImageNextPrize} source={images.image_next_prize} />
             <View>
               <CustomFastText style={styles.InnerHeader}>
                 Next Prize

@@ -566,14 +566,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {gameState?.userSeated && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && splashThePotConfig?.isSplashEnabled && (
-          <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
-            <View style={styles.RightRowContainer}>
-              <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
-              <CustomText style={styles.MenuItemText}>Splash the POT</CustomText>
-            </View>
-          </CustomTouchableOpacity>
-        )}
+        {(gameState?.userSeated && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && splashThePotConfig?.isSplashEnabled && !activeTable?.isTourney)
+          ? (
+            <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
+              <View style={styles.RightRowContainer}>
+                <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
+                <CustomText style={styles.MenuItemText}>Splash the POT</CustomText>
+              </View>
+            </CustomTouchableOpacity>
+          )
+          : null}
 
         <Divider style={styles.Divider} />
 
@@ -654,7 +656,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     })
   }).current
 
-  const hide = useRef(async() => {
+  const hide = useRef(() => {
     gameMenuModalRef.current?.hide()
   }).current
 

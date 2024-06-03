@@ -27,8 +27,8 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
 
   const renderItem = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
-    const [, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
-    const isOpenTable = openTablesRoomIds.includes(item.tableId)
+    const tableNumber = table.newGameEngine ? item.id : typeof item.tableName === 'string' ? item.tableName.split('#')[1] : 0
+    const isOpenTable = table.newGameEngine ? openTablesRoomIds.includes(item.roomId) : openTablesRoomIds.includes(item.tableId)
 
     const isBB = table?.isStackBB
     const minStack = PokerGameUtils.getFormattedGameBalance(item.minStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')
@@ -54,7 +54,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         </View>
         <View style={styles.TableDetailsContainerMinMax}>
           <View style={styles.TableContentIcon}>
-            <CustomImage source={images['image_chips']} style={styles.MR5} />
+            <CustomImage source={images.image_chips} style={styles.MR5} />
             <CustomFastText style={styles.TableDetails}>
               {minStack}
               {isBB ? <CustomFastText style={[styles.TableDetails, styles.AmountBB]}>BB</CustomFastText> : null}

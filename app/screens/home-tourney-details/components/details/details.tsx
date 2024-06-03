@@ -11,14 +11,15 @@ import {
   Icon,
   LinearGradientProgress
 } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getFormattedDate, getMillis, getSplitDateTime, images } from '@utils'
 import { colors, useTheme } from '@theme'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 
 import { makeStyles } from './details.styles'
 import BreakLottie from '../../assets/alarm-clock.json'
 import { MainContainer } from '../main-container/main-container'
 import { DealMaking } from '../deal-making/deal-making'
+import { getTimeHeading } from '../../utils/helper'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -29,52 +30,35 @@ export interface DetailsScreenProps {
 
 const getInFormat = (value: number) => [String(value).length === 1 ? `0${value}` : value]
 
-const getTimeHeading = (status: number) => {
-  if ([0, 1].includes(status)) {
-    return 'Starting in'
-  } else if ([2, 3, 4, 7, 8].includes(status)) {
-    return 'Running since'
-  } else if ([5].includes(status)) {
-    return 'Finished since'
-  } else if ([6].includes(status)) {
-    return 'Cancelled'
-  }
-  return ''
-}
-
 const singularCheck = (check: boolean) => (check ? 's' : '')
 
-const BlindStructureView = ({ styles, colors, onPress }) => {
-  return (
-    <CustomTouchableOpacity onPress={onPress}>
-      <CustomShadowedView style={styles.BlindStructureContainer}>
-        <View style={styles.SatelliteToNameContainer}>
-          <CustomImage source={images.image_blind_structure} style={styles.BlindStructureImage} />
-          <CustomFastText style={styles.BlindStructureText}>Blind Structure</CustomFastText>
-        </View>
-        <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.inverseBlackWhiteColor} />
-      </CustomShadowedView>
-    </CustomTouchableOpacity>
-  )
-}
+const BlindStructureView = ({ styles, colors, onPress }) => (
+  <CustomTouchableOpacity onPress={onPress}>
+    <CustomShadowedView style={styles.BlindStructureContainer}>
+      <View style={styles.SatelliteToNameContainer}>
+        <CustomImage source={images.image_blind_structure} style={styles.BlindStructureImage} />
+        <CustomFastText style={styles.BlindStructureText}>Blind Structure</CustomFastText>
+      </View>
+      <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.inverseBlackWhiteColor} />
+    </CustomShadowedView>
+  </CustomTouchableOpacity>
+)
 
-const SatelliteToComponent = ({ tourney, styles, onPress }) => {
-  return (
-    <CustomTouchableOpacity  onPress={() => onPress(tourney)}>
-      <CustomShadowedView style={styles.SatelliteToContainer}>
-        <View style={styles.SatelliteToNameContainer}>
-          <CustomImage source={images.image_satellite_icon} style={styles.SatelliteToImage} />
-          <CustomFastText numberOfLines={1} style={styles.LinkText}>
-            Satellite to <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>{tourney?.tourneyName}</CustomFastText>
-          </CustomFastText>
-        </View>
-        <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.palette.orange43} />
-      </CustomShadowedView>
-    </CustomTouchableOpacity>
-  )
-}
+const SatelliteToComponent = ({ tourney, styles, onPress }) => (
+  <CustomTouchableOpacity  onPress={() => onPress(tourney)}>
+    <CustomShadowedView style={styles.SatelliteToContainer}>
+      <View style={styles.SatelliteToNameContainer}>
+        <CustomImage source={images.image_satellite_icon} style={styles.SatelliteToImage} />
+        <CustomFastText numberOfLines={1} style={styles.LinkText}>
+          Satellite to <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>{tourney?.tourneyName}</CustomFastText>
+        </CustomFastText>
+      </View>
+      <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.palette.orange43} />
+    </CustomShadowedView>
+  </CustomTouchableOpacity>
+)
 
-const UNLIMITED_TEXT = `Allowed`
+const UNLIMITED_TEXT = 'Allowed'
 
 const getCurrentLevel = (status: number, currentLevel: string, stakeDetails: any) => {
   const currentLevelLabel = [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status) ? 'Starting Level' : 'Current Level'
@@ -98,7 +82,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourneyDetails } = props
+  const { tourneyDetails, tourney } = props
 
   const {
     rebuyInCount,
@@ -121,6 +105,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
     tourneyMaxEntries,
     tournamentMinPlayers,
     isTourneyOnBreak = false,
+    stakeDetails
   } = tourneyDetails || {}
 
   const bigBlind = currentLevel ? Number(currentLevel.split('/')[1]) : 0
@@ -136,9 +121,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   const averageStackFormatted = averageStake ? convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-' : '-'
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(status)
-  let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
+  const startTime = tourney.isNGE ? tourneyStartTime : getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+  let timeDifference = getDateDiffInMilliseconds(Date.now(), startTime)
+
   if (isTourneyFinished) {
-    timeDifference = getDateDiffInMilliseconds(getMillis(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
+    const endTimeMillis = tourney.isNGE ? tourneyEndTime : getMillis(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    timeDifference = getDateDiffInMilliseconds(endTimeMillis, Date.now())
   }
   const [remainsDays, remainsHours, remainsMinutes] = (tourneyStartTime || tourneyEndTime)
     ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
@@ -155,13 +143,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   const onParentTourneyPress = useRef((tourney: TourneyType) => {
     const pushAction = StackActions.push('HomeTourneyDetails', {
       tourney: {
-        status: tourney.status,
+        status: status,
         tourneyId: tourney.tourneyId,
         serverId: tourney.serverId,
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
-        tourneyShortName: tourney.tourneyShortName,
+        tourneyShortName: tourney.tourneyShortName
       }
     })
     navigation.dispatch(pushAction)
@@ -172,13 +160,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   if (lateRegAvailable) {
     timeTitleValue = `${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
     if ([0, 1].includes(tourneyStatus) || (tourneyStatus === 9 && status === 1)) {
-      timeTitle = `Late registration available for `
+      timeTitle = 'Late registration available for '
     } else {
-      timeTitle = `Late reg ending in `
+      timeTitle = 'Late reg ending in '
     }
   } else if (status === 5) {
-    timeTitle = `Finished on `
-    timeTitleValue = `${tourneyEndTime}`
+    timeTitle = 'Finished on '
+    const endTime = tourney.isNGE ? getFormattedDate(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm) : tourneyEndTime
+    timeTitleValue = `${endTime}`
   } else {
     timeTitle = 'Late registration closed'
   }
@@ -201,9 +190,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
     return ''
   }
 
-  const onBlindStructurePress = useRef(() => {
-    navigation.navigate('HomeTourneyBlindsModal', { stakeDetails: tourneyDetails.stakeDetails })
-  }).current
+  const onBlindStructurePress = () => {
+    navigation.navigate('HomeTourneyBlindsModal', { stakeDetails })
+  }
 
   const TimeContainer = () => {
 
@@ -221,60 +210,62 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
 
     return (
       <CustomShadowedView style={styles.TimeContainer}>
-        {isSng ? (
-          <View style={styles.ProgressContainer}>
-            <LinearGradientProgress
-              width={Device.screenWidth - 80}
-              progress={sngProgress}
-              startColor={colors.palette.orangeE62}
-              endColor={colors.palette.red103}
-            />
-            <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-              <CustomFastText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomFastText>
-              <CustomFastText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomFastText>
-            </View>
-          </View>
-        ) : (
-          <View style={styles.TimeContentContainer}>
-            <CustomFastText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomFastText>
-            <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
-              <View style={styles.TimeItem}>
-                <CustomFastText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomFastText>
-                <CustomFastText style={styles.TimeName}>DAYS</CustomFastText>
-              </View>
-              <View style={styles.TimeItem}>
-                <CustomFastText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomFastText>
-                <CustomFastText style={styles.TimeName}>HOURS</CustomFastText>
-              </View>
-              <View style={styles.TimeItem}>
-                <CustomFastText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomFastText>
-                <CustomFastText style={styles.TimeName}>MINUTES</CustomFastText>
+        {isSng
+          ? (
+            <View style={styles.ProgressContainer}>
+              <LinearGradientProgress
+                width={Device.screenWidth - 80}
+                progress={sngProgress}
+                startColor={colors.palette.orangeE62}
+                endColor={colors.palette.red103}
+              />
+              <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+                <CustomFastText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomFastText>
+                <CustomFastText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomFastText>
               </View>
             </View>
-            <View style={styles.TimeBottomContainer}>
-              <View style={styles.TimeCircleRed} />
-              <CustomFastText style={styles.TimeTitle}>
-                {timeTitle}
-                <CustomFastText style={[styles.TimeTitle, styles.TimeSubTitle]}>{timeTitleValue}</CustomFastText>
-              </CustomFastText>
+          )
+          : (
+            <View style={styles.TimeContentContainer}>
+              <CustomFastText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomFastText>
+              <View testID={'games-lobby-tournaments-details-time-starts-in'} style={styles.RowContainer}>
+                <View style={styles.TimeItem}>
+                  <CustomFastText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomFastText>
+                  <CustomFastText style={styles.TimeName}>DAYS</CustomFastText>
+                </View>
+                <View style={styles.TimeItem}>
+                  <CustomFastText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomFastText>
+                  <CustomFastText style={styles.TimeName}>HOURS</CustomFastText>
+                </View>
+                <View style={styles.TimeItem}>
+                  <CustomFastText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomFastText>
+                  <CustomFastText style={styles.TimeName}>MINUTES</CustomFastText>
+                </View>
+              </View>
+              <View style={styles.TimeBottomContainer}>
+                <View style={styles.TimeCircleRed} />
+                <CustomFastText style={styles.TimeTitle}>
+                  {timeTitle}
+                  <CustomFastText style={[styles.TimeTitle, styles.TimeSubTitle]}>{timeTitleValue}</CustomFastText>
+                </CustomFastText>
+              </View>
             </View>
-          </View>
-        )}
+          )}
         {!isTourneyFinished
           ? <View style={styles.RowContainer}>
-              <View style={styles.TimeSecondItem}>
-                <CustomFastText style={styles.TextMinion}>{currentLevelLabel}</CustomFastText>
-                <CustomFastText style={styles.TextParagraph}>{`${currentLevelSmallBlind}/${currentLevelBigBlind}`}</CustomFastText>
-              </View>
-              <View style={styles.TimeSecondItem}>
-                <CustomFastText style={styles.TextMinion}>Blinds Up</CustomFastText>
-                <CustomFastText style={styles.TextParagraph}>{blindsUp} min</CustomFastText>
-              </View>
-              <View style={styles.TimeSecondItem}>
-                <CustomFastText style={styles.TextMinion}>Late Registration</CustomFastText>
-                <CustomFastText style={styles.TextParagraph}>{lateRegValue}</CustomFastText>
-              </View>
+            <View style={styles.TimeSecondItem}>
+              <CustomFastText style={styles.TextMinion}>{currentLevelLabel}</CustomFastText>
+              <CustomFastText style={styles.TextParagraph}>{`${currentLevelSmallBlind}/${currentLevelBigBlind}`}</CustomFastText>
             </View>
+            <View style={styles.TimeSecondItem}>
+              <CustomFastText style={styles.TextMinion}>Blinds Up</CustomFastText>
+              <CustomFastText style={styles.TextParagraph}>{blindsUp} min</CustomFastText>
+            </View>
+            <View style={styles.TimeSecondItem}>
+              <CustomFastText style={styles.TextMinion}>Late Registration</CustomFastText>
+              <CustomFastText style={styles.TextParagraph}>{lateRegValue}</CustomFastText>
+            </View>
+          </View>
           : null
         }
       </CustomShadowedView>
@@ -284,7 +275,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
 
     const rebuyText = (reBuyInCount && rebuyEndLevel)
       ? `${reBuyInCount} till level ${rebuyEndLevel}`
-      : `No`
+      : 'No'
 
     return (
       <CustomShadowedView style={styles.SecondCardContainer}>
@@ -303,52 +294,60 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
           <View style={styles.ContainerItemsFlexEnd}>
             <CustomFastText style={styles.TextParagraph}>
               {startingStackFormatted}
-              {startingStackBB >= 0 ? (
-                <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB]}>
-                  {` (${startingStackBB}`}
-                  <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB, styles.TextParagraphBB]}>{`BB`}</CustomFastText>
-                  {`)`}
-                </CustomFastText>
-              ) : ''}
+              {startingStackBB >= 0
+                ? (
+                  <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB]}>
+                    {` (${startingStackBB}`}
+                    <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB, styles.TextParagraphBB]}>{'BB'}</CustomFastText>
+                    {')'}
+                  </CustomFastText>
+                )
+                : ''}
             </CustomFastText>
           </View>
           <View style={styles.InsertView} />
           <View style={styles.ContainerItemsFlexStart}>
             <CustomFastText style={styles.TextParagraph}>
               {averageStackFormatted}
-              {averageStackBB >= 0 ? (
-                <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB]}>
-                  {` (${averageStackBB}`}
-                  <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB, styles.TextParagraphBB]}>{`BB`}</CustomFastText>
-                  {`)`}
-                </CustomFastText>
-              ) : ''}
+              {averageStackBB >= 0
+                ? (
+                  <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB]}>
+                    {` (${averageStackBB}`}
+                    <CustomFastText style={[styles.TextParagraph, styles.TextParagraphChipStackBB, styles.TextParagraphBB]}>{'BB'}</CustomFastText>
+                    {')'}
+                  </CustomFastText>
+                )
+                : ''}
             </CustomFastText>
           </View>
         </View>
-        {!isTourneyFinished ? (
-          <View style={styles.BreakInContainer}>
-            <CustomFastText style={[styles.TextMinion, styles.BreakLabelText]}>Break In</CustomFastText>
-            <View style={styles.RowContainerCentered}>
-              <CustomLottieView
-                style={styles.AlarmClockImage}
-                source={BreakLottie}
-                loop={isTourneyOnBreak}
-                autoPlay={isTourneyOnBreak}
-                speed={0.2}
-              />
-              {isTourneyOnBreak ? (
-                <View style={styles.BreakTextContainer}>
-                  <CustomFastText style={[styles.TextParagraph, styles.BreakText]}>Tournament is on break</CustomFastText>
-                </View>
-              ) : (
-                <CustomFastText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomFastText>
-              )}
+        {!isTourneyFinished
+          ? (
+            <View style={styles.BreakInContainer}>
+              <CustomFastText style={[styles.TextMinion, styles.BreakLabelText]}>Break In</CustomFastText>
+              <View style={styles.RowContainerCentered}>
+                <CustomLottieView
+                  style={styles.AlarmClockImage}
+                  source={BreakLottie}
+                  loop={isTourneyOnBreak}
+                  autoPlay={isTourneyOnBreak}
+                  speed={0.2}
+                />
+                {isTourneyOnBreak
+                  ? (
+                    <View style={styles.BreakTextContainer}>
+                      <CustomFastText style={[styles.TextParagraph, styles.BreakText]}>Tournament is on break</CustomFastText>
+                    </View>
+                  )
+                  : (
+                    <CustomFastText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomFastText>
+                  )}
+              </View>
             </View>
-          </View>
-        ) : (
-          <View style={styles.BreakInContainer} />
-        )}
+          )
+          : (
+            <View style={styles.BreakInContainer} />
+          )}
         <View style={styles.RowContainer}>
           <View style={styles.ContainerItemsFlexEnd}>
             <CustomFastText style={styles.TextMinion}>Re-entries/Re-buys</CustomFastText>

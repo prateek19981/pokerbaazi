@@ -186,6 +186,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
       ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - userJoinedLobbies: ${reconnectSwitchTables}, retryCount:${retryCount}`)
       const response = yield Api.getUserJoinedRooms()
       const { uniqueLobbyNames, userJoinedLobbies, userJoinedTables } = response.msg
+      // console.log('getUserJoinedRooms', response.msg)
       roomManager.getAllRooms().forEach((room) => {
         if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})

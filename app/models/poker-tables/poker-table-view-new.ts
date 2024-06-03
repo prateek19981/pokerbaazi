@@ -47,7 +47,8 @@ const pokerTableProps = {
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false),
   coinTypeId: types.optional(types.integer, COIN_TYPE.CASH),
-  numberOfSeats: types.number
+  numberOfSeats: types.number,
+  tourneyInfo: types.frozen<any>({})
 }
 
 const pokerTableInstances = () => ({
@@ -81,7 +82,8 @@ const pokerTableInitState = () => ({
 
   isTableExiting: false,
   isDetached: false,
-  pingDisconnect: false
+  pingDisconnect: false,
+  tourneyLobby: {}
 })
 
 const pokerTableGameState = (self: any) => ({
@@ -393,6 +395,9 @@ const pokerTableModelHooks = (self): ModelActions => ({
             self.room.setUserList([])
           } else if ([TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID].includes(data.code)) {
             self.closeTable()
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_TABLE_SHIFT) {
+            self.room.setUserList([])
+            self.setReplacingTable(true)
           }
 
           self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
@@ -697,6 +702,51 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   },
 
+  tableShift: function (data) {
+    try {
+      ErrorHandler.addBreadcrumb(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, blocksReady: ${self.blocksReady}, data:${data && JSON.stringify(data)}`)
+
+      if (data.roomId !== self.roomId) {
+        ErrorHandler.addBreadcrumb(`TableStore::tableShift - Changing room from ${self.roomId} to ${data.roomId}`)
+        // Cleaning the previous game state
+        const gameState = self.room.gameState
+        gameState.replaceZoomGameState()
+        roomManager.replaceRoomUsingId(data.previousTableName, data.roomId)
+
+        // Creating new game state
+        self.roomId = data.roomId
+      }
+
+      const serverAddress = data.serverAddress.split(';')[0]
+
+      if (serverAddress !== self.serverAddress) {
+        ErrorHandler.addBreadcrumb(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, Changing server from ${self.serverAddress} to ${data.serverAddress}`)
+        const prevSeatId = self.room.previousUserSeatId ?? 0
+        self.serverAddress && self.destroyConnector()
+
+        // initializing new server and connecting
+        self.serverAddress = data.serverAddress
+        self.room.previousUserSeatId = prevSeatId
+
+        self.initializeConnector()
+        self.setConnectStatus(CONNECT_STATUS.NONE)
+
+      }
+
+      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+      self.setReplacingTable(false)
+      self.setInitialized(false)
+      self.setConnectStatus(CONNECT_STATUS.NONE)
+
+      if (self.replacingTableData) {
+        self.replacingTableData = null
+      }
+
+    } catch (e) {
+      ErrorHandler.log(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)
+    }
+  },
+
   connect: flow(function *(joinRoom = false) {
     try {
       ErrorHandler.addBreadcrumb(`TableStore::connect - roomId: ${self.serverAddress}|${self.roomId}, joinRoom: ${joinRoom}`)
@@ -940,7 +990,12 @@ const pokerTableSetActions = (self) => ({
 
   setPingDisconnect: (value: boolean): void => {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
+  },
+
+  setTourneyLobby: (tourneyInfo): void => {
+    self.tourneyLobby = tourneyInfo
   }
+
 })
 
 const pokerTableEventActions = (self) => ({
@@ -989,6 +1044,8 @@ const pokerTableEventActions = (self) => ({
           uniquePlayerId: self.sitOutRefId
         })
       }
+    } else if (self.isTourney) {
+      return await self.c.userSitOut(false, 2, null, self.roomId)
     } else {
       const currentUser = self.room.userList.find((user) => user.username === sfsLoginDetails.username)
       if (currentUser?.stake === 0 || (self.isTableAllInFold && currentUser?.stake < self.room?.roomProperties?.minbuyin)) {

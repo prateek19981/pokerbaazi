@@ -12,7 +12,7 @@ interface TableMissionsProgressButtonProps {
   sharedComponents: any
 }
 
-const TableMissionsProgressButtonComponent = observer((props:any) => {
+const TableMissionsProgressButtonComponent = observer((props: any) => {
   const { table, sharedComponents } = props
   const store = useStores()
   const circleRef = useRef(null)
@@ -56,7 +56,7 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
     }
   }
 
-  const showProgressView = (missionAchieved? : boolean) => {
+  const showProgressView = (missionAchieved?: boolean) => {
     previousTimeout?.current && clearTimeout(previousTimeout?.current)
     const cardVariant = missionAchieved ? MISSIONS_TABLE_CARD_TYPES.CONGRATS : MISSIONS_TABLE_CARD_TYPES.PROGRESS
     if (store.PokerTables?.activeTable?.id === table.id) {
@@ -78,11 +78,37 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
   /* issue getting the tournament buyin amount in table, gettting here instead */
   const getTourneyBuyInAmount = async () => {
     let tournamentBuyInAmount = 0
-    if (table?.c?.gameState?.isSng || table?.c?.gameState?.isTourney) {
-      const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
-      tournamentBuyInAmount = data?.data?.tourneyDetails?.tournamentBuyInAmount || 0
+    try {
+      if (table?.c?.gameState?.isSng || table?.c?.gameState?.isTourney) {
+        // get data from NGE tourney lobby
+        if (table.newGameEngine) {
+          const table = store.PokerTables.activeTable
+          let tourneyInfo
+          if (!table?.tourneyLobby?.tourneyId) {
+            tourneyInfo = await table?.c.getTourneyLobby()
+            if (tourneyInfo.tourneyId) {
+              table.setTourneyLobby(tourneyInfo)
+            } else {
+              return 0
+            }
+          } else {
+            tourneyInfo = table.tourneyLobby
+          }
+          const tourneyLobby = tourneyInfo ? store.HomeTourneyDetailsV2.createTourney(`poker-table-${table.id}`, tourneyInfo) : null
+          const data = await tourneyLobby?.getTableMiniTourneyDetails()
+          tournamentBuyInAmount = data?.tourneyDetails?.tournamentBuyInAmount || 0
+          const gameName = data?.data?.tourneyDetails?.tourneyName
+          table?.c?.fireAnimationEvent('table-details-set-data', { gameName })
+          table?.c?.gameState.setState({ gameName })
+        } else {
+          const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
+          tournamentBuyInAmount = data?.data?.tourneyDetails?.tournamentBuyInAmount || 0
+        }
+      }
+      return tournamentBuyInAmount
+    } catch (e) {
+      return tournamentBuyInAmount
     }
-    return tournamentBuyInAmount
   }
   const calculateAndRenderMission = async (nextMission: boolean = false) => {
     if (!missionsEnabled || !table.userSeated || store.UserStore.getActiveTargetOnTable(table?.roomId)) {
@@ -147,10 +173,10 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
   }
 
   return (
-   <CustomView style={styles.MainContainer}>
+    <CustomView style={styles.MainContainer}>
       <CustomPressable onPress={onMissionButtonPress} animated={true}
-      style={[styles.Container, isAllinOrSuperHoldem && styles.AllInContainer]} >
-         <CircularProgress
+        style={[styles.Container, isAllinOrSuperHoldem && styles.AllInContainer]} >
+        <CircularProgress
           ref={circleRef}
           size={21}
           width={3}
@@ -159,13 +185,11 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
           tintColor={colors.palette.orange7F}
           backgroundColor={colors.palette.yellow52C}
           defaultDuration={0}
-         />
-        <CustomImage style={styles.Button} source={images['image_missions_target_icon']} height={24} width={24} />
+        />
+        <CustomImage style={styles.Button} source={images.image_missions_target_icon} height={24} width={24} />
       </CustomPressable>
     </CustomView>
   )
 })
 
-export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsProgressButtonProps> = observer((props) => {
-  return <TableMissionsProgressButtonComponent {...props} />
-})
+export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsProgressButtonProps> = observer((props) => <TableMissionsProgressButtonComponent {...props} />)

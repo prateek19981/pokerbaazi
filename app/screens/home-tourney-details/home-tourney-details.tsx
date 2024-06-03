@@ -1,5 +1,5 @@
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
-import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets } from '@constants'
+import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -98,10 +98,13 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const screenId = useMemo(() => `tourney-details-screen-${Date.now()}`, [])
 
-  const tourneyDetails = store.HomeTourneysDetails.createTourney(screenId, tourney)
+  const { isNGE = false } = tourney
+
+  const tourneyDetails = isNGE ? store.HomeTourneyDetailsV2.createTourney(screenId, tourney) : store.HomeTourneysDetails.createTourney(screenId, tourney)
 
   const {
     tourneyStatus,
+    status,
     buyIn,
     isUserRegistered,
     description,
@@ -111,10 +114,13 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     isBonusChipsAllowed,
     isSng,
     isTourneyOnBreak = false,
-    parentTourneyDetails = []
+    parentTourneyDetails = [],
+    playerEntriesList,
+    stakeDetails,
+    tourneyDetails: details
   } = tourneyDetails || {}
 
-  const [isFetchingData, setFetchingData] = useState(true)
+  const [isFetchingData, setFetchingData] = useState(false)
 
   const shouldShowTicketAvailability =
     ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
@@ -137,6 +143,15 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
+  const getTourneyDetails = useRef(async () => {
+    setFetchingData(true)
+    if (isNGE && !tourneyDetails.connected) {
+      await tourneyDetails.initializeConnector()
+    }
+    await tourneyDetails.getTourneyDetails()
+    setFetchingData(false)
+  }).current
+
   useFocusEffect(
     useCallback(() => {
       const userBalanceHandler = async (): Promise<void> => {
@@ -144,7 +159,8 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
           unsubscribeBalance.current = await store.AuthStore.getUserBalance()
         }
       }
-      userBalanceHandler().then()
+      isNGE ?? userBalanceHandler().then()
+      isNGE ?? getTourneyDetails()
       return (): void => {
         unsubscribeBalance.current?.()
       }
@@ -152,7 +168,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   )
 
   const closeCommonModal = (): void => {
-    tourneyDetails.setRegMessage()
+    tourneyDetails.resetRegMessage()
     commonModal.current?.hide()
   }
 
@@ -169,9 +185,14 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyDetails.regMessage])
 
-  const navigateToTableNavigator = (table: any = null): void => {
-    const openTableIds = [
-      table && {
+  const navigateToTableNavigator = (table?) => {
+    if (isNGE) {
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [table],
+        disableAnimation: true
+      })
+    } else {
+      const openTableIds = [table && {
         id: table.id,
         roomId: table.roomId,
         serverId: table.serverId,
@@ -182,9 +203,9 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
         gameId: table.gameId,
         gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
         numberOfSeats: table.numberOfSeats
-      }
-    ]
-    GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
+      }]
+      GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
+    }
   }
 
   const sendFirebaseEvent = (eventName: string): void => {
@@ -234,13 +255,17 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
       }
 
       case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
-        const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-        const tableInfo = await tourneyDetails.joinMyTable(tourney.gameType, store.AuthStore.userNickname)
-        const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
-        if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-          navigateToTableNavigator(tableInfo)
+        if (!isNGE) {
+          const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+          const tableInfo = await tourneyDetails.joinMyTable(tourney.gameType, store.AuthStore.userNickname)
+          const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
+          if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+            navigateToTableNavigator(tableInfo)
+          } else {
+            GameLobbyUtils.showAlert()
+          }
         } else {
-          GameLobbyUtils.showAlert()
+          tourneyDetails.joinMyTable()
         }
         break
       }
@@ -259,24 +284,28 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyStatus])
 
-  const getTourneyDetails = useRef(async () => {
-    setFetchingData(true)
-    await tourneyDetails.getTourneyDetails()
-    setFetchingData(false)
+  if (!isNGE) {
+    useEffect(() => {
+      if (tourney && store.isLobbyConnected) {
+        getTourneyDetails()
+      }
+    }, [tourney, store.isLobbyConnected])
+  } else {
+    useEffect(() => {
+      if (tourney) {
+        getTourneyDetails()
+      }
+    }, [tourney])
+  }
+
+  useEffect(() => () => {
+    const HomeTourneysDetails = isNGE ? store.HomeTourneyDetailsV2 : store.HomeTourneysDetails
+    HomeTourneysDetails.removeTourney(tourney, screenId)
+  }, [])
+
+  const onTabPress = useRef(() => {
+    tourneyDetails.getTourneyDetails()
   }).current
-
-  useEffect(() => {
-    if (tourney && store.isLobbyConnected) {
-      getTourneyDetails()
-    }
-  }, [tourney, store.isLobbyConnected])
-
-  useEffect(
-    () => (): void => {
-      store.HomeTourneysDetails.removeTourney(tourney?.tourneyId, screenId)
-    },
-    []
-  )
 
   return (
     <>
@@ -308,6 +337,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
                   showMainSatelliteNudge={showMainSatelliteNudge}
                   tourneyDetails={tourneyDetails}
                   openTable={openTable}
+                  onTabPress={onTabPress}
                   {...props}
                 />
                 <Footer

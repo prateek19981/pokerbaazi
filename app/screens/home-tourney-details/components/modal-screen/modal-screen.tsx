@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent,
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { GameVariants, LOBBY_TYPE } from '@constants'
+import { GameVariants, LOBBY_TYPE, REGISTER_ACTION, TourneyType } from '@constants'
 import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
 
 import { makeStyles } from './modal-screen.styles'
@@ -83,7 +83,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
 
   const register = async (): Promise<void> => {
     setButtonDisabled(true)
-    const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
+    const action = isUserRegistered ? REGISTER_ACTION.UNREGISTER : REGISTER_ACTION.REGISTER
     setLoading(true)
     trackCustomEventFirebase(isUserRegistered ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
       store.AuthStore,
@@ -99,8 +99,8 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
       }
     )
     const result = await tourneyDetails?.setTourneyRegistration(action, tourney.gameType, authDetails.userNickname)
-    if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
-      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
+    if (!isUserRegistered && result?.success) {
+      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
     hide()
     setLoading(false)

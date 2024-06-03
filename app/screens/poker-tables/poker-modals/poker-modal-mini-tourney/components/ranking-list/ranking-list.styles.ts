@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { MODAL_WIDTH } from '../../../constants'
 import { Device } from '@baazi-games/rn-utils-device'
+import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -61,7 +62,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor
+    backgroundColor: colors.modalBackgroundColor,
+    paddingBottom: ITEM_HEIGHT
   } as ViewStyle,
 
   FlashListContentContainer: {

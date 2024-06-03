@@ -34,28 +34,28 @@ const customProps = {
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
   dropDownHeight: 135,
-  dropDownWidth: 180,
+  dropDownWidth: 180
 }
 
 const dropDownData = [
   {
-    title: `My Sit & Go's`,
+    title: 'My Sit & Go\'s',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
-    navigationParams: { lobbyType: LOBBY_TYPE.SNG, uri: '' },
+    navigationParams: { lobbyType: LOBBY_TYPE.SNG, uri: '' }
   },
   {
     title: 'What is a Sit & Go?',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: config.HOW_TO_PLAY_SNG },
+    navigationParams: { uri: config.HOW_TO_PLAY_SNG }
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: "TutorialStartScreen",
-    navigationParams: { },
-  },
+    navigateTo: 'TutorialStartScreen',
+    navigationParams: { }
+  }
 ]
 
 const SNGTabIcon = ({ imageUri }) => {
@@ -64,7 +64,7 @@ const SNGTabIcon = ({ imageUri }) => {
 
   return (
     <View style={styles.TabView}>
-      <CustomImage style={styles.TabImage} source={imageUri || images['image_all_active_icon']} />
+      <CustomImage style={styles.TabImage} source={imageUri || images.image_all_active_icon} />
     </View>
   )
 }
@@ -113,8 +113,8 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
       navigation.dispatch((state) =>
         CommonActions.reset({
           ...state,
-          history: [],
-        }),
+          history: []
+        })
       )
       navigation.navigate('LobbyNavigator')
     }
@@ -129,20 +129,20 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
       name: 'TAB1',
       list: filteredList,
       label: 'All',
-      image: <SNGTabIcon imageUri={images.image_game_cards} />,
+      image: <SNGTabIcon imageUri={images.image_game_cards} />
     },
     {
       name: 'TAB2',
       list: headsUpList,
       label: '1 v 1',
-      image: <SNGTabIcon imageUri={images.image_sng_heads_up_icon} />,
+      image: <SNGTabIcon imageUri={images.image_sng_heads_up_icon} />
     },
     {
       name: 'TAB3',
       list: multiwayList,
       label: 'Multi-Way',
-      image: <SNGTabIcon imageUri={images.image_sng_multi_way_icon} />,
-    },
+      image: <SNGTabIcon imageUri={images.image_sng_multi_way_icon} />
+    }
   ]
 
   useFocusEffect(
@@ -151,7 +151,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
       if (store.isLobbyConnected) {
         fetchTourneyList(false)
       }
-    }, [store.isLobbyConnected]),
+    }, [store.isLobbyConnected])
   )
 
   useEffect(() => {
@@ -213,7 +213,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           Animated.timing(translateY, {
             toValue: -FILTERS_CONTAINER_HEIGHT,
             useNativeDriver: true,
-            duration: 500,
+            duration: 500
           }).start()
         }
       } else if (direction === 'down') {
@@ -222,7 +222,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           Animated.timing(translateY, {
             toValue: 0,
             useNativeDriver: true,
-            duration: 500,
+            duration: 500
           }).start()
         }
       }
@@ -255,7 +255,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        title={onlyCompleted ? `Completed SNG's` : customProps.title}
+        title={onlyCompleted ? 'Completed SNG\'s' : customProps.title}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
       />
@@ -267,29 +267,31 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           {...props}
           renderScreen={(props, tab) => (
             <>
-              {isFailed ? (
-                <GenericErrorLottie
-                  detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                  actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                  lottieSource={images['image_no_internet']}
-                  isLottie={false}
-                  isImage={true}
-                  onPress={fetchTourneyList}
-                />
-              ) : (
-                <SngList
-                  list={tab.list}
-                  registeredTourneyList={registeredTourneyList}
-                  onRefresh={onTourneyRefresh}
-                  isRefreshing={isRefreshing}
-                  isPlaceholderVisible={isLoading}
-                  onScrollListener={onScrollListener}
-                  tabFocused={props.navigation.isFocused()}
-                  banners={sngBanners}
-                  onlyCompleted={onlyCompleted}
-                  listType={GAME_LIST_TYPE.SIT_AND_GO}
-                />
-              )}
+              {isFailed
+                ? (
+                  <GenericErrorLottie
+                    detail={translate('emptyStateMessages.noInternetAvailable')}
+                    actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                    lottieSource={images.image_no_internet}
+                    isLottie={false}
+                    isImage={true}
+                    onPress={fetchTourneyList}
+                  />
+                )
+                : (
+                  <SngList
+                    list={tab.list}
+                    registeredTourneyList={registeredTourneyList}
+                    onRefresh={onTourneyRefresh}
+                    isRefreshing={isRefreshing}
+                    isPlaceholderVisible={isLoading}
+                    onScrollListener={onScrollListener}
+                    tabFocused={props.navigation.isFocused()}
+                    banners={sngBanners}
+                    onlyCompleted={onlyCompleted}
+                    listType={GAME_LIST_TYPE.SIT_AND_GO}
+                  />
+                )}
             </>
           )}
         />

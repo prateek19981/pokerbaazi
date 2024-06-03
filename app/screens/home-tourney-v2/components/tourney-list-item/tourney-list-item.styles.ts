@@ -1,0 +1,312 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
+
+export const TOURNEY_CARD_HEIGHT = 134
+export const TOURNEY_CARD_TOP_HEIGHT = 106
+export const TOURNEY_CARD_BOTTOM_HEIGHT = TOURNEY_CARD_HEIGHT - TOURNEY_CARD_TOP_HEIGHT
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  CardContainer: {
+    marginHorizontal: 16,
+    marginVertical: 8,
+    height: TOURNEY_CARD_HEIGHT,
+    backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  CardTopContainer: {
+    height: TOURNEY_CARD_TOP_HEIGHT,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  CardTopContainerNoBottom: {
+    borderRadius: 16,
+    borderCurve: 'continuous'
+  } as ViewStyle,
+
+  TournamentImage: {
+    marginTop: 16,
+    marginHorizontal: 6,
+    width: 54,
+    height: 54
+  } as ImageStyle,
+
+  CardTopRightContainer: {
+    flex: 1,
+    paddingLeft: 10,
+    paddingBottom: 8,
+    paddingTop: 10,
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  TournamentNameContainer: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  TournamentNameText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
+  } as ViewStyle,
+
+  TournamentInfoContainer: {
+    justifyContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TournamentPrizeContainer: {
+    flexDirection: 'row',
+    width: '35%',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentInfoText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  TournamentPrizeText: {
+    color: colors.palette.greyE3B
+  } as TextStyle,
+
+  TournamentPrizeIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 4
+  } as ImageStyle,
+
+  PrizeTicketIcon: {
+    width: 16,
+    height: 16,
+    marginLeft: 4,
+    marginBottom: 1
+  } as ImageStyle,
+
+  TournamentPlayersContainer: {
+    flexDirection: 'row',
+    width: '30%',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentPlayersIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 4
+  } as ImageStyle,
+
+  TournamentPlayersText: {} as TextStyle,
+
+  TournamentEntryContainer: {
+    flexDirection: 'row',
+    width: '35%',
+    paddingRight: 16,
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentEntryIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 4
+  } as ImageStyle,
+
+  TournamentEntryText: {} as TextStyle,
+
+  TournamentEntryTicketText: {
+    fontSize: 14
+  } as TextStyle,
+
+  TournamentTimeStatusContainer: {
+    height: 30,
+    justifyContent: 'center',
+    paddingRight: 12
+  } as ViewStyle,
+
+  TournamentTimeStatusView: {
+    height: 30,
+    borderRadius: 6,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignContent: 'space-between',
+    flexDirection: 'row',
+    marginRight: 12,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentTimeView: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 8
+  } as ViewStyle,
+
+  TournamentDateText: {
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 10,
+    flex: 1,
+    textAlignVertical: 'center',
+    alignItems: 'center',
+    paddingLeft: 4
+  } as TextStyle,
+
+  TournamentTimeText: {
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 13,
+    lineHeight: 15
+  } as TextStyle,
+
+  TournamentStatusView: {
+    width: 96,
+    height: '100%',
+    borderTopRightRadius: 5,
+    borderBottomRightRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TournamentStatusText: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    marginRight: 4
+  } as TextStyle,
+
+  TournamentStatusArrow: {
+    borderColor: colors.palette.white,
+    borderRightWidth: 2,
+    borderBottomWidth: 2,
+    borderTopWidth: 0,
+    borderLeftWidth: 0,
+    transform: [{ rotate: '-45deg' }],
+    height: 8,
+    width: 8,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  CardBottomContainer: {
+    height: TOURNEY_CARD_BOTTOM_HEIGHT,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    paddingVertical: 4
+  } as ViewStyle,
+
+  CardBottomFirstPrize: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FirstPrizeIcon: {
+    width: 12,
+    height: 12,
+    marginRight: 4
+  } as ImageStyle,
+
+  FirstPrizeTicketIcon: {
+    width: 14,
+    height: 14,
+    marginLeft: 3,
+    marginBottom: 1
+  } as ImageStyle,
+
+  FirstPrizeText: {
+    fontSize: 13,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  MultipleTicketsContainer: {
+    flexDirection: 'row',
+    marginRight: 3
+  } as ViewStyle,
+
+  FirstPrizeTicketText: {
+    fontSize: 12,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+  } as TextStyle,
+
+  FirstPrizeTicketSuperScriptText: {
+    fontSize: 8,
+    lineHeight: 8,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+  } as TextStyle,
+
+  TournamentEndText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+  } as TextStyle,
+
+  ToolTipText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: colors.palette.whiteEA
+  } as TextStyle,
+
+  FeaturedContainer: {
+    position: 'absolute',
+    top: 0,
+    left: -15,
+    zIndex: 2,
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  RibbonLower: {
+    height: 5,
+    width: 6,
+    backgroundColor: colors.palette.black20,
+    position: 'absolute',
+    bottom: 11,
+    left: 9,
+    transform: [{ rotate: '13deg' }]
+  } as ViewStyle,
+
+  RibbonUpper: {
+    height: 34,
+    width: 84
+  } as ViewStyle,
+
+  RibbonIconContainer: {
+    marginHorizontal: 16
+  } as ViewStyle,
+
+  RibbonIcon: {
+    width: 34,
+    height: 34
+  } as ImageStyle,
+
+  FeaturedText: {
+    position: 'absolute',
+    top: 11,
+    left: 18,
+    lineHeight: 8,
+    fontFamily: fonts.medium,
+    fontSize: 8,
+    color: colors.palette.greyF2
+  } as TextStyle,
+
+  NGETag: {
+    fontSize: 6
+  }
+
+})

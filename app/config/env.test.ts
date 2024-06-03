@@ -43,48 +43,48 @@ export const coreEnv = {
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://devbaazi.alphabetabox.com/miniBanner/v3/',
     configFileName: 'miniBanner.json',
-    timeout: 15000,
+    timeout: 15000
   },
 
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/assets/staging-test/config/v3/',
     baseUrlStaging: 'https://mobile.alphabetabox.com/assets/staging-test/config/v3/',
     configFileName: 'app-static-config.json',
-    timeout: 15000,
+    timeout: 15000
   },
 
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    maxTimesBannerShouldShow: 3,
+    maxTimesBannerShouldShow: 3
   },
 
   APP_SPECIAL_SERIES: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     seriesFileName: 'special-series/special-series-config-v3.json',
-    timeout: 5000,
+    timeout: 5000
   },
   APP_IMPS_SERIES: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     seriesFileName: 'special-series/special-series-2-config-v3.json',
-    timeout: 5000,
+    timeout: 5000
   },
   APP_REMOTE_MAINTENANCE: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     maintenanceFileName: 'app-maintenance.json',
-    timeout: 5000,
+    timeout: 5000
   },
 
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
     baseUrl: 'https://devbaazi.alphabetabox.com/miniBanner/',
     configFileName: 'mSite.json',
-    timeout: 15000,
+    timeout: 15000
   },
 
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile-staging',
     defaultIOSTopic: 'pokerbaazi-mobile-staging-ios',
     defaultAndroidTopic: 'pokerbaazi-mobile-staging-android',
-    notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
+    notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN'
   },
 
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_TEST',
@@ -107,6 +107,14 @@ export const coreEnv = {
     SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'pokermainlobby.alphabetabox.com:443',
     SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com:443',
+    get address () { return this.SFS_ADDRESS_VALUE },
+    set address (val) { this.SFS_ADDRESS_VALUE = val },
+    useSSL: true,
+    zone: 'PokerGame'
+  },
+
+  TOURNAMENT_SFS_SERVER: {
+    SFS_ADDRESS_VALUE: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
     useSSL: true,
@@ -148,4 +156,9 @@ export const coreEnv = {
   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
 
   API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour',
+  // Tournament listing API
+  TOURNEY_LIST_API: {
+    baseUrl: 'https://pokerbaazitour-game-api.alphabetabox.com',
+    graphQlEndpoint: '/graphql/v1/listing'
+  }
 }

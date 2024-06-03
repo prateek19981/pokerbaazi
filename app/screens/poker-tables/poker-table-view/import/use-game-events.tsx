@@ -1078,7 +1078,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }
         }
       } else if (event === 'table-tournament-winner-popup-show') {
-        const { winnerPopupType, rank, prize, bounty, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
+        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
         const response = {
@@ -1458,16 +1458,18 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }, 60)
         }
 
-        modals?.commonMessage?.current?.show({
-          header: 'Auto Sit-Out',
-          message: params.message,
-          buttons: [
-            { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
-            { label: 'Join Now', handler: joinNowHandler, customStyle: { backgroundColor: colors.palette.green04 } }
-          ],
-          hideOnBackdropPress: false,
-          messageStyle: { fontSize: 12 }
-        })
+        if (!table.isTourney) {
+          modals?.commonMessage?.current?.show({
+            header: 'Auto Sit-Out',
+            message: params.message,
+            buttons: [
+              { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
+              { label: 'Join Now', handler: joinNowHandler, customStyle: { backgroundColor: colors.palette.green04 } }
+            ],
+            hideOnBackdropPress: false,
+            messageStyle: { fontSize: 12 }
+          })
+        }
       } else if (event === 'table-rejoin-modal-hide') {
         modals?.commonMessage?.current?.hide(true)
       } else if (event === 'table-post-blinds-show') {

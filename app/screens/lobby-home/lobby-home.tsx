@@ -193,6 +193,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         handleDeviceLanguage()
         homePageTrace && RequestTrace.endTrace(homePageTrace, {})
+        store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled && store.AuthStore.joinTourMainLobby()
       } catch (error) {
         ErrorHandler.log(`LobbyHome::Mount - error: ${error}`)
       }

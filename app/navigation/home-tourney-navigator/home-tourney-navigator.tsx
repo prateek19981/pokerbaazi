@@ -1,8 +1,8 @@
-import React, { FunctionComponent } from "react"
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
+import React, { FunctionComponent } from 'react'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device } from '@utils'
-import { useTheme } from "@theme"
-import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
+import { useTheme } from '@theme'
+import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '@navigation'
 import { CustomText } from '@components'
 
 import { styles } from './home-tourney-navigator.styles'
@@ -33,32 +33,30 @@ export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorP
       initialRouteName={tab}
     >
       {
-        tabs.map(tab => {
-          return (
-            <Tab.Screen name={tab.name}
-              key={tab.name}
-              options={{
-                tabBarItemStyle: [styles.TabBarItem, { width: width / tabs.length }],
-                tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
-                  color: focused
-                    ? colors.bottomTabNavigatorIconColorActive
-                    : colors.bottomTabNavigatorIconColorInactive
-                }]}>{tab.label}</CustomText>,
-                tabBarIcon: () => tab.image,
-              }}
-              listeners={{
-                tabPress: e => {
-                  tabPress(e)
-                },
-                swipeStart: e => {
-                  tabPress(e)
-                }
-              }}
-            >
-              {(props) => renderScreen(props, tab)}
-            </Tab.Screen>
-          )
-        })
+        tabs.map(currentTab => (
+          <Tab.Screen name={currentTab.name}
+            key={currentTab.name}
+            options={{
+              tabBarItemStyle: [styles.TabBarItem, { width: width / tabs.length }],
+              tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
+                color: focused
+                  ? colors.bottomTabNavigatorIconColorActive
+                  : colors.bottomTabNavigatorIconColorInactive
+              }]}>{currentTab.label}</CustomText>,
+              tabBarIcon: () => currentTab.image
+            }}
+            listeners={{
+              tabPress: e => {
+                tabPress(e)
+              },
+              swipeStart: e => {
+                tabPress(e)
+              }
+            }}
+          >
+            {(props) => renderScreen(props, currentTab)}
+          </Tab.Screen>
+        ))
       }
     </Tab.Navigator>
   )

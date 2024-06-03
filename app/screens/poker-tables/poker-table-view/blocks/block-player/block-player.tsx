@@ -22,7 +22,7 @@ export interface BlockPlayerProps {
   avatar?: number
   point: AnimatedPoint
   seatIndex?: number
-  blocksNotInitialized: SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
   onPress?: (seatIndex: number, lbRank: number) => void
 }
 
@@ -37,7 +37,7 @@ export interface BlockPlayerRef {
   getVisibility: () => boolean | undefined
   setVisibility: (value: boolean) => void
   flip: (animate?: boolean) => void
-  getSeat(): SeatButtonRef | null,
+  getSeat(): SeatButtonRef | null
   getStatus(): StatusLabelsRef | null
   getBountyChip(): BountyChipsRef | null
   updateBorder: (color?: string | null) => void
@@ -46,7 +46,7 @@ export interface BlockPlayerRef {
 
 export interface BlockPlayersProps {
   points: PlayerPoints
-  blocksNotInitialized: SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
   onPress?: (seatIndex: number) => void
 }
 
@@ -78,31 +78,29 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      transform: [
-        { translateX: coords.translateX },
-        { translateY: coords.translateY + 15 * Device.tableScale },
-      ],
-    } : {
-      translateX: coords.translateX,
-      translateY: coords.translateY + 15 * Device.tableScale,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        transform: [
+          { translateX: coords.translateX },
+          { translateY: coords.translateY + 15 * Device.tableScale }
+        ]
+      }
+      : {
+        translateX: coords.translateX,
+        translateY: coords.translateY + 15 * Device.tableScale
+      }
   })
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getUsername: () => {
-      return playerSeatRef.current?.getUsername()
-    },
+    getUsername: () => playerSeatRef.current?.getUsername(),
 
     setUsername: (value: string) => {
       playerSeatRef.current?.setUsername(value)
     },
 
-    getBalance: () => {
-      return playerSeatRef.current?.getBalance()
-    },
+    getBalance: () => playerSeatRef.current?.getBalance(),
 
     setBalance: (value: string) => {
       playerSeatRef.current?.setBalance(value)
@@ -117,13 +115,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       statusRef.current?.setLbRank(lbRank)
     },
 
-    getLbRank: () => {
-      return playerSeatRef.current?.getLbRank() || 0
-    },
+    getLbRank: () => playerSeatRef.current?.getLbRank() || 0,
 
-    getVisibility: () => {
-      return playerSeatRef.current?.getVisibility()
-    },
+    getVisibility: () => playerSeatRef.current?.getVisibility(),
 
     setVisibility: (value: boolean) => {
       playerSeatRef.current?.setVisibility(value)
@@ -151,7 +145,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     getStatus: () => statusRef.current,
 
-    getBountyChip: () => bountyChipRef.current,
+    getBountyChip: () => bountyChipRef.current
 
   }))
 
@@ -221,9 +215,9 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
       playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
-    setVisibility: (value:boolean) => {
+    setVisibility: (value: boolean) => {
       playerSeatRef.current?.setVisibility(value)
-    },
+    }
 
   }))
 
@@ -240,7 +234,7 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
 
   useImperativeHandle(ref, () => ({
     getByIndex: (index) => playerRefs.current[index],
-    getAll: () => playerRefs.current,
+    getAll: () => playerRefs.current
   }))
 
   return (<>

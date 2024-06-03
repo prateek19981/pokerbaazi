@@ -36,7 +36,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
   const store = useStores()
   const navigation = useNavigation()
 
-  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel, clubbedPrizeList } = miniTourneyData.gameMiniTourney || { }
+  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel, clubbedPrizeList, stakeDetails } = miniTourneyData.gameMiniTourney || { }
 
   const onTabPress = useRef(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -53,24 +53,60 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
     }
   }).current
 
+  const getNGETourney = useRef(async () => {
+    const table = store.PokerTables.activeTable
+    let tourneyInfo
+    if (!table?.tourneyLobby?.tourneyId) {
+      tourneyInfo = await table?.c.getTourneyLobby()
+      if (tourneyInfo.tourneyId) {
+        table.setTourneyLobby(tourneyInfo)
+      } else {
+        return null
+      }
+    } else {
+      tourneyInfo = table.tourneyLobby
+    }
+    const tourneyLobby = tourneyInfo?.serverUrl ? store.HomeTourneyDetailsV2.createTourney(`poker-table-${table.id}`, tourneyInfo) : null
+    return tourneyLobby
+  }).current
+
   const getData = useRef(async () => {
     const table = store.PokerTables.activeTable
     const gameState = table?.c.gameState
     const { tourneyId, gameType } = table || {}
-    const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    if (gameMiniTourney?.success) {
-      const { gameTourneyStakeDetails } = gameState
-      miniTourneyDataRef.current = {
-        loaded: true,
-        gameMiniTourney: gameMiniTourney.data,
-        gameTourneyStakeDetails,
-        roomId: table.roomId,
-        error: false,
+
+    let gameMiniTourney
+    try {
+      // get data from NGE tourney lobby
+      if (table.newGameEngine) {
+        const tourneyLobby = await getNGETourney()
+        gameMiniTourney = await tourneyLobby?.getTableMiniTourneyDetails()
+      } else {
+        gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
       }
-    } else {
+
+      if (gameMiniTourney?.success) {
+        const { gameTourneyStakeDetails } = gameState
+        miniTourneyDataRef.current = {
+          loaded: true,
+          gameMiniTourney: gameMiniTourney.data,
+          gameTourneyStakeDetails,
+          roomId: table.roomId,
+          error: false
+        }
+      } else {
+        miniTourneyDataRef.current = { ...InitialMiniTourneyData, loaded: true, roomId: table.roomId, error: true }
+      }
+      putData()
+      if (!gameState.gameName) {
+        const gameName = gameMiniTourney?.data?.tourneyDetails?.tourneyName
+        table?.c?.fireAnimationEvent('table-details-set-data', { gameName })
+        table?.c?.gameState.setState({ gameName })
+      }
+    } catch (e) {
       miniTourneyDataRef.current = { ...InitialMiniTourneyData, loaded: true, roomId: table.roomId, error: true }
+      putData()
     }
-    putData()
   }).current
 
   const show = useRef(() => {
@@ -89,7 +125,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
     miniTourneyDataRef.current = null
   }).current
 
-  const onModalShow = useRef(async () => {
+  const onModalShow = useRef(() => {
     isModalOpen.current = true
     putData()
   }).current
@@ -99,7 +135,19 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
     if (isOpenTable) {
       hide()
     } else {
-      const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
+      let result = {success: false, data: null}
+      // get data from NGE tourney lobby
+      if (store.PokerTables.activeTable.newGameEngine) {
+        const tourneyLobby = await getNGETourney()
+        const tourneyTable = tourneyLobby?.observeTable(tableId)
+        if (tourneyTable) {
+          result.success = true
+          result.data = tourneyTable
+        }
+      } else {
+        result = await store.PokerTables.activeTable.c.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
+      }
+      const {data: tableInfo, success} = result
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
@@ -127,11 +175,11 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
       <>
         <View style={styles.TabsContainer}>
           {Object.values(TABS).map((item) => <CustomTouchableOpacity key={`mini-tourney-tab-${item}`} onPress={() => onPress(item)} style={styles.TabBar} activeOpacity={1}>
-              <View style={styles.TabLabelContainer} >
-                <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
-              </View>
-              <View style={[styles.ActiveTabIndicator, { backgroundColor: selectedTab === item ? colors.palette.blueE7 : colors.modalHeaderBackgroundColor }]} />
-            </CustomTouchableOpacity>
+            <View style={styles.TabLabelContainer} >
+              <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
+            </View>
+            <View style={[styles.ActiveTabIndicator, { backgroundColor: selectedTab === item ? colors.palette.blueE7 : colors.modalHeaderBackgroundColor }]} />
+          </CustomTouchableOpacity>
           )}
         </View>
       </>
@@ -145,7 +193,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
       case TAB_ITEMS.TABLES:
         return <TableList tableList={tableList} onTablePress={onTablePress} />
       case TAB_ITEMS.BLINDS:
-        return <BlindList stakeDetails={miniTourneyData.gameTourneyStakeDetails} currentLevel={tourneyDetails?.currentLevel} />
+        return <BlindList stakeDetails={store.PokerTables.activeTable?.newGameEngine ? stakeDetails : miniTourneyData.gameTourneyStakeDetails} currentLevel={tourneyDetails?.currentLevel} />
       case TAB_ITEMS.RANKING:
         return <RankingList
           isBounty={tourneyDetails?.isBounty}
@@ -190,26 +238,27 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
           ? <Loader />
           : <>
             <View style={styles.InsetTopView}/>
-              {!miniTourneyData.error
-                ? (
-                  <View style={styles.Container}>
-                    <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel}/>
-                    <View style={styles.BottomContainer}>
-                      {MiniTourneyTabs}
-                      {SelectedTabData}
-                    </View>
+            {!miniTourneyData.error
+              ? (
+                <View style={styles.Container}>
+                  <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel}/>
+                  <View style={styles.BottomContainer}>
+                    {MiniTourneyTabs}
+                    {SelectedTabData}
                   </View>
-                  ) : (
-                  <GenericErrorLottie
-                    containerStyle={styles.LottieError}
-                    detail={translate(`pokerTable.miniTourneyFailed`)}
-                    lottieSource={images['image_no_results']}
-                    isLottie={false}
-                    isImage={true}
-                  />
-                  )
-              }
-            </>
+                </View>
+              )
+              : (
+                <GenericErrorLottie
+                  containerStyle={styles.LottieError}
+                  detail={translate('pokerTable.miniTourneyFailed')}
+                  lottieSource={images.image_no_results}
+                  isLottie={false}
+                  isImage={true}
+                />
+              )
+            }
+          </>
         }
       </View>
     </SwipeModal>

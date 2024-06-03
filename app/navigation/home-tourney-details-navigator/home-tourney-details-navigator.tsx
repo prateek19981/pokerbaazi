@@ -19,6 +19,7 @@ import {
   TablesScreenProps
 } from '../../screens/home-tourney-details/components'
 import { makeStyles } from './home-tourney-details-navigator.styles'
+import { ITouney } from '../../screens/home-tourney-v2/constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -45,7 +46,6 @@ const TablesTab: ITourneyDetailsTabs = {
   icon: images.image_table_link,
   component: Tables
 }
-
 const ShowTablesTabArray = [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED]
 
 const NotStartedArray = [TOURNEY_LIST_STATUS.REGISTERING, TOURNEY_LIST_STATUS.ANNOUNCED]
@@ -53,12 +53,13 @@ const NotStartedArray = [TOURNEY_LIST_STATUS.REGISTERING, TOURNEY_LIST_STATUS.AN
 export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
     params: {
-      tourney: TourneyType
+      tourney: ITouney
     }
   }
   openTable: FunctionType
   tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
+  onTabPress: (tabName: string) => void
 }
 
 interface ITabIconProps {
@@ -68,9 +69,9 @@ interface ITabIconProps {
 
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
   const { tourney } = props.route?.params || {}
-  const { openTable, tourneyDetails, showMainSatelliteNudge } = props
+  const { openTable, tourneyDetails, showMainSatelliteNudge, onTabPress } = props
 
-  const { satelliteTourneyCount, status, isFinalDay } = tourneyDetails || {}
+  const { satelliteTourneyCount, isFinalDay, status } = tourneyDetails || {}
 
   const [initialTab, setInitialTab] = useState<string>(TourneyDetailsTabs[0].name)
 
@@ -132,7 +133,9 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
           name={name}
           options={{ tabBarIcon: () => <TabIcon name={name} source={icon} />, tabBarTestID: `games-lobby-tournaments-details-tab-${name}` }}
           listeners={{
-            tabPress: () => {
+            tabPress: (e) => {
+              const tab = e.target.split('-')[0]
+              tourney.isNGE && onTabPress(tab)
               trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
                 screenName: store.NavigationState.currentRouteName || '',
                 tabName: name
@@ -144,7 +147,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             <Screen
               {...props}
               showMainSatelliteNudge={showMainSatelliteNudge}
-              tourneyDetails={tourneyDetails}
+              tourneyDetails={{...tourneyDetails, status}}
               tourney={tourney}
               openTable={openTable}
             />

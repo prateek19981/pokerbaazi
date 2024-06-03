@@ -17,9 +17,10 @@ import { ListLoader } from '../loader/loader'
 import { translate } from '@translate'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { ITouney } from 'app/screens/home-tourney-v2/constants'
 
 export interface EntriesScreenProps {
-  tourney: TourneyType
+  tourney: ITouney
   openTable: FunctionType
   tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
@@ -56,7 +57,8 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
     reEntries = 0,
     addOnCount = 0,
     currentLevel,
-    startingStake = 0
+    startingStake = 0,
+    tourneyStatus
   } = tourneyDetails || {}
 
   const contents: ContentObject[] = []
@@ -91,7 +93,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
 
   const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList?.filter((item: PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase())) || []
-  const isPlayerEntriesListEmpty = playerEntriesList.length === 0
+  const isPlayerEntriesListEmpty = playerEntriesList?.length === 0
   const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
   const isSearchTappedOnce = useRef(false)
 
@@ -133,7 +135,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
         userPrize = prizeList?.find((prize: { rank: any }) => Number(item.rank) === Number(prize.rank))
       }
     }
-    const isBusted = item.status === 0 && item.walletAmount === 0
+    const isBusted = tourney.isNGE ? item.walletAmount === 0 : item.status === 0 && item.walletAmount === 0
     const showTableIcon = !userPrize && !isBusted && [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED].includes(status)
     const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
 

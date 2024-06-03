@@ -89,7 +89,7 @@ export const TourneyDetailsModel = types
       self.regMessage = data.regMessage
     },
 
-    setRegMessage: () => {
+    resetRegMessage: () => {
       self.regMessage = ''
     },
 

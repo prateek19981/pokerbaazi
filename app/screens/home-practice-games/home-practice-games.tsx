@@ -15,7 +15,7 @@ import { makeStyles } from './home-practice-games.styles'
 const customProps = {
   title: Device.isFull ? 'Freerolls & Practice' : 'Free Games',
   dropDownHeight: Device.isFull ? 180 : 90,
-  dropDownWidth: Device.isFull ? 205 : 180,
+  dropDownWidth: Device.isFull ? 205 : 180
 }
 
 const dropDownData = [
@@ -40,16 +40,16 @@ const dropDownData = [
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: "TutorialStartScreen",
+    navigateTo: 'TutorialStartScreen',
     navigationParams: { }
-  },
+  }
 ]
 
 const dropDownDataFree = [
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: "TutorialStartScreen",
+    navigateTo: 'TutorialStartScreen',
     navigationParams: { }
   },
   {
@@ -57,7 +57,7 @@ const dropDownDataFree = [
     IconName: 'lobby-drawer-my-profile',
     navigateTo: 'DrawerMyInfo',
     navigationParams: { goBackRoute: null, goBackRouteParams: null }
-  },
+  }
 ]
 
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
@@ -66,6 +66,7 @@ export const HomePracticeGames = props => {
   const showAvatar = Device.isSchool || props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
   const store = useStores()
+  const graphQLlistingEnabled = store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled
   const tooltipRef = useRef(null)
 
   const { colors, isDark } = useTheme()
@@ -130,7 +131,7 @@ export const HomePracticeGames = props => {
         }}
       />
       <View style={styles.ListContainer}>
-        <HomePracticeGamesTopNavigator {...props}/>
+        <HomePracticeGamesTopNavigator {...props} graphQLlistingEnabled={graphQLlistingEnabled} />
       </View>
     </View>
   )

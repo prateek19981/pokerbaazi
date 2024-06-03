@@ -73,6 +73,7 @@ interface MenuItem extends DeeplinkNavigationDataType {
   disabled?: boolean
   key?: ResetCountType | string
   onPress?: FunctionType
+  header?: string
   title?: string
   subTitle?: string
   value?: boolean
@@ -81,6 +82,37 @@ interface MenuItem extends DeeplinkNavigationDataType {
 interface IResetContentProps {
   type?: ResetCountType | string
 }
+
+export const tourConfig = [
+  // {
+  //   key: 'default-tour', // TODO: This should be the default key in tour
+  //   title: 'Default Tour',
+  // },
+  {
+    key: 'tour-eks',
+    title: 'EKS',
+    subTitle: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
+    address: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
+    apiUrl: 'https://pokerbaazitour-game-api.alphabetabox.com',
+    useSSL: true
+  },
+  {
+    key: 'tour-env-3',
+    title: 'Test 3 tour',
+    subTitle: 'test3tour-mainlobby-0.alphabetabox.com:443',
+    address: 'test3tour-mainlobby-0.alphabetabox.com:443',
+    apiUrl: 'https://test3tour-game-api.alphabetabox.com',
+    useSSL: true
+  },
+  {
+    key: 'tour-env',
+    title: 'Test tour',
+    subTitle: 'testtour-mainlobby-0.alphabetabox.com:443',
+    address: 'testtour-mainlobby-0.alphabetabox.com:443',
+    apiUrl: 'https://testtour-game-api.alphabetabox.com',
+    useSSL: true
+  },
+]
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -202,6 +234,13 @@ export const AppDebug = observer(() => {
     apiConfig.POKER_NEW_GAME_BASE_URL = item.apiUrl
     config.SFS_SERVER.useSSL = item.useSSL
     store.AppStaticConfigStore.setNgeEnv(item.key)
+  }
+
+  const changeTourNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }) => {
+    config.TOURNAMENT_SFS_SERVER.address = item.address
+    config.TOURNAMENT_SFS_SERVER.useSSL = item.useSSL
+    config.TOURNEY_LIST_API.baseUrl = item.apiUrl
+    store.AppStaticConfigStore.setTourNgeEnv(item.key)
   }
 
   const toggleItems = [
@@ -565,12 +604,40 @@ export const AppDebug = observer(() => {
     }
   ]
 
-  const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item: { key: string }) => ({
-    ...item,
-    onPress: changeNgeEnv,
-    type: DebugMenuItem.TOGGLE,
-    value: item.key === ngeSelectedEnvConfig.env
-  }))
+  const ngeEnvItems = useMemo(() => {
+    const result: any[] = []
+
+    result.push({ key: 'cash-header', header: 'Cash games QA Envs', type: 'header' })
+    ngeEnvConfig.ngeEnvList.forEach((item: { key: string }) => {
+      result.push({
+        ...item,
+        onPress: changeNgeEnv,
+        type: DebugMenuItem.TOGGLE,
+        value: item.key === ngeSelectedEnvConfig.env,
+      })
+    })
+
+    const tournamentConfig = ngeEnvConfig.ngeTourEnvList ?? tourConfig
+
+    if (tournamentConfig?.length) {
+      result.push({
+        key: 'tour-header',
+        header: 'Tournament QA Envs',
+        type: 'header'
+      })
+
+      tournamentConfig.forEach((item: { key: string }) => {
+        result.push({
+          ...item,
+          onPress: changeTourNgeEnv,
+          type: DebugMenuItem.TOGGLE,
+          value: item.key === ngeSelectedEnvConfig.tourEnv,
+        })
+      })
+    }
+
+    return result
+  }, [ngeEnvConfig, ngeSelectedEnvConfig])
 
   const gameTableComponents = useMemo(() => {
     if (!gameTableDebugEnabled) return []
@@ -793,6 +860,7 @@ export const AppDebug = observer(() => {
       </View>
       <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
         {menuItems[activeTab]?.map((menuItem: MenuItem) => {
+          const isHeader = menuItem.type === 'header'
           if (menuItem.disabled) return null
           const isToggle = menuItem.type === DebugMenuItem.TOGGLE
           const isNavigation = menuItem.type === DebugMenuItem.NAVIGATION
@@ -801,6 +869,7 @@ export const AppDebug = observer(() => {
             <CustomTouchableOpacity
               key={menuItem.key}
               style={styles.MenuItem}
+              disabled={isHeader}
               onPress={() => {
                 if (menuItem.onPress) {
                   menuItem.onPress(menuItem)
@@ -809,19 +878,30 @@ export const AppDebug = observer(() => {
                 }
               }}
             >
-              <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'}/>
+              {!isHeader ? (
+                <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'} />
+              )
+                : (
+                  <View style={styles.MenuItemHeaderContainer}>
+                    <CustomFastText style={styles.MenuItemHeader}>{menuItem.header}</CustomFastText>
+                  </View>
+                )}
               <View style={styles.TitleContainer}>
                 {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
                 {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
               </View>
-              {ResetCountItems.includes(menuItem.key as ResetCountType)
-                ? <ResetContent type={menuItem.key} />
-                : isToggle
-                  ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                  : isValue
-                    ? <CustomFastText>{menuItem.value}</CustomFastText>
-                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-              }
+              {!isHeader ? (
+                ResetCountItems.includes(menuItem.key as ResetCountType) ? (
+                  <ResetContent type={menuItem.key} />
+                )
+                  : isToggle ? (
+                    <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                  )
+                    : (
+                      <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+                    )
+              )
+                : null}
             </CustomTouchableOpacity>
           )
         }

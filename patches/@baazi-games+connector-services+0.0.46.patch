@@ -1,0 +1,1674 @@
+diff --git a/node_modules/@baazi-games/connector-services/config/env.test.ts b/node_modules/@baazi-games/connector-services/config/env.test.ts
+index e4968c7..68634d4 100644
+--- a/node_modules/@baazi-games/connector-services/config/env.test.ts
++++ b/node_modules/@baazi-games/connector-services/config/env.test.ts
+@@ -25,5 +25,13 @@ export const coreEnv = {
+     set address (val) { this.SFS_ADDRESS_VALUE = val },
+     useSSL: true,
+     zone: 'PokerGame'
+-  }
++  },
++
++  TOURNAMENT_SFS_SERVER: {
++    SFS_ADDRESS_VALUE: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
++    get address () { return this.SFS_ADDRESS_VALUE },
++    set address (val) { this.SFS_ADDRESS_VALUE = val },
++    useSSL: true,
++    zone: 'PokerGame',
++  },
+ }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/.DS_Store b/node_modules/@baazi-games/connector-services/connector-sfs/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index 242e095..15488c7 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -5,7 +5,7 @@ import EventEmitter from 'events'
+ import { connectorConfig } from '../config'
+ import { connectorHash, GameState, RequestTrace, ErrorHandler } from '../utils'
+ 
+-import { TABLE_EVENT, ZOOM_LOBBY_EVENT, LOBBY_EVENT, ZOOM_GAME_EVENT } from './methods/sfs-connector-methods'
++import { TABLE_EVENT, ZOOM_LOBBY_EVENT, LOBBY_EVENT, ZOOM_GAME_EVENT, TOURNEY_LOBBY_EVENT, TOURNEY_EVENT } from './methods/sfs-connector-methods'
+ import loginRequest from './methods/login/login'
+ import joinRoomRequest from './methods/game-table/join-room-request'
+ import reserveSeat from './methods/game-table/table-reserve-seat'
+@@ -77,13 +77,45 @@ import ConnectorService from '../connector'
+ import { GAME_TYPE, LOBBY_ID } from '../constants'
+ import joinPrivateTable from './methods/game-table/join-private-table'
+ import privateTableConfig from './methods/game-table/private-table-config'
++import registerTourney from './methods/tourney/register-tourney'
++import getUserTourneyStatus from './methods/tourney/get-user-tourney-status'
++import joinTable from './methods/tourney/join-table'
++import joinMyTable from './methods/tourney/join-my-table'
++import getTourneyStatus from './methods/tourney/get-tourney-status'
++import prizeList from './methods/tourney/prize-list'
++import showTourneyMessage from './methods/tourney/tourney-message'
++import rankList from './methods/tourney/rank-list'
++import blindsUp from './methods/tourney/blinds-up-message'
++import gameReady from './methods/tourney/table-game-ready'
+ import processTransactionWinnings from './methods/game-table/table-transaction-winnings'
++import tourneyDetails from './methods/tourney/tourney-details'
++import winnerList from './methods/tourney/winner-info'
++import tableList from './methods/tourney/table-list'
++import handForHand from './methods/tourney/hand-for-hand'
++import breakMessage from './methods/tourney/break-message'
++import tourneyLobbyInfo from './methods/tourney/tourney-lobby-info'
+ 
+ const RESPONSE_TIMEOUT = 5000
+ export const joinedZoomLobby = new Map()
+ export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
+ export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
+ 
++const whiteListRoomEvents = [
++  TABLE_EVENT.TABLE_INIT, 
++  ZOOM_LOBBY_EVENT.PLAYER_STATUS, 
++  TOURNEY_LOBBY_EVENT.USER_TOURNEY_STATUS,
++  TOURNEY_LOBBY_EVENT.GO_TO_MY_TABLE,
++  TOURNEY_LOBBY_EVENT.JOIN_TABLE,
++  TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE,
++  TOURNEY_LOBBY_EVENT.PRIZE_LIST,
++  TOURNEY_LOBBY_EVENT.RANK_LIST,
++  TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS,
++  TOURNEY_LOBBY_EVENT.LOBBY_STATUS,
++  TOURNEY_LOBBY_EVENT.REGISTER,
++  TOURNEY_LOBBY_EVENT.TABLE_LIST,
++  TOURNEY_LOBBY_EVENT.WINNER_LIST
++]
++
+ /**
+  * class of event emitter of SfsBaseConnector
+  * @protected `sfs` : SFS2X.SmartFox
+@@ -481,6 +513,14 @@ export class RoomHandler extends SfSBaseConnector {
+   rabbitRunCardsRequest = rabbitRunCards.requestMethod
+   evChopActionRequest = tableEvChopAction.requestMethod
+   preflopExtraTimeRequest = userTurn.requestMethod
++  registerTourney = registerTourney.requestMethod
++  tourneyDetails = tourneyDetails.requestMethod
++  tableList = tableList.requestMethod
++  rankList = rankList.requestMethod
++  joinMyTable = joinMyTable.requestMethod
++  prizeList = prizeList.requestMethod
++  getTourneyLobby = tourneyLobbyInfo.requestMethod
++
+ 
+   /**
+    * processes different events from the server against the actions in the client
+@@ -536,6 +576,22 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.SPLASH_THE_POT]: splashThePot,
+       [TABLE_EVENT.MEGA_SPLASH]: megaSplash,
+       [TABLE_EVENT.GAME_DYNAMIC_PROPERTIES]: gameDynamicProperties,
++      [TOURNEY_LOBBY_EVENT.REGISTER]: registerTourney,
++      [TOURNEY_LOBBY_EVENT.USER_TOURNEY_STATUS]: getUserTourneyStatus,
++      [TOURNEY_LOBBY_EVENT.LOBBY_STATUS]: getTourneyStatus,
++      [TOURNEY_LOBBY_EVENT.PRIZE_LIST]: prizeList,
++      [TOURNEY_EVENT.MESSAGE]: showTourneyMessage,
++      [TOURNEY_EVENT.BLINDS_UP]: blindsUp,
++      [TOURNEY_LOBBY_EVENT.RANK_LIST]: rankList,
++      [TABLE_EVENT.GAME_READY]: gameReady,
++      [TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS]: tourneyDetails,
++      [TOURNEY_LOBBY_EVENT.TABLE_LIST]: tableList,
++      [TOURNEY_LOBBY_EVENT.WINNER_LIST]: winnerList,
++      [TOURNEY_LOBBY_EVENT.JOIN_TABLE]: joinTable,
++      [TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE]: joinMyTable,
++      [TOURNEY_EVENT.HAND_FOR_HAND]: handForHand,
++      [TOURNEY_EVENT.BREAK]: breakMessage,
++      [TOURNEY_EVENT.LOBBY_INFO]: tourneyLobbyInfo
+     }
+   }
+ 
+@@ -608,7 +664,7 @@ export class RoomHandler extends SfSBaseConnector {
+ 
+     if (
+       !this.tableInitialized &&
+-      ![TABLE_EVENT.TABLE_INIT, ZOOM_LOBBY_EVENT.PLAYER_STATUS].includes(evtParams.cmd)
++      !whiteListRoomEvents.includes(evtParams.cmd)
+     ) {
+       return
+     }
+@@ -622,6 +678,18 @@ export class RoomHandler extends SfSBaseConnector {
+         this.tableInitialized = false
+       } else if (evtParams.cmd === TABLE_EVENT.TABLE_INIT) {
+         this.tableInitialized = !!parsedResult?.seatInfoRsponseData
++      } else if (evtParams.cmd === TOURNEY_LOBBY_EVENT.PRIZE_LIST) {
++        const { blindLevelStructureMap, blindLevelIncrementTime } = this.getSFSVariable(evtParams.room, 'TournamentLobbyRoomProperties')
++        // Todo: handle this at other place
++        const gameTourneyStakeDetails = Object.values(blindLevelStructureMap).map(item => ({
++          level: this.parseInt(item.tournamentLevel),
++          levelPeriod: this.parseInt(blindLevelIncrementTime),
++          smallBlind: this.parseInt(item.smallBlind),
++          bigBlind: this.parseInt(item.bigBlind),
++          ante: this.parseInt(item.ante),
++          timeBank: this.parseInt(item.timeBank)
++        }))
++        this.fireDataEvent('tourney-blind-structure', gameTourneyStakeDetails)
+       }
+       ConnectorService?.instance?.Logger?.info(`RoomHandler - 2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} gameHandId - ${gameHandId} params - ${JSON.stringify(parsedResult) || {}}`)
+ 
+@@ -749,6 +817,8 @@ export class RoomHandler extends SfSBaseConnector {
+ /**
+  * class of main connector of SfsConnector
+  * @readonly `address` string
++ * @private 'zone' string default 'PokerGame'
++ * @private 'useSSL' boolean default true
+  * @protected `connected` boolean
+  * @protected `isReconnectedAfterJoiningTable` boolean
+  * @protected `isLoginInProgress` boolean
+@@ -758,6 +828,9 @@ export class RoomHandler extends SfSBaseConnector {
+  */
+ export class SfsConnector extends SfSBaseConnector {
+   readonly address: string
++  private zone: string 
++  private useSSL: boolean
++
+   protected connected = false
+   protected isReconnectedAfterJoiningTable = false
+   protected isLoginInProgress = false
+@@ -794,9 +867,11 @@ export class SfsConnector extends SfSBaseConnector {
+ 
+   }
+ 
+-  constructor(address) {
++  constructor(address, zone = connectorConfig.SFS_SERVER.zone, useSSL = connectorConfig.SFS_SERVER.useSSL) {
+     super()
+     this.address = address
++    this.zone = zone
++    this.useSSL = useSSL
+     this.socketIdentifier = address
+   }
+ 
+@@ -867,8 +942,8 @@ export class SfsConnector extends SfSBaseConnector {
+       const configuration = {
+         host,
+         port: parseInt(port),
+-        zone: connectorConfig.SFS_SERVER.zone,
+-        useSSL: connectorConfig.SFS_SERVER.useSSL,
++        zone: this.zone,
++        useSSL: this.useSSL,
+         // debug: true,
+       }
+ 
+@@ -1179,7 +1254,7 @@ export class SfsConnector extends SfSBaseConnector {
+ 
+     this.willReconnect = false
+ 
+-    if (this.address === connectorConfig.SFS_SERVER.address) {
++    if ([connectorConfig.SFS_SERVER.address, connectorConfig.TOURNAMENT_SFS_SERVER.address].includes(this.address)) {
+       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+       this.handleUserJoinedRooms(serverRoomSetMap)
+     }
+@@ -1188,7 +1263,9 @@ export class SfsConnector extends SfSBaseConnector {
+   handleUserJoinedRooms(serverRoomSetMap) {
+     try {
+       const userJoinedLobbies = {}
++      const userJoinedTourneyLobbies = {}
+       const uniqueLobbyNames = new Set<string>()
++      const uniqueTourneyLobbyNames = new Set<string>()
+       const userJoinedTables = []
+       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
+         if (serverRoomSetMap[serverAddress].length > 0) {
+@@ -1201,6 +1278,13 @@ export class SfsConnector extends SfSBaseConnector {
+                 userJoinedLobbies[address].push(roomName)
+               }
+               uniqueLobbyNames.add(roomName)
++            } else if (roomName && roomName.includes('Lobby_TOURNAMENT_')) {
++              if (!userJoinedTourneyLobbies[address]) {
++                userJoinedTourneyLobbies[address] = [roomName]
++              } else {
++                userJoinedTourneyLobbies[address].push(roomName)
++              }
++              uniqueTourneyLobbyNames.add(roomName)
+             } else {
+               if (!roomManager.getRoomUsingRoomId(roomName)) {
+                 if (!roomProperties) {
+@@ -1220,6 +1304,7 @@ export class SfsConnector extends SfSBaseConnector {
+         }
+       })
+       ConnectorService?.instance?.Logger?.info('userJoinedLobbies', userJoinedLobbies)
++      ConnectorService?.instance?.Logger?.info('userJoinedTourneyLobbies', userJoinedTourneyLobbies)
+       ConnectorService?.instance?.Logger?.info('userJoinedTables', userJoinedTables)
+ 
+       roomManager.getAllRooms().forEach((room) => {
+@@ -1229,6 +1314,7 @@ export class SfsConnector extends SfSBaseConnector {
+       })
+ 
+       this.emit('join-zoom-lobby', { userJoinedLobbies })
++      this.emit('join-tourney-lobby', userJoinedTourneyLobbies)
+       this.autoOpenTables(userJoinedTables)
+ 
+     } catch (err) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/.DS_Store b/node_modules/@baazi-games/connector-services/connector-sfs/methods/.DS_Store
+new file mode 100644
+index 0000000..a6a095c
+Binary files /dev/null and b/node_modules/@baazi-games/connector-services/connector-sfs/methods/.DS_Store differ
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index c2c9aad..b055442 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -1,6 +1,6 @@
+ import { TABLE_EVENT } from '../sfs-connector-methods'
+ import { RoomHandler } from '../../connector'
+-import { COIN_TYPE, GAME_ID, FLOP_STATE, GAME_TYPE, NUMBER_OF_CARDS, LOBBY_ID } from '../../../constants'
++import { COIN_TYPE, GAME_ID, FLOP_STATE, GAME_TYPE, NUMBER_OF_CARDS, LOBBY_ID, TOURNEY_MESSAGES } from '../../../constants'
+ import { ACTION_ID, HAND_RANK } from '../../constants'
+ import { sfsLoginDetails } from '../../sfs-login-details'
+ import { joinRoomQueue } from '../../async-queue'
+@@ -10,7 +10,7 @@ import ConnectorService from '../../../connector'
+ /**
+  * sends request to the server to initialize the table
+  */
+-async function tableInitRequest(this: RoomHandler) {
++async function tableInitRequest(this:RoomHandler) {
+   this.sendExtensionRequest(TABLE_EVENT.TABLE_INIT, null, this.room)
+ }
+ 
+@@ -553,6 +553,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+   const isAllInFold = this.roomProperties.gameType === GAME_TYPE.All_IN_OR_FOLD
+   const isSuperHoldem = this.roomProperties.miniGameTypeId === GAME_ID.SUPER_HOLD_EM
+   const isPrivateTable = this.roomProperties.lobbyId === LOBBY_ID.PRIVATE_TABLE
++  const isTourney = [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(this.roomProperties.lobbyId)
++  const isFreeRollTourney = this.roomProperties.lobbyId === LOBBY_ID.FREEROLL
+ 
+   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
+   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
+@@ -565,8 +567,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+     userSeated: this.parseBool(userSeated),
+     userInGame: this.parseBool(userInGame),
+     userSeatId: this.parseInt(userSeatId),
+-    gameBigBlind: this.roomProperties.bigBlind,
+-    gameSmallBlind: this.roomProperties.smallBlind,
++    gameBigBlind: isTourney ? this.parseInt(params.gameInitResponseData?.bigBlind) || this.roomProperties.bigBlind : this.roomProperties.bigBlind,
++    gameSmallBlind: isTourney ? this.parseInt(params.gameInitResponseData?.smallBlind) || this.roomProperties.smallBlind : this.roomProperties.smallBlind,
+     gameTotalPotAmount: this.parseFloat(params.potInfoResponseData?.totalPotAmount),
+     gameSplashPotAmount: this.parseFloat(params.potInfoResponseData?.splashPotDropAmount),
+     gameIsMegaSplash: this.parseBool(params.potInfoResponseData?.isMegaSplash),
+@@ -578,7 +580,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+     gameTransferLimit: this.parseInt(this.roomProperties.thresholdBuyout),
+     // In case if zoom
+     isAutoSitout: this.parseBool(false),
+-    isTourney: false,
++    isTourney,
++    isFreeRollTourney,
+     anteAmount: this.parseInt(this.roomProperties.ante),
+     gameHandId: this.parseInt(params.gameHandId),
+     isInit: true,
+@@ -596,7 +599,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+     gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
+     gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn),
+     gameType: this.roomProperties.gameType,
+-    showLbWinnerAnimation: !this.parseBool(params.potInfoResponseData?.splashPotDropAmount)
++    showLbWinnerAnimation: !this.parseBool(params.potInfoResponseData?.splashPotDropAmount),
+   }
+ }
+ 
+@@ -780,6 +783,24 @@ function getRemoveChipsData(this: RoomHandler, params: any) {
+   return result
+ }
+ 
++/**
++ * returns whether to remove chips or not
++ * @param params any
++ * @returns `{ removeChips: boolean }`
++ */
++function getBreakData(this: RoomHandler, params: any) {
++  const gameMessage = {
++    gameTableMessagesDetails: {
++        id: TOURNEY_MESSAGES.BREAK_TIME,
++        headerLabel: 'BREAK',
++        hideMessage: false,
++        message: params?.breakData?.breakNotification
++    }
++  }
++
++  return gameMessage
++}
++
+ /**
+  * processes the details of the table initialization and throws relevant events with the data in desired format
+  * @param params any
+@@ -821,6 +842,8 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     const userBestHandInfo = getUserBestHandInfo.call(this, params)
+     const playerStatus = getPlayerStatus.call(this, params)
+     const splashThePotInfo: SplashThePot = getSplashThePotInfo.call(this, params)
++    const tourneyBreakData = getBreakData.call(this, params)
++
+ 
+     const {
+       userSeated,
+@@ -845,6 +868,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       sitOutNextHand,
+       gameId,
+       isTourney,
++      isFreeRollTourney,
+       isProgressiveBounty,
+       isInit,
+       isPrivateTable,
+@@ -910,6 +934,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     gameState.isAutoSitout = isAutoSitout
+     gameState.gameId = gameId
+     gameState.isTourney = isTourney
++    gameState.isFreeRollTourney = isFreeRollTourney
+     gameState.isPrivateTable = isPrivateTable
+     gameState.isPracticeGame = isPracticeGame
+     gameState.isCashGame = isCashGame
+@@ -947,6 +972,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     gameState.isSplashThePotEnabled = splashThePotInfo.isSplashThePotEnabled
+     gameState.splashPotMaxBbCount = splashThePotInfo.splashPotMaxBbCount
+ 
++
+     dealerState.dealSeatId = dealSeatId
+     dealerState.timestamp = params.timestamp
+ 
+@@ -1116,6 +1142,28 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     this.fireAnimationEvent('table-player-update-leaderboard-rank', {})
+     this.fireAnimationEvent('table-details-reset-leaderboard-data', {})
+ 
++    // Setting break timer in case of tournament
++    if(params.breakData) {
++      const breakTimeInMin = parseInt(params?.breakData?.breakInterval)
++      const breakTimer = {
++        tourneyBreakTimer: breakTimeInMin
++      }
++
++      if (params.breakData.breakStatus === "RUNNING") {
++        tourneyBreakData.gameTableMessagesDetails.id = TOURNEY_MESSAGES.BREAK_TIME
++        this.fireAnimationEvent('table-tourney-break-timer-set', breakTimer)
++        this.fireAnimationEvent('table-tourney-break-show', tourneyBreakData)
++        this.fireAnimationEvent('table-tourney-message-hide', tourneyBreakData)
++      } else if(params.breakData.breakStatus === "BEFORE_START") {
++        tourneyBreakData.gameTableMessagesDetails.id = TOURNEY_MESSAGES.BREAK_STARTING
++        this.fireAnimationEvent('table-tourney-message-show', tourneyBreakData)
++      } else {
++        this.fireAnimationEvent('table-tourney-message-hide', tourneyBreakData)
++        this.fireAnimationEvent('table-tourney-break-hide', tourneyBreakData)
++      }
++    }
++
++
+   } catch (e) {
+     ErrorHandler.log(`Error in table init for smartfox - ${e}`)
+     this.fireAnimationEvent('table-closed', {})
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
+index 1a7c1b3..abc6ae4 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
+@@ -3,6 +3,7 @@ import { TABLE_EVENT } from '../sfs-connector-methods'
+ 
+ /**
+  * process and reset the data of the hand and throws relevant events
++ * @param this RoomHandler
+  * @param params any
+  */
+ async function processResetData(this:RoomHandler, params) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts
+index 34e0d1f..eb68eac 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts
+@@ -1,6 +1,5 @@
+ import { TABLE_EVENT } from '../sfs-connector-methods'
+ import { RoomHandler } from '../../connector'
+-
+ /**
+  * processes the information of the return chips message and throws relevant events with data in desired format
+  * @param this RoomHandler
+@@ -13,7 +12,6 @@ function processReturnChips(this: RoomHandler, response: any) {
+     this.fireAnimationEvent('table-move-chips-return-chips', { returnChipsSeatId: seatId, timestamp: response.timestamp })
+   }
+ }
+-
+ export default {
+   responseHandlers: [
+     {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-sitout.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-sitout.ts
+index fb4a1c2..7341769 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-sitout.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-sitout.ts
+@@ -39,6 +39,9 @@ async function processSitOut(this: SfsConnector | RoomHandler, response: any) {
+   } else {
+     (this as RoomHandler).gameState.setState(gameState)
+   }
++  if ((this as RoomHandler).gameState.isTourney && !response.sitOutMap.sitOutNextHand) {
++    this.fireAnimationEvent('table-rejoin-hide', gameState)
++  }
+ }
+ 
+ export default {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
+index 6ea88b7..36f0da0 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
+@@ -31,7 +31,6 @@ function getUserStateInfo(this: RoomHandler, params: any) {
+ 
+ /**
+  * returns the current state of the game
+- * @param params
+  * @returns `object`
+  */
+ function getGameStateInfo(this: RoomHandler, params: any) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-user-turn.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-user-turn.ts
+index a6deeee..d9c3078 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-user-turn.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-user-turn.ts
+@@ -83,7 +83,7 @@ function getTurnInfo(this: RoomHandler, response: any) {
+ 
+     result.roundMaxBet = this.parseFloat(response.roundMaxBet)
+     result.totalPotAmount = this.parseFloat(response.totalPot)
+-    result.gameBigBlind = this.roomProperties.bigBlind
++    result.gameBigBlind = this.gameState.isTourney ? this.gameState.gameBigBlind : this.roomProperties.bigBlind
+     result.isPotOpen = !!result.callAmount || this.parseBool(response.preFlopState) || this.gameState.flopState === FLOP_STATE.PRE_FLOP
+     result.userBalance = this.gameState.currentUser?.stake || 0
+     result.timestamp = response.timestamp
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+index c0dab5d..3ca540c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+@@ -97,3 +97,28 @@ export enum LOBBY_EVENT {
+   JOIN_PRIVATE_TABLE = 'lobby.join_private_table',
+   PRIVATE_INFO = 'lobby.private_config_info'
+ }
++
++export enum TOURNEY_LOBBY_EVENT {
++  REGISTER = 'tournamentlobby.registration',
++  JOIN_TABLE = 'tournamentlobby.join_table',
++  LOBBY_STATUS = 'tournamentlobby.tournament_status',
++  USER_TOURNEY_STATUS = 'tournamentlobby.user_tournament_status',
++  PRIZE_LIST = 'tournamentlobby.prize_list',
++  STATIC_LOBBY_DATA = 'tournamentlobby.static_lobby_data',
++  DYNAMIC_LOBBY_DATA = 'tournamentlobby.dynamic_lobby_data',
++  RANK_LIST = 'tournamentlobby.rank_list',
++  TABLE_LIST = 'tournamentlobby.table_list',
++  WINNER_LIST = 'tournamentlobby.tournament_winner_info',
++  JOIN_MY_TABLE = 'tournamentlobby.join_my_table',
++  GO_TO_MY_TABLE = 'tournamentlobby.go_to_my_table',
++  MESSAGE = 'tournamentlobby.tournament_message',
++  TOURNEY_DETAILS = 'tournamentlobby.tournament_details',
++}
++
++export enum TOURNEY_EVENT {
++  MESSAGE = 'tournamentgame.message',
++  HAND_FOR_HAND = 'tournamentgame.hand_for_hand',
++  BREAK = 'tournamentgame.break_data',
++  BLINDS_UP = 'tournamentgame.update_blinds',
++  LOBBY_INFO = 'tournamentgame.tour_lobby_info',
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts
+new file mode 100644
+index 0000000..f96d70f
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts
+@@ -0,0 +1,42 @@
++import { RoomHandler } from '../../connector'
++import { TOURNEY_EVENT } from '../sfs-connector-methods'
++import { TOURNEY_MESSAGES } from '../../../constants'
++
++/**
++ * processes the response of the table messages
++ * @param this RoomHandler
++ * @param response any
++ */
++async function processTableMessage(this: RoomHandler, response: any) {
++  const gameMessage = {
++    gameTableMessagesDetails: {
++      time: 3000,
++      id: TOURNEY_MESSAGES.BLINDS_UP,
++      headerLabel: '',
++      hideMessage: true,
++      message: ''
++    },
++    tableDetails: {
++      gameSmallBlind: 0,
++      gameBigBlind: 0,
++      anteAmount: 0
++    }
++  }
++
++    gameMessage.gameTableMessagesDetails.message = `${response.smallBlind}/${response.bigBlind}${this.parseInt(response.ante) > 0 ? `, ${response.ante} (Ante)` : ''}`
++    gameMessage.gameTableMessagesDetails.headerLabel = 'Blinds up'
++    gameMessage.tableDetails.gameSmallBlind = response.smallBlind
++    gameMessage.tableDetails.gameBigBlind = response.bigBlind
++    gameMessage.tableDetails.anteAmount = response.ante
++    this.gameState.setState(gameMessage.tableDetails)
++    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++    this.fireAnimationEvent('table-details-set-data', gameMessage.tableDetails)
++
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_EVENT.BLINDS_UP,
++    processMethod: processTableMessage,
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/break-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/break-message.ts
+new file mode 100644
+index 0000000..810b8ae
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/break-message.ts
+@@ -0,0 +1,48 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_EVENT } from '../sfs-connector-methods'
++import { TOURNEY_MESSAGES } from '../../../constants'
++
++/**
++ * processes the response of the table messages
++ * @param this SfsConnector
++ * @param response any
++ */
++async function processBreak(this: SfsConnector, response: any) {
++  const gameMessage = {
++    gameTableMessagesDetails: {
++        id: TOURNEY_MESSAGES.UNKNOWN,
++        headerLabel: 'BREAK',
++        hideMessage: false,
++        message: ''
++    }
++  }
++
++  const breakTimeInMin = parseInt(response.breakInterval)
++  const breakTimer = {
++    tourneyBreakTimer: breakTimeInMin
++  }
++
++  if (response.breakStatus === "RUNNING") {
++    gameMessage.gameTableMessagesDetails.id = TOURNEY_MESSAGES.BREAK_TIME
++    gameMessage.gameTableMessagesDetails.message = `${response.breakNotification} ${response.breakInterval} mins`
++    this.fireAnimationEvent('table-tourney-break-timer-set', breakTimer)
++    this.fireAnimationEvent('table-tourney-break-show', gameMessage)
++    this.fireAnimationEvent('table-tourney-message-hide', gameMessage)
++  } else if(response.breakStatus === "BEFORE_START") {
++    gameMessage.gameTableMessagesDetails.id = TOURNEY_MESSAGES.BREAK_STARTING
++    gameMessage.gameTableMessagesDetails.message = response.breakNotification
++    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++  } else {
++    this.fireAnimationEvent('table-tourney-message-hide', gameMessage)
++    this.fireAnimationEvent('table-tourney-break-hide', gameMessage)
++  }
++
++    
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_EVENT.BREAK,
++    processMethod: processBreak,
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-tourney-status.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-tourney-status.ts
+new file mode 100644
+index 0000000..dee5b1a
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-tourney-status.ts
+@@ -0,0 +1,30 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++const convertListStatus = {
++  "init": 0,
++  "registering": 1,
++  "seating": 2,
++  "started": 3,
++  "finished": 5,
++  "cancelled": 6,
++  "late_registration": 8
++}
++
++async function processTourneyStatus(this:SfsConnector, response) {
++    const result = {
++      status: null
++    }
++    if (response?.tournamentStatus) {
++        result.status = convertListStatus[response.tournamentStatus ?? "registering"]
++        // this.fireDataEvent('tourney-list-update', result)
++    }
++    return result
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.LOBBY_STATUS,
++    processMethod: processTourneyStatus
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-user-tourney-status.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-user-tourney-status.ts
+new file mode 100644
+index 0000000..589614c
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/get-user-tourney-status.ts
+@@ -0,0 +1,19 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++async function processUserTourneyStatus(this:SfsConnector, response) {
++    const result = {
++        status: null,
++        error: null,
++    }
++    result.status = response.status
++    this.fireDataEvent('tourney-user-status', result)
++    return result
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.USER_TOURNEY_STATUS,
++    processMethod: processUserTourneyStatus
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/hand-for-hand.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/hand-for-hand.ts
+new file mode 100644
+index 0000000..0a3956a
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/hand-for-hand.ts
+@@ -0,0 +1,34 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_EVENT } from '../sfs-connector-methods'
++import { TOURNEY_MESSAGES } from '../../../constants'
++
++/**
++ * processes the response of the table messages
++ * @param this SfsConnector
++ * @param response any
++ */
++async function processTableMessage(this: SfsConnector, response: any) {
++  const gameMessage = {
++    gameTableMessagesDetails: {
++        id: TOURNEY_MESSAGES.UNKNOWN,
++        headerLabel: '',
++        hideMessage: response.toPauseTable ? true : false,
++        message: response.notification
++    }
++  }
++
++  if (response.toPauseTable) {
++    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++  } else {
++    this.fireAnimationEvent('table-tourney-message-hide', gameMessage)
++  }
++
++    
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_EVENT.HAND_FOR_HAND,
++    processMethod: processTableMessage,
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-my-table.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-my-table.ts
+new file mode 100644
+index 0000000..643e12b
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-my-table.ts
+@@ -0,0 +1,120 @@
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++import { SfsConnector } from '../../connector'
++import { LOBBY_ID } from '../../../constants'
++
++/**
++ * processes the response for registering a tourney
++ * @param this SfsConnector instance
++ * @param response any
++ * @returns `{ table: object, error: object }`
++ */
++async function processMyTable(this: SfsConnector, response: any) {
++    const result = {
++        table: null,
++        error: null,
++    }
++    const uniquePlayerId = Date.now()
++
++    if (response?.errorCode) {
++        result.error = {
++          errorCode: response.errorCode,
++          errorMessage: response?.errorMsg
++        }
++        return result
++    }
++
++    result.table = {
++        uniquePlayerId: response.uniquePlayerId || uniquePlayerId,
++        isSuccess: true,
++        parentTournamentId: response.roomProperties.parentTournamentId,
++        tournamentConfigTypeId: response.roomProperties.tournamentConfigTypeId,
++        gameId: response.roomProperties.miniGameTypeId || 1,
++        tournamentLimitId: response.roomProperties.tournamentLimitId,
++        lobbyId: response.lobbyId,
++        lobbyMenuId: response.roomProperties.lobbyMenuId,
++        tournamentName: response.roomProperties.tournamentName,
++        tournamentDesc: response.roomProperties.tournamentDesc,
++        minPlayers: response.roomProperties.minPlayers,
++        maxPlayers: response.roomProperties.maxPlayers,
++        isZoom: false,
++        id: String(response.tableName),
++        roomId: String(response.tableName),
++        serverAddress: response.serverAddress || '',
++        newGameEngine: true,
++        numberOfSeats: response.roomProperties.tableSize,
++        coinTypeId: response.roomProperties.prizeCoinTypeId,
++        tournamentBreakTime: response.roomProperties.tournamentBreakTime,
++        breakIntervalTime: response.roomProperties.breakIntervalTime,
++        blindStructureId: response.roomProperties.blindStructureId,
++        blindLevelIncrementTime: response.roomProperties.blindLevelIncrementTime,
++        initialBlindStructureLevelId: response.roomProperties.initialBlindStructureLevelId,
++        tournamentChipType: response.roomProperties.tournamentChipType,
++        buyInAmount: response.roomProperties.tournamentChipAmount || 0,
++        playerHandTime: response.roomProperties.playerHandTime,
++        disconnectTime: response.roomProperties.disconnectTime,
++        extraTime: response.roomProperties.extraTime,
++        additionalExtratime: response.roomProperties.additionalExtratime,
++        additionalExtratimeLevelInterval: response.roomProperties.additionalExtratimeLevelInterval,
++        playerMaxExtratime: response.roomProperties.playerMaxExtratime,
++        tournamentStatusId: response.roomProperties.tournamentStatusId,
++        isActive: response.roomProperties.isActive,
++        prizeFormatTypeId: response.roomProperties.prizeFormatTypeId,
++        prizeCoinTypeId: response.roomProperties.prizeCoinTypeId,
++        prizeAmount: response.roomProperties.prizeAmount,
++        prizeStructureId: response.roomProperties.prizeStructureId,
++        announcementTime: response.roomProperties.announcementTime,
++        tournamentStartTime: response.roomProperties.tournamentStartTime,
++        lobbyDisplayTime: response.roomProperties.lobbyDisplayTime,
++        isRegisterGame: response.roomProperties.isRegisterGame,
++        registerStartTime: response.roomProperties.registerStartTime,
++        registerEndTime: response.roomProperties.registerEndTime,
++        registerEntryFee: response.roomProperties.registerEntryFee,
++        isDepositBalanceAllowed: response.roomProperties.isDepositBalanceAllowed,
++        isPromoBalanceAllowed: response.roomProperties.isPromoBalanceAllowed,
++        isWinBalanceAllowed: response.roomProperties.isWinBalanceAllowed,
++        isLateRegisterAllowed: response.roomProperties.isLateRegisterAllowed,
++        lateRegisterTime: response.roomProperties.lateRegisterTime,
++        reentryCount: response.roomProperties.reentryCount,
++        reentryTime: response.roomProperties.reentryTime,
++        isTourney: Number(response.lobbyId) === LOBBY_ID.TOURNAMENT,
++        // min buyin in case of Join similar
++    }
++    this.fireDataEvent('go-to-table', result)
++    return result
++  }
++
++/**
++ * emits a request to register a tourney and returns the response
++ * @param this SfsConnector
++ * @param lobbyId lobby id
++ * @returns `any`
++ */
++async function goToMyTable(this: SfsConnector, roomName) {
++  try {
++    const result = await this.emitAsync(
++      TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE,
++      {},
++      roomName,
++      [
++        {
++          triggerAction: TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE,
++          processMethod: processMyTable,
++        },
++      ],
++      10000
++    )
++    return { success: true }
++  } catch (err) {
++    return { success: false }
++  }
++}
++
++export default {
++  requestMethod: goToMyTable,
++  responseHandlers: [
++    {
++      triggerAction: TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE,
++      processMethod: processMyTable,
++    },
++  ],
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-table.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-table.ts
+new file mode 100644
+index 0000000..a13ba28
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/join-table.ts
+@@ -0,0 +1,87 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++import { LOBBY_ID } from '../../../constants'
++
++
++ function processJoinTable(this:SfsConnector, response) {
++    const result = {
++        table: null,
++        error: null,
++    }
++    const uniquePlayerId = Date.now()
++
++    if (response?.errorCode) {
++        result.error = {
++          errorCode: response.errorCode,
++          errorMessage: response?.errorMsg
++        }
++        return result
++    }
++
++    result.table = {
++        previousTableName: response.previousTableName,
++        uniquePlayerId: response.uniquePlayerId || uniquePlayerId,
++        isSuccess: true,
++        parentTournamentId: response.roomProperties.parentTournamentId,
++        tournamentConfigTypeId: response.roomProperties.tournamentConfigTypeId,
++        gameId: response.roomProperties.miniGameTypeId || 1,
++        tournamentLimitId: response.roomProperties.tournamentLimitId,
++        lobbyId: response.lobbyId,
++        lobbyMenuId: response.roomProperties.lobbyMenuId,
++        tournamentName: response.roomProperties.tournamentName,
++        tournamentDesc: response.roomProperties.tournamentDesc,
++        minPlayers: response.roomProperties.minPlayers,
++        maxPlayers: response.roomProperties.maxPlayers,
++        isZoom: false,
++        id: String(response.tableName),
++        roomId: String(response.tableName),
++        serverAddress: response.serverAddress || '',
++        newGameEngine: true,
++        numberOfSeats: response.roomProperties.tableSize,
++        coinTypeId: response.roomProperties.prizeCoinTypeId,
++        tournamentBreakTime: response.roomProperties.tournamentBreakTime,
++        breakIntervalTime: response.roomProperties.breakIntervalTime,
++        blindStructureId: response.roomProperties.blindStructureId,
++        blindLevelIncrementTime: response.roomProperties.blindLevelIncrementTime,
++        initialBlindStructureLevelId: response.roomProperties.initialBlindStructureLevelId,
++        tournamentChipType: response.roomProperties.tournamentChipType,
++        buyInAmount: response.roomProperties.tournamentChipAmount || 0,
++        playerHandTime: response.roomProperties.playerHandTime,
++        disconnectTime: response.roomProperties.disconnectTime,
++        extraTime: response.roomProperties.extraTime,
++        additionalExtratime: response.roomProperties.additionalExtratime,
++        additionalExtratimeLevelInterval: response.roomProperties.additionalExtratimeLevelInterval,
++        playerMaxExtratime: response.roomProperties.playerMaxExtratime,
++        tournamentStatusId: response.roomProperties.tournamentStatusId,
++        isActive: response.roomProperties.isActive,
++        prizeFormatTypeId: response.roomProperties.prizeFormatTypeId,
++        prizeCoinTypeId: response.roomProperties.prizeCoinTypeId,
++        prizeAmount: response.roomProperties.prizeAmount,
++        prizeStructureId: response.roomProperties.prizeStructureId,
++        announcementTime: response.roomProperties.announcementTime,
++        tournamentStartTime: response.roomProperties.tournamentStartTime,
++        lobbyDisplayTime: response.roomProperties.lobbyDisplayTime,
++        isRegisterGame: response.roomProperties.isRegisterGame,
++        registerStartTime: response.roomProperties.registerStartTime,
++        registerEndTime: response.roomProperties.registerEndTime,
++        registerEntryFee: response.roomProperties.registerEntryFee,
++        isDepositBalanceAllowed: response.roomProperties.isDepositBalanceAllowed,
++        isPromoBalanceAllowed: response.roomProperties.isPromoBalanceAllowed,
++        isWinBalanceAllowed: response.roomProperties.isWinBalanceAllowed,
++        isLateRegisterAllowed: response.roomProperties.isLateRegisterAllowed,
++        lateRegisterTime: response.roomProperties.lateRegisterTime,
++        reentryCount: response.roomProperties.reentryCount,
++        reentryTime: response.roomProperties.reentryTime,
++        isTourney: [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(Number(response.lobbyId))
++        // min buyin in case of Join similar
++    }
++    this.fireDataEvent('go-to-table', result)
++    return result
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.JOIN_TABLE,
++    processMethod: processJoinTable
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts
+new file mode 100644
+index 0000000..7c6d1a9
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts
+@@ -0,0 +1,55 @@
++import { RoomHandler } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++import { groupByAmountRankClubbing } from '../../../utils'
++import ConnectorService from '../../../connector'
++
++async function processPrizeList(this:RoomHandler, response) {
++    const result = {
++        prizeList: [],
++        clubbedPrizeList: [],
++        paidPlayers: this.parseInt(response.prizeList?.length || 0),
++        firstPrize: 0,
++    }
++    if(response.prizeList.length > 0) {
++        response.prizeList.forEach(prize => {
++            if (prize.rank === 1) result.firstPrize = prize.amount
++            result.prizeList.push({
++                rank: this.parseInt(prize.rank),
++                winPercent: this.parseInt(prize.prizePercent),
++                amount: this.parseInt(prize.amount),
++                isPrizeTicket: this.parseBool(this.parseInt(prize.coinTypeId) === 8)
++            })
++        })
++    result.clubbedPrizeList = groupByAmountRankClubbing(result.prizeList)
++    this.fireDataEvent('tourney-list-update', result)
++    }
++    return result
++}
++
++async function prizeListRequest(this: RoomHandler, params) {
++    try {
++      const response = await this.emitAsync(
++        TOURNEY_LOBBY_EVENT.PRIZE_LIST,
++        params,
++        this.room.name,
++        [
++          {
++            triggerAction: TOURNEY_LOBBY_EVENT.PRIZE_LIST,
++            processMethod: processPrizeList
++          },
++        ],
++        10000,
++      )
++      return response[TOURNEY_LOBBY_EVENT.PRIZE_LIST]
++    } catch (err) {
++      ConnectorService?.instance?.Logger?.error(err)
++    }
++  }
++
++export default {
++  requestMethod: prizeListRequest,
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.PRIZE_LIST,
++    processMethod: processPrizeList
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts
+new file mode 100644
+index 0000000..c907d89
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts
+@@ -0,0 +1,51 @@
++import ConnectorService from '../../../connector'
++import { RoomHandler } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++async function processRankList(this:RoomHandler, response) {
++    const result = {playerEntriesList: [], remainingPlayers: 0, entrants: response.rankList.length}
++    if(response.rankList.length > 0) {
++      response.rankList.forEach(entry => {
++        result.playerEntriesList.push({
++          rank: this.parseInt(entry.rank),
++          walletAmount: this.parseFloat(entry.chips),
++          userName: this.parseString(entry.playerName),
++          bountyAmount: this.parseFloat(entry.bounty),
++          tableId: entry.tableId ?? null
++        })
++      })
++      result.remainingPlayers = result.playerEntriesList.filter(player => player.walletAmount && player.walletAmount > 0).length
++    }
++    this.fireDataEvent('tourney-rank-list-update', result)
++    return result
++}
++
++async function rankListRequest(this: RoomHandler, params) {
++  try {
++    const response = await this.emitAsync(
++      TOURNEY_LOBBY_EVENT.RANK_LIST,
++      params,
++      this.room.name,
++      [
++        {
++          triggerAction: TOURNEY_LOBBY_EVENT.RANK_LIST,
++          processMethod: processRankList
++        },
++      ],
++      10000,
++    )
++    return response[TOURNEY_LOBBY_EVENT.RANK_LIST]
++  } catch (err) {
++    ConnectorService?.instance?.Logger?.error(err)
++  }
++}
++
++
++
++export default {
++  requestMethod: rankListRequest,
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.RANK_LIST,
++    processMethod: processRankList
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/register-tourney.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/register-tourney.ts
+new file mode 100644
+index 0000000..0bed1bd
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/register-tourney.ts
+@@ -0,0 +1,69 @@
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++import { SfsConnector } from '../../connector'
++import ConnectorService from '../../../connector'
++
++let registering = true
++let lateRegistering = false
++
++/**
++ * processes the response for registering a tourney
++ * @param this SfsConnector instance
++ * @param response any
++ * @returns `{ table: object, error: object }`
++ */
++async function processRegistration(this: SfsConnector, response: any) {
++   const result = { success: true, message: "", timestamp: 0 }
++   if(response.isSuccess) {
++      result.message = response.message
++      result.timestamp = response.initTimeStamp
++      this.fireDataEvent('tourney-list-update', {tourneyStatus: registering ? 2 : lateRegistering ? 3 : 1, isUserRegistered: registering || lateRegistering ? true : false })
++   } else {
++    return { success: false }
++   }
++   return result
++  }
++
++/**
++ * emits a request to register a tourney and returns the response
++ * @param this SfsConnector
++ * @param lobbyId lobby id
++ * @returns `any`
++ */
++async function registerTourney(this: SfsConnector, roomName, chipName = "Cash", toRegister = true, isLateRegistration = false, isReEntry = false) {
++  try {
++    const params = {
++        chipName,
++        toRegister,
++        isLateRegistration,
++        isReEntry
++    }
++    registering = toRegister
++    lateRegistering = isLateRegistration || isReEntry
++    const response: any = await this.emitAsync(
++      TOURNEY_LOBBY_EVENT.REGISTER,
++      params,
++      roomName,
++      [
++        {
++          triggerAction: TOURNEY_LOBBY_EVENT.REGISTER,
++          processMethod: processRegistration,
++        },
++      ],
++      10000,
++    )
++    return response[TOURNEY_LOBBY_EVENT.REGISTER]
++  } catch (err) {
++    ConnectorService?.instance?.Logger?.error(err)
++    return { success: false }
++  }
++}
++
++export default {
++  requestMethod: registerTourney,
++  responseHandlers: [
++    {
++      triggerAction: TOURNEY_LOBBY_EVENT.REGISTER,
++      processMethod: processRegistration,
++    },
++  ],
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts
+new file mode 100644
+index 0000000..1ed1eb4
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts
+@@ -0,0 +1,23 @@
++import { RoomHandler } from '../../connector'
++import { TABLE_EVENT } from '../sfs-connector-methods'
++import { TOURNEY_MESSAGES } from '../../../constants'
++
++async function processGameReady(this:RoomHandler, params) {
++    const gameMessage = {
++        gameTableMessagesDetails: {
++            time: params.timeToStartGameInSec,
++            id: TOURNEY_MESSAGES.HAND_STARTING,
++            headerLabel: '',
++            hideMessage: true,
++            message: 'Hand starting'
++        }
++    }
++    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TABLE_EVENT.GAME_READY,
++    processMethod: processGameReady
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
+new file mode 100644
+index 0000000..06a56cc
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
+@@ -0,0 +1,62 @@
++import ConnectorService from '../../../connector'
++import { COIN_TYPE, LOBBY_ID } from '../../../constants'
++import { RoomHandler } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++async function processTableList(this:RoomHandler, response) {
++    const result = {tableList: [], userTableMapping: {}, largestStake: response.maxTournamentChips || 0, smallestStake: response.minTournamentChips || 0}
++  
++    Object.keys(response.tableInfoMap).forEach(tableId => {
++        const table = response.tableInfoMap[tableId]
++        result.tableList.push({
++            tableId,
++            serverAddress: table.serverAddress,
++            roomId: table.tableName,
++            uniquePlayerId: Date.now(),
++            id: tableId,
++            isZoom: false,
++            coinTypeId: COIN_TYPE.CASH,
++            newGameEngine: true,
++            gameId: table.miniGameTypeId || 1,
++            numberOfSeats: table.seatCount || 6,
++            playerCount: this.parseInt(table.playerCount),
++            maxStake: this.parseInt(table.maxStake),
++            minStake: this.parseInt(table.minStake),
++            lobbyId: LOBBY_ID.TOURNAMENT,
++        })
++        table.seatInfoResponseData.seatResponseDataList.forEach((user: any) => {
++          result.userTableMapping[user.userName] = tableId
++        })
++    })
++    this.fireDataEvent('tourney-list-update', result)
++    return result
++}
++
++async function tableListRequest(this: RoomHandler, params) {
++  try {
++    const response = await this.emitAsync(
++      TOURNEY_LOBBY_EVENT.TABLE_LIST,
++      params,
++      this.room.name,
++      [
++        {
++          triggerAction: TOURNEY_LOBBY_EVENT.TABLE_LIST,
++          processMethod: processTableList
++        },
++      ],
++      10000,
++    )
++
++    return response[TOURNEY_LOBBY_EVENT.TABLE_LIST]
++  } catch (err) {
++    ConnectorService?.instance?.Logger?.error(err)
++  }
++}
++
++export default {
++  requestMethod: tableListRequest,
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.TABLE_LIST,
++    processMethod: processTableList
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-details.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-details.ts
+new file mode 100644
+index 0000000..97f15c2
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-details.ts
+@@ -0,0 +1,155 @@
++import ConnectorService from '../../../connector'
++import { RoomHandler } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++// FE handle status value
++// NONE = -1,
++// ANNOUNCED = 0,
++// REGISTER = 1,
++// UNREGISTER = 2,
++// JOIN_MY_TABLE = 3, // Join My Table (Registered Tourney)
++// LATE_REG = 4, // Late Reg (Late Reg Tourney)
++// OBSERVE_TABLE = 5, // Observe Table (Started with No Late Reg/Busted/Not Registered)
++// FINISHED = 6,
++// ALLOTING_SEAT = 7, // Alloting Seat (During Registered and waiting for a seat/table)
++// SEATING = 8,
++// BUY_CHIPS = 9,
++// CANCELLED = 10,
++// REGISTERED = 11,
++// TICKET_UNAVAILABLE = 12, // Ticket Unavailable
++
++const statusConverter = {
++  0: 0,
++  30: 1,
++  31: 2,
++  32: 4,
++  33: 3, 
++  34: 9,
++  35: 6,
++  36: 10,
++  37: 0,
++  38: 3,
++  39: 8
++}
++
++const convertListStatus = {
++  "init": 0,
++  "registering": 1,
++  "seating": 2,
++  "started": 3,
++  "finished": 5,
++  "cancelled": 6,
++  "late_registration": 8
++}
++
++const getTourneyStatus = (tournamentStatus, isUserRegistered, registerCoinTypes) => {
++
++  if (tournamentStatus === 38) {
++    return isUserRegistered ? 3 : 5
++  } else if (tournamentStatus === 34 && !registerCoinTypes.includes(1)) {
++    return 12
++  } else {
++    return statusConverter[tournamentStatus]
++  }
++}
++
++function getBuyInBreakUp(this: RoomHandler, buyIn: number, entryFee: number, bountyAmt: number, bountyFee: number, bountyPercentage: number, isBounty: boolean, isProgressiveBounty: boolean) {
++  const result = [{ type: 'Buy-in', value: buyIn }, { type: 'Entry Fee', value: entryFee }]
++  const bountyInfoArr = [{ type: 'Bounty Amount', value: bountyAmt }, { type: 'Bounty Fee', value: bountyFee }]
++  if (isProgressiveBounty) {
++    result.push(...bountyInfoArr, { type: 'Bounty %', value: bountyPercentage })
++  } else if (isBounty) {
++    result.push(...bountyInfoArr)
++  }
++  return result
++}
++
++async function processDetails(this:RoomHandler, response) {
++    const result = {details: {}, satelliteTourneyList: [], parentTourneyDetails: {}}
++    result.details = {
++        tourneyName: response.tournamentName,
++        tourneyStatus: getTourneyStatus(response.userTournamentStatus, response.userRegistered, response.registerCoinTypes),
++        status: convertListStatus[response.tournamentStatus ?? 'registering'],
++        description: response.description,
++        tourneyStartTime: response.startTime,
++        tourneyEndTime: response.endTime,
++        rebuyInCount: response.tournmentRebuyInCount,
++        lateRegAvailable: response.lateRegistrationEndTimeMins ? true : false,
++        lateRegEndTime: response.lateRegistrationEndTimeMins,
++        entrants: response.registeredPlayerCount,
++        reEntries: response.reentryRebuyPlayerCount,
++        addonAvailable: response.addOnCount ? true : response.addonAvailable ?? false,
++        addonCount: response.addonCount,
++        tournamentMinPlayers: response.tournamentMinPlayers,
++        startingStake: response.startingStack,
++        averageStake: response.averageStack,
++        breakIn: response.nextBreakMins,
++        currentLevel: `${response.currentLevel?.smallBlind}/${response.currentLevel?.bigBlind}`,
++        nextLevel: `${response.nextLevel?.smallBlind}/${response.nextLevel?.bigBlind}`,
++        nextLevelIn: response.nextLevelInMins,
++        metadeta: response.metadata,
++        prizeAmount: response.prizeAmount,
++        isBonusChipsAllowed: response.promoBalanceAllowed,
++        isTourneyOnBreak: response.breakRunning,
++        tourneyCoinType: response.registerCoinTypes ? response.registerCoinTypes[0] : 1,
++        satelliteTourneyCount: response.satelliteTournamentDetails?.length || 0,
++        isUserRegistered: response.userRegistered || false,
++        buyIn: this.parseInt(response.registrationAmount) + this.parseInt(response.entryFee) + this.parseInt(response.bountyAmount) + this.parseInt(response.bountyFee),
++        buyInDetails: getBuyInBreakUp.call(
++          this,
++          this.parseInt(response.registrationAmount),
++          this.parseInt(response.entryFee),
++          this.parseInt(response.bountyAmount),
++          this.parseInt(response.bountyFee),
++          this.parseFloat(response.tournamentProgressivePercentage),
++          this.parseBool(response.isBounty),
++          this.parseBool(response.isProgressiveBounty)
++        ),
++        isEntryTicket: response.registerCoinTypes.includes(8) && !response.registerCoinTypes.includes(1),
++        isReEntry: response.tournamentStatus === 33,
++        gameLevel: response.currentLevel.tournamentLevel ?? 0,
++    // Uncomment below for SnG
++        // minPlayerCount: response.minPlayerCount,
++        // tourneyMaxEntries: response.tourneyMaxEntries,
++        // remainingPlayers: response.minPlayerCount - response.registeredPlayerCount > 0 ? response.minPlayerCount - response.registeredPlayerCount : 0
++    }
++    if (response.satelliteTournamentDetails) {
++        result.satelliteTourneyList = response.satelliteTournamentDetails
++    }
++    if (response.parentTournamentDetail) {
++        result.parentTourneyDetails = response.parentTournamentDetail
++    }
++    this.fireDataEvent('tourney-details', result)
++    
++    return result
++}
++
++async function tourneyDetailsRequest(this: RoomHandler, params) {
++  try {
++    const response = await this.emitAsync(
++      TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS,
++      params,
++      this.room.name,
++      [
++        {
++          triggerAction: TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS,
++          processMethod: processDetails,
++        },
++      ],
++      10000,
++    )
++
++    return response[TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS]
++  } catch (err) {
++    ConnectorService?.instance?.Logger?.error(err)
++  }
++}
++
++
++export default {
++  requestMethod: tourneyDetailsRequest,
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS,
++    processMethod: processDetails
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-lobby-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-lobby-info.ts
+new file mode 100644
+index 0000000..7c3aa81
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-lobby-info.ts
+@@ -0,0 +1,58 @@
++import { TOURNEY_EVENT } from '../sfs-connector-methods'
++import { RoomHandler } from '../../connector'
++import ConnectorService from '../../../connector'
++
++/**
++ * processes the response for fetching tournament lobby info
++ * @param this RoomHandler instance
++ * @param response any
++ * @returns `{ table: object, error: object }`
++ */
++async function processLobbyInfo(this: RoomHandler, response: any) {
++   const result = { serverUrl: "", lobbyName: "", tourneyId: 0 }
++   if(response.configId) {
++      result.serverUrl = response.serverAddress
++      result.lobbyName = response.tournamentLobbyRoomName
++      result.tourneyId = response.configId
++   } else {
++    return { success: false }
++   }
++   return result
++  }
++
++/**
++ * emits a request to tourney lobby serverAddress and room and returns the response
++ * @param this RoomHandler
++ * @param lobbyId lobby id
++ * @returns `any`
++ */
++async function getLobbyInfo(this: RoomHandler) {
++  try {
++    const response: any = await this.emitAsync(
++      TOURNEY_EVENT.LOBBY_INFO,
++      {},
++      this.room.name,
++      [
++        {
++          triggerAction: TOURNEY_EVENT.LOBBY_INFO,
++          processMethod: processLobbyInfo,
++        },
++      ],
++      10000,
++    )
++    return response[TOURNEY_EVENT.LOBBY_INFO]
++  } catch (err) {
++    ConnectorService?.instance?.Logger?.error(err)
++    return { success: false }
++  }
++}
++
++export default {
++  requestMethod: getLobbyInfo,
++  responseHandlers: [
++    {
++      triggerAction: TOURNEY_EVENT.LOBBY_INFO,
++      processMethod: processLobbyInfo,
++    },
++  ],
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+new file mode 100644
+index 0000000..32a7fe1
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+@@ -0,0 +1,81 @@
++import { SfsConnector } from '../../connector'
++import { TOURNEY_EVENT } from '../sfs-connector-methods'
++import { NGE_TOURNEY_MESSAGES, WinnerPopupType } from '../../../constants'
++import { translate } from '../../../utils'
++
++const AUTO_HIDE_MESSAGE_TIME = 3000
++
++/**
++ * processes the response of the table messages
++ * @param this SfsConnector
++ * @param response any
++ */
++async function processTableMessage(this: SfsConnector, response: any) {
++  const messageId = this.parseInt(response.messageID)
++  const gameMessage = {
++    gameTableMessagesDetails: {
++        time: 3000,
++        id: messageId,
++        headerLabel: '',
++        hideMessage: true,
++        message: response.message ?? ''
++    }
++  }
++
++  if (messageId === NGE_TOURNEY_MESSAGES.TABLE_CLOSED) { // To avoid duplicity of Table closed message as it message comes in table message show event
++    return
++  }
++  else if (messageId === NGE_TOURNEY_MESSAGES.WINNER) {
++    const rank = this.parseInt(response.rank)
++    let winnerPopupType: WinnerPopupType
++
++    if ((response.prize || response.totalUserBounty) && [1, 2, 3].includes(rank)) {
++      winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
++    } else {
++      winnerPopupType = WinnerPopupType.TOURNAMENT_BUST_OUT
++    }
++
++    const winnerDetails: any = {
++      rank,
++      prize: response.prize,
++      isBounty: false,
++      participants: response.totalTournamentParticipants,
++      isChildTournament: response.prizeCoinTypeId === 8,
++      isSattyTicketRefund: this.parseBool(response.isSattyTicketRefund),
++      winnerPopupType
++    }
++
++    if (winnerDetails.isChildTournament || winnerDetails.isSattyTicketRefund) {
++      winnerDetails.ticketTournamentName = response.tournamentName
++      winnerDetails.ticketTournamentStartTime = response.tournamentTimestamp
++      winnerDetails.serverUrl = response.serverUrl
++      winnerDetails.serverId = response.serverId
++      winnerDetails.tournamentId = response.parentTournamentId
++    }
++    this.fireAnimationEvent('table-tournament-winner-popup-show', { ...winnerDetails })
++    this.fireAnimationEvent('table-deal-making-action-hide', {})
++    this.fireAnimationEvent('table-deal-making-list-hide', {})
++    return
++  } else if (messageId === NGE_TOURNEY_MESSAGES.IN_THE_MONEY) {
++    gameMessage.gameTableMessagesDetails.headerLabel = ''
++    gameMessage.gameTableMessagesDetails.hideMessage = true
++    gameMessage.gameTableMessagesDetails.message = translate(`tableTourneyMessages.inTheMoney`)
++    gameMessage.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
++
++    const emojiState = {
++      emojiId: 9,
++      showOnAllPlayers: true,
++      timestamp: response.timestamp
++    }
++
++    this.fireAnimationEvent('table-emoji-show', emojiState)
++  }
++    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_EVENT.MESSAGE,
++    processMethod: processTableMessage,
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/winner-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/winner-info.ts
+new file mode 100644
+index 0000000..80eee04
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/winner-info.ts
+@@ -0,0 +1,31 @@
++import { RoomHandler } from '../../connector'
++import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
++
++async function processWinnerList(this:RoomHandler, response) {
++    const result = {
++        winnerList: [],
++    }
++    const totalWinAmount = response.winnerList.reduce((acc, curr) => acc + curr.prize, 0)
++    if(response.winnerList.length > 0) {
++        response.winnerList.forEach(winner => {
++            result.winnerList.push({
++                rank: this.parseInt(winner.rank),
++                userName: this.parseString(winner.name),
++                amount: this.parseInt(winner.prize),
++                userId: this.parseInt(winner.playerId),
++                // dealDone: this.parseBool(winner.dealMakingAccepted ?? false),
++                // isPrizeTicket: this.parseBool(winner.isPrizeTicket ?? false),
++                winPercent: this.parseFloat((winner.prize / this.parseFloat(totalWinAmount)) * 100)
++            })
++        })
++    this.fireDataEvent('tourney-list-update', result)
++    }
++    return result
++}
++
++export default {
++  responseHandlers: [{
++    triggerAction: TOURNEY_LOBBY_EVENT.WINNER_LIST,
++    processMethod: processWinnerList
++  }]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/room-manager.ts b/node_modules/@baazi-games/connector-services/connector-sfs/room-manager.ts
+index a8eba85..28f8829 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/room-manager.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/room-manager.ts
+@@ -126,6 +126,19 @@ export class RoomManager {
+     return previousRoom
+   }
+ 
++  /**
++   * returns the room with replaced roomId
++   * @returns `JoinedRoom`
++   */
++  replaceRoomUsingId(oldRoomId: string, newRoomId: string) {
++    const previousRoom = this.getRoomUsingRoomId(oldRoomId)
++    ConnectorService?.instance?.Logger?.log('Room Manager replaceRoomId - ', previousRoom.roomId, newRoomId)
++    if (previousRoom) {
++      previousRoom.roomId = newRoomId
++    }
++    return previousRoom
++  }
++
+   /**
+    * returns the room with replaced uniquePlayerId
+    * @returns `JoinedRoom`
+diff --git a/node_modules/@baazi-games/connector-services/constants/game.constants.ts b/node_modules/@baazi-games/connector-services/constants/game.constants.ts
+index 9413e19..9961f9d 100644
+--- a/node_modules/@baazi-games/connector-services/constants/game.constants.ts
++++ b/node_modules/@baazi-games/connector-services/constants/game.constants.ts
+@@ -38,7 +38,9 @@ export const LOBBY_ID = {
+   ALL_IN_OR_FOLD: 12,
+   TUTORIAL: 0,
+   PRIVATE_TABLE: 4,
+-  OPEN_FACE: 10
++  OPEN_FACE: 10,
++  TOURNAMENT: 2,
++  FREEROLL: 9,
+ }
+ 
+ /**
+diff --git a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts b/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
+index 9926585..a3e0e12 100644
+--- a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
++++ b/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
+@@ -26,6 +26,15 @@ export enum TOURNEY_MESSAGES {
+   UNKNOWN = 999,
+ }
+ 
++export enum NGE_TOURNEY_MESSAGES {
++  WINNER = 1,
++  TABLE_CLOSED = 2,
++  FINISHED = 3,
++  REBUY_CLOSED = 4,
++  FINAL_TABLE_STOP = 5,
++  IN_THE_MONEY = 6
++}
++
+ /**
+  * Structure of tournament message
+  */
+diff --git a/node_modules/@baazi-games/connector-services/utils/convert-string-todate.ts b/node_modules/@baazi-games/connector-services/utils/convert-string-todate.ts
+new file mode 100644
+index 0000000..44d1b52
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/utils/convert-string-todate.ts
+@@ -0,0 +1,29 @@
++/**
++ * returns Date object for string
++ * @returns string
++ */
++export const convertStringToDate = (dateString: string) => {
++    // Parse the date string manually
++    const [monthDay, year, timePeriod] = dateString.split(', ');
++    const [month, day] = monthDay.split(' ');
++    const [time, period] = timePeriod.split(' ')
++    const [hour, minute, second] = time.split(':');
++
++    console.log("registrationStartTime", dateString, monthDay, month, hour)
++
++    // Convert the 12-hour time to 24-hour time
++    let hours = parseInt(hour, 10);
++    if (period === 'PM' && hours !== 12) {
++        hours += 12;
++    } else if (period === 'AM' && hours === 12) {
++        hours = 0;
++    }
++
++    // Create the Date object using parsed values
++    const dateObject = new Date(Number(year), new Date(Date.parse(month +" 1, 2024")).getMonth(), Number(day), hours, Number(minute), Number(second));
++    console.log("dateObject", dateObject)
++
++    // Get the Unix timestamp
++    return dateObject.getTime()
++  }
++  
+\ No newline at end of file
+diff --git a/node_modules/@baazi-games/connector-services/utils/gamestate.ts b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+index 386bbf7..27ca820 100644
+--- a/node_modules/@baazi-games/connector-services/utils/gamestate.ts
++++ b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+@@ -184,7 +184,6 @@ export class GameState {
+ 
+   /**
+    * updates the notes for all the users at table initialization
+-   * @param _userNotes any
+    * @param _playerUserNotes any
+    */
+   updatePlayerUserNotes({ _playerUserNotes } : {[key: string]: Notes}) {
+diff --git a/node_modules/@baazi-games/connector-services/utils/group-by-amount-rank-clubbing.ts b/node_modules/@baazi-games/connector-services/utils/group-by-amount-rank-clubbing.ts
+index 4b0c844..e231629 100644
+--- a/node_modules/@baazi-games/connector-services/utils/group-by-amount-rank-clubbing.ts
++++ b/node_modules/@baazi-games/connector-services/utils/group-by-amount-rank-clubbing.ts
+@@ -26,7 +26,7 @@ export const groupByAmountRankClubbing = (tourneyPrizeList : TournamentPrizeList
+   }
+   mergedPrizes.push(currentPrize)
+   mergedPrizes.forEach(item => {
+-    const ranks = item?.rank?.split('-')
++    const ranks = item?.rank?.toString().split('-')
+     if (ranks.length > 1) {
+       item.rank = `${ranks[0]}-${ranks[ranks.length - 1]}`
+     }

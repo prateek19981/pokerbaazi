@@ -237,7 +237,21 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  checkUserLocation: flow(function *() {
+  joinTourMainLobby: flow(function *() {
+    const sfsTourConnector = self.env.getTourSfsLobbyConnector()
+    try {
+      self.rootStore.setSfsTourMainLobbyConnector(sfsTourConnector)
+      yield sfsTourConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+      if (sfsTourConnector.listeners('lobby-auto-logout').length === 0) {
+        sfsTourConnector.on('lobby-auto-logout', self.eject)
+      }
+      return sfsTourConnector
+    } catch (error) {
+      ErrorHandler.log(`AuthStore::joinTourMainLobby - error: ${error}`)
+    }
+  }),
+
+  checkUserLocation: flow(function* () {
     const params = yield getGameLoginLocationCheckParams(self.sessionId)
     ErrorHandler.addBreadcrumb('AuthStore::checkUserLocation - Sending request for location check')
     const locationResult = yield Api.gameLoginLocationCheck(params)
@@ -549,6 +563,7 @@ const authSessionActions = (self: any) => ({
     self.env.lobbyConnector?.logout()
     self.env.lobbyConnectorOFC?.logout()
     self.env.ngeMainLobbyConnector?.logout()
+    self.env.ngeTourMainLobbyConnector?.logout()
     Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.logout()
     })
@@ -556,6 +571,7 @@ const authSessionActions = (self: any) => ({
     self.env.lobbyConnector?.disconnect()
     self.env.lobbyConnectorOFC?.disconnect()
     self.env.ngeMainLobbyConnector?.disconnect()
+    self.env.ngeTourMainLobbyConnector?.disconnect()
     Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })
@@ -563,6 +579,7 @@ const authSessionActions = (self: any) => ({
     delete self.env.lobbyConnector
     delete self.env.lobbyConnectorOFC
     delete self.env.ngeMainLobbyConnector
+    delete self.env.ngeTourMainLobbyConnector
     Object.keys(self.env.sfsConnectors).forEach((port) => {
       delete self.env.sfsConnectors[port]
     })

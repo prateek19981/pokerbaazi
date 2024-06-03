@@ -30,24 +30,24 @@ export const PokerSetTables = observer(() => {
           GameLobbyUtils.navigateToTableNavigator([table])
         } else {
           Alert.alert(
-            translate(`zoomGame.startingZoom`),
-            translate(`zoomGame.couldNotStartZoom`),
+            translate('zoomGame.startingZoom'),
+            translate('zoomGame.couldNotStartZoom')
           )
         }
       } else if (table.isSng) {
         Alert.alert(
-          translate(`sitAndGo.sitAndGoStarting`),
-          translate(`sitAndGo.couldNotStartSitAndGo`),
+          translate('sitAndGo.sitAndGoStarting'),
+          translate('sitAndGo.couldNotStartSitAndGo')
         )
       } else if (table.isTourney) {
         Alert.alert(
-          translate(`tableTourneyMessages.tournamentStarting`),
-          translate(`tableTourneyMessages.couldNotStartTourney`),
+          translate('tableTourneyMessages.tournamentStarting'),
+          translate('tableTourneyMessages.couldNotStartTourney')
         )
       } else {
         Alert.alert(
-          translate(`commonMessages.maximumTableOpened`),
-          translate(`commonMessages.3TablesAllowed`),
+          translate('commonMessages.maximumTableOpened'),
+          translate('commonMessages.3TablesAllowed')
         )
       }
     }
@@ -63,11 +63,14 @@ export const PokerSetTables = observer(() => {
       GameLobbyUtils.navigateToTableNavigator(data)
     } else if (event === 'private-table-created') {
       store.HomePrivateGamesV2Store.addPrivateTable(data)
+    } else if (event === 'show-tourney-listing') {
+      store.HomeTourneysListStore.setTourneys(data.list)
     } else if (event === 'go-to-table') {
       try {
         const { table } = data
 
-        const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
+        const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME
+          ? store.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
           : store.PokerTables.openTables?.find(_table => _table.roomId === table.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
@@ -79,7 +82,12 @@ export const PokerSetTables = observer(() => {
           } else if (table.lobbyId === LOBBY_ID.PRIVATE_TABLE) {
             RootNavigation.navigate('PokerTableMain', {
               openTableIds: [table],
-              disableAnimation: true,
+              disableAnimation: true
+            })
+          } else if (table.lobbyId === LOBBY_ID.TOURNAMENT) {
+            RootNavigation.navigate('PokerTableMain', {
+              openTableIds: [table],
+              disableAnimation: true
             })
           }
         } else {
@@ -87,7 +95,7 @@ export const PokerSetTables = observer(() => {
           !table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
             gameType: GameVariants[table.gameId],
             listType,
-            screenName: store.NavigationState.currentRouteName || "",
+            screenName: store.NavigationState.currentRouteName || '',
             bigBlind: table.bigBlind,
             buyinAmount: table.buyInAmount,
             roomId: table.roomId
@@ -115,7 +123,7 @@ export const PokerSetTables = observer(() => {
           !data.table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
             gameType: GameVariants[data.table.gameId],
             listType,
-            screenName: store.NavigationState.currentRouteName || "",
+            screenName: store.NavigationState.currentRouteName || '',
             bigBlind: data.table.bigBlind,
             buyinAmount: data.table.startingPlayerChips,
             roomId: data.table.roomId
@@ -145,17 +153,26 @@ export const PokerSetTables = observer(() => {
       const tableToExit = store.PokerTables.activeTable
       if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL) {
         tableToExit.c.fireAnimationEvent('table-close-tutorial', { })
-        Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+        Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
           {
-            text: translate(`commonMessages.continue`),
+            text: translate('commonMessages.continue'),
             onPress: () => {
               RootNavigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
-            },
-          },
+            }
+          }
         ])
       }
     }
   }).current
+
+  useEffect(() => {
+    if (store.isNgeTourMainLobbyConnected) {
+      store.ngeTourMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
+    }
+    return () => {
+      store.ngeTourMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+    }
+  }, [store.isNgeTourMainLobbyConnected])
 
   useEffect(() => {
     if (Object.keys(store.ngeLobbyConnector).length > 0) {
@@ -173,7 +190,7 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     if (store.isNgeMainLobbyConnected) {
-        store.ngeMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
+      store.ngeMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
     }
     return () => {
       store.ngeMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)

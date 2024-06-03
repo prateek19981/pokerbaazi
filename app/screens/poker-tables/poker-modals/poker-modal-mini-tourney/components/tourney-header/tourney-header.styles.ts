@@ -11,11 +11,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.white,
     paddingTop: 2,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   LateRegTitle: {
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   MyRank: {
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 0,
+    marginTop: 0
   } as ViewStyle,
 
   Arrow: {
@@ -42,12 +42,12 @@ export const styles = StyleSheet.create({
   RemainingPlayerText: {
     fontSize: 11,
     fontFamily: fonts.medium,
-    color: colors.palette.blue2A,
+    color: colors.palette.blue2A
   } as TextStyle,
 
   ContentValue: {
     fontSize: 18,
-    color: BlindsUpColor,
+    color: BlindsUpColor
   } as TextStyle,
 
   PrizeText: {
@@ -57,58 +57,58 @@ export const styles = StyleSheet.create({
 
   TourneyBreakText: {
     width: 250,
-    includeFontPadding: false,
+    includeFontPadding: false
   },
 
   EntrantsContainer: {
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   },
 
   EntrantsContainerFlexRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   OuterContainer: {
     backgroundColor: colors.modalHeaderBackgroundColor,
     paddingVertical: 8,
     marginHorizontal: 12,
-    borderRadius: 16,
+    borderRadius: 16
   } as ViewStyle,
 
   InnerContainer: {
     flexDirection: 'row',
-    marginVertical: 6,
+    marginVertical: 6
   } as ViewStyle,
 
   LateRegContainer: {
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   },
 
   LevelContainer: {
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   },
 
   BlindsContainer: {
     alignItems: 'center',
-    flex: 1.2,
+    flex: 1.2
   },
 
   BlindsUpContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BlindsUpText: {
     paddingTop: 0,
     fontSize: 32,
     color: BlindsUpColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   BlindsUpMinuteText: {
@@ -126,7 +126,7 @@ export const styles = StyleSheet.create({
 
   CupImage: {
     width: 29,
-    height: 34,
+    height: 34
   },
 
   CupImagePrize: {
@@ -134,25 +134,25 @@ export const styles = StyleSheet.create({
     height: 30,
     marginRight: 6,
     marginTop: 2,
-    opacity: 1,
+    opacity: 1
   } as ImageStyle,
 
   CupImageNextPrize: {
     width: 28,
     height: 28,
     marginTop: 2,
-    opacity: 1,
+    opacity: 1
   } as ImageStyle,
 
   Separator: {
-    height: 10,
+    height: 10
     // backgroundColor: colors.modalBackgroundColor,
   },
 
   InnerHeader: {
     fontSize: 10,
     fontFamily: fonts.medium,
-    color: colors.noteTextColor,
+    color: colors.noteTextColor
   } as TextStyle,
 
   InnerHeaderRank: {
@@ -160,7 +160,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.blue2A,
     paddingTop: 2,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   LateRegButton: {
@@ -169,7 +169,7 @@ export const styles = StyleSheet.create({
     height: 25,
     borderRadius: 6,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
 
   TitleLabel: {
@@ -178,23 +178,23 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    textAlign: 'center',
+    textAlign: 'center'
   },
 
   PD0: {
-    paddingTop: 0,
+    paddingTop: 0
   },
 
   FS11: {
-    fontSize: 10,
+    fontSize: 10
   },
 
   Container: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   TourneyNameHeader: {
     backgroundColor: colors.modalHeaderBackgroundColor,
-    paddingTop: Device.insetTop,
-  } as ViewStyle,
+    paddingTop: Device.insetTop
+  } as ViewStyle
 })

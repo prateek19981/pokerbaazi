@@ -352,12 +352,25 @@ export const LobbyStackNavigator = !Device.isFull
             getComponent={() => Screens.HomeTourneyBlindsModal}
             options={styles.baseModalConfig}
           />
-          <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeTourneyFinished"
-            getComponent={() => getScreen('HomeTourneyFinished')}
-            options={styles.mainScreenConfig}
-          />
+          {store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled ?
+            <>
+              <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.TourneyListV2} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen
+                name="HomeTourneyFinished"
+                getComponent={() => getScreen('HomeTourneyFinished')}
+                options={styles.mainScreenConfig}
+              />
+            </>
+            :
+            <>
+              <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen
+                name="HomeTourneyFinished"
+                getComponent={() => getScreen('HomeTourneyFinishedV2')}
+                options={styles.mainScreenConfig}
+              />
+            </>
+          }
           <LobbyStack.Screen name="HomeSitAndGo" getComponent={() => Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
           <LobbyStack.Screen
             name="HomeTourneyDetails"
@@ -373,6 +386,11 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen
             name="HomeTourneyRegistered"
             getComponent={() => Screens.HomeTourneyRegistered}
+            options={styles.mainScreenConfig}
+          />
+          <LobbyStack.Screen
+            name="HomeTourneyRegisteredV2"
+            getComponent={() => Screens.HomeTourneyRegisteredV2}
             options={styles.mainScreenConfig}
           />
           <LobbyStack.Screen

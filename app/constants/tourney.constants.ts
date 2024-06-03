@@ -8,6 +8,16 @@ export enum TOURNEY_VARIANT {
   SPECIAL2 = 4,
 }
 
+export enum TOURNEY_REG_TYPE {
+  CASH = 'Cash',
+  TICKET = 'Ticket'
+}
+
+export enum REGISTER_ACTION {
+  REGISTER = 'REGISTER',
+  UNREGISTER = 'UNREGISTER'
+}
+
 export enum TOURNEY_LIST_STATUS {
   ANNOUNCED = 0,
   REGISTERING = 1,
@@ -18,6 +28,35 @@ export enum TOURNEY_LIST_STATUS {
   LATE_REG = 8,
   REGISTERED = 9,
   HIGHLIGHTS = 101,
+}
+
+export enum TOURNEY_LISTING_STATUS {
+  ANNOUNCED = 'ANNOUNCED',
+  REGISTERING = 'REGISTERING',
+  SEATING = 'SEATING',
+  STARTED = 'STARTED',
+  FINISHED = 'FINISHED',
+  CANCELLED = 'CANCELLED',
+  LATE_REG = 'LATE_REG',
+  REGISTERED = 'REGISTERED',
+}
+
+export const TOURNEY_STATUS = {
+  'Register': 1,
+  'Un-Register': 2,
+  'Late-Register': 4,
+  'BuyIn Unavailable': 9,
+  'finished': 6
+}
+
+export enum TOURNEY_COMBINED_STATUS {
+  REGISTER = 30,
+  UNREGISTER= 31,
+  LATE_REGISTER = 32,
+  REENTRY = 33,
+  BUYIN_UNAVAILABLE = 34,
+  FINISHED = 35,
+  CANCELLED = 36,
 }
 
 export enum TOURNEY_DETAILS_STATUS {
@@ -62,6 +101,17 @@ export enum TOURNEY_MESSAGES {
   RABBIT = 2000,
 }
 
+export const TourneyListingPresets = {
+  'ANNOUNCED': { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT11, borderColor: colors.palette.green0FT80 },
+  'REGISTERING': { label: translate('tourney.registering'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 },
+  'SEATING': { label: translate('tourney.seating'), backgroundColor: colors.palette.orange, backgroundColorAlternate: colors.palette.orangeT11, borderColor: colors.palette.orangeT80 },
+  'STARTED': { label: translate('tourney.started'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
+  'FINISHED': { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
+  'CANCELLED': { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
+  'LATE_REG': { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT11, borderColor: colors.palette.green0FT80 },
+  'REGISTERED': { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 }
+}
+
 export const TourneyListPresets = {
   0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT11, borderColor: colors.palette.green0FT80 },
   1: { label: translate('tourney.registering'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 },
@@ -104,4 +154,45 @@ export enum ESkillScorePlayerType {
   SELF = 0,
   OPPONENT = 1,
   GENERIC = 2
+}
+export interface TourneyType {
+  tourneyId: string
+  gameId: number
+  tourneyName: string
+  status: number
+  featured: boolean
+  winAmount: number
+  playerCount: number
+  buyIn: number
+  startTime: string
+  showNps: boolean
+  isMultiDay: boolean
+  multiDayType: number
+  bountyTournament: boolean
+  timerTournament: boolean
+  parentTournamentId: number
+  isEntryTicket: boolean
+  isPrizeTicket: boolean
+  prizeTicketsCount: boolean
+  isSatellite: boolean
+  winTheButtons: boolean
+  maxPlayers: number
+  tourneyMaxPlayers: number
+  remainingPlayersCount: number
+  blindIncrementInterval: number
+  firstRankPrize: number
+  tournamentMinPlayers?: number
+  timerTournamentEndLevel?: number
+  gameType?: string
+  serverId?: number
+  serverUrl?: string
+  completionTime?: number
+  lateRegEndTime?: number
+  remainingPlayers?: number
+  tourneyShortName?: string
+  lobbyId?: number
+  listType?: string
+  lobbyName?: string
+  isNGE?: boolean
+  roomName?: string
 }

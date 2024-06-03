@@ -8,9 +8,10 @@ import {
   trackClevertapScreenViewedEvent,
   RootNavigation,
   TUTORIAL_TABLE_JOINED,
-  trackPlotlineScreenViewedEvent
+  trackPlotlineScreenViewedEvent,
+  GameLobbyUtils
 } from '@utils'
-import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
+import { LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -80,6 +81,7 @@ import { RaiseABugModel } from '../raise-a-bug'
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 import { SplashHandLeaderboardModel } from '../splash-hand-leaderboard'
 import { TournamentWinnersModel } from '../tournament-winners'
+import { HomeTourneyDetailsV2Model } from '../home-tourney-v2'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -111,6 +113,7 @@ const rootStoreProps = {
   HomeOpenFaceTables: types.optional(HomeOpenFaceTablesListModel, {}),
 
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
+  HomeTourneyDetailsV2: types.optional(HomeTourneyDetailsV2Model, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
 
   PokerTables: types.optional(PokerTableMainModel, {}),
@@ -173,7 +176,8 @@ const rootStoreVolatileProps = () => ({
   isNewServerFull: false,
   restoredZoomLobby: {},
   forceHideAppModals: false,
-  isTableOpening: false
+  isTableOpening: false,
+  isNgeTourMainLobbyConnected: false
 })
 
 const rootAppStateActions = (self: any) => ({
@@ -287,8 +291,92 @@ const rootAppStateActions = (self: any) => ({
       }
     }
   },
+  setSfsTourMainLobbyConnector: (value: any) => {
+    if (self.ngeTourMainLobbyConnector !== value) {
+      self.ngeTourMainLobbyConnector = value
+      if (value) {
+        self.ngeTourMainLobbyConnector?.on('login_success', () => {
+          self.setNgeTourMainLobbyConnected(true)
+          ErrorHandler.addBreadcrumb('RootStore::setSfsTourMainLobbyConnector - login_success')
+        })
+        self.ngeTourMainLobbyConnector?.on('login_failure', (data: ObjectType) => {
+          ErrorHandler.log(`RootStore::setSfsTourMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
+          if (data.errorCode === 7) {
+            self.setZoomServerFull(true)
+          }
+        })
+        self.ngeTourMainLobbyConnector?.on('disconnected', async (reason: string) => {
+          self.setNgeTourMainLobbyConnected(false)
+          ErrorHandler.log(`RootStore::setSfsTourMainLobbyConnector - disconnected, reason: ${reason}`)
+          const isNewGameTableOpened = self.PokerTables.openTables.find((table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+          if (reason === 'reconnect') {
+            const refreshToken = await shouldRefreshToken()
+            const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+            if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
+            if (firebaseIdToken) {
+              self.ngeTourMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+            }
+          } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
+            ErrorHandler.addBreadcrumb(`RootStore::setSfsTourMainLobbyConnector - Trying to reconnect, isAppMinimized: ${self.isAppMinimized}`)
+            self.ngeTourMainLobbyConnector?.onReconnect()
+          } else if (reason === SFS_IDLE_DISCONNECTION) {
+            self.ngeTourMainLobbyConnector.removeAllListeners()
+            self.ngeTourMainLobbyConnector.removeAllSfsListeners()
+            // Object.values(self.ngeTourLobbyConnector).forEach((address:string) => {
+            //   self.ngeTourLobbyConnector[address]?.removeAllListeners()
+            //   self.ngeTourLobbyConnector[address]?.removeAllSfsListeners()
+            //   self.setNgeTourLobbyConnector(null, address)
+            //   delete self.ngeTourLobbyConnector[address]
+            //   delete self.isNgeTourLobbyConnected[address]
+            // })
+            self.setSfsTourMainLobbyConnector(null)
+          }
+        })
+        self.ngeTourMainLobbyConnector?.on('join-tourney-lobby', (data: ObjectType) => {
+          try {
+            /** Exiting the tutorial if user has already joined rooms for new game server  */
+            const tableToExit = self.PokerTables.activeTable
+            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+              const { showTutorialErrorMessage } = self.PokerTables
+
+              if (showTutorialErrorMessage) {
+                tableToExit.c.fireAnimationEvent('table-close-tutorial', { navigateToHome: showTutorialErrorMessage })
+                Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
+                  {
+                    text: translate('commonMessages.continue'),
+                    onPress: () => {
+                      RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                    }
+                  }
+                ])
+              } else {
+                self.PokerTables.setShowTutorialErrorMessage(true)
+              }
+            }
+            self.AppStateStore.setShowAllGamesModal(false)
+            // connect tournament lobby
+            Object.keys(data).forEach(serverAddress => {
+              data[serverAddress].forEach(lobbyName => {
+                const newTourneyLobby = self.HomeTourneyDetailsV2.createTourney('Home', {serverUrl: serverAddress, lobbyName })
+                if (!newTourneyLobby.connected) {
+                  newTourneyLobby.initializeConnector()
+                }
+              })
+            })
+
+          } catch (error) {
+            ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`)
+          }
+        })
+        self.ngeTourMainLobbyConnector?.on('ngeLobbyConnector', self.handleAutoOpenTables)
+      }
+    }
+  },
   setNgeMainLobbyConnected: (value: boolean) => {
     if (self.isNgeMainLobbyConnected !== value) self.isNgeMainLobbyConnected = value
+  },
+  setNgeTourMainLobbyConnected: (value: boolean) => {
+    if (self.isNgeTourMainLobbyConnected !== value) self.isNgeTourMainLobbyConnected = value
   },
   incrementNgeLobbyCount: () => {
     self.ngeLobbyCount++
@@ -334,6 +422,36 @@ const rootAppStateActions = (self: any) => ({
             delete self.isNgeLobbyConnected[address]
           }
         })
+      }
+    }
+  },
+  handleAutoOpenTables: (type, event, data) => {
+    ErrorHandler.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
+    if (event === 'go-to-table') {
+      try {
+        const { table } = data
+        const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME
+          ? self.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
+          : self.PokerTables.openTables?.find(_table => _table.roomId === table.roomId)
+        ErrorHandler.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
+        if (alreadyOpenTable && [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(table.lobbyId)) {
+          RootNavigation.navigate('PokerTableMain', {
+            openTableIds: [table],
+            disableAnimation: true
+          })
+        } else {
+          if (self.PokerTables.openTables?.length < MAX_OPEN_TABLES) {
+            // open game table right away
+            GameLobbyUtils.navigateToTableNavigator([table])
+          } else if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(table.lobbyId)) {
+            Alert.alert(
+              translate('tableTourneyMessages.tournamentStarting'),
+              translate('tableTourneyMessages.couldNotStartTourney')
+            )
+          }
+        }
+      } catch (e) {
+        ErrorHandler.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
       }
     }
   },

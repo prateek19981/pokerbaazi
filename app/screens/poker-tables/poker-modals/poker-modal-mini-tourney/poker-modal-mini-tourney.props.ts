@@ -1,4 +1,3 @@
-import { PokerTableStakeDetails } from '../../poker-table-main/poker-table-main-state.props'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 export interface PokerModalMiniTourneyProps {
@@ -6,8 +5,8 @@ export interface PokerModalMiniTourneyProps {
 }
 
 export interface PokerModalMiniTourneyContainerStyleProps {
-  display: 'flex' | 'none' | undefined,
-  position: 'relative' | 'absolute' | undefined,
+  display: 'flex' | 'none' | undefined
+  position: 'relative' | 'absolute' | undefined
 }
 
 export enum TAB_ITEMS {
@@ -21,7 +20,7 @@ export enum TAB_ITEMS {
 export interface MiniTourneyData {
   gameMiniTourney: ObjectType
   gameTourneyStakeDetails: Array<any>
-  roomId: any,
+  roomId: any
   error: boolean
   loaded: boolean
 }

@@ -64,7 +64,7 @@ export interface HandDetailProps {
 const HoleCards = ({ holeCards }) => {
   const cards: ReactElement[] = []
   for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
+    cards.push(<IconCard key={`key${i}`} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15 }]} />)
   }
   return (
     <View style={styles.HoleCardsContainer} >
@@ -90,21 +90,24 @@ export const HandDetail = memo((props: HandDetailProps) => {
               <CustomFastText style={styles.ItemHeaderText} >{RoundNameText[roundName]}</CustomFastText>
 
               <View style={styles.ItemHeaderCardContainer}>
-                {communityCards.map((card, index) => {
-                  return (
-                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
-                  )
-                })}
+                {communityCards.map((card, index) => (
+                  FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                ))}
               </View>
-              {showEvChop && totalEVChop !== 0 && roundName === lastRound[0] && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
-              {splashDetails?.splashDropAmount && Object.keys(RoundNameText)[0] === roundName ? <CustomView style={styles.SplashInfoIcon}>
-                <CustomFastText style={[styles.SplashInfoIconText, styles.SplashInfoIconTitle]}>{`${splashDetails?.isMegaSplash ? `Mega ` : ``}Splash`}</CustomFastText>
-                <CustomFastText style={styles.SplashInfoIconText}>{splashDetails?.splashDropAmount}</CustomFastText>
-              </CustomView> : null}
+              {showEvChop && totalEVChop !== 0 && roundName === lastRound[0] && <CustomImageBackground source={images.image_ev_used_bg} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
+              {splashDetails?.splashDropAmount && Object.keys(RoundNameText)[0] === roundName
+                ? <CustomView style={styles.SplashInfoIcon}>
+                  <CustomFastText style={[styles.SplashInfoIconText, styles.SplashInfoIconTitle]}>{`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
+                  <CustomFastText style={styles.SplashInfoIconText}>{splashDetails?.splashDropAmount}</CustomFastText>
+                </CustomView>
+                : null}
             </View>
             {roundInfo.map((infoRow, indexRow) => {
               const { backgroundColor, color } = getActionColorTheme(infoRow.userAction)
               const isSelf = infoRow.username === store.AuthStore.userNickname
+              if (infoRow.userAction === 'ANTE') {
+                return null
+              }
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
                   <CustomFastText style={styles.EventText}>{infoRow.userPosition}</CustomFastText>
@@ -123,29 +126,29 @@ export const HandDetail = memo((props: HandDetailProps) => {
         )
       })}
       <View style={styles.EVDetailContainer}>
-          {showEvChop && totalEVChop !== 0 && playerDetails.map((item) => {
-            const isSelf = item.username === store.AuthStore.userNickname
-            if (item.evChopDetails?.amountWon === 0) {
-              return null
-            }
-            return (
-              <CustomImageBackground source={images['image_ev_line_bg']} key={item.username} style={styles.EVContainer} contentFit={'contain'}>
-                <View style={styles.EVUserRow}>
-                  <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
-                  <CustomFastText style={styles.EVPointText}>
-                    {convertNumberToCommasKLC(item.evChopDetails?.amountWon || 0, true, false, (item.evChopDetails?.amountWon || 0) >= 100)} ({PokerGameUtils.getFormattedGameBalance(item.evChopDetails?.amountWon || 0, bigBlind, true)})
-                  </CustomFastText>
-                </View>
-                <View style={styles.EVStatsRow}>
-                  <CustomFastText style={styles.EVStatsText}>Pot: </CustomFastText>
-                  <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails?.potAmount || 0}</CustomFastText>
-                  <CustomFastText style={styles.EVStatsDivider}>  |  </CustomFastText>
-                  <CustomFastText style={styles.EVStatsText}>Equity: </CustomFastText>
-                  <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails?.equity || 0}%</CustomFastText>
-                </View>
-              </CustomImageBackground>
-            )
-          })}
+        {showEvChop && totalEVChop !== 0 && playerDetails.map((item) => {
+          const isSelf = item.username === store.AuthStore.userNickname
+          if (item.evChopDetails?.amountWon === 0) {
+            return null
+          }
+          return (
+            <CustomImageBackground source={images.image_ev_line_bg} key={item.username} style={styles.EVContainer} contentFit={'contain'}>
+              <View style={styles.EVUserRow}>
+                <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
+                <CustomFastText style={styles.EVPointText}>
+                  {convertNumberToCommasKLC(item.evChopDetails?.amountWon || 0, true, false, (item.evChopDetails?.amountWon || 0) >= 100)} ({PokerGameUtils.getFormattedGameBalance(item.evChopDetails?.amountWon || 0, bigBlind, true)})
+                </CustomFastText>
+              </View>
+              <View style={styles.EVStatsRow}>
+                <CustomFastText style={styles.EVStatsText}>Pot: </CustomFastText>
+                <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails?.potAmount || 0}</CustomFastText>
+                <CustomFastText style={styles.EVStatsDivider}>  |  </CustomFastText>
+                <CustomFastText style={styles.EVStatsText}>Equity: </CustomFastText>
+                <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails?.equity || 0}%</CustomFastText>
+              </View>
+            </CustomImageBackground>
+          )
+        })}
       </View>
       <View style={styles.ItemShowdownHeader}>
         <View style={styles.SummaryItemHeader}>
@@ -188,35 +191,39 @@ export const HandDetail = memo((props: HandDetailProps) => {
                   <HoleCards holeCards={item.holeCards}/>
                 </View>
                 <View style={styles.ItemRightBox}>
-                  {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
-                  {item?.splashDetails?.splashDropAmount ? <CustomFastText style={styles.SplashTypeText}>{`${splashDetails?.isMegaSplash ? `Mega ` : ``}Splash`}</CustomFastText> : <>
-                    <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
-                      {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
-                    </CustomFastText>
-                    <HandText item={item}/>
-                  </>}
+                  {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images.image_ev_used_bg} style={styles.EVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
+                  {item?.splashDetails?.splashDropAmount
+                    ? <CustomFastText style={styles.SplashTypeText}>{`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
+                    : <>
+                      <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
+                        {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
+                      </CustomFastText>
+                      <HandText item={item}/>
+                    </>}
                 </View>
               </View>
-              {item?.splashDetails?.splashDropAmount ? <View style={styles.SplashInfoContainer}>
-                <View style={styles.SplashItem}>
-                  <CustomFastText style={styles.SplashAmount}>{addCommasToNumber(item?.splashDetails?.splashDropAmount)}</CustomFastText>
-                  <CustomFastText style={styles.SplashText}>{`${splashDetails?.isMegaSplash ? `Mega ` : ``}Splash`}</CustomFastText>
+              {item?.splashDetails?.splashDropAmount
+                ? <View style={styles.SplashInfoContainer}>
+                  <View style={styles.SplashItem}>
+                    <CustomFastText style={styles.SplashAmount}>{addCommasToNumber(item?.splashDetails?.splashDropAmount)}</CustomFastText>
+                    <CustomFastText style={styles.SplashText}>{`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
+                  </View>
+                  <CustomFastText style={styles.OperatorText}>+</CustomFastText>
+                  <View style={styles.SplashItem}>
+                    <CustomFastText style={styles.PotAmount}>{addCommasToNumber(item?.splashDetails?.nonSplashAmount)}</CustomFastText>
+                    <CustomFastText style={styles.PotText}>Pot</CustomFastText>
+                  </View>
+                  <CustomFastText style={styles.OperatorText}>=</CustomFastText>
+                  <View style={styles.SplashItem}>
+                    <CustomFastText style={[styles.WinAmount, item.winningAmount < 0 && styles.RedText]}>
+                      {`${item.winningAmount > 0 ? '+' : ''}${convertNumberToCommasKLC(item.winningAmount, true, false, false)}\n(${PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})`}
+                    </CustomFastText>
+                    {item?.handRank?.map((hand: any, index) => (
+                      <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinHandStrength, !hand.isWin && styles.LoseTypeText]}>{hand.rank}</CustomFastText>
+                    ))}
+                  </View>
                 </View>
-                <CustomFastText style={styles.OperatorText}>+</CustomFastText>
-                <View style={styles.SplashItem}>
-                  <CustomFastText style={styles.PotAmount}>{addCommasToNumber(item?.splashDetails?.nonSplashAmount)}</CustomFastText>
-                  <CustomFastText style={styles.PotText}>Pot</CustomFastText>
-                </View>
-                <CustomFastText style={styles.OperatorText}>=</CustomFastText>
-                <View style={styles.SplashItem}>
-                  <CustomFastText style={[styles.WinAmount, item.winningAmount < 0 && styles.RedText]}>
-                    {`${item.winningAmount > 0 ? '+' : ''}${convertNumberToCommasKLC(item.winningAmount, true, false, false)}\n(${PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})`}
-                  </CustomFastText>
-                  {item?.handRank?.map((hand: any, index) => (
-                    <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinHandStrength, !hand.isWin && styles.LoseTypeText]}>{hand.rank}</CustomFastText>
-                  ))}
-                </View>
-              </View> : null}
+                : null}
             </View>
           )
         })}

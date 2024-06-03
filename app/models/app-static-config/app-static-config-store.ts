@@ -560,7 +560,11 @@ export const AppStaticConfigModel = types
     },
     setNgeEnv: (env: string): void => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
-    }
+    },
+
+    setTourNgeEnv: (tourEnv: string) => {
+      self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, tourEnv }
+    },
   }))
   .actions((self) => ({
     setAppTheme: (theme: AppTheme): void => {

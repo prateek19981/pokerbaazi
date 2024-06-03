@@ -17,21 +17,19 @@ const EmptyList = () => (
   <CustomFastText style={styles.EmptyList}>No records available</CustomFastText>
 )
 
-const ListHeader = ({ isBounty }) => {
-  return (
-    <View style={styles.ListHeader}>
-      <CustomFastText style={styles.RankHeader}>Rank</CustomFastText>
-      <CustomFastText style={styles.NameHeader}>Name</CustomFastText>
-      <CustomFastText style={styles.ChipHeader}>Chip-stack</CustomFastText>
-      {isBounty && (
-        <CustomFastText style={styles.BountyHeader}>Bounty</CustomFastText>
-      )}
-    </View>
-  )
-}
+const ListHeader = ({ isBounty }) => (
+  <View style={styles.ListHeader}>
+    <CustomFastText style={styles.RankHeader}>Rank</CustomFastText>
+    <CustomFastText style={styles.NameHeader}>Name</CustomFastText>
+    <CustomFastText style={styles.ChipHeader}>Chip-stack</CustomFastText>
+    {isBounty && (
+      <CustomFastText style={styles.BountyHeader}>Bounty</CustomFastText>
+    )}
+  </View>
+)
 const getIsSelfUser = (userNickname: string, userName: string) => {
 
-  const indexOfReentry = userName.indexOf("(")
+  const indexOfReentry = userName.indexOf('(')
   return (
     (userName.toLowerCase() === userNickname.toLowerCase()) ||
     (indexOfReentry > 0 && userName.substring(0, indexOfReentry).toLowerCase() === userNickname.toLowerCase())
@@ -57,7 +55,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
       }
     }
-    const isBusted = item.status === 0 && item.walletAmount === 0
+    const isBusted = table.newGameEngine ? item.walletAmount === 0 : item.status === 0 && item.walletAmount === 0
     const showTableIcon = !userPrize && !isBusted && item.tableId
     const walletAmount = PokerGameUtils.getFormattedGameBalance(item.walletAmount, gameState?.gameBigBlind, table?.isStackBB, true)
 
@@ -88,9 +86,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   }, [selfItem])
 
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    const currentUserIndex = viewableItems.findIndex((item) => {
-      return getIsSelfUser(store.AuthStore.userNickname || '', item.item?.userName || '')
-    })
+    const currentUserIndex = viewableItems.findIndex((item) => getIsSelfUser(store.AuthStore.userNickname || '', item.item?.userName || ''))
     if (currentUserIndex > -1) {
       setSelfItem(null)
     } else {

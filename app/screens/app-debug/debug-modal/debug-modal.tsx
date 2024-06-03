@@ -9,10 +9,11 @@ import { CustomFastText, CustomImage, CustomTouchable } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './debug-modal.styles'
-import { AppDebug } from '../app-debug'
+import { AppDebug, tourConfig } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
 import { config as apiConfig, connectorConfig } from '@services'
+import { config } from '@config'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
@@ -54,18 +55,16 @@ const DebugButton = React.memo(() => {
     })
   , [])
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      height: BUTTON_SIZE,
-      width: BUTTON_SIZE,
-      position: 'absolute',
-      transform: [
-        { translateX: translateX.value },
-        { translateY: translateY.value },
-        { scale: scale.value },
-      ],
-    }
-  })
+  const animatedStyle = useAnimatedStyle(() => ({
+    height: BUTTON_SIZE,
+    width: BUTTON_SIZE,
+    position: 'absolute',
+    transform: [
+      { translateX: translateX.value },
+      { translateY: translateY.value },
+      { scale: scale.value }
+    ]
+  }))
 
   const onOpenOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(true)
@@ -75,7 +74,7 @@ const DebugButton = React.memo(() => {
     <GestureDetector gesture={panGesture}>
       <Animated.View style={animatedStyle}>
         <CustomTouchable useRn={false} onPress={onOpenOptions}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomImage style={styles.AppVersionLogo} source={images.image_bug} />
         </CustomTouchable>
       </Animated.View>
     </GestureDetector>
@@ -92,6 +91,8 @@ export const DebugModal = observer(() => {
   const { showDebugModal, showDebugButton } = store.DebuggerStore
   const { ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
 
+  const tournamentConfig = ngeEnvConfig.ngeTourEnvList ?? tourConfig
+
   const onCloseOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(false)
   }).current
@@ -103,6 +104,15 @@ export const DebugModal = observer(() => {
         connectorConfig.SFS_SERVER.address = envItem.address
         apiConfig.POKER_NEW_GAME_BASE_URL = envItem.apiUrl
         connectorConfig.SFS_SERVER.useSSL = envItem.useSSL
+      }
+    }
+
+    if (ngeSelectedEnvConfig.tourEnv && !Device.isProd) {
+      const envItem = tournamentConfig.find((item: { key: string }) => item.key === ngeSelectedEnvConfig.tourEnv)
+      if (envItem) {
+        connectorConfig.TOURNAMENT_SFS_SERVER.address = envItem.address
+        connectorConfig.TOURNAMENT_SFS_SERVER.useSSL = envItem.useSSL
+        config.TOURNEY_LIST_API.baseUrl = envItem.apiUrl
       }
     }
 

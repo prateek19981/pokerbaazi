@@ -1,6 +1,7 @@
 import { detach, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { TourneyDetailsModel } from '../home-tourney/tourney-details'
+import { TourneyType } from '@constants'
 
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
@@ -31,8 +32,8 @@ export const HomeTourneyDetailsModel = types
         return tourney
       }
     },
-    removeTourney: (tourneyId: number, screenId: string) => {
-      const tourney = self.tourneys.find((tourney) => tourney.tourneyId === tourneyId)
+    removeTourney: (oldTourney: TourneyType, screenId: string) => {
+      const tourney = self.tourneys.find((tourney) => tourney.tourneyId === oldTourney.tourneyId)
       if (tourney) {
         tourney.screenIds.remove(screenId)
         if (!tourney.screenIds.length) {

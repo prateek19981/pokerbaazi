@@ -1,8 +1,10 @@
+import { TOURNEY_LISTING_STATUS } from '@constants'
+
 interface TourneyType {
   tourneyId: number
   gameId: number
   tourneyName: string
-  status: number
+  status: TOURNEY_LISTING_STATUS
   featured: boolean
   winAmount: number
   playerCount: number
@@ -35,4 +37,5 @@ interface TourneyType {
   tourneyShortName: string
   lobbyId: number
   listType?: string
+  isNGE?: boolean
 }

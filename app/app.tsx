@@ -33,6 +33,8 @@ import FirebasePerf from '@react-native-firebase/perf'
 import { ENV } from './constants/connector.constants'
 import Crashlytics from '@react-native-firebase/crashlytics'
 import { getScreen } from '@screens'
+import { ApolloProvider } from '@apollo/client'
+import { client } from './services/apollo-client'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -118,7 +120,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
           const userAttributes = {
             userId: StoreRef.store?.AuthStore?.userId ?? '',
-            packVersion: PACK_VERSION ?? '',
+            packVersion: PACK_VERSION ?? ''
           }
           const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
@@ -133,19 +135,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             appType: Device.appType,
             userName: StoreRef.store?.AuthStore?.userNickname ?? '',
             buildType: Device.buildType,
-            errorMessage: response?.data?.errMessage ?? '',
+            errorMessage: response?.data?.errMessage ?? ''
           }
           const responseAttributes = {
             status: parseInt(response?.status) || 500,
             errorCode: parseInt(response?.data?.errCode) || null,
-            extraParams: JSON.stringify(extraParams),
+            extraParams: JSON.stringify(extraParams)
           }
           const { requestTrace } = response.config.metadata
           RequestTrace.endNetworkTrace(requestTrace, responseAttributes)
         } catch (error: any) {
           ErrorHandler.log(error.message)
         }
-      },
+      }
     }
     ApiService.getInstance().init({
       configType: Device.isProd ? 'prod' : 'qa',
@@ -206,9 +208,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
-        <RootStoreProvider value={StoreRef.store}>
-          {/* Uncomment to support dark theme */}
-          {/* <CustomThemeProvider> */}
+        <ApolloProvider client={client} >
+          <RootStoreProvider value={StoreRef.store}>
+            {/* Uncomment to support dark theme */}
+            {/* <CustomThemeProvider> */}
             <BottomSheetModalProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
                 <PortalProvider>
@@ -222,8 +225,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 <FloatingVideo />
               </CustomSafeAreaAssets.SafeAreaProvider>
             </BottomSheetModalProvider>
-          {/* </CustomThemeProvider> */}
-        </RootStoreProvider>
+            {/* </CustomThemeProvider> */}
+          </RootStoreProvider>
+        </ApolloProvider>
       </GestureHandlerRootView>
     )
   }, [canRenderApp])

@@ -89,9 +89,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     const result: ModalData = {
       buttons: [MESSAGE_ID.NO_BALANCE, MESSAGE_ID.NO_BALANCE_OFC].includes(data.id)
         ? [
-            { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
-            { label: 'Leave seat', handler: data.leaveSeatAction }
-          ]
+          { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
+          { label: 'Leave seat', handler: data.leaveSeatAction }
+        ]
         : data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
       description: data.message,
       header: data.id === MESSAGE_ID.NO_BALANCE ? 'Rebuy' : data.header || 'Info',
@@ -161,9 +161,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       {modalData.secondHeaderData.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomFastText> : null}
       {modalData?.note
         ? <View style={styles.NoteContainer}>
-            <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
-            <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
-          </View>
+          <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
+          <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
+        </View>
         : null
       }
       <View style={styles.ButtonsContainer}>

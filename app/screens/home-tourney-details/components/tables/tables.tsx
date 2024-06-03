@@ -15,7 +15,7 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details.ts'
 
@@ -75,7 +75,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { openTable, tourneyDetails } = props
+  const { openTable, tourneyDetails, tourney } = props
   const { tableList, isLoading, status, remainingPlayers, currentLevel, entrants, reEntries, addOnCount } = tourneyDetails || {}
   const bigBlind = currentLevel ? Number(currentLevel.split('/')[1]) : 0
 
@@ -98,7 +98,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
   contents.push({ value: tableListCount, label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle })
 
   const renderItem = useCallback(({ item }) => {
-    const tableNumber = item.tableName?.split('#')[1] || 0
+    const tableNumber = tourney.isNGE ? item.id : (item.tableName?.split('#')[1] || 0)
     const isEmptyTable = item.status === 0
 
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -111,7 +111,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection="right" />}
           <View style={styles.FirstItemOfRow}>
             <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle} contentFit={'contain'}>
-              <CustomFastText style={styles.FirstItemOfRowText}># {tableNumber}</CustomFastText>
+              <CustomFastText style={styles.FirstItemOfRowText}>{!tourney.isNGE && '# '}{tableNumber}</CustomFastText>
             </CustomImageBackground>
           </View>
           <View style={styles.SecondItemOfRow}>
