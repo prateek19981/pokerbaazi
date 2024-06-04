@@ -244,6 +244,9 @@ export const useGameEvents = (
         if (params.gamePoints) {
           table.setPointValue(params.gamePoints)
         }
+        if (params.coinType) {
+          table.setCoinType(params.coinType)
+        }
         PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.OFC_TIP_GAME_TYPE, true)
       }
 

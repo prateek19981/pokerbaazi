@@ -68,7 +68,10 @@ const pokerTableGameState = (self) => ({
   fantasyGroupId: 1,
 
   /** @param pointValue: {types.integer} */
-  pointValue: 1
+  pointValue: 1,
+
+  /** @param coinType: {types.integer} */
+  coinType: 1
 
 })
 
@@ -409,6 +412,12 @@ const pokerTableEventActions = (self) => ({
   setPointValue(pointValue: number) {
     if (self.pointValue !== pointValue) {
       self.pointValue = pointValue
+    }
+  },
+
+  setCoinType(coinType: number) {
+    if (self.coinType !== coinType) {
+      self.coinType = coinType
     }
   },
 })

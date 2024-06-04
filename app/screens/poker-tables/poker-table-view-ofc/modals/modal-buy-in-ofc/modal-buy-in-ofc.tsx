@@ -226,6 +226,9 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
   const [displayState, dispatchDisplayState] = useReducer(displayReducer, initialDisplayState)
   const [hideBuyInButton, setHideBuyInButton] = useState<boolean>(false)
   const [fantasyGroupId, setFantasyGroupId] = useState<number>(1)
+  const [coinType, setCoinType] = useState<number>(1)
+
+  const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const isModalOpen = useRef(false)
   const isReserveRequestComplete = useRef(false)
@@ -332,16 +335,18 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       buyinAmount: buyInModalData.inputText,
+      coinType,
       roomId,
     })
     trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_BUY_IN, {
       listType: GAME_LIST_TYPE.OPEN_FACE,
       gameType: OFPGameVariants[gameId],
+      coinType,
     })
 
     await joinGame(buyInModalData.inputText, buyInData.itemsList[1].isActive)
     buyInButtonLoaderToggle(false)
-  }, [roomId, buyInModalData])
+  }, [roomId, buyInModalData, coinType])
 
   const onPressAddCash = useCallback(async (gameId: number) => {
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
@@ -350,10 +355,15 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       screenName: store.NavigationState.currentRouteName || '',
+      coinType,
     })
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      buyChips()
+    }
     resetTimer()
-    buyChips()
-  }, [])
+  }, [isPracticeGame, coinType])
 
   const onPressAddCashError = useCallback(async (gameId: number) => {
     hide()
@@ -363,9 +373,14 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       screenName: store.NavigationState.currentRouteName || '',
+      coinType
     })
-    buyChips()
-  }, [])
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      buyChips()
+    }
+  }, [isPracticeGame, coinType])
 
   useImperativeHandle(ref, () => ({
     show,
@@ -379,6 +394,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     setBalance,
     setMessageCode,
     setFantasyGroupId,
+    setCoinType,
     setReserveRequestComplete,
   }))
 
@@ -480,7 +496,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
                     onPress={() => onPressAddCash(gameId)}
                     buttonType={ButtonType.LARGE}
                   >
-                    <CustomFastText style={styles.AddCashButtonText}>{translate('pokerTable.addCash')}</CustomFastText>
+                    <CustomFastText style={styles.AddCashButtonText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
                   </CustomPressable>
                 </View>
               </View>
@@ -572,8 +588,8 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         store.PokerTables.setOFCGamesRecentlyPlayedFrequency(
           table.fantasyGroupId || 1,
           table.pointValue || 2,
-          true || currGameState?.current?.coinType === COIN_TYPE.CASH,
-          false && currGameState?.current?.coinType === COIN_TYPE.PRACTICE,
+          table.coinType === COIN_TYPE.CASH,
+          table.coinType === COIN_TYPE.PRACTICE,
           LOBBY_ID.OPEN_FACE,
         )
         table.connector?.autoReady?.(buyInStateRef.current.autoReady, buyInStateRef.current.reservedSeatId)
@@ -663,6 +679,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
       const { gameId, pointValue } = gameState
 
       buyInModalRef.current?.setFantasyGroupId(table.fantasyGroupId)
+      buyInModalRef.current?.setCoinType(table.coinType)
       buyInModalRef.current?.setIsLoading(true)
       buyInModalRef.current?.show()
       // TODO: Why is this required?, Remove after testing
