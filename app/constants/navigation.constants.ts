@@ -307,3 +307,18 @@ export const BottomTabScreens = [
 if (Device.isSchool) {
   BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
 }
+
+export const MISSIONS_TABS = {
+  active: {
+    name: 'MissionsActive',
+    label: 'Active'
+  },
+  rewards: {
+    name: 'MissionsRewardsWon',
+    label: 'Rewards Won'
+  },
+  faq: {
+    name: 'MissionsFaq',
+    label: 'FAQ\'s'
+  }
+}

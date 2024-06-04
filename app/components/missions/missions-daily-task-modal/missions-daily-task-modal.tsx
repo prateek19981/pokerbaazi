@@ -1,23 +1,26 @@
 import React, { useMemo, useRef } from 'react'
-import { View } from 'react-native'
-import BottomSheet from '@gorhom/bottom-sheet'
+import { ActivityIndicator, View } from 'react-native'
+import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
-
-import { CustomLinearGradient, CustomFastText, CustomTouchableOpacity, GestureFlatList, GradientText, MissionDailyTaskCard } from '@components'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { useTheme } from '@theme'
+import {
+  CustomFastText,
+  MissionsDailyTaskCard,
+  CustomView,
+  CustomImage,
+  CustomTouchable,
+  CustomTouchableOpacity,
+} from '@components'
+import { TRACK_EVENTS, trackEventCleverTap, images } from '@utils'
 import { useStores } from '@models'
-
-import { makeStyles } from './missions-daily-task-modal.styles'
+import { styles } from './missions-daily-task-modal.styles'
 
 const keyExtractor = (item: { id: any }, index: any) => `missions-active-tab-item-${item.id}-${index}`
+const ListEmpty = React.memo(() => <View style={styles.Loading}><ActivityIndicator size={'large'}/></View>)
 
 export const MissionsDailyTaskModal = observer(() => {
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
   const store = useStores()
 
-  const { activeMissions = {}, showDailyTaskModal, isMissionEnabledForUser } = store.MissionsStore
+  const { activeMissions = {}, showDailyTaskModal = false, isMissionEnabledForUser = false } = store.MissionsStore
   const missions = activeMissions?.missions
   const bottomSheetRef = useRef<BottomSheet>(null)
 
@@ -31,29 +34,20 @@ export const MissionsDailyTaskModal = observer(() => {
   }
 
   const ListHeader = useMemo(() => (
-    <CustomLinearGradient colors={[colors.palette.yellowFBE, colors.palette.yellowFBE, colors.palette.white]} style={styles.HeaderGradient}>
-      <View style={styles.TopHandle}/>
-      <View style={styles.HeaderContainer}>
-        <CustomLinearGradient colors={[colors.palette.yellowFFE1, colors.palette.orangeE9B]} style={styles.HeaderBar}/>
-          <GradientText angle={90} gradientColors={[colors.palette.orangeE7A, colors.palette.red885]} style={styles.HeaderText}>
-            Daily Task
-          </GradientText>
-        <CustomLinearGradient colors={[colors.palette.orangeE9B, colors.palette.yellowFFE1]} style={styles.HeaderBar}/>
-      </View>
-      <CustomFastText style={styles.SubHeaderText}>
-        You have been assigned new task
-      </CustomFastText>
-    </CustomLinearGradient>
+    <CustomView style={styles.HeaderContainer}>
+      <CustomImage source={images['image_missions_target_icon']} height={48} width={48} />
+      <CustomFastText style={styles.HeaderText}>Daily Task</CustomFastText>
+      <CustomFastText style={styles.HeaderSubText}>To improve Poker skill and Earn rewards</CustomFastText>
+    </CustomView>
   ), [])
 
   const ListFooter = useMemo(() => <View style={styles.Footer}/>, [])
 
   const renderItem = useRef(({ item }) => {
-    return (<MissionDailyTaskCard mission={item} onActionComplete={closeModal} />)
+    return (<MissionsDailyTaskCard mission={item} onActionComplete={closeModal} showTimer={true} />)
   }).current
 
-  if (showDailyTaskModal && isMissionEnabledForUser) {
-
+  if (showDailyTaskModal && isMissionEnabledForUser && missions?.length) {
     return (
       <BottomSheet
         ref={bottomSheetRef}
@@ -62,24 +56,26 @@ export const MissionsDailyTaskModal = observer(() => {
         onClose={onClose}
         enablePanDownToClose={true}
         snapPoints={['100%']}
-      >
-        <View style={styles.Container}>
-          <CustomTouchableOpacity activeOpacity={1} style={styles.Backdrop} onPress={closeModal} >
-            <CustomTouchableOpacity style={styles.ContentContainer} activeOpacity={1}>
-              <GestureFlatList
+        >
+          <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
+          <CustomView style={styles.Container} >
+            <CustomTouchableOpacity onPress={onClose} style={styles.FlexBackDrop} />
+            {ListHeader}
+            <CustomView style={styles.MissionFlatlistHorizontalContainer}>
+              <BottomSheetFlatList
                 data={missions}
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
-                ListHeaderComponent={ListHeader}
                 ListFooterComponent={ListFooter}
+                ListEmptyComponent={ListEmpty}
                 showsVerticalScrollIndicator={false}
+                style={styles.MissonFlatlist}
+                bounces={false}
               />
-            </CustomTouchableOpacity>
-          </CustomTouchableOpacity>
-        </View>
+            </CustomView>
+        </CustomView>
       </BottomSheet>
     )
   }
-
   return null
 })

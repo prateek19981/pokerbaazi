@@ -122,10 +122,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UpdateUsernameNudge: {
     position: 'absolute',
-    top: 2,
-    bottom: 0,
-    left: 22,
-    right: 0,
+    top: 0,
+    left: 28,
     backgroundColor: colors.palette.redD74,
     width: 12,
     height: 12,

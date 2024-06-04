@@ -1,63 +1,130 @@
-import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts, colors } from '@theme'
+import { Device } from '@utils'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const styles = StyleSheet.create({
+  ShadowContainer: {
+    shadowOffset: {
+      width: 0,
+      height: 0
+    },
+    shadowOpacity: 0,
+  } as ViewStyle,
+
   Container: {
-    marginHorizontal: 16,
-    height: 107,
-    borderWidth: 0.5,
-    borderColor: colors.palette.red242,
-    borderRadius: 12,
-    paddingVertical: 7.5,
-    overflow: 'hidden',
-    marginBottom: 16
-  },
-  DateAndRefContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-    paddingHorizontal: 16,
+    margin: 16,
+  } as ViewStyle,
 
-  },
-  Text: {
-    color: colors.palette.greyA6A,
-    fontSize: 12
-  },
-  TitleContainer: {
-    marginVertical: 12,
-    paddingHorizontal: 16,
-  },
-  Title: {
-    color: colors.palette.greyF2,
-    fontSize: 14,
-    lineHeight: 21,
-    letterSpacing: 0.28,
-    fontFamily: fonts.medium
-  },
-  RewardContainer: {
-    height: 32,
+  TopContainer: {
+    flexDirection: 'row',
+    padding: 16,
+    borderTopRightRadius: 16,
+    borderTopLeftRadius: 16,
     justifyContent: 'space-between',
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
+  TitleContainer: { flex: 3, marginRight: 16 } as ViewStyle,
+  Title: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    letterSpacing: 0.021,
+    color: colors.palette.black212,
+    marginBottom: 6
+  } as TextStyle,
+
+  Date: {
+    fontSize: 10,
+    color: colors.palette.gre7A7
+  } as TextStyle,
+
+  RewardContainer: {
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Amount: {
+    fontSize: 16,
+    fontFamily: fonts.semibold,
+    color: colors.palette.green0F,
+    marginBottom: 4
+  } as TextStyle,
+
+  BottomContainer: {
+    flexDirection: 'row',
     paddingHorizontal: 16,
+    backgroundColor: colors.palette.grayF9,
+    borderBottomRightRadius: 16,
+    borderBottomLeftRadius: 16,
+    paddingVertical: 8,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RefText: {
+    fontSize: 12,
+    lineHeight: 18,
+    letterSpacing: 0.018,
+    color: colors.palette.gre7A7
+  } as TextStyle,
+
+  RefNo: {
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  CopyButtonContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginLeft: 10
   },
-  CashText: {
-    color: colors.palette.orange,
-    fontFamily: fonts.medium,
+
+  CopyIcon: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 25,
+    width: 25,
+    borderRadius: 10,
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  RewardType: {
     fontSize: 12,
-    letterSpacing: 0.18,
-  },
-  Amount: {
-    fontFamily: fonts.bold,
-    fontSize: 16,
-    color: colors.palette.orange
-  },
+    color: colors.palette.black80,
+    alignSelf: 'flex-end'
+  } as TextStyle,
+
+  CopiedText: {
+    color: colors.palette.black212,
+    fontSize: 12
+  } as TextStyle,
+
   ErrorDetail: {
-    fontSize: 24,
-    color: colors.palette.white,
-    fontFamily: fonts.bold
-  },
+    fontSize: 18,
+    color: colors.palette.black212,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
   ErrorContainer: {
-    marginTop: 60
-  }
+    marginTop: 60,
+  },
+  PaddingBottom: {
+    paddingBottom: Device.windowHeight * 0.1,
+  } as ViewStyle,
+
+  ButtonStyle: {
+    paddingVertical: 12,
+    backgroundColor: colors.palette.blue04,
+    width: '70%',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ButtonTextStyle: {
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    lineHeight: 24
+  } as TextStyle,
+  LottieContainer: {
+    paddingBottom: 32,
+    marginHorizontal: 20,
+  } as ViewStyle,
 })

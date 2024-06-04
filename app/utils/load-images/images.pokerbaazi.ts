@@ -639,17 +639,7 @@ export const images = {
 
   'image_nps_bottom_icon': getSource(require('../../components/navigation/tab-bar-icon-nps/assets/nps-bottom-icon.png')),
   'image_glowing_tab': getSource(require('../../components/custom-animated-tab/assets/glowing-tab.webp')),
-  'image_missions_money_bag': getSource(require('../../components/missions/assets/money-bag.webp')),
-  'image_missions_target_icon': getSource(require('../../components/missions/assets/missions-target.webp')),
-  'image_missions_coins_icon': getSource(require('../../components/missions/assets/missions-coins.webp')),
-  'image_missions_screen_bg': getSource(require('../../components/missions/assets/missions-bg.webp')),
-  'image_missions_trophy_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-trophy.webp')),
-  'image_missions_earned_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-earned-money-bg.webp')),
-  'image_missions_congrats_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-congratulations-bg.webp')),
-  'image_missions_ingress_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-ingress-bg.webp')),
-  'image_mission_dart': getSource(require('../../screens/lobby-drawer/assets/mission-dart.webp')),
-  'image_mission_dart_light': getSource(require('../../screens/lobby-drawer/assets/mission-dart-light.webp')),
-  'image_no_missions': getSource(require('../../screens/missions/assets/no-missions.webp')),
+
   'image_table_info': getSource(require('../../screens/poker-tables/poker-table-view/components/table-info-button/assets/table-info-icon.webp')),
   'image_super_rule_1': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/sh-rule-1.webp')),
   'image_super_rule_2': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/sh-rule-2.webp')),
@@ -878,4 +868,17 @@ export const images = {
 
   'image_transfer_winnings': getSource(require('../../screens/poker-tables/poker-table-view/assets/transfer-winnings.webp')),
   'image_double_arrow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-transfer-winnings/assets/double-arrow.webp')),
+
+  // Missions
+  'image_missions_money_bag': getSource(require('../../components/missions/assets/money-bag.webp')),
+  'image_missions_target_icon': getSource(require('../../components/missions/assets/missions-target.webp')),
+  'image_missions_coins_icon': getSource(require('../../components/missions/assets/missions-coins.webp')),
+  'image_missions_screen_bg': getSource(require('../../screens/missions/assets/missions-bg.webp')),
+  'image_missions_rewards_bg': getSource(require('../../screens/missions/assets/reward-bg.webp')),
+  'image_missions_progress_card': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-missions/assets/missions-progress-bg.webp')),
+  'image_missions_congrats_card': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-missions/assets/missions-congrats-bg.webp')),
+  'image_missions_coin': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-missions/assets/mission-coin.webp')),
+  'image_mission_dart': getSource(require('../../screens/lobby-drawer/assets/mission-dart.webp')),
+  'image_mission_dart_light': getSource(require('../../screens/lobby-drawer/assets/mission-dart-light.webp')),
+  'image_no_missions': getSource(require('../../screens/missions/assets/no-missions.webp')),
 }

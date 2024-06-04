@@ -397,10 +397,6 @@ const appStateActions = (self: any) => ({
     self.tutorialMiniJourneyEvent = value
   },
 
-  setUserEligibilityForMissions(value: boolean) {
-    self.isUserEligibleForMissions = value
-  },
-
   incrementBadBeatPageVisitCount: () => {
     self.badBeatPageVisitCount += 1
   },
@@ -507,7 +503,6 @@ export const AppStateModel = types
     animatedHandHistoryIconShown: types.optional(types.boolean, false),
     lastSessionDate: types.optional(types.string, ''),
     isHowItWorksCardSeen: types.optional(types.boolean, false),
-    isUserEligibleForMissions: types.optional(types.boolean, true),
     chipsOffloadInfoPopUpCount: types.optional(types.number, 0),
     chipsOffloadInfoTooltipCount: types.optional(types.number, 0),
     lastNotificationShownTimestamp: types.optional(types.string, ''),

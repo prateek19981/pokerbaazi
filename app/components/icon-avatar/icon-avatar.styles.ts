@@ -1,4 +1,5 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   AbsoluteLoading: {
@@ -28,5 +29,16 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: '100%',
-  } as ImageStyle
+  } as ImageStyle,
+
+  DotContainer: {
+    height: 10,
+    width: 10,
+    borderRadius: 20,
+    backgroundColor: colors.palette.redD5,
+    position: 'absolute',
+    left: 27,
+    bottom: 25,
+    zIndex: 1,
+  } as ViewStyle
 })

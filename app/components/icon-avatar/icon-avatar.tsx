@@ -6,6 +6,7 @@ import { styles } from './icon-avatar.styles'
 import { AvatarImageType, getAvatarImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
 
 interface IIconAvatarProps {
   icon: AvatarImageType
@@ -78,4 +79,4 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
   )
 })
 
-export const IconAvatar = memo(IconAvatarComponent)
+export const IconAvatar = observer(IconAvatarComponent)

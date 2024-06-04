@@ -519,6 +519,7 @@ export const palette = {
   orange15: '#C27215',
   lightOrange32: 'rgba(194, 114, 21, 0.32)',
   lightOrange15: 'rgba(194, 114, 21, 0.16)',
+  lightOrange50: 'rgba(255, 247, 247, 50)',
   orange248: 'rgba(242, 118, 24, 0.08)',
   orange23: '#EBAE23',
   orange43: '#F29443',
@@ -931,6 +932,7 @@ export const palette = {
   blueF2F: '#F2F5FF',
   blueA7: '#A7D8FF',
   blue276: '#2762AC',
+  blue1A62: '#041A62',
 
   red213: 'rgba(213, 54, 73, 0.08)',
   redEC: '#EC6F66',

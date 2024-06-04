@@ -9,7 +9,7 @@ import {
   BottomTabScreens,
   CASH_LOBBY_LISTING_SCREENS,
   HAND_HISTORY_TABS,
-  LEADERBOARD_TABS,
+  LEADERBOARD_TABS, MISSIONS_TABS,
   OFC_LISTING_SCREENS,
   PaymentStatus,
   POKER_SCHOOL_SCREENS,
@@ -75,6 +75,7 @@ const NormalScreens = [
   'OFC_STAKE_8',
   'OFC_STAKE_9',
   'OFC_STAKE_10',
+  MISSIONS_TABS.active.name, MISSIONS_TABS.rewards.name, MISSIONS_TABS.faq.name // Missions Tabs
 ]
 
 const MinimisedScreens = [

@@ -278,6 +278,9 @@ export const CashierModel = types
         if (data.msg) {
           self.updateCashierDetails(data.msg)
           data.msg.pendingWithdraws && self.updateWithdrawDetails(data.msg.pendingWithdraws)
+          if (!data.msg.pendingWithdraws?.length && !data.msg.pendingDeposits?.length) {
+            self.txnNudgesFetched = true
+          }
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,

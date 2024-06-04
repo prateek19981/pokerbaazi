@@ -1,27 +1,22 @@
-import { colors } from '@theme'
-
 export const defaultCashGameTableConfig = {
   coinType: 1,
   bigBlind: 1,
-  miniGamesTypeId: 1
+  miniGamesTypeId: 1,
+  tournamentTypeId: 6,
 }
-
-export const toolTipProps = {
-  toolTipHeight: 100,
-  toolTipWidth: 270
-}
-
-export const DefaultGradientColors = [colors.palette.brown412, colors.palette.brown422, colors.palette.blue161]
-export const MissionsTableProgressBarColors = [colors.palette.yellowB03, colors.palette.yellowB03]
-export const DefaultTextGradientColors = [colors.palette.yellow1AA, colors.palette.yellow77E, colors.palette.yellowF06]
-export const MoneyTextGradientColors = [colors.palette.yellow221, colors.palette.yellow2552, colors.palette.yellow251]
-
-export const MissionsTimerShimmerPlaceholderColors = [colors.palette.blueD48, colors.palette.blueD48, colors.palette.blue25]
-export const MissionsGameTableTimerShimmerColors = [colors.palette.blueC2B, colors.palette.blueC2B, colors.palette.gre7A7]
 
 export enum MISSIONS_TASK_TYPES {
-  HAND = 'hand',
-  FTD = 'ftd'
+  GAME = 'game',
+  DEPOSIT = 'deposit',
+  WITHDRAW = 'withdraw',
+  KYC = 'kyc',
+}
+
+export enum MISSIONS_GAME_TYPES {
+  CASH = 'cash',
+  TOURNAMENT = 'tournament',
+  SNG = 'sng',
+  PRACTICE = 'practice'
 }
 
 export enum MISSIONS_REWARD_TYPES {
@@ -29,17 +24,15 @@ export enum MISSIONS_REWARD_TYPES {
   RCB = 'rcb',
 }
 
-export enum MISSIONS_TOOLTIP_POPOVER_TYPES {
-  DEFAULT = 'default',
-  COIN = 'coin'
+export enum MISSIONS_NAVIGATION_TYPES {
+  TABLE = 'table',
+  SCREEN = 'screen'
 }
 
-export enum MISSIONS_REDIRECTION_FROM {
-  MODAL= 'Daily Task UI',
-  SCREEN= 'Daily Tasks'
+export enum MISSIONS_TABLE_CARD_TYPES {
+  CONGRATS = 'congrats',
+  PROGRESS = 'progress'
 }
 
-export enum MISSIONS_TOOLTIP_VARIANTS {
-  TnC = 'tnc',
-  ICON = 'icon'
-}
+export const MissionsGameTableTimerShimmerColors = ['#1d2532', '#373a3d', '#1d2532']
+export const MissionsTaskCardTimerShimmerColors = ['#fff', 'rgba(242, 118, 24, 0.2)', '#fff']

@@ -1,12 +1,57 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-
 import { Device } from '@utils'
-import { fonts } from '@theme'
+import { fonts, colors } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
-
+export const styles = StyleSheet.create({
   Container: {
     flex: 1,
+    justifyContent: "flex-end",
+    marginTop: Device.windowHeight * 0.35,
+  } as ViewStyle,
+
+  ContainerBackground: {
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  MissionFlatlistHorizontalContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  MissonFlatlist: {
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    shadowColor: colors.palette.greyCC,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 20,
+    elevation: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    backgroundColor: colors.palette.grayF9,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  } as ViewStyle,
+
+  HeaderText: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.palette.black212,
+    marginVertical: 5
+  } as TextStyle,
+
+  HeaderSubText: {
+    fontSize: 12,
+    color: colors.palette.black00,
+  } as TextStyle,
+
+  HandleIndicatorStyle: {
+    display: 'none'
+  } as ViewStyle,
+
+  AbsoluteBackdrop: {
     position: 'absolute',
     top: 0,
     bottom: 0,
@@ -14,12 +59,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     right: 0,
   } as ViewStyle,
 
-  ContainerBackground: {
-    backgroundColor: colors.palette.transparent
-  } as ViewStyle,
-
-  HandleIndicatorStyle: {
-    display: 'none'
+  FlexBackDrop: {
+    flex: 1,
   } as ViewStyle,
 
   Backdrop: {
@@ -28,57 +69,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
-  ContentContainer: {
-    backgroundColor: colors.palette.white,
-    borderTopStartRadius: 20,
-    borderTopEndRadius: 20,
-    maxHeight: '80%',
-    overflow: 'hidden'
-  } as ViewStyle,
-
-  TopHandle: {
-    height: 5,
-    width: 54,
-    marginTop: 15,
-    alignSelf: 'center',
-    backgroundColor: colors.palette.black,
-    borderRadius: 3
-  } as ViewStyle,
-
-  HeaderGradient: {
-    borderTopEndRadius: 16,
-    borderTopStartRadius: 16
-  } as ViewStyle,
-
-  HeaderContainer: {
-    flexDirection: 'row',
+  Loading: {
+    height: '100%',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
-
-  HeaderBar: {
-    height: 2,
-    width: 25
-  } as ViewStyle,
-
-  HeaderText: {
-    paddingVertical: 10,
-    marginHorizontal: 10,
-    textAlign: 'center',
-    fontFamily: fonts.bold,
-    fontSize: 25
-  } as TextStyle,
-
-  SubHeaderText: {
-    paddingVertical: 10,
-    textAlign: 'center',
-    fontFamily: fonts.medium,
-    color: colors.palette.grey646,
-    fontSize: 15
-  } as TextStyle,
 
   Footer: {
     height: 80
-  } as ViewStyle
-
+  } as ViewStyle,
 })

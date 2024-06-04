@@ -93,7 +93,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
-      const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table.id)
+      const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table?.id)
       tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
     })
   }, [])
@@ -179,6 +179,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.LeaderboardStore.updatePusherTableLeaderboardData(JSON.parse(eventData?.data))
   }).current
 
+  // PUSHER_MY_MISSION_EARNED_COINS = 'my_mission_earned_coins',
   const processMyMissionCoinsEvent = useRef((eventData: any) => {
     if (eventData.eventName === PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS) {
       const allTargets = JSON.parse(eventData.data)
@@ -186,14 +187,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }).current
 
+  // 'user_mission_progress' -- updates data in chunk
   const processMissionsProgressEvent = useRef((eventData: any) => {
     store.MissionsStore.updateExistingMissionProgress(JSON.parse(eventData?.data))
   }).current
 
+  // 'user-mission-assigned-task', -- findout
   const processNewMissionsAssigned = useRef((eventData: any) => {
     store.MissionsStore.addMissionAssignedViaPusher(JSON.parse(eventData?.data))
   }).current
 
+  // 'all-user-mission-info' -- get all mission data from pusher
   const processPusherMissionInfoEvent = useRef((eventData: any) => {
     store.MissionsStore.updateUserMissionsInfo(JSON.parse(eventData?.data))
   }).current
@@ -218,7 +222,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_JOIN_TABLE_OFC, {})
           }
         }
-        if (missionsEnabled && isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
+        if (missionsEnabled && isSubscribed) {
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)

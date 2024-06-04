@@ -220,8 +220,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 20,
     width: 20,
   },
-  NewLottie: {
-    height: 35,
-    width: 35
+  MissionsCountContainer: {
+    height: 16,
+    width: 16,
+    marginLeft: 4,
+    borderRadius: 32,
+    backgroundColor: colors.palette.redD5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  MissionsCount: {
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.bold
   }
 })

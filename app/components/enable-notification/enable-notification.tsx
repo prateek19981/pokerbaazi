@@ -22,10 +22,10 @@ export const EnableNotification = observer(() => {
   const { showDailyTaskModal } = store.MissionsStore
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const { isModalDataLoading = true, isPersonalisedTargetModalSeen = true } = store.UserStore
-  const { isLastNotificationShownToday, notificationShowAttempts, isUserEligibleForMissions, isGameAuthNetworkError } = store.AppStateStore
+  const { isLastNotificationShownToday, notificationShowAttempts, isGameAuthNetworkError } = store.AppStateStore
 
   const isNotificationShowAttemptsLessThanMax = notificationShowAttempts < maxNotificationShowAttempts
-  const isOtherPopupsOnHomeVisible = store.UserStore.leaderboardWinningsModals.length > 0 || (isUserEligibleForMissions && missionsEnabled && showDailyTaskModal) || (!isModalDataLoading && !isPersonalisedTargetModalSeen)
+  const isOtherPopupsOnHomeVisible = store.UserStore.leaderboardWinningsModals.length > 0 || (missionsEnabled && showDailyTaskModal) || (!isModalDataLoading && !isPersonalisedTargetModalSeen)
   const notificationModalVisible = !isGameAuthNetworkError && (notificationShow && isNotificationShowAttemptsLessThanMax) && (!isLastNotificationShownToday && !notifPermissionGiven)
 
   const checkedForPermission = async () => {

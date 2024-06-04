@@ -15,7 +15,6 @@ import { ProfileDrawerTile } from '../../components/personalised-targets-profile
 import { SocialMediaIcons } from './components/social-media-icons'
 import HandHistoryIcon from './assets/hand-history.svg'
 import SettingsIcon from './assets/settings-icon.svg'
-import NewTagLottie from './assets/new-tag-lottie.json'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
@@ -34,7 +33,8 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const { isUsernameChangeAllowed, showTournamentLeaderboard } = store.UserStore
   const { isDrawerOpen } = store.AppStateStore
-  const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
+  const { missionsCount, activeMissions } = store.MissionsStore
+  const { isMissionAssignedInLifetime } = activeMissions || {}
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const onModalHide = useRef(() => {
@@ -104,7 +104,12 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage}/>
+            <IconAvatar
+              style={styles.AvatarImage}
+              icon={avatarImage}
+              activeAvatar={activeAvatar}
+              avatarExternalImage={avatarExternalImage}
+            />
             <View style={styles.UserDetails}>
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
                 {userNickname}
@@ -164,10 +169,14 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                 <CustomTouchableOpacity testID={'lobby-drawer-mission-marathon'} style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
                   <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
                   <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
-                  <CustomView style={styles.NewLottie}>
-                    <CustomLottieView source={NewTagLottie} autoPlay={true} loop={true} />
-                  </CustomView>
-                </CustomTouchableOpacity>
+                  {
+                    missionsCount > 0 && (
+                      <CustomView style={styles.MissionsCountContainer}>
+                        <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>
+                      </CustomView>
+                    )
+                  }
+                  </CustomTouchableOpacity>
                 ) : null
           }
           {Device.isFull && (

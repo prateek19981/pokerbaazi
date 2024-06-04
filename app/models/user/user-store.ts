@@ -1148,6 +1148,10 @@ const userViews = (self) => ({
 
     return !areFiltersUnchanged
   },
+
+  get isUserAvatarDotVisible() {
+    return self.rootStore.MissionsStore.missionsCount > 0
+  },
 })
 
 export const UserModel = types

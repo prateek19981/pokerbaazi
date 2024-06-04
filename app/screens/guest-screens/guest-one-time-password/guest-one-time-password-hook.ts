@@ -115,7 +115,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       country_code: countryCode,
     }
     let method: any = () => {}
-    console.log("ACTIVATE USER OUT===>>>", mfaType)
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
@@ -132,7 +131,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
           method = handleSubmit.bind(this, { ...creds, custom_mfa: getCustomMfaPayload(otp), extras: signUpParams, phno: phoneDetails })
           break
         case FlowType.ActivateLegacyUser:
-          console.log("ACTIVATE USER===>>>", creds, userInfo, otp)
           method = update.bind(this, creds, userInfo, otp, await getSignInParams())
           break
       }
