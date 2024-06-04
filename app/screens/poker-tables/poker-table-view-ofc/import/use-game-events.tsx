@@ -25,6 +25,7 @@ import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { ModalData } from '../../poker-modals'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -649,6 +650,26 @@ export const useGameEvents = (
         if (params.notificationType) {
           PokerGameUtils.showOFCNotification(store, table.id, params.notificationType, true)
         }
+      }
+
+      else if (event === OpenFaceEvents.ShowFoulHandConfirmation) {
+        const confirmPress = () => {
+          blocks.handleConfirmPress(true)
+          modals.commonMessage.current?.hide()
+        }
+        const cancelPress = () => {
+          modals.commonMessage.current?.hide()
+        }
+
+        const data = {
+          buttons: [
+            { label: 'Confirm', handler: confirmPress },
+            { label: 'Cancel', handler: cancelPress }
+          ],
+          message: 'You have a foul hand. Are you sure, you want to continue?',
+        }
+
+        modals.commonMessage.current?.show(data)
       }
 
     },

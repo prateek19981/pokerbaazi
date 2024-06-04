@@ -96,6 +96,7 @@ export interface UseGameBlocks extends GameBlocks {
   showBlocks: () => void
   hideBlocks: () => void
   showHideBlocks: (value: boolean, animate: boolean) => Promise<void>
+  handleConfirmPress: (isForceConfirm?: boolean) => void
 }
 
 export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, modals: GameModals, sharedComponents: SharedComponentsRef): UseGameBlocks => {
@@ -137,13 +138,13 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     blocksRef?.current.measure(() => table?.setBlocksReady?.(true))
   }, [table])
 
-  const handleConfirmPress = useCallback(() => {
+  const handleConfirmPress = useCallback((isForceConfirm = false) => {
     const { disabled, board } = blocks.cards.current.getVariables()
     const buttonVisible = blocks.button.current.getConfirmButtonVisibility()
 
     if (buttonVisible) {
       blocks.button.current.setShowHideConfirmButton(false)
-      table.connector?.cardArrangeConfirm(disabled, board)
+      table.connector?.cardArrangeConfirm(disabled, board, isForceConfirm)
     }
   }, [])
 
@@ -376,5 +377,6 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     hideBlocks,
     showHideBlocks,
     renderBlocks: () => cachedBlocks,
+    handleConfirmPress,
   }
 }

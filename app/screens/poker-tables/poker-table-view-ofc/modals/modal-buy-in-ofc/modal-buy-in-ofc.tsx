@@ -432,7 +432,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
                   </CustomFastText>
                 </View>
                 <CustomTouchableOpacity style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId)}>
-                  <CustomFastText style={styles.SmallText}>{translate('pokerTable.addCash')}</CustomFastText>
+                  <CustomFastText style={styles.SmallText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
                 </CustomTouchableOpacity>
               </View>
               <CustomTouchableOpacity onPress={handleAutoReady} style={[styles.AutoReadyContainer, autoReady && styles.AutoReadyContainerChecked]}>

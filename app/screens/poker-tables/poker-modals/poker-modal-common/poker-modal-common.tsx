@@ -49,7 +49,7 @@ enum TEXT_ALIGNMENT {
   CENTER = 'center'
 }
 
-interface ModalData {
+export interface ModalData {
   header?: string
   description?: string
   note?: string

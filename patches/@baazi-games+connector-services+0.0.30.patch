@@ -1,3 +1,40 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
+index 5d47bf1..b67234b 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange-confirm.ts
+@@ -16,9 +16,15 @@ import {
+ function processCardArrangeConfirmResponse(this: OFCConnector, response: any) {
+ 
+   /* If the OK button is clicked simultaneously while a request for card arrangement response is already in progress.
+-   errorCode 113 is for Invalid Request */
++   errorCode 113 is for Invalid Request
++   errorCode 131 is shown when user puts a foul hand in fantasy and presses confirm
++   */
+   if (response.errorCode === 113) {
+     return
++  } else if (response.errorCode === 131) {
++    this.fireAnimationEvent(OpenFaceEvents.ConfirmButton, { show: true })
++    this.fireAnimationEvent(OpenFaceEvents.ShowFoulHandConfirmation, {})
++    return
+   }
+ 
+   const handDetails = response.handDetails || {}
+@@ -133,6 +139,7 @@ async function requestMethod(
+   this: OFCConnector,
+   discard: Array<string>,
+   cards: Array<string>,
++  isForceConfirm: boolean = false
+ ) {
+   try {
+     const lobbyConnector = this.getLobbyConnector()
+@@ -156,6 +163,7 @@ async function requestMethod(
+         gameType: 10,
+         roomId: this.roomId,
+         sessionId: session.SESSION_ID,
++        isForceConfirm,
+       },
+     )
+     return true
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
 index 964930f..ab9f8b9 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/card-arrange.ts
@@ -294,7 +331,7 @@ index 1de56f8..5b43fb4 100644
 +  requestMethod: init,
  }
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
-index 652ef46..0deb187 100644
+index 652ef46..1255071 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts
 @@ -60,6 +60,18 @@ export interface RankMessage {
@@ -332,6 +369,15 @@ index 652ef46..0deb187 100644
    PlayerBadgeStatus = 'table-player-badge-status',
    PlayerSitoutStatus = 'table-player-sitout-status',
    PlayerDisconnectStatus = 'table-player-disconnect-status',
+@@ -344,7 +358,7 @@ export enum OpenFaceEvents {
+   TableReInit = 'table-re-init',
+   ShowDelayedCardReveal = 'table-show-delayed-card-reveal',
+   ShowOFCTip = 'table-show-ofc-tip',
+-
++  ShowFoulHandConfirmation = 'table-show-foul-hand-confirmation',
+ }
+ 
+ export type AvailableEvent = {
 @@ -364,6 +378,7 @@ export type AvailableEvent = {
    [OpenFaceEvents.ReturnedButton]: ReadyStatus
    [OpenFaceEvents.WaitingList]: WaitingList
@@ -340,6 +386,15 @@ index 652ef46..0deb187 100644
    [OpenFaceEvents.PlayerBadgeStatus]: PlayerBadgeStatus
    [OpenFaceEvents.PlayerSitoutStatus]: PlayerSitoutStatus
    [OpenFaceEvents.PlayerDisconnectStatus]: PlayerDisconnectStatus
+@@ -394,7 +409,7 @@ export type AvailableEvent = {
+   [OpenFaceEvents.TableReInit]: Empty
+   [OpenFaceEvents.ShowDelayedCardReveal]: ShowDelayedCardReveal
+   [OpenFaceEvents.ShowOFCTip]: ShowOFCTip
+-
++  [OpenFaceEvents.ShowFoulHandConfirmation]: Empty
+ };
+ 
+ export type FireEvent = <Type extends OpenFaceEvents>(event: Type, params: AvailableEvent[Type]) => any;
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
 index 75e2fe7..b54683e 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
