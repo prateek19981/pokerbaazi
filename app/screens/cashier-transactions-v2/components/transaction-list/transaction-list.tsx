@@ -8,7 +8,6 @@ import { TRANSACTIONS_FILTERS_DEFAULT_STATE, TRANSACTIONS_FILTER_TYPE, Transacti
 import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-list.styles'
-import { TransactionListItemV2 } from '../transaction-list-item-v2/transaction-list-item-v2'
 
 import { Lotties, SVGS } from '@assets'
 import { DATE_FORMAT, getFormattedDate, isSameDate } from '@baazi-games/js-common-utils'
@@ -16,6 +15,7 @@ import PaymentPolling from '../payment-polling/payment-polling'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import Animated from 'react-native-reanimated'
 import { TransactionListShimmer } from '../transaction-list-loader'
+import { TransactionListItem } from '../transaction-list-item'
 
 export interface TransactionListProps{
   transactionType: TransactionType
@@ -112,7 +112,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     return (
       <CustomView>
         <RenderTransactionDate txnDate = {item.txnType === TransactionType.GAMEPLAY ? (item.buyOut?.date_time || item.buyIn?.date_time) : item.date} index={index} />
-        <TransactionListItemV2
+        <TransactionListItem
           transaction={item}
           transactionType={item.txnType}
           onRevertPress={onRevertPress}

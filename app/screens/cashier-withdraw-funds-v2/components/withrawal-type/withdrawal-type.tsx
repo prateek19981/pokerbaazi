@@ -25,6 +25,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { CaretDown, CaretDownWhite } from '../../../../components/deposit-breakup-gst/assets'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
+import { WithdrawalType } from '@constants'
 
 export type WithdrawTypeModalProps = {
   isVisible: boolean
@@ -351,7 +352,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             <CustomView style={styles.HorizontalPadding}>
               <CustomView style={styles.BreakupItemContainer}>
                 <CustomText style={styles.BreakupTexts}>
-                  {`${mode === Mode.instant ? 'Instant' : 'Standard'} withdrawal fee ${
+                  {`${mode === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal fee ${
                     withdrawDetails.applicableFeeRate ? '@' + withdrawDetails.applicableFeeRate + '%' : ''
                   }`}
                 </CustomText>

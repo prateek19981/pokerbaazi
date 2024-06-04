@@ -273,7 +273,7 @@ export const WalletTransactionModel = types
     }),
   }))
   .actions((self) => ({
-    revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string, otp: number) {
+    revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string) {
       self.toggleRevertStatus(true)
       const payload = { txn_id: transactionId, type: type || 'cash' }
 

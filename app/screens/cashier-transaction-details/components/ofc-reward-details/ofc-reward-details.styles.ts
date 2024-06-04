@@ -3,6 +3,10 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) =>
   StyleSheet.create({
+    Container: {
+      justifyContent: 'space-between',
+      flex: 1
+    },
     OfcDetailsRow1: {
       flexDirection: 'row',
       alignItems: 'center',

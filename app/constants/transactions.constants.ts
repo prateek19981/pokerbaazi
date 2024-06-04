@@ -320,7 +320,30 @@ const TourneyWinRefundConfig = {
   }
 }
 
+export enum TOURNAMENT_SUB_TYPES {
+  WIN = 'win',
+  MULTIPLE_REFUND = 'multiple_refund',
+  SATTY_REFUND = 'satty_refund',
+  CANCEL_REFUND = 'cancel_refund',
+  BOUNTY_WIN = 'bounty_win',
+  UNUSED_REFUND = 'unused_refund',
+  BUY_IN = 'buy_in',
+  REBUY_IN = 'rebuy_in',
+  BUY_IN_FEE = 'buy_in_fee',
+  REBUY_FEE = 'rebuy_fee',
+  BOUNTY = 'bounty',
+  BOUNTY_FEE = 'bounty_fee'
+}
+
 export const TOURNAMENT_BUY_IN_KEYS = ['buy_in', 'buy_in_fee', 'rebuy_in', 'rebuy_fee', 'bounty', 'bounty_fee']
+
+export enum BONUS_REWARD_SUB_TYPES {
+  DEPOSIT = 'deposit',
+  MISSION = 'mission',
+  PERSONAL = 'personal',
+  VOUCHER = 'voucher',
+  TOURNAMENT = 'tournament'
+}
 
 const BonusConfig = {
   ...DefaultConfig,

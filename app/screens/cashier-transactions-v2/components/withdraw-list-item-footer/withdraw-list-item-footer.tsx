@@ -1,0 +1,82 @@
+import { SVGS } from '@assets'
+import { CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { TransactionStatus, isTdsDeducted, isTransactionSuccess } from '@constants'
+import { useTheme } from '@theme'
+import { addCommasToNumber } from '@utils'
+import React from 'react'
+import StandardTimer from '../withdraw-timmer/standard-timmer'
+import { makeStyles } from './withdraw-list-item-footer.styles'
+
+interface TransactionItemFooterProps {
+  transaction
+  isStandardTimer?: boolean
+  setIsStandardTimer: FunctionType
+  refreshTransactionListWithoutLoading: FunctionType
+  showRevert?: boolean
+  status: string
+  feeType: string
+  onRevertPress?: FunctionType
+}
+const Mode = {
+  instant: "instant",
+  normal: "normal"
+}
+
+export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {} }: TransactionItemFooterProps) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+  const isWithdrawReverted = status === TransactionStatus.REVERTED
+
+  return (
+    <CustomView>
+      <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
+        ------------------------------------------------------------------------------------------------------------------------------
+      </CustomText>
+      <CustomView style={styles.FooterContainer}>
+        <CustomView style={styles.ColumnContainer}>
+          <CustomText style={styles.DeductionValue}>
+            {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && <CustomText style={styles.FeeRefunded}>{`-₹${addCommasToNumber(transaction.feeAmount)} `}</CustomText>}
+            {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{'Free'}</CustomText>}
+            {(Number(transaction.feeDeducted) > 0) && <CustomText style={!!transaction.isRefunded && styles.LineThrough}>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>}
+            {!!transaction.isRefunded && (Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>}
+          </CustomText>
+          <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
+        </CustomView>
+        <CustomView style={styles.ColumnContainer}>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? <CustomText style={styles.DeductionValue}>To be calculated</CustomText> : <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText> }
+          <CustomText style={styles.DeductionTitle}>{isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}</CustomText>
+        </CustomView>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? "" : <CustomView style={styles.AmountCreditContainer}>
+          <CustomView>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
+            <CustomText style={styles.DeductionTitle}>
+            {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : "Net Payable"}
+              </CustomText>
+          </CustomView>
+        </CustomView> }
+      </CustomView>
+      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+              </CustomView>}
+      <CustomView style={styles.WithdrawBankDetailsContainer}>
+        <CustomText style={styles.BankDetailsSubText}>
+          {isTransactionSuccess(status) ? 'Paid To ' : 'Paying To '}
+          <CustomText style={styles.FontMedium}>{transaction.bankName || transaction.paidMode}{transaction.paidTo ? ' - ' + transaction.paidTo : ''}</CustomText>
+        </CustomText>
+      </CustomView>
+      {showRevert && <CustomView>
+        {isStandardTimer && <StandardTimer transaction={transaction} source='listItem' isStandardTimer={isStandardTimer} setIsStandardTimer={setIsStandardTimer} refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading} />}
+        <CustomView style={[styles.RevertButtonContainer, !isStandardTimer && styles.RevertContainerWithNoTimer]}>
+          <CustomTouchableOpacity
+            style={styles.RevertButton}
+            onPress={onRevertPress}
+          >
+            <SVGS.RepeatIcon1 />
+            <CustomText style={styles.RevertText}>{'Revert'}</CustomText>
+          </CustomTouchableOpacity>
+        </CustomView>
+      </CustomView>}
+    </CustomView>
+  )
+})

@@ -4,7 +4,7 @@ import { CustomText, CustomView } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-status-breakup.styles'
-import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionType } from '@constants'
+import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TOURNAMENT_SUB_TYPES, TransactionType } from '@constants'
 
 type ViewStatusProps = {
   data: any
@@ -34,7 +34,7 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
   const currencySymbol = '₹'
   const { data, transaction, StatusTextStyle } = props
 
-  const isTourneyWin = transaction.transType === 'win' || transaction.transType === TransactionType.TOURNEY_WIN_REFUND || transaction.transType === 'bounty_win'
+  const isTourneyWin = transaction.transType === TOURNAMENT_SUB_TYPES.WIN || transaction.transType === TransactionType.TOURNEY_WIN_REFUND || transaction.transType === 'bounty_win'
   const isTournamentBuyIn = TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION || transaction.txnType === TransactionType.REWARDS
 

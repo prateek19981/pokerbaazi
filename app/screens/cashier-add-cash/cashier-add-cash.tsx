@@ -5,35 +5,35 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CircularProgress, CustomButton, CustomHorizontalList, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon, LoadProgress, ScreenHeader, SwipeModal, TinyCarouselReanimated } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { config } from '@config'
+import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
-import { config } from '@config'
 
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
 
-import KycShieldIcon from './assets/kyc-shield-icon.svg'
-import PaymentMethods from './assets/payment-methods.svg'
-import PaymentMethodsDark from './assets/payment-methods-dark.svg'
-import GstIcon from './assets/gst-icon.svg'
 import GstIconDark from './assets/gst-icon-dark.svg'
-import ShieldIcon from './assets/shield-icon.svg'
-import ShieldIconBlue from './assets/shield-icon-blue.svg'
-import RupeeEllipseIcon from './assets/rupee-ellipse.svg'
+import GstIcon from './assets/gst-icon.svg'
+import KycShieldIcon from './assets/kyc-shield-icon.svg'
 import OfferIcon from './assets/offer-icon.svg'
+import PaymentMethodsDark from './assets/payment-methods-dark.svg'
+import PaymentMethods from './assets/payment-methods.svg'
+import RupeeEllipseIcon from './assets/rupee-ellipse.svg'
+import ShieldIconBlue from './assets/shield-icon-blue.svg'
+import ShieldIcon from './assets/shield-icon.svg'
 
-import { DepositBottomSheet } from './components/deposit-bottom-sheet'
-import { DepositDynamicBreakup } from './components/deposit-dynamic-breakup'
+import { getImage, SVGS } from '@assets'
 import { Logger, PaymentService } from '@services'
-import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
-import { PaymentTextInput } from './components/payment-text-input'
+import { translate } from '@translate'
 import { ZoomIn } from 'react-native-reanimated'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
-import { getImage, SVGS } from '@assets'
-import { translate } from '@translate'
+import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
+import { DepositBottomSheet } from './components/deposit-bottom-sheet'
+import { DepositDynamicBreakup } from './components/deposit-dynamic-breakup'
+import { PaymentTextInput } from './components/payment-text-input'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -383,12 +383,12 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   useEffect(() => {
     const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
     const toUpdateGatewayFee = getGatewayFeeComponent(toUpdatePaymentModeKey, toUpdatePaymentMode)
-    if (!toUpdateGatewayFee) return
+    if (!!toUpdatePaymentMode && !toUpdateGatewayFee) return
     setPaymentMode(toUpdatePaymentMode)
     setPaymentModeDeatils(toUpdatePaymentModeDeatils)
     setPaymentModeKey(toUpdatePaymentModeKey)
     setGatewayFeeComponent(toUpdateGatewayFee)
-  }, [bankList.length, upiList.length, walletsList.length, savedCardsList, lastPaymentMode, transactionPaymentModeDetails])
+  }, [bankList.length, upiList.length, walletsList.length, savedCardsList.length, lastPaymentMode, transactionPaymentModeDetails])
 
   useEffect(() => {
     const valueInNum = parseInt(value) || 0

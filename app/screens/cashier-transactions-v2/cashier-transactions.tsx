@@ -103,15 +103,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
 
   const scrollPosition = useSharedValue(0)
 
-  const sendOtpRequest = useRef(() => {
-    const payload = { send_for: 'revert-withdraw' }
-    store.OtpStore.requestOtp(screenId, payload)
-  }).current
-
-  const onOtpModalClose = useRef(() => {
-    store.OtpStore.toggleOTPDialog(screenId, false)
-  }).current
-
   const onClickRevert = useRef((transId, transactionType, type = 'cash', showRevertModal = true) => {
     if (showRevertModal) {
       revertDetails.current = { transId, transactionType, type }
@@ -127,15 +118,15 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     revertData.type = type
     revertData.transactionId = transId
     revertData.transactionType = transactionType
-    onOtpSubmit('')
+    revertTransaction()
   }).current
 
-  const onOtpSubmit = useRef((otp) => {
+  const revertTransaction = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: 'REVERT',
       withdraw_transaction_id: String(revertData.transactionId),
     })
-    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, otp)
+    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type)
   }).current
 
   const onBackButtonPress = () => {
@@ -262,15 +253,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
           }}
         />
       )}
-      <OtpModal
-        enabled={isOTPDialogOpen[screenId]}
-        phoneNo={String(personalInformation.mobile)}
-        email={personalInformation.email}
-        onOTPSubmit={onOtpSubmit}
-        onResend={sendOtpRequest}
-        onClose={onOtpModalClose}
-        isIncorrectOtp={otpError}
-      />
 
       {isVisibleFilterModal && (
         <CashierTransactionFilterModal
