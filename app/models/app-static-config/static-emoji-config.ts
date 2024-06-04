@@ -3,13 +3,13 @@ export const emojiConfig = {
     0: {
       imageId: 0,
       imageUrl: "https://mobile.pokerbaazi.com/config/assets/emoji/category-icons/emoji-category-all.webp",
-      emojis: [38, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+      emojis: [39, 40, 38, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
       enabled: false
     },
     1: {
       imageId: 7,
       imageUrl: "",
-      emojis: [38, 0, 1, 2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 31],
+      emojis: [39, 40, 38, 0, 1, 2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 31],
       enabled: true
     },
     2: {
@@ -37,6 +37,6 @@ export const emojiConfig = {
       enabled: true
     }
   },
-  newTag: [38],
+  newTag: [39, 40,],
   newTagCount: 2
 }

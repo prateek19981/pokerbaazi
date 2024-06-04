@@ -12,6 +12,9 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { styles } from './block-emoji.styles'
 import { getEmojiSource } from '@assets'
 
+const OFFSET_X_EMOJI = 0.92 // Added to move emojis towards center along x-axis.
+const OFFSET_X_THROWABLE = 0.98 // Added to move emojis towards center along x-axis.
+
 export interface BlockEmojiRef {
   reset: () => void
   showEmoji: (emojiId: number, selfEmoji?: boolean) => void
@@ -159,7 +162,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
     coordinates.value = {
       type: 'static',
-      pointX1: coords.translateX,
+      pointX1: coords.translateX * OFFSET_X_EMOJI,
       pointY1: coords.translateY,
     }
 
@@ -178,7 +181,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     coordinates.value = {
       type: 'moving',
       pointX1: coords.translateX,
-      pointX2: coordsTarget.translateX,
+      pointX2: coordsTarget.translateX * OFFSET_X_THROWABLE,
       pointY1: coords.translateY,
       pointY2: coordsTarget.translateY,
     }

@@ -55,6 +55,8 @@ export const Lotties = {
   Emoji36: { uri: 'emoji_lottie_36.lottie' },
   Emoji37: { uri: 'emoji_lottie_37.lottie' },
   Emoji38: { uri: 'emoji_lottie_38.lottie' },
+  Emoji39: { uri: 'emoji_lottie_39.lottie' },
+  Emoji40: { uri: 'emoji_lottie_40.lottie' },
 
   Emoji100: { uri: 'emoji_lottie_100.lottie' },
   Emoji101: { uri: 'emoji_lottie_101.lottie' },
@@ -71,6 +73,7 @@ export const Lotties = {
   Emoji112: { uri: 'emoji_lottie_112.lottie' },
   Emoji113: { uri: 'emoji_lottie_113.lottie' },
   Emoji114: { uri: 'emoji_lottie_114.lottie' },
+  Emoji115: { uri: 'emoji_lottie_115.lottie' },
 
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
   Emoji201: { uri: 'emoji_lottie_201.lottie' },

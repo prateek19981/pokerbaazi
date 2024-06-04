@@ -39,6 +39,8 @@ export const AllEmojiImages = [
   'emoji_image_36',
   'emoji_image_37',
   'emoji_image_38',
+  'emoji_image_39',
+  'emoji_image_40',
   'emoji_image_100',
   'emoji_image_101',
   'emoji_image_102',
@@ -54,6 +56,7 @@ export const AllEmojiImages = [
   'emoji_image_112',
   'emoji_image_113',
   'emoji_image_114',
+  'emoji_image_115',
   'emoji_image_200',
   'emoji_image_new_tag'
 ] as const
@@ -99,6 +102,8 @@ const getEmojiResource = (key: EmojiImageType) => {
     case 'emoji_image_36': return getSource(require('./emoji-images/emoji-image-36.webp'))
     case 'emoji_image_37': return getSource(require('./emoji-images/emoji-image-37.webp'))
     case 'emoji_image_38': return getSource(require('./emoji-images/emoji-image-38.webp'))
+    case 'emoji_image_39': return getSource(require('./emoji-images/emoji-image-39.webp'))
+    case 'emoji_image_40': return getSource(require('./emoji-images/emoji-image-40.webp'))
 
     case 'emoji_image_100': return getSource(require('./emoji-images/emoji-image-100.webp'))
     case 'emoji_image_101': return getSource(require('./emoji-images/emoji-image-101.webp'))
@@ -115,6 +120,7 @@ const getEmojiResource = (key: EmojiImageType) => {
     case 'emoji_image_112': return getSource(require('./emoji-images/emoji-image-112.webp'))
     case 'emoji_image_113': return getSource(require('./emoji-images/emoji-image-113.webp'))
     case 'emoji_image_114': return getSource(require('./emoji-images/emoji-image-114.webp'))
+    case 'emoji_image_115': return getSource(require('./emoji-images/emoji-image-115.webp'))
 
     case 'emoji_image_200': return getSource(require('./emoji-images/emoji-image-200.webp'))
 
@@ -147,7 +153,6 @@ interface IUserInfoEmojiPreset {
 
 export const EmojiPreset: IUserInfoEmojiPreset = {
   emojis: [
-    { image: 'emoji_image_38', id: 38 } as IEmojiPreset,
     { image: 'emoji_image_0', id: 0 } as IEmojiPreset,
     { image: 'emoji_image_1', id: 1 } as IEmojiPreset,
     { image: 'emoji_image_2', id: 2 } as IEmojiPreset,
@@ -185,6 +190,9 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_35', id: 35 } as IEmojiPreset,
     { image: 'emoji_image_36', id: 36 } as IEmojiPreset,
     { image: 'emoji_image_37', id: 37 } as IEmojiPreset,
+    { image: 'emoji_image_38', id: 38 } as IEmojiPreset,
+    { image: 'emoji_image_39', id: 39 } as IEmojiPreset,
+    { image: 'emoji_image_40', id: 40 } as IEmojiPreset
   ],
   throwingObjects: [
     { image: 'emoji_image_113', id: 113 } as IEmojiPreset,
@@ -202,6 +210,7 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_110', id: 110 } as IEmojiPreset,
     { image: 'emoji_image_111', id: 111 } as IEmojiPreset,
     { image: 'emoji_image_112', id: 112 } as IEmojiPreset,
+    { image: 'emoji_image_115', id: 115 } as IEmojiPreset,
     { image: 'emoji_image_200', id: 200 } as IEmojiPreset,
   ],
   tutorialThrowObjects: [
