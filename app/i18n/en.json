@@ -527,7 +527,7 @@
     "winnings": "Winnings",
     "gameResults": "Game Results",
     "antiBankingTime": "Anti Banking Time: __TIME__ min(s)",
-    "winningsTransferLimit": "Winnings Transfer Limit: __WINNINGS_TRANSFER_LIMIT__BB",
+    "winningsTransferLimit": "Offload Chips Criteria: __WINNINGS_TRANSFER_LIMIT__BB",
     "onSB": "On SB",
     "onBB": "On BB",
     "others": "Others",

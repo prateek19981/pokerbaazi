@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef,
 import { ActivityIndicator, View } from 'react-native'
 
 import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, FlatList, images } from '@utils'
+import { FlatList, images, convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -13,29 +13,40 @@ import { PokerGameUtils } from '../../poker-table-main/utils'
 import { InitialStatsData, PokerModalStatsProps, PokerModalStatsRef, StatsDataRef } from './poker-modal-stats.props'
 import { OffloadChipsDescription } from '../../poker-table-main/utils/poker-game-utils-components'
 
-const AntiBankingContainer = ({ time = 0, onInfoIconPress, antiBanking = true, winningsTransferLimit = 0, isZoom = false }) => {
-  const antiBankingText = translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))
+const HeaderContainer = ({ userTotalCount, antiBankingTime, onInfoIconPress, isZoom = false, winningsTransferLimit, onWinningsTransferInfoPress, chipsOffloadEnabled }) => {
+  const antiBankingText = translate('pokerTable.antiBankingTime').replace('__TIME__', String(antiBankingTime))
   const winningsTransferText = translate('pokerTable.winningsTransferLimit').replace('__WINNINGS_TRANSFER_LIMIT__', String(winningsTransferLimit))
-  if (isZoom) return null
-  return (
-    <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onInfoIconPress} hitSlop={styles.InfoIconContainerHitSlop}>
-      <CustomFastText style={styles.AntiBankingTimeText}>{antiBanking ? antiBankingText : winningsTransferText}</CustomFastText>
-      <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
-    </CustomTouchableOpacity>
-  )
-}
-
-const HeaderContainer = ({ userTotalCount }) => {
   return (
     <View style={styles.HeaderContainer}>
-      <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      <CustomFastText style={styles.HeaderText}>
-        {translate('pokerTable.gameResults')}
-      </CustomFastText>
-      <View style={styles.PlayerCountContainer}>
-        <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-        <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
+      <View>
+      {!isZoom
+        ? (
+          <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onInfoIconPress} hitSlop={styles.InfoIconContainerHitSlop}>
+            <CustomFastText style={styles.AntiBankingTimeText}>{antiBankingText}</CustomFastText>
+            <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+          </CustomTouchableOpacity>
+          )
+        : (<View/>)
+      }
+      {(winningsTransferLimit > 0 && chipsOffloadEnabled)
+        ? (
+          <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onWinningsTransferInfoPress}>
+            <CustomFastText style={styles.AntiBankingTimeText}>{winningsTransferText}</CustomFastText>
+            <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+          </CustomTouchableOpacity>
+          )
+        : (<View/>)
+      }
       </View>
+      { userTotalCount > 0
+        ? (
+          <View style={styles.PlayerCountContainer}>
+            <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+            <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
+          </View>
+          )
+        : null
+      }
     </View>
   )
 }
@@ -68,6 +79,7 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
 
   const store = useStores()
   const table = store.PokerTables.activeTable
+  const chipsOffloadEnabled = store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled
   const { commonModal } = props.componentsRef
 
   const [isVisible, setIsVisible] = useState(false)
@@ -255,9 +267,7 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
         ? <Loader />
         : <View style={styles.StatsContainer}>
             <View style={styles.GameResultContainer}>
-            <HeaderContainer userTotalCount={data.userTotalCount}/>
-            <AntiBankingContainer antiBanking={true} time={data.gameAntiBankingTime} onInfoIconPress={onInfoIconPress} isZoom={data.isZoom} />
-            {data.gameTransferLimit > 0 && <AntiBankingContainer antiBanking={false} onInfoIconPress={onWinningsTransferInfoPress} isZoom={data.isZoom} winningsTransferLimit={data.gameTransferLimit} />}
+              <HeaderContainer userTotalCount={data.userTotalCount} antiBankingTime={data.gameAntiBankingTime} onInfoIconPress={onInfoIconPress} isZoom={data.isZoom} winningsTransferLimit={data.gameTransferLimit} onWinningsTransferInfoPress={onWinningsTransferInfoPress} chipsOffloadEnabled={chipsOffloadEnabled} />
               <ListHeader />
               <View style={styles.StatsContainer}>
                 <FlatList

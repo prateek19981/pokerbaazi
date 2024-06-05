@@ -74,6 +74,7 @@ export const gameTableConfig = {
   preflopExtraTimerMaxCount: 5,
   preflopExtraTimerMaxSheetCount: 3,
   preflopExtraTimerEnabled: true,
+  chipsOffloadEnabled: true,
   notesConfig: {
     notesAPIenabled: {
       'Ring': false,

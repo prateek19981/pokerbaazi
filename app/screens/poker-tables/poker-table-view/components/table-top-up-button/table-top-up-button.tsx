@@ -104,7 +104,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
   }).current
 
   const setArrow = (showAnimation: boolean, stack: number) => {
-    if (showAnimation) {
+    if (showAnimation && store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled) {
       setArrowAnimation(true)
       transferableStack.current = stack
       if (store.AppStateStore.showChipsOffloadInfoTooltip) {

@@ -1611,7 +1611,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           store.PokerTables.incrementPreflopExtraTimerSheetCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.TIME_BANK)
         }
-        if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp) {
+        if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp && store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled) {
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.CHIPS_OFFLOADING)
         }
