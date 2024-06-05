@@ -73,12 +73,12 @@ const OpenFacePracticeListComponent: FunctionComponent<IOpenFacePracticeListProp
     <View style={[styles.SectionContainer, listType === GAME_LIST_TYPE.PRACTICE_GAME && styles.SectionContainerPractice]}>
       <View style={styles.DescriptionContainer}>
         <View style={styles.SectionMainTitleContainer}>
-          <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.RecommendedStyle} resizeMode={'contain'}/>
+          <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.PineappleImage} resizeMode={'contain'}/>
           <CustomFastText style={styles.SectionMainTitle}>{label}</CustomFastText>
         </View>
         <CustomTouchableOpacity style={styles.SectionMainTitleContainer} onPress={onHTPPress}>
           <CustomFastText style={styles.SectionSubTitle}>{'How To Play'}</CustomFastText>
-          <IconHeader icon={'header-back'} color={colors.palette.blue04} size={11} style={styles.RedirectionIcon} />
+          <IconHeader icon={'header-back'} color={colors.palette.green04} size={14} style={styles.RedirectionIcon} />
         </CustomTouchableOpacity>
       </View>
       {!isSingleItem

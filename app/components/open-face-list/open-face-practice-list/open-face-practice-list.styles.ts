@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 const IMAGE_RATIO = 40 / 60
-const IMAGE_WIDTH = 46
+const IMAGE_WIDTH = 50
 const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_RATIO
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -11,15 +11,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 10,
     paddingTop: 10,
     paddingBottom: 16,
-    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.palette.black15 : colors.palette.greenEC,
   } as ViewStyle,
 
   SectionContainerPractice: {
-    marginTop: 24,
     marginBottom: 60,
-    paddingTop: 10,
-    paddingBottom: 16,
-    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
   } as ViewStyle,
 
   SectionBannerContainer: {
@@ -42,12 +38,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  RecommendedStyle: {
+  PineappleImage: {
     position: 'absolute',
     height: IMAGE_HEIGHT,
     width: IMAGE_WIDTH,
     bottom: -2,
     left: 8,
+    transform: [{ rotate: '-16deg' }]
   },
 
   SectionMainTitleContainer: {
@@ -58,8 +55,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionMainTitle: {
     fontSize: 14,
-    fontFamily: fonts.semibold,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    fontFamily: fonts.bold,
+    color: isDark ? colors.palette.whiteEA : colors.palette.green04,
     marginLeft: IMAGE_WIDTH + 10,
     lineHeight: 18,
     textAlign: 'left',
@@ -68,7 +65,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionSubTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.green04,
     textAlign: 'right',
     marginRight: 6,
   } as TextStyle,
@@ -80,6 +77,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     width: 16,
     height: 16,
+    borderColor: colors.palette.green04,
     transform: [{ rotate: '180deg' }]
   } as ViewStyle,
 
