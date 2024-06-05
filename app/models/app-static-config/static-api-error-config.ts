@@ -294,8 +294,8 @@ export const apiErrorConfig = {
   "422100": { "fallbackMessage": "Relax, You've already completed your KYC" },
   "422101": { "fallbackMessage": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__" },
   "422104": {
-    "fallbackMessage": "Deposit on Pokerbaazi is restricted at your current location.",
-    "stateName": "Deposit on Pokerbaazi is restricted at your current location."
+    "fallbackMessage": "Deposit/Withdraw on Pokerbaazi is restricted at your current location.",
+    "stateName": "Deposit/Withdraw on Pokerbaazi is restricted at your current location."
   },
   "422111": {
     "fallbackMessage": "Unauthorized! You cannot make deposits on PokerBaazi",
