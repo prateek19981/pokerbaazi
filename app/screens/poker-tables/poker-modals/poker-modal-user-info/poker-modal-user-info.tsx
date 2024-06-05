@@ -261,7 +261,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     const table = currentTable.current
     const gameState = table?.c?.gameState
 
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore, { emojiId: objectId })
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore, {
+      emojiId: objectId,
+      oppponentUserId: playerInfoModalCurrentData?.userId
+    })
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = gameState.userSeatId
