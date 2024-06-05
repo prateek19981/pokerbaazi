@@ -11,7 +11,7 @@ export const AdvancedPlay = () => {
 
   return (
     <ScrollView style={styles.Card} contentContainerStyle={styles.ContentContainer}>
-      <CustomFastText style={styles.Title}>{title}</CustomFastText>
+      {title && <CustomFastText style={styles.Title}>{title}</CustomFastText>}
       {rules.map((rule) => {
         const { heading, description } = rule
         return (

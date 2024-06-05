@@ -68,7 +68,7 @@ export const ofcGameConfig = {
       ]
     },
     "advancedPlay": {
-      "title": "In addition to Regular, Progressive, Ultimate and Joker are also available.",
+      "title": "In addition to Progressive, Ultimate variant is also available",
       "rules": [
         {
           "heading": "Progressive",

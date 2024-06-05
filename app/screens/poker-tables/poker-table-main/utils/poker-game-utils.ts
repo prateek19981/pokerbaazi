@@ -1,4 +1,4 @@
-import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
+import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
 import {
@@ -181,7 +181,7 @@ export const PokerGameUtils = {
         screen = 'HomeTourney'
       } else if (gameState.isPrivateTable) {
         screen = 'HomePrivateGames'
-      } else if (gameState.isPracticeGame) {
+      } else if (gameState.isPracticeGame || gameState.coinType === COIN_TYPE.PRACTICE) {
         if (Device.isFree) {
           screen = 'Home'
         } else {

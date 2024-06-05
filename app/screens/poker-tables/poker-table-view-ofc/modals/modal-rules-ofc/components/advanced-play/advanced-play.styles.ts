@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.yellow955,
-    marginTop: 10,
   },
   Description: {
     fontSize: 13,

@@ -59,10 +59,6 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
   const blockerRef = useRef<ScreenBlockerType>(null)
 
   useFocusEffect(useCallback(() => {
-    store.PokerTables.setActiveTable(table)
-  }, []))
-
-  useFocusEffect(useCallback(() => {
     if (table) {
       table.c?.gameState?.setState({ isTableActive: true })
 
