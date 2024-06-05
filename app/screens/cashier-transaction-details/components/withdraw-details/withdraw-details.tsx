@@ -20,6 +20,7 @@ import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/au
 import { makeStyles } from './withdraw-details.styles'
 import { TransactionId } from '../transaction-id'
 import { SVGS } from '@assets'
+import { WithdrawalBreakup } from '../withdrawal-breakup'
 
 function standardTimeout(processedDate, currentDate): boolean {
   return processedDate <= currentDate
@@ -246,6 +247,7 @@ export const WithdrawDetails = (props) => {
             >{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
           </CustomView>
         )}
+        {isSubTypeWithdraw && status !== TransactionStatus.FAILED && !isWithdrawReverted && <WithdrawalBreakup transaction={transactionDetails} />}
         <TransactionId transactionId={transaction.transId} onReportIssues={onReportIssues} transaction={transaction} />
       </CustomScrollView>
       {isSubTypeWithdraw && statusConfig.showRevert && !transaction.isFraud && transactionDetails.withdrawType === WithdrawalType.NORMAL && (

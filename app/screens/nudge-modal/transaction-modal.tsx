@@ -162,7 +162,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
       statusConfig,
       status: transaction?.paymentStatus?.toUpperCase(),
       amount: transaction?.amount,
-      onRevert: () => {},
+      onRevert: () => onClickRevert(item),
       feeRefundTime: item?.feeRefundTime,
     })
   }

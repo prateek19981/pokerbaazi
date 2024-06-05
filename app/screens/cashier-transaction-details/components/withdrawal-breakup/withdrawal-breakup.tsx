@@ -1,0 +1,115 @@
+import { CustomImageBackground, CustomText, CustomView, Icon } from '@components'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import React, { Fragment } from 'react'
+import { makeStyles } from './withdrawal-breakup.styles'
+import { DIALOG_STATE, WithdrawalType, isTdsDeducted } from '@constants'
+import DeductionModalSummary from '../../../nudge-modal/deduction-modal'
+import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
+import { getImage } from '@assets'
+
+const screenId = 'WithdrawalBreakup'
+
+export const WithdrawalBreakup = ({ transaction }) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+  const store = useStores()
+  const { withdrawLimits } = store.WithDrawStore
+  const openDeductionInfo = async () => {
+    if (!withdrawLimits.length) await store.WithDrawStore.getWithdrawLimits()
+
+    store.ToasterStore.showDialogWithView({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.DeductionsInfoHeader',
+      style: styles.SupportMailText,
+      renderCustomView: DeductionModalSummary,
+    })
+  }
+  const taxBreakup = [
+    {
+      info: 'TDS Exempted Limit',
+      value: transaction.tdsExemptionLimit,
+    },
+    {
+      info: 'Taxable Amount',
+      value: transaction.taxableAmount,
+    },
+    {
+      info: `TDS on Winnings @${30}%`,
+      value: transaction.tdsDeducted,
+      isNegative: transaction.tdsDeducted > 0,
+    },
+  ]
+  return (
+    <CustomView style={styles.WithdrawBreakupContainer}>
+      <CustomView style={styles.WithdrawRequestedContainer}>
+        <CustomText style={styles.WithdrawBreakupKey}>{'Withdrawal Requested'}</CustomText>
+        <CustomText style={styles.WithdrawBreakupValue}>₹{addCommasToNumber(transaction.amount)}</CustomText>
+      </CustomView>
+      <CustomView style={styles.WithdrawBreakupDetailsContainer}>
+        <CustomView style = {styles.DeductionContainer}>
+        <CustomText style = {styles.DeductionText}>Deductions</CustomText>
+        <Icon name={'info-icon-cashier'} onPress={openDeductionInfo} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA6A}/>
+        </CustomView>
+        <CustomView style={styles.WithdrawFeeContainer}>
+          <CustomText style={styles.WithdrawBreakupKey}>{`${
+            transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'
+          } withdrawal fee ${transaction.feeRate ? '@' + transaction.feeRate + '%' : ''}`}</CustomText>
+          <CustomText style={styles.WithdrawBreakupValue}>
+            {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && (
+              <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeAmount}`}</CustomText>
+            )}
+            {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Free'}</CustomText>}
+            {Number(transaction.feeDeducted) > 0 &&
+              (transaction.isRefunded ? (
+                <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeDeducted}`}</CustomText>
+              ) : (
+                <CustomText>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>
+              ))}
+            {!!transaction.isRefunded && Number(transaction.feeDeducted) > 0 && (
+              <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>
+            )}
+          </CustomText>
+        </CustomView>
+        <CustomView style={styles.TaxesContainer}>
+          <CustomText style={styles.WithdrawBreakupKey}>{transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? 'TDS Applicable' : 'TDS Deducted' }</CustomText>
+          <CustomText style={styles.WithdrawBreakupValue}>
+            {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? "To be calculated" : transaction.tdsDeducted > 0 ? '- ₹' + addCommasToNumber(transaction.tdsDeducted) : ' ₹' + addCommasToNumber(transaction.tdsDeducted) }
+          </CustomText>
+        </CustomView>
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
+                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
+              </CustomView> : <CustomView style={styles.TaxesBreakupContainer}>
+          {taxBreakup.map(({ info, value, isNegative }, index) => (
+            <Fragment key={`info-${index}`}>
+              <CustomView style={styles.TaxesItemContainer}>
+                <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
+                <CustomText style={styles.BreakupDetailValues}>
+                  {isNegative ? '-' : ''}
+                  {'\u20B9'}
+                  {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
+                </CustomText>
+              </CustomView>
+            </Fragment>
+          ))}
+        </CustomView> }
+      </CustomView>
+      <CustomView style={styles.TotalAmountContainer}>
+        <CustomText style={styles.TotalAmountPaidText}>{isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === WithdrawalType.INSTANT ? 'Net Paid' : "Net Payable"}</CustomText>
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? <CustomText style = {styles.ToBeCalculatedText}>To be calculated </CustomText> : <CustomText style={styles.TotalAmountPaidValueText}>₹{addCommasToNumber(transaction.creditedAmount)}</CustomText>}
+      </CustomView>
+
+      {transaction.withdrawType === WithdrawalType.INSTANT && (
+        <CustomImageBackground
+          source={getImage('instant_withdraw_background')}
+          style={styles.InstantWithdrawBackground}
+          resizeMode={'stretch'}
+        >
+          <CustomText style={[styles.InstantWithdrawText, transaction.isRefunded && styles.LineThrough]}>{'Instant Withdrawal'}</CustomText>
+        </CustomImageBackground>
+      )}
+    </CustomView>
+  )
+}

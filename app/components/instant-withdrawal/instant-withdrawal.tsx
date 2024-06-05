@@ -6,8 +6,8 @@ import { makeStyles } from './instant-withdrawal.styles'
 import { getImage } from '@assets'
 
 export const InstantWithdrawTagAnimation = ({ showLineThrough }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const translateX = useSharedValue(150)
 
   const animatedStyle = useAnimatedStyle(() => {
