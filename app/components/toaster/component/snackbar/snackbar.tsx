@@ -77,7 +77,7 @@ export const Snackbar = (props: SnackbarProps) => {
     remove,
     autoHide,
     duration,
-    actionButton = DefaultFooterButtons[0],
+    actionButton = null,
   } = props
   const store = useStores()
 
