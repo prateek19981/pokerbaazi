@@ -67,9 +67,9 @@ export default {
   TOURNAMENT_SCHEDULE: 'https://msite.pokerbaazi.com/tschedule',
   FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
 
-  FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
-  HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
-  CHAT_WITH_US: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+  FAQ: 'https://msite.pokerbaazi.com/helpdesk',
+  HELP_DESK: 'https://msite.pokerbaazi.com/helpdesk',
+  CHAT_WITH_US: 'https://msite.pokerbaazi.com/helpdesk',
   CHAT_BOT_URL: 'https://mobile.alphabetabox.com/static-web/faq-test.html?username=__USERNAME__&auth_id=__AUTH_ID__&auth_code=__AUTH_CODE__&mobile_no=__MOBILE__&email=__EMAIL__',
   DEPOSIT_SUCCESS_EVENT_URL: 'https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=__DEPOSIT_AMOUNT__&transaction_id=__TRANSACTION_ID__&is_ftd=__IS_FTD__',
 
