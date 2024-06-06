@@ -56,7 +56,7 @@ export class Environment {
 
   getSfsLobbyConnector() {
     if (!this.ngeMainLobbyConnector) {
-      this.ngeMainLobbyConnector = new SfsConnector(connectorConfig.SFS_SERVER.address)
+      this.ngeMainLobbyConnector = this.getSfsConnector(connectorConfig.SFS_SERVER.address)
     }
     return this.ngeMainLobbyConnector
   }
