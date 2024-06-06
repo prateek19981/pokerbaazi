@@ -338,14 +338,14 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
 
   const cachedBlocks = useMemo(() => {
 
-    const { enableCardTracker = false } = store.AppStaticConfigStore.ofcGameConfig || {}
+    const { enableCardTracker = false, enableFirstDealPlacement = false } = store.AppStaticConfigStore.ofcGameConfig || {}
 
     return (
       <Animated.View ref={blocksRef} onLayout={onBlocksLayout} style={[styles.Container, blocksContainerStyle]} pointerEvents="box-none">
         <GameCells ref={blocks.cells} points={points} blocksNotInitialized={blocksNotInitialized} />
         <GameDetails ref={blocks.details} />
         <GameTimeExtra ref={blocks.timeExtra} blocksNotInitialized={blocksNotInitialized}/>
-        <GameCards ref={blocks.cards} points={points} onDrag={onDrag} onDragFinalize={onDragFinalize} onTap={handleCardTap} table={table} blocksNotInitialized={blocksNotInitialized} dragBeginCallback={dragBeginCallback} showFirstDealTip={showFirstDealTip} />
+        <GameCards ref={blocks.cards} points={points} onDrag={onDrag} onDragFinalize={onDragFinalize} onTap={handleCardTap} table={table} blocksNotInitialized={blocksNotInitialized} dragBeginCallback={dragBeginCallback} showFirstDealTip={showFirstDealTip} enableFirstDealPlacement={enableFirstDealPlacement} />
         <GamePlayers ref={blocks.players} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized} play={play} />
         <GameTimings ref={blocks.timings} points={points} blocksNotInitialized={blocksNotInitialized}/>
         <GameWinners ref={blocks.winners} points={points} blocksNotInitialized={blocksNotInitialized} />

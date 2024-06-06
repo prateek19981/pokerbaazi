@@ -306,6 +306,7 @@ export interface GameCardsProps {
   blocksNotInitialized: Reanimated.SharedValue<boolean>,
   dragBeginCallback: () => void
   showFirstDealTip: () => void
+  enableFirstDealPlacement: boolean
 }
 
 // const PLAYER_CARDS_COUNT = 14
@@ -326,7 +327,7 @@ export interface BoardCard extends GameCardRef {
 }
 
 const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<GameCardsRef>) => {
-  const { points, onDragFinalize, onDrag, onTap, table, blocksNotInitialized, dragBeginCallback, showFirstDealTip } = props
+  const { points, onDragFinalize, onDrag, onTap, table, blocksNotInitialized, dragBeginCallback, showFirstDealTip, enableFirstDealPlacement = false } = props
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, setRerender] = useState(Date.now())
@@ -630,7 +631,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
         let dealUserCards = param.isFantasy ? filteredCards : param.cards
         if (available.length < filteredCards.length) return
 
-        const isFirstDeal = filteredCards.length === 5
+        const isFirstDeal = filteredCards.length === 5 && enableFirstDealPlacement
 
         // in case of non player's fantasy cards to be placed in pickedCardCells
         // in case of first time deal happens position all cards in bottom row of board
