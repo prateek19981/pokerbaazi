@@ -27,6 +27,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
+  ContainerVIP: {
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.greenF0,
+  } as ViewStyle,
+
   TestLabel: {
     position: 'absolute',
     top: 3,
@@ -79,21 +83,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   PlayingIconWrapper: {
-    position: 'absolute',
     flexDirection: 'row',
-    right: 0,
-    top: 0,
-    height: 22,
+    height: 18,
     paddingHorizontal: 6,
     backgroundColor: colors.palette.green35,
     alignItems: 'center',
     justifyContent: 'center',
-    borderTopRightRadius: CARD_BORDER_RADIUS,
-    borderBottomLeftRadius: 10,
+    borderRadius: 4,
+    marginLeft: 4,
   } as ViewStyle,
 
   PlayingIconCount: {
-    fontSize: 11,
+    fontSize: 10,
     marginRight: 3,
     fontFamily: fonts.semibold,
     color: colors.palette.white,
@@ -118,5 +119,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.9,
     color: colors.palette.white
   } as TextStyle,
+
+  VipTagView: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    overflow: 'hidden',
+    borderTopRightRadius: CARD_BORDER_RADIUS,
+    borderBottomLeftRadius: 6,
+  } as ImageStyle,
 
 })

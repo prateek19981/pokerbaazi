@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -11,16 +11,32 @@ import { OpenFaceGameTypeImage } from '../open-face-game-type-image/open-face-ga
 import { COIN_TYPE, getPointsText } from '@constants'
 
 interface IOFCActiveTableBadge {
-  activeTableCount: number
+  containerStyle?: StyleProp<ViewStyle>
 }
 export const OFCActiveTableBadge = memo((props: IOFCActiveTableBadge) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { activeTableCount } = props
+  const { containerStyle } = props
   return (
-    <View style={styles.PlayingIconWrapper}>
-      {activeTableCount ? <CustomFastText style={styles.PlayingIconCount}>{activeTableCount}</CustomFastText> : null}
+    <View style={[styles.PlayingIconWrapper, containerStyle]}>
       <CustomImage style={styles.PlayingIcon} source={images.image_open_table_white} />
+    </View>
+  )
+})
+
+interface IVipBadgeProps {
+  imageUrl: string
+  imageWidth: number
+  imageHeight: number
+}
+
+const VipBadge = memo((props: IVipBadgeProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { imageUrl, imageWidth = 0, imageHeight = 0 } = props
+  return (
+    <View style={styles.VipTagView}>
+      <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
     </View>
   )
 })
@@ -42,6 +58,9 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
     minBuyIn,
     playersCount,
     pointValue,
+    imageUrl = '',
+    imageWidth = 0,
+    imageHeight = 0
   } = item
 
   const { colors, isDark } = useTheme()
@@ -76,7 +95,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
         testID={testID}
         onPress={onItemPress}
         entering={FadeInLeft}
-        style={[styles.Container, containerStyle]}
+        style={[styles.Container, imageUrl && styles.ContainerVIP, containerStyle]}
       >
         <View style={styles.DetailsContainer}>
           <OpenFaceGameTypeImage points={getPointsText(item.pointValue)} fantasyGroupId={fantasyGroupId} scaleDown={isRecentlyPlayed || item.coinType === COIN_TYPE.PRACTICE} />
@@ -86,6 +105,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
               <CustomFastText testID={`${testID}-${dataItems[0].label}-${dataItems[0].value}`} style={styles.ContentValue}>
                 {dataItems[0].value}
               </CustomFastText>
+              {activeTableCount ? <OFCActiveTableBadge /> : null}
             </View>
             <CustomFastText style={styles.ContentLabel}>{dataItems[0].label}</CustomFastText>
           </View>
@@ -106,7 +126,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
             <CustomFastText style={styles.ContentLabel}>{dataItems[1].label}</CustomFastText>
           </View>
         </View>
-        {activeTableCount ? <OFCActiveTableBadge activeTableCount={activeTableCount} /> : null}
+        {imageUrl ? <VipBadge imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
       </Container>
     </CustomShadowedView>
   )

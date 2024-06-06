@@ -462,6 +462,28 @@ export const AppStaticConfigModel = types
       }
       return tableTags
     },
+
+    get ofcListTags() {
+      let tableTags = {}
+      const { ofcTagsConfig } = self.ofcGameConfig
+      if (ofcTagsConfig?.tagsEnabled) {
+        ofcTagsConfig?.tagInfo?.forEach(
+          (tagInfoItem: { fantasyGroupId: number; pointValue: number; imageUrl: string; imageWidth: number; imageHeight: number }) => {
+            const key = `${tagInfoItem?.fantasyGroupId}_${tagInfoItem?.pointValue}`
+            tableTags = {
+              ...tableTags,
+              [key]: {
+                imageUrl: tagInfoItem?.imageUrl,
+                imageWidth: tagInfoItem?.imageWidth,
+                imageHeight: tagInfoItem?.imageHeight,
+              },
+            }
+          },
+        )
+      }
+      return tableTags
+    },
+
     get cashGameFeatures() {
       let features = {}
       if (self.cashGameConfig?.features?.enabled) {

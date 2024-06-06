@@ -28,4 +28,7 @@ type OFCGameGroupType = {
   newGameEngine?: boolean
   testID?: string
   listType: string
+  imageUrl?: string
+  imageWidth?: number
+  imageHeight?: number
 }

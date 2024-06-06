@@ -244,11 +244,11 @@ export const getOFCGameTypeShadow = (fantasyGroupId: number) => {
 
 export const getOFCGameTypeImage = (fantasyGroupId: number) => {
   switch (fantasyGroupId) {
-    case 1:
+    case OFC_VARIANTS.REGULAR:
       return getImage('ofc_game_card_regular')
-    case 2:
+    case OFC_VARIANTS.PROGRESSIVE:
       return getImage('ofc_game_card_progressive')
-    case 17:
+    case OFC_VARIANTS.ULTIMATE:
       return getImage('ofc_game_card_ultimate')
     default:
       return getImage('ofc_game_card_regular')

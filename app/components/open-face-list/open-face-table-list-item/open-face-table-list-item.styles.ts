@@ -144,4 +144,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
+
+  PlayingIconWrapper: {
+    flexDirection: 'row',
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    height: 22,
+    paddingHorizontal: 8,
+    backgroundColor: colors.palette.green35,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopRightRadius: CARD_BORDER_RADIUS,
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 0,
+    borderBottomRightRadius: 0,
+  } as ViewStyle,
+
 })

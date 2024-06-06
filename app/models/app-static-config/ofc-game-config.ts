@@ -170,5 +170,24 @@ export const ofcGameConfig = {
   "practiceInCashConfig": {
     "enabled": true,
     "maxBalance": 100
+  },
+  "ofcTagsConfig": {
+    "tagsEnabled": true,
+    "tagInfo": [
+      {
+        "fantasyGroupId": 2,
+        "pointValue": 1000,
+        "imageUrl": "https://mobile.pokerbaazi.com/config/assets/cash-table-tags/image_ofp_vip_tag_progressive.webp",
+        "imageWidth": 60,
+        "imageHeight": 18
+      },
+      {
+        "fantasyGroupId": 17,
+        "pointValue": 1000,
+        "imageUrl": "https://mobile.pokerbaazi.com/config/assets/cash-table-tags/image_ofp_vip_tag_ultimate.webp",
+        "imageWidth": 60,
+        "imageHeight": 18
+      }
+    ]
   }
 }

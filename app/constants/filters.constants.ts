@@ -12,11 +12,12 @@ export const CASH_GAME_FILTERS = [
 ]
 
 export const OPEN_FACE_FILTERS = [
-  { title: 'Progressive', key: 'gameTypeProgressive', enabled: true, order: 2 },
-  { title: 'Ultimate', key: 'gameTypeUltimate', enabled: true, order: 3 },
-  { title: 'Low', key: 'blindsLow', enabled: true, order: 5 },
-  { title: 'Mid', key: 'blindsMid', enabled: true, order: 6 },
-  { title: 'High', key: 'blindsHigh', enabled: true, order: 7 },
+  { title: 'Progressive', key: 'gameTypeProgressive', enabled: true, order: 1 },
+  { title: 'Ultimate', key: 'gameTypeUltimate', enabled: true, order: 2 },
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 3 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 4 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 5 },
+  { title: 'VIP Games', key: 'vip', enabled: true, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 6 },
 ]
 
 export const OPEN_FACE_TABLES_FILTERS = [

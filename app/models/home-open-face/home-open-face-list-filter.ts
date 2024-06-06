@@ -20,6 +20,7 @@ export const defaultFilterValues = {
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
+  vip: false,
   totalFilterCount: 0,
 }
 
@@ -31,6 +32,7 @@ export const HomeOpenFaceListFilterModel = types
     blindsLow: false,
     blindsMid: false,
     blindsHigh: false,
+    vip: false,
     totalFilterCount: types.integer,
   })
   .views(self => ({
@@ -48,11 +50,12 @@ export const HomeOpenFaceListFilterModel = types
       self.blindsLow && counter++
       self.blindsMid && counter++
       self.blindsHigh && counter++
+      self.vip && counter++
       return counter
     },
 
     getBlindsFilteredResult(item) {
-      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh) {
+      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh && !self.vip) {
         return true
       }
 
@@ -62,7 +65,8 @@ export const HomeOpenFaceListFilterModel = types
           item.pointValue >= midLowerBlinds.pointValue &&
           item.pointValue <= midUpperBlinds.pointValue
         ) ||
-        (self.blindsHigh && item.pointValue >= highBlinds.pointValue)
+        (self.blindsHigh && item.pointValue >= highBlinds.pointValue) ||
+        (self.vip && !!item.imageUrl)
       )
     },
 

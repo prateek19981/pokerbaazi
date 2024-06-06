@@ -64,10 +64,12 @@ export const HomeOpenFaceGroupsListModel = types
       const response = yield self.env.lobbyConnectorOFC.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
 
       if (response && response.success) {
+        const { ofcListTags } = self.rootStore.AppStaticConfigStore
         const ofcGroups: {[key: string]: OFCGameGroupType} = {}
 
         response.list?.forEach(item => {
           const key = `P-${item.pointValue}-F-${item.fantasyGroupId}-Coin-${item.coinType}`
+          const tagKey = `${item.fantasyGroupId}_${item.pointValue}`
           if (ofcGroups[key]) {
             ofcGroups[key].playersCount = ofcGroups[key].playersCount + item.playersCount
             if (ofcGroups[key].minBuyIn > item.minBuyIn) {
@@ -84,6 +86,9 @@ export const HomeOpenFaceGroupsListModel = types
               lobbyId: LOBBY_ID.OPEN_FACE,
               tableIds: [item.ofcId],
               listType,
+              imageUrl: ofcListTags[tagKey]?.imageUrl || '',
+              imageWidth: ofcListTags[tagKey]?.imageWidth || 0,
+              imageHeight: ofcListTags[tagKey]?.imageHeight || 0,
             }
           }
         })
