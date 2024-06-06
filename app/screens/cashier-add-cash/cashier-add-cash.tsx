@@ -387,7 +387,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     setPaymentMode(toUpdatePaymentMode)
     setPaymentModeDeatils(toUpdatePaymentModeDeatils)
     setPaymentModeKey(toUpdatePaymentModeKey)
-    setGatewayFeeComponent(toUpdateGatewayFee)
+    setGatewayFeeComponent(toUpdateGatewayFee || {})
   }, [bankList.length, upiList.length, walletsList.length, savedCardsList.length, lastPaymentMode, transactionPaymentModeDetails])
 
   useEffect(() => {

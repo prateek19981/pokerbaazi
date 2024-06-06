@@ -15,7 +15,7 @@ import { makeStyles } from './deposit-dynamic-breakup.styles'
 
 export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress }: any) => {
 
-  const { feeRate, discFeeRate, maxCap } = gatewayFee
+  const { feeRate, discFeeRate, maxCap } = gatewayFee || {}
 
   const currencySymbol = '₹'
   const { colors, isDark } = useTheme()
