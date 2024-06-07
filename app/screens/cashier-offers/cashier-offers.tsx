@@ -138,7 +138,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
                   minDeposit={item.minDeposit}
                   description={item.description}
                   coinCriteria={item.coinCriteria}
-                  expireOn={item.expireOn}
                   tournamentName={item.tournamentName}
                   couponTag={item.couponTag}
                   shouldNavigateToAddCash={true}

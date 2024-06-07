@@ -22,7 +22,7 @@ interface OfferListItemNewProps {
   containerStyle?: any
   maxBonus?: string
   tournamentStartDate?: string
-  showLottie: boolean
+  showLottie?: boolean
   appliedDepositCode: string
 }
 
