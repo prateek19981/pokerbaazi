@@ -1,18 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
-const BORDER_RADIUS = 6
-const BUTTON_HEIGHT = 48
+const BORDER_RADIUS = 12
+const BUTTON_HEIGHT = 54
+const PADDING_HORIZONTAL = 20
+const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScreenHeaderContainer: {
-    backgroundColor: colors.palette.black00
-  } as ViewStyle,
-
-  CardWrapper: {
-    borderRadius: 6,
-    marginTop: 13,
-    paddingVertical: 10,
+    backgroundColor: colors.headerColorGuest
   } as ViewStyle,
 
   KeyboardAvoidingViewStyle: {
@@ -24,32 +21,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainer: {
-    borderRadius: 5,
-    height: 50,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextButtonContainerDisabled: {
-    borderRadius: 5,
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
     opacity: 0.7,
-    backgroundColor: colors.palette.grey71,
+    backgroundColor: colors.palette.greyA7,
   } as ViewStyle,
 
   NextText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     fontSize: 16,
   } as TextStyle,
 
-  NotMemberText: {
-    fontSize: 13,
-    color: colors.palette.greyA6A,
-    marginRight: 18,
+  DisabledTitleStyle: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 16,
   } as TextStyle,
 
   RegisterContainer: {
@@ -59,13 +53,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 30,
   } as ViewStyle,
 
+  NotMemberText: {
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
   RegisterText: {
-    fontWeight: '600',
-    fontSize: 14,
-    color: colors.palette.whiteEA,
-    marginRight: 18,
-    lineHeight: 20,
-    textAlign: 'right',
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+    marginLeft: 4,
   } as TextStyle,
 
   ScrollViewContentStyle: {
@@ -85,6 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorGuest,
+    alignItems: 'center',
   } as ViewStyle,
 
   RegisterBtnHitSlop: {
@@ -96,40 +95,37 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScrollContainer: {
     flexGrow: 1,
-  },
-
-  EmailDescriptive: {
-    color: colors.palette.greyA6A,
-    fontSize: 12,
-    marginTop: 8,
-    marginLeft: 4,
-  },
-
-  InputWrapper: {
-    marginTop: 20,
-    height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black75,
-    borderRadius: BORDER_RADIUS,
-    justifyContent: 'center',
+    paddingTop: 10,
   } as ViewStyle,
 
-  DisabledTitleStyle: { color: colors.palette.white },
+  EmailDescriptive: {
+    marginTop: 8,
+    marginLeft: 4,
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
 
   StartButtonContainer: {
     borderRadius: BORDER_RADIUS,
-    height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
   } as ViewStyle,
 
-  InputStyle: {
+  InputTextStyle: {
     height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+    marginTop: 2,
+    paddingHorizontal: 16,
     fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    marginLeft: 10,
-    paddingRight: 8,
-  },
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    backgroundColor: colors.palette.greyFA,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE6,
+  } as TextStyle,
 })

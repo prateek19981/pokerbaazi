@@ -2,12 +2,20 @@ import React, { useState } from 'react'
 import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import {
+  CustomFastText,
+  CustomKeyboardAvoidingView,
+  CustomPressable,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  ScreenHeader,
+} from '@components'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './guest-forgot-password.styles'
+import { ErrorMessage } from '../guest-login-credentials'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -61,43 +69,41 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
       <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <View style={styles.CardWrapper}>
-            <View style={styles.InputWrapper}>
-              <BetterInput
-                placeholderInsideTextInput={'Enter username or email'}
-                keyboardType={'email-address'}
-                value={emailUsername}
-                returnKeyType={'next'}
-                isError={errorMsgForEmailUsername}
-                errorText={errorMsgForEmailUsername}
-                onChangeText={handleEmailUsernameChange}
-                onSubmitEditing={onSubmit}
-                autoFocus={false}
-                editable={!isLoading}
-                isUnderline={false}
-                style={styles.InputStyle}
-              />
-            </View>
-            <CustomText style={styles.EmailDescriptive}>
-              An OTP will be sent to your registered email
-            </CustomText>
-            <View style={styles.LoginButtonWrapperContainer}>
-              <CustomPressable
-                disabled={!emailUsername || isLoading}
-                style={(!emailUsername || isLoading) ? styles.NextButtonContainerDisabled : styles.NextButtonContainer}
-                onPress={onSubmit}
-              >
-                {
-                  isLoading
-                    ? <ActivityIndicator color={colors.palette.white} />
-                    : <CustomText style={(!emailUsername || isLoading) ? styles.DisabledTitleStyle : styles.NextText}>Continue</CustomText>
-                }
-              </CustomPressable>
-            </View>
+          <ErrorMessage errorMessage={errorMsgForEmailUsername} />
+          <CustomTextInput
+            numberOfLines={1}
+            onChangeText={handleEmailUsernameChange}
+            onSubmitEditing={onSubmit}
+            keyboardType={'email-address'}
+            textContentType={'oneTimeCode'}
+            value={emailUsername}
+            autoCorrect={false}
+            returnKeyType={'next'}
+            autoFocus={true}
+            secureTextEntry={false}
+            editable={!isLoading}
+            underlineColorAndroid={colors.palette.transparent}
+            placeholder={'Username or email address'}
+            placeholderTextColor={colors.palette.grey86}
+            style={styles.InputTextStyle}
+          />
+          <CustomFastText style={styles.EmailDescriptive}>An OTP will be sent to your registered email</CustomFastText>
+          <View style={styles.LoginButtonWrapperContainer}>
+            <CustomPressable
+              disabled={!emailUsername || isLoading}
+              style={[styles.NextButtonContainer, (!emailUsername || isLoading) && styles.NextButtonContainerDisabled]}
+              onPress={onSubmit}
+            >
+              {
+                isLoading
+                  ? <ActivityIndicator color={colors.palette.white} />
+                  : <CustomFastText style={(!emailUsername || isLoading) ? styles.DisabledTitleStyle : styles.NextText}>Continue</CustomFastText>
+              }
+            </CustomPressable>
           </View>
           <View style={styles.RegisterContainer}>
             <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-              <CustomText style={styles.NotMemberText}>Not a member? <CustomText style={styles.RegisterText}>Register</CustomText></CustomText>
+              <CustomFastText style={styles.NotMemberText}>Not a member? <CustomFastText style={[styles.NotMemberText, styles.RegisterText]}>Register</CustomFastText></CustomFastText>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>

@@ -5,16 +5,15 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomImageBackground,
+  CustomFastText,
   CustomKeyboardAvoidingView,
-  CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
   LoadProgress,
   ScreenHeader,
 } from '@components'
 import { useTheme } from '@theme'
-import { FlowType, images, MfaType } from '@utils'
+import { FlowType, MfaType } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
@@ -76,8 +75,8 @@ export const Otp = (props) => {
 
   const isFocus = (index) => {
     return hasFocus && index === value.length
-      ? { borderColor: colors.palette.white, borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: colors.palette.black15 }
+      ? { borderColor: colors.palette.blue04 }
+      : { borderColor: colors.palette.greyE6 }
   }
 
   const copyClipboard = async () => {
@@ -142,7 +141,7 @@ export const Otp = (props) => {
       </View>
       {flag && (
         <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
-          <CustomText style={styles.PasteText}>Paste</CustomText>
+          <CustomFastText style={styles.PasteText}>Paste</CustomFastText>
           <View style={styles.ContextText} />
         </CustomTouchableOpacity>
       )}
@@ -151,13 +150,13 @@ export const Otp = (props) => {
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
             return (
               <View key={index} style={[styles.OutputView, isFocus(index)]}>
-                <CustomText style={styles.OutputText}>{value[index]}</CustomText>
+                <CustomFastText style={styles.OutputText}>{value[index]}</CustomFastText>
               </View>
             )
           })}
         </View>
       </View>
-      {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
+      {errorMsg !== '' && <CustomFastText style={styles.ErrorText}>{errorMsg}</CustomFastText>}
     </View>
   )
 }
@@ -179,7 +178,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
     let timerInterval
     if (timerValue > 0) {
       timerInterval = setTimeout(() => {
-        setTimerValue(timerValue - 1)
+        setTimerValue(prevState => prevState - 1)
       }, 1000)
     }
     return () => {
@@ -209,19 +208,19 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         ) : (
           <ScrollView contentContainerStyle={styles.ContentContainer}>
             <View style={styles.OtpNumberView}>
-              <CustomText style={styles.OTPTitle}>One Time Password (OTP) has been sent to</CustomText>
+              <CustomFastText style={styles.OTPTitle}>One Time Password (OTP) has been sent to</CustomFastText>
               <View style={styles.NumberViewContainer}>
-                <CustomText style={styles.OtpNumberViewText}>{phoneNo}</CustomText>
-                <CustomText style={styles.OTPTitle}>{emailSent ? ' and your registered email address' : ''}</CustomText>
+                <CustomFastText style={styles.OtpNumberViewText}>{phoneNo}</CustomFastText>
+                <CustomFastText style={styles.OTPTitle}>{emailSent ? ' and your registered email address' : ''}</CustomFastText>
                 {
                   !emailSent && <CustomTouchableOpacity onPress={handleOnEditPress}>
-                    <CustomText style={styles.EditText}>Edit Number</CustomText>
+                    <CustomFastText style={styles.EditText}>Edit Number</CustomFastText>
                   </CustomTouchableOpacity>
                 }
               </View>
               {
                 emailSent && <CustomTouchableOpacity onPress={handleOnEditPress}>
-                  <CustomText style={styles.EditText}>Edit Number</CustomText>
+                  <CustomFastText style={styles.EditText}>Edit Number</CustomFastText>
                 </CustomTouchableOpacity>
               }
             </View>
@@ -230,15 +229,13 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
             </View>
             <View style={styles.MiddleContainer}>
               {timerValue > 0 ? (
-                <>
-                  <CustomText style={styles.NoOtpText}>Request a new OTP in</CustomText>
-                  <View style={styles.TimerView}>
-                    <CustomText style={styles.TimerText}>{timerValue}s</CustomText>
-                  </View>
-                </>
+                <CustomFastText style={styles.NoOtpText}>
+                  Request a new OTP in
+                  <CustomFastText style={styles.TimerText}>{` ${timerValue}s`}</CustomFastText>
+                </CustomFastText>
               ) : (
                 <CustomTouchableOpacity onPress={onResendOtpPress}>
-                  <CustomText style={styles.ResendOtpText}>Resend OTP</CustomText>
+                  <CustomFastText style={styles.ResendOtpText}>Resend OTP</CustomFastText>
                 </CustomTouchableOpacity>
               )}
             </View>

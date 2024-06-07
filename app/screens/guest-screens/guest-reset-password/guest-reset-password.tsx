@@ -4,23 +4,21 @@ import { observer } from 'mobx-react-lite'
 
 import {
   BetterInput,
-  Button,
-  CustomImageBackground,
+  CustomFastText,
   CustomKeyboardAvoidingView,
-  CustomText,
   CustomTouchableOpacity,
   OtpView,
   ProgressBar,
   ScreenHeader,
 } from '@components'
-import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
+import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
 
-import { makeStyles } from './guest-reset-password.styles'
+import { BUTTON_WIDTH, makeStyles } from './guest-reset-password.styles'
 
 const CODE_LENGTH = { min: 8, max: 16 }
 
@@ -256,6 +254,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 maxLength={CODE_LENGTH.max}
                 returnKeyType={'done'}
                 secureTextEntry={true}
+                keyboardType={'email-address'}
                 isError={formState.inputValidities.confirmPassword}
                 errorText={formState.inputValidities.confirmPassword}
                 onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
@@ -266,11 +265,12 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
-              <CustomText style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
+              <CustomFastText style={[styles.PasswordStrengthStatus, { color: getPasswordStatusStyle(passwordStrength.status) }]}>
                 {passwordStrength.status}
-              </CustomText>
-              <ProgressBar style={styles.PasswordStrengthProgress}
-                width={Device.windowWidth * 0.65}
+              </CustomFastText>
+              <ProgressBar
+                style={styles.PasswordStrengthProgress}
+                width={BUTTON_WIDTH / 2}
                 progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
                 progress={passwordStrength.progressValue} />
             </View>
@@ -278,52 +278,45 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               {passwordState.map(item => {
                 return (
                   <View key={item.header}>
-                    <CustomText style={[styles.ContentPasswordHeader, { color: getPasswordStatusColor(item.flag) }]}>
+                    <CustomFastText style={[styles.ContentPasswordHeader, { color: getPasswordStatusColor(item.flag) }]}>
                       {item.symbol}
-                    </CustomText>
-                    <CustomText style={[styles.ContentPasswordSymbol, { color: getPasswordStatusColor(item.flag) }]}>
+                    </CustomFastText>
+                    <CustomFastText style={[styles.ContentPasswordSymbol, { color: getPasswordStatusColor(item.flag) }]}>
                       {item.header}
-                    </CustomText>
+                    </CustomFastText>
                   </View>
                 )
               })}
             </View>
             <View style={styles.OtpContainer}>
-              <CustomText style={styles.OTPTitleText}>
+              <CustomFastText style={styles.OTPTitleText}>
                 {`Enter OTP sent to your mobile no or registered email address`}
-              </CustomText>
-              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={true} />
+              </CustomFastText>
+              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={false} />
               <View style={styles.MiddleContainer}>
-                <CustomText style={styles.NoOtpText}>Didn't receive OTP ? </CustomText>
+                <CustomFastText style={styles.NoOtpText}>Didn't receive OTP ? </CustomFastText>
                 {timerValue > 0 ? (
                   <>
-                    <CustomText style={styles.NoOtpText}>Request for a new one in </CustomText>
+                    <CustomFastText style={styles.NoOtpText}>Request for a new one in </CustomFastText>
                     <View style={styles.TimerView}>
-                      <CustomText style={styles.TimerText}>{timerValue}s</CustomText>
+                      <CustomFastText style={styles.TimerText}>{timerValue}s</CustomFastText>
                     </View>
                   </>
                 ) : (
                   <CustomTouchableOpacity onPress={onResendOtpPress}>
-                    <CustomText style={styles.ResendOtpText}>Resend OTP</CustomText>
+                    <CustomFastText style={styles.ResendOtpText}>Resend OTP</CustomFastText>
                   </CustomTouchableOpacity>
                 )}
               </View>
             </View>
             <View style={styles.ChangeButtonContainer}>
-              <Button
-                title='Reset Password'
-                type='solid'
-                raised={true}
+              <CustomTouchableOpacity
+                style={[styles.ChangeButton, (isFormValid() || isLoading || isLoadingOtp) && styles.ChangeButtonDisabled]}
                 disabled={isFormValid() || isLoading || isLoadingOtp}
-                loading={isLoading || isLoadingOtp}
-                buttonStyle={[styles.ChangeButton]}
-                disabledStyle={[styles.ChangeButtonDisabled]}
-                titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
-                containerStyle={styles.ButtonRadius}
-                disabledTitleStyle={styles.DisabledTitleStyle}
-              />
-
+              >
+                <CustomFastText style={styles.ChangeButtonText}>{'Reset Password'}</CustomFastText>
+              </CustomTouchableOpacity>
             </View>
           </View>
         </ScrollView>

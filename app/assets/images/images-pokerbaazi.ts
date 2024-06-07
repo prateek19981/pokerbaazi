@@ -27,6 +27,8 @@ export const AllImages = [
   'gift_white_outline',
   'hand_history_white_outline',
   'rabbit_icon',
+  'cancel_blue_solid',
+  'verified_green',
 
   // Poker Table
   'table_switch_active',
@@ -149,6 +151,8 @@ const getImageResource = (key: ImageType) => {
       return getSource(require('./others/gift-white-outline.webp'))
     case 'hand_history_white_outline':
       return getSource(require('./others/hand-history-white-outline.webp'))
+    case 'cancel_blue_solid': return getSource(require('./others/cancel-blue-solid.webp'))
+    case 'verified_green': return getSource(require('./others/verified-green.webp'))
 
     // Poker Table
     case 'table_switch_active':

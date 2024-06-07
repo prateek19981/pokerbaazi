@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
 
   DividerLine: {
     width: '100%',
-    borderColor: colors.palette.grey90,
+    borderColor: colors.palette.grey646,
     height: 0,
     borderWidth: 0.5,
     flex: 0.2
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   DividerText: {
     textAlign: 'center',
     fontSize: 12,
-    color: colors.palette.grey90
+    color: colors.palette.grey646
   } as TextStyle,
 
   OrTextContainer: {

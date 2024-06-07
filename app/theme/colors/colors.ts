@@ -81,12 +81,13 @@ export const colors = {
 
   headerColor: palette.blue04,
   headerColorAlternate: palette.white,
+  headerColorGuest: palette.blue04,
   headerTitleColor: palette.white,
   headerTitleColorAlternate: palette.black00,
 
   screenBackgroundColorLow: palette.greyF2,
   screenBackgroundColorHigh: palette.white,
-  screenBackgroundColorGuest: palette.black0E,
+  screenBackgroundColorGuest: palette.white,
   screenHeadingTextColor: palette.black,
 
   cardViewSectionHeaderLabelColor: palette.black27,

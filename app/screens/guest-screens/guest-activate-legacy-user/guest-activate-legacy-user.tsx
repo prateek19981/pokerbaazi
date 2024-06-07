@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import {
-  CustomKeyboardAvoidingView,
-  CustomTouchableOpacity,
-  CustomImage,
   CustomFastText,
+  CustomImage,
+  CustomKeyboardAvoidingView,
   CustomPressable,
   CustomTextInput,
+  CustomTouchableOpacity,
+  ScreenHeader,
 } from '@components'
 import { useIsFocused } from '@react-navigation/native'
 import { countryCode, validate } from '@utils'
@@ -91,10 +92,53 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
     return { opacity: 1 - keyboardStatus.value }
   })
 
+  const SubmitComponent = useMemo(() => {
+    return (
+      <CustomPressable style={[styles.StartButtonContainer, mobile.length !== 10 && styles.DisabledButton]} onPress={onSubmit} debounceDelay={2000} disabled={isLoading || mobile.length !== 10}>
+        {
+          isLoading
+            ? <ActivityIndicator color={colors.palette.white} />
+            : <CustomFastText style={styles.NextText}>{translate("auth.verifyWithOTP")}</CustomFastText>
+        }
+      </CustomPressable>
+    )
+  }, [isLoading, onSubmit, mobile])
+
+  const HelperComponent = useMemo(() => {
+    return (
+      <View style={styles.ReceiveOTPContainer}>
+        <CustomFastText style={[styles.HelperText, styles.DescriptiveText]}>{translate('auth.youWillReceiveOtp')}</CustomFastText>
+        {errorMsgForMobile ? <CustomFastText style={[styles.HelperText, styles.ErrorText]}>{errorMsgForMobile}</CustomFastText> : null}
+      </View>
+    )
+  }, [errorMsgForMobile])
+
+  const PhoneComponent = useMemo(() => {
+    return (
+      <View style={styles.NumberInputContainer}>
+        <CustomTextInput
+          placeholder={'Enter Mobile number'}
+          placeholderTextColor={colors.palette.grey86}
+          keyboardType={'number-pad'}
+          value={mobile}
+          onChangeText={handleTextChange}
+          style={styles.NumberInput}
+          maxLength={MAX_LENGTH}
+          autoFocus={false}
+          autoCorrect={false}
+        />
+        <View style={styles.CountryCodeContainer}>
+          <CustomFastText style={styles.CountryCode}>{countryCode}</CustomFastText>
+        </View>
+      </View>
+    )
+  }, [mobile])
+
   return (
     <View style={styles.BackgroundImageContainer}>
       {/* {!loadingInit && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>} */}
       <Container style={styles.KeyboardContainer} behavior={'padding'}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <CustomImage resizeMode={'contain'} source={getImage('login_infographic_bg')} style={styles.Infographic} />
         <CustomImage resizeMode={'contain'} source={getImage('login_infographic_left')} style={styles.InfographicLeft} />
         <CustomImage resizeMode={'contain'} source={getImage('login_infographic_right')} style={styles.InfographicRight} />
@@ -103,45 +147,17 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
             <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
               <CustomImage resizeMode={'contain'} source={getImage('mobile_otp_infographic')} style={styles.TitleImage} />
               <Reanimated.View style={[styles.TitleContainer, imageLogoStyle]}>
-                <Reanimated.Text style={styles.TitleText}>Add Mobile Number</Reanimated.Text>
-                <Reanimated.Text style={styles.SubTitleText}>Fast, secure login and enhanced data safety</Reanimated.Text>
+                <CustomFastText style={styles.TitleText}>Add Mobile Number</CustomFastText>
+                <CustomFastText numberOfLines={2} style={styles.SubTitleText}>Fast, secure login and enhanced data safety</CustomFastText>
               </Reanimated.View>
             </Reanimated.View>
           </CustomTouchableOpacity>
 
           <View style={styles.LoginContainer}>
             <View>
-              <View style={styles.InputContainer}>
-                <View style={styles.CountryCodeContainer}>
-                  <CustomFastText style={styles.CountryCode}>{countryCode}</CustomFastText>
-                </View>
-                <CustomTextInput
-                  placeholder={'Enter Mobile number'}
-                  placeholderTextColor={colors.palette.greyCC}
-                  keyboardType={'number-pad'}
-                  onChangeText={handleTextChange}
-                  style={[styles.NumberInput, styles.InputCommonText]}
-                  maxLength={MAX_LENGTH}
-                  autoFocus={false}
-                  value={mobile}
-                />
-              </View>
-              <View style={styles.ReceiveOTPContainer}>
-                <CustomFastText style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</CustomFastText>
-                {errorMsgForMobile ? <CustomFastText style={styles.ErrorText}>{errorMsgForMobile}</CustomFastText> : null}
-              </View>
-              <CustomPressable
-                style={[styles.StartButtonContainer, mobile.length !== 10 && styles.DisabledButton]}
-                onPress={onSubmit}
-                debounceDelay={2000}
-                disabled={isLoading || mobile.length !== 10}
-              >
-                {isLoading ? (
-                  <ActivityIndicator color={colors.palette.white} />
-                ) : (
-                  <CustomFastText style={styles.NextText}>{translate('auth.verifyWithOTP')}</CustomFastText>
-                )}
-              </CustomPressable>
+              {PhoneComponent}
+              {HelperComponent}
+              {SubmitComponent}
             </View>
           </View>
         </View>

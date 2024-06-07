@@ -1,5 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
+
+const PADDING_HORIZONTAL = 20
+const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomContainerView: {
@@ -99,8 +103,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NoOtpText: {
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey8B,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey646,
   } as TextStyle,
 
   NumberView: {
@@ -116,27 +120,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OtpNumberView: {
     alignItems: 'center',
-    marginTop: 27,
+    alignSelf: 'center',
   } as ViewStyle,
 
-  OtpNumberViewText: {
-    color: colors.palette.greyD3D,
-    fontSize: 16,
-  } as TextStyle,
-
   OutputText: {
-    color: colors.palette.whiteEA,
     fontSize: 30,
-    fontFamily: fonts.semibold,
     textAlign: 'center',
+    fontFamily: fonts.semibold,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   OutputView: {
     height: 50,
     width: 50,
-    backgroundColor: colors.palette.black75,
-    borderColor: colors.palette.greyBF,
+    backgroundColor: colors.palette.greyFA,
     borderWidth: 1,
+    borderColor: colors.palette.greyE6,
     justifyContent: 'center',
     borderRadius: 4
   } as ViewStyle,
@@ -148,9 +147,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ResendOtpText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   Root: {
@@ -175,20 +174,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
+    marginLeft: 4,
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
     fontSize: 12,
   } as TextStyle,
-
-  TimerView: {
-    marginLeft: 6,
-  } as ViewStyle,
-
-  TouchableText: {} as TextStyle,
 
   Container: {
     backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
+    alignItems: 'center',
   } as ViewStyle,
 
   LoginHeader: {
@@ -204,28 +199,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     flexGrow: 1,
+    width: BUTTON_WIDTH,
+    paddingTop: 12,
   },
   KeyboardView: {
     flex: 1
   },
   ScreenHeaderContainer: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.headerColorGuest,
   },
   OTPTitle: {
-    color: colors.palette.greyD3D,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.grey646,
+  } as TextStyle,
+
+  OtpNumberViewText: {
+    color: colors.palette.blue04,
     fontSize: 16,
-    lineHeight: 20
-  },
+    fontFamily: fonts.semibold,
+  } as TextStyle,
+
   NumberViewContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: 12,
     marginBottom: 10,
   },
   EditText: {
     fontSize: 14,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.medium,
     marginLeft: 8,
-    color: colors.palette.white
-  }
+    color: colors.palette.blue04,
+    textDecorationStyle: 'solid',
+    textDecorationLine: 'underline',
+  } as TextStyle
 })

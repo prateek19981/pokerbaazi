@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { TruecallerAuthService } from '@services'
 
-import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomFastText, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomDivider } from '../custom-divider'
 
 import TrueCallerLogo from './assets/true-caller-logo.svg'
@@ -93,7 +93,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
           ? <View>
               <CustomDivider />
               <CustomTouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer}>
-                <CustomText style={styles.ButtonText}>Get started with</CustomText>
+                <CustomFastText style={styles.ButtonText}>Get started with</CustomFastText>
                 <TrueCallerLogo width={84} height={16}/>
               </CustomTouchableOpacity>
             </View>

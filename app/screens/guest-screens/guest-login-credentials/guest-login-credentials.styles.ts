@@ -1,142 +1,69 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
+const PADDING_HORIZONTAL = 20
 const BORDER_RADIUS = 12
 const BUTTON_HEIGHT = 54
+const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
+const SPACING = 20
+const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
+const ERROR_HEIGHT = 20
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  Container: {
+    backgroundColor: colors.screenBackgroundColorGuest,
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
+
   ScreenHeaderContainer: {
-    backgroundColor: colors.palette.black00
+    backgroundColor: colors.headerColorGuest
   } as ViewStyle,
-
-  CardWrapper: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
-    marginTop: 13,
-    marginHorizontal: 20,
-    paddingVertical: 10,
-  } as ViewStyle,
-
-  OptionDivider: {
-    color: colors.palette.grey71,
-    fontSize: 12,
-    textAlign: 'center',
-  } as TextStyle,
 
   ContactTextContainer: {
+    alignSelf: 'flex-end',
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginTop: 25,
-    marginBottom: 20,
-    marginHorizontal: 16,
+    marginTop: 10,
     alignItems: 'center',
   } as ViewStyle,
 
   LoginWithPhoneNumber: {
     alignSelf: 'center',
     paddingHorizontal: 20,
-    marginTop: 36,
+    marginTop: SPACING,
   } as ViewStyle,
 
   LoginText: {
-    color: colors.palette.blue01,
-    fontSize: 14,
-    fontFamily: fonts.medium
+    color: colors.palette.blue04,
+    fontSize: 15,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   ContactTextOne: {
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    color: isDark ? colors.palette.whiteEA : colors.palette.greyA6A,
   } as TextStyle,
 
   ContactTextTwo: {
-    paddingLeft: 2,
     fontSize: 12,
-    color: colors.palette.blue01,
-    marginLeft: 1
-  } as TextStyle,
-
-  FacebookButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  FacebookCardViewContainer: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 15,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-  } as ViewStyle,
-
-  FacebookLoginButton: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 15,
-    flexDirection: 'row',
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
-
-  GoogleCardViewContainer: {
-    flex: 1,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    marginRight: 10,
-    borderRadius: 4,
-  },
-
-  GoogleSignInButton: {
-    flex: 1,
-    flexDirection: 'row',
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 10,
-    borderRadius: 4,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  GoogleText: {
-    fontSize: 12,
-    color: colors.palette.black,
-    marginHorizontal: 7,
+    marginLeft: 4,
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
   } as TextStyle,
 
   KeyboardAvoidingViewStyle: {
     flex: 1,
   } as ViewStyle,
 
-  LoginButtonAndFieldWrapper: {
-    marginHorizontal: 10,
-  } as ViewStyle,
-
-  LoginButtonWrapper: {
-    marginTop: 12,
-    marginBottom: 22,
-  } as ViewStyle,
-
-  LoginHeaderStyle: {
-    zIndex: 1000,
-  } as ViewStyle,
-
   NextButtonContainer: {
     borderRadius: BORDER_RADIUS,
     height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
+    marginTop: SPACING,
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
@@ -149,66 +76,35 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     opacity: 0.7,
-    backgroundColor: colors.palette.grey71,
+    backgroundColor: colors.palette.greyA7,
   } as ViewStyle,
 
   NextText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     fontSize: 16,
-  } as TextStyle,
-
-  NotMemberText: {
-    fontSize: 13,
-    color: isDark ? colors.palette.whiteEA : colors.palette.greyA6A,
-    marginRight: 18,
   } as TextStyle,
 
   RegisterContainer: {
     flex: 1,
     alignItems: 'center',
     flexDirection: 'column-reverse',
-    paddingBottom: 30,
+    paddingBottom: PADDING_BOTTOM,
   } as ViewStyle,
 
-  RegisterText: {
-    fontWeight: '600',
-    fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.whiteEA,
-    marginRight: 18,
-    lineHeight: 20,
-    textAlign: 'right',
+  NotMemberText: {
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
+    fontSize: 12,
   } as TextStyle,
 
-  ScrollViewContentStyle: {
-    flexGrow: 1,
-  } as ViewStyle,
-
-  UsernameTextInput: {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyDB,
-    height: 35,
+  RegisterText: {
+    marginLeft: 4,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
   } as TextStyle,
 
   KeyboardView: {
-    flex: 1,
-    paddingHorizontal: 20,
-  },
-
-  LoginButtonWrapperContainer: {
-    marginTop: 12,
-  } as ViewStyle,
-
-  MarginH10: {
-    marginHorizontal: 10,
-  } as ViewStyle,
-
-  MarginT13: {
-    marginTop: 13,
-  } as ViewStyle,
-
-  Container: {
-    backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
   } as ViewStyle,
 
@@ -221,47 +117,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScrollContainer: {
     flexGrow: 1,
-  },
-
-  ErrorText: {
-    marginTop: 16,
-    fontSize: 10,
-    color: colors.palette.redFF,
-    height: 44
-  } as TextStyle,
-
-  TextInput: {
-    backgroundColor: colors.palette.transparent,
-    fontSize: 14,
-    color: colors.palette.darkGrey,
-    marginBottom: -10,
-  },
-
-  EmailWrapper: {
-    height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black75,
-    borderRadius: BORDER_RADIUS,
-    justifyContent: 'center',
-    marginTop: 34
-  },
-
-  PasswordWrapper: {
-    marginTop: 20,
-    height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black75,
-    borderRadius: BORDER_RADIUS,
-    justifyContent: 'center',
-  },
-
-  SubmitIcon: {
-    width: 16,
-    height: 16,
-    marginRight: 10
-  },
-
-  DisabledTitleStyle: {
-    color: colors.palette.white
-  },
+  } as ViewStyle,
 
   StartButtonContainer: {
     borderRadius: BORDER_RADIUS,
@@ -272,11 +128,47 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  InputStyle: {
+  InputContainer: {
+    marginTop: 8,
+  } as ViewStyle,
+
+  InputTextStyle: {
     height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+    marginTop: 2,
+    paddingHorizontal: 16,
     fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    paddingRight: 8,
-  },
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    backgroundColor: colors.palette.greyFA,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE6,
+  } as TextStyle,
+
+  PasswordIcon: {
+    position: 'absolute',
+    height: BUTTON_HEIGHT,
+    width: 40,
+    top: ERROR_HEIGHT,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ErrorTextContainer: {
+    height: ERROR_HEIGHT,
+    marginLeft: 4,
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ErrorTextStyle: {
+    textAlign: 'left',
+    color: colors.palette.red4E,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 })

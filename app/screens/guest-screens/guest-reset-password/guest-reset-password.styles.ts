@@ -1,8 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
-const BORDER_RADIUS = 6
-const BUTTON_HEIGHT = 48
+const BORDER_RADIUS = 12
+const BUTTON_HEIGHT = 54
+const PADDING_HORIZONTAL = 20
+export const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -11,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScreenHeaderContainer: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.headerColorGuest,
   } as ViewStyle,
 
   ContentContainer: {
@@ -19,8 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Form: {
-    marginHorizontal: 16,
-    marginTop: 24
+    width: BUTTON_WIDTH,
   } as ViewStyle,
 
   PasswordStrength: {
@@ -36,27 +38,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PasswordStrengthMeter: {
     marginTop: 16,
     marginBottom: 5,
-    display: 'flex',
-    flex: 1,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   PasswordStrengthProgress: {
-    display: 'flex',
-    flex: 8,
+    marginLeft: 6,
+    width: BUTTON_WIDTH / 2,
     height: 2,
   },
 
   PasswordStrengthStatus: {
-    display: 'flex',
-    fontSize: 10,
+    fontSize: 12,
+    fontFamily: fonts.medium,
     color: colors.palette.redD5,
     textTransform: 'capitalize',
-    flex: 2,
   } as TextStyle,
 
   ContainerPasswordStrength: {
+    width: BUTTON_WIDTH,
     flexDirection: 'row',
     marginTop: 10,
     justifyContent: 'space-between'
@@ -65,13 +66,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentPasswordHeader: {
     alignSelf: 'center',
     fontSize: 18,
-    fontFamily: fonts.regular
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   ContentPasswordSymbol: {
     alignSelf: 'center',
     fontSize: 10,
-    fontFamily: fonts.regular
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ChangeButtonContainer: {
@@ -79,18 +80,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ChangeButton: {
-    paddingTop: 9,
-    paddingBottom: 8,
-    backgroundColor: colors.palette.green2E,
-    borderRadius: 5
+    backgroundColor: colors.palette.green04,
+    width: BUTTON_WIDTH,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   ChangeButtonDisabled: {
-    paddingTop: 9,
-    paddingBottom: 8,
-    borderRadius: 5,
     opacity: 0.7,
-    backgroundColor: colors.palette.grey71,
+    backgroundColor: colors.palette.greyA7,
   } as ViewStyle,
 
   ButtonRadius: {
@@ -100,7 +100,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ChangeButtonText: {
     fontSize: 16,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     textAlign: 'center',
     lineHeight: 23
   } as TextStyle,
@@ -140,14 +140,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   NoOtpText: {
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey8B,
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.greyC8,
-    fontFamily: fonts.regular,
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
     fontSize: 12,
   } as TextStyle,
 
@@ -157,27 +157,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ResendOtpText: {
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyC8,
   } as TextStyle,
 
   Container: {
     backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
+    alignItems: 'center',
   } as ViewStyle,
 
   InputWrapper: {
     marginTop: 20,
     height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black75,
+    width: BUTTON_WIDTH,
     borderRadius: BORDER_RADIUS,
     justifyContent: 'center',
-  },
+    backgroundColor: colors.palette.greyFA,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE6,
+  } as ViewStyle,
+
   DisabledTitleStyle: { color: colors.palette.white },
   OTPTitleText: {
     color: colors.palette.grey909,
-    fontSize: 12
+    fontSize: 12,
+    fontFamily: fonts.medium,
   },
 
   StartButtonContainer: {
@@ -192,9 +198,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InputStyle: {
     height: BUTTON_HEIGHT,
     fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
     marginLeft: 10,
     paddingRight: 8,
-  },
+  } as TextStyle,
 })

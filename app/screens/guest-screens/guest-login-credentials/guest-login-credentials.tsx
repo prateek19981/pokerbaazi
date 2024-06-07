@@ -1,8 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import {
+  AnimationType,
+  CustomFastText,
+  CustomKeyboardAvoidingView,
+  CustomPressable,
+  CustomReanimatedFastText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Icon,
+  ScreenHeader,
+} from '@components'
 import {
   addLoginEvent,
   FlowType,
@@ -19,6 +29,8 @@ import { useTheme } from '@theme'
 import { ERROR_CODES } from '@services'
 
 import { makeStyles } from './guest-login-credentials.styles'
+import { useNavigation } from '@react-navigation/native'
+import { FadeInLeft } from 'react-native-reanimated'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -41,15 +53,33 @@ const usernamePasswordConstraints = {
 }
 
 interface LoginCredentialsProps {
-  navigation: any
+
 }
 
 const screenId = 'LoginCredentialsScreen'
 
-export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
+interface IErrorMessageProps {
+  errorMessage: string
+}
+export const ErrorMessage = (props: IErrorMessageProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { errorMessage } = props
+  return (
+    <View style={styles.ErrorTextContainer}>
+      {errorMessage
+        ? <CustomReanimatedFastText entering={FadeInLeft.springify()} style={styles.ErrorTextStyle} numberOfLines={1}>{errorMessage}</CustomReanimatedFastText>
+        : null
+      }
+    </View>
+  )
+}
+
+export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
 
@@ -58,6 +88,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const [password, setPassword] = useState<string>('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState<string>('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState<string>('')
+  const [secureTextEntry, setSecureTextEntry] = useState<boolean>(true)
 
   const disabled = !emailUsername || !password || isLoading
 
@@ -165,6 +196,18 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     setErrorMsgForPassword('')
   }
 
+  const toggleSecureTextEntry = useRef(() => {
+    setSecureTextEntry(prevState => !prevState)
+  }).current
+
+  const PasswordIcon = useMemo(() => {
+    return (
+      <CustomTouchableOpacity style={styles.PasswordIcon} onPress={toggleSecureTextEntry}>
+        <Icon name={secureTextEntry ? 'password-invisible-icon' : 'password-visible-icon'} size={18} color={colors.palette.blue04} />
+      </CustomTouchableOpacity>
+    )
+  }, [secureTextEntry])
+
   useEffect(() => {
     (async () => {
       const username = await authDetails.getLastUsername()
@@ -179,66 +222,70 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <View>
-            <View style={styles.EmailWrapper}>
-              <BetterInput
-                keyboardType={'email-address'}
-                value={emailUsername}
-                returnKeyType={'next'}
-                placeholderInsideTextInput={'Enter username or email'}
-                isError={errorMsgForEmailUsername}
-                errorText={errorMsgForEmailUsername}
-                onChangeText={handleEmailUsernameChange}
-                onSubmitEditing={onSubmit}
-                autoFocus={false}
-                editable={!isLoading}
-                isUnderline={false}
-                errorTextStyle={styles.ErrorText}
-                style={styles.InputStyle}
-              />
-            </View>
-            <View style={styles.PasswordWrapper}>
-              <BetterInput
-                placeholderInsideTextInput={'Enter password'}
-                value={password}
-                style={styles.InputStyle}
-                returnKeyType={'done'}
-                secureTextEntry={true}
-                isError={errorMsgForPassword}
-                errorText={errorMsgForPassword}
-                onChangeText={handlePasswordChange}
-                onSubmitEditing={onSubmit}
-                autoFocus={false}
-                editable={!isLoading}
-                maxLength={CODE_LENGTH.max}
-                isUnderline={false}
-                errorTextStyle={styles.ErrorText}
-              />
-            </View>
-            <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={onForgotPassword}>
-              <CustomText style={styles.ContactTextOne}>Forgot Password?</CustomText>
-              <CustomText style={styles.ContactTextTwo}>RESET</CustomText>
-            </CustomTouchableOpacity>
-            <View style={styles.LoginButtonWrapperContainer}>
-              <CustomPressable
-                style={[styles.NextButtonContainer, disabled && styles.NextButtonContainerDisabled]}
-                disabled={disabled}
-                onPress={onSubmit}
-              >
-                {
-                  isLoading
-                    ? <ActivityIndicator color={colors.palette.white} />
-                    : <CustomText style={styles.NextText}>Log In Securely</CustomText>
-                }
-              </CustomPressable>
-            </View>
+          <View style={styles.InputContainer}>
+            <ErrorMessage errorMessage={errorMsgForEmailUsername} />
+            <CustomTextInput
+              numberOfLines={1}
+              onChangeText={handleEmailUsernameChange}
+              onSubmitEditing={onSubmit}
+              keyboardType={'email-address'}
+              textContentType={'oneTimeCode'}
+              value={emailUsername}
+              autoCorrect={false}
+              returnKeyType={'next'}
+              autoFocus={true}
+              secureTextEntry={false}
+              editable={!isLoading}
+              underlineColorAndroid={colors.palette.transparent}
+              placeholder={'Username or email address'}
+              placeholderTextColor={colors.palette.grey86}
+              style={styles.InputTextStyle}
+            />
           </View>
+          <View style={styles.InputContainer}>
+            <ErrorMessage errorMessage={errorMsgForPassword} />
+            <CustomTextInput
+              numberOfLines={1}
+              onChangeText={handlePasswordChange}
+              onSubmitEditing={onSubmit}
+              keyboardType={'email-address'}
+              textContentType={'oneTimeCode'}
+              value={password}
+              autoCorrect={false}
+              returnKeyType={'go'}
+              autoFocus={false}
+              editable={!isLoading}
+              underlineColorAndroid={colors.palette.transparent}
+              placeholder={'Password'}
+              placeholderTextColor={colors.palette.grey86}
+              style={styles.InputTextStyle}
+              secureTextEntry={secureTextEntry}
+              maxLength={CODE_LENGTH.max}
+            />
+            {PasswordIcon}
+          </View>
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={onForgotPassword}>
+            <CustomFastText style={styles.ContactTextOne}>Forgot Password?</CustomFastText>
+            <CustomFastText style={styles.ContactTextTwo}>Reset</CustomFastText>
+          </CustomTouchableOpacity>
+          <CustomPressable
+            style={[styles.NextButtonContainer, disabled && styles.NextButtonContainerDisabled]}
+            disabled={disabled}
+            onPress={onSubmit}
+            animationType={AnimationType.OPACITY}
+          >
+            {
+              isLoading
+                ? <ActivityIndicator color={colors.palette.white} />
+                : <CustomFastText style={styles.NextText}>Log In Securely</CustomFastText>
+            }
+          </CustomPressable>
           <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-            <CustomText style={styles.LoginText}>Log in using Phone Number</CustomText>
+            <CustomFastText style={styles.LoginText}>Log in using Phone Number</CustomFastText>
           </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
             <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-              <CustomText style={styles.NotMemberText}>Not a member? <CustomText style={styles.RegisterText}>Register</CustomText></CustomText>
+              <CustomFastText style={styles.NotMemberText}>Not a member? <CustomFastText style={[styles.NotMemberText, styles.RegisterText]}>Register</CustomFastText></CustomFastText>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>

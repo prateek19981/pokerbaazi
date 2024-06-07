@@ -1,42 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Keyboard, View } from 'react-native'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { FadeInLeft, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
 
-import {
-  CustomFastText,
-  CustomImage,
-  CustomKeyboardAvoidingView,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  ScreenHeader,
-  TruecallerAuth,
-} from '@components'
-import {
-  addLoginEvent,
-  addRegisterEvent,
-  animateTiming,
-  countryCode,
-  Device,
-  FlowType,
-  images,
-  MfaType,
-  SignInMethods,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-  validate,
-} from '@utils'
+import { AnimationType, CustomFastText, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomTextInput, CustomTouchableOpacity, ScreenHeader, TruecallerAuth } from '@components'
+import { addLoginEvent, addRegisterEvent, animateTiming, countryCode, Device, FlowType, images, MfaType, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
+import { getImage } from '@assets'
 
 import { styles } from './guest-login-mobile-number.styles'
-import { getImage } from '@assets'
 
 interface Props {
   navigation: any
@@ -54,7 +30,7 @@ const signInConstraints = {
       maximum: 10,
       message: '^Invalid mobile number',
     },
-  }
+  },
 }
 
 export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((props) => {
@@ -68,7 +44,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const [isLoading, setLoading] = useState<boolean>(false)
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
-  const [truecallerLoading, setTruecallerLoading] = useState(false)
+  const [trueCallerLoading, setTrueCallerLoading] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
   const Container = isFocused ? CustomKeyboardAvoidingView : View
 
@@ -89,7 +65,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     return { opacity: keyboardStatus.value }
   })
 
-  const animateViews = useRef((keyboardOpening: boolean, event: { duration:number }) => {
+  const animateViews = useRef((keyboardOpening: boolean, event: { duration: number }) => {
     animateTiming(keyboardStatus, keyboardOpening ? 1 : 0, { duration: event.duration })
   }).current
 
@@ -107,15 +83,14 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
               inviteCode: referralCode,
-              emailSent: !!sendOtpStatus?.emailSent
+              emailSent: !!sendOtpStatus?.emailSent,
             })
-          }
-          else {
+          } else {
             navigation.navigate('GuestOneTimePassword', {
               flowType: FlowType.SignInOtp,
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
-              emailSent: !!apiStatus?.emailSent
+              emailSent: !!apiStatus?.emailSent,
             })
           }
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
@@ -137,7 +112,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     }
   }
 
-  const onSubmit = async () => {
+  const onSubmit = useCallback(() => {
     const error = validate(signInConstraints, { mobile })
     if (error?.mobile) {
       setErrorMsgForMobile(error.mobile[0])
@@ -150,12 +125,12 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       store.OtpStore.startListeningForOTP()
       submitLoginDetails(mobile)
     }
-  }
+  }, [mobile, signInConstraints])
 
   const onPressTermsAndConditions = useRef(() => {
     navigation.navigate('GuestBrowserView', {
       uri: Device.isSchool ? config.TERMS_OF_USE_SCHOOL : config.TERMS_OF_USE,
-      title: translate("auth.termsAndCondition"),
+      title: translate('auth.termsAndCondition'),
     })
   }).current
 
@@ -163,10 +138,9 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     trackCustomEventFirebase(TRACK_EVENTS.PRE_LOGIN_FAQ_CLICKED, store.AuthStore)
     navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
-      title: translate("auth.contactUs"),
+      title: translate('auth.contactUs'),
       showHeader: true,
-      avoidKeyboard: Device.isAndroid
-
+      avoidKeyboard: Device.isAndroid,
     })
   }).current
 
@@ -177,8 +151,8 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     }
   }).current
 
-  const handleTrueCallerLogin = async(userData: ObjectType) => {
-    setTruecallerLoading(true)
+  const handleTrueCallerLogin = async (userData: ObjectType) => {
+    setTrueCallerLoading(true)
     trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
 
     const result = await store.AuthStore.signInTrueCaller(userData)
@@ -191,26 +165,25 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
-    setTruecallerLoading(false)
+    setTrueCallerLoading(false)
   }
 
   const cancelInviteCode = () => {
-    Alert.alert(
-      translate('auth.cancelInviteCodeHeader'),
-      translate('auth.cancelInviteCodeMessage'), [{
-        text: "Cancel",
-        style: "default",
-        onPress: () => null
+    Alert.alert(translate('auth.cancelInviteCodeHeader'), translate('auth.cancelInviteCodeMessage'), [
+      {
+        text: 'Cancel',
+        style: 'default',
+        onPress: () => null,
       },
       {
-        text: "Remove",
+        text: 'Remove',
         style: 'destructive',
         onPress: () => {
           setInviteCode('')
           store.AuthStore.setReferralCode('')
-        }
-      }]
-    )
+        },
+      },
+    ])
   }
 
   useEffect(() => {
@@ -230,15 +203,125 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         listeners.keyboardHideListener?.remove()
       }
     })()
-
   }, [isFocused])
+
+  const TermsComponent = useMemo(() => {
+    return (
+      <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
+        <CustomFastText style={styles.NotMemberText}>
+          {`By registering, I agree to PokerBaazi’s`}
+          <CustomFastText style={[styles.NotMemberText, styles.RegisterText]}>{` T&Cs`}</CustomFastText>
+        </CustomFastText>
+      </CustomTouchableOpacity>
+    )
+  }, [])
+
+  const FooterComponent = useMemo(() => {
+    return (
+      <View style={styles.BottomActionContainer} pointerEvents={'box-none'}>
+        <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
+          <CustomFastText style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</CustomFastText>
+          <CustomFastText style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate('auth.contactUs')}</CustomFastText>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
+          <CustomFastText style={[styles.ContactTextOne, styles.RightAlign]}>{translate('auth.loginUsing')}</CustomFastText>
+          <CustomFastText style={[styles.ContactTextTwo, styles.RightAlign]}>{translate('auth.password')}</CustomFastText>
+        </CustomTouchableOpacity>
+      </View>
+    )
+  }, [])
+
+  const PhoneComponent = useMemo(() => {
+    return (
+      <View style={styles.NumberInputContainer}>
+        <CustomTextInput
+          placeholder={'Enter Mobile number'}
+          placeholderTextColor={colors.palette.grey86}
+          keyboardType={'number-pad'}
+          value={mobile}
+          onChangeText={handleTextChange}
+          style={styles.NumberInput}
+          maxLength={MAX_LENGTH}
+          autoFocus={false}
+          autoCorrect={false}
+        />
+        <View style={styles.CountryCodeContainer}>
+          <CustomFastText style={styles.CountryCode}>{countryCode}</CustomFastText>
+        </View>
+      </View>
+    )
+  }, [mobile])
+
+  const InviteComponent = useMemo(() => {
+    return (
+      <View style={styles.InviteCodeContainer}>
+        {inviteCode ? (
+          <CustomPressable
+            entering={FadeInLeft.springify()}
+            animated={true}
+            useRn={false}
+            animationType={AnimationType.OPACITY}
+            style={styles.InviteCodePressable}
+            onPress={cancelInviteCode}
+            hitSlop={styles.InviteCodeHitSlop}
+          >
+            <CustomFastText style={styles.InviteCodeText}>{inviteCode}</CustomFastText>
+            <CustomImage source={getImage('cancel_blue_solid')} style={styles.CancelIcon} />
+          </CustomPressable>
+        ) : null}
+      </View>
+    )
+  }, [inviteCode])
+
+  const SubmitComponent = useMemo(() => {
+    return (
+      <CustomPressable style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
+        {isLoading ? (
+          <ActivityIndicator color={colors.palette.white} />
+        ) : (
+          <CustomFastText style={styles.NextText}>{translate('auth.startPlayingSecurely')}</CustomFastText>
+        )}
+      </CustomPressable>
+    )
+  }, [isLoading, onSubmit])
+
+  const HelperComponent = useMemo(() => {
+    return (
+      <View style={styles.ReceiveOTPContainer}>
+        <CustomFastText style={[styles.HelperText, styles.DescriptiveText]}>{translate('auth.youWillReceiveOtp')}</CustomFastText>
+        {errorMsgForMobile ? <CustomFastText style={[styles.HelperText, styles.ErrorText]}>{errorMsgForMobile}</CustomFastText> : null}
+      </View>
+    )
+  }, [errorMsgForMobile])
+
+  const ImageComponent = useMemo(() => {
+    return (
+      <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+        <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
+          <CustomImage resizeMode={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
+        </Reanimated.View>
+        <Reanimated.View style={[styles.TitleLogoContainer, imageLogoStyle]}>
+          <CustomImage resizeMode={'contain'} source={images.logo_pb_white_white} style={styles.TitleLogo} />
+          <CustomFastText style={styles.SubLogoText}>India's Biggest Poker Platform</CustomFastText>
+        </Reanimated.View>
+      </CustomTouchableOpacity>
+    )
+  }, [])
+
+  const TrueCallerLoadingComponent = useMemo(() => {
+    return (
+      <View style={styles.ActivityIndicator}>
+        <ActivityIndicator animating={true} hidesWhenStopped={true} color={colors.palette.white} size="large" />
+      </View>
+    )
+  }, [])
 
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
       store.AuthStore.setReferralCode(signUpCode)
       trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
-        invite_code: signUpCode || ''
+        invite_code: signUpCode || '',
       })
     }
   }, [signUpCode, route?.params])
@@ -258,84 +341,22 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   return (
     <View style={styles.BackgroundImageContainer}>
       <Container style={styles.KeyboardContainer} behavior={'padding'}>
-        <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
+        <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>} />
         <View style={styles.Container}>
-          <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
-            <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
-              <CustomImage resizeMode={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
-            </Reanimated.View>
-            <Reanimated.View style={[styles.TitleLogoContainer, imageLogoStyle]}>
-              <CustomImage resizeMode={'contain'} source={images.logo_pb_white_white} style={styles.TitleLogo} />
-              <CustomFastText style={styles.SubLogoText}>India's Biggest Poker Platform</CustomFastText>
-            </Reanimated.View>
-          </CustomTouchableOpacity>
-
-          {
-            truecallerLoading
-              ? <View style={styles.ActivityIndicator}>
-                <ActivityIndicator
-                  animating={true}
-                  hidesWhenStopped={true}
-                  color={colors.palette.white}
-                  size="large"
-                />
-              </View>
-              : <View style={styles.LoginContainer}>
-                <View>
-                  <View style={styles.InputContainer}>
-                    <View style={styles.CountryCodeContainer}>
-                      <CustomText style={styles.CountryCode}>{countryCode}</CustomText>
-                    </View>
-                    <CustomTextInput
-                      placeholder={'Enter Mobile number'}
-                      placeholderTextColor={colors.palette.greyCC}
-                      keyboardType={'number-pad'}
-                      onChangeText={handleTextChange}
-                      style={[styles.NumberInput, styles.InputCommonText]}
-                      maxLength={MAX_LENGTH}
-                      autoFocus={false}
-                      value={mobile}
-                    />
-                  </View>
-                  <View style={styles.ReceiveOTPContainer}>
-                    <CustomText style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</CustomText>
-                    {errorMsgForMobile ? <CustomText style={styles.ErrorText}>{errorMsgForMobile}</CustomText> : null}
-                    { inviteCode
-                      ? <CustomTouchableOpacity style={styles.InviteCodeContainer} onPress={cancelInviteCode} hitSlop={styles.InviteCodeHitSlop}>
-                          <CustomText style={styles.InviteCodeText}>{inviteCode}</CustomText>
-                          <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
-                        </CustomTouchableOpacity>
-                      : null
-                    }
-                  </View>
-                  <CustomPressable style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
-                    {
-                      isLoading
-                        ? <ActivityIndicator color={colors.palette.white} />
-                        : <CustomText style={styles.NextText}>{translate("auth.startPlayingSecurely")}</CustomText>
-                    }
-                  </CustomPressable>
-
-                  <TruecallerAuth onSubmit={handleTrueCallerLogin}/>
-
-                  <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                    <CustomText style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</CustomText>
-                    <CustomText style={styles.RegisterText}> T&Cs</CustomText>
-                  </CustomTouchableOpacity>
-
-                </View>
-                <View style={styles.BottomActionContainer}>
-                  <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
-                    <CustomText style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</CustomText>
-                    <CustomText style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</CustomText>
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-                    <CustomText style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</CustomText>
-                    <CustomText style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</CustomText>
-                  </CustomTouchableOpacity>
-                </View>
-              </View>
-          }
+          {ImageComponent}
+          {trueCallerLoading ? (
+            TrueCallerLoadingComponent
+          ) : (
+            <CustomTouchableOpacity style={styles.LoginContainer} onPress={() => Keyboard.dismiss()} activeOpacity={1}>
+              {InviteComponent}
+              {PhoneComponent}
+              {HelperComponent}
+              {SubmitComponent}
+              <TruecallerAuth onSubmit={handleTrueCallerLogin} />
+              {TermsComponent}
+              {FooterComponent}
+            </CustomTouchableOpacity>
+          )}
         </View>
       </Container>
     </View>

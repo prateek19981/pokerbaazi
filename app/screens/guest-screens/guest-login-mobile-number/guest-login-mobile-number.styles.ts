@@ -1,11 +1,15 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const PADDING_TOP = 10
-const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
-const BORDER_RADIUS = 12
-const BUTTON_HEIGHT = 54
+export const PADDING_TOP = 10
+export const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
+export const PADDING_HORIZONTAL = 20
+export const BORDER_RADIUS = 12
+export const BUTTON_HEIGHT = 54
+export const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
+export const CC_WIDTH = 50
+export const SPACING = 20
 
 const LOGO_WIDTH = 200
 const LOGO_HEIGHT = LOGO_WIDTH / (863 / 240)
@@ -18,18 +22,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LoginContainer: {
-    minHeight: Device.isIOS ? 200 : 200,
-    borderTopRightRadius: 40,
-    borderTopLeftRadius: 40,
-    borderTopWidth: 1,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.modalBackgroundColor,
-    paddingHorizontal: 30,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingTop: PADDING_TOP,
     paddingBottom: PADDING_BOTTOM,
     zIndex: 90,
+    alignItems: 'center',
     justifyContent: 'space-between',
   } as ViewStyle,
 
@@ -50,9 +47,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StartButtonContainer: {
-    marginTop: 18,
+    marginTop: SPACING,
     borderRadius: BORDER_RADIUS,
     height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
@@ -85,20 +83,19 @@ export const styles = StyleSheet.create({
   },
 
   NotMemberText: {
-    fontSize: 10,
-    color: colors.palette.greyA6A,
-    fontFamily: fonts.regular,
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium,
+    fontSize: 12,
   } as TextStyle,
 
   RegisterText: {
-    fontSize: 10,
-    color: colors.palette.whiteEA,
-    textAlign: 'right',
-    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
   } as TextStyle,
 
   BottomActionContainer: {
-    width: '100%',
+    marginTop: SPACING,
+    width: BUTTON_WIDTH,
     flexDirection: 'row',
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -117,14 +114,14 @@ export const styles = StyleSheet.create({
 
   ContactTextOne: {
     fontSize: 12,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
+    color: colors.palette.blue04,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   ContactTextTwo: {
     fontSize: 15,
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    fontFamily: fonts.semibold,
   } as TextStyle,
 
   LeftAlign: {
@@ -205,102 +202,102 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   } as TextStyle,
 
-  InputContainer: {
-    marginTop: 20,
-    height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black50,
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: BORDER_RADIUS,
-    justifyContent: 'center',
-  },
-
-  InputCommonText: {
-    height: BUTTON_HEIGHT,
-    fontSize: 18,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-  } as TextStyle,
-
   CountryCodeContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
     height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black15,
-    marginLeft: 22,
-    paddingHorizontal: 10,
+    width: CC_WIDTH,
+    borderTopLeftRadius: BORDER_RADIUS,
+    borderBottomLeftRadius: BORDER_RADIUS,
+    backgroundColor: colors.palette.greyE6,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
   CountryCode: {
     fontSize: 18,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
   } as TextStyle,
+
+  NumberInputContainer: {
+    width: BUTTON_WIDTH,
+    marginTop: 6,
+  } as ViewStyle,
 
   NumberInput: {
-    marginLeft: 10,
-    paddingRight: 8,
-    width: '90%',
+    paddingLeft: CC_WIDTH + 10,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    fontSize: 18,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    backgroundColor: colors.palette.greyFA,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE6,
   }as TextStyle,
 
-  DescriptiveText: {
-    textAlign: 'left',
-    marginTop: 8,
-    marginLeft: 4,
-    color: colors.palette.greyA6A,
-    fontSize: 12,
-  } as TextStyle,
-
-  ErrorText: {
-    textAlign: 'right',
-    marginTop: 8,
-    color: colors.palette.red4E,
-    fontSize: 12,
-  } as TextStyle,
-
-  InviteCodeText: {
-    textAlign: 'left',
-    marginTop: 8,
-    marginLeft: 4,
-    color: colors.palette.greyA6A,
-    fontSize: 10
-  } as TextStyle,
-
   FooterContainer: {
-    marginTop: 24,
-    marginBottom: 14,
+    marginTop: SPACING,
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
   },
-  CheckImage: {
-    height: 12,
-    width: 12,
-  },
-  InviteTitle: {
-    fontSize: 12,
-    color: colors.palette.white,
-    marginLeft: 6
-  },
-  CancelIcon: {
-    height: 16,
-    width: 16,
-    marginLeft: 2,
-    marginTop: 7,
-  },
+
   InviteCodeContainer: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    width: BUTTON_WIDTH,
+    height: 20,
+  } as ViewStyle,
+
+  InviteCodePressable: {
     flexDirection: 'row',
-    alignItems: 'center'
-  },
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
   InviteCodeHitSlop: {
     top: 5,
     left: 10,
     right: 10,
     bottom: 10
+  } as Insets,
+
+  InviteCodeText: {
+    color: colors.palette.grey646,
+    fontSize: 14,
+    marginRight: 4,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  CancelIcon: {
+    height: 16,
+    width: 16,
   },
+
   ReceiveOTPContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
-  }
+    marginTop: 4,
+    width: BUTTON_WIDTH,
+    height: 20,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  HelperText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
+  DescriptiveText: {
+    textAlign: 'left',
+    color: colors.palette.grey646,
+  } as TextStyle,
+
+  ErrorText: {
+    textAlign: 'right',
+    color: colors.palette.red4E,
+  } as TextStyle,
 })
