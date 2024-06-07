@@ -191,7 +191,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
   const transactionUpdatedTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
   const transactionUpdatedDateAndTime = `${transactionUpdatedDate} ${transactionUpdatedTime}`
 
-  const processedStandardDate = moment(date).add(1, TIME_HANDS.DAYS).hour(23).minute(59)
+  const processedStandardDate = moment(date).endOf('day').add(17, 'hours')
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
 
   const nudgePaymentStatus = {

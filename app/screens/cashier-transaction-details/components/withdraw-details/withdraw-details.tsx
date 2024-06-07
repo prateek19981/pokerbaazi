@@ -44,10 +44,7 @@ export const WithdrawDetails = (props) => {
   const standardWithdrawTimerRef = useRef()
   const [standardCurrentTime, setStandardCurrentTime] = useState(Date.now())
 
-  const processedStandardDate = moment(transactionDetails?.createdDate)
-    .add(1, TIME_HANDS.DAYS)
-    .hour(23)
-    .minute(59)
+  const processedStandardDate = moment(transactionDetails?.createdDate).endOf('day').add(17, 'hours')
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
 
   useEffect(() => {
