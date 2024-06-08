@@ -195,6 +195,7 @@ export const useGameEvents = (
         blocks.cardsSwitch.current?.setVisibility(false)
         blocks.timeExtra?.current?.hide(false)
         blocks.cardTracker.current?.reset()
+        blocks.cardTrackerClient.current?.reset()
         blocks.cardSelectButtons.current.reset()
         table?.setIsFantasyHand(false)
         blocks.fantasyBadges.current.getAll()?.forEach(fantasyBadge => fantasyBadge?.hide())
@@ -384,6 +385,7 @@ export const useGameEvents = (
 
           const dealer = blocks.dealer.current.getPosition()
           blocks.cards.current.board(dealer, params, frontCardType, backCardType)
+          blocks.cardTrackerClient.current?.updateSuitsBoard(params)
 
           /** For only one item in params, we are checking if it is current user or not
             otherwise we are resetting for all users */
@@ -403,6 +405,7 @@ export const useGameEvents = (
         play('ofcDeal')
         const dealer = blocks.dealer.current.getPosition()
         blocks.cards.current.deal(dealer, params, frontCardType, backCardType)
+        blocks.cardTrackerClient.current?.updateSuitsDeal(params)
       }
 
       else if (event === OpenFaceEvents.Fantasy) {

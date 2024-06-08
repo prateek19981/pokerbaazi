@@ -28,6 +28,7 @@ enum ResetCountType {
   OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
+  OFP_TIP_CT = 'ofp-tip-card-tracker',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -42,6 +43,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_RF,
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
+  ResetCountType.OFP_TIP_CT,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -280,6 +282,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.OFP_TIP_AP,
       type: 'toggle',
       title: 'Reset OFPTIP AutoPlace Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_TIP_CT,
+      type: 'toggle',
+      title: 'Reset OFPTIP Card Tracker',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -593,6 +602,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setOFCTipAutomaticPlacementCount(0)
   }
 
+  const resetOFCTipCardTrackerMessage = () => {
+    store.AppStateStore.setIsOFPCardTrackerTipVisible(true)
+  }
+
   useEffect(() => {
     if (activeTab === 'segment') {
       getNativeDisplayData()
@@ -638,6 +651,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.OFP_TIP_AP:
         onPress = resetOFCTipAutomaticPlacementCount
+        break
+      case ResetCountType.OFP_TIP_CT:
+        onPress = resetOFCTipCardTrackerMessage
         break
       default:
         break

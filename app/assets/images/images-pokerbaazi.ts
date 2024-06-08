@@ -15,10 +15,10 @@ export const AllImages = [
   'down_triangle_filled',
   'shahid_cards_pb_logo',
   'button_light_blue',
-  'heart_red_filled',
-  'diamond_red_filled',
-  'spade_black_filled',
-  'club_black_filled',
+  'suit_club_green_filled',
+  'suit_diamond_blue_filled',
+  'suit_heart_red_filled',
+  'suit_spade_black_filled',
   'fox_calm_greyscale',
   'fox_crying_greyscale',
   'shark_angry_greyscale',
@@ -107,10 +107,10 @@ const getImageResource = (key: ImageType) => {
     case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
     case 'rabbit_icon': return getSource(require('./others/rabbit-icon.webp'))
     case 'button_light_blue': return getSource(require('./others/button-light-blue.webp'))
-    case 'heart_red_filled': return getSource(require('./others/heart-red-filled.webp'))
-    case 'diamond_red_filled': return getSource(require('./others/diamond-red-filled.webp'))
-    case 'spade_black_filled': return getSource(require('./others/spade-black-filled.webp'))
-    case 'club_black_filled': return getSource(require('./others/club-black-filled.webp'))
+    case 'suit_heart_red_filled': return getSource(require('./others/suit-heart-red-filled.webp'))
+    case 'suit_diamond_blue_filled': return getSource(require('./others/suit-diamond-blue-filled.webp'))
+    case 'suit_spade_black_filled': return getSource(require('./others/suit-spade-black-filled.webp'))
+    case 'suit_club_green_filled': return getSource(require('./others/suit-club-green-filled.webp'))
     case 'fox_calm_greyscale': return getSource(require('./others/fox-calm-greyscale.webp'))
     case 'fox_crying_greyscale': return getSource(require('./others/fox-crying-greyscale.webp'))
     case 'shark_angry_greyscale': return getSource(require('./others/shark-angry-greyscale.webp'))

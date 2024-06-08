@@ -68,6 +68,11 @@ const appStateActions = (self: any) => ({
       self.isBadBeatsUnlocked = value
     }
   },
+  setIsOFPCardTrackerTipVisible: (value: boolean) => {
+    if (self.isOFPCardTrackerTipVisible !== value) {
+      self.isOFPCardTrackerTipVisible = value
+    }
+  },
   updateAppSessionCount: flow(function* () {
     const date = Date.now()
     try {
@@ -513,6 +518,7 @@ export const AppStateModel = types
     flopDelay: types.optional(types.number, 100),
     flopSpread: types.optional(types.number, 650),
     turnFlip: types.optional(types.number, 148),
+    isOFPCardTrackerTipVisible: types.optional(types.boolean, true),
   })
   .volatile(() => ({
     isGameAuthNetworkError: false,

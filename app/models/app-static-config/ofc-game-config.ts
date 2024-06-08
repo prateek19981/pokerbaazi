@@ -1,6 +1,7 @@
 export const ofcGameConfig = {
   "showBanners": true,
   "enableCardTracker": false,
+  "enableCardTrackerClient": true,
   "enableFirstDealPlacement": true,
   "ofcHowToPlayVideoUrl": "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/ofp-tutorial.mp4",
   "ofcRules": {
@@ -166,7 +167,8 @@ export const ofcGameConfig = {
     "ofcTipGameTypeMessage": "• In Progressive OFP, players enter Fantasy Land with 14, 15, or 16 cards based on hand strength but receive only 14 cards in Re-Fantasy\n\n• In Ultimate OFP, players receive the same number of cards in Re-Fantasy as in their previous Fantasy Hand",
     "ofcTipEnterFantasyHeader": "OFP Tip: Fantasy Land",
     "ofcTipEnterFantasyMessage": "To enter Fantasy Land, set a valid hand with 'QQ' or above in the top row\n\nPlayers that enter Fantasy Land are dealt all cards at once in the next hand, as per below:\n  • 14 cards for 'QQ'\n  • 15 cards for 'KK'\n  • 16 cards for 'AA' and above",
-    "ofcTipAutoPlacementMessage": "First 5 cards are automatically placed on the bottom row for you to arrange"
+    "ofcTipAutoPlacementMessage": "First 5 cards are automatically placed on the bottom row for you to arrange",
+    "ofcTipCardTrackerMessage": "'Card Tracker' keeps track of all cards that have been dealt to know so that its easier for you"
   },
   "practiceInCashConfig": {
     "enabled": true,

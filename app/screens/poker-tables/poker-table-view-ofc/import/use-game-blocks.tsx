@@ -14,6 +14,7 @@ import {
   GameCardsSwitchRef,
   GameCardSwitchType,
   GameCardTracker,
+  GameCardTrackerClient,
   GameCardTrackerRef,
   GameCells,
   GameCellsRef,
@@ -41,6 +42,7 @@ import {
   GameTimingsRef,
   GameWinners,
   GameWinnersRef,
+  IGameCardTrackerClientRef,
   PlayerButtonType,
 } from '../blocks'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
@@ -87,6 +89,7 @@ export interface GameBlocks {
   cardsSwitch: React.MutableRefObject<GameCardsSwitchRef>
   fantasyBadges: React.MutableRefObject<GameFantasyBadgesRef>
   cardTracker: React.MutableRefObject<GameCardTrackerRef>
+  cardTrackerClient: React.MutableRefObject<IGameCardTrackerClientRef>
   cardSelectButtons: React.MutableRefObject<GameCardSelectButtonsRef>
   popupMessage: React.MutableRefObject<GamePopupMessageRef>
 }
@@ -130,6 +133,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     cardsSwitch: useRef(null),
     fantasyBadges: useRef(null),
     cardTracker: useRef(null),
+    cardTrackerClient: useRef<IGameCardTrackerClientRef>(null),
     cardSelectButtons: useRef(null),
     popupMessage: useRef(null)
   }
@@ -338,7 +342,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
 
   const cachedBlocks = useMemo(() => {
 
-    const { enableCardTracker = false, enableFirstDealPlacement = false } = store.AppStaticConfigStore.ofcGameConfig || {}
+    const { enableCardTracker = false, enableCardTrackerClient, enableFirstDealPlacement = false } = store.AppStaticConfigStore.ofcGameConfig || {}
 
     return (
       <Animated.View ref={blocksRef} onLayout={onBlocksLayout} style={[styles.Container, blocksContainerStyle]} pointerEvents="box-none">
@@ -362,8 +366,9 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameCardSelectButtons ref={blocks.cardSelectButtons} points={points} onPress={handleCardSelectButtonPress}/>
         <GameFooter ref={blocks.footer} onVariantPress={handleVariantPress} blocksNotInitialized={blocksNotInitialized}/>
         <GameCardsSwitch ref={blocks.cardsSwitch} onPress={handleCardsSwitchPress} table={table} />
-        <GameFantasyBadges ref={blocks.fantasyBadges} points={points} blocksNotInitialized={blocksNotInitialized} table={table}/>
-        {enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
+        <GameFantasyBadges ref={blocks.fantasyBadges} points={points} table={table}/>
+        {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
+        {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
         <GamePopupMessage ref={blocks.popupMessage} />
         <GameChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>
         <GameEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>
