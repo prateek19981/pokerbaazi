@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import { PanGestureHandlerEventPayload, Gesture, GestureDetector } from 'react-native-gesture-handler'
 import { GestureUpdateEvent } from 'react-native-gesture-handler/src/handlers/gestureHandlerCommon'
 import { Device } from '@utils'
-import { BoardCard, GameCardSize, GameCardStyle, GameCardVars } from './game-cards'
+import { BoardCard, CardCellSize, GameCardSize, GameCardStyle, GameCardVars } from './game-cards'
 import { runOnJS, runOnUI, withTiming } from 'react-native-reanimated'
 import { GameCellVars } from '../game-cells/game-cells'
 import { PICKED_CARD_CELLS_COLUMN_COUNT, BOTTOM_CELL_COUNT, generateCardFantasy } from '../../import/use-game-points'
@@ -155,7 +155,7 @@ function resetCardPositionConfig(card: any, col: number) {
     positionX: card.positionX.value,
     positionY: card.positionY.value,
     angleProgress: card.angleProgress.value,
-    scale: card.scaleProgress.value,
+    scale: CardCellSize.Larger,
   }
 
   card.previous = {
@@ -200,7 +200,7 @@ function rearrangeFantasyCards(roomId: number) {
         card.positionX.value = withTiming(cell.x, { duration: REARRANGE_DURATION })
         card.positionY.value = withTiming(cell.y, { duration: REARRANGE_DURATION })
         card.angleProgress.value = cell.angle
-        card.scaleProgress.value = 1
+        card.scaleProgress.value = CardCellSize.Larger
         card.zIndexProgress.value = col
 
         resetCardPositionConfig(card, col)
@@ -296,11 +296,12 @@ export async function setDraggableBoardCards(roomId: number, callbackFinish: (sh
       const initialPosition = {
         row: 0,
         col: cell.col ?? key,
+        key: cell.col ?? key,
         cell: card.cell || 0,
         positionX: cell.positionX?.value ?? cell.x,
         positionY: cell.positionY?.value ?? cell.y,
         angleProgress: card.angleProgress.value ?? cell.angle,
-        scale: card.scaleProgress.value,
+        scale: CardCellSize.Larger,
       }
 
       const previous = {
@@ -369,7 +370,7 @@ export async function tapCards(roomId: number, cards: Array<string>) {
     // In case already cards were tapped, scale down them
     if (draggable.tappedCards.length) {
       draggable.tappedCards.forEach((card: { scaleProgress: { value: number } }) => {
-        card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
+        card.scaleProgress.value = withTiming(CardCellSize.Larger, { duration: DROP_DURATION })
       })
     }
 
@@ -453,7 +454,7 @@ export function dropTappedCards(
         const cell = cells[index]
 
         // move card to cell
-        card.scaleProgress.value = withTiming(1, { duration: DROP_DURATION })
+        card.scaleProgress.value = withTiming(CardCellSize.Larger, { duration: DROP_DURATION })
         card.positionX.value = withTiming(cell.positionX?.value, { duration: DROP_DURATION })
         card.positionY.value = withTiming(cell.positionY?.value, { duration: DROP_DURATION })
         card.angleProgress.value = withTiming(0, { duration: DRAG_ANGLE_DURATION })
@@ -592,10 +593,11 @@ function dragBegin(id: string, roomId: number, onDragBeginCallback) {
           row: 0,
           col,
           cell: 0,
+          key: 0,
           positionX: card?.positionX.value,
           positionY: card?.positionY.value,
           angleProgress: card?.angleProgress.value,
-          scale: card?.scaleProgress.value,
+          scale: CardCellSize.Larger,
         }
       }
 

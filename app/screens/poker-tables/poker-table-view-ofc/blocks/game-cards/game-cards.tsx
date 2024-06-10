@@ -38,6 +38,14 @@ enum CardCellType {
   DISCARDS = 'DISCARDS',
 }
 
+export enum CardCellSize {
+  'Larger' = 1,
+  'Large' = 0.9,
+  'Smaller' = 0.65,
+  'Small' = 0.55,
+  'Default' = 0.7
+}
+
 const VISIBILITY_SCALE = 0.5
 const MOVE_DURATION = 250
 const SHOW_DURATION = 250
