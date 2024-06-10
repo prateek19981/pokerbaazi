@@ -658,7 +658,8 @@ export const LeaderboardModel = types
     },
 
     get promotionsData() {
-      return self.promotions.sort((a, b) => Number(b.isActive) - Number(a.isActive))
+      const filteredLeaderboards = self.promotions.filter((promotion) => !promotion.isExpired)
+      return filteredLeaderboards.sort((a, b) => Number(b.isActive) - Number(a.isActive))
     },
 
     get myActiveLeaderboardStakeGroup() {

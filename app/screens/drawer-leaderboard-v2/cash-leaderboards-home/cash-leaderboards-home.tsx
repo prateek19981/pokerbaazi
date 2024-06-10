@@ -19,7 +19,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
   const navigation = useNavigation()
   const { goBackRoute, goBackRouteParams } = props?.route?.params || {}
 
-  const { userEarningDetails, setSelectedGameFilter } = store.LeaderboardStore
+  const { userEarningDetails, setSelectedGameFilter, activePromotionIndex } = store.LeaderboardStore
   const { leaderboardConfig } = store.AppStaticConfigStore
   const totalEarnings = userEarningDetails.totalEarnings ?? 0
 
@@ -75,6 +75,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
           {leaderboardGameTypes?.map(({ id, title, subtitle, img, primaryColor, secondaryColor }) => (
             <GameTile
               key={id}
+              id={id}
               title={title}
               subtitle={subtitle}
               image={img}
@@ -83,6 +84,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
               secondaryColor={secondaryColor}
               isLoading={loading}
               onPress={() => onPress(id)}
+              isAnyLeaderboardActive={activePromotionIndex !== -1}
             />
           ))}
           <CustomText style={styles.FaqTitle}>FAQS</CustomText>

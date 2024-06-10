@@ -223,6 +223,8 @@ export const LeaderboardListFilterModel = types
       const startDate = getDateInUTC(new Date(promotionStartDate))
       const endDate = getDateInUTC(new Date(promotionEndDate))
       promotionData['isActive'] = checkDateInBetween(startDate, endDate, currentDate)
+      promotionData['isExpired'] = checkIsBefore(endDate, currentDate)
+
       return promotionData
     },
 

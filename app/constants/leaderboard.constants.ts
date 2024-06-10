@@ -253,7 +253,7 @@ export const leaderboardGameTypes = [
   {
     id: GAME_TILES.TEXAS,
     title: "Hold'em",
-    subtitle: '',
+    subtitle: 'Coming soon..',
     img: images['image_leaderboard_texas_tile'],
     primaryColor: colors.palette.pink058,
     secondaryColor: colors.palette.pinkBCD,
@@ -261,7 +261,7 @@ export const leaderboardGameTypes = [
   {
     id: GAME_TILES.PLO,
     title: 'PLO - 4,5,6',
-    subtitle: '',
+    subtitle: 'Coming soon..',
     img: images['image_leaderboard_plo_tile'],
     primaryColor: colors.palette.green917,
     secondaryColor: colors.palette.green9B0,

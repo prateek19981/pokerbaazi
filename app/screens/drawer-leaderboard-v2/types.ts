@@ -1,3 +1,4 @@
+import { GAME_TILES } from '@constants'
 import { ViewStyle } from 'react-native'
 
 export interface CashLeaderboardHomeProps {}
@@ -18,10 +19,12 @@ export interface PromotionData {
   description: string
   icon: string
   isActive: boolean
+  isExpired?: boolean
   promotionUrl?: string
 }
 
 export interface GameTileProps {
+  id: GAME_TILES
   primaryColor: string
   secondaryColor: string
   title: string
@@ -30,6 +33,7 @@ export interface GameTileProps {
   winnings: number
   isLoading: boolean
   onPress: (id) => void
+  isAnyLeaderboardActive: boolean
 }
 
 export interface EarningTileProps {

@@ -10,9 +10,12 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    maxHeight: 160
   },
   LeftContainer: {
     padding: 22,
+    paddingHorizontal: 16,
+    maxWidth: '70%'
   },
   Amount: {
     fontSize: 26,

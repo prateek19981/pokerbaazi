@@ -1,12 +1,12 @@
 import React from 'react'
 import { View } from 'react-native'
-import { CustomShimmerPlaceholder, ShimmerType, TinyCarouselReanimated } from '@components'
+import { CustomImage, CustomShimmerPlaceholder, ShimmerType, TinyCarouselReanimated } from '@components'
 import { styles } from './leaderboard-carousel.styles'
 import { LeaderboardCarouselItem } from '../leaderboard-carousel-item/leaderboard-carousel-item'
 import { LeaderboardCarouselProps } from '../../types'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 
 export const LeaderboardCarousel: React.FC<LeaderboardCarouselProps> = observer(({ isLoading, containerStyles }) => {
@@ -40,6 +40,14 @@ export const LeaderboardCarousel: React.FC<LeaderboardCarouselProps> = observer(
     return <CustomShimmerPlaceholder style={styles.Shimmer} shimmerType={ShimmerType.SHIMMER} />
   }
 
+  if (promotionsData.length === 0) {
+    return (
+      <View style={styles.ComingSoonContainer}>
+        <CustomImage source={images.image_leaderboard_coming_soon} style={styles.ComingSoon} resizeMode="cover" />
+      </View>
+    )
+  }
+
   if (promotionsData.length === 1) {
     return <View style={[styles.SingleItemContainer, containerStyles]}>{renderItem({ item: promotionsData?.[0] })}</View>
   }
@@ -47,7 +55,7 @@ export const LeaderboardCarousel: React.FC<LeaderboardCarouselProps> = observer(
   return (
     <View style={[styles.Container, containerStyles]}>
       {promotionsData?.length > 1 && (
-        <TinyCarouselReanimated height={Device.isAndroid ? 150 : 130} items={promotionsData} autoplay={false} renderItem={renderItem} />
+        <TinyCarouselReanimated height={Device.isAndroid ? 150 : 140} items={promotionsData} autoplay={false} renderItem={renderItem} />
       )}
     </View>
   )

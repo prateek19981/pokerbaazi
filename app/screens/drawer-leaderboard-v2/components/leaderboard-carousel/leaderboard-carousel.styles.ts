@@ -7,12 +7,18 @@ export const styles = StyleSheet.create({
   },
   SingleItemContainer: {
     marginHorizontal: -16,
-    height: Device.isAndroid ? 150 : 130,
     marginBottom: 10
   },
   Shimmer: {
     width: '100%',
     borderRadius: 8,
     height: 150
+  },
+  ComingSoonContainer: {
+    marginHorizontal: -16
+  },
+  ComingSoon: {
+    height: 160,
+    width: '100%'
   }
 })

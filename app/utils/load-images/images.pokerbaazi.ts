@@ -86,6 +86,7 @@ export const remoteImages = {
   // Money Maker Banner
   'money_maker_banner': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/money-maker/money-maker-banner.webp`),
 
+  'image_leaderboard_coming_soon': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/leaderboard/leaderboard-coming-soon.webp`),
 }
 
 export const images = {
