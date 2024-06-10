@@ -4,10 +4,11 @@ import { StyleSheet } from 'react-native'
 
 const CARD_TRACKER_POSITION = Device.screenHeight / 2 - 49 * Device.tableScale
 const CARD_TRACKER_HEIGHT = 120 * Device.tableScale
+const CARD_TRACKER_WIDTH = 26 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
-    width: 26 * Device.tableScale,
+    width: CARD_TRACKER_WIDTH,
     height: CARD_TRACKER_HEIGHT,
     backgroundColor: colors.palette.black35,
     alignItems: 'center',
@@ -26,16 +27,16 @@ export const styles = StyleSheet.create({
   },
 
   CountText: {
-    fontSize: 9,
-    fontFamily: fonts.medium,
+    fontSize: 9 * Device.tableScale,
+    fontFamily: fonts.semibold,
     color: colors.palette.white,
     position: 'absolute',
-    right: -2,
-    bottom: 0,
+    right: -2 * Device.tableScale,
+    bottom: -1 * Device.tableScale,
   },
 
-  Icon: {
-    width: 13,
+  SuitIcon: {
+    width: 16,
     height: 16,
   },
 

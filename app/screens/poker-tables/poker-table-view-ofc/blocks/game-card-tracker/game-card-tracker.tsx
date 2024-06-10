@@ -36,23 +36,23 @@ const SuitIcon = memo((props: SuitIconProps) => {
   let suitImage
   switch (suit) {
     case 'club':
-      suitImage = getImage('club_black_filled')
+      suitImage = getImage('suit_club_green_filled')
       break
     case 'spade':
-      suitImage = getImage('spade_black_filled')
+      suitImage = getImage('suit_spade_black_filled')
       break
     case 'diamond':
-      suitImage = getImage('diamond_red_filled')
+      suitImage = getImage('suit_diamond_blue_filled')
       break
     case 'heart':
-      suitImage = getImage('heart_red_filled')
+      suitImage = getImage('suit_heart_red_filled')
       break
     default:
-      suitImage = getImage('club_black_filled')
+      suitImage = getImage('suit_spade_black_filled')
   }
   return (
     <View>
-      <CustomImage source={suitImage} style={styles.Icon} resizeMode={'contain'} />
+      <CustomImage source={suitImage} style={styles.SuitIcon} resizeMode={'contain'} />
       <CustomFastText style={styles.CountText}>{13 - ranks.length}</CustomFastText>
     </View>
   )
