@@ -1,0 +1,26 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+index 9a4adbb..5e18464 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/winner.ts
+@@ -12,6 +12,10 @@ import {
+   Winner,
+ } from './modals'
+ 
++const transformOFCPoint = (point: number) => {
++  return `${point >= 0 ? '+' : ''}${point}`
++}
++
+ function getUserSeatInfo(this: TableConnector, response: any) {
+   const result = { seats: [], timestamp: 0 }
+   if (response?.finalResult) {
+@@ -73,7 +77,9 @@ function processWinnerResponse(this: OFCConnector, response: any) {
+       amount = amount ? this.parseFloat(amount) : 0 - this.parseFloat(detail.deductedAmount)
+     }
+ 
+-    const scoopText = scoopPoints > 0 ? ` (Scoop +${scoopPoints})` : ''
++
++    const scoopText = scoopPoints !== 0 ? `(Scoop ${transformOFCPoint(scoopPoints)})` : ''
++
+     const totalMessage = `${totalHandPoints > 0 ? '+' : ''}${totalHandPoints}${scoopText}`
+ 
+     const message: RankMessageType = {
