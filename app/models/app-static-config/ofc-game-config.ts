@@ -168,7 +168,7 @@ export const ofcGameConfig = {
     "ofcTipEnterFantasyHeader": "OFP Tip: Fantasy Land",
     "ofcTipEnterFantasyMessage": "To enter Fantasy Land, set a valid hand with 'QQ' or above in the top row\n\nPlayers that enter Fantasy Land are dealt all cards at once in the next hand, as per below:\n  • 14 cards for 'QQ'\n  • 15 cards for 'KK'\n  • 16 cards for 'AA' and above",
     "ofcTipAutoPlacementMessage": "First 5 cards are automatically placed on the bottom row for you to arrange",
-    "ofcTipCardTrackerMessage": "'Card Tracker' keeps track of all cards that have been dealt to know so that its easier for you"
+    "ofcTipCardTrackerMessage": "The 'Card tracker' keeps track of all cards dealt to you and those being used by your opponents."
   },
   "practiceInCashConfig": {
     "enabled": true,

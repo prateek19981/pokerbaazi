@@ -1294,6 +1294,6 @@
     "ofcTipGameTypeMessage": "• In 'Progressive OFP', upon achieving a Re-Fantasy, players receive only 14 cards\n\n• In 'Ultimate OFP', upon achieving a Re-Fantasy, players receive same number of cards as they received in their previous fantasy hand",
     "ofcTipEnterFantasyHeader": "OFP Tip: Fantasy Land",
     "ofcTipEnterFantasyMessage": "• Arrange 'QQ' or above in the 'Top Row' to enter 'Fantasy'\n\n• In a `Fantasy` hand, players receive the following no of cards, all dealt at once:\n  ‣ 14 cards for 'QQ'\n  ‣ 15 cards for 'KK'\n  ‣ 16 cards for 'AA & above'",
-    "ofcTipCardTrackerMessage": "'Card Tracker' keeps track of all cards that have been dealt to know so that its easier for you"
+    "ofcTipCardTrackerMessage": "The 'Card tracker' keeps track of all cards dealt to you and those being used by your opponents."
   }
 }
