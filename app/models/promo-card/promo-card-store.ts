@@ -33,11 +33,16 @@ export const PromoCardModel = types
         const data = yield Api.checkDepositCode(payload)
         return data?.msg?.response?.data?.[0]
       } catch (error) {
-        !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
-          { status: SNACKBAR_STATUS.ERROR, error: error?.message || translate('accountApi.checkDepositCodeFailed') },
-          { translate: false }
-        )
-        self.rootStore.onApiError({ error, defaultError: 'checkDepositCodeFailed', sentryLogText: 'checkDepositCode', noSnackbar: true })
+        if (error.message.includes('The ticket is available exclusively')) {
+          !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
+            { status: SNACKBAR_STATUS.ERROR, error: 'The tournament deposit code is valid only for the first entry in a specific tournament.' || translate('accountApi.checkDepositCodeFailed') },
+            { translate: false })
+        } else {
+          !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
+            { status: SNACKBAR_STATUS.ERROR, error: error?.message || translate('accountApi.checkDepositCodeFailed') },
+            { translate: false }
+          )
+        }
       }
     })
 
