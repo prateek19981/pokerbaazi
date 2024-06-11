@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { OFC_REWARD_TAB_BAR_HEIGHT } from '@constants'
 
 export const styles = StyleSheet.create({
   ListLoaderContainer: {
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    top: (Device.isIOS ? 106 : 112) + Device.statusBarHeight,
+    top: (Device.isIOS ? 44 : 50) + OFC_REWARD_TAB_BAR_HEIGHT + Device.statusBarHeight,
     backgroundColor: colors.palette.white,
   },
 

@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, ScreenHeader } from '@components'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, addCommasToNumber, images, trackEventCleverTap } from '@utils'
@@ -11,20 +11,11 @@ import { makeStyles } from './all-ofc-screen.styles'
 
 import { getImage } from '@assets'
 import { useStores } from '@models'
-import ThugLife from './assets/thug-life.json'
 import { OfcBlock } from './components/ofc-block'
-import { RewardsResetTimer } from './components/rewards-reset-timer'
 import { RewardListShimmer } from './components/reward-list-shimmer'
+import { RewardsResetTimer } from './components/rewards-reset-timer'
+import { COIN_ICON_MAPPING } from '@constants'
 
-const coinIconMapping = {
-  micro: 'image_ofc_micro',
-  low: 'image_ofc_low',
-  mid: 'image_ofc_mid',
-  high: 'image_ofc_high',
-  vip: 'image_ofc_vip',
-  nano: 'image_ofc_nano',
-
-}
 interface OfcPromotionsDataResponse {
   totalCashReward: number
   ofcRewardEndsAt: string
@@ -49,7 +40,6 @@ export const AllOfcScreen = (props) => {
     ofcRewardEndsAt: '',
     list: [],
   })
-  const lottieRef = useRef<CustomLottieViewRef>(null)
 
   const styles = makeStyles(colors)
   const { goBackRouteParams, goBackRoute } = props?.route?.params || {}
@@ -70,13 +60,6 @@ export const AllOfcScreen = (props) => {
     navigation.navigate('OfcAllCashRewards')
   }
 
-  const playLottieAgain = () => {
-    if (animationCount < 1) {
-      lottieRef?.current?.play()
-      setAnimationCount(animationCount + 1)
-    }
-  }
-
   useEffect(() => {
     (async () => {
       if (isFocused) {
@@ -84,8 +67,7 @@ export const AllOfcScreen = (props) => {
         await fetchAllOfcPromotions()
         setIsLoading(false)
         setAnimationCount(0)
-      }
-      else {
+      } else {
         return null
       }
     })()
@@ -115,17 +97,17 @@ export const AllOfcScreen = (props) => {
                 </CustomTouchableOpacity>
               </View>
             </View>
-            <View style={styles.LottieBackground}>
-              <CustomLottieView ref={lottieRef} onAnimationFinish={playLottieAgain} style={styles.LottieView} source={ThugLife} autoPlay={true} loop={false} />
+            <View style={styles.PineAppleBackground}>
+              <CustomImage source={getImage('pineapple')} style={styles.PineApple} />
             </View>
           </View>
-
-          <RewardsResetTimer
-          screenName={'AllOfcScreen'}
-            rewardEndsAt={promotionsData?.ofcRewardEndsAt}
-            titleStyle={styles.titleStyle}
-            timerEndsCallback={() => fetchAllOfcPromotions()}
-          />
+          <View style = {styles.TimerContainer}>
+            <RewardsResetTimer
+              screenName={'AllOfcScreen'}
+              rewardEndsAt={promotionsData?.ofcRewardEndsAt}
+              timerEndsCallback={() => fetchAllOfcPromotions()}
+            />
+          </View>
 
           <CustomView style={styles.listMarginTop}>
             {promotionsData?.list.map((item, index) => {
@@ -135,7 +117,7 @@ export const AllOfcScreen = (props) => {
                   blinds={item.blinds}
                   ofcPromotionName={item.ofcPromotionName}
                   ofcPromotionCategory={item.ofcPromotionCategory}
-                  imageName={coinIconMapping[item.ofcPromotionCategory.toLowerCase()] || 'image_ofc_micro'}
+                  imageName={COIN_ICON_MAPPING[item.ofcPromotionCategory.toLowerCase()] || 'image_ofc_micro'}
                 />
               )
             })}

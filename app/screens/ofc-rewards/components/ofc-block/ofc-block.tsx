@@ -8,6 +8,7 @@ import { makeStyles } from './ofc-block.style'
 import { useNavigation } from '@react-navigation/native'
 import { getImage } from '@assets'
 import { useStores } from '@models'
+import { addRupeeSymbolToStack } from '@constants'
 
 interface OfcBlockProps {
   imageName: string
@@ -40,7 +41,7 @@ export const OfcBlock: React.FunctionComponent<OfcBlockProps> = observer((props)
               <CustomText style={styles.BlindNameText}>{ofcPromotionName}</CustomText>
               <CustomView style={styles.BindsPointsContainer}>
                 <CustomImage source={getImage('blinds_icon')} style={styles.BlindIcon} />
-                <CustomText style={styles.BlindValueText}>{blinds}</CustomText>
+                <CustomText style={styles.BlindValueText}>{`${addRupeeSymbolToStack(blinds)} per point`}</CustomText>
               </CustomView>
             </CustomView>
           </CustomView>

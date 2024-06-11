@@ -24,7 +24,7 @@ const data = [
   {
     lottie: Lotties.KYCEncashWinnings,
     title: 'Make Bigger Deposits',
-    description: `Without KYC, you can make a total deposit of upto ₹75k only. With KYC, you can deposit much more and go beyond.`,
+    description: `Without KYC, you can make a total deposit of upto ₹1.25L only. With KYC, you can deposit much more and go beyond.`,
   },
   {
     lottie: Lotties.KYCUnlockCash,
@@ -82,7 +82,7 @@ export const KycInstructions: React.FunctionComponent<KycInstructionsProps> = ob
             width={Device.screenWidth}
             autoPlay={true}
             autoPlayInterval={3000}
-            height={272}
+            height={279}
             data={data}
             renderItem={({ item, index }) => {
               const { title = '', lottie, description } = item

@@ -7,8 +7,10 @@ import { makeStyles } from './ofc-child-component.styles'
 import { OfcPromotionCard } from './ofc-promotion-card'
 import { slabsList } from './ofc-promotion-screen'
 import { VerticalProgressBar } from './vertical-progress-bar'
-import { CustomText } from '@components'
-import Animated, { useSharedValue, useAnimatedStyle, withDelay, withTiming } from 'react-native-reanimated'
+import { CustomImage, CustomText } from '@components'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { getImage } from '@assets'
+import { Device } from '@utils'
 
 interface OfcChildComponentProps {
   listItems: slabsList[]
@@ -17,27 +19,27 @@ interface OfcChildComponentProps {
   coinBalance: number
 }
 
+const ARROW_OFFSET_TOP = Device.isIOS ? 25 : 27
 export const OfcChildComponent: React.FunctionComponent<OfcChildComponentProps> = (props: OfcChildComponentProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { listItems, redeemCategory, vInitialProgress, coinBalance } = props
-  const animatedGreen2Width = useSharedValue(0)
-  const animatedGrey2Width = useSharedValue(0)
-
-  const animatedGreen2ProgressStyle = useAnimatedStyle(() => {
+  const animatedGreenHeight = useSharedValue('2%')
+  const arrowPos = useSharedValue(ARROW_OFFSET_TOP)
+  const animatedGreenProgressStyle = useAnimatedStyle(() => {
     return {
-      flex: withDelay(1000, withTiming(animatedGreen2Width.value, { duration: 1000 })),
+      height: animatedGreenHeight.value,
     }
   })
-  const animatedGrey2ProgressStyle = useAnimatedStyle(() => {
+  const animatedArrow = useAnimatedStyle(() => {
     return {
-      flex: withTiming(animatedGrey2Width.value, { duration: 0 }),
+      top: arrowPos.value,
     }
   })
-
   useEffect(() => {
-    animatedGreen2Width.value = withTiming(vInitialProgress, { duration: 0 })
-    animatedGrey2Width.value = withTiming(100 - vInitialProgress, { duration: 0 })
+    const duration = vInitialProgress === 100 ? 0 : 1000
+    animatedGreenHeight.value = withTiming(`${vInitialProgress}%`, { duration })
+    arrowPos.value = withTiming(ARROW_OFFSET_TOP + (vInitialProgress / 100) * 30.7, { duration })
   }, [props.vInitialProgress])
 
   return (
@@ -54,9 +56,13 @@ export const OfcChildComponent: React.FunctionComponent<OfcChildComponentProps> 
         <View style={styles.VerticalProgressContainer}>
           <CustomText style={styles.StartText}>Start</CustomText>
           <View style={styles.CircularProgress} />
-          <Animated.View style={[styles.GreenProgress, animatedGreen2ProgressStyle]} />
-          <Animated.View style={[styles.GreyProgress, animatedGrey2ProgressStyle]} />
-          <View style={styles.FillStyle} />
+          <View style={styles.DefaultProgress} />
+          <View style={styles.GreyProgress}>
+            <Animated.View style={[styles.GreenProgress, animatedGreenProgressStyle]} />
+          </View>
+            {vInitialProgress < 100 && <Animated.View style={[styles.ArrowContainer, animatedArrow]}>
+              <CustomImage source={getImage('arrow_send')} style={styles.Arrow} />
+            </Animated.View>}
         </View>
         <View style={styles.VerticalProgressSubContainer}>
           {listItems.map((item, index) => {

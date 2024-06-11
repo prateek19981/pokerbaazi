@@ -18,10 +18,12 @@ export const makeStyles = (colors: any) =>
     },
     BlindsContainer: {
       flexDirection: 'row',
+      flex: 1,
     },
     BlindsTextContainer: {
       justifyContent: 'center',
       paddingLeft: 12,
+      flex: 1,
     },
     BlindIcon: {
       width: 16,

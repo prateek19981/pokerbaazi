@@ -578,6 +578,7 @@ const authSessionActions = (self: any) => ({
     ChatBot.logout()
 
     self.clearUserSessionData()
+    yield Firestore.resetUserData()
 
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)

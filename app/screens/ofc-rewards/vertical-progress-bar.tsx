@@ -12,26 +12,25 @@ import { REWARD_STATUS } from './ofc-promotion-screen'
 const AnimatedSvg = Animated.createAnimatedComponent(CustomSvg.Svg)
 
 export const VerticalProgressBar = ({ item, index, lastIndex, vProgressPercentage }) => {
-  const animatedGreen1Width = useSharedValue(0)
-  const animatedGrey1Width = useSharedValue(0)
-
+  const animatedGreen1Height = useSharedValue('0%')
+  const arrowPos = useSharedValue(-5)
   const scale = useSharedValue(1)
   const styles = makeStyles(colors)
 
   const animatedGreen1ProgressStyle = useAnimatedStyle(() => {
     return {
-      flex: withDelay(1500, withTiming(animatedGreen1Width.value, { duration: 1000 })),
+      height: withDelay(1500, withTiming(animatedGreen1Height.value, { duration: 1000 }))
     }
   })
-  const animatedGrey1ProgressStyle = useAnimatedStyle(() => {
+  const animatedArrow = useAnimatedStyle(() => {
     return {
-      flex: withTiming(animatedGrey1Width.value, { duration: 0 }),
+      top: withDelay(1500, withTiming(arrowPos.value, { duration: 1000 }))
     }
   })
-
   const animateProgressBar = () => {
-    animatedGreen1Width.value = withTiming(vProgressPercentage, { duration: 0 })
-    animatedGrey1Width.value = withTiming(100 - vProgressPercentage, { duration: 0 })
+    const duration = vProgressPercentage === 100 ? 0 : 1000
+    animatedGreen1Height.value = withTiming(`${vProgressPercentage}%`, { duration })
+    arrowPos.value = withTiming(109 * (Math.min(Math.max((5 + (0.5 * vProgressPercentage)), vProgressPercentage), 97) / 100), { duration })
     scale.value = withDelay(1000, withTiming(1.6, { duration: 500 }))
   }
   useEffect(() => {
@@ -48,23 +47,21 @@ export const VerticalProgressBar = ({ item, index, lastIndex, vProgressPercentag
     return item.status !== REWARD_STATUS.LOCKED
   }
   return (
-    <View style={[styles.VerticalProgress, { top: index * 118, }]}>
-
-         {!lastIndex && <View style={styles.ProgressLine}>
-              {isUnlocked() && <Animated.View style={[styles.GreenProgress, animatedGreen1ProgressStyle]} />}
-              <Animated.View style={[styles.GreyProgress, animatedGrey1ProgressStyle]} />
-              <View style={styles.GreyProgressPlaceholder} />
-            </View> }
-
-              <AnimatedSvg
-                key={index}
-                style={[
-                  item.status === REWARD_STATUS.UNLOCKED ? animatedStyle : null,
-                  styles.PBCoinContainer,
-                ]}
-              >
-                <CustomImage style={styles.PBIcon} source={getImage('coin_balance')} />
-              </AnimatedSvg>
-   </View>
+    <View style={[styles.VerticalProgress, { top: index * 118 }]}>
+      {!lastIndex && (
+        <View style={styles.ProgressLine}>
+          {isUnlocked() && <Animated.View style={[styles.GreenProgress, animatedGreen1ProgressStyle]} />}
+          <View style={styles.GreyProgressPlaceholder} />
+        </View>
+      )}
+      {vProgressPercentage > 0 && vProgressPercentage < 100 && !lastIndex && (
+        <Animated.View style={[styles.ArrowContainer, animatedArrow]}>
+          <CustomImage source={getImage('arrow_send')} style={styles.Arrow} />
+        </Animated.View>
+      )}
+      <AnimatedSvg key={index} style={[item.status === REWARD_STATUS.UNLOCKED ? animatedStyle : null, styles.PBCoinContainer]}>
+        <CustomImage style={styles.PBIcon} source={getImage('coin_balance')} />
+      </AnimatedSvg>
+    </View>
   )
 }

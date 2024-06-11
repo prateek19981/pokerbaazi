@@ -17,6 +17,9 @@ import { StakesTopNavigator } from './stakes-top-navigator'
 import { APP_REVIEW_MODULES, AppReview, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DailyMissionsShimmer } from './components/daily-missions-shimmer'
 
+import { OfcInfoVideoModal } from './ofc-info-video-modal'
+import { Firestore } from '@services'
+
 export interface OfcPromotionScreenProps {
   route: {
     params: {
@@ -77,7 +80,12 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     redeemPopupSlabValue,
     setRedeemPopupSlabValue,
     updateLoaderValue,
+    showInfoVideoModal,
+    updateInfoVideoModal,
+    updateInfoToolTipCount,
+    infoToolTipCount,
   } = store.OfcRewardsStore
+  const { infoTileMaxViewCount } = store.AppStaticConfigStore.ofcRewardsConfig
   const { goBackRouteParams, goBackRoute, selectedCategory } = props.route.params
   const [showRewardInfo, updateRewardInfo] = useState(rewardInfoCount > 0)
   const [isLoading, setIsLoading] = useState(false)
@@ -102,8 +110,19 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     }
   }, [selectedPromotionData])
 
-  const fetchDetail = async (category) => {
+  const fetchAndUpdateOfcViewCount = async () => {
+    const firebaseUserData = await Firestore.getUserData()
+    const ofcViewCount = firebaseUserData?.ofcRewardViewCount || 0
+    updateInfoToolTipCount(ofcViewCount)
+    if (ofcViewCount <= infoTileMaxViewCount) {
+      const updatedCount = ofcViewCount + 1
+      await Firestore.updateUserData({ ofcRewardViewCount: updatedCount })
+      updateInfoToolTipCount(updatedCount)
+    }
+  }
+  const fetchDetail = async (category, callback?: any) => {
     setIsLoading(true)
+    callback && (await callback())
     const promotionsResponse = await fetchPromotionsDetail(category)
     if (promotionsResponse?.msg) {
       updatePromotionData(promotionsResponse.msg)
@@ -113,7 +132,7 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
   useEffect(() => {
     (async () => {
       if (selectedCategory) {
-        await fetchDetail(selectedCategory)
+        await fetchDetail(selectedCategory, infoToolTipCount <= infoTileMaxViewCount ? fetchAndUpdateOfcViewCount : null)
       }
     })()
   }, [selectedCategory])
@@ -148,6 +167,7 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
       updateLoaderValue(false)
     }
   }
+
   const calculateMsg = () => {
     const { slabsList, coinBalance } = selectedPromotionData
     if (redeemPopupSlabValue < slabsList.length && redeemPopupSlabValue > -1) {
@@ -157,10 +177,17 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     }
     return ''
   }
-
+  // Commented this code due to YouTube video is available from the product side
+  // const RightComponent = () => {
+  //   return (
+  //     <CustomTouchableOpacity onPress={() => updateInfoVideoModal(true)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+  //       <CustomImage source={getImage('info_white_outline')} style={styles.HeaderInfoStyle} />
+  //     </CustomTouchableOpacity>
+  //   )
+  // }
   return (
     <View style={styles.ParentContainerStyle}>
-      <ScreenHeader title={'OFP Rewards'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'OFP Rewards'} onBackButtonPress={onBackButtonPress}/>
 
       {isLoading ? (
         <DailyMissionsShimmer isFullScreen />
@@ -221,6 +248,16 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
         detailMsg={calculateMsg()}
         amount={selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.availableCashback || 0}
         initialStage={selectedPromotionData.slabsList.filter((obj) => obj.status === REWARD_STATUS.LOCKED).length > 0}
+      />
+      <OfcInfoVideoModal
+       isVisible={showInfoVideoModal}
+       onModalHide={() => {
+         updateInfoVideoModal(false)
+       }}
+       goToOfpLobbyAction ={() => {
+         updateInfoVideoModal(false)
+         navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
+       }}
       />
     </View>
   )

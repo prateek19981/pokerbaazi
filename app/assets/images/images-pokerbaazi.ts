@@ -84,7 +84,6 @@ export const AllImages = [
   'money_light_icon',
   'money_double',
   'note',
-  'red_clock',
   'stars',
   'sparkling',
   'stopwatch',
@@ -98,6 +97,10 @@ export const AllImages = [
   'login_infographic_left',
   'login_infographic_right',
   'mobile_otp_infographic',
+
+  'pineapple',
+  'ofp_reward_block',
+  'arrow_send'
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -251,8 +254,6 @@ const getImageResource = (key: ImageType) => {
       return getSource(require('./ofc/cash-money.webp'))
     case 'note':
       return getSource(require('./ofc/money.webp'))
-    case 'red_clock':
-      return getSource(require('./ofc/red-clock.webp'))
     case 'stars':
       return getSource(require('./ofc/stars.webp'))
     case 'sparkling':
@@ -273,6 +274,9 @@ const getImageResource = (key: ImageType) => {
       return getSource(require('./others/login-infographic-right.webp'))
     case 'mobile_otp_infographic':
       return getSource(require('./others/mobile-otp-infographic.webp'))
+    case 'pineapple': return getSource(require("./ofc/pineapple.webp"))
+    case 'ofp_reward_block': return getSource(require("./ofc/ofp-rewards-block.webp"))
+    case 'arrow_send': return getSource(require("./ofc/send.webp"))
     default:
       return null
   }

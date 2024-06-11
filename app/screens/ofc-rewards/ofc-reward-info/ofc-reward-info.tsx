@@ -63,7 +63,7 @@ export const OfcRewardInfoDialog: React.FunctionComponent<OfcRewardInfoDialogPro
               <CustomImage source={getImage('image_rupee_box')} style={styles.Icon} />
             </CustomView>
             <CustomView style={styles.InfoDetail}>
-              <CustomText style={styles.InfoDetailText}>{'Redeem your cashback instantly or try to acheive a higher target!'}</CustomText>
+              <CustomText style={styles.InfoDetailText}>{'Redeem your cashback instantly or try to achieve a higher target!'}</CustomText>
             </CustomView>
           </CustomView>
         </CustomView>

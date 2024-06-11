@@ -88,6 +88,10 @@ export class Firestore {
         const userDoc = firestore().collection('user').doc(String(this.rootStore.AuthStore.userId))
         if (userDoc) {
           await userDoc.set(userData, { merge })
+          Firestore.cache.userData = {
+            data: { ...(Firestore.cache.userData.data || {}), ...userData },
+            dataExpiry: Date.now() + CACHE_AGE_MILLIS,
+          }
         } else {
           ErrorHandler.addBreadcrumb(`Firestore::updateUserData - userData not available`)
         }
@@ -95,6 +99,10 @@ export class Firestore {
     } catch (error) {
       ErrorHandler.log(`Firestore::updateUserData - error: ${error}`)
     }
+  }
+
+  static async resetUserData() {
+    Firestore.cache.userData = { data: null, dataExpiry: 0 }
   }
 
   static getOutageData(onResult: { (value: SetStateAction<ObjectType>): void; (arg0: any): void }) {

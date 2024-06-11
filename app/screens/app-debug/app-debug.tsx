@@ -29,6 +29,7 @@ enum ResetCountType {
   CHIPS_INFO = 'chips-offload-info-popup-count',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
+  OFP_REWARD_VIEW = 'ofp-reward-count',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -44,6 +45,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
+  ResetCountType.OFP_REWARD_VIEW,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -117,6 +119,8 @@ export const AppDebug = observer(() => {
       ])
     }
   }).current
+
+  const resetOFPViewCount = useRef(store.OfcRewardsStore.resetInfoToolTipCount).current
 
   const onOpenVideoPlayerPress = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
@@ -291,6 +295,13 @@ export const AppDebug = observer(() => {
       title: 'Reset OFPTIP Card Tracker',
       onPress: onPressMoM3,
       value: isM0M3User
+    },
+    {
+      key: ResetCountType.OFP_REWARD_VIEW,
+      type: 'toggle',
+      title: 'Reset OFPReward count',
+      onPress: resetOFPViewCount,
+      value: false,
     },
     {
       key: 'enable-biometrics-on-login',
@@ -654,6 +665,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.OFP_TIP_CT:
         onPress = resetOFCTipCardTrackerMessage
+        break
+      case ResetCountType.OFP_REWARD_VIEW:
+        onPress = resetOFPViewCount
         break
       default:
         break

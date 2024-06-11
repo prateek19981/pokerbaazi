@@ -101,7 +101,7 @@ export const OfcPromotionCard = (props: OfcPromotionScreenProps) => {
           <Animated.View
             style={[
               {
-                backgroundColor: colors.palette.green22,
+                backgroundColor: colors.palette.green0F,
               },
               animatedGreen1ProgressStyle,
               part1Green > 0 ? styles.BottomBorder : {},
@@ -114,13 +114,13 @@ export const OfcPromotionCard = (props: OfcPromotionScreenProps) => {
         </View>
 
         <View style={[styles.HorizonatalProgressCommon, { backgroundColor: colors.palette.grayBE }]}>
-          <Animated.View style={[{ backgroundColor: colors.palette.green22 }, animatedGreen2ProgressStyle]} />
+          <Animated.View style={[{ backgroundColor: colors.palette.green0F }, animatedGreen2ProgressStyle]} />
           <Animated.View style={[{ backgroundColor: colors.palette.grayBE }, animatedGrey2ProgressStyle]} />
         </View>
 
         <View style={[styles.HorizonatalProgressCommon, styles.LastHorizontal, styles.LastBar]}>
           <Animated.View
-            style={[{ backgroundColor: colors.palette.green22 }, animatedGreen3ProgressStyle, part3Green === 100 ? styles.LastBar : {}]}
+            style={[{ backgroundColor: colors.palette.green0F }, animatedGreen3ProgressStyle, part3Green === 100 ? styles.LastBar : {}]}
           />
           <Animated.View style={[{ backgroundColor: colors.palette.grayBE }, animatedGrey3ProgressStyle, styles.LastBar]} />
         </View>
@@ -154,6 +154,15 @@ export const OfcPromotionCard = (props: OfcPromotionScreenProps) => {
         current_coins: coinBalance,
       })
       updateShortOnCoinsModal(true)
+    }
+    else if (item?.status === REWARD_STATUS.UNLOCKED) {
+      trackEventCleverTap(TRACK_EVENTS.OFCM_REDEEM_CLICKED, store.AuthStore, {
+        current_coins: coinBalance,
+        cb_value: item?.availableCashback,
+        cb_percent: item?.cashbackPercent,
+      })
+
+      redeemCategory(item.slabNo)
     }
   }
 

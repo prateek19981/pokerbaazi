@@ -1,39 +1,34 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { ImageStyle } from 'app/components/custom-fast-image'
 
-export const makeStyles = (colors: any, timerExpired: boolean) =>
+export const makeStyles = (colors: any) =>
   StyleSheet.create({
     TimerContainer: {
-      flexDirection: 'row',
-      paddingVertical: 4,
-      backgroundColor: timerExpired ? colors.palette.redFBE : colors.palette.greyE5E,
+      backgroundColor: colors.palette.orange,
       justifyContent: 'center',
       alignItems: 'center',
+      borderBottomRightRadius: 16,
+      borderBottomLeftRadius: 16,
+      paddingBottom: 8,
     } as ViewStyle,
-
-    RowCenter: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-
-    TimerContent: {
-      marginStart: 4,
-      color: timerExpired ? colors.palette.redD5 : colors.palette.grey373,
-      fontSize: timerExpired ? 11 : 9,
-      letterSpacing: 0.036,
-      fontFamily: fonts.regular,
+    ResetText: {
+      color: colors.palette.grey373,
+      fontFamily: fonts.medium,
+      fontSize: 14,
     } as TextStyle,
-    TimerText: {
-      marginStart: 4,
-      color: timerExpired ? colors.palette.redD5 : colors.palette.grey373,
-      fontSize: timerExpired ? 11 : 9,
-      letterSpacing: 0.036,
+    TimeText: {
+      color: colors.palette.grey373,
       fontFamily: fonts.bold,
-      minWidth: 64,
+      width: 70,
     } as TextStyle,
-    TimerImage: {
-      width: 16,
-      height: 16,
-    } as ImageStyle
+    LowerText: {
+      color: colors.palette.grey373,
+      fontFamily: fonts.medium,
+      fontSize: 10,
+    } as TextStyle,
+    Row: {
+      paddingTop: 8,
+      marginTop: 12,
+      flexDirection: 'row',
+    } as ViewStyle,
   })

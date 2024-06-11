@@ -42,7 +42,8 @@ export const ShortOnCoinsModal: React.FunctionComponent<ShortOnCoinsModalProps> 
             <CustomText style={styles.ContentTextStyle}>{'Play now and earn more'}</CustomText>
           </CustomView>
           <CustomView style={styles.ImageContainer}>
-            <CustomImage source={getImage('image_emoji_thumbsup')} style={styles.Icon} />
+            <CustomView style={styles.Circle}/>
+            <CustomImage source={getImage('pineapple')} style={styles.Icon} />
           </CustomView>
         </CustomView>
 

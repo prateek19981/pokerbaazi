@@ -1,6 +1,18 @@
 import { Device } from '@utils'
 
 export const ofcRewardsConfig = {
+  infoTileMaxViewCount: 3,
+  videoImageUri: 'https://mobile.pokerbaazi.com/config/assets/ofc/ofp-rewards-video.webp',
+  videoImageRedirection: {
+    redirectionType: 'WEBLINK',
+    redirectionParams: {
+      redirectionUrl: 'https://www.youtube.com/embed/1jpkn4Xdw0A',
+      browserRedirection: 'internal',
+      showHeader: true,
+      headerColor: '#1f6b48',
+      browserHeaderName: 'How To Play OFP',
+    },
+  },
   ofcRewardsEnabled: !Device.isRelease,
   ofcRewardsPercentage: 10,
   ofcRewardsResetTime: 60 * 60 * 1000,

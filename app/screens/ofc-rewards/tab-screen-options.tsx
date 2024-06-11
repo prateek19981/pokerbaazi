@@ -9,7 +9,8 @@ export const CustomTabBarLabel = ({ options }) => {
   return (
     <CustomView testID={`OFC_STAKE_${tabName}`} style={styles.TabBarContainer}>
       <CustomText style={focused ? styles.TabBarNameFocused : styles.TabBarNameDefault}>{tabName}</CustomText>
-      <CustomText style={focused ? styles.TabBarStackFocused : styles.TabBarStackDefault}>{'(' + tabNumber + ')'}</CustomText>
+      <CustomText style={focused ? styles.TabBarStackFocused : styles.TabBarStackDefault}>{tabNumber}</CustomText>
+      <CustomText style={[styles.PerPoint, !focused ? styles.PerPointNotFocused : {}]}>per point </CustomText>
     </CustomView>
   )
 }

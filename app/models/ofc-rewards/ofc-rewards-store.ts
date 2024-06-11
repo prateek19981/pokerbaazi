@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api, DATE_FORMAT, getFormattedDate } from '@services'
+import { Api, Firestore } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { HOME_SECTIONS } from '@constants'
@@ -9,9 +9,11 @@ export const OfcRewardsModel = types
   .extend(withRootStore)
   .props({
     rewardInfoCount: 2,
+    infoToolTipCount: 0,
     autoClaimDate: types.optional(types.map(types.string), {}),
   })
   .volatile(() => ({
+    showInfoVideoModal: false,
     showShortOnCoinsModal: false,
     showEligibleRewardModal: false,
     offset: 0,
@@ -65,6 +67,9 @@ export const OfcRewardsModel = types
       if (self.rewardInfoCount > 0)
         self.rewardInfoCount = self.rewardInfoCount - 1
     },
+    updateInfoToolTipCount: (count) => {
+      self.infoToolTipCount = count
+    },
     updateEligibleRewardModal: (value) => {
       self.showEligibleRewardModal = value
     },
@@ -75,7 +80,11 @@ export const OfcRewardsModel = types
       self.showShortOnCoinsModal = false
       self.firstMount = true
       self.coinsProgressiveData = []
+      self.infoToolTipCount = 0
     },
+    updateInfoVideoModal: (value) => {
+      self.showInfoVideoModal = value
+    }
   }))
   .actions((self) => ({
     fetchAllPromotions: flow(function* () {
@@ -113,6 +122,10 @@ export const OfcRewardsModel = types
         self.rootStore.onApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getOfcRewardsPromotionsDetail' })
         return { error: true }
       }
+    }),
+    resetInfoToolTipCount: flow(function* () {
+      self.infoToolTipCount = 0
+      yield Firestore.updateUserData({ ofcRewardViewCount: 0 })
     }),
     /**
      *  Claim OFC rewards

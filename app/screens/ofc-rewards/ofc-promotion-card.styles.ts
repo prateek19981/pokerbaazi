@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, status: string) => StyleSheet.create({
     flexDirection: 'row',
     width: 80,
     paddingVertical: 4,
-    backgroundColor: status === REWARD_STATUS.LOCKED ? colors.palette.greyAD : colors.palette.green22
+    backgroundColor: status === REWARD_STATUS.LOCKED ? colors.palette.greyAD : colors.palette.green0F
   } as ViewStyle,
   RedeemText: { color: colors.palette.white, fontSize: 12, fontFamily: fonts.medium, letterSpacing: 0.06 } as TextStyle,
   HorizontalProgressBarContainer: { alignItems: 'center', flexDirection: 'row', width: 130, marginTop: 16 } as ViewStyle,

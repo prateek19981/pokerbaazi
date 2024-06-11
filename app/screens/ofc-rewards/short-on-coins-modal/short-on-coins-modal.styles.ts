@@ -46,10 +46,11 @@ export const makeStyles = (colors: any) =>
     ContentTextOrange: {
       color: colors.palette.orange15,
     } as TextStyle,
-    ImageContainer: {} as ViewStyle,
+    ImageContainer: {
+    } as ViewStyle,
     Icon: {
-      width: 125,
-      height: 110,
+      width: 90,
+      height: 118,
     } as ImageStyle,
     ButtonWrapper: {
       flexDirection: 'row',
@@ -85,4 +86,11 @@ export const makeStyles = (colors: any) =>
       fontSize: 16,
       fontFamily: fonts.semibold,
     } as TextStyle,
+    Circle: {
+      backgroundColor: colors.palette.yellowF7,
+      width: 90,
+      height: 90,
+      borderRadius: 45,
+      position: 'absolute'
+    }
   })

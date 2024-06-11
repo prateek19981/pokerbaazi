@@ -2,8 +2,8 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
 import { StyleSheet } from 'react-native'
+import { TABS_MIN_WIDTH } from '@constants'
 
-export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 62
 
 export const makeStyles = (colors: any) => StyleSheet.create({
@@ -13,8 +13,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = true, tabsVisibleInFirstView = 3, tabBarHeight = TAB_BAR_DEFAULT_HEIGHT, customOptions?: MaterialTopTabNavigationOptions): MaterialTopTabNavigationOptions => ({
   lazy,
   tabBarIndicatorStyle: {
-    width: Device.screenWidth / tabsVisibleInFirstView,
-    backgroundColor: colors.palette.blue67,
+    width: Math.max(Device.screenWidth / tabsVisibleInFirstView, TABS_MIN_WIDTH),
+    backgroundColor: colors.palette.white,
     height: 4,
     borderTopStartRadius: 5,
     borderTopEndRadius: 5,
@@ -27,16 +27,16 @@ export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = 
     fontFamily: fonts.regular,
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.screenWidth / tabsVisibleInFirstView,
+    width: Math.max(Device.screenWidth / tabsVisibleInFirstView, TABS_MIN_WIDTH),
   },
-  tabBarPressColor: colors.palette.transparent,
+  tabBarPressColor: colors.palette.blue67,
   tabBarBounces: true,
   tabBarScrollEnabled: true,
   tabBarItemStyle: {
-    width: Device.screenWidth / tabsVisibleInFirstView,
+    width: Math.max(Device.screenWidth / tabsVisibleInFirstView, TABS_MIN_WIDTH),
   },
   tabBarStyle: {
-    backgroundColor: colors.tabBarBackgroundColor,
+    backgroundColor: colors.palette.blue67,
     height: tabBarHeight,
     justifyContent: "center",
   },

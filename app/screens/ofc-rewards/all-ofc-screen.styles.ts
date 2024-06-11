@@ -22,7 +22,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 20,
     paddingEnd: 16,
     justifyContent: 'space-between',
-    height: 122
+    height: 134,
+    borderBottomRightRadius: 16,
+    borderBottomLeftRadius: 16,
+
   } as ViewStyle,
 
   SubBannerContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 2, } as ViewStyle,
@@ -33,14 +36,12 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   CoinBalanceText: { color: colors.palette.greyD3D, fontSize: 12, fontFamily: fonts.semibold }as TextStyle,
   GamesEligibleContainer: { flexDirection: 'row', marginTop: 4, alignItems: 'center' } as ViewStyle,
   GamesEligibleText: { color: colors.palette.grey646, fontSize: 9, fontFamily: fonts.regular, lineHeight: 14, marginEnd: 4 }as TextStyle,
-  LottieBackground: {
-    width: 114,
-    height: 114,
-    position: 'absolute',
+  PineAppleBackground: {
+    width: 82,
+    height: 108,
     right: 10,
-    bottom: -10
   } as ViewStyle,
-  LottieView: { width: '100%', height: '100%', transform: [{ rotateY: '180deg' }] }as ViewStyle,
+  PineApple: { width: '100%', height: '100%' }as ViewStyle,
   ArrowIcon: {
     width: 20,
     height: 20,
@@ -53,5 +54,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   headerStyle: { marginStart: 8, alignItems: 'flex-start' },
   headerImageStyle: { transform: [{ rotate: '-90deg' }], width: 20, height: 20 },
-  listMarginTop: { marginTop: 10 }
+  listMarginTop: { marginTop: 10 },
+  TimerContainer: { zIndex: -1, position: 'relative', top: -12 } as ViewStyle,
 })

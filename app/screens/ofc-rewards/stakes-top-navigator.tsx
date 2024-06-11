@@ -1,39 +1,39 @@
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from '@theme'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { OfcPromotionsDetailDataResponse } from './ofc-promotion-screen'
 import { StakeListView } from './stake-list-view'
-import { makeTopTabBarScreenOptions, makeStyles, TAB_BAR_DEFAULT_HEIGHT } from './stakes-top-navigator.styles'
+import { makeTopTabBarScreenOptions, makeStyles } from './stakes-top-navigator.styles'
 import { CustomTabBarLabel } from './tab-screen-options'
 import { DailyMissionsShimmer } from './components/daily-missions-shimmer'
+import { TABS_VISIBLE_IN_SCREEN, getSlabsValue, addRupeeSymbolToStack, OFC_REWARD_TAB_BAR_HEIGHT } from '@constants'
 
 const Tab = createMaterialTopTabNavigator()
-interface StakesTopNavigatorProps{
+interface StakesTopNavigatorProps {
   selectedCategory?: string
 }
-const getSlabsValue = (slabList: Array<any>) => {
-  return slabList
-    .reduce((slabFirstValues, slabItem) => {
-      return slabFirstValues + slabItem.slabStart.toString() + ','
-    }, '')
-    .slice(0, -1)
-}
-export const StakesTopNavigator: React.FunctionComponent<StakesTopNavigatorProps> = observer((props:StakesTopNavigatorProps) => {
-
+export const StakesTopNavigator: React.FunctionComponent<StakesTopNavigatorProps> = observer((props: StakesTopNavigatorProps) => {
   const { colors, isDark } = useTheme()
   const store = useStores()
   const styles = makeStyles(colors)
 
-  const { fetchPromotionsDetail, updateLoaderValue, updatePromotionData, updateSelectedRedeemCategory, showLoader, selectedRedeemCategory, selectedPromotionData } = store.OfcRewardsStore
+  const {
+    fetchPromotionsDetail,
+    updateLoaderValue,
+    updatePromotionData,
+    updateSelectedRedeemCategory,
+    showLoader,
+    selectedRedeemCategory,
+    selectedPromotionData,
+  } = store.OfcRewardsStore
   const lazyPlaceholder = () => <DailyMissionsShimmer containerStyle={styles.ShimmerContainer} />
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2.9, TAB_BAR_DEFAULT_HEIGHT, { lazyPlaceholder })
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, TABS_VISIBLE_IN_SCREEN, OFC_REWARD_TAB_BAR_HEIGHT, { lazyPlaceholder })
   const { selectedCategory } = props
   const { categoriesList } = selectedPromotionData
-  const initialRoute = categoriesList.length > 0 && categoriesList.findIndex(item => item.ofcPromotionCategory === selectedCategory)
+  const initialRoute = categoriesList.length > 0 && categoriesList.findIndex((item) => item.ofcPromotionCategory === selectedCategory)
 
   const fetchData = async (category) => {
     if (category) {
@@ -59,57 +59,52 @@ export const StakesTopNavigator: React.FunctionComponent<StakesTopNavigatorProps
   }, [])
 
   return (
-    categoriesList.length > 0
-      ? <><Tab.Navigator
-
-      initialRouteName={`OFC_STAKE_${initialRoute}`}
-      screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: Device.screenWidth, height: 100 }}
-      screenListeners={({ route }) => ({
-        tabPress: () => {
-          const index = route.name.replace('OFC_STAKE_', '')
-          updateSelectedRedeemCategory(categoriesList[index].ofcPromotionCategory)
-          fetchData(categoriesList[index].ofcPromotionCategory)
-        },
-        swipeEnd: () => {
-          const index = route.name.replace('OFC_STAKE_', '')
-          if (selectedRedeemCategory !== categoriesList[index].ofcPromotionCategory) {
-            updateSelectedRedeemCategory(categoriesList[index].ofcPromotionCategory)
-            fetchData(categoriesList[index].ofcPromotionCategory)
-          }
-        },
-      })}
-
-      sceneContainerStyle={{
-        backgroundColor: colors.screenBackgroundColorHigh
-      }}
-    >
-      { categoriesList.map((item, index) => {
-        const name = item.ofcPromotionCategory
-        const stack: string = item.blinds
-        return (
-          <Tab.Screen
-            key={name}
-            name={`OFC_STAKE_${index}`}
-
-            options={{
-              tabBarLabel: ({ focused }) => <CustomTabBarLabel options={{ tabName: name, tabNumber: stack, focused }} />,
+    <>
+      {categoriesList.length > 0 ? (
+        <>
+          <Tab.Navigator
+            initialRouteName={`OFC_STAKE_${initialRoute}`}
+            screenOptions={topTabBarScreenOptions}
+            initialLayout={{ width: Device.screenWidth, height: 100 }}
+            screenListeners={({ route }) => ({
+              tabPress: () => {
+                const index = route.name.replace('OFC_STAKE_', '')
+                updateSelectedRedeemCategory(categoriesList[index].ofcPromotionCategory)
+                fetchData(categoriesList[index].ofcPromotionCategory)
+              },
+              swipeEnd: () => {
+                const index = route.name.replace('OFC_STAKE_', '')
+                if (selectedRedeemCategory !== categoriesList[index].ofcPromotionCategory) {
+                  updateSelectedRedeemCategory(categoriesList[index].ofcPromotionCategory)
+                  fetchData(categoriesList[index].ofcPromotionCategory)
+                }
+              },
+            })}
+            sceneContainerStyle={{
+              backgroundColor: colors.screenBackgroundColorHigh,
             }}
-            >
-              {
-                () =>
-                  (<StakeListView fetchOfcDetailData={() => fetchData(name)} selectedCategory={name} selectedStack={item.blinds} />)
-              }
-            </Tab.Screen>
-
-        )
-      })
-      }
-    </Tab.Navigator>
-    {showLoader && <DailyMissionsShimmer />}
-
-      </>
-      : <DailyMissionsShimmer isFullScreen />
+          >
+            {categoriesList.map((item, index) => {
+              const name = item.ofcPromotionCategory
+              const stack: string = addRupeeSymbolToStack(item.blinds)
+              return (
+                <Tab.Screen
+                  key={name}
+                  name={`OFC_STAKE_${index}`}
+                  options={{
+                    tabBarLabel: ({ focused }) => <CustomTabBarLabel options={{ tabName: name, tabNumber: stack, focused }} />,
+                  }}
+                >
+                  {() => <StakeListView fetchOfcDetailData={() => fetchData(name)} selectedCategory={name} selectedStack={item.blinds} />}
+                </Tab.Screen>
+              )
+            })}
+          </Tab.Navigator>
+          {showLoader && <DailyMissionsShimmer />}
+        </>
+      ) : (
+        <DailyMissionsShimmer isFullScreen />
+      )}
+    </>
   )
-}
-)
+})
