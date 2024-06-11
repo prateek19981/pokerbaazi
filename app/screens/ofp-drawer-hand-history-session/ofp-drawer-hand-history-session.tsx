@@ -25,7 +25,7 @@ import { SnackbarData } from '../../models/toaster'
 import { getOFPCardImage } from '../poker-tables/poker-table-view-ofc/modals/modal-hand-history-ofc/components'
 import { getImage } from '@assets'
 
-const ITEM_HEIGHT = 150
+const ITEM_HEIGHT = 308
 
 const TOASTER_DATA: SnackbarData = {
   status: SNACKBAR_STATUS.SUCCESS,
@@ -141,7 +141,7 @@ export const OFPDrawerHandHistorySession = observer((props: OFPDrawerHandHistory
   const { internalRefNo, gameType } = props?.route?.params?.item || {}
 
   const { sessionData } = store.GamingHistoryStore
-  const { pointValue, totalBuyIn, totalPlayedHands, dateTime, handData: hands } = sessionData[internalRefNo] || {}
+  const { pointValue, totalBuyIn, totalPlayedHands, dateTime, hands } = sessionData[internalRefNo] || {}
 
   const onHandItemPress = (handData: any, index: number) => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_SESSION_HAND_CLICKED, store.AuthStore, {

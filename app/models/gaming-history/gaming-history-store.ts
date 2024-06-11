@@ -204,29 +204,29 @@ export const GamingHistoryModel = types
         self.rootStore.onApiError({ error, defaultError: 'getOFPLobbyHistoryFailed', sentryLogText: 'getOFPLobbyHistory' })
       }
     }),
-    getOFPHandSession: flow(function* (gameType: string, internalRef: string, increaseOffset = false) {
+    getOFPHandSession: flow(function* (gameType: string, internalRefNo: string, increaseOffset = false) {
       try {
-        if (increaseOffset && self.offsets[internalRef]) {
-          self.offsets[internalRef] = self.offsets[internalRef] + 1
+        if (increaseOffset && self.offsets[internalRefNo] >= 0) {
+          self.offsets[internalRefNo] = self.offsets[internalRefNo] + 1
         } else {
-          self.offsets[internalRef] = 0
+          self.offsets[internalRefNo] = 0
         }
 
         const payload = {
-          internalRefNo: internalRef,
-          offset: self.offsets.session,
+          internalRefNo: internalRefNo,
+          offset: self.offsets[internalRefNo],
           limit: 20
         }
         const data = yield Api.getOFPHandSession(payload)
 
         if (increaseOffset) {
-          self.sessionData[internalRef] = {
+          self.sessionData[internalRefNo] = {
             gameName: gameType,
             ...data.msg,
-            hands: [...self.sessionData[internalRef].hands, ...data.msg.handData],
+            hands: [...self.sessionData[internalRefNo].hands, ...data.msg.handData],
           }
         } else {
-          self.sessionData[internalRef] = { ...initialSessionData, gameName: gameType, ...data.msg }
+          self.sessionData[internalRefNo] = { ...initialSessionData, gameName: gameType, ...data.msg, hands: data.msg.handData }
         }
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getOFPHandSessionFailed', sentryLogText: 'getOFPHandSession' })
