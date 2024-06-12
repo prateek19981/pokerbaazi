@@ -160,11 +160,11 @@ def reactNativeArchitectures() {
 }
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 127
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 128
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "4.36.0"
+  return project.hasProperty('versionName') ? versionName : "4.37.0"
 }
 
 def isNewArchitectureEnabled() {
