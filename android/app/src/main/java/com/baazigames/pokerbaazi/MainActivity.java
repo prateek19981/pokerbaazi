@@ -172,7 +172,7 @@ public class MainActivity extends ReactActivity {
       // Setup screen refresh rate
       Integer displayModeId = getPreferredDisplayModeId();
       if(displayModeId != null) {
-        layoutParams.preferredDisplayModeId = getPreferredDisplayModeId();
+        layoutParams.preferredDisplayModeId = displayModeId;
       }
 
       getWindow().setAttributes(layoutParams);
@@ -183,18 +183,28 @@ public class MainActivity extends ReactActivity {
 
   private Integer getPreferredDisplayModeId() {
     Integer displayModeId = null;
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-      float refreshRateDiff = 100F;
-      for (Display.Mode supportedMode : getDisplay().getSupportedModes()) {
-        Logger.d("DISPLAY_MODES_FR", supportedMode.toString());
-        float currentRefreshRateDiff = Math.abs(supportedMode.getRefreshRate() - 60);
-        if (currentRefreshRateDiff < refreshRateDiff) {
-          refreshRateDiff = currentRefreshRateDiff;
-          displayModeId = supportedMode.getModeId();
+    try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        float refreshRateDiff = 100F;
+        Display.Mode currentMode = getDisplay().getMode();
+        Logger.d("getPreferredDisplayModeId currentMode", currentMode.toString());
+        for (Display.Mode supportedMode : getDisplay().getSupportedModes()) {
+          Logger.d("getPreferredDisplayModeId supportedMode", supportedMode.toString());
+          float currentRefreshRateDiff = Math.abs(supportedMode.getRefreshRate() - 60);
+          if (
+              currentMode.getPhysicalHeight() == supportedMode.getPhysicalHeight() &&
+              currentMode.getPhysicalWidth() == supportedMode.getPhysicalWidth() &&
+              currentRefreshRateDiff < refreshRateDiff
+          ) {
+            refreshRateDiff = currentRefreshRateDiff;
+            displayModeId = supportedMode.getModeId();
+          }
         }
       }
+    } catch (Exception e) {
+      Logger.e("getPreferredDisplayModeId ERROR", String.valueOf(e));
     }
-    Logger.d("DISPLAY_MODE_ID_FR", String.valueOf(displayModeId));
+    Logger.d("getPreferredDisplayModeId FINAL displayModeId", String.valueOf(displayModeId));
     return displayModeId;
   }
 
