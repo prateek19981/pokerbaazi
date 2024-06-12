@@ -25,7 +25,6 @@ import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { ModalData } from '../../poker-modals'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -580,11 +579,11 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ShowFantasyBadge) {
-        const { show, seatId } = params
+        const { show, seatId, fantasyCount, isWin } = params
         if (show) {
-          blocks.fantasyBadges.current.getByIndex(seatId).show()
+          blocks.fantasyBadges.current?.getByIndex(seatId).show(fantasyCount, isWin)
         } else {
-          blocks.fantasyBadges.current.getByIndex(seatId).hide()
+          blocks.fantasyBadges.current?.getByIndex(seatId).hide()
         }
       }
 

@@ -21,13 +21,11 @@ const PICKED_CARD_CELLS_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale
 const PICKED_CARD_CELLS_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -240 * Device.tableScale }
 const PICKED_CARD_CELLS_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -240 * Device.tableScale }
 const PICKED_CARD_CELLS_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 20 * Device.tableScale, y: 115 * Device.tableScale }
-const PICKED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 20 * Device.tableScale, y: 100 * Device.tableScale }
 
 const RANK_MESSAGES_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale, y: -255 * Device.tableScale }
 const RANK_MESSAGES_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -255 * Device.tableScale }
 const RANK_MESSAGES_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -255 * Device.tableScale }
 const RANK_MESSAGES_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 33 * Device.tableScale, y: 94 * Device.tableScale }
-const RANK_MESSAGES_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 34 * Device.tableScale, y: 79 * Device.tableScale }
 
 const UNUSED_CARD_CELLS_COUNT = 4
 const UNUSED_CARD_CELLS_COLUMN_COUNT = 4
@@ -35,29 +33,23 @@ const UNUSED_CARD_CELLS_COLUMN_COUNT_BOTTOM = 2
 const UNUSED_CARD_CELLS_LEFT_POSITION: GamePoint = { x: -65 * Device.tableScale, y: -145 * Device.tableScale }
 const UNUSED_CARD_CELLS_CENTER_POSITION: GamePoint = { x: -145 * Device.tableScale, y: -210 * Device.tableScale }
 const UNUSED_CARD_CELLS_RIGHT_POSITION: GamePoint = { x: 65 * Device.tableScale, y: -145 * Device.tableScale }
-const UNUSED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: -145 * Device.tableScale, y: 155 * Device.tableScale }
 const UNUSED_CARD_CELLS_BOTTOM_POSITION_DEFAULT: GamePoint = { x: -145 * Device.tableScale, y: 170 * Device.tableScale }
 export const EXTRA_TIME_POSITION_DEFAULT: GamePoint = { x: UNUSED_CARD_CELLS_BOTTOM_POSITION_DEFAULT.x, y: UNUSED_CARD_CELLS_BOTTOM_POSITION_DEFAULT.y }
-export const EXTRA_TIME_POSITION_FANTASY_HAND: GamePoint = { x: UNUSED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND.x, y: UNUSED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND.y }
 
 const PLAYER_LEFT_POSITION: GamePoint = { x: -152 * Device.tableScale, y: -116 * Device.tableScale, position: PointPosition.Left }
 const PLAYER_CENTER_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -216 * Device.tableScale, position: PointPosition.Center }
 const PLAYER_RIGHT_POSITION: GamePoint = { x: 152 * Device.tableScale, y: -116 * Device.tableScale, position: PointPosition.Right }
-const PLAYER_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 83 * Device.tableScale, y: 24 * Device.tableScale, position: PointPosition.Bottom }
 const PLAYER_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 83 * Device.tableScale, y: 39 * Device.tableScale, position: PointPosition.Bottom }
 
-const DEALER_LEFT_POSITION: GamePoint = { x: -105 * Device.tableScale, y: -92 * Device.tableScale, position: PointPosition.Left }
+const DEALER_LEFT_POSITION: GamePoint = { x: -168 * Device.tableScale, y: -63 * Device.tableScale, position: PointPosition.Left }
 const DEALER_CENTER_POSITION: GamePoint = { x: 145 * Device.tableScale, y: -194 * Device.tableScale, position: PointPosition.Center }
-const DEALER_RIGHT_POSITION: GamePoint = { x: 105 * Device.tableScale, y: -92 * Device.tableScale, position: PointPosition.Right }
+const DEALER_RIGHT_POSITION: GamePoint = { x: 168 * Device.tableScale, y: -63 * Device.tableScale, position: PointPosition.Right }
 const DEALER_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 128 * Device.tableScale, y: 62 * Device.tableScale, position: PointPosition.Bottom }
-const DEALER_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 128 * Device.tableScale, y: 47 * Device.tableScale, position: PointPosition.Bottom }
 
 export const MID_HAND_ROYALTIES_POSITION: GamePoint = { x: -64 * Device.tableScale, y: 6 * Device.tableScale, position: PointPosition.Bottom }
 
 const BOTTOM_CELL_POSITION_DEFAULT: GamePoint = { x: 21 * Device.tableScale, y: 255 * Device.tableScale, position: PointPosition.Bottom }
-const BOTTOM_CELL_POSITION_FANTASY_HAND: GamePoint = { x: 21 * Device.tableScale, y: 240 * Device.tableScale, position: PointPosition.Bottom }
 export const GAME_BUTTON_POSITION_DEFAULT: GamePoint = { x: BOTTOM_CELL_POSITION_DEFAULT.x, y: BOTTOM_CELL_POSITION_DEFAULT.y }
-export const GAME_BUTTON_POSITION_FANTASY_HAND: GamePoint = { x: BOTTOM_CELL_POSITION_FANTASY_HAND.x, y: BOTTOM_CELL_POSITION_FANTASY_HAND.y }
 
 const FANTASY_CARDS_ANGLE = 45 * Device.tableScale
 const FANTASY_CARDS_RADIUS = 100 * Device.tableScale
@@ -79,13 +71,16 @@ const CELL_BADGE_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale, y: -2
 const CELL_BADGE_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Center }
 const CELL_BADGE_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Right }
 const CELL_BADGE_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 20 * Device.tableScale, y: 115 * Device.tableScale, position: PointPosition.Bottom }
-const CELL_BADGE_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 20 * Device.tableScale, y: 100 * Device.tableScale, position: PointPosition.Bottom }
 
-const FANTASY_BADGE_LEFT_POSITION: GamePoint = { x: -99 * Device.tableScale, y: -235 * Device.tableScale, position: PointPosition.Left }
-const FANTASY_BADGE_CENTER_POSITION: GamePoint = { x: -20, y: -235 * Device.tableScale, position: PointPosition.Center }
-const FANTASY_BADGE_RIGHT_POSITION: GamePoint = { x: 102 * Device.tableScale, y: -235 * Device.tableScale, position: PointPosition.Right }
-const FANTASY_BADGE_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 22 * Device.tableScale, y: 125 * Device.tableScale, position: PointPosition.Bottom }
-const FANTASY_BADGE_BOTTOM_POSITION_FANTASY_HAND: GamePoint = { x: 22 * Device.tableScale, y: 110 * Device.tableScale, position: PointPosition.Bottom }
+const FANTASY_BADGE_WINNER_LEFT_POSITION: GamePoint = { x: -66 * Device.tableScale, y: -91 * Device.tableScale, position: PointPosition.Left }
+const FANTASY_BADGE_WINNER_CENTER_POSITION: GamePoint = { x: -20 * Device.tableScale, y: -157 * Device.tableScale, position: PointPosition.Center }
+const FANTASY_BADGE_WINNER_RIGHT_POSITION: GamePoint = { x: 66 * Device.tableScale, y: -91 * Device.tableScale, position: PointPosition.Right }
+const FANTASY_BADGE_WINNER_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 21 * Device.tableScale, y: 238 * Device.tableScale, position: PointPosition.Bottom }
+
+const FANTASY_BADGE_LEFT_POSITION: GamePoint = { x: -99 * Device.tableScale, y: -238 * Device.tableScale, position: PointPosition.Left }
+const FANTASY_BADGE_CENTER_POSITION: GamePoint = { x: -20, y: -238 * Device.tableScale, position: PointPosition.Center }
+const FANTASY_BADGE_RIGHT_POSITION: GamePoint = { x: 99 * Device.tableScale, y: -238 * Device.tableScale, position: PointPosition.Right }
+const FANTASY_BADGE_BOTTOM_POSITION_DEFAULT: GamePoint = { x: 21 * Device.tableScale, y: 116 * Device.tableScale, position: PointPosition.Bottom }
 
 export enum LayoutFillDirection {
   TopLeft,
@@ -114,7 +109,6 @@ export interface UseGamePoints extends GamePoints {
   numberOfSeats: number
   renderTestPoints: () => JSX.Element
   shiftSeats: (seatId: number) => void
-  changeBottomUserSeatsData: (seatId: number) => void
   setDefaultBottomUserSeatsData: (seatId: number) => void
 }
 
@@ -240,7 +234,7 @@ export class PlayerPoints {
     this.dealers[seatId] = [DEALER_BOTTOM_POSITION_DEFAULT]
     this.players[seatId] = [PLAYER_BOTTOM_POSITION_DEFAULT]
     this.cellBadgeStatus[seatId] = [CELL_BADGE_BOTTOM_POSITION_DEFAULT]
-    this.fantasyBadges[seatId] = [FANTASY_BADGE_BOTTOM_POSITION_DEFAULT]
+    this.fantasyBadges[seatId] = [FANTASY_BADGE_BOTTOM_POSITION_DEFAULT, FANTASY_BADGE_WINNER_BOTTOM_POSITION_DEFAULT]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Bottom, RANK_MESSAGES_COUNT, RANK_MESSAGES_BOTTOM_POSITION_DEFAULT, GameCardSize.Larger, RANK_MESSAGES_COLUMN_COUNT)
   }
 
@@ -251,7 +245,7 @@ export class PlayerPoints {
     this.dealers[seatId] = [DEALER_LEFT_POSITION]
     this.players[seatId] = [PLAYER_LEFT_POSITION]
     this.cellBadgeStatus[seatId] = [CELL_BADGE_LEFT_POSITION]
-    this.fantasyBadges[seatId] = [FANTASY_BADGE_LEFT_POSITION]
+    this.fantasyBadges[seatId] = [FANTASY_BADGE_LEFT_POSITION, FANTASY_BADGE_WINNER_LEFT_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Left, RANK_MESSAGES_COUNT, RANK_MESSAGES_LEFT_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
   }
 
@@ -262,7 +256,7 @@ export class PlayerPoints {
     this.dealers[seatId] = [DEALER_RIGHT_POSITION]
     this.players[seatId] = [PLAYER_RIGHT_POSITION]
     this.cellBadgeStatus[seatId] = [CELL_BADGE_RIGHT_POSITION]
-    this.fantasyBadges[seatId] = [FANTASY_BADGE_RIGHT_POSITION]
+    this.fantasyBadges[seatId] = [FANTASY_BADGE_RIGHT_POSITION, FANTASY_BADGE_WINNER_RIGHT_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Right, RANK_MESSAGES_COUNT, RANK_MESSAGES_RIGHT_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
   }
 
@@ -273,21 +267,9 @@ export class PlayerPoints {
     this.dealers[seatId] = [DEALER_CENTER_POSITION]
     this.players[seatId] = [PLAYER_CENTER_POSITION]
     this.cellBadgeStatus[seatId] = [CELL_BADGE_CENTER_POSITION]
-    this.fantasyBadges[seatId] = [FANTASY_BADGE_CENTER_POSITION]
+    this.fantasyBadges[seatId] = [FANTASY_BADGE_CENTER_POSITION, FANTASY_BADGE_WINNER_CENTER_POSITION]
     this.rankMessages[seatId] = this.generateCardCells(PointPosition.Center, RANK_MESSAGES_COUNT, RANK_MESSAGES_CENTER_POSITION, GameCardSize.Smaller, RANK_MESSAGES_COLUMN_COUNT)
 
-  }
-
-  public changeBottomUserSeatsData (seatId: number) {
-    this.pickedCardCells[seatId] = this.generateCardCells(PointPosition.Bottom, PICKED_CARD_CELLS_COUNT, PICKED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND, GameCardSize.Larger, PICKED_CARD_CELLS_COLUMN_COUNT)
-    this.bottomCardCells[seatId] = this.generateCardCells(PointPosition.Bottom, BOTTOM_CELL_COUNT, BOTTOM_CELL_POSITION_FANTASY_HAND, GameCardSize.Larger, BOTTOM_CELL_COUNT)
-    this.unusedCardCells[seatId] = this.generateCardCells(PointPosition.Bottom, UNUSED_CARD_CELLS_COUNT, UNUSED_CARD_CELLS_BOTTOM_POSITION_FANTASY_HAND, GameCardSize.Smaller, UNUSED_CARD_CELLS_COLUMN_COUNT_BOTTOM, LayoutFillAlignment.Left, LayoutFillDirection.TopLeft)
-    this.fantasyCards[seatId] = generateCardFantasy(PointPosition.Bottom, FANTASY_CARDS_COUNT, FANTASY_BOTTOM_POSITION, FANTASY_BOTTOM_RADIUS, FANTASY_BOTTOM_ANGLE)
-    this.dealers[seatId] = [DEALER_BOTTOM_POSITION_FANTASY_HAND]
-    this.players[seatId] = [PLAYER_BOTTOM_POSITION_FANTASY_HAND]
-    this.cellBadgeStatus[seatId] = [CELL_BADGE_BOTTOM_POSITION_FANTASY_HAND]
-    this.fantasyBadges[seatId] = [FANTASY_BADGE_BOTTOM_POSITION_FANTASY_HAND]
-    this.rankMessages[seatId] = this.generateCardCells(PointPosition.Bottom, RANK_MESSAGES_COUNT, RANK_MESSAGES_BOTTOM_POSITION_FANTASY_HAND, GameCardSize.Larger, RANK_MESSAGES_COLUMN_COUNT)
   }
 
   public shiftSeats(seatId: number) {

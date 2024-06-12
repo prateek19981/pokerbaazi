@@ -2,3 +2,4 @@ export { DeckType, CardType, CardFanType, getOFCDeckCardImage, getPokerDeckCardI
 export { EmojiImageType, EmojiPreset, getEmojiImage } from './images-emojis'
 export { AvatarImageType, getAvatarIcon, getAvatarImage } from './images-avatars'
 export { ImageType, getImage, AllImages } from './images-pokerbaazi'
+export { getOFCFantasyCountImage, OFCFantasyLetters, OFCFantasyLettersType } from './images-ofc'

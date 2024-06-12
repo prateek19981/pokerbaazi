@@ -1,11 +1,13 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 import { Device } from '@utils'
+
+export const LEFT_START = -Device.screenWidth / 2
+export const LEFT_END = 0
+export const RIGHT_START = Device.screenWidth
+export const RIGHT_END = Device.screenWidth / 2
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.black10,
-    borderColor: colors.modalBorderColor,
     width: Device.screenWidth,
     height: Device.screenHeight,
   } as ViewStyle,
@@ -15,7 +17,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth / 2,
     height: Device.screenHeight,
     transform: [
-      { translateX: -Device.screenWidth / 2 }
+      { translateX: LEFT_START }
     ]
   },
 
@@ -24,16 +26,16 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth / 2,
     height: Device.screenHeight,
     transform: [
-      { translateX: Device.screenWidth }
+      { translateX: RIGHT_START }
     ]
   },
 
   CenterImage: {
     position: 'absolute',
-    width: Device.screenWidth / 1.79,
-    height: Device.screenHeight / 4,
-    top: Device.screenHeight / 2.66,
-    left: Device.screenWidth / 4.5
+    width: Device.screenWidth / 2,
+    height: Device.screenWidth / 2,
+    top: Device.screenHeight / 2 - ((Device.screenWidth / 2) / 2),
+    left: Device.screenWidth / 2 - ((Device.screenWidth / 2) / 2),
   },
 
   LottieView: {

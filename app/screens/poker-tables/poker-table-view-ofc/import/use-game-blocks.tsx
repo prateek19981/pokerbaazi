@@ -131,7 +131,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     chatBubble: useRef(null),
     emoji: useRef(null),
     cardsSwitch: useRef(null),
-    fantasyBadges: useRef(null),
+    fantasyBadges: useRef<GameFantasyBadgesRef>(null),
     cardTracker: useRef(null),
     cardTrackerClient: useRef<IGameCardTrackerClientRef>(null),
     cardSelectButtons: useRef(null),
@@ -366,7 +366,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameCardSelectButtons ref={blocks.cardSelectButtons} points={points} onPress={handleCardSelectButtonPress}/>
         <GameFooter ref={blocks.footer} onVariantPress={handleVariantPress} blocksNotInitialized={blocksNotInitialized}/>
         <GameCardsSwitch ref={blocks.cardsSwitch} onPress={handleCardsSwitchPress} table={table} />
-        <GameFantasyBadges ref={blocks.fantasyBadges} points={points} table={table}/>
+        <GameFantasyBadges ref={blocks.fantasyBadges} points={points} />
         {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
         {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
         <GamePopupMessage ref={blocks.popupMessage} />

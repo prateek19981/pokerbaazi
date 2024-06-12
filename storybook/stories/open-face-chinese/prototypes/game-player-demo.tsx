@@ -5,7 +5,8 @@ import { GameWinner, GameWinnerRef } from '../../../../app/screens/poker-tables/
 import { TOGGLE } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/common/common'
 import { GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
 import { useGamePoints } from '../../../../app/screens/poker-tables/poker-table-view-ofc/import/use-game-points'
-import { RANDOM } from '@baazi-games/rn-utils-reanimated'
+import { useSharedValue } from 'react-native-reanimated'
+import { SoundType } from '@utils'
 
 export const GamePlayerDemo: React.FunctionComponent = () => {
   const points = useGamePoints(3)
@@ -27,7 +28,7 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
   }, [])
 
   const handleChangeAvatar = useCallback(() => {
-    playerRef.current.setAvatar(RANDOM)
+    playerRef.current.setAvatar(Math.floor(Math.random() * 6) + 1)
   }, [])
 
   const handleChangeBadge = useCallback(() => {
@@ -48,10 +49,16 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
   }, [])
 
   const handleReset = useCallback(() => {
-    playerRef.current.setPosition({ x: 0, y: 0 }, {})
+    playerRef.current.setPosition({ x: 0, y: 0 }, { x: 0, y: 0 })
     playerRef.current.setVisibility(true)
   }, [])
   const height = 200
+
+  const blocksNotInitialized = useSharedValue(true)
+
+  const play = async (sound: SoundType, force = false) => {
+    console.log(sound, force)
+  }
 
   return (
     <UseCase text={'Player'}>
@@ -63,10 +70,11 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
           seatIndex={0}
           onPress={() => null}
           ref={playerRef}
-          blocksNotInitialized={true}
+          blocksNotInitialized={blocksNotInitialized}
+          play={play}
         />
-        <GameWinner position={points.players[0][0]} key={0} ref={winnerRef} blocksNotInitialized={true} />
-        <GameTimingsComponent key={`timing-${0}`} ref={timingRef} position={points.players[0][0]} blocksNotInitialized={true} />
+        <GameWinner position={points.players[0][0]} key={0} ref={winnerRef} blocksNotInitialized={blocksNotInitialized} />
+        <GameTimingsComponent key={`timing-${0}`} ref={timingRef} position={points.players[0][0]} blocksNotInitialized={blocksNotInitialized} />
       </DeskWrapper>
       <TestContainer>
         <TestButton onPress={handleToggleWinning} title="Toggle winning" />

@@ -1,9 +1,9 @@
-import React, { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { CustomLottieView, ModalType, ReanimatedCustomImage, SwipeModal } from '@components'
-import { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { styles } from './modal-fantasy-start-ofc.styles'
-import { animateTiming, Device } from '@utils'
+import { CustomImage, CustomLottieView, ModalType, ReanimatedCustomImage, SwipeModal } from '@components'
+import Reanimated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { LEFT_END, LEFT_START, RIGHT_END, RIGHT_START, styles } from './modal-fantasy-start-ofc.styles'
+import { Device } from '@utils'
 import { Portal } from '@gorhom/portal'
 import { getImage, Lotties } from '@assets'
 
@@ -12,60 +12,73 @@ export interface ModalStartFantasyOFCRef {
   hide: () => void
 }
 
+const TimelineDuration = {
+  START: 0,
+  MOVE_SIDE_SCREENS: 300,
+  SCALE_CENTER_SCREEN: 200,
+  HIDE_ALL: 210
+}
+const InterpolationRange = [
+  TimelineDuration.START,
+  TimelineDuration.START + TimelineDuration.MOVE_SIDE_SCREENS,
+  TimelineDuration.START + TimelineDuration.MOVE_SIDE_SCREENS + TimelineDuration.SCALE_CENTER_SCREEN,
+  TimelineDuration.START + TimelineDuration.MOVE_SIDE_SCREENS + TimelineDuration.SCALE_CENTER_SCREEN + TimelineDuration.HIDE_ALL
+]
+
 export const ModalStartFantasyOFC = forwardRef((props, ref: ForwardedRef<ModalStartFantasyOFCRef>) => {
   const fantasyStartModal = useRef(null)
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const [playLottie, setPlayLottie] = useState<boolean>(false)
-  const position = useSharedValue(0, true)
-  const opacity = useSharedValue(0, true)
-  const timeout = useRef(null)
+  const timeline = useSharedValue(0, true)
 
   const leftImageStyle = useAnimatedStyle(() => {
-    const translateX = interpolate(position.value, [0, 1], [-Device.screenWidth / 2, 0])
+    const translateX = interpolate(timeline.value, InterpolationRange, [LEFT_START, LEFT_END, LEFT_END, LEFT_START])
     return {
       transform: [{ translateX }]
     }
   })
 
   const rightImageStyle = useAnimatedStyle(() => {
-    const translateX = interpolate(position.value, [0, 1], [Device.screenWidth, Device.screenWidth / 2])
+    const translateX = interpolate(timeline.value, InterpolationRange, [RIGHT_START, RIGHT_END, RIGHT_END, RIGHT_START])
     return {
-      transform: [
-        { translateX }
-      ]
+      transform: [{ translateX }]
     }
   })
 
   const centerImageStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(timeline.value, InterpolationRange, [0, 0, 1, 0])
+    const scale = interpolate(timeline.value, InterpolationRange, [2, 2, 1, 2])
     return {
-      opacity: opacity.value,
+      opacity,
+      transform: [{ scale }]
     }
   })
 
-  const startAnimation = useRef(async () => {
-    await animateTiming(position, 1, { duration: 300 })
-    await animateTiming(opacity, 1, { duration: 200 })
-    setPlayLottie(true)
-    timeout.current = setTimeout(() => {
-      resetAnimation()
-    }, 2300)
-  }).current
-
-  const resetAnimation = useRef(async () => {
-    animateTiming(opacity, 0, { duration: 150 })
-    await animateTiming(position, 0, { duration: 200 })
-    setPlayLottie(false)
-    hideModal()
-    clearTimeout(timeout.current)
-    timeout.current = null
-  }).current
-
   const hide = useRef(() => {
-    fantasyStartModal?.current?.hide()
+    setIsVisible(false)
   }).current
 
-  const hideModal = useRef(() => {
-    setIsVisible(false)
+  const finishAnimation = useRef(() => {
+    timeline.value = withTiming(InterpolationRange[3], { duration: TimelineDuration.HIDE_ALL }, () => {
+      runOnJS(hide)()
+    })
+  }).current
+
+  const startAnimation = useRef(() => {
+    timeline.value = InterpolationRange[0]
+    timeline.value = withTiming(InterpolationRange[1], { duration: TimelineDuration.MOVE_SIDE_SCREENS }, (finished) => {
+      if (finished) {
+        timeline.value = withTiming(InterpolationRange[2], { duration: TimelineDuration.SCALE_CENTER_SCREEN }, (finishedNew) => {
+          if (finishedNew) {
+            runOnJS(setPlayLottie)(true)
+          } else {
+            runOnJS(finishAnimation)()
+          }
+        })
+      } else {
+        runOnJS(finishAnimation)()
+      }
+    })
   }).current
 
   const show = useRef(() => {
@@ -84,7 +97,7 @@ export const ModalStartFantasyOFC = forwardRef((props, ref: ForwardedRef<ModalSt
       <SwipeModal
         ref={fantasyStartModal}
         isVisible={true}
-        onBackdropPress={hideModal}
+        onBackdropPress={hide}
         showHeader={false}
         tag={'OFC Fantasy Start Modal'}
         modalType={ModalType.NON_ANIMATED}
@@ -93,27 +106,31 @@ export const ModalStartFantasyOFC = forwardRef((props, ref: ForwardedRef<ModalSt
         <View style={styles.Container}>
           <ReanimatedCustomImage
             source={getImage('ofc_fantasy_screen_left')}
-            resizeMode={'stretch'}
+            resizeMode={'cover'}
             style={[styles.LeftImage, leftImageStyle]}
           />
           <ReanimatedCustomImage
             source={getImage('ofc_fantasy_screen_right')}
-            resizeMode={'stretch'}
+            resizeMode={'cover'}
             style={[styles.RightImage, rightImageStyle]}
           />
-          <ReanimatedCustomImage
-            source={getImage('ofc_fantasy_screen_center')}
-            resizeMode={'stretch'}
-            style={[styles.CenterImage, centerImageStyle]}
-          />
-          {playLottie ? (
-            <CustomLottieView
-              source={Lotties.OFCFantasy}
-              loop={false}
-              autoPlay={true}
-              style={styles.LottieView}
+          <Reanimated.View style={centerImageStyle}>
+            <CustomImage
+              source={getImage('ofc_fantasy_screen_center')}
+              resizeMode={'cover'}
+              style={styles.CenterImage}
             />
-          ) : null}
+            {playLottie ? (
+              <CustomLottieView
+                source={Lotties.OFCFantasy}
+                loop={false}
+                autoPlay={true}
+                speed={2}
+                style={styles.LottieView}
+                onAnimationFinish={finishAnimation}
+              />
+            ) : null}
+          </Reanimated.View>
         </View>
       </SwipeModal>
     </Portal>

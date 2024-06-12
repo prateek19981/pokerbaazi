@@ -236,7 +236,7 @@ const getImageResource = (key: ImageType) => {
     case 'ofc_fantasy_screen_center':
       return getSource(require('./ofc/fantasy-start-center-screen.webp'))
     case 'ofc_fantasy_badge':
-      return getSource(require('./ofc/ofc-fantasy-badge.webp'))
+      return getSource(require('./ofc/fantasy-badge/fantasy-badge.webp'))
     case 'image_fantasy_badge_hand_history':
       return getSource(require('./ofc/fantasy-badge.webp'))
     case 'image_ofc_button_cross':
