@@ -475,7 +475,8 @@ export enum TransactionSubType{
   ADJUSTMENT ='Adjustment',
   WINNINGS ='Winnings',
   WITHDRAW = 'Withdraw',
-  WITHDRAW_FEE_REFUND = 'Withdraw_Fee_Refund'
+  WITHDRAW_FEE_REFUND = 'Withdraw_Fee_Refund',
+  OFC = 'ofc'
 }
 export const TransactionsConfig = {
   [TransactionType.ALL]: {

@@ -5,7 +5,7 @@ import { makeStyles } from './cashier-transaction-details.styles'
 import { TransactionDetails } from './components/transaction-details/transaction-details'
 
 import { Lotties } from '@assets'
-import { TransactionType, WITHDRAW_MESSAGES } from '@constants'
+import { TransactionSubType, TransactionType, WITHDRAW_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/core'
 import { DATE_FORMAT, REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, formatDate, trackEventCleverTap } from '@utils'
@@ -248,7 +248,11 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       buyin: transaction?.buyIn?.amount || 0,
       buyout: transaction?.buyOut?.amount || 0,
     })
-    navigation.navigate('DrawerHandHistorySession', { item: { internalRef: transaction.transId, gameType: 'cash' } })
+    if (transaction.subTypeKey === TransactionSubType.OFC) {
+      navigation.navigate('OFPDrawerHandHistorySession', { item: { internalRefNo: transaction.transId, gameType: transaction.fantasyGroup } })
+    } else {
+      navigation.navigate('DrawerHandHistorySession', { item: { internalRef: transaction.transId, gameType: 'cash' } })
+    }
   }
 
   const navigateToAddCash = (couponCode = null, couponMinDeposit = null) => {
