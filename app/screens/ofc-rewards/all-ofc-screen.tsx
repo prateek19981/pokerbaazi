@@ -52,6 +52,18 @@ export const AllOfcScreen = (props) => {
     }
   }
 
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('beforeRemove', e => {
+      e.preventDefault() // Prevent default action
+      unsubscribe() // Unsubscribe the event on first call to prevent infinite loop
+      if (goBackRoute) {
+        navigation.goBack()
+        navigation.navigate(goBackRoute, goBackRouteParams)
+      } else {
+        navigation.goBack()
+      }
+    })
+  }, [])
   const onPressLifetimeCashback = () => {
     trackEventCleverTap(TRACK_EVENTS.OFCM_LIFETIME_CB_CLICKED, store.AuthStore, {
       total_cb_value: promotionsData?.totalCashReward,

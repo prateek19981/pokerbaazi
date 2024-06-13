@@ -98,6 +98,18 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
       navigation.goBack()
     }
   }
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('beforeRemove', e => {
+      e.preventDefault() // Prevent default action
+      unsubscribe() // Unsubscribe the event on first call to prevent infinite loop
+      if (goBackRoute) {
+        navigation.goBack()
+        navigation.navigate(goBackRoute, goBackRouteParams)
+      } else {
+        navigation.goBack()
+      }
+    })
+  }, [])
 
   const startPlayingAction = () => {
     updateShortOnCoinsModal(false)
