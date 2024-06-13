@@ -526,7 +526,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
           if (value === null) return
 
           if (card && value === card.getCard() && card.getVisibility()) {
-            card.setPosition(point, true)
+            card.setPosition(point, !!param.shouldAnimate)
             return
           }
 
@@ -536,9 +536,9 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
           // if card with value already present, then update card position
           if (boards.current[param.seatId][cardIndex]) {
             if (card && pickedCardCells[param.seatId][cardIndex]) {
-              card.setPosition(pickedCardCells[param.seatId][cardIndex], true)
+              card.setPosition(pickedCardCells[param.seatId][cardIndex], !!param.shouldAnimate)
             }
-            boards.current[param.seatId][cardIndex].setPosition(point, true)
+            boards.current[param.seatId][cardIndex].setPosition(point, !!param.shouldAnimate)
             boards.current[param.seatId][index] = boards.current[param.seatId][cardIndex]
             boards.current[param.seatId][cardIndex] = card
             return
@@ -555,7 +555,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
             card.setVisibility(true, true, delay)
           }
 
-          card.setPosition(point, true, delay)
+          card.setPosition(point, !!param.shouldAnimate, delay)
           card.setCard(value)
           setCardDeck(card, frontDeckType, backDeckType)
 
@@ -600,7 +600,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
           card.status = BoardCardStatus.Disabled
           card.setCard(value as CardType)
           card.setVisibility(true, true, delay)
-          card.setPosition(point, true, delay)
+          card.setPosition(point, !!param.shouldAnimate, delay)
           card.setSize(true, point, CardCellType.DISCARDS)
           card.setAngle(0, false)
           setCardDeck(card, frontDeckType, backDeckType)

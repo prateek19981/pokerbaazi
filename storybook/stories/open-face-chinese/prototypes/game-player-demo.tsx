@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { TestButton, TestContainer, UseCase, DeskWrapper } from '../../../views'
+import { DeskWrapper, TestButton, TestContainer, UseCase } from '../../../views'
 import { GamePlayer, GamePlayerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-players/game-players'
 import { GameWinner, GameWinnerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-winner/game-winner'
 import { TOGGLE } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/common/common'
-import { GameTimingsRef, GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
+import { GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
 import { useGamePoints } from '../../../../app/screens/poker-tables/poker-table-view-ofc/import/use-game-points'
 import { RANDOM } from '@baazi-games/rn-utils-reanimated'
 
@@ -58,7 +58,7 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
       <DeskWrapper style={{ height }}>
         <GamePlayer
           position={points.players[0][0]}
-          foulPoint={points.foulStatus[0][0]}
+          initialCellBadgePoint={points.cellBadgeStatus[0][0]}
           key={0}
           seatIndex={0}
           onPress={() => null}
