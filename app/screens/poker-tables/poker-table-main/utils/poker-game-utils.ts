@@ -318,9 +318,12 @@ export const PokerGameUtils = {
     }
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}, modals, infoType: InfoType) => {
+  showInfoPopup: (sharedComponents: SharedComponentsRef, store: any = null, gameState: any = {}, modals, infoType: InfoType) => {
     const buttons: TableInfoButtonInterface[] = []
+    const { isVibrationSelected = false } = store.PokerTables
+    const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
     let note = ''
+    let isMultipleNotes = false
     let description: TableInfoDescritptionInterface[] = []
     let header = ''
     let imageRatio = 1
@@ -374,14 +377,15 @@ export const PokerGameUtils = {
       noteContainerStyle = { marginTop: -16, } as ViewStyle
     } else if (infoType === InfoType.CHIPS_OFFLOADING) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = translate('pokerTable.chipsOffloadNote')
+      note = bottomSheetNote
+      isMultipleNotes = true
       description = [
         {
           image: images['image_transfer_winnings'],
-          text: translate('pokerTable.chipsOffloadDesc').replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
+          text: bottomSheetDesc.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
         },
       ]
-      header = translate('pokerTable.chipsOffloadHeader')
+      header = bottomSheetHeader
       imageRatio = 1
       imageWidth = 35
       imageHeight = 35
@@ -393,6 +397,7 @@ export const PokerGameUtils = {
       description,
       buttons,
       note,
+      isMultipleNotes,
       imageRatio,
       imageWidth,
       loaded: false,

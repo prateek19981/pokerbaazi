@@ -80,6 +80,7 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
   const store = useStores()
   const table = store.PokerTables.activeTable
   const chipsOffloadEnabled = store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled
+  const { transferWinningsHeader, transferWinningsInfo1, transferWinningsInfo2 } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
   const { commonModal } = props.componentsRef
 
   const [isVisible, setIsVisible] = useState(false)
@@ -230,8 +231,8 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
 
   const onWinningsTransferInfoPress = useCallback(() => {
     commonModal?.current?.show({
-      messageComponent: OffloadChipsDescription(data.gameTransferLimit, convertNumberToCommasKLC(data.gameTransferLimit * data.gameBigBlind)),
-      header: translate('pokerTable.transferWinningsHeader'),
+      messageComponent: OffloadChipsDescription(transferWinningsInfo1, transferWinningsInfo2, data.gameTransferLimit, convertNumberToCommasKLC(data.gameTransferLimit * data.gameBigBlind)),
+      header: transferWinningsHeader,
       buttons: [
         { label: 'Okay', handler: () => commonModal?.current?.hide(), customStyle: { backgroundColor: colors.palette.green04 } },
       ],

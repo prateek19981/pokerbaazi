@@ -554,8 +554,6 @@
     "antiBankingInfo": "If you leave the seat and Buyin again within the anti-banking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
     "unfairPolicyHeader": "Unfair gameplay policies",
     "unfairPolicyInfo": "If any user is found colluding, dumping chips or getting involved in any other form of unfair gameplay, their account will be blocked immediately. To know more about our unfair gameplay policies, please visit the FAQ Page.",
-    "transferWinningsHeader": "What is offload chips?",
-    "transferWinningsInfo": "If your stack goes above __WINNINGS_TRANSFER_LIMIT__ Big Blinds (__WINNINGS_TRANSFER_AMOUNT__), you can transfer the extra winnings to your wallet without having to leave seat",
     "rakeInfo": "Rake deducted on this table is inclusive of 18% GST as applicable.",
     "aofHeader": "All-In Or Fold Rules",
     "aofInfo": "Game Rules:\n\n• Your chip-stack will be 'RESET' to the initial buy-in of the table before the start of every hand\n\n• If its less, we will automatically top it up from your cash balance\n\n• If its more, extra chips will be automatically credited to your cash balance\n\n• You can change this behaviour by going to the 'Offload Chips' option in the menu",
@@ -578,9 +576,6 @@
     "bbcGivenHeader": "Bad Beats Given",
     "bbcReceivedHeader": "Bad Beats Received",
     "bbcShowdownHandsHeader": "Showdown Counter",
-    "chipsOffloadHeader": "Offload Chips",
-    "chipsOffloadDesc": "You can now offload chips to your wallet without having to leave the seat, once your stack goes over __TRANSFER_LIMIT__BB",
-    "chipsOffloadNote": "• Your final withdrawable balance will be updated once you leave the table\n• Offloading chips to wallet are subjected to your current table stakes",
     "currentStack": "Current stack",
     "offloadStack": "Stack after offload",
     "offloadNote": "₹__OFFLOAD_AMOUNT__ chips will be removed from your current stack and will be credited to your wallet"

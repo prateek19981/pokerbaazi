@@ -898,7 +898,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
     if (!notesAPIenabled) {
       self.openTables.forEach(table => table.c?.getPlayerNotes())
     } else {
-      const filteredUserIds = force ? userIds : userIds.filter(userId => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId)
+      const filteredUserIds = force ? userIds : userIds.filter(userId => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId && userId !== 0)
       if (filteredUserIds.length) {
         const params = { userId: filteredUserIds }
         const response = yield Api.getPlayerNotes(params)

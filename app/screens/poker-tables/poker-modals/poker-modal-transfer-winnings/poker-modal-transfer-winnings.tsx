@@ -4,7 +4,6 @@ import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, Range
 import { styles } from './poker-modal-transfer-winnings.styles'
 import { View } from 'react-native'
 import { useStores } from '@models'
-import { translate } from '@translate'
 import { Device, convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
 import { ErrorHandler } from '@services'
@@ -33,6 +32,8 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
   const [modalData, setModalData] = useState<TransferDataRef>(initialTransferData)
   const transferWinningsRef = useRef(null)
   const sliderRef = useRef(null)
+
+  const { bottomSheetHeader } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
 
   const getData = (stack) => {
     const table = store.PokerTables.activeTable
@@ -105,7 +106,7 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
             <Icon name='topup' size={24} color={colors.palette.whiteFF} />
             <Icon name='topup-down-arrow' style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
           </View>
-              <CustomFastText style={styles.HeaderText}>{translate('pokerTable.chipsOffloadHeader')}</CustomFastText>
+              <CustomFastText style={styles.HeaderText}>{bottomSheetHeader}</CustomFastText>
           </View>
           <View style={styles.DescriptionBox}>
             <View style={styles.SliderContainer}>
@@ -134,7 +135,7 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
                 onPress={handleTransfer}
                 useRn={true}
             >
-                <CustomFastText style={styles.ButtonText}>{translate('pokerTable.chipsOffloadHeader')}</CustomFastText>
+                <CustomFastText style={styles.ButtonText}>{bottomSheetHeader}</CustomFastText>
             </CustomPressable>
             </View>
           </View>

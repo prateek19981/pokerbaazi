@@ -86,27 +86,46 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NoteContainer: {
+    width: Device.screenWidth,
     flexDirection: 'row',
-    marginHorizontal: 16,
     justifyContent: 'flex-start',
     borderTopWidth: 1,
     borderTopColor: colors.noteSeparatorColor,
-    paddingVertical: 24
+    paddingVertical: 24,
+    paddingHorizontal: 16
   } as ViewStyle,
+
+  MultipleNotesContainer: {
+    paddingHorizontal: 12,
+    flex: 1,
+  } as ViewStyle,
+
+  SingleBulletAndNoteContainer: {
+    flexDirection: 'row',
+    paddingBottom: 4,
+  } as ViewStyle,
+
+  Bullet: {
+    width: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  },
 
   NoteHeading: {
     color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
+    width: 36,
     fontSize: 12,
     lineHeight: 16,
-    flex: 1
+    paddingTop: Device.isAndroid && 2
   } as TextStyle,
 
   Note: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    flex: 7
+    flex: 1,
   } as TextStyle,
 
   ButtonsContainer: {

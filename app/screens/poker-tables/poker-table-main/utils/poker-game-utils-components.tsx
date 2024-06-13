@@ -52,12 +52,12 @@ export const TimeBankInfoRule2 = () => {
   )
 }
 
-export const OffloadChipsDescription = (gameTransferLimit, gameTransferAmount) => {
+export const OffloadChipsDescription = (transferWinningsInfo1, transferWinningsInfo2, gameTransferLimit, gameTransferAmount) => {
   return (
     <CustomFastText style={styles.OffloadDesc}>
-      If your stack goes above
+      {transferWinningsInfo1}
       <CustomFastText style={[styles.OffloadDesc, styles.TextHighlight]}>{` ${gameTransferLimit} Big Blinds `}</CustomFastText>
-      {`(₹${gameTransferAmount}), you can offload all the extra chips to your wallet without having to leave seat`}
+      {`(₹${gameTransferAmount})${transferWinningsInfo2}`}
     </CustomFastText>
   )
 }

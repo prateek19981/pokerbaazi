@@ -33,6 +33,7 @@ export interface TableInfoDataInterface {
   header: string
   headerStyle?: StyleProp<ViewStyle>
   description: TableInfoDescritptionInterface[]
+  isMultipleNotes?: boolean
   note?: string
   noteContainerStyle?: StyleProp<ViewStyle>
   loaded: boolean
@@ -51,6 +52,7 @@ const initialModalData: TableInfoDataInterface = {
   header: '',
   headerStyle: {},
   description: [],
+  isMultipleNotes: false,
   note: '',
   noteContainerStyle: {},
   loaded: false,
@@ -82,6 +84,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     data = {
       header: data.header || 'Info',
       description: data.description || [],
+      isMultipleNotes: data.isMultipleNotes || false,
       note: data.note || '',
       headerBackground: data.headerBackground || '',
       buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
@@ -139,6 +142,8 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     return null
   }
 
+  const notesList = modalData.note.split('\n').map(point => point.trim().replace(/^•\s*/, ''))
+
   return (
     <SwipeModal
       isVisible={true}
@@ -174,7 +179,23 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
         {modalData?.note
           ? <View style={[styles.NoteContainer, modalData.noteContainerStyle]}>
               <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
-              <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
+              {modalData.isMultipleNotes
+                ? (
+                  <View style={styles.MultipleNotesContainer}>
+                    {notesList.map((item, index) => {
+                      return (
+                        <View key={index} style={styles.SingleBulletAndNoteContainer}>
+                          <CustomFastText style={styles.Bullet}>•</CustomFastText>
+                          <CustomFastText style={styles.Note}>{item}</CustomFastText>
+                        </View>
+                      )
+                    })}
+                  </View>
+                  )
+                : (
+                  <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
+                  )
+              }
             </View>
           : null
         }
