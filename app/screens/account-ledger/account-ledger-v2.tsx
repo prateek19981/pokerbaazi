@@ -8,8 +8,9 @@ import { useTheme } from '@theme'
 import { AccountLedgerItem } from './account-ledger-item'
 
 import { makeStyles } from './account-ledger-v2.styles'
-import { addCommasToNumber, images } from '@utils'
+import { addCommasToNumber } from '@utils'
 import { useNavigation } from '@react-navigation/native'
+import { getImage } from '@assets'
 
 const ITEM_HEIGHT = 185
 export const AccountLedger: FunctionComponent = observer(() => {
@@ -59,7 +60,7 @@ export const AccountLedger: FunctionComponent = observer(() => {
       </>
     ) : (
       <CustomTouchableOpacity onPress={handleResetNavigation} style={styles.TDSAlertRow}>
-        <CustomImage source={images['image_tds_applicable']} style={styles.CardIconOffset} />
+        <CustomImage source={getImage('image_tds_applicable')} style={styles.CardIconOffset} />
         <View style={styles.ButtonTextContainer}>
           <CustomText style={styles.OtherGreyStaticText}>Auto TDS Deduction</CustomText>
           <CustomText style={styles.OtherGreySubText}>

@@ -20,13 +20,13 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 
-import CoinsAccumulated from './assets/coins-accumulated.svg'
 import { DATE_FILTERS } from '../cashier-coins-enquiry-filter-modal/filters'
 import { CashierCoinsEnquiryFilterModal } from '../cashier-coins-enquiry-filter-modal'
 
 import { makeStyles } from './cashier-coins-enquiry.styles'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
+import { SVGS, getImage } from '@assets'
 
 const CashierCoinsEnquiryComponent = observer(() => {
   const { colors, isDark } = useTheme()
@@ -79,7 +79,7 @@ const CashierCoinsEnquiryComponent = observer(() => {
         <View>
           <View style={styles.DateSectionContainer}>
             <CustomTouchableOpacity style={styles.FilterIconContainer} onPress={onViewAllFiltersPress} >
-              <CustomImage source={images['filter_icon']} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
+              <CustomImage source={getImage('filter_icon')} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
               <CustomText style={styles.FilterText}>Filter</CustomText>
             </CustomTouchableOpacity>
             <View style={styles.DateSeparator}/>
@@ -110,7 +110,7 @@ const CashierCoinsEnquiryComponent = observer(() => {
                   {
                     totalCoins ? (
                       <>
-                        <CoinsAccumulated style={styles.CoinsIcon} />
+                        <SVGS.CoinsAccumulated style={styles.CoinsIcon} />
                         <CustomText style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</CustomText>
                         <CustomText style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</CustomText>
                         <AnimatedNumber

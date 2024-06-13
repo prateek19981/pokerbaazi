@@ -9,6 +9,7 @@ import { translate } from '@translate'
 import { View } from 'react-native'
 import { TourneyMessageInterface } from '@baazi-games/connector-services'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { getImage } from '@assets'
 
 export interface TourneyMessageDataInterface {
   messageId: number
@@ -59,7 +60,7 @@ const getHeaderImage = (messageId: number) => {
       return images.image_deal_icon
     }
     default: {
-      return images.image_info
+      return getImage('image_info')
     }
   }
 }

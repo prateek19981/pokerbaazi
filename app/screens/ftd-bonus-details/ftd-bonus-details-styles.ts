@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -30,21 +30,6 @@ export const styles = StyleSheet.create({
   ListFooter: {
     top: -1,
     backgroundColor: colors.palette.white,
-  },
-  ProgressButtonContainer: {
-    marginHorizontal: 32,
-    marginVertical: 16,
-    paddingVertical: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-    backgroundColor: colors.palette.green22,
-  },
-  ProgressButtonText: {
-    color: colors.palette.white,
-    fontSize: 14,
-    lineHeight: 16,
-    fontFamily: fonts.medium,
   },
 
   FlatList: {

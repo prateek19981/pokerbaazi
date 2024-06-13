@@ -13,6 +13,7 @@ import { PersonalisedTargetsRecentClaimsFilterModal } from '../personalised-targ
 import { PersonalisedTargetRecentClaimHeader } from '../personalised-target-summary/components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
 
 import { makeStyles } from './personalised-targets-recent-claims.styles'
+import { getImage } from '@assets'
 
 interface PersonalisedTargetsRecentClaimsProps { }
 
@@ -82,7 +83,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
       <View style={styles.InnerContainer}>
 
         <CustomTouchableOpacity onPress={onViewAllFiltersPress} style={styles.FilterIconContainer}>
-          <CustomImage source={images.filter_icon} tintColor={colors.palette.greyA6A} style={styles.FilterIcon} resizeMode={'contain'} />
+          <CustomImage source={getImage('filter_icon')} tintColor={colors.palette.greyA6A} style={styles.FilterIcon} resizeMode={'contain'} />
           <CustomText style={styles.FilterText}>{translate('personalisedTarget.filter')}</CustomText>
         </CustomTouchableOpacity>
 

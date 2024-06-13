@@ -3,9 +3,8 @@ import { View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 
-import IncreaseLimitIcon from '../../assets/decrease-limit-popup.svg'
-
 import { styles } from './modal.styles'
+import { SVGS } from '@assets'
 
 const DEFAULT_STR = {
   title: 'Increase Deposit Limits',
@@ -45,7 +44,7 @@ export const Modal = memo(forwardRef((props: ModalProps, ref) => {
     >
       <View style={styles.Container} >
         <View style={styles.AlertIconContainer}>
-          <IncreaseLimitIcon height={70} width={70} />
+          <SVGS.IncreaseLimitIcon height={70} width={70} />
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>

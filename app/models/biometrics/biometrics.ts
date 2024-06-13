@@ -1,6 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
+import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS } from '@utils'
+import { getImage } from '@assets'
 import { SnackbarStatus } from '@constants'
 import { BottomSheetDialogFooterButtonsInterface, BottomSheetDialogProps } from '@components'
 import { translate } from '@translate'
@@ -71,7 +72,7 @@ const biometricsActions = (self) => ({
       const data: BottomSheetDialogProps = {
         header: translate('commonMessages.biometricDialogHeader'),
         message: translate('commonMessages.biometricDialogMessage'),
-        imageSource: images.image_biometric,
+        imageSource: getImage('image_biometric'),
         children: null,
         enableDynamicSizing: true,
         footerButtons,

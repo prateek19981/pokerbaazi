@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomText, ProgressBar, Tooltip } from '@components'
-import { addCommasToNumber, Device, fixedToDecimal, images } from '@utils'
+import { addCommasToNumber, Device, fixedToDecimal } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { styles } from './ftd-bonus-progress-styles'
+import { getImage } from '@assets'
 
 type Props = {
   totalEligible: number | undefined
@@ -55,7 +56,7 @@ export const FTDBonusProgress = (props: Props) => {
             width={customProps.dropDownWidth}
             toggleOnPress={true}
           >
-            <CustomImage style={styles.InfoIconImage} source={images['image_info']} />
+            <CustomImage style={styles.InfoIconImage} source={getImage('image_info')} />
           </Tooltip>
         </View>
       </View>
@@ -74,7 +75,7 @@ export const FTDBonusProgress = (props: Props) => {
             width={customProps.dropDownWidth}
             toggleOnPress={true}
           >
-            <CustomImage style={styles.InfoIconImage} source={images['image_info']} />
+            <CustomImage style={styles.InfoIconImage} source={getImage('image_info')} />
           </Tooltip>
         </View>
       </View>

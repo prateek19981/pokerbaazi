@@ -17,10 +17,9 @@ import {
   Tooltip,
 } from '@components'
 import { useTheme } from '@theme'
-import { APP_REVIEW_MODULES, AppReview, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device, images } from '@utils'
+import { APP_REVIEW_MODULES, AppReview, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device } from '@utils'
+import { getImage, SVGS } from '@assets'
 import { useStores } from '@models'
-
-import TwoFAIcon from './assets/two-fa.svg'
 
 import { makeStyles } from './drawer-account-security.styles'
 import { REVIEW_POKER_SEGMENT } from '@constants'
@@ -163,7 +162,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
                       onPress={() => navigation.navigate('DrawerChangePassword')}
                     >
                       <View style={styles.ContentsPassword}>
-                        <CustomImage source={images['image_password']} height={24} width={24}/>
+                        <CustomImage source={getImage('image_password')} height={24} width={24}/>
                         <CustomText style={styles.TextPassword}>Change Password</CustomText>
                       </View>
                       <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
@@ -174,7 +173,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
               <CustomShadowedView>
                 <CustomTouchableOpacity style={styles.Card} onPress={onToggleSwitchHandler}>
                   <View style={styles.ContentsPassword}>
-                    <TwoFAIcon />
+                    <SVGS.TwoFAIcon />
                     <CustomText style={styles.TextPassword}>Two Factor Authentication</CustomText>
                   </View>
                   <Switch disabled={true} value={twoStepStatus === 2} />
@@ -184,7 +183,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
                 ? <CustomShadowedView>
                     <CustomTouchableOpacity style={styles.Card} onPress={() => onToggleBiometrics(!hasUserEnrolledForBiometrics) }>
                       <View style={styles.ContentsPassword}>
-                        <CustomImage source={images.image_biometric} height={24} width={24}/>
+                        <CustomImage source={getImage('image_biometric')} height={24} width={24}/>
                         <CustomText style={styles.TextPassword}>Biometric Authentication</CustomText>
                       </View>
                       <Switch disabled={true} value={hasUserEnrolledForBiometrics} />

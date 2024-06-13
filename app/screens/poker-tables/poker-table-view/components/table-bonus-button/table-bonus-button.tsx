@@ -3,13 +3,13 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { images } from '@utils'
 import { useStores } from '@models'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './table-bonus-button-styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { getImage } from '@assets'
 
 interface TableFTDBonusButtonProps {
   table: PokerTableView
@@ -35,7 +35,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
   } else {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
-        <CustomImage source={images['released_bonus']} style={styles.BonusIcon} />
+        <CustomImage source={getImage('released_bonus')} style={styles.BonusIcon} />
       </CustomTouchableOpacity>
     )
   }

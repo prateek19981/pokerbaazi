@@ -2,12 +2,13 @@ import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastText, CustomImage, CustomTouchableOpacity, RangeSlider, SliderType, Switch, Tooltip } from '@components'
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './setting-item.style'
 import { ISectionParams } from '../create-table/create-table'
 import { ScrollView } from 'react-native-gesture-handler'
+import { getImage } from '@assets'
 
 interface SettingItemProps {
     item: ISectionParams
@@ -142,7 +143,7 @@ const SettingItemComponent: React.FunctionComponent<SettingItemProps> = (props: 
                   height={100}
                   width={260}
                 >
-                  <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                  <CustomImage style={styles.InfoIcon} source={getImage('image_info')} />
                 </Tooltip>
                 )
               : null

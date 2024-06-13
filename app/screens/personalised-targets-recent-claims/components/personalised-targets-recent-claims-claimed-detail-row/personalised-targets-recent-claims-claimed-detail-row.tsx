@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
@@ -10,6 +10,7 @@ import { useStores } from '@models'
 
 import { makeStyles } from './personalised-targets-recent-claims-claimed-detail-row.styles'
 import { translate } from '@translate'
+import { getImage } from '@assets'
 
 export interface PersonalisedTargetClaimedDetailRowProps {
   claimDate: string
@@ -47,7 +48,7 @@ const PrizeView = ({ prize, styles, onPress }) => {
   return (
     <CustomTouchableOpacity style={styles.PrizeViewContainer} onPress={onPressTournament} disabled={!isTournament}>
       <CustomText style={styles.PrizeValue}>{getPrizeString(type, value)}</CustomText>
-      {isTournament ? <CustomImage style={styles.InfoIcon} source={images.image_info} /> : null}
+      {isTournament ? <CustomImage style={styles.InfoIcon} source={getImage('image_info')} /> : null}
     </CustomTouchableOpacity>
   )
 }

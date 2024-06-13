@@ -23,7 +23,6 @@ import {
   addCommasToNumber,
   convertNumberToCommasKLC,
   fixedToDecimal,
-  images,
   trackCustomEventFirebase,
   trackEventCleverTap,
   TRACK_EVENTS,
@@ -92,6 +91,7 @@ import { PaymentModes } from './components/FTW/payment-modes/payment-modes'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
 import ErrorInfoIcon from './assets/error-info-icon.svg'
 import { translate } from '@translate'
+import { getImage } from '@assets'
 
 const screenId = 'Withdraw.main'
 
@@ -509,7 +509,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     if (!amountToBeDeducted || isDeducted) return null
     return (
       <CustomTouchableOpacity onPress={() => navigation.navigate('TaxLedgerReset')} style={styles.TDSAlertRow}>
-        <CustomImage source={images['image_tds_applicable']} style={styles.CardIconOffset} />
+        <CustomImage source={getImage('image_tds_applicable')} style={styles.CardIconOffset} />
         <View style={styles.TdsButtonTextContainer}>
           <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
           <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
@@ -959,7 +959,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               })}
             </CustomView>
 
-            <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
+            <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
           </CustomScrollView>
         </>
       )}

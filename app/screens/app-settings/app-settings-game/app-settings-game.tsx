@@ -8,8 +8,9 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './app-settings-game.styles'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { BUY_IN_OPTIONS, initialBuyInPreferences } from '../../../models/poker-tables'
+import { getImage } from '@assets'
 
 interface AppSettingsGameProps {}
 
@@ -24,7 +25,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
   const initialDefaultBuyInValue = useRef(buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct).current
   const { defaultBuyinEnabled, autoTopUpEnabled } = store.AppStaticConfigStore.gameSettingsConfig
   const [sliderWidth, setSliderWidth] = useState<number>(0)
-  const [_, refresh] = useState<boolean>(false)
+  const [, refresh] = useState<boolean>(false)
 
   const onToggleSwitchHandler = async (value, item) => {
     const index = settingOptions.findIndex(settingsItem => item.title === settingsItem.title)
@@ -128,7 +129,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
                 onOpen={() => handleInfoTrackEvents(isDefaultBuyIn)}
                 popover={<CustomText style={styles.InfoText}>{infoText}</CustomText>}
               >
-                <CustomImage style={styles.BuyInPreferenceInfoIcon} source={images['image_info']} />
+                <CustomImage style={styles.BuyInPreferenceInfoIcon} source={getImage('image_info')} />
               </Tooltip>
             </View>
             <Switch

@@ -4,12 +4,13 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { BonusType } from '@constants'
 
 import { makeStyles } from './cashier-gift-card.styles'
+import { getImage } from '@assets'
 
 const screenId = 'CashierGiftCard'
 
@@ -83,7 +84,7 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
         </View>
       </CardView>
       <View style={styles.GiftCardImgContainer}>
-        <CustomImage source={images['image_gift_card']} style={styles.GiftCardImg} />
+        <CustomImage source={getImage('image_gift_card')} style={styles.GiftCardImg} />
       </View>
       <View style={styles.Footer}>
         <CustomTouchableOpacity

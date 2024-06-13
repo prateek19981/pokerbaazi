@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CircularProgress, CustomButton, CustomHorizontalList, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon, LoadProgress, ScreenHeader, SwipeModal, TinyCarouselReanimated } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
@@ -32,7 +32,7 @@ import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { PaymentTextInput } from './components/payment-text-input'
 import { ZoomIn } from 'react-native-reanimated'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 import { translate } from '@translate'
 
 const ScreenId = 'Cashier.AddCash'
@@ -357,7 +357,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
 
   const [promoCards, setPromoCards] = useState(featuredPromoCards)
   const [paymentMode, setPaymentMode] = useState(null)
-  const [paymentModeDeatils, setPaymentModeDeatils] = useState(null)
+  const [, setPaymentModeDeatils] = useState(null)
   const [paymentModeKey, setPaymentModeKey] = useState(null)
   const [gatewayFeeComponent, setGatewayFeeComponent] = useState({})
 
@@ -625,7 +625,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     if (!amountToBeDeducted || isDeducted) return null
     return (
       <CustomTouchableOpacity onPress={() => navigation.navigate('TaxLedgerReset')} style={styles.TDSAlertRow}>
-        <CustomImage source={images['image_tds_applicable']} style={styles.TdsCardIconOffset} />
+        <CustomImage source={getImage('image_tds_applicable')} style={styles.TdsCardIconOffset} />
         <View style={styles.TdsButtonTextContainer}>
           <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
           <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
@@ -740,7 +740,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           <CustomText style={styles.PaySecurelyText}>{'PAY SECURELY USING'}</CustomText>
           {isDark ? <PaymentMethodsDark /> : <PaymentMethods />}
         </CustomView>
-        <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
+        <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage}/>
       </CustomView>
     </ScrollView>
 

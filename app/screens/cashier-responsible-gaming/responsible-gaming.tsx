@@ -10,7 +10,6 @@ import { DIALOG_STATE } from '@constants'
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 import { makeStyles } from './responsible-gaming.styles'
 import { selfExclusionScreenId } from './components/self-exclusion/self-exclusion'
-import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 const screenId = 'ResponsibleGaming'
 

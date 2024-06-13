@@ -8,6 +8,7 @@ import { useTheme } from '@theme'
 import { makeStyles, ARROW_SIZE, TOOLTIP_WIDTH } from '../details/details.styles'
 import { observer } from 'mobx-react-lite'
 import { View, ViewStyle } from 'react-native'
+import { getImage } from '@assets'
 
 export interface BuyInProps {
   tourneyDetails: any
@@ -107,7 +108,7 @@ export const BuyIn: React.FunctionComponent<BuyInProps> = observer((props) => {
         </View>
         <View style={[styles.RowContainerCentered, styles.MainContainerLabel]}>
           <CustomText style={[styles.TextMinion, styles.TextMinionMainLabel]}>{translate('tourney.buyIn')}</CustomText>
-          {!isEntryTicket ? <CustomImage style={styles.InfoIcon} source={images['image_info']} /> : null}
+          {!isEntryTicket ? <CustomImage style={styles.InfoIcon} source={getImage('image_info')} /> : null}
         </View>
       </CustomTouchableOpacity>
       <BuyInBreakup />

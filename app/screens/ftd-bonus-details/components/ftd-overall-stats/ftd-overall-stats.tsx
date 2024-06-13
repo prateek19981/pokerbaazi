@@ -5,6 +5,7 @@ import { CustomImage, CustomText } from '@components'
 import { addCommasToNumber, DATE_FORMAT, fixedToDecimal, formatDate, images } from '@utils'
 
 import { styles } from './ftd-overall-stats-styles'
+import { getImage } from '@assets'
 
 type Props = {
   expiringOn: string | undefined
@@ -16,7 +17,7 @@ export const FTDOverallStats = (props: Props) => {
   return (
     <View style={styles.Container}>
       <View>
-        <CustomImage source={images['released_bonus']} style={styles.ImageContainer} />
+        <CustomImage source={getImage('released_bonus')} style={styles.ImageContainer} />
       </View>
       <View style={styles.ContentContainer}>
         <CustomText style={styles.UnlockedText}>

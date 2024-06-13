@@ -15,14 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 11
   } as ViewStyle,
 
-  CView: {
-    // flex: 1,
-    // paddingHorizontal: 14,
-    // paddingTop: 10,
-    // paddingBottom: 20,
-    // marginHorizontal: 15,
-    // marginTop: 11
-  } as ViewStyle,
+  CView: {} as ViewStyle,
 
   PickerStyle: {
     borderBottomWidth: 1,
@@ -39,15 +32,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0
-  } as ViewStyle,
-
-  InputContainerText: {
-    // borderWidth:1, borderColor: 'red',
-  } as ViewStyle,
-
-  InputContainerStyle: {
-    // borderWidth:1, borderColor: 'red',
-    margin: 0,
   } as ViewStyle,
 
   Button: {

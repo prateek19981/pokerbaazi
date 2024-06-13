@@ -11,6 +11,23 @@ import PBSupport from './pb-support.svg'
 import AlertIcon from './alert-icon.svg'
 import Cancel from './cancel.svg'
 import WarningIcon from './warning-icon.svg'
+import RedeemIcon from './redeem.svg'
+import ReferralIcon from './referral.svg'
+import ResponsibleGaming from './responsible-gaming.svg'
+import AccountSecurity from './account-security.svg'
+import CoinEnquiry from './coin-enquiry.svg'
+import OffersIcon from './offers.svg'
+import BonusEnquiry from './bonus-enquiry.svg'
+import MyTransactionsIcon from './my-transactions.svg'
+import FaqIcon from './faq.svg'
+import TdsCertificate from './tds-certificate.svg'
+import CashIcon from './cash.svg'
+import CoinIcon from './coin.svg'
+import GreenCouponTag from './green-coupon-tag.svg'
+import OrangeCouponTag from './orange-coupon-tag.svg'
+import CoinsAccumulated from './coins-accumulated.svg'
+import TwoFAIcon from './two-fa.svg'
+import IncreaseLimitIcon from './decrease-limit-popup.svg'
 
 export const SVGS = {
   ArrowLongRight,
@@ -26,4 +43,21 @@ export const SVGS = {
   AlertIcon,
   Cancel,
   WarningIcon,
+  AccountSecurity,
+  BonusEnquiry,
+  CoinEnquiry,
+  FaqIcon,
+  MyTransactionsIcon,
+  OffersIcon,
+  RedeemIcon,
+  ReferralIcon,
+  ResponsibleGaming,
+  TdsCertificate,
+  CashIcon,
+  CoinIcon,
+  GreenCouponTag,
+  OrangeCouponTag,
+  CoinsAccumulated,
+  TwoFAIcon,
+  IncreaseLimitIcon,
 }

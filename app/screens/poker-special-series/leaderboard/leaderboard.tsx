@@ -11,6 +11,7 @@ import { AnimatedButton } from './components/animated-button/animated-button'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 import { styles } from './leaderboard.style'
+import { getImage } from '@assets'
 
 const badgesIndexImages = {
   0: images['image_leaderboard_badge_one'],
@@ -51,7 +52,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               : <CustomText style={styles.Rank}>#{item.rank}</CustomText>
             }
             <View style={styles.CashGameView}>
-              {!isNaN && <CustomImage style={styles.CashGameIcon} source={images['image_cash_games_buyIn_icon']} />}
+              {!isNaN && <CustomImage style={styles.CashGameIcon} source={getImage('image_cash_games_buyIn_icon')} />}
               <CustomText style={styles.Rank}>
                 {isNaN ? item.prize : '\u20B9' + convertNumberToCommasKLC(item.prize)}
               </CustomText>

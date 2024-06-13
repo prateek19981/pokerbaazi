@@ -20,6 +20,7 @@ import { translate } from '@translate'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './cashier-main.styles'
+import { getImage } from '@assets'
 
 export interface CashierMainFreeProps {}
 
@@ -98,7 +99,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
         <View>
           <CustomText style={styles.TotalBalanceLabel}>Practice Chips</CustomText>
           <View style={styles.TotalBalanceContainer}>
-            <CustomImage style={styles.BuyInIcon} source={images['image_chip']} />
+            <CustomImage style={styles.BuyInIcon} source={getImage('image_chip')} />
             <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(practiceChips, false, true)}`}</CustomText>
           </View>
         </View>
@@ -162,7 +163,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
               }
               <OtherBalanceSection/>
               <HowToPlayTile source={'FREE_APP_CASHIER'}/>
-              { playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/> }
+              { playStoreHideDetails ? null : <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage}/> }
               <View style={styles.PaddingBottom} />
             </ScrollView>
             )

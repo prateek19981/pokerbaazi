@@ -12,6 +12,7 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import { makeStyles } from './username-update-modal.styles'
+import { getImage } from '@assets'
 
 export const UsernameUpdateModal = observer(() => {
   const store = useStores()
@@ -106,7 +107,7 @@ export const UsernameUpdateModal = observer(() => {
             <CustomText style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</CustomText>
           </View>
           <View style={styles.NoteContainer}>
-            <CustomImage source={images['image_info']} style={styles.NoteImage} />
+            <CustomImage source={getImage('image_info')} style={styles.NoteImage} />
             <CustomText style={styles.NoteText}>
               Please note that you can change your username only once. New username will be updated in your next table session.
             </CustomText>

@@ -1,19 +1,17 @@
-import React, { memo, useCallback, useEffect } from 'react'
-import { Keyboard, Platform, View } from 'react-native'
+import React, { useCallback, useEffect } from 'react'
+import { Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
 import {
-  BetterInput,
-  CardView,
-  CustomKeyboardAvoidingView,
-  CustomShadowedView,
-  CustomText,
-  CustomTouchableOpacity,
-  Icon,
-  LoadProgress,
-} from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+  cooldownDaysCalculator,
+  Device,
+  openResponsibleGamingTermsAndConditions,
+  ScrollView,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
@@ -31,77 +29,10 @@ import {
 import { makeStyles } from './deposit-limit.styles'
 import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up/deposit-limit-changes-pop-up'
 import { translate } from '@translate'
+import { ListItem } from '../list-item'
 
 const screenId = 'ResponsibleGaming.DepositLimit'
-
 export interface DepositLimitProps {}
-
-const ResponsibleGamingInput = (props) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const { editText, value, onChangeText, maxLength, amount } = props
-  if (editText) {
-    return (
-      <BetterInput
-        style={styles.InputContainerText}
-        containerStyle={styles.InputContainerStyle}
-        descriptiveText={''}
-        maxLength={maxLength}
-        returnKeyType={'done'}
-        keyboardType={'numeric'}
-        value={value}
-        onChangeText={text => {
-          if (/^\d*$/.test(text)) { onChangeText(text) }
-        }}
-        onSubmitEditing={Keyboard.dismiss}
-      />
-    )
-  } else {
-    return (
-      <CustomText style={styles.InputContainerText}>{amount ? convertNumberToCommasKLC(value, false, true) : value}</CustomText>
-    )
-  }
-}
-
-interface ListItemProps {
-  title: any,
-  fields: any
-}
-
-const ListItem = memo((props: ListItemProps) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const { title = '', fields = [] } = props || {}
-  return (
-    <CustomShadowedView style={styles.CardWrapper}>
-      <CustomText style={styles.CardHeaderText}>{title}</CustomText>
-      <View style={styles.CardInner}>
-        {fields.map(({ header = '', description = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
-          return (
-            <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
-              <View key={`${index}`} style={styles.CardItemContainer}>
-                <View style={styles.FieldTextWrapper}>
-                  <CustomText style={styles.TransText}>{header}</CustomText>
-                  <CustomText style={styles.DescText}>{description}</CustomText>
-                </View>
-                <View style={styles.RowCenter}>
-                  {amount && !!value && !editable && <CustomText style={styles.InputContainerText}>{'\u20B9'}</CustomText>}
-                  <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
-                </View>
-              </View>
-              {!!errorText && editable && (<View style={styles.ErrorContainer}>
-                <CustomText numberOfLines={1} style={styles.ErrorText}>{errorText}</CustomText>
-              </View>)}
-            </View>
-          )
-        })}
-      </View>
-    </CustomShadowedView>
-  )
-})
-
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)

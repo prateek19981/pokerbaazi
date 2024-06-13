@@ -154,6 +154,10 @@ export const Lotties = {
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },
   OfcConfettie: require('./json/ofc-confetti.json'),
+
+  CoinAnimation: require('./json/coin-animation.json'),
+  LoaderDots: require('./json/loader-dots.json'),
+  StarBlink: require('./json/star-blink.json'),
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => {

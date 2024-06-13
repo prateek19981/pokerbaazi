@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { BonusTimer, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, Icon } from '@components'
 
-import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -12,6 +12,7 @@ import { SectionCardProps } from './cashier-other-item.props'
 import { makeStyles } from './cashier-other-item.styles'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
+import { getImage } from '@assets'
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
@@ -31,14 +32,12 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   }
   ).current
 
+  const iconName: any = `${icon}${isDark ? '_dark' : ''}`
   return (
     <CustomShadowedView>
       <Container testID={testID} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
         <View style={styles.Row}>
-          {/* <View style={styles.CardIconOffsetContainer}> */}
-            {icon && <CustomImage source={isDark ? images[icon + '_dark'] : images[icon]} style={styles.CardIconOffset} />}
-          {/* {Icon1 && <Icon1 stroke={isDark ? colors.palette.white : colors.palette.blue67} />} */}
-        {/* </View> */}
+            {icon && <CustomImage source={getImage(iconName)} style={styles.CardIconOffset} />}
 
         <View style={styles.ButtonTextContainer}>
           <CustomText style={styles.OtherGreyStaticText}>{title}</CustomText>

@@ -19,6 +19,7 @@ import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { makeStyles } from './cashier-withdraw-funds.styles'
 import { WithdrawBreakupModal } from './components/withdraw-breakup-modal'
+import { getImage } from '@assets'
 
 const screenId = 'Withdraw.main'
 
@@ -483,7 +484,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const WithdrawFeeAlert = () => (
     <View style={styles.FeeAlertContainer}>
       <View style={styles.AlertContainer}>
-        <CustomImage source={images['image_info']} tintColor={isDark ? colors.palette.red : colors.palette.red} style={styles.AlertImage} />
+        <CustomImage source={getImage('image_info')} tintColor={isDark ? colors.palette.red : colors.palette.red} style={styles.AlertImage} />
         <CustomText style={styles.AlertText}>{`${feePercentage}% Withdrawal fee applicable`}</CustomText>
       </View>
       <View style={styles.RemoveFeeContainer}>

@@ -1,1 +1,1 @@
-export * from './offer-list-item-new-v2'
+export * from './offer-list-item-new'

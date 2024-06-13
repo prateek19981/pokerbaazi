@@ -1,6 +1,54 @@
 import { getSource } from '@baazi-games/rn-utils-images'
 
 export const AllImages = [
+  'image_cash_games_buyIn_icon',
+  'image_chip',
+  'image_info',
+  'releasable_deposit',
+  'releasable_bonus',
+  'image_tds_applicable',
+  'image_transactions',
+  'image_bonus',
+  'image_lock',
+  'image_offers',
+  'image_coins_summary',
+  'image_account_security',
+  'image_cashier_footer',
+  'image_tds_certificate',
+  'image_redeem_gift_card',
+  'post_signup_bonus_icon',
+  'image_cashier_faq',
+  'image_cashier_wallet',
+  'image_deposit_arrow',
+  'image_withdraw_arrow',
+  'image_rewards_gift',
+  'image_unused_balance',
+  'image_rewards_balance',
+  'image_practice_chips',
+  'image_locked_balance',
+  'image_releasable_balance',
+  'image_withdrawable_balance',
+  'image_unused_balance_dark',
+  'image_rewards_balance_dark',
+  'image_practice_chips_dark',
+  'image_locked_balance_dark',
+  'image_withdrawable_balance_dark',
+  'image_releasable_balance_dark',
+  'tick_green',
+  'image_divider',
+  'filter_icon',
+  'image_password',
+  'image_biometric',
+  'claimed_bg_confetti',
+  'released_bonus',
+  'image_bonus_blinds',
+  'bonus_claimed_icon',
+  'bonus_claimed_text',
+  'bonus_ledger_header_icon',
+  'casino_chip',
+  'image_bonus_money',
+  'image_bonus_released',
+  'image_gift_card',
   // BBC RunMeter Images
   'bbc_very_cold',
   'bbc_cold',
@@ -277,6 +325,56 @@ const getImageResource = (key: ImageType) => {
     case 'pineapple': return getSource(require("./ofc/pineapple.webp"))
     case 'ofp_reward_block': return getSource(require("./ofc/ofp-rewards-block.webp"))
     case 'arrow_send': return getSource(require("./ofc/send.webp"))
+
+    case 'image_cash_games_buyIn_icon': return getSource(require('./wallet/cash-games-buy-in-icon.webp'))
+    case 'image_chip': return getSource(require('./wallet/chip.webp'))
+    case 'image_info': return getSource(require('./wallet/info.webp'))
+    case 'releasable_deposit': return getSource(require('./wallet/deposit.webp'))
+    case 'releasable_bonus': return getSource(require('./wallet/releasable-bonus-title.webp'))
+    case 'image_tds_applicable': return getSource(require('./wallet/other-sections/tds-applicable.webp'))
+    case 'image_transactions': return getSource(require('./wallet/other-sections/my-transactions.webp'))
+    case 'image_bonus': return getSource(require('./wallet/other-sections/bonus-enquiry.webp'))
+    case 'image_lock': return getSource(require('./wallet/other-sections/responsible-gaming.webp'))
+    case 'image_offers': return getSource(require('./wallet/other-sections/offers.webp'))
+    case 'image_coins_summary': return getSource(require('./wallet/other-sections/coin-enquiry.webp'))
+    case 'image_account_security': return getSource(require('./wallet/other-sections/account-security.webp'))
+    case 'image_cashier_footer': return getSource(require('./wallet/cashier-footer.webp'))
+    case 'image_tds_certificate': return getSource(require('./wallet/other-sections/tds-certificate.webp'))
+    case 'image_redeem_gift_card': return getSource(require('./wallet/other-sections/redeem.webp'))
+    case 'post_signup_bonus_icon': return getSource(require('./wallet/other-sections/referral.webp'))
+    case 'image_cashier_faq': return getSource(require('./wallet/other-sections/faq.webp'))
+    case 'image_cashier_wallet': return getSource(require('./wallet/cashier-wallet.webp'))
+    case 'image_deposit_arrow': return getSource(require('./wallet/deposit-arrow.webp'))
+    case 'image_withdraw_arrow': return getSource(require('./wallet/withdraw-arrow.webp'))
+    case 'image_rewards_gift': return getSource(require('./wallet/rewards-gift.webp'))
+    case 'image_unused_balance': return getSource(require('./wallet/unused-balance.webp'))
+    case 'image_rewards_balance': return getSource(require('./wallet/rewards-balance.webp'))
+    case 'image_practice_chips': return getSource(require('./wallet/practice-chips.webp'))
+    case 'image_locked_balance': return getSource(require('./wallet/locked-balance.webp'))
+    case 'image_releasable_balance': return getSource(require('./wallet/releasable-bonus.webp'))
+    case 'image_withdrawable_balance': return getSource(require('./wallet/withdrawable-balance.webp'))
+    case 'image_unused_balance_dark': return getSource(require('./wallet/unused-balance-dark.webp'))
+    case 'image_rewards_balance_dark': return getSource(require('./wallet/rewards-balance-dark.webp'))
+    case 'image_practice_chips_dark': return getSource(require('./wallet/practice-chips-dark.webp'))
+    case 'image_locked_balance_dark': return getSource(require('./wallet/locked-balance-dark.webp'))
+    case 'image_withdrawable_balance_dark': return getSource(require('./wallet/withdrawable-balance-dark.webp'))
+    case 'image_releasable_balance_dark': return getSource(require('./wallet/releasable-bonus-dark.webp'))
+    case 'tick_green': return getSource(require('./wallet/tick-green.webp'))
+    case 'image_divider': return getSource(require('./wallet/divider.webp'))
+    case 'filter_icon': return getSource(require('./wallet/filter.webp'))
+    case 'image_password': return getSource(require('./account-security/password.webp'))
+    case 'image_biometric': return getSource(require('./account-security/biometric-security.webp'))
+    case 'image_bonus_blinds': return getSource(require('./ftd-bonus-details/blinds.webp'))
+    case 'image_bonus_money': return getSource(require('./ftd-bonus-details/money.webp'))
+    case 'image_bonus_released': return getSource(require('./ftd-bonus-details/released.webp'))
+    case 'claimed_bg_confetti': return getSource(require('./ftd-bonus-details/Confetti.webp'))
+    case 'released_bonus': return getSource(require('./ftd-bonus-details/bonus-released.webp'))
+    case 'bonus_claimed_icon': return getSource(require('./ftd-bonus-details/bonus-claimed-icon.webp'))
+    case 'bonus_claimed_text': return getSource(require('./ftd-bonus-details/bonus-claimed-text.webp'))
+    case 'bonus_ledger_header_icon': return getSource(require('./ftd-bonus-details/bonus-ledger-header-icon.webp'))
+    case 'casino_chip': return getSource(require('./ftd-bonus-details/casino-chip.webp'))
+    case 'image_gift_card': return getSource(require('./wallet/gift-card.webp'))
+
     default:
       return null
   }

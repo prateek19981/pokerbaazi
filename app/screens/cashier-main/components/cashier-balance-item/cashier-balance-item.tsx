@@ -2,12 +2,13 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 
 import { CashierBalanceItemProps } from './cashier-balance-item.props'
 import { makeStyles } from './cashier-balance-item.styles'
+import { getImage } from '@assets'
 
 export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps> = (props) => {
   const {
@@ -34,7 +35,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
         {
           icon
             ? <View style={styles.CardIconOffsetContainer}><Icon name={icon} size={35} style={styles.IconContainer} /></View>
-            : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
+            : <CustomImage style={styles.TitleIcon} source={titlePng ? getImage(titlePng) : getImage('image_chip')} />
         }
         <View style={styles.TitleContainer}>
           <CustomText style={styles.ValueText}>

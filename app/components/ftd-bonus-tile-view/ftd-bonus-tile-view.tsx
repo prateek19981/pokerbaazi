@@ -13,6 +13,7 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 import { Icon } from '../icon'
 
 import { styles } from './ftd-bonus-tile-view-styles'
+import { getImage } from '@assets'
 
 const buttonsConfig = (code) => {
   return {
@@ -82,7 +83,7 @@ export const FTDBonusTileView = observer(() => {
 
   const TileView = () => (
     <View style={styles.ImageBgContentContainer}>
-      <CustomImage resizeMode={'contain'} source={images['image_bonus']} style={styles.WinningHeaderIcon} />
+      <CustomImage resizeMode={'contain'} source={getImage('image_bonus')} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
         <CustomText style={styles.TitleText}>Add Cash To Claim Bonus</CustomText>
         <CustomText style={styles.WinningSubTitleText}>{ftdPromotionMsg}</CustomText>

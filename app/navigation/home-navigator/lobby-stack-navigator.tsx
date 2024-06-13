@@ -214,7 +214,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierOffers" getComponent={() => Screens.CashierOffers} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactions" getComponent={() => Screens.CashierTransactions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name='CashierTransactionDetails' getComponent={() => Screens.CashierTransactionDetails} options={styles.mainScreenConfig}/>
-          <LobbyStack.Screen name="CashierTransferFunds" getComponent={() => Screens.CashierTransferFunds} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawLoading" getComponent={() => Screens.CashierWithdrawLoading} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerKycWrapper" getComponent={() => Screens.DrawerHyperKyc} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name="CashierWithdrawFunds" getComponent={() => Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
@@ -270,8 +269,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierUpiList" getComponent={() => Screens.CashierUpiList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" getComponent={() => Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierCoinsEnquiry" getComponent={() => Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierCoinsEnquiryFilterModal" getComponent={() => Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashierCommission" getComponent={() => Screens.CashierCommission} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierGiftCard" getComponent={() => Screens.CashierGiftCard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierGiftCardStatus" getComponent={() => Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PostSignupBonus" getComponent={() => getScreen('PostSignupBonus')} options={styles.mainScreenConfig} />

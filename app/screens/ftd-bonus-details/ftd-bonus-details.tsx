@@ -7,13 +7,14 @@ import { CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErro
 import { images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { OverallStats } from './overall-stats'
+import { OverallStats } from './components/overall-stats'
 import { config } from '@config'
 import { BONUS_STATUS, GAME_LIST_TYPE } from '@constants'
 
 import { LedgerItem } from './components/ledger-item/ledger-item'
 import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-header'
 import { styles } from './ftd-bonus-details-styles'
+import { getImage } from '@assets'
 
 interface FTDBonusScreenProps {
   route: any
@@ -134,6 +135,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     }
   }).current
 
+  const footerStyles = list?.length ? { height: list.length <= 6 ? 300 - (list.length * 50) : 50 } : {}
   return (
     <CustomImageBackground style={styles.BgContainer} source={images.image_leaderboard_stats_background}>
       <ScreenHeader
@@ -141,7 +143,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         onBackButtonPress={onBackButtonPress}
         rightComponent={
           <CustomTouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
-            <CustomImage style={styles.HeaderRightImage} source={images['image_info']} />
+            <CustomImage style={styles.HeaderRightImage} source={getImage('image_info')} />
           </CustomTouchableOpacity>
         }
       />
@@ -161,7 +163,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           onEndReached={loadMoreBonusLedgerDetails}
           ListFooterComponent={
             list?.length ? (
-              <View style={[styles.ListFooter, { height: list.length <= 6 ? 300 - (list.length * 50) : 50 }]} />
+              <View style={[styles.ListFooter, footerStyles]} />
             ) : null
           }
         />

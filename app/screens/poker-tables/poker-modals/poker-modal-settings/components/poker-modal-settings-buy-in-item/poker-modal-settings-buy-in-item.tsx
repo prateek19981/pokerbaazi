@@ -3,11 +3,12 @@ import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, RangeSlider, SliderType, Switch, Tooltip } from '@components'
 import { colors } from '@theme'
-import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { BUY_IN_OPTIONS } from '../../../../../../models/poker-tables/poker-table-main'
 import { styles } from './poker-modal-settings-buy-in-item.styles'
+import { getImage } from '@assets'
 
 interface PokerModalSettingsBuyInItemProps {
   item: any
@@ -68,7 +69,7 @@ export const PokerModalSettingsBuyInItem = (props: PokerModalSettingsBuyInItemPr
             onOpen={() => handleInfoTrackEvents(isDefaultBuyIn)}
             popover={<CustomText style={styles.InfoText}>{infoText}</CustomText>}
           >
-            <CustomImage style={styles.BuyInPreferenceInfoIcon} source={images['image_info']} />
+            <CustomImage style={styles.BuyInPreferenceInfoIcon} source={getImage('image_info')} />
           </Tooltip>
         </View>
         <Switch value={isSelected} disabled={true} />

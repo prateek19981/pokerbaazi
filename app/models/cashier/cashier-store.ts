@@ -1,6 +1,6 @@
 import { cast, flow, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE, NUDGE_INITIATED_DATE, NUDGE_TYPES, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
+import { BonusType, DIALOG_STATE, NUDGE_INITIATED_DATE, NUDGE_TYPES, PaymentStatus, SNACKBAR_STATUS, TransactionType } from '@constants'
 import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -300,7 +300,7 @@ export const CashierModel = types
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          const signupBonusInfo = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
+          const signupBonusInfo = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === BonusType.SIGN_UP) || [])[0] || {}
           isInit && self.setShowBonusModal(msg.showBonusModal || false, { ...signupBonusInfo, bonusAmount: msg.signUpBonusAmount || 0 })
           self.rootStore.UserStore.updateSelectedStateName(msg?.userSelectedState)
         }

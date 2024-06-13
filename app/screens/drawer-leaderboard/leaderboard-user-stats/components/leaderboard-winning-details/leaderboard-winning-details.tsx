@@ -12,7 +12,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './leaderboard-winning-details.styles'
 import { CurrentPromotion } from '../../../leaderboard-components/current-promotion/current-promotion'
-import { Lotties } from '@assets'
+import { getImage, Lotties } from '@assets'
 
 interface LeaderboardUserStatsProps {}
 
@@ -25,7 +25,7 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
       <CustomText style={styles.CurrentStatsAmount}>₹ {addCommasToNumber(amount)}</CustomText>
       <View style={styles.CurrentStatsTitleContainer}>
         <CustomText style={styles.CurrentStatsTitle}>{title}</CustomText>
-        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+        <CustomImage style={styles.InfoIcon} source={getImage('image_info')} />
       </View>
     </CustomTouchableOpacity>
   )

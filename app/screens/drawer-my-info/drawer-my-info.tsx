@@ -31,6 +31,7 @@ import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
 import { makeStyles } from './drawer-my-info.styles'
+import { getImage } from '@assets'
 
 const GENDERS = [
   {
@@ -563,7 +564,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 {
                   !usernameAvailableStatus && !usernameErrorMsg && isUsernameChangeAllowed
                     ? <View style={styles.AlertContainer}>
-                        <CustomImage source={images['image_info']} style={styles.AlertImage} />
+                        <CustomImage source={getImage('image_info')} style={styles.AlertImage} />
                         <CustomText style={styles.AlertText}>
                           {newUsername === userNickname ? 'You can only change your username once' : 'Should be 5-15 characters long and special character not allowed'}
                         </CustomText>
