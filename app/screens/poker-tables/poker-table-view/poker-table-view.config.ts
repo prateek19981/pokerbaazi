@@ -155,7 +155,7 @@ export const Z_INDEX_BLOCKS = {
 
   CHAT_BUBBLE: 8,
 
-  EMOJI: 9,
+  EMOJI: 20,
 
   OPEN_CARDS: 6.1,
 
