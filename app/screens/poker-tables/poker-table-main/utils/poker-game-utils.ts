@@ -1,6 +1,7 @@
+import { Alert, ViewStyle } from 'react-native'
 import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
 import { config } from '@config'
-import { Device } from '@baazi-games/rn-utils-device'
+import { StoreRef } from '@models'
 import {
   convertNumberToCommasKLC,
   deeplinkNavigate,
@@ -10,11 +11,11 @@ import {
   TRACK_EVENTS,
   trackEventCleverTap,
 } from '@utils'
-import { Alert, ViewStyle } from 'react-native'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { translate } from '@translate'
 import { OFCNotificationType, sfsLoginDetails } from '@services'
 import { colors } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 import { SnackbarData } from '../../../../models/toaster'
@@ -210,6 +211,14 @@ export const PokerGameUtils = {
 
   showMenuLeaderboard: (gameState) => {
     return Device.isFull && !gameState?.isTourney
+  },
+
+  showMenuRewardsOFC: (gameState) => {
+    return (
+      Device.isFull &&
+      StoreRef.store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
+      gameState?.coinType === COIN_TYPE.CASH
+    )
   },
 
   showStatsHelper: Device.isFull,

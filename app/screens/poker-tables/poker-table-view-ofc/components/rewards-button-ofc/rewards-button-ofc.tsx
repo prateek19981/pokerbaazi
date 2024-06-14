@@ -14,6 +14,7 @@ import { PokerTableViewOFC } from 'app/models/poker-tables/poker-table-view-ofc'
 import { DURATION_BLOCKS } from '../../poker-table-view-ofc.config'
 import { styles } from './rewards-button-ofc.styles'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
+import { COIN_TYPE } from '@constants'
 
 interface OFCRewardsButtonProps {
   table: PokerTableViewOFC
@@ -259,7 +260,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
 
   }, [table.pointValue])
 
-  if (!ofcRewardVisible || table.isFantasyHand) return null
+  if (!ofcRewardVisible || table.isFantasyHand || table.coinType === COIN_TYPE.PRACTICE) return null
 
   return (
     <>

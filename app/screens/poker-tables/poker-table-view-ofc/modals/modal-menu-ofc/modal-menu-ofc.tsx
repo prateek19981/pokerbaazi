@@ -14,7 +14,7 @@ import {
   ModalType,
   SwipeModal,
 } from '@components'
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -301,7 +301,8 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           <CustomImage style={styles.IconImage} source={getImage('hand_history_white_outline')} />
           <CustomFastText style={styles.MenuItemText}>Hand History</CustomFastText>
         </CustomTouchableOpacity>
-        {PokerGameUtils.showMenuLeaderboard(gameState) && store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled ? (
+
+        {PokerGameUtils.showMenuRewardsOFC(gameState) ? (
           <CustomTouchableOpacity onPress={onOFPRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <CustomImage style={styles.IconImage} source={getImage('gift_white_outline')} />
             <CustomFastText style={styles.MenuItemText}>OFP Rewards</CustomFastText>
