@@ -345,11 +345,19 @@ const pokerTableMainActions = (self: ObjectType) => ({
   },
 
   reconnectTables: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.reconnectTable())
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && !table.isOFC && table.reconnectTable())
+  },
+
+  reconnectTablesOFC: () => {
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.isOFC && table.reconnectTable())
   },
 
   disconnectTables: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.setConnectStatus(-1))
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && !table.isOFC && table.setConnectStatus(-1))
+  },
+
+  disconnectTablesOFC: () => {
+    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
   },
 
 })

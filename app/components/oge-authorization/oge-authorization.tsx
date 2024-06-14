@@ -23,31 +23,26 @@ const AuthorizationComponent = observer((props: IOGEAuthorizationProps) => {
 
   const { isOFC } = props
   const store = useStores()
-  const { checkGameSession, ogeLoginError } = store.AuthStore
+
   const lobbyConnector = isOFC ? store.lobbyConnectorOFC : store.lobbyConnector
+  const checkGameSession = isOFC ? store.AuthStore.checkGameSessionOGEOFC : store.AuthStore.checkGameSessionOGE
+  const loginError = isOFC ? store.AuthStore.ogeOFCLoginError : store.AuthStore.ogeLoginError
+  const isAllowedScreen = (isOFC ? OFC_SCREENS : SCREENS).includes(store.NavigationState.currentRouteName)
+  const isLobbyConnectionInProgress = isOFC ? store.isLobbyOfcConnectionInProgress : store.isLobbyConnectionInProgress
 
-  const screens = isOFC ? OFC_SCREENS : SCREENS
-
-  const [isBlockerVisible, setIsBlockerVisible] = useState<boolean>(false)
-  const [isRetrying, setIsRetrying] = useState(false)
+  const [isDisconnected, setIsDisconnected] = useState(false)
 
   const onRetry = useRef(async () => {
-    setIsRetrying(true)
-    if (isOFC) {
-      await store.AuthStore.connectMainOFCLobbyOGE()
-    } else {
-      await store.AuthStore.checkSessionAndLocation()
-    }
-    setIsRetrying(false)
+    await store.AuthStore.authenticateOGE(isOFC, false)
   }).current
 
-  const show = useRef(() => setIsBlockerVisible(true)).current
+  const show = useRef(() => setIsDisconnected(true)).current
 
-  const hide = useRef(() => setIsBlockerVisible(false)).current
+  const hide = useRef(() => setIsDisconnected(false)).current
 
   useEffect(() => {
-    if (checkGameSession && !isOFC) {
-      store.AuthStore.checkSessionAndLocation()
+    if (checkGameSession) {
+      store.AuthStore.authenticateOGE(isOFC, true)
     }
   }, [checkGameSession])
 
@@ -66,17 +61,24 @@ const AuthorizationComponent = observer((props: IOGEAuthorizationProps) => {
     }
   }, [lobbyConnector])
 
+  useEffect(() => {
+    if (!isAllowedScreen) {
+      const setLoginError = isOFC ? store.AuthStore.setOGEOFCLoginError : store.AuthStore.setOGELoginError
+      setLoginError(false, "")
+    }
+  }, [isAllowedScreen])
+
   return useMemo(() => {
-    return (isBlockerVisible || ogeLoginError.isError) && screens.includes(store.NavigationState.currentRouteName) ? (
+    return isAllowedScreen && (isDisconnected || loginError.isError) ? (
       <View style={styles.Container}>
         <View style={styles.LottieTextContainer}>
           <CustomImage source={images.image_no_internet_icon} style={styles.NoConnectionImage} />
-          <CustomFastText style={styles.BlockerMessage}>{ogeLoginError.isError ? ogeLoginError.errorMessage : defaultBlockerMessage}</CustomFastText>
+          <CustomFastText style={styles.BlockerMessage}>{isLobbyConnectionInProgress ? "Reconnecting..." : (loginError.isError ? loginError.errorMessage : defaultBlockerMessage)}</CustomFastText>
         </View>
-        {ogeLoginError.isError
+        {loginError.isError
           ? (
-              <CustomTouchableOpacity disabled={isRetrying} onPress={onRetry} style={styles.ButtonContainerSecondary}>
-                {isRetrying
+              <CustomTouchableOpacity disabled={isLobbyConnectionInProgress} onPress={onRetry} style={styles.ButtonContainerSecondary}>
+                {isLobbyConnectionInProgress
                   ? <ActivityIndicator size={'small'} color={colors.palette.white} />
                   : <CustomFastText style={styles.ButtonText}>{'RETRY'}</CustomFastText>
                 }
@@ -86,15 +88,15 @@ const AuthorizationComponent = observer((props: IOGEAuthorizationProps) => {
         }
       </View>
     ) : null
-  }, [isBlockerVisible, store.NavigationState.currentRouteName, ogeLoginError, isRetrying])
+  }, [isDisconnected, isAllowedScreen, loginError, isLobbyConnectionInProgress])
 
 })
 
 export const OGEAuthorizationComponent = () => {
   return (
     <>
-      <AuthorizationComponent isOFC={true}/>
-      <AuthorizationComponent isOFC={false}/>
+      <AuthorizationComponent isOFC={true} />
+      <AuthorizationComponent isOFC={false} />
     </>
   )
 }

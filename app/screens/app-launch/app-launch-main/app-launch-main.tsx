@@ -207,7 +207,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
     let checkSessionComplete = true
 
-    const checkSession = await store.AuthStore.check(true)
+    const checkSession = await store.AuthStore.checkFirebaseSession(true)
     if (checkSession?.networkError) {
       networkError('Check Session')
       checkSessionComplete = false

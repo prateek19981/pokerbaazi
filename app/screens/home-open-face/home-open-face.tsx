@@ -99,7 +99,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   }).current
 
   useEffect(() => {
-    store.AuthStore.checkPokerSessionOFC()
+    store.AuthStore.authenticateOGE(true, false)
     if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
       navigation.setParams({ from: null } as never)
     }

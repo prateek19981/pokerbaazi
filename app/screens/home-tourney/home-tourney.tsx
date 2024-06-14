@@ -171,6 +171,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   }, [store.isLobbyConnected])
 
   useEffect(() => {
+    store.AuthStore.authenticateOGE(false, false)
     return () => {
       store.HomeTourneysListStore.clearList()
     }

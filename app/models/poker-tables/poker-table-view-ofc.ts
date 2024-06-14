@@ -8,11 +8,6 @@ import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { StatsUsersInterface } from './index'
 
-const CONNECTION_ERROR = {
-  IO_SERVER_DISCONNECT: 'io server disconnect',
-  INVALID_NAMESPACE: 'Invalid namespace'
-}
-
 const pokerTableProps = {
   id: types.identifier,
   gameType: types.integer,
@@ -83,7 +78,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function* () {
     try {
-      ErrorHandler.addBreadcrumb(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       if (self.connector) {
         self.connector.removeAllListeners('error')
@@ -95,12 +90,12 @@ const pokerTableModelHooks = (self) => ({
       }
       self.isDetached = true
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+      ErrorHandler.log(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
     }
   }),
 
   initializeConnector: flow(function* () {
-    ErrorHandler.addBreadcrumb(`OFCTableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`OFCTableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
     self.connector = self.env.getOFCConnector(
       self.gameType,
       self.roomId,
@@ -114,7 +109,7 @@ const pokerTableModelHooks = (self) => ({
     if (self.connector) {
 
       self.connector.on('connected', () => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::connected - roomId: ${self.serverUrl}|${self.roomId}}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::connected - roomId: ${self.serverUrl}|${self.roomId}`)
         if (isAlive(self)) {
           self.eventQueueManager.emit('model', OpenFaceEvents.TableConnect, { timestamp: null })
           self.setPingDisconnect(false)
@@ -124,46 +119,50 @@ const pokerTableModelHooks = (self) => ({
       })
 
       self.connector.on('disconnect', (data) => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
         if (isAlive(self)) {
           self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
           self.setInitialized(false)
-          if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+          if (self.c?.isIOServerDisconnect(data)) {
             self.connect()
           }
         }
       })
 
       self.connector.on('reconnect_attempt', () => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}`)
         if (isAlive(self)) {
           self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
         }
       })
 
       self.connector.on('reconnect_failed', () => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}`)
         if (isAlive(self)) {
           self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
         }
       })
 
       self.connector.on('error', (data) => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::error - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
         if (isAlive(self)) {
           self.setConnectStatus(CONNECT_STATUS.ERROR)
-          if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+          if (self.c?.isInvalidNamespace(data)) {
             self.rootStore.PokerTables.removeTable(self)
+          } else if (self.c?.isInvalidSession(data)) {
+            self.rootStore.AuthStore.authenticateOGE(true, false)
           }
         }
       })
 
       self.connector.on('connect_error', (data) => {
-        ErrorHandler.addBreadcrumb(`OFCTableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        ErrorHandler.addBreadcrumb(`OFCTableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
         if (isAlive(self)) {
           self.setConnectStatus(CONNECT_STATUS.ERROR)
-          if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+          if (self.c?.isInvalidNamespace(data)) {
             self.rootStore.PokerTables.removeTable(self)
+          } else if (self.c?.isInvalidSession(data)) {
+            self.rootStore.AuthStore.authenticateOGE(true, false)
           }
         }
       })
@@ -172,11 +171,11 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   connect: flow(function* () {
-    ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       yield self.connector?.connect()
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+      ErrorHandler.log(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
     }
 
     // Flags are set in socket handlers.
@@ -225,11 +224,11 @@ const pokerTableModelHooks = (self) => ({
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
     // reported to the backend team.
-    ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}}`)
+    ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       yield self.c.quit()
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+      ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
     }
     // }
 

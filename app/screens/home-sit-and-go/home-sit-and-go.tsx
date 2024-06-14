@@ -161,6 +161,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   }, [store.isLobbyConnected])
 
   useEffect(() => {
+    store.AuthStore.authenticateOGE(false, false)
     return () => {
       store.HomeSitAndGoListStore.clearList()
     }

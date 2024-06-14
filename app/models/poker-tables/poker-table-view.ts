@@ -2,7 +2,7 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
 import { ErrorHandler, getPokerStatsKey, TableConnector } from '@services'
-import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
+import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -78,7 +78,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
@@ -91,7 +91,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initializeConnector: flow(function*() {
-    ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -104,7 +104,7 @@ const pokerTableModelHooks = (self) => ({
     )
 
     self.connector.on('connected', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverUrl}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
@@ -113,46 +113,50 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
-        if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+        if (self.connector?.isIOServerDisconnect(data)) {
           self.connect()
         }
       }
     })
 
     self.connector.on('reconnect_attempt', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
     self.connector.on('reconnect_failed', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::error - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
-        if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+        if (self.connector?.isInvalidNamespace(data)) {
           self.rootStore.PokerTables.removeTable(self)
+        } else if (self.connector?.isInvalidSession(data)) {
+          self.rootStore.AuthStore.authenticateOGE(false, false)
         }
       }
     })
 
     self.connector.on('connect_error', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
-        if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+        if (self.connector?.isInvalidNamespace(data)) {
           self.rootStore.PokerTables.removeTable(self)
+        } else if (self.connector?.isInvalidSession(data)) {
+          self.rootStore.AuthStore.authenticateOGE(false, false)
         }
       }
     })

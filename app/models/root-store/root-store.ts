@@ -147,8 +147,10 @@ const rootStoreVolatileProps = () => ({
   isAppMinimized: false,
   lobbyConnector: null,
   isLobbyConnected: false,
+  isLobbyConnectionInProgress: false,
   lobbyConnectorOFC: null,
   isLobbyOfcConnected: false,
+  isLobbyOfcConnectionInProgress: false,
   ngeMainLobbyConnector: null,
   isNgeMainLobbyConnected: false,
   ngeLobbyConnector: {},
@@ -176,6 +178,9 @@ const rootAppStateActions = (self: any) => {
     setLobbyConnected: (value: boolean) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
     },
+    setLobbyConnectionInProgress: (value: boolean) => {
+      if (self.isLobbyConnectionInProgress !== value) self.isLobbyConnectionInProgress = value
+    },
     setLobbyOfcConnector: (value: any) => {
       if (self.lobbyConnectorOFC !== value) {
         self.lobbyConnectorOFC = value
@@ -185,6 +190,9 @@ const rootAppStateActions = (self: any) => {
     },
     setLobbyOfcConnected: (value: boolean) => {
       if (self.isLobbyOfcConnected !== value) self.isLobbyOfcConnected = value
+    },
+    setLobbyOfcConnectionInProgress: (value: boolean) => {
+      if (self.isLobbyOfcConnectionInProgress !== value) self.isLobbyOfcConnectionInProgress = value
     },
     setIsTableOpening: (value: boolean) => {
       if (self.isTableOpening !== value) self.isTableOpening = value

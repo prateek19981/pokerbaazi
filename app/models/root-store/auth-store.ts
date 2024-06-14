@@ -1,5 +1,4 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import includes from 'lodash/includes'
 
 import {
   addLoginEvent,
@@ -27,6 +26,7 @@ import {
   ErrorHandler,
   Firestore,
   Logger,
+  SessionData,
   SfsConnector,
   updateFirebaseConfig,
 } from '@services'
@@ -56,6 +56,16 @@ import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-o
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { getAvatarIcon } from '@assets'
 
+const OGE_LOBBY_RETRY_CONFIG = {
+  maxRetries: 5,
+  retryCount: 0
+}
+
+const OGE_OFC_LOBBY_RETRY_CONFIG = {
+  maxRetries: 5,
+  retryCount: 0
+}
+
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
   activeAvatar: types.optional(types.maybeNull(types.string), ACTIVE_AVATAR.INTERNAL),
@@ -68,9 +78,9 @@ const authProps = {
 const authInstance = () => ({
   sessionId: null,
   userId: null,
-  isVerified: false,
   isLoggedIn: false,
-  isGameLoggedIn: false,
+  isGameLoggedInOGE: false,
+  isGameLoggedInOGEOFC: false,
   autoLogout: false,
   userBalance: 0,
   userLevel: 'Bronze',
@@ -82,6 +92,10 @@ const authInstance = () => ({
   referralCode: '',
   autoOpenTrueCallerModal: true,
   ogeLoginError: {
+    isError: false,
+    errorMessage: ""
+  },
+  ogeOFCLoginError: {
     isError: false,
     errorMessage: ""
   },
@@ -99,17 +113,13 @@ const authViews = (self: any) => ({
   get totalPlayers() {
     return self.totalPlayersOGE + self.totalPlayersNGE
   },
-  get checkGameSession() {
-    return !self.isGameLoggedIn && self.rootStore.BiometricsStore.isBiometricVerified
+  get checkGameSessionOGE() {
+    return !self.isGameLoggedInOGE && self.rootStore.BiometricsStore.isBiometricVerified
+  },
+  get checkGameSessionOGEOFC() {
+    return !self.isGameLoggedInOGEOFC && self.rootStore.BiometricsStore.isBiometricVerified
   },
 })
-
-interface LobbyConnectionParams {
-  gameAuthToken: string
-  gameUserId: number
-  userSessionData: ObjectType
-  autoLogin?: boolean
-}
 
 // An example of switching auth methods
 const authSessionActions = (self: any) => ({
@@ -119,7 +129,7 @@ const authSessionActions = (self: any) => ({
   }),
 
   login: flow(function* () {
-    const completed = yield self.check(true, false)
+    const completed = yield self.checkFirebaseSession(false)
     if (!completed?.success) {
       // Failed to connect to game
       // Sign out from firebase
@@ -129,7 +139,7 @@ const authSessionActions = (self: any) => ({
     return true
   }),
 
-  checkFirebaseSession: flow(function* (force = false, autoLogin = true) {
+  checkFirebaseSession: flow(function* (autoLogin = true) {
     const user = yield getFirebaseUser()
 
     if (!user) {
@@ -138,57 +148,53 @@ const authSessionActions = (self: any) => ({
       return { success: false }
     }
 
-    if (!self.isVerified || force) {
-      self.isVerified = false
-      try {
-        // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
-        const firebaseIdToken = yield user.getIdToken(force)
-        ApiService.getInstance().setAuthToken(firebaseIdToken)
-        updateFirebaseConfig()
-        if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
-        self.userId = Number(user.uid)
-        self.isLoggedIn = true
-        self.isGameLoggedIn = false
-        self.autoLogout = false
-        self.isVerified = true
+    try {
+      // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
+      const firebaseIdToken = yield user.getIdToken(true)
+      ApiService.getInstance().setAuthToken(firebaseIdToken)
+      updateFirebaseConfig()
+      if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
+      self.userId = Number(user.uid)
+      self.isLoggedIn = true
+      self.isGameLoggedInOGE = false
+      self.isGameLoggedInOGEOFC = false
+      self.autoLogout = false
 
-        return { success: true }
-      } catch (error) {
-        ErrorHandler.log(`checkFirebaseSession failed :${error}`)
-        if (error?.code === 'auth/user-token-expired') {
-          // Token expired/invalidated from backend, showing custom message
-          self.rootStore.ToasterStore.showSnackbar(
-            {
-              status: SnackbarStatus.ERROR,
-              error: 'authApi.authTokenExpired',
-            },
-            { priority: ToasterPriority.HIGH },
-          )
-        } else if (error?.code === 'auth/network-request-failed') {
-          return { success: false, networkError: true }
-        } else if (!Device.isRelease && error.message) {
-          self.rootStore.ToasterStore.showSnackbar(
-            {
-              status: SnackbarStatus.ERROR,
-              error: error.message,
-            },
-            { translate: false, duration: SnackbarDuration.LONG, priority: ToasterPriority.HIGH },
-          )
-        } else {
-          self.rootStore.ToasterStore.showSnackbar(
-            {
-              status: SnackbarStatus.ERROR,
-              error: 'authApi.getGameTokenFailed',
-            },
-            { priority: ToasterPriority.HIGH },
-          )
-        }
-        yield self.reset(true, false)
-        yield signOutFirebase()
-        return { success: false }
+      return { success: true, firebaseIdToken }
+    } catch (error) {
+      ErrorHandler.log(`checkFirebaseSession failed :${error}`)
+      if (error?.code === 'auth/user-token-expired') {
+        // Token expired/invalidated from backend, showing custom message
+        self.rootStore.ToasterStore.showSnackbar(
+          {
+            status: SnackbarStatus.ERROR,
+            error: 'authApi.authTokenExpired',
+          },
+          { priority: ToasterPriority.HIGH },
+        )
+      } else if (error?.code === 'auth/network-request-failed') {
+        return { success: false, networkError: true }
+      } else if (!Device.isRelease && error.message) {
+        self.rootStore.ToasterStore.showSnackbar(
+          {
+            status: SnackbarStatus.ERROR,
+            error: error.message,
+          },
+          { translate: false, duration: SnackbarDuration.LONG, priority: ToasterPriority.HIGH },
+        )
+      } else {
+        self.rootStore.ToasterStore.showSnackbar(
+          {
+            status: SnackbarStatus.ERROR,
+            error: 'authApi.getGameTokenFailed',
+          },
+          { priority: ToasterPriority.HIGH },
+        )
       }
+      yield self.reset(true, false)
+      yield signOutFirebase()
+      return { success: false }
     }
-    return { success: false }
   }),
 
   updateTotalPlayersOGE: (value:number) => {
@@ -197,31 +203,38 @@ const authSessionActions = (self: any) => ({
     }
   },
 
-  setOGELoginError: (value: boolean, message: string) => {
+  setOGELoginError: (value: boolean, message?: string) => {
     self.ogeLoginError = {
       isError: value,
-      errorMessage: message
+      errorMessage: message ?? self.ogeLoginError.errorMessage
     }
   },
 
-  checkSessionAndLocation: flow(function* () {
-    const checkSession = yield self.checkPokerSession(true, true)
-    if (checkSession?.networkError) {
-      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.noInternetAvailable2`))
-    } else if (!checkSession?.success) {
-      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
-    } else if (checkSession?.success) {
-      self.setOGELoginError(false, '.')
-      !Device.isDebug && Device.isFull && self.checkUserLocation()
-    } else {
-      self.setOGELoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
+  setOGEOFCLoginError: (value: boolean, message?: string) => {
+    self.ogeOFCLoginError = {
+      isError: value,
+      errorMessage: message ?? self.ogeOFCLoginError.errorMessage
     }
-  }),
+  },
 
   getTotalPlayersNGE: flow(function* () {
     const gameData = yield Firestore.getGlobalGameData()
     if (gameData) {
       self.totalPlayersNGE = gameData.total_players || 0
+    }
+  }),
+
+  joinMainLobby: flow(function* () {
+    const sfsConnector = self.env.getSfsLobbyConnector()
+    self.rootStore.setSfsMainLobbyConnector(sfsConnector)
+    try {
+      yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+      if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+        sfsConnector.on('lobby-auto-logout', self.eject)
+      }
+      return sfsConnector
+    } catch (error) {
+      ErrorHandler.log(`AuthStore::joinMainLobby - error: ${error}`)
     }
   }),
 
@@ -240,296 +253,276 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  joinMainLobby: flow(function* () {
-    const sfsConnector = self.env.getSfsLobbyConnector()
-    self.rootStore.setSfsMainLobbyConnector(sfsConnector)
-    try {
-      yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
-      if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
-        sfsConnector.on('lobby-auto-logout', self.eject)
-      }
-      return sfsConnector
-    } catch (error) {
-      ErrorHandler.log(`AuthStore::joinMainLobby - error: ${error}`)
+  authenticateOGE: flow(function* (isOFC = false, checkLocation = true) {
+    const isConnectionInProgress = isOFC ? self.rootStore.isLobbyOfcConnectionInProgress : self.rootStore.isLobbyConnectionInProgress
+    if (isConnectionInProgress) {
+      return
+    }
+
+    const setLobbyConnectionInProgress = isOFC ? self.rootStore.setLobbyOfcConnectionInProgress : self.rootStore.setLobbyConnectionInProgress
+    const checkPokerSession = isOFC ? self.checkPokerSessionOGEOFC : self.checkPokerSessionOGE
+
+    setLobbyConnectionInProgress(true)
+    const checkSession = yield checkPokerSession()
+    setLobbyConnectionInProgress(false)
+
+    const setLoginError = isOFC ? self.setOGEOFCLoginError : self.setOGELoginError
+
+    setLoginError(false)
+
+    if (checkSession?.networkError) {
+      setLoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.noInternetAvailable2`))
+    } else if (!checkSession?.success) {
+      setLoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
+    } else if (checkSession?.success) {
+      setLoginError(false, '.')
+      !Device.isDebug && Device.isFull && !isOFC && checkLocation && self.checkUserLocation()
+    } else {
+      setLoginError(true, checkSession?.errorMessage || translate(`emptyStateMessages.somethingWentWrong`))
     }
   }),
 
-  connectMainLobbyOGE: flow(function* (params: LobbyConnectionParams) {
-    const { gameAuthToken, gameUserId, autoLogin, userSessionData = false } = params
-
-    if (gameAuthToken) {
-      const lobbyConnector = self.env.getLobbyConnector({ SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId), URL: `${config.OLD_LOBBY}` })
-      self.rootStore.setLobbyConnector(lobbyConnector)
-
-      lobbyConnector.removeAllListeners('error')
-      lobbyConnector.on('error', async (data: any) => {
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Error in connecting Main lobby, gameUserId: ${gameUserId}, data: ${JSON.stringify(data)}`)
-        if (data?.type === 'TransportError') {
-          lobbyConnector.connect()
-        } else {
-          await self.clearUserSession()
-          lobbyConnector && lobbyConnector.disconnect()
-          if (autoLogin && includes(data, 'Invalid Session')) {
-            // Auto login on 'Invalid Session' error and 'Transport Error'
-            self.reset()
-            return await self.checkPokerSession(false, true)
-          } else {
-            self.reset(true, false)
-            ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Main Lobby connection failed`)
-            return { success: false, message: translate('authApi.lobbyConnectionError') }
-          }
-        }
-      })
-
-      lobbyConnector.detachEventHandler()
-      lobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
-        if (event === 'lobby-auto-logout') {
-          self.eject()
-        } else if (event === 'update-total-players-count') {
-          try {
-            self.updateTotalPlayersOGE(data?.totalPlayers || 0)
-          } catch (error) {
-            Logger.log(error)
-          }
-        }
-      })
-      try {
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Trying to connect Main lobby for user, gameUserId: ${gameUserId}`)
-        yield lobbyConnector.connect()
-        self.rootStore.PokerTables.reconnectTables()
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Main Lobby connected Successfully for user, gameUserId: ${gameUserId}`)
-      } catch (error) {
-        ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Main Lobby connection failed, error: ${error}`)
-        lobbyConnector?.disconnect()
-        return { success: false, message: translate('authApi.lobbyConnectionFailed') }
+  checkFirebaseIdToken: flow(function* () {
+    try {
+      // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
+      const user = yield getFirebaseUser()
+      const firebaseIdToken = yield user.getIdToken(true)
+      ApiService.getInstance().setAuthToken(firebaseIdToken) // Initialize ApiService
+      updateFirebaseConfig()
+      return { success: true, firebaseIdToken }
+    } catch (error) {
+      let errorMessage: string
+      let networkError = false
+      ErrorHandler.log(`AuthStore::getFirebaseIdToken - error: ${error}`)
+      if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR || error?.code === 'auth/network-request-failed') {
+        errorMessage = translate('authApi.networkError')
+        networkError = true
+      } else if (error?.code === 'auth/user-token-expired') {
+        // Token expired/invalidated from backend, showing custom message
+        errorMessage = translate('authApi.authTokenExpired')
+      } else if (!Device.isRelease && error.message) {
+        errorMessage = error.message
+      } else {
+        errorMessage = translate('authApi.getGameTokenFailed')
       }
+      return { success: false, errorMessage, networkError }
+    }
+  }),
 
-      try {
-        const userInfo = yield lobbyConnector.getUserInfo(Device.appType, gameAuthToken, 2, 1, gameAuthToken, 1)
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from response, gameUserId: ${gameUserId}, data :${JSON.stringify(userInfo)}`)
-        if (userInfo.success) {
+  retryLobbyConnection: (isOFC: boolean) => {
+    const retryConfig = isOFC ? OGE_OFC_LOBBY_RETRY_CONFIG : OGE_LOBBY_RETRY_CONFIG
+    if (retryConfig.retryCount < retryConfig.maxRetries) {
+      retryConfig.retryCount++
+      self.authenticateOGE(isOFC, false)
+    }
+  },
+
+  connectMainLobbyOGE: flow(function* (sessionData: SessionData, isOFC: boolean = false) {
+    const { USERNAME, SESSION_ID, USER_ID, URL } = sessionData
+
+    if (!SESSION_ID) {
+      return { success: false }
+    }
+
+    const LOG_TAG = isOFC ? 'OFC_MAIN_LOBBY' : 'MAIN_LOBBY'
+
+    const lobbyConnector = isOFC
+      ? self.env.getLobbyConnectorOFC({ SESSION_ID, USER_ID, URL, USERNAME })
+      : self.env.getLobbyConnector({ SESSION_ID, USER_ID, URL, USERNAME })
+
+    if (isOFC) {
+      self.rootStore.setLobbyOfcConnector(lobbyConnector)
+    } else {
+      self.rootStore.setLobbyConnector(lobbyConnector)
+    }
+
+    const lobbyErrorListener = (errorType: string, data: any) => {
+      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - '${errorType}' Error in connecting ${LOG_TAG}, USER_ID: ${USER_ID}, data: ${JSON.stringify(data)}`)
+      if (data?.type === 'TransportError') {
+        lobbyConnector.connect()
+      } else {
+        lobbyConnector && lobbyConnector.disconnect()
+        if (lobbyConnector?.isInvalidSession(data)) {
+          self.retryLobbyConnection(isOFC)
+        } else {
+          if (isOFC) {
+            self.setOGEOFCLoginError(true, translate('authApi.lobbyConnectionError'))
+          } else {
+            self.setOGELoginError(true, translate('authApi.lobbyConnectionError'))
+          }
+        }
+      }
+    }
+
+    lobbyConnector.removeAllListeners('error')
+    lobbyConnector.removeAllListeners('connect_error')
+    lobbyConnector.on('error', (data: any) => {
+      lobbyErrorListener('error', data)
+    })
+    lobbyConnector.on('connect_error', (data: any) => {
+      lobbyErrorListener('connect_error', data)
+    })
+
+    lobbyConnector.detachEventHandler()
+    lobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
+      if (event === 'lobby-auto-logout') {
+        self.eject()
+      } else if (event === 'update-total-players-count') {
+        try {
+          self.updateTotalPlayersOGE(data?.totalPlayers || 0)
+        } catch (error) {
+          Logger.log(error)
+        }
+      }
+    })
+    try {
+      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Trying to connect ${LOG_TAG} for user, USER_ID: ${USER_ID}`)
+      yield lobbyConnector.connect()
+      if (isOFC) {
+        self.rootStore.PokerTables.reconnectTablesOFC()
+      } else {
+        self.rootStore.PokerTables.reconnectTables()
+      }
+      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connected Successfully for user, USER_ID: ${USER_ID}`)
+    } catch (error) {
+      ErrorHandler.log(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connection failed, error: ${error}`)
+      lobbyConnector?.disconnect()
+      return { success: false, message: translate('authApi.lobbyConnectionFailed') }
+    }
+
+    try {
+      const userInfo = yield lobbyConnector.getUserInfo(Device.appType, SESSION_ID, 2, 1, SESSION_ID, 1)
+      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG} response, SESSION_ID: ${SESSION_ID}, data :${JSON.stringify(userInfo)}`)
+      if (userInfo.success) {
+        const retryConfig = isOFC ? OGE_OFC_LOBBY_RETRY_CONFIG : OGE_LOBBY_RETRY_CONFIG
+        retryConfig.retryCount = 0
+        if (!isOFC) {
           self.userBalance = userInfo.userBalance
           self.totalPlayersOGE = userInfo.totalPlayers
-          // self.rootStore.PokerTables.setSettingsData(userInfo)
-          ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from Main lobby`)
-        } else {
-          ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Get user info failed`)
-          return { success: false, message: translate('authApi.getUserInfoFailed') }
+          self.userId = Number(USER_ID)
+          self.sessionId = SESSION_ID
+          self.autoLogout = false
         }
-      } catch (error) {
-        ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Get user info failed, gameUserId: ${gameUserId}, error: ${error}`)
+        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG}`)
+        return { success: true }
+      } else {
+        ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}`)
         return { success: false, message: translate('authApi.getUserInfoFailed') }
       }
-
-      self.userId = Number(gameUserId)
-      self.sessionId = gameAuthToken
-      self.autoLogout = false
-      self.isVerified = true
-
-      yield self.saveUserSession(userSessionData)
-      return { success: true }
+    } catch (error) {
+      ErrorHandler.log(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}, USER_ID: ${USER_ID}, error: ${error}`)
+      return { success: false, message: translate('authApi.getUserInfoFailed') }
     }
-
-    return { success: false }
   }),
 
-  connectMainOFCLobbyOGE: flow(function* (params: LobbyConnectionParams) {
-    const { gameAuthToken, gameUserId, userSessionData } = params
+  checkPokerSessionOGEOFC: flow(function* () {
+    ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC`)
 
-    if (gameAuthToken) {
-      const ofcLobbyConnector = self.env.getLobbyConnectorOFC({ SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId), URL: `${config.OFC_LOBBY}` })
-
-      self.rootStore.setLobbyOfcConnector(ofcLobbyConnector)
-
-      ofcLobbyConnector.removeAllListeners('error')
-      ofcLobbyConnector.on('error', async (data: any) => {
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainOFCLobbyOGE - Error in connecting OFC lobby, gameUserId: ${gameUserId}, data: ${JSON.stringify(data)}`)
-        if (data?.type === 'TransportError') {
-          ofcLobbyConnector.connect()
-        } else {
-          await self.clearUserSessionOFC()
-          ofcLobbyConnector?.disconnect()
-          ErrorHandler.log(`AuthStore::connectMainOFCLobbyOGE - OFC Lobby connection failed`)
-        }
-      })
-
-      ofcLobbyConnector.detachEventHandler()
-      ofcLobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
-        if (event === 'lobby-auto-logout') {
-          self.eject()
-        } else if (event === 'update-total-players-count') {
-          try {
-            self.updateTotalPlayersOGE(data?.totalPlayers || 0)
-          } catch (error) {
-            Logger.log(error)
-          }
-        }
-      })
-      try {
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainOFCLobbyOGE - Trying to connect OFC lobby for user, gameUserId: ${gameUserId}`)
-        yield ofcLobbyConnector.connect()
-        self.rootStore.PokerTables.reconnectTables()
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainOFCLobbyOGE - OFC Lobby connected Successfully for user, gameUserId: ${gameUserId}`)
-      } catch (error) {
-        ErrorHandler.log(`AuthStore::connectMainOFCLobbyOGE - OFC Lobby connection failed, error: ${error}`)
-        ofcLobbyConnector?.disconnect()
-        return { success: false, message: translate('authApi.lobbyConnectionFailed') }
-      }
-
-      try {
-        const userInfo = yield ofcLobbyConnector.getUserInfo(Device.appType, gameAuthToken, 2, 1, gameAuthToken, 1)
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainOFCLobbyOGE - Got user info from response, gameUserId: ${gameUserId}, data :${JSON.stringify(userInfo)}`)
-        if (userInfo.success) {
-          ErrorHandler.addBreadcrumb(`AuthStore::connectMainOFCLobbyOGE - Got user info from OFC lobby`)
-        } else {
-          ErrorHandler.log(`AuthStore::connectMainOFCLobbyOGE - Get user info failed`)
-          return { success: false, message: translate('authApi.getUserInfoFailed') }
-        }
-      } catch (error) {
-        ErrorHandler.log(`AuthStore::connectMainOFCLobbyOGE - Get user info failed, gameUserId: ${gameUserId}, error: ${error}`)
-        return { success: false, message: translate('authApi.getUserInfoFailed') }
-      }
-
-      yield self.saveUserSessionOFC(userSessionData)
-      return { success: true }
-    }
-
-    return { success: false }
-  }),
-
-  checkPokerSessionOFC: flow(function* () {
     if (!self.env.lobbyConnectorOFC || !self.env.lobbyConnectorOFC.isConnected) {
       const user = yield getFirebaseUser()
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
-        ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOFC - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
+        self.rootStore.PokerTables.disconnectTablesOFC()
+        ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
 
-        const userSessionData = yield self.getUserSessionOFC()
-        let gameAuthTokenOFC = userSessionData?.['game_auth_token_ofc']
+        try {
+          const result = yield self.checkFirebaseIdToken()
+          if (result?.success) {
+            const gameLoginParams = yield getGameLoginParams()
+            const gameTokenResponseOFC = yield Api.gameLogin({ ...gameLoginParams, is_ofc: true })
 
-        if (!gameAuthTokenOFC) {
-          const gameLoginParams = yield getGameLoginParams()
-          const gameTokenResponseOFC = yield Api.gameLogin({ ...gameLoginParams, is_ofc: true })
-
-          if (gameTokenResponseOFC?.kind === 'ok' && gameTokenResponseOFC?.msg?.['game_auth_token']) {
-            ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOFC - Got OFC game token for user, gameUserId: ${gameUserId}`)
-            if (userSessionData) userSessionData['game_auth_token_ofc'] = gameTokenResponseOFC.msg?.['game_auth_token']
-            gameAuthTokenOFC = gameTokenResponseOFC.msg?.['game_auth_token']
+            if (gameTokenResponseOFC?.kind === 'ok' && gameTokenResponseOFC?.msg?.game_auth_token) {
+              ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC - Got OFC token for user, gameUserId: ${gameUserId}`)
+              const gameAuthTokenOFC = gameTokenResponseOFC.msg.game_auth_token
+              self.userNickname = gameTokenResponseOFC.msg.user_details?.username
+              self.isGameLoggedInOGEOFC = true
+              const sessionData: SessionData = { SESSION_ID: gameAuthTokenOFC, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OFC_LOBBY }
+              return yield self.connectMainLobbyOGE(sessionData, true)
+            } else {
+              ErrorHandler.log(`AuthStore::checkPokerSessionOGEOFC - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponseOFC)}`)
+              self.isGameLoggedInOGEOFC = false
+              return { success: false, message: translate('authApi.getGameTokenNotPresent') }
+            }
           } else {
-            ErrorHandler.log(`AuthStore::checkPokerSessionOFC - OFC Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponseOFC)}`)
-            return { success: false, message: translate('authApi.getGameTokenNotPresent') }
+            return result
           }
+        } catch (error) {
+          ErrorHandler.log(`AuthStore::checkPokerSessionOGEOFC - Get game token failed for user, gameUserId: ${gameUserId}, error: ${error}`)
+          const errorMessage = translate('authApi.getGameTokenFailed')
+          return { success: false, errorMessage, networkError: false }
         }
-        self.connectMainOFCLobbyOGE({ gameAuthToken: gameAuthTokenOFC, gameUserId, userSessionData })
+      } else {
+        yield self.reset(true, false)
+        if (user) {
+          yield signOutFirebase()
+        }
+        return { success: false }
       }
     }
     return { success: true }
-
   }),
 
-  checkPokerSession: flow(function* (force = false, autoLogin = true) {
-    ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSession - force: ${force}, autoLogin: ${autoLogin}`)
-    const user = yield getFirebaseUser()
-    if (!self.isVerified || force) {
-      self.isVerified = false
+  checkPokerSessionOGE: flow(function* () {
+    ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE`)
 
+    if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
+      const user = yield getFirebaseUser()
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
-        ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSession - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
-        if (
-          !self.env.lobbyConnector ||
-          !self.env.lobbyConnector.isConnected ||
-          !self.env.sfsConnector.sfs?.isConnected ||
-          !self.env.sfsConnector.isConnected
-        ) {
-          // Firebase user is presents and user signed in using custom token
-          self.rootStore.PokerTables.disconnectTables()
+        self.rootStore.PokerTables.disconnectTables()
+        ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
 
-          try {
-            // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
-            const firebaseIdToken = yield user.getIdToken(force)
-            ApiService.getInstance().setAuthToken(firebaseIdToken) // Initialize ApiService
-            updateFirebaseConfig()
-            let userSessionData = null
-            let gameLoginParams = null
-            let gameAuthToken = ''
-            if (!force) {
-              // Get game auth token from async storage
-              userSessionData = yield self.getUserSession()
-              gameAuthToken = userSessionData?.['game_auth_token']
-            }
+        try {
+          const result = yield self.checkFirebaseIdToken()
+          if (result?.success) {
+            const gameLoginParams = yield getGameLoginParams()
+            const gameTokenResponse = yield Api.gameLogin(gameLoginParams)
 
-            if (!gameAuthToken) {
-              gameLoginParams = yield getGameLoginParams()
-              const gameTokenResponse = yield Api.gameLogin(gameLoginParams)
+            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.game_auth_token) {
+              ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE - Got game token for user, gameUserId: ${gameUserId}`)
+              const gameAuthToken = gameTokenResponse.msg.game_auth_token
+              self.userNickname = gameTokenResponse.msg.user_details?.username
+              self.isGameLoggedInOGE = true
 
-              if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
-                ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSession - Got game token for user, gameUserId: ${gameUserId}`)
-                userSessionData = gameTokenResponse.msg
-                gameAuthToken = userSessionData['game_auth_token']
-                self.userNickname = userSessionData?.['user_details']?.['username']
-                self.isGameLoggedIn = true
-
-                const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
-                const settingsData = {
-                  autoMuck: parseBool(autoMuck),
-                  showHandStrength: parseBool(showHandStrength),
-                  isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
-                  defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
-                  isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),
-                  autoTopUpStakeThreshold: parseInt(autoTopUpData?.autoTopUpStakeThreshold),
-                  autoTopUpValue: parseInt(autoTopUpData?.autoTopUpValue)
-                }
-
-                self.rootStore.PokerTables.setSettingsData(settingsData)
-              } else {
-                ErrorHandler.log(`AuthStore::checkPokerSession - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
-                self.isGameLoggedIn = false
-                yield self.clearUserSession()
-                return { success: false, message: translate('authApi.getGameTokenNotPresent') }
+              const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
+              const settingsData = {
+                autoMuck: parseBool(autoMuck),
+                showHandStrength: parseBool(showHandStrength),
+                isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
+                defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
+                isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),
+                autoTopUpStakeThreshold: parseInt(autoTopUpData?.autoTopUpStakeThreshold),
+                autoTopUpValue: parseInt(autoTopUpData?.autoTopUpValue)
               }
-            } else {
-              self.isGameLoggedIn = true
-            }
 
-            // check session validity for OFC
-            self.checkPokerSessionOFC()
-            // connect to Main lobby
-            yield self.connectMainLobbyOGE({ gameAuthToken, gameUserId, autoLogin, userSessionData })
+              self.rootStore.PokerTables.setSettingsData(settingsData)
 
-          } catch (error) {
-            let errorMessage: string
-            let networkError = false
-            ErrorHandler.log(`AuthStore::checkPokerSession - Get game token failed for user, gameUserId: ${gameUserId}, error: ${error}`)
-            if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
-              errorMessage = translate('authApi.networkError')
-              networkError = true
-            } else if (error?.code === 'auth/user-token-expired') {
-              // Token expired/invalidated from backend, showing custom message
-              errorMessage = translate('authApi.authTokenExpired')
-            } else if (!Device.isRelease && error.message) {
-              errorMessage = error.message
+              // connect to Main lobby
+              const sessionData: SessionData = { SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OLD_LOBBY }
+              return yield self.connectMainLobbyOGE(sessionData, false)
             } else {
-              errorMessage = translate('authApi.getGameTokenFailed')
+              ErrorHandler.log(`AuthStore::checkPokerSessionOGE - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
+              self.isGameLoggedInOGE = false
+              return { success: false, message: translate('authApi.getGameTokenNotPresent') }
             }
-            return { success: false, errorMessage, networkError }
+          } else {
+            return result
           }
+
+        } catch (error) {
+          ErrorHandler.log(`AuthStore::checkPokerSessionOGE - Get game token failed for user, gameUserId: ${gameUserId}, error: ${error}`)
+          const errorMessage = translate('authApi.getGameTokenFailed')
+          return { success: false, errorMessage, networkError: false }
         }
-        return { success: true }
-      }
-
-      yield self.reset(true, false)
-
-      if (user) {
-        yield signOutFirebase()
+      } else {
+        yield self.reset(true, false)
+        if (user) {
+          yield signOutFirebase()
+        }
+        return { success: false }
       }
     }
-
-    return { success: false }
-  }),
-
-  check: flow(function* (force = false, autoLogin = true) {
-    return yield self.checkFirebaseSession(force, autoLogin)
+    return { success: true }
   }),
 
   getUserBalance: flow(function* () {
@@ -639,15 +632,14 @@ const authSessionActions = (self: any) => ({
 
   // Reset session validity e.g. when app is minimized
   reset: flow(function* (force = false, autoLogout = false) {
-    self.isVerified = false
     self.referralCode = ''
     if (force) {
       self.sessionId = null
       self.userId = null
       self.isLoggedIn = false
-      self.isGameLoggedIn = false
+      self.isGameLoggedInOGE = false
+      self.isGameLoggedInOGEOFC = false
       self.autoLogout = autoLogout
-      self.isVerified = true
       self.avatarId = 1
       self.activeAvatar = ACTIVE_AVATAR.INTERNAL
       self.avatarExternalImage = ''
@@ -673,7 +665,6 @@ const authSessionActions = (self: any) => ({
           },
           { priority: ToasterPriority.HIGH },
         )
-        yield self.clearUserSession()
         yield self.reset(true, false)
         yield signOutFirebase()
       }
@@ -690,8 +681,6 @@ const authSessionActions = (self: any) => ({
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const SECURE_STORAGE_USER_MOBILE = 'USER_MOBILE'
-const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
-const SECURE_STORAGE_USER_SESSION_DATA_OFC = 'USER_SESSION_DATA_OFC'
 
 const authUserDataActions = (self: any) => ({
   saveCredentials: async (username: string, password: string) => {
@@ -732,32 +721,6 @@ const authUserDataActions = (self: any) => ({
     const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     const userCredentials = credentialList && credentialList.find((item: any) => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
-  },
-
-  saveUserSession: async (userSessionData: any) => {
-    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), Device.isRelease)
-  },
-
-  saveUserSessionOFC: async (userSessionData: any) => {
-    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA_OFC, JSON.stringify(userSessionData), Device.isRelease)
-  },
-
-  getUserSession: async () => {
-    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
-    return userSession ? JSON.parse(userSession) : null
-  },
-
-  getUserSessionOFC: async () => {
-    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA_OFC, Device.isRelease)
-    return userSession ? JSON.parse(userSession) : null
-  },
-
-  clearUserSession: async () => {
-    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
-  },
-
-  clearUserSessionOFC: async () => {
-    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA_OFC, Device.isRelease)
   },
 
   setAvatarIcon: (avatarId: number) => {

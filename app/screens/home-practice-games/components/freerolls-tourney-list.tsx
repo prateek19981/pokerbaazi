@@ -48,6 +48,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   }, [store.isLobbyConnected])
 
   useEffect(() => {
+    store.AuthStore.authenticateOGE(false, false)
     return () => {
       store.HomeTourneysListStore.clearList()
     }
