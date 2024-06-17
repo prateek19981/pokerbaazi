@@ -14,7 +14,6 @@ import {
   ModalType,
   SwipeModal,
 } from '@components'
-import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -404,7 +403,7 @@ export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
 
   const exitOFCTable = useRef(() => {
     if (store.PokerTables.openTables?.length === 1) {
-      navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
+      PokerGameUtils.goBackFromTable(navigation, store.PokerTables.activeTable?.connector?.gameState)
     }
   }).current
 
