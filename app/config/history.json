@@ -1,14 +1,5 @@
 [
   {
-    "time": "2024-06-12T08:28:25.268Z",
-    "version": "4.37.1+staging-test.hard",
-    "changes": [
-      "Leaderboard changes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-4.37.1.apk"
-  },
-  {
     "time": "2024-06-12T08:02:05.493Z",
     "version": "4.37.0+release.hard",
     "changes": [

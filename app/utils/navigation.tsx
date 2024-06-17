@@ -101,7 +101,7 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = 
   const tabBarStyle = tabItem.label ? { position: 'absolute' } : { display: 'none' }
 
   return {
-    tabBarTestID: tabItem.icon,
+    tabBarTestID: `test-${tabItem.key}`,
     tabBarStyle,
     tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} tabItem={tabItem} />,
     tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabItem={tabItem} />,
