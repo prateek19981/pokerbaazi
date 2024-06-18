@@ -46,9 +46,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   AmountCreditContainer: {
-    flex: 1,
-    paddingLeft: 16,
-    alignItems: 'center',
     justifyContent: 'flex-end'
   } as TextStyle,
 
