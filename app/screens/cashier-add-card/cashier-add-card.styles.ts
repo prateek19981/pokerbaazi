@@ -37,7 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.redFF,
   },
   ExpiryContainer: {
-    width: 132
+    width: 152
   },
   CvvBetterContainer: {
     width: 130,
