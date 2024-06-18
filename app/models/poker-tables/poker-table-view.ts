@@ -1,7 +1,7 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
-import { ErrorHandler, TableConnector } from '@services'
+import { ErrorHandler, getPokerStatsKey, TableConnector } from '@services'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
@@ -179,11 +179,12 @@ const pokerTableModelHooks = (self) => ({
       const userIds = users.map(user => user.userId)
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, false, false)
-      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsGameStats(gameType, userIds, [self.gameId], statsPeriod, true)
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(gameType, userIds, [self.gameId], statsPeriod)
 
       users.forEach(user => {
         if (user.userId !== self.rootStore.AuthStore.userId) {
-          const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.gameId] || {} as ShotsGameStatsInterface
+          const pokerStatsKey = getPokerStatsKey(gameType, user.userId, self.gameId, statsPeriod)
+          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
           const vpip = data?.vpip || ''
           self.c?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
         }

@@ -1,15 +1,23 @@
 import {
   BadBeatSummaryData,
   InitialBadBeatSummaryData,
+  InitialOFPStatsData,
   InitialStatsData,
   NoteColorTags,
   NoteData,
   ScreenId,
-  StatsData,
 } from '../poker-modal-user-info/poker-modal-user-info.props'
 import { GAME_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
-import { CareerStatsInterface, CareerStatsType, DefaultCareerData, UserCareerStatsData } from '@models'
+import {
+  getOFPStatsKey,
+  getPokerStatsKey,
+  SHOTS_GAME_STATS_GAME_TYPE,
+  ShotsGameStatsInterface,
+  ShotsGameStatsUserData,
+  ShotsOFPGameStatsInterface,
+  ShotsOFPGameStatsUserData,
+} from '@services'
+import { CareerStatsInterface, CareerStatsType, DefaultCareerData, StoreRef, UserCareerStatsData } from '@models'
 
 export const PokerModalUserInfoUtils = {
 
@@ -21,58 +29,54 @@ export const PokerModalUserInfoUtils = {
         : isAllInFold ? SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD : SHOTS_GAME_STATS_GAME_TYPE.CASH
   },
 
-  getGameStats: async (userIds: Array<any>, gameIds: Array<any>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, careerStore: any): Promise<StatsData> => {
+  getShotsGameStats: async (userIds: Array<number>, miniGameTypeIds: Array<number>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, period: number = 7): Promise<ShotsGameStatsInterface> => {
 
-    if (!userIds.length || !gameIds.length) {
-      return InitialStatsData
-    }
-
-    const gameType = isTourney ? 'tournament' : isZoom ? 'zoom' : isAllInFold ? 'allin-fold' : 'cash'
-    const myCareerStats = await careerStore.getMyCareerStats(gameType, userIds, gameIds, true)
-    const data = myCareerStats?.[gameType]?.[userIds[0]]?.[gameIds[0]] || {}
-
-    return {
-      allin: data ? data['allin'] || 0 : 0,
-      ats: data ? data['ats'] || 0 : 0,
-      cbet: data ? data['cbet'] || 0 : 0,
-      checkRaise: data ? data['checkRaise'] || 0 : 0,
-      fold: data ? data['fold'] || 0 : 0,
-      foldToCbet: data ? data['foldToCbet'] || 0 : 0,
-      foldToThreeBet: data ? data['foldToThreeBet'] || 0 : 0,
-      fta: data ? data['fta'] || 0 : 0,
-      pfr: data ? data['pfr'] || 0 : 0,
-      steal: data ? data['steal'] || 0 : 0,
-      threeBet: data ? data['threeBet'] || 0 : 0,
-      vpip: data ? data['vpip'] || 0 : 0,
-      wsd: data ? data['wsd'] || 0 : 0,
-      wtsd: data ? data['wtsd'] || 0 : 0,
-    } as StatsData
-  },
-
-  getShotsGameStats: async (userIds: Array<any>, gameIds: Array<any>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, careerStore: any, period: number = 7): Promise<StatsData> => {
-
-    if (!userIds.length || !gameIds.length) { return InitialStatsData }
+    if (!userIds.length || !miniGameTypeIds.length) { return InitialStatsData }
 
     const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(isTourney, isZoom, isAllInFold)
-    const myCareerStats: ShotsGameStatsUserData = await careerStore.getShotsGameStats(gameType, userIds, gameIds, period, true)
-    const data: ShotsGameStatsInterface = myCareerStats?.[userIds[0]]?.[gameIds[0]] || {} as ShotsGameStatsInterface
+    const myCareerStats: ShotsGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsPokerGameStats(gameType, userIds, miniGameTypeIds, period, true)
+    const pokerStatsKey = getPokerStatsKey(gameType, userIds[0], miniGameTypeIds[0], period)
+    const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
 
     return {
-      allin: data ? data.allin || 0 : 0,
-      ats: data ? data.ats || 0 : 0,
-      cbet: data ? data.cbet || 0 : 0,
-      checkRaise: data ? data.checkRaise || 0 : 0,
-      fold: data ? data.fold || 0 : 0,
-      foldToCbet: data ? data.foldToCbet || 0 : 0,
-      foldToThreeBet: data ? data.foldToThreeBet || 0 : 0,
-      fta: data ? data.fta || 0 : 0,
-      pfr: data ? data.pfr || 0 : 0,
-      steal: data ? data.steal || 0 : 0,
-      threeBet: data ? data.threeBet || 0 : 0,
-      vpip: data ? data.vpip || 0 : 0,
-      wsd: data ? data.wsd || 0 : 0,
-      wtsd: data ? data.wtsd || 0 : 0,
-    } as StatsData
+      allin: data?.allin || 0,
+      ats: data?.ats || 0,
+      cbet: data?.cbet || 0,
+      checkRaise: data?.checkRaise || 0,
+      fold: data?.fold || 0,
+      foldToCbet: data?.foldToCbet || 0,
+      foldToThreeBet: data?.foldToThreeBet || 0,
+      fta: data?.fta || 0,
+      pfr: data?.pfr || 0,
+      steal: data?.steal || 0,
+      threeBet: data?.threeBet || 0,
+      vpip: data?.vpip || 0,
+      wsd: data?.wsd || 0,
+      wtsd: data?.wtsd || 0,
+      timestamp: data?.timestamp || 0
+    } as ShotsGameStatsInterface
+  },
+
+  getShotsOFPGameStats: async (userIds: Array<number>, fantasyGroupIds: Array<number>, period: number = 7): Promise<ShotsOFPGameStatsInterface> => {
+
+    if (!userIds.length || !fantasyGroupIds.length) { return InitialOFPStatsData }
+
+    const myCareerStats: ShotsOFPGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsOFPGameStats(userIds, fantasyGroupIds, period, true)
+    const ofpStatsKey = getOFPStatsKey(userIds[0], fantasyGroupIds[0], period)
+    const data: ShotsOFPGameStatsInterface = myCareerStats?.[ofpStatsKey] || {} as ShotsOFPGameStatsInterface
+
+    return {
+      totalHandsPlayed: data?.totalHandsPlayed || 0,
+      rph: data?.rph || 0,
+      fantasyAAPercent: data?.fantasyAAPercent || 0,
+      fantasyKKPercent: data?.fantasyKKPercent || 0,
+      fantasyQQPercent: data?.fantasyQQPercent || 0,
+      fantasyTOKPercent: data?.fantasyTOKPercent || 0,
+      fantasyPercent: data?.fantasyPercent || 0,
+      refantasyPercent: data?.refantasyPercent || 0,
+      foulPercent: data?.foulPercent || 0,
+      timestamp: data?.timestamp || 0
+    } as ShotsOFPGameStatsInterface
   },
 
   getCareerStats: async (userIds: Array<any>, careerStore: any): Promise<UserCareerStatsData> => {

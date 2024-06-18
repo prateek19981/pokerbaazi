@@ -2,12 +2,14 @@ import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, us
 import { View } from 'react-native'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 
-import { BadBeatSummaryData, StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { BadBeatSummaryData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 
 import { styles } from './player-stats.styles'
 import { UserCareerStatsData } from '@models'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
 
 export enum PLAYER_STATS_TAB_ITEMS {
+  OFP_GAME_STATS = 'OFP Stats',
   GAME_STATS = 'Game Stats',
   CAREER_STATS = 'Career Stats',
   BBC = 'Bad Beat Counter',
@@ -21,12 +23,14 @@ export interface PlayerStatsRef {
 interface PlayerStatsProps {
   isAllInFold: boolean
   isTourney: boolean
+  isOFC: boolean
   onInfoIconPress: FunctionType
   onPressShotsLogo: FunctionType
   getGameBBCData: FunctionType
   runMeterFilters: StatsFilterInterface[]
   careerData: UserCareerStatsData
-  statsData: StatsData
+  statsData: ShotsGameStatsInterface
+  ofpStatsData: ShotsOFPGameStatsInterface
   badBeatSummaryData: BadBeatSummaryData
   setIsAnimShown: FunctionType
   isAnimShown: boolean
@@ -50,6 +54,7 @@ export const careerFilters: StatsFilterInterface[] = [
 ]
 
 let GameStats = null
+let OFPGameStats = null
 let AofStats = null
 let BadBeatCounterGame = null
 let CareerStats = null
@@ -65,20 +70,23 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
     gameStatsFilters,
     isAllInFold = false,
     isTourney = false,
+    isOFC = false,
     careerData,
     statsData,
+    ofpStatsData,
     badBeatSummaryData,
     setIsAnimShown,
     isAnimShown = false
   } = props
 
   const TabItems = useMemo((): PLAYER_STATS_TAB_ITEMS[] => {
+    if (isOFC) { return [PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS] }
     const tabs: PLAYER_STATS_TAB_ITEMS[] = [PLAYER_STATS_TAB_ITEMS.GAME_STATS, PLAYER_STATS_TAB_ITEMS.BBC]
     if (isTourney) {
       tabs.splice(1, 0, PLAYER_STATS_TAB_ITEMS.CAREER_STATS)
     }
     return tabs
-  }, [isTourney])
+  }, [isTourney, isOFC])
 
   const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(TabItems[0] || PLAYER_STATS_TAB_ITEMS.NONE)
   const [selectedCareerFilter, setSelectedCareerFilter] = useState<StatsFilterInterface>(careerFilters[0])
@@ -88,7 +96,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
   useImperativeHandle(ref, () => ({ setSelectedTab }))
 
   const PlayerStatsTabs = useMemo(() => {
-    if (!TabItems?.length) { return null }
+    if (!TabItems?.length || selectedTab === PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS) { return null }
     return (
         <>
           <View style={styles.TabContainer}>
@@ -128,6 +136,12 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
           return <GameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
 
         }
+      case PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS:
+        if (OFPGameStats === null) {
+          OFPGameStats = require('../ofp-game-stats/ofp-game-stats').OfpGameStats
+        }
+        return <OFPGameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} ofpStatsData={ofpStatsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+
       default:
         return null
     }

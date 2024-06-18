@@ -138,6 +138,7 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> 
     <View style={[styles.Container, parentContainerStyle]}>
       <BottomSheet
         ref={bottomSheetRef}
+        {...props}
         backgroundStyle={[styles.BottomSheet, backgroundStyle]}
         handleIndicatorStyle={[styles.HandleIndicatorStyle, handleIndicatorStyle]}
         onClose={onClose}

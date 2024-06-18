@@ -3,6 +3,7 @@ export const ofcGameConfig = {
   "enableCardTracker": false,
   "enableCardTrackerClient": true,
   "enableFirstDealPlacement": true,
+  "statsEnabled": false,
   "ofcHowToPlayVideoUrl": "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/ofp-tutorial.mp4",
   "ofcRules": {
     "basicPlay": {

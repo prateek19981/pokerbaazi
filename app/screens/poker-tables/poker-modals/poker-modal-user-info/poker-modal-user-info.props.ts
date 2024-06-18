@@ -4,6 +4,7 @@ import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-v
 import { colors } from '@theme'
 import { ACTIVE_AVATAR } from '@constants'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
 
 export interface PlayerInfoData {
   seatId: number
@@ -26,6 +27,7 @@ export interface PlayerInfoData {
   newGameEngine: boolean
   userSeated: boolean
   gameId: number
+  fantasyGroupId: number
   isZoom: boolean
   runMeterValue: number
   lbRank: number
@@ -41,23 +43,6 @@ export interface BadBeatSummaryData {
   badBeatsGiven: number
   badBeatsReceived: number
   showdownHands: number
-}
-
-export interface StatsData {
-  vpip: number
-  pfr: number
-  threeBet: number
-  foldToThreeBet: number
-  cbet: number
-  foldToCbet: number
-  steal: number
-  checkRaise: number
-  wsd: number
-  wtsd: number
-  ats: number
-  allin: number
-  fold: number
-  fta: number
 }
 
 export interface InfoIconCustomData {
@@ -113,6 +98,7 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   avatarExternalImage: '',
   userSeated: false,
   gameId: 0,
+  fantasyGroupId: 0,
   isZoom: false,
   runMeterValue: 1,
   lbRank: 0,
@@ -130,7 +116,7 @@ export const InitialBadBeatSummaryData: BadBeatSummaryData = {
   showdownHands: 0,
 }
 
-export const InitialStatsData: StatsData = {
+export const InitialStatsData: ShotsGameStatsInterface = {
   allin: 0,
   cbet: 0,
   checkRaise: 0,
@@ -145,6 +131,20 @@ export const InitialStatsData: StatsData = {
   vpip: 0,
   wsd: 0,
   wtsd: 0,
+  timestamp: 0,
+}
+
+export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
+  totalHandsPlayed: 0,
+  rph: 0,
+  fantasyTOKPercent: 0,
+  fantasyAAPercent: 0,
+  fantasyKKPercent: 0,
+  fantasyQQPercent: 0,
+  fantasyPercent: 0,
+  refantasyPercent: 0,
+  foulPercent: 0,
+  timestamp: 0,
 }
 
 export const InfoModalContentKeys = {

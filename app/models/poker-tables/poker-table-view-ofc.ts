@@ -6,6 +6,7 @@ import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
+import { StatsUsersInterface } from './index'
 
 const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
@@ -188,21 +189,9 @@ const pokerTableModelHooks = (self) => ({
     self.setShouldShiftSeats(true)
   }),
 
-  getPlayerStats: flow(function* (userIds) {
-    ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(userIds)}`)
-    try {
-
-      if (userIds.length) {
-        const payload = {
-          gameType: 'ofc',
-          userId: userIds.join(),
-          miniGameType: self.gameType,
-        }
-        self.rootStore.MyCareerStore.getMyCareerStats(payload, userIds, [self.gameType], true)
-      }
-    } catch (error) {
-      ErrorHandler.log(`OFCTableStore::getPlayerStats - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
-    }
+  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+    ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
+    // Not Handled
   }),
 
   replaceTable: flow(function* (roomId: number) {

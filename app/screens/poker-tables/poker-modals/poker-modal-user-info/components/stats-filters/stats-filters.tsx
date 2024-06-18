@@ -3,7 +3,7 @@ import { CustomImage, CustomTouchableOpacity } from '@components'
 import { SHOTS_LOGO_HEIGHT, styles } from './stats-filters.styles'
 import { View } from 'react-native'
 import { ContextMenuAction } from 'react-native-context-menu-view'
-import { StatsFilterInterface } from '@screens'
+import { StatsFilterInterface } from '../../poker-modal-user-info.props'
 import { useStores } from '@models'
 import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
 
@@ -13,11 +13,12 @@ interface StatsFiltersProps {
   onPressShotsLogo: FunctionType
   selectedFilter: StatsFilterInterface
   setSelectedFilter: (filter: StatsFilterInterface) => void
+  MiddleComponent?: () => JSX.Element
 }
 
 export const StatsFilters = memo((props: StatsFiltersProps) => {
 
-  const { getGameStats, gameStatsFilters, onPressShotsLogo, selectedFilter, setSelectedFilter } = props
+  const { getGameStats, gameStatsFilters, onPressShotsLogo, selectedFilter, setSelectedFilter, MiddleComponent } = props
 
   const store = useStores()
   const { myCareerConfig } = store.AppStaticConfigStore
@@ -45,7 +46,10 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
 
   return (
     <View style={styles.Container}>
-      <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={100} />
+      <View style={styles.FilterContainer}>
+        <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={100} />
+        {MiddleComponent && <MiddleComponent />}
+      </View>
       {(shotsLogoUri && Number(shotsLogoAspectRatio))
         ? <CustomTouchableOpacity onPress={onPressShotsLogo}>
             <CustomImage source={{ uri: shotsLogoUri }} style={[styles.ShotsLogo, { width: SHOTS_LOGO_HEIGHT * Number(shotsLogoAspectRatio) }]}/>

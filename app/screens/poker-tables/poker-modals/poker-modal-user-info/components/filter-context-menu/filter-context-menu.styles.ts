@@ -9,7 +9,6 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue53,
     backgroundColor: colors.palette.black13,
     borderRadius: 8,
-    marginHorizontal: 10,
     alignItems: 'center',
     paddingHorizontal: 10,
     justifyContent: 'space-between',

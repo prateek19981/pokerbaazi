@@ -12,6 +12,7 @@ import {
   InfoModalContentKeys,
   InitialBadBeatSummaryData,
   InitialNoteData,
+  InitialOFPStatsData,
   InitialPlayerInfoData,
   InitialStatsData,
   NoteColorTags,
@@ -20,13 +21,14 @@ import {
   PokerModalUserInfoProps,
   PokerModalUserInfoRef,
   RunMeterFiltersDataInterface,
-  StatsData,
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
 import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { GAME_TYPE, GameVariants } from '@constants'
 import { PLAYER_STATS_TAB_ITEMS, PlayerStatsRef } from './components/player-stats/player-stats'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 let UserInfo = null
 let PlayerStats = null
@@ -41,6 +43,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const store = useStores()
   const navigation = useNavigation()
+
+  const ofcStatsEnabled: boolean = useMemo(() => parseBool(store.AppStaticConfigStore.ofcGameConfig?.statsEnabled), [])
 
   const runMeterFilterData: RunMeterFiltersDataInterface = useMemo(() => {
     return {
@@ -66,7 +70,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const [noteData, setNoteData] = useState<NoteData>(InitialNoteData)
   const noteDataRef = useRef<NoteData>(null)
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
-  const [statsData, setStatsData] = useState<StatsData>(InitialStatsData)
+  const [statsData, setStatsData] = useState<ShotsGameStatsInterface>(InitialStatsData)
+  const [ofpStatsData, setOFPStatsData] = useState<ShotsOFPGameStatsInterface>(InitialOFPStatsData)
   const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
   const [editMode, setEditMode] = useState<boolean>(false)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
@@ -89,10 +94,15 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getGameStats = useRef(async (period = gameStatsFilterData.period) => {
-    if ((!playerInfoModalDataRef.current.isOpponent || !playerInfoModalDataRef.current.gameAnonymous) && !playerInfoModalDataRef.current?.isOFC) {
-      const userId = playerInfoModalDataRef.current.userId || store?.AuthStore?.userId
-      const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, store.MyCareerStore, period)
-      setStatsData(userStatsData)
+    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous)) {
+      const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
+      if (playerInfoModalDataRef.current?.isOFC) {
+        const userOFPStatsData = await PokerModalUserInfoUtils.getShotsOFPGameStats([userId], [playerInfoModalDataRef.current?.fantasyGroupId], period)
+        setOFPStatsData(userOFPStatsData)
+      } else {
+        const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, period)
+        setStatsData(userStatsData)
+      }
     }
   }).current
 
@@ -141,6 +151,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = PokerGameUtils.getFormattedGameBalance(stake, gameBigBlind, true)
 
+    const fantasyGroupId = table?.isOFC ? table?.fantasyGroupId : 0
+
     const data: PlayerInfoData = {
       isVisible: true,
       seatId,
@@ -162,6 +174,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       newGameEngine: table?.newGameEngine,
       userSeated,
       gameId,
+      fantasyGroupId,
       isZoom: isZoomGame,
       runMeterValue: -1,
       lbRank,
@@ -321,7 +334,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }, [playerInfoModalData])
 
   const PlayerStatsComponent = useMemo(() => {
-    if (playerInfoModalData.isOFC) return null
+    if (playerInfoModalData.isOFC && !ofcStatsEnabled) return null
+
     if (playerInfoModalData.isOpponent && playerInfoModalData.gameAnonymous) {
       return null
     } else {
@@ -333,6 +347,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
           ref={playerStatsRef}
           isAllInFold={playerInfoModalData.isAllInFold}
           isTourney={playerInfoModalData.isTourney}
+          isOFC={playerInfoModalData.isOFC}
           onInfoIconPress={onInfoIconPress}
           onPressShotsLogo={onPressShotsLogo}
           getGameBBCData={getGameBBCData}
@@ -341,13 +356,14 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
           gameStatsFilters={gameStatsFilterData.filters}
           careerData={careerData}
           statsData={statsData}
+          ofpStatsData={ofpStatsData}
           badBeatSummaryData={badBeatSummaryData}
           setIsAnimShown={setIsAnimShown}
           isAnimShown={isAnimShown}
         />
       )
     }
-  }, [playerInfoModalData, careerData, statsData, badBeatSummaryData, isAnimShown])
+  }, [playerInfoModalData, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown])
 
   const PlayerNotesComponent = useMemo(() => {
     if (playerInfoModalData.isOFC) return null

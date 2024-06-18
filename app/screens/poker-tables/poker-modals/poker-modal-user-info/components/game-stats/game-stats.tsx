@@ -4,12 +4,13 @@ import { View } from 'react-native'
 import { StatsRow } from '../stats-row/stats-row'
 import { ShowdownProgress } from '../showdown-progress/showdown-progress'
 import { StatsFilters } from '../stats-filters/stats-filters'
-import { StatsData, StatsFilterInterface } from '@screens'
+import { StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { ShotsGameStatsInterface } from '@services'
 
 export interface GameStatsProps {
   onInfoIconPress: FunctionType
   onPressShotsLogo: FunctionType
-  statsData: StatsData
+  statsData: ShotsGameStatsInterface
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
   selectedFilter: StatsFilterInterface

@@ -1,11 +1,23 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE } from '@constants'
-import { Api, ErrorHandler } from '@services'
-import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
+import {
+  Api,
+  API_OK,
+  ErrorHandler,
+  getOFPStatsKey,
+  getPokerStatsKey,
+  SHOTS_GAME_STATS_GAME_TYPE,
+  ShotsGameStatsRequest,
+  ShotsGameStatsUserData,
+  ShotsOFPGameStatsRequest,
+  ShotsOFPGameStatsUserData,
+} from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const CACHE_MAX_AGE = 20 * 60 * 1000
+const CACHE_MAX_AGE_STATS_OFP = 5 * 60 * 1000
+const CACHE_MAX_AGE_STATS_POKER = 5 * 60 * 1000
 
 export enum CareerStatsType {
   TOP_SCORES_TOURNAMENT = 'top_scores',
@@ -91,6 +103,8 @@ export const MyCareerModel = types
     noStatisticFound: false,
     statsLoadingUsers: {},
     winnersData: {},
+    ofpUserStats: {},
+    pokerUserStats: {},
   }))
   .actions((self) => ({
     setStatsLoading: (gameType: string, value: boolean) => {
@@ -145,22 +159,80 @@ export const MyCareerModel = types
       }
     }),
 
-    getShotsGameStats: flow(function* (gameType: SHOTS_GAME_STATS_GAME_TYPE, userIds: any, miniGameType = [], period = 7) {
-      let userData: ShotsGameStatsUserData = {}
+    getShotsOFPGameStats: flow(function* (userIds: Array<number>, fantasyGroupIds: Array<number> = [], period = 7) {
       try {
-        userIds = userIds.filter(userId => userId)
-        if (userIds?.length) {
-          const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join(), period }
+        if (userIds?.length && fantasyGroupIds?.length) {
+          const nonCacheUsers: Array<number> = userIds.filter(userId => {
+            if (userId) {
+              return fantasyGroupIds.find(fantasyGroupId => {
+                const ofpStatsKey = getOFPStatsKey(userId, fantasyGroupId, period)
+                if (!self.ofpUserStats[ofpStatsKey]) {
+                  return true
+                } else {
+                  if (Date.now() > self.ofpUserStats[ofpStatsKey].timestamp + CACHE_MAX_AGE_STATS_OFP) {
+                    return true
+                  } else {
+                  }
+                }
+                return false
+              })
+            }
+            return false
+          })
 
-          const { msg } = yield Api.getShotsGameStats(payload)
-          if (msg?.userData) {
-            userData = msg?.userData
+          if (nonCacheUsers.length) {
+            const payload: ShotsOFPGameStatsRequest = { userIds: nonCacheUsers, fantasyGroupIds, period }
+            const { kind, msg } = yield Api.getShotsOFPGameStats(payload)
+            if (kind === API_OK) {
+              const userData: ShotsOFPGameStatsUserData = (msg?.userData) || {}
+              if (userData) {
+                self.ofpUserStats = { ...self.ofpUserStats, ...userData }
+              }
+            }
           }
         }
       } catch (error) {
-        ErrorHandler.log(`Error in getShotsGameStats error - ${error}`)
+        ErrorHandler.log(`MyCareerStore::getShotsOFPGameStats error: ${error}`)
       }
-      return userData
+      return self.ofpUserStats as ShotsOFPGameStatsUserData
+    }),
+
+    getShotsPokerGameStats: flow(function* (gameType: SHOTS_GAME_STATS_GAME_TYPE, userIds: Array<number>, miniGameTypeIds: Array<number> = [], period = 7) {
+      try {
+        if (userIds?.length && miniGameTypeIds?.length) {
+          const nonCacheUsers: Array<number> = userIds.filter(userId => {
+            if (userId) {
+              return miniGameTypeIds.find(miniGameTypeId => {
+                const pokerStatsKey = getPokerStatsKey(gameType, userId, miniGameTypeId, period)
+                if (!self.pokerUserStats[pokerStatsKey]) {
+                  return true
+                } else {
+                  if (Date.now() > self.pokerUserStats[pokerStatsKey].timestamp + CACHE_MAX_AGE_STATS_POKER) {
+                    return true
+                  } else {
+                  }
+                }
+                return false
+              })
+            }
+            return false
+          })
+
+          if (nonCacheUsers.length) {
+            const payload: ShotsGameStatsRequest = { gameType, userIds: nonCacheUsers, miniGameTypeIds, period }
+            const { kind, msg } = yield Api.getShotsGameStats(payload)
+            if (kind === API_OK) {
+              const userData: ShotsGameStatsUserData = (msg?.userData) || {}
+              if (userData) {
+                self.pokerUserStats = { ...self.pokerUserStats, ...userData }
+              }
+            }
+          }
+        }
+      } catch (error) {
+        ErrorHandler.log(`MyCareerStore::getShotsPokerGameStats error: ${error}`)
+      }
+      return self.pokerUserStats as ShotsGameStatsUserData
     }),
 
     getCareerStats: flow(function* (userIds: number[], careerStatsTypes: CareerStatsType[]) {

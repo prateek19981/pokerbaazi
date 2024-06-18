@@ -1295,5 +1295,23 @@
     "ofcTipEnterFantasyHeader": "OFP Tip: Fantasy Land",
     "ofcTipEnterFantasyMessage": "• Arrange 'QQ' or above in the 'Top Row' to enter 'Fantasy'\n\n• In a `Fantasy` hand, players receive the following no of cards, all dealt at once:\n  ‣ 14 cards for 'QQ'\n  ‣ 15 cards for 'KK'\n  ‣ 16 cards for 'AA & above'",
     "ofcTipCardTrackerMessage": "The 'Card tracker' keeps track of all cards dealt to you and those being used by your opponents."
+  },
+  "pokerShots": {
+    "rphHeader": "RPH",
+    "rphMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "fantasyHeader": "Fantasy",
+    "fantasyMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "refantasyHeader": "Refantasy",
+    "refantasyMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "foulHeader": "Foul",
+    "foulMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "enteringQQHeader": "Entering QQ Fantasy",
+    "enteringQQMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "enteringKKHeader": "Entering KK Fantasy",
+    "enteringKKMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "enteringAAHeader": "Entering AA Fantasy",
+    "enteringAAMessage": "The % to fold when facing opponent’s C-Bet on the flop",
+    "enteringTOKHeader": "Entering Three of a kind Fantasy",
+    "enteringTOKMessage": "The % to fold when facing opponent’s C-Bet on the flop"
   }
 }

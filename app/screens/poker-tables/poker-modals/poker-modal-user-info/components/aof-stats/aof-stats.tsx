@@ -6,7 +6,8 @@ import { colors } from '@theme'
 import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field/info-field'
 import { StatsFilters } from '../stats-filters/stats-filters'
-import { StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { ShotsGameStatsInterface } from '@services'
 
 interface IAOFStat {
   id: number
@@ -26,7 +27,7 @@ const AOFStats: IAOFStat[] = [
 
 interface AofStatsProps {
   onInfoIconPress: FunctionType
-  statsData: StatsData
+  statsData: ShotsGameStatsInterface
   onPressShotsLogo: FunctionType
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
@@ -36,7 +37,7 @@ interface AofStatsProps {
 
 interface ICircularAOFStatProps {
   stat: IAOFStat
-  statsData: StatsData
+  statsData: ShotsGameStatsInterface
   onInfoIconPress: FunctionType
 }
 

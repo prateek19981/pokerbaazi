@@ -7,6 +7,7 @@ import {
   Logger,
   OFCNotificationType,
   OpenFaceEvents,
+  Player,
   PlayerStatusType,
   TIMER_STATE,
 } from '@services'
@@ -25,6 +26,7 @@ import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -353,6 +355,14 @@ export const useGameEvents = (
             player.setVisibility(true)
           }
         })
+      }
+
+      else if (event === OpenFaceEvents.OFPStats) {
+        const playerStatsUsers: Array<number> = params?.map((player: Player) => player.id)
+        if (playerStatsUsers?.length) {
+          const statsPeriod = Number(store.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
+          PokerModalUserInfoUtils.getShotsOFPGameStats(playerStatsUsers, [table?.fantasyGroupId], statsPeriod)
+        }
       }
 
       else if (event === OpenFaceEvents.Leave) {

@@ -3,11 +3,11 @@ import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { styles } from './stats-row.styles'
 import { View } from 'react-native'
 import { InfoField } from '../info-field/info-field'
-import { StatsData } from '@screens'
+import { ShotsGameStatsInterface } from '@services'
 
 interface StatsRowProps {
   onInfoIconPress: FunctionType
-  statsData: StatsData
+  statsData: ShotsGameStatsInterface
 }
 
 const StatsInfo = [

@@ -1,6 +1,29 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue, sfsLoginDetails, connectorConfig, shouldRefreshToken, ApiService, ErrorHandler } from '@services'
-import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, LOBBY_QUIT_REASON, NUMBER_OF_CARDS, ROOM_JOIN_ERROR, TABLE_QUIT_REASON } from '@constants'
+import {
+  ApiService,
+  connectorConfig,
+  ErrorHandler,
+  getPokerStatsKey,
+  joinedZoomLobby,
+  joinRoomQueue,
+  RoomHandler,
+  roomManager,
+  SfsConnector,
+  sfsLoginDetails,
+  shouldRefreshToken,
+} from '@services'
+import {
+  ACTIVE_AVATAR,
+  COIN_TYPE,
+  CONNECT_STATUS,
+  GAME_ID,
+  GameVariantsCards,
+  LOBBY_ID,
+  LOBBY_QUIT_REASON,
+  NUMBER_OF_CARDS,
+  ROOM_JOIN_ERROR,
+  TABLE_QUIT_REASON,
+} from '@constants'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -688,15 +711,16 @@ const pokerTableModelHooks = (self: any) => ({
   getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
     try {
       ErrorHandler.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
-      const userIds = users.map(user => user.userId)
+      const userIds = users.map(user => Number(user.userId))
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
 
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, self.isZoom, self.isTableAllInFold)
-      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsGameStats(gameType, userIds, [self.room.roomProperties.miniGameTypeId], statsPeriod, true)
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(gameType, userIds, [Number(self.room.roomProperties.miniGameTypeId)], statsPeriod)
 
       users.forEach(user => {
         if (user.userId !== self.rootStore.AuthStore.userId) {
-          const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.room.roomProperties.miniGameTypeId] || {} as ShotsGameStatsInterface
+          const pokerStatsKey = getPokerStatsKey(gameType, user.userId, self.room.roomProperties.miniGameTypeId, statsPeriod)
+          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
           const vpip = self.isTableAllInFold ? (data?.allin || '') : (data?.vpip || '')
           self.room?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
         }
