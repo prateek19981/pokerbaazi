@@ -6,6 +6,7 @@ import { Api, ERROR_CODES, ErrorHandler } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, getDateDiffInMilliseconds, trackEventCleverTap } from '@utils'
 import { TUTORIAL_START_SCREEN } from '@screens'
+import { CashierBalanceResponse } from '../poker-tables'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -252,6 +253,14 @@ export const CashierModel = types
     },
   }))
   .actions((self) => ({
+
+    getCashierBalance: flow(function* (): Generator<any, CashierBalanceResponse, any> {
+      const payload = [{ key: 'balance_types', value: 'practice,real' }]
+      const data = yield Api.getCashierBalancesV2(payload)
+      const { practice, real } = data?.msg || {}
+      return { balance: practice?.total || undefined, practiceBalance: real?.totalBalance || undefined }
+    }),
+
     getCashierData: flow(function* (recalculateCoinCriteria = false, showFailedError = true) {
       try {
         self.isLoading = true

@@ -34,6 +34,11 @@ interface PokerTableChatOptions {
   muteAll: boolean
 }
 
+export interface CashierBalanceResponse {
+  balance: number | undefined;
+  practiceBalance: number | undefined;
+}
+
 type TableType = PokerTableViewNew | PokerTableView
 
 export enum SETTINGS_OPTIONS {
@@ -869,9 +874,8 @@ const newServerTableMainActions = (self: ObjectType) => ({
   }),
 
   getUserBalance: flow(function* () {
-    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    const { balance, practiceBalance } = yield sfsConnector.getLobbyBalance()
-    return { balance, practiceBalance }
+    const response: CashierBalanceResponse = yield self.rootStore.CashierStore.getCashierBalance()
+    return response
   }),
 
   joinPrivateTable: flow(function* (inviteCode) {
