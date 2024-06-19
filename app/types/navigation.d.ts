@@ -34,6 +34,7 @@ type ExtraParamsType = {
   alertImageStyle?: any
   footerText?: string
   fullBrowser?: string
+  userIdList?: string
   imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
   marginTop?: string
   marginBottom?: string
@@ -84,6 +85,7 @@ type DeeplinkNavigationDataType = {
   items?: DeeplinkNavigationDataType[]
   startTime?: string
   endTime?: string
+  userIdList?: string
   minVersion?: string
   maxVersion?: string
 }

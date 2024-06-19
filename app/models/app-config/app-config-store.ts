@@ -1,8 +1,9 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, CleverTap, ErrorHandler } from '@services'
-import { Device, getMillis, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
+import { Device, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload, CustomImageSource } from '@components'
+import { withRootStore } from '../extensions'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
@@ -10,28 +11,36 @@ export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 const getActiveBanners = (banners: DeeplinkNavigationDataType[]) => {
   return banners.filter((banner) => {
 
-    const bannerStartTime = banner.startTime
-    const bannerEndTime = banner.endTime
+    try {
+      const bannerStartTime = banner.startTime
+      const bannerEndTime = banner.endTime
+      const bannerUsers = (banner.userIdList || banner.redirectionParams?.extraParams?.userIdList)?.split(',') || []
 
-    const bannerMinVersion = banner.minVersion || banner.redirectionParams?.extraParams?.minVersion
-    const bannerMaxVersion = banner.maxVersion || banner.redirectionParams?.extraParams?.maxVersion
+      const bannerMinVersion = banner.minVersion || banner.redirectionParams?.extraParams?.minVersion
+      const bannerMaxVersion = banner.maxVersion || banner.redirectionParams?.extraParams?.maxVersion
 
-    if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion) return true
+      if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion && !bannerUsers.length) return true
 
-    // Checking is banner active using start and end time
-    const startTime = Number(getMillis(bannerStartTime))
-    const endTime = Number(getMillis(bannerEndTime))
-    const currentTime = Date.now()
+      // Checking is banner active using start and end time
+      const startTime = new Date(banner.startTime + " UTC+05:30").getTime()
+      const endTime = new Date(banner.endTime + " UTC+05:30").getTime()
+      const currentTime = Date.now()
 
-    const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
+      const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
 
-    // Checking is banner active using app min and max versions
+      // Checking is banner active using app min and max versions
+      const isBannerActiveForCurrentVersion = (
+        (!bannerMinVersion || isVersionGreaterThanCurrent(bannerMinVersion)) &&
+        (!bannerMaxVersion || isVersionLessThanCurrent(bannerMaxVersion))
+      )
 
-    const isBannerActiveForCurrentVersion = (
-      (!bannerMinVersion || isVersionGreaterThanCurrent(bannerMinVersion)) &&
-      (!bannerMaxVersion || isVersionLessThanCurrent(bannerMaxVersion))
-    )
-    return isBannerActive && isBannerActiveForCurrentVersion
+      const isBannerActiveForUser = !bannerUsers.length || bannerUsers.includes(String(self.rootStore.AuthStore.userId))
+
+      return isBannerActive && isBannerActiveForCurrentVersion && isBannerActiveForUser
+    } catch (error) {
+      ErrorHandler.log(`AppConfigStore::getActiveBanners - error: ${error}, banner: ${JSON.stringify(banner)}`)
+    }
+    return false
   })
 }
 const appStaticActions = (self: any) => ({
@@ -266,6 +275,7 @@ export const AppConfigModel = types
   })
   .actions(appStaticActions)
   .views(appStaticViews)
+  .extend(withRootStore)
   .volatile(() => ({
     displaySegments: [],
   }))
