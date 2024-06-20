@@ -74,8 +74,6 @@ const Ranks = memo((props: RanksProps) => {
   )
 })
 
-const ReanimatedPress = Reanimated.createAnimatedComponent(Pressable)
-
 const GameCardTrackerClientComponent = forwardRef((props: IGameCardTrackerClientProps, ref: ForwardedRef<IGameCardTrackerClientRef>) => {
   const store = useStores()
   const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
@@ -202,16 +200,18 @@ const GameCardTrackerClientComponent = forwardRef((props: IGameCardTrackerClient
       </CustomTouchableOpacity>
 
       {ranksVisible ? (
-        <ReanimatedPress style={[styles.CardTrackerContainer, style]} onPress={toggleRanksVisiblity}>
-          <View style={styles.CardTrackerTextContainer}>
-            <CustomFastText style={styles.CardTrackerText}>{translate('ofc.cardTracker')}</CustomFastText>
-          </View>
-          <View style={styles.RanksContainer}>
-            {Object.keys(suits).map((suit) => (
-              <Ranks key={suit} ranks={suits[suit]} />
-            ))}
-          </View>
-        </ReanimatedPress>
+        <CustomTouchableOpacity style={styles.TrackerBackground} activeOpacity={1} onPress={toggleRanksVisiblity}>
+          <Reanimated.View style={[styles.CardTrackerContainer, style]}>
+            <View style={styles.CardTrackerTextContainer}>
+              <CustomFastText style={styles.CardTrackerText}>{translate('ofc.cardTracker')}</CustomFastText>
+            </View>
+            <View style={styles.RanksContainer}>
+              {Object.keys(suits).map((suit) => (
+                <Ranks key={suit} ranks={suits[suit]} />
+              ))}
+            </View>
+          </Reanimated.View>
+        </CustomTouchableOpacity>
       ) : null}
       {PointerComponent}
     </>

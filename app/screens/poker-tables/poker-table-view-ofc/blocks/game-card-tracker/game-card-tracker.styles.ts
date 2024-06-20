@@ -1,6 +1,7 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view-ofc.config'
 
 const CARD_TRACKER_POSITION = Device.screenHeight / 2 - 49 * Device.tableScale
 const CARD_TRACKER_HEIGHT = 120 * Device.tableScale
@@ -18,8 +19,8 @@ export const styles = StyleSheet.create({
     left: 0,
     borderTopRightRadius: 6,
     borderBottomRightRadius: 6,
-    zIndex: 21,
-  },
+    zIndex: Z_INDEX_BLOCKS.CARD_TRACKER_MINI,
+  } as ViewStyle,
 
   BorderRadius0: {
     borderTopRightRadius: 0,
@@ -40,6 +41,16 @@ export const styles = StyleSheet.create({
     height: 16,
   },
 
+  TrackerBackground: {
+    backgroundColor: colors.palette.transparent,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: Device.screenWidth,
+    height: Device.screenHeight,
+    zIndex: Z_INDEX_BLOCKS.CARD_TRACKER,
+  } as ViewStyle,
+
   CardTrackerContainer: {
     position: 'absolute',
     flexDirection: 'column',
@@ -55,7 +66,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greenA32,
     borderColor: colors.palette.green548,
     paddingHorizontal: 4,
-    zIndex: 20,
     overflow: 'hidden'
   },
 

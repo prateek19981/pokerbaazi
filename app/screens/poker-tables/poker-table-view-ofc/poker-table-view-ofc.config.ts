@@ -171,6 +171,10 @@ export const Z_INDEX_BLOCKS = {
   COMMON_MODAL: 21,
 
   OFC_REWARDS_BUTTON: -1,
+
+  CARD_TRACKER: 30,
+
+  CARD_TRACKER_MINI: 31,
 }
 
 export const Z_INDEX_MODALS = {

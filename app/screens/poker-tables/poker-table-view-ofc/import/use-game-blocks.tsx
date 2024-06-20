@@ -367,11 +367,11 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameFooter ref={blocks.footer} onVariantPress={handleVariantPress} blocksNotInitialized={blocksNotInitialized}/>
         <GameCardsSwitch ref={blocks.cardsSwitch} onPress={handleCardsSwitchPress} table={table} />
         <GameFantasyBadges ref={blocks.fantasyBadges} points={points} />
-        {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
-        {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
         <GamePopupMessage ref={blocks.popupMessage} />
         <GameChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>
         <GameEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>
+        {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
+        {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
       </Animated.View>
     )
   }, [points])

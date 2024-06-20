@@ -72,8 +72,6 @@ const Ranks = memo((props: RanksProps) => {
   )
 })
 
-const ReanimatedPress = Reanimated.createAnimatedComponent(Pressable)
-
 export const GameCardTracker = forwardRef((props: GameCardTrackerProps, ref: ForwardedRef<GameCardTrackerRef>) => {
   const { table } = props
   const [cardTrackerVisible, setCardTrackerVisible] = useState(false)
@@ -141,16 +139,18 @@ export const GameCardTracker = forwardRef((props: GameCardTrackerProps, ref: For
       </CustomTouchableOpacity>
 
       {ranksVisible ? (
-        <ReanimatedPress style={[styles.CardTrackerContainer, style]} onPress={toggleRanksVisiblity}>
-          <View style={styles.CardTrackerTextContainer}>
-            <CustomFastText style={styles.CardTrackerText}>{translate('ofc.cardTracker')}</CustomFastText>
-          </View>
-          <View style={styles.RanksContainer}>
-            {Object.keys(suits).map((suit) => (
-              <Ranks key={suit} ranks={suits[suit]} />
-            ))}
-          </View>
-        </ReanimatedPress>
+        <CustomTouchableOpacity style={styles.TrackerBackground} activeOpacity={1} onPress={toggleRanksVisiblity}>
+          <Reanimated.View style={[styles.CardTrackerContainer, style]}>
+            <View style={styles.CardTrackerTextContainer}>
+              <CustomFastText style={styles.CardTrackerText}>{translate('ofc.cardTracker')}</CustomFastText>
+            </View>
+            <View style={styles.RanksContainer}>
+              {Object.keys(suits).map((suit) => (
+                <Ranks key={suit} ranks={suits[suit]} />
+              ))}
+            </View>
+          </Reanimated.View>
+        </CustomTouchableOpacity>
       ) : null}
     </>
   )
