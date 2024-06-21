@@ -1246,16 +1246,12 @@
     "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection."
   },
   "appInbox": {
-
     "noNotificationsPromotionsHeading": "No offers yet!",
     "noNotificationsPromotionsInfo": "No promotions available currently. Keep an eye out for upcoming offers.",
-
     "noNotificationsMyInboxHeading": "No messages yet!",
     "noNotificationsMyInboxInfo": "Stay informed! Your activity updates will be here.",
-
     "noNotificationsUpdatesHeading": "No updates yet!",
     "noNotificationsUpdatesInfo": "Discover key announcements and updates here."
-
   },
   "facebookPicture":{
     "yourAvatar": "Your Avatar",
@@ -1297,21 +1293,17 @@
     "ofcTipCardTrackerMessage": "The 'Card tracker' keeps track of all cards dealt to you and those being used by your opponents."
   },
   "pokerShots": {
-    "rphHeader": "RPH",
-    "rphMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "fantasyHeader": "Fantasy",
-    "fantasyMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "refantasyHeader": "Refantasy",
-    "refantasyMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "foulHeader": "Foul",
-    "foulMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "enteringQQHeader": "Entering QQ Fantasy",
-    "enteringQQMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "enteringKKHeader": "Entering KK Fantasy",
-    "enteringKKMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "enteringAAHeader": "Entering AA Fantasy",
-    "enteringAAMessage": "The % to fold when facing opponent’s C-Bet on the flop",
-    "enteringTOKHeader": "Entering Three of a kind Fantasy",
-    "enteringTOKMessage": "The % to fold when facing opponent’s C-Bet on the flop"
+    "ofpHandsHeader": "Hands",
+    "ofpHandsMessage": "Refers to the number of hands dealt to a player",
+    "ofpRphHeader": "RPH (Royalties per hand)",
+    "ofpRphMessage": "Refers to the average royalty points a player makes in a hand (Scoop points are not included)",
+    "ofpFantasyHeader": "Fantasy",
+    "ofpFantasyMessage": "Refers to how often a player enters fantasy with a regular hand",
+    "ofpRefantasyHeader": "Re-Fantasy",
+    "ofpRefantasyMessage": "Refers to how often a player makes a 'Consecutive Fantasy Hand' when playing a dealt fantasy/re-fantasy hand",
+    "ofpFoulHeader": "Foul",
+    "ofpFoulMessage": "Refers to how often a player makes a 'Foul' or 'Bust' hand",
+    "ofpEnteringFantasyHeader": "Entering Fantasy",
+    "ofpEnteringFantasyMessage": "Refers to how often a player enters fantasy with 'QQ', 'KK', 'AA' or 'Three of a kind' at the top row. (Re-Fantasy hands are not included)"
   }
 }

@@ -188,6 +188,7 @@ export const palette = {
   whiteED: '#FFF5ED',
   whiteC5C: '#C5C5C7',
   whiteE8: '#FFF5E8',
+  whiteT08: 'rgba(255, 255, 255, 0.08)',
 
   gray54F: '#49454F',
   grayF7: '#F6F6F7',
@@ -209,8 +210,10 @@ export const palette = {
   black11: '#11242E',
   black13: '#13181A',
   black181F: '#181F2A',
+  black212A: '#212A38',
   black181: '#181F2D',
   black18: '#182932',
+  black1B: "#1B2431",
   black1C1: '#1C1207',
   black1616: '#161616',
   black2D2: '#2D2C2C',

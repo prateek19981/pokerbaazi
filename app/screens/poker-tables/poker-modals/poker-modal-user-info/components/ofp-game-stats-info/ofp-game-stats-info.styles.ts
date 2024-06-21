@@ -3,53 +3,61 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  ParentContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  Container: {
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: Device.insetBottom || 16,
+    borderRadius: 16,
+    backgroundColor: colors.modalContentBackgroundColorV2,
+  } as ViewStyle,
 
   ContentContainer: {
-    backgroundColor: colors.modalBackgroundColor,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: Device.insetBottom ? Device.insetBottom : 16,
+    paddingBottom: 16,
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    borderRadius: 16,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    marginHorizontal: 16,
+    marginBottom: 4,
+    marginTop: 2,
   } as ViewStyle,
 
   StatsHeader: {
-    textAlign: 'left',
-    color: colors.palette.white,
-    fontSize: 20,
+    textAlign: 'center',
+    color: colors.modalHeaderTextColorV2,
+    fontSize: 18,
+    marginRight: 16,
     fontFamily: fonts.semibold
   } as TextStyle,
 
-  StatsImage: {
-    width: 50,
-    height: 50,
-  },
-
   InfoContainer: {
-    paddingVertical: 24,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    borderWidth: 2,
+    borderColor: colors.palette.transparent,
+    borderRadius: 16,
   } as ViewStyle,
 
   InfoContainerSeparator: {
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.noteSeparatorColor
+    borderBottomWidth: 1,
+    marginHorizontal: 20,
+    borderBottomColor: colors.modalSeparatorColorV2
   } as ViewStyle,
 
   InfoHeader: {
-    color: colors.noteHeadingTextColor,
+    color: colors.modalHeaderTextColorV2,
     fontSize: 16,
     fontFamily: fonts.semibold
   } as TextStyle,
 
   InfoMessage: {
-    color: colors.noteTextColor,
+    color: colors.modalContentTextColorV2,
     fontSize: 14,
     fontFamily: fonts.medium,
     marginTop: 6,

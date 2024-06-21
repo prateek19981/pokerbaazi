@@ -129,6 +129,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     setCareerData(DefaultCareerData)
     setBadBeatSummaryData(InitialBadBeatSummaryData)
     setStatsData(InitialStatsData)
+    setOFPStatsData(InitialOFPStatsData)
     setEditMode(false)
     setIsAnimShown(false)
     noteDataRef.current = null

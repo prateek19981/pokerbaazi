@@ -1,10 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
 import { colors, fonts } from '@theme'
-import { POPUP_WIDTH } from '../../../constants'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../../constants'
 
 const PADDING = 20
 export const PIE_SIZE = 100
+export const SHEET_HEIGHT = 450
 
 export const styles = StyleSheet.create({
   StatisticContainer: {
@@ -48,15 +49,16 @@ export const styles = StyleSheet.create({
   StatsFantasyProgressBarContainer: {
     flexDirection: 'row',
     paddingHorizontal: PADDING,
+    alignItems: 'center',
     justifyContent: 'space-around',
     paddingVertical: 10,
     flex: 1,
   } as ViewStyle,
 
   PieContainer: {
-    width: '50%',
     alignItems: 'center',
     justifyContent: 'space-around',
+    height: 100,
   } as ViewStyle,
 
   VictoryPieContainer: {
@@ -102,15 +104,37 @@ export const styles = StyleSheet.create({
   FantasyLabelContainer: {
     paddingLeft: 10,
     alignItems: 'flex-start',
-    justifyContent: 'center',
-    width: '50%',
+    justifyContent: 'space-around',
+    height: 100,
+  } as ViewStyle,
+
+  LabelTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 2,
+  } as ViewStyle,
+
+  LabelColor: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 6,
   } as ViewStyle,
 
   LabelText: {
+    color: colors.palette.grey9A,
     textAlign: 'left',
     fontSize: 14,
+    width: 112,
     fontFamily: fonts.medium,
-    marginVertical: 2,
+  } as TextStyle,
+
+  LabelTextValue: {
+    width: 42,
+    textAlign: 'right',
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
   } as TextStyle,
 
   BottomSheetHandleIndicatorStyle: {
@@ -118,6 +142,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BottomSheetBackgroundStyle: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalHeaderBackgroundColorV2,
+    borderWidth: 1,
+    borderColor: colors.modalBorderColorV2,
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL,
   } as ViewStyle
 })

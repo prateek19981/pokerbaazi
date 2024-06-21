@@ -70,7 +70,6 @@ export const AllImages = [
   'fox_calm_greyscale',
   'fox_crying_greyscale',
   'shark_angry_greyscale',
-  'stats_graph_filled_green',
   'play_white_outline',
   'info_white_outline',
   'gift_white_outline',
@@ -199,8 +198,6 @@ const getImageResource = (key: ImageType) => {
       return getSource(require('./others/fox-crying-greyscale.webp'))
     case 'shark_angry_greyscale':
       return getSource(require('./others/shark-angry-greyscale.webp'))
-    case 'stats_graph_filled_green':
-      return getSource(require('./others/stats-graph-green-filled.webp'))
     case 'play_white_outline':
       return getSource(require('./others/play-white-outline.webp'))
     case 'info_white_outline':

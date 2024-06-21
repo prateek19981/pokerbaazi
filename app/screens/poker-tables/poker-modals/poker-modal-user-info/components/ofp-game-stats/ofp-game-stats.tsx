@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useRef } from 'react'
-import { PIE_SIZE, styles } from './ofp-game-stats.styles'
+import { PIE_SIZE, SHEET_HEIGHT, styles } from './ofp-game-stats.styles'
 import { View } from 'react-native'
 import { StatsFilters } from '../stats-filters/stats-filters'
 import { StatsFilterInterface } from '../../poker-modal-user-info.props'
@@ -10,6 +10,18 @@ import { colors } from '@theme'
 import { OFPGameStatsInfo, StatKeysType } from '../ofp-game-stats-info/ofp-game-stats-info'
 import { useStores } from '@models'
 import { VictoryPie } from 'victory-native'
+
+const bottomSheetData: BottomSheetDialogProps = {
+  header: '',
+  message: '',
+  children: null,
+  enableDynamicSizing: false,
+  snapPoints: [SHEET_HEIGHT],
+  handleIndicatorStyle: styles.BottomSheetHandleIndicatorStyle,
+  backgroundStyle: styles.BottomSheetBackgroundStyle,
+  animationConfigs: { duration: 300 },
+  containerStyle: styles.BottomSheetContainerStyle,
+}
 
 export interface GameStatsProps {
   onPressShotsLogo: FunctionType
@@ -29,7 +41,14 @@ interface IOFPFantasyStatText {
 
 const OFPFantasyStatText = (props: IOFPFantasyStatText) => {
   const { title, dataValue, backgroundColor } = props
-  return <CustomFastText style={[styles.LabelText, { color: backgroundColor }]}>{`${title} ${dataValue}%`}</CustomFastText>
+
+  return (
+    <View style={styles.LabelTextContainer}>
+      <View style={[styles.LabelColor, { backgroundColor }]}/>
+      <CustomFastText style={styles.LabelText}>{`${title}`}</CustomFastText>
+      <CustomFastText style={styles.LabelTextValue}>{`${dataValue}%`}</CustomFastText>
+    </View>
+  )
 }
 
 interface IRowStatItem {
@@ -71,23 +90,14 @@ export const OfpGameStats = memo((props: GameStatsProps) => {
   } = props
 
   const onPressStatsInfo = useRef((statKey: StatKeysType) => {
-    const data: BottomSheetDialogProps = {
-      header: '',
-      message: '',
-      children: <OFPGameStatsInfo statKey={statKey} />,
-      enableDynamicSizing: false,
-      snapPoints: ['50%'],
-      handleIndicatorStyle: styles.BottomSheetHandleIndicatorStyle,
-      backgroundStyle: styles.BottomSheetBackgroundStyle,
-      animationConfigs: { duration: 300 }
-    }
-    store.ToasterStore.showBottomSheetDialog(data)
+    const data: BottomSheetDialogProps = { children: <OFPGameStatsInfo statKey={statKey} /> }
+    store.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
   }).current
 
   const rowStats: IRowStatItem[] = useMemo(() => {
     return [
       { title: 'Fantasy', statKey: StatKeysType.FANTASY, hasSeparator: true, dataValue: ofpStatsData.fantasyPercent, suffix: '%' },
-      { title: 'Re Fantasy', statKey: StatKeysType.REFANTASY, hasSeparator: true, dataValue: ofpStatsData.refantasyPercent, suffix: '%' },
+      { title: 'Re-Fantasy', statKey: StatKeysType.REFANTASY, hasSeparator: true, dataValue: ofpStatsData.refantasyPercent, suffix: '%' },
       { title: 'Foul', statKey: StatKeysType.FOUL, hasSeparator: true, dataValue: ofpStatsData.foulPercent, suffix: '%' },
       { title: 'RPH', statKey: StatKeysType.RPH, hasSeparator: false, dataValue: ofpStatsData.rph, suffix: '' },
     ]
@@ -95,10 +105,10 @@ export const OfpGameStats = memo((props: GameStatsProps) => {
 
   const fantasyStats: IOFPFantasyStatText[] = useMemo(() => {
     return [
-      { title: 'QQ', statKey: StatKeysType.ENTERING_QQ, dataValue: ofpStatsData.fantasyQQPercent, backgroundColor: colors.palette.yellow42, inverse: true },
-      { title: 'KK', statKey: StatKeysType.ENTERING_KK, dataValue: ofpStatsData.fantasyKKPercent, backgroundColor: colors.palette.blueE3, inverse: true },
-      { title: 'AA', statKey: StatKeysType.ENTERING_AA, dataValue: ofpStatsData.fantasyAAPercent, backgroundColor: colors.palette.redFF5, inverse: false },
-      { title: 'Three of a kind', statKey: StatKeysType.ENTERING_TOK, dataValue: ofpStatsData.fantasyTOKPercent, backgroundColor: colors.palette.green27D, inverse: false },
+      { title: 'QQ', statKey: StatKeysType.ENTERING_FANTASY, dataValue: ofpStatsData.fantasyQQPercent, backgroundColor: colors.palette.blue007 },
+      { title: 'KK', statKey: StatKeysType.ENTERING_FANTASY, dataValue: ofpStatsData.fantasyKKPercent, backgroundColor: colors.palette.orange15 },
+      { title: 'AA', statKey: StatKeysType.ENTERING_FANTASY, dataValue: ofpStatsData.fantasyAAPercent, backgroundColor: colors.palette.yellowF7 },
+      { title: 'Three of a kind', statKey: StatKeysType.ENTERING_FANTASY, dataValue: ofpStatsData.fantasyTOKPercent, backgroundColor: colors.palette.green78 },
     ]
   }, [ofpStatsData])
 
@@ -117,7 +127,7 @@ export const OfpGameStats = memo((props: GameStatsProps) => {
       </View>
       <View style={styles.SeparatorRow}/>
       <View style={styles.StatsFantasyProgressBarContainer}>
-        <CustomTouchableOpacity style={styles.PieContainer} onPress={() => onPressStatsInfo(StatKeysType.ENTERING_QQ)}>
+        <CustomTouchableOpacity style={styles.PieContainer} onPress={() => onPressStatsInfo(StatKeysType.ENTERING_FANTASY)}>
           <View style={styles.EnteringFantasyContainer}>
             <CustomFastText style={styles.EnteringFantasyText}>Entering Fantasy</CustomFastText>
             <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={14} />
