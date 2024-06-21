@@ -146,7 +146,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
         return null
     }
 
-  }, [isAllInFold, selectedTab, careerData, statsData, badBeatSummaryData, isAnimShown, selectedCareerFilter, selectedBBCFilter, selectedStatsFilter])
+  }, [isAllInFold, selectedTab, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown, selectedCareerFilter, selectedBBCFilter, selectedStatsFilter])
 
   return (
     <View testID='game-table-player-info-player-stats' style={styles.PlayerStatsContainer}>
