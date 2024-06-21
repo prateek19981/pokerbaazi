@@ -43,7 +43,6 @@ interface MenuModal{
 interface MenuModalOFC{
   show: () => void
   hide: () => void
-  exitOFCTable?: () => void
 }
 
 export interface SharedComponentsRef {

@@ -370,7 +370,6 @@ const InitialOFCMenuData: OFCMenuDataInterface = {
 
 export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
   const store = useStores()
-  const navigation = useNavigation()
 
   const {
     settings,
@@ -401,13 +400,7 @@ export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
     setOfcMenuData(InitialOFCMenuData)
   }).current
 
-  const exitOFCTable = useRef(() => {
-    if (store.PokerTables.openTables?.length === 1) {
-      PokerGameUtils.goBackFromTable(navigation, store.PokerTables.activeTable?.connector?.gameState)
-    }
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide, exitOFCTable }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   if (!ofcMenuData.isVisible) {
     return null

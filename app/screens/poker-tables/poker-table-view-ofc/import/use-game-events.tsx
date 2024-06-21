@@ -19,7 +19,7 @@ import { PlayerButtonType } from '../blocks/game-button/game-button'
 import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
 import { useStores } from '@models'
-import { AudioPlayer, convertNumberToCommasKLC, ReanimatedUtils, SoundType } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, ReanimatedUtils, RootNavigation, SoundType } from '@utils'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { autorun } from 'mobx'
@@ -116,7 +116,7 @@ export const useGameEvents = (
     }
   }
 
-  const handleExitTable = (seatId: number) => {
+  const handleExitTable = async (seatId: number) => {
     try {
       const { userSeated, userSeatId } = table.connector.gameState
       handleLeaveSeat(seatId, false)
@@ -124,9 +124,12 @@ export const useGameEvents = (
       // exiting the table
       if (userSeated && seatId === userSeatId) {
         table?.setTableExiting(true)
-
-        sharedComponents.ofcMenu?.current.exitOFCTable()
-        store.PokerTables.exitTable(table, true)
+        await store.PokerTables.exitTable(table, true)
+        const { currentRouteName } = store.NavigationState
+        if (currentRouteName.includes('PokerTableMain') && !store.PokerTables.openTables?.length) {
+          console.log('reached here and navigating')
+          PokerGameUtils.goBackFromTable(RootNavigation, gameState)
+        }
       }
     } catch (error) {
       ErrorHandler.log(`handleExitTable error - ${error}`)
