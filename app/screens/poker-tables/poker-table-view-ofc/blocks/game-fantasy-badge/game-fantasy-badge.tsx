@@ -15,6 +15,8 @@ import { TransformsStyle, View } from 'react-native'
 import { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { withAnchorPointWorklet } from '@baazi-games/rn-utils-anchor-point'
 import { Point as AnchorPoint, Size as AnchorPointSize, } from '@baazi-games/rn-utils-anchor-point/src/anchor-point.props'
+import { parseBool } from '@baazi-games/js-common-utils'
+import { useStores } from '@models'
 
 export interface GameFantasyBadgeProps {
   badgePositions: GamePoint[]
@@ -128,14 +130,17 @@ const FantasyBadgeAnimatedComponent = memo((props: IFantasyBadgeAnimatedComponen
 
 export const GameFantasyBadge = forwardRef((props: GameFantasyBadgeProps, ref: ForwardedRef<GameFantasyBadgeRef>) => {
   const { badgePositions, seatId } = props
+  const store = useStores()
   const [isVisible, setIsVisible] = useState(false)
   const [fantasyCount, setFantasyCount] = useState(0)
   const [isWin, setIsWin] = useState(false)
 
+  const fantasyCountEnabled: boolean = useMemo(() => parseBool(store.AppStaticConfigStore.ofcGameConfig?.fantasyCountEnabled), [])
+
   const show = useRef((fantasyCount: number = 0, isWin = false) => {
     setIsVisible(true)
     setIsWin(isWin)
-    setFantasyCount(Number(fantasyCount || 0) || 0)
+    setFantasyCount(fantasyCountEnabled ? (Number(fantasyCount || 0) || 0) : 0)
   }).current
 
   const hide = useRef(() => {
