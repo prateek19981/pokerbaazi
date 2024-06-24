@@ -26,6 +26,7 @@ import { useStores } from '@models'
 import { CaretDown, CaretDownWhite } from '../../../../components/deposit-breakup-gst/assets'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
 import { WithdrawalType } from '@constants'
+import moment from 'moment/moment'
 
 export type WithdrawTypeModalProps = {
   isVisible: boolean
@@ -71,7 +72,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isInstantWithdrawLimitUnavailable,
     taxes,
     openDeductionInfo,
-    withdrawalCountLimits
+    withdrawalCountLimits,
   } = props
 
   const instantLimits = withdrawalCountLimits?.instant
@@ -88,7 +89,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const store = useStores()
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
   const standardWithdrawDesc = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
-
+  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount } = store.WithDrawStore
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
     const applicableFeeAmount = instantWithdraw.feeAmount
@@ -199,7 +200,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                     </CustomText>
                   )}
                   {fee > 0 ? (
-                    <CustomText style={withdrawalCountLimits ? styles.BlackMediumText : styles.RedText}>{'\u20B9' + fee}</CustomText>
+                    <CustomText style={styles.BlackMediumText}>{'\u20B9' + fee}</CustomText>
                   ) : (
                     <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
                   )}
@@ -217,19 +218,38 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const renderFooter = (availableCount: number, maxCount: number, isInstantWithdraw) => {
     const withdrawCountLimits = isInstantWithdraw ? instantLimits : standardLimits
     const isLowWithdrawCounts = withdrawCountLimits && withdrawCountLimits?.least_available?.available < withdrawCountLimitThreshold
+    const renderOldFlow =
+      isInstantWithdrawLimitExhausted && isInstantWithdraw ? (
+        <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
+          {isInstantWithdrawLimitUnavailable
+            ? 'Instant Withdrawals unavailable at the moment'
+            : 'The amount requested is not eligible for instant withdrawal'}
+        </CustomText>
+      ) : withdrawCountLimits ? (
+        `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`
+      ) : (
+        `${availableCount}/${maxCount} Withdrawal left today`
+      )
+
+    const normalWithdrawalAvailableCount = normalFreeMonthlyWithdrawCount - normalFreeMonthlyWithdrawConsumedCount
+    const isNormalWithdrawCountExhausted = normalWithdrawalAvailableCount <= 0
+
+    const nextMonth = moment().add(1, 'months').format('MMM')
+    const renderNewStandardFlow = isNormalWithdrawCountExhausted ? (
+      <CustomView style={styles.WithdrawModeFooterText}>
+        <CustomText style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterRedMessage]}>{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
+        <CustomText style={styles.FooterMessage}>{`Free withdrawal next available from 1st ${nextMonth}`}</CustomText>
+      </CustomView>
+    ) : (
+      <CustomView style={styles.WithdrawModeFooterText}>
+        <CustomText style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterGreenMessage]}>{`${normalWithdrawalAvailableCount}/${normalFreeMonthlyWithdrawCount} Free`}</CustomText>
+        <CustomText style={styles.FooterMessage}>withdrawals left this month</CustomText>
+      </CustomView>
+    )
     return (
       <CustomView style={styles.WithdrawModeFooter}>
         <CustomText style={[styles.SelectedModeSubText, isLowWithdrawCounts && styles.SelectedModeSubTextError]}>
-          {isInstantWithdrawLimitExhausted && isInstantWithdraw ? (
-            <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
-              {isInstantWithdrawLimitUnavailable
-                ? 'Instant Withdrawals unavailable at the moment'
-                : 'The amount requested is not eligible for instant withdrawal'}
-            </CustomText>
-          ) : (withdrawCountLimits
-            ? `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`
-            : `${availableCount}/${maxCount} Withdrawal left today`
-          )}
+          {isStandardWithdrawalChargable && !withdrawalCountLimits && !isInstantWithdraw ? renderNewStandardFlow : renderOldFlow}
         </CustomText>
       </CustomView>
     )
@@ -252,7 +272,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             : <CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>}
         </CustomTouchableOpacity>
         <Collapsible collapsed={isWithdrawLimitTableCollapsed}>
-          <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTable} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
+          <WithdrawLimitTable containerStyle={styles.WithdrawLimitsTable} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
         </Collapsible>
       </CustomView>
     )
@@ -277,7 +297,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             onPress={() => setMode(Mode.normal)}
             selected={mode === Mode.normal}
             type={Mode.normal}
-            renderFooter={!!withdrawalCountLimits && renderFooter}
+            renderFooter={(isStandardWithdrawalChargable || !!withdrawalCountLimits) && renderFooter}
             disabled={isStandardWithdrawDisable()}
           />
 
@@ -363,7 +383,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                     </CustomText>
                   )}
                   {withdrawDetails.finalFeeAmount > 0 ? (
-                    <CustomText style={withdrawalCountLimits ? styles.BlackMediumText : styles.RedText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
+                    <CustomText style={styles.BlackMediumText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
                   ) : (
                     <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
                   )}

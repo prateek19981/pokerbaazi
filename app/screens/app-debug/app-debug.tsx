@@ -30,6 +30,7 @@ enum ResetCountType {
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
   OFP_REWARD_VIEW = 'ofp-reward-count',
+  WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -46,6 +47,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
+  ResetCountType.WITHDRAW_NOTE_VIEW,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -121,6 +123,8 @@ export const AppDebug = observer(() => {
   }).current
 
   const resetOFPViewCount = useRef(store.OfcRewardsStore.resetInfoToolTipCount).current
+
+  const resetWithdrawViewCount = useRef(store.WithDrawStore.resetWithdrawLimitsViewCount).current
 
   const onOpenVideoPlayerPress = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
@@ -302,6 +306,13 @@ export const AppDebug = observer(() => {
       title: 'Reset OFPReward count',
       onPress: resetOFPViewCount,
       value: false,
+    },
+    {
+      key: ResetCountType.WITHDRAW_NOTE_VIEW,
+      type: 'toggle',
+      title: 'Reset withdraw note count',
+      onPress: resetWithdrawViewCount,
+      value: isM0M3User,
     },
     {
       key: 'enable-biometrics-on-login',
@@ -668,6 +679,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.OFP_REWARD_VIEW:
         onPress = resetOFPViewCount
+        break
+      case ResetCountType.WITHDRAW_NOTE_VIEW:
+        onPress = resetWithdrawViewCount
         break
       default:
         break

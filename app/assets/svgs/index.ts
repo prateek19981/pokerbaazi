@@ -65,6 +65,7 @@ import ThirdRankIcon from './third-rank-icon.svg'
 import WithdrawFeeRefund from './withdraw-fee-refund.svg'
 import WithdrawReverted from './withdraw-reverted.svg'
 import WithdrawSuccess from './withdraw-success.svg'
+import SettingsPendingIcon from './settings-pending-icon.svg'
 
 export const SVGS = {
   ArrowLongRight,
@@ -134,4 +135,5 @@ export const SVGS = {
   WithdrawFeeRefund,
   WithdrawReverted,
   WithdrawSuccess,
+  SettingsPendingIcon,
 }

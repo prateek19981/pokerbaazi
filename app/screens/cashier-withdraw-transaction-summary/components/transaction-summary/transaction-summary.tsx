@@ -250,7 +250,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
                   </CustomText>
               )}
               {withdrawBreakupDetails?.finalFeeAmount > 0 ? (
-                <CustomText style={styles.RedText}>{'-' + '\u20B9' + withdrawBreakupDetails?.finalFeeAmount}</CustomText>
+                <CustomText style={styles.BlackMediumText}>{'-' + '\u20B9' + withdrawBreakupDetails?.finalFeeAmount}</CustomText>
               ) : (
                 <CustomText style={styles.GreenText}>FREE</CustomText>
               )}

@@ -56,6 +56,62 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     BorderBottomRightRadius: {
       borderBottomRightRadius: 8
+    },
+    LimitRowsContainer: {
+      marginBottom: -12,
+    },
+    LimitRows: {
+      marginBottom: 12,
+      paddingVertical: 16,
+      paddingHorizontal: 12,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.palette.greyE9E,
+      backgroundColor: colors.palette.grey95,
+    },
+    LimitTextRows: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    LimitTypeText: {
+      fontSize: 14,
+      fontFamily: fonts.medium,
+      marginBottom: 4,
+      color: colors.palette.grey373,
+    },
+    LimitCountText: {
+      fontSize: 12,
+      fontFamily: fonts.semibold,
+      color: colors.palette.green4E,
+    },
+    LimitFeeText: {
+      fontSize: 10,
+      color: colors.palette.grey909,
+    },
+    LimitMarginText: {
+      marginRight: 2,
+    },
+    LimitLeftText: {
+      fontSize: 9,
+      color: colors.palette.black80,
+    },
+    LimitLeftRedText: {
+      color: colors.palette.redD5,
+    },
+    FeeRowStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    LimitStarText: {
+      fontSize: 9,
+      fontFamily: fonts.semibold,
+      color: colors.palette.black18,
+    },
+    LimitMonthlyText: {
+      fontSize: 10,
+      fontFamily: fonts.bold,
+      color: colors.palette.grey909,
+      paddingRight: 3,
     }
-
   })

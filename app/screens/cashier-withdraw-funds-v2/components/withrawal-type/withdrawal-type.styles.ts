@@ -110,6 +110,25 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SelectedModeSubTextError: {
       color: colors.palette.redD5
     },
+    WithdrawModeFooterText: {
+      flexDirection: 'row',
+    },
+    FooterMessageValue: {
+      fontFamily: fonts.medium,
+      marginRight: 2,
+    },
+    FooterRedMessage: {
+      color: colors.palette.redD5,
+    },
+    FooterGreenMessage: {
+      color: colors.palette.green4E,
+    },
+    FooterMessage: {
+      fontSize: 10,
+      fontFamily: fonts.medium,
+      color: colors.palette.grey373,
+      lineHeight: 20,
+    },
     InstantWithdrawLimitExhaustedMessage: {
       color: isDark ? colors.palette.white : colors.palette.black212,
     },
@@ -161,10 +180,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     BlueText: {
       color: colors.palette.blueF7,
-    } as TextStyle,
-    RedText: {
-      color: isDark ? colors.palette.redE1B : colors.palette.redD5,
-      fontFamily: fonts.medium
     } as TextStyle,
     GreenText: {
       color: isDark ? colors.palette.green65 : colors.palette.green4E,

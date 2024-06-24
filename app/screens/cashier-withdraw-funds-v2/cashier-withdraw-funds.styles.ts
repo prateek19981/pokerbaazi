@@ -17,11 +17,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     } as ViewStyle,
     SettingsIconContainer: {
-      borderRadius: 4,
-      padding: 5
+      padding: 5,
     },
-    NoteSettingsIconBackgroundColor: {
-      backgroundColor: isDark ? colors.palette.brown5B : colors.palette.pinkE1
+    SettingsPendingIconContainer: {
+      height: '100%',
     },
     HeaderSettingsIconBackgroundColor: {
       backgroundColor: isDark ? colors.palette.black212 : colors.palette.blue54
@@ -30,16 +29,28 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 16,
-      paddingVertical: 8,
-      backgroundColor: isDark ? colors.palette.brown4A : colors.palette.whiteF6,
-      borderWidth: 1,
-      borderColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1
+      paddingVertical: 10,
+      backgroundColor: isDark ? colors.palette.brown4A : colors.palette.yellowE6,
+    },
+    PendingIcon: {
+      height: 19.2,
+      width: 19.2,
     },
     WithdrawSettingsNote: {
-      marginLeft: 8,
       fontSize: 12,
       color: isDark ? colors.palette.white : colors.palette.black212
     },
+    WithdrawSettingsNoteBox: {
+      marginLeft: 8,
+      flex: 1,
+    },
+    WithdrawSettingsNoteSubTitle: {
+      fontSize: 10,
+      color: colors.palette.gre7A7
+    },
+    SettingsArrowContainer: {
+      marginRight: 10
+    } as ViewStyle,
 
     WithdrawLimitContainer: {
       paddingTop: 7,
@@ -84,7 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     TriangleContainer: {
       position: 'absolute',
-      right: 28,
+      right: 30,
       top: -10,
       width: 14,
       height: 7

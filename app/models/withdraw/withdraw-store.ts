@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Api, Logger } from '@services'
+import { Api, Firestore, Logger } from '@services'
 import { formatNumber } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -54,10 +54,25 @@ const withdrawActions = (self) => ({
     self.isExemptedFromInstantWithdrawalFee = data.is_exempted_from_instant_withdrawal_fee || false
     self.isEligibleForDailyFirstFreeWithdrawal = data.is_eligible_for_daily_first_free_withdrawal || false
     self.userFlag = data.userFlag || 0
-    self.withdrawalCountLimits = data.withdrawal_count_limits
+    self.withdrawalCountLimits = data.is_standard_withdrawal_chargable ? data.cohort_user && data.withdrawal_count_limits : data.withdrawal_count_limits
+
+    self.rateOfNormalWithdrawFee = data.rate_of_normal_withdrawal_fee
+    self.rateOfInstantWithdrawalFee = data.rate_of_instant_withdrawal_fee
+    self.isStandardWithdrawalChargable = data.is_standard_withdrawal_chargable
+    self.normalFreeMonthlyWithdrawCount = data.normal_free_monthly_withdraw_count
+    self.normalFreeMonthlyWithdrawConsumedCount = data.normal_free_monthly_withdraw_consumed_count
   },
 
-  getWithdrawLimits: flow(function* () {
+  updateWithdrawLimitsNoteDisplayedCount: (count: number) => {
+    self.withdrawLimitsNoteDisplayedCount = count
+  },
+
+  resetWithdrawLimitsViewCount: flow(function* () {
+    self.withdrawLimitsNoteDisplayedCount = 0
+    yield Firestore.updateUserData({ withdrawLimitsNoteDisplayedCount: 0 })
+  }),
+
+  getWithdrawLimits: flow(function* (updateViewCount) {
     try {
       const result = yield Api.withdrawLimitsV2()
       self.updateWithdrawLimits(result.msg.response.data)
@@ -66,12 +81,17 @@ const withdrawActions = (self) => ({
       self.rootStore.onApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
 
     } finally {
-      if (self.withdrawalCountLimits) {
-        const withdrawLimitsDiscVisitCountLimit = self.rootStore.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
-        const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayedCount
+      const isNewWithdrawFlow = self.isStandardWithdrawalChargable || !!self.withdrawalCountLimits
+      const withdrawLimitsDiscVisitCountLimit = self.rootStore.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
+      const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayedCount
 
-        if (!withdrawLimitsDiscVisitCount || withdrawLimitsDiscVisitCount <= withdrawLimitsDiscVisitCountLimit + 1) {
-          self.withdrawLimitsNoteDisplayedCount = (withdrawLimitsDiscVisitCount || 0) + 1
+      if (updateViewCount && isNewWithdrawFlow && withdrawLimitsDiscVisitCount < withdrawLimitsDiscVisitCountLimit) {
+        const firebaseUserData = yield Firestore.getUserData()
+        const withdrawLimitsNoteViewCount = firebaseUserData?.withdrawLimitsNoteDisplayedCount || 0
+        self.withdrawLimitsNoteDisplayedCount = withdrawLimitsNoteViewCount
+        if (withdrawLimitsNoteViewCount < withdrawLimitsDiscVisitCountLimit) {
+          const updatedCount = withdrawLimitsNoteViewCount + 1
+          yield Firestore.updateUserData({ withdrawLimitsNoteDisplayedCount: updatedCount })
         }
       }
     }
@@ -293,7 +313,12 @@ export const WithdrawModel = types
     isEligibleForDailyFirstFreeWithdrawal: false,
     userFlag: 0,
     withdrawalCountLimits: null,
-    isWithdrawLimitsInfoNoteVisible: false
+    isWithdrawLimitsInfoNoteVisible: false,
+    isStandardWithdrawalChargable: false,
+    normalFreeMonthlyWithdrawCount: false,
+    normalFreeMonthlyWithdrawConsumedCount: false,
+    rateOfNormalWithdrawFee: 0,
+    rateOfInstantWithdrawalFee: 0,
   }))
   .props({
     withdrawLimitsNoteDisplayedCount: 0

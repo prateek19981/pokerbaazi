@@ -116,8 +116,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BlueText: {
       color: colors.palette.blueF7,
     } as TextStyle,
-    RedText: {
-      color: isDark ? colors.palette.redE1B : colors.palette.redD5,
+    BlackMediumText: {
+      color: colors.palette.black212,
       fontFamily: fonts.medium
     } as TextStyle,
     GreenText: {
