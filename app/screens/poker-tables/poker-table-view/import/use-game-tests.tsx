@@ -1,7 +1,7 @@
 import { getImage } from '@assets'
 import { CustomButton, CustomFastText } from '@components'
 import { useStores } from '@models'
-import { ErrorHandler, randomNumberGenerator } from '@services'
+import { ErrorHandler, IEquites, randomNumberGenerator } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import React, { useCallback, useMemo, useRef } from 'react'
@@ -569,6 +569,18 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table.c.fireAnimationEvent('table-player-action-show', params)
   }
 
+  const showOuts = () => {
+    const equities: IEquites = {
+      "0": {
+        equity: 79.87,
+        winOuts: 12,
+        tieOuts: 0,
+        isAhead: false
+      }
+    }
+    table.c.fireAnimationEvent('table-win-percentage', { equities })
+  }
+
   const showTeaseAnimation = () => {
     blocks.splashThePot?.current?.showSplashAnimation({ amount: 0, isMegaSplash: false })
   }
@@ -632,7 +644,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       containerStyle: {
         justifyContent: 'space-between',
       },
-      actionButton: 'View Table',
+      actionButton: store.PokerTables.canJoinTables && 'View Table',
       actionButtonStyle: {},
       titleStyle: {
         color: colors.palette.yellowF7
@@ -714,6 +726,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title="Show Outs" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title="STPTease" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title="STPDrop" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title="STPMegaDrop" />

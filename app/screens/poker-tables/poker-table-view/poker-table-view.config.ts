@@ -212,6 +212,8 @@ export const Z_INDEX_MODALS = {
 
   HAND_STRENGTH_METER: 9,
 
+  OUTS_TOOL_TIP: 10,
+
   BOUNTY: 19,
 
   WINNER: 19,

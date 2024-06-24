@@ -32,6 +32,7 @@ enum ResetCountType {
   OFP_REWARD_VIEW = 'ofp-reward-count',
   WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
   STP_INFO_SHEET = 'splash-popup-count',
+  EQUITY_OUTS = 'equity-outs-tooltip-count',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -49,6 +50,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
   ResetCountType.WITHDRAW_NOTE_VIEW,
+  ResetCountType.EQUITY_OUTS,
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -318,9 +320,17 @@ export const AppDebug = observer(() => {
     {
       key: ResetCountType.WITHDRAW_NOTE_VIEW,
       type: 'toggle',
-      title: 'Reset withdraw note count',
+      title: 'Reset Withdraw Note Count',
       onPress: resetWithdrawViewCount,
       value: isM0M3User,
+    },
+
+    {
+      key: ResetCountType.EQUITY_OUTS,
+      type: 'toggle',
+      title: 'Reset Outs Tooltip Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
     },
     {
       key: 'enable-biometrics-on-login',
@@ -704,6 +714,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.WITHDRAW_NOTE_VIEW:
         onPress = resetWithdrawViewCount
+        break
+      case ResetCountType.EQUITY_OUTS:
+        onPress = store.AppStateStore.resetEquityOutsTooltipCount
         break
       default:
         break

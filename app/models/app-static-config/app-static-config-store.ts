@@ -73,6 +73,7 @@ import { ofcRewardsConfig } from './ofc-rewards-config'
 import { appReviewConfig } from './app-review-config'
 import { raiseABugConfig } from './raise-a-bug-config'
 import { splashThePotConfig } from './splash-the-pot-config'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -369,7 +370,11 @@ const staticConfigActions = (self) => ({
     } catch (err) {
       ErrorHandler.log(`Fetch static MSite config: ${err}`)
     }
-  })
+  }),
+
+  isOutsEnabled: function (isNewGameEngine: boolean): boolean {
+    return isNewGameEngine ? parseBool(self.gameTableConfig.equityConfig?.ngeOutsEnabled) : parseBool(self.gameTableConfig.equityConfig?.ogeOutsEnabled)
+  },
 })
 
 export const AppStaticConfigModel = types
@@ -561,9 +566,6 @@ export const AppStaticConfigModel = types
     },
     get socialMedia() {
       return self.socialMediaConfig
-    },
-    get isLeaderboardWinningCommission() {
-      return (self.leaderboardConfig?.leaderboardCommissionDiscontinueTimestamp || 0) > Date.now()
     },
   }))
   .actions((self) => ({

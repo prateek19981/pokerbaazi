@@ -3,33 +3,46 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
-import { CustomImage, CustomImageBackground, CustomButton } from '@components'
-import { AudioPlayer, RANDOM, SoundType } from '@utils'
+import { CustomButton, CustomImage, CustomImageBackground } from '@components'
+import { AudioPlayer, SoundType } from '@utils'
 import { DeckType, AllCards } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
+import { SeatType } from '../../../app/screens/poker-tables/poker-table-view/blocks/block-player/seat-buttons/seat-buttons.assets.ts'
 
 import { UseCase } from '../../views'
-import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-points'
+import { SeatShiftAnimationType, useGamePoints } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-points'
 import { assets } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.assets'
 import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.config'
 import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-tests'
 import { styles } from './table-animations.styles'
 
 import {
-  BlockRit, BlockRitRef,
-  BlockEmojis, BlockEmojisRef,
-  BlockDealers, BlockDealersRef,
-  BlockWinners, BlockWinnersRef,
-  BlockTimings, BlockTimingsRef,
-  BlockDealCards, BlockDealCardsRef,
-  BlockOpenCards, BlockOpenCardsRef,
-  BlockBankChips, BlockBankChipsRef,
-  BlockUserChips, BlockUserChipsRef,
-  BlockChatsBubble, BlockChatsBubbleRef,
-  BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
+  BlockBankChips,
+  BlockBankChipsRef,
+  BlockChatsBubble,
+  BlockChatsBubbleRef,
+  BlockDealCards,
+  BlockDealCardsRef,
+  BlockDealers,
+  BlockDealersRef,
+  BlockEmojis,
+  BlockEmojisRef,
+  BlockOpenCards,
+  BlockOpenCardsRef,
+  BlockPlayers,
+  BlockPlayersRef,
+  BlockPlayerTurnsBadge,
+  BlockRit,
+  BlockRitRef,
   BlockTimeExtra,
   BlockTimeExtraRef,
+  BlockTimings,
+  BlockTimingsRef,
+  BlockUserChips,
+  BlockUserChipsRef,
+  BlockWinners,
+  BlockWinnersRef,
 } from '../../../app/screens/poker-tables/poker-table-view/blocks'
-
 
 const play = (sound: SoundType, force = false) => {
   AudioPlayer.playSound(sound, force)
@@ -50,21 +63,37 @@ interface GameBlocks {
   emoji: React.MutableRefObject<BlockEmojisRef | null>,
 }
 
-const TableDebugButtons = ({ points, blocks, modals, table }) => {
+const getRandomNumber = (min: number, max: number, decimal = false) => {
+  if (decimal) {
+    return Number((Math.random() * (max - min) + min).toFixed(2))
+  }
+  return Math.floor(Math.random() * (max - min)) + min
+}
+
+const TableDebugButtons = ({ points, blocks }) => {
   const store = useStores()
-  const tests = useGameTests(points, blocks, modals, table)
+  const tests = useGameTests(points, blocks, null, undefined)
   if (store.DebuggerStore.gameTableDebugEnabled) {
     return tests.renderButtons()
   }
   return null
 }
 
-export const TableAnimationStory = (props: { route?: { params?: { numberOfCards: number; numberOfSeats: number } } }) => {
+interface INewTableAnimationStory {
+  route?: {
+    params?: {
+      numberOfCards?: number
+      numberOfSeats?: number
+    }
+  }
+}
+
+export const TableAnimationStory = (props: INewTableAnimationStory) => {
   const blocksNotInitialized = useSharedValue(true, true)
 
-  const { numberOfCards, numberOfSeats } = props.route?.params || { numberOfCards: 2, numberOfSeats: 8 }
+  const { numberOfCards = 2, numberOfSeats = 6 } = props.route?.params || { numberOfCards: 2, numberOfSeats: 8 }
 
-  const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS } = useMemo(() => {
+  const { NUMBER_OF_SEATS = 6, NUMBER_OF_CARDS = 2, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS } = useMemo(() => {
     const NUMBER_OF_SEATS = numberOfSeats
     const NUMBER_OF_CARDS = numberOfCards
     const PERIMETER_POINTS_COUNT = 100
@@ -116,8 +145,6 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     chatBubble: useRef(null),
     emoji: useRef(null)
   }
-
-  const tests = useGameTests(points, blocks, null)
 
   useEffect(() => {
     if (!ready) {
@@ -326,7 +353,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
   }
 
   const SeatsSpinUseCase = () => {
-    const shiftSeats = async (seatId: number) => {
+    const shiftSeats = (seatId: number) => {
       points.shiftSeats(seatId, SeatShiftAnimationType.Orbiting)
     }
     return (
@@ -485,10 +512,6 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     return `${randomRank}${randomSuit}`
   }
 
-  const getRandomNumber = (min: number, max: number) => {
-    return Math.floor(Math.random() * (max - min + 1)) + min
-  }
-
   const DealCardsUseCase = () => {
     const dealCards = async (animation = true) => {
       const users = USERS.map((user) => ({
@@ -507,7 +530,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
         }
       })
 
-      await blocks.dealCards?.current?.openCards(animation, users, 0, 'classic', 'classic', true, false)
+      await blocks.dealCards?.current?.openCards(animation, users, 0, 'classic' as DeckType, 'classic' as DeckType, true, true)
     }
 
     const dealAndOpen = async (animation = true) => {
@@ -524,7 +547,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     }
 
     const showCard = async (animation = true, cards = [{ index: '0', card: '4C' }]) => {
-      await blocks.dealCards?.current?.showCards(animation, { seatId: 0, cards }, 0, 'classic')
+      await blocks.dealCards?.current?.showCards(animation, { seatId: 0, cards }, 0, 'classic' as DeckType, 'classic' as DeckType)
     }
 
     return (
@@ -741,25 +764,25 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     }
 
     const onNoteShow = () => {
-      blocks.players?.current?.getByIndex(0).getStatus().setNoteVisibility(true)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.setNoteVisibility(true)
     }
     const onNoteHide = () => {
-      blocks.players?.current?.getByIndex(0).getStatus().setNoteVisibility(false)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.setNoteVisibility(false)
     }
 
     const onToggleTurn = (status: BlockPlayerTurnsBadge) => {
-      blocks.players?.current?.getByIndex(0).getStatus().showPlayerTurn(status)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.showPlayerTurn(status)
     }
 
     const onToggleExtra = (status: BlockPlayerTurnsBadge) => {
-      blocks.players?.current?.getByIndex(0).getStatus().showPlayerTurn(status)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.showPlayerTurn(status)
     }
 
     const onShowBlackout = () => {
-      blocks.players?.current?.getByIndex(0).getStatus().showBlackout(true)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.showBlackout(true)
     }
     const onHideBlackout = () => {
-      blocks.players?.current?.getByIndex(0).getStatus().showBlackout(false)
+      blocks.players?.current?.getByIndex(0)?.getStatus()?.showBlackout(false)
     }
 
     return (
@@ -963,7 +986,9 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (_, seatIndex) => {
-        blocks.dealCards?.current?.showPercentage(seatIndex, `88.88%`, !!Math.round(Math.random()))
+        const tieOuts = getRandomNumber(-2, 10, false)
+        const winOuts = getRandomNumber(-2, 10, false)
+        blocks.dealCards?.current?.showPercentage(seatIndex, getRandomNumber(0, 100, true), !!Math.round(Math.random()), winOuts, tieOuts, seatIndex === 0)
       })
     }
     const hide = () => {
@@ -1007,7 +1032,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     // }
 
     const update = () => {
-      blocks.players?.current?.getByIndex(0).getSeat().setType(RANDOM)
+      blocks.players?.current?.getByIndex(0)?.getSeat()?.setType(SeatType.Reserved)
     }
 
     const hide = () => {
@@ -1025,7 +1050,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
 
     const playerRandom = () => {
       blocks.players?.current?.getAll().forEach((player, index) => {
-        player.setAvatar(index + 1)
+        player.setAvatar(index + 1, ACTIVE_AVATAR.INTERNAL)
         // player.getBountyChip().show('888.88')
         player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
@@ -1288,11 +1313,11 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
   }
 
   const ChatsBubbleUseCase = () => {
-    const show = (animation: boolean) => {
+    const show = (animate: boolean) => {
       const messages = ['Hello', 'Hello guys, How is everyone doing today ?']
       points.seats.forEach((_, seatIndex) => {
         const bountyChip = blocks.chatBubble?.current?.getByIndex(seatIndex)
-        bountyChip?.show(animation, messages[seatIndex % 2])
+        bountyChip?.show(animate, messages[seatIndex % 2])
       })
     }
     const hide = () => {
@@ -1460,11 +1485,16 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
     )
   }
 
+  const onCardPress = async (seatId: number, showCardDetails: any): Promise<boolean> => {
+    console.log('onCardPress', seatId, showCardDetails)
+    return true
+  }
+
   const TableBlocks = () => {
     return (
       <CustomImageBackground source={backgroundSource} style={styles.Table}>
         <CustomImage style={styles.TableBackground} source={imageSource} />
-        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} onCardPress={onCardPress} />
         <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} />
         <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockBankChips ref={blocks.bankChips} points={points} />
@@ -1476,7 +1506,7 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized} />
-        <TableDebugButtons blocks={blocks} points={points} blocksNotInitialized={blocksNotInitialized} />
+        {/*<TableDebugButtons blocks={blocks} points={points} />*/}
       </CustomImageBackground>
     )
   }
@@ -1487,15 +1517,15 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <CardsHandStrengthUseCase/>
+            <DealCardsUseCase/>
+            <OpenCardsUseCase/>
             <EmojiUseCase/>
             <ThrowObjectUseCase/>
             <BankUseCase />
             <PlayerUseCase />
             <StatusesUseCase />
-            <DealCardsUseCase />
-            <OpenCardsUseCase />
-            <ChipsUseCase />
-            <CardsHandStrengthUseCase />
+            <ChipsUseCase/>
             <WinnerUseCase />
             <ChatsBubbleUseCase />
             <RitUseCase />
@@ -1503,7 +1533,6 @@ export const TableAnimationStory = (props: { route?: { params?: { numberOfCards:
             <DealerUseCase />
             <ResetUseCase />
             <SeatsSpinUseCase />
-
           </ScrollView>
         </View>
       </View>

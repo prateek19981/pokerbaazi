@@ -15,7 +15,7 @@ import {
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GAME_TYPE, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { ErrorHandler, Logger } from '@services'
+import { ErrorHandler, IEquites, Logger } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
@@ -63,6 +63,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
   const potsRef = useRef([])
   const chipsRef = useRef([])
   const currentUserSeatedRef = useRef<boolean>(false)
+
+  const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
+  const { outsTooltipCount = 2 } =  store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
 
   const play = useCallback(async (sound: SoundType, force = false) => {
     try {
@@ -1263,39 +1266,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-rit-hide') {
         blocks.rit?.current?.hide(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-win-percentage') {
-
-        const winPercentagesInfo = {}
-        if (table?.newGameEngine) {
-          for (const seatId in params.winPercentages) {
-            const userInfo = gameState?.userSeats.find(user => user.seatId === Number(seatId))
-            if (userInfo) winPercentagesInfo[seatId] = String(params.winPercentages[seatId])
-          }
-        } else {
-          for (const user in params.winPercentages) {
-            const userInfo = gameState?.userSeats.find(seat => seat.userId === Number(user))
-            if (userInfo) winPercentagesInfo[userInfo.seatId] = String(params.winPercentages[user])
-          }
-        }
-        let largest = 0
-        let maxWinPercentSeatId = ''
-        const counts = {}
-        Object.keys(winPercentagesInfo).forEach((seatId) => {
-          if (largest < Number(winPercentagesInfo[seatId])) {
-            largest = Number(winPercentagesInfo[seatId])
-            maxWinPercentSeatId = seatId
-          }
-          counts[winPercentagesInfo[seatId]] = (counts[winPercentagesInfo[seatId]] || 0) + 1
-        })
-        if (maxWinPercentSeatId && counts[winPercentagesInfo[maxWinPercentSeatId]] > 1) {
-          maxWinPercentSeatId = ''
-        }
-
-        points.seats.forEach((point, seatIndex) => {
-          if (winPercentagesInfo[seatIndex]) {
-            const color = (Number(maxWinPercentSeatId) === seatIndex || winPercentagesInfo[seatIndex] >= 50)
-            const text = `${winPercentagesInfo[seatIndex]}%`
-            blocks.dealCards?.current?.showPercentage(seatIndex, text, color)
-          }
+        const equities: IEquites = params.equities as IEquites
+        Object.keys(equities || {}).forEach((seatIndex: string) => {
+          const winOuts = isOutsEnabled ? equities[seatIndex].winOuts : -1
+          const tieOuts = isOutsEnabled ? equities[seatIndex].tieOuts : -1
+          const showOutsTooltip = isOutsEnabled && Number(seatIndex) === Number(gameState?.userSeatId) && store.AppStateStore.equityOutsTooltipCount < outsTooltipCount
+          blocks.dealCards?.current?.showPercentage(seatIndex, equities[seatIndex].equity, equities[seatIndex].isAhead, winOuts, tieOuts, showOutsTooltip)
         })
       } else if (event === 'table-top-up-show-status') {
         if (params?.isTopUpSuccess) {

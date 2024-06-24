@@ -92,6 +92,7 @@ export const AllImages = [
   'table_switch_normal_ofc',
   'table_switch_normal_splash',
   'table_switch_active_splash',
+  'outs_drawing_dead_icon',
 
   // OFC Images
   'background_ofc_1',
@@ -240,6 +241,9 @@ const getImageResource = (key: ImageType) => {
     case 'splash_pot': return getSource(require('./splash-the-pot/splash-pot.webp'))
     case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
     case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
+
+    case 'outs_drawing_dead_icon':
+      return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
 
     case 'background_ofc_1':
       return getSource(require('./ofc/background-ofc-1.webp'))

@@ -95,5 +95,10 @@ export const gameTableConfig = {
     transferWinningsHeader: 'What is offload chips?',
     transferWinningsInfo1: 'If your stack goes above',
     transferWinningsInfo2: ', you can transfer the extra winnings to your wallet without having to leave seat'
+  },
+  equityConfig: {
+    ngeOutsEnabled: true,
+    ogeOutsEnabled: false,
+    outsTooltipCount: 2,
   }
 }

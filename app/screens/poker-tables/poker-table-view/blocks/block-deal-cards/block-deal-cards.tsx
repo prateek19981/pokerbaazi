@@ -340,7 +340,7 @@ export interface BlockDealCardsRef {
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
   reset: () => void
   removeCards: (animate: boolean, seatId: number) => Promise<void>
-  showPercentage: (seatId: number, text: string, maxWinPercent: boolean) => void
+  showPercentage: (seatId: number | string, equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip?: boolean) => void
   hidePercentage: () => void
 }
 
@@ -808,12 +808,12 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       cardFanRefs.current?.forEach(cardFanRef => cardFanRef?.setDeck(backDeckType))
     },
 
-    showPercentage: (seatId, text, maxWinPercent) => {
-      Logger.log(`BlockDealCards::showPercentage - seatId: ${seatId}, text: ${text}, maxWinPercent: ${maxWinPercent}`)
-      const percentage = handStrengthRefs.current[seatId]
+    showPercentage: (seatId, equity, isAhead, winOuts, tieOuts, showOutsTooltip = false) => {
+      Logger.log(`BlockDealCards::showPercentage - seatId: ${seatId}, equity: ${equity}, isAhead: ${isAhead}, winOuts: ${winOuts}, tieOuts: ${tieOuts}, showOutsTooltip: ${showOutsTooltip}`)
+      const percentage = handStrengthRefs.current[Number(seatId)]
       const seat = seatValues[seatId]
       if (!seat || !percentage) return
-      percentage.show(text, maxWinPercent)
+      percentage.show(equity, isAhead, winOuts, tieOuts, showOutsTooltip)
     },
 
     hidePercentage: () => {

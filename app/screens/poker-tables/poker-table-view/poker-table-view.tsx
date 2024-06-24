@@ -3,6 +3,7 @@ import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { autorun } from 'mobx'
+import { PortalHost } from '@gorhom/portal'
 
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
@@ -512,7 +513,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       </CustomPressable>
 
       {modals.renderModals()}
-
+      <PortalHost name={'OutsTooltip'} />
       <ScreenBlockerNew
         ref={blockerRef}
         onOpen={hideAllModals}

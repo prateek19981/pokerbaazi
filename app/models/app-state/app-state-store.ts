@@ -14,25 +14,6 @@ export enum AppLanguage {
 }
 
 const appStateActions = (self: any) => ({
-  setFlopFlip: (value: number) => {
-    self.flopFlip = value
-  },
-
-  setFlopDelay: (value: number) => {
-    self.flopDelay = value
-  },
-
-  setFlopSpread: (value: number) => {
-    self.flopSpread = value
-  },
-
-  setTurnFlip: (value: number) => {
-    self.turnFlip = value
-  },
-
-  setGameAuthNetworkError: (value: boolean) => {
-    self.isGameAuthNetworkError = value
-  },
 
   incrementNotificationShow: () => {
     self.notificationShowAttempts = self.notificationShowAttempts + 1
@@ -363,12 +344,18 @@ const appStateActions = (self: any) => ({
     self.isProPlayer = status
   },
 
-  setTutorialCompleted: (status: boolean) => {
-    self.tutorialCompleted = status
+  updateEquityOutsTooltipCount: () => {
+    self.equityOutsTooltipCount = (self.equityOutsTooltipCount || 0) + 1
   },
 
-  setShowNpsShortVideo: (status: boolean) => {
-    self.showNpsShortVideo = status
+  resetEquityOutsTooltipCount: () => {
+    if (self.equityOutsTooltipCount !== 0) {
+      self.equityOutsTooltipCount = 0
+    }
+  },
+
+  setTutorialCompleted: (status: boolean) => {
+    self.tutorialCompleted = status
   },
 
   setAppLaunchChecksComplete: (value: boolean) => {
@@ -491,6 +478,7 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     muteTutorialAudio: types.optional(types.boolean, false),
     isProPlayer: types.optional(types.boolean, false),
+    equityOutsTooltipCount: types.optional(types.number, 0),
     aofBuyInCount: types.optional(types.number, 0),
     aofStackInfoPopUpCount: types.optional(types.number, 0),
     // ofc tips count
@@ -509,10 +497,6 @@ export const AppStateModel = types
     notificationShowAttempts: types.optional(types.number, 0),
     isBadBeatsUnlocked: types.optional(types.boolean, false),
     badBeatPageVisitCount: types.optional(types.number, 0),
-    flopFlip: types.optional(types.number, 148),
-    flopDelay: types.optional(types.number, 100),
-    flopSpread: types.optional(types.number, 650),
-    turnFlip: types.optional(types.number, 148),
     isOFPCardTrackerTipVisible: types.optional(types.boolean, true),
   })
   .volatile(() => ({
