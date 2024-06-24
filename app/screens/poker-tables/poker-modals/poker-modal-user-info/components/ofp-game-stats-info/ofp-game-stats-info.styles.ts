@@ -24,8 +24,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'center',
     marginHorizontal: 16,
-    marginBottom: 4,
-    marginTop: 2,
+    marginTop: 16,
   } as ViewStyle,
 
   StatsHeader: {

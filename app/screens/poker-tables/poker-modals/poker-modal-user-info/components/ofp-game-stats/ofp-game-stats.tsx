@@ -21,6 +21,7 @@ const bottomSheetData: BottomSheetDialogProps = {
   backgroundStyle: styles.BottomSheetBackgroundStyle,
   animationConfigs: { duration: 300 },
   containerStyle: styles.BottomSheetContainerStyle,
+  handleComponent: null
 }
 
 export interface GameStatsProps {
