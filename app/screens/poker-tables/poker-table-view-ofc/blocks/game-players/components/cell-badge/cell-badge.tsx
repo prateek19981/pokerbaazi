@@ -5,6 +5,7 @@ import { GamePoint } from '../../../common/common'
 import { getImage } from '@assets'
 import { PlayerCellBadgeStatusType, PlayerStatusType } from '@services'
 import { SoundType } from '@utils'
+import { View } from 'react-native'
 
 export interface CellBadgeRef {
   updateCellBadge: (type: PlayerCellBadgeStatusType) => void
@@ -72,7 +73,9 @@ const CellBadgeComponent = forwardRef((props: CellBadgeProps, ref: Ref<CellBadge
   }
 
   return (
-    <CustomImage source={getCellBadgeImage(playerCellBadgeStatus)} resizeMode={'contain'} style={cellBadgeStyle} pointerEvents={'none'} />
+    <View pointerEvents={'none'} style={cellBadgeStyle}>
+      <CustomImage source={getCellBadgeImage(playerCellBadgeStatus)} resizeMode={'contain'} style={styles.CellBadgeImage} />
+    </View>
   )
 })
 
