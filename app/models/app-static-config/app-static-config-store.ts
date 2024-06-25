@@ -161,7 +161,6 @@ const staticConfigActions = (self) => ({
       if (data) {
 
         self.moreConfig = data.moreConfig || AppStaticConfigData.moreConfig
-        self.throwableConfig = data.throwableConfig || AppStaticConfigData.throwableConfig
         self.bottomTabsConfig = data.bottomTabsConfig || AppStaticConfigData.bottomTabsConfig
         self.homeFaqConfig = data.homeFaqConfig || AppStaticConfigData.homeFaqConfig
         self.supportConfig = data.supportConfig || AppStaticConfigData.supportConfig
@@ -220,6 +219,8 @@ const staticConfigActions = (self) => ({
         if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+        if (data.throwableConfig) self.throwableConfig = data.throwableConfig
 
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 

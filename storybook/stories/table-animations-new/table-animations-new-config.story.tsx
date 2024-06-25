@@ -18,7 +18,7 @@ export const TableAnimationsNewConfigStory = () => {
 
   const navigation = useNavigation()
   const openAnimationStory = (numberOfSeats, numberOfCards) => {
-    navigation.navigate('New Table Animations', { numberOfSeats, numberOfCards })
+    navigation.navigate('Table Animations', { numberOfSeats, numberOfCards })
   }
 
   return (

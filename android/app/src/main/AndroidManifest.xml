@@ -82,7 +82,11 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
 
-        <data android:host="@string/BranchDomain" android:scheme="https"/>
+        <data android:scheme="https"/>
+        <data android:host="@string/BranchDomain"/>
+        <data android:host="pokerbaazi.com"/>
+        <data android:host="www.pokerbaazi.com"/>
+        <data android:host="mobile.alphabetabox.com"/>
       </intent-filter>
 
     </activity>

@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, { interpolate, runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { Device } from '@utils'
 import { CustomLottieView, CustomLottieViewRef } from '@components'
@@ -25,7 +25,7 @@ export interface BlockEmojiProps {
   ref?: Ref<BlockEmojiRef>
   points: PlayerPoints
   point: AnimatedPoint
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 enum EMOJI_SCALE {
@@ -78,9 +78,10 @@ const ThrowRange = [
 interface DefaultEmojiInterface {
   emojiId: number
   type: EMOJI_SCALE
+  loop: boolean
 }
 
-const DefaultEmojiData: DefaultEmojiInterface = { emojiId: null, type: null }
+const DefaultEmojiData: DefaultEmojiInterface = { emojiId: null, type: null, loop: true }
 
 export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((props, ref: Ref<BlockEmojiRef>) => {
 
@@ -106,7 +107,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       const x1 = coordinates.value?.pointX1 || 0
       const x2 = coordinates.value?.pointX2 || 0
       const y1 = coordinates.value?.pointY1 || 0
-      const y2 = coordinates.value?.pointY2 || 0
+      const y2 = (coordinates.value?.pointY2 + (10 * Device.tableScale)) || 0
 
       const translateX1 = interpolate(visibility.value, ThrowRange, [x1, x1, 0, 0, 0])
       const translateX2 = interpolate(visibility.value, ThrowRange, [0, 0, x2, x2, x2])
@@ -168,11 +169,15 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     setEmojiData({
       emojiId,
-      type: selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI
+      type: selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI,
+      loop: !emojiConfig.loopDisabled?.includes(emojiId)
     })
   }).current
 
   const throwEmoji = useRef((toSeatId: number, emojiId: number) => {
+    const throwableConfig = store.AppStaticConfigStore.throwableConfig
+    if (!throwableConfig.throwables?.includes(emojiId)) return null
+
     reset()
     large.value = EMOJI_SCALE.THROWABLE
 
@@ -188,10 +193,23 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     setEmojiData({
       emojiId,
-      type: EMOJI_SCALE.THROWABLE
+      type: EMOJI_SCALE.THROWABLE,
+      loop: !throwableConfig.loopDisabled?.includes(emojiId)
     })
 
   }).current
+
+  const hideEmoji = useCallback(() => {
+    if ([EMOJI_SCALE.OPPONENT_EMOJI, EMOJI_SCALE.SELF_EMOJI].includes(emojiData.type)) {
+      visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiShow }, (finished) => {
+        finished && runOnJS(reset)()
+      })
+    } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
+      visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowTravel }, (finished) => {
+        finished && runOnJS(reset)()
+      })
+    }
+  }, [emojiData.type])
 
   const onEmojiLoaded = useCallback(() => {
     if (emojiData.emojiId === null) {
@@ -201,20 +219,32 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       visibility.value = withTiming(TimelineConstants.EmojiShow, { duration: TimelineConstants.EmojiShow }, (finished) => {
         if (finished) {
           runOnJS(playLottie)()
-          visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiShow }, (finished) => {
-            finished && runOnJS(reset)()
-          })
+          emojiData.loop && runOnJS(hideEmoji)()
         }
       })
     } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
       visibility.value = withTiming(TimelineConstants.ThrowTravel, { duration: TimelineConstants.ThrowTravel }, () => {
         runOnJS(playLottie)()
-        visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowTravel }, (finished) => {
-          finished && runOnJS(reset)()
-        })
+        emojiData.loop && runOnJS(hideEmoji)()
       })
     }
-  }, [emojiData])
+  }, [emojiData.type, emojiData.emojiId, emojiData.loop])
+
+  const onEmojiFinished = useCallback(() => {
+    if (!emojiData.loop) {
+      if ([EMOJI_SCALE.OPPONENT_EMOJI, EMOJI_SCALE.SELF_EMOJI].includes(emojiData.type)) {
+        visibility.value = TimelineConstants.EmojiPlay
+        visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiPlay }, (finished) => {
+          finished && runOnJS(reset)()
+        })
+      } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
+        visibility.value = TimelineConstants.ThrowPlay
+        visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowPlay }, (finished) => {
+          finished && runOnJS(reset)()
+        })
+      }
+    }
+  }, [emojiData.loop])
 
   useImperativeHandle(ref, () => ({ reset, showEmoji, throwEmoji }))
 
@@ -225,12 +255,14 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
   return (
     <Animated.View style={[styles.Container, containerStyle]} pointerEvents={'none'}>
       <CustomLottieView
-        loop={true}
+        loop={emojiData.loop}
         ref={emojiLottieRef}
         source={getEmojiSource(emojiData.emojiId, true)}
         autoPlay={false}
         style={styles.EmojiStyle}
         onAnimationLoaded={onEmojiLoaded}
+        onAnimationFinish={onEmojiFinished}
+        resizeMode={'contain'}
       />
     </Animated.View>
   )
@@ -245,7 +277,7 @@ export interface BlockEmojisRef {
 export interface BlockEmojisProps {
   ref?: Ref<BlockEmojisRef>
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef((props, ref: Ref<BlockEmojisRef>) => {

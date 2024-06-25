@@ -88,6 +88,11 @@ export default {
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
   RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
   OFC_REWARDS_FAQ: "https://msite.pokerbaazi.com/ofcrewardfaq",
+  CASHIER_FAQ_MSITE: 'https://mobile.pokerbaazi.com/static-web/faq-deposit.html',
+
+  SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
+  AOF_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
+  FAST_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
 
   // Poker Practice App
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',

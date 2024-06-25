@@ -1,20 +1,4 @@
-export const Lotties = {
-  /** Game Blocks */
-  Timer: { uri: 'timer.lottie' },
-  Winner: { uri: 'winner.lottie' },
-  WinnerNew: { uri: 'winner_new.lottie' },
-  WinnerButton: { uri: 'winner_button.lottie' },
-
-  /** Game Modals */
-  /** Winner Popup */
-  WinnerPopupRays: { uri: 'winner_popup_rays.lottie' },
-  WinnerPopupChip: { uri: 'winner_popup_chip.lottie' },
-  WinnerPopupTrophy: { uri: 'winner_popup_trophy.lottie' },
-  WinnerPopupGCeleb: { uri: 'winner_popup_golden_celebration.lottie' },
-  WinnerPopupTCeleb: { uri: 'winner_popup_tourney_celebration.lottie' },
-  WinnerPopupTRank1: { uri: 'winner_popup_tourney_rank_1.lottie' },
-  WinnerPopupTRank2: { uri: 'winner_popup_tourney_rank_2.lottie' },
-  WinnerPopupTRank3: { uri: 'winner_popup_tourney_rank_3.lottie' },
+export const Emojis = {
 
   /**  Emoji */
   Emoji0: { uri: 'emoji_lottie_0.lottie' },
@@ -43,12 +27,7 @@ export const Lotties = {
   Emoji24: { uri: 'emoji_lottie_24.lottie' },
   Emoji25: { uri: 'emoji_lottie_25.lottie' },
   Emoji26: { uri: 'emoji_lottie_26.lottie' },
-  Emoji27: { uri: 'emoji_lottie_27.lottie' },
-  Emoji28: { uri: 'emoji_lottie_28.lottie' },
-  Emoji29: { uri: 'emoji_lottie_29.lottie' },
-  Emoji30: { uri: 'emoji_lottie_30.lottie' },
   Emoji31: { uri: 'emoji_lottie_31.lottie' },
-  Emoji32: { uri: 'emoji_lottie_32.lottie' },
   Emoji33: { uri: 'emoji_lottie_33.lottie' },
   Emoji34: { uri: 'emoji_lottie_34.lottie' },
   Emoji35: { uri: 'emoji_lottie_35.lottie' },
@@ -57,7 +36,16 @@ export const Lotties = {
   Emoji38: { uri: 'emoji_lottie_38.lottie' },
   Emoji39: { uri: 'emoji_lottie_39.lottie' },
   Emoji40: { uri: 'emoji_lottie_40.lottie' },
+  Emoji41: { uri: 'emoji_lottie_41.lottie' },
+  Emoji42: { uri: 'emoji_lottie_42.lottie' },
+  Emoji43: { uri: 'emoji_lottie_43.lottie' },
+  Emoji44: { uri: 'emoji_lottie_44.lottie' },
+  Emoji45: { uri: 'emoji_lottie_45.lottie' },
+  Emoji46: { uri: 'emoji_lottie_46.lottie' },
+  Emoji47: { uri: 'emoji_lottie_47.lottie' },
+}
 
+export const Throwables = {
   Emoji100: { uri: 'emoji_lottie_100.lottie' },
   Emoji101: { uri: 'emoji_lottie_101.lottie' },
   Emoji102: { uri: 'emoji_lottie_102.lottie' },
@@ -74,9 +62,33 @@ export const Lotties = {
   Emoji113: { uri: 'emoji_lottie_113.lottie' },
   Emoji114: { uri: 'emoji_lottie_114.lottie' },
   Emoji115: { uri: 'emoji_lottie_115.lottie' },
+  Emoji116: { uri: 'emoji_lottie_116.lottie' },
 
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
   Emoji201: { uri: 'emoji_lottie_201.lottie' },
+
+}
+
+export const Lotties = {
+  ...Emojis,
+  ...Throwables,
+
+  /** Game Blocks */
+  Timer: { uri: 'timer.lottie' },
+  Winner: { uri: 'winner.lottie' },
+  WinnerNew: { uri: 'winner_new.lottie' },
+  WinnerButton: { uri: 'winner_button.lottie' },
+
+  /** Game Modals */
+  /** Winner Popup */
+  WinnerPopupRays: { uri: 'winner_popup_rays.lottie' },
+  WinnerPopupChip: { uri: 'winner_popup_chip.lottie' },
+  WinnerPopupTrophy: { uri: 'winner_popup_trophy.lottie' },
+  WinnerPopupGCeleb: { uri: 'winner_popup_golden_celebration.lottie' },
+  WinnerPopupTCeleb: { uri: 'winner_popup_tourney_celebration.lottie' },
+  WinnerPopupTRank1: { uri: 'winner_popup_tourney_rank_1.lottie' },
+  WinnerPopupTRank2: { uri: 'winner_popup_tourney_rank_2.lottie' },
+  WinnerPopupTRank3: { uri: 'winner_popup_tourney_rank_3.lottie' },
 
   /**  Tutorial */
   TutorialConfetti: { uri: 'tutorial_confetti.lottie' },

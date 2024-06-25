@@ -38,13 +38,13 @@ export const Emojis = memo((props: EmojisProps) => {
       .filter(emoji => emojiConfig?.sections[0]?.emojis?.includes(emoji.id))
       .forEach(emoji => {
         if (emojisUsed[`emojiId-${emoji.id}`] > 0) {
-          recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] })
+          recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] || 0 })
         }
       })
     if (recentEmojis.length) {
       recentEmojis.sort((emoji1, emoji2) => emoji1.count > emoji2.count ? -1 : 1)
       recentEmojis = recentEmojis.slice(0, 10)
-      newTagList.forEach(newEmojiId => {
+      newTagList.forEach((newEmojiId: number) => {
         if (!recentEmojis.find(recentEmoji => recentEmoji.id === newEmojiId)) {
           const newEmoji = UserInfoEmojiPreset.emojis.find(emoji => emoji.id === newEmojiId)
           if (newEmoji) {

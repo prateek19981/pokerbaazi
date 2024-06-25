@@ -89,71 +89,6 @@ export const initialBetOptions = [
   { label: 'Pot', value: { numerator: 1, denominator: 1 }, isSelected: false },
 ]
 
-const EmojiUsedModel = types.model({
-  'emojiId-0': 0,
-  'emojiId-1': 0,
-  'emojiId-2': 0,
-  'emojiId-3': 0,
-  'emojiId-4': 0,
-  'emojiId-5': 0,
-  'emojiId-6': 0,
-  'emojiId-7': 0,
-  'emojiId-8': 0,
-  'emojiId-9': 0,
-  'emojiId-10': 0,
-  'emojiId-11': 0,
-  'emojiId-12': 0,
-  'emojiId-13': 0,
-  'emojiId-14': 0,
-  'emojiId-15': 0,
-  'emojiId-16': 0,
-  'emojiId-17': 0,
-  'emojiId-18': 0,
-  'emojiId-19': 0,
-  'emojiId-20': 0,
-  'emojiId-21': 0,
-  'emojiId-22': 0,
-  'emojiId-23': 0,
-  'emojiId-24': 0,
-  'emojiId-25': 0,
-  'emojiId-26': 0,
-  'emojiId-27': 0,
-  'emojiId-28': 0,
-  'emojiId-29': 0,
-  'emojiId-30': 0,
-  'emojiId-31': 0,
-  'emojiId-32': 0,
-  'emojiId-33': 0,
-  'emojiId-34': 0,
-  'emojiId-35': 0,
-  'emojiId-36': 0,
-  'emojiId-37': 0,
-  'emojiId-38': 0,
-  'emojiId-39': 0,
-  'emojiId-40': 0,
-  counter: 0
-})
-
-const ThrowableUsedModel = types.model({
-  'emojiId-100': 0,
-  'emojiId-101': 0,
-  'emojiId-102': 0,
-  'emojiId-103': 0,
-  'emojiId-104': 0,
-  'emojiId-105': 0,
-  'emojiId-106': 0,
-  'emojiId-107': 0,
-  'emojiId-108': 0,
-  'emojiId-109': 0,
-  'emojiId-110': 0,
-  'emojiId-111': 0,
-  'emojiId-112': 0,
-  'emojiId-113': 0,
-  'emojiId-114': 0,
-  'emojiId-115': 0,
-  counter: 0
-})
-
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
   smallBlind: types.optional(types.number, 0),
@@ -561,8 +496,8 @@ const pokerTableMainInstances = () => ({
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
-  emojiUsed: types.optional(EmojiUsedModel, {}),
-  throwableUsed: types.optional(ThrowableUsedModel, {}),
+  emojiUsed: types.frozen({}),
+  throwableUsed: types.frozen({}),
   recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel),
   rabbitTapEmoji: types.optional(types.boolean, true),
   preflopExtraTimerInfoCount: types.optional(types.number, 0),
@@ -672,7 +607,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 
   setEmojiFrequency: (id: number) => {
     self.emojiUsed.counter = ++self.emojiUsed.counter
-    self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
+    self.emojiUsed[`emojiId-${id}`] = (self.emojiUsed[`emojiId-${id}`] || 0) + 1
   },
 
   hideRabbitTapEmoji: () => {
@@ -701,17 +636,17 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 
   showNewTagOnThrowable: (id: number) => {
     const throwableConfig = self.rootStore.AppStaticConfigStore.throwableConfig
-    return throwableConfig?.newTag?.includes(id) && self.throwableUsed[`emojiId-${id}`] < throwableConfig.newTagCount
+    return throwableConfig?.newTag?.includes(id) && (self.throwableUsed[`emojiId-${id}`] || 0) < throwableConfig.newTagCount
   },
 
   showNewTagOnEmoji: (id: number) => {
     const emojiConfig = self.rootStore.AppStaticConfigStore.emojiConfig
-    return emojiConfig?.newTag?.includes(id) && self.emojiUsed[`emojiId-${id}`] < emojiConfig.newTagCount
+    return emojiConfig?.newTag?.includes(id) && (self.emojiUsed[`emojiId-${id}`] || 0) < emojiConfig.newTagCount
   },
 
   setThrowableFrequency: (id: number) => {
     self.throwableUsed.counter = ++self.throwableUsed.counter
-    self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
+    self.throwableUsed[`emojiId-${id}`] = (self.throwableUsed[`emojiId-${id}`] || 0) + 1
   },
 
   setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME) => {

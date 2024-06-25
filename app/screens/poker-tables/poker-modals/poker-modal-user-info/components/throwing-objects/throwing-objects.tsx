@@ -19,15 +19,18 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
   const newTagList = store.AppStaticConfigStore.throwableConfig?.newTag
   const throwableConfig = store.AppStaticConfigStore.throwableConfig
 
-  const throwables = UserInfoEmojiPreset.throwingObjects
+  const throwableData = UserInfoEmojiPreset.throwingObjects
     .filter((throwable) => throwableConfig?.throwables.includes(throwable.id))
     .sort((throwable1, throwable2) => {
-      if (newTagList?.includes(throwable1.id) && throwableUsed[`emojiId-${throwable1.id}`] < throwableConfig.newTagCount) {
+      const throwable1Count = throwableUsed[`emojiId-${throwable1.id}`] || 0
+      const throwable2Count = throwableUsed[`emojiId-${throwable2.id}`] || 0
+
+      if (newTagList?.includes(throwable1.id) && throwable1Count < throwableConfig.newTagCount) {
         return -1
-      } else if (newTagList?.includes(throwable2.id) && throwableUsed[`emojiId-${throwable2.id}`] < throwableConfig.newTagCount) {
+      } else if (newTagList?.includes(throwable2.id) && throwable2Count < throwableConfig.newTagCount) {
         return 1
       }
-      const diff = throwableUsed[`emojiId-${throwable2.id}`] - throwableUsed[`emojiId-${throwable1.id}`]
+      const diff = throwable2Count - throwable1Count
       if (diff === 0) {
         const newTagThrowable1 = newTagList?.includes(throwable1.id)
         const newTagThrowable2 = newTagList?.includes(throwable2.id)
@@ -54,7 +57,7 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
     <View style={styles.ThrowableContainer}>
       <FlatList
         horizontal={true}
-        data={throwables}
+        data={throwableData}
         renderItem={renderThrowingObjectItem}
         keyExtractor={item => `${item.id}`}
         showsHorizontalScrollIndicator={false}

@@ -106,12 +106,7 @@ export const coreEnv = {
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
   },
 
-  CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
   POKER_SHOTS_URL: "https://psf.pokerbaazi.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
-
-  SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
-  AOF_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
-  FAST_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',

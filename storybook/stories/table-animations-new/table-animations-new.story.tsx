@@ -1311,7 +1311,7 @@ export const NewTableAnimationStory = (props) => {
   const EmojiUseCase = () => {
     const show = () => {
       points.seats.forEach((_, seatIndex) => {
-        blocks.emoji.current.getByIndex(seatIndex).showEmoji(seatIndex, false)
+        blocks.emoji.current.getByIndex(seatIndex).showEmoji(5, false)
       })
     }
     const hide = () => {
@@ -1362,12 +1362,12 @@ export const NewTableAnimationStory = (props) => {
             {points.seats.map(function(_, col) {
               return (row === col) ? null : (
                 <CustomButton
-            type={'solid'}
+                  type={'solid'}
                   key={`throw-${row}-${col}`}
                   title={`${row}-${col}`}
                   titleStyle={styles.TableButtonTitle}
                   style={styles.SpinButton}
-                  onPress={() => show(row, col, 100 + row)}
+                  onPress={() => show(row, col, 101)}
                   containerStyle={styles.ButtonContainer}
                   disabled={row === col}
                 />
@@ -1474,6 +1474,8 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <EmojiUseCase/>
+            <ThrowObjectUseCase/>
             <BankUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
@@ -1488,8 +1490,6 @@ export const NewTableAnimationStory = (props) => {
             <DealerUseCase/>
             <ResetUseCase/>
             <SeatsSpinUseCase/>
-            <EmojiUseCase/>
-            <ThrowObjectUseCase/>
           </ScrollView>
         </View>
       </View>

@@ -124,14 +124,8 @@ export const coreEnv = {
   },
 
   // M-SITE PAGES
-  LEADERBOARD_COIN_MSITE: 'https://mobile.alphabetabox.com/static-web/coins-msite.html',
-  CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
   POKER_SHOTS_URL: "https://pokershots-ui-pb-qa.alphabetabox.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
   TOURNAMENT_SCHEDULE: 'https://staticwebtest.alphabetabox.com/tschedule',
-
-  SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
-  AOF_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
-  FAST_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
