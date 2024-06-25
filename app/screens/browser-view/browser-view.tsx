@@ -135,6 +135,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           // For media autoplay
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
           webviewDebuggingEnabled={!Device.isRelease}
+          allowsInlineMediaPlayback={true}
         />
        {
         isLoading ? (
