@@ -70,7 +70,7 @@ const FantasyBadgeAnimatedComponent = memo((props: IFantasyBadgeAnimatedComponen
 
   const badgePosition = useMemo(() => {
     return isWin ? badgePositions[1] : badgePositions[0]
-  }, [isWin])
+  }, [isWin, badgePositions])
 
   const bottomSeat: boolean = useMemo(() => {
     return badgePosition.position === PointPosition.Bottom
