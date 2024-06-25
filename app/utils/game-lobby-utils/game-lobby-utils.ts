@@ -29,7 +29,7 @@ export const GameLobbyUtils = {
 
     if (item) {
       clickEvent && clickEvent()
-      if (item.newGameEngine) await store.AuthStore.joinMainLobby()
+      // if (item.newGameEngine) await store.AuthStore.joinMainLobby()
     }
 
     setTimeout(() => {
