@@ -119,7 +119,7 @@ export const WithdrawTransactionSummary = observer(() => {
   const store = useStores()
   // const lastWithdrawTxnId = '1131716435661230825131718385782994'
   // const isInstantWithdraw = true
-  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, withdrawLimits } = store.WithDrawStore
+  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, withdrawLimits, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
 
   const { account: bankDetails, personalInformation } = store.UserStore
 
@@ -333,7 +333,9 @@ export const WithdrawTransactionSummary = observer(() => {
         </CustomView>
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-            {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
+          {!isCohortUser && isStandardWithdrawalChargable
+            ? `First ${normalFreeMonthlyWithdrawCount} standard withdrawals free every month, after that ${rateOfNormalWithdrawFee}% of withdrawal amount.\n\n`
+            : `${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
           <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage ? String(tdsPercentage) : "30")}\n`}
         </CustomText>
       </CustomScrollView>

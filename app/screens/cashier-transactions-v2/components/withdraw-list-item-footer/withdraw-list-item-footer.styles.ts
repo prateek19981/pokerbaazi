@@ -205,5 +205,16 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     color: colors.palette.redF27,
     fontSize: 12
   },
-
+  WithdrawMessageContainer: {
+    backgroundColor: colors.palette.orange248,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  WithdrawRefundText: {
+    color: colors.palette.grey373,
+    fontSize: 12,
+    flex: 1
+  },
 })

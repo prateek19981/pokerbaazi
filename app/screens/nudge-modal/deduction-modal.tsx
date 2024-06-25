@@ -8,7 +8,7 @@ import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-com
 const DeductionModalSummary = () => {
   const { colors, isDark } = useTheme()
   const store = useStores()
-  const { tdsPercentage, withdrawLimits, tdsDetails } = store.WithDrawStore
+  const { tdsPercentage, withdrawLimits, tdsDetails, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
 
   const { instant, normal } = tdsDetails
 
@@ -75,7 +75,9 @@ const DeductionModalSummary = () => {
         </CustomView>
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-          {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}
+          {!isCohortUser && isStandardWithdrawalChargable
+            ? `First ${normalFreeMonthlyWithdrawCount} standard withdrawals free every month, after that ${rateOfNormalWithdrawFee}% of withdrawal amount.\n\n`
+            : `${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}
           {}
           <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>
           {` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage ? String(tdsPercentage) : '30')}\n`}

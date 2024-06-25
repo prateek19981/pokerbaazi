@@ -28,6 +28,8 @@ import {
   WITHDRAW_MESSAGES,
   WithdrawalType,
   getTransactionStatusConfig,
+  isInstantWithdrawDelayed,
+  isTatBreached,
 } from '@constants'
 import { useNavigation } from '@react-navigation/core'
 import {
@@ -35,6 +37,7 @@ import {
   Device,
   TIME_HANDS,
   TRACK_EVENTS,
+  formatDate,
   getDateDiffInMilliseconds,
   getMillis,
   trackCustomEventFirebase,
@@ -55,6 +58,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
   const { colors, isDark } = useTheme()
 
   const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
+  const withdrawMessages = WITHDRAW_MESSAGES
 
   const styles = makeStyles(colors, isDark)
   const [showRevertModal, setShowRevertModal] = useState(false)
@@ -84,6 +88,52 @@ export const SwipeDetailModal = ({ item, hide }) => {
     setTimeout(() => {
       setShowRevertModal(false)
     }, 250)
+  }
+  const isNormalWithdrawTatBreached = () => {
+
+    const txnDate = new Date(item?.feeRefundTime)
+    const timeRemaining = txnDate.getTime() - Date.now()
+    return timeRemaining <= 0
+  }
+  const getInfoMessage = () => {
+
+    if (isPending && withdrawalType === WithdrawalType.INSTANT) {
+      return item.isFraud ? withdrawMessages.instant.fraudProcessing
+        : item?.discountAppliedOnFeeAmount > 0
+          ? item?.isRefunded
+            ? isTatBreached(item?.createdDate) ? withdrawMessages.instant.tatBreached : instantWithdrawMessages.feeRefunded
+            : instantWithdrawMessages.fee
+          : isInstantWithdrawDelayed(item?.feeRefundTime) ? withdrawMessages.instant.noFeeAfter10min : instantWithdrawMessages.noFee
+    } else if (isPending && withdrawalType === WithdrawalType.NORMAL) {
+      return item?.paymentStatus === PaymentStatus.PENDING
+        ? item.isFraud
+          ? withdrawMessages.instant.fraudProcessing
+          : isNormalWithdrawTatBreached()
+            ? withdrawMessages.standard.placedTatBreached
+            : withdrawMessages.standard.placed.replace('hh_mm_A_DD_MMM_YY', formatDate(item?.feeRefundTime, DATE_FORMAT.hh_mm_A_DD_MMM_YY))
+        : isTatBreached(item?.updatedDate)
+          ? withdrawMessages.standard.initiatedTatBreached
+          : withdrawMessages.standard.initiated
+    } else if (transactionType === TransactionType.WITHDRAWALS && paymentStatus === PaymentStatus.REJECTED) {
+      if (withdrawalType === WithdrawalType.INSTANT) {
+        return withdrawMessages.instant.failed
+      } else {
+        return item?.previousStatus === PaymentStatus.PENDING ? withdrawMessages.standard.rejected : withdrawMessages.standard.reversedFromBank
+      }
+    }
+    return isPending &&
+    withdrawalType === WithdrawalType.INSTANT &&
+    (item?.discountAppliedOnFeeAmount === 0 || item?.isRefunded)
+      ? nudgePaymentStatus.descWithoutFee
+      : transactionType === TransactionType.WITHDRAWALS &&
+        paymentStatus === PaymentStatus.REJECTED &&
+        item?.previousStatus === PaymentStatus.PENDING
+        ? nudgePaymentStatus.rejectedDesc
+        : showDepositTxnId
+          ? nudgePaymentStatus.descWithID
+          : nudgePaymentStatus.title === 'Withdrawal In Progress'
+            ? instantWithdrawMessages.fee
+            : nudgePaymentStatus.desc
   }
 
   const onClickRevert = (item) => {
@@ -303,7 +353,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
                 />
               ) : null}
               {(isPending && withdrawalType === WithdrawalType.INSTANT) ||
-              (withdrawalType === WithdrawalType.NORMAL && transactionTimeout && isPending) ||
+              (withdrawalType === WithdrawalType.NORMAL && isPending) ||
               (isPending && transactionType === TransactionType.DEPOSIT) ||
               isFailed ||
               isReverted ? (
@@ -338,19 +388,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
                     )}
 
                     <CustomText style={[styles.pendingMsgText, showTimerComponent ? styles.LeftAlignText : {}]}>
-                      {isPending &&
-                      withdrawalType === WithdrawalType.INSTANT &&
-                      (item?.discountAppliedOnFeeAmount === 0 || item?.isRefunded)
-                        ? nudgePaymentStatus.descWithoutFee
-                        : transactionType === TransactionType.WITHDRAWALS &&
-                          paymentStatus === PaymentStatus.REJECTED &&
-                          item?.previousStatus === PaymentStatus.PENDING
-                          ? nudgePaymentStatus.rejectedDesc
-                          : showDepositTxnId
-                            ? nudgePaymentStatus.descWithID
-                            : nudgePaymentStatus.title === 'Withdrawal In Progress'
-                              ? instantWithdrawMessages.fee
-                              : nudgePaymentStatus.desc}
+                      {getInfoMessage()}
 
                       {isReverted ? '\n' + transactionUpdatedDateAndTime : ''}
                     </CustomText>

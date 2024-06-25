@@ -29,7 +29,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
 
-  const instantWithdrawMessages = rootStore.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
+  const instantWithdrawMessages = rootStore.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES.instant
 
   const [isVisible, setIsVisible] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -61,7 +61,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       if (transactionType) {
         setIsLoading(true)
         const { msg: result, error } = await store.WalletTransactionStore.fetchTransactionDetails(transactionType, transaction.transId, transaction.subTypeKey, transaction.date, transaction.recordId)
-        setTransactionDetails({ ...result, subTypeKey: result.subTypeKey || transaction.subTypeKey })
+        setTransactionDetails({ ...result, subTypeKey: result?.subTypeKey || transaction.subTypeKey })
         setDetailApiError(error)
         setIsLoading(false)
       }

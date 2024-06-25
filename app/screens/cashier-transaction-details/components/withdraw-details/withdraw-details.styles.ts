@@ -251,4 +251,9 @@ export const makeStyles = (colors: any) =>
       fontSize: 16,
       fontFamily: fonts.medium
     },
+    UtrIdContainer: {
+      marginTop: 16,
+      borderTopWidth: 1,
+      borderTopColor: colors.palette.greyF2,
+    }
   })

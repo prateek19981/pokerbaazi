@@ -15,6 +15,7 @@ interface TransactionItemFooterProps {
   showRevert?: boolean
   status: string
   feeType: string
+  withdrawMessages: ObjectType
   onRevertPress?: FunctionType
 }
 const Mode = {
@@ -22,7 +23,7 @@ const Mode = {
   normal: "normal"
 }
 
-export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {} }: TransactionItemFooterProps) => {
+export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages }: TransactionItemFooterProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const isWithdrawReverted = status === TransactionStatus.REVERTED
@@ -35,48 +36,92 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
       <CustomView style={styles.FooterContainer}>
         <CustomView style={styles.ColumnContainer}>
           <CustomText style={styles.DeductionValue}>
-            {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && <CustomText style={styles.FeeRefunded}>{`-₹${addCommasToNumber(transaction.feeAmount)} `}</CustomText>}
+            {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && (
+              <CustomText style={styles.FeeRefunded}>{`-₹${addCommasToNumber(transaction.feeAmount)} `}</CustomText>
+            )}
             {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{'Free'}</CustomText>}
-            {(Number(transaction.feeDeducted) > 0) && <CustomText style={!!transaction.isRefunded && styles.LineThrough}>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>}
-            {!!transaction.isRefunded && (Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>}
+            {Number(transaction.feeDeducted) > 0 && (
+              <CustomText style={!!transaction.isRefunded && styles.LineThrough}>{`-₹${addCommasToNumber(
+                transaction.feeDeducted,
+              )}`}</CustomText>
+            )}
+            {!!transaction.isRefunded && Number(transaction.feeDeducted) > 0 && (
+              <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>
+            )}
           </CustomText>
           <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
         </CustomView>
         <CustomView style={styles.ColumnContainer}>
-        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? <CustomText style={styles.DeductionValue}>To be calculated</CustomText> : <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText> }
-          <CustomText style={styles.DeductionTitle}>{isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}</CustomText>
+          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? (
+            <CustomText style={styles.DeductionValue}>To be calculated</CustomText>
+          ) : (
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
+          )}
+          <CustomText style={styles.DeductionTitle}>
+            {isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}
+          </CustomText>
         </CustomView>
-        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? "" : <CustomView style={styles.AmountCreditContainer}>
-          <CustomView>
-            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
-            <CustomText style={styles.DeductionTitle}>
-            {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : "Net Payable"}
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? (
+          ''
+        ) : (
+          <CustomView style={styles.AmountCreditContainer}>
+            <CustomView>
+              <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
+              <CustomText style={styles.DeductionTitle}>
+                {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : 'Net Payable'}
               </CustomText>
+            </CustomView>
           </CustomView>
-        </CustomView> }
+        )}
       </CustomView>
-      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && <CustomView style={styles.TdsApplicable}>
-                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
-                <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
-              </CustomView>}
+      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
+        <CustomView style={styles.TdsApplicable}>
+          <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+          <CustomText style={styles.TdsText}>
+            TDS will be calculated as per your tax ledger at the time of processing your request
+          </CustomText>
+        </CustomView>
+      )}
       <CustomView style={styles.WithdrawBankDetailsContainer}>
         <CustomText style={styles.BankDetailsSubText}>
           {isTransactionSuccess(status) ? 'Paid To ' : 'Paying To '}
-          <CustomText style={styles.FontMedium}>{transaction.bankName || transaction.paidMode}{transaction.paidTo ? ' - ' + transaction.paidTo : ''}</CustomText>
+          <CustomText style={styles.FontMedium}>
+            {transaction.bankName || transaction.paidMode}
+            {transaction.paidTo ? ' - ' + transaction.paidTo : ''}
+          </CustomText>
         </CustomText>
       </CustomView>
-      {showRevert && <CustomView>
-        {isStandardTimer && <StandardTimer transaction={transaction} source='listItem' isStandardTimer={isStandardTimer} setIsStandardTimer={setIsStandardTimer} refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading} />}
-        <CustomView style={[styles.RevertButtonContainer, !isStandardTimer && styles.RevertContainerWithNoTimer]}>
-          <CustomTouchableOpacity
-            style={styles.RevertButton}
-            onPress={onRevertPress}
-          >
-            <SVGS.RepeatIcon1 />
-            <CustomText style={styles.RevertText}>{'Revert'}</CustomText>
-          </CustomTouchableOpacity>
+      {status === TransactionStatus.PENDING &&
+        transaction.withdrawType === Mode.normal &&
+        (isStandardTimer === true && transaction.isFraud === false ? null : (
+          <CustomView style={styles.WithdrawMessageContainer}>
+            <CustomText style={styles.WithdrawRefundText}>
+              {
+              transaction.isFraud
+                ? withdrawMessages.instant.fraudProcessing
+                : withdrawMessages.standard.placedTatBreached + ' Tap to know more'}
+            </CustomText>
+          </CustomView>
+        ))}
+      {showRevert && (
+        <CustomView>
+          {isStandardTimer && (
+            <StandardTimer
+              transaction={transaction}
+              source="listItem"
+              isStandardTimer={isStandardTimer}
+              setIsStandardTimer={setIsStandardTimer}
+              refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading}
+            />
+          )}
+          <CustomView style={[styles.RevertButtonContainer, !isStandardTimer && styles.RevertContainerWithNoTimer]}>
+            <CustomTouchableOpacity style={styles.RevertButton} onPress={onRevertPress}>
+              <SVGS.RepeatIcon1 />
+              <CustomText style={styles.RevertText}>{'Revert'}</CustomText>
+            </CustomTouchableOpacity>
+          </CustomView>
         </CustomView>
-      </CustomView>}
+      )}
     </CustomView>
   )
 })

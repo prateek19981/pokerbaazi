@@ -135,19 +135,23 @@ export const PaymentNudgeConfig = {
   // Status for Instant Withdraw transactions
   [`${PaymentStatus.IN_PROCESS}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
     title: 'Withdrawal In Progress',
-    desc: 'If money does not get credited to your bank account in 10 min, we will refund the fee to your PB wallet.',
-    descWithoutFee: "Transaction pending from your bank's end. If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).",
+    desc: "If money doesn't get credited to your account in 10 min, we'll refund the fee to your PB wallet.",
+    descWithoutFee: "Instant withdrawal fee refunded to your PB wallet.",
+    descAfterTatBreached: "Instant withdrawal pending from your bank's end.",
+    descFraud: "Your instant withdrawal is under internal verification.",
 
   },
   [`${PaymentStatus.PENDING}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
     title: 'Withdrawal In Progress',
-    desc: 'If money does not get credited to your bank account in 10 min, we will refund the fee to your PB wallet.',
-    descWithoutFee: "Transaction pending from your bank's end. If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID (click on View Details to see ID).",
+    desc: "If money doesn't get credited to your account in 10 min, we'll refund the fee to your PB wallet.",
+    descWithoutFee: "Instant withdrawal fee refunded to your PB wallet.",
+    descAfterTatBreached: "Instant withdrawal pending from your bank's end.",
+    descFraud: "Your instant withdrawal is under internal verification.",
 
   },
   [`${PaymentStatus.FAILED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
     title: 'Withdrawal Failed',
-    desc: 'Amount has been refunded to your PB wallet',
+    desc: 'Withdrawal declined and amount refunded to PB Wallet.',
   },
   [`${PaymentStatus.REJECTED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.INSTANT}`]: {
     title: 'Withdrawal Failed',

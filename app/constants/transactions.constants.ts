@@ -652,6 +652,18 @@ export const isTdsDeducted = (statusLower) => {
   const status = (statusLower || "").toUpperCase()
   return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.APPROVED || status === TransactionStatus.SUCCESS
 }
+export const isTatBreached = (processingDate) => {
+  const inputDate = new Date(processingDate)
+  const currentDate = new Date()
+  const differenceInMilliseconds = currentDate.getTime() - inputDate.getTime()
+  const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
+  return differenceInDays > 3
+}
+export const isInstantWithdrawDelayed = (date) => {
+  const feeRefundDate = new Date(date)
+  const currentDate = new Date()
+  return feeRefundDate.getTime() < currentDate.getTime()
+}
 export const TRANSACTIONS_FILTER_TYPE = {
   SORT: 'SORT',
   CATEGORY: 'CATEGORY',
@@ -810,9 +822,34 @@ export const TRANSACTIONS_FILTERS_DEFAULT_STATE = {
 }
 
 export const WITHDRAW_MESSAGES = {
-  'noFee': `Withdrawal has been approved and is under process from bank's end.`,
-  'fee': `If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.`,
-  'feeRefunded': `Instant withdraw fee has been refunded to your PB wallet as transaction took longer than 30 min. Transaction pending from bank's end.`
+  "instant": {
+    "noFee": "Please wait, we will update the final status of your withdrawal within 10 minutes.",
+    "noFeeAfter10min": "Amount should get credited to your bank account within 3 banking days.",
+    "noFeeAfter10minDetail": "Apologies for the delay! The withdrawal amount should get credited to your bank account within 3 banking days.",
+    "fee": "If money doesn't get credited to your account in 10 min, we'll refund the fee to your PB wallet.",
+    "feeRefunded": "Instant withdrawal fee refunded to your PB wallet.",
+    "feeRefundedDetail": "Instant withdrawal fee refunded to your PB wallet as transaction took longer than 10 min. The instant withdrawal amount should get credited to your bank account within 3 banking days.",
+    "tatBreached": "Instant withdrawal pending from your bank's end.",
+    "fraudProcessing": "Your instant withdrawal is under internal verification.",
+    "fraudProcessingDetail": "Your instant withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY",
+    "failed": "Withdrawal declined and amount refunded to PB Wallet.",
+    "failedDetail": "Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.",
+    "tatBreachedDetail": "Instant withdrawal pending from your bank's end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date.",
+  },
+  "standard": {
+    "placed": "Standard withdrawal will be processed by hh_mm_A_DD_MMM_YY",
+    "initiated": "Your standard withdrawal has been approved by us.",
+    "initiatedDetail": "Your standard withdrawal has been approved by us. The amount should get credited to your bank account within 3 banking days.",
+    "initiatedTatBreached": "Standard withdrawal pending from your bank's end.",
+    "initiatedTatBreachedDetail": "Standard withdrawal pending from your bank's end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date",
+    "placedTatBreached": "Your standard withdrawal has been initiated.",
+    "placedTatBreachedDetail": "Your standard withdrawal has been initiated. The amount should get credited to your bank account within 3 banking days.",
+    "reversedFromBank": "Amount has been refunded to your PB Wallet",
+    "reversedFromBankDetail": "Transaction declined due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal",
+    "rejected": "Withdrawal declined and amount refunded to PB Wallet.",
+    "rejectedDetail": "Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.",
+    "desc": "Processed by the end of next calendar day"
+  }
 }
 
 export const DEPOSIT_FETCH_TIMEOUT = 10 * 60 * 1000

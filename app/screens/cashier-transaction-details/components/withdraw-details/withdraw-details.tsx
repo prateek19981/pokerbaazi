@@ -4,28 +4,35 @@ import {
   TransactionStatus,
   TransactionSubType,
   WITHDRAW_FETCH_TIMEOUT,
+  WITHDRAW_MESSAGES,
   WithdrawalType,
   getTransactionDetailIconType,
+  isInstantWithdrawDelayed,
+  isTatBreached,
   isTransactionFailed,
   isTransactionInProgress,
   isTransactionSuccess,
   shouldFetchTransactionStatus,
 } from '@constants'
 import { useTheme } from '@theme'
-import { TIME_HANDS, getDateDiffInMilliseconds } from '@utils'
+import { DATE_FORMAT, TIME_HANDS, formatDate, getDateDiffInMilliseconds } from '@utils'
 import moment from 'moment'
 import React, { useEffect, useRef, useState } from 'react'
 import { TransactionIconConfig } from '../../../cashier-transactions-v2/components/transaction-list-item'
 import { AutoTdsDeductionBreakup } from '../../../tax-ledger-reset/components/auto-tds-deduction-breakup/auto-tds-deduction-breakup'
 import { makeStyles } from './withdraw-details.styles'
 import { TransactionId } from '../transaction-id'
+import { TransactionUtr } from '../transaction-utr'
 import { SVGS } from '@assets'
 import { WithdrawalBreakup } from '../withdrawal-breakup'
 
 function standardTimeout(processedDate, currentDate): boolean {
   return processedDate <= currentDate
 }
-
+const getFraudDate = (date) => {
+  const fraudDate = new Date(date)
+  return formatDate(fraudDate.setDate(fraudDate.getDate() + 1), DATE_FORMAT.DD_MMM_YYYY)
+}
 export const WithdrawDetails = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -46,7 +53,7 @@ export const WithdrawDetails = (props) => {
 
   const processedStandardDate = moment(transactionDetails?.createdDate).endOf('day').add(17, 'hours')
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
-
+  const withdrawMessages = WITHDRAW_MESSAGES
   useEffect(() => {
     if (shouldFetchTransactionStatus(transaction)) {
       startTimer()
@@ -170,11 +177,12 @@ export const WithdrawDetails = (props) => {
         {isSubTypeWithdraw && transactionDetails.withdrawType === WithdrawalType.INSTANT && isTransactionInProgress(status) && (
           <CustomView style={styles.InstantWithdrawMessageContainer}>
             <CustomText style={styles.WithdrawMessageText}>
-              {transactionDetails.feeDeducted > 0
-                ? transactionDetails.isRefunded
-                  ? instantWithdrawMessages.feeRefunded
-                  : instantWithdrawMessages.fee
-                : instantWithdrawMessages.noFee}
+              {transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "4:59PM, " + getFraudDate(transaction.date))
+                : transactionDetails.feeDeducted > 0
+                  ? transactionDetails.isRefunded
+                    ? isTatBreached(transaction.date) ? withdrawMessages.instant.tatBreachedDetail : withdrawMessages.instant.feeRefundedDetail
+                    : instantWithdrawMessages.fee
+                  : isInstantWithdrawDelayed(transactionDetails.feeRefundTime) ? withdrawMessages.instant.noFeeAfter10minDetail : instantWithdrawMessages.noFee }
             </CustomText>
             {!!depositTimer && (
               <CustomView style={styles.Timer}>
@@ -211,26 +219,39 @@ export const WithdrawDetails = (props) => {
           <CustomView style={styles.FailedTextContainer}>
             <CustomText style={styles.FailedText}>
               {transactionDetails.withdrawType === WithdrawalType.INSTANT
-                ? 'Amount has been refunded to your PokerBaazi wallet.'
+                ? withdrawMessages.instant.failedDetail
                 : transactionDetails?.previousStatus === PaymentStatus.PENDING
-                  ? 'Apologies! Your standard withdrawal request has been declined. Please contact our Player Relations team with the Reference Number given below.'
-                  : "Transaction failed due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal."}
+                  ? withdrawMessages.standard.rejectedDetail
+                  : withdrawMessages.standard.reversedFromBankDetail}
             </CustomText>
           </CustomView>
         )}
 
         {isSubTypeWithdraw &&
-          transactionDetails.withdrawType === WithdrawalType.NORMAL &&
-          isTransactionInProgress(status) &&
-          !standardWithdrawTimer && (
-            <CustomView style={styles.InstantWithdrawMessageContainer}>
-              <CustomText style={styles.WithdrawMessageText}>
-                {
-                  'If money does not get credited to your bank account within the next 48 hrs, please contact your bank with the Transaction ID given below.'
-                }
-              </CustomText>
-            </CustomView>
-        )}
+          transactionDetails.withdrawType === WithdrawalType.NORMAL
+          ? isTransactionInProgress(status) &&
+          status === TransactionStatus.PENDING
+            ? (
+              <CustomView style={styles.InstantWithdrawMessageContainer}>
+                <CustomText style={styles.WithdrawMessageText}>
+                  {
+                    transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "4:59PM, " + getFraudDate(transaction.date))
+                      : standardWithdrawTimer ? withdrawMessages.standard.placed.replace('hh_mm_A_DD_MMM_YY', formatDate(transaction?.feeRefundTime, DATE_FORMAT.hh_mm_A_DD_MMM_YY)) : withdrawMessages.standard.placedTatBreachedDetail
+                  }
+                </CustomText>
+              </CustomView>
+              )
+            : (status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1) && (
+              <CustomView style={styles.InstantWithdrawMessageContainer}>
+                <CustomText style={styles.WithdrawMessageText}>
+                  {
+                    isTatBreached(transactionDetails.updatedDate) ? withdrawMessages.standard.initiatedTatBreachedDetail : withdrawMessages.standard.initiatedDetail
+                  }
+                </CustomText>
+              </CustomView>
+              )
+          : null
+        }
         {isSubTypeWithdrawFeeRefund && (
           <CustomView style={styles.WithdrawFeeRefundContainer}>
             <CustomText style={styles.WithdrawMessageText}>{'Amount has been refunded to your PokerBaazi wallet.'}</CustomText>
@@ -244,8 +265,12 @@ export const WithdrawDetails = (props) => {
             >{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
           </CustomView>
         )}
+
         {isSubTypeWithdraw && status !== TransactionStatus.FAILED && !isWithdrawReverted && <WithdrawalBreakup transaction={transactionDetails} />}
+        <CustomView style = {styles.UtrIdContainer}>
+        { isSubTypeWithdraw && transactionDetails?.utr && status !== TransactionStatus.SUCCESS && <TransactionUtr utr={transactionDetails?.utr} />}
         <TransactionId transactionId={transaction.transId} onReportIssues={onReportIssues} transaction={transaction} />
+        </CustomView>
       </CustomScrollView>
       {isSubTypeWithdraw && statusConfig.showRevert && !transaction.isFraud && transactionDetails.withdrawType === WithdrawalType.NORMAL && (
         <CardView style={[styles.BottomCTAContainer, styles.PaddingReset]}>

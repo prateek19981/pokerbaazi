@@ -61,6 +61,7 @@ const withdrawActions = (self) => ({
     self.isStandardWithdrawalChargable = data.is_standard_withdrawal_chargable
     self.normalFreeMonthlyWithdrawCount = data.normal_free_monthly_withdraw_count
     self.normalFreeMonthlyWithdrawConsumedCount = data.normal_free_monthly_withdraw_consumed_count
+    self.isCohortUser = data.cohort_user
   },
 
   updateWithdrawLimitsNoteDisplayedCount: (count: number) => {
@@ -319,6 +320,7 @@ export const WithdrawModel = types
     normalFreeMonthlyWithdrawConsumedCount: false,
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
+    isCohortUser: false,
   }))
   .props({
     withdrawLimitsNoteDisplayedCount: 0

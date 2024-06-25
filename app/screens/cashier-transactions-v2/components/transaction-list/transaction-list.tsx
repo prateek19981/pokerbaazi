@@ -33,8 +33,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
   const { apiError, totalRecordDetails, isTdsEnable } = store.WalletTransactionStore
 
-  const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES
-
+  const instantWithdrawMessages = store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.instant || WITHDRAW_MESSAGES.instant
   const { transactionType, onRevert, onScroll, resetFilters, navigateToAddCash } = props
 
   const [isRefreshing, setIsRefreshing] = useState(false)

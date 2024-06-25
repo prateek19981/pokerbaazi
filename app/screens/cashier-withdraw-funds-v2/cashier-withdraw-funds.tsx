@@ -227,7 +227,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [isVisibleWithdrawalTypeModal, setIisVisibleWithdrawalTypeModal] = useState(false)
 
   const [isPaymentModeVisible, setPaymentModeVisible] = useState(false)
-
+  const { isCohortUser, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
 
@@ -584,7 +584,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <CustomText style={styles.LeftTextStatus}>
             <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-            {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
+            {!isCohortUser && isStandardWithdrawalChargable
+              ? `First ${normalFreeMonthlyWithdrawCount} standard withdrawals free every month, after that ${rateOfNormalWithdrawFee}% of withdrawal amount.\n\n`
+              : `${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
             <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage || 30)}\n`}
           </CustomText>
         </CustomScrollView>
