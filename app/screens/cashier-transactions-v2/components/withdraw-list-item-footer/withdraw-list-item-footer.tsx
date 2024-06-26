@@ -99,7 +99,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
               {
               transaction.isFraud
                 ? withdrawMessages.instant.fraudProcessing
-                : withdrawMessages.standard.placedTatBreached + ' Tap to know more'}
+                : withdrawMessages.standard.placedTatBreached + ' Tap to know more.'}
             </CustomText>
           </CustomView>
         ))}

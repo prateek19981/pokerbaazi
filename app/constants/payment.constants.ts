@@ -166,7 +166,7 @@ export const PaymentNudgeConfig = {
   },
   [`${PaymentStatus.REVERTED}_${TransactionType.WITHDRAWALS}_${WithdrawalType.NORMAL}`]: {
     title: 'Withdrawal Reverted',
-    desc: 'This withdrawal has been reverted by you on ',
+    desc: 'This withdrawal was reverted by you on ',
   },
 
   [`${PaymentStatus.REFUND_INITIATED}_${TransactionType.DEPOSIT}_`]: {

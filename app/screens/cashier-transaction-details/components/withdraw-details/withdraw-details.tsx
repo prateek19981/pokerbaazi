@@ -146,6 +146,8 @@ export const WithdrawDetails = (props) => {
     standardWithdrawTimerRef.current = null
   }
 
+  const isStandardWithdrawRejected = status === TransactionStatus.REJECTED
+
   return (
     <CustomView style={styles.Container}>
       <CustomScrollView>
@@ -266,9 +268,9 @@ export const WithdrawDetails = (props) => {
           </CustomView>
         )}
 
-        {isSubTypeWithdraw && status !== TransactionStatus.FAILED && !isWithdrawReverted && <WithdrawalBreakup transaction={transactionDetails} />}
-        <CustomView style = {styles.UtrIdContainer}>
-        { isSubTypeWithdraw && transactionDetails?.utr && status !== TransactionStatus.SUCCESS && <TransactionUtr utr={transactionDetails?.utr} />}
+        {isSubTypeWithdraw && status !== TransactionStatus.FAILED && !isStandardWithdrawRejected && !isWithdrawReverted && <WithdrawalBreakup transaction={transactionDetails} />}
+        <CustomView style={styles.UtrIdContainer}>
+        {isSubTypeWithdraw && transactionDetails?.utr && <TransactionUtr utr={transactionDetails?.utr} />}
         <TransactionId transactionId={transaction.transId} onReportIssues={onReportIssues} transaction={transaction} />
         </CustomView>
       </CustomScrollView>

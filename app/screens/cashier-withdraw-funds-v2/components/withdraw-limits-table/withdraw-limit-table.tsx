@@ -5,9 +5,7 @@ import { makeStyles } from './withdraw-limit-table.styles'
 import { observer } from 'mobx-react-lite'
 import { ViewStyle } from 'react-native'
 import { useStores } from '@models'
-import { Device } from '@baazi-games/rn-utils-device'
 
-const IPHONE_SE_WIDTH = 375
 export type WithdrawLimitTableProps = {
   containerStyle: ViewStyle
   withdrawCountLimitThreshold: number
@@ -34,10 +32,7 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
     const normalWithdrawalAvailableCount = normalFreeMonthlyWithdrawCount - normalFreeMonthlyWithdrawConsumedCount
     const isNormalWithdrawCountExhausted = normalWithdrawalAvailableCount <= 0
     const isInstantWithdrawCountExhausted = instantWithdrawalAvailableCount <= 0
-    const renderFeeText = (capitalize: boolean) => (
-      <CustomText style={styles.LimitFeeText}>{`${capitalize ? 'F' : 'f'}ee applicable @${rateOfNormalWithdrawFee}%`}</CustomText>
-    )
-    const isSmallWidthDevice = Device.screenWidth < IPHONE_SE_WIDTH
+
     return (
       <CustomView style={styles.LimitRowsContainer}>
         <CustomView style={styles.LimitRows}>
@@ -62,14 +57,11 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
             <CustomText style={styles.LimitCountText}>Unlimited*</CustomText>
           </CustomView>
           <CustomView style={styles.LimitTextRows}>
-            <CustomView>
-              <CustomView style={styles.FeeRowStyle}>
-                <CustomText style={styles.LimitStarText}>*</CustomText>
-                <CustomText style={styles.LimitMonthlyText}>{`${normalFreeMonthlyWithdrawCount} Free every month`}</CustomText>
-                <CustomText style={[styles.LimitFeeText, styles.LimitMarginText]}>{`then`}</CustomText>
-                {!isSmallWidthDevice && renderFeeText(false)}
-              </CustomView>
-              {isSmallWidthDevice && renderFeeText(true)}
+            <CustomView style={styles.FeeRowStyle}>
+              <CustomText style={styles.LimitStarText}>*</CustomText>
+              <CustomText style={styles.LimitMonthlyText}>{`${normalFreeMonthlyWithdrawCount} Free every month`}</CustomText>
+              <CustomText style={[styles.LimitFeeText, styles.LimitMarginText]}>{`then`}</CustomText>
+              <CustomText style={styles.LimitFeeText}>{`fee applicable @${rateOfNormalWithdrawFee}%`}</CustomText>
             </CustomView>
 
             {!isNormalWithdrawCountExhausted ? (

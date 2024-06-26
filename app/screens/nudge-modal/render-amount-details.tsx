@@ -83,6 +83,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
     transaction?.discountAppliedOnFeeAmount > '0.00' && !transaction?.isRefunded
       ? '\u20B9' + Number(transaction?.discountAppliedOnFeeAmount)
       : ''
+  const strikeOffValue = transaction?.isRefunded ? transaction.discountAppliedOnFeeAmount : actualFeeAmountValue
   return (
     <CustomView
       style={[
@@ -174,16 +175,16 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
             <CustomView style={[styles.TextContainer, styles.FeeBorderBottom]}>
               <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
                 {transaction?.processType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'}
-                {` withdrawal fee  @${transaction?.rateOfFeeApplicable}%`}
+                {` withdrawal fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
               </CustomText>
               <CustomView style={styles.RowContainer}>
-                {actualFeeAmountValue && (
-                  <CustomText style={[styles.feeAmountText, actualFeeAmountValue ? styles.strikeText : {}]}>
-                    {actualFeeAmountValue}
+                {strikeOffValue && (
+                  <CustomText style={[styles.feeAmountText, strikeOffValue ? styles.strikeText : {}]}>
+                    {strikeOffValue}
                   </CustomText>
                 )}
                 {FreeOrRefundedTextValue && <CustomText style={styles.freeText}>{FreeOrRefundedTextValue}</CustomText>}
-                {discountedFeeValue && <CustomText style={styles.feeAmountText}>{discountedFeeValue}</CustomText>}
+                {discountedFeeValue && <CustomText style={styles.feeAmountText}>{`-${discountedFeeValue}`}</CustomText>}
               </CustomView>
             </CustomView>
 

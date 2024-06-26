@@ -176,7 +176,7 @@ export const DepositDetails = (props) => {
               )}
             </CustomTouchableOpacity>
           )}
-          {(isTransactionFailed(status) || isTransactionSuccess(status)) && (
+          {(isTransactionFailed(status) || (isTransactionSuccess(status) && transactionDetails?.subTypeKey !== "affiliate_deposit")) && (
             <CustomTouchableOpacity onPress={onRepeatDeposit} style={styles.RepeatButton}>
               {repeatDepositLoading ? (
                 <ActivityIndicator size={'small'} color={colors.palette.white} />

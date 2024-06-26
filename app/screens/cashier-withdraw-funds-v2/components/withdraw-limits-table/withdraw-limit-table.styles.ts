@@ -102,6 +102,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     FeeRowStyle: {
       flexDirection: 'row',
       alignItems: 'center',
+      paddingRight: 4,
+      flex: 1,
+      flexWrap: 'wrap'
     },
     LimitStarText: {
       fontSize: 9,
