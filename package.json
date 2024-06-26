@@ -33,8 +33,8 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@baazi-games/js-api-services": "0.1.104",
     "@baazi-games/connector-services": "0.0.36",
+    "@baazi-games/js-api-services": "0.1.104",
     "@baazi-games/js-common-utils": "0.2.35",
     "@baazi-games/poker-rush": "0.0.7",
     "@baazi-games/rn-components-swipe-modal": "0.2.9",
@@ -98,7 +98,7 @@
     "mobx-react-lite": "4.0.6",
     "mobx-state-tree": "5.4.1",
     "moment": "2.30.1",
-    "plotline-engage": "4.3.9",
+    "plotline-engage": "4.4.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-native": "0.70.14",
