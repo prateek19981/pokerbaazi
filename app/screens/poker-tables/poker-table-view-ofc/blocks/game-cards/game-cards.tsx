@@ -581,7 +581,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         // discard cards to set post board cards
         const discards = deck.current
-          .filter((card, index) => param.discards.includes(card.getCard()) || (index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board))
+          .filter((card, index) => index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board)
           .sort((a, b) => Number(b.getVisibility()) - Number(a.getVisibility()))
 
         param.discards.forEach((value, index) => {
