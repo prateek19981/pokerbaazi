@@ -107,6 +107,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey646,
   } as TextStyle,
 
+  TimerContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
   NumberView: {
     flexDirection: 'column',
     justifyContent: 'space-between',

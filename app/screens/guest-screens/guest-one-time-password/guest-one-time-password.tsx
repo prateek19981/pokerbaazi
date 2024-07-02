@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { InteractionManager, ScrollView, View } from 'react-native'
 import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
@@ -8,7 +8,7 @@ import {
   CustomFastText,
   CustomKeyboardAvoidingView,
   CustomTextInput,
-  CustomTouchableOpacity,
+  CustomTouchableOpacity, CustomView,
   LoadProgress,
   ScreenHeader,
 } from '@components'
@@ -20,6 +20,7 @@ import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { makeStyles } from './guest-one-time-password.styles'
+import { translate } from '@translate'
 
 interface LoginOneTimePasswordScreenProps {
   route: {
@@ -74,9 +75,7 @@ export const Otp = (props) => {
   }, [props.otp])
 
   const isFocus = (index) => {
-    return hasFocus && index === value.length
-      ? { borderColor: colors.palette.blue04 }
-      : { borderColor: colors.palette.greyE6 }
+    return hasFocus && index === value.length ? { borderColor: colors.palette.blue04 } : { borderColor: colors.palette.greyE6 }
   }
 
   const copyClipboard = async () => {
@@ -173,22 +172,36 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   const { otp } = store.OtpStore
   const [timerValue, setTimerValue] = useState(25)
+  const savedTimeOnAppMinimize = useRef(0)
+
+  /**
+   * This is to ensure that the 25 Seconds OTP Timer keeps running even if the app goes in the background
+   */
 
   useEffect(() => {
-    let timerInterval
-    if (timerValue > 0) {
-      timerInterval = setTimeout(() => {
-        setTimerValue(prevState => prevState - 1)
-      }, 1000)
+    let timerInterval = null
+    if (store.isAppMinimized) {
+      savedTimeOnAppMinimize.current = Date.now() // Saving the AppMinimize time
+      clearInterval(timerInterval) // Stopping the current timer on App Minimize
+    } else {
+      if (savedTimeOnAppMinimize.current) {
+        const elapsedTime = Date.now() - savedTimeOnAppMinimize.current
+        const updatedTimerValue = Math.max(0, timerValue - Math.floor(elapsedTime / 1000))
+        setTimerValue(updatedTimerValue) // Updating timerValue with remaining time
+      }
+      // Starting a new timer when App is back in Foreground
+      if (timerValue > 0) {
+        timerInterval = setInterval(() => {
+          setTimerValue(prevState => Math.max(prevState - 1, 0))
+        }, 1000)
+      }
     }
-    return () => {
-      clearTimeout(timerInterval)
-    }
-  }, [timerValue])
+    return () => clearTimeout(timerInterval) // Clearing any active timers in case of unmount
+  }, [store.isAppMinimized])
 
   useEffect(() => {
     return () => store.OtpStore.stopListeningForOTP()
-  }, [])
+  }, [timerValue])
 
   const onResendOtpPress = () => {
     setTimerValue(25)
@@ -229,10 +242,10 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
             </View>
             <View style={styles.MiddleContainer}>
               {timerValue > 0 ? (
-                <CustomFastText style={styles.NoOtpText}>
-                  Request a new OTP in
-                  <CustomFastText style={styles.TimerText}>{` ${timerValue}s`}</CustomFastText>
-                </CustomFastText>
+                <CustomView style={styles.TimerContainer}>
+                  <CustomFastText style={styles.NoOtpText}>{translate(`accountApi.requestNewOTP`)}</CustomFastText>
+                  <CustomFastText style={styles.TimerText}>{`${timerValue}s`}</CustomFastText>
+                </CustomView>
               ) : (
                 <CustomTouchableOpacity onPress={onResendOtpPress}>
                   <CustomFastText style={styles.ResendOtpText}>Resend OTP</CustomFastText>
