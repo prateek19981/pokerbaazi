@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-tab-view/src/TabBar.tsx b/node_modules/react-native-tab-view/src/TabBar.tsx
+index e8d0b4c..3c283ba 100644
+--- a/node_modules/react-native-tab-view/src/TabBar.tsx
++++ b/node_modules/react-native-tab-view/src/TabBar.tsx
+@@ -328,7 +328,7 @@ export function TabBar<T extends Route>({
+         animated: true,
+       });
+     }
+-  }, [hasMeasuredTabWidths, isWidthDynamic, scrollEnabled, scrollOffset]);
++  }, [hasMeasuredTabWidths, isWidthDynamic, scrollEnabled, scrollOffset, navigationState.index]);
+ 
+   const handleLayout = (e: LayoutChangeEvent) => {
+     const { height, width } = e.nativeEvent.layout;
