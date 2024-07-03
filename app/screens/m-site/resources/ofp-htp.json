@@ -1,0 +1,269 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#FFFAFA"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#1f6b48"
+    },
+    "backButtonColor": "#FFFAFA",
+    "floatingButton": {
+      "title": "PLAY NOW",
+      "iconName": "header-back",
+      "iconSize": 24,
+      "iconColor": "#1C1F62",
+      "floatingButtonContainerStyle": {
+        "backgroundColor": "#1f6b48",
+        "borderColor": "#FFFFFF33"
+      },
+      "floatingButtonTextStyle": {
+        "color": "#FFFAFA"
+      },
+      "floatingButtonIconStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "sectionRedirection": {
+        "redirectionType": "SCREEN",
+        "redirectionParams": {
+          "redirectionUrl": "HomeOpenFace"
+        }
+      }
+    }
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-header.webp",
+      "headerBannerRatio": 0.966,
+      "sectionRedirection": {
+        "redirectionType": "SCREEN",
+        "redirectionParams": {
+          "redirectionUrl": "AllOfcPromotions"
+        }
+      }
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "In Open Face Poker, you get 17 cards in a set of 5 rounds. The goal is to arrange 13 cards in 3 rows and discard 4 in successive rounds. The bottom row must have 5 cards with the strongest hand, middle row 5 cards with 2nd best hand and top row 3 cards with 3rd best hand. Hand ranking is the same as Texas Hold’em and the winner is decided on a row-by-row comparison based on a point-based system.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "VIDEO_TAB",
+      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-video-thumb.webp",
+      "videoStyle": {
+        "container": {
+          "backgroundColor": "#FFFAFA"
+        },
+        "videoImage": {}
+      },
+      "sectionRedirection": {
+        "redirectionType": "WEBLINK",
+        "redirectionParams": {
+          "redirectionUrl": "https://www.youtube.com/embed/1jpkn4Xdw0A",
+          "browserRedirection": "internal",
+          "showHeader": true,
+          "headerColor": "#1f6b48",
+          "browserHeaderName": "How To Play OFP"
+        }
+      }
+    },
+    {
+      "key": "INFO_TABLE",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "Open Face Poker Bottom & Middle Hands Score Sheet",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 35,
+          "paddingBottom": 20
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": {
+          "imageSection": {
+            "isImageUri": false,
+            "imageSource": "ofc_pineapple_logo",
+            "imageStyle": {
+              "marginLeft": 12,
+              "width": 70,
+              "height": 104
+            },
+            "imageContainerStyle": {}
+          }
+        },
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": null,
+        "bodyImage": null,
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "bodyTable": {
+          "title": "Open Face Poker Bottom & Middle Hands Score Sheet",
+          "columnCount": 3,
+          "tableHeader": ["Hand", "Bottom Hand", "Middle Hand"],
+          "tableContent": [
+            ["Trips", "0 Points", "2 Points"],
+            ["Straight", "2 Points", "4 Points"],
+            ["Flush", "4 Points", "8 Points"],
+            ["Full House", "6 Points", "12 Points"],
+            ["Quads", "10 Points", "20 Points"],
+            ["Straight Flush", "15 Points", "30 Points"],
+            ["Royal Flush", "25 Points", "50 Points"]
+          ],
+          "tableStyle": {
+            "containerStyle": {},
+            "tableHeaderRowContainerStyle": {
+              "backgroundColor": "rgba(0, 0, 0, 0.05)"
+            },
+            "tableHeaderRowTextStyle": {
+              "color": "#000000"
+            },
+            "tableRowContainerStyle": {
+              "borderTopColor": "#ECECEC"
+            },
+            "tableRowTextStyle": {
+              "color": "#212427"
+            }
+          }
+        }
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "INFO_TABLE",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "Open Face Poker Top Hands Score Sheet",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 35,
+          "paddingBottom": 20
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": {
+          "imageSection": {
+            "isImageUri": false,
+            "imageSource": "ofc_pineapple_logo",
+            "imageStyle": {
+              "marginLeft": 12,
+              "width": 70,
+              "height": 104
+            },
+            "imageContainerStyle": {}
+          }
+        },
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": null,
+        "bodyImage": null,
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "bodyTable": {
+          "title": "Open Face Poker Top Hands Score Sheet",
+          "columnCount": 3,
+          "tableHeader": ["Hand", "Pair", "Trips"],
+          "tableContent": [
+            ["2s", "0 Points", "10 Points"],
+            ["3s", "0 Points", "11 Points"],
+            ["4s", "0 Points", "12 Points"],
+            ["5s", "0 Points", "13 Points"],
+            ["6s", "1 Points", "14 Points"],
+            ["7s", "2 Points", "15 Points"],
+            ["8s", "3 Points", "16 Points"],
+            ["9s", "4 Points", "17 Points"],
+            ["10s", "5 Points", "18 Points"],
+            ["Js", "6 Points", "19 Points"],
+            ["Qs", "7 Points", "20 Points"],
+            ["Ks", "8 Points", "21 Points"],
+            ["As", "9 Points", "22 Points"]
+          ],
+          "tableStyle": {
+            "containerStyle": {},
+            "tableHeaderRowContainerStyle": {
+              "backgroundColor": "rgba(0, 0, 0, 0.05)"
+            },
+            "tableHeaderRowTextStyle": {
+              "color": "#000000"
+            },
+            "tableRowContainerStyle": {
+              "borderTopColor": "#ECECEC"
+            },
+            "tableRowTextStyle": {
+              "color": "#212427"
+            }
+          }
+        }
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "PROMO_IMAGE",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": null,
+        "bodyImage": {
+          "imageUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-fantasy-htp.webp",
+          "imageRatio": 1.8,
+          "imageStyle": {}
+        },
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

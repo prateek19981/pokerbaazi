@@ -23,6 +23,7 @@ import { translate } from '@translate'
 
 import { makeStyles } from './home-open-face.styles'
 import { HomeOpenFaceSortModal } from '../home-open-face-sort-modal/home-open-face-sort-modal'
+import { MSITE_PAGES } from '../m-site/m-site-pages'
 
 export interface HomeOpenFaceProps {
   route: any
@@ -47,10 +48,11 @@ const dropDownData = [
   {
     title: 'How to play OFP',
     IconName: 'more-about',
-    navigateTo: 'HomeOpenFaceHtp',
+    navigateTo: 'MSite',
     navigationParams: {
       screen: 'Open Face',
       goBackRoute: 'HomeOpenFace',
+      mSiteFileName: MSITE_PAGES.OFP_HTP
     },
   }
 ]

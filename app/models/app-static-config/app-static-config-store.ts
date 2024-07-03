@@ -354,6 +354,16 @@ const staticConfigActions = (self) => ({
         : errorJson?.[defaultErrorMessage] || errorJson?.fallbackMessage || ''
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
+
+  getMSiteConfig: flow(function* (mSiteConfigFileName) {
+    try {
+      const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
+      const data = response?.msg
+      return data
+    } catch (err) {
+      ErrorHandler.log(`Fetch static MSite config: ${err}`)
+    }
+  })
 })
 
 export const AppStaticConfigModel = types

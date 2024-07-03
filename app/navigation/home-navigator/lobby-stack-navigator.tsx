@@ -291,6 +291,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="TutorialStartScreen" getComponent={() => Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name='OfcPromotionScreen' component={Screens.OfcPromotionScreen} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name='AllOfcPromotions' component={Screens.AllOfcScreen} options={styles.mainScreenConfig}/>
+          <LobbyStack.Screen name='MSite' component={Screens.LobbyMSite} options={styles.mainScreenConfig}/>
 
           {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled ? (
             <LobbyStack.Screen name="LobbyWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />
