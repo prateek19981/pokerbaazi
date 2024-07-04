@@ -1,0 +1,33 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
+index 4e348ba..dedf46f 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
+@@ -1,6 +1,7 @@
+ import ApiService from '../network/api-service'
+ import { API_OK, API_PATH } from '../network/api-constants'
+ import { getQueryString, modifyCardsValue } from '../utils'
++import { config } from '@baazi-games/js-api-services'
+ 
+ export class GetWinnersData implements BaseApiHandler {
+   /**
+@@ -14,6 +15,7 @@ export class GetWinnersData implements BaseApiHandler {
+     const response = await ApiService.getInstance().get(
+       `${API_PATH.RETRIEVE_WINNERS_DETAIL}?${queryString}`,
+       {
++        baseURL:config.POKERSHOTS_BASE_URL,
+         transformResponse: transformResponse ? transformResponse : this.transformResponse,
+       },
+     )
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index c68fbb3..b287747 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -109,7 +109,7 @@ export const API_PATH = {
+   RETRIEVE_USER_TICKETS: '/user/tickets',
+   RETRIEVE_WINNERS: '/tournament/winners',
+   OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
+-  RETRIEVE_WINNERS_DETAIL: '/v2/tournament/winner-detail',
++  RETRIEVE_WINNERS_DETAIL: '/v1/tournament/winner-details',
+   RETRIEVE_COINS_SUMMARY: '/user/coin',
+   GET_COIN_SUMMARY_BB_LIST: 'user/coin/filters',
+   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
