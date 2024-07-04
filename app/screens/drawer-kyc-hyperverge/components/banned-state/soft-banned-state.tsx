@@ -16,6 +16,7 @@ import { makeStyles } from './soft-banned-state.styles'
 import { DATE_FORMAT, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { TouchableWithoutFeedback, View } from 'react-native'
 import { useStores } from '@models'
+import { getImage } from '@assets'
 
 interface BannedStateProps {}
 
@@ -152,7 +153,7 @@ Sincerely,
             <CustomText style={[styles.InputAndroidPicker, isDefaultSelected && styles.PlaceholderStyle]}>
               {selectedOption?.label || DEFAULT_OPTION.label}
             </CustomText>
-            <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+            <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
           </View>
         </TouchableWithoutFeedback>
 
@@ -186,7 +187,7 @@ Sincerely,
                   onPress={onSelectCheckbox}
                 >
                   <CustomImage
-                    source={images[isChecked ? 'image_kyc_checked_icon' : 'image_kyc_unchecked_icon']}
+                    source={getImage(isChecked ? 'image_kyc_checked_icon' : 'image_kyc_unchecked_icon')}
                     style={[styles.CheckboxIcon, isChecked && styles.CheckedIcon]}
                   />
                   <CustomText style={styles.CheckboxText}>I assure that the information I have supplied is correct.</CustomText>

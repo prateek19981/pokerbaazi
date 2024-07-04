@@ -6,6 +6,7 @@ import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './shield-info-dialog.styles'
+import { getImage } from '@assets'
 
 interface ShieldInfoDialogProps {
   isVisible: boolean
@@ -32,7 +33,7 @@ export const ShieldInfoDialog: React.FunctionComponent<ShieldInfoDialogProps> = 
         <CustomView style={styles.Dragger} />
         <CustomView style={styles.Row}>
           <CustomView style={styles.ShieldIconContainer}>
-            <CustomImage source={images['image_kyc_shield_img']} style={styles.ShieldIcon} />
+            <CustomImage source={getImage('image_kyc_shield_img')} style={styles.ShieldIcon} />
           </CustomView>
           <CustomView>
             <CustomText style={styles.ShieldInfoHeading}>{'Safe & Secure KYC Verification'}</CustomText>

@@ -89,7 +89,7 @@ export const AllOfcScreen = (props) => {
                 <CustomFastText style={styles.BalanceText}>{addCommasToNumber(Math.round(promotionsData?.totalCashReward) || 0)}</CustomFastText>
                 <CustomTouchableOpacity style={styles.CoinBalanceContainer} onPress={onPressLifetimeCashback}>
                   <CustomFastText style={styles.CoinBalanceText}>Lifetime Cashback</CustomFastText>
-                  <CustomImage tintColor={colors.palette.white} source={images['image_kyc_arrow_down']} style={styles.headerImageStyle} />
+                  <CustomImage tintColor={colors.palette.white} source={getImage('image_kyc_arrow_down')} style={styles.headerImageStyle} />
                 </CustomTouchableOpacity>
               </View>
             </View>

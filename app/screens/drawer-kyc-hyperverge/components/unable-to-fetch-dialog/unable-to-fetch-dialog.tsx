@@ -9,6 +9,7 @@ import { makeStyles } from './unable-to-fetch-dialog.styles'
 import { useStores } from '@models'
 import { KYC_WORKFLOWS } from '@constants'
 import { useNavigation } from '@react-navigation/native'
+import { getImage } from '@assets'
 
 export enum UNABLE_FETCH_STATES {
   AADHAAR = 'aadhaar',
@@ -124,7 +125,7 @@ export const UnableToFetchDialog: React.FunctionComponent<UnableToFetchDialogPro
     >
       <CustomView style={styles.DetailsContainer}>
         <CustomView style={styles.Row}>
-          <CustomImage source={images['image_kyc_unable_to_fetch']} style={styles.UnableToFetchIcon} />
+          <CustomImage source={getImage('image_kyc_unable_to_fetch')} style={styles.UnableToFetchIcon} />
           <CustomText style={styles.InfoHeading}>{renderData.title}</CustomText>
         </CustomView>
         {renderData.subTitle ? (

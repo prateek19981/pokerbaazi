@@ -18,6 +18,7 @@ import { makeStyles } from './kyc-pending.styles'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { ADDRESS_TYPE_MAP, GAME_LIST_TYPE } from '@constants'
+import { getImage } from '@assets'
 
 interface KycPendingProps {
   kycLastAttemptTime: string
@@ -35,7 +36,7 @@ export const KycPending: React.FunctionComponent<KycPendingProps> = observer((pr
 
   return (
     <CustomScrollView contentContainerStyle={styles.KycPending}>
-      <CustomImage source={images['image_kyc_new_pending_icon']} style={styles.ImageStyle} />
+      <CustomImage source={getImage('image_kyc_new_pending_icon')} style={styles.ImageStyle} />
       <CustomText style={styles.KycPendingHeaderTitle}>KYC Under Verification!</CustomText>
       <CustomText style={styles.KycPendingHeaderSubTitle}>
         {isTakingLonger
@@ -74,7 +75,7 @@ export const KycPending: React.FunctionComponent<KycPendingProps> = observer((pr
         style={styles.ProceedButton}
       >
         <CustomText style={styles.ProceedButtonText}>{'Meanwhile, Go To Cash Games'}</CustomText>
-        <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+        <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
       </CustomTouchableOpacity>
       <CustomTouchableOpacity
         onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}

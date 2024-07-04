@@ -24,6 +24,7 @@ import { KycPending } from './components/kyc-pending/kyc-pending'
 import { BannedState } from './components/banned-state'
 import { AddressManualKyc } from './components/address-manual-kyc/address-manual-kyc'
 import { UnableToFetchDialog } from './components/unable-to-fetch-dialog/unable-to-fetch-dialog'
+import { getImage } from '@assets'
 
 const screenId = 'DrawerHyperKyc'
 interface DrawerHyperKycProps {
@@ -177,7 +178,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
         setVisible(true)
       }}
     >
-      <CustomImage source={images['image_kyc_shield']} style={styles.ShieldLogo} />
+      <CustomImage source={getImage('image_kyc_shield')} style={styles.ShieldLogo} />
     </CustomTouchableOpacity>
   )
 

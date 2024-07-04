@@ -668,7 +668,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     {isKycDone ? (
                       <CustomTouchableOpacity style={styles.VerifiedKycStyle} activeOpacity={0.9} onPress={() => navigationHandler(true)}>
                         <CustomView style={styles.Row}>
-                          <CustomImage source={images['image_kyc_circle_tick']} style={styles.TickStyle} />
+                          <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
                           <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
                             Your PokerBaazi account is KYC-verified
                           </CustomText>

@@ -15,7 +15,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-instructions.styles'
 import { AppState, AppStateStatus, View } from 'react-native'
-import { Lotties } from '@assets'
+import { Lotties, getImage } from '@assets'
 
 interface KycInstructionsProps {
   onClickLetsBegin: FunctionType
@@ -128,7 +128,7 @@ export const KycInstructions: React.FunctionComponent<KycInstructionsProps> = ob
             <CustomText style={styles.LetsBeginButtonText}>{`Let's Begin!`}</CustomText>
           </CustomTouchableOpacity>
           <CustomView style={styles.ButtonHelpText}>
-            <CustomImage source={images['image_kyc_flash']} style={styles.FlashIcon} />
+            <CustomImage source={getImage('image_kyc_flash')} style={styles.FlashIcon} />
             <CustomText style={styles.TakeLessThanText}>
               {'KYC completion on PokerBaazi is automated through Digilocker and takes less than 5 minutes.'}
             </CustomText>

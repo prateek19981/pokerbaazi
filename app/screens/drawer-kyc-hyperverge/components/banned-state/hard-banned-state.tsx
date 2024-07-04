@@ -19,6 +19,7 @@ import { deeplinkNavigate, Device, images, REDIRECTION_TYPE, TRACK_EVENTS, track
 import { Linking, TouchableWithoutFeedback, View } from 'react-native'
 import { useStores } from '@models'
 import { PickDocumentDialog } from '../pick-document-dialog/pick-document-dialog'
+import { getImage } from '@assets'
 
 export enum ADDITIONAL_DOCS {
   ELECTRICITY_BILL = 'Electricity Bill',
@@ -190,7 +191,7 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
             <CustomText style={[styles.InputAndroidPicker, styles.InputBannedPicker]}>
               {selectedOption?.label || DEFAULT_OPTION.label}
             </CustomText>
-            {!DISABLE_SELECT_OPTIONS && <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />}
+            {!DISABLE_SELECT_OPTIONS && <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />}
           </View>
         </TouchableWithoutFeedback>
 
@@ -207,7 +208,7 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
               </CustomView>
             ) : (
               <CustomTouchableOpacity style={styles.UploadStyle} onPress={openDocPicker}>
-                <CustomImage source={images['image_kyc_upload_icon']} style={styles.UploadIcon} />
+                <CustomImage source={getImage('image_kyc_upload_icon')} style={styles.UploadIcon} />
                 <CustomText style={styles.UploadText}>Upload</CustomText>
               </CustomTouchableOpacity>
             )}
@@ -215,19 +216,19 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
             {fileError && <CustomText style={styles.ErrorText}>{fileError}</CustomText>}
 
             <CustomView style={styles.SupportedStyle}>
-              <CustomImage source={images['image_kyc_info_icon']} style={styles.SupportedInfoIcon} />
+              <CustomImage source={getImage('image_kyc_info_icon')} style={styles.SupportedInfoIcon} />
               <CustomText style={styles.SupportedText}>Supported file types - .pdf, .jpg, .jpeg, .png, .heic.</CustomText>
             </CustomView>
 
             <CustomView style={styles.SupportedStyle}>
-              <CustomImage source={images['image_kyc_info_icon']} style={styles.SupportedInfoIcon} />
+              <CustomImage source={getImage('image_kyc_info_icon')} style={styles.SupportedInfoIcon} />
               <CustomText style={styles.SupportedText}>{`Maximum upload size is ${maxFileSize} MB`}</CustomText>
             </CustomView>
 
             {(selectedOption.label === ADDITIONAL_DOCS.NOTARIZED_AFFIDAVIT ||
               selectedOption.label === ADDITIONAL_DOCS.NOTARIZED_AFFIDAVIT_RENT) && (
               <CustomTouchableOpacity onPress={downloadSample} style={styles.SampleStyle}>
-                <CustomImage source={images['image_kyc_download_icon']} style={styles.SampleIcon} />
+                <CustomImage source={getImage('image_kyc_download_icon')} style={styles.SampleIcon} />
                 <CustomText style={styles.SampleText}>Download Sample Affidavit</CustomText>
               </CustomTouchableOpacity>
             )}

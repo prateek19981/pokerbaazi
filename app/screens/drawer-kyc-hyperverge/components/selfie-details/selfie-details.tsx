@@ -9,6 +9,7 @@ import { makeStyles } from './selfie-details.styles'
 import { View } from 'react-native'
 import { useStores } from '@models'
 import { CameraPermissionDialog } from '../camera-permission-dialog/camera-permission-dialog'
+import { getImage } from '@assets'
 
 interface SelfieDetailsProps {}
 
@@ -30,17 +31,17 @@ const imageUrlToBase64 = async (imageUrl: string) => {
 
 const data = [
   {
-    image: images['image_kyc_selfie_1'],
+    image: getImage('image_kyc_selfie_1'),
     title: 'Remove any accessories',
     description: `Kindly remove any hat, face mask, or any other accessories.`,
   },
   {
-    image: images['image_kyc_selfie_2'],
+    image: getImage('image_kyc_selfie_2'),
     title: 'Choose a spot with good lighting',
     description: `Good light plays a huge role in capturing a high quality image`,
   },
   {
-    image: images['image_kyc_selfie_3'],
+    image: getImage('image_kyc_selfie_3'),
     title: 'Elevate your phone to eye level',
     description: `Arrange your face within the frame displayed on the screen and take a selfie`,
   },

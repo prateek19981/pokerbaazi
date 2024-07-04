@@ -36,7 +36,7 @@ export const BannedStateDialog: React.FunctionComponent<BannedStateDialogProps> 
     >
       <CustomView style={styles.DetailsContainer}>
         <CustomView style={styles.Row}>
-          <CustomImage source={images['image_kyc_banned_state_icon']} style={styles.UnableToFetchIcon} />
+          <CustomImage source={getImage('image_kyc_banned_state_icon')} style={styles.UnableToFetchIcon} />
           <CustomText style={styles.InfoHeading}>{`Before we can deal you in...`}</CustomText>
         </CustomView>
         <CustomText style={styles.InfoDetailText}>
@@ -58,7 +58,7 @@ export const BannedStateDialog: React.FunctionComponent<BannedStateDialogProps> 
           </CustomTouchableOpacity>
           <CustomTouchableOpacity onPress={onModalHide} style={styles.RetryButton}>
             <CustomText style={styles.RetryButtonText}>{'Continue'}</CustomText>
-            <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+            <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
           </CustomTouchableOpacity>
         </CustomView>
       </CustomView>

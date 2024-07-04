@@ -8,6 +8,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-rejected.styles'
 import { useStores } from '@models'
+import { getImage } from '@assets'
 
 interface KycFailedProps {
   setIsKycFailed: FunctionType
@@ -44,7 +45,7 @@ export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((pr
   const errorArray = getErrorArray()
   return (
     <CustomScrollView contentContainerStyle={styles.KycFailed}>
-      <CustomImage source={images['image_kyc_failed_icon']} style={styles.ImageStyle} />
+      <CustomImage source={getImage('image_kyc_failed_icon')} style={styles.ImageStyle} />
       <CustomText style={styles.KycFailedHeaderTitle}>KYC Verification Failed!</CustomText>
 
       {errorArray.map((el, index) => (

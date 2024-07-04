@@ -13,7 +13,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { formatDate } from '@baazi-games/js-common-utils/src/date'
 import { ADDRESS_DOC_TYPE, ADDRESS_TYPE_MAP, HYPER_KYC_STATUS, KYC_DOC_STATUS, SUPPORT_DOC_TYPE } from '@constants'
 import { AppState, AppStateStatus, Linking } from 'react-native'
-import { Lotties } from '@assets'
+import { Lotties, getImage } from '@assets'
 
 interface KycCompletionProps {
   onClickSkip?: FunctionType
@@ -101,7 +101,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
       case ADDRESS_DOC_TYPE.PASSPORT:
         return (
           <CustomView style={[styles.DocCardHeaderStyle, styles.DocPassportCardHeaderStyle]}>
-            <CustomImage source={images['image_kyc_passport_head']} style={styles.PassportStyle} />
+            <CustomImage source={getImage('image_kyc_passport_head')} style={styles.PassportStyle} />
           </CustomView>
         )
       case ADDRESS_DOC_TYPE.DL:
@@ -113,14 +113,14 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
       case ADDRESS_DOC_TYPE.VOTER:
         return (
           <CustomView style={styles.DocCardHeaderStyle}>
-            <CustomImage source={images['image_kyc_voter_card_head']} style={styles.VoterIdStyle} />
+            <CustomImage source={getImage('image_kyc_voter_card_head')} style={styles.VoterIdStyle} />
           </CustomView>
         )
       case ADDRESS_DOC_TYPE.AADHAAR:
       default:
         return (
           <CustomView style={styles.DocCardHeaderStyle}>
-            <CustomImage source={images['image_kyc_aadhaar_header']} style={styles.AadhaarStyle} />
+            <CustomImage source={getImage('image_kyc_aadhaar_header')} style={styles.AadhaarStyle} />
           </CustomView>
         )
     }
@@ -130,7 +130,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
     <CustomScrollView contentContainerStyle={styles.KycCompletion}>
       {!isOpenedFromMyInfoAfterKYC ? (
         <>
-          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickStyle} contentFit={'contain'} />
+          <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.HeaderTickStyle} resizeMode={'contain'} />
           <CustomText style={styles.KycCompletionTitle}>Congratulations!</CustomText>
           <CustomText style={styles.KycCompletionSubtitle}>{`You have completed your KYC verification successfully.`}</CustomText>
 
@@ -139,7 +139,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
               onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
               style={styles.SupportView}
             >
-              <CustomImage source={images['image_kyc_support_icon']} style={styles.SupportIconStyle} />
+              <CustomImage source={getImage('image_kyc_support_icon')} style={styles.SupportIconStyle} />
               <CustomText style={styles.SupportText}>Support</CustomText>
             </CustomTouchableOpacity>
           )}
@@ -157,7 +157,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
         </>
       ) : (
         <>
-          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickInfoStyle} contentFit={'contain'} />
+          <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.HeaderTickInfoStyle} resizeMode={'contain'} />
           <CustomText
             style={[styles.KycCompletionSubtitle, styles.KycCompletionInfoSubtitle]}
           >{`Your PokerBaazi account is KYC verified.\nHere are your details:`}</CustomText>
@@ -176,10 +176,10 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
               })
             }}
           >
-            <CustomImage source={images['image_kyc_circle_tick']} style={styles.TickStyle} />
+            <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
             <CustomText style={styles.DocTitle}>{`${activeAddressType} Successfully Verified`}</CustomText>
             <Animated.View style={[styles.ArrowContainer, addressAnimationStyle]}>
-              <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+              <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
             </Animated.View>
           </CustomTouchableOpacity>
           <Collapsible collapsed={isAddressCollapsed}>
@@ -191,7 +191,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
                   {address.type === 'support' ? SUPPORT_DOC_TYPE[address.supportDocType] : 'E-Consent'}
                 </CustomText>
                 <CustomView style={styles.BannedUploadBox}>
-                  <CustomImage source={images['image_kyc_download_icon']} style={styles.BannedUploadIcon} />
+                  <CustomImage source={getImage('image_kyc_download_icon')} style={styles.BannedUploadIcon} />
                 </CustomView>
               </CustomTouchableOpacity>
             ) : (
@@ -233,16 +233,16 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
               })
             }}
           >
-            <CustomImage source={images['image_kyc_circle_tick']} style={styles.TickStyle} />
+            <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
             <CustomText style={styles.DocTitle}>PAN Successfully Verified</CustomText>
             <Animated.View style={[styles.ArrowContainer, panAnimationStyle]}>
-              <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+              <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
             </Animated.View>
           </CustomTouchableOpacity>
           <Collapsible collapsed={isPanCollapsed}>
             <CustomView style={styles.DocCardStyle}>
               <CustomView style={styles.DocPanCardHeaderStyle}>
-                <CustomImage source={images['image_kyc_pan_head']} style={styles.PanStyle} contentFit={'contain'} />
+                <CustomImage source={getImage('image_kyc_pan_head')} style={styles.PanStyle} resizeMode={'contain'} />
               </CustomView>
               <CustomView style={styles.DocCardBodyStyle}>
                 <CustomView style={styles.Row}>
@@ -267,7 +267,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
         </CustomView>
         {kycDocDetails.selfie.status === HYPER_KYC_STATUS.VERIFIED && (
           <CustomView style={styles.DocRow}>
-            <CustomImage source={images['image_kyc_circle_tick']} style={styles.TickStyle} />
+            <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
             <CustomText style={styles.DocTitle}>Selfie Successfully Verified</CustomText>
           </CustomView>
         )}
@@ -275,7 +275,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
 
       {!(bankDetails?.upiStatus === KYC_DOC_STATUS.SUCCESS || bankDetails?.bankStatus === KYC_DOC_STATUS.SUCCESS) && (
         <>
-          <CustomImage source={images['image_kyc_bank_icon']} style={styles.BankIconStyle} />
+          <CustomImage source={getImage('image_kyc_bank_icon')} style={styles.BankIconStyle} />
           <CustomText style={styles.BankIconText}>{'Add your bank account details to make unlimited withdrawals.'}</CustomText>
           <CustomView style={styles.BottomAction}>
             <CustomTouchableOpacity

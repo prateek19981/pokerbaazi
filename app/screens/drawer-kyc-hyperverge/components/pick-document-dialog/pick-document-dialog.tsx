@@ -7,6 +7,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './pick-document-dialog.styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { getImage } from '@assets'
 
 interface BannedStateDialogProps {
   isVisible: boolean
@@ -44,7 +45,7 @@ export const PickDocumentDialog: React.FunctionComponent<BannedStateDialogProps>
             maxHeight={1450}
             maxWidth={1080}
           >
-            <CustomImage source={images['image_kyc_gallery_icon']} style={styles.ButtonIcon} />
+            <CustomImage source={getImage('image_kyc_gallery_icon')} style={styles.ButtonIcon} />
             <CustomText style={styles.ButtonText}>{Device.isIOS ? 'Photos' : 'Gallery'}</CustomText>
           </CustomImagePicker>
           <CustomFilePicker
@@ -53,7 +54,7 @@ export const PickDocumentDialog: React.FunctionComponent<BannedStateDialogProps>
             isDisabled={false}
             style={styles.ButtonStyle}
           >
-            <CustomImage source={images['image_kyc_files_icon']} style={styles.ButtonIcon} />
+            <CustomImage source={getImage('image_kyc_files_icon')} style={styles.ButtonIcon} />
             <CustomText style={styles.ButtonText}>{'Files'}</CustomText>
           </CustomFilePicker>
         </CustomView>

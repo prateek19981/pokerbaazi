@@ -206,61 +206,72 @@ export const AllImages = [
   'image_generic_bank_dark',
   'heart_empty_dark',
   'heart_selected',
-  'heart_empty'
+  'heart_empty',
 
+  'image_kyc_shield',
+  'image_kyc_flash',
+  'image_kyc_shield_img',
+  'image_kyc_digilocker_img',
+  'image_kyc_digilocker_bg',
+  'image_kyc_info',
+  'image_kyc_circle_tick',
+  'image_kyc_edit_filled',
+  'image_kyc_loading_left',
+  'image_kyc_loading_right',
+  'image_kyc_selfie_1',
+  'image_kyc_selfie_2',
+  'image_kyc_selfie_3',
+  'image_kyc_arrow_down',
+  'image_kyc_aadhaar_header',
+  'image_kyc_bank_icon',
+  'image_kyc_pan_head',
+  'image_kyc_passport_head',
+  'image_kyc_voter_card_head',
+  'image_kyc_unable_to_fetch',
+  'image_kyc_dl_icon',
+  'image_kyc_voter_icon',
+  'image_kyc_passport_icon',
+  'image_kyc_failed_icon',
+  'image_kyc_new_pending_icon',
+  'image_kyc_banned_state_icon',
+  'image_kyc_upload_icon',
+  'image_kyc_download_icon',
+  'image_kyc_info_icon',
+  'image_kyc_support_icon',
+  'image_kyc_checked_icon',
+  'image_kyc_unchecked_icon',
+  'image_kyc_gallery_icon',
+  'image_kyc_files_icon',
+  'image_kyc_documents_icon',
 ] as const
-export type ImageType = typeof AllImages[number]
+export type ImageType = (typeof AllImages)[number]
 
 const getImageResource = (key: ImageType) => {
   switch (key) {
-    case 'bbc_very_cold':
-      return getSource(require('./bbc/run-meter-very-cold.webp'))
-    case 'bbc_cold':
-      return getSource(require('./bbc/run-meter-cold.webp'))
-    case 'bbc_neutral':
-      return getSource(require('./bbc/run-meter-neutral.webp'))
-    case 'bbc_hot':
-      return getSource(require('./bbc/run-meter-hot.webp'))
-    case 'bbc_very_hot':
-      return getSource(require('./bbc/run-meter-very-hot.webp'))
-    case 'bbc_given_bg':
-      return getSource(require('./bbc/bbc-given-bg.webp'))
-    case 'bbc_received_bg':
-      return getSource(require('./bbc/bbc-received-bg.webp'))
-    case 'bbc_circular_bg':
-      return getSource(require('./bbc/bbc-circular-bg.webp'))
-    case 'down_triangle_filled':
-      return getSource(require('./others/down-triangle-filled.webp'))
-    case 'speedometer_needle':
-      return getSource(require('./others/speedometer-needle.webp'))
-    case 'shahid_cards_pb_logo':
-      return getSource(require('./others/shahid-cards-pb-logo.webp'))
-    case 'rabbit_icon':
-      return getSource(require('./others/rabbit-icon.webp'))
-    case 'button_light_blue':
-      return getSource(require('./others/button-light-blue.webp'))
-    case 'suit_heart_red_filled':
-      return getSource(require('./others/suit-heart-red-filled.webp'))
-    case 'suit_diamond_blue_filled':
-      return getSource(require('./others/suit-diamond-blue-filled.webp'))
-    case 'suit_spade_black_filled':
-      return getSource(require('./others/suit-spade-black-filled.webp'))
-    case 'suit_club_green_filled':
-      return getSource(require('./others/suit-club-green-filled.webp'))
-    case 'fox_calm_greyscale':
-      return getSource(require('./others/fox-calm-greyscale.webp'))
-    case 'fox_crying_greyscale':
-      return getSource(require('./others/fox-crying-greyscale.webp'))
-    case 'shark_angry_greyscale':
-      return getSource(require('./others/shark-angry-greyscale.webp'))
-    case 'play_white_outline':
-      return getSource(require('./others/play-white-outline.webp'))
-    case 'info_white_outline':
-      return getSource(require('./others/info-white-outline.webp'))
-    case 'gift_white_outline':
-      return getSource(require('./others/gift-white-outline.webp'))
-    case 'hand_history_white_outline':
-      return getSource(require('./others/hand-history-white-outline.webp'))
+    case 'bbc_very_cold': return getSource(require('./bbc/run-meter-very-cold.webp'))
+    case 'bbc_cold': return getSource(require('./bbc/run-meter-cold.webp'))
+    case 'bbc_neutral': return getSource(require('./bbc/run-meter-neutral.webp'))
+    case 'bbc_hot': return getSource(require('./bbc/run-meter-hot.webp'))
+    case 'bbc_very_hot': return getSource(require('./bbc/run-meter-very-hot.webp'))
+    case 'bbc_given_bg': return getSource(require('./bbc/bbc-given-bg.webp'))
+    case 'bbc_received_bg': return getSource(require('./bbc/bbc-received-bg.webp'))
+    case 'bbc_circular_bg': return getSource(require('./bbc/bbc-circular-bg.webp'))
+    case 'down_triangle_filled': return getSource(require('./others/down-triangle-filled.webp'))
+    case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
+    case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
+    case 'rabbit_icon': return getSource(require('./others/rabbit-icon.webp'))
+    case 'button_light_blue': return getSource(require('./others/button-light-blue.webp'))
+    case 'suit_heart_red_filled': return getSource(require('./others/suit-heart-red-filled.webp'))
+    case 'suit_diamond_blue_filled': return getSource(require('./others/suit-diamond-blue-filled.webp'))
+    case 'suit_spade_black_filled': return getSource(require('./others/suit-spade-black-filled.webp'))
+    case 'suit_club_green_filled': return getSource(require('./others/suit-club-green-filled.webp'))
+    case 'fox_calm_greyscale': return getSource(require('./others/fox-calm-greyscale.webp'))
+    case 'fox_crying_greyscale': return getSource(require('./others/fox-crying-greyscale.webp'))
+    case 'shark_angry_greyscale': return getSource(require('./others/shark-angry-greyscale.webp'))
+    case 'play_white_outline': return getSource(require('./others/play-white-outline.webp'))
+    case 'info_white_outline': return getSource(require('./others/info-white-outline.webp'))
+    case 'gift_white_outline': return getSource(require('./others/gift-white-outline.webp'))
+    case 'hand_history_white_outline': return getSource(require('./others/hand-history-white-outline.webp'))
     case 'cancel_blue_solid': return getSource(require('./others/cancel-blue-solid.webp'))
     case 'verified_green': return getSource(require('./others/verified-green.webp'))
 
@@ -287,114 +298,66 @@ const getImageResource = (key: ImageType) => {
 
     case 'outs_drawing_dead_icon':
       return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
+    case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))
+    case 'table_switch_active_ofc': return getSource(require('./poker-table/table-switch-active-ofc.webp'))
+    case 'table_switch_normal': return getSource(require('./poker-table/table-switch-normal.webp'))
+    case 'table_switch_normal_ofc': return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
 
-    case 'background_ofc_1':
-      return getSource(require('./ofc/background-ofc-1.webp'))
-    case 'ofc_cell_badge_foul':
-      return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
-    case 'ofc_cell_badge_ready':
-      return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
-    case 'ofc_cell_badge_waiting_ready':
-      return getSource(require('./ofc/ofc-cell-badge-waiting-ready.webp'))
-    case 'ofc_cell_badge_waiting_rebuy':
-      return getSource(require('./ofc/ofc-cell-badge-waiting-rebuy.webp'))
-    case 'ofc_fantasy_screen_left':
-      return getSource(require('./ofc/fantasy-start-left-screen.webp'))
-    case 'ofc_fantasy_screen_right':
-      return getSource(require('./ofc/fantasy-start-right-screen.webp'))
-    case 'ofc_fantasy_screen_center':
-      return getSource(require('./ofc/fantasy-start-center-screen.webp'))
-    case 'ofc_fantasy_badge':
-      return getSource(require('./ofc/fantasy-badge/fantasy-badge.webp'))
-    case 'image_fantasy_badge_hand_history':
-      return getSource(require('./ofc/fantasy-badge.webp'))
-    case 'image_ofc_button_cross':
-      return getSource(require('./others/cross-orange-filled-gradient.webp'))
-    case 'image_ofc_button_tick':
-      return getSource(require('./others/tick-yellow-filled-gradient.webp'))
-    case 'image_ofc_rewards':
-      return getSource(require('./others/ofc-rewards.webp'))
-    case 'ofc_game_card_regular':
-      return getSource(require('./ofc/ofc-game-card-regular.webp'))
-    case 'ofc_game_card_progressive':
-      return getSource(require('./ofc/ofc-game-card-progressive.webp'))
-    case 'ofc_game_card_ultimate':
-      return getSource(require('./ofc/ofc-game-card-ultimate.webp'))
-    case 'ofc_pineapple_logo':
-      return getSource(require('./ofc/ofc-pineapple-logo.webp'))
-    case 'image_rupee_coin':
-      return getSource(require('./ofc/rupee-coin.webp'))
-    case 'image_pineapple_card':
-      return getSource(require('./ofc/pineapple-card.webp'))
-    case 'image_rupee_box':
-      return getSource(require('./ofc/rupee-box.webp'))
-    case 'image_emoji_thumbsup':
-      return getSource(require('./ofc/emoji-thumbsup.webp'))
-    case 'image_double_rupee':
-      return getSource(require('./ofc/double-rupee.webp'))
-    case 'image_ofc_micro':
-      return getSource(require('./ofc/ofc-micro.webp'))
-    case 'image_ofc_nano':
-      return getSource(require('./ofc/ofc-nano.webp'))
-    case 'image_ofc_low':
-      return getSource(require('./ofc/ofc-low.webp'))
-    case 'image_ofc_mid':
-      return getSource(require('./ofc/ofc-mid.webp'))
-    case 'image_ofc_high':
-      return getSource(require('./ofc/ofc-high.webp'))
-    case 'image_ofc_vip':
-      return getSource(require('./ofc/ofc-vip.webp'))
-    case 'image_ofc_right_arrow':
-      return getSource(require('./ofc/right-arrow.webp'))
+    case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
+    case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
+    case 'ofc_cell_badge_ready': return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
+    case 'ofc_cell_badge_waiting_ready': return getSource(require('./ofc/ofc-cell-badge-waiting-ready.webp'))
+    case 'ofc_cell_badge_waiting_rebuy': return getSource(require('./ofc/ofc-cell-badge-waiting-rebuy.webp'))
+    case 'ofc_fantasy_screen_left': return getSource(require('./ofc/fantasy-start-left-screen.webp'))
+    case 'ofc_fantasy_screen_right': return getSource(require('./ofc/fantasy-start-right-screen.webp'))
+    case 'ofc_fantasy_screen_center': return getSource(require('./ofc/fantasy-start-center-screen.webp'))
+    case 'ofc_fantasy_badge': return getSource(require('./ofc/fantasy-badge/fantasy-badge.webp'))
+    case 'image_fantasy_badge_hand_history': return getSource(require('./ofc/fantasy-badge.webp'))
+    case 'image_ofc_button_cross': return getSource(require('./others/cross-orange-filled-gradient.webp'))
+    case 'image_ofc_button_tick': return getSource(require('./others/tick-yellow-filled-gradient.webp'))
+    case 'image_ofc_rewards': return getSource(require('./others/ofc-rewards.webp'))
+    case 'ofc_game_card_regular': return getSource(require('./ofc/ofc-game-card-regular.webp'))
+    case 'ofc_game_card_progressive': return getSource(require('./ofc/ofc-game-card-progressive.webp'))
+    case 'ofc_game_card_ultimate': return getSource(require('./ofc/ofc-game-card-ultimate.webp'))
+    case 'ofc_pineapple_logo': return getSource(require('./ofc/ofc-pineapple-logo.webp'))
+    case 'image_rupee_coin': return getSource(require('./ofc/rupee-coin.webp'))
+    case 'image_pineapple_card': return getSource(require('./ofc/pineapple-card.webp'))
+    case 'image_rupee_box': return getSource(require('./ofc/rupee-box.webp'))
+    case 'image_emoji_thumbsup': return getSource(require('./ofc/emoji-thumbsup.webp'))
+    case 'image_double_rupee': return getSource(require('./ofc/double-rupee.webp'))
+    case 'image_ofc_micro': return getSource(require('./ofc/ofc-micro.webp'))
+    case 'image_ofc_nano': return getSource(require('./ofc/ofc-nano.webp'))
+    case 'image_ofc_low': return getSource(require('./ofc/ofc-low.webp'))
+    case 'image_ofc_mid': return getSource(require('./ofc/ofc-mid.webp'))
+    case 'image_ofc_high': return getSource(require('./ofc/ofc-high.webp'))
+    case 'image_ofc_vip': return getSource(require('./ofc/ofc-vip.webp'))
+    case 'image_ofc_right_arrow': return getSource(require('./ofc/right-arrow.webp'))
     case 'image_cards_hand_history_ofp': return getSource(require('./ofc/cards.webp'))
-    case 'image_cash_money_rupee':
-      return getSource(require('./ofc/cash-money-rupee.webp'))
-    case 'progress_value_bg':
-      return getSource(require('./ofc/progress-value-bg.webp'))
-    case 'ofc_expiry_time_bg':
-      return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
-    case 'chevron_left':
-      return getSource(require('./ofc/chevron-left.webp'))
-    case 'currency':
-      return getSource(require('./ofc/currency.webp'))
-    case 'info':
-      return getSource(require('./ofc/info.webp'))
-    case 'lock':
-      return getSource(require('./ofc/lock.webp'))
-    case 'money_med':
-      return getSource(require('./ofc/money-med.webp'))
-    case 'coin_balance':
-      return getSource(require('./ofc/coin-balance.webp'))
-    case 'no_data':
-      return getSource(require('./ofc/no-data.webp'))
-    case 'money_light_icon':
-      return getSource(require('./ofc/money-light-icon.webp'))
-    case 'money_double':
-      return getSource(require('./ofc/money-double.webp'))
-    case 'cash_money':
-      return getSource(require('./ofc/cash-money.webp'))
-    case 'note':
-      return getSource(require('./ofc/money.webp'))
-    case 'stars':
-      return getSource(require('./ofc/stars.webp'))
-    case 'sparkling':
-      return getSource(require('./ofc/sparkling.webp'))
-    case 'stopwatch':
-      return getSource(require('./ofc/stopwatch.webp'))
-    case 'upgraded':
-      return getSource(require('./ofc/upgraded.webp'))
-    case 'blinds_icon':
-      return getSource(require('./ofc/blinds_icon.webp'))
+    case 'image_cash_money_rupee': return getSource(require('./ofc/cash-money-rupee.webp'))
+    case 'progress_value_bg': return getSource(require('./ofc/progress-value-bg.webp'))
+    case 'ofc_expiry_time_bg': return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
+    case 'chevron_left': return getSource(require('./ofc/chevron-left.webp'))
+    case 'currency': return getSource(require('./ofc/currency.webp'))
+    case 'info': return getSource(require('./ofc/info.webp'))
+    case 'lock': return getSource(require('./ofc/lock.webp'))
+    case 'money_med': return getSource(require('./ofc/money-med.webp'))
+    case 'coin_balance': return getSource(require('./ofc/coin-balance.webp'))
+    case 'no_data': return getSource(require('./ofc/no-data.webp'))
+    case 'money_light_icon': return getSource(require('./ofc/money-light-icon.webp'))
+    case 'money_double': return getSource(require('./ofc/money-double.webp'))
+    case 'cash_money': return getSource(require('./ofc/cash-money.webp'))
+    case 'note': return getSource(require('./ofc/money.webp'))
+    case 'stars': return getSource(require('./ofc/stars.webp'))
+    case 'sparkling': return getSource(require('./ofc/sparkling.webp'))
+    case 'stopwatch': return getSource(require('./ofc/stopwatch.webp'))
+    case 'upgraded': return getSource(require('./ofc/upgraded.webp'))
+    case 'blinds_icon': return getSource(require('./ofc/blinds_icon.webp'))
 
     // Legacy User Mobile Mandate
-    case 'login_infographic_bg':
-      return getSource(require('./others/login-infographic-bg.webp'))
-    case 'login_infographic_left':
-      return getSource(require('./others/login-infographic-left.webp'))
-    case 'login_infographic_right':
-      return getSource(require('./others/login-infographic-right.webp'))
-    case 'mobile_otp_infographic':
-      return getSource(require('./others/mobile-otp-infographic.webp'))
+    case 'login_infographic_bg': return getSource(require('./others/login-infographic-bg.webp'))
+    case 'login_infographic_left': return getSource(require('./others/login-infographic-left.webp'))
+    case 'login_infographic_right': return getSource(require('./others/login-infographic-right.webp'))
+    case 'mobile_otp_infographic': return getSource(require('./others/mobile-otp-infographic.webp'))
     case 'pineapple': return getSource(require("./ofc/pineapple.webp"))
     case 'ofp_reward_block': return getSource(require("./ofc/ofp-rewards-block.webp"))
     case 'arrow_send': return getSource(require("./ofc/send.webp"))
@@ -496,8 +459,43 @@ const getImageResource = (key: ImageType) => {
     case 'heart_empty': return getSource(require('./others/heart.webp'))
     case 'heart_selected': return getSource(require('./others/heart-selected.webp'))
     case 'heart_empty_dark': return getSource(require('./others/heart-empty-dark.webp'))
-    default:
-      return null
+
+    case 'image_kyc_shield': return getSource(require('./kyc/shield.webp'))
+    case 'image_kyc_flash': return getSource(require('./kyc/flash-icon.webp'))
+    case 'image_kyc_shield_img': return getSource(require('./kyc/shield-img.webp'))
+    case 'image_kyc_digilocker_img': return getSource(require('./kyc/digilocker-icon.webp'))
+    case 'image_kyc_digilocker_bg': return getSource(require('./kyc/digilocker-bg.webp'))
+    case 'image_kyc_info': return getSource(require('./kyc/info.webp'))
+    case 'image_kyc_circle_tick': return getSource(require('./kyc/circle-tick.webp'))
+    case 'image_kyc_edit_filled': return getSource(require('./kyc/edit-filled.webp'))
+    case 'image_kyc_loading_left': return getSource(require('./kyc/kyc-loading-left-bg.webp'))
+    case 'image_kyc_loading_right': return getSource(require('./kyc/kyc-loading-right-bg.webp'))
+    case 'image_kyc_selfie_1': return getSource(require('./kyc/selfie-1.webp'))
+    case 'image_kyc_selfie_2': return getSource(require('./kyc/selfie-2.webp'))
+    case 'image_kyc_selfie_3': return getSource(require('./kyc/selfie-3.webp'))
+    case 'image_kyc_arrow_down': return getSource(require('./kyc/chevron-right.webp'))
+    case 'image_kyc_aadhaar_header': return getSource(require('./kyc/aadhaar-header.webp'))
+    case 'image_kyc_bank_icon': return getSource(require('./kyc/bank-icon.webp'))
+    case 'image_kyc_pan_head': return getSource(require('./kyc/pan-head.webp'))
+    case 'image_kyc_passport_head': return getSource(require('./kyc/passport-head.webp'))
+    case 'image_kyc_voter_card_head': return getSource(require('./kyc/voter-card-head.webp'))
+    case 'image_kyc_unable_to_fetch': return getSource(require('./kyc/unable-to-fetch.webp'))
+    case 'image_kyc_dl_icon': return getSource(require('./kyc/dl-icon.webp'))
+    case 'image_kyc_voter_icon': return getSource(require('./kyc/voter-icon.webp'))
+    case 'image_kyc_passport_icon': return getSource(require('./kyc/passport.webp'))
+    case 'image_kyc_failed_icon': return getSource(require('./kyc/kyc-failed.webp'))
+    case 'image_kyc_new_pending_icon': return getSource(require('./kyc/kyc-pending.webp'))
+    case 'image_kyc_banned_state_icon': return getSource(require('./kyc/banned-state.webp'))
+    case 'image_kyc_upload_icon': return getSource(require('./kyc/upload-icon.webp'))
+    case 'image_kyc_download_icon': return getSource(require('./kyc/download-icon.webp'))
+    case 'image_kyc_info_icon': return getSource(require('./kyc/info-icon.webp'))
+    case 'image_kyc_support_icon': return getSource(require('./kyc/customer-service.webp'))
+    case 'image_kyc_checked_icon': return getSource(require('./kyc/checkbox-checked.webp'))
+    case 'image_kyc_unchecked_icon': return getSource(require('./kyc/checkbox-unchecked.webp'))
+    case 'image_kyc_gallery_icon': return getSource(require('./kyc/gallery.webp'))
+    case 'image_kyc_files_icon': return getSource(require('./kyc/files.webp'))
+    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))
+    default: return null
   }
 }
 

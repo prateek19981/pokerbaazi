@@ -9,7 +9,7 @@ import { makeStyles } from './kyc-loading.styles'
 import { DEFAULT_FETCHING_STEPS, KYC_FETCHING_TYPE } from '@constants'
 import { useStores } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
-import { Lotties } from '@assets'
+import { Lotties, getImage } from '@assets'
 
 interface KycLoadingProps {}
 
@@ -124,8 +124,8 @@ export const KycLoading: React.FunctionComponent<KycLoadingProps> = observer(() 
   const loadingData = getLoadingData()
   return (
     <CustomView style={styles.KycLoadingContainer}>
-      <CustomImage source={images['image_kyc_loading_left']} style={[styles.KycBgStyle, styles.KycLoadingLeftBg]} />
-      <CustomImage source={images['image_kyc_loading_right']} style={[styles.KycBgStyle, styles.KycLoadingRightBg]} />
+      <CustomImage source={getImage('image_kyc_loading_left')} style={[styles.KycBgStyle, styles.KycLoadingLeftBg]} />
+      <CustomImage source={getImage('image_kyc_loading_right')} style={[styles.KycBgStyle, styles.KycLoadingRightBg]} />
       <CustomView style={styles.KycLoadingBody}>
         <CustomView style={loadingData.containerStyle || {}}>
           <CustomLottieView

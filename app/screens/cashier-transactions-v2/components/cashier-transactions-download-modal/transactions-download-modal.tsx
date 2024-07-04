@@ -7,7 +7,7 @@ import { DATE_FORMAT, Device, formatDate, images, TRACK_EVENTS, trackEventClever
 import { TransactionType } from '@constants'
 import { ActivityIndicator } from 'react-native'
 import { useStores } from '@models'
-import { SVGS } from '@assets'
+import { SVGS, getImage } from '@assets'
 export interface CashierTransactionDownloadModalProps {
   visible: boolean
   closeModal: any
@@ -163,7 +163,7 @@ export const CashierTransactionDownloadModal: React.FunctionComponent<CashierTra
       <CustomView style={styles.FilterModal}>
         <CustomView style={styles.Dragger} />
         <CustomView style={styles.successView}>
-          <CustomImage source={images['image_kyc_circle_tick']} style={styles.CircleTickIcon} />
+          <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.CircleTickIcon} />
           <CustomText style={styles.Heading}>{'Statement has been sent to your email ID'}</CustomText>
           <CustomText style={[styles.SubHeading, styles.textAlignCenter]}>
             {`Email Id: ${email}`}

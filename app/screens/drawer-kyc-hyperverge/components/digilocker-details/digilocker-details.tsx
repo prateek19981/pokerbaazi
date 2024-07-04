@@ -9,7 +9,7 @@ import { makeStyles } from './digilocker-details.styles'
 import { useStores } from '@models'
 import { KYC_WORKFLOWS } from '@constants'
 import { AppState, AppStateStatus } from 'react-native'
-import { Lotties } from '@assets'
+import { Lotties, getImage } from '@assets'
 
 interface DigilockerDetailsProps {
   onClickLetsBegin: FunctionType
@@ -63,12 +63,12 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
   return (
     <>
       <CustomScrollView contentContainerStyle={styles.DigilockerDocuments}>
-        <CustomImage source={images['image_kyc_digilocker_bg']} style={styles.ScreenBackground} />
+        <CustomImage source={getImage('image_kyc_digilocker_bg')} style={styles.ScreenBackground} />
         <CustomView style={styles.DigilockerDocumentsContainer}>
           <CustomText style={styles.DigilockerDocumentsTitle}>Digilocker - An Initiative Towards Paperless Governance</CustomText>
           <CustomView style={styles.NeedContainer}>
             <CustomView style={styles.Row}>
-              <CustomImage source={images['image_kyc_digilocker_img']} style={styles.LockIcon} />
+              <CustomImage source={getImage('image_kyc_digilocker_img')} style={styles.LockIcon} />
               <CustomText style={styles.LockIconText}>Why Digilocker?</CustomText>
             </CustomView>
             <CustomText
@@ -76,7 +76,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
             >{`Digilocker automatically verifies the documents that are needed to complete your KYC verification on PokerBaazi.`}</CustomText>
             <CustomView style={[styles.Row, styles.GreenStrip]}>
               <CustomView style={styles.ShieldCircle}>
-                <CustomImage source={images['image_kyc_shield']} style={styles.ShieldImage} />
+                <CustomImage source={getImage('image_kyc_shield')} style={styles.ShieldImage} />
               </CustomView>
               <CustomText style={styles.ShieldText}>Your data is 100% safe and secure</CustomText>
             </CustomView>
@@ -84,7 +84,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
 
           <CustomView style={styles.MakeSureContainer}>
             <CustomView style={styles.Row}>
-              <CustomImage source={images['image_kyc_info']} style={styles.InfoIcon} />
+              <CustomImage source={getImage('image_kyc_info')} style={styles.InfoIcon} />
               <CustomText
                 style={styles.InfoIconText}
               >{`Please ensure that Aadhaar Card & PAN \nCard are selected in the final screen.`}</CustomText>

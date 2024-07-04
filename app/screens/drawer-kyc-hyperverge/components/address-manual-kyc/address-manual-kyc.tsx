@@ -8,6 +8,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './address-manual-kyc.styles'
 import { useStores } from '@models'
 import { CameraPermissionDialog } from '../camera-permission-dialog/camera-permission-dialog'
+import { getImage } from '@assets'
 
 interface AddressManualKycProps {}
 
@@ -39,21 +40,21 @@ export const AddressManualKyc: React.FunctionComponent<AddressManualKycProps> = 
         >{`Select any one of the following documents to complete your address verification`}</CustomText>
 
         <CustomTouchableOpacity onPress={() => launchSdk('dl')} style={styles.OptionRow}>
-          <CustomImage source={images['image_kyc_dl_icon']} style={styles.ImageStyle} />
+          <CustomImage source={getImage('image_kyc_dl_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{`Driving License`}</CustomText>
-          <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+          <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity onPress={() => launchSdk('voter')} style={styles.OptionRow}>
-          <CustomImage source={images['image_kyc_voter_icon']} style={styles.ImageStyle} />
+          <CustomImage source={getImage('image_kyc_voter_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{`Voter ID`}</CustomText>
-          <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+          <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity onPress={() => launchSdk('passport')} style={styles.OptionRow}>
-          <CustomImage source={images['image_kyc_passport_icon']} style={styles.ImageStyle} />
+          <CustomImage source={getImage('image_kyc_passport_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{`Passport`}</CustomText>
-          <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
+          <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
         </CustomTouchableOpacity>
       </CustomView>
       <CameraPermissionDialog handleSubmit={handlePermissionLaunchSdk} />

@@ -6,6 +6,7 @@ import { images } from '@utils'
 import { CustomImage, CustomText, CustomView } from '@components'
 import { observer } from 'mobx-react-lite'
 import { CameraPermissionDialog } from '../camera-permission-dialog/camera-permission-dialog'
+import { getImage } from '@assets'
 
 interface PanDetailsProps {}
 export const PanDetails: React.FunctionComponent<PanDetailsProps> = observer(() => {
@@ -35,11 +36,11 @@ export const PanDetails: React.FunctionComponent<PanDetailsProps> = observer(() 
   return (
     <>
       <CustomView style={styles.KycLoadingContainer}>
-        <CustomImage source={images['image_kyc_loading_left']} style={[styles.KycBgStyle, styles.KycLoadingLeftBg]} />
-        <CustomImage source={images['image_kyc_loading_right']} style={[styles.KycBgStyle, styles.KycLoadingRightBg]} />
+        <CustomImage source={getImage('image_kyc_loading_left')} style={[styles.KycBgStyle, styles.KycLoadingLeftBg]} />
+        <CustomImage source={getImage('image_kyc_loading_right')} style={[styles.KycBgStyle, styles.KycLoadingRightBg]} />
         <CustomView style={styles.KycLoadingBody}>
           <CustomView style={styles.IconContainerStyle}>
-            <CustomImage source={images['image_kyc_documents_icon']} style={styles.BodyIcon} />
+            <CustomImage source={getImage('image_kyc_documents_icon')} style={styles.BodyIcon} />
           </CustomView>
 
           <CustomText style={styles.LottieTitle}>PAN Card Verification</CustomText>

@@ -6,6 +6,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './email-step-3.styles'
 import { translate } from '@translate'
 import { EMAIL_SUCCESS_MODAL_TYPE } from '@constants'
+import { getImage } from '@assets'
 
 interface EmailStep3Props {
   onModalHide: FunctionType
@@ -56,7 +57,7 @@ export const EmailStep3 = (props: EmailStep3Props) => {
 
   return (
     <CustomView style={styles.successView}>
-      <CustomImage source={images['image_kyc_circle_tick']} style={styles.CircleTickIcon} />
+      <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.CircleTickIcon} />
       {renderSuccessContent()}
     </CustomView>
   )

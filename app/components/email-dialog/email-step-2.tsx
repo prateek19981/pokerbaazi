@@ -9,6 +9,7 @@ import { OtpView } from './otp-view'
 
 import { makeStyles } from './email-step-2.styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { getImage } from '@assets'
 
 export interface ModalOtpProps {
   /**
@@ -143,7 +144,7 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
           {userEmail}
         </CustomText>
         <CustomTouchableOpacity style={styles.Row} onPress={props.onEditClick}>
-          <CustomImage source={images['image_kyc_edit_filled']} style={styles.EditFilledIcon} />
+          <CustomImage source={getImage('image_kyc_edit_filled')} style={styles.EditFilledIcon} />
           <CustomText style={styles.EditText}>Edit</CustomText>
         </CustomTouchableOpacity>
       </CustomView>

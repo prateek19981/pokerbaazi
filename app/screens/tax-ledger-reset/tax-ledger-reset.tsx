@@ -23,6 +23,7 @@ import DownloadCircular from '../../assets/svgs/download-circular.svg'
 import ThingMind from '../../assets/svgs/thing-in-mind.svg'
 import DownloadIcon from '../../assets/svgs/download-icon.svg'
 import { config } from '@config'
+import { getImage } from '@assets'
 
 const questionsData = [
   {
@@ -344,7 +345,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
                   activeOpacity={0.9}
                 >
                   <CustomText style={styles.QuestionText}>{qData.question}</CustomText>
-                  <CustomImage source={images['image_kyc_arrow_down']} style={[styles.ArrowIcon, !isCollapsed && styles.ArrowIconRotate]} />
+                  <CustomImage source={getImage('image_kyc_arrow_down')} style={[styles.ArrowIcon, !isCollapsed && styles.ArrowIconRotate]} />
                 </CustomTouchableOpacity>
                 <Collapsible collapsed={isCollapsed}>
                   <CustomText style={styles.AnswerText}>{qData.answer}</CustomText>
