@@ -6,16 +6,14 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 import { AnimatedNumber, CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { TRACK_EVENTS, addCommasToNumber, trackEventCleverTap } from '@utils'
+import { RewardsResetTimer } from '../rewards-reset-timer'
+import { OfcRewardShimmer } from '../ofc-reward-shimmer'
+import { FAQComponent } from '../faq-component'
+import { OfcChildComponent } from '../ofc-child-component'
 import { GAME_LIST_TYPE, getSlabsValue } from '@constants'
 import { useTheme } from '@theme'
 import { getImage } from '@assets'
 import { useStores } from '@models'
-
-import { RewardsResetTimer } from './components/rewards-reset-timer'
-import { OfcRewardShimmer } from './components/ofc-reward-shimmer'
-import { FAQComponent } from './faq-component'
-import { OfcChildComponent } from './ofc-child-component'
-
 import { makeStyles } from './stake-list-view.styles'
 
 interface StakeListViewProps {

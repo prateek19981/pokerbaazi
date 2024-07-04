@@ -7,7 +7,7 @@ import { DATE_FORMAT, TRACK_EVENTS, addCommasToNumber, formatDate, trackEventCle
 
 import { getImage } from '@assets'
 import { useStores } from '@models'
-import { ofcRewardStakesConfig } from '../../ofc-all-cash-rewards/ofc-all-cash-rewards'
+import { ofcRewardStakesConfig } from '../../../../ofc-all-cash-rewards/ofc-all-cash-rewards'
 import { makeStyles } from './ofc-auto-claim-modal.styles'
 
 export interface AutoClaimData {

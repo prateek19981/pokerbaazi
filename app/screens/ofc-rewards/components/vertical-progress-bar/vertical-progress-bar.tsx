@@ -2,12 +2,12 @@ import { CustomSvg } from '@utils'
 import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
-import { makeStyles } from './ofc-child-component.styles'
+import { makeStyles } from './vertical-progress-bar.styles'
 
 import { getImage } from '@assets'
 import { CustomImage } from '@components'
 import { colors } from '@theme'
-import { REWARD_STATUS } from './ofc-promotion-screen'
+import { REWARD_STATUS } from '../../ofc-promotion-screen/ofc-promotion-screen'
 
 const AnimatedSvg = Animated.createAnimatedComponent(CustomSvg.Svg)
 

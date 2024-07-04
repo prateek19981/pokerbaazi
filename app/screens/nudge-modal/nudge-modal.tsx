@@ -15,7 +15,7 @@ import {
 import { useNavigation } from '@react-navigation/core'
 import { Device } from '@utils'
 
-import { OfcAutoClaimModal } from '../ofc-rewards/ofc-auto-claim-modal'
+import { OfcAutoClaimModal } from '../ofc-rewards/components/bottom-sheets/ofc-auto-claim-modal'
 import { makeStyles } from './nudge-modal.styles'
 import { SwipeDetailModal } from './transaction-modal'
 

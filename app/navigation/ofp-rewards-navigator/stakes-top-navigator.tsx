@@ -5,10 +5,10 @@ import React, { useEffect } from 'react'
 
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { StakeListView } from './stake-list-view'
+import { StakeListView } from '../../screens/ofc-rewards/components/stake-list-view'
 import { makeTopTabBarScreenOptions, makeStyles } from './stakes-top-navigator.styles'
-import { CustomTabBarLabel } from './tab-screen-options'
-import { DailyMissionsShimmer } from './components/daily-missions-shimmer'
+import { CustomTabBarLabel } from './components/tab-screen-option'
+import { DailyMissionsShimmer } from '../../screens/ofc-rewards/components/daily-missions-shimmer'
 import { TABS_VISIBLE_IN_SCREEN, getSlabsValue, addRupeeSymbolToStack, OFC_REWARD_TAB_BAR_HEIGHT } from '@constants'
 
 const Tab = createMaterialTopTabNavigator()

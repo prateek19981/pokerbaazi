@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { REWARD_STATUS } from './ofc-promotion-screen'
+import { REWARD_STATUS } from '../../ofc-promotion-screen'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, status: string) => StyleSheet.create({

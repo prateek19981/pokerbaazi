@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './short-on-coins-modal.styles'
 import { getImage } from '@assets'
-import { OfcRewardShimmer } from '../components/ofc-reward-shimmer'
+import { OfcRewardShimmer } from '../../ofc-reward-shimmer/ofc-reward-shimmer'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 

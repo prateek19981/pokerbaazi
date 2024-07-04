@@ -3,7 +3,7 @@ import React from 'react'
 import { CustomFastText, CustomView } from '@components'
 
 import { makeStyles } from './auto-redeem-banner.styles'
-import { OfcRewardShimmer } from './components/ofc-reward-shimmer'
+import { OfcRewardShimmer } from '../ofc-reward-shimmer'
 
 export const AutoRedeem = () => {
   const styles = makeStyles()

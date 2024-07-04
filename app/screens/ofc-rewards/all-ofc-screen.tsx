@@ -34,7 +34,6 @@ export const AllOfcScreen = (props) => {
   const [isLoading, setIsLoading] = useState(true)
   const isFocused = useIsFocused()
 
-  const [animationCount, setAnimationCount] = useState(0)
   const [promotionsData, setPromotionsData] = useState<OfcPromotionsDataResponse>({
     totalCashReward: 0,
     ofcRewardEndsAt: '',
@@ -66,7 +65,6 @@ export const AllOfcScreen = (props) => {
         setIsLoading(true)
         await fetchAllOfcPromotions()
         setIsLoading(false)
-        setAnimationCount(0)
       }
     })()
   }, [isFocused])

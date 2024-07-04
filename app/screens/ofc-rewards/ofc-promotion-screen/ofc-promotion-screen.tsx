@@ -5,19 +5,19 @@ import { View } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useTheme } from '@theme'
-import { makeStyles } from './faq-component.styles'
+import { makeStyles } from './ofc-promotion-screen.styles'
 
 import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
-import { OfcRewardClaimDialog } from './ofc-reward-claim'
-import { OfcRewardEligibleGamesDialog } from './ofc-reward-eligible-games'
-import { OfcRewardInfoDialog } from './ofc-reward-info'
-import { ShortOnCoinsModal } from './short-on-coins-modal'
-import { StakesTopNavigator } from './stakes-top-navigator'
+import { OfcRewardClaimDialog } from '../components/bottom-sheets/ofc-reward-claim'
+import { OfcRewardEligibleGamesDialog } from '../components/bottom-sheets/ofc-reward-eligible-games'
+import { OfcRewardInfoDialog } from '../components/bottom-sheets/ofc-reward-info'
+import { ShortOnCoinsModal } from '../components/bottom-sheets/short-on-coins-modal'
+import { StakesTopNavigator } from '../../../navigation/ofp-rewards-navigator/stakes-top-navigator'
 import { APP_REVIEW_MODULES, AppReview, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DailyMissionsShimmer } from './components/daily-missions-shimmer'
+import { DailyMissionsShimmer } from '../components/daily-missions-shimmer'
 
-import { OfcInfoVideoModal } from './ofc-info-video-modal'
+import { OfcInfoVideoModal } from '../components/bottom-sheets/ofc-info-video-modal'
 import { Firestore } from '@services'
 
 export interface OfcPromotionScreenProps {

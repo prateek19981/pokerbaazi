@@ -9,9 +9,9 @@ import { fonts, useTheme } from '@theme'
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 
 import { getImage } from '@assets'
-import { AutoRedeem } from './auto-redeem-banner'
+import { AutoRedeem } from '../auto-redeem-banner'
 import { makeStyles } from './ofc-promotion-card.styles'
-import { REWARD_STATUS, slabsList } from './ofc-promotion-screen'
+import { REWARD_STATUS, slabsList } from '../../ofc-promotion-screen'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export interface OfcPromotionScreenProps {

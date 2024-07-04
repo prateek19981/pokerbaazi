@@ -1,17 +1,17 @@
 import React, { useEffect } from 'react'
 import { DimensionValue, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { CustomFastText, CustomImage } from '@components'
-import { getImage } from '@assets'
-import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { VerticalProgressBar } from './vertical-progress-bar'
-import { OfcPromotionCard } from './ofc-promotion-card'
-import { slabsList } from './ofc-promotion-screen'
-
 import { makeStyles } from './ofc-child-component.styles'
+import { OfcPromotionCard } from '../ofc-promotion-card'
+import { slabsList } from '../../ofc-promotion-screen'
+import { VerticalProgressBar } from '../vertical-progress-bar'
+import { CustomImage,CustomFastText } from '@components'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { getImage } from '@assets'
+import { Device } from '@utils'
+
 
 interface OfcChildComponentProps {
   listItems: slabsList[]

@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
-import { POPUP_WIDTH } from '../../poker-tables/poker-modals/constants'
+import { POPUP_WIDTH } from '../../../../poker-tables/poker-modals/constants'
 
 export const makeStyles = (colors: any) =>
   StyleSheet.create({
