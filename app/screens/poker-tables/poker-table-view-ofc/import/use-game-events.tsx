@@ -127,7 +127,6 @@ export const useGameEvents = (
         await store.PokerTables.exitTable(table, true)
         const { currentRouteName } = store.NavigationState
         if (currentRouteName.includes('PokerTableMain') && !store.PokerTables.openTables?.length) {
-          console.log('reached here and navigating')
           PokerGameUtils.goBackFromTable(RootNavigation, gameState)
         }
       }
@@ -685,6 +684,32 @@ export const useGameEvents = (
         }
 
         modals.commonMessage.current?.show(data)
+      }
+
+      else if (event === OpenFaceEvents.ShowInfo) {
+
+        if (!params.show) {
+          modals.info.current?.hide()
+          return
+        }
+
+        const data: any = {}
+        switch (params.infoType) {
+          case 'maintenance' : {
+            const hands = params.info.handRemaining ?? 0
+            data.title = 'Maintenance update'
+            data.message = `Server is going for maintenance after ${hands} hand${hands > 1 ? 's' : ''}`
+            data.hideMessage = true
+            data.time = 4000
+            break
+          }
+          case 'table_closed' : {
+            data.title = 'Table closed'
+            data.message = 'OFP Games will be unavailable for the next 15-20 mins for server maintenance'
+            break
+          }
+        }
+        modals.info.current?.show(data)
       }
 
     },

@@ -4,11 +4,12 @@ import { PokerModalCommon, PokerModalCommonRef } from '../../poker-modals'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import {
   ModalBuyInOFC,
-  ModalJoinWaitingListOFC,
-  ModalJoinWaitingListOFCRef,
-  ModalStartFantasyOFC,
-  ModalStartFantasyOFCRef,
   ModalBuyInOFCRef,
+  ModalInfoOFCRef,
+  ModalJoinWaitingListOFCRef,
+  ModalInfoOFC,
+  ModalStartFantasyOFC,
+  ModalStartFantasyOFCRef
 } from '../modals'
 
 export interface GameModals {
@@ -16,6 +17,7 @@ export interface GameModals {
   joinWaitingList: React.MutableRefObject<ModalJoinWaitingListOFCRef>
   startFantasy: React.MutableRefObject<ModalStartFantasyOFCRef>
   commonMessage: React.MutableRefObject<PokerModalCommonRef>
+  info: React.MutableRefObject<ModalInfoOFCRef>
 }
 
 export const useGameModals = function(table: PokerTableViewOFC, sharedComponents: SharedComponentsRef) {
@@ -24,6 +26,7 @@ export const useGameModals = function(table: PokerTableViewOFC, sharedComponents
     joinWaitingList: useRef(null),
     startFantasy: useRef(null),
     commonMessage: useRef<PokerModalCommonRef>(null),
+    info: useRef(null)
   }
 
   const cachedModals = useMemo(() => (
@@ -33,6 +36,7 @@ export const useGameModals = function(table: PokerTableViewOFC, sharedComponents
       {/* <ModalJoinWaitingListOFC ref={modals.joinWaitingList} table={table} /> */}
       <ModalStartFantasyOFC ref={modals.startFantasy} />
       <PokerModalCommon ref={modals.commonMessage} />
+      <ModalInfoOFC ref={modals.info}/>
     </>
   ), [])
 
