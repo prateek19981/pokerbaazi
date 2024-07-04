@@ -58,7 +58,8 @@ const biometricsActions = (self) => ({
 
   enableBiometricsOnLogin: flow(function* () {
     const { available } = yield Biometrics.isBiometricsAvailable()
-    if (available) {
+
+    if (available && self.rootStore.AppStateStore.appSessionCount > 10) {
       const bottomSheetId = 'bottom-sheet-dialog-enable-biometrics'
       const onSecurePress = () => {
         self.rootStore.ToasterStore.removeBottomSheetDialog(bottomSheetId)
