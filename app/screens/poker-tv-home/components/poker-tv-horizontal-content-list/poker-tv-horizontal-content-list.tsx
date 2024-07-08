@@ -181,7 +181,7 @@ const GenericList = (props: GenericListProps) => {
     if (navigateTo === POKER_TV_SERIES_NAVIGATION_TYPE.SERIES) {
       navigation.navigate('PokerTvSeriesDetails', { tab: listType, seriesTitle: sectionTitle, seriesId: sectionId, subSeriesId: item?.id })
     } else {
-      listType === POKER_TV_SERIES_LISTING_TABS.videos.name ? navigateToVideoListing() : navigateToShortsListing()
+      listType === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS ? navigateToVideoListing() : navigateToShortsListing()
     }
   }
 

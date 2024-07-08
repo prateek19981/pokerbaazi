@@ -278,23 +278,27 @@ export const MESSAGE_TYPE = {
 
 export const POKER_TV_TABS = {
   pokerTv: {
-    name: 'poker_tv',
+    name: 'PokerTvMain',
     label: 'Poker TV'
   },
   learn: {
-    name: 'learn',
+    name: 'Learn',
     label: 'Learn'
   }
+}
+export const POKER_TV_TAB_NAME = {
+  [POKER_TV_TABS.pokerTv.name]: 'poker_tv',
+  [POKER_TV_TABS.learn.name]: 'learn',
 }
 
 export const POKER_TV_SERIES_LISTING_TABS = {
   videos: {
-    name: 'videos',
+    name: 'VideosSeries',
     label: 'Videos'
   },
   shorts: {
-    name: 'shorts',
-    label: 'Shorts'
+    name: 'ShortsSeries',
+    label: 'Bytes'
   }
 }
 
@@ -317,7 +321,7 @@ export const SPLASH_HAND_SECTION_TABS = {
 }
 
 export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
+  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TAB_NAME[POKER_TV_TABS.learn.name], POKER_TV_TAB_NAME[POKER_TV_TABS.pokerTv.name],
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
 ]

@@ -1,18 +1,13 @@
 import { Api, ErrorHandler, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
-import { AVAILABLE_LANG, POKER_TV_SECTIONS, POKER_TV_SERIES_CONTENT_TYPE, POKER_TV_TABS } from '@constants'
+import { AVAILABLE_LANG, POKER_TV_SECTIONS, POKER_TV_SERIES_CONTENT_TYPE, POKER_TV_TABS, POKER_TV_TAB_NAME } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { PACK_VERSION, TRACK_EVENTS, formatSecToHMS, trackEventCleverTap } from '@utils'
 
 const pokerTvActions = (self) => ({
-  getSelectedSectionData: (selectedTab: 'poker_tv' | 'learn', sectionId: number) => {
-    const sectionData =
-      selectedTab === POKER_TV_TABS.pokerTv.name ? self.sectionCategoriesPokerTv.get(sectionId) : self.sectionCategoriesLearn.get(sectionId)
-    return sectionData
-  },
 
   setSelectedTab: function (tab) {
-    self.selectedTab = tab
+    self.selectedTab = POKER_TV_TAB_NAME[tab]
   },
 
   clearVideoListingData: function () {
@@ -228,7 +223,7 @@ export const PokerTvModel = types
     videoListingData: [],
     sectionCategoriesPokerTv: {},
     sectionCategoriesLearn: {},
-    selectedTab: POKER_TV_TABS.pokerTv.name,
+    selectedTab: POKER_TV_TAB_NAME[POKER_TV_TABS.pokerTv.name],
     videosWatched: {},
     pokerTvSeriesData: {},
     pokerTvSeriesVideosList: {},

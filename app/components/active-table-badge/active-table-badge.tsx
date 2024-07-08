@@ -87,7 +87,7 @@ const NormalScreens = [
 
 const MinimisedScreens = [
   'PokerShots',
-  'poker_tv',
+  'PokerTvHome',
   'learn',
   'OFC_STAKE_0',
   'OFC_STAKE_1',

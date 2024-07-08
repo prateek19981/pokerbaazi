@@ -7,7 +7,7 @@ interface PokerTvSeriesHeaderProps {
   activeList: 'videos' | 'shorts'
   onButtonPress: FunctionType
   showButtons: boolean
-  tab: 'poker_tv' | 'learn'
+  tab: 'PokerTvMain' | 'Learn'
 }
 
 const SeriesButtons = [
@@ -18,7 +18,7 @@ const SeriesButtons = [
   },
   {
     id: 'shorts',
-    label: 'Shorts',
+    label: 'Bytes',
     placement: 'right',
   },
 ]

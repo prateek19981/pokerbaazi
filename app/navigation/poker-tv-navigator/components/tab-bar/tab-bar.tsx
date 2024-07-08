@@ -38,7 +38,6 @@ export const TabBar = ({ state, descriptors, navigation }) => {
             navigation.navigate(route.name, route.params)
           }
         }
-
         return (
           <CustomTouchableOpacity key={route.key} onPress={onPress} style={[styles.TabBarButton, focused && styles.TabBarButtonFocused]}>
             <TabIcon focused={focused} name={route.name} />

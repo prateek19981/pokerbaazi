@@ -50,7 +50,7 @@ export const PokerTvCategoryList = ({
       trackEventCleverTap(
         viewAllPressed
           ? TRACK_EVENTS.VIEW_ALL
-          : activeList === POKER_TV_SERIES_LISTING_TABS.videos.name
+          : activeList === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS
             ? TRACK_EVENTS.VIDEO_CATEGORY_CLICKED
             : TRACK_EVENTS.SHORTS_CATEGORY_CLICKED,
         store.AuthStore,
@@ -63,7 +63,7 @@ export const PokerTvCategoryList = ({
 
       if (hasMixedContent || viewAllPressed) {
         navigation.navigate('PokerTvSeriesDetails', {
-          tab: activeList || POKER_TV_SERIES_LISTING_TABS.videos.name,
+          tab: activeList || POKER_TV_SERIES_CONTENT_TYPE.VIDEOS,
           seriesId: sectionId,
           seriesTitle: sectionTitle,
           subSeriesId: item?.id,
