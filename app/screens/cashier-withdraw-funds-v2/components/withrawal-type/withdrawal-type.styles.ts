@@ -5,14 +5,14 @@ import { Device } from '@baazi-games/rn-utils-device'
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     ModalContainer: {
-      justifyContent: 'flex-end'
+      justifyContent: 'flex-end',
     } as ViewStyle,
     ContentContainer: {
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,
       paddingBottom: 10,
       borderTopLeftRadius: 16,
       borderTopRightRadius: 16,
-      maxHeight: Device.screenHeight * 0.75
+      maxHeight: Device.screenHeight * 0.75,
     },
     Heading: {
       color: isDark ? colors.palette.white : colors.palette.black,
@@ -20,19 +20,18 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       paddingHorizontal: 15,
       paddingVertical: 5,
-      marginTop: 20
+      marginTop: 20,
     },
     TdsText: {
       color: colors.palette.black80,
       fontSize: 10,
       flex: 1,
-      lineHeight: 15
-
+      lineHeight: 15,
     },
     TdsApplicable: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      justifyContent: "center",
+      justifyContent: 'center',
       backgroundColor: colors.palette.white,
       paddingVertical: 8,
       paddingHorizontal: 8,
@@ -41,7 +40,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     TdsApplicableIcon: {
       marginRight: 4,
-
     },
     RowCentered: {
       flexDirection: 'row',
@@ -95,12 +93,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 10,
       fontFamily: fonts.medium,
       color: colors.palette.gre7A7,
-      lineHeight: 16
+      lineHeight: 16,
     } as TextStyle,
     FlashIcon: {
       width: 20,
       height: 30,
-      transform: [{ translateY: -15 }]
+      transform: [{ translateY: -15 }],
     },
     SelectedModeSubText: {
       fontSize: 10,
@@ -108,7 +106,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.greyD3D : colors.palette.gre7A7,
     } as TextStyle,
     SelectedModeSubTextError: {
-      color: colors.palette.redD5
+      color: colors.palette.redD5,
     },
     WithdrawModeFooterText: {
       flexDirection: 'row',
@@ -143,12 +141,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignSelf: 'baseline',
       borderRadius: 4,
       paddingHorizontal: 10,
-      paddingVertical: 4
+      paddingVertical: 4,
     },
     TaxesBreakupButtonText: {
       color: isDark ? colors.palette.greyF2 : colors.palette.black212,
       fontSize: 12,
-      lineHeight: 16
+      lineHeight: 16,
     },
     BreakupTexts: {
       color: isDark ? colors.palette.white : colors.palette.black,
@@ -183,10 +181,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
     GreenText: {
       color: isDark ? colors.palette.green65 : colors.palette.green4E,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     },
     DottedLine: {
-      color: isDark ? colors.palette.white03 : colors.palette.black212 + '1A'
+      color: isDark ? colors.palette.white03 : colors.palette.black212 + '1A',
     } as TextStyle,
     WithdrawModeContainer: {
       padding: 2,
@@ -223,12 +221,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
     FeeText: {
       fontSize: 8,
-      alignSelf: 'flex-end'
+      alignSelf: 'flex-end',
     },
     LineThrough: {
       textDecorationLine: 'line-through',
       marginRight: 3,
-      fontSize: 10
+      fontSize: 10,
     },
     LineThroughBreakupDetail: {
       textDecorationLine: 'line-through',
@@ -237,14 +235,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BoldText: {
       fontFamily: fonts.semibold,
       color: isDark ? colors.palette.white : colors.palette.black,
-      fontSize: 16
+      fontSize: 16,
     } as TextStyle,
     TaxContainer: {
       paddingVertical: 8,
     } as ViewStyle,
     BreakupItemContainer: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       justifyContent: 'space-between',
       paddingVertical: 10,
     } as ViewStyle,
@@ -270,22 +268,22 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 10,
       marginTop: 4,
       marginHorizontal: 16,
-      borderRadius: 4
+      borderRadius: 4,
     } as ViewStyle,
     HorizontalPadding: {
       paddingHorizontal: 15,
     } as ViewStyle,
     Rotate180: {
-      transform: [{ rotate: '180deg' }]
+      transform: [{ rotate: '180deg' }],
     },
     LottieView: {
       marginTop: -24,
-      marginLeft: 10
+      marginLeft: 10,
     },
     SettingsIconContainer: {
       borderRadius: 4,
       padding: 5,
-      backgroundColor: isDark ? colors.palette.brown5B : colors.palette.pinkE1
+      backgroundColor: isDark ? colors.palette.brown5B : colors.palette.pinkE1,
     },
     ViewWithdrawLimits: {
       flexDirection: 'row',
@@ -297,7 +295,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       margin: -1,
       borderWidth: 1,
       borderColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1,
-      borderRadius: 8
+      borderRadius: 8,
     },
     WithdrawLimitsContainer: {
       marginHorizontal: 16,
@@ -310,20 +308,20 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginLeft: 4,
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontSize: 12,
-      flex: 1
+      flex: 1,
     },
     WithdrawLimitsTable: {
-      padding: 16
+      padding: 16,
     },
     CaretUp: {
-      transform: [{ rotate: '180deg' }]
+      transform: [{ rotate: '180deg' }],
     },
     ViewWithdrawLimitBorderBottom: {
       borderBottomLeftRadius: 0,
-      borderBottomRightRadius: 0
+      borderBottomRightRadius: 0,
     },
     BlackMediumText: {
       color: isDark ? colors.palette.white : colors.palette.black212,
-      fontFamily: fonts.medium
-    }
+      fontFamily: fonts.medium,
+    },
   })

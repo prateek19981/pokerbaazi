@@ -207,11 +207,14 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
                 <SVGS.ArrowDown style={!isTaxCollapsed && styles.Rotate180} />
               )}
             </CustomTouchableOpacity>
-          ) : <CustomView style={styles.TdsApplicable}>
-          <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon}/>
-          <CustomText style={styles.TdsText}>TDS will be calculated as per your tax ledger at the time of processing your request</CustomText>
-        </CustomView>
-          }
+          ) : (
+            <CustomView style={styles.TdsApplicable}>
+              <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+              <CustomText style={styles.TdsText}>
+                TDS will be calculated as per your tax ledger at the time of processing your request
+              </CustomText>
+            </CustomView>
+          )}
         </CustomView>
 
         {modeType === WithdrawalType.INSTANT ? (
@@ -233,11 +236,14 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
 
         <CustomView style={styles.HorizontalPadding}>
           <CustomView style={styles.BreakupItemContainer}>
-            <CustomText style={styles.BreakupTexts}>
-              {`${modeType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal fee ${
-                withdrawBreakupDetails.applicableFeeRate ? '@' + withdrawBreakupDetails.applicableFeeRate + '%' : ''
-              }`}
-            </CustomText>
+            <CustomView>
+              <CustomText style={styles.BreakupTexts}>
+                {`${modeType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}
+              </CustomText>
+              <CustomText style={styles.BreakupTexts}>
+                {`fee ${withdrawBreakupDetails.applicableFeeRate ? '@' + withdrawBreakupDetails.applicableFeeRate + '%' : ''}`}
+              </CustomText>
+            </CustomView>
             <CustomView style={styles.RowCentered}>
               {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount &&
                 withdrawBreakupDetails.applicableFeeAmount > 0 && (
@@ -258,8 +264,8 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           </CustomText>
 
           <CustomView style={styles.TobePaidContainer}>
-            <CustomText style={styles.BoldText}>{`${modeType !== WithdrawalType.INSTANT ? 'Net Payable' : "Net Paid"}`}</CustomText>
-            <CustomText style={styles.BoldText}>{`${modeType === WithdrawalType.INSTANT ? '₹' + amount : "To be calculated"}`} </CustomText>
+            <CustomText style={styles.BoldText}>{`${modeType !== WithdrawalType.INSTANT ? 'Net Payable' : 'Net Paid'}`}</CustomText>
+            <CustomText style={styles.BoldText}>{`${modeType === WithdrawalType.INSTANT ? '₹' + amount : 'To be calculated'}`} </CustomText>
           </CustomView>
         </CustomView>
       </CustomView>
@@ -305,7 +311,9 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomText style={styles.AmountTitle}>
               {statusType === WithdrawPaymentStatus.SUCCESS ? 'Credited to' : 'Linked Account'}
             </CustomText>
-            <CustomText style={styles.BankName}>{bankDetails.title}</CustomText>
+            <CustomText style={styles.BankName} numberOfLines={1}>
+              {bankDetails.title}
+            </CustomText>
             <CustomView style={styles.AccountNoContainer}>
               <CustomText style={styles.AccountNo}>{bankDetails.subTitle}</CustomText>
               <SVGS.VerifiedIcon1 />
@@ -371,13 +379,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             <CustomView style={styles.LottieContainer}>
               {lottieSource ? (
                 isSuccessLottie() ? (
-                  <CustomLottieView
-                    ref={lottieRef}
-                    style={styles.LottieView}
-                    source={lottieSource}
-                    autoPlay={true}
-                    loop={true}
-                  />
+                  <CustomLottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay={true} loop={true} />
                 ) : (
                   <ActivityIndicator
                     size={'large'}

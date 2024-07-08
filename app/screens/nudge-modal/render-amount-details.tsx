@@ -10,7 +10,7 @@ import VerifiedIcon from './assets/verified-icon.svg'
 
 import { InstantWithdrawTagAnimation } from '../../components/instant-withdrawal/instant-withdrawal'
 import { makeStyles } from './render-amount-details.styles'
-import DeductionModalSummary from "./deduction-modal"
+import DeductionModalSummary from './deduction-modal'
 
 const screenId = 'Home'
 
@@ -99,7 +99,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
         <InstantWithdrawTagAnimation showLineThrough={transaction?.isRefunded} />
       )}
 
-      <CustomView style={[styles.FlexDirectionRow, transaction?.processType === WithdrawalType.NORMAL ? styles.marginTop20 : {}]} >
+      <CustomView style={[styles.FlexDirectionRow, transaction?.processType === WithdrawalType.NORMAL ? styles.marginTop20 : {}]}>
         <CustomView style={isFailed || isReverted ? styles.AmountContainer : {}}>
           <CustomText style={styles.AmountTitle}>
             {transaction?.transactionType === TransactionType.DEPOSIT
@@ -173,15 +173,18 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
           </CustomView>
           <CustomView style={styles.FlexDirectionRowBottom}>
             <CustomView style={[styles.TextContainer, styles.FeeBorderBottom]}>
-              <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
-                {transaction?.processType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'}
-                {` withdrawal fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
-              </CustomText>
+              <CustomView>
+                <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
+                  {transaction?.processType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'}
+                  {` withdrawal`}
+                </CustomText>
+                <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
+                  {` fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
+                </CustomText>
+              </CustomView>
               <CustomView style={styles.RowContainer}>
                 {strikeOffValue && (
-                  <CustomText style={[styles.feeAmountText, strikeOffValue ? styles.strikeText : {}]}>
-                    {strikeOffValue}
-                  </CustomText>
+                  <CustomText style={[styles.feeAmountText, strikeOffValue ? styles.strikeText : {}]}>{strikeOffValue}</CustomText>
                 )}
                 {FreeOrRefundedTextValue && <CustomText style={styles.freeText}>{FreeOrRefundedTextValue}</CustomText>}
                 {discountedFeeValue && <CustomText style={styles.feeAmountText}>{`-${discountedFeeValue}`}</CustomText>}
@@ -193,14 +196,18 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                 {isTdsDeducted(transaction?.paymentStatus) ? 'TDS Deducted' : 'TDS Applicable'}
               </CustomText>
               <CustomText style={[styles.feeAmountText, styles.MarginTop4]}>
-                {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? 'To be calculated' : '\u20B9' + transaction?.tdsAmount}
+                {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+                  ? 'To be calculated'
+                  : '\u20B9' + transaction?.tdsAmount}
               </CustomText>
             </CustomView>
             {transaction?.processType === WithdrawalType.INSTANT || isSuccess || isTdsDeducted(transaction?.paymentStatus) ? (
               <CustomView style={styles.TDSDetails}>
                 <CustomView style={[styles.TDSDetailsWrapper, styles.MarginBottom10]}>
                   <CustomText style={styles.TDSDetailsText}>TDS exemption limit</CustomText>
-                  <CustomText style={styles.TDSDetailsText}>{`\u20B9${+(+transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2)).toFixed(2)}`}</CustomText>
+                  <CustomText style={styles.TDSDetailsText}>{`\u20B9${+(
+                    +transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2)
+                  ).toFixed(2)}`}</CustomText>
                 </CustomView>
                 <CustomView style={[styles.TDSDetailsWrapper, styles.MarginBottom10]}>
                   <CustomText style={styles.TDSDetailsText}>Taxable amount</CustomText>
@@ -224,7 +231,11 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
 
           {isTdsDeducted(transaction?.paymentStatus) || transaction?.processType === WithdrawalType.INSTANT ? (
             <CustomView style={[styles.TextContainer, styles.TotalAmountContainer]}>
-              <CustomText style={[styles.feeApplicableText, styles.TotalAmountPaid]}>{!isTdsDeducted(transaction?.paymentStatus) && transaction?.processType === WithdrawalType.NORMAL ? "Net Payable" : "Net Paid" }</CustomText>
+              <CustomText style={[styles.feeApplicableText, styles.TotalAmountPaid]}>
+                {!isTdsDeducted(transaction?.paymentStatus) && transaction?.processType === WithdrawalType.NORMAL
+                  ? 'Net Payable'
+                  : 'Net Paid'}
+              </CustomText>
               <CustomText style={[styles.feeAmountText, styles.MarginTop4]}>
                 {'\u20B9'}
                 {transaction?.paidAmount}

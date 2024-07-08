@@ -53,7 +53,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       textAlign: 'center',
       marginTop: 8,
       lineHeight: 20,
-      paddingHorizontal: 10
+      paddingHorizontal: 10,
     },
 
     ViewDetails: {
@@ -94,14 +94,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     BreakupItemContainer: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       justifyContent: 'space-between',
       paddingVertical: 5,
     } as ViewStyle,
     BoldText: {
       fontFamily: fonts.semibold,
       color: isDark ? colors.palette.white : colors.palette.black,
-      fontSize: 16
+      fontSize: 16,
     } as TextStyle,
     TaxContainer: {
       paddingVertical: 8,
@@ -109,14 +109,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     LineThrough: {
       textDecorationLine: 'line-through',
       marginRight: 3,
-      fontSize: 12
+      fontSize: 12,
     },
     BlueText: {
       color: colors.palette.blueF7,
     } as TextStyle,
     BlackMediumText: {
       color: colors.palette.black212,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     } as TextStyle,
     GreenText: {
       color: isDark ? colors.palette.green65 : colors.palette.green4E,
@@ -225,7 +225,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     ImageView: {
-      transform: [{ scale: 1.5 }]
+      transform: [{ scale: 1.5 }],
     },
 
     LoadingDescription: {
@@ -325,7 +325,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     StatusTitleContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center'
+      justifyContent: 'center',
     },
 
     DotStyle: {
@@ -333,7 +333,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       padding: 2,
       borderRadius: 10,
       marginHorizontal: 2,
-      marginBottom: 5
+      marginBottom: 5,
     },
 
     AmountTitle: {
@@ -345,6 +345,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     BankName: {
+      flex: 1,
+      width: '70%',
+      overflow: 'hidden',
       marginTop: 8,
       fontSize: 14,
       color: isDark ? colors.palette.white : colors.palette.black212,
@@ -420,22 +423,22 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 10,
       marginTop: 4,
       marginHorizontal: 16,
-      borderRadius: 4
+      borderRadius: 4,
     } as ViewStyle,
     TaxesBreakupButton: {
       backgroundColor: isDark ? colors.palette.outerSpace838 : colors.palette.black2120,
       alignSelf: 'baseline',
       borderRadius: 4,
       paddingHorizontal: 10,
-      paddingVertical: 4
+      paddingVertical: 4,
     },
     TaxesBreakupButtonText: {
       color: isDark ? colors.palette.greyF2 : colors.palette.black212,
       fontSize: 12,
-      lineHeight: 16
+      lineHeight: 16,
     },
     Rotate180: {
-      transform: [{ rotate: '180deg' }]
+      transform: [{ rotate: '180deg' }],
     },
 
     HorizontalPadding: {
@@ -478,20 +481,19 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     CopiedText: {
       color: colors.palette.gre7A7,
-      fontSize: 12
+      fontSize: 12,
     },
 
     TdsText: {
       color: colors.palette.black80,
       fontSize: 10,
       flex: 1,
-      lineHeight: 15
-
+      lineHeight: 15,
     },
     TdsApplicable: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      justifyContent: "center",
+      justifyContent: 'center',
       backgroundColor: colors.palette.white,
       paddingVertical: 8,
       paddingHorizontal: 8,
@@ -500,6 +502,5 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     TdsApplicableIcon: {
       marginRight: 4,
-
     },
   })
