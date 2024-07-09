@@ -33,12 +33,11 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   const [isRefreshing, setRefreshing] = useState(false)
 
   let bonusStatus = BONUS_STATUS.LOCKED
-  if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
+  if (unlockedBonus >= eligibleBonus && unlockedBonus > 0) {
     bonusStatus = BONUS_STATUS.BONUS_CLAIMED
   } else if (expiredBonus) {
     bonusStatus = BONUS_STATUS.CODE_EXPIRED
   }
-
   const tempData = [{ type: 'ftdOverallStats' }]
   if (!list?.length) {
     tempData.push({ type: 'ledgerHeaderEmpty' }, { type: 'emptyLedger' })

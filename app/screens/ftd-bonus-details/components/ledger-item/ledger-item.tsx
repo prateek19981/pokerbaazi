@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CustomText } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, formatNumber } from '@utils'
 import { GameVariantColorPresets, GameVariants, LedgerItemType } from '@constants'
 
 import { styles } from './ledger-item-styles'
@@ -31,7 +31,7 @@ export const LedgerItem = (props: Props) => {
           <CustomText style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.buyIn)}</CustomText>
         </View>
         <View style={styles.GenericColumn}>
-          <CustomText style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.unlockedBonus)}</CustomText>
+          <CustomText style={styles.GenericColumnText}>{ formatNumber(+data.unlockedBonus.toFixed(2))}</CustomText>
         </View>
       </View>
       <View style={styles.Divider} />

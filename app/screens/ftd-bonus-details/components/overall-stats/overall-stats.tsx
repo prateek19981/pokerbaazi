@@ -39,7 +39,7 @@ export const OverallStats = (props: Props) => {
 
   return (
     <View>
-      {ftdBonusDetails.eligibleBonus !== ftdBonusDetails.unlockedBonus || ftdBonusDetails.eligibleBonus === 0 ? (
+      {!(ftdBonusDetails.eligibleBonus <= ftdBonusDetails.unlockedBonus) || ftdBonusDetails.eligibleBonus === 0 ? (
         <>
           <FTDOverallStats
             expiringOn={ftdBonusDetails.expiringOn}
