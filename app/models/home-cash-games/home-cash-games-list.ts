@@ -340,7 +340,13 @@ export const HomeCashGamesGroupsListModel = types
 
         const result = yield Promise.all(fetchListArr)
 
-        const [ngeLobbyList, ngeCashGameList, ogeCashGameList] = result || []
+        let [ngeLobbyList, ngeCashGameList, ogeCashGameList] = result || []
+
+        const excludeTables = self.rootStore.AppStaticConfigStore.cashGameConfig.ngeListingConfig?.excludeTables ?? []
+        if (excludeTables.length) {
+          ngeLobbyList = ngeLobbyList.filter(item => !excludeTables?.find?.(i => item.lobbyId === i.lobbyId && item.miniGameTypeId === i.gameId && item.bigBlind === i.bigBlind && coinTypeId.includes(i.coinTypeId)))
+          ngeCashGameList = ngeCashGameList.filter(item => !excludeTables?.find?.(i => item.lobbyId === i.lobbyId && item.miniGameTypeId === i.gameId && item.bigBlind === i.bigBlind && coinTypeId.includes(i.coinTypeId)))
+        }
 
         const filteredNGELobbyList = ngeLobbyList?.filter((item) => !(item?.gameId === GAME_ID.SUPER_HOLD_EM && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled)) || []
 
