@@ -1091,7 +1091,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             return
           }
 
-          if (!table.isTableAllInFold && noOfWinners === 1 && minWinInBBByGameId && winningInBB >= minWinInBBByGameId) {
+          if (!table.isTableAllInFold && !table.isPracticeTable && noOfWinners === 1 && minWinInBBByGameId && winningInBB >= minWinInBBByGameId) {
             response.winnerPopupType = WinnerPopupType.BIG_POT
             modals.winnerPopup?.current?.show(response)
             return
