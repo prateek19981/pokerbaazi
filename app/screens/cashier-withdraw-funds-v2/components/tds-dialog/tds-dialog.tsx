@@ -59,7 +59,7 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
       showHeader={false}
       containerStyle={styles.ModalContainer}
     >
-      <View style={styles.Container} >
+      <View style={styles.Container}>
         <View style={styles.AlertIconContainer}>
           <SVGS.InfoIconTdsAlert height={76} width={76} />
         </View>
@@ -83,7 +83,11 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
-                  <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                  <CustomTouchableOpacity
+                    key={actionText}
+                    onPress={() => onConfirm(action)}
+                    style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}
+                  >
                     <CustomText style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</CustomText>
                   </CustomTouchableOpacity>
                 )

@@ -1,11 +1,11 @@
 import React from 'react'
 import { CustomScrollView, CustomText, CustomView } from '@components'
-import { makeStyles } from './deduction-modal.style'
+import { makeStyles } from './deduction-limit-modal.style'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-const DeductionModalSummary = () => {
+export const DeductionLimitModal = () => {
   const { colors, isDark } = useTheme()
   const store = useStores()
   const { tdsPercentage, withdrawLimits, tdsDetails, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
@@ -86,5 +86,3 @@ const DeductionModalSummary = () => {
     </CustomView>
   )
 }
-
-export default DeductionModalSummary

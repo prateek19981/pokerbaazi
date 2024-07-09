@@ -4,7 +4,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './link-bank-tile.styles'
 import { ViewStyle } from 'react-native'
 import { UnderVerificationBadge } from '../under-verification-badge'
-import { getBankIcon } from '@screens'
+import { getBankIcon } from '@constants'
 
 export const LinkBankTile = ({
   containerStyle = {},

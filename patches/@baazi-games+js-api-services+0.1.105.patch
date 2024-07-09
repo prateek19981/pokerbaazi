@@ -1,12 +1,12 @@
 diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
-index 4e348ba..dedf46f 100644
+index 4e348ba..703ff66 100644
 --- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
 +++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-winners-data.ts
 @@ -1,6 +1,7 @@
  import ApiService from '../network/api-service'
  import { API_OK, API_PATH } from '../network/api-constants'
  import { getQueryString, modifyCardsValue } from '../utils'
-+import { config } from '@baazi-games/js-api-services'
++import { config } from '../config'
  
  export class GetWinnersData implements BaseApiHandler {
    /**
@@ -14,12 +14,139 @@ index 4e348ba..dedf46f 100644
      const response = await ApiService.getInstance().get(
        `${API_PATH.RETRIEVE_WINNERS_DETAIL}?${queryString}`,
        {
-+        baseURL:config.POKERSHOTS_BASE_URL,
++        baseURL: config.POKERSHOTS_BASE_URL,
          transformResponse: transformResponse ? transformResponse : this.transformResponse,
        },
      )
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-withdraw-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-withdraw-data.ts
+new file mode 100644
+index 0000000..baf0c76
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-withdraw-data.ts
+@@ -0,0 +1,121 @@
++import ApiService from '../network/api-service'
++import { API_PATH, API_OK } from '../network/api-constants'
++import { config } from '../config'
++
++export class GetWithdrawData implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch step progress
++   */
++  async invoke(transformResponse?: TransformResponseType): Promise<APIResult> {
++    const result = await ApiService.getInstance().get(
++      `${API_PATH.RETRIEVE_WITHDRAW_DATA}`,
++      {
++        baseURL: config.TRANSACTION_API_NEW,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++
++  transformResponse = ({ response }): WithdrawDetailResponse | {} => {
++    const { account_detail: accountDetail, balances } = response.data
++
++    const resultantObject = {
++      balances: {},
++      account: {},
++      kycStatus: false,
++    }
++    if (accountDetail) {
++      const { kyc_status: kycStatus } = accountDetail
++      resultantObject.kycStatus = kycStatus
++      const {
++        account_holder_name: accountHolderName,
++        account_type: accountType,
++        account_number: accountNumber,
++        bank_ifsc_code: ifscCode,
++        bank_name: bankName,
++        branch_name: branchName,
++        document_updated_date: docUpdatedDate,
++        upi,
++        upi_account_holder_name: upiAccountHolderName,
++        bank_status: bankStatus,
++        upi_status: upiStatus,
++        default_method: defaultMethod,
++        bank_update: bankUpdate,
++        upi_update: upiUpdate,
++        invalid_bank: invalidBank,
++      } = accountDetail
++
++      const resultAccountDetails = {
++        accountHolderName,
++        accountType,
++        accountNumber,
++        ifscCode,
++        bankName,
++        branchName,
++        docUpdatedDate,
++        upi,
++        upiAccountHolderName,
++        upiStatus,
++        bankStatus,
++        defaultMethod,
++        bankUpdate: {},
++        upiUpdate: {},
++        invalidBank,
++      }
++      if (bankUpdate) {
++        const {
++          account_holder_name: updateAccountHolderName,
++          account_number: updateAccountNumber,
++          bank_ifsc_code: updateIfscCode,
++          bank_name: updateBankName,
++          bank_status: updateBankStatus,
++          created_at: updateCreatedAt,
++        } = bankUpdate
++        resultAccountDetails.bankUpdate = {
++          accountHolderName: updateAccountHolderName,
++          accountNumber: updateAccountNumber,
++          ifscCode: updateIfscCode,
++          bankName: updateBankName,
++          bankStatus: updateBankStatus,
++          createdAt: updateCreatedAt,
++        }
++      }
++      if (upiUpdate) {
++        const {
++          upi_account_holder_name: updateUpiHolderName,
++          upi: updateUpi,
++          upi_status: updateUpiStatus,
++          created_at: updateCreatedAt,
++        } = upiUpdate
++        resultAccountDetails.upiUpdate = {
++          upi: updateUpi,
++          upiAccountHolderName: updateUpiHolderName,
++          upiStatus: updateUpiStatus,
++          createdAt: updateCreatedAt,
++        }
++      }
++      resultantObject.account = resultAccountDetails
++    }
++
++    if (balances) {
++      const {
++        withdrawable,
++        win,
++        non_taxable_withdrawal_amount: nonTaxableWithdrawalAmount,
++      } = balances
++      resultantObject.balances = {
++        withdrawable: withdrawable || 0,
++        win: win || 0,
++        nonTaxableWithdrawalAmount: nonTaxableWithdrawalAmount || 0,
++      }
++    }
++
++    return resultantObject
++  }
++}
 diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
-index c68fbb3..b287747 100644
+index c68fbb3..659286f 100644
 --- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
 +++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
 @@ -109,7 +109,7 @@ export const API_PATH = {
@@ -31,3 +158,88 @@ index c68fbb3..b287747 100644
    RETRIEVE_COINS_SUMMARY: '/user/coin',
    GET_COIN_SUMMARY_BB_LIST: 'user/coin/filters',
    RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
+@@ -157,6 +157,7 @@ export const API_PATH = {
+   WITHDRAW_AMOUNT_V2: '/v2/user/payment/withdraw',
+   RETRIEVE_WITHDRAW_LIMITS: '/user/payment/withdraw-limits',
+   RETRIEVE_WITHDRAW_LIMITS_V2: '/v2/user/payment/withdraw-limits',
++  RETRIEVE_WITHDRAW_DATA: '/v1/user/payment/information/withdraw',
+   REVERT_WALLET_TRANSACTION: '/user/payment/withdraw-revert',
+   REVERT_WALLET_TRANSACTION_V2: '/v2/user/payment/withdraw-revert',
+   RETRIEVE_PAYMENT_GATEWAY: '/user/payment/gateway',
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index 00cdc46..67d8836 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -208,6 +208,7 @@ import { ShotsGameStats } from '../api-invokes/get-shots-game-stats'
+ import { ShotsOFPGameStats } from '../api-invokes/get-shots-ofp-game-stats'
+ 
+ import { ShotsGameStatsRequest, ShotsOFPGameStatsRequest, TableHandHistoryOFCRequest } from '../types'
++import { GetWithdrawData } from '../api-invokes/get-withdraw-data'
+ 
+ /**
+  * Manages all requests to the API.
+@@ -914,6 +915,15 @@ export class Api {
+     return new GetWithdrawLimitsV2().invoke( transformResponse )
+   }
+ 
++  /**
++   * to request withdraw data
++   */
++  static async withdrawData(transformResponse?: TransformResponseType): Promise<APIResult> {
++    return new GetWithdrawData().invoke( transformResponse )
++  }
++
++
++
+   /**
+    * to add money
+    */
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 6e86917..e077764 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -1606,6 +1606,44 @@ interface UserDetailsResponse {
+   showTournamentLeaderboard?: boolean
+ }
+ 
++interface WithdrawDetailResponse {
++  account?: {
++    accountHolderName: string
++    accountType: string
++    accountNumber: number
++    ifscCode: string
++    bankName: string
++    branchName: string
++    docUpdatedDate: string
++    upi: string
++    upiAccountHolderName: string
++    bankStatus: string
++    upiStatus: string
++    defaultMethod: string
++    bankUpdate: {
++      accountHolderName: string
++      accountNumber: number
++      ifscCode: string
++      bankName: string
++      bankStatus: string
++      createdAt: string
++    }
++    upiUpdate: {
++      upiHolderName: string
++      createdAt: string
++      upi: string
++      upiStatus: string
++    }
++  }
++  kycStatus: boolean
++  balances: {
++    withdrawable: number,
++    win: number,
++    nonTaxableWithdrawalAmount: number
++  }
++}
++
++
+ interface Ticket {
+   ticketId: number | string
+   source: string

@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './payment-modes.styles'
 import { CashierEditPaymentMode } from '../edit-payment-mode'
 import { PaymentStatus } from '../payment-status/payment-status'
-import { WithdrawTypeModal, WithdrawTypeModalProps } from '../../withrawal-type'
+import { WithdrawTypeModal, WithdrawTypeModalProps } from '../../withdrawal-type'
 import { ACCOUNT_STATUS } from '@constants'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -23,9 +23,14 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { isVisible, onModalHide, withdrawTypeProps } = props
+  const store = useStores()
+  const { account, personalInformation } = store.UserStore
+  const { firstName, lastName } = personalInformation
 
   const defaultFormState = { accountNumber: '', ifscNumber: '', upi: '' }
   const [formState, setFormState] = useState(defaultFormState)
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [lastAttemptData, setLastAttemptStatusData] = useState({ status: '', mode: '' })
 
   const updateUnsavedChanges = (accDetails: ObjectType) => {
     setFormState({
@@ -39,12 +44,6 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
     setLastAttemptStatusData({ status: '', mode: '' })
     onModalHide()
   }
-  const store = useStores()
-  const { account, personalInformation } = store.UserStore
-  const { firstName, lastName } = personalInformation
-
-  const [activeSlide, setActiveSlide] = useState(0)
-  const [lastAttemptData, setLastAttemptStatusData] = useState({ status: '', mode: '' })
   const handelSlide = (index: number) => {
     setActiveSlide(index)
   }
@@ -72,7 +71,7 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
             {verifiedUpi && (
               <CustomView style={styles.RowDirection}>
                 <CustomText style={styles.ModeSubtitle}>{verifiedUpi} </CustomText>
-                <SVGS.VerifiedIcon1 />
+                <SVGS.VerifiedIcon />
               </CustomView>
             )}
           </>
@@ -92,15 +91,15 @@ export const PaymentModes: React.FunctionComponent<PaymentModesProps> = observer
         iconWidth={32}
         bankIfscCode={ACCOUNT_STATUS.PENDING === account.bankStatus ? account.ifscCode : ''}
         isUnderVerification={ACCOUNT_STATUS.PENDING === account.bankStatus}
-        RenderContent={(
+        RenderContent={
           <>
             <CustomText style={styles.ModeTitle}>{account.bankName}</CustomText>
             <CustomView style={styles.RowDirection}>
               <CustomText style={styles.ModeSubtitle}>{account.accountNumber} </CustomText>
-              <SVGS.VerifiedIcon1 />
+              <SVGS.VerifiedIcon />
             </CustomView>
           </>
-        )}
+        }
       />
     </>,
     <CashierEditPaymentMode

@@ -1,9 +1,9 @@
 import cardType from 'credit-card-type'
-import * as CARDS from './assets'
 import { PaymentMethodSections } from '@constants'
 import { RNShare } from '@utils'
 import RNFileSystem from 'react-native-fs'
 import { Device } from '@baazi-games/rn-utils-device'
+import { SVGS } from '@assets'
 
 export const payOptionImageName = (name = '', method = '', isDark) => {
   name = (name || '').toLowerCase().replace(' ', '')
@@ -89,17 +89,17 @@ export const getCardTypeFormLogo = (logoUrl = '') => {
 }
 export const getCardImage = (type) => {
   switch (type) {
-    case 'VISA': return CARDS.VISA
-    case 'MASTERCARD': return CARDS.MASTER
-    case 'MASTER': return CARDS.MASTER
-    case 'AMERICAN-EXPRESS': return CARDS.AMEX
-    case 'AMEX': return CARDS.AMEX
-    case 'DISCOVER': return CARDS.DISCOVER
-    case 'JCB': return CARDS.JCB
-    case 'MAESTRO': return CARDS.MAESTRO
-    case 'RUPAY': return CARDS.RUPAY
-    case 'DINERS': return CARDS.DINERS
-    default: return CARDS.MAESTRO
+    case 'VISA': return SVGS.VISA
+    case 'MASTERCARD': return SVGS.MASTER
+    case 'MASTER': return SVGS.MASTER
+    case 'AMERICAN-EXPRESS': return SVGS.AMEX
+    case 'AMEX': return SVGS.AMEX
+    case 'DISCOVER': return SVGS.DISCOVER
+    case 'JCB': return SVGS.JCB
+    case 'MAESTRO': return SVGS.MAESTRO
+    case 'RUPAY': return SVGS.RUPAY
+    case 'DINERS': return SVGS.DINERS
+    default: return SVGS.MAESTRO
   }
 }
 export function convertNumberToString(num: number) : string {

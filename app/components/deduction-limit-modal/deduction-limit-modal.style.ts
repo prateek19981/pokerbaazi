@@ -4,11 +4,6 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
-    SupportMailText: {
-      color: colors.palette.blue67,
-      fontFamily: fonts.medium,
-    } as TextStyle,
-
     PopUpContent: {
       paddingHorizontal: 15,
       paddingBottom: 2,
@@ -26,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     BoldText: {
       color: isDark ? colors.palette.white : colors.palette.black00,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     } as TextStyle,
 
     DeductionSubtitle: {
@@ -40,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     DeductionScrollView: {
-      maxHeight: 0.6 * Device.screenHeight
+      maxHeight: 0.6 * Device.screenHeight,
     },
 
     PopUpRowView: { flexDirection: 'row' },

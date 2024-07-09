@@ -37,7 +37,14 @@ export const PaymentMethodDetails = observer(
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDark)
 
-    const { isEditable = false, defaultFormState, onEditFields, handelSlide, setLastAttemptStatusData, updateUnsavedChanges = () => {} } = props || {}
+    const {
+      isEditable = false,
+      defaultFormState,
+      onEditFields,
+      handelSlide,
+      setLastAttemptStatusData,
+      updateUnsavedChanges = () => {},
+    } = props || {}
     const { account } = store.UserStore
     const { bankStatus } = account
 
@@ -91,7 +98,7 @@ export const PaymentMethodDetails = observer(
       const kycResponse = await store.UserStore.initKyc(screenId, data || payload, true)
       const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
       if (!kycResponse?.code || !kycResponse?.error || isStatusPending) {
-        await store.UserStore.getCashierRelatedData()
+        await store.WithDrawStore.getWithdrawData()
       }
       if (isStatusPending) {
         handelSlide(3)
@@ -107,7 +114,7 @@ export const PaymentMethodDetails = observer(
           },
           {
             translate: false,
-          }
+          },
         )
       } else {
         handelSlide(3)

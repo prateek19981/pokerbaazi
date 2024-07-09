@@ -69,6 +69,7 @@ export const makeStyles = (colors, isDark) =>
       borderColor: isDark ? colors.palette.greyDB : colors.palette.grey54F,
       borderRadius: 8,
       paddingHorizontal: 10,
+      marginBottom: 20,
     },
 
     UPISuggestionView: {

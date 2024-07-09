@@ -24,7 +24,7 @@ interface CashierEditPaymentModeProps {
   navigation: any
   route: {
     params: {
-      selectedMode: string,
+      selectedMode: string
       editing: boolean
     }
   }
@@ -114,9 +114,15 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   }
 
   const onProceed = async () => {
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_EDIT_CLICK, store.AuthStore, {
-      payment_mode: selectedMode
-    }, true, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.PAYMENT_MODE_EDIT_CLICK,
+      store.AuthStore,
+      {
+        payment_mode: selectedMode,
+      },
+      true,
+      true,
+    )
     if (selectedMode === KYC_PAYMENT_METHODS.BANK) {
       setIsLoading(true)
       const result = await bankAccountRef.current?.onEditSubmit()
@@ -138,62 +144,61 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
 
   const isUpi = selectedMode === KYC_PAYMENT_METHODS.UPI
 
-  const title = isUpi ? 'Enter UPI ID' : "Enter Bank Account Details"
+  const title = isUpi ? 'Enter UPI ID' : 'Enter Bank Account Details'
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={`${editing ? 'Edit' : 'Add'} Payment Mode`} />
-      <CustomKeyboardAvoidingView behavior={'padding'} style={styles.ContentContainer} >
-      <CustomScrollView>
+      <CustomKeyboardAvoidingView behavior={'padding'} style={styles.ContentContainer}>
+        <CustomScrollView>
+          <CustomText style={styles.Heading}>{title}</CustomText>
 
-        <CustomText style={styles.Heading}>{title}</CustomText>
-
-        {selectedMode === KYC_PAYMENT_METHODS.UPI ? (
-          <CustomView style={styles.UpiContainer}>
-            <BetterInput
-              placeholder={'UPI ID'}
-              value={upiValue}
-              returnKeyType={'next'}
-              placeholderStyle={styles.PlaceholderStyle}
-              containerStyle={styles.BetterInputContainer}
-              onChangeText={onTextChange}
-              isError={upiError}
-              errorText={upiError}
-              errorTextStyle={styles.ErrorTextStyle}
-              editable={!isLoading}
-              isUnderline={false}
+          {selectedMode === KYC_PAYMENT_METHODS.UPI ? (
+            <CustomView style={styles.UpiContainer}>
+              <BetterInput
+                placeholder={'UPI ID'}
+                value={upiValue}
+                returnKeyType={'next'}
+                placeholderStyle={styles.PlaceholderStyle}
+                containerStyle={styles.BetterInputContainer}
+                onChangeText={onTextChange}
+                isError={upiError}
+                errorText={upiError}
+                errorTextStyle={styles.ErrorTextStyle}
+                editable={!isLoading}
+                isUnderline={false}
+              />
+              {associatedUpi && (
+                <CustomTouchableOpacity
+                  testID="withdraw-payment-mode-associated-upi"
+                  onPress={() => {
+                    onTextChange(associatedUpi)
+                  }}
+                  style={styles.UPISuggestionView}
+                >
+                  <CustomText style={styles.UpiText}>{associatedUpi}</CustomText>
+                </CustomTouchableOpacity>
+              )}
+              {fetchingUpi && <CustomText style={styles.FetchingUpi}>Fetching UPI Details...</CustomText>}
+            </CustomView>
+          ) : (
+            <CashierBankAccount
+              ref={bankAccountRef}
+              defaultFormState={{
+                inputValues: {
+                  accountNumber,
+                  cAccountNumber: accountNumber,
+                  ifscNumber: ifscCode,
+                },
+                inputValidities: {
+                  accountNumber: '',
+                  cAccountNumber: '',
+                  ifscNumber: '',
+                },
+              }}
+              onEditFields={onEditbank}
             />
-            {associatedUpi && (
-              <CustomTouchableOpacity
-                testID="withdraw-payment-mode-associated-upi"
-                onPress={() => {
-                  onTextChange(associatedUpi)
-                }}
-                style={styles.UPISuggestionView}
-              >
-                <CustomText style={styles.UpiText}>{associatedUpi}</CustomText>
-              </CustomTouchableOpacity>
-            )}
-            {fetchingUpi && <CustomText style={styles.FetchingUpi}>Fetching UPI Details...</CustomText>}
-          </CustomView>
-        ) : (
-          <CashierBankAccount
-            ref={bankAccountRef}
-            defaultFormState={{
-              inputValues: {
-                accountNumber,
-                cAccountNumber: accountNumber,
-                ifscNumber: ifscCode,
-              },
-              inputValidities: {
-                accountNumber: '',
-                cAccountNumber: '',
-                ifscNumber: '',
-              },
-            }}
-            onEditFields={onEditbank}
-          />
-        )}
-      </CustomScrollView>
+          )}
+        </CustomScrollView>
       </CustomKeyboardAvoidingView>
 
       <CustomButton

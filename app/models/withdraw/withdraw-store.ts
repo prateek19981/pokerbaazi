@@ -64,13 +64,25 @@ const withdrawActions = (self) => ({
     self.isCohortUser = data.cohort_user
   },
 
-  updateWithdrawLimitsNoteDisplayedCount: (count: number) => {
-    self.withdrawLimitsNoteDisplayedCount = count
-  },
-
   resetWithdrawLimitsViewCount: flow(function* () {
     self.withdrawLimitsNoteDisplayedCount = 0
     yield Firestore.updateUserData({ withdrawLimitsNoteDisplayedCount: 0 })
+  }),
+
+  getWithdrawData: flow(function* () {
+    try {
+      const result = yield Api.withdrawData()
+      const { account, kycStatus, balances } = result.msg
+      self.rootStore.UserStore.updateAccount(account)
+      self.rootStore.UserStore.updateKycStatus(kycStatus)
+      self.rootStore.CashierStore.updateWithdrawableAmount(balances.withdrawable)
+      self.winBalance = balances.win
+
+      return result.msg
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
+      return {}
+    }
   }),
 
   getWithdrawLimits: flow(function* (updateViewCount) {

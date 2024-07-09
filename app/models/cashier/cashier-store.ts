@@ -119,6 +119,9 @@ export const CashierModel = types
   }))
   .actions((self) => ({
 
+    updateWithdrawableAmount: (amount) => {
+      self.withdrawableAmount = amount
+    },
     updateCashierDetails: (balances) => {
       self.commission = balances.commission
 

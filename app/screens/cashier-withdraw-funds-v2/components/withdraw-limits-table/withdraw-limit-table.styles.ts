@@ -1,5 +1,5 @@
-import { fonts } from "@theme"
-import { StyleSheet } from "react-native"
+import { fonts } from '@theme'
+import { StyleSheet } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
@@ -7,55 +7,55 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      marginTop: 1
+      marginTop: 1,
     },
     HeadingColumnFlex: {
       flex: 0.3,
       alignItems: 'center',
-      justifyContent: 'center'
+      justifyContent: 'center',
     },
     ColumnFlex: {
       flex: 0.23,
       alignItems: 'center',
-      justifyContent: 'center'
+      justifyContent: 'center',
     },
     Heading: {
       fontSize: 10,
       color: isDark ? colors.palette.white : colors.palette.black212,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     },
     HeadingItemContainer: {
       paddingVertical: 8,
-      backgroundColor: isDark ? colors.palette.black46 : colors.palette.blueF4
+      backgroundColor: isDark ? colors.palette.black46 : colors.palette.blueF4,
     },
     SubHeading: {
       color: isDark ? colors.palette.white : colors.palette.blue67,
       fontSize: 12,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     },
     RowItemContainer: {
       paddingVertical: 16,
-      backgroundColor: isDark ? colors.palette.grey373 : colors.palette.greyF7
+      backgroundColor: isDark ? colors.palette.grey373 : colors.palette.greyF7,
     },
     ErrorContainer: {
       backgroundColor: isDark ? colors.palette.red2424 : colors.palette.redFFF,
       borderWidth: isDark ? 1 : 0,
-      borderColor: colors.palette.orange244
+      borderColor: colors.palette.orange244,
     },
     ErrorText: {
-      color: isDark ? colors.palette.redF27 : colors.palette.redA80
+      color: isDark ? colors.palette.redF27 : colors.palette.redA80,
     },
     BorderTopLeftRadius: {
-      borderTopLeftRadius: 8
+      borderTopLeftRadius: 8,
     },
     BorderTopRightRadius: {
-      borderTopRightRadius: 8
+      borderTopRightRadius: 8,
     },
     BorderBottomLeftRadius: {
-      borderBottomLeftRadius: 8
+      borderBottomLeftRadius: 8,
     },
     BorderBottomRightRadius: {
-      borderBottomRightRadius: 8
+      borderBottomRightRadius: 8,
     },
     LimitRowsContainer: {
       marginBottom: -12,
@@ -104,7 +104,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       paddingRight: 4,
       flex: 1,
-      flexWrap: 'wrap'
+      flexWrap: 'wrap',
     },
     LimitStarText: {
       fontSize: 9,
@@ -116,5 +116,5 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.bold,
       color: colors.palette.grey909,
       paddingRight: 3,
-    }
+    },
   })

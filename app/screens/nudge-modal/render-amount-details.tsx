@@ -4,13 +4,12 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { View } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomText, CustomTouchableOpacity, CustomView, Icon, DeductionLimitModal } from '@components'
 import { DIALOG_STATE, TransactionType, WithdrawalType, isTdsDeducted } from '@constants'
-import VerifiedIcon from './assets/verified-icon.svg'
 
 import { InstantWithdrawTagAnimation } from '../../components/instant-withdrawal/instant-withdrawal'
 import { makeStyles } from './render-amount-details.styles'
-import DeductionModalSummary from './deduction-modal'
+import { SVGS } from '@assets'
 
 const screenId = 'Home'
 
@@ -25,7 +24,7 @@ const truncateUpiName = (str) => {
   return result
 }
 
-export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSuccess, isPending, status }) => {
+export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSuccess, isPending }) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -40,7 +39,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
       status: DIALOG_STATE.NONE,
       header: 'accountApi.DeductionsInfoHeader',
       style: styles.SupportMailText,
-      renderCustomView: DeductionModalSummary,
+      renderCustomView: DeductionLimitModal,
     })
   }
   let bankTitle = ''
@@ -150,7 +149,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
               {bankDescription &&
                 (transaction?.paymentReceivingMode === 'BANK' ||
                   transaction.paymentMethod === 'Debit Card' ||
-                  transaction.paymentMethod === 'Credit Card') && <VerifiedIcon />}
+                  transaction.paymentMethod === 'Credit Card') && <SVGS.VerifiedIcon />}
             </CustomView>
           </CustomView>
         )}

@@ -29,7 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: 42,
       alignItems: 'center',
       justifyContent: 'center',
-      borderColor: isDark ? colors.palette.black80 : colors.palette.black10
+      borderColor: isDark ? colors.palette.black80 : colors.palette.black10,
     },
 
     ModeTitle: {
@@ -52,5 +52,5 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginTop: -20,
       marginBottom: -20,
       maxHeight: Device.screenHeight * 0.75,
-    } as ViewStyle
+    } as ViewStyle,
   })

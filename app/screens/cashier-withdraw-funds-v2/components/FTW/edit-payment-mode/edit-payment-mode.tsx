@@ -99,7 +99,7 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload, true)
     const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
     if (!kycResponse?.code || isStatusPending) {
-      await store.UserStore.getCashierRelatedData()
+      await store.WithDrawStore.getWithdrawData()
     }
     updateUnsavedChanges({ upi: payload.upi })
     if (isStatusPending) {

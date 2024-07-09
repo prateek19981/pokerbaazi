@@ -56,7 +56,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats_v2', 'ftd_details', 'account_detail']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats_v2', 'ftd_details']
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus()

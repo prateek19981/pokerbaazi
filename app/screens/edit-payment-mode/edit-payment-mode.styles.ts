@@ -9,14 +9,14 @@ export const makeStyles = (colors, isDark) =>
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,
     },
     ContentContainer: {
-      flex: 1
+      flex: 1,
     },
     Heading: {
       fontSize: 16,
       fontFamily: fonts.medium,
       color: isDark ? colors.palette.white : colors.palette.black,
       padding: 15,
-      paddingTop: 26
+      paddingTop: 26,
     },
     RowDirection: {
       flexDirection: 'row',
@@ -64,7 +64,7 @@ export const makeStyles = (colors, isDark) =>
       paddingVertical: 0,
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,
       borderRadius: 10,
-      opacity: 0.4
+      opacity: 0.4,
     } as ViewStyle,
     ModeTitle: {
       lineHeight: 18,
@@ -75,7 +75,7 @@ export const makeStyles = (colors, isDark) =>
       color: isDark ? colors.palette.white : colors.palette.black,
     } as TextStyle,
     NewModeCenterContainer: {
-      flex: 1
+      flex: 1,
     } as ViewStyle,
     NewModeTitle: {
       fontFamily: fonts.medium,
@@ -86,7 +86,7 @@ export const makeStyles = (colors, isDark) =>
       fontFamily: fonts.medium,
       color: colors.palette.gre7A7,
       fontSize: 12,
-      marginTop: 4
+      marginTop: 4,
     } as TextStyle,
     EditContainer: {
       padding: 10,
@@ -94,19 +94,19 @@ export const makeStyles = (colors, isDark) =>
       borderRadius: 8,
     } as ViewStyle,
     EditBankContainer: {
-      flex: 1
+      flex: 1,
     } as ViewStyle,
     WithdrawButton: {
       padding: 14,
       margin: 14,
-      marginBottom: (Device.insetBottom || 10),
+      marginBottom: Device.insetBottom || 10,
       borderRadius: 8,
       backgroundColor: colors.palette.green0F,
     } as ViewStyle,
     WithdrawButtonText: {
       color: colors.palette.white,
       fontFamily: fonts.medium,
-      fontSize: 14
+      fontSize: 14,
     } as TextStyle,
     DefaultTag: {
       paddingHorizontal: 5,
@@ -183,24 +183,24 @@ export const makeStyles = (colors, isDark) =>
     IntroducingText: {
       fontSize: 9,
       color: colors.palette.white,
-      fontFamily: fonts.medium
+      fontFamily: fonts.medium,
     } as TextStyle,
     IntroducingContainer: {
       paddingHorizontal: 5,
       padding: 2,
       borderRadius: 4,
-      marginHorizontal: 5
+      marginHorizontal: 5,
     } as ViewStyle,
     Divider: {
       backgroundColor: isDark ? colors.palette.grey373 : colors.palette.black10,
-      height: 1
+      height: 1,
     },
     TitlesContainer: {
-      flex: 1
+      flex: 1,
     } as ViewStyle,
     FetchingUpi: {
       fontSize: 10,
       color: isDark ? colors.palette.white : colors.palette.black212,
-      paddingHorizontal: 10
-    } as TextStyle
+      paddingHorizontal: 10,
+    } as TextStyle,
   })

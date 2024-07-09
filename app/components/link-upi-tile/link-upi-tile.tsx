@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect } from 'react'
 import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import UpiWhiteIcon from './assets/upi.svg'
-import UpiBlackIcon from './assets/upi-black.svg'
-import NewTagicon from './assets/new-tag-icon.svg'
 import { useTheme } from '@theme'
 import { makeStyles } from './link-upi-tile.styles'
 import { ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, withRepeat } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 import { UnderVerificationBadge } from '../under-verification-badge'
+import { SVGS } from '@assets'
 
 const ANIMATION_WIDTH = Device.screenWidth + 60
 export const LinkUpiTile = ({
@@ -67,7 +65,7 @@ export const LinkUpiTile = ({
 
       <CustomView style={styles.FlexDirectionRow}>
         <CustomView style={[styles.UpiIconContainer, UpiIconContainerStyle]}>
-          {isDark ? <UpiWhiteIcon {...upiIconWith} /> : <UpiBlackIcon {...upiIconWith} />}
+          {isDark ? <SVGS.UpiIcon {...upiIconWith} /> : <SVGS.UpiBlackIcon {...upiIconWith} />}
         </CustomView>
         {isUnderVerification && RenderContent ? (
           <CustomView style={styles.UpiHeadingContainer}>
@@ -77,7 +75,7 @@ export const LinkUpiTile = ({
           <CustomView style={styles.UpiHeadingContainer}>
             <CustomView style={styles.FlexDirectionRow}>
               <CustomText style={styles.UpiTitle}>{'UPI Withdrawals '}</CustomText>
-              <NewTagicon />
+              <SVGS.NewTagIcon />
             </CustomView>
             <CustomView style={styles.FlexDirectionRow}>
               <CustomText style={styles.UpiSubTitle}>{'Up to ₹1Lakh per transaction'}</CustomText>

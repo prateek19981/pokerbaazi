@@ -8,7 +8,9 @@ import {
   SNACKBAR_STATUS,
   bankAccountConstraints,
   bankAccountDefaultForm,
-  formReducer, ToasterPriority, ACCOUNT_PENDING_ERROR_CODES,
+  formReducer,
+  ToasterPriority,
+  ACCOUNT_PENDING_ERROR_CODES,
 } from '@constants'
 import { useStores } from '@models'
 
@@ -23,203 +25,207 @@ interface BankAccountProps {
   releaseDocument?: string
   isEditable?: boolean
   defaultFormState?: any
+  onEditFields: FunctionType
 }
 
-export const CashierBankAccount = observer(forwardRef((props: BankAccountProps, ref) => {
-  const store = useStores()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+export const CashierBankAccount = observer(
+  forwardRef((props: BankAccountProps, ref) => {
+    const store = useStores()
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
 
-  const { isEditable = false, defaultFormState, onEditFields } = props || {}
-  const { account } = store.UserStore
-  const { bankStatus: documentStatus } = account
-  const navigation = useNavigation()
+    const { isEditable = false, defaultFormState, onEditFields } = props || {}
+    const { account } = store.UserStore
+    const { bankStatus: documentStatus } = account
+    const navigation = useNavigation()
 
-  const cAccountNumberRef = useRef(null)
-  const ifscNumberRef = useRef(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const [confirmAccountError, setConfirmAccountError] = useState('')
-  const [formState, dispatch] = useReducer(formReducer, defaultFormState ?? bankAccountDefaultForm)
+    const cAccountNumberRef = useRef(null)
+    const ifscNumberRef = useRef(null)
+    const [isLoading, setIsLoading] = useState(false)
+    const [confirmAccountError, setConfirmAccountError] = useState('')
+    const [formState, dispatch] = useReducer(formReducer, defaultFormState ?? bankAccountDefaultForm)
 
-  const hasValidValues = () => {
-    let isValid = true
-    const errors = validate(bankAccountConstraints, {
-      accountNumber: formState.inputValues.accountNumber,
-      cAccountNumber: formState.inputValues.cAccountNumber,
-      ifscNumber: formState.inputValues.ifscNumber,
-    })
+    const hasValidValues = () => {
+      let isValid = true
+      const errors = validate(bankAccountConstraints, {
+        accountNumber: formState.inputValues.accountNumber,
+        cAccountNumber: formState.inputValues.cAccountNumber,
+        ifscNumber: formState.inputValues.ifscNumber,
+      })
 
-    if (errors && (errors.accountNumber || errors.cAccountNumber || errors.ifscNumber)) {
-      for (const error in errors) {
-        dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
-      }
-      isValid = false
-    }
-    return isValid
-  }
-
-  const resetForm = () => {
-    for (const key in defaultFormState.inputValues) {
-      dispatch({ value: defaultFormState.inputValues[key], errorMsg: '', input: key })
-    }
-    setConfirmAccountError('')
-  }
-
-  const onEditSubmit = async (data?: any) => {
-    Keyboard.dismiss()
-    if (!data && (!hasValidValues() || confirmAccountError)) return null
-    const { accountNumber, ifscNumber } = formState.inputValues
-    const payload = {
-      doc_type: 'bank',
-      acc_no: accountNumber,
-      ifsc_code: ifscNumber,
-      set_default: true,
-      app_instance_id: await getAppInstanceId(),
-      app_type: Device.appType,
-    }
-    setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_SUBMITTED, store.AuthStore, {
-      status: documentStatus,
-    })
-    const kycResponse = await store.UserStore.initKyc(screenId, data || payload)
-    if (kycResponse) {
-      if (kycResponse.code || kycResponse?.error) {
-        store.ToasterStore.showSnackbar(
-          {
-            status: SNACKBAR_STATUS.ERROR,
-            error: kycResponse.message,
-          },
-          { translate: false, priority: ToasterPriority.HIGH },
-        )
-        const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
-        if (isStatusPending) {
-          await store.UserStore.getCashierRelatedData()
-          navigation && navigation.goBack()
+      if (errors && (errors.accountNumber || errors.cAccountNumber || errors.ifscNumber)) {
+        for (const error in errors) {
+          dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
         }
-        return false
-      } else if (kycResponse.message) {
-        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
-        await store.UserStore.getCashierRelatedData()
-        return true
+        isValid = false
       }
-      setIsLoading(false)
-    } else {
-      setIsLoading(false)
-      return false
+      return isValid
     }
-  }
 
-  const textChangeHandler = (inputIdentifier, text) => {
-    if (!/[^a-z0-9]/gi.test(text)) {
-      dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+    const resetForm = () => {
+      for (const key in defaultFormState.inputValues) {
+        dispatch({ value: defaultFormState.inputValues[key], errorMsg: '', input: key })
+      }
+      setConfirmAccountError('')
     }
-  }
 
-  const bankAccountChangeHandler = (inputIdentifier, text) => {
-    if (!/[^0-9]/gi.test(text)) {
-      dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+    const onEditSubmit = async (data?: any) => {
+      Keyboard.dismiss()
+      if (!data && (!hasValidValues() || confirmAccountError)) return null
+      const { accountNumber, ifscNumber } = formState.inputValues
+      const payload = {
+        doc_type: 'bank',
+        acc_no: accountNumber,
+        ifsc_code: ifscNumber,
+        set_default: true,
+        app_instance_id: await getAppInstanceId(),
+        app_type: Device.appType,
+      }
+      setIsLoading(true)
+      trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_SUBMITTED, store.AuthStore, {
+        status: documentStatus,
+      })
+      const kycResponse = await store.UserStore.initKyc(screenId, data || payload)
+      if (kycResponse) {
+        if (kycResponse.code || kycResponse?.error) {
+          store.ToasterStore.showSnackbar(
+            {
+              status: SNACKBAR_STATUS.ERROR,
+              error: kycResponse.message,
+            },
+            { translate: false, priority: ToasterPriority.HIGH },
+          )
+          const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
+          if (isStatusPending) {
+            await store.WithDrawStore.getWithdrawData()
+            navigation && navigation.goBack()
+          }
+          return false
+        } else if (kycResponse.message) {
+          store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
+          await store.WithDrawStore.getWithdrawData()
+          return true
+        }
+        setIsLoading(false)
+        return false
+      } else {
+        setIsLoading(false)
+        return false
+      }
     }
-  }
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setConfirmAccountError(
-        formState.inputValues.accountNumber &&
-          formState.inputValues.cAccountNumber &&
-          formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber
-          ? 'Account number does not match'
-          : '',
-      )
-    }, 2000)
-
-    return () => {
-      clearTimeout(timer)
+    const textChangeHandler = (inputIdentifier, text) => {
+      if (!/[^a-z0-9]/gi.test(text)) {
+        dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+      }
     }
-  }, [formState.inputValues.accountNumber, formState.inputValues.cAccountNumber])
 
-  useEffect(() => {
-    onEditFields()
-  }, [formState.inputValues.accountNumber, formState.inputValues.cAccountNumber, formState.inputValues.ifscNumber])
-
-  const disableSubmit = () => {
-    let flag =
-      !formState.inputValues.accountNumber ||
-      !formState.inputValues.cAccountNumber ||
-      formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber ||
-      !formState.inputValues.ifscNumber ||
-      isLoading
-    if (isEditable) {
-      flag = flag || formState.inputValues.accountNumber === account.accountNumber
+    const bankAccountChangeHandler = (inputIdentifier, text) => {
+      if (!/[^0-9]/gi.test(text)) {
+        dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+      }
     }
-    return flag
-  }
 
-  const getContainerStyle = useCallback((error, type) => {
-    switch (type) {
-      case 'placeholder':
-        if (error) return styles.ErrorPlaceholderStyle
-        return styles.PlaceholderStyle
-      default:
-        if (error) return styles.ErrorInputContainer
-        return styles.BetterInputContainer
+    useEffect(() => {
+      const timer = setTimeout(() => {
+        setConfirmAccountError(
+          formState.inputValues.accountNumber &&
+            formState.inputValues.cAccountNumber &&
+            formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber
+            ? 'Account number does not match'
+            : '',
+        )
+      }, 2000)
+
+      return () => {
+        clearTimeout(timer)
+      }
+    }, [formState.inputValues.accountNumber, formState.inputValues.cAccountNumber])
+
+    useEffect(() => {
+      onEditFields()
+    }, [formState.inputValues.accountNumber, formState.inputValues.cAccountNumber, formState.inputValues.ifscNumber])
+
+    const disableSubmit = () => {
+      let flag =
+        !formState.inputValues.accountNumber ||
+        !formState.inputValues.cAccountNumber ||
+        formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber ||
+        !formState.inputValues.ifscNumber ||
+        isLoading
+      if (isEditable) {
+        flag = flag || formState.inputValues.accountNumber === account.accountNumber
+      }
+      return flag
     }
-  }, [])
 
-  useImperativeHandle(ref, () => ({ onEditSubmit, resetForm, disableSubmit }))
+    const getContainerStyle = useCallback((error, type) => {
+      switch (type) {
+        case 'placeholder':
+          if (error) return styles.ErrorPlaceholderStyle
+          return styles.PlaceholderStyle
+        default:
+          if (error) return styles.ErrorInputContainer
+          return styles.BetterInputContainer
+      }
+    }, [])
 
-  return (
-    <View style={styles.Container}>
-                <BetterInput
-                  placeholder={'Account Number'}
-                  value={formState.inputValues.accountNumber}
-                  returnKeyType={'next'}
-                  placeholderStyle={getContainerStyle(formState.inputValidities.accountNumber, 'placeholder')}
-                  containerStyle={getContainerStyle(formState.inputValidities.accountNumber, '')}
-                  onChangeText={bankAccountChangeHandler.bind(null, 'accountNumber')}
-                  isError={formState.inputValidities.accountNumber}
-                  errorText={formState.inputValidities.accountNumber}
-                  errorTextStyle={styles.ErrorTextStyle}
-                  onSubmitEditing={() => cAccountNumberRef.current && cAccountNumberRef.current.focus()}
-                  editable={!isLoading}
-                  maxLength={20}
-                  keyboardType='number-pad'
-                  isUnderline={false}
-                />
+    useImperativeHandle(ref, () => ({ onEditSubmit, resetForm, disableSubmit }))
 
-                <BetterInput
-                  placeholder={'Confirm Account Number'}
-                  value={formState.inputValues.cAccountNumber}
-                  returnKeyType={'next'}
-                  placeholderStyle={getContainerStyle(formState.inputValidities.cAccountNumber, 'placeholder')}
-                  containerStyle={getContainerStyle(formState.inputValidities.cAccountNumber, '')}
-                  onChangeText={bankAccountChangeHandler.bind(null, 'cAccountNumber')}
-                  isError={confirmAccountError || formState.inputValidities.cAccountNumber}
-                  errorText={confirmAccountError || formState.inputValidities.cAccountNumber}
-                  errorTextStyle={styles.ErrorTextStyle}
-                  ref={cAccountNumberRef}
-                  onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
-                  editable={!isLoading}
-                  maxLength={20}
-                  keyboardType='number-pad'
-                  isUnderline={false}
-                />
+    return (
+      <View style={styles.Container}>
+        <BetterInput
+          placeholder={'Account Number'}
+          value={formState.inputValues.accountNumber}
+          returnKeyType={'next'}
+          placeholderStyle={getContainerStyle(formState.inputValidities.accountNumber, 'placeholder')}
+          containerStyle={getContainerStyle(formState.inputValidities.accountNumber, '')}
+          onChangeText={bankAccountChangeHandler.bind(null, 'accountNumber')}
+          isError={formState.inputValidities.accountNumber}
+          errorText={formState.inputValidities.accountNumber}
+          errorTextStyle={styles.ErrorTextStyle}
+          onSubmitEditing={() => cAccountNumberRef.current && cAccountNumberRef.current.focus()}
+          editable={!isLoading}
+          maxLength={20}
+          keyboardType="number-pad"
+          isUnderline={false}
+        />
 
-                <BetterInput
-                  placeholder={'IFSC Number'}
-                  value={formState.inputValues.ifscNumber}
-                  returnKeyType={'next'}
-                  placeholderStyle={getContainerStyle(formState.inputValidities.ifscNumber, 'placeholder')}
-                  containerStyle={getContainerStyle(formState.inputValidities.ifscNumber, '')}
-                  onChangeText={textChangeHandler.bind(null, 'ifscNumber')}
-                  isError={formState.inputValidities.ifscNumber}
-                  errorText={formState.inputValidities.ifscNumber}
-                  errorTextStyle={styles.ErrorTextStyle}
-                  ref={ifscNumberRef}
-                  onSubmitEditing={() => Keyboard.dismiss()}
-                  editable={!isLoading}
-                  maxLength={11}
-                  isUnderline={false}
-                />
-    </View>
-  )
-}))
+        <BetterInput
+          placeholder={'Confirm Account Number'}
+          value={formState.inputValues.cAccountNumber}
+          returnKeyType={'next'}
+          placeholderStyle={getContainerStyle(formState.inputValidities.cAccountNumber, 'placeholder')}
+          containerStyle={getContainerStyle(formState.inputValidities.cAccountNumber, '')}
+          onChangeText={bankAccountChangeHandler.bind(null, 'cAccountNumber')}
+          isError={confirmAccountError || formState.inputValidities.cAccountNumber}
+          errorText={confirmAccountError || formState.inputValidities.cAccountNumber}
+          errorTextStyle={styles.ErrorTextStyle}
+          ref={cAccountNumberRef}
+          onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
+          editable={!isLoading}
+          maxLength={20}
+          keyboardType="number-pad"
+          isUnderline={false}
+        />
+
+        <BetterInput
+          placeholder={'IFSC Number'}
+          value={formState.inputValues.ifscNumber}
+          returnKeyType={'next'}
+          placeholderStyle={getContainerStyle(formState.inputValidities.ifscNumber, 'placeholder')}
+          containerStyle={getContainerStyle(formState.inputValidities.ifscNumber, '')}
+          onChangeText={textChangeHandler.bind(null, 'ifscNumber')}
+          isError={formState.inputValidities.ifscNumber}
+          errorText={formState.inputValidities.ifscNumber}
+          errorTextStyle={styles.ErrorTextStyle}
+          ref={ifscNumberRef}
+          onSubmitEditing={() => Keyboard.dismiss()}
+          editable={!isLoading}
+          maxLength={11}
+          isUnderline={false}
+        />
+      </View>
+    )
+  }),
+)

@@ -4,6 +4,14 @@ import { HEADER_HEIGHT } from '@components'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  LoaderContainer: {
+    zIndex: 13,
+    ...StyleSheet.absoluteFillObject,
+    paddingBottom: Device.screenHeight * 0.16,
+    elevation: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
 
   Container: {
     flex: 1,

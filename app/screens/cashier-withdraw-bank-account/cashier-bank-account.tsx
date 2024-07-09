@@ -92,7 +92,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     if (kycResponse) {
       const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
       if (isStatusPending) {
-        await store.UserStore.getCashierRelatedData()
+        await store.WithDrawStore.getWithdrawData()
       }
       if (kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })

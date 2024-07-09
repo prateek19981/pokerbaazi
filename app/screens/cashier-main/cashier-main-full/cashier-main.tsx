@@ -11,6 +11,7 @@ import {
   CustomImageSource,
   FTDBonusTileView,
   HEADER_HEIGHT,
+  LoadProgress,
   TinyCarouselReanimated,
 } from '@components'
 import {
@@ -53,6 +54,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const [rewardsTransferSuccess, setRewardsTransferSuccess] = useState(false)
 
   const [isLoading, setLoading] = useState(true)
+  const [isWithdrawDataLoading, setIsWithdrawDataLoading] = useState(false)
   const [isRefreshing, setRefreshing] = useState(false)
 
   const isInitialDataFetched = useRef(false)
@@ -273,6 +275,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             setRewards={setRewards}
             setWithdrawable={setWithdrawable}
             setRewardsTransferSuccess={setRewardsTransferSuccess}
+            setIsWithdrawDataLoading={setIsWithdrawDataLoading}
           />
         )}
         <BottomSheet
@@ -290,6 +293,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             data={isLoading && !isRefreshing ? CASHIER_LOADING_SECTIONS : CASHIER_SECTIONS}
           />
         </BottomSheet>
+        {isWithdrawDataLoading && <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>}
       </View>
     </View>
   )

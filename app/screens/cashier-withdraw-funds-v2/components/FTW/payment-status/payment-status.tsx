@@ -101,7 +101,13 @@ export const PaymentStatus: React.FunctionComponent<PaymentStatusProps> = observ
         return (
           <>
             <CustomView style={styles.LottieContainer}>
-              <CustomLottieView style={styles.LottieView} ref={lottieRef} source={Lotties.CashierPaymentSuccess} autoPlay={true} loop={false} />
+              <CustomLottieView
+                style={styles.LottieView}
+                ref={lottieRef}
+                source={Lotties.CashierPaymentSuccess}
+                autoPlay={true}
+                loop={false}
+              />
             </CustomView>
             <CustomText style={[styles.TitleStyle, styles.TitleMarginStyle]}>{` ${
               lastUpdateMode === 'bank' ? 'Bank' : 'UPI'

@@ -73,7 +73,6 @@ import ThunderBoltIcon from './thurnder-bolt-icon.svg'
 import UcoBankIcon from './uco-bank.svg'
 import UnionBankIcon from './union-bank.svg'
 import UsfbIcon from './usfb-icon.svg'
-import VerifiedIcon1 from './verified-icon1.svg'
 import VerifiedIcon from './verified-icon.svg'
 import WithdrawSummary from './withdraw-summary.svg'
 import AddCard from './add-card.svg'
@@ -152,6 +151,27 @@ import CaretRight from './caret-right.svg'
 import DownloadIcon from './download-icon.svg'
 import DownloadIconDark from './download-icon-dark.svg'
 import Info from './info-icon.svg'
+import WithdrawFeeRefundNew from './withdraw-fee-refund-new.svg'
+import NewTagIcon from './new-tag-icon.svg'
+import UpiIcon from './upi.svg'
+import UpiBlackIcon from './upi-black.svg'
+
+import AMEX from './AMEX.svg'
+import DINERS from './DINERS.svg'
+import DISCOVER from './DISCOVER.svg'
+import JCB from './JCB.svg'
+import MAESTRO from './MAESTRO.svg'
+import MASTER from './MASTER.svg'
+import RUPAY from './RUPAY.svg'
+import VISA from './VISA.svg'
+// https://web.pokerbaazicdn.com/generic/icons/VISA.svg
+// https://web.pokerbaazicdn.com/generic/icons/AMEX.svg
+// https://web.pokerbaazicdn.com/generic/icons/DINERS.svg
+// https://web.pokerbaazicdn.com/generic/icons/DISCOVER.svg
+// https://web.pokerbaazicdn.com/generic/icons/JCB.svg
+// https://web.pokerbaazicdn.com/generic/icons/MAESTRO.svg
+// https://web.pokerbaazicdn.com/generic/icons/MASTER.svg
+// https://web.pokerbaazicdn.com/generic/icons/RUPAY.svg
 
 export const SVGS = {
   ArrowLongRight,
@@ -269,7 +289,6 @@ export const SVGS = {
   UnionBankIcon,
   UsfbIcon,
   VerifiedIcon,
-  VerifiedIcon1,
   WithdrawSummary,
   PsbBankIcon,
   BankOfMaharashtraIcon,
@@ -307,5 +326,17 @@ export const SVGS = {
   DownloadIcon,
   DownloadIconDark,
   CaretRight,
+  WithdrawFeeRefundNew,
+  NewTagIcon,
+  UpiIcon,
+  UpiBlackIcon,
+  AMEX,
+  DINERS,
+  DISCOVER,
+  JCB,
+  MASTER,
+  RUPAY,
+  MAESTRO,
+  VISA,
   Info
 }

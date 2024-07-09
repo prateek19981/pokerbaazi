@@ -4,7 +4,6 @@ import { useStores } from '@models'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { useTheme } from '@theme'
 import { View } from 'react-native'
-import CopyIcon from './assets/copy-icon.svg'
 
 import { Lotties, SVGS } from '@assets'
 import {
@@ -35,7 +34,6 @@ import { useNavigation } from '@react-navigation/core'
 import {
   DATE_FORMAT,
   Device,
-  TIME_HANDS,
   TRACK_EVENTS,
   formatDate,
   getDateDiffInMilliseconds,
@@ -44,8 +42,6 @@ import {
   trackEventCleverTap,
   transformDateTime
 } from '@utils'
-
-import WithdrawFeeRefundIcon from './assets/withdraw-fee-refund.svg'
 
 import moment from 'moment'
 import { makeStyles } from './nudge-modal.styles'
@@ -325,7 +321,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
                 <View style={styles.Nudge} />
               </View>
               {isReverted ? (
-                <WithdrawFeeRefundIcon style={styles.RevertedIcon} />
+                <SVGS.WithdrawFeeRefundNew style={styles.RevertedIcon} />
               ) : (
                 <CustomLottieView
                   style={isSuccess ? styles.SuccessLottieView : styles.LottieView}
@@ -372,7 +368,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
                       <View style={styles.DepositIdContainer}>
                         <CustomText style={styles.FailedTxnID}>Transaction ID: {item?.paymentGatewayTxnId}</CustomText>
                         <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
-                          <CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+                          <SVGS.CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
                           {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
                         </CustomTouchableOpacity>
                       </View>
@@ -406,7 +402,6 @@ export const SwipeDetailModal = ({ item, hide }) => {
                 isFailed={isFailed}
                 isSuccess={isSuccess}
                 isPending={isPending}
-                status={paymentStatus?.toUpperCase()}
               />
               {transactionType === TransactionType.WITHDRAWALS &&
                 withdrawalType === WithdrawalType.NORMAL &&

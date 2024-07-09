@@ -1,10 +1,9 @@
-import { CustomImageBackground, CustomText, CustomView, Icon } from '@components'
+import { CustomImageBackground, CustomText, CustomView, Icon, DeductionLimitModal } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import React, { Fragment } from 'react'
 import { makeStyles } from './withdrawal-breakup.styles'
 import { DIALOG_STATE, WithdrawalType, isTdsDeducted } from '@constants'
-import DeductionModalSummary from '../../../nudge-modal/deduction-modal'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { getImage } from '@assets'
 
@@ -23,7 +22,7 @@ export const WithdrawalBreakup = ({ transaction }) => {
       status: DIALOG_STATE.NONE,
       header: 'accountApi.DeductionsInfoHeader',
       style: styles.SupportMailText,
-      renderCustomView: DeductionModalSummary,
+      renderCustomView: DeductionLimitModal,
     })
   }
   const taxBreakup = [

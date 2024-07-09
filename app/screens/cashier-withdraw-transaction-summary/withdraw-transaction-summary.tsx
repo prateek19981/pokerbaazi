@@ -3,22 +3,16 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { TransactionSummary } from './components/transaction-summary'
 import {
-  DIALOG_STATE,
   WITHDRAW_FINAL_TIMEOUT,
   WITHDRAW_STATUS_FINAL_POLLING_INTERVAL,
   WITHDRAW_STATUS_POLLING_INTERVAL,
   WITHDRAW_TIMEOUT,
   WithdrawPaymentStatus,
+  WithdrawStatusConfig,
 } from '@constants'
 
-import { REDIRECTION_TYPE, TRACK_EVENTS, addCommasToNumber, convertNumberToCommasKLC, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
+import { REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
 import { StackActions, useNavigation } from '@react-navigation/native'
-import { useTheme } from '@theme'
-import { makeStyles } from './withdraw-transaction-summary.styles'
-import { CustomScrollView, CustomText, CustomView } from '@components'
-import { Lotties, SVGS } from '@assets'
-
-const screenId = 'WithdrawTransactionSummary'
 
 type WithdrawStatusResponseType = {
   paymentStatus: string
@@ -37,18 +31,6 @@ type WithdrawStatusResponseType = {
   rate_of_discount_applicable: number
   process_type: string
   last_status_updated_in_secs: number
-}
-
-type WithdrawStatusType = {
-  type: WithdrawPaymentStatus
-  title: string
-  desc: string
-  lottieSource: any
-  ImageSource: any
-}
-
-type WithdrawStatusConfigType = {
-  [key: string]: WithdrawStatusType
 }
 
 const withdrawStatusInitialData: WithdrawStatusResponseType = {
@@ -70,52 +52,12 @@ const withdrawStatusInitialData: WithdrawStatusResponseType = {
   last_status_updated_in_secs: 0,
 }
 
-export const WithdrawStatusConfig: WithdrawStatusConfigType = {
-  [WithdrawPaymentStatus.PENDING]: {
-    type: WithdrawPaymentStatus.PENDING,
-    title: 'Taking longer than usual',
-    desc: 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 10 minutes, we will return the withdrawal fee to your PokerBaazi wallet.',
-    lottieSource: Lotties.CashierWithdrawTxInProgress,
-    ImageSource: '',
-  },
-  [WithdrawPaymentStatus.SUCCESS]: {
-    type: WithdrawPaymentStatus.SUCCESS,
-    title: 'Withdrawal Successful',
-    desc: '',
-    lottieSource: Lotties.CashierWithdrawTxSuccess,
-    ImageSource: '',
-  },
-  [WithdrawPaymentStatus.FAILED]: {
-    type: WithdrawPaymentStatus.FAILED,
-    title: 'Withdrawal Failed',
-    desc: '"Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account by clicking on "Edit Bank Details" given below."',
-    lottieSource: '',
-    ImageSource: SVGS.FailedIcon,
-  },
-  [WithdrawPaymentStatus.PROCESSING]: {
-    type: WithdrawPaymentStatus.PROCESSING,
-    title: 'Processing your withdrawal',
-    desc: 'This usually takes less than 10 seconds',
-    lottieSource: Lotties.CashierWithdrawTxInProgress,
-    ImageSource: '',
-  },
-  [WithdrawPaymentStatus.WITHDRAW_PLACED]: {
-    type: WithdrawPaymentStatus.WITHDRAW_PLACED,
-    title: 'Withdrawal Request Placed Successfully',
-    desc: "",
-    lottieSource: Lotties.CashierWithdrawTxSuccess,
-    ImageSource: '',
-  },
-}
-
-const withdrawPendingMessageNoFee = 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 10 minutes, please contact customer support.'
+const withdrawPendingMessageNoFee =
+  'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 10 minutes, please contact customer support.'
 
 export const WithdrawTransactionSummary = observer(() => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
   const store = useStores()
-  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, withdrawLimits, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
+  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails } = store.WithDrawStore
 
   const { account: bankDetails, personalInformation } = store.UserStore
 
@@ -242,7 +184,13 @@ export const WithdrawTransactionSummary = observer(() => {
       finalFeeRate = 0
       finalFeeAmount = 0
     }
-    return { applicableFeeRate, applicableFeeAmount, finalFeeRate, finalFeeAmount, amount: isInstantWithdraw ? instant?.amount : normal?.amount }
+    return {
+      applicableFeeRate,
+      applicableFeeAmount,
+      finalFeeRate,
+      finalFeeAmount,
+      amount: isInstantWithdraw ? instant?.amount : normal?.amount,
+    }
   }
 
   const sendEventsOnTap = (extraParams) => {
@@ -255,84 +203,6 @@ export const WithdrawTransactionSummary = observer(() => {
 
   const onBackButtonPress = () => {
     navigation.dispatch(StackActions.popToTop())
-  }
-
-  const renderLimitItem = (item, index) => {
-    const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
-    const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
-    const separator = item.coinsGeneratedMin === 0 ? "Upto " : index === withdrawLimits.length - 1 ? " & Above" : " - "
-    return (
-      <CustomView key={index} style={styles.PopUpRowView}>
-        <CustomView style={styles.PopUpFirstColumnBoxView}>
-          <CustomText style={styles.PopUpFirstColumnText}>{min}{separator}{max}</CustomText>
-        </CustomView>
-        <CustomView style={styles.PopUpSecondColumn}>
-          <CustomText style={styles.PopUpSecondColumnText}>{item.limit}</CustomText>
-        </CustomView>
-      </CustomView>
-    )
-  }
-
-  const withdrawDeductionDialogContent = store.AppStaticConfigStore?.cashierConfig?.withdrawDeductionDialogContent || {
-    subHeading: "Deductions include a withdrawal fee and TDS:",
-    withdrawalFee: "A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.",
-    instant: "__INSTANT_WITHDRAW_FEE__% of withdrawal amount. You can check your instant withdrawal limit in the table below-",
-    standard: "Currently, fee is not applicable on standard withdrawals.",
-    tds: "As per law, it is calculated @__TDS_PERCENTAGE__% of net winnings."
-  }
-
-  const renderPopUpForTransactionLimitExceed = () => {
-    return (
-      <CustomView style={styles.PopUpContent}>
-      <CustomScrollView showsVerticalScrollIndicator={false} style={styles.DeductionScrollView}>
-        <CustomView>
-          <CustomText style={styles.LeftTextStatus}>{`${withdrawDeductionDialogContent.subHeading}\n\n`}
-          <CustomText style={styles.BoldText}>{''}</CustomText>
-          {/* {` As per section 194BA of the Income Tax Act, 1961, TDS is deducted at the rate of 30% on the net winnings and deposited to the Government.\n\n`} */}
-          <CustomText style={styles.BoldText}>{'Withdrawal fee: '}</CustomText>
-          {`${withdrawDeductionDialogContent.withdrawalFee}\n\n`}
-          <CustomText style={styles.BoldText}>{'Fee structure:\n'}</CustomText>
-          <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${withdrawDeductionDialogContent.instant?.replace('__INSTANT_WITHDRAW_FEE__', instant?.rateOfFee ? String(instant?.rateOfFee) : "2.25")}`}
-          </CustomText>
-        </CustomView>
-        <CustomView style={styles.DetailsView}>
-          <CustomView style={styles.PopUpRightContent}>
-
-            <CustomView style={styles.TableView}>
-              <CustomView style={styles.PopUpRowView}>
-                <CustomView style={styles.PopUpFirstColumnHeader}>
-                  <CustomText style={styles.PopUpHeaderText}>Coins Generated</CustomText>
-                </CustomView>
-                <CustomView style={styles.PopUpSecondColumnHeader}>
-                  <CustomText style={styles.PopUpHeaderText}>Withdrawal Limit</CustomText>
-                </CustomView>
-              </CustomView>
-              {withdrawLimits && (
-                withdrawLimits.map(renderLimitItem)
-              )}
-            </CustomView>
-          </CustomView>
-        </CustomView>
-        <CustomText style={styles.LeftTextStatus}>
-          <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-          {!isCohortUser && isStandardWithdrawalChargable
-            ? `First ${normalFreeMonthlyWithdrawCount} standard withdrawals free every month, after that ${rateOfNormalWithdrawFee}% of withdrawal amount.\n\n`
-            : `${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
-          <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage ? String(tdsPercentage) : "30")}\n`}
-        </CustomText>
-      </CustomScrollView>
-      </CustomView>
-    )
-  }
-
-  const openDeductionInfo = () => {
-    store.ToasterStore.showDialogWithView({
-      id: screenId,
-      status: DIALOG_STATE.NONE,
-      header: 'accountApi.DeductionsInfoHeader',
-      style: styles.SupportMailText,
-      renderCustomView: renderPopUpForTransactionLimitExceed,
-    })
   }
 
   const withdrawBreakupDetails = getWithdrawDetails()
@@ -348,6 +218,21 @@ export const WithdrawTransactionSummary = observer(() => {
       desc: withdrawProcessingMessage,
     },
   }
+
+  const placecdInteractionDetail = withdrawStatus.type === WithdrawPaymentStatus.WITHDRAW_PLACED && {
+    title: withdrawPlacedHeadingTitle ?? `Yay! You're all set.`,
+    subtitle: withdrawPlacedHeadingSubtitle ?? 'Amount will be credited to your bank account by the end of next calendar day.',
+    time: 0,
+  }
+
+  const successInteractionDetail =
+    withdrawStatus.type === WithdrawPaymentStatus.SUCCESS
+      ? {
+          title: 'WOAH! That was quick!',
+          subtitle: 'Amount credited ',
+          time: withdrawStatusData.last_status_updated_in_secs,
+        }
+      : placecdInteractionDetail
 
   return (
     <TransactionSummary
@@ -369,32 +254,22 @@ export const WithdrawTransactionSummary = observer(() => {
               subtitle: didYouKnowFacts.length > 0 && didYouKnowFacts[rndInt],
               time: 0,
             }
-          : withdrawStatus.type === WithdrawPaymentStatus.SUCCESS
-            ? {
-                title: 'WOAH! That was quick!',
-                subtitle: 'Amount credited ',
-                time: withdrawStatusData.last_status_updated_in_secs,
-              }
-            : withdrawStatus.type === WithdrawPaymentStatus.WITHDRAW_PLACED && {
-              title: withdrawPlacedHeadingTitle ?? `Yay! You're all set.`,
-              subtitle: withdrawPlacedHeadingSubtitle ?? 'Amount will be credited to your bank account by the end of next calendar day.',
-              time: 0,
-            }
+          : successInteractionDetail
       }
       taxes={withdrawStatusData.tds_amount || tds}
       breakup={[
         {
           info: 'TDS Exempted Limit',
-          value: nonTaxableAmount
+          value: nonTaxableAmount,
         },
         {
           info: 'Taxable Amount',
-          value: taxableAmount
+          value: taxableAmount,
         },
         {
           info: `TDS on Winnings @${tdsPercentage || 30}%`,
           value: withdrawStatusData.tds_amount || tds,
-          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
+          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0,
         },
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}
@@ -412,7 +287,6 @@ export const WithdrawTransactionSummary = observer(() => {
       onPressNeedHelp={onPressNeedHelp}
       requestedAmount={intAmount}
       onBackButtonPress={onBackButtonPress}
-      openDeductionInfo={openDeductionInfo}
     />
   )
 })

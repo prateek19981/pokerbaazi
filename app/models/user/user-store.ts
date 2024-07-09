@@ -47,6 +47,12 @@ const userActions = (self) => ({
   setUpdateProfileDetailsLoading: (state: boolean) => {
     self.isUpdatingProfileDetails = state
   },
+  updateAccount: (data) => {
+    self.account = data
+  },
+  updateKycStatus: (status) => {
+    self.kycStatus = status
+  },
   updateUserDetail: (data) => {
     const {
       personalInformation,
@@ -473,11 +479,11 @@ const userActions = (self) => ({
         )
         const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
         if (isStatusPending) {
-          yield self.getCashierRelatedData()
+          yield self.rootStore.WithDrawStore.getWithdrawData()
         }
         return false
       } else if (kycResponse.message) {
-        yield self.getCashierRelatedData()
+        yield self.rootStore.WithDrawStore.getWithdrawData()
         self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
         return true
       }
