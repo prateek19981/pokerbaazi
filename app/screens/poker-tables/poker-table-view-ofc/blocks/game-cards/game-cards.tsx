@@ -581,7 +581,9 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
         // discard cards to set post board cards
         const discards = deck.current
-          .filter((card, index) => index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board)
+          // Added a condition for 'CB' when 3 users are playing during a fantasy hand.
+          // This prevents the current user's card backs from being incorrectly set to status 'discards'.
+          .filter((card, index) => (card.getCard() !== "CB" && param.discards.includes(card.getCard())) || (index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board))
           .sort((a, b) => Number(b.getVisibility()) - Number(a.getVisibility()))
 
         param.discards.forEach((value, index) => {
