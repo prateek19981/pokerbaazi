@@ -139,7 +139,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       ErrorHandler.addBreadcrumb(`PokerTableMain::OPENING_TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
 
       if (openTableIds.length) {
-        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
+        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter(table => !!table)
         store.PokerTables.setActiveTable(tables[tables.length - 1])
         handleOpenTable(tables[tables.length - 1])
       }
