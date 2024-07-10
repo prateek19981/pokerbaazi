@@ -346,7 +346,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const { maxCap = 0 } = gatewayFeeComponent || {}
   const processingFeeActuallyPaid = +((valueInNum * gatewayFeeComponent?.discFeeRate) / 100).toFixed(2)
   const processingFeeWithMaxCapCheck = processingFeeActuallyPaid > maxCap ? maxCap : processingFeeActuallyPaid
-  const netPayAmount = +(valueInNum + processingFeeWithMaxCapCheck).toFixed(2)
+  const netPayAmount = +(valueInNum + processingFeeWithMaxCapCheck).toFixed()
 
   const isCountLimitAboutToReach = availableCount - consumedCount < count && availableCount > consumedCount
   const isAmountLimitAboutToReach = available && available > consumed && (consumed / available) * 100 > limitPercentage
