@@ -145,10 +145,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
 
   const getDownloadUrl = useRef(async (referralCode = '') => {
     const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
-    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
-      '__REFERRAL_CODE__',
-      referralCode,
-    )
+    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
     const referShareCustomMetadata = {
       'redirection_type': REDIRECTION_TYPE.SCREEN,
       'redirection_url': 'GuestLoginMobileNumber',

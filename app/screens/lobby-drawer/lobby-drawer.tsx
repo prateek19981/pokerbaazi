@@ -177,10 +177,10 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             <CustomTouchableOpacity
               testID={'lobby-drawer-winners'}
               style={styles.Button}
-              onPress={() => onPressNavigateToScreen('Referral')}
+              onPress={() => onPressNavigateToScreen('ReferralStack')}
             >
               <Icon name={'refer-friends-outline'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>Invite & Earn</CustomText>
+              <CustomText style={styles.MenuItemText}>Refer A Friend</CustomText>
             </CustomTouchableOpacity>
           )}
           {

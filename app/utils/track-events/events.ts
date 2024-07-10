@@ -530,6 +530,20 @@ export const TRACK_EVENTS = {
 
   TRANSFER_WINNINGS_CLICKED: 'transfer_winnings_clicked',
 
+
+  //RAF 2.0
+  RAF_PRIVATE_TABLE_BANNER_CLICKED: 'raf_private_table_banner_clicked',
+  RAF_LANG_CHANGED: 'raf_lang_changed',
+  RAF_PLAY_NOW_BUTTON_CLICKED: 'raf_play_now_button_clicked',
+  RAF_TOTAL_EARNINGS_CLICKED: 'raf_total_earnings_clicked',
+  RAF_REMIND_BUTTON: 'raf_remind_button',
+  RAF_QUESTIONS_MARK_CLICKED:'raf_questions_mark_clicked',
+  RAF_FAQ_CLICKED: 'raf_faq_clicked',
+  RAF_BOTTOM_SHEET_CLICKED_REFREE: 'raf_bottom_sheet_clicked_refree',
+  RAF_BOTTOM_SHEET_CLICKED_REFERRER: 'raf_bottom_sheet_clicked_referrer',
+  RAF_REFERER_TAB_CLICKED: 'raf_referer_tab_clicked',
+  RAF_BLOCKED_SCREEN: 'raf_blocked_screen',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

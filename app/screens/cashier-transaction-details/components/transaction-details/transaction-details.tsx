@@ -58,7 +58,7 @@ export const TransactionDetails = (props) => {
 
   const showCashBreakup =
     (statusConfig.showCashBreakup || transactionDetails.subTypeKey === TransactionType.CASHBACK) &&
-    (transactionDetails.coinsMade || transactionDetails.adjustedCashBack || transactionDetails.lbWinnings || transactionDetails.cashBack)
+    (transactionDetails.coinsMade || transactionDetails.adjustedCashBack || transactionDetails.lbWinnings || transactionDetails.cashBack || !!transactionDetails.rafType)
   const isTourneyRefund =
     transactionType === TransactionType.TOURNEY_WIN_REFUND || transactionDetails.subTypeKey === TransactionType.TOURNEY_WIN_REFUND
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined

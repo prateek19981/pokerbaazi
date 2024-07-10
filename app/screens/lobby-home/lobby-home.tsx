@@ -55,6 +55,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const branchUnsubscribe = useRef<any>(null)
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
+    await store.ReferralStore.fetchRefreeReferrerInfo()
     store.CashierStore.getCashierData(false, false)
     const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats_v2', 'ftd_details']
     if (!isInitialDataFetched) {
@@ -75,6 +76,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     const appInstanceId = await getAppInstanceId()
     if (store.UserStore.personalInformation?.appInstanceId !== appInstanceId) {
       await store.UserStore.updateAppInstanceId({ app_instance_id: appInstanceId })
+    }
+
+    if (!store.ReferralStore.isModalSeenToday()) {
+      await store.ReferralStore.fetchRefreeReferrerEarning()
     }
   }
 

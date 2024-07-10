@@ -86,10 +86,7 @@ const dashText = Array(Math.round(Device.screenWidth / 5)).fill(0).map(() => ('-
 const getDownloadUrl = async (referralCode = '', extraParams: any ) => {
 
   const referLinkTitle = translate(`splashThePot.referLinkTitle`)
-  const referLinkDescription = translate(`splashThePot.referLinkDescription`).replace(
-    '__REFERRAL_CODE__',
-    referralCode,
-  )
+  const referLinkDescription = translate(`splashThePot.referLinkDescription`)
   const referShareCustomMetadata = {
     redirection_type: REDIRECTION_TYPE.SCREEN,
     redirection_url: 'GuestLoginMobileNumber',

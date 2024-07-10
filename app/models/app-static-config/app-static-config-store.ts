@@ -74,6 +74,7 @@ import { appReviewConfig } from './app-review-config'
 import { raiseABugConfig } from './raise-a-bug-config'
 import { splashThePotConfig } from './splash-the-pot-config'
 import { parseBool } from '@baazi-games/js-common-utils'
+import { rafConfig } from './raf-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -146,7 +147,8 @@ export const AppStaticConfigData = {
   ofcGameConfig,
   ofcRewardsConfig,
   raiseABugConfig,
-  splashThePotConfig
+  splashThePotConfig,
+  rafConfig,
 }
 
 export enum AppTheme {
@@ -333,6 +335,7 @@ export const AppStaticConfigModel = types
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
     raiseABugConfig: types.frozen<any>(AppStaticConfigData.raiseABugConfig),
+    rafConfig: types.frozen<any>(AppStaticConfigData.rafConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),

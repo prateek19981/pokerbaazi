@@ -243,6 +243,9 @@ export const AllImages = [
   'image_kyc_gallery_icon',
   'image_kyc_files_icon',
   'image_kyc_documents_icon',
+
+  //RAF
+  'image_raf_info_banner'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -296,13 +299,7 @@ const getImageResource = (key: ImageType) => {
     case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
     case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
 
-    case 'outs_drawing_dead_icon':
-      return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
-    case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))
-    case 'table_switch_active_ofc': return getSource(require('./poker-table/table-switch-active-ofc.webp'))
-    case 'table_switch_normal': return getSource(require('./poker-table/table-switch-normal.webp'))
-    case 'table_switch_normal_ofc': return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
-
+    case 'outs_drawing_dead_icon': return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
     case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
     case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
     case 'ofc_cell_badge_ready': return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
@@ -494,7 +491,9 @@ const getImageResource = (key: ImageType) => {
     case 'image_kyc_unchecked_icon': return getSource(require('./kyc/checkbox-unchecked.webp'))
     case 'image_kyc_gallery_icon': return getSource(require('./kyc/gallery.webp'))
     case 'image_kyc_files_icon': return getSource(require('./kyc/files.webp'))
-    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))
+    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))    
+    case 'image_raf_info_banner': return getSource(require('./refer-a-friend/raf-info-banner.webp'))
+    
     default: return null
   }
 }

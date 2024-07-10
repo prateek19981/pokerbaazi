@@ -6,7 +6,7 @@ import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
 import * as styles from '../app-navigator/app-navigator.styles'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { FooterTabsMain, POKER_TV_TABS } from '@constants'
+import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 import {
@@ -24,6 +24,7 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
+  ReferralRewardPopupModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -40,7 +41,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
       return (<LobbyTabs.Screen key={tabItem.name} name="Home" component={Screens.LobbyHome} options={{ ...getTabOptions(FooterTabsMain.Home, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'Referral': {
-      return (<LobbyTabs.Screen key={tabItem.name} name="Referral" component={Screens.Referral} options={{ ...getTabOptions(FooterTabsMain.Referral, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
+      return (<LobbyTabs.Screen key={tabItem.name} name="Referral" component={Screens.ReferAFriend} initialParams={RAF_FROM_BOTTOM_TABS} options={{ ...getTabOptions(FooterTabsMain.Referral, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'MyCareerTab': {
       return (<LobbyTabs.Screen key={tabItem.name} name="MyCareerTab" component={Screens.LobbyGameProfile} options={{ ...getTabOptions(FooterTabsMain.Career, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
@@ -116,6 +117,7 @@ const AppModals = observer(() => {
       {
         isBiometricVerified ? (
           <>
+            <ReferralRewardPopupModal />
             <BannerModal />
             <BonusModal/>
             <PersonalisedTargetsBottomModal />
@@ -209,7 +211,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="TourneySatelliteListing" getComponent={() => Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomePracticeGames" getComponent={() => Screens.HomePracticeGames} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeTourneyRegistered" getComponent={() => Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="Referral" getComponent={() => Screens.Referral} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="ReferralStack" getComponent={() => Screens.ReferAFriend} initialParams={RAF_FROM_OTHER_NAVIGATION} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCash" getComponent={() => Screens.CashierAddCash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierOffers" getComponent={() => Screens.CashierOffers} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactions" getComponent={() => Screens.CashierTransactions} options={styles.mainScreenConfig} />
@@ -293,6 +295,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="RaiseABug" getComponent={() => getScreen('RaiseABug')} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name='SplashHandSection' component={Screens.SplashHandSection} options={styles.mainScreenConfig}/>
 
+          <LobbyStack.Screen name="RAFWithoutReferral" component={Screens.RAFWithoutReferral} options={styles.mainScreenConfig} />
           {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled ? (
             <LobbyStack.Screen name="LobbyWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />
           ) : null}

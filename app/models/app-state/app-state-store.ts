@@ -416,6 +416,10 @@ const appStateActions = (self: any) => ({
 })
 
 const appStateViews = (self: any) => ({
+  get isAppLanguageEnglish () {
+    return self.appLanguage === AppLanguage.ENGLISH
+  },
+
   get isM0M3User() {
     return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
   },

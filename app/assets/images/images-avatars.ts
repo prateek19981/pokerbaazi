@@ -1,6 +1,7 @@
 import { getSource } from '@baazi-games/rn-utils-images'
 
 export const AllAvatarImages = [
+  'none',
   'image_avatar_1',
   'image_avatar_2',
   'image_avatar_3',
@@ -40,6 +41,7 @@ export const isValidAvatarImageType = (x: any): x is AvatarImageType => AllAvata
 
 const getAvatarResource = (key: AvatarImageType) => {
   switch (key) {
+    case 'none' : return getSource(require('../../components/icon-avatar/assets/avatar-1.webp'))
     case 'image_avatar_1': return getSource(require('../../components/icon-avatar/assets/avatar-1.webp'))
     case 'image_avatar_2': return getSource(require('../../components/icon-avatar/assets/avatar-2.webp'))
     case 'image_avatar_3': return getSource(require('../../components/icon-avatar/assets/avatar-3.webp'))

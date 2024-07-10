@@ -30,15 +30,11 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const referShareMessage = translate(
     store.AppStateStore.appLanguage === AppLanguage.HINDI ? 'inviteAndEarn.referShareMessageHindiWhatsApp' : `inviteAndEarn.referShareMessageWhatsApp`,
   )
-    .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
   const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
-  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  )
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
   const referShareCustomMetadata = {
     'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'GuestLoginMobileNumber',

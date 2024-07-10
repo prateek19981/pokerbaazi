@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { ImageBackground, View } from 'react-native'
 
 import { useTheme } from '@theme'
@@ -8,6 +8,7 @@ import { CustomLottieView } from '../custom-lottie-view/custom-lottie-view'
 
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 import { makeStyles } from './generic-error-lottie.styles'
+import { Logger } from '@services'
 
 export const GenericErrorLottie = (props:GenericErrorLottieStateProps) => {
   const {
@@ -29,13 +30,22 @@ export const GenericErrorLottie = (props:GenericErrorLottieStateProps) => {
     buttonStyle = {},
     lottieStyle = {},
     actionTextStyle = {},
-    titleStyle = {}
+    titleStyle = {},
+    onMount = null
   } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const ContainerView = backgroundImage ? ImageBackground : View
+
+  useEffect(()=>{
+    try{
+      onMount && onMount?.()
+    }catch(e) {
+      Logger.log('GenericErrorLottie Mount callback error:' ,JSON.stringify(e))
+    }
+  }, [])
 
   return (
     <ContainerView source={backgroundImage} style={[styles.Container, containerStyle]}>

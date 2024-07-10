@@ -562,6 +562,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.MissionsStore.clearMissionsData()
       self.rootStore.AppInboxStore.resetStore()
       self.rootStore.RaiseABugStore.resetStore()
+      self.rootStore.ReferralStore.clearStore()
       self.rootStore.PokerTables.clearPlayerNotes()
     } catch (error) {
       Logger.log(error)

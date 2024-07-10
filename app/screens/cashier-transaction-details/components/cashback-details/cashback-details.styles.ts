@@ -101,4 +101,32 @@ export const makeStyles = (colors: any) =>
     MarginTop: {
       marginTop: -7,
     } as ViewStyle,
+
+    BonusRewardDetailsContainer: {
+      borderRadius: 8,
+      marginHorizontal: 16,
+      borderWidth: 0.5,
+      borderColor: colors.palette.yellow46,
+      backgroundColor: colors.palette.yellowF3,
+    },
+
+    RAFDetails: {
+      color: colors.palette.grey373,
+      lineHeight: 18,
+      fontSize: 12,
+      fontFamily: fonts.medium,
+      textAlign: 'center'
+    },
+
+    BonusRewardDetails: {
+      padding: 16,
+      alignItems: 'center',
+    },
+    Separator: {
+      marginTop: 24,
+      backgroundColor: colors.palette.greyF2,
+      height: 1,
+      width: '100%',
+    },
+
   })

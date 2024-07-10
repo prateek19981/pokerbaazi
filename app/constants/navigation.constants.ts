@@ -118,7 +118,7 @@ export const FooterTabsMain: TabItemsData = {
   Referral: {
     iconActive: 'footer-refer-active',
     iconInactive: 'footer-refer-inactive',
-    label: 'Invite & Earn',
+    label: 'Refer A Friend',
     key: 'referral',
     isLottie: true,
     lottieLight: Lotties.FooterRefer,

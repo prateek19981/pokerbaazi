@@ -15,6 +15,14 @@ export const makeStyles = (colors: any) =>
       backgroundColor: colors.palette.yellowF3,
     },
 
+    RAFDetails: {
+      color: colors.palette.grey373,
+      lineHeight: 18,
+      fontSize: 12,
+      fontFamily: fonts.medium,
+      textAlign: 'center'
+    },
+
     RewardDeatilsBg: {
       borderColor: colors.palette.brown7C,
       backgroundColor: colors.palette.whiteCF0,
@@ -69,5 +77,12 @@ export const makeStyles = (colors: any) =>
 
     MarginTop: {
       marginTop: -7
+    },
+
+    Separator: {
+      marginTop: 24,
+      backgroundColor: colors.palette.greyF2,
+      height: 1,
+      width: '100%',
     },
   })

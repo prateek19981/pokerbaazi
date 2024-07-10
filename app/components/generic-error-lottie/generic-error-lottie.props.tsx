@@ -20,4 +20,5 @@ export interface GenericErrorLottieStateProps {
   lottieStyle?: ViewStyle
   actionTextStyle?: TextStyle
   titleStyle?: TextStyle
+  onMount?: () => void
 }

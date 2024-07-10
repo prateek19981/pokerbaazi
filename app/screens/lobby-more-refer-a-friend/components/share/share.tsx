@@ -11,14 +11,10 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
   const referShareMessage = translate(
     store.AppStateStore.appLanguage === AppLanguage.HINDI ? 'inviteAndEarn.referShareMessageHindiMoreOption' : `inviteAndEarn.referShareMessageMoreOption`,
   )
-    .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
-  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  )
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
   const referShareCustomMetadata = {
     redirection_type: REDIRECTION_TYPE.SCREEN,
     redirection_url: 'GuestLoginMobileNumber',

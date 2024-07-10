@@ -16,6 +16,7 @@ export const BonusRewardDetails = (props) => {
   const subTypeKey = transactionDetails.subTypeKey || transactionType
   const source = transaction.bonusSource || transactionDetails.subType
   const depositAmount = transactionDetails.depositAmount
+  const { userName, bonusPercentage, rafType } = transactionDetails
 
   const getDetails = () => {
     if (subTypeKey === BONUS_REWARD_SUB_TYPES.PERSONAL) {
@@ -44,6 +45,12 @@ export const BonusRewardDetails = (props) => {
           amountSubText={cashierTransactionListItemData.amountSubText}
           amountType={cashierTransactionListItemData.amountType}
         />
+        {!!rafType && !!bonusPercentage && <>
+          <CustomView style={[styles.BonusRewardDetailsContainer, styles.BonusRewardDetails]}>
+            <CustomText style={styles.RAFDetails}>{transactionType === TransactionType.BONUS ? 'Bonus' : 'Reward'}{rafType === 'weekly' ? ` received at __BONUS_PERCENTAGE__% reward criteria from @__USER_NAME__ last week's gameplay`.replace('__BONUS_PERCENTAGE__', bonusPercentage).replace('__USER_NAME__', userName) : ' received at __BONUS_PERCENTAGE__% reward criteria'.replace('__BONUS_PERCENTAGE__', bonusPercentage)}</CustomText>
+          </CustomView>
+          <CustomView style={styles.Separator} />
+        </>}
         {!!details && (
           <CustomView style={[styles.BonusRewardDetailsContainer, isReward && styles.RewardDeatilsBg]}>
             <CustomView style={styles.BonusRewardDetails}>

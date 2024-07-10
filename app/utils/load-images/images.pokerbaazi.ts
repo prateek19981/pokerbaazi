@@ -113,6 +113,17 @@ export const remoteImages = {
   'money_maker_banner': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/money-maker/money-maker-banner.webp`),
 
   'image_leaderboard_coming_soon': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/leaderboard/leaderboard-coming-soon.webp`),
+
+  //RAF 2.0
+
+  'image_friends': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/friends.webp`),
+  'image_active_referrals': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/active-referrals.webp`),
+  'image_rewards_banner': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/rewards-banner.webp`),
+  'image_fr_band': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/fr-band.webp`),
+  'image_daily_reward_refree': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/daily-reward-refree.webp`),
+  'image_reward_refree': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/reward-refree.webp`),
+  'image_expired_referrals': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/expired-referrals.webp`),
+  'image_private_banner':  getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`),
 }
 
 export const images = {
@@ -363,6 +374,9 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp')),
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_footer_referral_icon': getSource(require('../../components/navigation/icon-footer-tab/assets/footer-refer-icon.webp')),
+  'image_referral_empty_screen': getSource(require('../../components/referral-reward-popup-modal/assets/refer-and-earn-empty-screen.webp')),
+  'image_referral_popup_modal': getSource(require('../../components/referral-reward-popup-modal/assets/refer-and-earn-popup-modal.webp')),
+  'image_star_icon': getSource(require('../../components/referral-reward-popup-modal/assets/star.webp')),
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
@@ -832,4 +846,19 @@ export const images = {
   'image_success_icon': getSource(require('../../screens/raise-a-bug/assets/success.webp')),
   'image_failed_icon': getSource(require('../../screens/raise-a-bug/assets/error.webp')),
   'image_warning_icon': getSource(require('../../screens/raise-a-bug/assets/warning.webp')),
+  
+  // refer a friend
+  'image_reward_icon': getSource(require('../../screens/raf-with-referral/assets/reward-icon.webp')),
+  'image_clock_icon': getSource(require('../../screens/raf-with-referral/assets/clock.webp')),
+  'image_cash_icon': getSource(require('../../screens/raf-with-referral/assets/cash.webp')),
+  'image_whatsapp': getSource(require('../../screens/raf-with-referral/assets/whatsapp.webp')),
+  'image_blue_share': getSource(require('../../screens/raf-with-referral/assets/share.webp')),
+  'image_white_share': getSource(require('../../screens/raf-with-referral/assets/share-white.webp')),
+  'image_connector': getSource(require('../../screens/raf-with-referral/assets/connector.webp')),
+  'image_player_single': getSource(require('../../screens/raf-without-referral/assets/player.webp')),
+  'image_player_two': getSource(require('../../screens/raf-without-referral/assets/player-two.webp')),
+  'image_player_three': getSource(require('../../screens/raf-without-referral/assets/player-three.webp')),
+  'image_player_multi': getSource(require('../../screens/raf-without-referral/assets/player-multi.webp')),
+  'image_down_arrow': getSource(require('../../screens/raf-without-referral/assets/down-arrow.webp'))
+  
 }

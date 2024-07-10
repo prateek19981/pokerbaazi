@@ -27,7 +27,7 @@ import { ResponsibleGamingModel } from '../responsible-gaming'
 import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
-import { ReferralModel, ReferralData } from '../referral'
+import { ReferralModel } from '../referral'
 import { WithdrawModel } from '../withdraw'
 import { ToasterModel } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
@@ -127,7 +127,7 @@ const rootStoreProps = {
 
   WalletTransactionStore: types.optional(WalletTransactionModel, {}),
   LeaderboardStore: types.optional(LeaderboardModel, {}),
-  ReferralStore: types.optional(ReferralModel, ReferralData),
+  ReferralStore: types.optional(ReferralModel, {}),
   WithDrawStore: types.optional(WithdrawModel, {}),
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),

@@ -166,3 +166,9 @@ export * from './outage-nudge'
 export * from './reanimated-slots'
 export * from './deduction-limit-modal'
 export * from './under-verification-badge'
+export * from './double-decker-card'
+
+// Referral component
+
+export * from './referral-reward-popup-modal'
+export * from './tooltip-with-bottomsheet'
