@@ -55,21 +55,13 @@ const AoFAdvanceActionButtons = memo((props: IAoFAdvanceActionButtonsProps) => {
 
   const { selectedKey, advanceActionRequest, actionButtonPositionStyle } = props
 
-  const onAofAllinPress = useRef(() => {
-    advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.ALL_IN)
-  }).current
-
-  const onAofFoldPress = useRef(() => {
-    advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.FOLD)
-  }).current
-
   return (
     <Reanimated.View style={[styles.Container, actionButtonPositionStyle]}>
       <View style={styles.AOFButtonContainer}>
         <CheckboxButtonGlow
           isChecked={NEW_SERVER_ADVANCE_OPTIONS.FOLD.key === selectedKey}
           title={NEW_SERVER_ADVANCE_OPTIONS.FOLD.title}
-          onPress={onAofFoldPress}
+          onPress={() => advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.FOLD)}
           containerStyle={styles.AOFCheckbox}
         />
       </View>
@@ -77,7 +69,7 @@ const AoFAdvanceActionButtons = memo((props: IAoFAdvanceActionButtonsProps) => {
         <CheckboxButtonGlow
           isChecked={NEW_SERVER_ADVANCE_OPTIONS.ALL_IN.key === selectedKey}
           title={NEW_SERVER_ADVANCE_OPTIONS.ALL_IN.title}
-          onPress={onAofAllinPress}
+          onPress={() => advanceActionRequest(NEW_SERVER_ADVANCE_OPTIONS.ALL_IN)}
           containerStyle={styles.AOFCheckbox}
         />
       </View>
