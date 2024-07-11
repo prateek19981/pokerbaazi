@@ -26,18 +26,13 @@ export const coreEnv = {
   TRANSACTION_API: 'https://nxtgenapiqa.alphabetabox.com/txn',
   ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
-  SUPPORT_PRE_LOGIN: 'https://mobile.alphabetabox.com/static-web/faq-guest-pre-login.html',
 
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
-  FAQ_GST: 'https://staticwebtest.alphabetabox.com/faqgst',
 
   // Remote Assets URL
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',
   REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-test',
-
-  // Responsible Gaming Url
-  RESPONSIBLE_GAMING_URL: "https://devnewweb.alphabetabox.com/responsible-gaming",
 
   // Juspay configuration
   JUSPAY_CONFIG: {
@@ -125,15 +120,11 @@ export const coreEnv = {
 
   // M-SITE PAGES
   POKER_SHOTS_URL: "https://pokershots-ui-pb-qa.alphabetabox.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
-  TOURNAMENT_SCHEDULE: 'https://staticwebtest.alphabetabox.com/tschedule',
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://nxtgenapiqa.alphabetabox.com/promotion/v1/leaderboard/pusher/auth'
   },
-
-  // M-SITE PAGES
-  BALANCE_MECHANICS: 'https://staticwebtest.alphabetabox.com/depositwithdrawfaq',
 
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
 

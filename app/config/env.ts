@@ -58,7 +58,6 @@ export default {
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://msite.pokerbaazi.com/depositwithdrawfaq',
   HOW_TO_PLAY_POKER: 'https://msite.pokerbaazi.com/howtoplay',
-  APT_SPECIAL_SERIES: 'https://msite.pokerbaazi.com/aptindia',
   BAAZI_FAIR_PLAY: 'https://msite.pokerbaazi.com/fairplay',
   SATELLITE_EXPLANATION: 'https://msite.pokerbaazi.com/satelite',
   FTD_BONUS_DETAILS: 'https://msite.pokerbaazi.com/ftdbonus',
@@ -66,12 +65,15 @@ export default {
   LEADERBOARD_COIN_MSITE: 'https://msite.pokerbaazi.com/coinsdetail',
   TOURNAMENT_SCHEDULE: 'https://msite.pokerbaazi.com/tschedule',
   FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
-
   FAQ: 'https://msite.pokerbaazi.com/helpdesk',
   HELP_DESK: 'https://msite.pokerbaazi.com/helpdesk',
   CHAT_WITH_US: 'https://msite.pokerbaazi.com/helpdesk',
-  CHAT_BOT_URL: 'https://mobile.alphabetabox.com/static-web/faq-test.html?username=__USERNAME__&auth_id=__AUTH_ID__&auth_code=__AUTH_CODE__&mobile_no=__MOBILE__&email=__EMAIL__',
   DEPOSIT_SUCCESS_EVENT_URL: 'https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=__DEPOSIT_AMOUNT__&transaction_id=__TRANSACTION_ID__&is_ftd=__IS_FTD__',
+  OFC_REWARDS_FAQ: "https://msite.pokerbaazi.com/ofcrewardfaq",
+  CASHIER_FAQ_MSITE: 'https://msite.pokerbaazi.com/faqdeposit',
+  SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
+  AOF_FAQ: 'https://msite.pokerbaazi.com/allinfold',
+  HOW_TO_PLAY_SNG: 'https://msite.pokerbaazi.com/sitandgo',
 
   // WEBSITE PAGES
   TDS_POLICY: 'https://www.pokerbaazi.com/tds-policy?type=app',
@@ -87,12 +89,6 @@ export default {
   TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
   RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
-  OFC_REWARDS_FAQ: "https://msite.pokerbaazi.com/ofcrewardfaq",
-  CASHIER_FAQ_MSITE: 'https://mobile.pokerbaazi.com/static-web/faq-deposit.html',
-
-  SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
-  AOF_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
-  FAST_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',
 
   // Poker Practice App
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',
@@ -100,9 +96,6 @@ export default {
 
   // App Status Page
   SYSTEM_STATUS_URL: 'https://statuspage.pokerbaazi.com',
-
-  // APP DEEP-LINKS
-  HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',
 
   // Poker School App
   TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',

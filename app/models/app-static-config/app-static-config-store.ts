@@ -15,7 +15,6 @@ import { homeFaqConfig } from './static-home-faq-config'
 import { cashierConfig } from './static-cashier-config'
 import { registerScreenConfig } from './static-auth-config'
 import { socialMediaConfig } from './social-media-config'
-import { mainBannersDefault } from './static-banners-config'
 import { homeConfig } from './static-home-config'
 import { appInboxConfig } from './app-inbox-config'
 import { apiErrorConfig } from './static-api-error-config'
@@ -108,7 +107,6 @@ export const AppStaticConfigData = {
   leaderboardConfig,
   learnVideoConfig,
   loaderConfig,
-  mainBannersDefault,
   missionsConfig,
   moreConfig,
   myCareerConfig,
@@ -402,7 +400,6 @@ export const AppStaticConfigModel = types
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
-    mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
