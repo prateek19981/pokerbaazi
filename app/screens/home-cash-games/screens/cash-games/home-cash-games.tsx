@@ -117,13 +117,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
+
   useEffect(() => {
-    (async () => {
-      await delay(200)
-      await GameLobbyUtils.fetchCashListing(false, store, gameListType)
-      setFetchingData(false)
-    }) ()
-  }, [store.HomeCashGamesGroupsStore.isOGEListingEnabled, store.HomeOpenFaceGroupsStore.isOFCOGEEnabled, gameListType])
+    if (isFocused) {
+      (async () => {
+        await delay(200)
+        await GameLobbyUtils.fetchCashListing(false, store, gameListType)
+        setFetchingData(false)
+      }) ()
+    }
+  }, [isFocused, store.HomeCashGamesGroupsStore.isOGEListingEnabled, store.HomeOpenFaceGroupsStore.isOFCOGEEnabled, gameListType])
 
   useEffect(() => {
     if (Device.isFree) {
