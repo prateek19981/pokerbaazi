@@ -19,12 +19,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     borderRadius: 5 * Device.tableScale,
+    overflow: 'hidden',
+  } as ViewStyle,
+
+  PositionLeft: {
+    transform: [
+      { translateY: GAME_BUTTON_POSITION_DEFAULT.y },
+      { translateX: GAME_BUTTON_POSITION_DEFAULT.x - BUTTON_SHIFT }
+    ],
+  },
+
+  PositionRight: {
     transform: [
       { translateY: GAME_BUTTON_POSITION_DEFAULT.y },
       { translateX: GAME_BUTTON_POSITION_DEFAULT.x + BUTTON_SHIFT }
     ],
-    overflow: 'hidden',
-  } as ViewStyle,
+  },
 
   ContainerGradient: {
     width: WIDTH,

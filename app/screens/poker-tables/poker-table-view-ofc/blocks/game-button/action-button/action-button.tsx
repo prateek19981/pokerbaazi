@@ -11,12 +11,17 @@ const GRADIENT_LOCATIONS = [0, 1]
 export interface OFCActionButtonProps {
   title: string
   onPress: () => void
+  showButtonOnLeft?: boolean
 }
 
 const OFCActionButton = memo((props: OFCActionButtonProps) => {
-  const { title, onPress } = props
+  const { title, onPress, showButtonOnLeft = false } = props
   return (
-    <CustomTouchableOpacity style={styles.Container} onPress={onPress} hitSlop={styles.HitSlop}>
+    <CustomTouchableOpacity
+      style={[styles.Container, showButtonOnLeft ? styles.PositionLeft : styles.PositionRight]}
+      onPress={onPress}
+      hitSlop={styles.HitSlop}
+    >
       <CustomLinearGradient
         colors={GRADIENT_COLORS}
         locations={GRADIENT_LOCATIONS}

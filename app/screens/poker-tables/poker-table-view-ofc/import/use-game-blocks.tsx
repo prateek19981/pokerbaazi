@@ -43,7 +43,6 @@ import {
   GameWinners,
   GameWinnersRef,
   IGameCardTrackerClientRef,
-  PlayerButtonType,
 } from '../blocks'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { GameModals } from './use-game-modals'
@@ -214,9 +213,8 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
       blocks.button.current?.setShowHideConfirmButton(true)
     } else {
       blocks.button.current?.setShowHideConfirmButton(false)
-      blocks.button.current?.setButtonType(PlayerButtonType.None)
+      blocks.button.current?.hideAllButtons()
     }
-    showCardSelectButtons()
   }).current
 
   const dragBeginCallback = useRef(() => {

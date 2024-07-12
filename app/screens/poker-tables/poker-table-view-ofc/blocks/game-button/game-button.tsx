@@ -14,82 +14,55 @@ export interface GameButtonProps {
   onConfirm: () => void
 }
 
-export enum PlayerButtonType {
-  Ready = 'READY',
-  Returned = 'RETURNED',
-  None = 'NONE',
-}
-
 export interface GameButtonRef {
-  getVisibility?: () => boolean
   getConfirmButtonVisibility?: () => boolean
-  setButtonType(status?: PlayerButtonType): void
   setShowHideConfirmButton(status: boolean): void
-  getButtonType(): PlayerButtonType
+  setShowHideJoinBackButton(status: boolean): void
+  setShowHideReadyButton(status: boolean): void
+  getJoinBackButtonVisibility(): boolean
+  hideAllButtons(): void
 }
-
-interface IBadge {
-  value: PlayerButtonType
-  title: string
-}
-
-const DEFAULT_BUTTON_TYPE: IBadge = { value: PlayerButtonType.None, title: '' }
-
-const badges: IBadge[] = [
-  { value: PlayerButtonType.Ready, title: 'Ready' },
-  { value: PlayerButtonType.Returned, title: 'Join Back' },
-  { ...DEFAULT_BUTTON_TYPE },
-]
 
 const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRef<GameButtonRef>) => {
   const { table, onReady, onReturned, onConfirm } = props
-  const [buttonData, setButtonData] = useState<IBadge>(DEFAULT_BUTTON_TYPE)
   const [showConfirmButton, setShowConfirmButton] = useState(false)
+  const [showReadyButton, setShowReadyButton] = useState(true)
+  const [showJoinBackButton, setShowJoinBackButton] = useState(false)
   const store = useStores()
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
-    try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+  const play = useCallback(
+    async (sound: SoundType, force = false) => {
+      try {
+        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          await AudioPlayer.playSound(sound, force)
+        }
+      } catch (err) {
+        ErrorHandler.log(`Cannot play sound: ${err}`)
       }
-    } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
-    }
-  }, [table])
+    },
+    [table],
+  )
 
-  const onPress = useCallback(() => {
-    const userSeatId = table.connector.gameState.userSeatId
-    switch (buttonData.value) {
-      case PlayerButtonType.Ready:
-        return onReady(userSeatId)
-      case PlayerButtonType.Returned:
-        return onReturned(userSeatId)
-      default:
-        return null
-    }
-  }, [buttonData.value])
+  const onPressJoinBack = useCallback(() => {
+    onReturned(table.connector.gameState.userSeatId)
+  }, [])
+
+  const onPressReadyButton = useCallback(() => {
+    onReady(table.connector.gameState.userSeatId)
+  }, [])
 
   const onPressConfirmButton = useCallback(() => {
     play('ofcSend')
     onConfirm()
   }, [])
 
-  const getButtonType = useCallback(() => {
-    return buttonData.value
-  }, [buttonData])
+  const getJoinBackButtonVisibility = useCallback(() => {
+    return showJoinBackButton
+  }, [showJoinBackButton])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
-    getVisibility: () => {
-      return !!buttonData.title
-    },
-    getButtonType,
-    setButtonType: (type = PlayerButtonType.None) => {
-      if (type !== buttonData.value) {
-        const badge = badges.find(val => val.value === type)
-        setButtonData(badge)
-      }
-    },
+    getJoinBackButtonVisibility,
     getConfirmButtonVisibility: () => {
       return showConfirmButton
     },
@@ -97,17 +70,35 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
       if (status !== showConfirmButton) {
         setShowConfirmButton(status)
       }
+    },
+    setShowHideJoinBackButton: (status: boolean) => {
+      if (status !== showJoinBackButton) {
+        setShowJoinBackButton(status)
+      }
+    },
+    setShowHideReadyButton: (status: boolean) => {
+      if (status !== showReadyButton) {
+        setShowReadyButton(status)
+      }
+    },
+    hideAllButtons: () => {
+      setShowConfirmButton(false)
+      setShowJoinBackButton(false)
+      setShowReadyButton(false)
     }
   }))
 
   return (
     <>
-    {/* Status badges */}
-    {buttonData.title ? <OFCActionButton title={buttonData.title} onPress={onPress} /> : null }
+      {/* Join Back Button */}
+      {showJoinBackButton ? <OFCActionButton title={translate('ofc.joinBack')} onPress={onPressJoinBack} /> : null}
 
-    {/* Confirm Button */}
-    {showConfirmButton ? <OFCActionButton title={translate('ofc.confirm')} onPress={onPressConfirmButton} /> : null }
-  </>
+      {/* Confirm Button */}
+      {showConfirmButton ? <OFCActionButton title={translate('ofc.confirm')} onPress={onPressConfirmButton} /> : null}
+
+      {/* Ready Button */}
+      {showReadyButton ? <OFCActionButton title={translate('ofc.ready')} onPress={onPressReadyButton} showButtonOnLeft /> : null}
+    </>
   )
 })
 

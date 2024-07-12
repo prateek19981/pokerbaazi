@@ -15,7 +15,6 @@ import { UseGamePoints } from './use-game-points'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { UseGameBlocks } from './use-game-blocks'
 import { GameModals } from './use-game-modals'
-import { PlayerButtonType } from '../blocks/game-button/game-button'
 import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
 import { useStores } from '@models'
@@ -80,8 +79,7 @@ export const useGameEvents = (
       if (isSelfUserQuit) {
         modals.commonMessage.current?.hide()
         modals.buyIn.current?.hide()
-        blocks.button.current.setButtonType(PlayerButtonType.None)
-        blocks.button.current.setShowHideConfirmButton(false)
+        blocks.button.current.hideAllButtons()
       }
       blocks.players.current?.getByIndex(seatId)?.getStatus()?.clean()
       sharedComponents.tableTabs.current?.hideTabTimer(table.tableIndex)
@@ -204,9 +202,8 @@ export const useGameEvents = (
         blocks.fantasyBadges.current.getAll()?.forEach(fantasyBadge => fantasyBadge?.hide())
         blocks.cardTracker.current?.cardTrackerVisibility(false)
         blocks.timings.current?.getAll()?.forEach(timing => timing.hide())
-        blocks.button.current?.setButtonType(PlayerButtonType.None)
+        blocks.button.current?.hideAllButtons()
         blocks.winners.current?.getAll()?.forEach(winner => winner.reset())
-        blocks.button.current?.setShowHideConfirmButton(false)
 
         if (hardReset) {
           blocks.players.current?.getAll()?.forEach(player => player.setVisibility(false))
@@ -471,9 +468,9 @@ export const useGameEvents = (
         if (
           params.type === PlayerStatusType.None &&
           params.seatId === gameState?.userSeatId &&
-          blocks.button.current?.getButtonType() === PlayerButtonType.Returned
+          blocks.button.current?.getJoinBackButtonVisibility()
         ) {
-          blocks.button.current.setButtonType(PlayerButtonType.None)
+          blocks.button.current?.setShowHideJoinBackButton(false)
         }
       }
 
@@ -486,8 +483,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ReadyButton) {
-        const type = params.show ? PlayerButtonType.Ready : PlayerButtonType.None
-        blocks.button.current.setButtonType(type)
+        blocks.button.current?.setShowHideReadyButton(params.show)
         if (params.show) {
           sharedComponents.tableTabs?.current?.setTabTimer(table.tableIndex, '!')
           table.setTableTabTimer(true)
@@ -502,8 +498,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ReturnedButton) {
-        const type = params.show ? PlayerButtonType.Returned : PlayerButtonType.None
-        blocks.button.current.setButtonType(type)
+        blocks.button.current?.setShowHideJoinBackButton(params.show)
       }
 
       else if (event === OpenFaceEvents.ConfirmButton) {

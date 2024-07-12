@@ -1264,6 +1264,7 @@
     "cardArrangeError": "Cards not arranged, Please try again",
     "ready": "Ready",
     "confirm": "Confirm",
+    "joinBack": "Join Back",
     "readySnackbarMessage": "A new player has joined on your OFP table",
     "gameStartingSnackbarMessage": "Your OFP game is starting now",
     "ofcTipReFantasyHeader": "OFP Tip: Fantasy Hand",
