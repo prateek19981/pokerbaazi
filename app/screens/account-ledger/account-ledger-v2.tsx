@@ -1,25 +1,45 @@
-import React, { FunctionComponent, useCallback } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon, IconHeader, ScreenHeader } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  GenericErrorLottie,
+  Icon,
+  IconHeader,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { AccountLedgerItem } from './account-ledger-item'
 
 import { makeStyles } from './account-ledger-v2.styles'
-import { addCommasToNumber } from '@utils'
+import { addCommasToNumber, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { getImage } from '@assets'
+import { translate } from '@translate'
 
 const ITEM_HEIGHT = 185
 export const AccountLedger: FunctionComponent = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const rootStore = useStores()
-  const { withdrawableDeposit } = rootStore.LockedAmountStore
+  const { withdrawableDeposit, getWithDrawableBalance } = rootStore.LockedAmountStore
   const { fyTdsSettlementSummary } = rootStore.CashierStore
   const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
+  const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await getWithDrawableBalance()
+      setIsLoading(false)
+    })()
+  }, [])
 
   const isWinningPlayer = amountToBeDeducted > 0
 
@@ -75,24 +95,33 @@ export const AccountLedger: FunctionComponent = observer(() => {
 
   const ListFooterComponent = () => <CustomView style={styles.ListFooterHeight} />
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`lockedAmount.noDataAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.ScreenContainer}>
       <ScreenHeader title={'Tax Ledger'} />
-      <FlatList
-        overScrollMode="never"
-        bounces={false}
-        ListEmptyComponent={() => (
-          <View style={[styles.FullFlex, styles.Center]}>
-            <CustomText style={styles.NoDataText}>No Data Available</CustomText>
-          </View>
-        )}
-        data={withdrawableDeposit}
-        ListHeaderComponent={renderHeader()}
-        renderItem={renderItem}
-        getItemLayout={getItemLayout}
-        keyExtractor={(item, index) => `${index}`}
-        ListFooterComponent={ListFooterComponent}
-      />
+      {isLoading ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <FlatList
+          overScrollMode="never"
+          bounces={false}
+          ListEmptyComponent={listEmptyComponent}
+          data={withdrawableDeposit}
+          ListHeaderComponent={renderHeader()}
+          renderItem={renderItem}
+          getItemLayout={getItemLayout}
+          keyExtractor={(item, index) => `${index}`}
+          ListFooterComponent={ListFooterComponent}
+        />
+      )}
     </View>
   )
 })

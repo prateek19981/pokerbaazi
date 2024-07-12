@@ -10,6 +10,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8,
       marginHorizontal: 16,
     },
+    PaddingVertical16: {
+      paddingVertical: 16,
+    },
     SupportMailText: {
       color: colors.palette.blue67,
       fontFamily: fonts.medium,
@@ -52,8 +55,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.semibold,
       lineHeight: 16,
     } as TextStyle,
-    AccountContainer: { alignItems: 'flex-start' } as ViewStyle,
+    AccountContainer: { maxWidth: '45%', alignItems: 'flex-start', marginLeft: 5 } as ViewStyle,
     BankName: {
+      overflow: 'hidden',
       marginTop: 4,
       fontSize: 14,
       color: colors.palette.black212,

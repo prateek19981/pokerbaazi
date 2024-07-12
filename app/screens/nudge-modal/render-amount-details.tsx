@@ -53,66 +53,77 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
         ? truncateAccountName(transaction?.paymentAccountDetails?.accountName)
         : ''
   } else if (transaction?.transactionType === TransactionType.WITHDRAWALS) {
-    bankTitle =
-      transaction?.paymentAccountDetails?.accountName !== ''
-        ? transaction?.paymentAccountDetails?.accountName
-        : transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === ''
-          ? bankDetails?.bankName
-          : truncateUpiName(bankDetails?.upi)
+    const accountTitle =
+      transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === ''
+        ? bankDetails?.bankName
+        : truncateUpiName(bankDetails?.upi)
+    bankTitle = transaction?.paymentAccountDetails?.accountName !== '' ? transaction?.paymentAccountDetails?.accountName : accountTitle
+    const accountDescription =
+      transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === '' ? bankDetails?.accountNumber.slice(-4) : ''
     bankDescription =
       transaction?.paymentAccountDetails?.accountNo !== '' && transaction?.paymentReceivingMode === 'BANK'
         ? transaction?.paymentAccountDetails?.accountNo
-        : transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === ''
-          ? bankDetails?.accountNumber.slice(-4)
-          : ''
+        : accountDescription
   }
   const actualFeeAmountValue =
     (transaction?.withdrawalFeeAmount !== transaction?.discountAppliedOnFeeAmount || transaction?.isRefunded) &&
     transaction?.withdrawalFeeAmount > '0.00'
       ? '\u20B9' + Number(transaction?.withdrawalFeeAmount)
       : ''
+
+  const feeRefundedText = transaction?.isRefunded && transaction?.discountAppliedOnFeeAmount > '0.00' ? 'Refunded' : ''
   const FreeOrRefundedTextValue =
     (transaction?.discountAppliedOnFeeAmount === '' || transaction?.discountAppliedOnFeeAmount === '0.00') &&
     (transaction?.withdrawalFeeAmount > '0.00' || transaction?.discountAppliedOnFeeAmount === '0.00')
       ? 'Free'
-      : transaction?.isRefunded && transaction?.discountAppliedOnFeeAmount > '0.00'
-        ? 'Refunded'
-        : ''
+      : feeRefundedText
   const discountedFeeValue =
     transaction?.discountAppliedOnFeeAmount > '0.00' && !transaction?.isRefunded
       ? '\u20B9' + Number(transaction?.discountAppliedOnFeeAmount)
       : ''
   const strikeOffValue = transaction?.isRefunded ? transaction.discountAppliedOnFeeAmount : actualFeeAmountValue
+  const getPayViaText = () => {
+    let viaText = ''
+    if (transaction?.transactionType === TransactionType.WITHDRAWALS && isPending) {
+      viaText = 'Paying to'
+    } else if (transaction?.transactionType === TransactionType.WITHDRAWALS && isSuccess) {
+      viaText = 'Paid to'
+    } else if (transaction?.transactionType === TransactionType.DEPOSIT && isPending) {
+      viaText = 'Paying from'
+    } else if (transaction?.transactionType === TransactionType.DEPOSIT && isSuccess) {
+      viaText = 'Paid from'
+    }
+    return viaText
+  }
+
+  const getAmountText = () => {
+    let amountText = 'Requested amount'
+    if (transaction?.transactionType === TransactionType.DEPOSIT) {
+      if (isPending) {
+        amountText = 'To Be Deposited'
+      } else {
+        amountText = isSuccess ? 'Paid Amount' : 'Requested amount'
+      }
+    } else {
+      amountText = isPending ? 'Withdrawal Requested' : 'Requested Amount'
+    }
+    return amountText
+  }
+  const withdrawalInstantStyle =
+    transaction?.transactionType === TransactionType.WITHDRAWALS && transaction?.processType === WithdrawalType.INSTANT
+      ? styles.Padding34
+      : {}
+  const depositPendingStyle = transaction?.transactionType === TransactionType.DEPOSIT && isPending ? styles.PaddingVertical16 : {}
+  const withdrawalNormalStyle = transaction?.processType === WithdrawalType.NORMAL ? styles.marginTop20 : {}
   return (
-    <CustomView
-      style={[
-        styles.AmountDetailsContainer,
-        isFailed || isReverted
-          ? styles.Padding14
-          : transaction?.transactionType === TransactionType.WITHDRAWALS && transaction?.processType === WithdrawalType.INSTANT
-            ? styles.Padding34
-            : {},
-      ]}
-    >
+    <CustomView style={[styles.AmountDetailsContainer, isFailed || isReverted ? styles.Padding14 : withdrawalInstantStyle]}>
       {transaction?.transactionType === TransactionType.WITHDRAWALS && transaction?.processType === WithdrawalType.INSTANT && !isFailed && (
         <InstantWithdrawTagAnimation showLineThrough={transaction?.isRefunded} />
       )}
 
-      <CustomView style={[styles.FlexDirectionRow, transaction?.processType === WithdrawalType.NORMAL ? styles.marginTop20 : {}]}>
+      <CustomView style={[styles.FlexDirectionRow, withdrawalNormalStyle, depositPendingStyle]}>
         <CustomView style={isFailed || isReverted ? styles.AmountContainer : {}}>
-          <CustomText style={styles.AmountTitle}>
-            {transaction?.transactionType === TransactionType.DEPOSIT
-              ? isPending
-                ? 'To Be Deposited'
-                : isSuccess
-                  ? 'Paid Amount'
-                  : 'Requested amount'
-              : isSuccess
-                ? 'Paid Amount'
-                : isPending
-                  ? 'Withdrawal Requested'
-                  : 'Requested Amount'}
-          </CustomText>
+          <CustomText style={styles.AmountTitle}>{getAmountText()}</CustomText>
           <CustomText style={[styles.Amount, transaction?.transactionType === TransactionType.DEPOSIT ? styles.GreenAmount : {}]}>
             ₹{`${Number(transaction?.amount)}`}
           </CustomText>
@@ -125,19 +136,11 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
         </CustomView>
         {!isFailed && !isReverted && !!bankTitle && (
           <CustomView style={styles.AccountContainer}>
-            <CustomText style={styles.AmountTitle}>
-              {transaction?.transactionType === TransactionType.WITHDRAWALS && isPending
-                ? 'Paying to'
-                : transaction?.transactionType === TransactionType.WITHDRAWALS && isSuccess
-                  ? 'Paid to'
-                  : transaction?.transactionType === TransactionType.DEPOSIT && isPending
-                    ? 'Paying from'
-                    : transaction?.transactionType === TransactionType.DEPOSIT && isSuccess
-                      ? 'Paid from'
-                      : ''}
+            <CustomText style={styles.AmountTitle}>{getPayViaText()}</CustomText>
+            <CustomText style={styles.BankName} numberOfLines={1}>
+              {bankTitle}
             </CustomText>
 
-            <CustomText style={styles.BankName}>{bankTitle}</CustomText>
             <CustomView style={styles.AccountNoContainer}>
               <CustomText style={styles.AccountNo}>
                 {(transaction?.paymentReceivingMode === 'BANK' ||
@@ -178,7 +181,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                   {` withdrawal`}
                 </CustomText>
                 <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
-                  {` fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
+                  {`fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
                 </CustomText>
               </CustomView>
               <CustomView style={styles.RowContainer}>

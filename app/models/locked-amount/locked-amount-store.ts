@@ -64,8 +64,11 @@ export const LockedAmountModel = types
         self.isWithdrawableBalanceLoading = false
         self.rootStore.onApiError({ error, defaultError: 'getWithDrawableBalanceFailed', sentryLogText: 'getWithDrawableBalance' })
       }
-    })
-
+    }),
+    updateWithdrawBalance: function(balances) {
+      self.nonTaxableWithdrawalAmount = balances?.nonTaxableWithdrawalAmount
+      self.winnings = balances?.win
+    },
   }))
 
 export type LockedAmountType = typeof LockedAmountModel.Type;

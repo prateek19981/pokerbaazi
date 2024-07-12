@@ -76,6 +76,7 @@ const withdrawActions = (self) => ({
       self.rootStore.UserStore.updateAccount(account)
       self.rootStore.UserStore.updateKycStatus(kycStatus)
       self.rootStore.CashierStore.updateWithdrawableAmount(balances.withdrawable)
+      self.rootStore.LockedAmountStore.updateWithdrawBalance(balances)
       self.winBalance = balances.win
 
       return result.msg

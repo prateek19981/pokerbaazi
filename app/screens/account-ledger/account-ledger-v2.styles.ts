@@ -9,22 +9,6 @@ export const makeStyles = (colors: any) =>
       backgroundColor: colors.screenBackgroundColorHigh,
     } as ViewStyle,
 
-    Center: {
-      justifyContent: 'center',
-      alignItems: 'center',
-    } as ViewStyle,
-
-    FullFlex: {
-      flex: 1,
-    } as ViewStyle,
-
-    NoDataText: {
-      color: colors.palette.grey2B,
-      fontSize: 12,
-      lineHeight: 15,
-      fontFamily: fonts.regular,
-    } as ViewStyle,
-
     HeaderContainer: {
       backgroundColor: colors.palette.blue04,
     } as ViewStyle,

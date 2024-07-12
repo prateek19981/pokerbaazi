@@ -120,10 +120,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [withdrawalAmount, isLoading, bankDetails])
 
   useEffect(() => {
-    store.LockedAmountStore.getWithDrawableBalance(screenId)
-  }, [])
-
-  useEffect(() => {
     if (isTDSDialogOpen) {
       setIisVisibleWithdrawalTypeModal(true)
     } else {
