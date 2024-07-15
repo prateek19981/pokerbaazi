@@ -227,7 +227,7 @@ export const PokerSetTables = observer(() => {
       }
       store.ngeMainLobbyConnector && store.ngeMainLobbyConnector.removeListener('ngeLobbyConnector', handleAutoOpenTables)
     }
-  }, [])
+  }, [store.isLobbyOfcConnected])
 
   return null
 })
