@@ -19,7 +19,6 @@ import { deeplinkNavigate, Device, images, REDIRECTION_TYPE, TRACK_EVENTS, track
 import { Linking, TouchableWithoutFeedback, View } from 'react-native'
 import { useStores } from '@models'
 import { PickDocumentDialog } from '../pick-document-dialog/pick-document-dialog'
-import { useNavigation } from '@react-navigation/native'
 
 export enum ADDITIONAL_DOCS {
   ELECTRICITY_BILL = 'Electricity Bill',
@@ -69,7 +68,6 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const navigation = useNavigation()
   const { processHardBannedStateDetails, kycActiveWorkflow } = store.UserStore
   const { userId } = store.AuthStore
 
@@ -107,14 +105,10 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
     trackEventCleverTap(TRACK_EVENTS.KYC_DOWNLOAD_SAMPLE_CLICKED, store?.AuthStore, {})
     const supported = await Linking.canOpenURL(sampleAffidavitUrl)
     if (supported) {
-      deeplinkNavigate(
-        navigation,
-        {
-          redirectionType: REDIRECTION_TYPE.WEBLINK,
-          redirectionParams: { redirectionUrl: sampleAffidavitUrl, browserRedirection: 'external' },
-        },
-        store,
-      )
+      deeplinkNavigate({
+        redirectionType: REDIRECTION_TYPE.WEBLINK,
+        redirectionParams: { redirectionUrl: sampleAffidavitUrl, browserRedirection: 'external' },
+      })
     }
   }
 

@@ -30,7 +30,7 @@ enum RENDER_ITEM_TYPE {
 const EmptyListItem = ({ styles }) => {
   return (
     <View style={styles.EmptyListContainer}>
-      <CustomImage source={images.no_claim_icon} resizeMode={'contain'} style={styles.EmptyListImage} />
+      <CustomImage source={images.no_claim_icon} contentFit={'contain'} style={styles.EmptyListImage} />
       <CustomText style={styles.EmptyListHeading}>{translate('personalisedTarget.noClaimsText')}</CustomText>
       <CustomText style={styles.EmptyListSubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</CustomText>
     </View>

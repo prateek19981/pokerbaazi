@@ -1,7 +1,6 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
-import { CustomImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
@@ -577,7 +576,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 47,
       alignSelf: 'center',
       marginVertical: 30,
-    } as CustomImageStyle,
+    } as ImageStyle,
     PaddingBottom: {
       height: 100,
     } as ViewStyle,

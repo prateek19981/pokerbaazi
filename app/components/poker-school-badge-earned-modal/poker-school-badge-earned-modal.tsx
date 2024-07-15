@@ -56,7 +56,7 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
         <CustomImage source={images['image_' + modalIcon[0] + '_complete']}
           height={120}
           width={120}
-          resizeMode={'contain'} />
+          contentFit={'contain'} />
         <CustomText style={styles.BadgeName}>{data?.badgeName}</CustomText>
         <CustomText style={styles.RewardMessage}>{data?.message}</CustomText>
         <View style={styles.CourseInfoContainer}>

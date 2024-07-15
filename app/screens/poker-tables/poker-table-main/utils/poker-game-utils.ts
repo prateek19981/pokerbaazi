@@ -17,6 +17,7 @@ import { OFCNotificationType, sfsLoginDetails } from '@services'
 import { colors } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
+import { GameState } from '../poker-table-main-state.ts'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 import { SnackbarData } from '../../../../models/toaster'
 
@@ -110,28 +111,28 @@ const TimeBankInfoMessages: TableInfoDescritptionInterface[] = [
 
 export const PokerGameUtils = {
 
-  handleAddCash: (navigation, store, initiationPoint = "",) => {
-    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-    navigation.navigate('CashierAddCash', params)
+  handleAddCash: (initiationPoint = "") => {
+    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null, initiationPoint } }
+    RootNavigation.navigate('CashierAddCash', params)
   },
 
-  handleCashier: (navigation, store, initiationPoint = "",) => {
-    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-    navigation.navigate('Cashier')
+  handleCashier: () => {
+    RootNavigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    RootNavigation.navigate('Cashier')
   },
 
-  handleProfile: (navigation, store, initiationPoint = "",) => {
-    navigation.navigate('HomeNavigator', {
+  handleProfile: () => {
+    RootNavigation.navigate('HomeNavigator', {
       screen: 'DrawerMyInfo',
       params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
     })
   },
 
-  handleOFPRewards: (navigation, store, initiationPoint = "",) => {
-    navigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain' })
+  handleOFPRewards: (initiationPoint = "") => {
+    RootNavigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain', initiationPoint })
   },
 
-  handleOFPHowToPlay: (navigation, store, initiationPoint = "", ofcHowToPlayVideoUrl = '') => {
+  handleOFPHowToPlay: (initiationPoint = "", ofcHowToPlayVideoUrl = '') => {
     if (ofcHowToPlayVideoUrl) {
       const navigationItem = {
         redirectionType: REDIRECTION_TYPE.MODAL,
@@ -140,22 +141,23 @@ export const PokerGameUtils = {
           extraParams: {
             videoUrl: ofcHowToPlayVideoUrl
           }
-        }
+        },
+        initiationPoint
       }
-      deeplinkNavigate(navigation, navigationItem, store)
+      deeplinkNavigate(navigationItem)
     }
   },
 
-  handleTransactions: (navigation, store, initiationPoint = "",) => {
-    navigation.navigate('CashierTransactions', {
+  handleTransactions: () => {
+    RootNavigation.navigate('CashierTransactions', {
       tab: TransactionType.TOURNEY_WIN_REFUND,
       goBackRoute: 'PokerTableMain',
       goBackRouteParams: { openTableIds: null }
     })
   },
 
-  handleSupport: (navigation, store, initiationPoint = "",) => {
-    navigation.navigate('BrowserView', {
+  handleSupport: () => {
+    RootNavigation.navigate('BrowserView', {
       uri: config.SUPPORT,
       title: 'Contact Us',
       goBackRoute: 'PokerTableMain',
@@ -163,7 +165,7 @@ export const PokerGameUtils = {
     })
   },
 
-  goBackFromTable: (navigation, gameState) => {
+  goBackFromTable: (gameState: GameState) => {
     const navigationParams: any = {
       disableAnimation: true,
       from: 'PokerTable'
@@ -206,10 +208,10 @@ export const PokerGameUtils = {
       }
     }
 
-    navigation.navigate(screen, navigationParams)
+    RootNavigation.navigate(screen, navigationParams)
   },
 
-  showMenuLeaderboard: (gameState) => {
+  showMenuLeaderboard: (gameState: GameState) => {
     return Device.isFull && !gameState?.isTourney
   },
 

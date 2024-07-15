@@ -47,7 +47,7 @@ export const HomeTourneySatelliteExplanation = () => {
   const renderItem = ({ item }) => {
     return (
       <View style={styles.ItemContainer}>
-        <CustomImage style={styles.Image} source={item.imageSource} resizeMode={'contain'}/>
+        <CustomImage style={styles.Image} source={item.imageSource} contentFit={'contain'}/>
         <CustomText style={styles.Title}>{item.title}</CustomText>
         <CustomText style={styles.Description}>{item.description}</CustomText>
         <CustomTouchableOpacity style={styles.IconContainer} onPress={onPress}>

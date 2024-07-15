@@ -262,9 +262,7 @@ export const WithdrawDetails = (props) => {
 
         {isWithdrawReverted && (
           <CustomView style={styles.WithdrawFeeRefundContainer}>
-            <CustomText
-              style={styles.WithdrawMessageText}
-            >{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
+            <CustomText style={styles.WithdrawMessageText}>{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
           </CustomView>
         )}
 

@@ -1,19 +1,22 @@
-const defaultConfig = require("metro-config/src/defaults/defaults");
+const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 
-const {sourceExts, assetExts} = defaultConfig
+const defaultConfig = getDefaultConfig(__dirname);
+const { assetExts, sourceExts } = defaultConfig.resolver;
 
-module.exports = {
+/**
+ * Metro configuration
+ * https://reactnative.dev/docs/metro
+ *
+ * @type {import('metro-config').MetroConfig}
+ */
+const config = {
   transformer: {
-    babelTransformerPath: require.resolve('react-native-svg-transformer'),
-    getTransformOptions: () => ({
-      transform: {
-        experimentalImportSupport: false,
-        inlineRequires: true,
-      },
-    }),
+    babelTransformerPath: require.resolve("react-native-svg-transformer")
   },
   resolver: {
-    assetExts: [...assetExts.filter(ext => ext !== 'svg'), 'lottie'],
-    sourceExts: [...sourceExts, 'svg'],
-  },
-}
+    assetExts: [...(assetExts.filter((ext) => ext !== "svg")), "lottie"],
+    sourceExts: [...sourceExts, "svg"]
+  }
+};
+
+module.exports = mergeConfig(defaultConfig, config);

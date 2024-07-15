@@ -61,7 +61,7 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
   const TimingInConfig = { duration: pressInDuration }
   const TimingOutConfig = { duration: pressOutDuration }
 
-  const animatedButtonScale = useSharedValue(1)
+  const animatedButtonScale = useSharedValue(1, true)
 
   const onCustomPressIn = useRef(() => {
     animatedButtonScale.value =
@@ -190,7 +190,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
   const onPressDebounce = (event: GestureResponderEvent) => {
     const buttonPressedTimestamp = Date.now()
     if (buttonPressedTimestamp > previousPressedTimestamp.current + debounceDelay) {
-      onPress(event)
+      onPress?.(event)
     }
     previousPressedTimestamp.current = buttonPressedTimestamp
   }

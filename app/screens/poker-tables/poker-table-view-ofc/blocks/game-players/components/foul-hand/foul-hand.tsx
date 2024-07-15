@@ -55,7 +55,7 @@ const FoulHandComponent = forwardRef((props: FoulHandProps, ref: Ref<FoulHandRef
   }
 
   return (
-    <CustomImage source={getImage('ofc_foul_hand')} resizeMode={'contain'} style={foulStyle} pointerEvents={'none'} />
+    <CustomImage source={getImage('ofc_foul_hand')} contentFit={'contain'} style={foulStyle} pointerEvents={'none'} />
   )
 })
 

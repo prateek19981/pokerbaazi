@@ -65,7 +65,6 @@ export const styles = StyleSheet.create({
   Icon: {
     width: 14,
     height: 14,
-    resizeMode: 'contain'
   } as ImageStyle,
 
   AntiBankingTimeContainer: {
@@ -256,13 +255,6 @@ export const styles = StyleSheet.create({
     height: 110,
     alignItems: 'center',
     justifyContent: 'center'
-  },
-
-  OuterRingImage: {
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
-    resizeMode: 'contain'
   },
 
   LoaderContainer: {

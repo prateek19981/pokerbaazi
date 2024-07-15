@@ -67,7 +67,6 @@ export const KycLoading: React.FunctionComponent<KycLoadingProps> = observer(() 
         active: 0,
         loop: false,
       })
-      console.log('start next flow')
     }
   }
   const getLoadingData = () => {

@@ -48,22 +48,20 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
 
   const listBanners = store?.AppConfigStore?.cashGamesList
 
-  const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
+  const onPress = useRef((item: ObjectType) => {
+    GameLobbyUtils.onCashItemPress(item, GAME_LIST_TYPE.ZOOM_GAME, '')
   }).current
 
-  const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
-  }).current
+  const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, store, GAME_LIST_TYPE.ZOOM_GAME)
+    await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.ZOOM_GAME)
     setRefreshing(false)
   }
 
   const onBackButtonPress = () => {
-    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
+    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
   useEffect(() => {
@@ -82,7 +80,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   useEffect(() => {
     (async () => {
       await delay(300)
-      await GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.ZOOM_GAME)
+      await GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.ZOOM_GAME)
       setFetchingData(false)
     }) ()
   }, [])
@@ -116,7 +114,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
               lottieSource={images['image_no_internet']}
               isLottie={false}
               isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.ZOOM_GAME)}
+              onPress={() => GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.ZOOM_GAME)}
             />
           ) : (
             <CashGameList

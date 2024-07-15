@@ -26,10 +26,8 @@ export const OfcClaimRewardPopup: React.FunctionComponent<OfcClaimRewardPopupPro
           source={Lotties.OfcConfettie}
           loop={false}
           autoPlay={true}
-          resizeMode="cover"
-          onAnimationFinish={() => {
-            setShowLottie(false)
-          }}
+          resizeMode={'cover'}
+          onAnimationFinish={() => setShowLottie(false)}
         />
       )}
       <CustomView style={styles.HeaderTextContainer}>
@@ -48,7 +46,12 @@ export const OfcClaimRewardPopup: React.FunctionComponent<OfcClaimRewardPopupPro
       </CustomView>
 
       <CustomView style={styles.ButtonWrapper}>
-        <CustomButton title={'Continue'} containerStyle={[styles.ButtonContainer, !showLottie && styles.BgBlue]} titleStyle={[styles.ButtonTitle, !showLottie && styles.WhiteText]} onPress={continueAction} />
+        <CustomButton
+          title={'Continue'}
+          containerStyle={[styles.ButtonContainer, !showLottie && styles.BgBlue]}
+          titleStyle={[styles.ButtonTitle, !showLottie && styles.WhiteText]}
+          onPress={continueAction}
+        />
       </CustomView>
     </CustomView>
   )

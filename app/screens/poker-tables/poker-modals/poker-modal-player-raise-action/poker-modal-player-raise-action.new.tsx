@@ -123,7 +123,7 @@ export const PokerModalPlayerRaiseAction = memo(forwardRef((props:PokerModalPlay
   const textInputRef = useRef(null)
   const isRaiseVisible = useRef(false)
   const raiseValueRef = useRef(0)
-  const raiseValueAnimated = useSharedValue('0')
+  const raiseValueAnimated = useSharedValue('0', true)
 
   const [sliderValue, setSliderValue] = useState(0)
   const [isEditing, setEditing] = useState(false)

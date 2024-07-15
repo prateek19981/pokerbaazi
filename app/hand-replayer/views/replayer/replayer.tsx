@@ -78,7 +78,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
   const blocks = useGameBlocks(points, handDetails.roomProperty.gameNumberOfCards, tableInitialised)
   const events = useGameEvents(points, blocks, controller)
 
-  const translateY = useSharedValue(Device.controlerHeight)
+  const translateY = useSharedValue(Device.controlerHeight, true)
 
   const onScrollToIndexFailed = (error: { averageItemLength: number; index: number }) => {
     flatListRef.current?.scrollToOffset({ offset: error.averageItemLength * error.index, animated: true })

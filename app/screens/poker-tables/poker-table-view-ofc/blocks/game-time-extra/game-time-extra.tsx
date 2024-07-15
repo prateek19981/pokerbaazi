@@ -1,3 +1,4 @@
+import { colors } from '@theme'
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming, Device, images } from '@utils'
@@ -67,8 +68,8 @@ export const GameTimeExtra = forwardRef((props: GameTimeExtraProps, ref: Ref<Gam
 
   return (
     <View style={styles.Container} pointerEvents={'none'}>
-      <CustomReanimatedImageBackground style={[styles.Icon, style]} resizeMode={'contain'} source={images['image_extra_time']}>
-        <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
+      <CustomReanimatedImageBackground style={[styles.Icon, style]} contentFit={'contain'} source={images['image_extra_time']}>
+        <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={colors.palette.transparent} value='00' />
       </CustomReanimatedImageBackground>
     </View>
   )

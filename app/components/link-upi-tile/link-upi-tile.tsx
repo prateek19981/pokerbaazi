@@ -30,7 +30,7 @@ export const LinkUpiTile = ({
 }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const width = useSharedValue(ANIMATION_WIDTH)
+  const width = useSharedValue(ANIMATION_WIDTH, true)
 
   const animateStyle = useAnimatedStyle(() => {
     return {

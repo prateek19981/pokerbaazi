@@ -1,12 +1,11 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, View } from 'react-native'
+import { Alert, Animated, BackHandler, NativeModules, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomHorizontalList,
   CustomImage,
-  CustomImageStyle,
   CustomText,
   CustomTouchableOpacity,
   HeaderAddCashButton,
@@ -63,7 +62,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [modalStatus, setModalStatus] = useState(null)
-  const branchUnsubscribe = useRef(null)
+  const branchUnsubscribe = useRef<any>(null)
 
   const {
     homeScreenLiveStream,
@@ -130,9 +129,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
-      branchUnsubscribe.current = await initBranch(navigation, store)
+      branchUnsubscribe.current = await initBranch()
       if (pendingDeeplink.navigationData) {
-        deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+        deeplinkNavigate(pendingDeeplink.navigationData)
         pendingDeeplink.navigationData = null
       }
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
@@ -142,7 +141,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store)
+              deeplinkNavigate(item)
             } catch (err) {
               ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
@@ -151,7 +150,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       }
 
       if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store)
+        deeplinkNavigate(iosNotification)
         Storage.remove('IOS_NOTIFICATION', false)
       }
 
@@ -188,7 +187,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       bannerText: data.buttonText || '',
       bannerType: sectionName,
     })
-    deeplinkNavigate(navigation, data, store, sectionName)
+    deeplinkNavigate(data, sectionName)
   }
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
@@ -250,8 +249,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       >
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
-            resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height } as CustomImageStyle}
+            contentFit={'cover'}
+            style={{ ...styles.SectionBannerImage, width, height }}
             source={{ uri: item.imageUri }}
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />

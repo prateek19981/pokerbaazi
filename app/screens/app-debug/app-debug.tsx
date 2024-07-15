@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
-import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
+import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted } from '@utils'
 import { config } from '@config'
 import { SnackbarStatus } from '@constants'
@@ -68,7 +68,7 @@ export const AppDebug = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
   const [activeTab, setActiveTab] = useState('toggle')
-  const [nativeData, setNativeData] = useState(null)
+  const [nativeData, setNativeData] = useState<any>(null)
 
   const appSessionCountRef = useRef(null)
 
@@ -79,7 +79,7 @@ export const AppDebug = observer(() => {
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item: MenuItem) => {
-    deeplinkNavigate(navigation, item, store)
+    deeplinkNavigate(item)
     store.DebuggerStore.setShowDebugModal(false)
   }).current
 
@@ -268,35 +268,35 @@ export const AppDebug = observer(() => {
     {
       key: ResetCountType.OFP_TIP_GT,
       type: 'toggle',
-      title: 'Reset OFPTIP GameType Count',
+      title: 'Reset OFP TIP GameType Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_EF,
       type: 'toggle',
-      title: 'Reset OFPTIP EnterFantasy Count',
+      title: 'Reset OFP TIP EnterFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_RF,
       type: 'toggle',
-      title: 'Reset OFPTIP ReFantasy Count',
+      title: 'Reset OFP TIP ReFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_AP,
       type: 'toggle',
-      title: 'Reset OFPTIP AutoPlace Count',
+      title: 'Reset OFP TIP AutoPlace Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_CT,
       type: 'toggle',
-      title: 'Reset OFPTIP Card Tracker',
+      title: 'Reset OFP TIP Card Tracker',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -655,7 +655,7 @@ export const AppDebug = observer(() => {
   }
 
   const ResetContent = ({ type }) => {
-    let onPress
+    let onPress: FunctionType | null = null
     switch (type) {
       case ResetCountType.PF_ET:
         onPress = resetPreflopExtraTimerInfo
@@ -697,7 +697,7 @@ export const AppDebug = observer(() => {
       return (
         <View style={styles.AppSessionContainer}>
           <CustomTouchableOpacity onPress={onPress} style={styles.AppSessionSave}>
-            <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
+            <CustomFastText style={styles.AppSessionSaveText}>Reset</CustomFastText>
           </CustomTouchableOpacity>
         </View>
       )
@@ -715,7 +715,7 @@ export const AppDebug = observer(() => {
           placeholderTextColor={colors.inverseBlackWhiteColor}
         />
         <CustomPressable onPress={onPressAppSessionCountSave} style={styles.AppSessionSave}>
-          <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
+          <CustomFastText style={styles.AppSessionSaveText}>Save</CustomFastText>
         </CustomPressable>
       </View>
     )
@@ -732,7 +732,7 @@ export const AppDebug = observer(() => {
               style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer}
               onPress={() => setActiveTab(tab.key)}
             >
-              <CustomText style={styles.TabLabel}>{tab.title}</CustomText>
+              <CustomFastText style={styles.TabLabel}>{tab.title}</CustomFastText>
             </CustomTouchableOpacity>
           )
         })}
@@ -755,10 +755,10 @@ export const AppDebug = observer(() => {
                   }
                 }}
               >
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} contentFit={'contain'}/>
                 <View style={styles.TitleContainer}>
-                  {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
-                  {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
+                  {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
+                  {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
                 </View>
                 {ResetCountItems.includes(menuItem.key as ResetCountType)
                   ? <ResetContent type={menuItem.key} />

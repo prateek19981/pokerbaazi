@@ -19,8 +19,6 @@ export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
   const { item } = props
   const store = useStores()
 
-  const navigation = useNavigation()
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -33,7 +31,7 @@ export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       store.BuyinModalStore.setAofModalData(item)
     } else {
-      GameLobbyUtils.handleJoinGame(item, store, navigation)
+      GameLobbyUtils.handleJoinGame(item)
     }
   }
 

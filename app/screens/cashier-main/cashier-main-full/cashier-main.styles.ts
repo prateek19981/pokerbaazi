@@ -1,6 +1,6 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { CustomImageStyle, HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@components'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -81,7 +81,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 47,
     alignSelf: 'center',
     marginVertical: 50,
-  } as CustomImageStyle,
+  } as ImageStyle,
 
   ImageContainer: {
     position: 'relative',
@@ -120,7 +120,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderIcon: {
-    marginRight: 4
+    marginRight: 4,
+    height: 35,
+    width: 35
   },
 
   HeaderTitle: {

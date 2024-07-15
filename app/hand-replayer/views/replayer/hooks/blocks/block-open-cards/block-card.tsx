@@ -96,26 +96,22 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
   const [cardImageSource, setCardImageSource] = useState(getPokerDeckCardImage(deck, card))
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
 
-  const visibilityType = useSharedValue('')
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const angleType = useSharedValue(BlockCardAngleAnimationType.Default)
-  const angleProgress = useSharedValue(angle)
-  const scaleProgress = useSharedValue(scale)
+  const visibilityType = useSharedValue('', true)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const angleType = useSharedValue(BlockCardAngleAnimationType.Default, true)
+  const angleProgress = useSharedValue(angle, true)
+  const scaleProgress = useSharedValue(scale, true)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipProgress = useSharedValue(flip ? 1 : 0)
+  const flipProgress = useSharedValue(flip ? 1 : 0, true)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipType = useSharedValue(BlockCardFlipAnimationType.Right)
+  const flipType = useSharedValue(BlockCardFlipAnimationType.Right, true)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadowProgress = useSharedValue(0)
+  const shadowProgress = useSharedValue(0, true)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const enableElevation = useSharedValue(1)
+  const enableElevation = useSharedValue(1, true)
 
   const cardValueRef = useRef<CardType>(card as CardType)
   const deckBackValueRef = useRef<DeckType>(deck as DeckType)
@@ -140,7 +136,6 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     }
   }, [scaleProgress, visibilityProgress, positionX, positionY, visibilityType])
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const cardFlipStyle = useAnimatedStyle(() => {
     const rotate = interpolate(
       flipProgress.value,
@@ -153,7 +148,6 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     }
   }, [flipProgress, flipType])
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const shadowStyle = useAnimatedStyle(() => {
     const shadowOpacity = shadowProgress.value * 0.58
     const shadowRadius = shadowProgress.value * 16

@@ -29,7 +29,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(({ route }) 
   const [loading, setLoading] = useState<boolean>(true)
   const [currentList, setCurrentList] = useState<MyLeaderboardListFilters>(MyLeaderboardListFilters.ACTIVE)
   const store = useStores()
-  const translateY = useSharedValue(0)
+  const translateY = useSharedValue(0, true)
   const navigation = useNavigation()
 
   const {

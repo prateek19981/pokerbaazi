@@ -3,33 +3,9 @@ import { StatusBar, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  AppLogo,
-  AppUpdater,
-  CustomImage,
-  CustomLottieView,
-  CustomText,
-  CustomVideo,
-  initIcons,
-  ProgressBar,
-  ResizeMode,
-} from '@components'
-import {
-  AndroidUtils,
-  animateTiming,
-  appTrackingTransparency,
-  delay,
-  Device,
-  getCommonParams,
-  hideSplash,
-  images,
-  initSounds,
-  PACK_VERSION,
-  pushNotificationPermission,
-  Storage,
-  TraceUtils,
-} from '@utils'
-import { colors, initTheme } from '@theme'
+import { AppLogo, AppUpdater, CustomFastText, CustomImage, CustomLottieView, CustomVideo, IAppUpdaterRef, initIcons, ProgressBar, ResizeMode } from '@components'
+import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, hideSplash, images, initSounds, PACK_VERSION, pushNotificationPermission, Storage, TraceUtils } from '@utils'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
@@ -107,7 +83,7 @@ const CustomAnimationSplash = forwardRef(({ isLock, queueRef, styles, isDark }: 
 })
 
 const VideoSplash = ({ onVideoCompleted, styles }) => {
-  const timeout = useRef(null)
+  const timeout = useRef<any>(null)
 
   // Splash Video doesn't work during a phone call (on Android only)
   // this marks the video as complete in such a case after the duration of current video
@@ -141,11 +117,11 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const styles = makeStyles(colors, isDark)
 
   const isAppLaunched = useRef<boolean>(false)
-  const appLaunchTimerRef = useRef(null)
+  const appLaunchTimerRef = useRef<any>(undefined)
   const appUpdaterRef = useRef<IAppUpdaterRef>(null)
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
-  const imageSplashRef = useRef(null)
+  const imageSplashRef = useRef<any>(null)
   const isVideoCompleted = useRef(false)
   const isAppLaunchChecksCompleted = useRef(false)
   const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
@@ -245,7 +221,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await checkVersionAssets()
     initSounds()
     getCommonParams(true)
-    initTheme()
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()
@@ -343,16 +318,16 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   return (
     <>
       <View style={styles.Container}>
-        <CustomImage source={images.image_app_launch_splash_placeholder} style={styles.ImageSplash} resizeMode={'cover'} onLoad={appLaunchTasks}/>
+        <CustomImage source={images.image_app_launch_splash_placeholder} style={styles.ImageSplash} contentFit={'cover'} onLoad={appLaunchTasks}/>
         {
           SPLASH_TYPE === SplashTypeEnum.VIDEO
             ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
             : SPLASH_TYPE === SplashTypeEnum.CUSTOM_ANIMATION
               ? <CustomAnimationSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
-              : <CustomImage source={images.image_app_launch_splash} style={styles.ImageSplash} resizeMode={'cover'}/>
+              : <CustomImage source={images.image_app_launch_splash} style={styles.ImageSplash} contentFit={'cover'}/>
         }
         <Animated.View style={[styles.ProgressContainer, progressContainerStyle]}>
-          <CustomText style={styles.ProgressText}>{loadingText}</CustomText>
+          <CustomFastText style={styles.ProgressText}>{loadingText}</CustomFastText>
           <ProgressBar
             progress={progress}
             width={200}

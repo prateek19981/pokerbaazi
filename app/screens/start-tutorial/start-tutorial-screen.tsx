@@ -1,4 +1,4 @@
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useRef } from 'react'
 import { Alert, BackHandler, Keyboard, View } from 'react-native'
@@ -46,7 +46,7 @@ export const TutorialStartScreen = observer(() => {
 
   useEffect(() => {
     // Preloading tutorial table theme beforehand
-    CustomImagePreload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
+    CustomImagePreload([images.image_background_tutorial_1.uri, images.image_desk_tutorial_1.uri])
     // keyboard dismiss added in a particular case of signup -> auto read otp -> redirected to new user flow journey
     Keyboard.dismiss()
     buttonAnimationRef.current?.animateButton()
@@ -61,7 +61,6 @@ export const TutorialStartScreen = observer(() => {
   const startTutorial = (userClicked?: boolean) => {
     const { tutorialCompleted, appLanguage } = store.AppStateStore
     const { tutorialScreenNo } = store.UserStore
-    const { currentRouteName } = store.NavigationState
 
     if (tutorialCompleted || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
       return
@@ -92,9 +91,13 @@ export const TutorialStartScreen = observer(() => {
       ],
       disableAnimation: true,
     })
-    if (currentRouteName !== 'Home') {
-      navigation.dispatch(StackActions.popToTop())
-    }
+
+    // Commented by Bhupendra to fix navigation transitions issue
+    // Is this code required. To be removed after testing
+
+    // if (store.NavigationState.currentRouteName !== 'Home') {
+    //   navigation.dispatch(StackActions.popToTop())
+    // }
     buttonAnimationRef.current?.resetAnimation()
     store.AppStateStore.setTutorialCompleted(true)
 
@@ -126,7 +129,7 @@ export const TutorialStartScreen = observer(() => {
 
       <View style={styles.Container}>
         <View style={styles.LearnPokerContainer}>
-          <CustomImage source={images['image_learn_poker']} style={styles.LearnPoker} resizeMode={'contain'} />
+          <CustomImage source={images['image_learn_poker']} style={styles.LearnPoker} contentFit={'contain'} />
           <CustomText style={styles.whilePlayingText}>WHILE PLAYING</CustomText>
         </View>
         <View style={styles.LearnInHindi}>

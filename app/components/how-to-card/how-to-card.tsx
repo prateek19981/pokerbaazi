@@ -1,12 +1,12 @@
 import React from 'react'
-import { View, ImageBackground } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { images } from '@utils'
 import { useStores } from '@models'
 
 import { Button } from '../rn-elements'
-import { CustomImage, CustomText } from '../custom-native-components'
+import { CustomImage, CustomImageBackground, CustomText } from '../custom-native-components'
 
 import { styles } from './how-to-card.styles'
 
@@ -18,10 +18,10 @@ export const HowToCard = observer(() => {
 
   return (
     <View style={styles.Container} >
-      <ImageBackground
+      <CustomImageBackground
         source={images['image_confetti']}
         style={styles.BackgroundImage}
-        resizeMode={'contain'}
+        contentFit={'contain'}
         imageStyle={styles.ImageBackground}
       >
         <View style={styles.TitleContainer}>
@@ -56,7 +56,7 @@ export const HowToCard = observer(() => {
           </View>
         </View>
         <Button title='Okay, Got It' titleStyle={styles.Button} type='clear' onPress={store.AppStateStore.hideHowToUnlockFtdBonus}/>
-      </ImageBackground>
+      </CustomImageBackground>
     </View>
   )
 })

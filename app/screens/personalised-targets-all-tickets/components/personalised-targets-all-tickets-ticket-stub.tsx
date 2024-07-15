@@ -20,11 +20,11 @@ export const PersonalisedTargetTicketStub: React.FunctionComponent<PersonalisedT
   return (
     <>
       <View style={styles.TicketStubContainer}>
-        <CustomImageBackground source={images['image_ticket_stub_bg']} resizeMode={'cover'} style={styles.TicketStub} >
+        <CustomImageBackground source={images['image_ticket_stub_bg']} contentFit={'cover'} style={styles.TicketStub} >
           <View style={styles.TextContainer}>
             <CustomText numberOfLines={1} style={styles.TicketText}>{ticketHeader}</CustomText>
           </View>
-          <CustomImage source={images['image_dotted_divider']} resizeMode={'contain'} style={styles.DottedDivider} />
+          <CustomImage source={images['image_dotted_divider']} contentFit={'contain'} style={styles.DottedDivider} />
           <View style={styles.DateTimeContainer}>
             <CustomText style={styles.TicketText}>{ticketTime}</CustomText>
             <CustomText style={styles.DateText}>{ticketDate}</CustomText>

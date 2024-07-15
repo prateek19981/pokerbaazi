@@ -1,12 +1,14 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, TextInput, ViewStyle } from 'react-native'
+import { StyleProp,  ViewStyle } from 'react-native'
+import Animated, { AnimatedStyle, Extrapolation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { CustomReanimatedTextInput, ReanimatedCustomImage } from '@components'
+import { animateTiming, Device, images } from '@utils'
+
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-tutorial.config'
-import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_WIDTH, styles } from './block-user-chips-tutorial.style'
-import Animated, { AnimateStyle, Extrapolate, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming, Device, images } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { ReanimatedCustomImage } from '@components'
+import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_WIDTH, styles } from './block-user-chips-tutorial.style'
 
 export interface BlockUserChipTutorialRef {
   betProgress: SharedValue<number>,
@@ -19,8 +21,8 @@ export interface BlockUserChipTutorialProps {
   ref?: Ref<BlockUserChipTutorialRef>,
   point: AnimatedPoint,
   collectProgress: SharedValue<number>,
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 interface RenderChipProps {
@@ -50,24 +52,22 @@ const CHIPS_STYLE = {
   }
 }
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
-export const BlockUserChipTutorial: React.FunctionComponent<BlockUserChipTutorialProps> = forwardRef((props, ref) => {
+export const BlockUserChipTutorial = forwardRef((props:BlockUserChipTutorialProps, ref) => {
   const { style, collectProgress, point, blocksNotInitialized } = props
 
   const chipImageSource = images['image_chip_default']
 
   const amountValue = useRef<number>(null)
   const amountRef = useRef(null)
-  const betProgress = useSharedValue<number>(0, true) // 0-1 -BET, 1-2 BUMP
+  const betProgress = useSharedValue<number>(0) // 0-1 -BET, 1-2 BUMP
   const [numOfChips, setNumOfChips] = useState<number>(1)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
 
   const ChipStyle = (chipNum) => useAnimatedStyle(() => {
-    const rotate = interpolate(betProgress.value - collectProgress.value, [0, 1], [180, 0], Extrapolate.CLAMP)
-    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolate.CLAMP)
+    const rotate = interpolate(betProgress.value - collectProgress.value, [0, 1], [180, 0], Extrapolation.CLAMP)
+    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolation.CLAMP)
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity: betProgress.value,
       transform: [
@@ -101,8 +101,8 @@ export const BlockUserChipTutorial: React.FunctionComponent<BlockUserChipTutoria
 
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
-    const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolate.CLAMP)
-    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolate.CLAMP)
+    const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolation.CLAMP)
+    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolation.CLAMP)
     const offset = collectProgress.value * (BET_CHIP_AMOUNT_WIDTH / 2)
     const translateX = coords.translateX
     const translateY = coords.translateY
@@ -125,9 +125,9 @@ export const BlockUserChipTutorial: React.FunctionComponent<BlockUserChipTutoria
   })
 
   const amountStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
-    const scale = interpolate(betProgress.value, [0, 1], [0.8, 1], Extrapolate.CLAMP)
-    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolate.CLAMP)
+    const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolation.CLAMP)
+    const scale = interpolate(betProgress.value, [0, 1], [0.8, 1], Extrapolation.CLAMP)
+    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolation.CLAMP)
     const offset = collectProgress.value * (-1 * BET_CHIP_WIDTH)
 
     return Device.isIOS || blocksNotInitialized.value ? {
@@ -166,7 +166,7 @@ export const BlockUserChipTutorial: React.FunctionComponent<BlockUserChipTutoria
     <>
       <Animated.View style={[styles.Container, containerStyle, style]}>
         <RenderChips numOfChips={numOfChips}/>
-        <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+        <CustomReanimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
     </>
   )

@@ -5,10 +5,10 @@ import { styles } from './recording-animation.style'
 
 export const RecordingAnimation = memo(forwardRef((props, ref) => {
 
-  const scaleY = useSharedValue(0)
-  const scaleY2 = useSharedValue(0)
-  const scaleY3 = useSharedValue(0)
-  const scaleY4 = useSharedValue(0)
+  const scaleY = useSharedValue(0, true)
+  const scaleY2 = useSharedValue(0, true)
+  const scaleY3 = useSharedValue(0, true)
+  const scaleY4 = useSharedValue(0, true)
 
   const scaleYStyle = useAnimatedStyle(() => {
     return { transform: [{ scaleY: scaleY.value }] }

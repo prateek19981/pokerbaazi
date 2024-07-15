@@ -27,7 +27,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AppVersionLogo: {
     width: 50,
     height: 50,
-    resizeMode: 'contain',
   } as ImageStyle,
 
   CloseButton: {

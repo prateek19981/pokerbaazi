@@ -108,10 +108,10 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   return (
     <View style={styles.Container}>
       <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
-        <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-        <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
+        <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} contentFit={'fill'} loop={true} autoPlay={true} />
+        <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} contentFit={'contain'} />
         <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
-          <CustomImage style={styles.TutorialSeatBackground} resizeMode={'contain'} source={images['image-tutorial-seat-background']} />
+          <CustomImage style={styles.TutorialSeatBackground} contentFit={'contain'} source={images['image-tutorial-seat-background']} />
         </Animated.View>
       </View>
     </View>

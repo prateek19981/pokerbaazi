@@ -5,7 +5,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { CustomImage, CustomText, CustomTouchable } from '@components'
+import { CustomFastText, CustomImage, CustomTouchable } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './debug-modal.styles'
@@ -32,7 +32,7 @@ const DebugButton = React.memo(() => {
   const translateY = useSharedValue((Device.screenHeight - BUTTON_SIZE) / 2, true)
   const scale = useSharedValue(1, true)
 
-  const offset = useSharedValue({ x: 0, y: 0 })
+  const offset = useSharedValue({ x: 0, y: 0 }, true)
 
   const panGesture = useMemo(() => Gesture.Pan()
     .onStart(() => {
@@ -98,7 +98,7 @@ export const DebugModal = observer(() => {
 
   useEffect(() => {
     if (ngeSelectedEnvConfig.env && !Device.isProd) {
-      const envItem = ngeEnvConfig.ngeEnvList.find(item => item.key === ngeSelectedEnvConfig.env)
+      const envItem = ngeEnvConfig.ngeEnvList.find((item: { key: string }) => item.key === ngeSelectedEnvConfig.env)
       if (envItem) {
         connectorConfig.SFS_SERVER.address = envItem.address
         apiConfig.POKER_NEW_GAME_BASE_URL = envItem.apiUrl
@@ -113,7 +113,7 @@ export const DebugModal = observer(() => {
       <BackgroundView style={Device.isIOS ? styles.ContainerIOS : styles.Container}>
         <AppDebug />
         <CustomTouchable useRn={true} style={styles.CloseButton} onPress={onCloseOptions}>
-          <CustomText style={styles.CloseButtonText}>X</CustomText>
+          <CustomFastText style={styles.CloseButtonText}>X</CustomFastText>
         </CustomTouchable>
       </BackgroundView>
     )

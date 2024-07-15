@@ -57,7 +57,7 @@ export const PersonalisedTargetsCoinsLedger: FunctionComponent<ClaimDetailsProps
   const ErrorView = () => {
     return (
       <View style={styles.ErrorContainer}>
-        <CustomImage resizeMode={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
+        <CustomImage contentFit={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
         <CustomText style={styles.ErrorDetail}>{translate(`emptyStateMessages.noClaimedTitle`)}</CustomText>
         <CustomText style={styles.ErrorInfo}>{translate(`emptyStateMessages.noClaimedDetails`)}</CustomText>
       </View>

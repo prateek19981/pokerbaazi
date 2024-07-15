@@ -9,6 +9,3 @@
   RCT_EXTERN_METHOD(logout)
 
 @end
-
-
-

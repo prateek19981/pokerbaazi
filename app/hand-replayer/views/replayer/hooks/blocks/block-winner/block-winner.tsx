@@ -29,7 +29,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   const glowRef = useRef<any>(null)
   const containerRef = useRef<any>(null)
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
   const amountRef = useRef<any>(null)
 
   const glowSource = images['image_winner_top_glow']

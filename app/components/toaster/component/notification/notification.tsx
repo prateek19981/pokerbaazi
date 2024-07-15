@@ -1,40 +1,42 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { View, ViewStyle } from 'react-native'
+import { BlurView } from '@react-native-community/blur'
+import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomFastText, CustomImage, CustomLottieView, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { AppHaptics, deeplinkNavigate, Device } from '@utils'
 import { useTheme } from '@theme'
+import { Lotties } from '@assets'
 
-import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { makeStyles } from './notification.style'
-import { BlurView } from '@react-native-community/blur'
 
-interface NotificationProps {
-  notificationData: {
-    messageId: string,
-    title: string,
-    description: string,
-    imageUrl: string,
-    duration?: number
-    redirectionData?: any
-    numberOfLinesDescription?: number
-  }
-  navigationRef?: any
+export type NotificationDataType = {
+  messageId: string,
+  title: string,
+  description: string,
+  imageUrl: string,
+  duration?: number
+  redirectionData?: any
+  numberOfLinesDescription?: number
+}
+
+export interface NotificationProps {
+  notificationData: NotificationDataType
 }
 
 const CustomBlurView = Device.isIOS ? BlurView : View
 
-export const Notification: React.FunctionComponent<NotificationProps> = (props) => {
+export const Notification = (props: NotificationProps) => {
 
-  const { notificationData, navigationRef } = props
+  const { notificationData } = props
   const { messageId, title, description, imageUrl, duration = 3000, redirectionData, numberOfLinesDescription = 4 } = notificationData
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const modalRef = useRef(null)
-  const timeoutRef = useRef(null)
+  const modalRef = useRef<any>(null)
+  const timeoutRef = useRef<any>(null)
 
   const store = useStores()
   const [isVisible, setVisible] = useState(true)
@@ -59,7 +61,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
 
   const handlePress = useRef(() => {
     hide()
-    deeplinkNavigate(navigationRef.current, redirectionData, store)
+    deeplinkNavigate(redirectionData)
   }).current
 
   if (!isVisible) {
@@ -72,7 +74,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
       tag={'ToasterNotification'}
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
-      contentContainerStyle={[styles.ContentContainer, Device.isAndroid && styles.ContentContainerAndroid]}
+      contentContainerStyle={[styles.ContentContainer, Device.isAndroid && styles.ContentContainerAndroid] as ViewStyle}
       containerStyle={styles.ModalContainerStyle}
       isVisible={isVisible}
       showHeader={false}
@@ -88,7 +90,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
         <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={styles.ContainerPress} disabled={!redirectionData}>
           {imageUrl
             ? <CustomImage source={{ uri: imageUrl }} style={styles.IconImage} />
-            : <CustomLottieView source={require('../../assets/lotties/notification-message.lottie')} autoPlay={true} style={[styles.IconImage, styles.IconLottie]} loop={true}/>
+            : <CustomLottieView source={Lotties.Bell} autoPlay={true} style={[styles.IconImage, styles.IconLottie]} loop={true}/>
           }
           <View style={styles.BodyContainer}>
             <CustomFastText style={styles.Title} numberOfLines={1} ellipsizeMode={'tail'}>{title}</CustomFastText>

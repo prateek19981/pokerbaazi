@@ -1,6 +1,5 @@
 import React, { memo, useRef } from 'react'
 import { View, ViewStyle } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -65,13 +64,12 @@ const Banner = (props: any) => {
   const { styles, onItemPress, imageUri, height, width } = props
   return (
     <Container useRn={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
-      <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
+      <CustomImage contentFit={'cover'} source={{ uri: imageUri }} style={[styles.BannerImage, { height, width }]} />
     </Container>
   )
 }
 
 const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReanimatedComponentProps> = (props) => {
-  const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -114,7 +112,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   const renderTinyItem = useRef(({ item }) => {
 
     const onItemPress = () => {
-      deeplinkNavigate(navigation, item, store, 'BANNERS')
+      deeplinkNavigate(item, 'BANNERS')
       trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
         {
           name: item.name || "",

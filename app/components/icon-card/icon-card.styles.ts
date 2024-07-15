@@ -1,17 +1,17 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, cardAspectRatio } from '@theme'
+import { colors } from '@theme'
 import { Device } from '@utils'
 
-// noinspection PointlessArithmeticExpressionJS
+const cardAspectRatio = 58 / 86
+
 export const styles = StyleSheet.create({
   Container: {
     overflow: 'hidden',
     width: 58 * Device.tableScale,
     borderRadius: 3 * Device.tableScale,
-    borderWidth: 0 * Device.tableScale,
+    borderWidth: 0,
     borderColor: colors.palette.white,
     aspectRatio: cardAspectRatio,
-    // backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   Dim: {

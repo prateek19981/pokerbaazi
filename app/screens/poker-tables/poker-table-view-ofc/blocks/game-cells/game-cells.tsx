@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref, useEffect } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, withSequence, SharedValue } from 'react-native-reanimated'
@@ -59,11 +58,11 @@ export const GameCell = forwardRef((props: GameCellProps, ref: ForwardedRef<Game
   const { id, size = GameCellSize.Larger, blank = false, style = {} } = props
   const { position = { x: 0, y: 0 }, visibility = true, angle = 0, highlight = false, blocksNotInitialized } = props
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
-  const angleProgress = blank ? null : useSharedValue(angle)
-  const visibilityProgress = blank ? null : useSharedValue(visibility ? 1 : 0)
-  const highlightProgress = blank ? null : useSharedValue(highlight ? 1 : 0)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
+  const angleProgress = blank ? null : useSharedValue(angle, true)
+  const visibilityProgress = blank ? null : useSharedValue(visibility ? 1 : 0, true)
+  const highlightProgress = blank ? null : useSharedValue(highlight ? 1 : 0, true)
 
   const positionValueRef = useRef<GamePointWithAngle>({ angle, ...position })
   const visibilityValueRef = blank ? null : useRef<boolean>(visibility)

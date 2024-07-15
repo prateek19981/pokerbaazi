@@ -1,16 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:tools="http://schemas.android.com/tools"
-  package="com.baazigames.pokerbaazi">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
   <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <uses-sdk tools:overrideLibrary="com.facebook.react" />
 
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.READ_PHONE_STATE" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-  <uses-permission android:name="android.permission.READ_INTERNAL_STORAGE" />
-  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
   <uses-permission android:name="android.permission.CAMERA" />
   <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -44,8 +42,9 @@
     <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="@string/truecaller_client_id"/>
     <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id" />
     <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
+
     <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_stat_notification_icon" />
-    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource"/>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource" />
     <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value" />
     <meta-data android:name="CLEVERTAP_INAPP_EXCLUDE" android:value="RNBootSplashActivity" />
     <meta-data android:name="CLEVERTAP_ACCOUNT_ID" android:value="@string/clevertap_account_id"/>
@@ -110,24 +109,10 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
-    <!-- Branch init -->
-    <meta-data
-      android:name="io.branch.sdk.BranchKey"
-      android:value="@string/BranchKey" />
-    <!-- Branch testing (TestMode "true" to simulate fresh installs on dev environment) -->
-    <meta-data
-      android:name="io.branch.sdk.TestMode"
-      android:value="false" />
 
     <meta-data
       android:name="firebase_performance_logcat_enabled"
       android:value="false" />
-
-    <activity
-      android:name="com.facebook.react.devsupport.DevSettingsActivity"
-      android:screenOrientation="portrait"
-      android:windowSoftInputMode="adjustResize"
-      tools:ignore="LockedOrientationActivity" />
 
     <!-- Define a FileProvider for API24+ -->
     <provider
@@ -143,7 +128,7 @@
       android:name="com.facebook.FacebookContentProvider"
       android:authorities="@string/facebook_content_provider"
       android:exported="true"
-    />
+      />
 
     <receiver android:name="com.baazigames.pokerbaazi.UpdateReceiver" android:exported="true">
       <intent-filter>
@@ -164,10 +149,13 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:host="connect" android:scheme="plotline-a1048" />
+        <data
+          android:host="connect"
+          android:scheme="plotline-a1048" />
       </intent-filter>
     </activity>
   </application>
+
   <queries>
     <intent>
       <action android:name="android.intent.action.PICK" />

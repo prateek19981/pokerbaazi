@@ -1,3 +1,4 @@
+import { colors } from '@theme'
 import React, { forwardRef, useRef, useImperativeHandle, Ref, useState } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
@@ -206,10 +207,10 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
-      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
+      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} contentFit={'contain'} />
       <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
       {!!badgeData.title && <CustomText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomText>}
-      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
+      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={colors.palette.transparent} value={'N'}/>
       {props.children}
     </Animated.View>
   )

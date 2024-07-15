@@ -76,7 +76,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
     const UpComingEvent = () => (
       <View style={styles.UpcomingEventContainer}>
-        <CustomImage style={styles.Thumbnail} resizeMode={'cover'} source={{ uri: thumbnailSource }} />
+        <CustomImage style={styles.Thumbnail} contentFit={'cover'} source={{ uri: thumbnailSource }} />
         <View style={styles.DetailContainer}>
           <View>
             <CustomText style={styles.BroadCast}>{BroadCastDate}</CustomText>
@@ -116,7 +116,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
           })
         }
       >
-        <CustomImageBackground style={styles.Thumbnail} resizeMode={'cover'} source={{ uri: thumbnailSource }}>
+        <CustomImageBackground style={styles.Thumbnail} contentFit={'cover'} source={{ uri: thumbnailSource }}>
           <View style={styles.YouTubeIcon}>
             <Icon name={'play'} color={colors.palette.white} size={21} />
           </View>

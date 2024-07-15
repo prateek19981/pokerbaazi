@@ -26,7 +26,7 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :Forward
 
   return (
     <Animated.View testID={`game-table-block-deal-cards-fan-${seatId}`} style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
-      <CustomImage style={styles.CardFan} resizeMode={'contain'} source={source} />
+      <CustomImage style={styles.CardFan} contentFit={'contain'} source={source} />
     </Animated.View>
   )
 })

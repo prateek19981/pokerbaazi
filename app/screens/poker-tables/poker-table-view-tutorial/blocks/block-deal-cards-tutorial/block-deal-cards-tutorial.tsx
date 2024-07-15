@@ -131,7 +131,7 @@ export const BlockCardsTutorialFan = forwardRef((props: BlockCardsTutorialFanPro
 
   return (
     <Animated.View style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
-      <CustomImage style={styles.CardFan} resizeMode={'contain'} source={source} />
+      <CustomImage style={styles.CardFan} contentFit={'contain'} source={source} />
     </Animated.View>
   )
 })
@@ -307,13 +307,13 @@ export const BlockDealCardTutorial = memo(forwardRef((props:BlockDealCardTutoria
 
   return (
     <AnimatedPress style={[styles.Container, styles.Shadow, containerStyle]}>
-      <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
+      <ReanimatedCustomImage style={[styles.Card, cardStyle]} contentFit={'fill'} ref={cardImageRef} source={cardImageSource} />
       <ReanimatedCustomImage source={images.show_card_icon} style={[styles.ShowCardIcon, ShowCardIconStyle]} />
       {showBezel && (
         <>
           <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />
           <Animated.View style={[styles.Shadow, BezelStyle]}>
-            <CustomImage source={images['image_shadow_card']} style={styles.ShadowContainer} resizeMode={'contain'} />
+            <CustomImage source={images['image_shadow_card']} style={styles.ShadowContainer} contentFit={'contain'} />
           </Animated.View>
         </>
       )}
@@ -374,7 +374,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
     : (PLAYER_WIDTH / 2) - (DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards))
 
   const dealing = useSharedValue(0, true)
-  const dealCardsVisibility = useSharedValue(0)
+  const dealCardsVisibility = useSharedValue(0, true)
 
   const highlightDealCards = useAnimatedStyle(() => {
     return {
@@ -383,28 +383,20 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
   })
 
   const seatValues = points.seats.map((point) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const openProgress = useSharedValue(0, true)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const openBool = useSharedValue(0, true)
     const openValue = false
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const visible = useSharedValue(0, true)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const blackout = useSharedValue(0, true)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const isUserCurrent = useSharedValue(0, true)
     const isUserCurrentValue = true
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const scaleProgress = useSharedValue(0, true)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const fanCardOpen = useSharedValue(0, true)
     const fanCardOpenValue = false
 
     const params = point.params
     const seatShiftTimeline = point.seatShiftTimeline
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
 
       const coords = getPointCoordinates(params.value, seatShiftTimeline)

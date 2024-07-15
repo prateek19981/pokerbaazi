@@ -7,7 +7,7 @@ import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 import { StoreRef } from '@models'
 import { config } from '@config'
-import { BottomSheetDialogFooterButtonsInterface, BottomSheetDialogProps } from '@components'
+import { ToasterFooterButtonsInterface, BottomSheetDialogProps } from '@components'
 import { colors } from '../theme/colors/colors'
 
 export enum APP_REVIEW_MODULES {
@@ -139,7 +139,7 @@ const onLaterPress = () => {
 
 const onNegativeReview = () => {
   onReviewAction(REVIEW_ACTION.NO)
-  const footerButtons: BottomSheetDialogFooterButtonsInterface[] = [
+  const footerButtons: ToasterFooterButtonsInterface[] = [
     { text: REVIEW_ACTION.SKIP_FEEDBACK, buttonStyle: styles.LaterStyle, textStyle: styles.LaterTextStyle, onPress: onLaterPress },
     { text: REVIEW_ACTION.GIVE_FEEDBACK, onPress: onGiveFeedbackPress }
   ]

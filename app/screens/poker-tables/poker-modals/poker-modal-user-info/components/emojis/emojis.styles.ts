@@ -42,7 +42,6 @@ export const styles = StyleSheet.create({
   LottieHeaderIcon: {
     height: '100%',
     width: '100%',
-    resizeMode: 'contain',
   } as ImageStyle,
 
   EmojiNewIcon: {

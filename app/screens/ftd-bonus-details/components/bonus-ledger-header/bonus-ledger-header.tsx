@@ -52,20 +52,20 @@ export const LedgerHeader = ({ withColumnHeader }) => {
           <View style={styles.LedgerHeaderContainer}>
             <View style={styles.HeaderGameTypeContainer}>
               <View style={styles.GameTypeContentContainer}>
-                <CustomImage source={getImage('casino_chip')} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+                <CustomImage source={getImage('casino_chip')} style={styles.LedgerHeaderImage} contentFit={'contain'} />
                 <CustomText style={styles.LedgerHeaderText}>Game Type</CustomText>
               </View>
             </View>
             <View style={styles.GeneralLedgerHeader}>
-              <CustomImage source={getImage('image_bonus_blinds')} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <CustomImage source={getImage('image_bonus_blinds')} style={styles.LedgerHeaderImage} contentFit={'contain'} />
               <CustomText style={styles.LedgerHeaderText}>Blinds</CustomText>
             </View>
             <View style={styles.GeneralLedgerHeader}>
-              <CustomImage source={getImage('image_bonus_money')} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <CustomImage source={getImage('image_bonus_money')} style={styles.LedgerHeaderImage} contentFit={'contain'} />
               <CustomText style={styles.LedgerHeaderText}>Total Buy-in</CustomText>
             </View>
             <View style={styles.GeneralLedgerHeader}>
-              <CustomImage source={getImage('image_bonus_released')} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <CustomImage source={getImage('image_bonus_released')} style={styles.LedgerHeaderImage} contentFit={'contain'} />
               <CustomText style={styles.LedgerHeaderText}>Released</CustomText>
             </View>
           </View>

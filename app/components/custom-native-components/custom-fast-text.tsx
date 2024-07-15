@@ -1,11 +1,9 @@
 import { Text, FastTextProps } from 'react-native-fast-text'
 import React from 'react'
 import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
-import Reanimated from 'react-native-reanimated'
+import Reanimated, {AnimatedProps} from 'react-native-reanimated'
 
-Text.defaultProps = Text.defaultProps || {}
-Text.defaultProps.allowFontScaling = false
+import { fonts } from '@theme'
 
 const styles = StyleSheet.create({
   Default: {
@@ -14,11 +12,11 @@ const styles = StyleSheet.create({
 })
 
 export const CustomFastText = (props: FastTextProps) => {
-  const { style, ...rest } = props
-  return <Text ellipsizeMode='tail' style={[styles.Default, style]} {...rest} />
+  const { style, allowFontScaling= false, ...rest } = props
+  return <Text style={[styles.Default, style]} ellipsizeMode={'tail'}  allowFontScaling={allowFontScaling} {...rest} />
 }
 
-export const CustomReanimatedFastText = (props: FastTextProps) => {
-  const { style, ...rest } = props
-  return <Reanimated.Text style={[styles.Default, style]} {...rest} />
+export const CustomReanimatedFastText = (props: AnimatedProps<FastTextProps>) => {
+  const { style, allowFontScaling= false, ...rest } = props
+  return <Reanimated.Text style={[styles.Default, style]} ellipsizeMode={'tail'} allowFontScaling={allowFontScaling} {...rest} />
 }

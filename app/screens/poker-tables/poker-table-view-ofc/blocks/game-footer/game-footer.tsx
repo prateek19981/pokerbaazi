@@ -33,7 +33,7 @@ export const GameFooter = forwardRef((props: GameFooterProps, ref: ForwardedRef<
 
   const { onVariantPress, visibility = false, style, blocksNotInitialized } = props
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
   const [visible, setVisible] = useState(visibility)
 
   const [activeHands, setActiveHands] = useState(props.activeHands || [

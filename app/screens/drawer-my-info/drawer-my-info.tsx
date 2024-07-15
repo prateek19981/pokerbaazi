@@ -698,7 +698,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   </CustomText>
                   <CustomTouchableOpacity
                     style={styles.Link}
-                    onPress={() => deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)}
+                    onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
                   >
                     <CustomText style={styles.ContactText}>{translate('accountApi.customerCareLink')}</CustomText>
                   </CustomTouchableOpacity>

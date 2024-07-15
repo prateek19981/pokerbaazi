@@ -55,7 +55,7 @@ const NumberElement = memo((props: any) => {
           source={images[number.name]}
           key={`${number.id}`}
           style={[styles.NumberText, numberStyle, { height }]}
-          resizeMode={'contain'}
+          contentFit={'contain'}
         ></CustomImage>
       ))}
     </Animated.View>

@@ -33,26 +33,24 @@ export const MainContainer: React.FunctionComponent<MainContainerProps> = observ
     : `${(reEntries || '-')} Re-entries`
 
   return (
-    <CustomShadowedView>
-      <View style={styles.FirstCardContainer}>
-        <BuyIn tourneyDetails={tourneyDetails}/>
-        <View testID='games-lobby-tournaments-prize' style={styles.PrizeContainer}>
-          <View style={styles.RowContainerCentered}>
-            <CustomImage style={styles.IconStyle} source={images.image_tournament_icon} />
-            <CustomText style={[styles.TextHeadline, styles.PrizeText]}>{convertNumberToCommasKLC(prizeAmount, true, true, true)}</CustomText>
-          </View>
-          <View style={styles.MainContainerLabel}>
-            <CustomText style={[styles.TextMinion, styles.TextMinionMainLabel]}>{translate('tourney.prize')}</CustomText>
-          </View>
+    <CustomShadowedView style={styles.FirstCardContainer}>
+      <BuyIn tourneyDetails={tourneyDetails}/>
+      <View testID='games-lobby-tournaments-prize' style={styles.PrizeContainer}>
+        <View style={styles.RowContainerCentered}>
+          <CustomImage style={styles.IconStyle} source={images.image_tournament_icon} />
+          <CustomText style={[styles.TextHeadline, styles.PrizeText]}>{convertNumberToCommasKLC(prizeAmount, true, true, true)}</CustomText>
         </View>
-        <View testID='games-lobby-tournaments-entries' style={styles.EntriesContainer}>
-          <View style={styles.RowContainerCentered}>
-            <CustomImage source={images.image_games_tournament_players} style={styles.IconStyle} />
-            <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
-          </View>
-          <View style={styles.MainContainerLabel}>
-            <CustomText style={[styles.TextMinion, styles.TextMinionMainLabel]}>{entriesLabel}</CustomText>
-          </View>
+        <View style={styles.MainContainerLabel}>
+          <CustomText style={[styles.TextMinion, styles.TextMinionMainLabel]}>{translate('tourney.prize')}</CustomText>
+        </View>
+      </View>
+      <View testID='games-lobby-tournaments-entries' style={styles.EntriesContainer}>
+        <View style={styles.RowContainerCentered}>
+          <CustomImage source={images.image_games_tournament_players} style={styles.IconStyle} />
+          <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
+        </View>
+        <View style={styles.MainContainerLabel}>
+          <CustomText style={[styles.TextMinion, styles.TextMinionMainLabel]}>{entriesLabel}</CustomText>
         </View>
       </View>
     </CustomShadowedView>

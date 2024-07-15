@@ -1,7 +1,5 @@
 import React, { memo } from "react"
 import { View } from "react-native"
-import { useNavigation } from "@react-navigation/core"
-import { useStores } from "@models"
 import { colors } from "@theme"
 import { CustomImage, CustomFastText, CustomTouchableOpacity, TinyCarouselReanimated } from "@components"
 import { APP_INBOX_MESSAGE_TYPE, CAROUSEL_HEIGHT } from "@constants"
@@ -13,8 +11,6 @@ import { SnapCarousel } from "./component/snap-carousel/snap-carousel"
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
 export const MessageMediaCarousel = memo ((props: MessageMediaCarouselProps) => {
-  const navigation = useNavigation()
-  const store = useStores()
   const { isRead, id } = props
 
   const renderCarouselItem = ({ item }: {item: MessageCarouselItem}) => {
@@ -27,7 +23,7 @@ export const MessageMediaCarousel = memo ((props: MessageMediaCarouselProps) => 
         }
       }
       CleverTap.pushInboxNotificationClicked(id)
-      deeplinkNavigate(navigation, navigationItem, store)
+      deeplinkNavigate(navigationItem)
     }
 
     const isCarouselWithMessage = props.type === APP_INBOX_MESSAGE_TYPE.CAROUSEL
@@ -41,7 +37,7 @@ export const MessageMediaCarousel = memo ((props: MessageMediaCarouselProps) => 
         <View style={ isCarouselWithMessage
           ? styles.CardImageContainer
           : styles.CardImageRoundContainer }>
-          <CustomImage source={{ uri: item.mediaUrl }} style={styles.CardImage} />
+          <CustomImage source={{ uri: item.mediaUrl }} style={styles.CardImage} contentFit={'cover'}/>
         </View>
 
         {isCarouselWithMessage

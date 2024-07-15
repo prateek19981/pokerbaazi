@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device } from '@utils'
 
 export const HandInfoCardHeight = 338.58 * Device.tableScale
 export const HandInfoCardMargin = 25 * Device.tableScale

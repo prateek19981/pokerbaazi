@@ -1,7 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
-import trim from 'lodash/trim'
-import isString from 'lodash/isString'
+import { Animated, Easing, TextInput, View } from 'react-native'
 
 import { useTheme } from '@theme'
 
@@ -36,7 +34,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     focussed,
     onBlur,
     autoCapitalize,
-    placeholderInsideTextInput = null,
+    placeholderInsideTextInput ,
     errorTextStyle = null,
     ...rest
   } = props
@@ -44,9 +42,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const isValue = !!trim(value)
-  const amountRef = useRef(null)
-  const [isFocused, setFocused] = useState(!!autoFocus)
+  const isValue = !!String(value || '').trim()
+  const amountRef = useRef<TextInput>(null)
+  const [isFocused, setFocused] = useState(autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
@@ -76,7 +74,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   useEffect(() => {
     if (autoFocus) {
-      setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
+      setTimeout(() => amountRef.current?.focus(), 600)
     }
   }, [autoFocus])
 
@@ -97,7 +95,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   useEffect(() => {
     if (focussed) {
-      amountRef.current.focus()
+      amountRef.current?.focus()
     }
   }, [focussed])
 
@@ -144,7 +142,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     return (
       !!leftIcon && (
         <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
-          {isString(leftIcon) ? <CustomText style={styles.PhoneCode}>{leftIcon}</CustomText> : leftIcon}
+          {typeof leftIcon === 'string' ? <CustomText style={styles.PhoneCode}>{leftIcon}</CustomText> : leftIcon}
         </Animated.View>
       )
     )
@@ -166,8 +164,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       </CustomAnimatedText>
     </>
   }
-
-  useImperativeHandle(ref, () => null)
 
   return (
     <View style={[styles.Container, containerStyle]}>

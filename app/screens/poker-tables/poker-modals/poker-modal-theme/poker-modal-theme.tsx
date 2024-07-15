@@ -169,7 +169,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                 onPress={() => setSelectedTheme(index)}
                 style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
-                <CustomImage style={styles.SmallTableImg} source={item.imageSource} />
+                <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'}/>
                 <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
               </CustomPressable>
             )
@@ -193,7 +193,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                 style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
                 <View style={styles.ThemesSmallImageContainer}>
-                  <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg}/>
+                  <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
                 </View>
                 <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
               </CustomPressable>
@@ -218,7 +218,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                 style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
                 <View style={styles.ThemesSmallImageContainer}>
-                  <IconCard deckType={item.key} style={styles.SmallCardImg}/>
+                  <IconCard deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
                 </View>
                 <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
               </CustomPressable>
@@ -264,9 +264,9 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     }
     return (
       <View style={styles.TableView}>
-        <CustomImage style={styles.ThemeImage} source={imageSource} resizeMode={'cover'}/>
+        <CustomImage style={styles.ThemeImage} source={imageSource} contentFit={'cover'}/>
         <View style={styles.CardView}>
-          <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage}/>
+          <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage} contentFit={'cover'}/>
           <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage}/>
         </View>
       </View>

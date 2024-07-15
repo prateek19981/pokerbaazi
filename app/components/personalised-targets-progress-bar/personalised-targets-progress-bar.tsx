@@ -20,7 +20,7 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
   const { progressPercentage = 0, progressBackgroundColor, showProgressIndicator = true, isAnimated = false } = props
   const ANIMATION_DURATION = 500
   const progress = Math.min(Math.max(progressPercentage, 0), 100)
-  const animatedProgress = useSharedValue(0)
+  const animatedProgress = useSharedValue(0, true)
   const AnimatedLinearGradient = Animated.createAnimatedComponent(CustomLinearGradient)
   const animatedProgressStyle = useAnimatedStyle(() => {
     return {

@@ -96,7 +96,6 @@ export const styles = StyleSheet.create({
   },
 
   CardPreviewImage: {
-    resizeMode: 'cover',
     width: 45,
     height: 65,
     marginHorizontal: 5
@@ -198,13 +197,10 @@ export const styles = StyleSheet.create({
   SmallTableImg: {
     width: 60,
     height: 100,
-    resizeMode: 'contain',
   },
 
   SmallCardImg: {
-    // width: 45,
     height: 50,
-    resizeMode: 'contain',
     borderWidth: 0,
     borderRadius: 3,
   },

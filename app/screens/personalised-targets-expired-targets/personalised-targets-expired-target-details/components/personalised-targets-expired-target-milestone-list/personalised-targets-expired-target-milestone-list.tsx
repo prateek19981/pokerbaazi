@@ -10,7 +10,7 @@ import { getMilestoneSvg } from '../../../../personalised-targets-target-details
 export const PersonalisedTargetExpiredTargetMilestoneList = (props) => {
   const { milestoneId = 0, totalClaimedPrizeAmount = 0, totalCoinsSpent = 0, claimCount = 0 } = props.item
   return (
-    <CustomImageBackground resizeMode={'contain'} source={images['expired_target_milestone_bg']} style={styles.Container}>
+    <CustomImageBackground contentFit={'contain'} source={images['expired_target_milestone_bg']} style={styles.Container}>
       <View style={styles.MilestoneTagContainer}>
         {getMilestoneSvg(milestoneId, styles.Milestone)}
         <CustomText style={styles.ExpiredText}>EXPIRED</CustomText>

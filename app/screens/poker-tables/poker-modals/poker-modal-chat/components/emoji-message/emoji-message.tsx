@@ -15,7 +15,7 @@ const EmojiMessageComponent = memo((props: EmojiMessageProps) => {
     return (
       <View style={[styles.BalloonOpponent, isSelf && styles.BalloonSelf, styles.BalloonOpponentEmoji, isSelf && styles.BalloonSelfEmoji]}>
         <CustomText style={[styles.UsernameText, !isSelf && { color: usernameColor }]}>{isSelf ? 'You' : username}</CustomText>
-        <CustomImage source={getEmojiImage(emoji.image)} resizeMode={'contain'} style={styles.Emoji} />
+        <CustomImage source={getEmojiImage(emoji.image)} contentFit={'contain'} style={styles.Emoji} />
         <Timestamp timestamp={timestamp} />
       </View>
     )

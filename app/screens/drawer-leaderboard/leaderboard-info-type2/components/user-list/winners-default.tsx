@@ -65,7 +65,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={styles.infoSection}>
           {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/R</CustomText> }
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_rank_icon']} height={16} width={16} resizeMode="contain" />
+            <CustomImage source={images['image_rank_icon']} height={16} width={16} contentFit={'contain'} />
             <CustomText style={styles.Description}>{' My Rank'}</CustomText>
           </View>
         </View>
@@ -73,7 +73,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={styles.infoSection}>
           <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(points)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images.image_games_chip} height={16} width={16} resizeMode="contain"/>
+            <CustomImage source={images.image_games_chip} height={16} width={16} contentFit={'contain'}/>
             <CustomText style={styles.Description}>{` My ${pointsCriteria}`}</CustomText>
           </View>
         </View>
@@ -81,7 +81,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={[styles.infoSection, styles.WinningContainer]}>
           <CustomText style={styles.TitleText}>{'\u20B9'} {convertNumberToCommasKLC(prize)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images.image_games_tournament_entry} height={16} width={16} resizeMode="contain" />
+            <CustomImage source={images.image_games_tournament_entry} height={16} width={16} contentFit={'contain'} />
             <CustomText style={styles.Description}>{' My Winnings'}</CustomText>
           </View>
         </View>
@@ -91,7 +91,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <CustomFastText style={styles.CountDownTimeText}>{countDownTime}</CustomFastText>
       </View> : null}
       <CustomLinearGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
-        <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />
+        <CustomImage source={images['image_is_active']} height={10} width={20} contentFit={'contain'} />
         <CustomText style={styles.TimeText}>LIVE</CustomText>
       </CustomLinearGradient>
 

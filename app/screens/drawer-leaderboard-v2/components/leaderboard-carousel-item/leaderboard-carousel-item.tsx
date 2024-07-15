@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { styles } from './leaderboard-carousel-item.styles'
 import { LeaderboardCarouselItemProps } from '../../types'
-import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, ResizeMode } from '@components'
+import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 
 export const LeaderboardCarouselItem: React.FC<LeaderboardCarouselItemProps> = ({
@@ -14,8 +14,8 @@ export const LeaderboardCarouselItem: React.FC<LeaderboardCarouselItemProps> = (
   isActive,
   onPress,
 }) => (
-  <CustomShadowedView>
-    <CustomTouchableOpacity style={styles.Container} disabled={isActive} onPress={onPress}>
+  <CustomTouchableOpacity disabled={isActive} onPress={onPress}>
+    <CustomShadowedView style={styles.Container}>
       {!isActive && (
         <View style={styles.UpcomingTag}>
           <CustomText style={styles.UpcomingText}>UPCOMING</CustomText>
@@ -31,7 +31,7 @@ export const LeaderboardCarouselItem: React.FC<LeaderboardCarouselItemProps> = (
         <CustomImage
           style={isActive ? styles.PromotionImage : styles.PromotionImageUpcoming}
           source={{ uri: icon }}
-          resizeMode={ResizeMode.CONTAIN}
+          contentFit={'contain'}
         />
         {!isActive && (
           <View style={styles.KnowMore}>
@@ -39,6 +39,6 @@ export const LeaderboardCarouselItem: React.FC<LeaderboardCarouselItemProps> = (
           </View>
         )}
       </View>
-    </CustomTouchableOpacity>
-  </CustomShadowedView>
+    </CustomShadowedView>
+  </CustomTouchableOpacity>
 )

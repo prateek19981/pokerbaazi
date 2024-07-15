@@ -14,7 +14,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { useNavigation } from '@react-navigation/native'
 import { SVGS } from '@assets'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { getMissionsRewardText } from '../../../../components/missions/missions-daily-task-card/missions-utils'
 
 interface MissionsRewardsWonItem {

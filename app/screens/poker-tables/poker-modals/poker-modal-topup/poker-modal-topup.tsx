@@ -244,7 +244,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     if (isPracticeGame) {
       store.CashierStore.claimPracticeChips()
     } else {
-      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.TOP_UP_MODAL)
+      PokerGameUtils.handleAddCash(EVENT_INITIATIONS.TOP_UP_MODAL)
     }
   }
 

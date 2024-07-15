@@ -26,7 +26,7 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
 
   return (
     <View ref={containerRef} style={styles.Container}>
-      <CustomImage source={images['image_deal_icon']} style={styles.MessageIcon} resizeMode={'contain'} />
+      <CustomImage source={images['image_deal_icon']} style={styles.MessageIcon} contentFit={'contain'} />
       <CustomTextInput
         ref={messageRef}
         style={styles.Message}

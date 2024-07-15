@@ -1,29 +1,20 @@
 import React, { memo, useMemo, useRef } from 'react'
 import { Share, View } from 'react-native'
+import { FadeInLeft } from 'react-native-reanimated'
 
-import {
-  AnimationType,
-  CustomFastText,
-  CustomImage,
-  CustomLottieView,
-  CustomPressable,
-  CustomShadowedView,
-  CustomTouchableOpacity,
-  Icon,
-} from '@components'
+import { AnimationType, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomReanimatedShadowedView, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { translate } from '@translate'
 import { GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
+import { ErrorHandler } from '@services'
 
 import { makeStyles } from './list-item.styles'
 import newTag from '../../assets/new-tag.json'
-import { ErrorHandler } from '@services'
-import { FadeInLeft } from 'react-native-reanimated'
 
 export interface HomeCashGamesItemInterface {
   id?: number,
-  miniGameTypeId?: number,
+  miniGameTypeId: number,
   coinTypeId?: number,
   bigBlind?: number,
   smallBlind?: number,
@@ -36,7 +27,6 @@ export interface HomeCashGamesItemInterface {
   disable?: boolean,
   evChopFeePercentage?: number,
   gameType?: string,
-  gameVarient?: string,
   isAnonymous?: boolean,
   isEvChopAllowed?: boolean,
   isRabbitRunAllowed?: boolean,
@@ -50,16 +40,16 @@ export interface HomeCashGamesItemInterface {
   tableId?: number,
   tableSize?: number,
   hostUserName?: string,
-  expiryTime?: number
+  expiryTime: number
   isHosted?: boolean
 }
 
 export interface ListItemProps {
-  onPress?: (item: object) => void
-  item?: HomeCashGamesItemInterface
+  onPress: (item: object) => void
+  item: HomeCashGamesItemInterface
   isLoading?: boolean
   index?: number
-  sharePrivateTable?: (item: any) => void,
+  sharePrivateTable: (item: any) => void,
   isShareableContent?: boolean,
   modalShow: (id: any) => void,
   bottomStrip?: boolean,
@@ -69,7 +59,7 @@ export interface ListItemProps {
 
 interface BottomStripProps {
   isShareableContent: boolean
-  onDuplicate: () => void
+  onDuplicate?: () => void
   sharePrivateTable: (item: any) => void
   item: HomeCashGamesItemInterface
 }
@@ -138,7 +128,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const styles = makeStyles(colors, isDark)
 
   const { item, onPress, sharePrivateTable, modalShow, isShareableContent = true, bottomStrip = true, onDuplicate, disabled = false } = props
-  const { id = 0, miniGameTypeId = 0, bigBlind = 1, smallBlind = 1, joinedUserCount = 0, minBuyIn = 0, configId = 0, isHosted: deleteEnabled } = item
+  const { miniGameTypeId = 0, bigBlind = 1, smallBlind = 1, joinedUserCount = 0, minBuyIn = 0, configId = 0, isHosted: deleteEnabled } = item
 
   const getContentValue = (item: HomeCashGamesItemInterface) => {
     if (item) {
@@ -159,69 +149,65 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   }, [bottomStrip, item, isShareableContent])
 
   return (
-    <View style={styles.Container}>
-      <CustomShadowedView>
-        <Container
-          onPress={onCardPress}
-          style={styles.CardView}
-          animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-          useRn={false}
-          entering={FadeInLeft.springify()}
-          disabled={disabled}
-        >
-          <View style={styles.ContentContainer}>
-            <View style={[styles.ContentWrapper, !deleteEnabled && styles.paddingTop]} >
-              {deleteEnabled &&
-                <View style={styles.TimerWrapper} >
-                  <CustomTouchableOpacity onPress={() => modalShow(configId)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
-                    <CustomImage source={images['private_delete_icon']} style={styles.DeleteIcon} />
-                  </CustomTouchableOpacity>
+    <Container
+      onPress={onCardPress}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      useRn={false}
+      disabled={disabled}
+    >
+      <CustomReanimatedShadowedView style={styles.CardView} entering={FadeInLeft.springify()}>
+        <View style={styles.ContentContainer}>
+          <View style={[styles.ContentWrapper, !deleteEnabled && styles.paddingTop]} >
+            {deleteEnabled &&
+              <View style={styles.TimerWrapper} >
+                <CustomTouchableOpacity onPress={() => modalShow(configId)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
+                  <CustomImage source={images['private_delete_icon']} style={styles.DeleteIcon} />
+                </CustomTouchableOpacity>
+              </View>
+            }
+            <View style={styles.Content} >
+              <View style={styles.TopContent}>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage style={styles.ContentIcon} source={images.image_games_chip} />
                 </View>
-              }
-              <View style={styles.Content} >
-                <View style={styles.TopContent}>
+                <CustomFastText style={styles.ContentValue}>{getContentValue(item)}</CustomFastText>
+                <CustomFastText style={styles.ContentText}>Blinds</CustomFastText>
+              </View>
+                <View style={styles.MiddleContent}>
                   <View style={styles.ContentIconContainer}>
-                    <CustomImage style={styles.ContentIcon} source={images.image_games_chip} />
+                    <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_players} />
                   </View>
-                  <CustomFastText style={styles.ContentValue}>{getContentValue(item)}</CustomFastText>
-                  <CustomFastText style={styles.ContentText}>Blinds</CustomFastText>
+                  <CustomFastText style={styles.ContentValue}>{item && joinedUserCount}</CustomFastText>
+                  <CustomFastText style={styles.ContentText}>Playing</CustomFastText>
                 </View>
-                  <View style={styles.MiddleContent}>
-                    <View style={styles.ContentIconContainer}>
-                      <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_players} />
-                    </View>
-                    <CustomFastText style={styles.ContentValue}>{item && joinedUserCount}</CustomFastText>
-                    <CustomFastText style={styles.ContentText}>Playing</CustomFastText>
-                  </View>
-                <View style={styles.BottomContent}>
-                  <View style={styles.ContentIconContainer}>
-                    <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_entry} />
-                  </View>
-                  <CustomFastText style={styles.ContentValue}>
-                    {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
-                  </CustomFastText>
-                  <CustomFastText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomFastText>
+              <View style={styles.BottomContent}>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_entry} />
                 </View>
+                <CustomFastText style={styles.ContentValue}>
+                  {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
+                </CustomFastText>
+                <CustomFastText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomFastText>
               </View>
             </View>
-            {BottomStripComponent}
           </View>
-          <View style={styles.Badges}>
-          <View style={[styles.GameTypeBadge, GameVariantColorPresets[item.miniGameTypeId], item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
-            <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[miniGameTypeId]}</CustomFastText>
-          </View>
-            {!bottomStrip
-              ? <View style={[styles.LottieView, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.newFlagSuperHoldem]}>
-             <CustomLottieView style={styles.newFlag} source={newTag} autoPlay={true} loop={true} />
-             </View>
-              : <View style={[styles.ExpiryTag, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.SuperExpiryTag]}>
-             <CustomFastText style={styles.Expiry}>Expiry: {item.expiryTime || '24'} {item?.expiryTime > 1 ? 'hrs' : 'hr'}</CustomFastText>
+          {BottomStripComponent}
+        </View>
+        <View style={styles.Badges}>
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[item.miniGameTypeId], item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
+          <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[miniGameTypeId]}</CustomFastText>
+        </View>
+          {!bottomStrip
+            ? <View style={[styles.LottieView, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.newFlagSuperHoldem]}>
+           <CustomLottieView style={styles.newFlag} source={newTag} autoPlay={true} loop={true} />
            </View>
-            }
-          </View>
-        </Container>
-      </CustomShadowedView>
-    </View>
+            : <View style={[styles.ExpiryTag, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.SuperExpiryTag]}>
+           <CustomFastText style={styles.Expiry}>Expiry: {item.expiryTime || '24'} {item.expiryTime > 1 ? 'hrs' : 'hr'}</CustomFastText>
+         </View>
+          }
+        </View>
+      </CustomReanimatedShadowedView>
+    </Container>
   )
 }
 

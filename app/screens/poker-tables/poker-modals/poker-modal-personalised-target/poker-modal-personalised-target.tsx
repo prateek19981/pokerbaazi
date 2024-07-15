@@ -68,10 +68,10 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
         animationOutDuration={250}
         animationOffset={-350} tag={''} >
         <CustomView style={styles.Container}>
-          <CustomImageBackground style={styles.Background} source={images['image_popup_bg']} resizeMode={'cover'}>
+          <CustomImageBackground style={styles.Background} source={images['image_popup_bg']} contentFit={'cover'}>
             <CustomView style={styles.InnerContainer}>
               <CustomView style={styles.TopContainer}>
-                <CustomImage source={images['image_money_bag']} style={styles.MoneyBagIcon} resizeMode={'cover'} />
+                <CustomImage source={images['image_money_bag']} style={styles.MoneyBagIcon} contentFit={'cover'} />
                 {
                   allMilestonesAchieved ? (
                     <CustomText numberOfLines={2} style={styles.HeaderText}>
@@ -88,7 +88,7 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
                 {percentageCompleted < 100 ? (
                   <CustomView style={styles.ProgressContentContainer}>
                     <CustomText style={styles.EarnText}>{`${fixedToDecimal(percentageCompleted, 2, true, false)}% completed. Earn `}</CustomText>
-                    <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
+                    <CustomImage contentFit={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
                     <CustomText style={styles.InProgressMoreCoinText}>
                       {`${addCommasToNumber(fixedToDecimal(coinsToEarn, 2, true))} more coins `}
                     </CustomText>
@@ -133,7 +133,7 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
           </CustomImageBackground>
           <CustomView >
             <CustomTouchableOpacity onPress={hide} style={styles.ArrowContainer}>
-              <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} resizeMode={'contain'}/>
+              <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} contentFit={'contain'}/>
             </CustomTouchableOpacity>
           </CustomView>
         </CustomView>

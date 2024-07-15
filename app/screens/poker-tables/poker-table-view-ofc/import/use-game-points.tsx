@@ -1,9 +1,13 @@
 import React, { useRef } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { GamePoint, GamePointWithAngle, PointPosition } from '../blocks/common/common'
-import { GameCardSize, GameCardStyle } from '../blocks/game-cards/game-cards'
+import { StyleSheet, View } from 'react-native'
+
+import { CustomFastText } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
+
+import { GameCardSize, GameCardStyle } from '../blocks/game-cards/game-cards'
+import { GamePoint, GamePointWithAngle, PointPosition } from '../blocks/common/common'
+
 import { OFC_FOOTER_HEIGHT } from '../blocks/game-footer/game-footer.styles'
 import { LARGER_CARD_SIZE } from '../blocks/game-cards/game-cards.styles'
 
@@ -356,7 +360,7 @@ export class PlayerPoints {
                 ],
               }]}
             >
-              <Text style={styles.Label}>{index}</Text>
+              <CustomFastText style={styles.Label}>{index}</CustomFastText>
             </View>)
 
           })

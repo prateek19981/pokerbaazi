@@ -1,5 +1,4 @@
 import React, { FunctionComponent, useRef, useState } from 'react'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -15,7 +14,6 @@ import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.st
 
 export const BannerModal: FunctionComponent = observer(() => {
 
-  const navigation = useNavigation()
   const store = useStores()
 
   const { homeScreenBanner, isVisible, isMinimised } = store.AppBannersStore
@@ -54,7 +52,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       store.AppBannersStore.toggleMinimise()
     } else {
       closeBannerModal()
-      !playStoreHideDetails && deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
+      !playStoreHideDetails && deeplinkNavigate(store.AppBannersStore.homeScreenBanner)
     }
   }
 
@@ -78,10 +76,9 @@ export const BannerModal: FunctionComponent = observer(() => {
           <CustomImage
             source={{ uri: homeScreenBanner.imageUri }}
             style={styles.BannerImage}
-            resizeMode={'contain'}
+            contentFit={'contain'}
             onLoadEnd={onLoad}
             onLoadStart={Device.isAndroid ? onLoad : undefined}
-            placeholder={null}
           />
         )}
       </CustomTouchableOpacity>

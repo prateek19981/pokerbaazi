@@ -3,7 +3,7 @@ import { DeskWrapper, TestButton, TestContainer, UseCase } from '../../../views'
 import { GamePlayer, GamePlayerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-players/game-players'
 import { GameWinner, GameWinnerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-winner/game-winner'
 import { TOGGLE } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/common/common'
-import { GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
+import {  GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
 import { useGamePoints } from '../../../../app/screens/poker-tables/poker-table-view-ofc/import/use-game-points'
 import { useSharedValue } from 'react-native-reanimated'
 import { SoundType } from '@utils'
@@ -20,41 +20,41 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
   }, [])
 
   const handleToggleTiming = useCallback(() => {
-    timingRef.current.show(8000, () => {})
+    timingRef.current?.show(8000, () => {})
   }, [])
 
   const handleToggleWinning = useCallback(() => {
-    winnerRef.current.show(true, '1024L', false)
+    winnerRef.current?.show(true, '1024L', false)
   }, [])
 
   const handleChangeAvatar = useCallback(() => {
-    playerRef.current.setAvatar(Math.floor(Math.random() * 6) + 1)
+    playerRef.current?.setAvatar(Math.floor(Math.random() * 6) + 1)
   }, [])
 
   const handleChangeBadge = useCallback(() => {
-    playerRef.current.setUsername(`User-${Math.round(Math.random() * 25)}`)
-    playerRef.current.setBalance(`${Math.round(Math.random() * 1000)}L`)
+    playerRef.current?.setUsername(`User-${Math.round(Math.random() * 25)}`)
+    playerRef.current?.setBalance(`${Math.round(Math.random() * 1000)}L`)
   }, [])
 
   const handlePositionHideShow = useCallback(() => {
-    playerRef.current.setPosition({ x: Math.random() * 240 - 120, y: 0 }, { x: Math.random() * 240 - 120, y: 0 })
+    playerRef.current?.setPosition({ x: Math.random() * 240 - 120, y: 0 }, { x: Math.random() * 240 - 120, y: 0 })
   }, [])
 
   const handlePositionMovement = useCallback(() => {
-    playerRef.current.setPosition({ x: Math.random() * 240 - 120, y: 0 }, { x: Math.random() * 240 - 120, y: 0 })
+    playerRef.current?.setPosition({ x: Math.random() * 240 - 120, y: 0 }, { x: Math.random() * 240 - 120, y: 0 })
   }, [])
 
   const handleVisibility = useCallback(() => {
-    playerRef.current.setVisibility(TOGGLE)
+    playerRef.current?.setVisibility(TOGGLE)
   }, [])
 
   const handleReset = useCallback(() => {
-    playerRef.current.setPosition({ x: 0, y: 0 }, { x: 0, y: 0 })
-    playerRef.current.setVisibility(true)
+    playerRef.current?.setPosition({ x: 0, y: 0 }, { x: 0, y: 0 })
+    playerRef.current?.setVisibility(true)
   }, [])
   const height = 200
 
-  const blocksNotInitialized = useSharedValue(true)
+  const blocksNotInitialized = useSharedValue(true, true)
 
   const play = async (sound: SoundType, force = false) => {
     console.log(sound, force)

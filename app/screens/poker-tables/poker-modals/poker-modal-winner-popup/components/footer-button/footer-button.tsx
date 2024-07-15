@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Image, View } from 'react-native'
+import { View } from 'react-native'
 import { FooterButtonProps } from './footer-button.props'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { styles } from './footer-button.styles'
@@ -9,10 +9,10 @@ const FooterButtonComponent: FunctionComponent<FooterButtonProps> = (props) => {
 
   return (
     <CustomTouchableOpacity onPress={onPress} style={[styles.ButtonContainer, !image && styles.ButtonContainerStyle, buttonStyle]}>
-      {image && <Image style={styles.Image} source={image} />}
+      {image && <CustomImage style={styles.Image} source={image} contentFit={'contain'}/>}
       <View style={[styles.ButtonContent, !image && styles.CommonContent]}>
-        <CustomImage style={[styles.Icon, textColor && { tintColor: textColor }]} source={iconImage} />
-        <CustomText style={[styles.ButtonText, textColor && { color: textColor }]}>{text}</CustomText>
+        <CustomImage style={[styles.Icon, textColor ? { tintColor: textColor } : null]} source={iconImage} />
+        <CustomText style={[styles.ButtonText, textColor ? { color: textColor } : null]}>{text}</CustomText>
       </View>
     </CustomTouchableOpacity>
   )

@@ -14,7 +14,7 @@ export interface ChatActionComponentProps {
 export interface ChatActionComponentRef {
   expandInputAnim: (animate: boolean) => void
   scaleDownInputAnim: () => void
-  setReplyInfo: (data: ReplyInfoInterface) => void
+  setReplyInfo: (data: ReplyInfoInterface | null) => void
   getReplyInfo: () => ReplyInfoInterface
   setInputText: (text: string, shouldFocus?: boolean) => void
   getInputText: () => ObjectType

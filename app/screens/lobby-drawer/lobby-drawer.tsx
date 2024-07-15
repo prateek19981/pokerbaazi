@@ -19,8 +19,7 @@ import SettingsIcon from './assets/settings-icon.svg'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 
-export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
-
+export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -55,9 +54,14 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     closeDrawer()
-    trackEventCleverTap(TRACK_EVENTS.DRAWER_OPTION_CLICKED, store.AuthStore, {
-      screen
-    }, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.DRAWER_OPTION_CLICKED,
+      store.AuthStore,
+      {
+        screen
+      },
+      true
+    )
     screen && navigation.navigate(screen, params)
   }).current
 
@@ -68,7 +72,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const onChatWithUsPress = useRef(() => {
     closeDrawer()
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
   }).current
 
   const openDebugModal = useRef(() => {
@@ -114,51 +118,73 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
                 {userNickname}
               </CustomText>
-              {
-                isUsernameChangeAllowed
-                  ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
-                    <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
-                      Edit Username
-                    </CustomText>
-                    <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
-                  </CustomTouchableOpacity>
-                  : <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>Profile Information</CustomText>
-              }
+              {isUsernameChangeAllowed ? (
+                <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+                  <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
+                    Edit Username
+                  </CustomText>
+                  <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
+                </CustomTouchableOpacity>
+              ) : (
+                <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
+                  Profile Information
+                </CustomText>
+              )}
             </View>
             <View style={styles.ProfileArrow}>
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
         </View>
-        <View style={styles.Divider}/>
+        <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
-          <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
+          <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })} />
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-cashier'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('Cashier')}
+            >
               <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Wallet</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-bad-beat-counter'} style={styles.Button} onPress={() => onPressNavigateToScreen('BadBeatCounter')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-bad-beat-counter'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('BadBeatCounter')}
+            >
               <Icon name={'bad-beat-counter-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Bad Beat Counter</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID='lobby-drawer-deposit-offers' style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
+            <CustomTouchableOpacity
+              testID="lobby-drawer-deposit-offers"
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('CashierOffers')}
+            >
               <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Deposit Offers</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerWinners')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('DrawerWinners')}
+            >
               <Icon name={'footer-winners-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('Referral')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('Referral')}
+            >
               <Icon name={'refer-friends-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Invite & Earn</CustomText>
             </CustomTouchableOpacity>
@@ -180,37 +206,58 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                 ) : null
           }
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-my-tickets'} style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-my-tickets'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('DrawerMyTickets')}
+            >
               <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>My Tickets</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID='lobby-drawer-cash-leaderboards' style={styles.Button} onPress={() => {
-              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'cash' }, true)
-              onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
-            }}>
+            <CustomTouchableOpacity
+              testID="lobby-drawer-cash-leaderboards"
+              style={styles.Button}
+              onPress={() => {
+                trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'cash' }, true)
+                onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
+              }}
+            >
               <Icon name={'cash-leaderboard-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Cash Leaderboards</CustomText>
             </CustomTouchableOpacity>
           )}
-          {(Device.isFull && showTournamentLeaderboard) && (
-            <CustomTouchableOpacity testID='lobby-drawer-tournament-leaderboards' style={styles.Button} onPress={() => {
-              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'tournament' }, true)
-              onPressNavigateToScreen('TournamentLeaderboard', { listType: "TournamentLeaderboard" })
-            }}>
+          {Device.isFull && showTournamentLeaderboard && (
+            <CustomTouchableOpacity
+              testID="lobby-drawer-tournament-leaderboards"
+              style={styles.Button}
+              onPress={() => {
+                trackEventCleverTap(
+                  TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED,
+                  store.AuthStore,
+                  { via: 'hamburger', source: 'tournament' },
+                  true
+                )
+                onPressNavigateToScreen('TournamentLeaderboard', { listType: 'TournamentLeaderboard' })
+              }}
+            >
               <Icon name={'tournament-leaderboard'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Tournament Leaderboards</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled && (
-            <CustomTouchableOpacity testID={'lobby-drawer-special-series-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('LobbyWinners')}>
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-special-series-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('LobbyWinners')}
+            >
               <IconFooter icon={'footer-winners'} active={isDark} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID='lobby-drawer-hand-history' style={styles.Button} onPress={onHandHistoryPress}>
+            <CustomTouchableOpacity testID="lobby-drawer-hand-history" style={styles.Button} onPress={onHandHistoryPress}>
               <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
               <CustomText style={styles.MenuItemText}>Hand History</CustomText>
             </CustomTouchableOpacity>
@@ -225,24 +272,15 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               {/*  <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} /> */}
               {/*  <CustomText style={styles.MenuItemText}>Cashier</CustomText> */}
               {/* </CustomTouchableOpacity> */}
-              <CustomTouchableOpacity
-                style={styles.Button}
-                onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}
-              >
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}>
                 <Icon name={'footer-courses-inactive'} size={20} style={styles.MenuIconColor} />
                 <CustomText style={styles.MenuItemText}>Courses</CustomText>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={styles.Button}
-                onPress={() => onPressNavigateToScreen('PokerSchoolFeeds')}
-              >
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('PokerSchoolFeeds')}>
                 <Icon name={'footer-feeds-inactive'} size={20} style={styles.MenuIconColor} />
                 <CustomText style={styles.MenuItemText}>Video Feed</CustomText>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={styles.Button}
-                onPress={() => onPressNavigateToScreen('PokerSchoolLearning')}
-              >
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('PokerSchoolLearning')}>
                 <Icon name={'footer-learning-inactive'} size={20} style={styles.MenuIconColor} />
                 <CustomText style={styles.MenuItemText}>My Learning</CustomText>
               </CustomTouchableOpacity>
@@ -259,25 +297,28 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
           <CustomTouchableOpacity
             testID={'lobby-drawer-fair-play'}
             style={styles.Button}
-            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}
+            onPress={() =>
+              onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })
+            }
           >
             <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
             <CustomText style={styles.MenuItemText}>Baazi Fair Play</CustomText>
           </CustomTouchableOpacity>
-          {(Device.isFree || Device.isFull) &&
-            <CustomTouchableOpacity testID={'lobby-drawer-setting-and-more'} style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+          {(Device.isFree || Device.isFull) && (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-setting-and-more'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('More')}
+            >
               <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
               <CustomText style={styles.MenuItemText}>{'Settings & More'}</CustomText>
             </CustomTouchableOpacity>
-          }
+          )}
           {Device.isFree && (
-              <CustomTouchableOpacity
-                style={styles.Button}
-                onPress={onPressHowToPlay}
-              >
-                <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
-                <CustomText style={styles.MenuItemText}>How To Play Poker</CustomText>
-              </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.Button} onPress={onPressHowToPlay}>
+              <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>How To Play Poker</CustomText>
+            </CustomTouchableOpacity>
           )}
           {(Device.isFree || Device.isSchool) && (
             <CustomTouchableOpacity
@@ -285,7 +326,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               onPress={() =>
                 onPressNavigateToScreen('BrowserView', {
                   uri: config.TERMS_OF_USE_FREE,
-                  title: 'Terms of Use',
+                  title: 'Terms of Use'
                 })
               }
             >
@@ -294,45 +335,44 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
 
-          <CustomTouchableOpacity testID={'lobby-drawer-logout'} style={styles.Button} onPress={onPressLogout} >
+          <CustomTouchableOpacity testID={'lobby-drawer-logout'} style={styles.Button} onPress={onPressLogout}>
             <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
             <CustomText style={styles.MenuItemText}>Logout</CustomText>
           </CustomTouchableOpacity>
-
         </ScrollView>
 
-        <SocialMediaIcons/>
+        <SocialMediaIcons />
 
         <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
-          {
-            !Device.isFree ? (
-              <View testID='lobby-drawer-chat-with-us' style={styles.HelpIconText}>
-                <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
-                <CustomText style={styles.HelpText}>Chat with us</CustomText>
-                <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
-              </View>
-            ) : <></>
-          }
+          {!Device.isFree ? (
+            <View testID="lobby-drawer-chat-with-us" style={styles.HelpIconText}>
+              <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.HelpText}>Chat with us</CustomText>
+              <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
+            </View>
+          ) : (
+            <></>
+          )}
           <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={openDebugModal} disabled={Device.isRelease}>
             <CustomText style={styles.AppVersionText}>App Version: {PACK_VERSION}</CustomText>
-            {Device.isIOS &&
+            {Device.isIOS && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />
+                <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} contentFit={'contain'} />
               </View>
-            }
-            {Device.isAndroid &&
+            )}
+            {Device.isAndroid && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
+                <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} contentFit={'contain'} />
               </View>
-            }
+            )}
             {!Device.isRelease && IS_HERMES && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
+                <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} contentFit={'contain'} />
               </View>
             )}
             {!Device.isRelease && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} contentFit={'contain'} />
               </View>
             )}
           </CustomTouchableOpacity>

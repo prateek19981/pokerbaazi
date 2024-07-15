@@ -11,7 +11,6 @@ export const styles = StyleSheet.create({
   WinnerInfoBackground: {
     width: 0.75 * Device.screenWidth,
     height: 130,
-    resizeMode: 'contain',
   } as ImageStyle,
 
   TourneyWinnerContainer: {

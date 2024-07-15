@@ -3,11 +3,11 @@ import { PusherService } from '@services'
 export interface IPubSubService {
   connect: () => void
   disconnect: () => void
-  subscribeChannel: (channelName: string, onSuccess: () => void, onError: () => void) => void
+  subscribeChannel: (channelName: string) => Promise<boolean>
   unsubscribeChannel: (channelName: string) => void
   subscribeEvent: (eventName: string, callback: FunctionType) => void
   unsubscribeEvent: (eventName: string, callback: FunctionType) => void
-  sendEvent: (channelName: string, eventName: string, payload: any) => void
+  sendEvent: (channelName: string, eventName: string, payload?: any) => void
 }
 
 // SERVICE CONSTANTS
@@ -29,56 +29,39 @@ export enum PUSHER_PREFIX {
   CLIENT_EVENT_PREFIX = 'client-'
 }
 
-export const ACTIVE_SERVICE = 'PUSHER'
+const service = PusherService
 
 // Service Implementation
-export class PubSubServiceAdapter implements IPubSubService {
-  private static service: any
-  private static instance: PubSubServiceAdapter
-  // Singleton Implementation for PubSubServiceAdapter class
-  static getInstance(service:string) {
-    if (!this.instance) {
-      switch (service) {
-        case ACTIVE_SERVICE:
-          this.service = new PusherService()
-          this.instance = new PubSubServiceAdapter()
-          break
-        default:
-          this.service = null
-          this.instance = null
-          break
-      }
-    }
-    return this.instance
-  }
+export const PubSubService: IPubSubService = {
 
-  public async disconnect() {
-    await PubSubServiceAdapter.service.disconnect()
-  }
+  connect: async () => {
+    await service.connect()
+  },
 
-  public async connect() {
-    await PubSubServiceAdapter.service.connect()
-  }
+  disconnect: async() => {
+    await service.disconnect()
+  },
 
-  public async unsubscribeChannel(userId: string) {
-    await PubSubServiceAdapter.service.unsubscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`)
-  }
+  unsubscribeChannel: async (userId: string) => {
+    await service.unsubscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`)
+  },
 
-  public async subscribeChannel(userId: string) {
+  subscribeChannel: async (userId: string) => {
     return new Promise ((resolve) => {
-      PubSubServiceAdapter.service.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, () => resolve(true), () => resolve(false))
+      service.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, () => resolve(true), () => resolve(false))
     })
+  },
+
+  subscribeEvent: (eventName: string, callback: FunctionType) => {
+    service.subscribeEvent(eventName, callback)
+  },
+
+  unsubscribeEvent: (eventName: string, callback: FunctionType) => {
+    service.unsubscribeEvent(eventName, callback)
+  },
+
+  sendEvent: async (userId: string, eventName: string, payload: any = {}) => {
+    await service.sendEvent(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, `${PUSHER_PREFIX.CLIENT_EVENT_PREFIX}${eventName}`, payload)
   }
 
-  public async subscribeEvent(eventName: string, callback: FunctionType) {
-    await PubSubServiceAdapter.service.subscribeEvent(eventName, callback)
-  }
-
-  public async unsubscribeEvent(eventName: string, callback: FunctionType) {
-    await PubSubServiceAdapter.service.unsubscribeEvent(eventName, callback)
-  }
-
-  public async sendEvent(userId: string, eventName: string, payload: any = {}) {
-    await PubSubServiceAdapter.service.sendEvent(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, `${PUSHER_PREFIX.CLIENT_EVENT_PREFIX}${eventName}`, payload)
-  }
 }

@@ -117,7 +117,7 @@ export const SelfieDetails: React.FunctionComponent<SelfieDetailsProps> = observ
               const { title = '', image, description } = item
               return (
                 <CustomView style={styles.SlideViewContainer}>
-                  <CustomImage source={image} style={styles.ImageStyle} resizeMode={'contain'} />
+                  <CustomImage source={image} style={styles.ImageStyle} contentFit={'contain'} />
                   <CustomText style={styles.SlideTitle}>{title}</CustomText>
                   <CustomText style={styles.SlideDesc}>{description}</CustomText>
                 </CustomView>

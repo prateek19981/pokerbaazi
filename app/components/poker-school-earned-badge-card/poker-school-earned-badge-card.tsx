@@ -45,7 +45,7 @@ export const PokerSchoolEarnedBadgeCard: React.FunctionComponent<PokerSchoolEarn
                       source={images['image_' + image[0] + '_welcome']}
                       height={32}
                       width={32}
-                      resizeMode={'contain'}
+                      contentFit={'contain'}
                     />
                     <CustomText style={styles.BadgeName}>{item?.badgeName}</CustomText>
                   </View>
@@ -59,7 +59,7 @@ export const PokerSchoolEarnedBadgeCard: React.FunctionComponent<PokerSchoolEarn
                     source={images['image_' + image[0] + '_welcome']}
                     height={68}
                     width={68}
-                    resizeMode={'contain'}
+                    contentFit={'contain'}
                   />
                   <View style={styles.ProgressDataContainer} onLayout={onLayout}>
                     <CustomText style={styles.AllMostTheir}>

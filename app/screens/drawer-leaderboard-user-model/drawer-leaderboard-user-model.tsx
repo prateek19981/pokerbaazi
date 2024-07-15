@@ -1,9 +1,8 @@
-import React, { useCallback } from 'react'
+import React, { useMemo } from 'react'
 import { ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, Header, IconAvatar, CustomTouchableOpacity, CustomText, Icon } from '@components'
+import { CustomImage, CardView, IconAvatar, CustomText, Icon, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, isNumber } from '@utils'
@@ -33,24 +32,11 @@ export interface DrawerLeaderboardUserProps {
 }
 
 export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUserProps> = observer((props) => {
-  const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const { gameType = '', promotionType, leaderboardTypeDetails, userData, isPodium } = props.route.params || {}
-
-  const getLeftComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  )
-
-  const getCenterComponent = () => (
-    <View style={styles.ItemCenterHeaderContainer}>
-      <CustomText style={styles.TitleText}>{userData?.username}</CustomText>
-    </View>
-  )
 
   const statInfo = [
     [
@@ -88,7 +74,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     ),
   ]
 
-  const UserInfo = useCallback(() => {
+  const UserInfo = useMemo(() => {
     return (
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
@@ -149,12 +135,8 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   return (
     <View style={styles.Container}>
-      <Header
-        leftComponent={getLeftComponent()}
-        centerComponent={getCenterComponent()}
-        containerStyle={styles.HeaderContainer}
-      />
-      <UserInfo />
+      <ScreenHeader title={userData.username} isModal={true}/>
+      {UserInfo}
     </View>
   )
 },

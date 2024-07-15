@@ -53,7 +53,7 @@ export const LeaderboardCongratulations = ({ data }) => {
           <ImageBackground
             source={images[CONGRATULATIONS_MODAL_CONFIG[stake].headerImage]}
             style={styles.AvatarContainer}
-            resizeMode="stretch"
+            contentFit={'fill'}
           >
             <CustomImage source={images['image_sun_rays']} height={160} width={160} />
             <CustomLottieView source={Lotties.LeaderboardGoldMedal} autoPlay loop style={styles.AvatarLottie} />
@@ -62,11 +62,16 @@ export const LeaderboardCongratulations = ({ data }) => {
             <Icon name="header-cross" color={colors.text} style={styles.HeaderCross} size={20} onPress={() => clearWinnings(index)} />
           </ImageBackground>
 
-          {isVip ? <CustomImage source={images.image_vip_congrats_backdrop}
-          height={'100%'}
-          width={'100%'}
-          resizeMode='stretch'
-          style={styles.VipBackdrop}/> : null }
+          {
+            isVip ? (
+              <CustomImage source={images.image_vip_congrats_backdrop}
+                height={'100%'}
+                width={'100%'}
+                contentFit={'fill'}
+                style={styles.VipBackdrop}
+              />
+            ) : null
+          }
           <View style={styles.PrizeContainer}>
             <View style={[styles.RankContainer, rankContainer]}>
               <CustomText style={styles.CoinsWinningText}>RANK</CustomText>

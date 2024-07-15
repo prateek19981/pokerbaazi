@@ -94,7 +94,7 @@ export const PokerSchoolIntro = observer(() => {
               }
               </View>
           <View style={styles.ImageContainer}>
-            <CustomImage resizeMode={'contain'} source={images['poker_school_icon']} style={styles.Image} />
+            <CustomImage contentFit={'contain'} source={images['poker_school_icon']} style={styles.Image} />
           </View>
           <View style={styles.DownloadContainer}>
             <TouchableOpacity onPress={handleDownloadPress} activeOpacity={0.9} style={styles.DownloadButton}>

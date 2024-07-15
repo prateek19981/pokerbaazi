@@ -1,15 +1,15 @@
-import { AudioPlayer, sounds } from './load-sounds'
+import { StoreRef } from '@models'
 import { deeplinkNavigate, REDIRECTION_TYPE } from './deeplink-navigate'
+import { AudioPlayer, sounds } from './load-sounds'
 
-const parseData = (stringData) => {
+const parseData = (stringData: string | ObjectType) => {
   if (stringData && typeof stringData === 'string') {
     return JSON.parse(stringData)
   }
   return stringData
-
 }
 
-const getRedirectionData = (notificationData) => {
+const getRedirectionData = (notificationData: ObjectType) => {
   if (notificationData) {
     try {
       const redirectionData: any = {}
@@ -37,7 +37,7 @@ const getRedirectionData = (notificationData) => {
   return null
 }
 
-export const handleNotification = async (remoteMessage, store) => {
+export const handleNotification = async (remoteMessage: ObjectType) => {
   const { notification, data, messageId, sentTime } = remoteMessage
 
   if (data?.is_visible_in_app !== '0') {
@@ -57,9 +57,9 @@ export const handleNotification = async (remoteMessage, store) => {
     const milestoneId = redirectionData.redirectionParams?.extraParams?.MILESTONE_ID
 
     if (targetId && milestoneId) {
-      store.AppStateStore.setAchievedMilestone(targetId, milestoneId)
+      StoreRef.store.AppStateStore.setAchievedMilestone(targetId, milestoneId)
     } else {
-      store.ToasterStore.showNotification({
+      StoreRef.store.ToasterStore.showNotification({
         title: notification?.title || data?.nt || 'PokerBaazi',
         description: notification?.body || data.nm || 'New Notification',
         imageUrl: data?.imageUrl || data?.wzrk_bp || data?.ico,
@@ -73,9 +73,9 @@ export const handleNotification = async (remoteMessage, store) => {
   }
 }
 
-export const handleNotificationClicked = async (remoteMessage, store, navigation) => {
+export const handleNotificationClicked = async (remoteMessage: ObjectType) => {
   const redirectionData:any = getRedirectionData(remoteMessage?.data)
   if (redirectionData) {
-    deeplinkNavigate(navigation, redirectionData, store)
+    deeplinkNavigate(redirectionData)
   }
 }

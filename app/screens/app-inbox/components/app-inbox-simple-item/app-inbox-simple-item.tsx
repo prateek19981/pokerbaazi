@@ -2,8 +2,6 @@ import React, { memo } from 'react'
 import { View } from 'react-native'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { REDIRECTION_TYPE, deeplinkNavigate } from '@utils'
-import { useNavigation } from '@react-navigation/core'
-import { useStores } from '@models'
 import { AppInboxSimpleItemProps } from '../../app-inbox.props'
 import { styles } from './app-inbox-simple-item.styles'
 import { MessageIcon } from '../message-icon'
@@ -12,9 +10,6 @@ import { MessageMediaSimple } from '../message-media-simple'
 import { CleverTap } from '@services'
 
 export const AppInboxSimpleItem = memo((props: AppInboxSimpleItemProps) => {
-  const navigation = useNavigation()
-  const store = useStores()
-
   const {
     titleText = '',
     messageText = '',
@@ -40,7 +35,7 @@ export const AppInboxSimpleItem = memo((props: AppInboxSimpleItemProps) => {
       }
     }
     CleverTap.pushInboxNotificationClicked(id)
-    deeplinkNavigate(navigation, navigationItem, store)
+    deeplinkNavigate(navigationItem)
   }
 
   return (

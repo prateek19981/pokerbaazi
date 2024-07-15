@@ -2,7 +2,7 @@ import { ImageSourcePropType, TextStyle, ViewStyle } from 'react-native'
 
 export interface GenericErrorLottieStateProps {
   lottieSource?: any
-  onPress?: (...arg) => void,
+  onPress?: (...arg: any[]) => void
   title?: string
   detail?: string
   actionText?: string
@@ -12,12 +12,12 @@ export interface GenericErrorLottieStateProps {
   lottieRef?: any
   imageRef?: any
   info?: string
-  style?: ViewStyle,
-  backgroundImage?: ImageSourcePropType,
-  errorDetailStyle?: TextStyle,
-  errorInfoStyle?: TextStyle,
-  buttonStyle?: ViewStyle,
-  lottieStyle?: ViewStyle,
-  actionTextStyle?: TextStyle,
+  style?: ViewStyle
+  backgroundImage?: ImageSourcePropType
+  errorDetailStyle?: TextStyle
+  errorInfoStyle?: TextStyle
+  buttonStyle?: ViewStyle
+  lottieStyle?: ViewStyle
+  actionTextStyle?: TextStyle
   titleStyle?: TextStyle
 }

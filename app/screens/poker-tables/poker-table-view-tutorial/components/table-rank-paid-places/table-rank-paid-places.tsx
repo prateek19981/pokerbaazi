@@ -1,3 +1,4 @@
+import { colors } from '@theme'
 import { View } from 'react-native'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
 import { styles } from './table-rank-paid-places.styles'
@@ -43,13 +44,13 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   return (
     <View style={styles.Center} ref={rankRef}>
       <View style={styles.CashRoyaleBackground}>
-        <CustomTextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={colors.palette.transparent} />
       </View>
       <View style={styles.RankAndTotalPaid}>
-        <CustomTextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
-        <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-        <CustomTextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={null} />
-        <CustomTextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={colors.palette.transparent} />
+        <CustomImage style={styles.RankIcon} source={images['show_rank']} contentFit={'contain'} />
+        <CustomTextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={colors.palette.transparent} />
+        <CustomTextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={colors.palette.transparent} />
       </View>
     </View>
   )

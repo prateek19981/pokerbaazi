@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
+import { LEADERBOARD_INFO_COLOR_CONFIG, StakeType } from '@constants'
 import { images } from '@utils'
 
 import { styles } from './leaderboard-date-container.styles'
@@ -16,7 +16,7 @@ interface DateContainerProps {
   gameType?: string
 }
 
-const renderDivider = (stake) => {
+const renderDivider = (stake: StakeType) => {
   const color = LEADERBOARD_INFO_COLOR_CONFIG[stake]?.timeContainer
   const leftColor = LEADERBOARD_INFO_COLOR_CONFIG[stake]?.dateContainer
   const colorStyle = { borderTopColor: color, borderBottomColor: color, borderLeftColor: leftColor }
@@ -35,28 +35,36 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
   const isVip = stakesGroup === 'vip'
   return (
     <View style={styles.Container}>
-      <CustomTouchableOpacity
-        onPress={onPress}
-        style={[styles.DateContainer, backgroundDateStyle]}
-        activeOpacity={0.9}
-        disabled={!onPress}
-      >
+      <CustomTouchableOpacity onPress={onPress} style={[styles.DateContainer, backgroundDateStyle]} activeOpacity={0.9} disabled={!onPress}>
         <CustomText style={styles.title}>SELECT DATE</CustomText>
-        <CustomText style={styles.values}><Icon name="edit-calendar" /> {date}</CustomText>
+        <CustomText style={styles.values}>
+          <Icon name="edit-calendar" /> {date}
+        </CustomText>
       </CustomTouchableOpacity>
 
       {renderDivider(stakesGroup)}
 
       <CustomTouchableOpacity
-      onPress={time && gameType === 'cash' && onTimePress}
-      activeOpacity={onPress ? 0.9 : 1}
-      style={[styles.timeContainer, backgroundStyle]}>
-        <CustomImage source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']} height={65} width={62} resizeMode="contain" style={styles.DividerImage}/>
+        onPress={!!time && gameType === 'cash' ? onTimePress : undefined}
+        activeOpacity={0.9}
+        disabled={!onPress}
+        style={[styles.timeContainer, backgroundStyle]}
+      >
+        <CustomImage
+          source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']}
+          height={65}
+          width={62}
+          contentFit={'contain'}
+          style={styles.DividerImage}
+        />
 
         {time && gameType === 'cash' ? <CustomText style={styles.title}>SELECT TIME SLOT</CustomText> : null}
-        {time && gameType === 'cash' ? <CustomText style={styles.values}><Icon name="edit-time" /> {time}</CustomText> : null}
+        {time && gameType === 'cash' ? (
+          <CustomText style={styles.values}>
+            <Icon name="edit-time" /> {time}
+          </CustomText>
+        ) : null}
       </CustomTouchableOpacity>
-
     </View>
   )
 }

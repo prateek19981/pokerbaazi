@@ -100,8 +100,8 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
     if (positionDiff < SLIDER_OFFSET && maxInitialPosition - positionDiff + SLIDER_OFFSET <= sliderWidth) maxInitialPosition = maxInitialPosition - positionDiff + SLIDER_OFFSET
     else if (positionDiff < SLIDER_OFFSET && maxInitialPosition - positionDiff + SLIDER_OFFSET > sliderWidth) minInitialPosition = minInitialPosition - positionDiff - SLIDER_OFFSET
 
-    const firstPosition = useSharedValue(minIntValue ? minIntValue === min ? 0 : minInitialPosition : 0)
-    const secondPosition = useSharedValue(isNoRangeAvailable ? sliderWidth : maxIntValue ? maxIntValue === max ? sliderWidth : maxInitialPosition : validatedRange ? rangeValue === min && rangeValue >= minIntValue ? 0 : validatedRange === max ? sliderWidth : (validatedRange / rangeDiff) * sliderWidth : 0)
+    const firstPosition = useSharedValue(minIntValue ? minIntValue === min ? 0 : minInitialPosition : 0, true)
+    const secondPosition = useSharedValue(isNoRangeAvailable ? sliderWidth : maxIntValue ? maxIntValue === max ? sliderWidth : maxInitialPosition : validatedRange ? rangeValue === min && rangeValue >= minIntValue ? 0 : validatedRange === max ? sliderWidth : (validatedRange / rangeDiff) * sliderWidth : 0, true)
 
     const [minValue, setMinValue] = useState<number>(minIntValue)
     const [maxValue, setMaxValue] = useState<number>(maxIntValue)

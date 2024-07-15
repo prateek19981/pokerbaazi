@@ -15,9 +15,9 @@ export const ListItem = memo((props: ListItemProps) => {
 
   const { title = '', fields = [] } = props || {}
   return (
-    <CustomShadowedView style={styles.CardWrapper}>
+    <View style={styles.CardWrapper}>
       <CustomText style={styles.CardHeaderText}>{title}</CustomText>
-      <View style={styles.CardInner}>
+      <CustomShadowedView style={styles.CardInner}>
         {fields.map(({ header = '', description = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
           return (
             <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
@@ -41,7 +41,7 @@ export const ListItem = memo((props: ListItemProps) => {
             </View>
           )
         })}
-      </View>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </View>
   )
 })

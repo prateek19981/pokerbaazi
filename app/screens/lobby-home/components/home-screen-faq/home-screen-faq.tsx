@@ -1,7 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 import Accordion from 'react-native-collapsible/Accordion'
 
 import { CustomFastText, CustomTouchable, Icon } from '@components'
@@ -21,14 +20,13 @@ export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observ
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const navigation = useNavigation()
   const [activeSections, setActiveSections] = useState([])
 
   const { faqConfig = store.AppStaticConfigStore?.homeFaqConfig, faqEventName = TRACK_EVENTS.FAQ_CLICKED } = props
 
   const openChatBot = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_SUPPORT_BUTTON_CLICKED, store.AuthStore)
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
   }).current
 
   const renderHeader = useCallback((section:ObjectType, index: number, isActive: boolean) => {

@@ -103,10 +103,10 @@ export const PokerTutorialSecondHandEndingModal = observer(
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={onClosePress}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />
           </CustomTouchableOpacity>
-          <CustomImage source={images['image_kudos']} style={styles.Kudos} resizeMode={'contain'} />
+          <CustomImage source={images['image_kudos']} style={styles.Kudos} contentFit={'contain'} />
           <CustomText style={styles.SubTitle}>{translate('tutorial.allSetToPlay').toUpperCase()}</CustomText>
           <View style={styles.Image}>
-            <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
+            <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} contentFit={'contain'} />
           </View>
           <View style={styles.ButtonContainer}>
             <CustomAnimatedButtonWithLottie

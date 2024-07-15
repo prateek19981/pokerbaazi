@@ -36,11 +36,7 @@ const UnlockAnimationLottieViewComponent = ({ onLottiePlayed, totalBadBeatsGiven
   }, [shouldAutoPlayLottie])
 
   return (
-    <CustomImageBackground
-      source={images.image_bad_beat_blur_bg}
-      resizeMode={'contain'}
-      style={[styles.Container, styles.LottieContainer]}
-    >
+    <CustomImageBackground source={images.image_bad_beat_blur_bg} contentFit={'contain'} style={[styles.Container, styles.LottieContainer]}>
       <CustomLottieView
         onAnimationFinish={onLottiePlayed}
         style={styles.Lottie}
@@ -87,7 +83,7 @@ const MyBadBeatsComponent: React.FC<MyBadBeatProps> = observer(() => {
   }).current
 
   return store.AppStateStore.isBadBeatsUnlocked ? (
-    <CustomImageBackground source={images['image_my_bad_beats_bg']} style={styles.Container} resizeMode={'contain'}>
+    <CustomImageBackground source={images['image_my_bad_beats_bg']} style={styles.Container} contentFit={'contain'}>
       {!videoPlaceholderVisible && (
         <CustomVideo
         ref={videoRef}

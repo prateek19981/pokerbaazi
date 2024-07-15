@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
   BgImage: {
     width: Device.windowWidth,
     borderRadius: 16,
-  } as ViewStyle,
+  } as ImageStyle,
 
   ImageContainer: {
     paddingHorizontal: 32,

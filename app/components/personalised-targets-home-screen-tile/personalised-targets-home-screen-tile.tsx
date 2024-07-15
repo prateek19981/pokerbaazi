@@ -18,8 +18,8 @@ import { styles } from './personalised-targets-home-screen-tile.styles'
 interface PersonalisedTargetsHomeScreenTileProps {
   HeaderComponent: ReactElement
   containerStyle: ViewStyle | ViewStyle[]
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 type HomeScreenTileProps = {
@@ -83,7 +83,7 @@ const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => 
         </View>
 
         <View style={styles.TargetsContainer}>
-          <CustomImage source={images.image_target} resizeMode={'cover'} style={styles.TargetImage} />
+          <CustomImage source={images.image_target} contentFit={'cover'} style={styles.TargetImage} />
           <View style={styles.TargetsListContainer}>
             <CustomText style={styles.TargetHeaderText}>Earn Coins and Win</CustomText>
             {activeMilestone?.prizes?.map((prize: ObjectType, index: number) => (
@@ -104,7 +104,7 @@ const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => 
         <View style={styles.FooterStyle}>
           <SVGS.Stars style={styles.Stars} />
           <CustomText style={styles.EarnText}>Earn </CustomText>
-          <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.MoreCoinsImage} />
+          <CustomImage contentFit={'contain'} source={images.money_coin} style={styles.MoreCoinsImage} />
           <CustomText style={styles.MoreCoinsText}>{` ${addCommasToNumber(fixedToDecimal(coinsToEarn, 2, true))} more`}</CustomText>
           <CustomText style={styles.EarnText}> coins to win prize</CustomText>
           <SVGS.Stars style={styles.StarsReverse} />

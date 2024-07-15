@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, RangeSlider, ScreenHeader, SliderType, Switch, Tooltip } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, RangeSlider, ScreenHeader, SliderType, Switch, Tooltip } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -81,7 +81,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
       >
         <View style={styles.SettingsItemContainer}>
           <View style={styles.SettingsIconTitleContainer}>
-            <CustomText style={styles.SettingsTitleText}>{item.title}</CustomText>
+            <CustomFastText style={styles.SettingsTitleText}>{item.title}</CustomFastText>
           </View>
           <Switch
             value={item.isSelected}
@@ -119,7 +119,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
             style={styles.BuyInItem}
           >
             <View style={styles.SettingsIconTitleContainer}>
-              <CustomText style={styles.SettingsTitleText}>{item.title}</CustomText>
+              <CustomFastText style={styles.SettingsTitleText}>{item.title}</CustomFastText>
               <Tooltip
                 skipAndroidStatusBar={true}
                 pointerColor={colors.inverseBlueWhiteColor}
@@ -127,7 +127,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
                 backgroundColor={colors.inverseBlueWhiteColor}
                 overlayColor={colors.palette.transparent}
                 onOpen={() => handleInfoTrackEvents(isDefaultBuyIn)}
-                popover={<CustomText style={styles.InfoText}>{infoText}</CustomText>}
+                popover={<CustomFastText style={styles.InfoText}>{infoText}</CustomFastText>}
               >
                 <CustomImage style={styles.BuyInPreferenceInfoIcon} source={getImage('image_info')} />
               </Tooltip>
@@ -184,7 +184,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
       <ScrollView contentContainerStyle={styles.FlatListContainer}>
         <View style={styles.SectionContainer}>
           {!!buyInPreferences?.title && (defaultBuyinEnabled || autoTopUpEnabled) && <View style={styles.BuyInPreferencesContainer} testID='global-settings-buy-in-preferences'>
-            <CustomText style={styles.BuyInPreferencesTitle}>{buyInPreferences.title}</CustomText>
+            <CustomFastText style={styles.BuyInPreferencesTitle}>{buyInPreferences.title}</CustomFastText>
             <View style={styles.BuyInOptionsContainer}>
               {buyInPreferences?.options?.map((item: any, index: number) => (
                 buyInPreferencesItem({ item, index })

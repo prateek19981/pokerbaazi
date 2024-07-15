@@ -15,7 +15,7 @@ export const PokerSchoolQuizCard: React.FunctionComponent<PokerSchoolQuizCardPro
     <CustomTouchableOpacity onPress={onPress} >
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.InnerContainer}>
-          <View style={styles.ImageContainer}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'}/></View>
+          <View style={styles.ImageContainer}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} contentFit={'cover'}/></View>
           <View style={styles.DetailContainer}>
             <CustomText numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</CustomText>
             <CustomText style={styles.QuestionCount}>{question} Questions</CustomText>

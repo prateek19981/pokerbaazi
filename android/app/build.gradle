@@ -1,163 +1,82 @@
-apply plugin: "com.android.application"
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'com.facebook.react'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'com.google.firebase.crashlytics'
-/**
- * The react.gradle file registers a task for each build variant (e.g. bundleDebugJsAndAssets
- * and bundleReleaseJsAndAssets).
- * These basically call `react-native bundle` with the correct arguments during the Android build
- * cycle. By default, bundleDebugJsAndAssets is skipped, as in debug/dev mode we prefer to load the
- * bundle directly from the development server. Below you can see all the possible configurations
- * and their defaults. If you decide to add a configuration block, make sure to add it before the
- * `apply from: "../../node_modules/react-native/react.gradle"` line.
- *
- * project.ext.react = [
- *   // the name of the generated asset file containing your JS bundle
- *   bundleAssetName: "index.android.bundle",
- *
- *   // the entry file for bundle generation. If none specified and
- *   // "index.android.js" exists, it will be used. Otherwise "index.js" is
- *   // default. Can be overridden with ENTRY_FILE environment variable.
- *   entryFile: "index.android.js",
- *
- *   // https://reactnative.dev/docs/performance#enable-the-ram-format
- *   bundleCommand: "ram-bundle",
- *
- *   // whether to bundle JS and assets in debug mode
- *   bundleInDebug: false,
- *
- *   // whether to bundle JS and assets in release mode
- *   bundleInRelease: true,
- *
- *   // whether to bundle JS and assets in another build variant (if configured).
- *   // See http://tools.android.com/tech-docs/new-build-system/user-guide#TOC-Build-Variants
- *   // The configuration property can be in the following formats
- *   //         'bundleIn${productFlavor}${buildType}'
- *   //         'bundleIn${buildType}'
- *   // bundleInFreeDebug: true,
- *   // bundleInPaidRelease: true,
- *   // bundleInBeta: true,
- *
- *   // whether to disable dev mode in custom build variants (by default only disabled in release)
- *   // for example: to disable dev mode in the staging build type (if configured)
- *   devDisabledInStaging: true,
- *   // The configuration property can be in the following formats
- *   //         'devDisabledIn${productFlavor}${buildType}'
- *   //         'devDisabledIn${buildType}'
- *
- *   // the root of your project, i.e. where "package.json" lives
- *   root: "../../",
- *
- *   // where to put the JS bundle asset in debug mode
- *   jsBundleDirDebug: "$buildDir/intermediates/assets/debug",
- *
- *   // where to put the JS bundle asset in release mode
- *   jsBundleDirRelease: "$buildDir/intermediates/assets/release",
- *
- *   // where to put drawable resources / React Native assets, e.g. the ones you use via
- *   // require('./image.png')), in debug mode
- *   resourcesDirDebug: "$buildDir/intermediates/res/merged/debug",
- *
- *   // where to put drawable resources / React Native assets, e.g. the ones you use via
- *   // require('./image.png')), in release mode
- *   resourcesDirRelease: "$buildDir/intermediates/res/merged/release",
- *
- *   // by default the gradle tasks are skipped if none of the JS files or assets change; this means
- *   // that we don't look at files in android/ or ios/ to determine whether the tasks are up to
- *   // date; if you have any other folders that you want to ignore for performance reasons (gradle
- *   // indexes the entire tree), add them here. Alternatively, if you have JS files in android/
- *   // for example, you might want to remove it from here.
- *   inputExcludes: ["android/**", "ios/**"],
- *
- *   // override which node gets called and with what additional arguments
- *   nodeExecutableAndArgs: ["node"],
- *
- *   // supply additional arguments to the packager
- *   extraPackagerArgs: []
- * ]
- */
 
-project.ext.react = [
-    enableHermes: true,  // clean and rebuild if changing
-
-    bundleInStagingProd: true,
-    bundleInStagingTest: true,
-    bundleInRelease: true,
-
-    bundleInStagingProdFree: true,
-    bundleInStagingTestFree: true,
-    bundleInReleaseFree: true,
-
-    bundleInStagingProdSchool: true,
-    bundleInStagingTestSchool: true,
-    bundleInReleaseSchool: true,
-
-    devDisabledInStagingProd: true,
-    devDisabledInStagingTest: false,
-    devDisabledInRelease: true,
-
-    devDisabledInStagingProdFree: true,
-    devDisabledInStagingTestFree: false,
-    devDisabledInReleaseFree: true,
-
-    devDisabledInStagingProdSchool: true,
-    devDisabledInStagingTestSchool: false,
-    devDisabledInReleaseSchool: true,
-
-    hermesFlagsForVariant: {
-      def v -> v.name.toLowerCase().contains('release') || v.name.toLowerCase().contains('staging') ? ['-w'] : []
-    },
-    deleteDebugFilesForVariant: {
-      def v -> v.name.toLowerCase().contains('release') || v.name.toLowerCase().contains('staging')
-    },
-]
-
-apply from: "../../node_modules/react-native/react.gradle"
 apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"
 
 /**
- * Set this to true to create two separate APKs instead of one:
- *   - An APK that only works on ARM devices
- *   - An APK that only works on x86 devices
- * The advantage is the size of the APK is reduced by about 4MB.
- * Upload all the APKs to the Play Store and people will download
- * the correct one based on the CPU architecture of their device.
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
  */
-def enableSeparateBuildPerCPUArchitecture = false
+react {
+  /* Folders */
+  //   The root of your project, i.e. where "package.json" lives. Default is '..'
+  // root = file("../")
+  //   The folder where the react-native NPM package is. Default is ../node_modules/react-native
+  // reactNativeDir = file("../node_modules/react-native")
+  //   The folder where the react-native Codegen package is. Default is ../node_modules/@react-native/codegen
+  // codegenDir = file("../node_modules/@react-native/codegen")
+  //   The cli.js file which is the React Native CLI entrypoint. Default is ../node_modules/react-native/cli.js
+  // cliFile = file("../node_modules/react-native/cli.js")
+
+  /* Variants */
+  //   The list of variants to that are debuggable. For those we're going to
+  //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
+  //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
+  debuggableVariants = ['debugProd', 'debugTest', 'debugProdFree', 'debugTestFree']
+
+  /* Bundling */
+  //   A list containing the node command and its flags. Default is just 'node'.
+  // nodeExecutableAndArgs = ["node"]
+  //
+  //   The command to run when bundling. By default is 'bundle'
+  // bundleCommand = "ram-bundle"
+  //
+  //   The path to the CLI configuration file. Default is empty.
+  // bundleConfig = file(../rn-cli.config.js)
+  //
+  //   The name of the generated asset file containing your JS bundle
+  // bundleAssetName = "MyApplication.android.bundle"
+  //
+  //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+  // entryFile = file("../js/MyApplication.android.js")
+  //
+  //   A list of extra flags to pass to the 'bundle' commands.
+  //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
+  // extraPackagerArgs = []
+
+  /* Hermes Commands */
+  //   The hermes compiler command to run. By default it is 'hermesc'
+  // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
+  //
+  //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+  // hermesFlags = ["-O", "-output-source-map"]
+  //
+  // Added by install-expo-modules - Commented because of the crash on app launch in release builds
+  //  entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", rootDir.getAbsoluteFile().getParentFile().getAbsolutePath(), "android", "absolute"].execute(null, rootDir).text.trim())
+  //  cliFile = new File(["node", "--print", "require.resolve('@expo/cli')"].execute(null, rootDir).text.trim())
+  //  bundleCommand = "export:embed"
+}
 
 /**
- * Run Proguard to shrink the Java bytecode in release builds.
+ * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
 def enableProguardInReleaseBuilds = true
 
 /**
- * The preferred build flavor of JavaScriptCore.
+ * The preferred build flavor of JavaScriptCore (JSC)
  *
  * For example, to use the international variant, you can use:
  * `def jscFlavor = 'org.webkit:android-jsc-intl:+'`
  *
  * The international variant includes ICU i18n library and necessary data
  * allowing to use e.g. `Date.toLocaleString` and `String.localeCompare` that
- * give correct results when using with locales other than en-US.  Note that
+ * give correct results when using with locales other than en-US. Note that
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'org.webkit:android-jsc:+'
-
-/**
- * Whether to enable the Hermes VM.
- *
- * This should be set on project.ext.react and that value will be read here. If it is not set
- * on project.ext.react, JavaScript will not be compiled to Hermes Bytecode
- * and the benefits of using Hermes will therefore be sharply reduced.
- */
-def enableHermes = project.ext.react.get("enableHermes", false)
-
-/**
- * Architectures to build native code for.
- */
-def reactNativeArchitectures() {
-    def value = project.getProperties().get("reactNativeArchitectures")
-    return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
-}
 
 def getVersionCode = { ->
   return project.hasProperty('versionCode') ? versionCode.toInteger() : 134
@@ -167,22 +86,11 @@ def getVersionName = { ->
   return project.hasProperty('versionName') ? versionName : "4.43.0"
 }
 
-def isNewArchitectureEnabled() {
-  // To opt-in for the New Architecture, you can either:
-  // - Set `newArchEnabled` to true inside the `gradle.properties` file
-  // - Invoke gradle with `-newArchEnabled=true`
-  // - Set an environment variable `ORG_GRADLE_PROJECT_newArchEnabled=true`
-  return project.hasProperty("newArchEnabled") && project.newArchEnabled == "true"
-}
-
 android {
   ndkVersion rootProject.ext.ndkVersion
+  compileSdk rootProject.ext.compileSdkVersion
 
-  compileOptions {
-    sourceCompatibility JavaVersion.VERSION_11
-    targetCompatibility JavaVersion.VERSION_11
-  }
-
+  namespace 'com.baazigames.pokerbaazi'
   defaultConfig {
     applicationId 'com.baazigames'
     minSdkVersion rootProject.ext.minSdkVersion
@@ -196,107 +104,8 @@ android {
     buildConfigField 'String', "SHIELD_SECRET_KEY", '"2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21"'
     buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
     buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
-
-
-    buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
-
-    if (isNewArchitectureEnabled()) {
-      // We configure the CMake build only if you decide to opt-in for the New Architecture.
-      externalNativeBuild {
-        cmake {
-          arguments "-DPROJECT_BUILD_DIR=$buildDir",
-            "-DREACT_ANDROID_DIR=$rootDir/../node_modules/react-native/ReactAndroid",
-            "-DREACT_ANDROID_BUILD_DIR=$rootDir/../node_modules/react-native/ReactAndroid/build",
-            "-DNODE_MODULES_DIR=$rootDir/../node_modules",
-            "-DANDROID_STL=c++_shared"
-        }
-      }
-      if (!enableSeparateBuildPerCPUArchitecture) {
-        ndk {
-          abiFilters(*reactNativeArchitectures())
-        }
-      }
-    }
   }
 
-
-  if (isNewArchitectureEnabled()) {
-    // We configure the NDK build only if you decide to opt-in for the New Architecture.
-    externalNativeBuild {
-      cmake {
-        path "$projectDir/src/main/jni/CMakeLists.txt"
-      }
-    }
-    def reactAndroidProjectDir = project(':ReactAndroid').projectDir
-    def packageReactNdkDebugLibs = tasks.register("packageReactNdkDebugLibs", Copy) {
-      dependsOn(":ReactAndroid:packageReactNdkDebugLibsForBuck")
-      from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
-      into("$buildDir/react-ndk/exported")
-    }
-    def packageReactNdkReleaseLibs = tasks.register("packageReactNdkReleaseLibs", Copy) {
-      dependsOn(":ReactAndroid:packageReactNdkReleaseLibsForBuck")
-      from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
-      into("$buildDir/react-ndk/exported")
-    }
-    afterEvaluate {
-      // If you wish to add a custom TurboModule or component locally,
-      // you should uncomment this line.
-      // preBuild.dependsOn("generateCodegenArtifactsFromSchema")
-      // preDebugBuild.dependsOn(packageReactNdkDebugLibs)
-      // preReleaseBuild.dependsOn(packageReactNdkReleaseLibs)
-
-      // Due to a bug inside AGP, we have to explicitly set a dependency
-      // between configureCMakeDebug* tasks and the preBuild tasks.
-      // This can be removed once this is solved: https://issuetracker.google.com/issues/207403732
-      // configureCMakeRelWithDebInfo.dependsOn(preReleaseBuild)
-      // configureCMakeDebug.dependsOn(preDebugBuild)
-      // reactNativeArchitectures().each { architecture ->
-      //   tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
-      //     dependsOn("preDebugBuild")
-      //   }
-      //   tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
-      //     dependsOn("preReleaseBuild")
-      //   }
-      // }
-        android.applicationVariants.all { def variant ->
-          def variantName = variant.name.capitalize()
-          def preVariantBuildTask = tasks.findByName("pre${variantName}Build")
-
-          if (variantName.startsWith("Debug")) {
-              preVariantBuildTask.dependsOn(packageReactNdkDebugLibs)
-              configureCMakeDebug.dependsOn(preVariantBuildTask)
-              reactNativeArchitectures().each { architecture ->
-                  tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
-                      dependsOn(preVariantBuildTask.name)
-                  }
-              }
-          }
-          if (variantName.startsWith("Release") || variantName.startsWith("Staging")) {
-              preVariantBuildTask.dependsOn(packageReactNdkReleaseLibs)
-              configureCMakeRelWithDebInfo.dependsOn(preVariantBuildTask)
-              reactNativeArchitectures().each { architecture ->
-                  tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
-                      dependsOn(preVariantBuildTask.name)
-                  }
-              }
-          }
-        }
-    }
-  }
-  packagingOptions {
-    pickFirst '**/libc++_shared.so'
-    pickFirst '**/libfbjni.so'
-  }
-
-
-  splits {
-    abi {
-      reset()
-      enable enableSeparateBuildPerCPUArchitecture
-      universalApk false  // If true, also generate a universal APK
-      include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
-    }
-  }
   signingConfigs {
     debug {
       storeFile file(DEBUG_STORE_FILE)
@@ -371,10 +180,11 @@ android {
 
     stagingProd {
       initWith release
-      matchingFallbacks = ['release']
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
+        debugSymbolLevel 'FULL'
       }
+      matchingFallbacks = ['release']
       debuggable false
       applicationIdSuffix ".pokerbaazi.new"
       signingConfig signingConfigs.release
@@ -405,13 +215,14 @@ android {
 
     stagingTest {
       initWith release
-      matchingFallbacks = ['release']
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
+        debugSymbolLevel 'FULL'
       }
-      debuggable true
+      matchingFallbacks = ['release']
+      debuggable false
       signingConfig signingConfigs.release
-      minifyEnabled false
+      minifyEnabled true
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       applicationIdSuffix ".pokerbaaziqa.new"
       buildConfigField 'String', 'MODE', '"test"'
@@ -545,10 +356,6 @@ android {
 
     releaseFree {
       initWith release
-      ndk {
-        abiFilters 'armeabi-v7a', 'arm64-v8a'
-        debugSymbolLevel 'FULL'
-      }
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.practice"
       buildConfigField 'String', 'APP_TYPE', '"free"'
@@ -564,146 +371,30 @@ android {
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
     }
-
-    debugProdSchool {
-      initWith debugProd
-      matchingFallbacks = ['debug']
-      applicationIdSuffix ".pokerbaazi.school"
-      buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
-      resValue "string", "app_name", "Poker School"
-      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
-      resValue "string", "BranchDomain", '"y88jc.app.link"'
-      resValue "string", "UriScheme", '"pokerschool"'
-      resValue "string", "facebook_app_id", '"1986716021515237"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
-      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
-      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-      resValue "string", "clevertap_token", '"3aa-4a2"'
-      resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-    }
-
-    debugTestSchool {
-      initWith debugTest
-      matchingFallbacks = ['debug']
-      applicationIdSuffix ".pokerbaaziqa.school"
-      buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
-      resValue "string", "app_name", "Poker School"
-      resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
-      resValue "string", "BranchDomain", '"y88jc.test-app.link"'
-      resValue "string", "UriScheme", '"pokerschoolstaging"'
-      resValue "string", "facebook_app_id", '"578496056538134"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
-      resValue "string", "facebook_client_token", '"95f60d560714cff5a61e04cca09fedbd"'
-      resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
-      resValue "string", "clevertap_token", '"TEST-3ab-112"'
-      resValue "string", "truecaller_client_id", '"vopz1yntvrvrrtwzvp-d68-q4scwbxxpbk-rdid8tig"'
-    }
-
-    stagingProdSchool {
-      initWith stagingProd
-      matchingFallbacks = ['release']
-      applicationIdSuffix ".pokerbaazi.school"
-      buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
-      resValue "string", "app_name", "Poker School"
-      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
-      resValue "string", "BranchDomain", '"y88jc.app.link"'
-      resValue "string", "UriScheme", '"pokerschool"'
-      resValue "string", "CodePushDeploymentKey", '"PQsm-3Yb5WqvVjNhjhGjXJSp6wWoEoxq7tqe7"'
-      resValue "string", "facebook_app_id", '"1986716021515237"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
-      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
-      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-      resValue "string", "clevertap_token", '"3aa-4a2"'
-      resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-    }
-
-    stagingTestSchool {
-      initWith stagingTest
-      matchingFallbacks = ['release']
-      applicationIdSuffix ".pokerbaaziqa.school"
-      buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
-      resValue "string", "app_name", "Poker School"
-      resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
-      resValue "string", "BranchDomain", '"y88jc.test-app.link"'
-      resValue "string", "UriScheme", '"pokerschoolstaging"'
-      resValue "string", "CodePushDeploymentKey", '"knEo2L_sO9YBhnLDv7dPad930bNXig19FETiU"'
-      resValue "string", "facebook_app_id", '"578496056538134"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
-      resValue "string", "facebook_client_token", '"95f60d560714cff5a61e04cca09fedbd"'
-      resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
-      resValue "string", "clevertap_token", '"TEST-3ab-112"'
-      resValue "string", "truecaller_client_id", '"vopz1yntvrvrrtwzvp-d68-q4scwbxxpbk-rdid8tig"'
-    }
-
-    releaseSchool {
-      initWith release
-      ndk {
-        abiFilters 'armeabi-v7a', 'arm64-v8a'
-        debugSymbolLevel 'FULL'
-      }
-      matchingFallbacks = ['release']
-      applicationIdSuffix ".pokerbaazi.school"
-      buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField "String", "PLOTLINE_API_KEY", '""'
-      resValue "string", "app_name", "Poker School"
-      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
-      resValue "string", "BranchDomain", '"y88jc.app.link"'
-      resValue "string", "UriScheme", '"pokerschool"'
-      resValue "string", "CodePushDeploymentKey", '"1CLgXQgfm697MMcqnVY6UWPP6OkxK_i2NaVPF"'
-      resValue "string", "facebook_app_id", '"1986716021515237"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
-      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
-      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-      resValue "string", "clevertap_token", '"3aa-4a2"'
-      resValue "string", "truecaller_client_id", '"nzmtnlcioyufuwv_wnd9hj-ov6pdiepyxrkiq4i-yoc"'
-    }
-  }
-
-  android.variantFilter { variant ->
-    if(variant.buildType.name.endsWith('debug')) {
-      variant.setIgnore(true)
-    }
-  }
-  // applicationVariants are e.g. debug, release
-  applicationVariants.all { variant ->
-    variant.outputs.each { output ->
-      // For each separate APK per architecture, set a unique version code as described here:
-      // https://developer.android.com/studio/build/configure-apk-splits.html
-      def versionCodes = ["armeabi-v7a": 1, "x86": 2, "arm64-v8a": 3, "x86_64": 4]
-      def abi = output.getFilter(com.android.build.OutputFile.ABI)
-      if (abi != null) {  // null for the universal-debug, universal-release variants
-        output.versionCodeOverride =
-          versionCodes.get(abi) * 1048576 + defaultConfig.versionCode
-      }
-    }
-  }
+}
 }
 
 dependencies {
-  implementation fileTree(dir: "libs", include: ["*.jar"])
+  implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
+
+  // The version of react-native is set by the React Native Gradle Plugin
+  implementation('com.facebook.react:react-android')
 
   implementation project(':lottie-react-native')
   implementation project(':react-native-branch')
   implementation project(':react-native-fs')
-  implementation fileTree(dir: "libs", include: ["*.jar"])
-  //noinspection GradleDynamicVersion
-  implementation "com.facebook.react:react-native:+"  // From node_modules
-  implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+  implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
   implementation 'androidx.multidex:multidex:2.0.1'
-  implementation "io.branch.sdk.android:library:5.7.1"
-  implementation 'com.facebook.android:facebook-share:16.2.0'
+  implementation 'io.branch.sdk.android:library:5.11.0'
+  implementation 'com.facebook.android:facebook-share:17.0.0'
 
   // Clevertap dependencies
   implementation 'com.clevertap.android:push-templates:1.2.3'
   implementation 'com.clevertap.android:clevertap-android-sdk:6.2.1'
-  implementation 'com.google.android.gms:play-services-base:18.2.0'
-  implementation 'com.google.firebase:firebase-messaging:23.4.0'// No version!
+  implementation 'com.google.android.gms:play-services-base:18.5.0'
+  implementation 'com.google.firebase:firebase-messaging:24.0.0'// No version!
   // Import the BoM for the Firebase platform
-  implementation(platform("com.google.firebase:firebase-bom:32.7.3"))
+  implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
   // When using the BoM, you don't specify versions in Firebase library dependencies
   implementation("com.google.firebase:firebase-perf")
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
@@ -713,117 +404,19 @@ dependencies {
   implementation 'com.truecaller.android.sdk:truecaller-sdk:3.0.0'
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
-  implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
   implementation 'com.facebook.android:facebook-android-sdk:latest.release'
 
-  api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
-  api("com.squareup.okhttp3:okhttp")              // No version!
-  api("com.squareup.okhttp3:logging-interceptor")
-
-
-  // Flipper setup - Debug Test
-  debugTestImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugTestImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugTestImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-  // Flipper setup - Debug Test Free
-  debugTestFreeImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugTestFreeImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugTestFreeImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-  // Flipper setup - Debug Test School
-  debugTestSchoolImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugTestSchoolImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugTestSchoolImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-  // Flipper setup - Debug Prod
-  debugProdImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugProdImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugProdImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-  // Flipper setup - Debug Prod Free
-  debugProdFreeImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugProdFreeImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugProdFreeImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-  // Flipper setup - Debug Prod School
-  debugProdSchoolImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
-  debugProdSchoolImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
-  debugProdSchoolImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.flipper'
-    exclude group:'com.squareup.okhttp3', module:'okhttp'
-  }
-
-
-
-  if (enableHermes) {
-    implementation("com.facebook.react:hermes-engine:+") { // From node_modules
-      exclude group:'com.facebook.fbjni'
-    }
+  if (hermesEnabled.toBoolean()) {
+    implementation('com.facebook.react:hermes-android')
   } else {
     implementation jscFlavor
   }
-
-  constraints {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
-        because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
-    }
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
-        because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
-    }
-  }
 }
 
-configurations.all {
-  resolutionStrategy {
-    force 'androidx.browser:browser:1.3.0'
-  }
+kotlin {
+  jvmToolchain(17)
 }
 
-if (isNewArchitectureEnabled()) {
-  // If new architecture is enabled, we let you build RN from source
-  // Otherwise we fallback to a prebuilt .aar bundled in the NPM package.
-  // This will be applied to all the imported transitive dependency.
-  configurations.all {
-    resolutionStrategy.dependencySubstitution {
-
-      substitute(module("com.facebook.react:react-native"))
-        .using(project(":ReactAndroid"))
-        .because("On New Architecture we're building React Native from source")
-
-      substitute(module("com.facebook.react:hermes-engine"))
-        .using(project(":ReactAndroid:hermes-engine"))
-        .because("On New Architecture we're building Hermes from source")
-
-    }
-  }
-}
-
-
-// Run this once to be able to run the application with BUCK
-// puts all compile dependencies into folder libs for BUCK to use
-task copyDownloadableDepsToLibs(type: Copy) {
-  from configurations.implementation
-  into 'libs'
-}
-
-
-apply plugin: "com.google.gms.google-services"
-apply plugin: 'kotlin-android'
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+apply plugin: 'com.google.gms.google-services'
+apply from: file('../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle')
 applyNativeModulesAppBuildGradle(project)

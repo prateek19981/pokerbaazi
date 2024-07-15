@@ -89,9 +89,9 @@ export interface LeaderboardListCardProps {
   interval: string
   eventStartDate?: string
   startsIn?: string
-  winnings?: number
-  rank?: number
-  coins?: number
+  winnings: number
+  rank: number
+  coins: number
   onPress?: () => void
   animate?: boolean
   tooltipVisible?: boolean

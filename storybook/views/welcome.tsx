@@ -43,7 +43,7 @@ export const Welcome: React.FunctionComponent = () => {
           Stories.map(story => (
             <Button
               key={story.name}
-              title={story.name}
+              title={story.title}
               containerStyle={styles.Button}
               onPress={() => navigation.navigate(story.name)}
             />

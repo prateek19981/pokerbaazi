@@ -126,7 +126,7 @@ const badgeReducer = (state: any, action: any) => {
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
   const { style, duration: DURATION } = props
 
-  const blackoutProgress = useSharedValue(0)
+  const blackoutProgress = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge | null>(null)
 
   const initialBadgeState = {

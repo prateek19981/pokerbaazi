@@ -27,7 +27,7 @@ export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: 
   const styles = makeStyles(colors, isDark)
   const { containerStyle, onPress } = props
 
-  const animatedScrollScale = useSharedValue(0)
+  const animatedScrollScale = useSharedValue(0, true)
 
   const animatedStyle = {
     transform: [{ scale: animatedScrollScale }],

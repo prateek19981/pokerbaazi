@@ -1,12 +1,9 @@
-import { Storage, Device } from '@utils'
+import { Device } from '@utils'
+import { Reactotron } from './reactotron'
 
 export const setupDebuggingEnvironment = () => {
-
   if (Device.isDebug) {
-    require('react-native-mmkv-flipper-plugin').initializeMMKVFlipper?.({ default: Storage.MMKVStorage })
-    require('react-devtools-core').connectToDevTools?.({ host: "localhost", port: 8097 })
-    require('react-native-performance-flipper-reporter').setupDefaultFlipperReporter()
-    require('basil-ws-flipper')
-    require('flipper-plugin-bridgespy-client')
+    Reactotron.setup()
+    require('react-devtools-core').connectToDevTools?.({ host: 'localhost', port: 8097 })
   }
 }

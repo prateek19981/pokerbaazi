@@ -1,21 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
-import { styles } from './cash-leaderboards-home.styles'
-import { CustomText, ScreenHeader, TwoLineHeader } from '@components'
-import { CashLeaderboardHomeProps } from '../types'
-import { LeaderboardCarousel } from '../components/leaderboard-carousel/leaderboard-carousel'
-import { useStores } from '@models'
-import { GAME_TILES, LeaderboardGameType, leaderboardGameTypes } from '@constants'
-import { GameTile } from '../components/game-tile/game-tile'
+import {  View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+
+import { CustomScrollView, CustomText, ScreenHeader, TwoLineHeader } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { GAME_TILES, LeaderboardGameType, leaderboardGameTypes } from '@constants'
+import { useStores } from '@models'
+
+import { CashLeaderboardHomeProps } from '../types'
+import { LeaderboardCarousel } from '../components/leaderboard-carousel/leaderboard-carousel'
+import { GameTile } from '../components/game-tile/game-tile'
 import { HomeScreenFaq } from '../../lobby-home/components'
 import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
+import { styles } from './cash-leaderboards-home.styles'
+
 export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer((props: ObjectType) => {
   const store = useStores()
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const navigation = useNavigation()
   const { goBackRoute, goBackRouteParams } = props?.route?.params || {}
 
@@ -38,7 +41,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
     getLeaderboardWinningDetails()
   }, [])
 
-  const onPress = useRef((id) => {
+  const onPress = useRef((id: GAME_TILES) => {
     switch (id) {
       case GAME_TILES.LEADERBOARDS:
         navigation.navigate('MyLeaderboards')
@@ -69,7 +72,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
     <>
       <View style={styles.MainContainer}>
         <ScreenHeader title="Leaderboards" onBackButtonPress={onBackButtonPress} />
-        <ScrollView contentContainerStyle={styles.Container}>
+        <CustomScrollView contentContainerStyle={styles.Container}>
           <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
           <LeaderboardCarousel isLoading={loading} />
           {leaderboardGameTypes?.map(({ id, title, subtitle, img, primaryColor, secondaryColor }) => (
@@ -91,7 +94,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
           <View style={styles.FaqContainer}>
             <HomeScreenFaq faqConfig={leaderboardConfig} faqEventName={TRACK_EVENTS.LEADERBOARD_FAQ_CLICKED} />
           </View>
-        </ScrollView>
+        </CustomScrollView>
       </View>
       <FloatingRedirection type={'cash'} animated={true} />
     </>

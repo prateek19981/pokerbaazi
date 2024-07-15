@@ -71,7 +71,7 @@ const HeaderRightComponent = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<any>(null)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -80,7 +80,7 @@ const HeaderRightComponent = () => {
           key={`key-${index}`}
           style={styles.DropDownItem}
           onPress={async () => {
-            await tooltipRef.current.toggleTooltip()
+            await tooltipRef.current?.toggleTooltip()
             navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
           }}
         >
@@ -123,7 +123,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
 
-  const { isLoading, isFailed, hostedTables, invitedTables, maxTableCount } = store.HomePrivateGamesV2Store
+  const { isLoading, isFailed, hostedTables, invitedTables } = store.HomePrivateGamesV2Store
 
   const [isJoining, setIsJoining] = useState(false)
   const deleteId = useRef(0)
@@ -131,7 +131,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const scrollY = useSharedValue(0)
+  const scrollY = useSharedValue(0, true)
 
   const handleDeletePrivateTable = useRef(async() => {
     try {
@@ -155,7 +155,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
 
   const handleJoinPrivateTable = useRef(async (inviteCode: string) => {
     setIsJoining(true)
-    const data = await GameLobbyUtils.joinPrivateTable(store, inviteCode)
+    const data = await GameLobbyUtils.joinPrivateTable(inviteCode)
     setIsJoining(false)
     const { serverAddress } = data
     if (!serverAddress) {
@@ -164,7 +164,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   }).current
 
   const handleNavigateToTable = useRef(async (inviteCode: string) => {
-    const data = await GameLobbyUtils.joinPrivateTable(store, inviteCode)
+    const data = await GameLobbyUtils.joinPrivateTable(inviteCode)
     const { serverAddress } = data
     if (!serverAddress) {
       Alert.alert('Error', data.errorMessage || 'Unable to open table. Please try again later.')
@@ -172,7 +172,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   }).current
 
   const onBackButtonPress = useRef(() => {
-    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
+    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }).current
 
   const InviteCodeJoinComponent = useMemo(() => {
@@ -180,7 +180,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   }, [isJoining])
 
   const data = useMemo(() => {
-    const finalData = []
+    const finalData: ObjectType[] = []
     if ((isFetchingData || isLoading) && !isRefreshing) {
       finalData.push(...[{ itemType: PRIVATE_TABLES_LIST_ITEM_TYPE.LOADING }])
     } else if (isFailed || (hostedTables.length <= 0 && invitedTables.length <= 0)) {
@@ -222,7 +222,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchPrivateTableV2Listing(true, store)
+    await GameLobbyUtils.fetchPrivateTableV2Listing()
     setRefreshing(false)
   }).current
 
@@ -230,7 +230,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
     (async () => {
       await delay(300)
       await store.AuthStore.joinMainLobby()
-      await GameLobbyUtils.fetchPrivateTableV2Listing(false, store)
+      await GameLobbyUtils.fetchPrivateTableV2Listing()
       setFetchingData(false)
     }) ()
   }, [])

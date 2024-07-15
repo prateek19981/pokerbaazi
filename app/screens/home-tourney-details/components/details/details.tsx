@@ -46,22 +46,22 @@ const singularCheck = (check: boolean) => (check ? 's' : '')
 
 const BlindStructureView = ({ styles, colors, onPress }) => {
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity style={styles.BlindStructureContainer} onPress={onPress}>
+    <CustomTouchableOpacity onPress={onPress}>
+      <CustomShadowedView style={styles.BlindStructureContainer}>
         <View style={styles.SatelliteToNameContainer}>
           <CustomImage source={images.image_blind_structure} style={styles.BlindStructureImage} />
           <CustomText style={styles.BlindStructureText}>Blind Structure</CustomText>
         </View>
         <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.inverseBlackWhiteColor} />
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }
 
 const SatelliteToComponent = ({ tourney, styles, onPress }) => {
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity style={styles.SatelliteToContainer} onPress={() => onPress(tourney)}>
+    <CustomTouchableOpacity  onPress={() => onPress(tourney)}>
+      <CustomShadowedView style={styles.SatelliteToContainer}>
         <View style={styles.SatelliteToNameContainer}>
           <CustomImage source={images.image_satellite_icon} style={styles.SatelliteToImage} />
           <CustomText numberOfLines={1} style={styles.LinkText}>
@@ -69,8 +69,8 @@ const SatelliteToComponent = ({ tourney, styles, onPress }) => {
           </CustomText>
         </View>
         <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.palette.orange43} />
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }
 
@@ -196,65 +196,63 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
     }
 
     return (
-      <CustomShadowedView>
-        <View style={styles.TimeContainer}>
-          {isSng ? (
-            <View style={styles.ProgressContainer}>
-              <LinearGradientProgress
-                width={Device.screenWidth - 80}
-                progress={sngProgress}
-                startColor={colors.palette.orangeE62}
-                endColor={colors.palette.red103}
-              />
-              <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-                <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
-                <CustomText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomText>
+      <CustomShadowedView style={styles.TimeContainer}>
+        {isSng ? (
+          <View style={styles.ProgressContainer}>
+            <LinearGradientProgress
+              width={Device.screenWidth - 80}
+              progress={sngProgress}
+              startColor={colors.palette.orangeE62}
+              endColor={colors.palette.red103}
+            />
+            <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+              <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+              <CustomText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomText>
+            </View>
+          </View>
+        ) : (
+          <View style={styles.TimeContentContainer}>
+            <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
+            <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
+                <CustomText style={styles.TimeName}>DAYS</CustomText>
+              </View>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomText>
+                <CustomText style={styles.TimeName}>HOURS</CustomText>
+              </View>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomText>
+                <CustomText style={styles.TimeName}>MINUTES</CustomText>
               </View>
             </View>
-          ) : (
-            <View style={styles.TimeContentContainer}>
-              <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
-              <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
-                <View style={styles.TimeItem}>
-                  <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
-                  <CustomText style={styles.TimeName}>DAYS</CustomText>
-                </View>
-                <View style={styles.TimeItem}>
-                  <CustomText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomText>
-                  <CustomText style={styles.TimeName}>HOURS</CustomText>
-                </View>
-                <View style={styles.TimeItem}>
-                  <CustomText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomText>
-                  <CustomText style={styles.TimeName}>MINUTES</CustomText>
-                </View>
+            <View style={styles.TimeBottomContainer}>
+              <View style={styles.TimeCircleRed} />
+              <CustomText style={styles.TimeTitle}>
+                {timeTitle}
+                <CustomText style={styles.TimeSubTitle}>{timeTitleValue}</CustomText>
+              </CustomText>
+            </View>
+          </View>
+        )}
+        {!isTourneyFinished
+          ? <View style={styles.RowContainer}>
+              <View style={styles.TimeSecondItem}>
+                <CustomText style={styles.TextMinion}>{currentLevelLabel}</CustomText>
+                <CustomText style={styles.TextParagraph}>{currentLevelValue}</CustomText>
               </View>
-              <View style={styles.TimeBottomContainer}>
-                <View style={styles.TimeCircleRed} />
-                <CustomText style={styles.TimeTitle}>
-                  {timeTitle}
-                  <CustomText style={styles.TimeSubTitle}>{timeTitleValue}</CustomText>
-                </CustomText>
+              <View style={styles.TimeSecondItem}>
+                <CustomText style={styles.TextMinion}>Blinds Up</CustomText>
+                <CustomText style={styles.TextParagraph}>{blindsUp} min</CustomText>
+              </View>
+              <View style={styles.TimeSecondItem}>
+                <CustomText style={styles.TextMinion}>Late Registration</CustomText>
+                <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
               </View>
             </View>
-          )}
-          {!isTourneyFinished
-            ? <View style={styles.RowContainer}>
-                <View style={styles.TimeSecondItem}>
-                  <CustomText style={styles.TextMinion}>{currentLevelLabel}</CustomText>
-                  <CustomText style={styles.TextParagraph}>{currentLevelValue}</CustomText>
-                </View>
-                <View style={styles.TimeSecondItem}>
-                  <CustomText style={styles.TextMinion}>Blinds Up</CustomText>
-                  <CustomText style={styles.TextParagraph}>{blindsUp} min</CustomText>
-                </View>
-                <View style={styles.TimeSecondItem}>
-                  <CustomText style={styles.TextMinion}>Late Registration</CustomText>
-                  <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
-                </View>
-              </View>
-            : null
-          }
-        </View>
+          : null
+        }
       </CustomShadowedView>
     )
   }
@@ -266,64 +264,64 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
 
     return (
       <CustomShadowedView style={styles.SecondCardContainer}>
-          <View style={styles.RowContainer}>
-            <View style={styles.ContainerItemsFlexEnd}>
-              <CustomText style={styles.TextMinion}>Starting Stack</CustomText>
-            </View>
-            <View style={styles.CircleContainer}>
-              <View style={styles.Circle} />
-            </View>
-            <View style={styles.ContainerItemsFlexStart}>
-              <CustomText style={styles.TextMinion}>Average Stack</CustomText>
-            </View>
+        <View style={styles.RowContainer}>
+          <View style={styles.ContainerItemsFlexEnd}>
+            <CustomText style={styles.TextMinion}>Starting Stack</CustomText>
           </View>
-          <View style={styles.RowContainer}>
+          <View style={styles.CircleContainer}>
+            <View style={styles.Circle} />
+          </View>
+          <View style={styles.ContainerItemsFlexStart}>
+            <CustomText style={styles.TextMinion}>Average Stack</CustomText>
+          </View>
+        </View>
+        <View style={styles.RowContainer}>
+          <View style={styles.ContainerItemsFlexEnd}>
+            <CustomText style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</CustomText>
+          </View>
+          <View style={styles.InsertView} />
+          <View style={styles.ContainerItemsFlexStart}>
+            <CustomText style={styles.TextParagraph}>
+              {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
+            </CustomText>
+          </View>
+        </View>
+        {!isTourneyFinished
+          ? <View style={styles.BreakInContainer}>
+              <CustomText style={[styles.TextMinion, styles.BreakLabelText]}>Break In</CustomText>
+              <View style={styles.RowContainerCentered}>
+                <CustomLottieView style={styles.AlarmClockImage} source={BreakLottie} loop={isTourneyOnBreak} autoPlay={isTourneyOnBreak} speed={0.2} />
+                {isTourneyOnBreak
+                  ? <View style={styles.BreakTextContainer}><CustomText style={[styles.TextParagraph, styles.BreakText]}>Tournament is on
+                    break</CustomText></View>
+                  : <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
+                }
+              </View>
+            </View>
+          : <View style={styles.BreakInContainer} />
+        }
+        <View style={styles.RowContainer}>
+          <View style={styles.ContainerItemsFlexEnd}>
+            <CustomText style={styles.TextMinion}>Re-entries/Re-buys</CustomText>
+          </View>
+          <View style={styles.CircleContainer}>
+            <View style={styles.Circle} />
+          </View>
+          <View style={styles.ContainerItemsFlexStart}>
+            <CustomText style={styles.TextMinion}>Addons</CustomText>
+          </View>
+        </View>
+        <View style={styles.RowContainer}>
             <View style={styles.ContainerItemsFlexEnd}>
-              <CustomText style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</CustomText>
+              <CustomText style={styles.TextParagraph}>
+                {rebuyText}
+              </CustomText>
             </View>
             <View style={styles.InsertView} />
             <View style={styles.ContainerItemsFlexStart}>
-              <CustomText style={styles.TextParagraph}>
-                {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
-              </CustomText>
+              <CustomText style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</CustomText>
             </View>
           </View>
-          {!isTourneyFinished
-            ? <View style={styles.BreakInContainer}>
-                <CustomText style={[styles.TextMinion, styles.BreakLabelText]}>Break In</CustomText>
-                <View style={styles.RowContainerCentered}>
-                  <CustomLottieView style={styles.AlarmClockImage} source={BreakLottie} loop={isTourneyOnBreak} autoPlay={isTourneyOnBreak} speed={0.2} />
-                  {isTourneyOnBreak
-                    ? <View style={styles.BreakTextContainer}><CustomText style={[styles.TextParagraph, styles.BreakText]}>Tournament is on
-                      break</CustomText></View>
-                    : <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
-                  }
-                </View>
-              </View>
-            : <View style={styles.BreakInContainer} />
-          }
-          <View style={styles.RowContainer}>
-            <View style={styles.ContainerItemsFlexEnd}>
-              <CustomText style={styles.TextMinion}>Re-entries/Re-buys</CustomText>
-            </View>
-            <View style={styles.CircleContainer}>
-              <View style={styles.Circle} />
-            </View>
-            <View style={styles.ContainerItemsFlexStart}>
-              <CustomText style={styles.TextMinion}>Addons</CustomText>
-            </View>
-          </View>
-          <View style={styles.RowContainer}>
-              <View style={styles.ContainerItemsFlexEnd}>
-                <CustomText style={styles.TextParagraph}>
-                  {rebuyText}
-                </CustomText>
-              </View>
-              <View style={styles.InsertView} />
-              <View style={styles.ContainerItemsFlexStart}>
-                <CustomText style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</CustomText>
-              </View>
-            </View>
         </CustomShadowedView>
     )
   }

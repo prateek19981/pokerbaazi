@@ -46,7 +46,7 @@ export const PersonalisedTargetSummaryStats = (props: TargetSummaryStatsProps) =
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <CustomImage resizeMode={'contain'} source={images.target_icon} style={styles.TargetIcon} />
+        <CustomImage contentFit={'contain'} source={images.target_icon} style={styles.TargetIcon} />
         <View style={styles.InnerContainer}>
           <CustomText
             style={

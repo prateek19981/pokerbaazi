@@ -4,7 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import chalk from 'chalk'
 
-const __dirname = path.dirname('./') + '/new-poker-base'
+const __dirname = path.dirname('./') + '/pokerbaazi-mobile-app'
 const sourceSplashScreen = path.resolve(__dirname, '../assets/splash-screen.webp')
 const sourceSchoolSplashScreen = path.resolve(__dirname, '../assets/splash-screen-school.png')
 const sourceFreeSplashScreen = path.resolve(__dirname, '../assets/splash-screen-free.png')
@@ -13,7 +13,7 @@ const appLaunchMainAssetsPath = path.resolve(__dirname, '../app/screens/app-laun
 const androidResDirectory = path.resolve(__dirname, '../android/app/src/main/res')
 
 const iosImageDirectory = path.resolve(__dirname, '../ios/PokerBaazi/Images.xcassets')
-const iosAppDelegateFile = path.resolve(__dirname, '../ios/PokerBaazi/AppDelegate.m')
+const iosAppDelegateFile = path.resolve(__dirname, '../ios/PokerBaazi/AppDelegate.mm')
 const iosDirectory = path.resolve(__dirname, '../ios/PokerBaazi')
 const iosPbxprojDirectory = path.resolve(__dirname, '../ios/PokerBaazi.xcodeproj/project.pbxproj')
 

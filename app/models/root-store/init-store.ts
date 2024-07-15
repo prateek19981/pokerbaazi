@@ -20,9 +20,6 @@ const ROOT_STATE_STORAGE_KEY = 'root'
  * models that get created later. This is how we loosely couple things
  * like events between models.
  */
-export const createEnvironment = () => {
-  return new Environment()
-}
 
 export const StoreRef: { store: RootStore } = { store: null }
 
@@ -60,7 +57,6 @@ if (!Device.isRelease) {
 
 export async function initStore() {
   if (!StoreRef.store) {
-    const env = createEnvironment()
     try {
       let dataFromStorage : any = {}
       for await (const store of storesToBackup) {
@@ -77,10 +73,10 @@ export async function initStore() {
         const validationErrors = RootStoreModel.validate(dataFromStorage, [{ path: '', type: RootStoreModel }])
 
         if (validationErrors.length) {
-          validationErrors.forEach(validationError => {
-            ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map(context => context.path).join('/')} - ${validationError.message}`)
+          validationErrors.forEach((validationError: { context: any[]; message: any }) => {
+            ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map((context) => context.path).join('/')} - ${validationError.message}`)
           })
-          StoreRef.store = RootStoreModel.create({}, env)
+          StoreRef.store = RootStoreModel.create({}, Environment)
           ErrorHandler.log('Root store validation failed')
         } else {
           if (storeMigrationResult.storesMigrated?.length) {
@@ -89,16 +85,16 @@ export async function initStore() {
             }
           }
           // await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: 0 }, false)
-          StoreRef.store = RootStoreModel.create(dataFromStorage, env)
+          StoreRef.store = RootStoreModel.create(dataFromStorage, Environment)
         }
       } else {
         await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
-        StoreRef.store = RootStoreModel.create({}, env)
+        StoreRef.store = RootStoreModel.create({}, Environment)
       }
     } catch (e) {
       ErrorHandler.log(`Initial root store error: ${e}`)
       await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
-      StoreRef.store = RootStoreModel.create({}, env)
+      StoreRef.store = RootStoreModel.create({}, Environment)
     }
 
     storesToBackup.forEach((store) => {

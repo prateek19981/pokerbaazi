@@ -20,7 +20,7 @@ export interface AnimatedInfoProps {
 
 export const AnimatedInfo = React.memo(
   ({ containerStyle, textStyle, backgroundColor, openInfoModal, text, animated = false }: AnimatedInfoProps) => {
-    const width = useSharedValue(0)
+    const width = useSharedValue(0, true)
 
     const animatedView = useAnimatedStyle(() => {
       return {

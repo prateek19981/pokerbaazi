@@ -19,7 +19,7 @@ export const VideoContainer = (props: VideoContainerProps) => {
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
       <View style={styles.ImageContainer}>
-        <CustomImage source={{ uri: `https://img.youtube.com/vi/${id}/default.jpg` }} style={styles.Thumbnail} resizeMode={'contain'}/>
+        <CustomImage source={{ uri: `https://img.youtube.com/vi/${id}/default.jpg` }} style={styles.Thumbnail} contentFit={'contain'}/>
         <Icon name='play' size={18} color={colors.palette.white} style={styles.PlayIcon} />
       </View>
       <View style={styles.DetailContainer}>

@@ -109,7 +109,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
 
   return (
     <>
-      <CustomImageBackground resizeMode={'stretch'} source={images.target_details_header_bg} style={styles.MainBg}>
+      <CustomImageBackground contentFit={'fill'} source={images.target_details_header_bg} style={styles.MainBg}>
         <View style={styles.HeaderBg}>
           <View style={styles.ExpiringContainer}>
             <CustomImage source={images.close_circle_icon} style={styles.CloseIcon} />
@@ -120,7 +120,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
         </View>
         <View style={styles.EligibleContainer}>
           <View style={styles.ActiveTargetTagContainer}>
-            <CustomImage resizeMode={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
+            <CustomImage contentFit={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
           </View>
           <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
           <View style={styles.TargetCoinContainer}>
@@ -143,7 +143,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
           </View>
         </View>
       </CustomImageBackground>
-      <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
+      <CustomImageBackground contentFit={'fill'} source={images.td_arc_bg} style={styles.ArcBg}>
         <CustomImageBackground source={images.progress_head} style={styles.ProgressHead}>
           <IconAvatar icon={avatarImage} style={styles.UserAvatar} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage}/>
         </CustomImageBackground>

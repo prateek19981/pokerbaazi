@@ -153,28 +153,27 @@ export const Entries = (props:EntriesScreenProps) => {
         isLoading
           ? <ListLoader />
           : <>
-              {SearchFilter}
-              <CustomFlashList
-                keyboardShouldPersistTaps = {'handled'}
-                data={playerEntriesFilteredList}
-                renderItem={renderItem}
-                estimatedItemSize={ITEM_HEIGHT}
-                ListHeaderComponent={() => <ListHeader contents={contents} />}
-                ListEmptyComponent={() => (
-                  <View style={styles.ErrorlottieTopMargin}>
-                    <GenericErrorLottie
-                      { ...isFilterListAndEmpty ? emptyFilteredListProps : emptyPlayerListProps}
-                      actionText={''}
-                      onPress={null}
-                      isLottie={false}
-                      isImage={true}
-                      />
-                    </View>
-                )}
-                contentContainerStyle={styles.FlatListContentContainer}
-              />
-              {currentUser ? <RenderFooter /> : null}
-            </>
+            {SearchFilter}
+            <CustomFlashList
+              keyboardShouldPersistTaps = {'handled'}
+              data={playerEntriesFilteredList}
+              renderItem={renderItem}
+              estimatedItemSize={ITEM_HEIGHT}
+              ListHeaderComponent={() => <ListHeader contents={contents} />}
+              ListEmptyComponent={() => (
+                <View style={styles.ErrorlottieTopMargin}>
+                  <GenericErrorLottie
+                    { ...isFilterListAndEmpty ? emptyFilteredListProps : emptyPlayerListProps}
+                    actionText={''}
+                    isLottie={false}
+                    isImage={true}
+                    />
+                  </View>
+              )}
+              contentContainerStyle={styles.FlatListContentContainer}
+            />
+            {currentUser ? <RenderFooter /> : null}
+          </>
       }
     </View>
   )

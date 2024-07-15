@@ -114,7 +114,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     setFilterCount(filtersCount)
   }, [filterValues])
 
-  const scrollPosition = useSharedValue(0)
+  const scrollPosition = useSharedValue(0, true)
 
   const onClickRevert = useRef((transId, transactionType, type = 'cash', showRevertModal = true) => {
     if (showRevertModal) {

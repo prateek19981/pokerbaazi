@@ -245,7 +245,7 @@ export const BlockPlayerTutorial = forwardRef((props: BlockPlayerTutorialProps, 
     <>
       <AnimatedPress style={[styles.Container, containerStyle, highlightPlayer]} onPress={onPressHandler}>
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
-          <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
+          <CustomImage style={styles.TypesBackground} contentFit={'fill'} source={backgroundSource} />
           <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
           <CustomImage style={styles.TypesDivider} source={dividerWinnerSource} />
         </Animated.View>

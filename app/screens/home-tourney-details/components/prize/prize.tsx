@@ -44,34 +44,29 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = (props) => {
   const renderItem = useCallback(({ item }) => {
     return (
       <CustomShadowedView style={styles.ItemContainer}>
-        <CustomTouchableOpacity
-          disabled={true}
-          style={styles.CardContainer}
-        >
-          <View style={styles.FistItemRowContent}>
-              <CustomText style={styles.TextPrimary}>{item.rank}</CustomText>
-          </View>
+        <View style={styles.FistItemRowContent}>
+          <CustomText style={styles.TextPrimary}>{item.rank}</CustomText>
+        </View>
 
-          {item.isPrizeTicket
-            ? (
-                <View style={styles.ThirdItemRowContent}>
-                  <Icon name={'my-tickets'} size={16} color={isDark ? colors.palette.white : colors.palette.black} style={styles.TicketIconStyle} />
-                  <CustomText style={styles.TextPrimaryBlack}>TICKET</CustomText>
-                </View>
-              )
-            : (
-                <View style={styles.ThirdItemRowContent}>
-                  <CustomImage width={16} height={16} style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
-                  <CustomText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
-                    +item.amount,
-                    true,
-                    false,
-                    true,
-                  )}`}</CustomText>
-                </View>
-              )
-          }
-        </CustomTouchableOpacity>
+        {item.isPrizeTicket
+          ? (
+              <View style={styles.ThirdItemRowContent}>
+                <Icon name={'my-tickets'} size={16} color={isDark ? colors.palette.white : colors.palette.black} style={styles.TicketIconStyle} />
+                <CustomText style={styles.TextPrimaryBlack}>TICKET</CustomText>
+              </View>
+            )
+          : (
+              <View style={styles.ThirdItemRowContent}>
+                <CustomImage width={16} height={16} style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
+                <CustomText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+                  +item.amount,
+                  true,
+                  false,
+                  true,
+                )}`}</CustomText>
+              </View>
+            )
+        }
       </CustomShadowedView>
     )
   }, [prizeAmount, isDark])
@@ -81,7 +76,8 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = (props) => {
       {
         isLoading
           ? <ListLoader />
-          : <>
+          : (
+            <>
               <DealMaking tourneyDetails={tourneyDetails} />
               <CustomFlashList
                 data={clubbedPrizeList}
@@ -96,6 +92,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = (props) => {
                 )}
               />
             </>
+          )
       }
     </View>
   )

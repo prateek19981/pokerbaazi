@@ -143,7 +143,7 @@ export const Emojis = memo((props: EmojisProps) => {
                 key={sectionKey}
                 onPress={() => setSelectedSectionId(sectionKey)}
               >
-                <CustomImage resizeMode={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
+                <CustomImage contentFit={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
               </CustomTouchableOpacity>
             )
           })

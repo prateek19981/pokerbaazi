@@ -1,15 +1,15 @@
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, Icon, IconCard } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GAME_ID, GameVariantsShort, LOBBY_ID } from '@constants'
+import { useStores } from '@models'
+import { CardType, getImage } from '@assets'
 
 import { styles } from './table-tabs.styles'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { CardType, getImage } from '@assets'
 
 export interface TableTabsRef {
   setTabTimer: (index: number, time: string | number) => void
@@ -48,7 +48,7 @@ export const TableTabs = observer(
   forwardRef((props: TableTabsProps, ref: Ref<TableTabsRef>) => {
     const { handleOpenTable, onJoinSimilarPress } = props
 
-    const onTabPress = useRef((index) => {
+    const onTabPress = useRef((index: number) => {
       if (handleOpenTable && index < store.PokerTables.openTables.length) {
         handleOpenTable(store.PokerTables.openTables[index])
       }
@@ -56,8 +56,8 @@ export const TableTabs = observer(
 
     const store = useStores()
 
-    const [cards, setCards] = useState([])
-    const [pots, setPots] = useState([])
+    const [cards, setCards] = useState<string[][]>([])
+    const [pots, setPots] = useState<string[]>([])
     const [turnTimers, setTurnTimers] = useState<string[]>([])
 
     const hideTabTimer = useCallback((index: number) => {
@@ -75,15 +75,12 @@ export const TableTabs = observer(
       [turnTimers],
     )
 
-    const hideTabCards = useCallback(
-      (index: number) => {
-        if (cards[index]) {
-          cards[index] = []
-          setCards([...cards])
-        }
-      },
-      [cards],
-    )
+    const hideTabCards = useCallback((index: number) => {
+      if (cards[index]) {
+        cards[index] = []
+        setCards([...cards])
+      }
+    }, [cards])
 
     const showTabCards = useCallback(
       (index: number, newCards: string[]) => {
@@ -93,17 +90,14 @@ export const TableTabs = observer(
       [cards],
     )
 
-    const updateTotalPotAmount = useCallback(
-      (index: number, amount: string, hidePot: boolean) => {
-        const isHide = hidePot || amount === '0' || amount === '0BB' || amount === ''
-        const newAmount = isHide ? '' : amount
-        if (pots[index] !== newAmount) {
-          pots[index] = newAmount
-          setPots([...pots])
-        }
-      },
-      [pots],
-    )
+    const updateTotalPotAmount = useCallback((index: number, amount: string, hidePot?: boolean) => {
+      const isHide = hidePot || amount === '0' || amount === '0BB' || amount === ''
+      const newAmount = isHide ? '' : amount
+      if (pots[index] !== newAmount) {
+        pots[index] = newAmount
+        setPots([...pots])
+      }
+    }, [pots])
 
     useImperativeHandle(ref, () => ({
       hideTabTimer,
@@ -115,14 +109,14 @@ export const TableTabs = observer(
 
     return (
       <View style={styles.TableTabs}>
-        {store.PokerTables.openTables?.map((table, index: number) => {
+        {store.PokerTables.openTables?.map((table: any, index: number) => {
           const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
           return (
             <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
               <CustomImageBackground
                 style={styles.PokerTableTabsButtonImage}
                 source={getTableTabImage(isActive, table?.isOFC)}
-                resizeMode={'contain'}
+                contentFit={'contain'}
               >
                 {table.lobbyId === LOBBY_ID.OPEN_FACE ? null : (
                   <>
@@ -176,7 +170,7 @@ export const TableTabs = observer(
             <CustomImageBackground
               style={styles.PokerTableTabsButtonImage}
               source={getTableTabImage(false, false)}
-              resizeMode={'contain'}
+              contentFit={'contain'}
             >
               {store.PokerTables.isJoinSimilarInProgress ? (
                 <ActivityIndicator size={'small'} />

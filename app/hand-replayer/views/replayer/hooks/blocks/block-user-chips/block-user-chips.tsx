@@ -1,6 +1,7 @@
+import { CustomReanimatedTextInput } from '@components'
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
-import Animated, { AnimateStyle, Extrapolate, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { AnimatedStyle, Extrapolation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { ReanimatedCustomImage } from '../../../../../components'
 import { animateTiming, images } from '../../../../../utils'
 import { AnimatedPoint } from '../../import/use-game-points'
@@ -18,10 +19,8 @@ export interface BlockUserChipProps {
   ref?: Ref<BlockUserChipRef>
   point: AnimatedPoint
   collectProgress: SharedValue<number>
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwardRef((props, ref) => {
   const { style, collectProgress, point } = props
@@ -41,8 +40,8 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   const containerStyle = useAnimatedStyle(() => {
     const coords = getPointCoordinates(params.value, seatShiftTimeline, spreadingTimeline)
 
-    const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolate.CLAMP)
-    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolate.CLAMP)
+    const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolation.CLAMP)
+    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolation.CLAMP)
     const offset = collectProgress.value * (BET_CHIP_AMOUNT_WIDTH / 2)
     const translateX = coords.translateX
     const translateY = coords.translateY
@@ -54,9 +53,9 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   }, [params, betProgress, collectProgress])
 
   const amountStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
-    const scale = interpolate(betProgress.value, [0, 1], [0.8, 1], Extrapolate.CLAMP)
-    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolate.CLAMP)
+    const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolation.CLAMP)
+    const scale = interpolate(betProgress.value, [0, 1], [0.8, 1], Extrapolation.CLAMP)
+    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolation.CLAMP)
     const offset = collectProgress.value * (-1 * BET_CHIP_WIDTH)
 
     return {
@@ -66,7 +65,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   }, [betProgress, collectProgress])
 
   const chipStyle = useAnimatedStyle(() => {
-    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolate.CLAMP)
+    const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolation.CLAMP)
 
     return {
       opacity: betProgress.value,
@@ -90,7 +89,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   return (
     <Animated.View style={[styles.Container, containerStyle, style]}>
       <ReanimatedCustomImage style={[styles.Chip, chipStyle]} source={chipImageSource} />
-      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} />
+      <CustomReanimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} />
     </Animated.View>
   )
 })
@@ -134,15 +133,16 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
           if (Number(amount) === 0) {
             chipRef.betProgress.value = 0
-            return
+            return null
           }
 
           if (currentAmount && currentAmount !== amount) {
             await animateTiming(chipRef.betProgress, 2, animate && { duration: duration.USER_CHIPS_BUMP })
             chipRef.betProgress.value = 1
-            return
+            return null
           }
           chipRef.betProgress.value = 1
+          return null
         }),
       )
     },

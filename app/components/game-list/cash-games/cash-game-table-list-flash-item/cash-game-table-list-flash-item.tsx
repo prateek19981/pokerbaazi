@@ -69,7 +69,7 @@ const CashGameTableListFlashItemComponent: React.FunctionComponent<GameTableList
       <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
         <View style={styles.CardContainer}>
           {!Device.isRelease && showDebugInfo ? <DebugTag styles={styles} roomName={roomName} configId={configId} coinType={coinType} /> : null}
-          <CustomImage resizeMode={'contain'} style={styles.SwitchBackgroundImg} source={images['image_zoom_list']} />
+          <CustomImage contentFit={'contain'} style={styles.SwitchBackgroundImg} source={images['image_zoom_list']} />
           {isRit ? <RITBadge styles={styles} /> : null}
           <View style={styles.SwitchImageContainer}>
             <CustomImage style={styles.SwitchImage} source={images.image_switch_logo_yellow} />

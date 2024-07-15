@@ -725,10 +725,10 @@ export const images = {
   'image_bad_beat_royal_flush': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/royal-flush.webp')),
 
   // BBC hand info header
-  'image_bad_beat_given_unsel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given_unsel.webp')),
-  'image_bad_beat_received_unsel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received_unsel.webp')),
-  'image_bad_beat_given_sel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given_sel.webp')),
-  'image_bad_beat_received_sel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received_sel.webp')),
+  'image_bad_beat_given_unsel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given-unselected.webp')),
+  'image_bad_beat_received_unsel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received-unselected.webp')),
+  'image_bad_beat_given_sel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given-selected.webp')),
+  'image_bad_beat_received_sel': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received-selected.webp')),
 
   'image_video_play_button': getSource(require('../../screens/bad-beat-counter/components/bad-beat-common-modal/assets/video-play-button.webp')),
   'image_background_pattern': getSource(require('../../screens/bad-beat-counter/components/showdown-hands/assets/bg-pattern.webp')),

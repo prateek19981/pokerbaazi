@@ -25,8 +25,8 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
   const { point, duration: DURATION } = props
 
   const imageRef = useRef(null)
-  const visibility = useSharedValue(0)
-  const rotateTranslate = useSharedValue(0)
+  const visibility = useSharedValue(0, true)
+  const rotateTranslate = useSharedValue(0, true)
 
   // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
   // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).

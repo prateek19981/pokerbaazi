@@ -19,9 +19,9 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
   return <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
     <View style={[styles.ThumbnailContainer, item.type === SchoolItemType.QUIZ && styles.QuizThumbnailPL]}>
       {item.type === SchoolItemType.QUIZ ? <View style={styles.Thumbnail}>
-        <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'contain'} />
+        <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} contentFit={'contain'} />
       </View> : <View style={[styles.Thumbnail, styles.VideoThumbnail]}>
-        <CustomImage source={{ uri: item.thumbnail }} style={styles.Image} resizeMode={'contain'}/>
+        <CustomImage source={{ uri: item.thumbnail }} style={styles.Image} contentFit={'contain'}/>
       </View>}
     </View>
     <View style={styles.LabelsContainer}>

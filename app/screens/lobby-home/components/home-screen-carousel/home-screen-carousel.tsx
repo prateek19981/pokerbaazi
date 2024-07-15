@@ -54,13 +54,14 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   const height = width * heightWidthRatio
   const autoPlayInterval = section.autoPlayInterval ?? 2000
   const autoPlay = section.autoPlay ?? true
+  const isPagination =  section.items?.length > 1
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const carouselContainerStyle = isAnimated && scrollY ? useAnimatedStyle(() => {
     const translateY = interpolate(scrollY.value, [-height, 0, height], [-height / 2, 0, height * 0.75], Extrapolation.CLAMP)
     const scale = interpolate(scrollY.value, [-height, 0, height], [2, 1, 1], Extrapolation.CLAMP)
     return { transform: [{ translateY }, { scale }], height }
-  }, [height]) : { height }
+  }, [height]) : { height: height + (isPagination ? 10 : 0) }
 
   const onProgressChange = useRef((_: number, absoluteProgress:number) => {
     const newActiveIndex = Math.round(absoluteProgress) % section.items.length
@@ -76,13 +77,13 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
         loop={autoPlay}
         width={width}
         autoPlay={autoPlay && isFocused}
-        data={section?.items || []}
+        data={section.items || []}
         renderItem={renderItem}
         autoPlayInterval={autoPlayInterval}
         panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
         onProgressChange={onProgressChange}
       />
-      {section?.items?.length > 1 ? <Pagination ref={paginationRef} section={section} /> : null}
+      {isPagination ? <Pagination ref={paginationRef} section={section} /> : null}
     </CarouselContainer>
   )
 }

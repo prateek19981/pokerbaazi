@@ -15,8 +15,8 @@ import { makeStyles } from './home-screen-ofc-rewards.styles'
 interface HomeScreenOfcRewardsProps {
   HeaderComponent: ReactElement
   containerStyle: ViewStyle | ViewStyle[]
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 const secondsToHms = (time) => {
@@ -90,7 +90,7 @@ export const HomeScreenOfcRewards = observer((props: HomeScreenOfcRewardsProps) 
         </CustomView>
 
         {expiryTimeText ? (
-          <CustomImageBackground source={getImage('ofc_expiry_time_bg')} style={styles.ExpiringTimeBg} resizeMode={'stretch'}>
+          <CustomImageBackground source={getImage('ofc_expiry_time_bg')} style={styles.ExpiringTimeBg} contentFit={'fill'}>
             <CustomFastText style={styles.ExpiringText}>
               {'Expiring in '}
               <CustomFastText style={[styles.ExpiringText, styles.ExpiringTime]}>{expiryTimeText}</CustomFastText>

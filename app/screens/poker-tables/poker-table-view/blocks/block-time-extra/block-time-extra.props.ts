@@ -16,5 +16,5 @@ export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockTimeExtraRef>,
   blocksNotInitialized: SharedValue<boolean>,
-  table: PokerTableView
+  table?: PokerTableView
 }

@@ -1,7 +1,7 @@
 import { secondsToDhms } from '@utils'
 import React, { useEffect, useState } from 'react'
 
-import { CustomText } from '../custom-native-components'
+import { CustomFastText, CustomText } from '../custom-native-components'
 
 import { styles } from './bonus-timer.styles'
 
@@ -18,7 +18,7 @@ export const BonusTimer = (props: Props) => {
   }, [timer])
 
   useEffect(() => {
-    let timerInterval
+    let timerInterval: any
     if (timerValue > 0) {
       timerInterval = setTimeout(() => {
         setTimerValue(timerValue - 1)
@@ -30,6 +30,6 @@ export const BonusTimer = (props: Props) => {
   }, [timerValue])
 
   return (
-    <CustomText style={styles.TimerText}>{secondsToDhms(timerValue)}</CustomText>
+    <CustomFastText style={styles.TimerText}>{secondsToDhms(timerValue)}</CustomFastText>
   )
 }

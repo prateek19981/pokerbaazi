@@ -1,13 +1,15 @@
 import React from 'react'
+import { View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { getImage } from '@assets'
-import { View } from 'react-native'
 import { translate } from '@translate'
-import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
-import { makeStyles } from './tds-applicable-item.styles'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+
+import { makeStyles } from './tds-applicable-item.styles'
 
 export const TDSApplicableItem = observer(() => {
   const { colors } = useTheme()
@@ -23,8 +25,8 @@ export const TDSApplicableItem = observer(() => {
 
   const handleTdsPress = () => navigation.navigate('TaxLedgerReset')
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity onPress={handleTdsPress} style={styles.TDSAlertRow}>
+    <CustomShadowedView style={styles.TDSAlertRow}>
+      <CustomTouchableOpacity onPress={handleTdsPress}  style={styles.Row}>
         <CustomImage source={getImage('image_tds_applicable')} style={styles.CardIconOffset} />
         <View style={styles.ButtonTextContainer}>
           <CustomText style={styles.OtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>

@@ -129,6 +129,7 @@ export const ProgressComponent = observer((props: ProgressComponentProps) => {
             <CustomImage
               source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
               style={styles.MusicControlIcon}
+              contentFit={'contain'}
             />
           </View>
           <CircularProgress

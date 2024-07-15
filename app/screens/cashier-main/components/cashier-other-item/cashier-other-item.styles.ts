@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -9,23 +9,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 12,
     marginHorizontal: 15,
-    flexDirection: 'row',
-    // justifyContent: 'space-between',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
-    alignItems: 'center'
-  } as ViewStyle,
-
-  Row: {
     flexDirection: 'row',
-    flex: 1
-  },
+    alignItems:'center'
+  } as ViewStyle,
 
   ButtonTextContainer: {
     marginLeft: 20,
-    justifyContent: 'center',
     flex: 1,
-  },
+  } as TextStyle,
 
   CardIconOffsetContainer: {
     marginLeft: 4,
@@ -38,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardIconOffset: {
     height: 48,
     width: 48
-  },
+  } as ImageStyle,
 
   OtherGreyStaticText: {
     color: colors.customButtonTextColor,

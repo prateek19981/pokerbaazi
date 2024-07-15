@@ -30,6 +30,7 @@ const MSiteSectionComponent = (props: MSiteSectionProps) => {
     if (section?.header) {
       return <MSiteSectionHeader header={section.header} navigateTo={navigateTo} />
     }
+    return null
   }, [section.header])
 
   if (section.key) {

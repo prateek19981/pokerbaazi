@@ -20,7 +20,6 @@ export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((pr
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { setIsKycFailed, setIsEnteredInRejectedFlow } = props
-  const navigation = useNavigation()
 
   const getErrorArray = () => {
     const docsKeys = Object.keys(kycDocDetails)
@@ -72,9 +71,7 @@ export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((pr
             type="solid"
             style={styles.ContactButton}
             titleStyle={styles.ContactButtonText}
-            onPress={() => {
-              deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
-            }}
+            onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
           />
         </>
       ) : null}

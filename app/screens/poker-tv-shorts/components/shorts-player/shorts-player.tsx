@@ -158,7 +158,7 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
       <Pressable disabled={loading} onPress={handlePlayPause}>
         <View pointerEvents="none">
           {loading && (
-            <CustomImageBackground source={{ uri: item?.thumbnailUrl }} style={styles.LoaderBackground} resizeMode="contain">
+            <CustomImageBackground source={{ uri: item?.thumbnailUrl }} style={styles.LoaderBackground} contentFit={'contain'}>
               <View style={styles.Loader}>
                 <ActivityIndicator color={'white'} size="large" />
               </View>

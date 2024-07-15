@@ -18,17 +18,17 @@ export interface HomeScreenSectionBodyProps {
   section: HomeSectionType
   screenMargin: number
   customButtonTextStyle: any
-  navigateTo?: FunctionType
+  navigateTo: FunctionType
   appLanguage: string
   homeBanners: any
   scrollY?: SharedValue<number>
 }
 
 interface RenderSectionBodyProps {
-  section?: HomeSectionType
-  screenMargin?: number
+  section: HomeSectionType
+  screenMargin: number
   customButtonTextStyle?: TextStyle,
-  navigateTo?: FunctionType
+  navigateTo: FunctionType
   appLanguage?: string
   homeBanners?: any
   scrollY?: SharedValue<number>

@@ -133,13 +133,13 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       </View>}
       <Animated.View style={[styles.PreflopExtraTimeContainer, preflopExtraTimeStyle]}>
         <CustomTouchable onPress={handleExtraTimePress}>
-          <CustomImageBackground style={styles.PreflopExtraTime} resizeMode={'contain'} source={images[buttonPressed ? 'image_extra_time_button_clicked' : 'image_extra_time_button']}>
+          <CustomImageBackground style={styles.PreflopExtraTime} contentFit={'contain'} source={images[buttonPressed ? 'image_extra_time_button_clicked' : 'image_extra_time_button']}>
             <CustomFastText style={[styles.PreflopExtraTimeText, buttonPressed && styles.PreflopExtraTimePressedText]}>{preflopExtraTime}</CustomFastText>
           </CustomImageBackground>
         </CustomTouchable>
       </Animated.View>
       <Animated.View style={[styles.Container, style]} pointerEvents={'none'}>
-        <CustomImageBackground style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']}>
+        <CustomImageBackground style={styles.Icon} contentFit={'contain'} source={images['image_extra_time']}>
           <CustomFastText style={styles.Text}>{extraTime}</CustomFastText>
         </CustomImageBackground>
       </Animated.View>

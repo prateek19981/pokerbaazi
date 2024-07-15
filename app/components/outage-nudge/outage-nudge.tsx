@@ -1,29 +1,38 @@
 import React, { useEffect, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 
 import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { useTheme } from '@theme'
-import { makeStyles, NUDGE_CONTAINER_HEIGHT } from './outage-nudge.style'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { deeplinkNavigate, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { Firestore } from '@services'
 import { config } from '@config'
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { SVGS } from '@assets'
+
+import { makeStyles, NUDGE_CONTAINER_HEIGHT } from './outage-nudge.style'
 
 const ICON_MAPPING = {
   alert: <SVGS.AlertIcon height="50" width="50" />,
   warning: <SVGS.WarningIcon height="50" width="50" />,
 }
-export const OutageNudge = observer(({ navigationRef }: any) => {
+
+type NudgeDataType = {
+  icon: string
+  title: string
+  message: string
+  isDismissable: boolean
+}
+
+export const OutageNudge = observer(() => {
   const store = useStores()
 
   const { currentRouteName } = store.NavigationState
   const { outageDismissedScreens } = store.AppStateStore
 
   const [outageMobileData, setOutageMobileData] = useState({})
-  const translateY = useSharedValue(0)
-  const [activeNudgeData, setActiveNudgeData] = useState(null)
+  const translateY = useSharedValue(0, true)
+  const [activeNudgeData, setActiveNudgeData] = useState<NudgeDataType | null>(null)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -32,7 +41,7 @@ export const OutageNudge = observer(({ navigationRef }: any) => {
     alert: styles.WarningStyle,
     warning: styles.ErrorStyle,
   }
-  const activeNudgeStyle = nudgeStyles[activeNudgeData?.icon] || {}
+  const activeNudgeStyle = nudgeStyles[activeNudgeData?.icon || ''] || {}
 
   const outageScreenData = outageMobileData[currentRouteName]
 
@@ -47,18 +56,14 @@ export const OutageNudge = observer(({ navigationRef }: any) => {
   )
   const handleNudgeClick = async () => {
     trackEventCleverTap(TRACK_EVENTS.OUTAGE_NUDGE_CLICKED, store?.AuthStore, {})
-    deeplinkNavigate(
-      navigationRef.current,
-      {
-        redirectionType: REDIRECTION_TYPE.WEBLINK,
-        redirectionParams: {
-          redirectionUrl: config.SYSTEM_STATUS_URL,
-          browserRedirection: 'internal',
-          browserHeaderName: 'System Status',
-        },
+    deeplinkNavigate({
+      redirectionType: REDIRECTION_TYPE.WEBLINK,
+      redirectionParams: {
+        redirectionUrl: config.SYSTEM_STATUS_URL,
+        browserRedirection: 'internal',
+        browserHeaderName: 'System Status',
       },
-      store,
-    )
+    })
   }
 
   const handleDismiss = () => {
@@ -88,7 +93,7 @@ export const OutageNudge = observer(({ navigationRef }: any) => {
   return (
     <Animated.View style={[styles.MainContainer, animatedParentStyles]}>
       <CustomTouchableOpacity activeOpacity={1} style={[styles.Container, activeNudgeStyle]} onPress={handleNudgeClick}>
-        {ICON_MAPPING[activeNudgeData?.icon]}
+        {ICON_MAPPING[activeNudgeData?.icon || '']}
         <CustomView style={styles.TextContainer}>
           <CustomText style={styles.TitleStyle} numberOfLines={1}>
             {activeNudgeData?.title}

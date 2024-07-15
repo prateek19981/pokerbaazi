@@ -1,13 +1,14 @@
 import React from 'react'
-
-import { getImage } from '@assets'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { useTheme } from '@theme'
-import { makeStyles } from './faq-component.styles'
 import { useNavigation } from '@react-navigation/native'
-import { config } from '@config'
+
+import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { getImage } from '@assets'
+import { useTheme } from '@theme'
+import { config } from '@config'
+
+import { makeStyles } from './faq-component.styles'
 
 export interface FAQComponentProps {
   stakeCategory: string
@@ -31,7 +32,7 @@ export const FAQComponent = (props: FAQComponentProps) => {
   }
   return (
     <CustomTouchableOpacity testID={'OFP_FAQ'} style={styles.FaqContainer} onPress={() => goToOfcRewardsFaq()}>
-      <CustomText style={styles.FaqText}>Frequently Asked Questions (FAQs)</CustomText>
+      <CustomFastText style={styles.FaqText}>Frequently Asked Questions (FAQs)</CustomFastText>
       <CustomImage style={styles.LeftIcon} source={getImage('chevron_left')} />
     </CustomTouchableOpacity>
   )

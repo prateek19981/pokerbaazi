@@ -14,8 +14,8 @@ import { ACTIVE_AVATAR } from '@constants'
 
 interface UpdateUsernameTileViewProps {
   containerStyle: ViewStyle | ViewStyle[]
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 const BannerFooter = () => {
@@ -73,7 +73,7 @@ export const UpdateUsernameBanner = observer((props: UpdateUsernameTileViewProps
         {PlotlineWidgetTop}
         <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onContainerPress} activeOpacity={0.8}>
           <CustomShadowedView style={styles.MainContainer}>
-            <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} resizeMode={'cover'}>
+            <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} contentFit={'cover'}>
               <View style={styles.SubContainer}>
                 <CustomImageBackground source={images.update_username_avatar_background} style={styles.AvatarBackgroundImage}>
                   <CustomImage source={imageSource} style={styles.AvatarImage}/>

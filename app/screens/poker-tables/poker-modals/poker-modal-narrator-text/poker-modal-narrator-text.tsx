@@ -19,8 +19,8 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
   const audioPlayerRef = useRef(null)
   const [narratorText, setNarratorText] = useState('')
 
-  const animatedTextOpacity = useSharedValue(1)
-  const animatedTextTranslate = useSharedValue(0)
+  const animatedTextOpacity = useSharedValue(1, true)
+  const animatedTextTranslate = useSharedValue(0, true)
   const { appLanguage } = store.AppStateStore
 
   const TextContainerStyle = useAnimatedStyle(() => {
@@ -106,9 +106,9 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
             </CustomFastText>,
         )
       } else if (text === 'dealer-icon') {
-        updatedText.push(<CustomImage key={text} source={images['image_dealer_button_icon']} style={styles.ChipsIcon} resizeMode={'contain'}/>)
+        updatedText.push(<CustomImage key={text} source={images['image_dealer_button_icon']} style={styles.ChipsIcon} contentFit={'contain'}/>)
       } else if (text === 'chip-icon') {
-        updatedText.push(<CustomImage key={text} source={images['image_narrator_text_chip']} style={styles.ChipsIcon} resizeMode={'contain'}/>)
+        updatedText.push(<CustomImage key={text} source={images['image_narrator_text_chip']} style={styles.ChipsIcon} contentFit={'contain'}/>)
       } else {
         updatedText.push(text)
       }

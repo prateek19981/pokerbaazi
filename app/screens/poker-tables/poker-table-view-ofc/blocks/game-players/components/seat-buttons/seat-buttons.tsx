@@ -34,6 +34,6 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   useImperativeHandle(ref, () => ({ getType, setType }))
 
   return (
-    <CustomImage style={styles.SeatButton} source={SEAT_TYPES[seatButton]} resizeMode={'contain'} />
+    <CustomImage style={styles.SeatButton} source={SEAT_TYPES[seatButton]} contentFit={'contain'} />
   )
 })

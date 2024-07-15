@@ -187,7 +187,7 @@ export const AppSettingsMain = observer(() => {
 
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
-  const scrollPosition = useSharedValue(0)
+  const scrollPosition = useSharedValue(0, true)
 
   const { supportConfig, moreConfig } = store.AppStaticConfigStore
   const { showSupportButtonMore = false, supportCallEnabled = false } = supportConfig || {}

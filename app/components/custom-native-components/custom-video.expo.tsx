@@ -21,7 +21,7 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
     sendVideoProgressEvent = true,
     ...rest
   } = props
-  const videoRef = useRef(null)
+  const videoRef = useRef<RNVideo>(null)
   const lastVideoProgress = useRef(-1)
   const store = useStores()
 

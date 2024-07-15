@@ -8,8 +8,8 @@ import { styles } from './home-screen-leaderboard.styles'
 interface HomeScreenLeaderboardProps {
   containerStyle: ViewStyle | ViewStyle[]
   HeaderComponent: ReactElement
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps) => {

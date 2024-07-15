@@ -1,16 +1,17 @@
 import React, { useEffect } from 'react'
-import { View } from 'react-native'
-
-import { useTheme } from '@theme'
-
-import { makeStyles } from './ofc-child-component.styles'
-import { OfcPromotionCard } from './ofc-promotion-card'
-import { slabsList } from './ofc-promotion-screen'
-import { VerticalProgressBar } from './vertical-progress-bar'
-import { CustomImage, CustomText } from '@components'
+import { DimensionValue, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+import { CustomFastText, CustomImage } from '@components'
 import { getImage } from '@assets'
 import { Device } from '@utils'
+import { useTheme } from '@theme'
+
+import { VerticalProgressBar } from './vertical-progress-bar'
+import { OfcPromotionCard } from './ofc-promotion-card'
+import { slabsList } from './ofc-promotion-screen'
+
+import { makeStyles } from './ofc-child-component.styles'
 
 interface OfcChildComponentProps {
   listItems: slabsList[]
@@ -24,18 +25,21 @@ export const OfcChildComponent: React.FunctionComponent<OfcChildComponentProps> 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { listItems, redeemCategory, vInitialProgress, coinBalance } = props
-  const animatedGreenHeight = useSharedValue('2%')
-  const arrowPos = useSharedValue(ARROW_OFFSET_TOP)
+  const animatedGreenHeight = useSharedValue('2%', true)
+  const arrowPos = useSharedValue(ARROW_OFFSET_TOP, true)
+
   const animatedGreenProgressStyle = useAnimatedStyle(() => {
     return {
-      height: animatedGreenHeight.value,
+      height: animatedGreenHeight.value as DimensionValue,
     }
+
   })
   const animatedArrow = useAnimatedStyle(() => {
     return {
       top: arrowPos.value,
     }
   })
+
   useEffect(() => {
     const duration = vInitialProgress === 100 ? 0 : 1000
     animatedGreenHeight.value = withTiming(`${vInitialProgress}%`, { duration })
@@ -54,7 +58,7 @@ export const OfcChildComponent: React.FunctionComponent<OfcChildComponentProps> 
 
       <View style={styles.VerticalProgressParentContainer}>
         <View style={styles.VerticalProgressContainer}>
-          <CustomText style={styles.StartText}>Start</CustomText>
+          <CustomFastText style={styles.StartText}>Start</CustomFastText>
           <View style={styles.CircularProgress} />
           <View style={styles.DefaultProgress} />
           <View style={styles.GreyProgress}>

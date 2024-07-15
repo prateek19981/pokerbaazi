@@ -32,8 +32,8 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
 
   return (
     <View style={styles.AvatarContainer}>
-      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={seatAvatarImage} />
-      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={images.image_frame_avatar} />
+      <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} />
+      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={images.image_frame_avatar} />
     </View>
   )
 })

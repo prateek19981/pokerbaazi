@@ -1,18 +1,20 @@
-import React, { FunctionComponent, useCallback } from 'react'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import React, { FunctionComponent, ReactNode, useCallback } from 'react'
+
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '@navigation'
-import { styles } from './home-sng-navigator.styles'
 import { CustomText } from '@components'
+
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { styles } from './home-sng-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
 interface HomeSNGNavigatorProps {
   tabs: any[]
-  route
+  route: { params: { tab: string } }
   renderScreen: (a: any, b: any) => React.ReactNode
-  tabPress?: FunctionType
+  tabPress: FunctionType
 }
 
 const width = Device.screenWidth
@@ -24,7 +26,7 @@ export const HomeSNGNavigator: FunctionComponent<HomeSNGNavigatorProps> = (props
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3, TAB_BAR_TOURNEY_DETAILS_HEIGHT)
 
-  const getTabOptions = useCallback((label, image) => {
+  const getTabOptions = useCallback((label: string, image: ReactNode) => {
     return {
       tabBarItemStyle: [styles.TabBarItem, { width: width / tabs.length }],
       tabBarIcon: () => image,
@@ -51,12 +53,8 @@ export const HomeSNGNavigator: FunctionComponent<HomeSNGNavigatorProps> = (props
               key={tab.name}
               options={getTabOptions(tab.label, tab.image)}
               listeners={{
-                tabPress: e => {
-                  tabPress(e)
-                },
-                swipeStart: e => {
-                  tabPress(e)
-                }
+                tabPress,
+                swipeStart: tabPress
               }}
             >
               {(props) => renderScreen(props, tab)}

@@ -1,8 +1,10 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { Pressable, StyleProp, TextInput, ViewStyle } from 'react-native'
-import Animated, { AnimateStyle, Extrapolate, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { ReanimatedCustomImage } from '../../../../../components'
-import { animateTiming, AnimationConfig, Device, images, isNumber, RANDOM, TOGGLE } from '../../../../../utils'
+import Animated, { AnimatedStyle, Extrapolation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { CustomReanimatedTextInput, ReanimatedCustomImage } from '@components'
+import { animateTiming, AnimationConfig, Device, images, isNumber, RANDOM, TOGGLE } from '@utils'
+
 import { StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { DURATION_TYPE } from '../../poker-table-view.config'
@@ -26,12 +28,12 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
 
   const chipImageSource = images['image_chip_default']
   const timeline = useSharedValue<number>(0)
-  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false })
+  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false }, true)
 
   const ContainerStyle = useAnimatedStyle(() => {
     if (!position.value.active) return { opacity: 0 }
 
-    const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
+    const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolation.CLAMP)
     const rotate = (1 - active) * 60
     const opacity = interpolate(active, [0, 0.05, 0.95, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
@@ -45,7 +47,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
 
   useImperativeHandle(ref, () => ({ timeline, position }))
 
-  return <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} resizeMode={'contain'} />
+  return <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} contentFit={'contain'} />
 })
 
 export enum ChipType {
@@ -97,7 +99,7 @@ export interface BlockBankChipProps {
   scale?: number
   position?: StaticPoint
   supportAmount?: boolean
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>
   onPressHandler?: () => void
 }
 
@@ -115,13 +117,13 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     onPressHandler,
   } = props
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
   const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
   const visibilityTypeRef = useRef<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
-  const scaleProgress = useSharedValue(scale)
+  const scaleProgress = useSharedValue(scale, true)
   const amountRef = useRef<any>(null)
   const amountValueRef = useRef<number | null>(null)
 
@@ -277,8 +279,8 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
   return (
     <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
-      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} />
-      <ReanimatedCustomImage style={[styles.Chip, innerStyle]} source={chipImageSource} resizeMode={'contain'} />
+      <CustomReanimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} />
+      <ReanimatedCustomImage style={[styles.Chip, innerStyle]} source={chipImageSource} contentFit={'contain'} />
     </AnimatedPress>
   )
 })

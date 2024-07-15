@@ -85,11 +85,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
   const onPressUserInfo = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleProfile(navigation, store, "")
+    PokerGameUtils.handleProfile()
   }).current
 
   const goBack = () => {
-    PokerGameUtils.goBackFromTable(navigation, gameState)
+    PokerGameUtils.goBackFromTable(gameState)
   }
 
   const onThemeSettingsPress = async () => {
@@ -175,7 +175,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
   const cashierHandler = async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
+    PokerGameUtils.handleCashier(EVENT_INITIATIONS.TABLE_MENU)
   }
 
   const handleSitoutNextHand = () => {
@@ -188,19 +188,19 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
   const onPressAddCash = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
+    PokerGameUtils.handleAddCash(EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
   const onOFPRewardsPress = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleOFPRewards(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
+    PokerGameUtils.handleOFPRewards(EVENT_INITIATIONS.TABLE_MENU)
   }).current
 
   const onPressHowToPlay = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleOFPHowToPlay(navigation, store, EVENT_INITIATIONS.TABLE_MENU, ofcHowToPlayVideoUrl)
+    PokerGameUtils.handleOFPHowToPlay(EVENT_INITIATIONS.TABLE_MENU, ofcHowToPlayVideoUrl)
   }).current
 
   const onOFPHandHistoryPress = useRef(async () => {

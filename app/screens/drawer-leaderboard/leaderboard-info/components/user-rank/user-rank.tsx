@@ -24,7 +24,7 @@ const ParentContainer = ({ containerStyle, gradientColors, isVip, children }) =>
           source={images.image_user_rank_winner_vip_backdrop}
           height={'120%'}
           width={'105%'}
-          resizeMode="stretch"
+          contentFit={'fill'}
           style={styles.VipWinnerBackdrop}
         />
         {children}
@@ -66,7 +66,7 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({
           </View>
           <CustomImageBackground
             source={!isVip ? images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.rankBackground] : null}
-            resizeMode="stretch"
+            contentFit={'fill'}
             style={styles.FourthItemRowContent}
           >
             <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />

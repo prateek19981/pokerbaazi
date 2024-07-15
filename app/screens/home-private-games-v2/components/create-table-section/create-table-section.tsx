@@ -55,7 +55,7 @@ const CreateTableSectionComponent = (props: CreateTableSectionProps) => {
     enabledUserIdsForEvChop,
   } = props
 
-  const animatedSharedValue = useSharedValue(shouldShow ? 1 : (shouldRotate ? 1 : 0))
+  const animatedSharedValue = useSharedValue(shouldShow ? 1 : (shouldRotate ? 1 : 0), true)
 
   const arrowStyle = useAnimatedStyle(() => {
     const rotate = interpolate(animatedSharedValue.value, [0, 1], [0, 180], Extrapolation.CLAMP)

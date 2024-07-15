@@ -12,7 +12,7 @@ export const Notification = ({ image = false }) => {
 
   return (
     <View style={styles.Container}>
-      {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} resizeMode={'contain'} style={styles.DangerImage} />}
+      {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} contentFit={'contain'} style={styles.DangerImage} />}
       <View style={image && styles.WithImageView}>
         <Text style={styles.Title}>{title}</Text>
         <Text style={styles.Message}>{message}</Text>

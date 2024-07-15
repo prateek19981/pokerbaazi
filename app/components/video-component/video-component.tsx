@@ -75,7 +75,7 @@ const PlayIconCenter = memo((props: PlayIconCenterProps) => {
   const playIconAbsoluteStyle = props.isPlayIconSmall ? styles.PlayImageAbsoluteSmall : styles.PlayImageAbsoluteMedium
   return props?.show ? (
     <CustomView style={ styles.PlayIconTouchableContainer } >
-      <Image source={images.play_icon} resizeMode="cover" style={ props.isAbsolute ? playIconAbsoluteStyle : styles.PlayImage} />
+      <CustomImage source={images.play_icon} contentFit={'cover'} style={ props.isAbsolute ? playIconAbsoluteStyle : styles.PlayImage} />
     </CustomView>
   ) : (
     <></>
@@ -117,7 +117,7 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
   return (
     <CustomTouchableOpacity activeOpacity={overlayPressOpacity} style={styles.AbsoluteFillObject} onPress={onOverlayPress && onOverlayPress}>
       <View style={styles.OverlayWrapper}>
-        <CustomImage source={thumbnail} resizeMode="cover" style={styles.ThumbnailImage} />
+        <CustomImage source={thumbnail} contentFit={'cover'} style={styles.ThumbnailImage} />
         {
           !showDescriptionOnBelowOverlay
             ? <>

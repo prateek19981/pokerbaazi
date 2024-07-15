@@ -26,7 +26,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
           <CustomText style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount !== 0 && quizCountText}</CustomText>
         </View>
         <View style={styles.ImageContainer}>
-          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
+          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} contentFit={'cover'} />
           <Icon name={'play'} size={18} color={colors.palette.white} style={styles.PlayIcon} />
         </View>
       </View>

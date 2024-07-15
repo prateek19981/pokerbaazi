@@ -58,8 +58,8 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const onChange = (event, index, item) => {
     if (event === 'playing') {
       setPlaying(index)
-      trackEventCleverTap(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId, videoTitle: item.title }, true)
-      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId, videoTitle: item.title })
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_CLICKED, { video_source: screenId, videoId: item.feedId, videoTitle: item.title }, true)
+      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, { video_source: screenId, videoId: item.feedId, videoTitle: item.title })
     } else if (event === 'ended') {
       setPlaying(null)
     }

@@ -1,5 +1,3 @@
-import React from 'react'
-
 export interface TourneysListProps {
   tourneyList?: any
   registeredTourneyList?: any
@@ -8,7 +6,7 @@ export interface TourneysListProps {
   isRefreshing: boolean
   isPlaceholderVisible: boolean,
   banners?: any[]
-  listType?: string
+  listType: string
   onScrollListener?: FunctionType
   tabFocused: boolean
   isSearchFilterEnabled?: boolean

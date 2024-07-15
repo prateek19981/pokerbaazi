@@ -1,29 +1,21 @@
 import React, { memo, useCallback } from 'react'
 import { View, ViewStyle } from 'react-native'
-import { FadeInLeft } from 'react-native-reanimated'
 
+import { AnimationType, CustomFastText, CustomImage, CustomPressable, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants, LOBBY_ID } from '@constants'
 import { colors, useTheme } from '@theme'
-import {
-  AnimationType,
-  CustomFastText,
-  CustomImage,
-  CustomShadowedView,
-  CustomTouchable,
-  CustomTouchableOpacity,
-} from '../../../custom-native-components'
+import { useStores } from '@models'
 
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
-
-import { makeStyles } from './cash-game-list-item.styles'
-import { useStores } from '@models'
 import { CustomLinearGradient } from '../../../custom-linear-gradient'
 
+import { makeStyles } from './cash-game-list-item.styles'
+
 export interface ListItemProps {
-  onPress?: (item: object) => void
-  onLongPress?: (item: object) => void
-  item?: CashGameGroupType
+  onPress: (item: object) => void
+  onLongPress: (item: object) => void
+  item: CashGameGroupType
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean
@@ -137,7 +129,7 @@ const VipBadge = (props: any) => {
   return (
     <View style={styles.CardViewGradient}>
       <View style={styles.VipTagView}>
-        <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
+        <CustomImage contentFit={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
       </View>
     </View>
   )
@@ -174,7 +166,7 @@ const RITBadge = (props:any) => {
   )
 }
 
-const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+const Container = Device.isIOS ? CustomPressable : CustomTouchableOpacity
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
@@ -280,26 +272,26 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const testID = `games-lobby-cash-item-${gameId}-${getBlindsText(item)}`
 
   return (
-    <CustomShadowedView style={isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer }>
-      <Container
-        testID={testID}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        onPress={onItemPress}
-        useRn={false}
-        entering={FadeInLeft.springify()}
-        onLongPress={onItemLongPress}
+    <Container
+      testID={testID}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      onPress={onItemPress}
+      useRn={false}
+      onLongPress={onItemLongPress}>
+      <CustomShadowedView
         style={[
+          isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer,
           styles.Container,
           showCustomPracticeBadge && styles.CardViewCustomPractice,
           containerStyle,
-          showFooter && styles.CardViewWithFooter,
+          showFooter ? styles.CardViewWithFooter : null,
           isFlash && styles.FlashCardView,
           isFlash && showFlashFooter && styles.FlashCardViewWithFooter,
-          (gameId === GAME_ID.SUPER_HOLD_EM || imageUrl) && styles.SuperVIPCardView,
+          (gameId === GAME_ID.SUPER_HOLD_EM || imageUrl) ? styles.SuperVIPCardView : null,
         ]}
       >
         {isFlash && !imageUrl
-          ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
+          ? <CustomImage contentFit={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
           : null
         }
         {imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
@@ -314,9 +306,10 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           {showCustomPracticeBadge && <View style={styles.PracticeIndicator} />}
 
           <View style={styles.ContentContainer}>
-            {dataItems.map((dataItem) => (
-              <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
-            ))}
+            {dataItems.map((dataItem) => {
+              const { key, ...rest } = dataItem
+              return <DataItem key={key} {...rest} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
+            })}
           </View>
         </View>
 
@@ -328,9 +321,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         <GameTypeBadge testID={testID} gameId={gameId} styles={styles} />
 
         {isFlash && showFlashFooter ? <FlashFooter styles={styles} linearGradientColors={isDark ? darkFlashFooterColors : lightFlashFooterColors} /> : null}
-
-      </Container>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </Container>
   )
 }
 

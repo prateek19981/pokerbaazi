@@ -13,8 +13,9 @@ class HaptikChatBotModule : NSObject {
   func startChatGuest() -> Void {
     do{
 
-      let rootViewController = UIApplication.shared.delegate?.window??.rootViewController
-      try HPKit.sharedSDK.loadGuestConversation(launchController: rootViewController!, customData: nil)
+      let appDelegate = UIApplication.shared.delegate as? AppDelegate
+      let launchController = appDelegate?.reactNativeViewController
+      try HPKit.sharedSDK.loadGuestConversation(launchController: launchController!, customData: nil)
 
     } catch {
       print("Haptik Error : \(error)")
@@ -34,7 +35,7 @@ class HaptikChatBotModule : NSObject {
       builder.mobile = options["mobile"] as? String
       builder.signupType = (options["signupType"] as? String)!
     }
-    
+
     var customData = [String : String]()
     customData["firstName"] = options["firstName"] as? String
     customData["lastName"] = options["lastName"] as? String
@@ -60,7 +61,7 @@ class HaptikChatBotModule : NSObject {
         let launchController = appDelegate?.reactNativeViewController
         try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: customData)
          if let launchMessage = options["launchMessage"] as? String, !launchMessage.isEmpty {
-           try HPKit.sharedSDK.setLaunchMessage(message: launchMessage, hidden: true)
+           HPKit.sharedSDK.setLaunchMessage(message: launchMessage, hidden: true)
          }
       } catch {
         print("Haptik Error : \(error)")

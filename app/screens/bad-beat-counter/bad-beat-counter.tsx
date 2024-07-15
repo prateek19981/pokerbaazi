@@ -163,9 +163,9 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
               <BadBeatListWithHeader
                 listData={isUserBadBeatAvailable ? selectedBadBeatList : recentPlatformBadBeats}
                 headerTitle={isUserBadBeatAvailable ? translate('badBeatCounter.myBadBeats') : translate('badBeatCounter.platformBadBeats')}
-                subtitle={isUserBadBeatAvailable ? null : translate('badBeatCounter.platformBadBeatsSubtitle')}
+                subtitle={isUserBadBeatAvailable ? undefined : translate('badBeatCounter.platformBadBeatsSubtitle')}
                 displayViewAll={isUserBadBeatAvailable}
-                handlePressViewAll={isUserBadBeatAvailable ? handleViewAllBadBeatsPress : null}
+                handlePressViewAll={isUserBadBeatAvailable ? handleViewAllBadBeatsPress : undefined}
                 showAdditionalHeader={isUserBadBeatAvailable}
                 isUserBadBeats={isUserBadBeatAvailable}
               />

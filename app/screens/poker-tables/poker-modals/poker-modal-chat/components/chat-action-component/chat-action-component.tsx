@@ -66,9 +66,9 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
   const chatInputRef = useRef<TextInput>(null)
   const recordingAnimationRef = useRef(null)
 
-  const iconTranslateX = useSharedValue(0)
-  const width = useSharedValue(SCALE_DOWN_WIDTH)
-  const iconOpacity = useSharedValue(1)
+  const iconTranslateX = useSharedValue(0, true)
+  const width = useSharedValue(SCALE_DOWN_WIDTH, true)
+  const iconOpacity = useSharedValue(1, true)
 
   const audioButtonContainerStyle = useAnimatedStyle(() => {
     return { zIndex: iconOpacity.value }
@@ -287,56 +287,49 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     <View style={styles.ChatActionContainer}>
       <Animated.View style={[styles.InputContainer, inputContainerStyle]}>
         <View style={styles.InputContainerGradient}>
-          {isAudio
-            ? <View style={styles.AudioContainer}>
-                <CustomTouchableOpacity onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
-                  <CustomImage source={images['image_bin']} style={styles.BinImage} />
+          {isAudio ? (
+            <View style={styles.AudioContainer}>
+              <CustomTouchableOpacity onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                <CustomImage source={images['image_bin']} style={styles.BinImage} />
+              </CustomTouchableOpacity>
+              <RecordingAnimation ref={recordingAnimationRef} />
+              <CustomText style={styles.TimerText}>{audioTimerText.timerText}</CustomText>
+              <View style={styles.SendAudioImage}>
+                <CustomTouchableOpacity onPress={onSendAudio}>
+                  <CustomImage source={images['image_send_button']} style={styles.SendButton} contentFit={'contain'} />
                 </CustomTouchableOpacity>
-                <RecordingAnimation ref={recordingAnimationRef} />
-                <CustomText style={styles.TimerText}>{audioTimerText.timerText}</CustomText>
-                <View style={styles.SendAudioImage}>
-                  <CustomTouchableOpacity onPress={onSendAudio}>
-                    <CustomImage source={images['image_send_button']} style={styles.SendButton} resizeMode="contain" />
-                  </CustomTouchableOpacity>
-                </View>
               </View>
-            : <View style={styles.RowCentred}>
-                <CustomTouchableOpacity style={styles.TagUserContainer} onPress={toggleUserSheet} disabled={userListLength === 0}>
-                  <CustomText style={styles.TagText}>@</CustomText>
-                </CustomTouchableOpacity>
-                <CustomTextInput
-                  ref={chatInputRef}
-                  onFocus={onTextFocus}
-                  autoFocus={initialInputFocused}
-                  placeholder={translate('pokerTable.typeYourMessage')}
-                  placeholderTextColor={colors.palette.greyCC}
-                  style={styles.InputStyle}
-                  autoCorrect={false}
-                  onChangeText={onChangeText}
-                  underlineColorAndroid={null}
-                  multiline={true}
-                  value={chatInputText}
-                />
-                <View style={styles.SendMsgIconContainer}>
-                  {!newGameEngine && isNotOFC && (
-                    <CustomPressable style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]} onPress={checkPermissionAudio}>
-                      <ReanimatedCustomImage
-                        source={images['image_audio_note']}
-                        style={[styles.StartRecordButton, audioButtonStyle]}
-                        resizeMode="contain"
-                      />
-                    </CustomPressable>
-                  )}
-                  <CustomPressable style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
-                    <ReanimatedCustomImage
-                      source={images['image_send_button']}
-                      style={[styles.SendButton, sendButtonImageStyle]}
-                      resizeMode="contain"
-                    />
-                  </CustomPressable>
-                </View>
             </View>
-          }
+          ) : (
+            <View style={styles.RowCentred}>
+              <CustomTouchableOpacity style={styles.TagUserContainer} onPress={toggleUserSheet} disabled={userListLength === 0}>
+                <CustomText style={styles.TagText}>@</CustomText>
+              </CustomTouchableOpacity>
+              <CustomTextInput
+                ref={chatInputRef}
+                onFocus={onTextFocus}
+                autoFocus={initialInputFocused}
+                placeholder={translate('pokerTable.typeYourMessage')}
+                placeholderTextColor={colors.palette.greyCC}
+                style={styles.InputStyle}
+                autoCorrect={false}
+                onChangeText={onChangeText}
+                underlineColorAndroid={null}
+                multiline={true}
+                value={chatInputText}
+              />
+              <View style={styles.SendMsgIconContainer}>
+                {!newGameEngine && isNotOFC && (
+                  <CustomPressable style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]} onPress={checkPermissionAudio}>
+                    <ReanimatedCustomImage source={images['image_audio_note']} style={[styles.StartRecordButton, audioButtonStyle]} contentFit={'contain'} />
+                  </CustomPressable>
+                )}
+                <CustomPressable style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
+                  <ReanimatedCustomImage source={images['image_send_button']} style={[styles.SendButton, sendButtonImageStyle]} contentFit={'contain'} />
+                </CustomPressable>
+              </View>
+            </View>
+          )}
         </View>
       </Animated.View>
       {isNotOFC && (

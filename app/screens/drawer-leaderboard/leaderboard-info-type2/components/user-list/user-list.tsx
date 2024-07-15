@@ -1,8 +1,8 @@
 import React, { memo, useMemo, useRef, useState } from 'react'
-import { ImageBackground, View } from 'react-native'
+import {  View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFastText, CustomFlashList, CustomImage, CustomTouchableOpacity, GenericErrorLottie } from '@components'
+import { CustomFastText, CustomFlashList, CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -102,7 +102,7 @@ const WinnersPodium = ({ onUserPress, topUsers, showEmptyComponentInList, leader
   const styles = makeStyles(colors, isDark)
 
   return (
-    <ImageBackground source={images.image_nps_bg} resizeMode={'cover'} style={styles.PodiumBackground}>
+    <CustomImageBackground source={images.image_nps_bg} contentFit={'cover'} style={styles.PodiumBackground}>
       <View style={styles.PodiumContainer}>
         <View style={styles.BadgeInnerView}>
           <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
@@ -171,7 +171,7 @@ const WinnersPodium = ({ onUserPress, topUsers, showEmptyComponentInList, leader
           </CustomTouchableOpacity>
         </View>
       </View>
-    </ImageBackground>
+    </CustomImageBackground>
   )
 }
 

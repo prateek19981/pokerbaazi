@@ -3,7 +3,7 @@ import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef, useS
 import { StyleProp, View, ViewStyle } from 'react-native'
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomImage, CustomTextInput } from '../../../../../components'
+import { CustomImage, CustomFastText, CustomTextInput } from '../../../../../components'
 import { colors } from '../../../../../theme'
 import { animateTiming, Device, getAvatarIcon, getAvatarImage, images, Logger } from '../../../../../utils'
 
@@ -49,7 +49,6 @@ export interface BlockPlayersRef {
   getAll: () => BlockPlayerRef[]
 }
 
-const DefaultAvatar = getAvatarIcon()
 const avatarRing = images.image_frame_avatar
 
 export type { BlockPlayerTurnsBadge }
@@ -57,7 +56,6 @@ export type { BlockPlayerTurnsBadge }
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
   const { style } = props
   const {
-    username = 'User',
     balance = '100.00',
     point,
     visibility = false,
@@ -68,23 +66,21 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const backgroundSource = images['image_winner_background']
 
   const [highlightPlayer, setHighlightPlayer] = useState(false)
+  const [username, setUsername] = useState('User')
   const [avatarIconSource, setAvatarIconSource] = useState(getAvatarImage("image_avatar_1"))
 
   const statusRef = useRef<StatusLabelsRef>(null)
 
   const typesRef = useRef<any>(null)
-  const usernameValue = useRef<any>(username)
-  const usernameText = useRef<any>(username)
   const balanceValue = useRef<any>(`${balance}`)
 
-  const usernameRef = useRef<any>(null)
   const balanceRef = useRef<any>(null)
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const scaleProgress = useSharedValue(0)
-  const typesProgress = useSharedValue(0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const scaleProgress = useSharedValue(0, true)
+  const typesProgress = useSharedValue(0, true)
 
-  const badgeColor = useSharedValue(colors.palette.grey70)
+  const badgeColor = useSharedValue(colors.palette.grey70, true)
   const visibilityValueRef = useRef<boolean>(visibility)
 
   // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
@@ -131,19 +127,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, (): any => ({
     getUsername: () => {
-      return usernameValue.current
+      return username
     },
 
     setUsername: (value: string) => {
-      usernameValue.current = value
-
-      if (value.length > 10) {
-        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
-      }
-      if (value !== usernameText.current) {
-        usernameText.current = value
-        usernameRef?.current?.setNativeProps({ text: `${value}` })
-      }
+      setUsername(value)
     },
 
     getBalance: () => {
@@ -158,7 +146,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
-      let iconSource : CustomImageSourceType
+      let iconSource: CustomImageSourceType
       if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage !== '') {
         iconSource = { uri: avatarExternalImage }
       } else {
@@ -171,15 +159,15 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return visibilityValueRef.current
     },
 
-    setVisibility: async (animate, value: boolean) => {
+    setVisibility: async (animate: boolean, value: boolean) => {
       Logger.log('Handplayer -> Setting player visiblity ', value)
       if (visibilityValueRef.current !== value) {
         await animateTiming(
           visibilityProgress,
           value ? 1 : 0,
           animate && {
-            duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE,
-          },
+            duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE
+          }
         )
         visibilityValueRef.current = value
       }
@@ -190,7 +178,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       badgeColor.value = color || colors.palette.grey70
     },
 
-    handStrength: async (animate, types: []) => {
+    handStrength: async (animate: boolean, types: []) => {
       const value = types.filter((type: string) => type && type.length)
       typesRef?.current?.setNativeProps({ text: value.join('\n') })
       if (value.length) {
@@ -209,7 +197,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     hidePlayerTurn: () => {
       setHighlightPlayer(false)
-    },
+    }
   }))
 
   return (
@@ -226,7 +214,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </View>
           {highlightPlayer && <Timer />}
           <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
-            <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} />
+            <CustomFastText style={styles.Username} numberOfLines={1} ellipsizeMode={'tail'}>{username}</CustomFastText>
             <CustomImage source={dividerSource} style={styles.Divider} />
             <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} />
           </Animated.View>

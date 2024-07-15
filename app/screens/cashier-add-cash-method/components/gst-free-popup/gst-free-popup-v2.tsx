@@ -29,8 +29,8 @@ export const GstFreePopup = (props: GstFreePopupProps) => {
   return (
     <CustomView style={styles.ModalContainer} >
       <CustomLottieView style={styles.CircularFlash} source={CircularFlash} autoPlay loop />
-      <CustomImageBackground source={images.gst_free_backdrop} style={styles.ContentContainer} resizeMode="contain">
-        <CustomImageBackground source={isDark ? images.gst_free_dark_top_backdrop : images.gst_free_light_top_backdrop} style={styles.TopContainer} resizeMode="contain">
+      <CustomImageBackground source={images.gst_free_backdrop} style={styles.ContentContainer} contentFit={'contain'}>
+        <CustomImageBackground source={isDark ? images.gst_free_dark_top_backdrop : images.gst_free_light_top_backdrop} style={styles.TopContainer} contentFit={'contain'}>
           <CustomView style={styles.PositionCenter}>
             <CustomText style={styles.GstFreeSubText}>{'You get'}</CustomText>
             <CustomView style={styles.RowCenter}>
@@ -42,7 +42,7 @@ export const GstFreePopup = (props: GstFreePopupProps) => {
         </CustomImageBackground>
 
         <CustomLottieView style={styles.ConfettiStyle} source={CofettiLottie} autoPlay loop={false}/>
-        <CustomImageBackground source={images.gst_free_bottom_backdrop} style={styles.BottomContainer} resizeMode="stretch">
+        <CustomImageBackground source={images.gst_free_bottom_backdrop} style={styles.BottomContainer} contentFit={'fill'}>
           <CustomView style={styles.GstAmountContainer}>
             <CustomText style={styles.GstAmountText}>{`You will get full ₹${amount} as Deposit Balance`}</CustomText>
             {/* <CustomText style={styles.GstAmountSubText}>{`on your deposit request of ₹${totalRequestedAmountInKLC}`}</CustomText> */}

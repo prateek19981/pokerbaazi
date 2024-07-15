@@ -15,6 +15,5 @@ export const styles = StyleSheet.create({
   CardImage: {
     width: '100%',
     height: '100%',
-    resizeMode: 'cover',
   },
 })

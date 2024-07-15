@@ -56,7 +56,7 @@ const appStaticActions = (self: any) => ({
           return
         }
 
-        const bannersToPreload: CustomImageSource[] = []
+        const bannersToPreload: string[] = []
 
         if (data.tournamentList) self.tournamentList = getActiveBanners(data.tournamentList)
         if (data.sitAndGoList) self.sitAndGoList = getActiveBanners(data.sitAndGoList)
@@ -117,27 +117,24 @@ const appStaticActions = (self: any) => ({
         Object.keys(homeBanners).forEach(bannerCategory => {
           homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
           homeBanners[bannerCategory]?.forEach((banner: { imageUri: string }) => {
-            if (banner.imageUri) {
-              const uri = banner.imageUri
-              bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
-            }
+            if (banner.imageUri) bannersToPreload.push(banner.imageUri)
           })
         })
 
         self.appAllGames?.forEach((banner: { imageUri: string }) => {
-          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+          if (banner.imageUri) bannersToPreload.push(banner.imageUri)
         })
 
         self.appAllGamesPopular?.forEach((banner: { imageUri: string }) => {
-          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+          if (banner.imageUri) bannersToPreload.push(banner.imageUri)
         })
 
         self.appAllGamesQuickFun?.forEach((banner: { imageUri: string }) => {
-          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+          if (banner.imageUri) bannersToPreload.push(banner.imageUri)
         })
 
         self.appAllGamesFree?.forEach((banner: { imageUri: string }) => {
-          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+          if (banner.imageUri) bannersToPreload.push(banner.imageUri)
         })
 
         if (bannersToPreload?.length) {

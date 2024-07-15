@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -29,7 +29,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   SubBannerContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 2, } as ViewStyle,
-  CashMoneyIcon: { width: 72, height: 73 } as ViewStyle,
+  CashMoneyIcon: { width: 72, height: 73 } as ImageStyle,
   BalanceText: { color: colors.palette.white, fontSize: 28, letterSpacing: 0.07, fontFamily: fonts.bold } as TextStyle,
   CoinBalanceContainer: { flexDirection: 'row', marginTop: 4, alignItems: 'center', }as ViewStyle,
 
@@ -41,7 +41,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 108,
     right: 10,
   } as ViewStyle,
-  PineApple: { width: '100%', height: '100%' }as ViewStyle,
+  PineApple: { width: '100%', height: '100%' }as ImageStyle,
   ArrowIcon: {
     width: 20,
     height: 20,

@@ -14,18 +14,16 @@ interface FilterSearchInputProps {
   eventOnSearchTap?: () => boolean
 }
 
-const removeExtraWhiteSpaces = text => text.replace(/\s/g, '')
-
 const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onSearchFilter, placeholder = '', eventOnSearchTap = null } = props
+  const { onSearchFilter, placeholder = '', eventOnSearchTap  } = props
 
   const searchQueryRef = useRef<TextInput>(null)
   const [clearButtonVisible, setClearButtonVisible] = useState(false)
 
-  const handleSearchTextChange = useRef((text) => {
+  const handleSearchTextChange = useRef((text: string) => {
     setClearButtonVisible(!!text)
     onSearchFilter(text.trim())
   }).current
@@ -42,7 +40,7 @@ const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
   }, [])
 
   return (
-    <View onStartShouldSetResponderCapture={eventOnSearchTap && eventOnSearchTap} style={styles.SearchInputContainer }>
+    <View onStartShouldSetResponderCapture={eventOnSearchTap} style={styles.SearchInputContainer }>
       <CustomTouchableOpacity onPress={searchQueryRef?.current?.focus} activeOpacity={1} style={styles.IconContainer}>
         <FilterSearchIcon height={22} width={22} style={styles.FilterOverlayIcon} fill={isDark ? colors.palette.greyB0B : colors.palette.gray39} />
       </CustomTouchableOpacity>

@@ -51,7 +51,7 @@ export const BasicPlay = () => {
             <View style={styles.Container} key={title}>
               <CustomFastText style={styles.Title}>{title}</CustomFastText>
               <CustomFastText style={styles.Description}>{description}</CustomFastText>
-              {imageUri ? <CustomImage style={styles.DescriptiveImg} source={{ uri: imageUri }} resizeMode={'contain'} /> : null}
+              {imageUri ? <CustomImage style={styles.DescriptiveImg} source={{ uri: imageUri }} contentFit={'contain'} /> : null}
             </View>
           )
         })}

@@ -32,7 +32,7 @@ const Mode = {
 const InstantWithdrawTagAnimation = React.memo(({ showLineThrough }: { showLineThrough: boolean}) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const translateX = useSharedValue(showLineThrough ? 0 : 150)
+  const translateX = useSharedValue(showLineThrough ? 0 : 150, true)
 
   const animatedStyle = useAnimatedStyle(() => {
     return {

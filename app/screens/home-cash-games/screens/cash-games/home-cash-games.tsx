@@ -66,7 +66,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<any>(null)
 
   const showBannersOnListing = isCashGames ? store.AppStaticConfigStore.cashGameConfig?.showBanners : store.AppStaticConfigStore.practiceGamesConfig?.showBanners
   const showBanners = showBannersOnListing && !store.AppStaticConfigStore.playStoreHideDetails
@@ -79,17 +79,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const funBanners = store?.AppConfigStore?.homeBanners.homeFunFormats
 
-  const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, gameListType, '')
+  const onPress = useRef((item: CashGameGroupType) => {
+    GameLobbyUtils.onCashItemPress(item, gameListType, '')
   }).current
 
-  const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, gameListType, '')
-  }).current
+  const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, store, gameListType)
+    await GameLobbyUtils.fetchCashListing(true, gameListType)
     setRefreshing(false)
   }
 
@@ -102,7 +100,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const onBackButtonPress = () => {
-    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
+    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
   useEffect(() => {
@@ -122,7 +120,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (isFocused) {
       (async () => {
         await delay(200)
-        await GameLobbyUtils.fetchCashListing(false, store, gameListType)
+        await GameLobbyUtils.fetchCashListing(false, gameListType)
         setFetchingData(false)
       }) ()
     }
@@ -147,7 +145,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             key={`key-${index}`}
             style={styles.DropDownItem}
             onPress={async() => {
-              await tooltipRef.current.toggleTooltip()
+              await tooltipRef.current?.toggleTooltip()
               navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
             }}
           >
@@ -209,7 +207,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               lottieSource={images['image_no_internet']}
               isLottie={false}
               isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, store, gameListType)}
+              onPress={() => GameLobbyUtils.fetchCashListing(false, gameListType)}
             />
           ) : (
             <CashGameList

@@ -39,8 +39,8 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
   const navigation = useNavigation()
   const store = useStores()
 
-  const rangeSliderRef = useRef(null)
-  const pickerValueRef = useRef(null)
+  const rangeSliderRef = useRef<any>(null)
+  const pickerValueRef = useRef<TextInput>(null)
 
   const preIndexes = useRef({ gameType: 0, players: 1, minBuyIn: 1, maxBuyIn: 1 }).current
   const buttonsRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
@@ -87,8 +87,8 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
     const type = item.type
     if (stakeKeys.includes(type)) {
       if (value) {
-        pickerValueRef.current.setNativeProps({ text: value })
-        type === 'picker' && rangeSliderRef.current.setValue(index)
+        pickerValueRef.current?.setNativeProps({ text: value })
+        type === 'picker' && rangeSliderRef.current?.setValue(index)
         const { smallBlind, bigBlind } = getBlindsFromString(value)
         tableConfig.smallBlind = smallBlind
         tableConfig.bigBlind = bigBlind
@@ -150,7 +150,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                             value={item.options[0].label}
                             style={styles.RnPicker}
                             editable={false}
-                            underlineColorAndroid={null}
+                            underlineColorAndroid={colors.palette.transparent}
                           />
                         )
                       }

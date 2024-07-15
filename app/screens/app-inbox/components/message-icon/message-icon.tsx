@@ -8,7 +8,7 @@ export const MessageIcon = memo((props: { iconUrl: string}) => {
   if (!iconUrl) return null
   return (
     <View style={styles.IconContainer}>
-      <CustomImage source={{ uri: iconUrl }} style={styles.IconImage} />
+      <CustomImage source={{ uri: iconUrl }} style={styles.IconImage} contentFit={'cover'} />
     </View>
   )
 })

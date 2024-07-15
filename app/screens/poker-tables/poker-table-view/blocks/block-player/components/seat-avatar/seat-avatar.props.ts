@@ -3,9 +3,9 @@ import { Ref } from 'react'
 
 export interface SeatAvatarRef {
   flip: () => void
-  setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
+  setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => void
   setLbRank: (lbRank: number) => void
-  getLbRank: () => number
+  getLbRank: () => number | undefined
 }
 export interface SeatAvatarProps {
   ref: Ref<SeatAvatarRef>

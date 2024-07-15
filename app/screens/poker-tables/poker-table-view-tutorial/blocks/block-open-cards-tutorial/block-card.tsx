@@ -514,15 +514,15 @@ export const BlockCardTutorial: React.FunctionComponent<BlockCardProps> = forwar
           {Array(5)
             .fill('')
             .map((_, index) => (
-              <CustomImage key={index} source={images['image_card_placeholder']} style={placeholderCardDimensions} resizeMode={'contain'} />
+              <CustomImage key={index} source={images['image_card_placeholder']} style={placeholderCardDimensions} contentFit={'contain'} />
             ))}
         </Animated.View>
       )}
       <Animated.View style={[styles.Container, style, sizeStyle, cardContainerStyle, !supportFlip && shadowStyle, highlightWinnerCards]}>
-        {cardImageSource && <CustomImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
+        {cardImageSource && <CustomImage style={styles.Backer} contentFit={'contain'} ref={cardImageRef} source={cardImageSource} />}
         <Animated.View style={[bezelSize, styles.Bezel, highlightBezelStyle]} />
         <Animated.View style={[styles.ShadowContainer, highlightBezelStyle]}>
-          <CustomImage source={images['image_shadow_card']} style={shadowCardDimensions} resizeMode={'contain'} />
+          <CustomImage source={images['image_shadow_card']} style={shadowCardDimensions} contentFit={'contain'} />
         </Animated.View>
       </Animated.View>
     </>

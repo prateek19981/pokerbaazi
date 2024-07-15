@@ -18,10 +18,10 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const { isProPlayer } = props.route.params
-  const progress = useSharedValue(0)
+  const progress = useSharedValue(0, true)
   const { achievementsConfig } = store.AppStaticConfigStore
-  const listing = achievementsConfig.map(() => useSharedValue(0))
-  const listingImage = achievementsConfig.map(() => useSharedValue(0))
+  const listing = achievementsConfig.map(() => useSharedValue(0, true))
+  const listingImage = achievementsConfig.map(() => useSharedValue(0, true))
 
   const progressStyle = useAnimatedStyle(() => {
     return {
@@ -49,7 +49,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useEffect(() => {
     (async () => {
       if (!isProPlayer) {
-        CustomImagePreload([images['image_start_tutorial_background']])
+        CustomImagePreload(images.image_start_tutorial_background.uri)
       }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
         store.AuthStore.setTutorialShow(false)
@@ -92,9 +92,9 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
         {achievementsConfig.map((item, index) => {
           return (
             <Animated.View key={index} style={ContainerBackgroundStyle(index)}>
-              <CustomImageBackground source={images['achievements_badge_bg']} style={styles.AchievementBadgeBg} resizeMode={'contain'}>
+              <CustomImageBackground source={images['achievements_badge_bg']} style={styles.AchievementBadgeBg} contentFit={'contain'}>
                 <Animated.View style={ListingItemImageStyle(index)}>
-                  <CustomImage source={images[item.image_name]} style={styles.ListingImage} resizeMode={'contain'} />
+                  <CustomImage source={images[item.image_name]} style={styles.ListingImage} contentFit={'contain'} />
                 </Animated.View>
                 <View>
                   <CustomText style={styles.ListingTitle}>{item.title}</CustomText>

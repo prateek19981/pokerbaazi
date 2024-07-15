@@ -247,9 +247,9 @@ export const TutorialStatusLabels = forwardRef((props: StatusLabelsProps, ref: R
   return (
     <Animated.View ref={containerRef} style={[style, styles.Container]} pointerEvents={'none'}>
       {!!badgeData.title && <CustomReanimatedText style={[styles.Badge, badgeData.style, BadgeStyle]} numberOfLines={1}>{badgeData.title}</CustomReanimatedText>}
-      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
+      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} contentFit={'contain'} />
       <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
+      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={colors.palette.transparent} value={'N'}/>
       {props.children}
     </Animated.View>
   )

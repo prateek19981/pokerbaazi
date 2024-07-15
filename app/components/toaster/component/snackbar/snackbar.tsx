@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomLottieView, CustomTouchableOpacity, DefaultFooterButtons, ToasterFooterButtonsInterface } from '@components'
+import { CustomFastText, CustomLottieView, CustomTouchableOpacity, ToasterFooterButtonsInterface } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -13,7 +13,7 @@ import { BlurView } from '@react-native-community/blur'
 
 export interface SnackbarProps {
   id?: string
-  remove: FunctionType
+  remove?: FunctionType
   message: string
   messageStyle?: StyleProp<ViewStyle>
   duration: number
@@ -42,7 +42,7 @@ const CustomBlurView = Device.isIOS ? BlurView : View
 
 interface FooterButtonProps extends ToasterFooterButtonsInterface {
   message: string
-  close: FunctionType
+  close?: FunctionType
 }
 
 const FooterButton = (props: FooterButtonProps) => {
@@ -56,7 +56,7 @@ const FooterButton = (props: FooterButtonProps) => {
   const onButtonPress = () => {
     trackEventCleverTap(TRACK_EVENTS.SNACKBAR_FOOTER_BUTTON_PRESS, store?.AuthStore, pressData)
     onPress?.()
-    close()
+    close?.()
   }
 
   if (!text) return null
@@ -88,7 +88,7 @@ export const Snackbar = (props: SnackbarProps) => {
     if (store.PokerTables.isVibrationSelected) {
       AppHaptics.notificationAsync(SnackbarStatusVibration[status])
     }
-    if (autoHide) {
+    if (autoHide && remove) {
       const id = setTimeout(remove, duration)
       return () => clearTimeout(id)
     } else {
@@ -102,7 +102,7 @@ export const Snackbar = (props: SnackbarProps) => {
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.ModalContainerStyle}
-      contentContainerStyle={[styles.ContentContainer, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContentContainerAndroid]}
+      contentContainerStyle={[styles.ContentContainer, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContentContainerAndroid] as ViewStyle}
       isVisible={true}
       showHeader={false}
       enableSwipe={true}

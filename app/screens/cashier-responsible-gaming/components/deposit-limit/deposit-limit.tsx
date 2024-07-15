@@ -1,17 +1,11 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
-import {
-  cooldownDaysCalculator,
-  Device,
-  openResponsibleGamingTermsAndConditions,
-  ScrollView,
-  TRACK_EVENTS,
-  trackEventCleverTap,
-} from '@utils'
+import { cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { translate } from '@translate'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
@@ -26,21 +20,20 @@ import {
   RESPONSIBLE_GAMING_URL_CONSTANTS,
 } from '@constants'
 
-import { makeStyles } from './deposit-limit.styles'
 import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up/deposit-limit-changes-pop-up'
-import { translate } from '@translate'
 import { ListItem } from '../list-item'
 
-const screenId = 'ResponsibleGaming.DepositLimit'
-export interface DepositLimitProps {}
-export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(() => {
+import { makeStyles } from './deposit-limit.styles'
+
+export const DepositLimit = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
+  const [isLoading, setIsLoading] = useState(true)
+
   const store = useStores()
   const {
-    isDepositLimitDataLoading,
     editStore,
     isPostDepositLimitDataLoading,
     isUserInCooldown,
@@ -56,13 +49,13 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const { responsibleGamingConfig } = store.AppStaticConfigStore
 
   const fomData = editStore
-  const textUpdater = useCallback((key, type) => {
-    return (text) => {
+  const textUpdater = useCallback((key: string, type: string) => {
+    return (text: string) => {
       store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
     }
   }, [])
 
-  const getFieldError = (key, errorType) => {
+  const getFieldError = (key: string, errorType: string) => {
     if (errors[key][errorType]) {
       const mode = isDecreaseLimitMode ? DEPOSIT_LIMIT_ERROR_MODES.DECREASE_MODE : DEPOSIT_LIMIT_ERROR_MODES.INCREASE_MODE
       return DEPOSIT_LIMIT_FIELD_ERRORS[key][errorType][mode]
@@ -163,17 +156,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   ]
 
-  useEffect(() => {
-    (async () => {
-      store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
-      await store.UserStore.getCashierRelatedData()
-      return () => {
-        store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
-        store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
-      }
-    })()
-  }, [])
-
   const showIncreaseLimitConfirmPopup = () => {
     store.ToasterStore.showDialogWithView({
       status: DIALOG_STATE.REQUESTED,
@@ -197,12 +179,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     })
   }
 
-  const showIncreaseLimitSurityPopup = () => {
+  const showIncreaseLimitSuretyPopup = () => {
     store.ToasterStore.showDialog({
-      id: 'screenId',
       status: DIALOG_STATE.REQUESTED,
-      header: 'responsibleGaming.surityLimitChangesHeader',
-      message: 'responsibleGaming.surityLimitChangesMessage',
+      header: 'responsibleGaming.suretyLimitChangesHeader',
+      message: 'responsibleGaming.suretyLimitChangesMessage',
       note: null,
       buttons: [
         {
@@ -261,7 +242,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       }
       showDeclarationForm
         ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
-        : showIncreaseLimitSurityPopup()
+        : showIncreaseLimitSuretyPopup()
     }
   }
 
@@ -275,7 +256,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
 
       store.ToasterStore.showDialog({
-        id: screenId,
         status: DIALOG_STATE.FAILURE,
         header: 'accountApi.coolDownPeriodHeader',
         message: 'accountApi.coolDownPeriodDepositLimitMessage',
@@ -306,9 +286,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     navigation.navigate('DrawerKycWrapper')
   }
 
-  const showKycPendingModal = (increaseMode) => {
+  const showKycPendingModal = (increaseMode: boolean) => {
     store.ToasterStore.showDialog({
-      id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.kycPendingHeader',
       message: increaseMode ? 'accountApi.kycPendingIncreaseDepositLimitMessage' : 'accountApi.kycPendingDecreaseDepositLimitMessage',
@@ -316,19 +295,17 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       buttons: [
         {
           actionText: 'PROCEED',
-          action: onNavigation,
+          action: onNavigation
         },
         {
           actionText: 'CANCEL',
           action: () => {
-            trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
-              {
-                clicked_item_text: 'CANCEL'
-              }
-            )
+            trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, {
+              clicked_item_text: 'CANCEL'
+            })
           },
-          style: { button: styles.DialogCancelButton, text: styles.DialogCancelText },
-        },
+          style: { button: styles.DialogCancelButton, text: styles.DialogCancelText }
+        }
       ]
     })
   }
@@ -352,10 +329,23 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData()
+      store.UserStore.getCashierRelatedData()
+      setIsLoading(false)
+      return () => {
+        store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+        store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
+      }
+    })()
+  }, [])
+
   return (
     <View style={styles.ScreenContainer}>
       {
-        (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
+        isLoading ? (
           <LoadProgress visible={true}/>
         ) : (
           <>
@@ -377,7 +367,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   </CustomTouchableOpacity>
                 </View>
                 {
-                  depositLimitFields.map((item, index) => <ListItem key={`${index}`} {...item} />)
+                  depositLimitFields.map((item) => <ListItem {...item} />)
                 }
               </ScrollView>
 
@@ -395,6 +385,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                 </CardView>
               )
             }
+            {isPostDepositLimitDataLoading ? <LoadProgress visible={true} absoluteCenter={true}/> : null}
         </>
         )
       }

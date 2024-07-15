@@ -54,7 +54,7 @@ const SuitIcon = memo((props: SuitIconProps) => {
   }
   return (
     <View>
-      <CustomImage source={suitImage} style={styles.SuitIcon} resizeMode={'contain'} />
+      <CustomImage source={suitImage} style={styles.SuitIcon} contentFit={'contain'} />
       <CustomFastText style={styles.CountText}>{13 - ranks.length}</CustomFastText>
     </View>
   )

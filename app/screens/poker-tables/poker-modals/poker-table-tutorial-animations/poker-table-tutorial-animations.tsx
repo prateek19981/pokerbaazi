@@ -203,7 +203,7 @@ export const PokerTableTutorialAnimations = observer(
             resizeMode={'contain'}
             loop={false}
             autoPlay={false}
-            />
+          />
         </View>
         <View style={styles.ArrowLottiesContainer}>
           <View style={styles.Arrow1}>
@@ -263,9 +263,9 @@ export const PokerTableTutorialAnimations = observer(
           <CustomLottieView style={styles.PointerLottie} source={Lotties.TutorialFingerGesture} resizeMode={'contain'} loop={true} autoPlay={true} />
         </View>
         <View style={styles.PlaceholderContainer}>
-            <CustomImage ref={flopPlaceholderRef} style={styles.FlopPlaceholderImg} source={images['image_flop_placeholder']} resizeMode={'contain'} />
-            <CustomImage ref={turnPlaceholderRef} style={styles.TurnPlaceholderImg} source={images['image_turn_placeholder']} resizeMode={'contain'} />
-            <CustomImage ref={riverPlaceholderRef} style={styles.RiverPlaceholderImg} source={images['image_river_placeholder']} resizeMode={'contain'} />
+            <CustomImage ref={flopPlaceholderRef} style={styles.FlopPlaceholderImg} source={images['image_flop_placeholder']} contentFit={'contain'} />
+            <CustomImage ref={turnPlaceholderRef} style={styles.TurnPlaceholderImg} source={images['image_turn_placeholder']} contentFit={'contain'} />
+            <CustomImage ref={riverPlaceholderRef} style={styles.RiverPlaceholderImg} source={images['image_river_placeholder']} contentFit={'contain'} />
         </View>
       </>
     )

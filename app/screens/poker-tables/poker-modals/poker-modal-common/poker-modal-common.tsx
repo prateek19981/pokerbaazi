@@ -72,14 +72,14 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const hide = useRef((enableHide: boolean = false, exitTable: boolean = false) => {
     if (hideOnBackdropClick.current || enableHide) commonModalRef.current?.hide()
-    if (exitTable) PokerGameUtils.goBackFromTable(navigation, store.PokerTables.activeTable?.c?.gameState)
+    if (exitTable) PokerGameUtils.goBackFromTable(store.PokerTables.activeTable?.c?.gameState)
   }).current
 
   const buyChips = useRef(async () => {
     hide()
     await delay(100)
     if (Device.isFull) {
-      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
+      PokerGameUtils.handleAddCash(EVENT_INITIATIONS.GAME_TABLE)
     } else {
       store.CashierStore.claimPracticeChips()
     }

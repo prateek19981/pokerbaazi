@@ -189,17 +189,17 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const data = useMemo(() => {
     if (onlyCompleted) {
-      const finished = []
+      const finished: any[] = []
       tourneyList.forEach((item: { status: number; startTime: number }) => {
         finished.push({ itemType: TITLE.NO_TITLE, ...item })
       })
       return finished.sort((a, b) => a.status - b.status)
     }
 
-    const lateReg = []
-    const startingNext = []
-    const startingLater = []
-    const finished = []
+    const lateReg: any[] = []
+    const startingNext: any[] = []
+    const startingLater: any[] = []
+    const finished: any[] = []
 
     tourneyList.forEach((item: { status: number; startTime: number }) => {
       if (item.status === 8) {
@@ -224,7 +224,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     finished.sort((a, b) => a.status - b.status)
 
-    const mergedData = []
+    const mergedData: any[] = []
 
     if (lateReg.length) {
       mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])

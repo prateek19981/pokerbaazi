@@ -1,61 +1,39 @@
 import React, { Ref } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { CustomFastImage } from '../custom-fast-image'
-import { FastImageProps } from 'react-native-fast-image'
+import { StyleProp, StyleSheet, View } from 'react-native'
 import Reanimated from 'react-native-reanimated'
+import { CustomImage, CustomImageProps, ImageStyle } from './custom-image'
 
-export interface CustomImageBackgroundProps extends FastImageProps{
-  children?: React.ReactNode
+export interface CustomImageBackgroundProps extends CustomImageProps {
+  children: React.ReactNode
   viewRef?: Ref<View>
-  style?
-  imageStyle?
-  imageRef?
+  imageStyle?: StyleProp<ImageStyle>
+  imageRef? : React.Ref<any>
 }
 
-export const CustomImageBackground = (props) => {
-  const { children, style, imageStyle, viewRef, imageRef } = props
+export const CustomImageBackground = (props: CustomImageBackgroundProps) => {
+  const { children, style, imageStyle, viewRef, imageRef, ...rest } = props
 
   return (
-    <View
-      accessibilityIgnoresInvertColors={true}
-      style={style}
-      ref={viewRef}>
-      <CustomFastImage
-        {...props}
+    <View accessibilityIgnoresInvertColors={true} style={style} ref={viewRef}>
+      <CustomImage
+        {...rest}
         ref={imageRef}
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            width: style.width,
-            height: style.height,
-          },
-          imageStyle,
-        ]}
+        style={[StyleSheet.absoluteFill, style ? { width: style.width, height: style.height }: null, imageStyle]}
       />
       {children}
     </View>
   )
 }
 
-export const CustomReanimatedImageBackground = (props) => {
-  const { children, style, imageStyle, viewRef, imageRef } = props
+export const CustomReanimatedImageBackground = (props: CustomImageBackgroundProps) => {
+  const { children, style, imageStyle, viewRef, imageRef, ...rest  } = props
 
   return (
-    <Reanimated.View
-      accessibilityIgnoresInvertColors={true}
-      style={style}
-      ref={viewRef}>
-      <CustomFastImage
-        {...props}
+    <Reanimated.View accessibilityIgnoresInvertColors={true} style={style} ref={viewRef}>
+      <CustomImage
+        {...rest}
         ref={imageRef}
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            width: style.width,
-            height: style.height,
-          },
-          imageStyle,
-        ]}
+        style={[StyleSheet.absoluteFill, style ? { width: style.width, height: style.height } : null, imageStyle]}
       />
       {children}
     </Reanimated.View>

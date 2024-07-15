@@ -176,7 +176,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
-      {isBlackOut ? <CustomImage style={styles.Blackout} source={blackOutImage} resizeMode={'contain'} /> : null}
+      {isBlackOut ? <CustomImage style={styles.Blackout} source={blackOutImage} contentFit={'contain'} /> : null}
       {statusIcon ? <CustomImage source={statusIcon} style={styles.Icon} pointerEvents={'none'} /> : null}
       <VpipBadge ref={vpipBadgeRef} />
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}

@@ -52,7 +52,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
 
-  const branchUnsubscribe = useRef(null)
+  const branchUnsubscribe = useRef<any>(null)
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
     store.CashierStore.getCashierData(false, false)
@@ -122,7 +122,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (isBiometricVerified) {
         playHomeMusic()
         trackScreenView('Home')
-        branchUnsubscribe.current = await initBranch(navigation, store)
+        branchUnsubscribe.current = await initBranch()
 
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
@@ -130,17 +130,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         pushNotificationPermission(store.AuthStore)
 
         if (pendingDeeplink.navigationData) {
-          deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+          deeplinkNavigate(pendingDeeplink.navigationData)
           pendingDeeplink.navigationData = null
         }
         const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
         if (Device.isAndroid) {
-          CleverTap.getNotificationData((data: DeeplinkNavigationDataType) => deeplinkNavigate(navigation, data, store))
+          CleverTap.getNotificationData(deeplinkNavigate)
         }
 
         if (iosNotification) {
-          deeplinkNavigate(navigation, iosNotification, store)
+          deeplinkNavigate(iosNotification)
           Storage.remove('IOS_NOTIFICATION', false)
         }
 

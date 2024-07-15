@@ -80,7 +80,7 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
         />
       </View>
       <CustomImageBackground
-        resizeMode={'stretch'}
+        contentFit={'fill'}
         source={images.target_claim_bg}
         imageStyle={styles.BgImage}
         style={styles.ImageContainer}

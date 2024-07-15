@@ -3,18 +3,7 @@ import { View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomFastText,
-  CustomTouchableOpacity,
-  FilterButtonsNew,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  Icon,
-  IconHeader,
-  OpenFaceList,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CustomFastText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, OpenFaceList, ScreenHeader, Tooltip } from '@components'
 import { delay, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { GAME_LIST_TYPE, OPEN_FACE_FILTERS } from '@constants'
 import { useTheme } from '@theme'
@@ -64,7 +53,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<any>(null)
 
   const { isFailed, filterDetails, isFilterModalVisible, ofcGroupList } = store.HomeOpenFaceGroupsStore
 
@@ -79,7 +68,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   const [isFetchingData, setFetchingData] = useState(true)
 
   const onGameGroupPress = useRef((ofcGameGroupItem) => {
-    GameLobbyUtils.onOFCGroupItemPress(ofcGameGroupItem, navigation)
+    GameLobbyUtils.onOFCGroupItemPress(ofcGameGroupItem)
   }).current
 
   const onRefresh = async () => {
@@ -89,7 +78,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
   }
 
   const onBackButtonPress = useRef(() => {
-    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
+    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }).current
 
   const onViewAllFiltersPress = useRef(() => {
@@ -132,7 +121,7 @@ export const HomeOpenFace: FunctionComponent<HomeOpenFaceProps> = observer((prop
           key={`key-${index}`}
           style={styles.DropDownItem}
           onPress={async() => {
-            await tooltipRef.current.toggleTooltip()
+            await tooltipRef.current?.toggleTooltip()
             if (navigateTo === 'AllOfcPromotions') {
               trackEventCleverTap(TRACK_EVENTS.OFC_DAILYMISSIONS_CLICKED, store.AuthStore, {
                 source: 'hamburger'

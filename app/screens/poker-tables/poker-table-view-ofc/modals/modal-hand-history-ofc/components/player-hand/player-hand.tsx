@@ -115,7 +115,7 @@ const PlayerHandComponent = (props: PlayerHandProps) => {
           <CustomImage source={undefined} style={styles.Card} />
           <TotalPoints totalPoints={totalPoints} />
           {isFantasy ? <CustomImage source={getImage('image_fantasy_badge_hand_history')} style={styles.FantasyBadge} /> : null}
-          {isFoul ? <CustomImage source={getImage('ofc_cell_badge_foul')} resizeMode={'stretch'} style={styles.FoulStyle} /> : null}
+          {isFoul ? <CustomImage source={getImage('ofc_cell_badge_foul')} contentFit={'fill'} style={styles.FoulStyle} /> : null}
           <HandRanking rowPoint={topHandPoints} style={styles.TopHandPointContainer} />
           <HandRanking rowPoint={middleHandPoints} style={styles.MiddleHandPointContainer} />
           <HandRanking rowPoint={bottomHandPoints} style={styles.BottomHandPointContainer} />

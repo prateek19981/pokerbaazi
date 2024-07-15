@@ -7,7 +7,7 @@ export const TruecallerAuthStory = () => {
 
   return (
     <Story>
-      <UseCase text='Truecaller Auth Module'>
+      <UseCase text={'Truecaller Auth Module'}>
         <TruecallerAuth showProfile={true} />
       </UseCase>
     </Story>

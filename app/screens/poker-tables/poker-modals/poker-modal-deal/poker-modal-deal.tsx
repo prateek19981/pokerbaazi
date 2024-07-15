@@ -28,7 +28,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const countDownContainerRef = useRef(null)
   const totalProgressValue = useRef(0)
   const previousDeal = useRef(null)
-  const highlightTimeline = useSharedValue(0)
+  const highlightTimeline = useSharedValue(0, true)
 
   const highlightTimelineStyle = useAnimatedStyle(() => {
     const opacity = interpolate(highlightTimeline.value, [0, 0.25, 0.75, 1], [0, 0.2, 0.2, 0], Extrapolation.CLAMP)

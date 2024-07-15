@@ -75,7 +75,7 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
         <View style={styles.Flex} testID="run_meter">
           <CustomText style={styles.Title}>{translate('badBeatCounter.runMeter')}</CustomText>
           <CustomTouchableOpacity activeOpacity={0.7} style={styles.IconContainer} onPress={onPress}>
-            <CustomImage style={styles.Icon} source={images['image_run_meter_icon']} resizeMode={'contain'} />
+            <CustomImage style={styles.Icon} source={images['image_run_meter_icon']} contentFit={'contain'} />
           </CustomTouchableOpacity>
         </View>
         {subTitle ? <CustomText style={styles.RunMeterHint}>{`${subTitle}`} </CustomText> : null}
@@ -105,7 +105,7 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
           width={Device.screenWidth - 70}
           animationDuration={1000}
         />
-        <CustomImageBackground style={styles.RunMeterTextBackground} resizeMode={'contain'} source={images['image_run_meter_text_bg']}>
+        <CustomImageBackground style={styles.RunMeterTextBackground} contentFit={'contain'} source={images['image_run_meter_text_bg']}>
           <CustomText style={styles.RunMeterText}>{currentState.runMeterText}</CustomText>
         </CustomImageBackground>
       </View>

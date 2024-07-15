@@ -1,8 +1,8 @@
 import { ViewStyle } from 'react-native'
 
 export interface OpenFaceItemProps {
-  onPress?: (item: object) => void
-  item?: OFCGameGroupType
+  onPress: (item: OFCGameGroupType) => void
+  item: OFCGameGroupType
   isLoading?: boolean
   index?: number
   activeTableCount?: number

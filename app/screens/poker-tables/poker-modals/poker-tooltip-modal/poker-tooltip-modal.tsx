@@ -71,7 +71,7 @@ export const PokerToolTipModal = observer(
         backdropColor={colors.transparent}
         containerStyle={styles.Container}
       >
-        <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={[styles.TextContainer, imageContainerStyle]}>
+        <CustomImageBackground source={images[customImageName]} contentFit={'contain'} style={[styles.TextContainer, imageContainerStyle]}>
           <CustomFastText style={styles.ToolTipText}>{title}</CustomFastText>
         </CustomImageBackground>
       </SwipeModal>

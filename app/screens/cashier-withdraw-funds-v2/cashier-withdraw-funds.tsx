@@ -987,10 +987,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       )}
       <PaymentModes
         isVisible={isPaymentModeVisible}
-        onModalHide={() => {
-          console.log('onModalHide')
-          isTDSDialogOpen && closeWithdrawTypeModal()
-        }}
+        onModalHide={() => isTDSDialogOpen && closeWithdrawTypeModal()}
         withdrawTypeProps={withdrawTypeProps}
         withdrawAmount={withdrawAmount}
       />

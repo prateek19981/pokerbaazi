@@ -24,8 +24,7 @@ export const OTHER_SECTION_ITEMS = [
     options: {
       title: 'Helpdesk',
       uri: config.CASHIER_FAQ_MSITE,
-      showHeader: true,
-      showCross: true,
+      showHeader: false,
       avoidKeyboard: Device.isAndroid,
     },
   },

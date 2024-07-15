@@ -11,9 +11,9 @@ import { CustomFastText, CustomImage } from '../../../custom-native-components'
 import { makeStyles } from './cash-game-list-item-free.styles'
 
 export interface ListItemProps {
-  onPress?: (item: object) => void
-  onLongPress?: (item: object) => void
-  item?: CashGameGroupType
+  onPress: (item: object) => void
+  onLongPress: (item: object) => void
+  item: CashGameGroupType
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean
@@ -139,10 +139,13 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       style={styles.CardView}
       onLongPress={onItemLongPress}
     >
-      <GameTypeBadge gameId={gameId} styles={styles}/>
+      <GameTypeBadge gameId={gameId} styles={styles} />
       <View style={styles.GameDetailsContainer}>
         <View style={styles.ContentContainer}>
-          { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} testID={testID} />) }
+          {dataItems.map((dataItem) => {
+            const {key, ...rest} = dataItem
+            return <DataItem key={key} {...rest} styles={styles} testID={testID} />
+          })}
         </View>
       </View>
     </CardView>

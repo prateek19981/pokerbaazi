@@ -12,7 +12,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TicketImage: {
-    resizeMode: 'contain',
     height: 80,
     width: '100%',
   } as ImageStyle,

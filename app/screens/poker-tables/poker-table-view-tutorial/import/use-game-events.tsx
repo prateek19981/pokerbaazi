@@ -79,7 +79,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       if (animate) table.setShiftSeats(2)
 
     } catch (err) {
-      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
       ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
 

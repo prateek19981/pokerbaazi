@@ -95,7 +95,7 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
         customStyle={styles.ButtonNoChop}
         title={'Decline EV'}
       />
-      <CustomImageBackground source={images['image_ev_timer_bg']} style={styles.ImageBackground} resizeMode={'contain'} >
+      <CustomImageBackground source={images['image_ev_timer_bg']} style={styles.ImageBackground} contentFit={'contain'} >
         <CustomImageBackground source={images['image_timer']} style={styles.H40}>
           <CircularProgress
             ref={circularProgressRef}

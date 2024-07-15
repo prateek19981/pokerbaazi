@@ -28,7 +28,7 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
 
   const store = useStores()
 
-  const animatedValue = useSharedValue(value ? 1 : 0)
+  const animatedValue = useSharedValue(value ? 1 : 0, true)
 
   const animatedStyle = useAnimatedStyle(() => {
     return {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, ScreenHeader } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, ScreenHeader } from '@components'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, addCommasToNumber, images, trackEventCleverTap } from '@utils'
@@ -67,8 +67,6 @@ export const AllOfcScreen = (props) => {
         await fetchAllOfcPromotions()
         setIsLoading(false)
         setAnimationCount(0)
-      } else {
-        return null
       }
     })()
   }, [isFocused])
@@ -90,9 +88,9 @@ export const AllOfcScreen = (props) => {
             <View style={styles.SubBannerContainer}>
               <CustomImage style={styles.CashMoneyIcon} source={getImage('image_cash_money_rupee')} />
               <View style={styles.headerStyle}>
-                <CustomText style={styles.BalanceText}>{addCommasToNumber(Math.round(promotionsData?.totalCashReward) || 0)}</CustomText>
+                <CustomFastText style={styles.BalanceText}>{addCommasToNumber(Math.round(promotionsData?.totalCashReward) || 0)}</CustomFastText>
                 <CustomTouchableOpacity style={styles.CoinBalanceContainer} onPress={onPressLifetimeCashback}>
-                  <CustomText style={styles.CoinBalanceText}>Lifetime Cashback</CustomText>
+                  <CustomFastText style={styles.CoinBalanceText}>Lifetime Cashback</CustomFastText>
                   <CustomImage tintColor={colors.palette.white} source={images['image_kyc_arrow_down']} style={styles.headerImageStyle} />
                 </CustomTouchableOpacity>
               </View>

@@ -2,24 +2,25 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 import React from 'react'
 import { View } from 'react-native'
-
-import { AnimatedNumber, CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { useTheme } from '@theme'
 import { ScrollView } from 'react-native-gesture-handler'
-import { makeStyles } from './stake-list-view.styles'
 
-import { getImage } from '@assets'
-import { GAME_LIST_TYPE, getSlabsValue } from '@constants'
-import { useStores } from '@models'
+import { AnimatedNumber, CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { TRACK_EVENTS, addCommasToNumber, trackEventCleverTap } from '@utils'
+import { GAME_LIST_TYPE, getSlabsValue } from '@constants'
+import { useTheme } from '@theme'
+import { getImage } from '@assets'
+import { useStores } from '@models'
+
 import { RewardsResetTimer } from './components/rewards-reset-timer'
 import { OfcRewardShimmer } from './components/ofc-reward-shimmer'
 import { FAQComponent } from './faq-component'
 import { OfcChildComponent } from './ofc-child-component'
 
+import { makeStyles } from './stake-list-view.styles'
+
 interface StakeListViewProps {
   selectedCategory: string
-  fetchOfcDetailData?: FunctionType
+  fetchOfcDetailData: FunctionType
   selectedStack: string
 }
 export const StakeListView: React.FunctionComponent<StakeListViewProps> = observer((props: StakeListViewProps) => {
@@ -77,20 +78,20 @@ export const StakeListView: React.FunctionComponent<StakeListViewProps> = observ
                       duration={1000}
                     />
                     <CustomTouchableOpacity style={styles.CoinBalanceContainer} onPress={onPressCoinBalance}>
-                      <CustomText style={styles.CoinBalanceText}>Coin Balance</CustomText>
+                      <CustomFastText style={styles.CoinBalanceText}>Coin Balance</CustomFastText>
                       <CustomImage source={getImage('chevron_left')} style={styles.LeftArrow} />
                     </CustomTouchableOpacity>
                   </View>
                 </View>
               ) : (
                 <View style={styles.SubNewContainer}>
-                  <CustomText style={styles.PlayToText}>{'Play to earn coins & win cashback!'}</CustomText>
+                  <CustomFastText style={styles.PlayToText}>{'Play to earn coins & win cashback!'}</CustomFastText>
                   <CustomTouchableOpacity
                     testID={'OFC_PLAY_NOW_BUTTON'}
                     style={styles.HeaderButtonContainer}
                     onPress={startPlayingAction}
                   >
-                    <CustomText style={styles.HeaderButtonTitle}>{'Play Now'}</CustomText>
+                    <CustomFastText style={styles.HeaderButtonTitle}>{'Play Now'}</CustomFastText>
                     <OfcRewardShimmer />
                   </CustomTouchableOpacity>
                 </View>

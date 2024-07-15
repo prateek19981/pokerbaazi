@@ -233,18 +233,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: '100%',
     } as ImageStyle,
 
-    CardViewGradient: {
-      borderRadius: CARD_BORDER_RADIUS,
-      borderCurve: 'continuous',
-      resizeMode: 'center',
-      position: 'absolute',
-      flex: 1,
-      width: '100%',
-      height: '100%',
-      borderWidth: 1,
-      borderColor: colors.palette.yellowC5,
-    } as ViewStyle,
-
     VipTagView: {
       position: 'absolute',
       top: 0,

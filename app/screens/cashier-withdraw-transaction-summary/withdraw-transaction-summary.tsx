@@ -261,7 +261,7 @@ export const WithdrawTransactionSummary = observer(() => {
   }
 
   const onPressNeedHelp = () => {
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
   }
 
   const onBackButtonPress = () => {

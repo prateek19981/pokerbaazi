@@ -48,27 +48,29 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const [isVisible, setIsVisible] = useState(false)
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
-  const [numLines, setNumLines] = useState(undefined)
+  const [numLines, setNumLines] = useState<number| undefined>(undefined)
   const [onVideoError, setOnVideoError] = useState(false)
   const [modalHeight, setModalHeight] = useState(0)
   const randomNumberRef = useRef(randomNumberGenerator())
   const sendVideoProgressEvery20SecRef = useRef({ secondsElapsed: 0 }).current
 
-  const fetchData = (videoId) => {
+  const fetchData = (videoId: string) => {
     rootStore.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoId)
     rootStore.PokerSchoolStore.Courses.getNextItemFromActiveList(videoId)
   }
 
-  const sendVideoProgressRequest = async (watchedDuration, currentVideoStatus) => {
+  const sendVideoProgressRequest = async (watchedDuration: number, currentVideoStatus: SchoolQuizVideoFinalStatus) => {
     const payload = {
-      bulkData: [{
-        'componentId': currentItemIdRef.currentItemId,
-        'componentType': SchoolItemType.VIDEO,
-        'progressData': {
-          'status': currentVideoStatus,
-          'watchedTime': watchedDuration
+      bulkData: [
+        {
+          componentId: currentItemIdRef.currentItemId,
+          componentType: SchoolItemType.VIDEO,
+          progressData: {
+            status: currentVideoStatus,
+            watchedTime: watchedDuration
+          }
         }
-      }]
+      ]
     }
     await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
   }
@@ -123,7 +125,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setIsVisible(true)
   }, [])
 
-  const onTextLayout = (e) => {
+  const onTextLayout = (e: { nativeEvent: { lines: string | any[] } }) => {
     if (e.nativeEvent.lines.length > 3 && !textShown) {
       setNumLines(3)
       setShowMoreButton(true)
@@ -164,33 +166,43 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [currentItemIdRef.currentItemId])
 
-  const onChangeStateCustom = useCallback(async (state) => {
-    if (state === 'ended') {
-      sendVideoProgressEvery20SecRef.secondsElapsed = 0
-      if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
-        await sendVideoProgressRequest(videoStatus[currentItemIdRef.currentItemId]?.watchedTime, SchoolQuizVideoFinalStatus.COMPLETED)
-        rootStore.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
+  const onChangeStateCustom = useCallback(async (state: string) => {
+      if (state === 'ended') {
+        sendVideoProgressEvery20SecRef.secondsElapsed = 0
+        if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
+          await sendVideoProgressRequest(videoStatus[currentItemIdRef.currentItemId]?.watchedTime, SchoolQuizVideoFinalStatus.COMPLETED)
+          rootStore.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
 
-        // TODO: uncomment for badge module
-        // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
-        // await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
+          // TODO: uncomment for badge module
+          // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
+          // await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
+        }
+        navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId, currentVideoData: currentItem })
+      } else if (state === 'playing') {
+        trackEventCleverTap(
+          TRACK_EVENTS.VIDEO_CLICKED,
+          { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId, videoTitle: currentItem.title },
+          true
+        )
+        trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, {
+          video_source: goBackRoute,
+          videoId: currentItemIdRef.currentItemId,
+          videoTitle: currentItem.title
+        })
       }
-      navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId, currentVideoData: currentItem })
-    } else if (state === 'playing') {
-      trackEventCleverTap(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId, videoTitle: currentItem.title }, true)
-      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId, videoTitle: currentItem.title })
-    }
-  }, [currentItemIdRef.currentItemId, videoStatus])
+    },
+    [currentItemIdRef.currentItemId, videoStatus]
+  )
 
   const onErrorCustom = () => {
     setOnVideoError(true)
   }
 
-  const quizNavigationHandler = useCallback((quizId) => {
+  const quizNavigationHandler = useCallback((quizId: string | number) => {
     trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, rootStore.AuthStore, { quiz_id: quizId, quiz_source: goBackRoute })
     const routeParams = {
       goBackRoute,
-      quizId,
+      quizId
     }
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
@@ -199,7 +211,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [userQuizzesResponses])
 
-  const bottomListNavigationHandler = useCallback((currentItemId, itemType) => {
+  const bottomListNavigationHandler = useCallback((currentItemId: string, itemType: SchoolItemType) => {
     if (itemType === SchoolItemType.QUIZ) {
       quizNavigationHandler(currentItemId)
     } else {
@@ -224,7 +236,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     />
   )
 
-  const onLayout = (event) => {
+  const onLayout = (event: { nativeEvent: { layout: { height: any } } }) => {
     const { height } = event.nativeEvent.layout
     setModalHeight(height)
   }

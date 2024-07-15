@@ -161,6 +161,12 @@ export class GameState {
 
   seatId = null
 
+  coinType = null
+
+  isOFC = false
+
+  isSuperHoldem = false
+
   get currentUser(): any {
     return this.userSeats.find(user => this.userSeatId === user.seatId)
   }

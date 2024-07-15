@@ -15,7 +15,7 @@ export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolC
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
       <View style={styles.ImageContainer}>
-        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'}/>
+        <CustomImage source={{ uri: source }} style={styles.Thumbnail} contentFit={'contain'}/>
       </View>
       <View style={styles.DetailContainer}>
         <View>

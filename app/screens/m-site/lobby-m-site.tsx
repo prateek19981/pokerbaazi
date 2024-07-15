@@ -45,7 +45,7 @@ const MSiteComponent = (props: MSiteComponentProps) => {
   }).current
 
   const navigateTo = useRef((data: DeeplinkNavigationDataType) => {
-    deeplinkNavigate(navigation, data, store)
+    deeplinkNavigate(data)
   }).current
 
   const onFloatingButtonPress = useRef((sectionRedirection) => {
@@ -55,11 +55,10 @@ const MSiteComponent = (props: MSiteComponentProps) => {
   }).current
 
   useEffect(() => {
-    const mSiteFileName = route?.params?.mSiteFileName
-    fetchMSiteData(mSiteFileName)
+    fetchMSiteData(route?.params?.mSiteFileName)
   }, [])
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     return <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} />
   }, [])
 

@@ -94,12 +94,12 @@ export const ChatModals = memo(forwardRef((props: ChatModalsProps, ref: Ref<Chat
         style={[
           styles.ChatPhrasesContainer,
           index === chatPhrasesFromConfig.length - 1 && styles.ChatOptionsBottomRadius,
-          index === 0 && styles.ChatOptionsTopRadius,
+          index === 0 && styles.ChatOptionsTopRadius
         ]}
         onPress={() => onClickChatPhrases(item)}
       >
         <CustomText style={[styles.ChatPhrasesText, styles.ChatPhrasesTextWidth, styles.TextAlign]}>{item}</CustomText>
-        <CustomImage resizeMode="contain" source={images['image_send']} style={styles.SendChatLogo} />
+        <CustomImage contentFit={'contain'} source={images['image_send']} style={styles.SendChatLogo} />
       </CustomTouchableOpacity>
     )
   }

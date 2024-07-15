@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Image, View } from 'react-native'
 
-import { CustomLottieView, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomImage, CustomLottieView, ModalAnimation, ModalType, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-modal-winner-popup.styles'
@@ -332,7 +332,17 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
           <CustomLottieView ref={sparklesRef} onAnimationLoaded={() => sparklesRef?.current?.play()} style={styles.TourneyCelebration} source={Lotties.WinnerPopupTCeleb} autoPlay={false} loop={false} />
         </View>}
         <ViewShot ref={viewShotRef} style={styles.ShareView}>
-          <Image style={[styles.CongratulationsPopup, isTournamentPopup && styles.TournamentCongratulationsPopup, isBustOutPopup && styles.TournamentBustOutCongratulationsPopup, (isBustOutPopup && !winnerData.winAmount && !winnerData.ticket) && styles.TournamentBustOutPopup, isBountyPopup && styles.TournamentBountyPopup]} source={getPopupBackgroundImage()} />
+          <CustomImage
+            style={[
+              styles.CongratulationsPopup,
+              isTournamentPopup && styles.TournamentCongratulationsPopup,
+              isBustOutPopup && styles.TournamentBustOutCongratulationsPopup,
+              (isBustOutPopup && !winnerData.winAmount && !winnerData.ticket) && styles.TournamentBustOutPopup,
+              isBountyPopup && styles.TournamentBountyPopup
+            ]}
+            source={getPopupBackgroundImage()}
+            contentFit={'contain'}
+          />
           {(isBigPotWinner || isHandStrengthWinner) && <CustomLottieView style={styles.LightsCelebration} source={Lotties.WinnerPopupRays} autoPlay={true} loop={true} />}
           <WinnerPopup />
         </ViewShot>

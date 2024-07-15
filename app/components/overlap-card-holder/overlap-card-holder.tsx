@@ -44,7 +44,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
           key={`key${i}`}
           cardType={cards[row][i]}
           deckType={'classic'}
-          resizeMode={'stretch'}
+          contentFit={'fill'}
           style={[styles.CardIcon, styles.AbsolutePosition,
             { width: cardWidth, height: cardHeight },
             { left: i * cardOverlapLeftMargin, top: row * cardOverlapTopMargin }

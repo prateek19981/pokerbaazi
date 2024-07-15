@@ -276,10 +276,10 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   return (
     <Reanimated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
       <Reanimated.View style={[styles.CardSide, cardFlipStyle]}>
-        {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
+        {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} contentFit={'contain'} ref={cardImageRef} source={cardImageSource} />}
         {supportBezel ? (
           <Reanimated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
-            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
+            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} contentFit={'contain'} />
           </Reanimated.View>
         ) : null}
       </Reanimated.View>

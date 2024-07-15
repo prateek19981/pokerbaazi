@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
-import { ScrollView, View, ViewStyle } from 'react-native'
+import { ImageStyle, ScrollView, View } from 'react-native'
 import { observer } from "mobx-react-lite"
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
@@ -19,7 +19,7 @@ interface FilterType {
   order?: number
   title?: string
   icon?: string
-  iconStyle?: ViewStyle
+  iconStyle?: ImageStyle
 }
 
 export interface FilterButtonsProps {

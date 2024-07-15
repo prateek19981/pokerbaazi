@@ -115,9 +115,9 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
   const deckValueRef = useRef<DeckType>('classic')
   const showCardSelected = useRef(false)
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
-  const showCardIconVisible = useSharedValue(0)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
+  const showCardIconVisible = useSharedValue(0, true)
 
   const [cardImageSource, setCardImageSource] = useState(getPokerDeckCardImage(deckValueRef.current, cardValueRef.current))
 
@@ -261,25 +261,18 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     ? -(DEAL_CARD_OFFSET_HORIZONTAL * (numberOfCards - 1)) / 2
     : PLAYER_WIDTH / 2 - DEAL_CARD_OFFSET_HORIZONTAL * numberOfCards
 
-  const dealing = useSharedValue(0)
+  const dealing = useSharedValue(0, true)
 
   const seatValues = seats.map((point) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const openProgress = useSharedValue(0)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const openBool = useSharedValue(0)
+    const openProgress = useSharedValue(0, true)
+    const openBool = useSharedValue(0, true)
     const openValue = false
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const visible = useSharedValue(0)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const blackout = useSharedValue(0)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const isUserCurrent = useSharedValue(0)
+    const visible = useSharedValue(0, true)
+    const blackout = useSharedValue(0, true)
+    const isUserCurrent = useSharedValue(0, true)
     const isUserCurrentValue = true
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const scaleProgress = useSharedValue(0)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const fanCardOpen = useSharedValue(0)
+    const scaleProgress = useSharedValue(0, true)
+    const fanCardOpen = useSharedValue(0, true)
     const fanCardOpenValue = false
 
     // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
@@ -288,7 +281,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     const seatShiftTimeline = point.seatShiftTimeline
     const spreadingTimeline = point.spreadingTimeline
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
       const coords = getPointCoordinates(params.value, seatShiftTimeline, spreadingTimeline)
 

@@ -1,11 +1,13 @@
 import React, { memo, useEffect, useRef, useState, useMemo } from 'react'
+import { View } from 'react-native'
+import DropDownPicker from 'react-native-dropdown-picker'
 
-import { Story, UseCase } from '../../../views'
-import { styles } from './lottie-perf.styles'
-import { View, Text } from 'react-native'
 import { Lotties } from '@assets'
 import { CustomLottieView, CustomLottieViewRef, CustomButton, CustomText } from '@components'
-import DropDownPicker from 'react-native-dropdown-picker'
+
+import { Story, UseCase } from '../../../views'
+
+import { styles } from './lottie-perf.styles'
 
 const getLottieList = (): any => {
   const lotties: string[] = Object.keys(Lotties)
@@ -62,7 +64,7 @@ const ArrowInput = (props: arrowInputProps) => {
 }
 
 const Lottie = memo((props: LottieProps) => {
-  const { lottieKey, lottieDefault, lottiePlay, lottieSpeed, lottieLoop, handlePlay } = props
+  const { lottieKey, lottieDefault, lottiePlay, lottieSpeed, lottieLoop } = props
 
   const lottieRef = useRef<CustomLottieViewRef>(null)
 
@@ -128,8 +130,8 @@ export const LottiePerf = () => {
   }
 
   const handlePlay = () => {
-    if (play === 0 && render === true) setPlay(1)
-    else if (play === 0 && render === false) setPlay(2)
+    if (play === 0 && render) setPlay(1)
+    else if (play === 0 && !render) setPlay(2)
     else setPlay(0)
   }
   const handleLoop = () => {
@@ -167,7 +169,7 @@ export const LottiePerf = () => {
   }, [occurrence])
 
   useEffect(() => {
-    if (play === 2 && render === true) {
+    if (play === 2 && render) {
       setPlay(1)
     }
   }, [render])
@@ -238,5 +240,5 @@ export const LottiePerf = () => {
       </UseCase>
     )
   }
-  return <Story renderNonScrollableChildren={PageComponent}></Story>
+  return <Story isScrollable={false}><PageComponent/></Story>
 }

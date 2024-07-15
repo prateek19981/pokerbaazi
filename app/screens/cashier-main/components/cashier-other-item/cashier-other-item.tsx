@@ -2,17 +2,16 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BonusTimer, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, Icon } from '@components'
+import { BonusTimer, CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity, Icon } from '@components'
 
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
+import { getImage } from '@assets'
+import { config } from '@config'
 
 import { SectionCardProps } from './cashier-other-item.props'
 import { makeStyles } from './cashier-other-item.styles'
-import { config } from '@config'
-import { Device } from '@baazi-games/rn-utils-device'
-import { getImage } from '@assets'
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
@@ -34,18 +33,15 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
 
   const iconName: any = `${icon}${isDark ? '_dark' : ''}`
   return (
-    <CustomShadowedView>
-      <Container testID={testID} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
-        <View style={styles.Row}>
-            {icon && <CustomImage source={getImage(iconName)} style={styles.CardIconOffset} />}
-
+    <Container testID={testID} useRn={true} onPress={navigateTo ? onPress : undefined}>
+      <CustomShadowedView style={styles.SmallCardView}>
+        {icon && <CustomImage source={getImage(iconName)} style={styles.CardIconOffset} />}
         <View style={styles.ButtonTextContainer}>
-          <CustomText style={styles.OtherGreyStaticText}>{title}</CustomText>
-          <CustomText style={styles.OtherGreySubText}>{description} <BonusTimer timer={timer} /></CustomText>
+          <CustomFastText style={styles.OtherGreyStaticText}>{title}</CustomFastText>
+          <CustomFastText style={styles.OtherGreySubText}>{description} <BonusTimer timer={timer} /></CustomFastText>
         </View>
-      </View>
-      <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
+        <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
+      </CustomShadowedView>
     </Container>
-    </CustomShadowedView>
   )
 }

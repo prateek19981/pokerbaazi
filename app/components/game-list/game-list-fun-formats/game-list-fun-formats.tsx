@@ -1,13 +1,16 @@
 import React, { FunctionComponent, useCallback, useRef } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { View } from 'react-native'
+import Reanimated, { Extrapolation, FadeInLeft, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { deeplinkNavigate, Device, getEmojiImage, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { useNavigation } from '@react-navigation/native'
-import { CustomHorizontalList } from '../../custom-horizontal-list'
+import { getEmojiImage } from '@assets'
+import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+
 import { CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomHorizontalList } from '../../custom-horizontal-list'
+
 import { makeStyles } from './game-list-fun-formats.styles'
-import Reanimated, { Extrapolation, FadeInLeft, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 interface GameListFunFormatsProps {
   funBanners: any
@@ -22,7 +25,6 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const navigation = useNavigation()
 
   const { cashGameConfig } = store.AppStaticConfigStore
 
@@ -34,7 +36,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
   const renderItem = useCallback(({ item }) => {
 
     const onItemPress = () => {
-      deeplinkNavigate(navigation, item, store, 'BANNERS')
+      deeplinkNavigate(item, 'BANNERS')
       trackCustomEventFirebase(TRACK_EVENTS.CASH_FUN_BANNER_CLICKED, store.AuthStore,
         {
           name: item.name || "",
@@ -55,7 +57,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
       <FunContainer onPress={onItemPress} style={styles.BannerContainer}>
         <CustomImage
           style={styles.BannerContainerImage}
-          resizeMode={'contain'}
+          contentFit={'contain'}
           source={{ uri: item.imageUri }}
         />
       </FunContainer>

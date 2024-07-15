@@ -14,10 +14,10 @@ type CashGameGroupType = {
   listType?: string,
   gameId?: number,
   coinType?: number,
-  bigBlind?: number,
-  smallBlind?: number,
+  bigBlind: number,
+  smallBlind: number,
   playersCount?: number,
-  minBuyIn?: number,
+  minBuyIn: number,
   gameTitle? : string
   imageUrl?: string
   imageWidth?: number

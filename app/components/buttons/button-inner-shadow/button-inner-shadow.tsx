@@ -96,7 +96,7 @@ export const ButtonInnerShadowComponent = forwardRef((props: ButtonInnerShadowPr
 
   return (
     <CustomTouchableOpacity testID={testID} ref={ref} style={[buttonStyle, style]} onPress={onPress} disabled={disabled}>
-      <CustomImageBackground style={[styles.InnerContainer, innerStyle, imageStyle]} source={imageSource} resizeMode={'stretch'}>
+      <CustomImageBackground style={[styles.InnerContainer, innerStyle, imageStyle]} source={imageSource} contentFit={'fill'}>
         <CustomText style={[styles.ButtonText, textStyle]}>{text}</CustomText>
       </CustomImageBackground>
     </CustomTouchableOpacity>

@@ -1,10 +1,11 @@
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Pressable, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle } from 'react-native-reanimated'
+import Animated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+
 import { useStores } from '@models'
 import { Device } from '@utils'
+import { ACTIVE_AVATAR } from '@constants'
 
-import { styles } from './block-player.styles'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
 import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-labels/status-labels'
@@ -12,7 +13,8 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
 import { Seat, SeatRef, WinType, WinTypeRef } from './components'
-import { ACTIVE_AVATAR } from '@constants'
+
+import { styles } from './block-player.styles'
 
 export interface BlockPlayerProps {
   username?: string
@@ -20,41 +22,41 @@ export interface BlockPlayerProps {
   avatar?: number
   point: AnimatedPoint
   seatIndex?: number
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
   onPress?: (seatIndex: number, lbRank: number) => void
 }
 
 export interface BlockPlayerRef {
-  getUsername?: () => string
-  setUsername?: (value: string) => void
-  getBalance?: () => string
-  setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
-  setLbRank?: (lbRank: number) => void
-  getVisibility?: () => boolean
-  setVisibility?: (value: boolean) => void
+  getUsername: () => string | undefined
+  setUsername: (value: string) => void
+  getBalance: () => string | undefined
+  setBalance: (value: string) => void
+  setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => void
+  setLbRank: (lbRank: number) => void
+  getVisibility: () => boolean | undefined
+  setVisibility: (value: boolean) => void
   flip: (animate?: boolean) => void
-  getSeat(): SeatButtonRef,
-  getStatus(): StatusLabelsRef
-  getBountyChip(): BountyChipsRef
-  updateBorder: (color?: string) => void
+  getSeat(): SeatButtonRef | null,
+  getStatus(): StatusLabelsRef | null
+  getBountyChip(): BountyChipsRef | null
+  updateBorder: (color?: string | null) => void
   handStrength: (types: string[]) => void
 }
 
 export interface BlockPlayersProps {
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
   onPress?: (seatIndex: number) => void
 }
 
 export interface BlockPlayersRef {
-  getByIndex: (index: number) => BlockPlayerRef
-  getAll: () => BlockPlayerRef[]
+  getByIndex: (index: number) => BlockPlayerRef | null
+  getAll: () => BlockPlayerRef[] | null[]
 }
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
-export { BlockPlayerTurnsBadge }
+export type { BlockPlayerTurnsBadge }
 
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
@@ -94,7 +96,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setUsername: (value: string) => {
-      playerSeatRef.current.setUsername(value)
+      playerSeatRef.current?.setUsername(value)
     },
 
     getBalance: () => {
@@ -105,7 +107,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       playerSeatRef.current?.setBalance(value)
     },
 
-    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
+    setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => {
       playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
@@ -122,7 +124,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       playerSeatRef.current?.setVisibility(value)
       statusRef.current?.setVisibility(value)
       if (!value) {
-        bountyChipRef.current.hide()
+        bountyChipRef.current?.hide()
         playerSeatRef.current?.setLbRank(0)
         statusRef.current?.setLbRank(0)
       }
@@ -132,11 +134,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       playerSeatRef.current?.flip()
     },
 
-    updateBorder: (color?: string) => {
+    updateBorder: (color) => {
       playerSeatRef.current?.updateBorder(color)
     },
 
-    handStrength: (types: []) => {
+    handStrength: (types: string[]) => {
       winTypeRef.current?.handStrength(types)
     },
 
@@ -229,7 +231,7 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
 export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<BlockPlayersRef>) => {
   const { points, blocksNotInitialized, onPress } = props
 
-  const playerRefs = useRef<BlockPlayerRef[]>([])
+  const playerRefs = useRef<BlockPlayerRef[] | null[]>([])
 
   useImperativeHandle(ref, () => ({
     getByIndex: (index) => playerRefs.current[index],

@@ -23,7 +23,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   const navigation = useNavigation()
 
   const [isLoading, setIsLoading] = useState(true)
-  const animatedValue = useSharedValue(0)
+  const animatedValue = useSharedValue(0, true)
 
   const { filteredPromotions, filteredStakes, filterDetails } = store.LeaderboardStore
 

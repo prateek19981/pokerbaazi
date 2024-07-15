@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { Share, View } from 'react-native'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 

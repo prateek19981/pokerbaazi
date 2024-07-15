@@ -136,7 +136,7 @@ export const BlockDealerTutorial = forwardRef((props: BlockDealerTutorialProps, 
 
   return (
     <>
-      <ReanimatedCustomImage style={[styles.Container, styles.ShadowStyle, scaleUpBorder, borderOpacity]} source={images['image_dealer_shadow']} resizeMode={'contain'}/>
+      <ReanimatedCustomImage style={[styles.Container, styles.ShadowStyle, scaleUpBorder, borderOpacity]} source={images['image_dealer_shadow']} contentFit={'contain'}/>
       <ReanimatedCustomImage style={[styles.Container, containerStyle, scaleButtonStyle]} source={imageSource} />
     </>
   )

@@ -1,17 +1,20 @@
+import React from 'react'
 import { CustomText, CustomTouchableOpacity, CustomView, Icon, Tooltip } from '@components'
-import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import LinearGradient from 'react-native-linear-gradient'
+
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { View } from 'react-native'
 import { translate } from '@translate'
+import { TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { badBeatCounterToolTipProps, BAD_BEAT_GRADIENT_COLORS } from '@constants'
-import { useNavigation } from '@react-navigation/native'
-import LinearGradient from 'react-native-linear-gradient'
-import { styles } from './bad-beat-list-with-header.styles'
+
 import { BadBeatHandInfoCard } from '../bad-beat-hand-info-card/bad-beat-hand-info-card'
 import { BadBeatHandListHeader } from '../bad-beat-hand-list-header/bad-beat-hand-list-header'
 import { BadBeatListEmptyComponent } from '../bad-beat-list-empty-component/bad-beat-list-empty-component'
-import { TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
+
+import { styles } from './bad-beat-list-with-header.styles'
 
 interface BadBeatListWithHeaderProps {
   headerTitle: string
@@ -23,15 +26,18 @@ interface BadBeatListWithHeaderProps {
   showAdditionalHeader?: boolean
 }
 
-export const BadBeatListWithHeader: React.FC<BadBeatListWithHeaderProps> = ({
-  headerTitle,
-  subtitle,
-  listData,
-  isUserBadBeats = false,
-  displayViewAll = false,
-  handlePressViewAll,
-  showAdditionalHeader = false,
-}) => {
+export const BadBeatListWithHeader  = (props: BadBeatListWithHeaderProps) => {
+
+  const {
+    headerTitle,
+    subtitle,
+    listData,
+    isUserBadBeats = false,
+    displayViewAll = false,
+    handlePressViewAll,
+    showAdditionalHeader = false,
+  } = props
+
   const store = useStores()
   const navigation = useNavigation()
   const { selectedBadBeatType } = store.BadBeatCounterStore
@@ -71,21 +77,6 @@ export const BadBeatListWithHeader: React.FC<BadBeatListWithHeaderProps> = ({
     )
   }
 
-  const renderBadBeatHandInfo = useCallback(
-    ({ item, index }) => {
-      return (
-        <BadBeatHandInfoCard
-          key={`Bad-Beat-Item-${index}`}
-          data={item}
-          isUserBadBeats={isUserBadBeats}
-          index={index}
-          selectedBadBeatType={selectedBadBeatType}
-        />
-      )
-    },
-    [selectedBadBeatType, isUserBadBeats],
-  )
-
   return (
     <LinearGradient colors={BAD_BEAT_GRADIENT_COLORS} style={styles.ListContainer}>
       <View style={styles.BadBeatsHeaderContainer}>
@@ -109,7 +100,7 @@ export const BadBeatListWithHeader: React.FC<BadBeatListWithHeaderProps> = ({
               </Tooltip>
             )}
           </View>
-          {!!displayViewAll && (
+          {displayViewAll && (
             <CustomTouchableOpacity onPress={handlePressViewAll} testID="view_last_20">
               <CustomText style={styles.ViewAll}>{translate('badBeatCounter.viewRecentBadBeats')}</CustomText>
             </CustomTouchableOpacity>
@@ -121,10 +112,16 @@ export const BadBeatListWithHeader: React.FC<BadBeatListWithHeaderProps> = ({
         )}
       </View>
       {listData?.length > 0 ? (
-        listData?.map((item: any, index: number) => {
-          return renderBadBeatHandInfo({ item, index })
-        })
-      ) : (
+        listData?.map((item: any, index: number) => (
+          <BadBeatHandInfoCard
+            key={`Bad-Beat-Item-${index}`}
+            data={item}
+            isUserBadBeats={isUserBadBeats}
+            index={index}
+            selectedBadBeatType={selectedBadBeatType}
+          />
+        )
+      )) : (
         <ListEmptyComponent />
       )}
     </LinearGradient>

@@ -1,13 +1,16 @@
+import { colors } from '@theme'
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
-import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
+import { ViewStyle, StyleProp, Pressable } from 'react-native'
+import Animated, { SharedValue, AnimatedStyle, Extrapolation, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
+
 import { Device, images, isNumber, TOGGLE, RANDOM, animateTiming, AnimationConfig, SoundType } from '@utils'
-import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
-import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
-import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-bank-chips.style'
-import { getPointCoordinates } from '../../import/use-game-points-native'
+import { CustomReanimatedTextInput, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
-import { ReanimatedCustomImage } from '@components'
+
+import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
+import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-bank-chips.style'
 
 export interface BlockBankWinRef {
   timeline: SharedValue<number>
@@ -18,7 +21,7 @@ export interface BlockBankWinProps {
   ref?: Ref<BlockBankWinRef>,
   bank: StaticPoint,
   collectProgress: SharedValue<number>,
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
@@ -27,13 +30,13 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   const { bank, blocksNotInitialized, collectProgress } = props
 
   const chipImageSource = images['image_chip_default']
-  const timeline = useSharedValue<number>(0, true)
-  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false }, true)
+  const timeline = useSharedValue<number>(0)
+  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false })
 
   const ContainerStyle = useAnimatedStyle(() => {
     if (!position.value.active) return { opacity: 0 }
 
-    const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
+    const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolation.CLAMP)
     const rotate = (1 - active) * 60
     const opacity = interpolate(active, [0, 0.05, 0.95, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
@@ -57,7 +60,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   useImperativeHandle(ref, () => ({ timeline, position }))
 
   return (
-    <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} resizeMode={'contain'} />
+    <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} contentFit={'contain'} />
   )
 })
 
@@ -106,12 +109,10 @@ export interface BlockBankChipProps {
   scale?: number,
   position?: StaticPoint
   supportAmount?: boolean,
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>
   blocksNotInitialized: Animated.SharedValue<boolean>,
   onPressHandler?: () => void
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const ALL_CHIPS = Object.values(ChipType)
 
@@ -313,8 +314,8 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
   return (
     <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
-      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedCustomImage pointerEvents={'none'} /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
+      <CustomReanimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={colors.palette.transparent}/>
+      <ReanimatedCustomImage pointerEvents={'none'} /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} contentFit={'contain'} />
     </AnimatedPress>
   )
 })
@@ -684,7 +685,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       )
     })
   ).concat([
-    <AnimatedTextInput
+    <CustomReanimatedTextInput
       ref={totalPotRef}
       key={'total-pot-amount'}
       style={[styles.TotalPot, totalPotStyle, styles.PotAmountStyle]}

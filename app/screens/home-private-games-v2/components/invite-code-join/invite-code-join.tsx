@@ -33,7 +33,7 @@ const InviteCodeJoinComponent = (props: InviteCodeJoinProps) => {
   return (
     <View style={styles.ListHeader} >
       <View style={styles.SearchView}>
-        <CustomImageBackground source={images.private_searchbar} style={styles.SearchBar} resizeMode={'stretch'} >
+        <CustomImageBackground source={images.private_searchbar} style={styles.SearchBar} contentFit={'fill'} >
           <CustomTouchableOpacity activeOpacity={1} onPress={Keyboard.dismiss} accessible={false}>
             <BetterInput
               style={styles.TextInput}

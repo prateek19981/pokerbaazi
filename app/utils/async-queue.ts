@@ -26,7 +26,8 @@ export class AsyncQueue extends Queue {
     this.pendingPromise = false
   }
 
-  enqueue(action: string, name = '') {
+  enqueue(action: FunctionType, name = '') {
+    ErrorHandler.addBreadcrumb(`AsyncQueue::enqueue - name: ${name}`)
     return new Promise((resolve, reject) => {
       this._enqueue({ action, resolve, reject, name })
       this.dequeue()

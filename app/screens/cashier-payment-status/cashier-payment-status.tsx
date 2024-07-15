@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, View, ActivityIndicator, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 
 import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
 import {
@@ -254,7 +254,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       {/* {amountToBeRefunded > 0 && (
         <CustomImageBackground
           source={isDark ? images.image_gst_mask_background_dark : images.image_gst_mask_background}
-          resizeMode={'stretch'}
+          contentFit={'fill'}
           style={styles.GstBonusContainer}
         >
           <GstBonusIcon />
@@ -324,11 +324,10 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const navigation = useNavigation()
   const store = useStores()
 
   const [isCopied, setCopied] = useState(false)
-  const lottieRef = useRef(null)
+  const lottieRef = useRef<any>(null)
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
@@ -350,7 +349,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
 
   const onNeedHelpPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.CLICK_CHAT_SUPPORT, store.AuthStore)
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store, 'PaymentFailed')
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT }, 'PaymentFailed')
   }).current
 
   const onTryAgainPress = () => {
@@ -419,7 +418,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
-  let { rcb, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  let releaseDocument = paymentStatusInfo?.releaseDocument
+  const  { rcb, bonusStatus, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   releaseDocument = 'KYC'
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 

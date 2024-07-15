@@ -456,24 +456,18 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 12,
     fontFamily: fonts.medium,
-  } as TextStyle,
-
-  Checkbox: {
-    marginLeft: 0,
-    padding: 0,
-    paddingRight: 0,
-    marginRight: 5,
+    marginLeft: 5,
   } as TextStyle,
 
   ErrorEmoji: {
     height: 130,
     width: 130,
     alignSelf: 'center',
-  },
+  } as ImageStyle,
 
   M35: {
     marginTop: 35,
-  },
+  } as ImageStyle,
 
   OFCGameTypeImage: {
     width: OFC_GAME_TYPE_WIDTH,

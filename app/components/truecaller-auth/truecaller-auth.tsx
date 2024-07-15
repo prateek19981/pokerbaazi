@@ -15,7 +15,7 @@ import TrueCallerLogo from './assets/true-caller-logo.svg'
 import { styles } from './truecaller-auth.styles'
 
 interface TruecallerAuthProps {
-  onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
+  onSubmit: (userData: Record<string, string | null | number | undefined>) => void
   showProfile?: boolean,
   errorStatus?: boolean,
 }

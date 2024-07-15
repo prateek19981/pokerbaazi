@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomFastText, CustomImage, CustomText, FilterButton, OpenFaceTableListItem, ScreenHeader } from '@components'
@@ -15,14 +14,10 @@ import { OpenFaceGameTypeImage } from '../../components/open-face-list/open-face
 interface IHomeOpenFaceItemModalProps {
   route: {
     params: {
-      ofcGameGroupItem?: OFCGameGroupType
+      ofcGameGroupItem: OFCGameGroupType
     }
   }
 }
-
-const ITEM_HEIGHT = 65
-
-const getItemLayout = (_data: OpenFaceItemType[], index: number) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
 
 export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemModalProps> = observer(props => {
   const { ofcGameGroupItem } = props.route.params
@@ -30,13 +25,12 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
   const store = useStores()
   const { ofcTableList, filterDetails, isLoading } = store.HomeOpenFaceTables
 
-  const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const buttonsRef = useRef(OPEN_FACE_TABLES_FILTERS.map(() => null)).current
+  const buttonsRef = useRef<any>(OPEN_FACE_TABLES_FILTERS.map(() => null)).current
 
   const gameTitle = `₹${ofcGameGroupItem.pointValue} ${OFPGameVariants[ofcGameGroupItem.fantasyGroupId || 1] || OFPGameVariants[1]}`
 
@@ -56,7 +50,7 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
   }, [])
 
   const onItemPress = useRef((item: OpenFaceItemType) => {
-    GameLobbyUtils.onOFCItemPress(item, navigation)
+    GameLobbyUtils.onOFCItemPress(item)
   }).current
 
   const onFilterButtonPress = useRef(async (key: string, index: number) => {
@@ -115,7 +109,6 @@ export const HomeOpenFaceItemModal: React.FunctionComponent<IHomeOpenFaceItemMod
           renderItem={renderItem}
           ListFooterComponent={ListFooterComponent}
           keyExtractor={item => String(item.ofcId)}
-          getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}
           initialNumToRender={10}
         />

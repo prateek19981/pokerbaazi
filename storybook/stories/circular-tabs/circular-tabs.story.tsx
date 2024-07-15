@@ -17,16 +17,16 @@ const TabsBackground = [
 ]
 
 export const CircularTabsStory = () => {
-  const tableTabViewRef = useRef(null)
+  const tableTabViewRef = useRef<any>(null)
 
   const [openTables, setOpenTables] = useState([0])
 
-  const onActiveIndexChange = (index) => {
+  const onActiveIndexChange = (index: number) => {
     console.log('onActiveIndexChange', index)
   }
 
-  const onActiveScreenChange = (index) => {
-    tableTabViewRef.current.setActiveTabIndex(index)
+  const onActiveScreenChange = (index: number) => {
+    tableTabViewRef.current?.setActiveTabIndex(index)
   }
 
   // const handleJoinSimilarTable = (index) => {
@@ -37,7 +37,7 @@ export const CircularTabsStory = () => {
     setOpenTables([...openTables, openTables[openTables.length - 1] + 1])
   }
 
-  const handleCloseTable = (index) => {
+  const handleCloseTable = (index: number) => {
     openTables.splice(index, 1)
     setOpenTables([...openTables])
   }
@@ -83,8 +83,8 @@ export const CircularTabsStory = () => {
     )
   }
 
-  const renderNonScrollableChildren = () => {
-    return (
+  return (
+    <Story isScrollable={false}>
       <CustomTabView
         ref={tableTabViewRef}
         tabsData={openTables}
@@ -93,8 +93,6 @@ export const CircularTabsStory = () => {
         isCircular={true}
         renderTabs={renderTabs}
       />
-    )
-  }
-
-  return <Story renderNonScrollableChildren={renderNonScrollableChildren} />
+    </Story>
+  )
 }

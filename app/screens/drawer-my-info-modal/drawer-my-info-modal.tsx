@@ -55,7 +55,7 @@ const AvatarImageBackground = React.memo((props:AvatarImageBackgroundProps) => {
   <>
     <CustomImage
       source={source}
-      resizeMode={ isExternalImageSelected ? 'stretch' : 'cover' }
+      contentFit={ isExternalImageSelected ? 'stretch' : 'cover' }
       style={ isExternalImageSelected ? styles.SelectedAvatarExternalBG : styles.SelectedAvatarBG}
     />
     {

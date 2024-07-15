@@ -77,7 +77,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     setRewardsTransferInProgress(false)
   }, [])
 
-  const openBottomSheet = useRef((header: string, message: string, imageSource: CustomImageSource = null) => {
+  const openBottomSheet = useRef((header: string, message: string, imageSource: CustomImageSource | null = null) => {
     const dynamicValues = {
       header: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
       message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
@@ -187,14 +187,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     () => (
       <View style={styles.Header}>
         <Animated.View style={[styles.Flex, titleStyle]}>
-          <CustomImage style={styles.HeaderIcon} source={getImage('image_cashier_wallet')} height={35} width={35} />
+          <CustomImage style={styles.HeaderIcon} source={getImage('image_cashier_wallet')} />
           <CustomFastText style={styles.HeaderTitle}>{translate('cashier.title')}</CustomFastText>
         </Animated.View>
-        <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(
-          total,
-          false,
-          true,
-        )}`}</Animated.Text>
+        <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>
+          {`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
+        </Animated.Text>
       </View>
     ),
     [isDark, total],
@@ -205,49 +203,46 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     return [Device.screenHeight - (height + HEADER_HEIGHT), Device.screenHeight - HEADER_HEIGHT]
   }, [commission])
 
-  const renderItem = useCallback(
-    ({ item }) => {
-      switch (item) {
-        case 'BANNERS':
-          return cashierBanners?.length ? (
-            <TinyCarouselReanimated
-              items={cashierBanners}
-              from={'CashierMain'}
-              showHowToPlay={false}
-              showLb={false}
-              paginationStyle={styles.PaginationStyle}
-            />
-          ) : null
-        case 'FTD':
-          return (
-            <Animated.View style={ftdAnimatedStyle}>
-              <FTDBonusTileView />
-            </Animated.View>
-          )
-        case 'PENDING_BONUS':
-          return <PendingBonusSection />
-        case 'OTHER_BALANCE':
-          return (
-            <OtherBalanceSection
-              openLockedAmountModal={openLockedAmountModal}
-              openLockedBonusModal={openLockedBonusModal}
-              openPracticeChipsModal={openPracticeChipsModal}
-            />
-          )
-        case 'OTHER_SECTION':
-          return <OthersSection />
-        case 'FOOTER_IMAGE':
-          return <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
-        case 'TDS_APPLICABLE':
-          return <TDSApplicableItem />
-        case 'LOADING':
-          return <LoaderOthers />
-        default:
-          return null
-      }
-    },
-    [cashierBanners],
-  )
+  const renderItem = useCallback(({ item }) => {
+    switch (item) {
+      case 'BANNERS':
+        return cashierBanners?.length ? (
+          <TinyCarouselReanimated
+            items={cashierBanners}
+            from={'CashierMain'}
+            showHowToPlay={false}
+            showLb={false}
+            paginationStyle={styles.PaginationStyle}
+          />
+        ) : null
+      case 'FTD':
+        return (
+          <Animated.View style={ftdAnimatedStyle}>
+            <FTDBonusTileView />
+          </Animated.View>
+        )
+      case 'PENDING_BONUS':
+        return <PendingBonusSection />
+      case 'OTHER_BALANCE':
+        return (
+          <OtherBalanceSection
+            openLockedAmountModal={openLockedAmountModal}
+            openLockedBonusModal={openLockedBonusModal}
+            openPracticeChipsModal={openPracticeChipsModal}
+          />
+        )
+      case 'OTHER_SECTION':
+        return <OthersSection />
+      case 'FOOTER_IMAGE':
+        return <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
+      case 'TDS_APPLICABLE':
+        return <TDSApplicableItem />
+      case 'LOADING':
+        return <LoaderOthers />
+      default:
+        return null
+    }
+  }, [cashierBanners])
 
   const onAnimate = useRef((_: number, toIndex: number) => {
     if (toIndex === 0) {

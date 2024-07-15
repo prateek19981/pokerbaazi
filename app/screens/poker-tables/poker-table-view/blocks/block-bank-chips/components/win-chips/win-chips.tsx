@@ -64,7 +64,7 @@ const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
     <ReanimatedCustomImage
       style={[styles.WinChip, chipStyle]}
       source={images[ChipType.Default]}
-      resizeMode={'contain'}
+      contentFit={'contain'}
     />
   )
 })

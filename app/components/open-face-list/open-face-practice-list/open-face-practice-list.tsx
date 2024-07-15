@@ -49,13 +49,9 @@ const OpenFacePracticeListComponent: FunctionComponent<IOpenFacePracticeListProp
     }
   }, [practiceInCashConfig, isBalanceInitiallyFetched, totalBalance, ofcGroupPracticeList, listType, showOfc])
 
-  const onItemPress = useRef((item: OFCGameGroupType) => {
-    GameLobbyUtils.onOFCGroupItemPress(item, navigation)
-  }).current
-
   const renderItem = useCallback(({ item }) => {
     return (
-      <OpenFaceItem item={item} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} containerStyle={isSingleItem ? {} : styles.OFCItemContainer} />
+      <OpenFaceItem item={item} onPress={GameLobbyUtils.onOFCGroupItemPress} activeTableCount={openTablesConfigIds ? countOFCOccurrences(openTablesConfigIds, item) : 0} containerStyle={isSingleItem ? {} : styles.OFCItemContainer} />
     )
   }, [ofcGroupPracticeList, isSingleItem])
 
@@ -73,7 +69,7 @@ const OpenFacePracticeListComponent: FunctionComponent<IOpenFacePracticeListProp
     <View style={[styles.SectionContainer, listType === GAME_LIST_TYPE.PRACTICE_GAME && styles.SectionContainerPractice]}>
       <View style={styles.DescriptionContainer}>
         <View style={styles.SectionMainTitleContainer}>
-          <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.PineappleImage} resizeMode={'contain'}/>
+          <CustomImage source={getImage('ofc_pineapple_logo')} style={styles.PineappleImage} contentFit={'contain'}/>
           <CustomFastText style={styles.SectionMainTitle}>{label}</CustomFastText>
         </View>
         <CustomTouchableOpacity style={styles.SectionMainTitleContainer} onPress={onHTPPress}>

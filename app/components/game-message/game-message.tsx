@@ -106,7 +106,7 @@ export const GameMessageComponent = (props: GameMessageProps) => {
       return (
         <CustomTouchableOpacity style={[styles.TitleContainer, titleContainerStyle]} onPress={onTitleComponentPress} hitSlop={styles.HitSlop}>
           <CustomFastText style={[styles.TitleText, titleTextStyle]}>{title}</CustomFastText>
-          {headerImageSource ? <CustomImage source={headerImageSource} style={[styles.HeaderImage, headerImageStyle]} resizeMode={'contain'} /> : null}
+          {headerImageSource ? <CustomImage source={headerImageSource} style={[styles.HeaderImage, headerImageStyle]} contentFit={'contain'} /> : null}
         </CustomTouchableOpacity>
       )
     }
@@ -118,7 +118,7 @@ export const GameMessageComponent = (props: GameMessageProps) => {
     else if (message) {
       return (
         <CustomTouchableOpacity style={[styles.MessageContainer, messageContainerStyle]} onPress={onMessageComponentPress} hitSlop={styles.HitSlop}>
-          {messageImageSource ? <CustomImage source={messageImageSource} style={[styles.MessageImage, messageImageStyle]} resizeMode={'contain'} /> : null}
+          {messageImageSource ? <CustomImage source={messageImageSource} style={[styles.MessageImage, messageImageStyle]} contentFit={'contain'} /> : null}
           <CustomFastText style={[styles.MessageText, messageTextStyle]}>{message}</CustomFastText>
           {showLoader ? <ActivityIndicator color={indicatorColor} size={indicatorSize} /> : null}
         </CustomTouchableOpacity>

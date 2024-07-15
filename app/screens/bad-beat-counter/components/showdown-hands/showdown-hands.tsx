@@ -42,7 +42,7 @@ const BadBeatShowdownHandsComponent: FunctionComponent<BadBeatShowdownHandsProps
 
   return (
       <View style={styles.Container} testID="showdown_hands">
-        <CustomImageBackground style={styles.ImgBackgroundPattern} resizeMode={'cover'} source={images['image_background_pattern']} />
+        <CustomImageBackground style={styles.ImgBackgroundPattern} contentFit={'cover'} source={images['image_background_pattern']} />
         <View style={styles.ShowDownHandsContainer}>
           <Animated.View style={zoomInStyle}>
             <ReanimatedCustomImage style={[styles.TotalHands, rotateStyle]} source={images['image_total_hands_circle']} />

@@ -152,7 +152,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
         </View>
       </Animated.View>
       <ReanimatedCustomImage
-        resizeMode={'cover'}
+        contentFit={'cover'}
         source={myCareerConfig?.headerImageUri ? { uri: myCareerConfig?.headerImageUri } : images['image_background_1']}
         style={[styles.BgImage, headerImageStyle]}
       />

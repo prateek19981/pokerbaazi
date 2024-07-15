@@ -61,7 +61,7 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
 
   return (
     <Animated.View style={[styles.TypesContainer, typesStyle]}>
-      <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={winTypeBackground} />
+      <CustomImage style={styles.TypesBackground} contentFit={'fill'} source={winTypeBackground} />
       <CustomFastText style={styles.Types} numberOfLines={2}>{winTypeText}</CustomFastText>
     </Animated.View>
   )

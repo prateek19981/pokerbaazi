@@ -1,10 +1,10 @@
-import * as React from 'react'
+import React from 'react'
 import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export interface StoryProps {
   children?: React.ReactNode
-  renderNonScrollableChildren?: () => React.ReactNode
+  isScrollable?: boolean
 }
 
 const styles = StyleSheet.create({
@@ -15,10 +15,10 @@ const styles = StyleSheet.create({
 })
 
 export function Story(props: StoryProps) {
-  return (
-    <View style={styles.Container}>
-      {props.children && <ScrollView style={styles.Container}>{props.children}</ScrollView>}
-      {props.renderNonScrollableChildren && props.renderNonScrollableChildren()}
-    </View>
-  )
+
+  const { isScrollable = true } = props
+
+  const Container = isScrollable ? ScrollView : View
+
+  return <Container style={styles.Container}>{props.children}</Container>
 }

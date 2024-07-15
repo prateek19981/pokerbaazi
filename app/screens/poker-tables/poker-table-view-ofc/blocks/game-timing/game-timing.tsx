@@ -1,18 +1,21 @@
+import { colors } from '@theme'
 import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, MutableRefObject, Ref } from 'react'
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { AppState, AppStateStatus, TextInput, TextInputProps, View } from 'react-native'
-import { styles, TIMING_CUTOFF } from './game-timing.styles'
-import { UseGamePoints } from '../../import/use-game-points'
-import { CustomLottieView, CustomLottieViewRef } from '@components'
+import { AppState, AppStateStatus, TextInputProps, View } from 'react-native'
+import Reanimated, { SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+import { CustomReanimatedTextInput, CustomLottieView, CustomLottieViewRef } from '@components'
 import { Device } from '@utils'
 import { Lotties } from '@assets'
+
+import { UseGamePoints } from '../../import/use-game-points'
 import { GamePoint } from '../common/common'
+import { styles, TIMING_CUTOFF } from './game-timing.styles'
 
 const MOVE_DURATION = 250
 
 export interface GameTimingsComponentProps {
   position?: GamePoint
-  blocksNotInitialized: Animated.SharedValue<boolean>
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export interface GameTimingsComponentRef {
@@ -27,7 +30,6 @@ const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
 const cutoffStyle = { height: TIMING_CUTOFF }
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const GameTimingsComponent = memo(
   forwardRef((props: GameTimingsComponentProps, ref: ForwardedRef<GameTimingsComponentRef>) => {
@@ -39,8 +41,8 @@ export const GameTimingsComponent = memo(
     const visibilityRef = useRef(false)
 
     const timerText = useSharedValue('', true)
-    const positionX = useSharedValue(position.x)
-    const positionY = useSharedValue(position.y)
+    const positionX = useSharedValue(position.x, true)
+    const positionY = useSharedValue(position.y, true)
     const timestampRef = useRef(null)
 
     const stopLottieTimer = useRef(() => {
@@ -168,13 +170,13 @@ export const GameTimingsComponent = memo(
     }, [])
 
     return (
-      <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
+      <Reanimated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
         <View style={[styles.Overflow, cutoffStyle]}>
-          <AnimatedTextInput
+          <CustomReanimatedTextInput
             style={styles.AmountTextInput}
             animatedProps={textAnimatedProps}
             editable={false}
-            underlineColorAndroid={null}
+            underlineColorAndroid={colors.palette.transparent}
           />
           <CustomLottieView
             style={styles.SpinnerLottie}
@@ -185,14 +187,14 @@ export const GameTimingsComponent = memo(
             resizeMode={'contain'}
           />
         </View>
-      </Animated.View>
+      </Reanimated.View>
     )
   }),
 )
 export interface GameTimingsProps {
   ref?: Ref<GameTimingsRef>
   points: UseGamePoints
-  blocksNotInitialized: Animated.SharedValue<boolean>
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export interface GameTimingsRef {

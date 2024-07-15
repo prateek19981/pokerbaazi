@@ -23,13 +23,14 @@ interface DialogWithViewMessageItem {
   descriptionStyle?: any
 }
 
-interface DialogWithViewProps {
+export interface DialogWithViewProps {
+  id: string
   header: string
   message?: string | DialogWithViewMessageItem[]
   status: string
   note?: string
   buttons?: any
-  remove: any
+  remove?: any
   style?: any
   renderCustomView: any
 }
@@ -47,7 +48,7 @@ const getInfoIcon = (status) => {
   }
 }
 
-export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (props) => {
+export const DialogWithView = (props: DialogWithViewProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

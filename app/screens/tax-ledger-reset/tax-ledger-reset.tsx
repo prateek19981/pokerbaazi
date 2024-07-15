@@ -112,7 +112,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
   const scrollViewRef = useRef()
 
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
-  const scrollPosition = useSharedValue(0)
+  const scrollPosition = useSharedValue(0, true)
 
   const [showEmail, setShowEmail] = useState(false)
   const [isRenderedEmailDialog, setIsRenderedEmailDialog] = useState(false)

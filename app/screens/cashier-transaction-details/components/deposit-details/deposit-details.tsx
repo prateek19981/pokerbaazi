@@ -17,7 +17,7 @@ import {
   isTransactionSuccess,
   shouldFetchTransactionStatus,
 } from '@constants'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useTheme } from '@theme'
 import { getDateDiffInMilliseconds } from '@utils'
 import React, { useEffect, useRef, useState } from 'react'

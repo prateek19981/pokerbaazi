@@ -42,7 +42,7 @@ export const PersonalisedTargetCompletedMilestone = (props: PersonalisedTargetCo
             !isClaimable
               ? (<View style={styles.ClaimedMilestoneContainer}>
                 <CustomText style={styles.ClaimedText}>{`CLAIMED`}</CustomText>
-                <CustomImage source={images['image_claimed_milestone_icon']} style={styles.ClaimedMilestoneIcon} resizeMode={'cover'} />
+                <CustomImage source={images['image_claimed_milestone_icon']} style={styles.ClaimedMilestoneIcon} contentFit={'cover'} />
               </View>)
               : (
                 <>

@@ -28,9 +28,9 @@ export const WithdrawRevertedAnimation = React.memo((props: RevertedAnimationPro
 
   const { showWithdrawRevertedAnimation, cashierTransactionListItemData, transaction, transactionType, feeType, status, setShowWithdrawRevertedAnimationId } = props
 
-  const blurBackgroundOpacity = useSharedValue(0)
-  const revertedImageScale = useSharedValue(0)
-  const revertedItemopacity = useSharedValue(0)
+  const blurBackgroundOpacity = useSharedValue(0, true)
+  const revertedImageScale = useSharedValue(0, true)
+  const revertedItemopacity = useSharedValue(0, true)
 
   const blurBackgroundAnimatedStyle = useAnimatedStyle(() => {
     return {

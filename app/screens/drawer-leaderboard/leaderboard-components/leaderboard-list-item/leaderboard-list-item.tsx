@@ -168,7 +168,7 @@ export const LeaderboardListItem = ({ item, listType, promotionType, selectedPro
   const store = useStores()
   const { filteredStakes } = store.LeaderboardStore
 
-  const position = useSharedValue(150)
+  const position = useSharedValue(150, true)
 
   const navigation = useNavigation()
   const {
@@ -331,7 +331,7 @@ export const LeaderboardListItem = ({ item, listType, promotionType, selectedPro
           <View style={styles.RupeeContainer}>
             <CustomText style={styles.RupeeText}>{`\u20B9 `}</CustomText>
           </View>
-          <CustomImage source={images['image_gold_person']} resizeMode='contain' height={12} width={20}/>
+          <CustomImage source={images['image_gold_person']} contentFit={'contain'} height={12} width={20}/>
           <CustomText style={styles.PaidPlacesText}>{paidPlaces}</CustomText>
         </CustomLinearGradient>
 

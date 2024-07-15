@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
 
   Amount: {
     flex: 1,
+    padding: 0,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,

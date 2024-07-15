@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, FilterButton, ScreenHeader } from '@components'
@@ -17,15 +16,11 @@ import { makeStyles } from './home-cash-games-item-modal.styles'
 interface CashGamesModalProps {
   route: {
     params: {
-      item?: CashGameGroupType
+      item: CashGameGroupType
       gameType?: number
     }
   }
 }
-
-const ITEM_HEIGHT = 65
-
-const getItemLayout = (_data: CashGameTableType[], index: number) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
@@ -36,11 +31,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { flashGameList } = store.HomeCashGamesGroupsStore
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
 
-  const flashItem = flashGameList?.find((flashItem) => {
+  const flashItem = flashGameList?.find((flashItem: CashGameTableType) => {
     return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
   })
 
-  const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -48,7 +42,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const buttonsRef = useRef(CASH_TABLES_FILTERS.map(() => null)).current
+  const buttonsRef = useRef<any[]>(CASH_TABLES_FILTERS.map(() => null)).current
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
@@ -79,7 +73,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [])
 
   const onItemPress = useCallback((item: CashGameTableType) => {
-    GameLobbyUtils.onCashGameItemPress(item, navigation, store, gameTitle, listType)
+    GameLobbyUtils.onCashGameItemPress(item, gameTitle, listType)
   }, [gameTitle, listType])
 
   const onFilterButtonPress = useRef(async (key: string, index: number) => {
@@ -116,12 +110,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </CustomText>
   ), [filteredList])
 
-  const TitleComponent = useMemo(() => (
-    <View style={styles.CenterComponent}>
-      <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
-    </View>
-  ), [gameTitle])
-
   const ListEmptyComponent = useMemo(() => (
     <View style={styles.EmptyList}>
       <CustomText style={styles.TextCaption}>
@@ -133,7 +121,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const ListHeaderComponent = useMemo(() => {
     if (flashItem) {
       const onPress = () => {
-        GameLobbyUtils.onCashItemPress(flashItem, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
+        GameLobbyUtils.onCashItemPress(flashItem, GAME_LIST_TYPE.ZOOM_GAME, '')
       }
 
       return (
@@ -164,7 +152,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           ListFooterComponent={ListFooterComponent}
           keyExtractor={item => String(item.id)}
           extraData={item}
-          getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}
           initialNumToRender={10}
         />
@@ -230,7 +217,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader rightComponent={RightComponent} centerComponent={TitleComponent} containerStyle={styles.HeaderContainer} />
+      <ScreenHeader rightComponent={RightComponent} title={gameTitle} containerStyle={styles.HeaderContainer} titleStyle={styles.CenterComponentText}/>
       {ModalHeader}
       <QuickJoin item={item} />
       {TableListing}

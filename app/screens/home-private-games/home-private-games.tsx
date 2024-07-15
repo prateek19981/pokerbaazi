@@ -55,7 +55,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<any>(null)
   const { isFailed, list, maxTableCount } = store.HomePrivateGamesStore
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -93,7 +93,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     }
   }).current
 
-  const show = useRef((id) => {
+  const show = useRef((id: number) => {
     self.id = id
     Alert.alert(
       translate(`privateTable.deletePrivateTableTitle`),
@@ -113,7 +113,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     )
   }).current
 
-  const navigateToTableNavigator = (item?) => {
+  const navigateToTableNavigator = (item? : any) => {
     navigation.navigate('PokerTableMain', {
       openTableIds: [item && {
         id: item.id,
@@ -175,8 +175,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   }, [])
 
   const renderListItem = ({ item }) => {
-    const onPress = async () => {
-      await handleJoinPrivateTable(item.inviteCode)
+    const onPress = () => {
+      handleJoinPrivateTable(item.inviteCode)
     }
 
     return (
@@ -210,7 +210,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           key={`key-${index}`}
           style={styles.DropDownItem}
           onPress={async () => {
-            await tooltipRef.current.toggleTooltip()
+            await tooltipRef.current?.toggleTooltip()
             navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
           }}
         >
@@ -292,7 +292,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
               bounces={true}
               maxToRenderPerBatch={20}
               overScrollMode={'always'}
-              keyExtractor={(item, index) => `${index}`}
+              keyExtractor={(_, index) => `${index}`}
               ListHeaderComponent={<View style={styles.MarginHelper} />}
               refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTableList} />}
               ListEmptyComponent={getEmptyComponent}

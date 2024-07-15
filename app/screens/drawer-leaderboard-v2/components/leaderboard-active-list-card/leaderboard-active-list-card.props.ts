@@ -1,14 +1,14 @@
 export interface LeaderboardActiveListCardProps {
   title: string
   tooltipText: string
-  winnings?: number
-  coins?: number
+  winnings: number
+  coins: number
   prizePool: number
   endsIn: string
   stakeGroup: string
-  rank?: number
+  rank: number
   interval: string
-  paidPlaces?: number
+  paidPlaces: number
   onPress: () => void
   tooltipVisible?: boolean
 }

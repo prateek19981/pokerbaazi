@@ -12,9 +12,9 @@ import { REWARD_STATUS } from './ofc-promotion-screen'
 const AnimatedSvg = Animated.createAnimatedComponent(CustomSvg.Svg)
 
 export const VerticalProgressBar = ({ item, index, lastIndex, vProgressPercentage }) => {
-  const animatedGreen1Height = useSharedValue('0%')
-  const arrowPos = useSharedValue(-5)
-  const scale = useSharedValue(1)
+  const animatedGreen1Height = useSharedValue('0%', true)
+  const arrowPos = useSharedValue(-5, true)
+  const scale = useSharedValue(1, true)
   const styles = makeStyles(colors)
 
   const animatedGreen1ProgressStyle = useAnimatedStyle(() => {

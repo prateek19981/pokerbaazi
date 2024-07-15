@@ -43,7 +43,7 @@ export const PersonalisedTargetInProgressMilestone = (props: PersonalisedTargetI
           <View style={styles.ProgressContentContainer}>
             <CustomText style={styles.EarnText}>
               {`${fixedToDecimal(progress, 2, true)}% completed. Earn `}
-              <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+              <CustomImage contentFit={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
               <CustomText style={styles.InProgressMoreCoinText}>
                 {` ${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
               </CustomText>

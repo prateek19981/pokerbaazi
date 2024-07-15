@@ -3,7 +3,7 @@ import { Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomText, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
+import { CustomFastText, CardView, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
 import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, FlatList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -57,7 +57,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         onPress={() => handleNavigate(item)}>
         <View style={styles.LabelContainer}>
           <Icon color={colors.inverseBlackWhiteColor} name={item.iconName} size={20} />
-          <CustomText style={styles.Label}>{item.title}</CustomText>
+          <CustomFastText style={styles.Label}>{item.title}</CustomFastText>
         </View>
         <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.black}/>
       </CustomTouchableOpacity>
@@ -92,7 +92,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
             })
           }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
+          <CustomFastText style={styles.LabelNeedHelp}>Chat with us</CustomFastText>
         </CustomTouchableOpacity>
       </CardView>
     </View>

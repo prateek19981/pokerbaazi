@@ -41,9 +41,9 @@ export const GameDealer = forwardRef((props: GameDealerProps, ref: ForwardedRef<
   const containerRef = useRef(null)
   const imageSource = images['image_dealer_button']
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
 
   const positionValueRef = useRef<GamePoint>(position)
   const visibilityValueRef = useRef<boolean>(visibility)
@@ -113,7 +113,7 @@ export const GameDealer = forwardRef((props: GameDealerProps, ref: ForwardedRef<
 
   return (
     <Animated.View style={[styles.Container, style, containerStyle]} ref={containerRef}>
-      {imageSource && <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} />}
+      {imageSource && <CustomImage style={styles.Backer} contentFit={'contain'} source={imageSource} />}
     </Animated.View>
   )
 

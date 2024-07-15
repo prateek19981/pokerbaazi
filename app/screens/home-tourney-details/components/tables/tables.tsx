@@ -37,7 +37,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const { openTable, tourneyDetails } = props
   const { tableList, isLoading, status, remainingPlayers } = tourneyDetails || {}
 
-  const activeTableListLength = tableList?.filter((table) => table.status !== 0)?.length || 0
+  const activeTableListLength = tableList?.filter((table: { status: number }) => table.status !== 0)?.length || 0
   const tableListCount = convertNumberToCommasKLC(activeTableListLength, false, true, true, false)
   const contents: ContentObject[] = [
     { value: tableListCount, label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle }
@@ -59,29 +59,26 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const opacity = isEmptyTable ? 0.5 : 1
 
     return (
-      <CustomShadowedView style={styles.ItemContainer}>
-        <CustomTouchableOpacity
-          disabled={isEmptyTable}
-          style={[styles.ItemContentContainer, { opacity }]}
-          onPress={() => openTable(item.tableId)}>
-          {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
-          <View style={styles.FirstItemOfRow}>
-            <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
-              <CustomText style={styles.FirstItemOfRowText}># {tableNumber}</CustomText>
-            </CustomImageBackground>
-          </View>
-          <View style={styles.SecondItemOfRow}>
-            <CustomImage width={14} height={14} style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players}/>
-            <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
-          </View>
-          <View style={styles.ThirdItemOfRow}>
-            <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} />
-            <CustomText style={styles.ThirdItemOfRowText}>
-              {minStake}/{maxStake}
-            </CustomText>
-          </View>
-        </CustomTouchableOpacity>
-      </CustomShadowedView>
+      <CustomTouchableOpacity disabled={isEmptyTable} style={styles.ItemContainer} onPress={() => openTable(item.tableId)}>
+        <CustomShadowedView style={[styles.ItemContentContainer, {opacity}]}>
+        {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
+        <View style={styles.FirstItemOfRow}>
+          <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
+            <CustomText style={styles.FirstItemOfRowText}># {tableNumber}</CustomText>
+          </CustomImageBackground>
+        </View>
+        <View style={styles.SecondItemOfRow}>
+          <CustomImage width={14} height={14} style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players}/>
+          <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
+        </View>
+        <View style={styles.ThirdItemOfRow}>
+          <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} />
+          <CustomText style={styles.ThirdItemOfRowText}>
+            {minStake}/{maxStake}
+          </CustomText>
+        </View>
+        </CustomShadowedView>
+      </CustomTouchableOpacity>
     )
   }, [isDark])
 
@@ -124,7 +121,6 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
                   detail={'There are no tables available yet'}
                   lottieSource={images['image_no_results']}
                   actionText={''}
-                  onPress={null}
                   isLottie={false}
                   isImage={true}
                 />

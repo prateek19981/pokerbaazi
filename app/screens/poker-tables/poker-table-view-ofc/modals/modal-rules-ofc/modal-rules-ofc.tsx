@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { CustomPressable, CustomText, ModalType, SwipeModal } from '@components'
 
@@ -99,7 +99,7 @@ export const ModalRulesOFC = memo(forwardRef((_, ref: Ref<ModalRulesOFCRef>) => 
         inOutAnimation={ModalAnimation.SLIDE}
       >
         <View style={styles.Header}>
-          <Text style={styles.HeaderText}>{translate('ofc.ofcRules')}</Text>
+          <CustomText style={styles.HeaderText}>{translate('ofc.ofcRules')}</CustomText>
         </View>
         {Tabs}
         {TabContent}

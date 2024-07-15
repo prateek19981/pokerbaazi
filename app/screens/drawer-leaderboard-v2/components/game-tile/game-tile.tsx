@@ -23,12 +23,8 @@ export const GameTile: React.FC<GameTileProps> = ({
   }
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity
-        style={[styles.Container, { backgroundColor: secondaryColor }]}
-        onPress={onPress}
-        disabled={id !== GAME_TILES.LEADERBOARDS && !isAnyLeaderboardActive}
-      >
+    <CustomTouchableOpacity onPress={onPress} disabled={id !== GAME_TILES.LEADERBOARDS && !isAnyLeaderboardActive}>
+      <CustomShadowedView style={[styles.Container, { backgroundColor: secondaryColor }]}>
         <View style={styles.LeftContainer}>
           <CustomText style={[styles.Title, { color: primaryColor }]}>{title}</CustomText>
           <View style={styles.LifetimeWinnings}>
@@ -43,8 +39,8 @@ export const GameTile: React.FC<GameTileProps> = ({
             )}
           </View>
         </View>
-        <CustomImage style={styles.Image} source={image} resizeMode={'stretch'} />
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+        <CustomImage style={styles.Image} source={image} contentFit={'fill'} />
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }

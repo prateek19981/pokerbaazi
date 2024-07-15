@@ -48,13 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 12,
     borderRadius: 8,
-    // flexDirection: 'row',
-    // justifyContent: 'space-between',
-    // alignItems: 'center',
-    // paddingVertical: 12,
-    // overflow: 'visible',
-    // paddingRight: 15,
-    // borderWidth: 1
   } as ViewStyle,
 
   Flex: {
@@ -223,19 +216,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.9,
     width: 20,
     height: 20,
-  } as ViewStyle,
+  } as ImageStyle,
 
   TicketAlignment: {
     marginTop: -3,
     marginLeft: 5,
     marginRight: 5
-  } as ViewStyle,
+  } as ImageStyle,
 
   PlayerIcon: {
     width: 14,
     height: 14,
     marginRight: 4
-  } as ViewStyle,
+  } as ImageStyle,
 
   SpeedIcon: {
     width: 14,
@@ -246,7 +239,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CashIcon: {
     width: 16,
     height: 16,
-  } as ViewStyle,
+  } as ImageStyle,
 
   ContentValue: {
     fontSize: 18,

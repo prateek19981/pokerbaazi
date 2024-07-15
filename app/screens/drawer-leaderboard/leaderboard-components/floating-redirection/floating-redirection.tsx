@@ -28,7 +28,7 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
-  const right = useSharedValue(120)
+  const right = useSharedValue(120, true)
   const onPress = () => {
     if (type === 'cash') {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute, goBackParams })

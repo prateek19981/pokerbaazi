@@ -1,8 +1,8 @@
 import React, { useCallback } from 'react'
-import { TextStyle, View, ViewStyle } from 'react-native'
+import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
 import Animated from 'react-native-reanimated'
 
-import { CustomImage, CustomImageStyle, CustomText } from '@components'
+import { CustomImage, CustomText } from '@components'
 import { images } from '@utils'
 
 import { styles } from './app-logo.styles'
@@ -11,7 +11,7 @@ interface AppLogoProps {
   pbIcon? : 'normal' | 'white' | 'black'
   animated? : boolean
   showSubTitle? : boolean
-  logoStyle? : CustomImageStyle
+  logoStyle? : ImageStyle
   subTitleStyle? : TextStyle
   containerStyle? : ViewStyle | ViewStyle[]
 }

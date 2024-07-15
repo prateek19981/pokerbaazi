@@ -1,5 +1,5 @@
 import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { fonts, getShadowStyle } from '@theme'
 
 export const CARD_HEIGHT = 84
 export const CARD_HEIGHT_WITH_FOOTER = 116
@@ -10,11 +10,7 @@ export const CARD_BORDER_RADIUS = 16
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ShadowContainer: {
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.025,
+    ...getShadowStyle(4)
   } as ViewStyle,
 
   Container: {

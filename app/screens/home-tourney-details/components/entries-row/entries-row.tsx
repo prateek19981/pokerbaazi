@@ -160,12 +160,12 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   }
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity
-        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout, isCurrentUser && styles.ListFooterContainer]}
-        onLongPress={showTableIcon ? onTablePress : onRowPress}
-        onPress={onRowPress}
-      >
+
+    <CustomTouchableOpacity
+      onLongPress={showTableIcon ? onTablePress : onRowPress}
+      onPress={onRowPress}
+    >
+      <CustomShadowedView style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout, isCurrentUser && styles.ListFooterContainer]}>
         {isCurrentUser
           ? <LinearGradient
               colors={linearGradientPropsCurrentUser.colors}
@@ -188,7 +188,7 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
           userName={item.userName || ''}
         />
         {!showTableIcon ? <View style={[styles.Badge, (!userPrize && isBusted) && styles.BustedBadge]} /> : null}
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }

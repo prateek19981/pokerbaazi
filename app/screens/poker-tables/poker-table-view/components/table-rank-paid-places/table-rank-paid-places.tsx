@@ -48,7 +48,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
       }
       <View style={styles.RankAndTotalPaid}>
         <CustomFastText style={styles.RankAndTotalPaidText}>{`Rank `}</CustomFastText>
-        <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
+        <CustomImage style={styles.RankIcon} source={images['show_rank']} contentFit={'contain'} />
         <CustomFastText style={styles.Rank}>{leaderboardData.rank}</CustomFastText>
         {leaderboardData.paid ? <CustomFastText style={styles.RankAndTotalPaidText}>{leaderboardData.paid}</CustomFastText> : null}
       </View>

@@ -9,7 +9,7 @@ import { AnimationType, ButtonType } from './custom-pressable'
 
 export interface CustomTouchableProps {
   debounceDelay?: number
-  style?: ViewStyle | ViewStyle[]
+  style?: ViewStyle | (ViewStyle | undefined | false)[]
   containerStyle?: ViewStyle | ViewStyle[]
   animated?: boolean
   animationType?: AnimationType
@@ -62,7 +62,7 @@ const ReanimatedCustomTouchable = forwardRef((props:CustomTouchableProps, ref:Fo
   const TimingInConfig = { duration: pressInDuration }
   const TimingOutConfig = { duration: pressOutDuration }
 
-  const animatedButtonScale = useSharedValue(1)
+  const animatedButtonScale = useSharedValue(1, true)
 
   const onCustomPressIn = useRef(() => {
     animatedButtonScale.value = withTiming(pressInScale, TimingInConfig)
@@ -96,8 +96,8 @@ const RNAnimatedCustomTouchable = forwardRef((props:CustomTouchableProps, ref:Fo
     style,
     containerStyle,
     onPress,
-    pressInDuration = 200,
-    pressOutDuration = 200,
+    pressInDuration = 100,
+    pressOutDuration = 100,
     pressInScale = 0.92,
     pressOutScale = 1,
     onPressIn,
@@ -138,16 +138,18 @@ const RNAnimatedCustomTouchable = forwardRef((props:CustomTouchableProps, ref:Fo
   ).current
 
   return (
-    <AnimatedTouchable
-      ref={ref as any}
-      style={[animatedScaleStyle, styles.Container, cardView && styles.ContainerWithShadow, style]}
-      containerStyle={containerStyle}
-      onPressIn={onCustomPressIn}
-      onPressOut={onCustomPressOut}
-      onPress={onPress}
-      activeOpacity={1}
-      {...rest}
-    />
+    <Animated.View style={animatedScaleStyle}>
+      <TouchableOpacity
+        ref={ref as any}
+        style={[styles.Container, cardView && styles.ContainerWithShadow, style]}
+        containerStyle={containerStyle}
+        onPressIn={onCustomPressIn}
+        onPressOut={onCustomPressOut}
+        onPress={onPress}
+        activeOpacity={1}
+        {...rest}
+      />
+    </Animated.View>
   )
 })
 

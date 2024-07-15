@@ -1,6 +1,7 @@
 import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import { autorun } from 'mobx'
 
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
@@ -44,14 +45,14 @@ interface PokerTableViewProps {
 
 const PERIMETER_POINTS_COUNT = 100
 
-const TableDebugButtons = ({ points, blocks, modals, table }) => {
+const TableDebugButtons = observer(({ points, blocks, modals, table } : any) => {
   const store = useStores()
   const tests = useGameTests(points, blocks, modals, table)
   if (store.DebuggerStore.gameTableDebugEnabled) {
     return tests.renderButtons()
   }
   return null
-}
+})
 
 export const PokerTableView = memo((props: PokerTableViewProps) => {
 
@@ -68,8 +69,8 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const blocks = useGameBlocks(table, points, modals, sharedComponents)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   const appStateRef = useRef(AppState.currentState)
-  const appMinimizeTime = useRef(null)
-  const appMaximizeTime = useRef(null)
+  const appMinimizeTime = useRef<number>(0)
+  const appMaximizeTime = useRef<number>(0)
   const isEventSent = useRef(false)
 
   const trackTableOpened = useCallback(() => {
@@ -498,7 +499,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
           ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
           source={tableDesks['classic']}
           style={styles.TableBackground}
-          resizeMode={'contain'}
+          contentFit={'contain'}
         />
 
         {blocks.renderBlocks()}

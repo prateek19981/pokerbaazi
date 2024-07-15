@@ -1,9 +1,8 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { BlockCardSize } from '../block-open-cards/block-card'
 import { styles as cardStyles } from '../block-open-cards/block-card.styles'
 import { colors } from '@theme'
-import { CustomImageStyle } from '@components'
 
 export const size = BlockCardSize.Larger
 const initialLeft = 1.65 * cardStyles[size].width
@@ -41,7 +40,7 @@ export const styles = StyleSheet.create({
     height: '100%',
     position: 'absolute',
     zIndex: -1,
-  } as CustomImageStyle,
+  } as ImageStyle,
 
   CardBack: {
     width: '200%',
@@ -52,6 +51,6 @@ export const styles = StyleSheet.create({
 
   Rabbit: {
     position: 'absolute',
-  } as CustomImageStyle,
+  } as ImageStyle,
 
 })

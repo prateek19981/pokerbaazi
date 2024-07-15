@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useStores } from '@models'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useTheme } from '@theme'
 import { View } from 'react-native'
 import CopyIcon from './assets/copy-icon.svg'

@@ -1,15 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import {
-  AnimationType,
-  CustomImage, CustomShadowedView,
-  CustomText,
-  CustomTouchable,
-  CustomTouchableOpacity,
-  LinearGradientProgress,
-  Tooltip,
-} from '@components'
+import { AnimationType, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, LinearGradientProgress, Tooltip } from '@components'
 import { convertNumberToCommasKLC, Device, getSplitDateTime, images } from '@utils'
 import { useTheme } from '@theme'
 import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
@@ -102,13 +94,12 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const buyInAmount = `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`
 
   return (
-    <CustomShadowedView>
-      <Container
-        useRn={true}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        onPress={() => onPress(tourney)}
-        style={styles.Container}
-      >
+    <Container
+      onPress={() => onPress(tourney)}
+      useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+    >
+      <CustomShadowedView style={styles.Container}>
         <GameTypeBadge gameId={gameId} styles={styles}/>
         <View style={styles.UserInfoContainer}>
           <View style={styles.CenterSpacedRow}>
@@ -153,10 +144,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
             <View style={[styles.IconRowWrapper, styles.FirstPrizeContainer]}>
               {toolTip(() => (
                 <View style={styles.Row}>
-                  <CustomImage
-                    style={styles.PlayerIcon}
-                    source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
-                  />
+                  <CustomImage style={styles.PlayerIcon} source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']} />
                   <CustomText style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
                 </View>
               ), {
@@ -169,16 +157,11 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
               {toolTip(() => {
                 return (<View style={styles.Row}>
                   {blindIncrementInterval < 5 && blindIncrementInterval > 0 && (
-                    <CustomImage
-                      style={styles.SpeedIcon}
-                      source={images['image_sng_turbo_speed']}
-                    />
+                    <CustomImage style={styles.SpeedIcon} source={images['image_sng_turbo_speed']} />
                   )}
                   <CustomImage
                     style={styles.SpeedIcon}
-                    source={
-                      images[blindIncrementInterval >= 7 || blindIncrementInterval === 0 ? 'image_sng_regular_speed' : 'image_sng_turbo_speed']
-                    }
+                    source={images[blindIncrementInterval >= 7 || blindIncrementInterval === 0 ? 'image_sng_regular_speed' : 'image_sng_turbo_speed']}
                   />
                 </View>)
               }, {
@@ -202,8 +185,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
             </View>
             : null}
         </View>
-      </Container>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </Container>
   )
 }
 

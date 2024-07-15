@@ -1,9 +1,9 @@
 import React, { observer } from 'mobx-react-lite'
 import { FunctionComponent, Fragment } from 'react'
-import { View, Text, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { EXTRA_TAB_WIDTH, GLOWING_TAB_HEIGHT, styles, TAB_HEIGHT, TAB_WIDTH } from './custom-animated-tab.styles'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomFastText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { animateTiming, Device, images } from '@utils'
 
@@ -19,8 +19,8 @@ interface CustomAnimatedTabsProps {
 
 export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = observer((props) => {
   const { tabs, onPress, selectedTab, containerStyle } = props
-  const sliderLeftRight = useSharedValue(0)
-  const activeGlowingTab = useSharedValue(0)
+  const sliderLeftRight = useSharedValue(0, true)
+  const activeGlowingTab = useSharedValue(0, true)
 
   const SlideLeftRight = useAnimatedStyle(() => {
     return {
@@ -54,9 +54,9 @@ export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = ob
             <Fragment key={item.id}>
               <CustomTouchableOpacity onPress={() => handleTabShifting(index, item.id)} activeOpacity={1} style={styles.Tab}>
                 <View style={styles.TabTitleContainer}>
-                  <Text style={[styles.TabTitle, { color: selectedTab === item.id ? colors.palette.yellowE31 : colors.palette.greyD3D }]}>
+                  <CustomFastText style={[styles.TabTitle, { color: selectedTab === item.id ? colors.palette.yellowE31 : colors.palette.greyD3D }]}>
                     {item.title}
-                  </Text>
+                  </CustomFastText>
                 </View>
               </CustomTouchableOpacity>
               <Animated.View
@@ -68,7 +68,7 @@ export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = ob
                   ActiveGlowingTab,
                 ]}
               >
-                <CustomImage style={styles.GlowingTabImage} source={images['image_glowing_tab']} resizeMode={'contain'} />
+                <CustomImage style={styles.GlowingTabImage} source={images['image_glowing_tab']} contentFit={'contain'} />
               </Animated.View>
               <Animated.View
                 style={[
@@ -80,7 +80,7 @@ export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = ob
                   InActiveGlowingTab,
                 ]}
               >
-                <CustomImage style={styles.GlowingTabImage} source={images['image_glowing_tab']} resizeMode={'contain'} />
+                <CustomImage style={styles.GlowingTabImage} source={images['image_glowing_tab']} contentFit={'contain'} />
               </Animated.View>
             </Fragment>
           )

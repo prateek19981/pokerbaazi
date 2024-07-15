@@ -13,17 +13,17 @@ interface BadBeatListEmptyComponentProps {
 export const BadBeatListEmptyComponent = memo((props: BadBeatListEmptyComponentProps) => {
   const { selectedBadBeatType, onPressPlayNowButton } = props
   return (
-      <GenericErrorLottie
-        lottieSource={images[selectedBadBeatType === 'given' ? 'image_no_bad_beat_given' : 'image_no_bad_beat_received']}
-        containerStyle={styles.EmptyListComponent}
-        detail={translate(selectedBadBeatType === 'given' ? `badBeatCounter.noGivenBadBeats` : `badBeatCounter.noReceivedBadBeats`)}
-        errorDetailStyle={styles.ErrorDetail}
-        isLottie={false}
-        isImage={true}
-        buttonStyle={styles.Button}
-        actionText={translate("badBeatCounter.playNow")}
-        actionTextStyle={styles.ButtonText}
-        onPress={onPressPlayNowButton}
-      />
+    <GenericErrorLottie
+      lottieSource={images[selectedBadBeatType === 'given' ? 'image_no_bad_beat_given' : 'image_no_bad_beat_received']}
+      containerStyle={styles.EmptyListComponent}
+      detail={translate(selectedBadBeatType === 'given' ? `badBeatCounter.noGivenBadBeats` : `badBeatCounter.noReceivedBadBeats`)}
+      errorDetailStyle={styles.ErrorDetail}
+      isLottie={false}
+      isImage={true}
+      buttonStyle={styles.Button}
+      actionText={translate("badBeatCounter.playNow")}
+      actionTextStyle={styles.ButtonText}
+      onPress={onPressPlayNowButton}
+    />
   )
 })

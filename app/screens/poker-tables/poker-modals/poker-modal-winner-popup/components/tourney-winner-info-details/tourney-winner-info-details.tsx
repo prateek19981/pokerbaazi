@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 
 import { TourneyWinnerInfoDetailsProps } from './tourney-winner-info-details.props'
-import { CustomText, IconAvatar } from '@components'
+import { CustomImage, CustomText, IconAvatar } from '@components'
 import { styles } from './tourney-winner-info-details.styles'
 import { Image, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -12,7 +12,7 @@ const TourneyWinnerInfoDetailsComponent: FunctionComponent<TourneyWinnerInfoDeta
 
   return (
     <View style={styles.TourneyWinnerInfoDetails}>
-      {subHeaderText && <Image style={styles.WinnerInfoBackground} source={infoImage} />}
+      {subHeaderText && <CustomImage style={styles.WinnerInfoBackground} source={infoImage} contentFit={'contain'}/>}
       <View style={[styles.TourneyWinnerContainer, !subHeaderText && styles.TourneyBustOut, tourneyDetailsStyle]}>
         {!!subHeaderText && <CustomText style={[styles.SubHeaderText, subHeaderTextStyle]}>
           {subHeaderText}

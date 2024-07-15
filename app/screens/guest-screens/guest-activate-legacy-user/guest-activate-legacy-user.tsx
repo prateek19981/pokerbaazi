@@ -139,13 +139,13 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
       {/* {!loadingInit && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>} */}
       <Container style={styles.KeyboardContainer} behavior={'padding'}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
-        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_bg')} style={styles.Infographic} />
-        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_left')} style={styles.InfographicLeft} />
-        <CustomImage resizeMode={'contain'} source={getImage('login_infographic_right')} style={styles.InfographicRight} />
+        <CustomImage contentFit={'contain'} source={getImage('login_infographic_bg')} style={styles.Infographic} />
+        <CustomImage contentFit={'contain'} source={getImage('login_infographic_left')} style={styles.InfographicLeft} />
+        <CustomImage contentFit={'contain'} source={getImage('login_infographic_right')} style={styles.InfographicRight} />
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
-              <CustomImage resizeMode={'contain'} source={getImage('mobile_otp_infographic')} style={styles.TitleImage} />
+              <CustomImage contentFit={'contain'} source={getImage('mobile_otp_infographic')} style={styles.TitleImage} />
               <Reanimated.View style={[styles.TitleContainer, imageLogoStyle]}>
                 <CustomFastText style={styles.TitleText}>Add Mobile Number</CustomFastText>
                 <CustomFastText numberOfLines={2} style={styles.SubTitleText}>Fast, secure login and enhanced data safety</CustomFastText>

@@ -192,10 +192,10 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     itemsList: items,
   }).current
 
-  const circularProgressRef = useRef(null)
-  const buyInRef = useRef(null)
-  const sliderRef = useRef(null)
-  const messageCode = useRef(0)
+  const circularProgressRef = useRef<any>(null)
+  const buyInRef = useRef<any>(null)
+  const sliderRef = useRef<any>(null)
+  const messageCode = useRef<number>(0)
 
   const initialState = {
     countDownText: '',
@@ -228,15 +228,15 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
   }).current
 
-  const setBuyInInput = (value) => {
+  const setBuyInInput = (value: number| string) => {
     dispatch({ type: TEXT_ACTIONS.INPUT_TEXT, payload: { inputText: `${value}` } })
   }
 
-  const setMessageCode = useRef((value) => {
+  const setMessageCode = useRef((value: number) => {
     messageCode.current = value
   }).current
 
-  const setSliderContent = useRef((value) => {
+  const setSliderContent = useRef((value: number) => {
     buyInData.sliderContent = `${value}`
   }).current
 
@@ -377,7 +377,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   }).current
 
   const buyChips = useRef(() => {
-    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
+    PokerGameUtils.handleAddCash(EVENT_INITIATIONS.BUY_IN_MODAL)
   }).current
 
   const onPressBuyIn = useCallback(async (gameId, listType, gameBigBlind) => {
@@ -517,7 +517,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                 style={styles.ProgressNumber}
                 textAlignVertical={'center'}
                 editable={false}
-                underlineColorAndroid={null}
+                underlineColorAndroid={colors.palette.transparent}
                 value={buyInModalData.countDownText}
               />
             </View>}
@@ -548,7 +548,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                   selectTextOnFocus={true}
                   maxLength={7}
                   returnKeyType={'done'}
-                  underlineColorAndroid={null}
+                  underlineColorAndroid={colors.palette.transparent}
                   value={buyInModalData.inputText}
                 />
               </View>
@@ -584,7 +584,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
               <CustomTextInput
                 style={styles.PromoBalanceText}
                 editable={false}
-                underlineColorAndroid={null}
+                underlineColorAndroid={colors.palette.transparent}
                 value={buyInModalData.promoBalanceText}
               />
             </View>
@@ -596,7 +596,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                 style={[styles.Balance, styles.FS17]}
                 editable={false}
                 pointerEvents={'none'}
-                underlineColorAndroid={null}
+                underlineColorAndroid={colors.palette.transparent}
                 value={buyInModalData.balanceTextError}
               />
             </View>
@@ -604,7 +604,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
               style={styles.Message}
               editable={false}
               multiline={true}
-              underlineColorAndroid={null}
+              underlineColorAndroid={colors.palette.transparent}
               value={buyInModalData.reserveSeatMessage}
             />
             <View style={styles.ErrorButtonContainer}>
@@ -619,7 +619,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                     <CustomTextInput
                       style={styles.PromoBalanceText}
                       editable={false}
-                      underlineColorAndroid={null}
+                      underlineColorAndroid={colors.palette.transparent}
                       value={buyInModalData.promoBalanceTextError}
                     />
                   )}
@@ -642,14 +642,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   const { table, sharedComponents } = props
 
   const store = useStores()
-  const buyInModalRef = useRef(null)
-  const timer = useRef(null)
+  const buyInModalRef = useRef<any>(null)
+  const timer = useRef<any>(null)
   const joinGameInPressed = useRef<boolean>(false)
-  const currGameState = useRef(null)
+  const currGameState = useRef<any>(null)
 
   const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled
 
-  const [data, setData] = useState({
+  const [data, setData] = useState<any>({
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: null,
@@ -679,18 +679,18 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const unReserveSeat = useRef(async () => {
     if (!joinGameInPressed.current) {
-      table.unReserveSeat(currGameState.current.reservedSeatId)
-      await table.c.reserveSeat(currGameState.current.reservedSeatId, false)
+      table.unReserveSeat(currGameState.current?.reservedSeatId)
+      await table.c.reserveSeat(currGameState.current?.reservedSeatId, false)
     }
   }).current
 
   const joinGame = useRef(async (buyIn: number, extraParam) => {
     joinGameInPressed.current = true
 
-    if (buyIn < currGameState.current.gameMinBuyIn) {
-      buyIn = currGameState.current.gameMinBuyIn
-    } else if (buyIn > currGameState.current.gameMaxBuyIn) {
-      buyIn = currGameState.current.gameMaxBuyIn
+    if (buyIn < currGameState.current?.gameMinBuyIn) {
+      buyIn = currGameState.current?.gameMinBuyIn
+    } else if (buyIn > currGameState.current?.gameMaxBuyIn) {
+      buyIn = currGameState.current?.gameMaxBuyIn
     }
 
     const isSuccess = await table.c.joinGame(currGameState.current.reservedSeatId, buyIn, extraParam)

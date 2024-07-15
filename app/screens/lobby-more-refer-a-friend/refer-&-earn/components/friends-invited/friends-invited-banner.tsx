@@ -21,7 +21,7 @@ const FriendsInvitedBanner: React.FunctionComponent = observer(() => {
   return (
     <CardView>
       <View style={styles.InviteBanner}>
-        <CustomImage source={images['image_refer_target']} resizeMode="cover" style={styles.InviteBannerImage} />
+        <CustomImage source={images['image_refer_target']} contentFit={'cover'} style={styles.InviteBannerImage} />
         <View>
           <CustomText style={styles.MoreFriendsText}>{translate('inviteAndEarn.banners.friendsInvitedTitle')}</CustomText>
           <CustomText style={styles.InviteFriendsSubText}>{translate('inviteAndEarn.banners.friendsInvitedSubHeading')}</CustomText>

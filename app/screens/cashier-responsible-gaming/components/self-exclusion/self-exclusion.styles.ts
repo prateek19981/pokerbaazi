@@ -32,15 +32,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black00
   } as TextStyle,
 
-  InputContainerText: {
-    // borderWidth:1, borderColor: 'red',
-  } as ViewStyle,
-
-  InputContainerStyle: {
-    // borderWidth:1, borderColor: 'red',
-    margin: 0,
-  } as ViewStyle,
-
   Button: {
     backgroundColor: colors.palette.green04,
     borderRadius: 5,
@@ -107,18 +98,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.darkGrey
   } as TextStyle,
 
-  InputAndroidContainer: {
-    borderWidth: 1,
-    borderColor: colors.palette.transparent
-  } as ViewStyle,
-
   InputAndroidPicker: {
     fontFamily: fonts.regular,
     fontSize: 16,
     color: isDark ? colors.palette.whiteEA : colors.palette.darkGrey,
     marginBottom: 0,
-    // borderBottomWidth: 1,
-    // borderBottomColor: colors.palette.greyDB,
     height: 24
   } as TextStyle,
 

@@ -1,6 +1,6 @@
 import * as Font from 'expo-font'
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons'
-import Animated from 'react-native-reanimated'
+import Reanimated from 'react-native-reanimated'
 
 import icoMoonConfig from './IcoMoon-Config.json'
 
@@ -15,4 +15,4 @@ export const initIcons = async () => {
 }
 
 export const Icon = createIconSetFromIcoMoon(icoMoonConfig, 'custom-icons-fonts')
-export const AnimatedIcon = Animated.createAnimatedComponent(Icon)
+export const ReanimatedIcon = Reanimated.createAnimatedComponent(Icon)

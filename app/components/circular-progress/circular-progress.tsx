@@ -3,17 +3,17 @@ import { Animated, Easing, EasingFunction, View, ViewStyle } from 'react-native'
 import { G, Path, Svg } from 'react-native-svg'
 
 import { colors } from '@theme'
-import { isNumber } from 'validate.js'
+import { isNumber } from '@utils'
 
-const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
+const polarToCartesian = (centerX: number, centerY: number, radius: number, angleInDegrees: number) => {
   const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0
   return {
     x: centerX + radius * Math.cos(angleInRadians),
-    y: centerY + radius * Math.sin(angleInRadians),
+    y: centerY + radius * Math.sin(angleInRadians)
   }
 }
 
-const calculateCirclePath = (x, y, radius, startAngle, endAngle) => {
+const calculateCirclePath = (x: number, y: number, radius: number, startAngle: number, endAngle: number) => {
   const start = polarToCartesian(x, y, radius, endAngle * 0.9999)
   const end = polarToCartesian(x, y, radius, startAngle)
   const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1'
@@ -21,7 +21,7 @@ const calculateCirclePath = (x, y, radius, startAngle, endAngle) => {
   return d.join(' ')
 }
 
-const clampFill = (fill) => Math.min(100, Math.max(0, fill))
+const clampFill = (fill: number) => Math.min(100, Math.max(0, fill))
 
 interface CircularProgressComponentProps {
   size: number
@@ -76,9 +76,9 @@ class CircularProgressComponent extends React.PureComponent<CircularProgressComp
 
     const cap: any = renderCap ? renderCap({ center: coordinate }) : null
 
-    const strokeDasharrayTint = dashedTint.gap > 0 ? Object.values(dashedTint).map((value) => Number(value)) : null
+    const strokeDasharrayTint = dashedTint.gap > 0 ? Object.values(dashedTint).map((value) => Number(value)) : undefined
 
-    const strokeDasharrayBackground = dashedBackground.gap > 0 ? Object.values(dashedBackground).map((value) => Number(value)) : null
+    const strokeDasharrayBackground = dashedBackground.gap > 0 ? Object.values(dashedBackground).map((value) => Number(value)) : undefined
 
     return (
       <View style={style}>
@@ -114,7 +114,7 @@ export interface CircularProgressRef {
 }
 
 interface CircularProgressProps {
-  value?: number
+  value: number
   fill?: number
   size?: number
   width: number
@@ -138,7 +138,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
   const {
     size,
     value,
-    tintColor,
+    tintColor=  colors.palette.transparent,
     tintColorSecondary,
     defaultDuration = 1000,
     defaultEasing = Easing.linear,

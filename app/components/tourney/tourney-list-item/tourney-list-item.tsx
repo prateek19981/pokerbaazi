@@ -113,15 +113,13 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const testID = `games-lobby-tournaments-list-item-${startTime}`
 
   return (
-    <CustomShadowedView>
-      <Container
-        testID={testID}
-        useRn={true}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }, style]}
-        onPress={() => onPress(tourney)}
-        // unstable_pressDelay={150}
-      >
+    <Container
+      testID={testID}
+      useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      onPress={() => onPress(tourney)}
+    >
+      <CustomShadowedView style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }, style]}>
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
           <View style={styles.CardTopRightContainer}>
@@ -174,8 +172,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             : null
         }
         {featured ? <FeaturedIcon /> : null}
-      </Container>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </Container>
   )
 }
 

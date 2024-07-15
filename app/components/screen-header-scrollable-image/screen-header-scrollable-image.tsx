@@ -1,12 +1,14 @@
 import React, { memo, useMemo } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import { HEADER_HEIGHT, ScreenHeader, ScreenHeaderProps } from '../screen-header'
-import { useTheme } from '@theme'
-import { makeStyles } from './screen-header-scrollable-image.styles'
 import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+
+import { useTheme } from '@theme'
 import { Device } from '@utils'
-import { CustomImage } from '../custom-native-components'
-import { ResizeMode } from '../custom-fast-image/custom-fast-image.props'
+
+import { HEADER_HEIGHT, ScreenHeader, ScreenHeaderProps } from '../screen-header'
+import { CustomImage, ImageContentFit } from '../custom-native-components'
+
+import { makeStyles } from './screen-header-scrollable-image.styles'
 
 export interface ScreenHeaderScrollableProps extends ScreenHeaderProps {
   scrollY: SharedValue<number>
@@ -70,7 +72,7 @@ export interface ScreenHeaderScrollableImageProps {
   imageSource: any
   imageStyle?: StyleProp<ViewStyle>
   imageContainerStyle?: StyleProp<ViewStyle>
-  resizeMode?: ResizeMode
+  contentFit?: ImageContentFit
 }
 
 const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImageProps) => {
@@ -78,7 +80,7 @@ const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImage
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { scrollY, imageSource, imageRatio, imageStyle, imageContainerStyle, resizeMode = 'cover' } = props
+  const { scrollY, imageSource, imageRatio, imageStyle, imageContainerStyle, contentFit = 'cover' } = props
 
   const imageWidth = Device.screenWidth
   const imageHeight = imageWidth * imageRatio
@@ -90,7 +92,6 @@ const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImage
     }
   }, [imageWidth, imageHeight])
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const animatedStyle = scrollY ? useAnimatedStyle(() => {
     const translateY = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [-imageHeight / 2, 0, imageHeight * 0.75], Extrapolation.CLAMP)
     const scale = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [2, 1, 1], Extrapolation.CLAMP)
@@ -99,7 +100,7 @@ const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImage
 
   return (
     <Reanimated.View style={[styles.ImageContainer, imageSizeStyle, imageContainerStyle, animatedStyle]}>
-      <CustomImage source={imageSource} style={[imageStyle, imageSizeStyle]} resizeMode={resizeMode} />
+      <CustomImage source={imageSource} style={[imageStyle, imageSizeStyle]} contentFit={contentFit} />
     </Reanimated.View>
   )
 }

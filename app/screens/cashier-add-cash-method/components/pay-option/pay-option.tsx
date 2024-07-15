@@ -31,7 +31,7 @@ const getBlockedOptionText = (options) => {
 const MaintenanceIcon = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  return <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} />
+  return <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} contentFit={'contain'} />
 }
 
 const DashLine = () => {
@@ -68,7 +68,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
           <Fragment key={`recommended-section-${index}`} >
             <CustomTouchableOpacity style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
               <View style={styles.IconContainer}>
-                <CustomImage height={30} width={30} source={images[option.imageId]} resizeMode={'contain'}/>
+                <CustomImage height={30} width={30} source={images[option.imageId]} contentFit={'contain'}/>
                 {option.isDown ? <MaintenanceIcon /> : null}
               </View>
               <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
@@ -84,7 +84,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
             <CustomTouchableOpacity style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
               {
                 imageSource
-                  ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
+                  ? <CustomImage source={imageSource} height={20} width={70} contentFit={'contain'}/>
                   : <CustomText numberOfLines={2} style={styles.PlaceholderOptionNameUPI}>{option.name}</CustomText>
               }
               {option.isDown ? <MaintenanceIcon /> : null}

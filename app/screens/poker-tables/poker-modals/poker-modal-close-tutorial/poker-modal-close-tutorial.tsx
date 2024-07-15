@@ -7,7 +7,7 @@ import { colors } from '@theme'
 import { styles } from './poker-modal-close-tutorial.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { delay, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { LearningVideos } from './components/learning-videos'
 import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
@@ -64,7 +64,7 @@ export const PokerModalCloseTutorial = observer(
       closeTutorialRef.current?.hide()
     }).current
 
-    const closeTutorial = useRef((navigateToHome = true) => {
+    const closeTutorial = useRef(async (navigateToHome = true) => {
       const tableToExit = store.PokerTables.openTables?.find(table => table.lobbyId === LOBBY_ID.TUTORIAL)
       store.AppStateStore.setTutorialCompleted(false)
       store.AppStateStore.setTutorialMiniJourneyEvent('')
@@ -74,8 +74,9 @@ export const PokerModalCloseTutorial = observer(
         tableToExit.setTableExiting(true)
         tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
         goBack(navigateToHome)
-        store.PokerTables.exitTable(tableToExit, false)
         tableToExit.toggleTutorialPlay(false)
+        await delay(10)
+        store.PokerTables.exitTable(tableToExit, false)
       }
       stopVideo()
     }).current

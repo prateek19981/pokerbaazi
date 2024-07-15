@@ -33,7 +33,7 @@ export const TableStub: React.FunctionComponent = observer(() => {
         <CustomImage
           source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
           style={styles.TableBackground}
-          resizeMode={'contain'}
+          contentFit={'contain'}
         />
 
         {

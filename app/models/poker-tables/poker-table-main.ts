@@ -4,6 +4,7 @@ import { StackActions } from '@react-navigation/native'
 import { AppHaptics, RootNavigation } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
 import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
+import { Environment } from '../environment.ts'
 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -140,7 +141,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
   fetchAutoOpenTables: flow(function*() {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenTables`)
-      yield self.env.lobbyConnector.getUserOpenTableList(1)
+      yield Environment.lobbyConnector?.getUserOpenTableList(1)
     } catch (error) {
       ErrorHandler.log(`PokerTableMain::fetchAutoOpenTables - error: ${error}`)
     }
@@ -149,7 +150,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
   fetchAutoOpenOFCTables: flow(function*() {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenOFCTables`)
-      yield self.env.lobbyConnectorOFC.getUserOpenTableList(1)
+      yield Environment.lobbyConnectorOFC?.getUserOpenTableList(1)
     } catch (error) {
       ErrorHandler.log(`PokerTableMain::fetchAutoOpenOFCTables - error: ${error}`)
     }
@@ -163,13 +164,13 @@ const pokerTableMainActions = (self: ObjectType) => ({
         Object.keys(userJoinedLobbies).forEach(async (address) => {
           let ngeLobbyConnector: any
           if (connectorConfig.SFS_SERVER.address === address) {
-            ngeLobbyConnector = self.env.getSfsLobbyConnector()
+            ngeLobbyConnector = Environment.getSfsLobbyConnector()
             self.rootStore.setSfsMainLobbyConnector(ngeLobbyConnector)
-            if (!self.env.sfsConnector[address]) {
-              self.env.sfsConnector[address] = ngeLobbyConnector
+            if (!Environment.sfsConnectors[address]) {
+              Environment.sfsConnectors[address] = ngeLobbyConnector
             }
           } else {
-            ngeLobbyConnector = self.env.getSfsConnector(address)
+            ngeLobbyConnector = Environment.getSfsConnector(address)
           }
           self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
           await ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, firebaseToken)
@@ -245,8 +246,8 @@ const pokerTableMainActions = (self: ObjectType) => ({
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
-    const lobbyConnector = self.activeTable.isOFC ? self.env.lobbyConnectorOFC : self.env.lobbyConnector
-    const tableInfo = yield lobbyConnector.getSimilarTable(self.activeTable)
+    const lobbyConnector = self.activeTable.isOFC ? Environment.lobbyConnectorOFC : Environment.lobbyConnector
+    const tableInfo = yield lobbyConnector?.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
     const sameTable = self.openTables.find((table: TableType) => {
       return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
@@ -527,7 +528,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     const activeAvatar = String(self.rootStore.UserStore.personalInformation.activeAvatar)
     const avatarExternalImage = String(self.rootStore.UserStore.personalInformation.avatarExternalImage)
 
-    yield self.env.lobbyConnector.setTableSettings(
+    yield Environment.lobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -536,7 +537,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       avatarExternalImage
     )
 
-    yield self.env.lobbyConnectorOFC.setTableSettings(
+    yield Environment.lobbyConnectorOFC?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -544,7 +545,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       activeAvatar,
       avatarExternalImage
     )
-    self.env.ngeMainLobbyConnector?.setTableSettings(
+    Environment.ngeMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       requiredBuyInPreferences,
@@ -720,11 +721,11 @@ const newServerTableMainActions = (self: ObjectType) => ({
     if (isZoomLobbyAddressSame) {
       const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
       ngeLobbyConnector = sfsConnector
-      if (!self.env.sfsConnector[zoomLobbyAddress]) {
-        self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
+      if (!Environment.sfsConnectors[zoomLobbyAddress]) {
+        Environment.sfsConnectors[zoomLobbyAddress] = sfsConnector
       }
     } else {
-      ngeLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
+      ngeLobbyConnector = Environment.getSfsConnector(zoomLobbyAddress)
     }
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
     yield ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
@@ -743,9 +744,9 @@ const newServerTableMainActions = (self: ObjectType) => ({
   }),
 
   leaveZoomLobby: flow(function* () {
-    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
+    const roomJoined = Environment.sfsConnectors[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
-      yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      yield Environment.sfsConnectors[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
     }
     self.setZoomLobby('', '')
   }),

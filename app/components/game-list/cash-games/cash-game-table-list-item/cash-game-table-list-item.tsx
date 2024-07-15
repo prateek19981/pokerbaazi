@@ -40,7 +40,7 @@ const GameTag = (props:any) => {
 
   return showCustomTag ? (
     <View style={styles.TurboContainer}>
-      <CustomImage resizeMode={'contain'} source={images[imageTag]} width={77} height={22}/>
+      <CustomImage contentFit={'contain'} source={images[imageTag]} width={77} height={22}/>
     </View>
   ) : null
 }
@@ -49,7 +49,7 @@ const GameTagBg = (props:any) => {
   const { styles, isTurbo = false } = props
 
   return isTurbo
-    ? <CustomImage resizeMode={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
+    ? <CustomImage contentFit={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
     : null
 }
 
@@ -75,8 +75,8 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
   } = props
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
+    <CustomShadowedView style={styles.CardContainerWrapper}>
+      <CustomTouchableOpacity onPress={onPress}>
         <View style={styles.CardContainer}>
           {tableId && !Device.isRelease && showDebugInfo ? (
             <CustomFastText style={styles.TestLabel}>{tableId}</CustomFastText>

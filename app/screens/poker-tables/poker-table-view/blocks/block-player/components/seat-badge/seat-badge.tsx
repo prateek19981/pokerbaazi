@@ -9,11 +9,11 @@ import { View } from 'react-native'
 const SeatDividerImage = images.image_divider
 
 export interface SeatBadgeRef {
-  getUsername?: () => string
-  setUsername?: (value: string) => void
-  getBalance?: () => string
-  setBalance?: (value: string) => void
-  updateBorder: (color?: string) => void
+  getUsername: () => string
+  setUsername: (value: string) => void
+  getBalance: () => string
+  setBalance: (value: string) => void
+  updateBorder: (color?: string | null) => void
 }
 
 export interface SeatBadgeProps {

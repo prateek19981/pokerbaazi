@@ -50,3 +50,41 @@
 
 # react-native-skia
 -keep public class com.shopify.reactnative.skia.* {*;}
+
+#Razorpay
+-keepattributes *Annotation*
+-dontwarn com.razorpay.**
+-keep class com.razorpay.** {*;}
+-optimizations !method/inlining/
+-keepclasseswithmembers class * {
+  public void onPayment*(...);
+}
+
+# Please add these rules to your existing keep rules in order to suppress warnings.
+# This is generated automatically by the Android Gradle plugin.
+-dontwarn in.juspay.hyperapay.APayBridge
+-dontwarn in.juspay.hyperapayupi.APayUPIBridge
+-dontwarn in.juspay.hypercheckoutlite.HyperCheckoutLite
+-dontwarn in.juspay.hypergpay.GPayBridge
+-dontwarn in.juspay.hypergpayintl.GPayIntlBridge
+-dontwarn in.juspay.hyperlottie.LottieAnimation
+-dontwarn in.juspay.hypernfc.NfcBridge
+-dontwarn in.juspay.hyperpaypal.PaypalBridge
+-dontwarn in.juspay.hyperpayu.PayUBridge
+-dontwarn in.juspay.hyperqr.QrBridge
+-dontwarn in.juspay.hypersimpl.SimplBridge
+-dontwarn in.juspay.hyperupi.UPIBridge
+-dontwarn in.juspay.mobility.app.MobilityAppBridge
+-dontwarn in.juspay.mobility.customer.MobilityCustomerBridge
+-dontwarn in.juspay.mobility.driver.MobilityDriverBridge
+-dontwarn kotlinx.parcelize.Parcelize
+-dontwarn proguard.annotation.Keep
+-dontwarn proguard.annotation.KeepClassMembers
+-dontwarn in.juspay.hypertrident.TridentBridge
+
+
+# react-native-hyperkyc-sdk
+-dontwarn co.hyperverge.hvnfcsdk.adapters.HVNFCAdapter
+-dontwarn co.hyperverge.hvnfcsdk.listeners.NFCParserStatus
+-dontwarn co.hyperverge.hvnfcsdk.model.HVNFCError
+-dontwarn co.hyperverge.hvnfcsdk.views.ProgressWheel

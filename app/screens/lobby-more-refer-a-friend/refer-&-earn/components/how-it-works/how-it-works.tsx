@@ -30,7 +30,7 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
           <CustomImage
             source={images['image_refer_hiw_performance']}
             style={styles.HowItWorksBonusImage}
-            resizeMode={'cover'}
+            contentFit={'cover'}
           />
           <View>
             <CustomText style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionTwoHeading')}</CustomText>

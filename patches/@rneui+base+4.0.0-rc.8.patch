@@ -1,0 +1,13 @@
+diff --git a/node_modules/@rneui/base/dist/Header/Header.js b/node_modules/@rneui/base/dist/Header/Header.js
+index c48cb02..b013206 100644
+--- a/node_modules/@rneui/base/dist/Header/Header.js
++++ b/node_modules/@rneui/base/dist/Header/Header.js
+@@ -18,7 +18,7 @@ export const Header = (_a) => {
+     var _b, _c;
+     var { hideStatusBar = false, statusBarProps, leftComponent, centerComponent, rightComponent, leftContainerStyle, centerContainerStyle, rightContainerStyle, backgroundColor, backgroundImage, backgroundImageStyle, containerStyle, placement = 'center', barStyle, children = [], linearGradientProps, ViewComponent = linearGradientProps || !backgroundImage
+         ? View
+-        : ImageBackground, theme = defaultTheme, elevated, edges = ['left', 'top', 'right'] } = _a, rest = __rest(_a, ["hideStatusBar", "statusBarProps", "leftComponent", "centerComponent", "rightComponent", "leftContainerStyle", "centerContainerStyle", "rightContainerStyle", "backgroundColor", "backgroundImage", "backgroundImageStyle", "containerStyle", "placement", "barStyle", "children", "linearGradientProps", "ViewComponent", "theme", "elevated", "edges"]);
++        : ImageBackground, theme = defaultTheme, elevated, edges = [] } = _a, rest = __rest(_a, ["hideStatusBar", "statusBarProps", "leftComponent", "centerComponent", "rightComponent", "leftContainerStyle", "centerContainerStyle", "rightContainerStyle", "backgroundColor", "backgroundImage", "backgroundImageStyle", "containerStyle", "placement", "barStyle", "children", "linearGradientProps", "ViewComponent", "theme", "elevated", "edges"]);
+     React.useEffect(() => {
+         if (linearGradientProps && !ViewComponent) {
+             console.warn("You need to pass a ViewComponent to use linearGradientProps !\nExample: ViewComponent={require('react-native-linear-gradient')}");

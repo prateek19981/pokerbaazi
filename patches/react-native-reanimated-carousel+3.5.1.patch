@@ -1,0 +1,21 @@
+diff --git a/node_modules/react-native-reanimated-carousel/src/Carousel.tsx b/node_modules/react-native-reanimated-carousel/src/Carousel.tsx
+index 980baac..e958cd8 100644
+--- a/node_modules/react-native-reanimated-carousel/src/Carousel.tsx
++++ b/node_modules/react-native-reanimated-carousel/src/Carousel.tsx
+@@ -202,7 +202,7 @@ const Carousel = React.forwardRef<ICarouselInstance, TCarouselProps<any>>(
+     );
+ 
+     return (
+-      <GestureHandlerRootView>
++      // GestureHandlerRootView is removed to fix the alignment issues.
+         <CTX.Provider value={{ props, common: commonVariables }}>
+           <ScrollViewGesture
+             key={mode}
+@@ -228,7 +228,6 @@ const Carousel = React.forwardRef<ICarouselInstance, TCarouselProps<any>>(
+             {data.map(renderLayout)}
+           </ScrollViewGesture>
+         </CTX.Provider>
+-      </GestureHandlerRootView>
+     );
+   },
+ );

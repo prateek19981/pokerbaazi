@@ -52,7 +52,7 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
   const WinnerCard = ({ item }) => {
     return (
       <View style={styles.WinnerItemView}>
-        <CustomImage source={{ uri: item.imageUri }} style={styles.TestimonialImage} resizeMode={'cover'} />
+        <CustomImage source={{ uri: item.imageUri }} style={styles.TestimonialImage} contentFit={'cover'} />
       </View>
     )
   }

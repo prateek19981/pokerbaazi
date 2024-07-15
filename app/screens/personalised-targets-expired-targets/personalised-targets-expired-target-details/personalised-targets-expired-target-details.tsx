@@ -35,7 +35,7 @@ export const PersonalisedTargetExpiredTargetDetails: React.FunctionComponent<Per
 
   return (
     <View style={styles.Flex}>
-      <CustomImageBackground resizeMode={'stretch'} source={images.expired_target_header_bg} style={styles.MainBg}>
+      <CustomImageBackground contentFit={'fill'} source={images.expired_target_header_bg} style={styles.MainBg}>
         <View style={styles.HeaderBg}>
           <View style={styles.ExpiringContainer}>
             <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
@@ -48,7 +48,7 @@ export const PersonalisedTargetExpiredTargetDetails: React.FunctionComponent<Per
         <View style={styles.MarginTop}>
           <CustomText style={styles.PrizeText}>{translate('personalisedTarget.prizeClaimed')}</CustomText>
           <View style={styles.PrizeContainer}>
-            <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.CashImage} />
+            <CustomImage contentFit={'contain'} source={images['milestone_money']} style={styles.CashImage} />
             <CustomText style={styles.ClaimText}>₹{convertNumberToCommasKLC(totalClaimedPrizeAmount)}</CustomText>
           </View>
           <View style={styles.ClaimView} />
@@ -57,7 +57,7 @@ export const PersonalisedTargetExpiredTargetDetails: React.FunctionComponent<Per
           </CustomText>
         </View>
       </CustomImageBackground>
-      <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
+      <CustomImageBackground contentFit={'fill'} source={images.td_arc_bg} style={styles.ArcBg}>
         <ScrollView style={styles.ScrollView}>
           <FlatList
             data={milestones}

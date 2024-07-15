@@ -1,16 +1,16 @@
 import { exec }  from 'child_process'
 import fs from 'fs'
 import chalk from 'chalk'
-import inquirer from 'inquirer'
+import * as inquirer from '@inquirer/prompts'
 
 process.env['VISUAL'] = 'nano'
 process.env['EDITOR'] = 'nano'
 
-let config = null
-const IMAGE_REGEX = /.*(.webp)$|(.jpg)$|(.png)$/
+const IMAGE_REGEX = /.*(.webp)$|(.jpg)$|(.png)|(.jpeg)|(.JPG)$/
 
 const execCommand = function(command) {
   return new Promise((resolve, reject) => {
+   console.log('Executing - ', command)
     exec(command, (err, stdout, stderr) => {
       if (err) {
         console.error(`Error executing command: ${err.message}`)
@@ -45,10 +45,12 @@ async function explainUser() {
 }
 
 const files = []
+const config = {}
+
 async function enquireImageDetails() {
   while (files.length) { files.pop() }
 
-  const fileOrDirectory = await inquirer.prompt({
+  config.isFile = await inquirer.select({
     type: 'list',
     name: 'isFile',
     message: 'Do you want to convert single file or multiple files',
@@ -58,8 +60,8 @@ async function enquireImageDetails() {
     ],
   })
 
-  config = await inquirer.prompt([
-    fileOrDirectory.isFile ? {
+  if(config.isFile) {
+    config.imageFilePath = await inquirer.input({
       type: 'input',
       name: 'imageFilePath',
       message: 'What is the path of the image',
@@ -67,12 +69,12 @@ async function enquireImageDetails() {
         value = value.trim()
         return fs.existsSync(value) && IMAGE_REGEX.test(value)
       }
-    } : {
-      type: 'input',
-      name: 'imagePath',
+    })
+  } else {
+    config.imagePath = await inquirer.input({
       message: 'What is the path of the image parent directory',
       validate: async (value) => {
-        value = value.trim()
+        value = value.trim().replaceAll('\\', '')
         if (fs.existsSync(value)) {
           console.log('')
           console.log('')
@@ -86,32 +88,32 @@ async function enquireImageDetails() {
           return true
         }
       }
-  }, {
-    type: 'input',
-    name: 'outputSize',
-    message: 'What is the output width required?',
-  }, {
-    type: 'list',
-    name: 'outputExtension',
+    })
+  }
+
+  config.outputSize = await inquirer.input({
+    message: 'What is the output width required?'
+  })
+
+  config.outputExtension = await inquirer.select({
     message: 'What is the output format required?',
     choices: [
       { value: 'webp', name: 'WEBP' },
       { value: 'jpg', name: 'JPG' },
       { value: 'png', name: 'PNG' },
     ]
-  }, {
-    type: 'confirm',
-    name: 'confirm',
+  })
+
+  config.confirm = ['y','yes'].includes((await inquirer.input({
     default: () => false,
     message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start conversion! Confirm?'
-  }
-])
+  })).toLowerCase())
 
   console.log('')
 }
 
 async function convertImage(inputFileName, outputFileName, outputSize ) {
-  let command = `npx sharp -i ${inputFileName} -o ${outputFileName}`
+  let command = `npx sharp -i "${inputFileName}" -o "${outputFileName}"`
 
   if(outputSize) command += ` resize ${outputSize}`
 
@@ -120,8 +122,7 @@ async function convertImage(inputFileName, outputFileName, outputSize ) {
   console.log('')
   console.log(` => Output file name => ${outputFileName}`)
   outputSize && console.log(` => Output file size => ${outputSize}`)
-
-  execCommand(command)
+  await execCommand(command)
 }
 
 async function saveChanges() {
@@ -131,18 +132,17 @@ async function saveChanges() {
     if(config.imageFilePath){
       const file = config.imageFilePath
       const inputFileName = file.trim()
-      const outputFileName = `${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
-      convertImage(inputFileName, outputFileName, config.outputSize)
+      const outputFileName = `${file.trim().replace(/.png|.jpg|.webp|.jpeg|.JPG/,'')}.${config.outputExtension}`
+      await convertImage(inputFileName, outputFileName, config.outputSize)
 
     } else {
       process.stdout.write(chalk.bold.green('Converting all the images'))
-      execCommand(`mkdir ${config.imagePath.trim()}/converted`)
-      files.forEach(file=>{
+      await execCommand(`mkdir -p ${config.imagePath.trim()}/converted`)
+      files.forEach(async file=>{
         console.log('')
         const inputFileName = `${config.imagePath.trim()}/${file.trim()}`
-        const outputFileName = `${config.imagePath.trim()}/converted/${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
-        convertImage(inputFileName, outputFileName, config.outputSize)
-
+        const outputFileName = `${config.imagePath.trim()}/converted/${file.trim().replace(/.png|.jpg|.webp|.jpeg|.JPG/,'')}.${config.outputExtension}`
+        await convertImage(inputFileName, outputFileName, config.outputSize)
       })
 
     }

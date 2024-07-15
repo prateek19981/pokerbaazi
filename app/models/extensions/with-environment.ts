@@ -1,17 +1,16 @@
-import { getEnv, IStateTreeNode } from 'mobx-state-tree'
-import { Environment } from '../environment'
+import { Environment } from '../environment.ts'
 
 /**
  * Adds a environment property to the node for accessing our
  * Environment in strongly typed.
  */
-export const withEnvironment = (self: IStateTreeNode) => ({
+export const withEnvironment = () => ({
   views: {
     /**
      * The environment.
      */
     get env() {
-      return getEnv<Environment>(self)
+      return Environment
     },
   },
 })

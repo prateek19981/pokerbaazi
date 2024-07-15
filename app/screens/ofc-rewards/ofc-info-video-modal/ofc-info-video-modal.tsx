@@ -1,11 +1,10 @@
 import React, { useRef } from 'react'
 
-import { CustomButton, CustomImage, CustomText, CustomTouchableOpacity, CustomView, SwipeModal } from '@components'
+import { CustomButton, CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, SwipeModal } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { makeStyles } from './ofc-info-video-modal.styles'
 import { TRACK_EVENTS, trackEventCleverTap, deeplinkNavigate } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 
 interface OfcInfoVideoModalProps {
   isVisible: boolean
@@ -17,7 +16,6 @@ export const OfcInfoVideoModal: React.FunctionComponent<OfcInfoVideoModalProps> 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { isVisible, onModalHide, goToOfpLobbyAction } = props
-  const navigation = useNavigation()
   const { videoImageUri, videoImageRedirection } = store.AppStaticConfigStore.ofcRewardsConfig
   const handleContinue = () => {
     onModalHide()
@@ -26,7 +24,7 @@ export const OfcInfoVideoModal: React.FunctionComponent<OfcInfoVideoModalProps> 
   const onVideoPress = useRef(() => {
     onModalHide()
     if (videoImageRedirection) {
-      deeplinkNavigate(navigation, videoImageRedirection, store)
+      deeplinkNavigate(videoImageRedirection)
     }
   }).current
   return (
@@ -45,15 +43,15 @@ export const OfcInfoVideoModal: React.FunctionComponent<OfcInfoVideoModalProps> 
         <CustomView style={styles.HeaderContainer}>
           <CustomView style={styles.Dragger} />
           <CustomView style={styles.InfoHeadingTextContainer}>
-            <CustomText style={styles.InfoHeadingText}>{'What are OFP Rewards?'}</CustomText>
+            <CustomFastText style={styles.InfoHeadingText}>{'What are OFP Rewards?'}</CustomFastText>
           </CustomView>
           <CustomView>
-            <CustomText style={styles.InfoSubHeadingText}>{'Learn how to claim'}</CustomText>
+            <CustomFastText style={styles.InfoSubHeadingText}>{'Learn how to claim'}</CustomFastText>
           </CustomView>
         </CustomView>
 
         <CustomTouchableOpacity style={styles.VideoContainer} onPress={onVideoPress}>
-          <CustomImage source={{ uri: videoImageUri || '' }} style={styles.VideoImage} resizeMode={'cover'} />
+          <CustomImage source={{ uri: videoImageUri || '' }} style={styles.VideoImage} contentFit={'cover'} />
         </CustomTouchableOpacity>
         <CustomView style={styles.ButtonWrapper}>
           <CustomButton

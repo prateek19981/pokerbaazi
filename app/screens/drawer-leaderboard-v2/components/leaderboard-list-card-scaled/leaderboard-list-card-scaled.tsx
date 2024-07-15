@@ -51,8 +51,8 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
   }, [])
 
   return (
-    <CustomShadowedView>
-      <CustomPressable activeOpacity={0.7} style={styles.CardContainer} onPress={onPress}>
+    <CustomPressable onPress={onPress}>
+      <CustomShadowedView style={styles.CardContainer} >
         {/* {Left View} */}
         <View style={styles.innerContainer1}>
           <View style={styles.TopLeftContainer}>
@@ -139,7 +139,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
           </View>
         </Animated.View>
         {/* {Right View} */}
-      </CustomPressable>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomPressable>
   )
 }

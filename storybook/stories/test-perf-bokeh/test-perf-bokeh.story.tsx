@@ -26,9 +26,9 @@ function getRandomHueDiff() {
 }
 
 function Circle() {
-  const left = useSharedValue(getRandomWidth())
-  const top = useSharedValue(getRandomHeight())
-  const hue = useSharedValue(getRandomHue())
+  const left = useSharedValue(getRandomWidth(), true)
+  const top = useSharedValue(getRandomHeight(), true)
+  const hue = useSharedValue(getRandomHue(), true)
 
   const duration = 2000 + Math.random() * 1000
   const power = Math.random()

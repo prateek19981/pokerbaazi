@@ -20,19 +20,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    paddingLeft: 20,
-    paddingRight: 20,
-  } as ViewStyle,
-
-  CardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
     paddingHorizontal: 10,
+    marginHorizontal: 16,
     marginVertical: 6,
     height: ITEM_HEIGHT,
     alignItems: 'center',
     justifyContent: 'space-between',
+  } as ViewStyle,
+
+  CardContainer: {
   } as ViewStyle,
 
   FistItemRowContent: {

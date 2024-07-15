@@ -23,7 +23,7 @@ export interface ModalScreenProps {
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
   const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails } = props
   const store = useStores()
-  const modalRef = useRef(null)
+  const modalRef = useRef<any>(null)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -93,7 +93,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     )
     const result = await tourneyDetails?.setTourneyRegistration(action, tourney.gameType, authDetails.userNickname)
     if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
-      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
     }
     hide()
     setLoading(false)

@@ -584,25 +584,25 @@ const authSessionActions = (self: any) => ({
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
-    self.env?.lobbyConnector?.logout()
-    self.env?.lobbyConnectorOFC?.logout()
-    self.env?.ngeMainLobbyConnector?.logout()
-    Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
+    self.env.lobbyConnector?.logout()
+    self.env.lobbyConnectorOFC?.logout()
+    self.env.ngeMainLobbyConnector?.logout()
+    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.logout()
     })
 
-    self.env?.lobbyConnector?.disconnect()
-    self.env?.lobbyConnectorOFC?.disconnect()
-    self.env?.ngeMainLobbyConnector?.disconnect()
-    Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
+    self.env.lobbyConnector?.disconnect()
+    self.env.lobbyConnectorOFC?.disconnect()
+    self.env.ngeMainLobbyConnector?.disconnect()
+    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })
 
     delete self.env.lobbyConnector
     delete self.env.lobbyConnectorOFC
-    delete self.env?.ngeMainLobbyConnector
-    Object.keys(self.env?.sfsConnector).forEach((port) => {
-      delete self.env.sfsConnector[port]
+    delete self.env.ngeMainLobbyConnector
+    Object.keys(self.env.sfsConnectors).forEach((port) => {
+      delete self.env.sfsConnectors[port]
     })
 
     return true
@@ -614,19 +614,19 @@ const authSessionActions = (self: any) => ({
     yield self.rootStore.appResetSession()
     yield self.reset(true, true)
     yield signOutFirebase()
-    self.env?.lobbyConnector?.disconnect()
-    self.env?.lobbyConnectorOFC?.disconnect()
-    Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
+    self.env.lobbyConnector?.disconnect()
+    self.env.lobbyConnectorOFC?.disconnect()
+    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector?.disconnect()
     })
-    self.env?.ngeMainLobbyConnector?.disconnect()
+    self.env.ngeMainLobbyConnector?.disconnect()
 
-    delete self.env?.lobbyConnector
-    delete self.env?.lobbyConnectorOFC
-    Object.keys(self.env?.sfsConnector).forEach((port) => {
-      delete self.env?.sfsConnector[port]
+    delete self.env.lobbyConnector
+    delete self.env.lobbyConnectorOFC
+    Object.keys(self.env.sfsConnectors).forEach((port) => {
+      delete self.env.sfsConnectors[port]
     })
-    delete self.env?.ngeMainLobbyConnector
+    delete self.env.ngeMainLobbyConnector
 
     return true
   }),

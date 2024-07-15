@@ -103,7 +103,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 10,
     color: colors.palette.black141,
     fontFamily: fonts.medium,
-    paddingLeft: 22,
+    paddingLeft: 24,
     paddingRight: 8,
     paddingVertical: 4
   },

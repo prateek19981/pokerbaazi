@@ -61,6 +61,7 @@ export const styles = StyleSheet.create({
     width: 60 * Device.tableScale,
     includeFontPadding: false,
     paddingVertical: 0,
+    paddingHorizontal: 3 * Device.tableScale,
   },
 
   Balance: {

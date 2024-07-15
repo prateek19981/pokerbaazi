@@ -2,19 +2,7 @@ import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHand
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomImageRef,
-  CustomText,
-  CustomTouchableOpacity,
-  Divider,
-  HeaderAddCashButton,
-  HowToPlayTile,
-  Icon,
-  IconAvatar,
-  ModalType,
-  SwipeModal,
-} from '@components'
+import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, Icon, IconAvatar, ModalType, SwipeModal } from '@components'
 import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -48,7 +36,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
-  const [itemsList, setActiveItems] = useState([])
+  const [itemsList, setActiveItems] = useState<any[]>([])
 
   const { learnVideoConfig, gameTableConfig } = store.AppStaticConfigStore
 
@@ -56,16 +44,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{view: View, image: CustomImageRef}>>(topRanks.map(() => ({
-    view: null,
-    image: null,
-  }))).current
+  const tourneyOptionRef = useRef<Array<{view: View|null, image: CustomImageRef | null}>>(topRanks.map(() => ({ view: null, image: null }))).current
 
   const setAutoReBuy = (value: boolean, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
-      gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: !!value })
+      gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: value })
     } else {
-      gameState.setGameState({ gameOptionAutoReBuyChecked: !!value })
+      gameState.setGameState({ gameOptionAutoReBuyChecked: value })
     }
 
     activeTable.c.setAutoRebuy(value ? 1 : 0, isDoubleReBuy)
@@ -107,7 +92,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   ]
 
   const updateActiveItems = (index: number) => {
-    const copyList = [...itemsList]
+    const copyList: any[] = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)
   }
@@ -115,11 +100,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onPressUserInfo = async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleProfile(navigation, store, "")
+    PokerGameUtils.handleProfile()
   }
 
   const goBack = () => {
-    PokerGameUtils.goBackFromTable(navigation, gameState)
+    PokerGameUtils.goBackFromTable(gameState)
   }
 
   const onThemeSettingsPress = async () => {
@@ -150,13 +135,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const onInfoIconPress = (messageKey: string, headerKey: string) => {
-    if (commonModalRef?.current) {
-      commonModalRef.current.show({
-        message: translate(messageKey),
-        header: translate(headerKey),
-        buttons: [{ label: 'Okay', handler: hideCommonModal }],
-      })
-    }
+    commonModalRef.current?.show({
+      message: translate(messageKey),
+      header: translate(headerKey),
+      buttons: [{ label: 'Okay', handler: hideCommonModal }],
+    })
   }
 
   const leaveSeatHandler = () => {
@@ -179,17 +162,15 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onLeaveSeatPress = async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    if (commonModalRef?.current) {
-      commonModalRef.current.show({
-        message: translate('pokerTable.leaveSeatInfoMessage'),
-        note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
-        buttons: [
-          { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
-          { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
-          { label: 'Cancel', handler: hideCommonModal },
-        ],
-      })
-    }
+    commonModalRef.current?.show({
+      message: translate('pokerTable.leaveSeatInfoMessage'),
+      note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
+      buttons: [
+        { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
+        { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
+        { label: 'Cancel', handler: hideCommonModal },
+      ],
+    })
   }
 
   const onTableSettingsPress = async () => {
@@ -265,16 +246,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await delay(MODAL_CLOSING_DURATION)
     const userSeated = gameState?.userSeated
     if (userSeated) {
-      if (commonModalRef?.current) {
-        commonModalRef.current.show({
-          message: translate('pokerTable.exitTableInfoMessage'),
-          note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
-          buttons: [
-            { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
-            { label: 'Cancel', handler: hideCommonModal },
-          ],
-        })
-      }
+      commonModalRef.current?.show({
+        message: translate('pokerTable.exitTableInfoMessage'),
+        note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
+        buttons: [
+          { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
+          { label: 'Cancel', handler: hideCommonModal },
+        ],
+      })
     } else {
       exitTableHandler()
     }
@@ -283,7 +262,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const cashierHandler = async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
+    PokerGameUtils.handleCashier(EVENT_INITIATIONS.TABLE_MENU)
   }
 
   const onLeaderboardPress = () => {
@@ -308,7 +287,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   useEffect(() => {
-    const itemsForCheckboxList = []
+    const itemsForCheckboxList: any[] = []
     if (gameState?.userSeated) {
       if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hand', isActive: false }, { name: 'Auto Ready', isActive: false })
@@ -343,61 +322,55 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   useEffect(() => {
     if (gameState?.userSeated && gameState?.isTourney) {
       if (gameState?.gameAutoReBuyAllowed) {
-        tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'flex' })
-        tourneyOptionRef[0].image &&
-          tourneyOptionRef[0].image.setNativeProps({
-            style: gameState?.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
-          })
+        tourneyOptionRef[0].view?.setNativeProps({ display: 'flex' })
+        tourneyOptionRef[0].image?.setNativeProps({
+          style: gameState?.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+        })
       } else {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'none' })
       }
 
       if (gameState?.gameAutoDoubleReBuyAllowed) {
-        tourneyOptionRef[1].view && tourneyOptionRef[1].view.setNativeProps({ display: 'flex' })
-        tourneyOptionRef[1].image &&
-          tourneyOptionRef[1].image.setNativeProps({
-            style: gameState?.gameOptionAutoDoubleReBuyChecked
-              ? styles.CheckBoxActiveImage
-              : styles.CheckBoxImage,
-          })
+        tourneyOptionRef[1].view?.setNativeProps({ display: 'flex' })
+          tourneyOptionRef[1].image?.setNativeProps({
+          style: gameState?.gameOptionAutoDoubleReBuyChecked
+            ? styles.CheckBoxActiveImage
+            : styles.CheckBoxImage,
+        })
       } else {
         tourneyOptionRef[1].view && tourneyOptionRef[1].view.setNativeProps({ display: 'none' })
       }
 
       if (gameState?.gameAutoAddOnAllowed) {
-        tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'flex' })
-        tourneyOptionRef[2].image &&
-          tourneyOptionRef[2].image.setNativeProps({
-            style: gameState?.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
-          })
+        tourneyOptionRef[2].view?.setNativeProps({ display: 'flex' })
+        tourneyOptionRef[2].image?.setNativeProps({
+          style: gameState?.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+        })
       } else {
-        tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'none' })
+        tourneyOptionRef[2].view?.setNativeProps({ display: 'none' })
       }
     }
 
     if (gameState?.userSeated) {
-      sitOutImageRef.current &&
-        sitOutImageRef.current.setNativeProps({
-          style: gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
-        })
+      sitOutImageRef.current?.setNativeProps({
+        style: gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+      })
     }
 
     if (gameState?.userSeated && gameState?.gameStraddleAllowed) {
-      straddleImageRef.current &&
-        straddleImageRef.current.setNativeProps({
-          style:
-            gameState?.gameOptionStraddleChecked && !gameState?.isSitOut
-              ? styles.CheckBoxActiveImage
-              : styles.CheckBoxImage,
-        })
+      straddleImageRef.current?.setNativeProps({
+        style:
+          gameState?.gameOptionStraddleChecked && !gameState?.isSitOut
+            ? styles.CheckBoxActiveImage
+            : styles.CheckBoxImage,
+      })
       if (gameState?.gameOptionStraddleChecked && gameState?.isSitOut) {
         gameState.setGameState({ gameOptionStraddleChecked: false })
       }
     }
 
     if (!gameState?.isTourney && gameState?.userSeated && !gameState?.gameRitAllowed) {
-      ritImageRef.current &&
-        ritImageRef.current.setNativeProps({
+        ritImageRef.current?.setNativeProps({
           style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
         })
     }
@@ -423,7 +396,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onPressAddCash = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
+    PokerGameUtils.handleAddCash(EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
   return (
@@ -639,7 +612,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
 
   const { settings, theme, topUp, commonModal } = props.componentsRef || {}
-  const gameMenuModalRef = useRef(null)
+  const gameMenuModalRef = useRef<any>(null)
   const [menuData, setMenuData] = useState<MenuDataInterface>(InitialMenuData)
 
   const show = useRef(() => {

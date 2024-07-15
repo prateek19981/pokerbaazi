@@ -86,7 +86,6 @@ const depositLimitActions = (self) => ({
   },
 
   getDepositLimitData: flow(function* () {
-    self.isDepositLimitDataLoading = true
     try {
       const response = yield Api.getDepositLimitData()
       const { msg } = response
@@ -97,9 +96,7 @@ const depositLimitActions = (self) => ({
       self.updateUpdatedDate(updatedDate)
       self.updateOriginalStore(JSON.parse(JSON.stringify(msg)))
       self.updateEditStore(JSON.parse(JSON.stringify(msg)))
-      self.isDepositLimitDataLoading = false
     } catch (error) {
-      self.isDepositLimitDataLoading = false
       self.rootStore.onApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDepositLimitData' })
     }
   }),
@@ -348,7 +345,6 @@ export const DepositLimitModel = types
     isDecreaseLimitMode: false,
     isIncreaseLimitMode: false,
     daysForCooldown: 7,
-    isDepositLimitDataLoading: false,
     isPostDepositLimitDataLoading: false,
     depositLevel: '',
     depositLimitCoolingPeriod: 0,

@@ -74,7 +74,7 @@ const CellBadgeComponent = forwardRef((props: CellBadgeProps, ref: Ref<CellBadge
 
   return (
     <View pointerEvents={'none'} style={cellBadgeStyle}>
-      <CustomImage source={getCellBadgeImage(playerCellBadgeStatus)} resizeMode={'contain'} style={styles.CellBadgeImage} />
+      <CustomImage source={getCellBadgeImage(playerCellBadgeStatus)} contentFit={'contain'} style={styles.CellBadgeImage} />
     </View>
   )
 })

@@ -70,9 +70,9 @@ export const BadBeatCommonModal: React.FC<BadBeatCommonModalProps> = observer(()
         <CustomText style={styles.Heading}>{title}</CustomText>
         <View style={styles.VideoContainer}>
           {!showVideo ? (
-            <CustomImageBackground style={styles.VideoImage} resizeMode={'cover'} source={images[thumbnail]}>
+            <CustomImageBackground style={styles.VideoImage} contentFit={'cover'} source={images[thumbnail]}>
               <CustomPressable style={styles.ButtonContainer} useRn={true} onPress={onPressVideoPlay}>
-                <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_video_play_button']} />
+                <CustomImage style={styles.PlayButton} contentFit={'contain'} source={images['image_video_play_button']} />
               </CustomPressable>
               <View style={styles.Overlay}></View>
             </CustomImageBackground>

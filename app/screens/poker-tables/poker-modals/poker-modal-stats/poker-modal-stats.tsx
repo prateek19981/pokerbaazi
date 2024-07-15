@@ -41,7 +41,7 @@ const HeaderContainer = ({ userTotalCount, antiBankingTime, onInfoIconPress, isZ
       { userTotalCount > 0
         ? (
           <View style={styles.PlayerCountContainer}>
-            <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+            <CustomImage style={styles.Icon} source={images['image_open_table_white']} contentFit={'contain'}/>
             <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
           </View>
           )

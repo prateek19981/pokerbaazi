@@ -1,18 +1,20 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
+import { StoreRef } from '@models'
 import { ErrorHandler } from '@services'
 import { RNBranch } from '../../services/branch'
+
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { convertValuesToString, parseString } from '../helper'
 import { getAppInstanceId } from './firebase-events'
 
-export const pendingDeeplink = {
+export const pendingDeeplink: { navigationData: any } = {
   navigationData: null
 }
 
-export const handleBranchDeeplink = (navigation, params, store) => {
+export const handleBranchDeeplink = (params: RNBranch.BranchParams) => {
   if (params.redirection_type) {
-    const branchDeepLinkItem = {
+    const branchDeepLinkItem: ObjectType = {
       redirectionType: '',
       redirectionParams: {
         browserHeaderName: '',
@@ -44,13 +46,15 @@ export const handleBranchDeeplink = (navigation, params, store) => {
     branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
     branchDeepLinkItem.redirectionParams.showHeader = params.show_header !== '0'
     try {
-      branchDeepLinkItem.redirectionParams.extraParams = params.extra_params ? JSON.parse(params.extra_params) : {}
+      if(params.extra_params && typeof params.extra_params === 'string') {
+        branchDeepLinkItem.redirectionParams.extraParams = JSON.parse(params.extra_params)
+      }
     } catch (error) {
       Logger.warn(error, params.extra_params)
     }
     if (branchDeepLinkItem.redirectionType) {
       pendingDeeplink.navigationData = branchDeepLinkItem
-      deeplinkNavigate(navigation, branchDeepLinkItem, store)
+      deeplinkNavigate(branchDeepLinkItem)
     } else {
       // Do nothing as this kind of redirection, our app does not support
       Logger.warn('This kind of redirection, our app currently does not support', params)
@@ -96,20 +100,21 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
   }
 }
 
-export const trackCustomBranchEvent = async (eventName = 'customEvent', authDetails: any, extraParams:any = {}) => {
+export const trackCustomBranchEvent = async (eventName = 'customEvent', extraParams:any = {}) => {
+  const authDetails = StoreRef.store.AuthStore
   try {
     const event = new RNBranch.BranchEvent(eventName)
     event.customData = {
       'userId': parseString(authDetails?.userId),
       'username': parseString(authDetails?.username),
-      'app_instance_id': await getAppInstanceId(),
-      'user_login_status': parseString(!!authDetails.isLoggedIn),
-      'user_registration_status': parseString(!!authDetails.isLoggedIn),
+      'app_instance_id': await getAppInstanceId() || '',
+      'user_login_status': parseString(authDetails.isLoggedIn),
+      'user_registration_status': parseString(authDetails.isLoggedIn),
       ...convertValuesToString(extraParams)
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, extraParams })}`)
+    ErrorHandler.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId : authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`)
   }
 }
 
@@ -159,19 +164,34 @@ export const trackEventBranchLogin = async (userId, username, method, user, devi
 //   await branchUniversalObject.showShareSheet(shareOptions)
 // }
 
-export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl, webUrl = null) => {
+export const generateBranchObjectLink = async (
+  title: string,
+  contentDescription: string,
+  customMetadata: {
+    extra_params?: string
+    redirection_type?: string
+    redirection_url?: string
+    sign_up_code?: any
+    invite_code?: string
+  },
+  feature: string,
+  channel: string,
+  campaign: string,
+  desktopUrl: string,
+  webUrl = null
+) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
     title,
     contentDescription,
     contentMetadata: {
-      customMetadata,
-    },
+      customMetadata
+    }
   })
   const linkProperties = {
     feature,
     channel,
-    campaign,
+    campaign
   }
   const controlParams = {
     $desktop_url: webUrl ?? desktopUrl,
@@ -180,14 +200,14 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     $samsung_url: webUrl,
     $ipad_url: webUrl,
     $mobile_web_only: !!webUrl,
-    $web_only: !!webUrl,
+    $web_only: !!webUrl
   }
   // generateShortUrl is defined as void but it is returning URL object
   const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation, store) => {
+export const initBranch = async () => {
   return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
     if (error) {
       Logger.error('Branch --> Error: ' + error)
@@ -195,13 +215,13 @@ export const initBranch = async (navigation, store) => {
     }
     // params will never be null if error is null
 
-    if (params['+non_branch_link']) {
+    if (params?.['+non_branch_link']) {
       // const nonBranchUrl = params['+non_branch_link']
       // Route non-Branch URL if appropriate.
       return
     }
 
-    if (!params['+clicked_branch_link']) {
+    if (!params?.['+clicked_branch_link']) {
       // Indicates initialization success and some other conditions.
       // No link was opened.
       return
@@ -216,7 +236,7 @@ export const initBranch = async (navigation, store) => {
     // const image = params.$og_image_url
 
     // Now push the view for this URL
-    handleBranchDeeplink(navigation, params, store)
+    handleBranchDeeplink(params)
   })
 }
 

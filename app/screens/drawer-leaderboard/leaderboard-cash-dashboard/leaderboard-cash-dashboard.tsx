@@ -71,7 +71,7 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   const onMyLeaderboardPress = () => {
     const data = leaderboardConfig.leaderboardDashboardList[2]
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: data?.event }, true)
-    deeplinkNavigate(navigation, data, store)
+    deeplinkNavigate(data)
   }
 
   return (

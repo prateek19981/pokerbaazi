@@ -1,6 +1,6 @@
 import React, { memo, useCallback } from 'react'
 import { View, ViewStyle } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useIsFocused } from '@react-navigation/native'
 
 import { colors } from '@theme'
 import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -32,7 +32,6 @@ const LEADERBOARD_TYPE = [
 ]
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
-  const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
 
@@ -75,7 +74,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
               ? <CustomTouchableOpacity
                 onPress={() => {
                   AudioPlayer.playClickSound()
-                  deeplinkNavigate(navigation, item, store, 'BANNERS')
+                  deeplinkNavigate(item, 'BANNERS')
                   trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                     {
                       name: item.name || "",
@@ -94,7 +93,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                 style={[styles.CardViewImage, { height: itemHeight, width }]}
               >
                 <CustomImage
-                  resizeMode={'cover'}
+                  contentFit={'cover'}
                   source={{ uri: item.imageUri }}
                   style={[styles.CardViewImage, { height: itemHeight, width }]}
                 />
@@ -124,7 +123,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         itemWidth={Device.windowWidth}
         data={banners}
         renderItem={renderTinyItem}
-        renderPagination={showPaginationDots && renderTinyPagination}
+        renderPagination={showPaginationDots ? renderTinyPagination : undefined}
       />
     )
   } else {

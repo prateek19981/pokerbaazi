@@ -19,7 +19,7 @@ const OpenFaceGameTypeImageComponent = (props: IOpenFaceGameTypeImageProps) => {
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomImageBackground source={getOFCGameTypeImage(fantasyGroupId)} style={[styles.OFCTypeImage, scaleDown && styles.OFCTypeImageSmall]} resizeMode={'cover'} >
+    <CustomImageBackground source={getOFCGameTypeImage(fantasyGroupId)} style={[styles.OFCTypeImage, scaleDown && styles.OFCTypeImageSmall]} contentFit={'cover'} >
       <View style={styles.ContentItemContainerPoints}>
         <View style={styles.ContentValueContainerPoints}>
           <CustomImage style={styles.ContentIconPoints} source={images.image_games_chip} />

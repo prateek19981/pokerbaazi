@@ -40,7 +40,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   useEffect(() => {
 
     (async () => {
-      branchUnsubscribe.current = await initBranch(navigation, store)
+      branchUnsubscribe.current = await initBranch()
     })()
 
     return () => {

@@ -1,6 +1,5 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { CustomImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionBannerContainer: {
@@ -54,10 +53,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BannerContainerImage: {
     width: 128,
     height: 80,
-  } as CustomImageStyle,
+  } as ImageStyle,
 
   FunImage: {
     width: 70,
     height: 70,
-  } as CustomImageStyle
+  } as ImageStyle
 })

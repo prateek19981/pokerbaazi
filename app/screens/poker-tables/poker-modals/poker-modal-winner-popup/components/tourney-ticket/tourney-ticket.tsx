@@ -23,7 +23,7 @@ const TourneyTicketComponent: FunctionComponent<TourneyTicketProps> = (props) =>
 
   return (
     <CustomTouchableOpacity onPress={handleTourneyClick} activeOpacity={0.7} style={styles.TicketDetails}>
-      <Image style={styles.TicketImage} source={images.image_tournament_ticket} />
+      <CustomImage style={styles.TicketImage} source={images.image_tournament_ticket} contentFit={'contain'}/>
       <CustomView style={styles.TicketContainer}>
         <CustomView style={styles.TicketIconContainer}>
           <CustomImage style={styles.TicketIcon} source={images.image_tournament_tickets_icon} />

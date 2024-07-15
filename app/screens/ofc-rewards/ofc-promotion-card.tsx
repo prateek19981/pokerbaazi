@@ -38,14 +38,14 @@ export const OfcPromotionCard = (props: OfcPromotionScreenProps) => {
   const part3Grey = 100 - part3Green
 
   const showBlurView = item?.status === REWARD_STATUS.UPGRADED
-  const animatedGreen1Width = useSharedValue(0)
-  const animatedGrey1Width = useSharedValue(0)
+  const animatedGreen1Width = useSharedValue(0, true)
+  const animatedGrey1Width = useSharedValue(0, true)
 
-  const animatedGreen2Width = useSharedValue(0)
-  const animatedGrey2Width = useSharedValue(0)
+  const animatedGreen2Width = useSharedValue(0, true)
+  const animatedGrey2Width = useSharedValue(0, true)
 
-  const animatedGreen3Width = useSharedValue(0)
-  const animatedGrey3Width = useSharedValue(0)
+  const animatedGreen3Width = useSharedValue(0, true)
+  const animatedGrey3Width = useSharedValue(0, true)
 
   const animatedGreen1ProgressStyle = useAnimatedStyle(() => {
     return {

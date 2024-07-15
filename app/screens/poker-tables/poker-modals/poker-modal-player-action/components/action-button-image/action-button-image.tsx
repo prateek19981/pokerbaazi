@@ -9,11 +9,7 @@ const ActionButtonImageComponent: FunctionComponent<ActionButtonImageProps> = (p
 
   return (
     <CustomTouchableOpacity style={styles.SubContainer} onPress={onPress}>
-      <CustomImageBackground
-        resizeMode={'contain'}
-        source={imageSource}
-        style={[styles.ButtonCommon, customStyle]}
-      >
+      <CustomImageBackground contentFit={'contain'} source={imageSource} style={[styles.ButtonCommon, customStyle]}>
       <CustomText style={styles.TableButtonTitle}>{title}</CustomText>
       {subtitle && <CustomText style={styles.TableButtonSubtitle}>{subtitle}</CustomText>}
       </CustomImageBackground>

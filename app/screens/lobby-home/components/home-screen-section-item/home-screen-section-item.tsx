@@ -156,7 +156,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
       onLayout={onLayout}
       style={[styles.SectionBanner, section.itemShadow && styles.SectionBannerShadow, margins]}
     >
-      <CustomImage testID={testID} style={{ width, height, borderRadius }} resizeMode={imageResizeMode} source={{ uri: item.imageUri }} />
+      <CustomImage testID={testID} style={{ width, height, borderRadius }} contentFit={imageResizeMode} source={{ uri: item.imageUri }} />
       {section.showTitle ? (
         <CustomFastText style={[styles.ItemTitle, section.buttonTextStyle, customButtonTextStyle]}>
           {item.buttonText}

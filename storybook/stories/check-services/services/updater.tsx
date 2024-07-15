@@ -11,23 +11,37 @@ import { Box } from '../components/box'
 
 import { styles } from '../check-services.styles'
 
-export interface UpdaterServiceProps {
-}
+export interface UpdaterServiceProps {}
 
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
-  const update = useMemo(() => new Updater({
-    version: config.VERSION_ROW,
-    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE
-      : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
-    storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
-    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
-    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
-    enabled: {
-      apk: !Device.isDebug && Device.isAndroid,
-      ipa: !Device.isDebug && Device.isIOS,
-      app: !Device.isDebug,
-    }
-  }), [config])
+  const update = useMemo(
+    () =>
+      new Updater({
+        version: config.VERSION_ROW,
+        url: Device.isRelease
+          ? config.UPDATE_VERSION_URL_RELEASE
+          : Device.isProd
+            ? config.UPDATE_VERSION_URL_STAGING_PROD
+            : config.UPDATE_VERSION_URL_STAGING_TEST,
+        storeUrl: Device.isRelease && Device.isIOS ? config.UPDATE_VERSION_URL_STORE_IOS : '',
+        history: Device.isRelease
+          ? config.UPDATE_HISTORY_URL_RELEASE
+          : Device.isProd
+            ? config.UPDATE_HISTORY_URL_STAGING_PROD
+            : config.UPDATE_HISTORY_URL_STAGING_TEST,
+        provider: Device.isRelease
+          ? config.UPDATE_APK_PROVIDER_RELEASE
+          : Device.isProd
+            ? config.UPDATE_APK_PROVIDER_STAGING_PROD
+            : config.UPDATE_APK_PROVIDER_STAGING_TEST,
+        enabled: {
+          apk: !Device.isDebug && Device.isAndroid,
+          ipa: !Device.isDebug && Device.isIOS,
+          app: !Device.isDebug,
+        },
+      }),
+    [config],
+  )
 
   const [isLoading, setLoading] = useState<boolean>(false)
   const [info, setInfo] = useState<any>(null)
@@ -78,58 +92,38 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
     <Box
       title={'Updater'}
       subTitle={
-        !isLoading
-          ? (<CustomText style={styles.SubTitle} >{ info && `(${info.version})`}</CustomText>)
-          : (<ActivityIndicator animating size='small' style={styles.Indicator}/>)
+        !isLoading ? (
+          <CustomText style={styles.SubTitle}>{info && `(${info.version})`}</CustomText>
+        ) : (
+          <ActivityIndicator animating size="small" style={styles.Indicator} />
+        )
       }
-      headerRight={(
+      headerRight={
         !info ? (
-          <CustomTouchableOpacity
-            onPress={onCheck}
-            delayPressIn={0}
-            activeOpacity={0.3}
-            accessibilityRole='button'
-          >
+          <CustomTouchableOpacity onPress={onCheck} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
             <CustomText style={styles.AlignRight}> Update </CustomText>
           </CustomTouchableOpacity>
         ) : (
           <View style={styles.Row}>
             {!info.force && (
-              <CustomTouchableOpacity
-                onPress={onSkip}
-                delayPressIn={0}
-                activeOpacity={0.3}
-                accessibilityRole='button'
-                style={styles.MR20}
-              >
+              <CustomTouchableOpacity onPress={onSkip} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button" style={styles.MR20}>
                 <CustomText style={styles.AlignRight}> Skip </CustomText>
               </CustomTouchableOpacity>
             )}
             {isDownload ? (
-              <CustomTouchableOpacity
-                onPress={onInstall}
-                delayPressIn={0}
-                activeOpacity={0.3}
-                accessibilityRole='button'
-              >
+              <CustomTouchableOpacity onPress={onInstall} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
                 <CustomText style={styles.AlignRight}> Install </CustomText>
               </CustomTouchableOpacity>
+            ) : progress > 0 ? (
+              <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
             ) : (
-              progress > 0 ? (
-                <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
-              ) : (
-                <CustomTouchableOpacity
-                  onPress={onDownload}
-                  delayPressIn={0}
-                  activeOpacity={0.3}
-                  accessibilityRole='button'
-                >
-                  <CustomText style={styles.AlignRight}> Download </CustomText>
-                </CustomTouchableOpacity>
-              )
+              <CustomTouchableOpacity onPress={onDownload} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
+                <CustomText style={styles.AlignRight}> Download </CustomText>
+              </CustomTouchableOpacity>
             )}
           </View>
-        ))}
+        )
+      }
     />
   )
 })

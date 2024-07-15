@@ -23,14 +23,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Input: {
     fontSize: 14,
     height: inputHeight,
-    paddingHorizontal: 0,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
     fontFamily: fonts.regular,
+    padding: 0,
+    paddingHorizontal: 0,
   } as TextStyle,
 
   InputContainer: {
     height: inputHeight,
-    borderBottomColor: colors.palette.transparent,
+    borderBottomWidth: 0,
   } as ViewStyle,
 
   PhoneCode: {

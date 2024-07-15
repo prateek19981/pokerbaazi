@@ -175,11 +175,11 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
                 milestoneAchieved ? (<>
                   <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.yellowFFC0 }]}>
                     <CustomLottieView source={MilestoneAchievedConfetti} autoPlay={true} loop={true} style={styles.Confetti} />
-                    <CustomImage source={images['image_money_bag']} resizeMode={'cover'} style={styles.MoneyBagIcon} />
+                    <CustomImage source={images['image_money_bag']} contentFit={'cover'} style={styles.MoneyBagIcon} />
                   </CustomTouchableOpacity>
                 </>) : (<>
                   <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.blue165 }]}>
-                    <CustomImage source={images['image_money_bag']} resizeMode={'cover'} style={styles.MoneyBagIcon} />
+                    <CustomImage source={images['image_money_bag']} contentFit={'cover'} style={styles.MoneyBagIcon} />
                   </CustomTouchableOpacity>
                 </>)
               }
@@ -198,7 +198,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
                 </CustomView>
                 <CustomView>
                   <CustomTouchableOpacity onPress={renderModal} style={styles.ArrowContainer}>
-                    <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} resizeMode={'contain'}/>
+                    <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} contentFit={'contain'}/>
                   </CustomTouchableOpacity>
                 </CustomView>
               </Animated.View>

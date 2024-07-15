@@ -35,11 +35,13 @@ type ExtraParamsType = {
   footerText?: string
   fullBrowser?: string
   userIdList?: string
-  imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
+  imageResizeMode?: 'contain' | 'cover' | 'fill' | 'none'
   marginTop?: string
   marginBottom?: string
   marginLeft?: string
   marginRight?: string
+  gameListType?: string
+  screen?: string
 }
 
 type RedirectionParamsType = {
@@ -59,7 +61,7 @@ type RedirectionParamsType = {
   browserHeaderName?: string
   showHeader?: '0' | '1' | boolean
   extraParams?: ExtraParamsType
-  data?: ObjectType
+  data?: string | ObjectType
 }
 
 type DeeplinkNavigationDataType = {
@@ -161,7 +163,7 @@ interface HomeSectionType {
   forceDimensionsOverride?: boolean
   showPlotlineWidgetOnTop?: boolean
   showPlotlineWidgetOnBottom?: boolean
-  imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
+  imageResizeMode?: 'contain' | 'cover' | 'fill' | 'none'
   itemBorderRadius?: number
   itemsKey?: string
   itemsContainerStyle?: any

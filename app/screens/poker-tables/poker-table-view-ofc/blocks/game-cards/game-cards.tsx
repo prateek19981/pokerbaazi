@@ -129,13 +129,13 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
 
   const cardImageRef = useRef(null)
 
-  const positionX = useSharedValue(0)
-  const positionY = useSharedValue(0)
-  const visibilityProgress = useSharedValue(0)
-  const angleProgress = useSharedValue(0)
-  const scaleProgress = useSharedValue(1)
+  const positionX = useSharedValue(0, true)
+  const positionY = useSharedValue(0, true)
+  const visibilityProgress = useSharedValue(0, true)
+  const angleProgress = useSharedValue(0, true)
+  const scaleProgress = useSharedValue(1, true)
 
-  const zIndexProgress = useSharedValue(0)
+  const zIndexProgress = useSharedValue(0, true)
 
   const cardValueRef = useRef<CardType>('CB' as CardType)
   const deckBackValueRef = useRef<DeckType>('classic' as DeckType)
@@ -279,7 +279,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
 
   return (
     <Reanimated.View style={[styles.Container, sizeStyle, cardContainerStyle]}>
-      <CustomImage style={[styles.Backer, sizeStyle]} resizeMode={'stretch'} ref={cardImageRef} source={getOFCDeckCardImage('classic', 'CB')} />
+      <CustomImage style={[styles.Backer, sizeStyle]} contentFit={'fill'} ref={cardImageRef} source={getOFCDeckCardImage('classic', 'CB')} />
     </Reanimated.View>
   )
 

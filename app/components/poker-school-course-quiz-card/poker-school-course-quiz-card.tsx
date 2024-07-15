@@ -38,7 +38,7 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
               <CustomText style={styles.CourseQuestionCountLabel}>{question} Questions</CustomText>
             </View>
             <View style={styles.CourseImageContainer}>
-              <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'} />
+              <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} contentFit={'cover'} />
             </View>
           </View>
         </View>

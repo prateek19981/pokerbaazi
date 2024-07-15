@@ -24,7 +24,7 @@ interface CustomAnimatedButtonProps {
 export const CustomAnimatedButtonWithLottie = memo(
   forwardRef((props: CustomAnimatedButtonProps, ref) => {
     const { title, containerStyle, animationDuration, onPress, loading, customDownArrowStyle, showLottie = true, buttonStyle } = props
-    const progress = useSharedValue(0)
+    const progress = useSharedValue(0, true)
 
     const progressStyle = useAnimatedStyle(() => {
       return {
@@ -39,7 +39,7 @@ export const CustomAnimatedButtonWithLottie = memo(
     const animateButton = () => {
       animateTiming(progress, 1, { duration: animationDuration || 10000, easing: Easing.linear }).then((finished) => {
         if (finished) {
-          onPress(false)
+          onPress && onPress(false)
         }
       })
     }

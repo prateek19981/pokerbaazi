@@ -62,7 +62,7 @@ const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeIt
   const showStartDate = prize.tournamentStartDate && showTournamentStartDate
   return (
     <View style={[styles.PrizeContainer, containerStyle]}>
-      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'} />
+      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} contentFit={'contain'} />
       <View style={[styles.PrizeTextBox, textContainerStyle]}>
         <CustomText numberOfLines={numberOfLines} style={[styles.PrizeText, textStyle]}>
           {getPrizeString(prize, showFullTitle)}

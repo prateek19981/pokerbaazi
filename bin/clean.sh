@@ -15,28 +15,44 @@ bold=$(tput bold)
 normal=$(tput sgr0)
 
 red=`tput setaf 1`
-yellow=`tput setaf 2`
+green=`tput setaf 2`
+yellow=`tput setaf 3`
+blue=`tput setaf 4`
 
-echo "${bold}${yellow}"
-echo "Starting build directories cleanup!"
+execCommand(){
+  COMMAND=$1
+  echo "${bold}${blue}EXECUTING: $COMMAND ${normal}"
+  eval "$COMMAND"
+}
 
-echo "${normal}"
+echo "${bold}${green}"
 
-echo -e " - Cleaning node modules"
-eval "rm -rf node_modules"
+if [[ $1 == 'ios' ]]; then
 
-echo -e " - Cleaning pods"
-eval "rm -rf ios/Pods"
+#  echo "Cleaning IOS"
+  cd ios
+  #execCommand "pod deintegrate"
+  #execCommand "repo remove trunk"
+  #execCommand "pod cache clean --all"
+  execCommand "rm -rf Pods"
+  execCommand "rm -rf Podfile.lock"
+  execCommand "rm -rf build"
+  execCommand "rm -rf ~/Library/Developer/Xcode/DerivedData"
+  cd ..
 
-echo -e " - Cleaning ios build"
-eval "rm -rf ios/build"
+elif [[ $1 == 'android' ]]; then
 
-echo -e " - Cleaning gradle"
-eval "rm -rf android/.gradle"
+#  echo "Cleaning Android"
+  execCommand "rm -rf android/.gradle"
+  execCommand "rm -rf android/app/build"
+  execCommand "rm -rf android/build"
 
-echo -e " - Cleaning android build"
-eval "rm -rf android/app/build"
-eval "rm -rf android/build"
+elif [[ $1 == 'js' ]]; then
 
-echo "${bold}${yellow}"
-echo "Cleaning complete!"
+#  echo "Cleaning node modules"
+  execCommand "rm -rf node_modules"
+
+fi
+
+#echo "${bold}${green}"
+#echo "Cleaning complete!"

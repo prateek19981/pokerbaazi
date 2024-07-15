@@ -37,16 +37,11 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     return (
       <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
-         <CustomImageBackground
-          style={styles.ButtonDealGlowImage}
-          source={getImage('button_light_blue')}
-          fadeDuration={0}
-          resizeMode={'contain'}
-         >
+         <CustomImageBackground style={styles.ButtonDealGlowImage} source={getImage('button_light_blue')} contentFit={'contain'}>
            <CustomImage
              style={styles.HandShakeIconContainer}
              source={images['image_deal_icon']}
-             resizeMode={'contain'}
+             contentFit={'contain'}
            />
            <CustomText style={styles.DealText}>DEAL</CustomText>
          </CustomImageBackground>

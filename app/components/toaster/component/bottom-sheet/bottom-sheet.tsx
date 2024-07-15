@@ -7,12 +7,13 @@ import { ImageStyle, StyleProp, TextStyle, useWindowDimensions, View, ViewStyle 
 import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity } from '@components'
 import { AppHaptics, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { BottomSheetDefaultBackdropProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types'
 
 export interface ToasterFooterButtonsInterface {
-  text: string,
+  text: string
   textStyle?: StyleProp<TextStyle>
   buttonStyle?: StyleProp<ViewStyle>
-  onPress?: FunctionType,
+  onPress?: FunctionType
 }
 
 export interface BottomSheetDialogProps extends BottomSheetProps {
@@ -22,19 +23,19 @@ export interface BottomSheetDialogProps extends BottomSheetProps {
   headerStyle?: TextStyle | TextStyle[]
   message?: string
   messageStyle?: TextStyle | TextStyle[]
-  imageSource?: CustomImageSource
+  imageSource?: CustomImageSource | null
   imageStyle?: ImageStyle | ImageStyle[]
   parentContainerStyle?: ViewStyle | ViewStyle[]
   contentContainerStyle?: ViewStyle | ViewStyle[]
   backdropStyle?: ViewStyle | ViewStyle[]
   appearsOnIndex?: number
-  disappearsOnIndex?: number,
+  disappearsOnIndex?: number
   footerButtons?: ToasterFooterButtonsInterface[]
 }
 
 interface FooterButtonProps extends ToasterFooterButtonsInterface {
-  header: string
-  message: string
+  header?: string
+  message?: string
   closeBottomSheet: FunctionType
 }
 
@@ -45,7 +46,7 @@ const FooterButton = (props: FooterButtonProps) => {
 
   const { buttonStyle, textStyle, onPress, text, closeBottomSheet, header, message } = props
 
-  const pressData = { 'footer_text': text, 'header_text': header, 'message_text': message, }
+  const pressData = { footer_text: text, header_text: header, message_text: message }
   const onButtonPress = () => {
     trackEventCleverTap(TRACK_EVENTS.BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS, store?.AuthStore, pressData)
     if (onPress) {
@@ -66,7 +67,7 @@ const FooterButton = (props: FooterButtonProps) => {
 
 export const DefaultFooterButtons = [{ text: 'Okay' }]
 
-export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> = (props) => {
+export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
   const { scale } = useWindowDimensions()
   const {
     id,
@@ -113,22 +114,30 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> 
     }
   }, [])
 
-  const renderBackdrop = useCallback((props) => (
-    <BottomSheetBackdrop
-      {...props}
-      style={[styles.BackdropStyle, backdropStyle]}
-      disappearsOnIndex={disappearsOnIndex}
-      appearsOnIndex={appearsOnIndex}
-      onPress={closeBottomSheet}
-    />
-  ), [])
+  const renderBackdrop = useCallback((props: BottomSheetDefaultBackdropProps) => (
+      <BottomSheetBackdrop
+        {...props}
+        style={[styles.BackdropStyle, backdropStyle]}
+        disappearsOnIndex={disappearsOnIndex}
+        appearsOnIndex={appearsOnIndex}
+        onPress={closeBottomSheet}
+      />
+    ),
+    []
+  )
 
   const Footer = () => {
     if (!footerButtons?.length) return null
     return (
       <View style={styles.FooterContainer}>
         {footerButtons.map((footerButton, index) => (
-          <FooterButton key={`footer-button-${id}-${index}`} closeBottomSheet={closeBottomSheet} header={header} message={message} {...footerButton} />
+          <FooterButton
+            key={`footer-button-${id}-${index}`}
+            closeBottomSheet={closeBottomSheet}
+            header={header}
+            message={message}
+            {...footerButton}
+          />
         ))}
       </View>
     )
@@ -160,7 +169,7 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> 
                   <CustomFastText style={[styles.Header, headerStyle]}>{header}</CustomFastText>
                   <CustomFastText style={[styles.Message, messageStyle]}>{message}</CustomFastText>
                 </View>
-                {imageSource ? <CustomImage style={[styles.SheetImage, imageStyle]} source={imageSource} resizeMode={'contain'} /> : null}
+                {imageSource ? <CustomImage style={[styles.SheetImage, imageStyle]} source={imageSource} contentFit={'contain'} /> : null}
               </View>
               <Footer />
             </View>

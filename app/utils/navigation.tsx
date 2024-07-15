@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { BackHandler } from 'react-native'
 import RNBootSplash from 'react-native-bootsplash'
-import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
+import { createNavigationContainerRef, NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
 
 import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
 import { TabItem } from '@constants'
@@ -11,23 +11,7 @@ import { trackPokerSchoolEvent } from './poker-school-event'
 import { ErrorHandler } from '../services/error-handler'
 import { AppHaptics } from './index'
 
-export const RootNavigation = {
-  navigate: (name: string, params?: any) => ({ name, params }),
-  dispatch: (action: any) => ({ action }),
-  goBack: () => null,
-  resetRoot: (state?: PartialState<NavigationState> | NavigationState) => ({ state }),
-  getRootState: () => { return {} as any },
-}
-
-export const setRootNavigation = (ref: React.RefObject<NavigationContainerRef<any>>) => {
-  for (const method in RootNavigation) {
-    RootNavigation[method] = (...args: any) => {
-      if (ref.current) {
-        return ref.current[method](...args)
-      }
-    }
-  }
-}
+export const RootNavigation = createNavigationContainerRef();
 
 /**
  * Gets the current screen from any navigation state.

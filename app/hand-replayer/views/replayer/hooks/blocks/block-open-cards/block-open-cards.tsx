@@ -62,7 +62,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
     const cardLength = useRef<number>(0)
     const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
-    const wrap = useSharedValue(0)
+    const wrap = useSharedValue(0, true)
     const timestampRef = useRef(Date.now()) // used dump open cards animation if hideCards event triggers
 
     const style = useAnimatedStyle(() => {

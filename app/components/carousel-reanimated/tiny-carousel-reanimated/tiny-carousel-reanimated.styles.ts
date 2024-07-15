@@ -33,7 +33,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BannerImage: {
     borderRadius: 8,
-    resizeMode: "center",
     overflow: 'hidden',
     flex: 1,
   } as ImageStyle,

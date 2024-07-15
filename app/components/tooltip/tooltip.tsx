@@ -45,7 +45,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
       <View style={StyleSheet.flatten([styles.Triangle, style, isDown ? styles.Down : {}])} />
   )
 
-  const renderedElement = useRef(null)
+  const renderedElement = useRef<View>(null)
 
   const getElementPosition = (e, check = false) => {
     renderedElement.current &&
@@ -75,11 +75,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
     await delay(10)
   }
 
-  const wrapWithPress = (
-    toggleOnPressDefault: TooltipProps['toggleOnPress'],
-    toggleActionDefault: TooltipProps['toggleAction'],
-    children: React.ReactNode,
-  ) => {
+  const wrapWithPress = (toggleOnPressDefault: TooltipProps['toggleOnPress'], toggleActionDefault: TooltipProps['toggleAction'], children: React.ReactNode) => {
     if (toggleOnPressDefault) {
       return (
           <CustomTouchableOpacity {...{ [toggleActionDefault]: toggleTooltip }} delayLongPress={250} activeOpacity={1}>

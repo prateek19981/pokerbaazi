@@ -118,7 +118,7 @@ export class FloatingPoint extends BasePoint {
         // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
         const seatShiftActual = points.seatShiftActual
         const seatShiftTarget = points.seatShiftTarget
-        const seatId = useSharedValue(0)
+        const seatId = useSharedValue(0, true)
         const params = useDerivedValue(
           () => initializePoint(tableId, layoutType, seatId.value, seatShiftActual, seatShiftTarget),
           [points, seatId],
@@ -138,7 +138,7 @@ export enum SeatShiftAnimationType {
 export enum SeatShiftAnimationTypeDuration {
   Standard = 400,
   Orbiting = 650,
-  Centered = 400,
+  Centered = 401,
   Combined = 500,
 }
 
@@ -225,11 +225,11 @@ export class PlayerPoints {
     this._numberOfSeats = numberOfSeats
     this._tableConfig = this._tableConfig || Layout.getTableConfig(this._numberOfSeats, this._numberOfPoints)
 
-    this._spreadingTimeline = useSharedValue<number>(1) // eslint-disable-line react-hooks/rules-of-hooks
-    this._emergenceTimeline = useSharedValue<number>(1) // eslint-disable-line react-hooks/rules-of-hooks
-    this._seatShiftTimeline = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
-    this._seatShiftActual = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
-    this._seatShiftTarget = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
+    this._spreadingTimeline = useSharedValue<number>(1)
+    this._emergenceTimeline = useSharedValue<number>(1)
+    this._seatShiftTimeline = useSharedValue<number>(0)
+    this._seatShiftActual = useSharedValue<number>(0)
+    this._seatShiftTarget = useSharedValue<number>(0)
 
     if (!this._initialized) {
       this._initialized = true

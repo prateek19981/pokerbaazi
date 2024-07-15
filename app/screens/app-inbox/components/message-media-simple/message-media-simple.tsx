@@ -9,7 +9,7 @@ export const MessageMediaSimple = memo((props: MessageMediaSimpleProps) => {
   if (props.mediaUrl) {
     return (
       <View style={styles.SingleMediaContainer}>
-        <CustomImage source={{ uri: props.mediaUrl }} style={styles.CardImage} />
+        <CustomImage source={{ uri: props.mediaUrl }} style={styles.CardImage} contentFit={'cover'} />
       </View>
     )
   }

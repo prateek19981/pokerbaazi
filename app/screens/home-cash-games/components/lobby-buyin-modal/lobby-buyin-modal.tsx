@@ -2,15 +2,8 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useReducer, us
 import { ActivityIndicator, BackHandler, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
-import {
-  convertNumberToCommasKLC,
-  Device,
-  Logger,
-  PLOTLINE_EVENTS,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackPlotlineEvent,
+import { CustomFastText, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
+import { convertNumberToCommasKLC, Device, Logger, PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackPlotlineEvent,
 } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -282,15 +275,15 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
       >
         <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
-            <CustomText style={styles.Title}>
+            <CustomFastText style={styles.Title}>
               {`${smallBlind}/${bigBlind} `}{gameId ? GameVariants[gameId].toUpperCase() : ''}
-            </CustomText>
+            </CustomFastText>
           </View>
           <View>
             <View style={styles.ContentContainer}>
               {buyInState.showAddCash && <View style={styles.AddCashProgressContainer}>
                 <View testID='lobby-buyin-modal-balance' style={styles.BalanceContainer}>
-                  <CustomText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomText>
+                  <CustomFastText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomFastText>
                   <CustomTextInput
                     style={[styles.Balance, styles.FS17]}
                     editable={false}
@@ -300,13 +293,13 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
                   />
                 </View>
                 <CustomPressable testID='lobby-buyin-modal-add-cash-button' animated={true} style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
-                  <CustomText style={styles.SmallText}>
+                  <CustomFastText style={styles.SmallText}>
                     {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                  </CustomText>
+                  </CustomFastText>
                 </CustomPressable>
               </View>}
               {buyInState.showFalseError && <View>
-                <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
+                <CustomFastText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomFastText>
                 <View style={styles.BuyInInputContainer}>
                   <EditIcon style={styles.EditIcon}/>
                   <CustomTextInput
@@ -345,7 +338,7 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
                   <CustomText testID='lobby-buyin-modal-max-buyin' style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInState.maxBuyInText)}>{`₹${convertNumberToCommasKLC(buyInState.maxBuyInText, false, true)}`}</CustomText>
                 </View>
                 <CustomPressable testID='lobby-buyin-modal-buyin-button' animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
-                  <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
+                  <CustomFastText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomFastText>
                   <View style={[styles.BuyInLoaderContainer, displayLoader && styles.DisplayBuyInLoader]}>
                     <ActivityIndicator size={'small'} color={colors.palette.white} />
                   </View>
@@ -357,7 +350,7 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
                   editable={false}
                   pointerEvents={'none'}
                   multiline={true}
-                  underlineColorAndroid={null}
+                  underlineColorAndroid={colors.palette.transparent}
                   value={buyInState.topUpMessage}
                 />
               </View>
@@ -374,10 +367,10 @@ interface ZoomModalBuyInProps {
 }
 
 export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
-  const zoomGameBuyIn = useRef(null)
+  const zoomGameBuyIn = useRef<any>(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)
-  const zoomGameSelected = useRef(null)
+  const zoomGameSelected = useRef<any>(null)
   const buyInEnabledRef = useRef(true)
   const isShowingModal = useRef(false)
 
@@ -521,7 +514,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       // eslint-disable-next-line no-async-promise-executor
       const joinZoomLobby = new Promise(async resolve => {
         const backupJoinZoomLobby = setTimeout(_ => {
-          resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress))
+          resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current?.roomName, zoomGameSelected.current.serverAddress))
           Logger.error("Backup joinZoomLobby being called")
         }, 3000)
         const realJoinZoomLobby = await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)

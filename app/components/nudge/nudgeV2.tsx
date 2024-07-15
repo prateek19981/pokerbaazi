@@ -1,19 +1,18 @@
+import { TransactionType, WithdrawalType } from '@constants'
+
+import { useTheme } from '@theme'
+import { DATE_FORMAT, formatDate } from '@utils'
 import React, { ReactElement, useEffect, useRef, useState } from 'react'
 import { Animated, TextStyle, View } from 'react-native'
 
-import { useTheme } from '@theme'
-import { DATE_FORMAT, TIME_HANDS, addWithDate, formatDate, transformDateTime } from '@utils'
-
 import { CustomFastText, CustomShadowedView, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 import RightArrow from './assets/chevron-right.svg'
 import Cross from './assets/cross.svg'
 import DateContainer from './assets/date-container.svg'
 
 import TimerContainer from './assets/timer-container.svg'
 import { makeStyles } from './nudgeV2.style'
-
-import { TransactionType, WithdrawalType } from '@constants'
-import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 interface NudgeProps {
   carousalVisible?: boolean
@@ -22,7 +21,7 @@ interface NudgeProps {
   containerStyle?: any
   showLoader?: boolean
   onContainerPress?: () => void
-  onClose?: () => void
+  onClose: () => void
   pendingTransaction?: any
   LeftIconComponent?: () => ReactElement
   showDetailArrow?: boolean
@@ -71,7 +70,6 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
     LeftIconComponent,
     showDetailArrow = false,
     transactionTimeout,
-    processedDate,
     description,
     txnNudge = false,
     ActionComponent,
@@ -82,10 +80,6 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
   } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(carousalVisible, colors, isDark, pendingTransaction?.processType === WithdrawalType.INSTANT)
-  const date = pendingTransaction?.createdDate
-  const transactionDate = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMM)
-  const transactionTime = transformDateTime(date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
-  const transactionDateAndTime = `${transactionDate} ${transactionTime}`
 
   const [initiateAnimation, setInitiateAnimation] = useState(false)
   const translateYAnim = useRef(new Animated.Value(0)).current
@@ -111,8 +105,8 @@ export const NudgeV2: React.FunctionComponent<NudgeProps> = (props) => {
 
   return (
     <Animated.View style={[styles.ParentContainer, { transform: [{ translateX: translateYAnim }] }]}>
-      <CustomShadowedView style={styles.ShadowStyle}>
-        <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
+      <CustomShadowedView style={[styles.NudgeContainer,styles.ShadowStyle,  containerStyle]}>
+        <CustomTouchableOpacity onPress={onContainerPress} activeOpacity={1}>
           {showLoader ? (
             <NudgeLoader styles={styles} />
           ) : (

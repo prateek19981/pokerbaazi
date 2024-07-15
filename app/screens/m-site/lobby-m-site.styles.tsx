@@ -7,9 +7,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.whiteFF,
   } as ViewStyle,
+
   ScrollableHeaderBackground: {
     backgroundColor: colors.palette.black00,
   } as ViewStyle,
+
   FloatingButtonContainer: {
     position: 'absolute',
     bottom: Device.insetBottom || 10,
@@ -25,12 +27,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'row',
   } as ViewStyle,
+
   FloatingButtonText: {
     color: colors.palette.whiteFF,
     fontSize: 14,
     textAlign: 'center',
     fontWeight: '700',
   } as TextStyle,
+
   FloatingButtonIcon: {
     width: 24,
     height: 24,
@@ -41,7 +45,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.whiteFF,
     transform: [{ rotate: '180deg' }],
   } as ViewStyle,
+
   FlatList: {
     marginBottom: 40,
   },
+
 })

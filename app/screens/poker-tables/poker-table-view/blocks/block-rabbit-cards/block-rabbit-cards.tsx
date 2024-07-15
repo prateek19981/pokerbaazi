@@ -73,10 +73,10 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
   const cardImageSource = getPokerDeckCardImage(deck, card)
   return (
       <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
-        <CustomImage source={cardImageSource} style={styles.Card} resizeMode={'contain'} />
+        <CustomImage source={cardImageSource} style={styles.Card} contentFit={'contain'} />
         <Animated.View style={[styles.CardBack, upperCardAnimatedStyle]} />
         <Animated.View style={[styles.CardBack, lowerCardAnimatedStyle]} />
-        <ReanimatedCustomImage source={getImage('rabbit_icon')} style={[styles.Rabbit, styles.RabbitStyle, rabbitAnimatedStyle]} resizeMode={'contain'} />
+        <ReanimatedCustomImage source={getImage('rabbit_icon')} style={[styles.Rabbit, styles.RabbitStyle, rabbitAnimatedStyle]} contentFit={'contain'} />
       </Animated.View>
   )
 }))

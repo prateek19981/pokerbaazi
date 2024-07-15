@@ -70,8 +70,8 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomShadowedView style={styles.ShadowStyle}>
-      <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
+    <CustomTouchableOpacity onPress={onContainerPress} activeOpacity={1}>
+      <CustomShadowedView style={[styles.ShadowStyle, styles.NudgeContainer, containerStyle]}>
         {
           showLoader ? (
             <NudgeLoader styles={styles} />
@@ -109,7 +109,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
             </View>
           )
         }
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }

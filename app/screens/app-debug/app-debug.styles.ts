@@ -80,7 +80,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AppVersionLogo: {
     width: 30,
     height: 30,
-    resizeMode: 'contain',
   } as ImageStyle,
 
   MenuItem: {

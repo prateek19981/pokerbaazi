@@ -62,7 +62,7 @@ const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
     }
     if (plotlineDeepLinkItem.redirectionType) {
       // pendingDeeplink.navigationData = plotlineDeepLinkItem
-      deeplinkNavigate(navigation, plotlineDeepLinkItem, store)
+      deeplinkNavigate(plotlineDeepLinkItem)
     } else {
       // Do nothing as this kind of redirection, our app does not support
       Logger.warn('This kind of redirection, our app currently does not support', params)

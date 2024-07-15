@@ -132,7 +132,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
 
     return (
       <View key={text} style={styles.ContentContainer}>
-        <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} resizeMode='contain' />
+        <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} contentFit={'contain'} />
         {TextComponent ? <TextComponent /> : <CustomFastText style={[styles.ContentText, { flex: modalData.imageRatio }]} >{text}</CustomFastText>}
       </View>
     )

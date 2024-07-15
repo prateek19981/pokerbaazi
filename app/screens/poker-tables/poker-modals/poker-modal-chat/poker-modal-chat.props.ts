@@ -18,15 +18,15 @@ export const InitialChatData = {
   chatMessages: [],
   users: [],
   isChatBlocked: false,
-  replyData: null,
+  replyData: null as ReplyBoxData,
   inputText: '',
   isInputFocused: false
 }
 
-export interface ReplyBoxData {
+export type ReplyBoxData = {
   username: string
   message: string
-}
+} | null | undefined
 
 export const InitialReplyBoxData: ReplyBoxData = {
   username: '',

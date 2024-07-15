@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Keyboard, View } from 'react-native'
+import { ActivityIndicator, Alert, EmitterSubscription, Keyboard, View } from 'react-native'
 import Reanimated, { FadeInLeft, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
@@ -17,6 +17,11 @@ import { styles } from './guest-login-mobile-number.styles'
 interface Props {
   navigation: any
   route: any
+}
+
+type KeyboardListeners = {
+  keyboardShowListener: EmitterSubscription | null
+  keyboardHideListener: EmitterSubscription | null
 }
 
 const MAX_LENGTH = 10
@@ -52,7 +57,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   const keyboardStatus = useSharedValue(0, true)
 
-  const listeners = useRef({
+  const listeners = useRef<KeyboardListeners>({
     keyboardShowListener: null,
     keyboardHideListener: null,
   }).current
@@ -164,6 +169,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         store.AppStateStore.setAppSessionCount(0)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
+      store.BiometricsStore.enableBiometricsOnLogin()
     }
     setTrueCallerLoading(false)
   }
@@ -298,10 +304,10 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     return (
       <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
         <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
-          <CustomImage resizeMode={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
+          <CustomImage contentFit={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
         </Reanimated.View>
         <Reanimated.View style={[styles.TitleLogoContainer, imageLogoStyle]}>
-          <CustomImage resizeMode={'contain'} source={images.logo_pb_white_white} style={styles.TitleLogo} />
+          <CustomImage contentFit={'contain'} source={images.logo_pb_white_white} style={styles.TitleLogo} />
           <CustomFastText style={styles.SubLogoText}>India's Biggest Poker Platform</CustomFastText>
         </Reanimated.View>
       </CustomTouchableOpacity>

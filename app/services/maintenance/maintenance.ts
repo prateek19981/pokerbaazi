@@ -2,12 +2,12 @@ import { Device } from '@utils'
 import { Api } from '../account-api'
 import { ErrorHandler } from '../error-handler'
 
-export interface MaintenanceDataInterface {
+export type MaintenanceDataInterface = {
   enabled: boolean
   messageDescription: string
   messageTitle: string
   networkError: boolean
-}
+} | null
 
 export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = async () => {
   const appMaintenance: MaintenanceDataInterface = {
@@ -30,7 +30,7 @@ export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = asyn
       appMaintenance.messageDescription = maintenanceCheck.messageDescription || "We are currently under maintenance. Please check back later."
       appMaintenance.messageTitle = maintenanceCheck.messageTitle || "Maintenance"
     }
-  } catch (err) {
+  } catch (err: any) {
     appMaintenance.networkError = err.name === 'APIError'
     ErrorHandler.log(`Maintenance Error: ${JSON.stringify({ err })}`)
   }

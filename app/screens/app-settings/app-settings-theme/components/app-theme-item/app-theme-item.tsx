@@ -31,7 +31,7 @@ export const AppThemeItem: FunctionComponent<AppThemeItemProps> = (props) => {
           styles.AppThemeImage,
           userAppTheme === item.appTheme ? styles.AppThemeImageActive : styles.AppThemeImageInActive
         ]}
-        resizeMode={'contain'}
+        contentFit={'contain'}
         source={item.image}
       />
       <View style={[styles.CheckBoxContainer, userAppTheme === item.appTheme ? styles.CheckBoxContainerActive : styles.CheckBoxContainerInActive]}>

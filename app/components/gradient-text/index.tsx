@@ -1,8 +1,9 @@
 import React from 'react'
-import { ColorValue, StyleSheet, Text, TextProps } from 'react-native'
+import { ColorValue, StyleSheet, TextProps } from 'react-native'
 import MaskedView from '@react-native-masked-view/masked-view'
 import { colors } from '@theme'
 import { CustomLinearGradient } from '../custom-linear-gradient'
+import { CustomFastText } from '../custom-native-components'
 
 interface GradientTextProps extends TextProps {
   gradientColors?: ColorValue[],
@@ -21,7 +22,7 @@ const DefaultGradientColors = [colors.palette.yellow923, colors.palette.yellowB4
 export const GradientText = (props: GradientTextProps) => {
   const { gradientColors = DefaultGradientColors, useAngle = true, angle = 0 } = props
   return (
-    <MaskedView maskElement={<Text {...props} />}>
+    <MaskedView maskElement={<CustomFastText {...props} />}>
       <CustomLinearGradient
         colors={gradientColors }
         useAngle={useAngle}
@@ -29,7 +30,7 @@ export const GradientText = (props: GradientTextProps) => {
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
       >
-        <Text {...props} style={[props.style, styles.opacityStyle]} />
+        <CustomFastText {...props} style={[props.style, styles.opacityStyle]} />
       </CustomLinearGradient>
     </MaskedView>
   )

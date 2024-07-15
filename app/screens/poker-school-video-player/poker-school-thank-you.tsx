@@ -135,7 +135,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
       >
         <View style={styles.ContainerVideoCard}>
           <View style={styles.DetailContainer}>
-            <CustomImage source={{ uri: nextItem.thumbnail }} style={styles.Thumbnail} resizeMode={'cover'} />
+            <CustomImage source={{ uri: nextItem.thumbnail }} style={styles.Thumbnail} contentFit={'cover'} />
             <Icon name="play-button-filled" size={48} color={colors.palette.black} style={styles.PlayIcon} />
           </View>
           <CustomText style={styles.UpcomingVideoContainerDescription} numberOfLines={2} lineBreakMode={'tail'}>

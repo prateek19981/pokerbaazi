@@ -1,6 +1,8 @@
 import React from 'react'
 import { StyleSheet, View, Text, TouchableOpacity, ViewStyle, TextStyle, StyleProp } from 'react-native'
 
+import { colors } from '@theme'
+
 const styles = StyleSheet.create({
 
   Container: {
@@ -16,7 +18,7 @@ const styles = StyleSheet.create({
     marginVertical: 6,
     paddingHorizontal: 6,
     paddingVertical: 3,
-    borderColor: '#bbb',
+    borderColor: colors.palette.grayB7,
     borderWidth: 1,
     borderRadius: 5,
   } as ViewStyle,
@@ -36,7 +38,7 @@ export const TestContainer: React.FunctionComponent<TestContainerProps> = (props
   const {children, style, ...rest} = props
   return (
     <View style={[styles.Container, style]} {...rest}>
-      {props.children}
+      {children}
     </View>
   )
 }

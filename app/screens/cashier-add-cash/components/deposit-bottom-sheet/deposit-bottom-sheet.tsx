@@ -56,64 +56,75 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
 
   return (
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
-      {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
-        <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
-          {!!gstBonus && <CustomLinearGradient
-            colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
-            angle={180}
-            style={styles.GstPaidContainer}
-          >
-            <CustomView>
-              <CelebrationIcon />
-              <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
-            </CustomView>
-            <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
-          </CustomLinearGradient>}
-          <CustomView style={styles.AmountAndMethodContainer}>
-            <CustomView style={styles.TotalAmountContainer}>
-              <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
-                <CustomView style={styles.RowCenter}>
-                  <CustomText numberOfLines={1} style={styles.TotalHeading}>
-                    Pay Using
-                  </CustomText>
-                  <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
+      {show ? (
+        <Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
+          <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
+            {!!gstBonus && (
+              <CustomLinearGradient
+                colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
+                angle={180}
+                style={styles.GstPaidContainer}
+              >
+                <CustomView>
+                  <CelebrationIcon />
+                  <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode={'contain'} autoPlay />
                 </CustomView>
-                <CustomView style={styles.RowCenter}>
-                  {CardImage ? <CardImage style={styles.CardImage}/> : <CustomImage height={20} width={20} source={imageSource} resizeMode={'contain'} /> }
-                  <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
-                    {paymentMode?.cardNo ? `**${paymentMode?.cardNo.substr(-4)}` : paymentMode?.name}
-                  </CustomText>
-                  {cvvLessSupport && (
-                    <>
-                      <CustomView style={styles.VerticalLine} />
-                      <CustomText style={styles.SecuredStyle}>Secured</CustomText>
-                    </>
-                  )}
-                </CustomView>
-              </CustomTouchableOpacity>
-              {showCvv && <CustomView style={styles.BetterCvvInputContainer}>
-                <BetterCVVInput shouldShowCVV={true} updateCvv={setCvv} />
-              </CustomView>}
-            </CustomView>
+                <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
+              </CustomLinearGradient>
+            )}
+            <CustomView style={styles.AmountAndMethodContainer}>
+              <CustomView style={styles.TotalAmountContainer}>
+                <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
+                  <CustomView style={styles.RowCenter}>
+                    <CustomText numberOfLines={1} style={styles.TotalHeading}>
+                      Pay Using
+                    </CustomText>
+                    <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
+                  </CustomView>
+                  <CustomView style={styles.RowCenter}>
+                    {CardImage ? (
+                      <CardImage style={styles.CardImage} />
+                    ) : (
+                      <CustomImage height={20} width={20} source={imageSource} contentFit={'contain'} />
+                    )}
+                    <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
+                      {paymentMode?.cardNo ? `**${paymentMode?.cardNo.substr(-4)}` : paymentMode?.name}
+                    </CustomText>
+                    {cvvLessSupport && (
+                      <>
+                        <CustomView style={styles.VerticalLine} />
+                        <CustomText style={styles.SecuredStyle}>Secured</CustomText>
+                      </>
+                    )}
+                  </CustomView>
+                </CustomTouchableOpacity>
+                {showCvv && (
+                  <CustomView style={styles.BetterCvvInputContainer}>
+                    <BetterCVVInput shouldShowCVV={true} updateCvv={setCvv} />
+                  </CustomView>
+                )}
+              </CustomView>
 
-            <View style={styles.ButtonContainer}>
-              <CustomButton
-                testID="cashier-add-cash-pay-button"
-                onPress={onDepositPress}
-                title={`PAY ${netPayAmount && (currencySymbol + netPayAmount)}`}
-                type="solid"
-                style={styles.ButtonStyle}
-                titleStyle={styles.ButtonTextStyle}
-                disabled={!isPaymentEnabled}
-                disabledContainerStyle={styles.ButtonStyleDisabled}
-                disabledTitleStyle={styles.DisabledButtonTextStyle}
-                isLoading={isDepositLoading}
-              />
-            </View>
-          </CustomView>
-        </CustomTouchableOpacity>
-      </Animated.View>
-      ) : <CustomView />}
+              <View style={styles.ButtonContainer}>
+                <CustomButton
+                  testID="cashier-add-cash-pay-button"
+                  onPress={onDepositPress}
+                  title={`PAY ${netPayAmount && currencySymbol + netPayAmount}`}
+                  type="solid"
+                  style={styles.ButtonStyle}
+                  titleStyle={styles.ButtonTextStyle}
+                  disabled={!isPaymentEnabled}
+                  disabledContainerStyle={styles.ButtonStyleDisabled}
+                  disabledTitleStyle={styles.DisabledButtonTextStyle}
+                  isLoading={isDepositLoading}
+                />
+              </View>
+            </CustomView>
+          </CustomTouchableOpacity>
+        </Animated.View>
+      ) : (
+        <CustomView />
+      )}
     </CustomKeyboardAvoidingView>
   )
 }

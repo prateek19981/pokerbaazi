@@ -7,7 +7,7 @@ import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { SnackbarData } from '../../../../models/toaster'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 
 export interface PokerModalGameInfoRef {
   updateHandId: (string) => void

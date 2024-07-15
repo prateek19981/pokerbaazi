@@ -3,36 +3,27 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 
-import { Dialog } from './component/dialog/dialog'
-import { Snackbar } from './component/snackbar/snackbar'
-import { DialogWithView } from './component/dialog-with-view/dialog-with-view'
-import { Notification } from './component/notification/notification'
-import { BottomSheetDialog } from './component/bottom-sheet/bottom-sheet'
+import { BottomSheetDialog, BottomSheetDialogProps, Dialog, DialogProps, DialogWithView, DialogWithViewProps, Notification, NotificationDataType, Snackbar, SnackbarProps } from './component'
 
-export const Toaster = observer(({ navigationRef } : any) => {
+export const Toaster = observer(() => {
   const store = useStores()
   const { snackbars, dialogs, dialogsWithView, notifications, bottomSheetDialogs } = store.ToasterStore
   return (
     <>
-      {snackbars.map(t => (
-        <Snackbar key={t.id} remove={() => store.ToasterStore.removeSnackbar(t.id)} {...t}/>
+      {snackbars.map((snackbar: SnackbarProps) => (
+        <Snackbar key={snackbar.id} remove={() => store.ToasterStore.removeSnackbar(snackbar.id)} {...snackbar} />
       ))}
-      {dialogs.map(d => (
-        <Dialog key={d.id} remove={() => store.ToasterStore.removeDialog(d.id)} {...d}/>
+      {dialogs.map((dialog: DialogProps) => (
+        <Dialog key={dialog.id} remove={() => store.ToasterStore.removeDialog(dialog.id)} {...dialog} />
       ))}
-      {dialogsWithView.map(d => (
-        <DialogWithView key={d.id} remove={() => store.ToasterStore.removeDialogWithView(d.id)} {...d}/>
+      {dialogsWithView.map((dialog: DialogWithViewProps) => (
+        <DialogWithView key={dialog.id} remove={() => store.ToasterStore.removeDialogWithView(dialog.id)} {...dialog} />
       ))}
-      {notifications.map(notification => (
-        <Notification key={notification.messageId} navigationRef={navigationRef} notificationData={notification}/>
+      {notifications.map((notification: NotificationDataType) => (
+        <Notification key={notification.messageId} notificationData={notification} />
       ))}
-      {bottomSheetDialogs.map(dialog => (
-        <BottomSheetDialog
-          key={dialog.id}
-          navigationRef={navigationRef}
-          onClose={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)}
-          {...dialog}
-        />
+      {bottomSheetDialogs.map((dialog: BottomSheetDialogProps) => (
+        <BottomSheetDialog key={dialog.id} onClose={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)} {...dialog} />
       ))}
     </>
   )

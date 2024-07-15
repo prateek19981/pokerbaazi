@@ -31,7 +31,7 @@ export const TabBarIconNps: FunctionComponent<NpsTabBarIconProps> = observer(() 
 
   return useMemo(() => {
     return (
-      <CustomImageBackground source={images['image_nps_bottom_icon']} style={styles.NpsBackgroundImage} resizeMode={'contain'}>
+      <CustomImageBackground source={images['image_nps_bottom_icon']} style={styles.NpsBackgroundImage} contentFit={'contain'}>
         <CustomLottieView
           ref={medalLottieRef}
           style={styles.MedalAnimation}

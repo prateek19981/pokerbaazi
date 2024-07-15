@@ -1,24 +1,26 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { CheckBox, CustomImage, CustomText, CustomTouchableOpacity, Icon, Tooltip } from '@components'
-import { StyleSheet, View, ViewStyle } from 'react-native'
-import { makeStyles } from './filter-buttons-new.styles'
+import { ImageStyle, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import cloneDeep from 'lodash/cloneDeep'
+
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon, Tooltip } from '@components'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import cloneDeep from 'lodash/cloneDeep'
+
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { observer } from 'mobx-react-lite'
+import { makeStyles } from './filter-buttons-new.styles'
 
 interface FilterData {
   key: string
   title: string
 }
 interface AnimatedDropdownButtonProps {
-  displayTitle: string
+  displayTitle?: string
   dropDownData: FilterData[]
   index: number
   icon?: any
-  iconStyle?: ViewStyle
+  iconStyle?: ImageStyle
   isSng?: boolean
   filterDetails: any
 }
@@ -38,7 +40,7 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   const buyInFiltered = filterDetails.isBuyInFilterEnabled
   const [isSelected, setIsSelected] = useState(!!buyInFiltered)
 
-  const getNumSelectedFilters = (options = [], formValue = form) => {
+  const getNumSelectedFilters = (options: any[] = [], formValue = form) => {
     if (options.length) {
       return options.map(({ key }) => formValue[key]).reduce((prev, c) => (prev as number) + (c ? 1 : 0), 0)
     }
@@ -54,13 +56,11 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
     }
   }, [totalFilters])
 
-  const onPressApplyFilter = useCallback ((value, key) => {
-    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
-      {
-        filterName: 'buyIn',
-        filterValue: key,
-      }
-    )
+  const onPressApplyFilter = useCallback((value: boolean, key: string) => {
+    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore, {
+      filterName: 'buyIn',
+      filterValue: key
+    })
     filterDetails.applyFilter({ [key]: value })
   }, [])
 

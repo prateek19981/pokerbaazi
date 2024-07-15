@@ -25,7 +25,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1001
+    zIndex: 1001,
+    left: 0,
+    right: 0
   },
 
   // eslint-disable-next-line react-native/no-unused-styles

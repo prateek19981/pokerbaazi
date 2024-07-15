@@ -18,16 +18,16 @@ export const PersonalisedTargetExpiredTargetItem = (props: PersonalisedTargetExp
   return (
     <View style={styles.Container}>
       <View style={styles.TopView}>
-        <CustomImageBackground resizeMode={'contain'} source={images['expired_bg']} style={styles.ExpiredBackground}>
+        <CustomImageBackground contentFit={'contain'} source={images['expired_bg']} style={styles.ExpiredBackground}>
           <View style={styles.ExpiredOverlay}>
-            <CustomImage resizeMode={'contain'} source={images['expired_tag']} style={styles.ExpiredTag} />
+            <CustomImage contentFit={'contain'} source={images['expired_tag']} style={styles.ExpiredTag} />
           </View>
           <View style={styles.ExpiryInfoContainer}>
             <CustomText style={styles.PrizeText}>{translate('personalisedTarget.capPrizeClaimed')}</CustomText>
             <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
           <View style={styles.InfoContainer}>
-            <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
+            <CustomImage contentFit={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
             <CustomText style={styles.MoneyEarned}>₹{`${addCommasToNumber(fixedToDecimal(totalPrizeClaimed, 2, true))}`}</CustomText>
           </View>
         </CustomImageBackground>

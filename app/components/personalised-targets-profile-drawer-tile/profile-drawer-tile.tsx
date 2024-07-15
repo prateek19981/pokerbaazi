@@ -19,9 +19,9 @@ export const ProfileDrawerTile = ({ onPress }) => {
 
   return Device.isFull && (hasActiveTargets || hasExpiredTargets) ? (
     <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={onPress}>
-      <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground}>
+      <CustomImageBackground source={images['image_personalised_target']} contentFit={'contain'} style={styles.PersonalisedTileBackground}>
         <View style={styles.TargetIconContainer}>
-          <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon} />
+          <CustomImage source={images['image_target_icon']} contentFit={'contain'} style={styles.TargetIcon} />
         </View>
         <View>
           <CustomText style={styles.HeaderText}>{translate(`personalisedTarget.profileTileHeader`)}</CustomText>

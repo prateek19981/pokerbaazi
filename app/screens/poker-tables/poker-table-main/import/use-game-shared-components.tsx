@@ -1,4 +1,4 @@
-import React, { MutableRefObject, useMemo, useRef } from 'react'
+import React, { RefObject, useMemo, useRef } from 'react'
 
 import { useStores } from '@models'
 import { Device } from '@utils'
@@ -46,31 +46,31 @@ interface MenuModalOFC{
 }
 
 export interface SharedComponentsRef {
-  menu: MutableRefObject<Modal & MenuModal>
-  settings: MutableRefObject<Modal>
-  theme: MutableRefObject<Modal>
-  playerDetails: MutableRefObject<Modal>
-  userInfo: MutableRefObject<PokerModalUserInfoRef>
-  stats: MutableRefObject<Modal>
-  miniTourney: MutableRefObject<Modal>
-  handHistory: MutableRefObject<Modal>
-  chat: MutableRefObject<Modal>
-  leaderboard: MutableRefObject<PokerModalLeaderboardRef>
-  topUp: MutableRefObject<Modal>
-  topUpButton: MutableRefObject<TableTopUpButtonRef[]>
-  tableTabs: MutableRefObject<TableTabsRef>
-  desk: MutableRefObject<any>
-  background: MutableRefObject<any>
-  commonModal: MutableRefObject<any>
-  commonModalTableInfo: MutableRefObject<PokerModalTableInfoRef>
-  buyIn: MutableRefObject<any>
-  personalisedTarget: MutableRefObject<any>
-  missions: MutableRefObject<any>
-  ofcStats: MutableRefObject<Modal>
-  ofcMenu: MutableRefObject<MenuModalOFC>
-  ofcRules: MutableRefObject<Modal>
-  ofcHandHistory: MutableRefObject<ModalHandHistoryOFCRef>
-  transferWinnings: MutableRefObject<Modal>
+  menu: RefObject<Modal & MenuModal>
+  settings: RefObject<Modal>
+  theme: RefObject<Modal>
+  playerDetails: RefObject<Modal>
+  userInfo: RefObject<PokerModalUserInfoRef>
+  stats: RefObject<Modal>
+  miniTourney: RefObject<Modal>
+  handHistory: RefObject<Modal>
+  chat: RefObject<Modal>
+  leaderboard: RefObject<PokerModalLeaderboardRef>
+  topUp: RefObject<Modal>
+  topUpButton: RefObject<TableTopUpButtonRef[]>
+  tableTabs: RefObject<TableTabsRef>
+  desk: RefObject<any>
+  background: RefObject<any>
+  commonModal: RefObject<any>
+  commonModalTableInfo: RefObject<PokerModalTableInfoRef>
+  buyIn: RefObject<any>
+  personalisedTarget: RefObject<any>
+  missions: RefObject<any>
+  ofcStats: RefObject<Modal>
+  ofcMenu: RefObject<MenuModalOFC>
+  ofcRules: RefObject<Modal>
+  ofcHandHistory: RefObject<ModalHandHistoryOFCRef>
+  transferWinnings: RefObject<Modal>
 }
 
 export const useGameSharedComponents = function() {
@@ -78,8 +78,8 @@ export const useGameSharedComponents = function() {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 
-  const componentsRef = {
-    menu: useRef<Modal>(null),
+  const componentsRef: SharedComponentsRef = {
+    menu: useRef<Modal & MenuModal>(null),
     settings: useRef<Modal>(null),
     theme: useRef<Modal>(null),
     playerDetails: useRef<Modal>(null),

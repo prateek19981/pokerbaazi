@@ -143,7 +143,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
           {lottie ? (
             <CustomLottieView style={styles.LottieImage} source={lottie} autoPlay={true} loop={true} />
           ) : (
-            <CustomImage source={{ uri: icon }} height={67} width={67} resizeMode={'contain'}/>
+            <CustomImage source={{ uri: icon }} height={67} width={67} contentFit={'contain'}/>
           )}
 
           <View style={styles.InfoBlock}>
@@ -156,7 +156,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
               {'\u20B9'} {convertNumberToCommasKLC(prize, true, false)}
             </GradientText>
             <View style={styles.CashItemContainer}>
-              <CustomImage source={images.image_small_cup_3d_icon} style={styles.SmallCup} resizeMode={'contain'} />
+              <CustomImage source={images.image_small_cup_3d_icon} style={styles.SmallCup} contentFit={'contain'} />
               <CustomText style={styles.SubTextPrize}> {prizeTitle || 'PRIZE'}</CustomText>
             </View>
           </View>

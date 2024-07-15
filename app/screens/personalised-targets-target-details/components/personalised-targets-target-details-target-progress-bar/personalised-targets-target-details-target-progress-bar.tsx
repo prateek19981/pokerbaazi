@@ -15,6 +15,18 @@ type PersonalisedTargetProgressBarProps = {
   milestoneStatusPositions: number[]
 }
 
+const Progress = ({animatedProgress, animatedProgressConfig}) => (
+  <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedProgress.interpolate(animatedProgressConfig) }]}>
+    <CustomLinearGradient colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]} style={styles.ProgressAchieved} />
+  </Animated.View>
+)
+
+const ProgressIndicator = ({animatedProgress, animatedProgressConfig}) => (
+  <Animated.View style={[styles.ProgressIndicator, { transform: [{ translateY: animatedProgress.interpolate(animatedProgressConfig) }] }]}>
+    <CustomImage contentFit={'contain'} source={images.progress_coin} style={styles.ProgressCoin} />
+  </Animated.View>
+)
+
 export const PersonalisedTargetProgressBar = (props: PersonalisedTargetProgressBarProps) => {
   const { progressBarHeight = 0, lastMilestoneHeight = 0, milestoneStatusPositions, milestones, eligibleCoins = 0 } = props
   const lastMilestone = milestones?.[milestones.length - 1] || {}
@@ -45,25 +57,11 @@ export const PersonalisedTargetProgressBar = (props: PersonalisedTargetProgressB
     return { inputRange, outputRange }
   }, [milestoneStatusPositions])
 
-  const Progress = () => (
-    <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedProgress.interpolate(animatedProgressConfig) }]}>
-      <CustomLinearGradient colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]} style={styles.ProgressAchieved} />
-    </Animated.View>
-  )
-
-  const ProgressIndicator = () => (
-    <Animated.View
-      style={[styles.ProgressIndicator, { transform: [{ translateY: animatedProgress.interpolate(animatedProgressConfig) }] }]}
-    >
-      <CustomImage resizeMode={'contain'} source={images.progress_coin} style={styles.ProgressCoin} />
-    </Animated.View>
-  )
-
   return (
     <View style={styles.Container}>
       <View>
-        <ProgressIndicator />
-        <Progress />
+        <ProgressIndicator animatedProgress={animatedProgress} animatedProgressConfig={animatedProgressConfig} />
+        <Progress animatedProgress={animatedProgress} animatedProgressConfig={animatedProgressConfig} />
         <CustomLinearGradient
           colors={[colors.palette.blue0C5, colors.palette.blue153]}
           style={[styles.ProgressRemaining, { height: progressStickHeight }]}

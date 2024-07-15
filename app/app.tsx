@@ -1,7 +1,7 @@
 import 'react-native-reanimated'
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
-import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
+import { NavigationContainer } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { useKeepAwake } from 'expo-keep-awake'
@@ -10,8 +10,8 @@ import { PortalProvider } from '@gorhom/portal'
 
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
-import { initStore, RootStore, RootStoreProvider } from '@models'
-import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, setRootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
+import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
+import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -44,37 +44,27 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
 
-  const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
   const appStateRef = useRef(AppState.currentState)
 
-  let store = rootStoreRef.current
-
-  setRootNavigation(appNavRef)
-  // useBackButtonHandler(appNavRef, canExit)
   useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
-    if (!store) return
+    if (!StoreRef.store) return
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
-      await store.setAppMinimized(false)
+      await StoreRef.store.setAppMinimized(false)
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
-      await store.setAppMinimized(true)
+      await StoreRef.store.setAppMinimized(true)
     }
     appStateRef.current = nextAppState
   }).current
 
-  const appNotificationListener = useRef((remoteMessage) => {
-    handleNotification(remoteMessage, store)
+  const appNotificationListener = useRef((remoteMessage: ObjectType) => {
+    handleNotification(remoteMessage)
   }).current
 
-  const onNotificationClickedListener = useRef((remoteMessage) => {
-    handleNotificationClicked(remoteMessage, store, appNavRef.current)
-  }).current
-  const logout = async () => {
-    await store.logout()
-  }
+  const logout = () => StoreRef.store.logout()
 
   const getCommonRequestPayload = async () => {
     const appInstanceId = await getAppInstanceId()
@@ -83,22 +73,22 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const appInitialize = async () => {
     Storage.init({ securely: Device.isProd, logger: Logger })
-    store = rootStoreRef.current = await initStore()
+    StoreRef.store = rootStoreRef.current = await initStore()
     ErrorHandler.init({ logger: Logger, isRelease: Device.isRelease })
 
-    if (!Device.isRelease && store.DebuggerStore.networkLoggingEnabled) {
+    if (!Device.isRelease && StoreRef.store.DebuggerStore.networkLoggingEnabled) {
       startNetworkLogging({ forceEnable: true })
     }
 
-    Logger.setEnableLogs(store.DebuggerStore.logsEnabled)
+    Logger.setEnableLogs(StoreRef.store.DebuggerStore.logsEnabled)
 
-    initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
+    initFirebaseMessaging(StoreRef.store.AuthStore.updateFirebaseDeviceToken, handleNotificationClicked)
     addNotificationListener(appNotificationListener)
 
     AppState.addEventListener('change', appStateListener)
     CleverTap.init()
-    CleverTap.addNotificationClickedListener(onNotificationClickedListener)
-    CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
+    CleverTap.addNotificationClickedListener(handleNotificationClicked)
+    CleverTap.addInAppNotificationClickedListener(handleNotificationClicked)
     Biometrics.initBiometrics(true)
     Logger.init()
     const commonRequestParams = await getCommonRequestPayload()
@@ -107,29 +97,29 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       log: (message: string) => {
         ErrorHandler.addBreadcrumb(message)
       },
-      error: (message) => {
+      error: (message: string) => {
         ErrorHandler.log(message)
       },
-      onRequest: (request) => {
+      onRequest: (request: ObjectType) => {
         try {
           const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
           const userAttributes = {
-            userId: store?.AuthStore?.userId ?? '',
+            userId: StoreRef.store?.AuthStore?.userId ?? '',
             packVersion: PACK_VERSION ?? '',
           }
           const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
-        } catch (e) {
-          ErrorHandler.log(e.message)
+        } catch (error: any) {
+          ErrorHandler.log(error.message)
         }
       },
-      onResponse: (response) => {
+      onResponse: (response: ObjectType) => {
         try {
           const extraParams = {
             metadata: true,
-            appType: String(Device.appType) ?? '',
-            userName: store?.AuthStore?.userNickname ?? '',
-            buildType: Device.buildType ?? '',
+            appType: Device.appType,
+            userName: StoreRef.store?.AuthStore?.userNickname ?? '',
+            buildType: Device.buildType,
             errorMessage: response?.data?.errMessage ?? '',
           }
           const responseAttributes = {
@@ -139,8 +129,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           }
           const { requestTrace } = response.config.metadata
           RequestTrace.endNetworkTrace(requestTrace, responseAttributes)
-        } catch (e) {
-          ErrorHandler.log(e.message)
+        } catch (error: any) {
+          ErrorHandler.log(error.message)
         }
       },
     }
@@ -149,7 +139,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // External packages required for Connector Services
     const connectorUtils = { Logger, FirebasePerf, RNFS, Device, Crashlytics, getUnixTimeStamp }
-    ConnectorService.getInstance().init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, ...connectorUtils })
+    ConnectorService.getInstance().init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, Sentry: null, ...connectorUtils })
 
     setCanRenderApp(true)
 
@@ -196,19 +186,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
-        <RootStoreProvider value={store}>
+        <RootStoreProvider value={StoreRef.store}>
           {/* Uncomment to support dark theme */}
           {/* <CustomThemeProvider> */}
             <BottomSheetModalProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
                 <PortalProvider>
-                  <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
+                  <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store.onNavStateChange}>
                     <RootNavigator />
                   </NavigationContainer>
                 </PortalProvider>
-                <Toaster navigationRef={appNavRef} />
+                <Toaster />
                 {NetworkLogs}
-                <OutageNudge navigationRef={appNavRef} />
+                <OutageNudge/>
                 <FloatingVideo />
               </CustomSafeAreaAssets.SafeAreaProvider>
             </BottomSheetModalProvider>

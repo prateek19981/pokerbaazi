@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const BORDER_RADIUS = 16
@@ -151,7 +151,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 14,
     height: 14,
     marginLeft: 4,
-  } as ViewStyle,
+  } as ImageStyle,
 
   Triangle: {
     width: 0,

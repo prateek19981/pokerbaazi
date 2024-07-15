@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
 
   BgImage: {
     borderRadius: 16,
-  } as ViewStyle,
+  } as ImageStyle,
 
   ImageContainer: {
     minHeight: 400,

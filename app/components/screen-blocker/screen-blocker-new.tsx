@@ -116,7 +116,7 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
           <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
           <CustomText style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</CustomText>
         </View>
-        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} resizeMode={'contain'}/>
+        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} contentFit={'contain'}/>
         <View style={styles.ButtonContainer}>
           {isButtonVisible
             ? <CustomTouchableOpacity style={styles.Button} onPress={onButtonPress}>

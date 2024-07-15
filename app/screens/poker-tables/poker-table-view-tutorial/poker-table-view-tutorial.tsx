@@ -386,7 +386,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
           ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
           source={tableDesks['classic']}
           style={styles.TableBackground}
-          resizeMode={'contain'}
+          contentFit={'contain'}
         />
 
         {blocks.renderBlocks()}

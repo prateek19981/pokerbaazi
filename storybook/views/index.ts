@@ -1,5 +1,4 @@
 export * from './desk-wrapper'
-export * from './story-screen'
 export * from './test-buttons'
 export * from './story'
 export * from './use-case'

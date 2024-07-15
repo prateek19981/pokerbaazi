@@ -33,7 +33,7 @@ if [[ $1 == 'ios' ]]; then
       SCHEME="$BUILD_TYPE$ENVIRONMENT$APP_TYPE"
   fi
 
-  COMMAND="${COMMAND} --scheme ${SCHEME} --configuration ${SCHEME}"
+  COMMAND="${COMMAND} --scheme ${SCHEME} --mode ${SCHEME}"
 
 elif [[ $1 == 'android' ]]; then
   COMMAND='run-android'
@@ -74,7 +74,7 @@ elif [[ $1 == 'android' ]]; then
       VARIANT="$BUILD_TYPE$ENVIRONMENT$APP_TYPE"
   fi
 
-  COMMAND="${COMMAND} --variant ${VARIANT}"
+  COMMAND="${COMMAND} --mode ${VARIANT}"
   COMMAND="${COMMAND} --appId 'com.baazigames'"
   COMMAND="${COMMAND} --appIdSuffix 'pokerbaazi${APP_ENV_SUFFIX}${APP_TYPE_SUFFIX}'"
 

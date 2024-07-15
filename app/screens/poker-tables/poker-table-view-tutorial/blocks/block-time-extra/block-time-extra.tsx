@@ -1,3 +1,4 @@
+import { colors } from '@theme'
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { images, Device, animateTiming } from '@utils'
@@ -69,8 +70,8 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
 
   return (
     <Animated.View style={[styles.Container, style]} pointerEvents={'none'}>
-      <CustomImageBackground style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']}>
-        <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
+      <CustomImageBackground style={styles.Icon} contentFit={'contain'} source={images['image_extra_time']}>
+        <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={colors.palette.transparent} value='00' />
       </CustomImageBackground>
     </Animated.View>
   )

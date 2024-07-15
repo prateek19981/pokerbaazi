@@ -3,7 +3,6 @@ import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import WebView from 'react-native-webview'
-import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 
 import { config } from '@config'
@@ -21,7 +20,6 @@ interface PokerShotsProps {
 
 export const PokerShots = observer((props:PokerShotsProps) => {
   const store = useStores()
-  const navigation = useNavigation()
 
   const { screenName = '' } = props.route.params || {}
 
@@ -29,7 +27,7 @@ export const PokerShots = observer((props:PokerShotsProps) => {
   const styles = makeStyles(colors, isDark)
 
   const webViewRef = useRef(null)
-  const isLoaded = useSharedValue(0)
+  const isLoaded = useSharedValue(0, true)
 
   const uri = config.POKER_SHOTS_URL
     .replace('__SCREEN__', screenName)
@@ -57,7 +55,7 @@ export const PokerShots = observer((props:PokerShotsProps) => {
       store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
 
       if (params.redirectionType) {
-        deeplinkNavigate(navigation, params, store)
+        deeplinkNavigate(params)
       }
     } catch (error) {
       ErrorHandler.log(`Error in handling webview post message: ${error}`)

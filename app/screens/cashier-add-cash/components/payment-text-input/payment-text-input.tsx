@@ -1,6 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
-import trim from 'lodash/trim'
 
 import { useTheme } from '@theme'
 
@@ -37,9 +36,9 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const isValue = !!trim(value)
+  const isValue = !!String(value || '').trim()
   const amountRef = useRef(null)
-  const [isFocused, setFocused] = useState(!!autoFocus)
+  const [isFocused, setFocused] = useState(autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
@@ -134,7 +133,6 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
         autoCorrect={false}
         inputStyle={[styles.Input, style]}
         inputContainerStyle={styles.InputContainer}
-        underlineColorAndroid={colors.palette.transparent}
         onFocus={handleFocus}
         onBlur={handleBlur}
         value={allowSpacedValue ? value : value?.replace(/\s/g, '')}

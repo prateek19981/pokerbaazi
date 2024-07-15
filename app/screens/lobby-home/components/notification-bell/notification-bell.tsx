@@ -22,7 +22,7 @@ interface BubbleProps {
 export const AnimatedBubble = memo((props: AnimatedBubbleProps) => {
   const { count, onAnimationComplete } = props
 
-  const scale = useSharedValue(0)
+  const scale = useSharedValue(0, true)
   const scaleStyle = useAnimatedStyle(() => {
     return {
       transform: [{ scale: scale.value }],

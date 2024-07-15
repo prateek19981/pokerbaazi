@@ -55,7 +55,7 @@ export const HeaderSchoolLearningButton = observer(() => {
                   source={getRenderIcon(item.badgeName, item.status)}
                   height={48.96}
                   width={59}
-                  resizeMode={'contain'}
+                  contentFit={'contain'}
                 />
               </CustomTouchableOpacity>
               <CustomText style={[styles.IconText, styles.MT8]}>{item.badgeName}</CustomText>

@@ -277,3 +277,5 @@ export const leaderboardGameTypes = [
 ]
 
 export const HOME_LEADERBOARD_BANNER = "HOME_LEADERBOARD_BANNER"
+
+export type StakeType = keyof LEADERBOARD_INFO_COLOR_CONFIG

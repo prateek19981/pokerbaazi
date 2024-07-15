@@ -61,7 +61,7 @@ const ListItem = memo((props: ListItemProps) => {
             <View
               style={styles.UserInnerContainer}
             >
-             {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} height={60} width={'101%'} resizeMode='stretch' style={styles.VipRankBackdrop}/> : null}
+             {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} height={60} width={'101%'} contentFit={'fill'} style={styles.VipRankBackdrop}/> : null}
               <CustomLinearGradient style={styles.FistItemRowContent} angle={90} useAngle={true} colors={isVip ? [colors.palette.yellow819, colors.palette.yellowE5D] : [LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer, LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer]}>
                 <CustomText style={isVip ? styles.VipText : styles.TextParagraph}>#{rank}</CustomText>
               </CustomLinearGradient>

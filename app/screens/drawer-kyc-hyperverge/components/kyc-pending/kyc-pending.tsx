@@ -77,9 +77,7 @@ export const KycPending: React.FunctionComponent<KycPendingProps> = observer((pr
         <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
       </CustomTouchableOpacity>
       <CustomTouchableOpacity
-        onPress={() => {
-          deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
-        }}
+        onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
         style={styles.ContactButton}
       >
         <CustomText style={styles.ContactButtonText}>{'Contact Us'}</CustomText>

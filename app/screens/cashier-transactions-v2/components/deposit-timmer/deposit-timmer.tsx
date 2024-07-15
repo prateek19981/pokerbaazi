@@ -56,7 +56,7 @@ const DepositTimer = observer((props: IDepositTimer) => {
   return (
     <>
       {!!depositTimer && isTransactionInProgress(transaction.status) && (
-        <CustomImageBackground source={getImage("deposit_timer_background")} style={styles.DepositTimerBackground} resizeMode={'stretch'}>
+        <CustomImageBackground source={getImage("deposit_timer_background")} style={styles.DepositTimerBackground} contentFit={'fill'}>
           <CustomText style={styles.DepositTimer}>{depositTimer}</CustomText>
         </CustomImageBackground>
       )}

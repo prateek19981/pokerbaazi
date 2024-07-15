@@ -37,8 +37,6 @@ export const TdsDeductionModal = observer(() => {
     setIsVisible(false)
   }
 
-  // console.log({ tdsDeductionNudge: tdsDeductionNudge.get(userId) })
-
   if (!homeScreenFocused || !amountToBeDeducted || !isDeducted || (tdsDeductionNudge.get(userId) && tdsDeductionNudge.get(userId).get('post'))) return null
 
   return (<>

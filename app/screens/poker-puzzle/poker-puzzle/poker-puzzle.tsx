@@ -28,7 +28,7 @@ const PokerPuzzleComp: React.FunctionComponent<PokerPuzzleProps> = observer((pro
         navigation.navigate('CashierAddCash', { goBackRoute: 'PokerPuzzle' })
         break
       case PokerRushEvents.REDIRECTION:
-        deeplinkNavigate(navigation, data, store)
+        deeplinkNavigate(data)
         break
       case PokerRushEvents.EXIT:
         navigation.navigate('Home')

@@ -82,7 +82,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
       <View style={styles.Container}>
         <CustomTouchableOpacity activeOpacity={1} style={styles.Backdrop} onPress={closeModal} >
           <CustomTouchableOpacity style={styles.ContentContainer} activeOpacity={1}>
-            <CustomImage source={images.target_background} resizeMode={'cover'} style={styles.HeaderImage} />
+            <CustomImage source={images.target_background} contentFit={'cover'} style={styles.HeaderImage} />
             <View style={styles.HandleBar}/>
             <TargetsList milestones={milestones}/>
               <View style={styles.ExpiryContainer}>

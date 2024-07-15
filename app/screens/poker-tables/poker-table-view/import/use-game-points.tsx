@@ -95,7 +95,7 @@ export class FloatingPoint extends BasePoint {
       // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
       const seatShiftActual = points.seatShiftActual
       const seatShiftTarget = points.seatShiftTarget
-      const seatId = useSharedValue(0)
+      const seatId = useSharedValue(0, true)
       const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId.value, seatShiftActual, seatShiftTarget))
       return new FloatingPoint(points, params, seatId)
     })
@@ -162,9 +162,9 @@ export class PlayerPoints {
 
     this._tableConfig = this._tableConfig || Layout.getTableConfig(numberOfSeats, numberOfCards, numberOfPoints)
 
-    this._seatShiftTimeline = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
-    this._seatShiftActual = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
-    this._seatShiftTarget = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
+    this._seatShiftTimeline = useSharedValue<number>(0)
+    this._seatShiftActual = useSharedValue<number>(0)
+    this._seatShiftTarget = useSharedValue<number>(0)
 
     if (!this._initialized) {
 

@@ -3,6 +3,13 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { Logger } from '@utils'
 import { ErrorHandler } from '../error-handler'
 
+export type ShieldDeviceResultType = {
+  device_intelligence?:
+    {
+      device_score?: number
+    }
+} | null
+
 export const Shield = {
 
   sessionId: '',
@@ -47,14 +54,14 @@ export const Shield = {
     }
   },
 
-  getShieldLatestDeviceResult: async () => {
+  getShieldLatestDeviceResult: async (): Promise<ShieldDeviceResultType> => {
     return new Promise((resolve) => {
       ShieldFraud.isSDKready(async (isReady: boolean) => {
         if (isReady) {
-          const onSuccess = (data: ObjectType) => {
+          const onSuccess = (data: ShieldDeviceResultType | string) => {
             try {
               if (typeof data === 'string') data = JSON.parse(data)
-              resolve(data)
+              resolve(data as ShieldDeviceResultType)
             } catch (error) {
               resolve(null)
               ErrorHandler.log(`ShieldModule: getShieldLatestDeviceResult ${error}`)

@@ -79,7 +79,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const styles = makeStyles(colors, isDark, tourneyTabs?.length || 4)
   const store = useStores()
   const TabIcon = ({ source, name }) => {
-    return <CustomImage source={source} style={[styles.LargeIcon, name === 'Tables' && styles.LargeIconTables]} resizeMode={'contain'}/>
+    return <CustomImage source={source} style={[styles.LargeIcon, name === 'Tables' && styles.LargeIconTables]} contentFit={'contain'}/>
   }
 
   return (

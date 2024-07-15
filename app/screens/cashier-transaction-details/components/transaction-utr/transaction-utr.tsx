@@ -2,7 +2,7 @@ import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
 import React, { useRef, useState } from 'react'
 import { makeStyles } from './transaction-utr.styles'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { SVGS } from '@assets'
 
 export const TransactionUtr = (props) => {

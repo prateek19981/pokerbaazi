@@ -53,7 +53,7 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
         animationType={AnimationType.OPACITY}
         style={styles.SectionMainTitleContainer}
       >
-        {titleImageUrl ? <CustomImage source={{ uri: titleImageUrl }} style={[styles.TitleImageStyle, section.titleImageStyle]} resizeMode={'contain'} /> : null}
+        {titleImageUrl ? <CustomImage source={{ uri: titleImageUrl }} style={[styles.TitleImageStyle, section.titleImageStyle]} contentFit={'contain'} /> : null}
         <CustomFastText style={[styles.SectionMainTitle, customMainTitleStyle, section.mainTitleStyle]}>{section.mainTitle}</CustomFastText>
         {showHelper
           ? <Icon

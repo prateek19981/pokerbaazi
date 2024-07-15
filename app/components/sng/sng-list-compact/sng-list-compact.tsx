@@ -19,10 +19,10 @@ import { makeStyles } from './sng-list-compact.styles'
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
   sngList?: any
-  HeaderComponent: ReactElement
-  containerStyle: ViewStyle
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  HeaderComponent?: ReactElement
+  containerStyle?: ViewStyle
+  PlotlineWidgetTop?: ReactElement | null
+  PlotlineWidgetBottom?: ReactElement | null
 }
 
 const FooterComponent = (props: any) => {

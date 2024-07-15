@@ -12,6 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.headerColor,
     paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
+    paddingBottom:0
   } as ViewStyle,
 
   IosModalContainer: {
@@ -21,11 +22,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContainerRight: {
     flexDirection: 'row',
+    alignItems: 'center',
+    height:'100%',
   } as ViewStyle,
 
   CenterContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent:'center',
+  } as ViewStyle,
+
+  LeftContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
 
   Triangle: {

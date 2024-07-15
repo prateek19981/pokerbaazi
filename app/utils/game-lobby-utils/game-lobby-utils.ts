@@ -4,7 +4,7 @@ import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
 import { RootStore, StoreRef } from '@models'
-import { Device, RequestTrace } from '@utils'
+import { Device, RequestTrace, RootNavigation } from '@utils'
 
 interface PracticeTableConfigType {
   configId: number,
@@ -17,40 +17,37 @@ interface PracticeTableConfigType {
 
 export const GameLobbyUtils = {
 
-  navigateToTableNavigator: async (store, navigation, openTableIds: any[], item?: CashGameTableType, clickEvent?: FunctionType) => {
+  navigateToTableNavigator: async (openTableIds: any[], item?: ObjectType, clickEvent?: FunctionType) => {
 
-    store.setIsTableOpening(true)
+    StoreRef.store.setIsTableOpening(true)
 
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
-      store.setIsTableOpening(false)
+      StoreRef.store.setIsTableOpening(false)
       return
     }
 
     if (item) {
-      clickEvent && clickEvent()
+      clickEvent?.()
       // if (item.newGameEngine) await store.AuthStore.joinMainLobby()
     }
 
     setTimeout(() => {
-      navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
-      if (store.NavigationState.currentRouteName !== 'Home') {
-        navigation.dispatch(StackActions.popToTop())
+      RootNavigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
+      if (StoreRef.store.NavigationState.currentRouteName !== 'Home') {
+        RootNavigation.dispatch(StackActions.popToTop())
       }
     }, 50)
   },
 
-  showAlert: (navigation, store) => {
+  showAlert: () => {
     Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
       {
         text: translate(`commonMessages.gotoMyTables`),
         onPress: () => {
-          navigation.navigate('PokerTableMain', {
-            openTableIds: null,
-            disableAnimation: true,
-          })
-          if (store.NavigationState.currentRouteName !== 'Home') {
-            navigation.dispatch(StackActions.popToTop())
+          RootNavigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
+          if (StoreRef.store.NavigationState.currentRouteName !== 'Home') {
+            RootNavigation.dispatch(StackActions.popToTop())
           }
         },
       },
@@ -58,14 +55,14 @@ export const GameLobbyUtils = {
     ])
   },
 
-  handleJoinGame: (item, store, navigation) => {
-    if (!store.PokerTables.canJoinTables) {
-      return GameLobbyUtils.showAlert(navigation, store)
+  handleJoinGame: (item: ObjectType) => {
+    if (!StoreRef.store.PokerTables.canJoinTables) {
+      return GameLobbyUtils.showAlert()
     }
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
-      store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
+      StoreRef.store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
     }
-    store.BuyinModalStore.setBuyInModalData(item)
+    StoreRef.store.BuyinModalStore.setBuyInModalData(item)
     trackPlotlineEvent(PLOTLINE_EVENTS.BUYIN_MODAL_SHOWN, {
       list_type: item.listType,
       game_type: GameVariants[item.gameId],
@@ -74,7 +71,7 @@ export const GameLobbyUtils = {
     })
   },
 
-  onCashItemPress: (item, navigation, store, gameListType, from = '') => {
+  onCashItemPress: (item: ObjectType, gameListType: GAME_LIST_TYPE, from = '') => {
 
     let eventName: string
     switch (gameListType) {
@@ -103,46 +100,46 @@ export const GameLobbyUtils = {
     }
 
     if (gameListType === GAME_LIST_TYPE.RECENTLY_PLAYED) {
-      trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, StoreRef.store.AuthStore, {
         ...item,
         from
       })
-      trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, StoreRef.store.AuthStore, {
         ...item,
         from
       })
 
     }
 
-    trackCustomEventFirebase(eventName, store.AuthStore, { ...item })
+    trackCustomEventFirebase(eventName, StoreRef.store.AuthStore, { ...item })
     if (item.newGameEngine) {
       if (item.tableSize > 8) {
         Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
         return
       }
       if (item.hasFlashStake || (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled)) {
-        navigation.navigate('HomeCashGamesItemModal', { item })
+        RootNavigation.navigate('HomeCashGamesItemModal', { item })
       } else if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
-        GameLobbyUtils.handleJoinGame(item, store, navigation)
+        GameLobbyUtils.handleJoinGame(item)
       } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        store.BuyinModalStore.setAofModalData(item)
+        StoreRef.store.BuyinModalStore.setAofModalData(item)
       }
     } else {
-      navigation.navigate('HomeCashGamesItemModal', { item })
+      RootNavigation.navigate('HomeCashGamesItemModal', { item })
     }
   },
 
-  onCashGameItemPress: (item, navigation, store, gameTitle, listType) => {
+  onCashGameItemPress: (item: ObjectType, gameTitle: string, listType?: GAME_LIST_TYPE) => {
     if (item.tableSize > 8) {
       Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
       return
     }
-    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const openTablesRoomIds = StoreRef.store.PokerTables.openTablesRoomIds
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
-    if (store.PokerTables.canJoinTables || isOpenTable) {
-      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
-      const openTableIds = []
+    if (StoreRef.store.PokerTables.canJoinTables || isOpenTable) {
+      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, StoreRef.store.AuthStore)
+      const openTableIds: any[] = []
       openTableIds.push({
         ...item,
         lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
@@ -153,7 +150,7 @@ export const GameLobbyUtils = {
         gameTitle,
       })
       const clickEvent = () => {
-        trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
+        trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, StoreRef.store.AuthStore,
           {
             averageStack: item.averageStack,
             bigBlind: item.bigBlind,
@@ -165,32 +162,32 @@ export const GameLobbyUtils = {
             isPrivate: item.isPrivate,
             isAnonymous: item.isAnonymous,
             gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
-            screenName: store.NavigationState.currentRouteName || "",
+            screenName: StoreRef.store.NavigationState.currentRouteName || "",
             listType
           },
         )
       }
       RequestTrace.startTableTrace(item.serverAddress)
-      GameLobbyUtils.navigateToTableNavigator(store, navigation, openTableIds, item, clickEvent)
+      GameLobbyUtils.navigateToTableNavigator(openTableIds, item, clickEvent)
     } else {
       Alert.alert(
         translate(`commonMessages.maximumTableOpened`),
         translate(`commonMessages.3TablesAllowed`),
         [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(store, navigation, []) } },
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator( []) } },
           { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )
     }
   },
 
-  onOFCGroupItemPress: (ofcGameGroupItem: OFCGameGroupType, navigation) => {
+  onOFCGroupItemPress: (ofcGameGroupItem: OFCGameGroupType) => {
     const eventName = ofcGameGroupItem.coinType === COIN_TYPE.PRACTICE ? TRACK_EVENTS.OFC_PRACTICE_GROUP_SELECTED : TRACK_EVENTS.OFC_GROUP_SELECTED
     trackCustomEventFirebase(eventName, StoreRef.store.AuthStore, { ...ofcGameGroupItem })
-    navigation.navigate('HomeOpenFaceItemModal', { ofcGameGroupItem })
+    RootNavigation.navigate('HomeOpenFaceItemModal', { ofcGameGroupItem })
   },
 
-  onOFCItemPress: (item, navigation) => {
+  onOFCItemPress: (item: ObjectType) => {
     if (!item) return
 
     const openTablesRoomIds = StoreRef.store.PokerTables.openTablesRoomIds
@@ -199,7 +196,7 @@ export const GameLobbyUtils = {
     if (StoreRef.store.PokerTables.canJoinTables || isOpenTable) {
       if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, StoreRef.store.AuthStore)
 
-      const openTableIds = []
+      const openTableIds : any[] = []
       openTableIds.push({
         id: item.id,
         roomId: item.ofcId,
@@ -229,54 +226,54 @@ export const GameLobbyUtils = {
           },
         )
       }
-      GameLobbyUtils.navigateToTableNavigator(StoreRef.store, navigation, openTableIds, item, clickEvent)
+      GameLobbyUtils.navigateToTableNavigator(openTableIds, item, clickEvent)
     } else {
       Alert.alert(
         translate(`commonMessages.maximumTableOpened`),
         translate(`commonMessages.3TablesAllowed`),
         [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(StoreRef.store, navigation, []) } },
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator([]) } },
           { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )
     }
   },
 
-  onCashItemLongPress: (item, navigation, store, gameListType, from = '') => {
+  onCashItemLongPress: (item: ObjectType) => {
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled)) {
-      GameLobbyUtils.handleJoinGame(item, store, navigation)
+      GameLobbyUtils.handleJoinGame(item)
     } else {
-      navigation.navigate('HomeCashGamesItemModal', { item })
+      RootNavigation.navigate('HomeCashGamesItemModal', { item })
     }
   },
 
-  fetchCashListing: async (isRefreshing = false, store, gameListType) => {
+  fetchCashListing: async (isRefreshing = false, gameListType: GAME_LIST_TYPE) => {
     try {
       // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
-      await store.HomeCashGamesGroupsStore.fetch(gameListType)
+      await StoreRef.store.HomeCashGamesGroupsStore.fetch(gameListType)
+    } catch (err) {
+      console.log('fetchCashListing', err, isRefreshing)
+    }
+  },
+
+  fetchPrivateTableV2Listing: async () => {
+    try {
+      // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
+      await StoreRef.store.HomePrivateGamesV2Store.fetch()
     } catch (err) {
       console.log('fetchCashListing', err)
     }
   },
 
-  fetchPrivateTableV2Listing: async (isRefreshing = false, store) => {
+  joinPrivateTable: async (inviteCode: string) => {
     try {
-      // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
-      await store.HomePrivateGamesV2Store.fetch()
-    } catch (err) {
-      console.log('fetchCashListing', err)
-    }
-  },
-
-  joinPrivateTable: async (store, inviteCode) => {
-    try {
-      store.setIsTableOpening(true)
-      const data = await store.PokerTables.joinPrivateTable(inviteCode)
-      store.setIsTableOpening(false)
+      StoreRef.store.setIsTableOpening(true)
+      const data = await StoreRef.store.PokerTables.joinPrivateTable(inviteCode)
+      StoreRef.store.setIsTableOpening(false)
       return data
     } catch (err) {
       console.log('fetchCashListing', err)
-      store.setIsTableOpening(false)
+      StoreRef.store.setIsTableOpening(false)
     }
   },
 
@@ -288,7 +285,7 @@ export const GameLobbyUtils = {
     }
   },
 
-  fetchOFCTableListing: async (pointValue, fantasyGroupId, coinType: number) => {
+  fetchOFCTableListing: async (pointValue: number, fantasyGroupId: number, coinType: number) => {
     try {
       await StoreRef.store.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId, coinType)
     } catch (err) {
@@ -296,13 +293,13 @@ export const GameLobbyUtils = {
     }
   },
 
-  onBackButtonPress: (goBackRoute, goBackRouteParams, navigation) => {
+  onBackButtonPress: (goBackRoute: string, goBackRouteParams: ObjectType) => {
     if (goBackRoute) {
-      navigation.navigate(goBackRoute, goBackRouteParams)
-      navigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
+      RootNavigation.navigate(goBackRoute, goBackRouteParams)
+      RootNavigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
     } else {
-      navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
-      navigation.navigate('LobbyNavigator')
+      RootNavigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
+      RootNavigation.navigate('LobbyNavigator')
     }
     return true
   },
@@ -314,25 +311,25 @@ export const GameLobbyUtils = {
     store.CashierStore.setPracticeGameAutoJoinLoader(false)
   },
 
-  handlePracticeGamesNavigation: (store: RootStore, navigation: NavigationType) => {
+  handlePracticeGamesNavigation: () => {
     const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
-    const { appSessionCount } = store.AppStateStore
-    const { isPracticeChipsClaimed, practiceChips } = store.CashierStore
-    const { practiceTableConfig } = store.AppStaticConfigStore?.cashGameConfig || {}
+    const { appSessionCount } = StoreRef.store.AppStateStore
+    const { isPracticeChipsClaimed, practiceChips } = StoreRef.store.CashierStore
+    const { practiceTableConfig } = StoreRef.store.AppStaticConfigStore?.cashGameConfig || {}
     const { autoJoinPracticeTableMinSessionCount, autoJoinPracticeTableMinBuyInAmount } = practiceTableConfig || {}
     if (Device.isFree || appSessionCount <= autoJoinPracticeTableMinSessionCount) {
       if (practiceChips < autoJoinPracticeTableMinBuyInAmount) {
         if (isPracticeChipsClaimed) {
-          navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+          RootNavigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
         } else {
-          store.CashierStore.claimPracticeChips(SHOW_PRACTICE_CHIPS_CLAIM_DIALOG)
-          GameLobbyUtils.handleAutoJoinPracticeTable(store, practiceTableConfig)
+          StoreRef.store.CashierStore.claimPracticeChips(SHOW_PRACTICE_CHIPS_CLAIM_DIALOG)
+          GameLobbyUtils.handleAutoJoinPracticeTable(StoreRef.store, practiceTableConfig)
         }
       } else if (practiceChips > autoJoinPracticeTableMinBuyInAmount) {
-        GameLobbyUtils.handleAutoJoinPracticeTable(store, practiceTableConfig)
+        GameLobbyUtils.handleAutoJoinPracticeTable(StoreRef.store, practiceTableConfig)
       }
     } else {
-      navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+      RootNavigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
     }
   }
 }

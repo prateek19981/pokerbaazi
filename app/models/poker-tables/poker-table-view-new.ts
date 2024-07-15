@@ -24,6 +24,7 @@ import {
   ROOM_JOIN_ERROR,
   TABLE_QUIT_REASON,
 } from '@constants'
+import { Environment } from '../environment.ts'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -130,13 +131,13 @@ const pokerTableModelHooks = (self: any) => ({
 
   initializeConnector: () => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverAddress}|${self.roomId}`)
-    const { serverAddress, env, initializeRoom } = self
+    const { serverAddress, initializeRoom } = self
     const isSfsAddressSame = connectorConfig.SFS_SERVER.address === serverAddress
     self.isDummy = false
     self.serverAddress = serverAddress.split(';')[0]
-    self.connector = isSfsAddressSame ? self.env.getSfsLobbyConnector() : env.getSfsConnector(self.serverAddress)
-    if (isSfsAddressSame && !env.sfsConnector[serverAddress]) {
-      self.env.sfsConnector[serverAddress] = env.getSfsLobbyConnector()
+    self.connector = isSfsAddressSame ? Environment.getSfsLobbyConnector() : Environment.getSfsConnector(self.serverAddress)
+    if (isSfsAddressSame && !Environment.sfsConnectors[serverAddress]) {
+      Environment.sfsConnectors[serverAddress] = Environment.getSfsLobbyConnector()
     }
     initializeRoom()
     if (!self.connector?.listeners('connected').length) {

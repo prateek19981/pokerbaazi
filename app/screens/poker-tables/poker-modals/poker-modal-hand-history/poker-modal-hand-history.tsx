@@ -10,7 +10,7 @@ import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 import { cloneDeep } from 'lodash'
 import { HandDetail, HandSummary } from './components'
-import { styles } from './poker-modal-hand-history-style'
+import { styles } from './poker-modal-hand-history.styles'
 import {
   InitialHandHistoryData,
   PokerModalHandHistoryDataRef,
@@ -283,7 +283,7 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
 
                 <View style={styles.FooterContainer}>
                   <CustomTouchableOpacity disabled={!showLeftArrow} onPress={goToPreviousHand} style={!showLeftArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }} debounceDelay={0}>
-                    <CustomImage style={styles.Icon} source={images['image_left_arrow']}/>
+                    <CustomImage style={styles.Icon} source={images['image_left_arrow']} contentFit={'contain'} />
                   </CustomTouchableOpacity>
                   <View style={styles.totalHistoryWrapper}>
                     <CustomText style={styles.RecordText}>
@@ -296,7 +296,7 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
                     </View>
                   </View>
                   <CustomTouchableOpacity disabled={!showRightArrow} onPress={goToNextHand} style={!showRightArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }} debounceDelay={0}>
-                    <CustomImage style={styles.Icon} source={images['image_right_arrow']}/>
+                    <CustomImage style={styles.Icon} source={images['image_right_arrow']} contentFit={'contain'}/>
                   </CustomTouchableOpacity>
                 </View>
               </View>

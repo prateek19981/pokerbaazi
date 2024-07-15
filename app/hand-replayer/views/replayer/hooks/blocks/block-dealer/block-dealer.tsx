@@ -26,7 +26,7 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
   const { point, visible = false, duration: DURATION } = props
 
   const imageSource = images['image_dealer_button']
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
   // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).

@@ -22,8 +22,8 @@ interface RecentlyPlayedGamesProps {
   from?: string
   HeaderComponent?: ReactElement
   containerStyle?: ViewStyle | ViewStyle[]
-  PlotlineWidgetTop?: ReactElement
-  PlotlineWidgetBottom?: ReactElement
+  PlotlineWidgetTop?: ReactElement | null
+  PlotlineWidgetBottom?: ReactElement | null
 }
 
 const FooterComponent = (props: any) => {
@@ -64,7 +64,7 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
           setIsFetching(true)
         }
         if (recentlyPlayedCashGames?.length) {
-          await GameLobbyUtils.fetchCashListing(true, store, GAME_LIST_TYPE.RECENTLY_PLAYED)
+          await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.RECENTLY_PLAYED)
         }
         if (!isInitialDataFetched.current) {
           setIsFetching(false)
@@ -80,17 +80,17 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
 
   const onPress = useRef((item) => {
     if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
-      GameLobbyUtils.onOFCGroupItemPress(item, navigation)
+      GameLobbyUtils.onOFCGroupItemPress(item)
     } else {
-      GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
+      GameLobbyUtils.onCashItemPress(item, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
     }
   }).current
 
   const onLongPress = useRef((item) => {
     if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
-      GameLobbyUtils.onOFCGroupItemPress(item, navigation)
+      GameLobbyUtils.onOFCGroupItemPress(item)
     } else {
-      GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
+      GameLobbyUtils.onCashItemLongPress(item)
     }
   }).current
 

@@ -43,42 +43,6 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:845609414838:android:46875c3db853eeaa09b617",
-        "android_client_info": {
-          "package_name": "com.baazigames.pokerbaazi.free"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDa7cuwBD7Sl0ckhB5pWCvajxSamnThfWw"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "845609414838-ats0ardv60knreiq3to7qmu3m0dv4ore.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.baazigames.pokerbaazi.school"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
         "mobilesdk_app_id": "1:845609414838:android:182bc9be1330c90d09b617",
         "android_client_info": {
           "package_name": "com.baazigames.pokerbaazi.new"
@@ -91,6 +55,14 @@
           "android_info": {
             "package_name": "com.baazigames.pokerbaazi.new",
             "certificate_hash": "f2256b86f4a1018d2d9d495d4469f6984e38880b"
+          }
+        },
+        {
+          "client_id": "845609414838-9jkbv9afqm8j2khjvcb8qtk94r02ear8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baazigames.pokerbaazi.new",
+            "certificate_hash": "d9b601d9a2a3a9aec59f1f70fc93f6230d814e74"
           }
         },
         {
@@ -126,42 +98,6 @@
         "mobilesdk_app_id": "1:845609414838:android:a14feaf4486abf5609b617",
         "android_client_info": {
           "package_name": "com.baazigames.pokerbaazi.practice"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDa7cuwBD7Sl0ckhB5pWCvajxSamnThfWw"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "845609414838-ats0ardv60knreiq3to7qmu3m0dv4ore.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.baazigames.pokerbaazi.school"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:845609414838:android:c1fef0146e15936e09b617",
-        "android_client_info": {
-          "package_name": "com.baazigames.pokerbaazi.school"
         }
       },
       "oauth_client": [

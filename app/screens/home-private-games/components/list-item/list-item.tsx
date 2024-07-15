@@ -10,8 +10,8 @@ import { useTheme } from '@theme'
 import { makeStyles } from './list-item.styles'
 
 interface ListItemProps {
-  onPress?: (item: object) => void
-  item?: CashGameTableType
+  onPress: (item: CashGameTableType) => void
+  item: CashGameTableType
   isLoading?: boolean
   index?: number
   sharePrivateTable: (item: any) => void
@@ -39,8 +39,8 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   }
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity onPress={onCardPress} style={styles.CardView}>
+    <CustomTouchableOpacity onPress={onCardPress}>
+      <CustomShadowedView style={styles.CardView}>
         <View style={styles.ContentContainer}>
           <View style={styles.ContentWrapper} >
             {isShareableContent &&
@@ -88,8 +88,8 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</CustomText>
         </View>
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomTouchableOpacity>
   )
 }
 

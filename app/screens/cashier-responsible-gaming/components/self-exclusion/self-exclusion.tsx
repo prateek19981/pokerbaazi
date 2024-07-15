@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, CustomText, CustomTouchableOpacity, DatePicker, LoadProgress, OtpModal, PickerText, ScreenHeader } from '@components'
+import { CardView, CustomFastText, CustomPicker, CustomText, CustomTouchableOpacity, DatePicker, LoadProgress, OtpModal, PickerText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate, openResponsibleGamingTermsAndConditions } from '@utils'
@@ -22,7 +22,7 @@ interface SelfExclusionProps {
   route?: any
 }
 
-export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((props) => {
+export const SelfExclusion = observer((props:SelfExclusionProps) => {
 
   const store = useStores()
   const { colors, isDark } = useTheme()
@@ -36,13 +36,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const [show, setShow] = useState(false)
   const [isLoading, setLoading] = useState(false)
 
-  const {
-    pokerBreakOptionList,
-    selectedOption,
-    selfExclusionDate,
-    deleteAccount,
-    isPokerBreakRequestInProgress
-  } = store.ResponsibleGamingStore.PokerBreakStore
+  const { pokerBreakOptionList, selectedOption, selfExclusionDate, deleteAccount, isPokerBreakRequestInProgress } = store.ResponsibleGamingStore.PokerBreakStore
   const { isOTPDialogOpen, otpError } = store.OtpStore
 
   const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !selfExclusionDate)
@@ -71,15 +65,15 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     }
   }, [])
 
-  const onDatePicked = () => {
+  const onDatePicked = useRef(() => {
     setShowDatePicker(false)
     setIsDatePicked(true)
-  }
+  }).current
 
-  const onBackDropOrCancelDatePicker = () => {
+  const onBackDropOrCancelDatePicker = useRef(() => {
     setShowDatePicker(false)
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
-  }
+  }).current
 
   const otpRequest = async () => {
     setLoading(true)
@@ -110,7 +104,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     })
   }
 
-  const dateTillExclusion = () => {
+  const dateTillExclusion = useMemo(() => {
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
       const [amount, unit] = selectedOption.label.split(' ')
@@ -119,12 +113,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
       tillDate = dateFormatToShown(selfExclusionDate)
     }
     return tillDate
-  }
-
-  const valueToBeTexted = () => {
-    const tillDate = dateTillExclusion()
-    return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
-  }
+  },[selectedOption, selfExclusionDate])
 
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
@@ -138,21 +127,21 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      { deleteAccount ? <ScreenHeader title={'Delete Account'} /> : null }
+      {deleteAccount ? <ScreenHeader title={'Delete Account'} /> : null}
       <CardView style={styles.CardView}>
-        {
-          !deleteAccount ? (
-            <PickerText
-              text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
-              style={{
-                pickerView: styles.InputAndroidContainer,
-                pickerText: styles.InputAndroidPicker,
-              }}
-              onPress={() => setShow(true)}
-            />
-          ) : null
-        }
-        <CustomText style={styles.DescriptionText}>{valueToBeTexted()}</CustomText>
+        {!deleteAccount ? (
+          <PickerText
+            text={selectedOption.value === CUSTOM && isDatePicked ? dateTillExclusion : selectedOption.label || DEFAULT_OPTION.label}
+            style={{
+              pickerView: {},
+              pickerText: styles.InputAndroidPicker
+            }}
+            onPress={() => setShow(true)}
+          />
+        ) : null}
+        <CustomFastText style={styles.DescriptionText}>
+          {dateTillExclusion ? `You will be restricted from playing till ${dateTillExclusion}` : ''}
+        </CustomFastText>
         <DatePicker
           date={selfExclusionDate || new Date()}
           showPicker={showDatePicker}
@@ -162,50 +151,55 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
         <CustomTouchableOpacity onPress={onSubmit} disabled={isButtonDisabled} style={isButtonDisabled ? styles.ButtonDisabled : styles.Button}>
-          <CustomText style={styles.ButtonText}>{buttonText}</CustomText>
+          <CustomFastText style={styles.ButtonText}>{buttonText}</CustomFastText>
         </CustomTouchableOpacity>
         <CustomText style={styles.FooterText}>
-        {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
-          <CustomText style={styles.TermsText} onPress = {() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak)} suppressHighlighting = {true}> PokerBaazi’s Terms & Conditions </CustomText>
-        of Responsible Gaming
+          {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
+          <CustomText
+            style={styles.TermsText}
+            onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak)}
+            suppressHighlighting={true}
+          >
+            {' '}
+            PokerBaazi’s Terms & Conditions{' '}
+          </CustomText>
+          of Responsible Gaming
         </CustomText>
       </CardView>
-      {
-        !deleteAccount ? (
-          <>
-            <CustomPicker
-              items={items || []}
-              done={'Done'}
-              prompt={'Select'}
-              isVisible={show}
-              selectedValue={selectedOption.value}
-              onValueChange={(value, itemIndex) => {
-                onValueChange(value, itemIndex)
-                Device.isAndroid && setShow(false)
-              }}
-              onBackdropPress={() => setShow(false)}
-              showPickerText={true}
-              onPress={() => {
-                onCloseSelectPicker()
-                setShow(false)
-              }}
-              text={selectedOption.label}
-            />
-          </>
-        ) : (
-          <OtpModal
-            enabled={isOTPDialogOpen[selfExclusionScreenId]}
-            phoneNo={String(personalInformation.mobile)}
-            email={personalInformation.email}
-            onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
-            onResend={otpRequest}
-            onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
-            isIncorrectOtp={otpError}
-            isLoading={isPokerBreakRequestInProgress}
+      {!deleteAccount ? (
+        <>
+          <CustomPicker
+            items={items || []}
+            done={'Done'}
+            prompt={'Select'}
+            isVisible={show}
+            selectedValue={selectedOption.value}
+            onValueChange={(value, itemIndex) => {
+              onValueChange(value, itemIndex)
+              Device.isAndroid && setShow(false)
+            }}
+            onBackdropPress={() => setShow(false)}
+            showPickerText={true}
+            onPress={() => {
+              onCloseSelectPicker()
+              setShow(false)
+            }}
+            text={selectedOption.label}
           />
-        )
-      }
-      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />) : null}
+        </>
+      ) : (
+        <OtpModal
+          enabled={isOTPDialogOpen[selfExclusionScreenId]}
+          phoneNo={String(personalInformation.mobile)}
+          email={personalInformation.email}
+          onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
+          onResend={otpRequest}
+          onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
+          isIncorrectOtp={otpError}
+          isLoading={isPokerBreakRequestInProgress}
+        />
+      )}
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} /> : null}
     </View>
   )
 })

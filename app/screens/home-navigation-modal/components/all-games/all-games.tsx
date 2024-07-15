@@ -35,7 +35,7 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
   const onItemPress = useRef(async (item: DeeplinkNavigationDataType) => {
     hideModal()
     await delay(150)
-    deeplinkNavigate(navigation, item, store, 'HomeNavigationModal')
+    deeplinkNavigate(item, 'HomeNavigationModal')
   }).current
 
   const renderItem = useRef(({ item, section }) => {
@@ -49,7 +49,7 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
         style={styles.GameTypeImageContainer}
         onPress={() => onItemPress(item) }
       >
-        <CustomImage source={{ uri: item.imageUri }} style={{ width, height }} resizeMode={imageResizeMode} />
+        <CustomImage source={{ uri: item.imageUri }} style={{ width, height }} contentFit={imageResizeMode} />
       </CustomTouchableOpacity>
     )
   }).current

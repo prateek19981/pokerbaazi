@@ -83,7 +83,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
       <View style={styles.InnerContainer}>
 
         <CustomTouchableOpacity onPress={onViewAllFiltersPress} style={styles.FilterIconContainer}>
-          <CustomImage source={getImage('filter_icon')} tintColor={colors.palette.greyA6A} style={styles.FilterIcon} resizeMode={'contain'} />
+          <CustomImage source={getImage('filter_icon')} tintColor={colors.palette.greyA6A} style={styles.FilterIcon} contentFit={'contain'} />
           <CustomText style={styles.FilterText}>{translate('personalisedTarget.filter')}</CustomText>
         </CustomTouchableOpacity>
 

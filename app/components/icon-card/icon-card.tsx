@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo
 import { Animated, Easing, StyleProp, View, ViewStyle } from 'react-native'
 
 import { isNumber } from '@utils'
-import { CustomImage } from '../custom-native-components'
+import { CustomImage, ImageContentFit } from '../custom-native-components'
 
 import { styles } from './icon-card.styles'
 import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
@@ -14,11 +14,11 @@ interface IconCardProps {
   animated?: boolean
   supportDim?: boolean
   supportHighlight?: boolean
-  resizeMode?: any
+  contentFit?: ImageContentFit
 }
 
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
-  const { animated, supportHighlight, supportDim, deckType = 'classic', cardType = 'CB', style, resizeMode = 'contain' } = props
+  const { animated, supportHighlight, supportDim, deckType = 'classic', cardType = 'CB', style, contentFit = 'contain' } = props
 
   const iconSource = getPokerDeckCardImage(deckType, cardType)
 
@@ -113,10 +113,10 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     <>
       {animated
         ? <Animated.View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-          {iconSource ? <CustomImage resizeMode={resizeMode} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+          {iconSource ? <CustomImage contentFit={contentFit} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
         </Animated.View>
         : <View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-          {iconSource ? <CustomImage resizeMode={resizeMode} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+          {iconSource ? <CustomImage contentFit={contentFit} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
         </View>
       }
 

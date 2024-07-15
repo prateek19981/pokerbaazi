@@ -3,16 +3,9 @@ import { View } from 'react-native'
 
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
+import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
-import {
-  AnimationType,
-  CustomImage,
-  CustomShadowedView,
-  CustomText,
-  CustomTouchable,
-  CustomTouchableOpacity,
-} from '../../custom-native-components'
+import { AnimationType, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { LinearGradientProgress } from '../../linear-gradient-progress'
 import { Tooltip } from '../../tooltip'
 import Presets from './sng-list-compact-item.presets'
@@ -43,7 +36,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
   const styles = makeStyles(colors, isDark)
 
   const progress = (playerCount / tourneyMaxPlayers) * 100
-  const singularCheck = (check) => (check ? 's' : '')
+  const singularCheck = (check: boolean) => (check ? 's' : '')
 
   const getSpotText = () => {
     if ([1, 9, 11].includes(+status)) {
@@ -53,7 +46,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
     return ''
   }
 
-  const toolTip = (child = () => (<View/>), data) => {
+  const toolTip = (child = () => <View />, data: { text: string; height: number; width: number }) => {
     const { text, height, width } = data
     return (
       <Tooltip
@@ -79,15 +72,14 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
   const testID = `games-lobby-tournaments-sng-horizontal-list-item-${gameId}-${buyIn}`
 
   return (
-    <CustomShadowedView>
-      <Container
-        testID={testID}
-        style={styles.Container}
-        useRn={true}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        onPress={() => onPress(tourney)}
-        // unstable_pressDelay={150}
-      >
+    <Container
+      testID={testID}
+      useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      onPress={() => onPress(tourney)}
+      style={styles.Flex}
+    >
+      <CustomShadowedView style={styles.Container}>
         {isMyTourney && [TOURNEY_LIST_STATUS.FINISHED, TOURNEY_LIST_STATUS.STARTED].includes(status) && (
           <View style={styles.CompletedBadge}>
             <CustomText style={styles.GameTypeBadgeText}>{TourneyListPresets[status]?.label}</CustomText>
@@ -158,8 +150,8 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
             <CustomText testID={`${testID}-mini-game`} style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId] : GameVariants[0]}</CustomText>
           </View>
         </View>
-      </Container>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </Container>
   )
 }
 

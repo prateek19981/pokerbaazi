@@ -61,12 +61,12 @@ export const PersonalisedTargetSummaryActiveTargetItem = (props: PersonalisedTar
     <View style={styles.Container}>
       <View style={styles.HeaderContainer}>
         <CustomImageBackground
-          resizeMode={'stretch'}
+          contentFit={'fill'}
           source={images.active_target_bg}
           style={[styles.BgIcon, { minHeight: getTargetHoodHeight }]}
         >
           <View style={styles.ActiveTargetTagContainer}>
-            <CustomImage resizeMode={'contain'} source={images.active_target_tag} style={styles.ActiveTargetTag} />
+            <CustomImage contentFit={'contain'} source={images.active_target_tag} style={styles.ActiveTargetTag} />
           </View>
           <View style={styles.EarnWinContainer}>
             <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
@@ -93,7 +93,7 @@ export const PersonalisedTargetSummaryActiveTargetItem = (props: PersonalisedTar
               {milestoneProgress < 100 ? (
                 <View style={styles.MilestoneProgressContainer}>
                   <CustomText style={styles.EarnText}>Earn</CustomText>
-                  <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
+                  <CustomImage contentFit={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
                   <CustomText style={styles.InProgressMoreCoinText}>
                     {`${addCommasToNumber(fixedToDecimal(coinsLeftToEarn, 2, true))} more coins to win prize.`}
                   </CustomText>

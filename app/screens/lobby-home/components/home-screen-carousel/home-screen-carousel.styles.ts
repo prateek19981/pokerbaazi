@@ -4,9 +4,12 @@ import { colors } from '@theme'
 export const styles = StyleSheet.create({
 
   PaginationContainer: {
+    position: 'absolute',
     flexDirection: 'row',
     justifyContent: 'center',
-    bottom: 25
+    bottom: 15,
+    left: 0,
+    right: 0,
   } as ViewStyle,
 
   PaginationActiveDot: {

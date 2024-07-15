@@ -266,7 +266,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
     <>
       <Reanimated.View style={[styles.RewardsButton, buttonStyle]}>
         <CustomTouchableOpacity testID="game-table-ofc-rewards-button" style={styles.RewardsContainer} onPress={handleOpenOfcRules}>
-          <CustomImage source={getImage('image_ofc_rewards')} style={styles.RewardImage} resizeMode={'contain'} />
+          <CustomImage source={getImage('image_ofc_rewards')} style={styles.RewardImage} contentFit={'contain'} />
           <CircularProgress
             ref={circleRef}
             size={22}

@@ -110,30 +110,30 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     trackEventCleverTap(TRACK_EVENTS.REPORT_ISSUE, rootStore?.AuthStore, {
       source: transaction?.txnType,
     })
-    let extraData = {}
+    // let extraData = {}
     if (transactionType === TransactionType.DEPOSIT) {
-      extraData = {
-
-        "status": String(transaction.status),
-
-        "depositCode": String(transaction.depositCode)
-      }
+      // extraData = {
+      //
+      //   "status": String(transaction.status),
+      //
+      //   "depositCode": String(transaction.depositCode)
+      // }
     } else if (transactionType === TransactionType.WITHDRAWALS) {
-      extraData = {
-
-        "status": String(transaction.status),
-
-        "isFraud": String(transaction.isFraud)
-      }
+      // extraData = {
+      //
+      //   "status": String(transaction.status),
+      //
+      //   "isFraud": String(transaction.isFraud)
+      // }
     } else if (transactionType === TransactionType.GAMEPLAY) {
-      extraData = {
-
-        date: String(transaction.buyIn?.date_time || ''),
-
-        amount: String(transaction.buyIn?.amount || ''),
-
-        balance: String(transaction.buyIn?.closing_balance || ''),
-      }
+      // extraData = {
+      //
+      //   date: String(transaction.buyIn?.date_time || ''),
+      //
+      //   amount: String(transaction.buyIn?.amount || ''),
+      //
+      //   balance: String(transaction.buyIn?.closing_balance || ''),
+      // }
     }
     // const customData = {
 
@@ -160,8 +160,8 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
         launchMessage = `Report_issue_withdrawal{api_name:report_issue, status:“${String(transaction.status)}"}`
       }
     }
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
-    // deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store, undefined, customData, launchMessage)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
+    // deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT }, undefined, customData, launchMessage)
   }
 
   const navigateToLeaderboard = async () => {

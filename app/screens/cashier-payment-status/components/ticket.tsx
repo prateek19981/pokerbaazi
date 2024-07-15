@@ -60,7 +60,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
 
   return (
     <CustomTouchableOpacity onPress={onTicketPressNavigate}>
-    <CustomImageBackground source = {isDark ? images.tourney_item_background_dark : images.tourney_item_background} resizeMode={'stretch'} style={[styles.TicketContainer, containerStyle]}>
+    <CustomImageBackground source = {isDark ? images.tourney_item_background_dark : images.tourney_item_background} contentFit={'fill'} style={[styles.TicketContainer, containerStyle]}>
       <View style={styles.Rectangle}>
         {isDark ? <TicketIconDark height={40} width={40} /> : <TicketIcon height={40} width={40}/>}
         <View style={styles.RightContainer}>

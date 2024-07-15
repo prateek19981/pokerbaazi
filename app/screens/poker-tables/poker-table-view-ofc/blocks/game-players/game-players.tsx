@@ -56,8 +56,8 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
   const statusRef = useRef<StatusLabelsRef>(null)
   const playerSeatRef = useRef<SeatRef>(null)
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
   const positionValueRef = useRef<GamePoint>(position)
 
   const containerStyle = useAnimatedStyle(() => {

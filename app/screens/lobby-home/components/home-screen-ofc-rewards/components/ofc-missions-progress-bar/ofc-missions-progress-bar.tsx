@@ -1,9 +1,11 @@
-import { getImage } from '@assets'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { CustomImage, CustomText, CustomView } from '@components'
-import { useTheme } from '@theme'
 import React, { useEffect } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+import { CustomFastText, CustomImage, CustomView } from '@components'
+import { getImage } from '@assets'
+import { convertNumberToCommasKLC } from '@utils'
+import { useTheme } from '@theme'
+
 import { makeStyles } from './ofc-missions-progress-bar.styles'
 
 export const OfcRewardsProgressBar = (props) => {
@@ -12,7 +14,7 @@ export const OfcRewardsProgressBar = (props) => {
 
   const { coinBalance, approachingSlab, achievedSlabs = [] } = props || {}
 
-  const progress = useSharedValue((coinBalance / approachingSlab) * 100)
+  const progress = useSharedValue((coinBalance / approachingSlab) * 100, true)
 
   const progressStyle = useAnimatedStyle(() => {
     return {
@@ -47,7 +49,7 @@ export const OfcRewardsProgressBar = (props) => {
     }
     return (
         <Animated.View key={item} style={[styles.Milestone, milestoneStyle]}>
-          <CustomText style={styles.MilestoneText}>{convertNumberToCommasKLC(item)}</CustomText>
+          <CustomFastText style={styles.MilestoneText}>{convertNumberToCommasKLC(item)}</CustomFastText>
         </Animated.View>
     )
   }
@@ -61,7 +63,7 @@ export const OfcRewardsProgressBar = (props) => {
           <CustomView style={styles.ProgressValueBg}>
             <CustomView style={styles.RowCenter}>
                 <CustomImage source={getImage('coin_balance')} style={styles.CoinsIcon} />
-                <CustomText style={styles.ProgressValueText}>{coinBalance}</CustomText>
+                <CustomFastText style={styles.ProgressValueText}>{coinBalance}</CustomFastText>
             </CustomView>
             <CustomImage source={getImage('sparkling')} style={styles.StarsIcon} />
           </CustomView>
@@ -73,11 +75,11 @@ export const OfcRewardsProgressBar = (props) => {
       <CustomView style={styles.LabelsContainer}>
         <CustomView style={styles.LeftLabel}>
           <CustomView style={styles.LabelIndicator} />
-          <CustomText style={styles.Label}>0</CustomText>
+          <CustomFastText style={styles.Label}>0</CustomFastText>
         </CustomView>
         <CustomView style={styles.RightLabel}>
           <CustomView style={styles.LabelIndicator} />
-          <CustomText style={styles.Label}>{approachingSlab}</CustomText>
+          <CustomFastText style={styles.Label}>{approachingSlab}</CustomFastText>
         </CustomView>
       </CustomView>
     </CustomView>

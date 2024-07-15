@@ -1,5 +1,5 @@
 import React from 'react'
-import { Image, ImageBackground, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -10,7 +10,7 @@ import { config } from '@config'
 import { SVGS } from '@assets'
 import { LEADERBOARD_TABS } from '@constants'
 
-import { CustomPressable, CustomText } from '../custom-native-components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText } from '../custom-native-components'
 
 import { styles } from './leaderboard-daily-winnings-cash-list.styles'
 
@@ -24,14 +24,14 @@ const leaderboardInfo = {
     subTitle: 'Click here and view all winnings',
     navigateTo: 'LeaderboardUserStats',
     navigationParams: {},
-    imageSource: images.image_leaderboard_background_purple,
+    imageSource: images.image_leaderboard_background_purple
   },
   LEADERBOARD_VIEW_ALL: {
     key: 'LEADERBOARD_VIEW_ALL',
     subTitle: 'View All Leaderboards',
     navigateTo: 'LeaderboardGameDashboard',
     navigationParams: { listType: LEADERBOARD_TABS.cashGames.name },
-    imageSource: images.image_leaderboard_background_green,
+    imageSource: images.image_leaderboard_background_green
   },
   LEADERBOARD_WHAT: {
     key: 'LEADERBOARD_WHAT',
@@ -42,11 +42,11 @@ const leaderboardInfo = {
       title: 'What are LBs?',
       showHeader: true
     },
-    imageSource: images.image_leaderboard_background_blue,
-  },
+    imageSource: images.image_leaderboard_background_blue
+  }
 }
 
-const TitleContainer = (props:any) => {
+const TitleContainer = (props: any) => {
   const { leaderboardType, dailyLbWinnings } = props
   if (leaderboardType === 'LEADERBOARD_WINNINGS') {
     return (
@@ -57,7 +57,7 @@ const TitleContainer = (props:any) => {
         </CustomText>
         <View style={styles.RedirectionContainer}>
           <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-          <SVGS.ArrowLongRight fill={colors.palette.white} width={12}/>
+          <SVGS.ArrowLongRight fill={colors.palette.white} width={12} />
         </View>
       </View>
     )
@@ -65,14 +65,14 @@ const TitleContainer = (props:any) => {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
+        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20} />
       </View>
     )
   } else if (leaderboardType === 'LEADERBOARD_WHAT') {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
+        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20} />
       </View>
     )
   }
@@ -88,21 +88,19 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   const { dailyLbWinnings, lifetimeLbWinnings } = store.UserStore
 
   const onContainerPress = () => {
-    trackCustomEventFirebase(TRACK_EVENTS.LEADERBOARD_TILE_CLICKED, store.AuthStore,
-      {
-        leaderboardType: leaderboardInfo[leaderboardType].key || "",
-        screenName: store.NavigationState.currentRouteName
-      }
-    )
+    trackCustomEventFirebase(TRACK_EVENTS.LEADERBOARD_TILE_CLICKED, store.AuthStore, {
+      leaderboardType: leaderboardInfo[leaderboardType].key || '',
+      screenName: store.NavigationState.currentRouteName
+    })
     navigation.navigate(leaderboardInfo[leaderboardType].navigateTo, leaderboardInfo[leaderboardType].navigationParams)
   }
 
   const WinningView = () => (
     <View style={styles.ImageBgContentContainer}>
-      <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
+      <CustomImage contentFit={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
       <TitleContainer leaderboardType={leaderboardType} dailyLbWinnings={dailyLbWinnings} />
       <View style={styles.DailyEarningsContainer}>
-        <Image source={images.image_money} style={styles.DailyEarningsIcon} />
+        <CustomImage source={images.image_money} style={styles.DailyEarningsIcon} />
         <CustomText style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings || lifetimeLbWinnings)}`}</CustomText>
       </View>
     </View>
@@ -110,13 +108,9 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
 
   return (
     <CustomPressable pressInScale={0.97} style={styles.Container} onPress={onContainerPress} animated={true} cardView={false}>
-        <ImageBackground
-          source={leaderboardInfo[leaderboardType].imageSource}
-          style={styles.ImageBgStyle}
-          imageStyle={styles.ImageBgImageStyleCash}
-        >
-          <WinningView />
-        </ImageBackground>
+      <CustomImageBackground source={leaderboardInfo[leaderboardType].imageSource} style={styles.ImageBgStyle} imageStyle={styles.ImageBgImageStyleCash}>
+        <WinningView />
+      </CustomImageBackground>
     </CustomPressable>
   )
 })

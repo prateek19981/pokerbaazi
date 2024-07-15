@@ -15,7 +15,7 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={lesson}>
       <View style={styles.ImageContainer}>
-        <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
+        <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} contentFit={'cover'} />
         <Icon name={'play'} size={18} color={colors.palette.white} style={styles.PlayIcon} />
       </View>
       <View style={styles.DetailContainer}>

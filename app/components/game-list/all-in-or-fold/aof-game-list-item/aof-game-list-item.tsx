@@ -1,7 +1,14 @@
 import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomReanimatedShadowedView,
+  CustomShadowedView,
+  CustomTouchable,
+  CustomTouchableOpacity
+} from '../../../custom-native-components'
 import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -38,7 +45,7 @@ const DataItem = (props: any) => {
     isLoading = false,
     isDark = false,
     iconType = 'image',
-    testID,
+    testID
   } = props
   const showActiveTableBadge: boolean = label === 'Blinds' && activeTableCount
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
@@ -89,7 +96,9 @@ const DataItem = (props: any) => {
 const GameTypeBadge = (props: any) => {
   const { styles, gameId } = props
   return (
-    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
+    <View
+      style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}
+    >
       <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomFastText>
     </View>
   )
@@ -101,23 +110,9 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const {
-    item,
-    onPress,
-    onLongPress,
-    activeTableCount = 0,
-    isLoading = false,
-    containerStyle,
-  } = props
+  const { item, onPress, onLongPress, activeTableCount = 0, isLoading = false, containerStyle } = props
 
-  const {
-    gameId = 0,
-    playersCount = 0,
-    minBuyIn = 0,
-    coinType = COIN_TYPE.CASH,
-    configId,
-    roomName,
-  } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, configId, roomName } = item
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
@@ -139,7 +134,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
-      activeTableCount,
+      activeTableCount
     },
     {
       key: 'playing',
@@ -149,7 +144,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
-      activeTableCount,
+      activeTableCount
     },
     {
       key: 'min-buy-in',
@@ -159,22 +154,15 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Buy-in',
       containerStyle: styles.BottomContent,
-      activeTableCount,
-    },
+      activeTableCount
+    }
   ]
 
   const testID = `games-lobby-aof-item-${gameId}-${getBlindsText(item)}`
 
   return (
-    <CustomShadowedView>
-      <Container
-        testID={testID}
-        useRn={false}
-        entering={FadeInLeft.springify()}
-        onPress={onItemPress}
-        onLongPress={onItemLongPress}
-        style={[styles.Container, containerStyle]}
-      >
+    <Container testID={testID} useRn={false} onPress={onItemPress} onLongPress={onItemLongPress}>
+      <CustomReanimatedShadowedView style={[styles.Container, containerStyle]} entering={FadeInLeft.springify()}>
         <CustomLinearGradient
           style={styles.AofLG}
           colors={[colors.palette.redCDD, colors.palette.blueDCF]}
@@ -188,14 +176,15 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
           </CustomFastText>
         ) : null}
         <View style={styles.ContentContainer}>
-          {dataItems.map((dataItem) => (
-            <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
-          ))}
+          {dataItems.map((dataItem) => {
+            const { key, ...rest } = dataItem
+            return <DataItem key={key} {...rest} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
+          })}
         </View>
         <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
         <GameTypeBadge gameId={gameId} styles={styles} />
-      </Container>
-    </CustomShadowedView>
+      </CustomReanimatedShadowedView>
+    </Container>
   )
 }
 

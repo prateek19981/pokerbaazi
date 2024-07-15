@@ -132,14 +132,12 @@ export const LeaderboardTournamentListItem = ({ item, listType, index }) => {
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemSubContainer}>
-        <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} resizeMode={'contain'}/>
+        <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} contentFit={'contain'}/>
         <View style={styles.ContentContainer}>
           <CustomText style={styles.TournamentName} numberOfLines={1}>{item.name}</CustomText>
           <CustomText style={styles.CardSubText} numberOfLines={2}>{item.description}</CustomText>
           <View style={styles.PriceContainer}>
-            <CustomImage source={images['image_small_cup_icon']}
-              style={styles.SmallCupIcon}
-              resizeMode={'contain'} />
+            <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCupIcon} contentFit={'contain'} />
             <CustomText style={styles.PrizePoolText}>
               {'\u20B9'} {convertNumberToCommasKLC(item.prizePool, true, false)}
             </CustomText>

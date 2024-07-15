@@ -1,32 +1,16 @@
 import React, { ForwardedRef, forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, StatusBar, TextInput, TextInputProps, View } from 'react-native'
+import { ActivityIndicator, Keyboard, StatusBar, TextInputProps, View } from 'react-native'
+import { useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 
-import {
-  CheckboxButtonGlow,
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  ModalAnimation,
-  ModalType,
-  RangeSlider,
-  SwipeModal,
-} from '@components'
+import { CheckboxButtonGlow, CustomImage, CustomReanimatedTextInput, CustomText, CustomTouchableOpacity, ModalAnimation, ModalType, RangeSlider, SwipeModal } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
-import {
-  InitialModalData,
-  InitialSliderData,
-  ModalData,
-  PokerModalRemoveChipsProps,
-  PokerModalRemoveChipsRef,
-  SliderData,
-} from './poker-modal-remove-chips.props'
+import { InitialModalData, InitialSliderData, ModalData, PokerModalRemoveChipsProps, PokerModalRemoveChipsRef, SliderData } from './poker-modal-remove-chips.props'
 import { styles } from './poker-modal-remove-chips.styles'
-import Animated, { useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 
 const DisabledOverlay = ({ isEligible = false, autoOffloadEnabled = false }) => {
   if (!autoOffloadEnabled && !isEligible) {
@@ -48,8 +32,6 @@ const Loader = () => (
   </View>
 )
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
 export const PokerModalRemoveChips = memo(forwardRef((props: PokerModalRemoveChipsProps, ref: ForwardedRef<PokerModalRemoveChipsRef>) => {
 
   const { table } = props
@@ -64,7 +46,7 @@ export const PokerModalRemoveChips = memo(forwardRef((props: PokerModalRemoveChi
   const removeChipsModalData = useRef<ModalData>(null)
   const isModalOpen = useRef(false)
 
-  const inputText = useSharedValue<string>('', true)
+  const inputText = useSharedValue<string>('')
 
   const textAnimatedProps = useAnimatedProps(() => {
     return { text: inputText.value, defaultValue: String(modalData.userStake) } as TextInputProps
@@ -252,7 +234,7 @@ export const PokerModalRemoveChips = memo(forwardRef((props: PokerModalRemoveChi
           <View style={styles.SliderContainer}>
             <View style={styles.InputBox}>
               <CustomText style={styles.RupeeSymbol}>{translate('common.rupee')}</CustomText>
-              <AnimatedTextInput
+              <CustomReanimatedTextInput
                 animatedProps={textAnimatedProps}
                 underlineColorAndroid={null}
                 style={[

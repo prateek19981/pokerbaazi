@@ -16,8 +16,8 @@ interface HomeScreenKycProps {
   customButtonTextStyle: TextStyle
   appLanguage: string
   homeBanners: ObjectType
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 export const HomeScreenKyc = observer((props: HomeScreenKycProps) => {

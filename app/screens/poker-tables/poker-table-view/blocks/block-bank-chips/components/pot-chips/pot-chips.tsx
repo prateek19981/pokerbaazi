@@ -88,7 +88,7 @@ const Pot: React.FunctionComponent<PotProps> = memo((props) => {
 
   return (
     <View style={[styles.Container, containerStyle]}>
-      <CustomImage pointerEvents={'none'} style={styles.StackChip} source={images[getStackChipType(potIndex)]} resizeMode={'contain'} />
+      <CustomImage pointerEvents={'none'} style={styles.StackChip} source={images[getStackChipType(potIndex)]} contentFit={'contain'} />
       <CustomFastText style={styles.Amount}>
         {String(pot).replace('BB', '')}
         {String(pot).includes('BB') ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>{'BB'}</CustomFastText> : null}

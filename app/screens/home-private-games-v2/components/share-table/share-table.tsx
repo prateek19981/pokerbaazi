@@ -1,28 +1,19 @@
 import React, { useCallback } from 'react'
 import { Share, View } from 'react-native'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { observer } from 'mobx-react-lite'
+import Reanimated, { FadeInDown, useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated'
 
-import {
-  CustomFastText,
-  CustomShadowedView,
-  CustomTouchableOpacity,
-  Icon,
-  ReanimatedScrollView,
-  ScreenHeaderScrollable,
-  ScreenHeaderScrollableImage,
-  ScreenHeaderScrollableOverflow,
-} from '@components'
+import { CustomFastText, CustomReanimatedShadowedView, CustomTouchableOpacity, Icon, ReanimatedScrollView, ScreenHeaderScrollable, ScreenHeaderScrollableImage, ScreenHeaderScrollableOverflow } from '@components'
 import { generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { ErrorHandler } from '@services'
+import { useStores } from '@models'
 
 import { ListItem } from '../list-item/list-item'
 
 import { makeStyles } from './share-table.styles'
-import { useStores } from '@models'
-import Reanimated, { FadeInDown, useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated'
 import { IMAGE_RATIO } from '../../home-private-games.style'
 
 export interface SharePrivateTablePropsV2 {
@@ -42,7 +33,7 @@ export const HomePrivateGamesShareTable: React.FunctionComponent<SharePrivateTab
   const styles = makeStyles(colors, isDark)
   const { params = {} } = props?.route || {}
   const store = useStores()
-  const { item = {}, created = false, onPress } = params
+  const { item = {}, onPress } = params
   const { tableCreated } = store.HomePrivateGamesV2Store
 
   const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
@@ -99,21 +90,19 @@ export const HomePrivateGamesShareTable: React.FunctionComponent<SharePrivateTab
             bottomStrip={false}
             disabled={!tableCreated[item.inviteCode]}
           />
-          <CustomShadowedView>
-            <Reanimated.View style={styles.CardView} entering={FadeInDown.springify()}>
-              <CustomFastText style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCodev2`)}</CustomFastText>
-              <View style={styles.InviteCodeView} >
-                <CustomFastText style={styles.InviteCodeText}>{item.inviteCode}</CustomFastText>
-                <CustomTouchableOpacity onPress={copyToClipboard}>
-                  <Icon name={'copy-icon'} size={17} color={isDark ? colors.palette.white : colors.palette.gre7A7} />
-                </CustomTouchableOpacity>
-              </View>
-              <CustomFastText style={styles.Desc}>{shareText}</CustomFastText>
-              <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
-                <CustomFastText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriendv2`)}</CustomFastText>
+          <CustomReanimatedShadowedView style={styles.CardView} entering={FadeInDown.springify()}>
+            <CustomFastText style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCodev2`)}</CustomFastText>
+            <View style={styles.InviteCodeView} >
+              <CustomFastText style={styles.InviteCodeText}>{item.inviteCode}</CustomFastText>
+              <CustomTouchableOpacity onPress={copyToClipboard}>
+                <Icon name={'copy-icon'} size={17} color={isDark ? colors.palette.white : colors.palette.gre7A7} />
               </CustomTouchableOpacity>
-            </Reanimated.View>
-          </CustomShadowedView>
+            </View>
+            <CustomFastText style={styles.Desc}>{shareText}</CustomFastText>
+            <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
+              <CustomFastText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriendv2`)}</CustomFastText>
+            </CustomTouchableOpacity>
+          </CustomReanimatedShadowedView>
         </View>
       </ReanimatedScrollView>
       <ScreenHeaderScrollable scrollY={scrollOffset} title={'Share Table'} dividerOffset={120} />

@@ -37,8 +37,8 @@ const OpenFaceTableListItemComponent: React.FunctionComponent<IOpenFaceTableList
   } = tableItem
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
+    <CustomShadowedView style={styles.CardContainerWrapper}>
+      <CustomTouchableOpacity onPress={onPress}>
         <View style={styles.CardContainer}>
           {!Device.isRelease && showDebugInfo ? (
             <CustomFastText style={styles.TestLabel}>{tournamentName} | {ofcId}</CustomFastText>

@@ -20,7 +20,7 @@ import { useTheme } from '@theme'
 import { formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { makeStyles } from './ofp-drawer-hand-history-session.styles'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { SnackbarData } from '../../models/toaster'
 import { getOFPCardImage } from '../poker-tables/poker-table-view-ofc/modals/modal-hand-history-ofc/components'
 import { getImage } from '@assets'

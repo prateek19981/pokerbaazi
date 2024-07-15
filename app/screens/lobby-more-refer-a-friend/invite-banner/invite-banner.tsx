@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Linking, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import Share from 'react-native-share'
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useIsFocused } from '@react-navigation/native'
 
 import { CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
@@ -105,7 +105,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   const onCopyCode = async () => {
     trackEventCleverTap(TRACK_EVENTS.RAF_CODE_COPY, store.AuthStore)
-    await Clipboard.setString(referralCode.referralCode)
+    Clipboard.setString(referralCode.referralCode)
     setIsCopy(true)
   }
 
@@ -141,7 +141,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   return (
     <View style={styles.Container}>
       <View style={styles.InnerContainer}>
-        <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteBanner} resizeMode={'contain'} />
+        <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteBanner} contentFit={'contain'} />
         <View style={styles.InviteInfoBlock}>
           <CustomText style={styles.InviteBannerBoldText}>{translate('inviteAndEarn.inviteBanner.heading')}</CustomText>
           <CustomText style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingOne')}</CustomText>

@@ -1,12 +1,14 @@
-import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import { AppState, AppStateStatus, TextInputProps, View } from 'react-native'
 import Animated, { SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { AppState, AppStateStatus, TextInput, TextInputProps, View } from 'react-native'
-import { styles, TIMING_CUTOFF } from './block-timing.styles'
+
+import { CustomLottieView, CustomLottieViewRef, CustomReanimatedTextInput } from '@components'
+import { Lotties } from '@assets'
+import { Device } from '@utils'
+
 import { PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomLottieView, CustomLottieViewRef } from '@components'
-import { Device } from '@utils'
-import { Lotties } from '@assets'
+import { styles, TIMING_CUTOFF } from './block-timing.styles'
 
 export interface BlockTimingsProps {
   points: PlayerPoints
@@ -23,7 +25,6 @@ const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
 const cutoffStyle = { height: TIMING_CUTOFF }
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: ForwardedRef<BlockTimingsRef>) => {
 
@@ -188,7 +189,7 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   return (
     <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
       <View style={[styles.Overflow, cutoffStyle]}>
-        <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textAnimatedProps} editable={false} underlineColorAndroid={null}/>
+        <CustomReanimatedTextInput style={styles.AmountTextInput} animatedProps={textAnimatedProps} editable={false} underlineColorAndroid={null}/>
         <CustomLottieView
           style={styles.SpinnerLottie}
           ref={lottieTimerRef}

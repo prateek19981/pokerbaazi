@@ -1,7 +1,6 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, GradientBorder, Icon } from '@components'
 import { TRACK_EVENTS, convertNumberToCommasKLC, deeplinkNavigate, images, trackEventCleverTap } from '@utils'
@@ -25,7 +24,6 @@ interface LeaderboardDashboardListingItemProps {
 
 export const LeaderboardDashboardListingItem = observer((props: LeaderboardDashboardListingItemProps) => {
   const store = useStores()
-  const navigation = useNavigation()
   const { userEarningDetails } = store.LeaderboardStore
   const totalEarnings = userEarningDetails.totalEarnings || 0
 
@@ -34,7 +32,7 @@ export const LeaderboardDashboardListingItem = observer((props: LeaderboardDashb
 
   const onPress = () => {
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_DASHBOARD_CLICKED, store.AuthStore, { tab: props?.data?.event }, true)
-    deeplinkNavigate(navigation, props.data, store)
+    deeplinkNavigate(props.data)
   }
 
   return (

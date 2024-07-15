@@ -77,13 +77,13 @@ export const HomeOpenFaceHtp = () => {
 
   const onVideoPress = useRef(() => {
     if (ofcHowToPlay?.videoImageRedirection) {
-      deeplinkNavigate(navigation, ofcHowToPlay.videoImageRedirection, store)
+      deeplinkNavigate(ofcHowToPlay.videoImageRedirection)
     }
   }).current
 
   const onBannerPress = useRef(() => {
     if (ofcHowToPlay?.headerImageRedirection) {
-      deeplinkNavigate(navigation, ofcHowToPlay.headerImageRedirection, store)
+      deeplinkNavigate(ofcHowToPlay.headerImageRedirection)
     }
   }).current
 
@@ -106,19 +106,18 @@ export const HomeOpenFaceHtp = () => {
             imageSource={{ uri: ofcHowToPlay.headerImageUri || "" }}
             imageRatio={ofcHowToPlay.headerImageRatio}
             imageContainerStyle={styles.HeaderImageContainer}
-            resizeMode={'cover'}
           />
         </CustomTouchableOpacity>
         <View style={styles.ListContainer}>
           <CustomFastText style={styles.IntroText}>{ofcHowToPlay.introText || ""}</CustomFastText>
           <CustomShadowedView>
             <CustomTouchableOpacity style={styles.OFCVideoContainer} onPress={onVideoPress}>
-              <CustomImage source={{ uri: ofcHowToPlay.videoImageUri || "" }} style={styles.VideoImage} resizeMode={'cover'} />
+              <CustomImage source={{ uri: ofcHowToPlay.videoImageUri || "" }} style={styles.VideoImage} contentFit={'cover'} />
             </CustomTouchableOpacity>
           </CustomShadowedView>
           <HandContent data={ofcHowToPlay.middleBottomRowData} />
           <HandContent data={ofcHowToPlay.topRowData} />
-          <CustomImage source={{ uri: ofcHowToPlay.fantasyImageUri || "" }} style={[styles.FantasyExplainImage, fantasyImageSizeStyle]} resizeMode={'contain'} />
+          <CustomImage source={{ uri: ofcHowToPlay.fantasyImageUri || "" }} style={[styles.FantasyExplainImage, fantasyImageSizeStyle]} contentFit={'contain'} />
         </View>
       </Reanimated.ScrollView>
       <ScreenHeaderScrollable

@@ -109,7 +109,6 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       extras: { ...signInParams }
     }
     try {
-      console.log("HIT API===>", creds)
       const apiStatus = await store.AuthStore.signInCreds(creds)
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
@@ -117,7 +116,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
         if (isLoginSuccess) {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent(SignInMethods.SignInCredentials)
-          store.AppStaticConfigStore.biometricsConfig?.enabled && store.BiometricsStore.enableBiometricsOnLogin()
+          store.BiometricsStore.enableBiometricsOnLogin()
         } else {
           setLoading(false)
         }
@@ -248,8 +247,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               numberOfLines={1}
               onChangeText={handlePasswordChange}
               onSubmitEditing={onSubmit}
-              keyboardType={'email-address'}
-              textContentType={'oneTimeCode'}
+              textContentType={'password'}
               value={password}
               autoCorrect={false}
               returnKeyType={'go'}

@@ -1,61 +1,90 @@
-import React, { ComponentClass, ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated, StyleProp, StyleSheet, ViewStyle } from 'react-native'
-
-import { CustomFastImage, CustomFastImageProps, ImageStyle, Source } from '../custom-fast-image'
+import React, { forwardRef, memo } from 'react'
+import { ImageStyle, HostComponent, Image, NativeModules, requireNativeComponent, ViewProps } from 'react-native'
 import Reanimated from 'react-native-reanimated'
 
-export interface CustomImageRef {
-  setNativeProps?: (nativeProps: ObjectType) => void
+const FastImageViewNativeModule = NativeModules.FastImageView
+
+export type CustomImageSource = { uri: string } | number
+
+export interface OnLoadEvent {
+  nativeEvent: { width: number, height: number }
 }
 
-export interface CustomImageProps extends CustomFastImageProps {
-  source : CustomImageSourceType
-  style? : ImageStyle | StyleProp<any>
-  height? : number | string
-  width? : number | string
-  placeholder? : Source | number
-  containerStyle? : ViewStyle
-  fadeDuration? : number
+export interface OnProgressEvent {
+  nativeEvent: { loaded: number, total: number }
 }
 
-export const styles = StyleSheet.create({
-  Container: {
-    overflow: 'hidden'
-  } as ViewStyle,
+export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
 
-  Placeholder: {
-    position: 'absolute'
-  } as ImageStyle
-})
+export interface CustomImageProps extends ViewProps {
+  ref?: React.Ref<any>
+  source: CustomImageSource
+  contentFit?: ResizeMode | 'fill'
+  resizeMode?: ResizeMode
+  tintColor?: number | string
+  testID?: string
+  style?: ImageStyle | (ImageStyle | undefined)[]
 
-export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<any>) => {
+  onLoadStart?(): void
+  onProgress?(event: OnProgressEvent): void
+  onLoad?(event: OnLoadEvent): void
+  onError?(): void
+  onLoadEnd?(): void
+
+  onFastImageLoadStart?(): void
+  onFastImageProgress?(event: OnProgressEvent): void
+  onFastImageLoad?(event: OnLoadEvent): void
+  onFastImageError?(): void
+  onFastImageLoadEnd?(): void
+}
+
+
+const getResizeMode = (contentFit: ResizeMode | 'fill') => {
+  if(contentFit === 'fill'){
+    return 'stretch'
+  }
+  return contentFit
+}
+
+const FastImageView: HostComponent<CustomImageProps & { resizeMode: ResizeMode}> = requireNativeComponent('FastImageView')
+
+const FastImage = forwardRef((props : CustomImageProps, ref: React.Ref<any>) => {
+
   const {
     source,
-    style,
+    onLoadStart,
+    onProgress,
     onLoad,
-    width,
-    height,
+    onError,
+    onLoadEnd,
+    contentFit = 'cover',
+    resizeMode,
     ...rest
   } = props
 
-  const imageRef = useRef<any>(null)
-
-  const imageWidth = width ? { width } : {}
-  const imageHeight = height ? { height } : {}
-
-  const setNativeProps = (nativeProps: any) => {
-    imageRef.current.setNativeProps(nativeProps)
-  }
-
-  useImperativeHandle(ref, () => ({ setNativeProps }))
+  const resolvedSource = Image.resolveAssetSource(source)
   return (
-    <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onLoad}/>
+    <FastImageView
+      {...rest}
+      ref={ref}
+      source={resolvedSource}
+      onFastImageLoadStart={onLoadStart}
+      onFastImageProgress={onProgress}
+      onFastImageLoad={onLoad}
+      onFastImageError={onError}
+      onFastImageLoadEnd={onLoadEnd}
+      resizeMode={resizeMode || getResizeMode(contentFit)}
+    />
   )
-
 })
 
-export type CustomImageStyle = ImageStyle
-export type CustomImageSource = Source
-export const CustomImagePreload = CustomFastImage.preload
-export const ReanimatedCustomImage = Reanimated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
-export const AnimatedCustomImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
+FastImage.displayName = 'FastImage'
+
+export const CustomImage = memo(FastImage)
+export const ReanimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
+
+export const CustomImagePreload = (sources: CustomImageSource[]) => {
+  FastImageViewNativeModule.preload(sources.map(uri => ({ uri, priority: 'high', cache: 'immutable' })))
+}
+
+export type { ImageStyle }

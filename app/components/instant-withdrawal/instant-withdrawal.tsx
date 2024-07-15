@@ -8,7 +8,7 @@ import { getImage } from '@assets'
 export const InstantWithdrawTagAnimation = ({ showLineThrough }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const translateX = useSharedValue(150)
+  const translateX = useSharedValue(150, true)
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -36,11 +36,7 @@ export const InstantWithdrawTagAnimation = ({ showLineThrough }) => {
   return (
     <CustomView style={styles.InstantWithdrawTagContainer}>
       <Animated.View style={animatedStyle}>
-        <CustomImageBackground
-          source={getImage('instant_withdraw_background') }
-          style={styles.InstantWithdrawBackground}
-          resizeMode={'stretch'}
-        >
+        <CustomImageBackground source={getImage('instant_withdraw_background') } style={styles.InstantWithdrawBackground} contentFit={'fill'}>
           <Animated.Text style={[textAnimatedStyle, styles.InstantWithdrawText, showLineThrough && styles.LineThrough]}>
             {'Instant Withdrawal'}
           </Animated.Text>

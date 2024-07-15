@@ -1,6 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useReducer, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import {
   ButtonType,
@@ -192,7 +191,6 @@ const OFCGameTypeHeader = memo((props: IOFCGameTypeHeaderProps) =>
 
 const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentProps, ref) => {
   const { resetTimer, unReserveSeat, joinGame, gameId, onModalHide, roomId, autoReady, handleAutoReady, pointValue = 1 } = props
-  const navigation = useNavigation()
   const store = useStores()
 
   const buyInData = useRef({
@@ -202,8 +200,8 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     itemsList: items,
   }).current
 
-  const circularProgressRef = useRef(null)
-  const buyInRef = useRef(null)
+  const circularProgressRef = useRef<any>(null)
+  const buyInRef = useRef<any>(null)
   const messageCode = useRef(0)
 
   const initialState = {
@@ -325,7 +323,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
   }).current
 
   const buyChips = useRef(() => {
-    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
+    PokerGameUtils.handleAddCash(EVENT_INITIATIONS.BUY_IN_MODAL)
   }).current
 
   const onPressBuyIn = useCallback(async (gameId: number) => {
@@ -436,13 +434,11 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
                 </CustomTouchableOpacity>
               </View>
               <CustomTouchableOpacity onPress={handleAutoReady} style={[styles.AutoReadyContainer, autoReady && styles.AutoReadyContainerChecked]}>
-                <CheckBox
-                  checkedIcon={<Icon name={'checkbox-checked'} size={24} color={colors.palette.green11B} />}
-                  uncheckedIcon={<Icon name={'checkbox-unchecked'} size={24} color={colors.palette.white} />}
-                  checked={autoReady}
-                  onPress={handleAutoReady}
-                  containerStyle={styles.Checkbox}
-                />
+                {
+                  autoReady
+                    ? <Icon name={'checkbox-checked'} size={24} color={colors.palette.green11B} />
+                    : <Icon name={'checkbox-unchecked'} size={24} color={colors.palette.white} />
+                }
                 <CustomFastText style={styles.AutoReadyText}>{translate('ofc.autoReady')}</CustomFastText>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity
@@ -477,14 +473,14 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
             </View>
             <CustomImage
               source={getImage(ERROR_MESSAGE_EMOJI[messageCode.current]?.imageName || 'fox_crying_greyscale')}
-              style={[styles.ErrorEmoji, !displayState.displayAddCashButton && styles.M35]}
-              resizeMode={'contain'}
+              style={[styles.ErrorEmoji, !displayState.displayAddCashButton ? styles.M35 : null]}
+              contentFit={'contain'}
             />
             <CustomTextInput
               style={styles.Message}
               editable={false}
               multiline={true}
-              underlineColorAndroid={null}
+              underlineColorAndroid={colors.palette.transparent}
               value={buyInModalData.reserveSeatMessage}
             />
             <View style={styles.ErrorButtonContainer}>
@@ -531,12 +527,12 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
   const { table, sharedComponents } = props
 
   const store = useStores()
-  const buyInModalRef = useRef(null)
-  const timer = useRef(null)
+  const buyInModalRef = useRef<any>(null)
+  const timer = useRef<any>(null)
   const joinGameInPressed = useRef<boolean>(false)
   const consecutiveBuyIn = useRef(false)
   const modalVisible = useRef(false)
-  const currGameState = useRef(null)
+  const currGameState = useRef<any>(null)
 
   const [buyInState, setBuyInState] = useState<BuyInStateInterface>(InitialBuyInState)
   const buyInStateRef = useRef<BuyInStateInterface>(InitialBuyInState)
@@ -688,7 +684,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
       buyInModalRef.current?.setReserveSeatMessage('')
       buyInModalRef.current?.setReserveRequestComplete(false)
 
-      isBurstOutRef.current = !!isBurstOut
+      isBurstOutRef.current = isBurstOut
 
       setTimeout(() => buyInModalRef.current?.setReserveRequestComplete(true), 2000)
 

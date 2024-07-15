@@ -1,44 +1,17 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, Platform, StatusBar, View } from 'react-native'
+import Clipboard from '@react-native-clipboard/clipboard'
+import { BlurView } from '@react-native-community/blur'
 
-import {
-  CustomImage,
-  CustomKeyboardAvoidingView,
-  CustomText,
-  CustomTouchableOpacity,
-  GenericErrorLottie,
-  Icon,
-  SwipeModal,
-} from '@components'
-import {
-  AndroidUtils,
-  AppHaptics,
-  AudioRecorderPlayer,
-  delay,
-  Device,
-  FlatList,
-  images,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-} from '@utils'
+import { CustomImage, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { AndroidUtils, AppHaptics, AudioRecorderPlayer, delay, Device, FlatList, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import {
-  ChatActionComponent,
-  ChatActionComponentRef,
-  ChatBlockedComponent,
-  ChatItem,
-  ChatModals,
-  ChatModalsRef,
-  ReplyOuterContainer,
-  ReplyOuterContainerRef,
-} from './components'
-
-import { ChatModalType, InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
-import { styles } from './poker-modal-chat.style'
 import { colors } from '@theme'
-import { BlurView } from '@react-native-community/blur'
-import Clipboard from '@react-native-community/clipboard'
+
+import { ChatActionComponent, ChatActionComponentRef, ChatBlockedComponent, ChatItem, ChatModals, ChatModalsRef, ReplyOuterContainer, ReplyOuterContainerRef } from './components'
+import { ChatModalType, InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
+import { styles } from './poker-modal-chat.styles.ts'
 
 const DeprecatedChat = () => (
   <GenericErrorLottie
@@ -91,9 +64,9 @@ const MutedContainer = ({ onPress }) => {
   )
 }
 
-export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) => {
+export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
 
-  const [isVisible, setIsVisible] = useState(null)
+  const [isVisible, setIsVisible] = useState(false)
   const [tipMessage, setTipMessage] = useState(TIP_MESSAGES[0])
   const [data, setData] = useState(InitialChatData)
 
@@ -112,7 +85,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     const chatData = {
       loaded: true,
       chatMessages: gameState?.chatMessages || [],
-      users: gameState?.userSeats?.filter(seat => seat.seatId !== gameState.userSeatId) || [],
+      users: gameState?.userSeats?.filter((seat: { seatId: number }) => seat.seatId !== gameState.userSeatId) || [],
       isChatBlocked: gameState?.isChatBlocked
     }
     const replyData = replyOuterContainerRef.current?.getReplyBoxData()
@@ -139,7 +112,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     }
   }).current
 
-  const onClickChatPhrases = useRef(async item => {
+  const onClickChatPhrases = useRef(async (item: ObjectType) => {
     const replyInfo = chatActionComponentRef.current?.getReplyInfo()
     const data = {
       message: item,
@@ -156,7 +129,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
   }).current
 
-  const onReplyToMessage = useRef((username, message, msgType) => {
+  const onReplyToMessage = useRef((username: string, message: string, msgType: string) => {
     const msg = Device.isIOS ? message : message?.length > 40 ? `${message?.slice(0, 40)}...` : message
     replyOuterContainerRef.current?.showReplyBox({ username, message: msg })
     chatActionComponentRef.current?.setReplyInfo({
@@ -171,7 +144,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
   }).current
 
-  const onLongPressOptionSelection = useRef((username, message, msgType, index) => {
+  const onLongPressOptionSelection = useRef((username: string, message: string, msgType: string, index: number) => {
     chatActionComponentRef.current?.setReplyInfo({
       replyUsername: username,
       replyMessage: message,
@@ -228,14 +201,13 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     )
   }, [])
 
-  const listEmptyComponent = useRef(() => (
-      <GenericErrorLottie
-        containerStyle={styles.InvertedEmptyListComponent}
-        detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
-        lottieSource={images['image_no_chats']}
-        isLottie={false}
-        isImage={true}
-      />
+  const ListEmptyComponent = useRef(() => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
+      lottieSource={images['image_no_chats']}
+      isLottie={false}
+      isImage={true}
+    />
   )).current
 
   const onModalHide = useRef(async () => {
@@ -247,7 +219,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
     await AudioRecorderPlayer.stopPlayer()
   }).current
 
-  const onClickUserPress = useRef((username) => {
+  const onClickUserPress = useRef((username: string) => {
     chatActionComponentRef.current?.setInputText(`@${username} `, true)
   }).current
 
@@ -256,37 +228,44 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
   }).current
 
   const ChatContent = () => (
-      <View style={styles.FlexOne}>
-        <FlatList
-          data={data?.chatMessages || []}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${item.timestamp || (String(Date.now()) + String(index))}`}
-          inverted={true}
-          ListEmptyComponent={listEmptyComponent}
-          contentContainerStyle={[styles.ChatContentContainer, !data?.chatMessages?.length && styles.FlexOne]}
-          ListHeaderComponent={<ReplyOuterContainer ref={replyOuterContainerRef} initialData={data.replyData} />}
-        />
-        {isMuteAll ? <MutedContainer onPress={onMutedContainerPress} /> : null}
-        {data?.isChatBlocked
-          ? <ChatBlockedComponent />
-          : <View style={styles.ReplySection}>
-              <ChatActionComponent
-                ref={chatActionComponentRef}
-                newGameEngine={store.PokerTables.activeTable?.newGameEngine}
-                userListLength={data?.users?.length}
-                toggleUserSheet={toggleUserSheet}
-                toggleActionSheet={toggleActionSheet}
-                closeAllSheets={closeAllSheets}
-                onSendPress={onSendPress}
-                initialInputText={data.inputText}
-                initialInputFocused={data.isInputFocused}
-              />
-            </View>
-        }
-      </View>
+    <View style={styles.FlexOne}>
+      {
+        data?.chatMessages.length ? (
+          <FlatList
+            data={data.chatMessages || []}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${item.timestamp || String(Date.now()) + String(index)}`}
+            inverted={true}
+            contentContainerStyle={[styles.ChatContentContainer, !data?.chatMessages?.length && styles.FlexOne]}
+            ListHeaderComponent={<ReplyOuterContainer ref={replyOuterContainerRef} initialData={data.replyData} />}
+          />
+        ) : (
+          <ListEmptyComponent />
+        )
+      }
+
+      {isMuteAll ? <MutedContainer onPress={onMutedContainerPress} /> : null}
+      {data?.isChatBlocked ? (
+        <ChatBlockedComponent />
+      ) : (
+        <View style={styles.ReplySection}>
+          <ChatActionComponent
+            ref={chatActionComponentRef}
+            newGameEngine={store.PokerTables.activeTable?.newGameEngine}
+            userListLength={data?.users?.length}
+            toggleUserSheet={toggleUserSheet}
+            toggleActionSheet={toggleActionSheet}
+            closeAllSheets={closeAllSheets}
+            onSendPress={onSendPress}
+            initialInputText={data.inputText}
+            initialInputFocused={data.isInputFocused}
+          />
+        </View>
+      )}
+    </View>
   )
 
-  const onSendPress = useRef(async msg => {
+  const onSendPress = useRef(async (msg: ObjectType) => {
     gameModalRef.current?.hide()
     await delay(200)
     const table = store.PokerTables.activeTable

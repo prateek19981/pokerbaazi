@@ -1,14 +1,16 @@
 import React, { memo, useCallback } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
+import { FadeInLeft } from 'react-native-reanimated'
 
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomFastText, CustomImage, CustomReanimatedShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { COIN_TYPE, getPointsText } from '@constants'
+import { useTheme } from '@theme'
+
+import { OpenFaceGameTypeImage } from '../open-face-game-type-image/open-face-game-type-image'
+
 import { OpenFaceItemProps } from './open-face-item.props'
 import { makeStyles } from './open-face-item.styles'
-import { useTheme } from '@theme'
-import { FadeInLeft } from 'react-native-reanimated'
-import { OpenFaceGameTypeImage } from '../open-face-game-type-image/open-face-game-type-image'
-import { COIN_TYPE, getPointsText } from '@constants'
 
 interface IOFCActiveTableBadge {
   containerStyle?: StyleProp<ViewStyle>
@@ -36,23 +38,16 @@ const VipBadge = memo((props: IVipBadgeProps) => {
   const { imageUrl, imageWidth = 0, imageHeight = 0 } = props
   return (
     <View style={styles.VipTagView}>
-      <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
+      <CustomImage contentFit={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
     </View>
   )
 })
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
-const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) => {
+const OpenFaceComponent = (props:OpenFaceItemProps) => {
 
-  const {
-    item,
-    onPress,
-    activeTableCount = 0,
-    containerStyle,
-    isRecentlyPlayed
-  } = props
-
+  const { item, onPress, activeTableCount = 0, containerStyle, isRecentlyPlayed } = props
   const {
     fantasyGroupId,
     minBuyIn,
@@ -90,12 +85,15 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
   const testID = `games-lobby-ofc-group-item-${pointValue}-${fantasyGroupId}`
 
   return (
-    <CustomShadowedView style={isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer }>
-      <Container
-        testID={testID}
-        onPress={onItemPress}
+    <Container testID={testID} onPress={onItemPress}>
+      <CustomReanimatedShadowedView
+        style={[
+          isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer,
+          styles.Container,
+          imageUrl ? styles.ContainerVIP : null,
+          containerStyle
+        ]}
         entering={FadeInLeft}
-        style={[styles.Container, imageUrl && styles.ContainerVIP, containerStyle]}
       >
         <View style={styles.DetailsContainer}>
           <OpenFaceGameTypeImage points={getPointsText(item.pointValue)} fantasyGroupId={fantasyGroupId} scaleDown={isRecentlyPlayed || item.coinType === COIN_TYPE.PRACTICE} />
@@ -127,8 +125,8 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceItemProps> = (props) =>
           </View>
         </View>
         {imageUrl ? <VipBadge imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
-      </Container>
-    </CustomShadowedView>
+      </CustomReanimatedShadowedView>
+    </Container>
   )
 }
 

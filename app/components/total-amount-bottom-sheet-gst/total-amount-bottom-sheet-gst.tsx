@@ -162,14 +162,15 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
 
         {
           !showTotalSummary && !!amountToBeRefunded
-            ? <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
-              <CustomView>
-              <CelebrationIcon />
-              <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode='contain' autoPlay/>
-              </CustomView>
-              <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
-            </CustomLinearGradient>
-            : null
+            ? (
+              <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
+                <CustomView>
+                  <CelebrationIcon />
+                  <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode={'contain'} autoPlay/>
+                </CustomView>
+                <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
+              </CustomLinearGradient>
+            ) : null
         }
 
         <Collapsible collapsed={ !showTotalSummary}>
@@ -261,8 +262,8 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                     lottieRef.current?.reset()
                   }
                 }} hitSlop={hitSlop}>
-                  <CustomImage source={heartSelected ? images.heart_selected : emptyHeart(isDark)} height={12} width={25} resizeMode='contain'/>
-                  <CustomLottieView ref={lottieRef} source={HeartLottie} style={styles.HeartLottie} resizeMode='contain'/>
+                  <CustomImage source={heartSelected ? images.heart_selected : emptyHeart(isDark)} height={12} width={25} contentFit={'contain'}/>
+                  <CustomLottieView ref={lottieRef} source={HeartLottie} style={styles.HeartLottie} resizeMode={'contain'}/>
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>

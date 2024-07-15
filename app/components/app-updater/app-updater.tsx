@@ -206,7 +206,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
     try {
       await update.download(store)
       if (updateInfo?.type === 'code-push' && type === 'modal') {
-        RNBootSplash.show().then(() => {})
+        RNBootSplash.show()
       }
       await update.install()
     } catch (error) {

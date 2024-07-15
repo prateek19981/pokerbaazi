@@ -1,28 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomShadowedView,
-  CustomText,
-  CustomTouchableOpacity,
-  Icon,
-  IconHeader,
-  LoadProgress,
-  OtpModal,
-  ScreenHeader,
-  Switch,
-  Tooltip,
-} from '@components'
-import { useTheme } from '@theme'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, Icon, IconHeader, LoadProgress, OtpModal, ScreenHeader, Switch, Tooltip } from '@components'
 import { APP_REVIEW_MODULES, AppReview, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device } from '@utils'
+import { REVIEW_POKER_SEGMENT } from '@constants'
+import { useTheme } from '@theme'
 import { getImage, SVGS } from '@assets'
 import { useStores } from '@models'
 
 import { makeStyles } from './drawer-account-security.styles'
-import { REVIEW_POKER_SEGMENT } from '@constants'
 
 const screenId = 'DrawerAccountSecurity'
 
@@ -35,10 +23,9 @@ export interface DrawerAccountSecurityProps {
 }
 
 export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurityProps> = observer(() => {
-
   const store = useStores()
   const navigation = useNavigation()
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<any>(null)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -54,7 +41,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       setIsLoadingTwoStepStatus(true)
       await store.ChangePasswordStore.getPasswordStatus()
       await store.UserStore.getProfileDetails(screenId, ['personal_info'])
@@ -65,7 +52,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const onToggleSwitchHandler = async () => {
     setIsLoading(true)
-    const payload = { 'send_for': '2fa' }
+    const payload = { send_for: '2fa' }
     await store.OtpStore.requestOtp(screenId, payload)
     setIsLoading(false)
   }
@@ -77,10 +64,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
         store.BiometricsStore.toggleBiometrics(value, true)
       }
     } else {
-      Alert.alert(
-        "Authentication Failed",
-        "Your device does not support biometrics"
-      )
+      Alert.alert('Authentication Failed', 'Your device does not support biometrics')
     }
   }
 
@@ -88,16 +72,17 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     setIsLoading(true)
     const payload = {
       otp,
-      'status': twoStepStatus !== 2
+      status: twoStepStatus !== 2
     }
-    otp && await store.TwoFactorVerificationStore.updateTwoStepVerificationStatus(screenId, payload, () => {
-      store.OtpStore.toggleOTPDialog(screenId, false)
-    })
+    otp &&
+      (await store.TwoFactorVerificationStore.updateTwoStepVerificationStatus(screenId, payload, () => {
+        store.OtpStore.toggleOTPDialog(screenId, false)
+      }))
     setIsLoading(false)
   }
 
   const onResendHandler = () => {
-    const payload = { 'send_for': '2fa' }
+    const payload = { send_for: '2fa' }
     store.OtpStore.requestOtp(screenId, payload)
   }
 
@@ -105,21 +90,21 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     store.OtpStore.toggleOTPDialog(screenId, false)
   }
 
-  const handleOnPress = async () => {
-    await tooltipRef.current.toggleTooltip()
+  const onDeleteAccountPress = useRef(async () => {
+    await tooltipRef.current?.toggleTooltip()
     navigation.navigate('SelfExclusion', { deleteAccount: true })
-  }
+  }).current
 
-  const renderPopover = () => (
+  const Popover = useMemo(() => (
     <View style={styles.DropDownContentContainer}>
-      <CustomTouchableOpacity style={styles.DropDownItem} onPress={handleOnPress}>
+      <CustomTouchableOpacity style={styles.DropDownItem} onPress={onDeleteAccountPress}>
         <Icon style={styles.IconStyle} name={'more-about'} size={16} />
-        <CustomText style={styles.DropDownText}>{'Delete Account'}</CustomText>
+        <CustomFastText style={styles.DropDownText}>{'Delete Account'}</CustomFastText>
       </CustomTouchableOpacity>
     </View>
-  )
+  ),[])
 
-  const getRightComponent = () => {
+  const RightComponent = useMemo(() => {
     if (Device.isIOS || Device.isFree || Device.isSchool) {
       return (
         <View style={styles.HeaderRightComponentContainer}>
@@ -129,7 +114,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
             containerStyle={styles.DropDownContainer}
             backgroundColor={colors.inverseWhiteBlackColor}
             overlayColor={colors.palette.transparent}
-            popover={renderPopover()}
+            popover={Popover}
             height={60}
             width={160}
           >
@@ -138,8 +123,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
         </View>
       )
     }
-    return null
-  }
+    return undefined
+  }, [])
 
   useEffect(() => {
     if (segmentKey === REVIEW_POKER_SEGMENT) {
@@ -149,49 +134,45 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} rightComponent={getRightComponent()} />
-      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
-      {isLoadingTwoStepStatus
-        ? (<LoadProgress visible={true} containerStyle={styles.TwoStepLoader}/>)
-        : (
-            <View style={styles.CardContainer}>
-              {passwordStatus
-                ? <CustomShadowedView>
-                    <CustomTouchableOpacity
-                      style={[styles.PasswordCard, styles.Card]}
-                      onPress={() => navigation.navigate('DrawerChangePassword')}
-                    >
-                      <View style={styles.ContentsPassword}>
-                        <CustomImage source={getImage('image_password')} height={24} width={24}/>
-                        <CustomText style={styles.TextPassword}>Change Password</CustomText>
-                      </View>
-                      <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
-                    </CustomTouchableOpacity>
-                  </CustomShadowedView>
-                : null
-              }
-              <CustomShadowedView>
-                <CustomTouchableOpacity style={styles.Card} onPress={onToggleSwitchHandler}>
-                  <View style={styles.ContentsPassword}>
-                    <SVGS.TwoFAIcon />
-                    <CustomText style={styles.TextPassword}>Two Factor Authentication</CustomText>
-                  </View>
-                  <Switch disabled={true} value={twoStepStatus === 2} />
-                </CustomTouchableOpacity>
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} rightComponent={RightComponent} />
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.Loader} /> : null}
+      {isLoadingTwoStepStatus ? (
+        <LoadProgress visible={true} containerStyle={styles.TwoStepLoader} />
+      ) : (
+        <View style={styles.CardContainer}>
+          {passwordStatus ? (
+            <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerChangePassword')}>
+              <CustomShadowedView style={[styles.PasswordCard, styles.Card]}>
+                <View style={styles.ContentsPassword}>
+                  <CustomImage source={getImage('image_password')} height={24} width={24} />
+                  <CustomFastText style={styles.TextPassword}>Change Password</CustomFastText>
+                </View>
+                <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
               </CustomShadowedView>
-              {isBiometricsEnabled
-                ? <CustomShadowedView>
-                    <CustomTouchableOpacity style={styles.Card} onPress={() => onToggleBiometrics(!hasUserEnrolledForBiometrics) }>
-                      <View style={styles.ContentsPassword}>
-                        <CustomImage source={getImage('image_biometric')} height={24} width={24}/>
-                        <CustomText style={styles.TextPassword}>Biometric Authentication</CustomText>
-                      </View>
-                      <Switch disabled={true} value={hasUserEnrolledForBiometrics} />
-                    </CustomTouchableOpacity>
-                  </CustomShadowedView>
-                : null}
-            </View>
-          )}
+            </CustomTouchableOpacity>
+          ) : null}
+          <CustomTouchableOpacity onPress={onToggleSwitchHandler}>
+            <CustomShadowedView style={styles.Card} >
+              <View style={styles.ContentsPassword}>
+                <SVGS.TwoFAIcon />
+                <CustomFastText style={styles.TextPassword}>Two Factor Authentication</CustomFastText>
+              </View>
+              <Switch disabled={true} value={twoStepStatus === 2} />
+            </CustomShadowedView>
+          </CustomTouchableOpacity>
+          {isBiometricsEnabled ? (
+            <CustomTouchableOpacity onPress={() => onToggleBiometrics(!hasUserEnrolledForBiometrics)}>
+              <CustomShadowedView style={styles.Card} >
+                <View style={styles.ContentsPassword}>
+                  <CustomImage source={getImage('image_biometric')} height={24} width={24} />
+                  <CustomFastText style={styles.TextPassword}>Biometric Authentication</CustomFastText>
+                </View>
+                <Switch disabled={true} value={hasUserEnrolledForBiometrics} />
+              </CustomShadowedView>
+            </CustomTouchableOpacity>
+          ) : null}
+        </View>
+      )}
       <OtpModal
         enabled={isOTPDialogOpen[screenId]}
         phoneNo={String(personalInformation.mobile)}

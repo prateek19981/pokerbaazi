@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
 import { TestButton, TestContainer, UseCase, DeskWrapper } from '../../../views'
 import Animated, { withTiming, useSharedValue, useAnimatedStyle, withDelay } from 'react-native-reanimated'
@@ -40,11 +39,11 @@ export const DealFantasyOne = forwardRef((props: DealFantasyProps, ref: Forwarde
   }
 
   for (let i = 0; i < NUMBER_OF_CARDS; i++) {
-    const cardOpacity = useSharedValue(0.0)
-    const cardScale = useSharedValue(0.15)
-    const cardAngle = useSharedValue(ANIMATE_ANGLE ? 0 : getCardAngle(i))
-    const cardPositionX = useSharedValue(0)
-    const cardPositionY = useSharedValue(50)
+    const cardOpacity = useSharedValue(0.0, true)
+    const cardScale = useSharedValue(0.15, true)
+    const cardAngle = useSharedValue(ANIMATE_ANGLE ? 0 : getCardAngle(i), true)
+    const cardPositionX = useSharedValue(0, true)
+    const cardPositionY = useSharedValue(50, true)
 
     const cardStyle = useAnimatedStyle(() => {
       return {

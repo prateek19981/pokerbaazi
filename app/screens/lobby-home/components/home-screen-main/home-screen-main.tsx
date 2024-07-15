@@ -87,7 +87,6 @@ const HeaderCenterComponent = React.memo(
 )
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
-  const navigation = useNavigation()
   const store = useStores()
 
   const { colors, isDark } = useTheme()
@@ -102,8 +101,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
 
-  const homeScrollRef = useRef(null)
-  const scrollY = useSharedValue(0)
+  const homeScrollRef = useRef<any>(null)
+  const scrollY = useSharedValue(0, true)
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -143,7 +142,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         true,
       )
       !Device.isFull &&
-      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, {
         VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })
@@ -164,7 +163,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       bannerText: isHeader ? 'View All' : data.buttonText || '',
       bannerType: sectionName,
     })
-    deeplinkNavigate(navigation, data, store, sectionName)
+    deeplinkNavigate(data, sectionName)
   }).current
 
   const onScrollToIndexFailed = useRef(() => {
@@ -192,7 +191,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
     }
     scrollY.value = positionY
-  })
+  },[])
 
   // update home screen focus state
   useFocusEffect(

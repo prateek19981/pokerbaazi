@@ -16,8 +16,8 @@ interface HomeScreenFtdProps {
   customButtonTextStyle: TextStyle
   appLanguage: string
   homeBanners: ObjectType
-  PlotlineWidgetTop: ReactElement
-  PlotlineWidgetBottom: ReactElement
+  PlotlineWidgetTop: ReactElement | null
+  PlotlineWidgetBottom: ReactElement | null
 }
 
 export const HomeScreenFtd = observer((props: HomeScreenFtdProps) => {

@@ -94,8 +94,8 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const prvRankIndex = useRef(null)
     const [showArrowRanking, setShowArrowRanking] = useState<boolean>(false)
 
-    const translateY = useSharedValue(0)
-    const border = useSharedValue(0)
+    const translateY = useSharedValue(0, true)
+    const border = useSharedValue(0, true)
 
     const [handRanking, setHandRanking] = useState({
       strength: '',
@@ -279,7 +279,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
           >
             <CustomText style={styles.HandRankingText}>{'- ' + handRanking.strength + ' -'}</CustomText>
             <CustomText style={styles.HandRankingSequence}>{handRanking.sequence}</CustomText>
-            <CustomImage source={images['image_highlighter']} style={styles.Highlighter} resizeMode={'contain'} />
+            <CustomImage source={images['image_highlighter']} style={styles.Highlighter} contentFit={'contain'} />
           </ImageBackground>
         )}
         {showArrowRanking && (

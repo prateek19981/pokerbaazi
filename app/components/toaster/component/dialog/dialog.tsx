@@ -24,21 +24,22 @@ interface DialogMessageItem {
   descriptionStyle?: any
 }
 
-interface DialogProps {
+export interface DialogProps {
+  id: string
   header: string
   message: string | DialogMessageItem[]
   status: string
   note?: string
   buttons?: any
   backdropPressDisabled?: boolean
-  remove: FunctionType,
+  remove?: FunctionType,
   disableDark?: boolean,
   style?: any
 }
 
 const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
-const getInfoIcon = (status) => {
+const getInfoIcon = (status: string) => {
   switch (status) {
     case 'requested': return <OrangeInfoIcon height={76} width={76}/>
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>
@@ -63,14 +64,13 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const description = isTextMessage && message.split('\n')
 
   useEffect(() => {
-    (async () => {
-      if (store.PokerTables.isVibrationSelected) {
-        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-      } })()
+    if (store.PokerTables.isVibrationSelected) {
+      AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
+    }
   }, [])
 
   const removeDialogFromStore = () => {
-    setTimeout(remove, 250)
+    remove && setTimeout(remove, 250)
   }
 
   const onConfirm = (action = () => {}) => {
@@ -85,9 +85,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     }
   }
 
-  const styledText = (text) => {
+  const styledText = (text: string) => {
     const textArr = text.split('**')
-    const updatedText = []
+    const updatedText: React.JSX.Element[] = []
     for (let i = 0; i < textArr.length; i++) {
       if (i % 2 !== 0) {
         updatedText.push(<CustomText key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</CustomText>)
@@ -139,7 +139,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             )}
             {!!note && <CustomText style={styles.NoteText}>{note}</CustomText>}
             <View style={styles.ButtonWrapper}>
-              {buttons.map(({ actionText, action, style }, index) => {
+              {buttons.map(({ actionText, action, style }, index: number) => {
                 const { button, text } = style || {}
                 return (
                   <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>

@@ -11,7 +11,7 @@ const ANIMATION_WIDTH = Device.screenWidth + 60
 export const RewardShimmer = React.memo(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const width = useSharedValue(ANIMATION_WIDTH)
+  const width = useSharedValue(ANIMATION_WIDTH, true)
 
   const animateStyle = useAnimatedStyle(() => {
     return {

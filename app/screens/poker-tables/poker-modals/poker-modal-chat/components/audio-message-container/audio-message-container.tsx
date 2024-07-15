@@ -22,7 +22,7 @@ export const AudioMessageContainer = memo((props: AudioMessageContainerProps) =>
           <CustomImage
             source={playing ? images['image_pause_icon'] : images['image_play_icon']}
             style={styles.MusicControlIcon}
-            resizeMode={'contain'}
+            contentFit={'contain'}
           />
         </View>
         <CircularProgress

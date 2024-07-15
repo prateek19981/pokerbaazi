@@ -20,7 +20,7 @@ import Collapsible from 'react-native-collapsible'
 import InstantSuccessful from '../../assets/instant-successful.svg'
 import VerifiedIcon from '../../assets/verified-icon.svg'
 
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { TransactionType, WithdrawPaymentStatus, WithdrawalType } from '@constants'
 import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'react-native'
 

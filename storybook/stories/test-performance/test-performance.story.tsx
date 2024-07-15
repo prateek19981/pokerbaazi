@@ -36,7 +36,7 @@ function print(loggerText: SharedValue<string>) {
   const min = Math.min(...global['ticks'])
   const max = Math.max(...global['ticks'])
 
-  const output = []
+  const output: string[] = []
 
   output.push('')
 

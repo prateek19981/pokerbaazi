@@ -136,11 +136,7 @@ const AOFModalBuyInComponent = memo(
         inOutAnimation={ModalAnimation.SPRING}
         springConfig={{ damping: 12, mass: 0.55 }}
       >
-        <CustomImageBackground
-          source={images['image_aof_buyin_bg']}
-          resizeMode={'contain'}
-          style={styles.ContainerImage}
-        >
+        <CustomImageBackground source={images['image_aof_buyin_bg']} contentFit={'contain'} style={styles.ContainerImage}>
         <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Nodge} />
           <View style={styles.Header}>

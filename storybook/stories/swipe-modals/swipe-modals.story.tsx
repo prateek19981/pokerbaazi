@@ -22,8 +22,8 @@ export const SwipeModalsStory = () => {
     setVisibleVertical(false)
   }).current
 
-  const NonScrollableChildren = () => {
-    return (
+  return (
+    <Story isScrollable={false}>
       <View style={styles.Container}>
         <UseCase text="Vertical Animated" style={styles.UseCaseContainer}>
           <CustomButton
@@ -67,7 +67,6 @@ export const SwipeModalsStory = () => {
           <View style={styles.SwipeContainer} />
         </SwipeModal>
       </View>
-    )
-  }
-  return <Story renderNonScrollableChildren={NonScrollableChildren} />
+    </Story>
+  )
 }

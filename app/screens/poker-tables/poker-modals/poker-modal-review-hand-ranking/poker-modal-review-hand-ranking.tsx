@@ -59,7 +59,7 @@ export const PokerModalReviewHandRanking = observer(
         containerStyle={styles.Container}
         slideDirection={'bottom'}
       >
-        <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={'contain'} style={styles.TextContainer}>
+        <CustomImageBackground source={images['image_review_hand_ranking']} contentFit={'contain'} style={styles.TextContainer}>
           <CustomFastText style={styles.HandRankingText}>
             {translate(appLanguage === AppLanguage.HINDI ? TOOLTIP_TEXT[text]?.hi : TOOLTIP_TEXT[text]?.en)}
           </CustomFastText>

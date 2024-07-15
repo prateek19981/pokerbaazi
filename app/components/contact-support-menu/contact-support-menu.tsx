@@ -1,6 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -34,7 +33,6 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   const { isDark, colors } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const navigation = useNavigation()
   const store = useStores()
 
   const [isVisible, setVisible] = useState(false)
@@ -67,7 +65,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
         redirectionUrl: supportConfig.supportCallNumber,
       }
     }
-    deeplinkNavigate(navigation, navigationItem, store)
+    deeplinkNavigate(navigationItem)
     trackEventCleverTap(TRACK_EVENTS.CALL_TO_HELP_BUTTON_CLICKED, store.AuthStore)
   }).current
 
@@ -80,12 +78,12 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
         redirectionUrl: supportConfig.supportEmail || config.SUPPORT_CONFIG.EMAIL_ID,
       }
     }
-    deeplinkNavigate(navigation, navigationItem, store)
+    deeplinkNavigate(navigationItem)
   }).current
 
   const onChatPress = () => {
     onClosePress()
-    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
     trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_BUTTON_CLICKED, store.AuthStore)
   }
 
@@ -138,7 +136,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   )
 })
 
-export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButtonVisible = true, scrollY }: any) => {
+export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButtonVisible = true }: any) => {
 
   const { isDark, colors } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -149,7 +147,7 @@ export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButto
 
   const isLarge = useSharedValue(0, true)
 
-  const supportMenuRef = useRef(null)
+  const supportMenuRef = useRef<any>(null)
 
   const textStyle = useAnimatedStyle(() => {
     const opacity = interpolate(isLarge.value, [0, 1], [0, 1])

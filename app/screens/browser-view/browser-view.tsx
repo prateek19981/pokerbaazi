@@ -66,7 +66,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
 
       if (params.redirectionType) {
-        deeplinkNavigate(navigation, params, store)
+        deeplinkNavigate(params)
       }
 
     } catch (error) {
@@ -104,7 +104,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   return uri ? (
     <ContainerView behavior={'padding'} style={[styles.Container, { backgroundColor }]}>
-      {!!parseBool(showHeader) && (
+      {parseBool(showHeader) && (
         <ScreenHeader
           title={title}
           showBackButton={!showCross}
@@ -112,7 +112,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}
-          rightComponent={showCross ? <CrossIconComponent/> : null}
+          rightComponent={showCross ? <CrossIconComponent/> : undefined}
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>

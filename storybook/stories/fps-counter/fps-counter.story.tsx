@@ -20,7 +20,7 @@ declare const _WORKLET: boolean
 export const FpsCounterStory = () => {
   const [state, setState] = useState(false)
   const [customFPS, setCustomFPS] = useState('0')
-  const x = useSharedValue(0)
+  const x = useSharedValue(0, true)
 
   useEffect(() => {
     runOnUI(() => {

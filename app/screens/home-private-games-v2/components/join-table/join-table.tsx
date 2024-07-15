@@ -34,7 +34,6 @@ export const HomePrivateGamesJoinTable: React.FunctionComponent<JoinTablePropsV2
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const store = useStores()
 
   const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
   const scrollOffset = useScrollViewOffset(scrollRef)
@@ -44,7 +43,7 @@ export const HomePrivateGamesJoinTable: React.FunctionComponent<JoinTablePropsV2
 
   const handleJoinPrivateTable = useRef(async (inviteCode: string) => {
     setIsJoining(true)
-    const data = await GameLobbyUtils.joinPrivateTable(store, inviteCode)
+    const data = await GameLobbyUtils.joinPrivateTable(inviteCode)
     setIsJoining(false)
     const { serverAddress } = data
     if (!serverAddress) {

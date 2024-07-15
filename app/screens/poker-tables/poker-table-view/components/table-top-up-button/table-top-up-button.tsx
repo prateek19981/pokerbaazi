@@ -28,7 +28,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
   const table = store.PokerTables.activeTable
   const { sharedComponents } = props
 
-  const [lottieSource, setLottieSource] = useState(undefined)
+  const [lottieSource, setLottieSource] = useState<any>(undefined)
   const [isTooltipVisible, setIsTooltipVisible] = useState(false)
   const [arrowAnimation, setArrowAnimation] = useState<boolean>(false)
   const translateValue = useSharedValue(0, true)
@@ -86,7 +86,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
     if (table?.isZoom && table?.userKickedOut) {
       table.reJoinTable()
     } else {
-      sharedComponents?.transferWinnings.current && sharedComponents?.transferWinnings.current.show(transferableStack.current)
+      sharedComponents.transferWinnings.current?.show(transferableStack.current)
     }
 
   }).current
@@ -131,42 +131,52 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
 
   useImperativeHandle(ref, () => ({ topUpSuccess, setArrow, chipsOffloadSuccess }))
 
-  if (
-    table?.isTableClosed ||
-    table?.isTourney ||
-    table?.isTutorial ||
-    !table?.userSeated ||
-    table?.isTableAllInFold
-  ) {
+  if (table?.isTableClosed || table?.isTourney || table?.isTutorial || !table?.userSeated || table?.isTableAllInFold) {
     return null
-  } else {
-    if (!arrowAnimation) {
-      return <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp} testID='game-table-top-up-button'>
+  }
+
+  if (arrowAnimation) {
+    return (
+      <>
+        {isTooltipVisible && (
+          <View style={styles.TooltipContainer} pointerEvents="none">
+            <View style={styles.Tooltip}>
+              <CustomFastText style={styles.TooltipText}>Offload chips to wallet</CustomFastText>
+            </View>
+            <View style={styles.TooltipTail} />
+          </View>
+        )}
+        <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTransferWinnings} testID="game-table-top-up-button">
+          {lottieSource ? (
+            <CustomLottieView
+              ref={lottieRef}
+              source={lottieSource}
+              style={styles.OffloadLottie}
+              autoPlay={true}
+              loop={false}
+              speed={1.5}
+              onAnimationFinish={onAnimationFinish}
+            />
+          ) : null}
+          <View style={styles.TopUpIcon}>
+            <Icon name="topup" size={24} color={colors.palette.whiteFF} />
+            <Animated.View style={containerStyle}>
+              <Icon name="topup-down-arrow" style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
+            </Animated.View>
+          </View>
+        </CustomTouchableOpacity>
+      </>
+    )
+  }
+
+  return (
+    <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp} testID='game-table-top-up-button'>
       {lottieSource ? <CustomLottieView ref={lottieRef} source={lottieSource} style={styles.TopUpLottie} autoPlay={true} loop={false} speed={1.5} onAnimationFinish={onAnimationFinish}/> : null}
       <View style={styles.TopUpIcon}>
         <Icon name='topup' size={24} color={colors.palette.whiteFF} />
         <Icon name='addition' style={styles.PlusIcon} size={12} color={colors.palette.green22} />
       </View>
     </CustomTouchableOpacity>
-    }
-    return (
-    <>
-    {isTooltipVisible && <View style={styles.TooltipContainer} pointerEvents='none'>
-        <View style={styles.Tooltip}>
-          <CustomFastText style={styles.TooltipText}>Offload chips to wallet</CustomFastText>
-        </View>
-        <View style={styles.TooltipTail} />
-      </View>}
-      <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTransferWinnings} testID='game-table-top-up-button'>
-        {lottieSource ? <CustomLottieView ref={lottieRef} source={lottieSource} style={styles.OffloadLottie} autoPlay={true} loop={false} speed={1.5} onAnimationFinish={onAnimationFinish}/> : null}
-        <View style={styles.TopUpIcon}>
-       <Icon name='topup' size={24} color={colors.palette.whiteFF} />
-       <Animated.View style={containerStyle}>
-        <Icon name='topup-down-arrow' style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
-        </Animated.View>
-        </View>
-      </CustomTouchableOpacity>
-    </>
-    )
-  }
+  )
+
 }))

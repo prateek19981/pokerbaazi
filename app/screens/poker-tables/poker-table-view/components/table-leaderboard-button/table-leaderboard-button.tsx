@@ -27,7 +27,7 @@ import {
 } from '@utils'
 import { colors } from '@theme'
 import { TOURNEY_TYPE } from '@constants'
-import { ACTIVE_SERVICE, Logger, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@services'
+import { Logger, PubSubService, PUSHER_EVENT_CONSTANTS } from '@services'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -72,13 +72,13 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
   const store = useStores()
   const userId = store.AuthStore.userId
   const navigation = useNavigation()
-  const circleRef = useRef(null)
+  const circleRef = useRef<any>(null)
 
   const [remainingTimeLabel, setRemainingTimeLabel] = useState('')
   const [leaderboardId, setLeaderboardId] = useState('')
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
-  const timeout = useRef(null)
-  const allActiveLeaderboardTimeout = useRef(null)
+  const timeout = useRef<any>(null)
+  const allActiveLeaderboardTimeout = useRef<any>(null)
 
   const { table, sharedComponents } = props
   const { gameState } = table.c
@@ -98,7 +98,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
     return tableLeaderboard || NO_LEADERBOARD
   }, [tableLeaderboardData?.[tableId]?.leaderboardId])
 
-  const width = useSharedValue(0)
+  const width = useSharedValue(0, true)
   const opacity = useDerivedValue(() => {
     return width.value > 0 ? 1 : 0
   }, [width.value])
@@ -111,7 +111,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
     }
   })
 
-  const delayedAnimation = (delay, animation) => {
+  const delayedAnimation = (delay: number, animation: number) => {
     'worklet'
     return withDelay(delay, animation)
   }
@@ -133,7 +133,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
     return 0
   }
 
-  const getCountDown = (startTime, endTime) => {
+  const getCountDown = (startTime: string | number, endTime: string | number) => {
     const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
     return getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
   }
@@ -145,16 +145,15 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
     }
   }, [])
 
-  const syncTableLeaderboards = () => {
+  const syncTableLeaderboards = async () => {
     try {
       store.LeaderboardStore.updateTableLeaderboardData(tableId)
       circleRef.current?.animate(0.1)
-      const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
-      const isSubscribed = service.subscribeChannel(userId)
+      const isSubscribed = await PubSubService.subscribeChannel(userId)
       if (isSubscribed) {
         clearTimeout(allActiveLeaderboardTimeout.current)
         allActiveLeaderboardTimeout.current = setTimeout(() => {
-          service.sendEvent(store.AuthStore.userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB)
+          PubSubService.sendEvent(store.AuthStore.userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB)
         }, 5000)
       }
     } catch (error) {

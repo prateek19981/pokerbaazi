@@ -46,16 +46,14 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   const listBanners = store?.AppConfigStore?.allinOrFoldList
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
+    GameLobbyUtils.onCashItemPress(item, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
   }).current
 
-  const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
-  }).current
+  const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, store, GAME_LIST_TYPE.All_IN_OR_FOLD)
+    await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.All_IN_OR_FOLD)
     setRefreshing(false)
   }
 
@@ -68,7 +66,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   }).current
 
   const onBackButtonPress = () => {
-    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
+    GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
   useEffect(() => {
@@ -87,7 +85,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   useEffect(() => {
     (async () => {
       await delay(300)
-      await GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.All_IN_OR_FOLD)
+      await GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.All_IN_OR_FOLD)
       setFetchingData(false)
     }) ()
   }, [])
@@ -138,7 +136,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
               lottieSource={images['image_no_internet']}
               isLottie={false}
               isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.All_IN_OR_FOLD)}
+              onPress={() => GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.All_IN_OR_FOLD)}
             />
           ) : (
             <CashGameList

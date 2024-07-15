@@ -91,8 +91,8 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
   const bbShowdownMessage = badBeatGuide?.bbShowdownsDescription || ''
   const bbShowdownHeader = translate('pokerTable.bbcShowdownHandsHeader')
 
-  const runMeterValue = useSharedValue(1)
-  const runMeterScale = useSharedValue(0)
+  const runMeterValue = useSharedValue(1, true)
+  const runMeterScale = useSharedValue(0, true)
   const runMeterValueRef = useRef(1)
 
   const onContextMenuPress = useRef(({ nativeEvent }) => {

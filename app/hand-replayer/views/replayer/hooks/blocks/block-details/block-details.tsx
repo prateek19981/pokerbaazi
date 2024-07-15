@@ -18,7 +18,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
   const gameNameRef = useRef<any>(null)
-  const rotateBackground = useSharedValue(0)
+  const rotateBackground = useSharedValue(0, true)
 
   const details = useRef({
     gameSmallBlind: 0,

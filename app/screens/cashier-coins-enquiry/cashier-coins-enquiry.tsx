@@ -79,7 +79,7 @@ const CashierCoinsEnquiryComponent = observer(() => {
         <View>
           <View style={styles.DateSectionContainer}>
             <CustomTouchableOpacity style={styles.FilterIconContainer} onPress={onViewAllFiltersPress} >
-              <CustomImage source={getImage('filter_icon')} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
+              <CustomImage source={getImage('filter_icon')} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} contentFit={'contain'} />
               <CustomText style={styles.FilterText}>Filter</CustomText>
             </CustomTouchableOpacity>
             <View style={styles.DateSeparator}/>

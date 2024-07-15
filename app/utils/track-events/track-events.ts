@@ -1,3 +1,5 @@
+import { translate } from '@translate'
+
 import { getCommonParams } from '../oauth-params'
 import { trackEventBranchLogin, trackEventBranchRegistration } from './branch-events'
 import { trackEventFirebaseLogin, trackEventFirebaseRegistration, trackScreenViewFirebase } from './firebase-events'
@@ -6,14 +8,13 @@ import { trackEventCleverTap, trackEventCleverTapOnBoard, trackEventCleverTapReg
 import { trackCustomEventFB } from './facebook-events'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
-import { translate } from '@translate'
 import { crashlyticsRegistration } from './crashlytics-events'
 
 export const trackScreenView = (screenView: string) => {
   screenView && trackScreenViewFirebase(screenView.trim())
 }
 
-export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '', screenId = '') => {
+export const trackEventRegistration = async (userId: string, username: string, user: any, signUpCode = '', method = '', screenId = '') => {
   const deviceParams = await getCommonParams()
   trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams, screenId)
@@ -25,28 +26,35 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })
   }
   crashlyticsRegistration(userId, username, method, deviceParams)
-
 }
 
-export const trackEventLogin = async (userId, username, user, method) => {
+export const trackEventLogin = async (userId: string, username: string, user: any, method: string) => {
   const deviceParams = await getCommonParams()
   trackEventShieldLogin(userId, username, method, user, deviceParams)
   trackEventCleverTapOnBoard(userId, username, user, deviceParams)
   if (method === translate(SignInMethods.AutoLogin)) {
-    trackEventCleverTap(TRACK_EVENTS.AUTO_LOGIN, { userNickname: username, userId }, {
-      LOGIN_VIA_CHANNEL: method,
-      USERID: userId,
-      USERNAME: username
-    })
+    trackEventCleverTap(
+      TRACK_EVENTS.AUTO_LOGIN,
+      { userNickname: username, userId },
+      {
+        LOGIN_VIA_CHANNEL: method,
+        USERID: userId,
+        USERNAME: username
+      }
+    )
     return
   }
   trackEventBranchLogin(userId, username, method, user, deviceParams)
   trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  trackEventCleverTap(TRACK_EVENTS.LOGIN, { userNickname: username, userId }, {
-    LOGIN_VIA_CHANNEL: method,
-    USERID: userId,
-    USERNAME: username
-  }, false)
+  trackEventCleverTap(
+    TRACK_EVENTS.LOGIN,
+    { userNickname: username, userId },
+    {
+      LOGIN_VIA_CHANNEL: method,
+      USERID: userId,
+      USERNAME: username
+    },
+    false
+  )
   crashlyticsRegistration(userId, username, method, deviceParams)
-
 }

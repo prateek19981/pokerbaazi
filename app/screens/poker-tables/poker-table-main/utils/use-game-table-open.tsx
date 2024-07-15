@@ -46,6 +46,8 @@ export const useGameTableOpen = () => {
           navigation.navigate('HomeCashGames')
         }
       }
+    } else {
+      navigation.navigate('HomeCashGames')
     }
   }, [])
 

@@ -54,7 +54,7 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
       slideDirection={'top'}
     >
       <CustomImageBackground
-        resizeMode={'stretch'}
+        contentFit={'fill'}
         source={images.target_claim_bg}
         imageStyle={styles.BgImage}
         style={styles.ImageContainer}
@@ -90,7 +90,7 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
           }
         </View>
         <View style={styles.FooterContainer}>
-          <CustomImageBackground source={images['image_prize_hint']} resizeMode={'stretch'} style={styles.ClaimableTextContainer}>
+          <CustomImageBackground source={images['image_prize_hint']} contentFit={'fill'} style={styles.ClaimableTextContainer}>
             <CustomText style={styles.CanBeClaimedText}>{isClaimable && isMultiClaimAllowed ? translate(`personalisedTarget.multiClaimText`) : translate(`personalisedTarget.singleClaimText`)}</CustomText>
           </CustomImageBackground>
           <CustomText style={styles.ClaimAlertText}>{translate('personalisedTarget.claimAlert')}</CustomText>

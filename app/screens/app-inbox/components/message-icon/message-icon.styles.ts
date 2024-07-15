@@ -10,6 +10,5 @@ export const styles = StyleSheet.create({
   IconImage: {
     height: '100%',
     width: '100%',
-    resizeMode: 'cover',
   },
 })

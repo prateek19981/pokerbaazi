@@ -23,7 +23,6 @@ export const styles = StyleSheet.create({
   Image: {
     width: 0.45 * Device.tableWidth,
     height: 60,
-    resizeMode: 'contain'
   } as ImageStyle,
 
   ButtonContent: {

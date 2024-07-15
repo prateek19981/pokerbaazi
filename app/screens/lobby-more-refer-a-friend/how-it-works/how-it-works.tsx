@@ -38,11 +38,7 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = (props) => {
       <View style={styles.HowItWorksContainer}>
         {referFriendBanner?.imageUri ? (
           <ScrollView>
-            <CustomImage
-              style={{ width: IMAGE_WIDTH, height: IMAGE_HEIGHT }}
-              resizeMode={'contain'}
-              source={{ uri: referFriendBanner?.imageUri }}
-            />
+            <CustomImage style={{ width: IMAGE_WIDTH, height: IMAGE_HEIGHT }} contentFit={'contain'} source={{ uri: referFriendBanner?.imageUri }} />
           </ScrollView>
         ) : (
           <View style={styles.NoImageContainer}>

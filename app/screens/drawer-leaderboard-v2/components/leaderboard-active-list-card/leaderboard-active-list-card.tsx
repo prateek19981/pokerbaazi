@@ -1,28 +1,20 @@
 import React, { useEffect } from 'react'
 import { View } from 'react-native'
-
-import { images } from '@utils'
-import { useTheme } from '@theme'
-import { formatRank } from '../../drawer-leaderboard.utils'
-import { makeStyles } from './leaderboard-active-list-card.styles'
-import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomPressable,
-  CustomShadowedView,
-  CustomText,
-  CustomView,
-  Icon,
-  Tooltip,
-} from '@components'
-import { LeaderboardActiveListCardProps } from './leaderboard-active-list-card.props'
+
+import { CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomText, CustomView, Icon, Tooltip } from '@components'
+import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
+import { useTheme } from '@theme'
+
 import { PaidPlaces } from '../paid-places/paid-places'
 import { TimeContainer } from '../time-container/time-container'
 import { PrizePool } from '../prize-pool/prize-pool'
 
-export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps> = (props: LeaderboardActiveListCardProps) => {
+import { formatRank } from '../../drawer-leaderboard.utils'
+import { LeaderboardActiveListCardProps } from './leaderboard-active-list-card.props'
+import { makeStyles } from './leaderboard-active-list-card.styles'
+
+export const LeaderboardActiveListCard = (props: LeaderboardActiveListCardProps) => {
   const {
     title,
     tooltipText,
@@ -54,8 +46,8 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
   }, [])
 
   return (
-    <CustomShadowedView>
-      <CustomPressable activeOpacity={0.6} style={styles.CardContainer} onPress={onPress}>
+    <CustomPressable onPress={onPress}>
+      <CustomShadowedView style={styles.CardContainer} >
         <View style={styles.innerContainer1}>
           <View style={[styles.TopLeftContainer, !rank && styles.PaddedTopLeftContainer]}>
             <CustomText style={styles.Title} ellipsizeMode={'tail'} numberOfLines={1}>
@@ -125,7 +117,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
             <Icon name={'ios-arrow-forward'} style={styles.ForwardArrow} />
           </View>
         </Animated.View>
-      </CustomPressable>
-    </CustomShadowedView>
+      </CustomShadowedView>
+    </CustomPressable>
   )
 }

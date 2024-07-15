@@ -39,7 +39,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   MusicControlIcon: {
     height: 10,
     width: 10,
-    resizeMode: 'contain',
   } as ImageStyle,
 
   MusicControlButton: {

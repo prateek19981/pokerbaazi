@@ -1,6 +1,5 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
-import { CustomImageStyle } from '@components'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -77,7 +76,7 @@ export const styles = StyleSheet.create({
   BonusImage: {
     height: 291,
     width: 344
-  } as CustomImageStyle,
+  } as ImageStyle,
 
   SubmitButton: {
     height: 76,

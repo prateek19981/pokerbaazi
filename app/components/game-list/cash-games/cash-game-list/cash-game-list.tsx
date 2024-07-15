@@ -1,24 +1,26 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { CustomPlotlineWidget, OpenFacePracticeList } from '@components'
+import { FadeInDown } from 'react-native-reanimated'
+
+import { CustomPlotlineWidget, OpenFacePracticeList, ReanimatedFlatList } from '@components'
+import { countOccurrences, Device, images, insertPlotlineWidgets } from '@utils'
+import { GAME_LIST_TYPE, LOBBY_ID, PLOTLINE_WIDGET_TYPE } from '@constants'
+import { translate } from '@translate'
+import { useStores } from '@models'
+import { config } from '@config'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
 import { HowToPlayTile } from '../../../how-to-play-tile-view/how-to-play-tile-view'
-import { countOccurrences, Device, images, insertPlotlineWidgets } from '@utils'
-import { translate } from '@translate'
 
 import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
-import { styles } from './cash-game-list.styles'
-import { GAME_LIST_TYPE, LOBBY_ID, PLOTLINE_WIDGET_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
-import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
+
 import { CARD_HEIGHT_WITH_FOOTER } from '../cash-game-list-item/cash-game-list-item.styles'
-import { FlatList } from 'react-native'
-import { useStores } from '@models'
+import { styles } from './cash-game-list.styles'
 
 export interface GameListProps {
   isLoading: boolean
@@ -28,7 +30,7 @@ export interface GameListProps {
   onItemPress: any
   onLongPress: any
   showEmptyFooter: boolean
-  gameListType?: GAME_LIST_TYPE
+  gameListType: GAME_LIST_TYPE
   keyExtractor?: any
   openTablesConfigIds?: any
   banners?: any
@@ -45,7 +47,7 @@ const EmptyComponent = () => (
   />
 )
 
-const keyExtractor = (item: { itemType: string; gameId: any; bigBlind: any; lobbyId: any; coinTypeId: any; newGameEngine: any }, index) =>
+const keyExtractor = (item: { itemType: string; gameId: any; bigBlind: any; lobbyId: any; coinTypeId: any; newGameEngine: any }, index: number) =>
   item.itemType === 'FUN_FORMATS'
     ? `FUN_FORMATS`
     : `cash-item-${item.gameId}-${item.bigBlind}-${item.lobbyId}-${item.coinTypeId}-${item.newGameEngine ? 'NGE' : 'OGE'}-${index}`
@@ -66,11 +68,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners = CARD_HEIGHT_WITH_FOOTER } = props
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
-  const {
-    cashGameListWidgets = [],
-    practiceGameListWidgets = [],
-    aofListWidgets = []
-  } = plotlineWidgetConfig
+  const { cashGameListWidgets = [], practiceGameListWidgets = [], aofListWidgets = [] } = plotlineWidgetConfig
 
   const data = useMemo(() => {
     const mergedData = [...list]
@@ -134,7 +132,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <FlatList
+          : <ReanimatedFlatList
               data={data}
               renderItem={renderItem}
               refreshing={isRefreshing}
@@ -146,6 +144,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
+              entering={FadeInDown}
             />
       }
     </>

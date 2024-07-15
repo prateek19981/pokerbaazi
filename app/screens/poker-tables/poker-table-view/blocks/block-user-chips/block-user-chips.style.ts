@@ -36,6 +36,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Amount: {
+    padding: 0,
     position: 'absolute',
     textAlign: 'center',
     color: colors.palette.white,

@@ -10,7 +10,7 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
-import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS, ErrorHandler } from '@services'
+import { PUSHER_EVENT_CONSTANTS, ErrorHandler, PubSubService } from '@services'
 
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
@@ -111,7 +111,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onBlockerButtonPress = useRef(() => {
     const activeTable = store.PokerTables?.activeTable
-    if (activeTable?.isTutorial) {
+    if (isTutorial) {
       store.AppStateStore.setTutorialCompleted(false)
       activeTable.setTableExiting(true)
       store.PokerTables.exitTable(activeTable, false)
@@ -207,30 +207,29 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   useEffect(() => {
-    const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
     if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
       (async () => {
-        const isSubscribed = await service.subscribeChannel(userId)
+        const isSubscribed = await PubSubService.subscribeChannel(userId)
         if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
-          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
-          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
+          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
+          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
           if (store.PokerTables.activeTable.lobbyId === LOBBY_ID.OPEN_FACE) {
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_CURRENT_OFC_STATS, processPusherCurrentOfcStats)
-            service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_JOIN_TABLE_OFC, {})
+            PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_CURRENT_OFC_STATS, processPusherCurrentOfcStats)
+            PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_JOIN_TABLE_OFC, {})
           }
         }
         if (missionsEnabled && isSubscribed) {
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
-          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
-          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
+          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
+          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
         }
       })()
     } else if (store.PokerTables?.openTables.length === 0 || store.PokerTables.isReconnecting) {
-      service?.unsubscribeChannel(userId)
+      PubSubService?.unsubscribeChannel(userId)
     }
   }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 
@@ -287,7 +286,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePrivateGames')
         } else if (gameState?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
-        } else if (gameState?.isTutorial) {
+        } else if (isTutorial) {
           table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
         }
         else {
@@ -345,18 +344,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const activeTable = store.PokerTables.activeTable
 
-    if (activeTable?.isTutorial && activeTable?.showingBlocker) {
+    if (isTutorial && activeTable?.showingBlocker) {
       blockerRef.current?.show('Initializing...')
-    } else if (activeTable?.isTutorial && !activeTable?.showingBlocker) {
+    } else if (isTutorial && !activeTable?.showingBlocker) {
       blockerRef.current?.hide()
     }
   }, [store.PokerTables.activeTable?.showingBlocker])
 
   const renderTable = useRef(({ item }) => {
     const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === item.id)
-    if (item.lobbyId === LOBBY_ID.TUTORIAL) {
-      return <PokerTableViewTutorial key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
-    } else if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
+    if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
       return <PokerTableViewOFC key={item.id} tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} hideAllModals={sharedComponents.hideAllModals}/>
     }
     return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} hideAllModals={sharedComponents.hideAllModals} />
@@ -369,19 +366,24 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [isTutorial])
 
   const tables = useMemo(() => {
-    return !store.PokerTables.openTables.length ? (
-      <TableStub />
-    ) : (
-      <CustomTabView
-        ref={tableTabViewRef}
-        tabsData={store.PokerTables.openTables}
-        renderScreen={renderTable}
-        isCircular={true}
-        tabsType={Device.isRelease ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
-        onActiveIndexChange={onActiveIndexChange}
-        TabsComponent={TabsComponent}
-      />
-    )
+    if(store.PokerTables.openTables.length) {
+      if (isTutorial){
+        return <PokerTableViewTutorial key={store.PokerTables.openTables[0].id} roomId={store.PokerTables.openTables[0].id} sharedComponents={sharedComponents.componentsRef} />
+      }
+      return (
+        <CustomTabView
+          ref={tableTabViewRef}
+          tabsData={store.PokerTables.openTables}
+          renderScreen={renderTable}
+          isCircular={true}
+          tabsType={Device.isRelease ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
+          onActiveIndexChange={onActiveIndexChange}
+          TabsComponent={TabsComponent}
+        />
+      )
+    }
+
+    return <TableStub />
 
   }, [store.PokerTables.openTables.length])
 

@@ -47,10 +47,10 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
   const activeAddressType = ADDRESS_TYPE_MAP[address.type]
 
   const [isAddressCollapsed, setIsAddressCollapsed] = useState(false)
-  const addressAnimation = useSharedValue(180)
+  const addressAnimation = useSharedValue(180, true)
 
   const [isPanCollapsed, setIsPanCollapsed] = useState(true)
-  const panAnimation = useSharedValue(0)
+  const panAnimation = useSharedValue(0, true)
 
   const [showConfettiLottie, setShowConfettiLottie] = useState(false)
 
@@ -79,14 +79,10 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
   const handleDocRedirection = async () => {
     const supported = await Linking.canOpenURL(address.docUrl)
     if (supported) {
-      deeplinkNavigate(
-        navigation,
-        {
-          redirectionType: REDIRECTION_TYPE.WEBLINK,
-          redirectionParams: { redirectionUrl: address.docUrl, browserRedirection: 'external' },
-        },
-        store,
-      )
+      deeplinkNavigate({
+        redirectionType: REDIRECTION_TYPE.WEBLINK,
+        redirectionParams: { redirectionUrl: address.docUrl, browserRedirection: 'external' },
+      })
     }
   }
 
@@ -134,15 +130,13 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
     <CustomScrollView contentContainerStyle={styles.KycCompletion}>
       {!isOpenedFromMyInfoAfterKYC ? (
         <>
-          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickStyle} resizeMode={'contain'} />
+          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickStyle} contentFit={'contain'} />
           <CustomText style={styles.KycCompletionTitle}>Congratulations!</CustomText>
           <CustomText style={styles.KycCompletionSubtitle}>{`You have completed your KYC verification successfully.`}</CustomText>
 
           {!hideSupportIcon && (
             <CustomTouchableOpacity
-              onPress={() => {
-                deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
-              }}
+              onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
               style={styles.SupportView}
             >
               <CustomImage source={images['image_kyc_support_icon']} style={styles.SupportIconStyle} />
@@ -163,7 +157,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
         </>
       ) : (
         <>
-          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickInfoStyle} resizeMode={'contain'} />
+          <CustomImage source={images['image_kyc_circle_tick']} style={styles.HeaderTickInfoStyle} contentFit={'contain'} />
           <CustomText
             style={[styles.KycCompletionSubtitle, styles.KycCompletionInfoSubtitle]}
           >{`Your PokerBaazi account is KYC verified.\nHere are your details:`}</CustomText>
@@ -248,7 +242,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
           <Collapsible collapsed={isPanCollapsed}>
             <CustomView style={styles.DocCardStyle}>
               <CustomView style={styles.DocPanCardHeaderStyle}>
-                <CustomImage source={images['image_kyc_pan_head']} style={styles.PanStyle} resizeMode={'contain'} />
+                <CustomImage source={images['image_kyc_pan_head']} style={styles.PanStyle} contentFit={'contain'} />
               </CustomView>
               <CustomView style={styles.DocCardBodyStyle}>
                 <CustomView style={styles.Row}>

@@ -65,7 +65,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: 0.95 * Device.tableWidth,
     height: '100%',
-    resizeMode: 'contain',
     zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
     bottom: -0.07 * Device.screenHeight,
   } as ImageStyle,

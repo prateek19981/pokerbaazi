@@ -106,18 +106,18 @@ export const ModalStartFantasyOFC = forwardRef((props, ref: ForwardedRef<ModalSt
         <View style={styles.Container}>
           <ReanimatedCustomImage
             source={getImage('ofc_fantasy_screen_left')}
-            resizeMode={'cover'}
+            contentFit={'cover'}
             style={[styles.LeftImage, leftImageStyle]}
           />
           <ReanimatedCustomImage
             source={getImage('ofc_fantasy_screen_right')}
-            resizeMode={'cover'}
+            contentFit={'cover'}
             style={[styles.RightImage, rightImageStyle]}
           />
           <Reanimated.View style={centerImageStyle}>
             <CustomImage
               source={getImage('ofc_fantasy_screen_center')}
-              resizeMode={'cover'}
+              contentFit={'cover'}
               style={styles.CenterImage}
             />
             {playLottie ? (
