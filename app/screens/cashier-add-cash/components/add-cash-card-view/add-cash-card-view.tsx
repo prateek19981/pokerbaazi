@@ -48,7 +48,10 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
   const { minimumDeposit } = store.CashierStore
 
   const updateDepositAmount = (text: string) => {
-    const transformedString = text.split(',').join('')
+    let transformedString = text.split(',').join('')
+    if (transformedString.length > 6) {
+      transformedString = transformedString.substring(0, 6)
+    }
     const strToNum = parseInt(transformedString)
     const num = isNaN(strToNum) ? 0 : strToNum
     if (num > 0) {
