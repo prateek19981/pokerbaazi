@@ -125,7 +125,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 8,
       borderBottomLeftRadius: 8,
       borderBottomEndRadius: 8,
-      marginTop: 10,
+      marginTop: 8,
       flex: 1,
       borderWidth: 1,
       borderColor: colors.palette.greyE9E,
@@ -198,4 +198,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       textDecorationLine: 'line-through',
     } as TextStyle,
+    AlignCenter: {
+      alignItems: 'center',
+      marginTop: 8
+    }
   })

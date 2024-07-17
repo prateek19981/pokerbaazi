@@ -199,7 +199,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                 <CustomView style={styles.FlexGap} />
                 {totalProcessingFeeToBePaid && totalProcessingFeeToBePaid > totalProcessingFee ? <CustomText style={styles.ProcessingFeesActual}>
                   +{currencySymbol}
-                  {totalProcessingFeeToBePaid}{' '}
+                  {totalProcessingFeeToBePaid > maxCap ? maxCap : totalProcessingFeeToBePaid}{''}
                 </CustomText> : null}
                 {
                 totalProcessingFee ? <CustomText style={styles.ProcessingFees}>

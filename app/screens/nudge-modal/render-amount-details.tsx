@@ -193,11 +193,11 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
               </CustomView>
             </CustomView>
 
-            <CustomView style={styles.TextContainer}>
+            <CustomView style={[styles.TextContainer, styles.AlignCenter]}>
               <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
                 {isTdsDeducted(transaction?.paymentStatus) ? 'TDS Deducted' : 'TDS Applicable'}
               </CustomText>
-              <CustomText style={[styles.feeAmountText, styles.MarginTop4]}>
+              <CustomText style={styles.feeAmountText}>
                 {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
                   ? 'To be calculated'
                   : '\u20B9' + transaction?.tdsAmount}

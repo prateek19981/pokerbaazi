@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import { makeStyles } from './transaction-summary.styles'
 import {
@@ -17,7 +17,7 @@ import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import Collapsible from 'react-native-collapsible'
 
-import Clipboard from '@react-native-community/clipboard'
+import Clipboard from '@react-native-clipboard/clipboard'
 import { TransactionType, WithdrawalType, WithdrawPaymentStatus } from '@constants'
 import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'react-native'
 
