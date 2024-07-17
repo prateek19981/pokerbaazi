@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -26,7 +26,7 @@ interface OfferListItemNewProps {
   appliedDepositCode: string
 }
 
-export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = (props) => {
+export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = memo((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -207,4 +207,4 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
       </View>
     </CustomView>
   )
-}
+})
