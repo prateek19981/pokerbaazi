@@ -49,7 +49,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useEffect(() => {
     (async () => {
       if (!isProPlayer) {
-        CustomImagePreload(images.image_start_tutorial_background.uri)
+        // CustomImagePreload(images.image_start_tutorial_background.uri)
       }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
         store.AuthStore.setTutorialShow(false)
