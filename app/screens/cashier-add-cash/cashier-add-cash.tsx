@@ -26,7 +26,7 @@ import ShieldIconBlue from './assets/shield-icon-blue.svg'
 import ShieldIcon from './assets/shield-icon.svg'
 
 import { getImage, SVGS } from '@assets'
-import { Logger, PaymentService } from '@services'
+import { ErrorHandler, Logger, PaymentService } from '@services'
 import { translate } from '@translate'
 import { ZoomIn } from 'react-native-reanimated'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
@@ -884,6 +884,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }
   const errorListener = useCallback(async (error) => {
+    ErrorHandler.log(`Juspay::CashierAddCash - error: ${JSON.stringify(error)}`)
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${JSON.stringify(error)}`)
     await store.PaymentStore.clearPaymentState(false)
     await onPaymentGatewayResponse(error)
