@@ -19,7 +19,7 @@
     "lint": "eslint",
     "patch": "patch-package",
     "postinstall": "npm-run-all -s solidarity patch hack pods",
-    "pods": "cd ios && pod update && cd ..",
+    "pods": "cd ios && pod install && cd ..",
     "solidarity": "solidarity",
     "test": "jest",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
