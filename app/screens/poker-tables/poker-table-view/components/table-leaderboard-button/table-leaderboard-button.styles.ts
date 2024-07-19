@@ -1,11 +1,15 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { Device } from '@utils'
+import { colors, fonts } from '@theme'
+
 import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import { colors, fonts } from '@theme'
+
 export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
 export const LEADERBOARD_IMAGE_SIZE = 20 * Device.tableScale
 export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (8 * Device.tableScale)
+
 export const styles = StyleSheet.create({
   TableLeaderboardButton: {
     height: LEADERBOARD_ICON_SIZE,
@@ -30,27 +34,29 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderRadius: LEADERBOARD_ICON_SIZE / 2,
     zIndex: -1
-  },
-  timeContainer: {
+  } as ViewStyle,
+
+  TimeContainer: {
     position: 'absolute',
     right: 35,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 2,
     zIndex: -2,
     opacity: 0,
-    bottom: 2
-  },
-  timeInnerContainer: {
-    paddingHorizontal: 10,
+  } as ViewStyle,
+
+  TimeInnerContainer: {
+    paddingEnd: 10,
+    alignItems:'center',
     paddingVertical: 5,
-    marginTop: 10,
-    alignSelf: 'stretch'
-  },
+    alignSelf: 'stretch',
+  } as ViewStyle,
+
   TimeText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 10,
     textTransform: 'uppercase'
   } as TextStyle
+
 })

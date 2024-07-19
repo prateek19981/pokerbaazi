@@ -1,30 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import Animated, {
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated'
+import Reanimated, { SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 
 import { useStores } from '@models'
 import { CircularProgress, CustomFastText, CustomImage, CustomLinearGradient, CustomTouchableOpacity } from '@components'
-import {
-  AppHaptics,
-  DATE_FORMAT,
-  Device,
-  getCountDownTime,
-  getFormattedDate,
-  getFormattedDateInUTC,
-  getMillis,
-  images,
-  TRACK_EVENTS,
-  trackEventCleverTap,
-} from '@utils'
+import { AppHaptics, DATE_FORMAT, Device, getCountDownTime, getFormattedDate, getFormattedDateInUTC, getMillis, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { TOURNEY_TYPE } from '@constants'
 import { Logger, PubSubService, PUSHER_EVENT_CONSTANTS } from '@services'
@@ -68,6 +49,14 @@ const NO_LEADERBOARD: LeaderboardDataType = {
   userRank: 0
 }
 
+const animate = (animatedValue: SharedValue<number>) => {
+  'worklet'
+  const first = withDelay(400, withTiming(96))
+  const second = withDelay(600, withTiming(0))
+  const animation = withSequence(first, second)
+  animatedValue.value = withRepeat(animation, 2, true)
+}
+
 export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
   const store = useStores()
   const userId = store.AuthStore.userId
@@ -99,35 +88,19 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
   }, [tableLeaderboardData?.[tableId]?.leaderboardId])
 
   const width = useSharedValue(0, true)
-  const opacity = useDerivedValue(() => {
-    return width.value > 0 ? 1 : 0
-  }, [width.value])
 
-  const animatedStyling = useAnimatedStyle(() => {
+  const animatedStyle = useAnimatedStyle(() => {
     return {
-      ...styles.timeContainer,
       width: width.value,
-      opacity: opacity.value,
+      opacity: width.value > 0 ? 1 : 0,
     }
   })
 
-  const delayedAnimation = (delay: number, animation: number) => {
-    'worklet'
-    return withDelay(delay, animation)
-  }
-
-  const animate = () => {
-    'worklet'
-    const first = delayedAnimation(4000, withTiming(96))
-    const second = delayedAnimation(6000, withTiming(0))
-    const animation = withSequence(first, second)
-    width.value = withRepeat(animation, 2, true)
-  }
 
   const getProgress = () => {
-    const total = getMillis(interval.current.endTime, DATE_FORMAT.HH_mm_ss) - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
+    const total = +getMillis(interval.current.endTime, DATE_FORMAT.HH_mm_ss) - +getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
     if (total) {
-      const progressInMilli = Date.now() - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
+      const progressInMilli = Date.now() - +getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
       return (progressInMilli / total) * 100
     }
     return 0
@@ -169,7 +142,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
         interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
         if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
           setRemainingTimeLabel(interval.current.remainingTime)
-          interval.current.shouldAnimate && animate()
+          interval.current.shouldAnimate && animate(width)
           interval.current.shouldAnimate = false
         } else {
           setRemainingTimeLabel('')
@@ -259,17 +232,18 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
               tintColor={colors.palette.yellowPC}
               backgroundColor={colors.palette.black18}
               defaultDuration={0}
+              value={100}
             />
           ) : null}
           <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
           {leaderboardData?.leaderboardId && remainingTimeLabel ? (
-            <Animated.View style={[styles.timeContainer, animatedStyling]}>
-              <CustomLinearGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
+            <Reanimated.View style={[styles.TimeContainer, animatedStyle]}>
+              <CustomLinearGradient style={styles.TimeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
                 <CustomFastText style={styles.TimeText} numberOfLines={1}>
                   ENDS IN: {remainingTimeLabel}
                 </CustomFastText>
               </CustomLinearGradient>
-            </Animated.View>
+            </Reanimated.View>
           ) : null}
         </CustomTouchableOpacity>
       )

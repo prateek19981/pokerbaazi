@@ -481,12 +481,12 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         source={tableBackgrounds['classic']}
         style={StyleSheet.absoluteFill}
       />
+      <TableFTDBonusButton table={table} />
       {
         (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
           ? null
           : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       }
-      <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
       {table?.isTableAllInFold || table?.isSuperHoldem
