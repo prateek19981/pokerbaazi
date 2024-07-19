@@ -119,9 +119,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 8,
     } as TextStyle,
 
-    VerticalDashContainer: {
-    },
-
     VerticalDash: {
       borderStyle: 'dashed',
       borderWidth: 0.1,
@@ -138,7 +135,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
         }
       }),
       height: 24,
-      marginVertical: 4
     },
 
     BiggestSplashDashText: {
@@ -293,7 +289,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderBottomLeftRadius: 16,
       borderBottomRightRadius: 16,
       borderCurve: 'continuous',
-      paddingVertical: 1,
+      paddingVertical: 5,
     } as ViewStyle,
 
     BiggestSplashActionContainer: {
@@ -326,7 +322,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     HandReplayContainer: {
       width: "50%",
-      justifyContent: "center"
+      justifyContent: "center",
+      height: 24
     } as ViewStyle,
 
     HandReplayIconTextContainer: {

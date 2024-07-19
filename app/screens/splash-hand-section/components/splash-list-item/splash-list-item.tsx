@@ -246,19 +246,24 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
           </CustomView>
         </CustomView>
         <CustomView style={[styles.ActionsContainer, isBiggestSplash && styles.BiggestSplashActionContainer]}>
-          <CustomTouchableOpacity style={styles.ShareContainer} onPress={onShareButtonPress}>
-            <CustomView style={styles.ShareIconTextContainer}>
-              <CustomView style={styles.ShareIconContainer}>
-                <Icon name={'icon-share'} color={isBiggestSplash ? colors.palette.greyF2 : colors.palette.blue04} size={14} />
-              </CustomView>
-              <CustomView style={styles.ShareTextContainer}>
-                <CustomText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Share</CustomText>
-              </CustomView>
-            </CustomView>
-          </CustomTouchableOpacity>
-          <CustomView style={styles.VerticalDashContainer}>
-            <CustomView style={[styles.VerticalDash, isBiggestSplash && styles.BiggestSplashVerticalDash]} />
-          </CustomView>
+          {
+            store.AppStaticConfigStore.handReplayerConfig?.sharingEnabled ? (
+              <>
+                <CustomTouchableOpacity style={styles.ShareContainer} onPress={onShareButtonPress}>
+                <CustomView style={styles.ShareIconTextContainer}>
+                  <CustomView style={styles.ShareIconContainer}>
+                    <Icon name={'icon-share'} color={isBiggestSplash ? colors.palette.greyF2 : colors.palette.blue04} size={14} />
+                  </CustomView>
+                  <CustomView style={styles.ShareTextContainer}>
+                    <CustomText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Share</CustomText>
+                  </CustomView>
+                </CustomView>
+                </CustomTouchableOpacity>
+                <CustomView style={[styles.VerticalDash, isBiggestSplash && styles.BiggestSplashVerticalDash]} />
+              </>
+            ) : null
+          }
+
           <CustomTouchableOpacity style={styles.HandReplayContainer} onPress={onReplayHandButtonPress}>
             <CustomView style={styles.HandReplayIconTextContainer}>
               <CustomView style={styles.HandReplayIconContainer}>

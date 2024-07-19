@@ -1,20 +1,21 @@
-import React, { FunctionComponent, useRef, useMemo, useCallback } from 'react'
-import { View, Animated, NativeScrollEvent, NativeSyntheticEvent, Keyboard } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { useTheme } from '@theme'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { makeStyles, FILTERS_CONTAINER_HEIGHT, LABEL_FONT_WEIGHT_FOCUSSED, LABEL_FONT_WEIGHT_UNFOCUSSED } from './splash-hand-section.styles'
-import { FilterButtonsNew, ScreenHeader, CustomText } from '@components'
-import { SplashHandSectionProps } from './splash-hand-section.props'
-import { SPLASH_HAND_FILTERS, SPLASH_HAND_SECTION_TABS } from '@constants'
-import { SplashList, SplashListTabType } from './components/splash-list/splash-list'
-import { SplashDistributionModal, SplashDistributionModalRef } from './components/splash-distribution-modal/splash-distribution-modal'
-import { translate } from '@translate'
+import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
+import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { CustomText, FilterButtonsNew, ScreenHeader } from '@components'
+import { SPLASH_HAND_FILTERS, SPLASH_HAND_SECTION_TABS } from '@constants'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { makeTopTabBarScreenOptions } from '@navigation'
 import { useStores } from '@models'
-import { SplashThePotFaq } from './components/splash-the-pot-faq/splash-the-pot-faq'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useTheme } from '@theme'
+import { translate } from '@translate'
+
+import { SplashDistributionModal, SplashDistributionModalRef, SplashList, SplashListTabType, SplashThePotFaq } from './components'
+
+import { SplashHandSectionProps } from './splash-hand-section.props'
+import { FILTERS_CONTAINER_HEIGHT, LABEL_FONT_WEIGHT_FOCUSSED, LABEL_FONT_WEIGHT_UNFOCUSSED, makeStyles } from './splash-hand-section.styles'
 
 const Tab = createMaterialTopTabNavigator()
 

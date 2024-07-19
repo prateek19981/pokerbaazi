@@ -1,16 +1,18 @@
 import React, { FunctionComponent, useEffect, useRef, RefObject } from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { CustomFlashList, CustomShimmerPlaceholder, CustomView, GenericErrorLottie, LoadProgress } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { SplashListItem } from '../splash-list-item/splash-list-item'
-import { makeStyles } from './splash-list.styles'
-import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { SplashDistributionModalRef } from '../splash-distribution-modal/splash-distribution-modal'
-import { FILTERS_CONTAINER_HEIGHT } from '../../splash-hand-section.styles'
+
+import { SplashListItem } from '../splash-list-item'
+import { SplashDistributionModalRef } from '../splash-distribution-modal'
+
+import { makeStyles } from './splash-list.styles'
 
 export type SplashListTabType = 'SplashWinners' | 'MyWinnings' | 'FAQs'
 interface SplashListComponentProps {
@@ -92,8 +94,9 @@ export const SplashList: FunctionComponent<SplashListComponentProps> = observer(
             data={list}
             onScroll={onScrollListener}
             renderItem={renderItem}
-            ListHeaderComponent={() => <CustomView style={{ height: FILTERS_CONTAINER_HEIGHT }} />}
+            ListHeaderComponent={() => <CustomView style={styles.Header} />}
             estimatedItemSize={SplashItemSize}
+            ListFooterComponent={() => <CustomView style={styles.Footer} />}
           />
         </View>
       )}

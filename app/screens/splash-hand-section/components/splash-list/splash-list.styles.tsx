@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { FILTERS_CONTAINER_HEIGHT } from '../../../home-sit-and-go/home-sit-and-go.styles'
+import { FILTERS_CONTAINER_HEIGHT } from '../../../splash-hand-section/splash-hand-section.styles'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
@@ -20,5 +20,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
+
+  Header: {
+    height: FILTERS_CONTAINER_HEIGHT,
+  } as ViewStyle,
+
+  Footer: {
+    height: 150,
+  } as ViewStyle
 
 })
