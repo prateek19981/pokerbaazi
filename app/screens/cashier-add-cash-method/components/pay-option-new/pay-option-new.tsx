@@ -55,7 +55,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const store = useStores()
 
   const { title, optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress, selectedCashMethod, onInfoIconPress, showProcessingFees, recommendedPaymentType } = props
-  const singularCheck = ([...blockedOption] || [])?.length > 1 ? 'are' : 'is'
+  const singularCheck = ([...blockedOption])?.length > 1 ? 'are' : 'is'
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
   const { paymentModesCustomIcons } = store.AppStaticConfigStore.cashierConfig
@@ -77,7 +77,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
             style={isSelected ? styles.OptionItemContainerSelected : styles.OptionItemContainerNotSelected}
             onPress={() => onOptionPress(option)}>
               <View style={styles.IconContainer}>
-                <CustomImage height={30} width={30} source={images[option.imageId]} contentFit={'contain'} />
+                <CustomImage height={30} width={30} source={getImage(option.imageId)} contentFit={'contain'} />
                 {option.isDown ? <MaintenanceIcon /> : null}
               </View>
               <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
