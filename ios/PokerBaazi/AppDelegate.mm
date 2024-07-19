@@ -114,6 +114,11 @@
   }
 }
 
+- (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
+  [RNBranch continueUserActivity:userActivity];
+  return YES;
+}
+
  - (void)customizeRootView:(RCTRootView *)rootView {
    // Add customization here
  }
