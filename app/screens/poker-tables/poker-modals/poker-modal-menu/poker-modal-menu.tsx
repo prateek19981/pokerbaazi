@@ -556,7 +556,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {gameState?.userSeated && activeTable.newGameEngine && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && (
+        {gameState?.userSeated && activeTable.newGameEngine && gameTableConfig.splashThePotConfigs?.isSplashEnabled && (
           <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
             <View style={styles.RightRowContainer}>
               <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
