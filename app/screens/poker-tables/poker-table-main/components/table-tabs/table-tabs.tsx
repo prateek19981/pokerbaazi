@@ -131,7 +131,7 @@ export const TableTabs = observer(
           const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
           const isSplash = IS_SPLASH.includes(splashTabs[index])
           const tabImageSource = getTableTabImage(isActive, table?.isOFC, isSplash)
-          console.log({tabImageSource})
+          const potData = pots[index]
           return (
             <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
               <CustomImageBackground
@@ -175,12 +175,12 @@ export const TableTabs = observer(
                     <CustomFastText style={styles.Exclamation}>{turnTimers[index]}</CustomFastText>
                   </View>
                 ) : null}
-                {pots[index] ? (
+                {potData ? (
                   <View style={styles.ChipContainer}>
                     <CustomImage source={images.image_chip_default} style={styles.Chip} />
                     <CustomFastText style={styles.ChipAmount}>
-                      {convertAmountToNonBB(pots[index]).amount}
-                      {convertAmountToNonBB(pots[index]).isBB ? (
+                      {convertAmountToNonBB(potData).amount}
+                      {convertAmountToNonBB(potData).isBB ? (
                         <CustomFastText style={[styles.ChipAmount, styles.ChipAmountBB]}>BB</CustomFastText>
                       ) : null}
                     </CustomFastText>

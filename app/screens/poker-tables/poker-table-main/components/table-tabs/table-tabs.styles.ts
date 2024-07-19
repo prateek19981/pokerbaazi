@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
 
   ChipContainer: {
     position: 'absolute',
-    bottom: (CHIP_HEIGHT / 2) * -1,
+    bottom: 0,
     flexDirection: 'row',
     overflow: 'hidden',
     alignItems: 'center',
