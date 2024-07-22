@@ -39,7 +39,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState<any[]>([])
 
-  const { learnVideoConfig, gameTableConfig } = store.AppStaticConfigStore
+  const { learnVideoConfig = {}, gameTableConfig = {}, splashThePotConfig = {} } = store.AppStaticConfigStore
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -556,7 +556,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {gameState?.userSeated && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && gameTableConfig.splashThePotConfigs?.isSplashEnabled && (
+        {gameState?.userSeated && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && splashThePotConfig?.isSplashEnabled && (
           <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
             <View style={styles.RightRowContainer}>
               <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />

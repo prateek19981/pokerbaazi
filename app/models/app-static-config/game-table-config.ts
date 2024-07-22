@@ -84,10 +84,6 @@ export const gameTableConfig = {
       'Zoom': false
     }
   },
-  splashThePotConfigs: {
-    isSplashEnabled: true,
-    splashThePotMaxInfoSheetCount: 3,
-  },
   chipsOffloadConfig: {
     bottomSheetHeader: 'Offload Chips',
     bottomSheetDesc: 'Enjoy an uninterrupted cash game experience! You can now transfer your chips to your wallet when your stack exceeds __TRANSFER_LIMIT__BB without having to leave table.',

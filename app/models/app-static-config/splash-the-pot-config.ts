@@ -1,6 +1,7 @@
 export const splashThePotConfig = {
   isSplashEnabled: true,
   splashThePotMaxInfoSheetCount: 3,
+  megaSplashNotificationThresholdBB: 100,
   faqs: [
     {
       id: 1,

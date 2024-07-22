@@ -66,6 +66,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } =  store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
+  const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
 
   const play = useCallback(async (sound: SoundType, force = false) => {
     try {
@@ -1619,6 +1620,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-splash-the-pot-amount') {
         blocks.splashThePot.current?.showSplashAnimation(params, false)
       } else if (event === 'table-mega-splash-show') {
+        const dropAmountInBB = Math.round(parseInt(params?.amount || 1) / parseInt(params?.bigBlind || 1))
+        if (dropAmountInBB < megaSplashNotificationThresholdBB) {
+          return
+        }
         const table = store.PokerTables.openTables?.find((table) => table.roomId === params.roomId)
         if (!table) {
           const containerStyle = {}
