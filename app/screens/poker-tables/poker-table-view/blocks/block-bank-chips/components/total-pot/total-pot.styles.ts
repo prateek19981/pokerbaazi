@@ -20,6 +20,29 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8 * Device.tableScale
   } as ViewStyle,
 
+  SplashPotParentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  SplashPotPlusContainer: {
+    backgroundColor: colors.palette.blackT30,
+    borderRadius: 12 * Device.tableScale,
+    paddingLeft: 6.5 * Device.tableScale,
+    paddingRight: 6 * Device.tableScale,
+    paddingBottom: 0.7 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  SplashPotPlusText: {
+    color: colors.palette.yellowF7,
+    fontFamily: fonts.semibold,
+    fontSize: 14 * Device.tableScale,
+  } as TextStyle,
+
   SplashPotContainer: {
     marginLeft: 4 * Device.tableScale,
   } as ViewStyle,
