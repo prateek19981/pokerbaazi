@@ -10,7 +10,7 @@ import { LOTTIE_SCREEN_RATIO } from '../splash-the-pot-animation-lottie/splash-t
 export const styles = StyleSheet.create({
 
   SplashPotIconContainer: {
-    zIndex: Z_INDEX_BLOCKS.SPLASH_THE_POT + 1,
+    zIndex: Z_INDEX_BLOCKS.SPLASH_THE_POT_PLACE_HOLDER,
     position: 'absolute',
     top: -Device.tableShift + LEADERBOARD_ICON_POSITION + LEADERBOARD_ICON_SIZE + (8 * LOTTIE_SCREEN_RATIO),
     right: -Device.tableShiftHorizontal,

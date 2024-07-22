@@ -172,6 +172,8 @@ export const Z_INDEX_BLOCKS = {
   SPLASH_THE_POT: 22,
 
   SPLASH_THE_POT_DROPPED: 3.5,
+
+  SPLASH_THE_POT_PLACE_HOLDER: 3.5,
 }
 
 export const Z_INDEX_MODALS = {
