@@ -6,7 +6,7 @@ import { getCardImage, getCardType, getCardTypeFormLogo, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './added-card-list.styles'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 export const BetterCVVInput = ({ shouldShowCVV, updateCvv } :{ shouldShowCVV:boolean, updateCvv:(cvv:string)=>void }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -115,7 +115,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                     hidesWhenStopped={true}
                     color={colors.palette.white}
                     size="small"
-                  /> : <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
+                  /> : <CustomImage style={styles.DeleteIcon} source={getImage('image_delete_icon')} />
                   }
                 </CustomTouchableOpacity>
               }

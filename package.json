@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@baazi-games/connector-services": "0.0.41",
-    "@baazi-games/js-api-services": "0.1.112",
+    "@baazi-games/js-api-services": "0.1.113",
     "@baazi-games/js-common-utils": "0.2.35",
     "@baazi-games/poker-rush": "0.0.10",
     "@baazi-games/rn-components-swipe-modal": "0.2.10",
