@@ -4,7 +4,7 @@ import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
-import { useKeepAwake } from 'expo-keep-awake'
+import { activateKeepAwakeAsync } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
@@ -59,8 +59,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const rootStoreRef = useRef<RootStore>(null)
   const appStateRef = useRef(AppState.currentState)
-
-  useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef((nextAppState: AppStateStatus) => {
     if (!StoreRef.store) return
@@ -161,6 +159,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   useEffect(() => {
     (async () => {
+      activateKeepAwakeAsync('PokerBaazi')
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       TraceUtils.stopAppLoadTrace()
       TraceUtils.startAppInitTrace()
