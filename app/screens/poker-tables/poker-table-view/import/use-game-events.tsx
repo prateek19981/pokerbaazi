@@ -1660,7 +1660,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.CHIPS_OFFLOADING)
         }
-        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
+        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
           store.PokerTables.incrementSplashThePotInfoSheetCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.SPLASH_THE_POT)
         }
