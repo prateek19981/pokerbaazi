@@ -31,20 +31,6 @@ interface ReplayerProps {
 
 const AnimationDuration = 400
 
-export const PokerTableReplayer: React.FC<ReplayerProps> = (props) => {
-  const { handDetails, config } = props
-
-  if (!validateHandHistory(handDetails)) {
-    throw Error('Invalid Hand Details')
-  }
-
-  useEffect(() => {
-    setConfig(config)
-  }, [config])
-
-  return <Replayer {...props} />
-}
-
 const HIT_SLOP = { top: 10, right: 10, bottom: 10, left: 10 }
 const ActiveOpacity = 0.7
 
@@ -231,4 +217,18 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
       </Animated.View>
     </View>
   )
+}
+
+export const PokerTableReplayer: React.FC<ReplayerProps> = (props) => {
+  const { handDetails, config } = props
+
+  if (!validateHandHistory(handDetails)) {
+    throw Error('Invalid Hand Details')
+  }
+
+  useEffect(() => {
+    setConfig(config)
+  }, [config])
+
+  return <Replayer {...props} />
 }

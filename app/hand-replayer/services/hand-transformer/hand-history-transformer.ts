@@ -1,6 +1,6 @@
 import { cloneDeep } from 'lodash'
 
-import { ACTIVE_AVATAR } from '@constants'
+import { ACTIVE_AVATAR, GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { GameEvent, HandHistory, RoomProperty, RoundStartIndex, TableCards, UserSeat } from '../../typings'
 import { Logger, modifyCardsValue } from '../../utils'
 import { formatAction, formatCard, getGameId, getRITCards } from '../../views/replayer/utils'
@@ -600,7 +600,7 @@ export const parseAPIHandHistory = (handData: any, detailList: any, summaryList:
     handId: handData.handId,
     numberOfPlayers: summaryList.length ?? 0,
     hasRit: handData.tableRit,
-    numberOfHoleCards: handData.playerCards?.length ?? 2,
+    numberOfHoleCards: handData.playerCards?.length ?? NUMBER_OF_CARDS[GAME_ID[handData.miniGameTypeId]],
     totalPot,
     bigBlind: parseFloat(handData.bigBlind),
     smallBlind: parseFloat(handData.smallBlind),

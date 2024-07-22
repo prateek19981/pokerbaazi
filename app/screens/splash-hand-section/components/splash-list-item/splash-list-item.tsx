@@ -161,6 +161,7 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
         splashDropped: true,
         megaSplashDropped: isMegaSplash,
         splashAmount: totalSplashAmount,
+        miniGameTypeId: miniGameTypeId
       },
       isAPIHandHistory: true,
       gameName: 'ring'
