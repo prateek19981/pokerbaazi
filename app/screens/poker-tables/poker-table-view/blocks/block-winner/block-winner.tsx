@@ -1,9 +1,9 @@
 import { Lotties } from '@assets'
 import { CustomFastText, CustomImage, CustomLottieView, CustomLottieViewRef } from '@components'
 import { animateTiming, Device, images } from '@utils'
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
-import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Reanimated, { SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -15,7 +15,7 @@ export interface BlockWinnerProps {
   point: FloatingPoint
   duration: DURATION_TYPE
   visible?: boolean
-  blocksNotInitialized: Reanimated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
   style?: StyleProp<ViewStyle>
 }
 
@@ -61,6 +61,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   const lottieRef = useRef<CustomLottieViewRef>(null)
   const winnerAmountRef = useRef<any>(null)
   const [lottieType, setLottieType] = useState<number>(LOTTIE_TYPE.NORMAL)
+
+  const timeoutRef = useRef<any>(undefined)
 
   const lottieSource = useMemo(() => {
     switch (lottieType) {
@@ -126,6 +128,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   }).current
 
   const show = useRef(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, isSplashPotWinner: boolean = false) => {
+    clearTimeout(timeoutRef.current)
     if (animate) {
       if (isSplashPotWinner) {
         setLottieType(LOTTIE_TYPE.SPLASH)
@@ -156,7 +159,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     if (animate) {
       resetSpinningState()
       if (isSplashPotWinner) {
-        setTimeout(() => lottieRef?.current?.play(), delay)
+        timeoutRef.current = setTimeout(() => lottieRef?.current?.play(), delay)
       } else {
         lottieRef?.current?.play()
       }
@@ -171,6 +174,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   }).current
 
   const hideReset = useRef(async (animate: boolean, duration: number) => {
+    clearTimeout(timeoutRef.current)
     await animateTiming(visibility, 0, animate && { duration })
     resetSpinningState()
   }).current
@@ -184,6 +188,12 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide, reset }))
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(timeoutRef.current)
+    }
+  }, [])
 
   return (
     <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
@@ -199,7 +209,7 @@ export interface BlockWinnersProps {
   ref?: Ref<BlockWinnersRef>,
   duration: DURATION_TYPE
   points: PlayerPoints
-  blocksNotInitialized: Reanimated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export interface BlockWinnersRef {

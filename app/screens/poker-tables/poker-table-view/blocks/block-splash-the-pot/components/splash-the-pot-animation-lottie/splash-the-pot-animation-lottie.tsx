@@ -54,6 +54,12 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
   const [showMegaSplashAmount, setShowMegaSplashAmount] = useState<boolean>(false)
   const [isAmountVisible, setIsAmountVisible] = useState<boolean>(false)
 
+  const timeoutRef = useRef<any>({
+    amountVisible: null,
+    sound: null,
+    slotAnimationFinish: null
+  }).current
+
   const scale = useSharedValue<number>(1, true)
   const normalSplashAmount = useSharedValue<number>(0, true)
 
@@ -90,8 +96,10 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
   const onLottieLoaded = useCallback(() => {
     onSplashAnimationStarted()
     const animationDuration = (isMegaSplash ? 10 : 5.85) * SECOND_IN_MS
-    setTimeout(()=> setIsAmountVisible(true), animationDuration)
-    setTimeout(() => play(isMegaSplash ? 'splashMegaLottie' : 'splashNormalLottie', true), SECOND_IN_MS)
+    clearTimeout(timeoutRef.amountVisible)
+    clearTimeout(timeoutRef.sound)
+    timeoutRef.amountVisible =  setTimeout(()=> setIsAmountVisible(true), animationDuration)
+    timeoutRef.sound = setTimeout(() => play(isMegaSplash ? 'splashMegaLottie' : 'splashNormalLottie', true), SECOND_IN_MS)
   }, [isMegaSplash])
 
   const onLottieFinished = useRef((isCancelled: boolean) => {
@@ -100,11 +108,15 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
   }).current
 
   const handleSlotAnimationFinish = useRef(() => {
-    setTimeout(() => setShowMegaSplashAmount(true), SECOND_IN_MS)
+    clearTimeout(timeoutRef.slotAnimationFinish)
+    timeoutRef.slotAnimationFinish = setTimeout(() => setShowMegaSplashAmount(true), SECOND_IN_MS)
   }).current
 
   useImperativeHandle(ref, () => ({
     reset: () => {
+      clearTimeout(timeoutRef.amountVisible)
+      clearTimeout(timeoutRef.sound)
+      clearTimeout(timeoutRef.slotAnimationFinish)
       scale.value = withTiming(1, { duration: 10 })
       normalSplashAmount.value = withTiming(0, { duration: 10 })
       setIsAmountVisible(false)
@@ -122,6 +134,10 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
   useEffect(() => {
     if (!isFocused) {
       onLottieFinished(false)
+    } else {
+      clearTimeout(timeoutRef.amountVisible)
+      clearTimeout(timeoutRef.sound)
+      clearTimeout(timeoutRef.slotAnimationFinish)
     }
   }, [isFocused])
 
@@ -129,6 +145,9 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
     return () => {
       AudioPlayer.stopAudio('splashMegaLottie')
       AudioPlayer.stopAudio('splashNormalLottie')
+      clearTimeout(timeoutRef.amountVisible)
+      clearTimeout(timeoutRef.sound)
+      clearTimeout(timeoutRef.slotAnimationFinish)
     }
   }, [])
 

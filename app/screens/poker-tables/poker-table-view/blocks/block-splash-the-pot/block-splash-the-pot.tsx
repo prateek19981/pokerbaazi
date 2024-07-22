@@ -1,5 +1,5 @@
 import { AudioPlayer, getGameListType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { SPLASH_TAB_TYPE } from '../../../poker-table-main/components'
 import { BlockSplashThePotComponentRef, BlockSplashThePotProps, BlockSplashThePotRef, SplashDropParams } from './block-splash-the-pot.props'
 import { SplashAnimation, SplashAnimationRef } from './components/splash-animation/splash-animation'
@@ -20,8 +20,10 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
 
   const splashAnimationRef = useRef<SplashAnimationRef>(null)
   const splashPlaceholderRef = useRef<ISplashPlaceholderRef>(null)
+  const timeoutRef = useRef<any>(undefined)
 
   const reset = useRef(() => {
+    clearTimeout(timeoutRef.current)
     splashAnimationRef.current?.reset()
     AudioPlayer.stopAudio('splashMegaLottie')
     AudioPlayer.stopAudio('splashNormalLottie')
@@ -34,7 +36,8 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
     reset()
     splashAnimationRef.current?.showSplashAnimation(splashDrop, animate)
     if (splashDrop.amount && table?.tableIndex >= 0) {
-      setTimeout(() => {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(() => {
         sharedComponents?.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.DROPPING)
       }, 3000)
     }
@@ -63,6 +66,12 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
     showSplashAnimation,
     showSplashWinnerAnimation,
   }))
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(timeoutRef.current)
+    }
+  }, [])
 
   return (
     <>
