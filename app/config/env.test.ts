@@ -142,4 +142,6 @@ export const coreEnv = {
   HAND_REPLAYER_URL: 'https://hrweb.alphabetabox.com/',
   // Player Notes API
   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
+
+  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.alphabetabox.com',
 }

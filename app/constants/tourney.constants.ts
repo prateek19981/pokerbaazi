@@ -17,6 +17,7 @@ export enum TOURNEY_LIST_STATUS {
   CANCELLED = 6,
   LATE_REG = 8,
   REGISTERED = 9,
+  HIGHLIGHTS = 101,
 }
 
 export enum TOURNEY_DETAILS_STATUS {

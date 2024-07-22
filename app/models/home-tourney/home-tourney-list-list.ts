@@ -2,6 +2,9 @@ import { flow, types } from 'mobx-state-tree'
 import { TOURNEY_VARIANT } from '@constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
+import { Api } from '@services'
+import { StoreRef } from '../root-store/init-store'
+import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 /**
  * Tourney group list model.
@@ -14,7 +17,7 @@ export const HomeTourneyListModel = types
     filterDetailsFinished: types.optional(HomeTourneyFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
-    list: [],
+    list: [] as any,
     registeredTourneyList: [],
     isFailed: false,
     isRegisteredTourneyLoading: false,
@@ -86,25 +89,27 @@ export const HomeTourneyListModel = types
   }))
   .actions(self => ({
     fetchTourneys: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false) {
-      const fetchListArr = []
+      const fetchListArr: Promise<any>[] = []
       if (!self.isFetching) {
         self.isFetching = true
         self.isFailed = false
 
-        fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getTableGroupList(lobbyType, 1).then(resolve)))
+        fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getTableGroupList(lobbyType, 1).then(resolve)))
         if (fetchMyRegisteredTourneys) {
-          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1).then(resolve)))
+          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1).then(resolve)))
         }
+        fetchListArr.push(new Promise((resolve) => Api.getTournamentSpecialHighlights({ segmentKey: StoreRef.store?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY }).then(resolve)))
 
         const result = yield Promise.all(fetchListArr)
 
-        const [tourneyList, registeredTourneyList] = result || []
+        const [tourneyList, registeredTourneyList, specialHighlights] = result || []
 
         if (fetchMyRegisteredTourneys && registeredTourneyList?.success) {
           self.setRegisteredTourneyList(registeredTourneyList.list)
         }
 
         if (tourneyList?.success) {
+          tourneyList.list.push(specialHighlights?.msg)
           self.setList(tourneyList.list)
         } else {
           self.isFailed = true
@@ -118,7 +123,7 @@ export const HomeTourneyListModel = types
 
     fetchRegisteredTourney: flow(function*(lobbyType: number) {
       self.isRegisteredTourneyLoading = true
-      const data = yield self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1)
+      const data = yield self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1)
       if (data?.success) {
         self.isRegisteredTourneyLoading = false
         self.isRegisteredTourneyTimeout = false

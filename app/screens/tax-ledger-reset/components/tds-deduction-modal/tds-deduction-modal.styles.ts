@@ -149,7 +149,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TdsText: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.black272,
+    color: colors.palette.black933,
     marginTop: 24
   },
 

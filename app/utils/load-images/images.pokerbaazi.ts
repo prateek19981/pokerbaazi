@@ -139,6 +139,7 @@ export const images = {
   'logo_pb_blue_white': getSource(require('../../assets/images/others/pb-logo-blue-white.webp')),
   'logo_pb_blue_black': getSource(require('../../assets/images/others/pb-logo-blue-black.webp')),
   'logo_pb_white_white': getSource(require('../../assets/images/others/pb-logo-white-white.webp')),
+  'image_tournament_first_prize': getSource(require('../../assets/images/others/tournament-first-prize-icon.webp')),
 
   // Home Screen
   'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/nps-icon.webp')),

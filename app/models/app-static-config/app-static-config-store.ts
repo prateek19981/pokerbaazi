@@ -62,6 +62,7 @@ import { badBeatCounterConfig } from './bad-beat-counter-config'
 import { gameAllConfig } from './game-all-config'
 import { bottomTabsConfig } from './bottom-tabs-config'
 import { homeMusicConfig } from './static-home-music-config'
+import { tournamentHighlightsConfig } from './static-tournament-highlights-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
@@ -73,6 +74,7 @@ import { ofcRewardsConfig } from './ofc-rewards-config'
 import { appReviewConfig } from './app-review-config'
 import { raiseABugConfig } from './raise-a-bug-config'
 import { splashThePotConfig } from './splash-the-pot-config'
+import { userSegmentConfig } from './user-segment-config'
 import { parseBool } from '@baazi-games/js-common-utils'
 import { rafConfig } from './raf-config'
 
@@ -127,6 +129,7 @@ export const AppStaticConfigData = {
   satelliteDescriptionConfig,
   sessionConfig,
   sitAndGoConfig,
+  tournamentHighlightsConfig,
   snowfallConfig,
   socialMediaConfig,
   specialSeriesConfig,
@@ -149,6 +152,7 @@ export const AppStaticConfigData = {
   raiseABugConfig,
   splashThePotConfig,
   rafConfig,
+  userSegmentConfig,
 }
 
 export enum AppTheme {
@@ -340,6 +344,7 @@ export const AppStaticConfigModel = types
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
+    tournamentHighlightsConfig: types.frozen<any>(AppStaticConfigData.tournamentHighlightsConfig),
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
     socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
@@ -358,7 +363,8 @@ export const AppStaticConfigModel = types
     homeMusicConfig: types.frozen<any>(AppStaticConfigData.homeMusicConfig),
     ofcGameConfig: types.frozen<any>(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen<any>(AppStaticConfigData.ofcRewardsConfig),
-    splashThePotConfig: types.frozen<any>(AppStaticConfigData.splashThePotConfig)
+    splashThePotConfig: types.frozen<any>(AppStaticConfigData.splashThePotConfig),
+    userSegmentConfig: types.frozen<any>(AppStaticConfigData.userSegmentConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
@@ -459,7 +465,7 @@ export const AppStaticConfigModel = types
       return (
         !Device.isFull &&
         Device.isRelease &&
-        satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+        satisfies(semverParse(config.VERSION_ROW)?.version || '', `> ${semverParse(approvedVersion)?.version}`)
       )
     },
     get bannedState() {

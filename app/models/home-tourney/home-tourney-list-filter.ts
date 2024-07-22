@@ -144,10 +144,12 @@ export const HomeTourneyFilterModel = types
       return (
         (self.buyInLow && item.buyIn >= buyInLow.min && item.buyIn <= buyInLow.max) ||
         (self.buyInMid && item.buyIn >= buyInMid.min && item.buyIn <= buyInMid.max) ||
-        (self.buyInHigh && item.buyIn >= buyInHigh.min)
+        (self.buyInHigh && item.buyIn >= buyInHigh.min) ||
+        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
       )
     },
     getSearchFilteredResult(item) {
+      if (!item.tourneyName) return true
       return self.searchText !== '' && item.tourneyName.toLowerCase().includes(self.searchText.toLowerCase())
     },
     get isSearchFilterEnabled() {
@@ -163,7 +165,8 @@ export const HomeTourneyFilterModel = types
         (self.formatTimeBomb && item.timerTournament && !item.parentTournamentId) ||
         (self.formatMultiFlight && item.multiDayType === 2) ||
         (self.formatKnockOut && item.bountyTournament) ||
-        (self.formatWinTheButtons && item.winTheButtons)
+        (self.formatWinTheButtons && item.winTheButtons) ||
+        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
       )
     },
 
@@ -173,14 +176,15 @@ export const HomeTourneyFilterModel = types
         (!isCategorySelected ||
           (self.categoryUpcoming && checkUpcomingTourney(item)) ||
           (self.categoryStarted && item.status === TOURNEY_LIST_STATUS.STARTED) ||
-          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)
+          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED) ||
+          (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
         )
       )
     },
 
     getFeaturedFilteredResult(item) {
       if (self.categoryFeatured) {
-        return item.featured
+        return item.featured || (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
       }
       return true
     },
@@ -198,7 +202,8 @@ export const HomeTourneyFilterModel = types
         (self.gameTypeTexas && item.gameId === 1) ||
         (self.gameTypeTexas && item.gameId === 18) ||
         (self.gameTypePlo && item.gameId === 17) ||
-        (self.gameTypePlo && item.gameId === 2)
+        (self.gameTypePlo && item.gameId === 2) ||
+        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
       )
     },
     get gameTypeCounter() {
@@ -272,7 +277,7 @@ export const HomeTourneyFilterModel = types
         return isAllowed
       })
       self.sortList(filteredList)
-      return (typeof type === 'undefined' || type === TOURNEY_VARIANT.ALL) ? filteredList : filteredList.filter((item) => item.type.includes(type))
+      return (typeof type === 'undefined' || type === TOURNEY_VARIANT.ALL) ? filteredList : filteredList.filter((item) => item.type?.includes(type))
     },
   }))
   .actions((self) => ({

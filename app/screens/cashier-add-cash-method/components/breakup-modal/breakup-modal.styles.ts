@@ -57,7 +57,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
   ModalHeading: {
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black272,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
     fontSize: 18,
     lineHeight: 21,
     textAlign: 'center',

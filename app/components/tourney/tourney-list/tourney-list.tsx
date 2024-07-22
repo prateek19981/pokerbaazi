@@ -26,6 +26,7 @@ import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-co
 import { FILTERS_CONTAINER_HEIGHT } from "../../../screens/home-tourney/home-tourney.styles"
 import { TourneysListProps } from "./tourney-list.props"
 import { makeStyles } from "./tourney-list.styles"
+import { TourneyHighlightItem } from "../tourney-highlights-item"
 
 enum TITLE {
   MY_TOURNEY = -3,
@@ -34,7 +35,8 @@ enum TITLE {
   LATE_REG,
   STARTING_NEXT,
   STARTING_LATER,
-  FINISHED
+  FINISHED,
+  HIGHLIGHTS
 }
 
 const titleDetails = [
@@ -108,7 +110,7 @@ const SngListComponent = observer((props: any) => {
   const { styles, onHeaderPress, colors } = props
   const store = useStores()
 
-  if (store.HomeTourneysListStore.filterDetails.searchText) {
+  if (store.HomeTourneysListStore?.filterDetails?.searchText) {
     return null
   }
 
@@ -172,7 +174,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
-  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
+  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore?.plotlineConfig || {}
   const {
     tournamentListWidgets = [],
     freeRollListWidgets = [],
@@ -197,6 +199,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
 
     const lateReg: any[] = []
+    let highlights: any = null
     const startingNext: any[] = []
     const startingLater: any[] = []
     const finished: any[] = []
@@ -204,6 +207,10 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     tourneyList.forEach((item: { status: number; startTime: number }) => {
       if (item.status === 8) {
         lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
+      }
+
+      if (item.status === 101) {
+        highlights = item
       }
 
       if (item.status === 1 && Date.now() - item.startTime < 7200) {
@@ -226,7 +233,17 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const mergedData: any[] = []
 
+    const { sitAndGoConfig, tournamentHighlightsConfig } = store.AppStaticConfigStore || {}
+
+    if (tournamentHighlightsConfig?.showTournamentHighlights && highlights && (!lateReg.length || !highlights.position)) {
+      mergedData.push({ itemType: TITLE.HIGHLIGHTS , ...highlights })
+    }
+
     if (lateReg.length) {
+      if (tournamentHighlightsConfig?.showTournamentHighlights && highlights && highlights.position) {
+        const highlightIndex = highlights.position - 1
+        lateReg.splice(highlightIndex === -1 ? 0 : highlightIndex, 0, { itemType: TITLE.HIGHLIGHTS, ...highlights })
+      }
       mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
     }
 
@@ -243,7 +260,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
 
     if (tourneyList?.length) {
-      const { sitAndGoConfig } = store.AppStaticConfigStore
       if (
         (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
         (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
@@ -314,7 +330,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   }).current
 
   const HeaderComponent = useMemo(() => {
-    if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
+    if (!store.AppStaticConfigStore?.playStoreHideDetails && banners?.length) {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? (
         <View style={styles.HeaderContainer}>
           <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
@@ -335,20 +351,22 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           colors={colors}
           onHeaderPress={() => {
             trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
-              { screenName: store.NavigationState.currentRouteName }
+              { screenName: store.NavigationState?.currentRouteName }
             )
             navigation.navigate('HomeSitAndGo')
           }}
         />
       )
     } else if (item.itemType === TITLE.MY_TOURNEY) {
-      if (!store.HomeTourneysListStore.filterDetails.searchText) {
+      if (!store.HomeTourneysListStore?.filterDetails?.searchText) {
         return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} />
       } else {
         return null
       }
     } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
+    } else if (item.itemType === TITLE.HIGHLIGHTS) {
+      return <TourneyHighlightItem tourney={item} />
     } else {
       return <SectionTitle title={item.itemType} />
     }
