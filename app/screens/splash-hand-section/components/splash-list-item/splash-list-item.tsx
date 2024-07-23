@@ -1,14 +1,23 @@
-import React, { memo, useRef } from 'react'
-import { useNavigation } from '@react-navigation/native'
-
-import { CustomText, CustomView, CustomTouchableOpacity, IconAvatar, Icon, CustomImage, CustomFastText } from '@components'
-import { DATE_FORMAT, transformDateTime, REDIRECTION_TYPE, generateBranchObjectLink, TRACK_EVENTS, trackEventCleverTap, Device, convertNumberToCommasKLC } from '@utils'
-import { GAME_ID, GameVariantColorPresets, GameVariants, ACTIVE_AVATAR } from '@constants'
 import { getAvatarIcon, getImage } from '@assets'
+
+import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, Icon, IconAvatar } from '@components'
 import { config } from '@config'
-import { useTheme } from '@theme'
+import { ACTIVE_AVATAR, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  Device,
+  generateBranchObjectLink,
+  REDIRECTION_TYPE,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+  transformDateTime
+} from '@utils'
+import React, { memo, useRef } from 'react'
 
 import { parseAPIHandHistory, transformHandHistory } from '../../../../hand-replayer'
 import { PokerModalWinnerPopupUtils } from '../../../poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.utils'
@@ -38,13 +47,23 @@ export interface SplashListItemProps {
   winners: Winner[]
 }
 
+const getBlindsText = (sb: number = 1, bb: number = 1): string => {
+  if (sb && bb) {
+    const smallBlindText = convertNumberToCommasKLC(sb || 1, true, false, false, false)
+    const bigBlindText = convertNumberToCommasKLC(bb || 1, true, false, false, false)
+    return `${smallBlindText}/${bigBlindText}`
+  } else {
+    return '1/1'
+  }
+}
+
 const GameTypeBadge = ({ gameId, styles }) => {
   if (![GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6, GAME_ID.SUPER_HOLD_EM].includes(gameId)) {
     return null
   }
   return (
     <CustomView style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</CustomText>
+      <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</CustomFastText>
     </CustomView>
   )
 }
@@ -54,9 +73,9 @@ const StakesContainer = ({ smallBlind, bigBlind, styles, isBiggestSplash }) => {
     <CustomView style={styles.StakesContainer}>
       <CustomImage source={getImage('image_games_chip')} style={styles.RupeeCoinImage} />
       <CustomView style={styles.StakesTextContainer}>
-        <CustomText style={[styles.StakesText, isBiggestSplash && styles.BiggestSplashStakesText]}>
-          {smallBlind}/{bigBlind}
-        </CustomText>
+        <CustomFastText style={[styles.StakesText, isBiggestSplash && styles.BiggestSplashStakesText]}>
+          {getBlindsText(Number(smallBlind), Number(bigBlind))}
+        </CustomFastText>
       </CustomView>
     </CustomView>
   )
@@ -161,7 +180,9 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
         splashDropped: true,
         megaSplashDropped: isMegaSplash,
         splashAmount: totalSplashAmount,
-        miniGameTypeId: miniGameTypeId
+        miniGameTypeId: miniGameTypeId,
+        smallBlind,
+        bigBlind
       },
       isAPIHandHistory: true,
       gameName: 'ring'
@@ -173,7 +194,7 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
     <CustomView style={[styles.Container, isBiggestSplash && styles.BiggestSplashContainer]}>
       {isBiggestSplash && (
         <CustomView style={styles.BiggestSplashHeadingContainer}>
-          <CustomText style={styles.BiggestSplashHeadingText}>Biggest Splash</CustomText>
+          <CustomFastText style={styles.BiggestSplashHeadingText}>Biggest Splash</CustomFastText>
         </CustomView>
       )}
       <CustomView style={[styles.SplashItemContainer, isBiggestSplash && styles.BiggestSplashItemContainer]}>
@@ -204,13 +225,13 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
             <CustomView style={styles.UserInfoContainer}>
               <CustomView style={styles.UserNameAndMoreContainer}>
                 <CustomView style={styles.UserNameContainer}>
-                  <CustomText
+                  <CustomFastText
                     style={[styles.UserNameText, isBiggestSplash && styles.BiggestSplashUserNameText]}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
                     {userData?.username}
-                  </CustomText>
+                  </CustomFastText>
                 </CustomView>
                 {winners.length > 1 && (
                   <CustomTouchableOpacity
@@ -218,31 +239,31 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
                     style={styles.MorePlayersContainer}
                     onPress={() => onPressShowDistributionModal(winners)}
                   >
-                    <CustomText style={styles.MorePlayerText}>+{`${winners.length - 1}`} more</CustomText>
+                    <CustomFastText style={styles.MorePlayerText}>+{`${winners.length - 1}`} more</CustomFastText>
                   </CustomTouchableOpacity>
                 )}
               </CustomView>
               <CustomView style={styles.HandTimeContainer}>
-                <CustomText style={[styles.HandTimeText, isBiggestSplash && styles.BiggestSplashHandTimeText]}>{finalHandTime}</CustomText>
+                <CustomFastText style={[styles.HandTimeText, isBiggestSplash && styles.BiggestSplashHandTimeText]}>{finalHandTime}</CustomFastText>
               </CustomView>
             </CustomView>
           </CustomView>
           <CustomView style={styles.SplashAmtContainer}>
             <CustomView style={styles.AmtContainer}>
               <CustomImage source={getImage('image_games_tournament_entry')} style={styles.RupeeCoinImage} />
-              <CustomText
+              <CustomFastText
                 style={[
                   isMegaSplash ? styles.MegaSplashAmountText : styles.SplashAmountText,
                   isBiggestSplash && styles.BiggestSplashAmountText
                 ]}
               >
                 {`₹${convertNumberToCommasKLC(totalSplashAmount, false, true, true)}`}
-              </CustomText>
+              </CustomFastText>
             </CustomView>
             <CustomView style={styles.SplashOrMegaSplashContainer}>
-              <CustomText style={[isMegaSplash ? styles.MegaSplashText : styles.SplashText, isBiggestSplash && styles.BiggestSplashText]}>
+              <CustomFastText style={[isMegaSplash ? styles.MegaSplashText : styles.SplashText, isBiggestSplash && styles.BiggestSplashText]}>
                 {isMegaSplash ? 'Mega Splash' : 'Splash'}
-              </CustomText>
+              </CustomFastText>
             </CustomView>
           </CustomView>
         </CustomView>
@@ -256,7 +277,7 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
                     <Icon name={'icon-share'} color={isBiggestSplash ? colors.palette.greyF2 : colors.palette.blue04} size={14} />
                   </CustomView>
                   <CustomView style={styles.ShareTextContainer}>
-                    <CustomText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Share</CustomText>
+                    <CustomFastText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Share</CustomFastText>
                   </CustomView>
                 </CustomView>
                 </CustomTouchableOpacity>
@@ -273,7 +294,7 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
                 </CustomView>
               </CustomView>
               <CustomView style={styles.HandReplayTextContainer}>
-                <CustomText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Replay Hand</CustomText>
+                <CustomFastText style={[styles.ActionItemText, isBiggestSplash && styles.BiggestSplashActionItemText]}>Replay Hand</CustomFastText>
               </CustomView>
             </CustomView>
           </CustomTouchableOpacity>

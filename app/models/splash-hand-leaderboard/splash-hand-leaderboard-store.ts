@@ -26,76 +26,63 @@ interface SplashWinningsItem {
 export const SplashHandLeaderboardModel = types
   .model('SplashHandLeaderboard')
   .props({
-    filterDetails: types.optional(FilterDetail, defaultFilterValues),
+    filterDetails: types.optional(FilterDetail, defaultFilterValues)
   })
   .extend(withRootStore)
   .volatile(() => ({
     globalSplashList: [],
     userSplashList: [],
-    isGlobalSplashListError: false,
-    isGlobalSplashListFetching: false,
-    isUserSplashListError: false,
-    isUserSplashListFetching: false,
+    isGlobalSplashListLoading: false,
+    isUserSplashListLoading: false
   }))
-  .actions(self => ({
+  .actions((self) => ({
     setGlobalSplashList: (list: SplashWinningsItem[]) => {
       self.globalSplashList = list
     },
-
-    clearGlobalSplashList: () => {
-      self.globalSplashList = []
-    },
-
     setUserSplashList: (list: SplashWinningsItem[]) => {
       self.userSplashList = list
     },
-
-    clearUserSplashList: () => {
+    clearList: () => {
       self.userSplashList = []
-    },
-
+      self.globalSplashList = []
+    }
   }))
-  .actions(self => ({
+  .actions((self) => ({
     fetchGlobalSplashList: flow(function* () {
       try {
-        self.isGlobalSplashListFetching = true
+        self.isGlobalSplashListLoading = true
         const result = yield Api.getGlobalSplashWinners(self.filterDetails.getPayload)
         if (result?.msg?.list) {
           self.setGlobalSplashList(result.msg.list)
         }
-        self.globalSplashList.length === 0 ? self.isGlobalSplashListError = true : self.isGlobalSplashListError = false
       } catch (e) {
-        self.isGlobalSplashListError = true
         ErrorHandler.log(`SplashHandLeaderboard::fetchGlobalSplashList - ${e}`)
       }
-      self.isGlobalSplashListFetching = false
+      self.isGlobalSplashListLoading = false
     }),
 
     fetchUserSplashList: flow(function* () {
       try {
-        self.isUserSplashListFetching = true
+        self.isUserSplashListLoading = true
         const result = yield Api.getMySplashWinnings(self.filterDetails.getPayload)
         if (result?.msg?.list) {
           self.setUserSplashList(result.msg.list)
         }
-        self.userSplashList.length === 0 ? self.isUserSplashListError = true : self.isUserSplashListError = false
       } catch (e) {
-        self.isUserSplashListError = true
         ErrorHandler.log(`SplashHandLeaderboard::fetchUserSplashList - ${e}`)
       }
-      self.isUserSplashListFetching = false
+      self.isUserSplashListLoading = false
     }),
 
-    fetchTableSplashStats: flow(function* (payload) {
+    fetchTableSplashStats: flow(function* (payload: any) {
       try {
         const result = yield Api.getTableSplashStats(payload)
-        if (result.kind === API_OK) {
-          return result.msg.list
+        if (result?.kind === API_OK) {
+          return result.msg?.list || []
         }
         return []
       } catch (e) {
         ErrorHandler.log(`SplashHandLeaderboard::fetchTableSplashStats - ${e}`)
       }
     })
-
   }))

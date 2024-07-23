@@ -2,6 +2,9 @@ import { Platform, StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-na
 import { fonts } from '@theme'
 import { Device } from '@utils'
 // TODO: REVISIT THE STYLES
+
+export const SplashItemSize = 140
+
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {

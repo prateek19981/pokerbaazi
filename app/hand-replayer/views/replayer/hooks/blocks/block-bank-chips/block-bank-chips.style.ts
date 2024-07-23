@@ -11,7 +11,7 @@ export const BET_CHIP_AMOUNT_WIDTH = BET_CHIP_WIDTH - CHIP_SIZE
 export const styles = StyleSheet.create({
   TotalPot: {
     textAlign: 'center',
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 12 * Device.tableScale,
     lineHeight: 19 * Device.tableScale,
     color: colors.palette.white,
@@ -25,10 +25,10 @@ export const styles = StyleSheet.create({
 
   SplashPot: {
     textAlign: 'center',
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 12 * Device.tableScale,
     lineHeight: 19 * Device.tableScale,
-    color: colors.palette.white,
+    color: colors.palette.yellowF7,
     position: 'absolute',
     right: (Device.tableWidth / 4) * Device.tableScale,
     top: Device.tableHeight / 2 - 107 * Device.tableScale,
@@ -72,5 +72,5 @@ export const styles = StyleSheet.create({
     borderRadius: BET_CHIP_HEIGHT / 2,
     backgroundColor: colors.palette.black25,
   },
-  
+
 })

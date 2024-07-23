@@ -1,61 +1,70 @@
-import React, { FunctionComponent, useEffect, useRef, RefObject } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-
-import { CustomFlashList, CustomShimmerPlaceholder, CustomView, GenericErrorLottie, LoadProgress } from '@components'
+import { CustomFlashList, CustomShimmerPlaceholder, CustomView, LoadProgress } from '@components'
+import { config } from '@config'
+import { SPLASH_HAND_SECTION_TABS } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { config } from '@config'
-import { images } from '@utils'
-import { translate } from '@translate'
+import { observer } from 'mobx-react-lite'
+import React, { RefObject, useCallback, useEffect, useRef, useState } from 'react'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, View } from 'react-native'
+import { SplashDistributionModalRef } from '../splash-distribution-modal'
 
 import { SplashListItem } from '../splash-list-item'
-import { SplashDistributionModalRef } from '../splash-distribution-modal'
+import { SplashItemSize } from '../splash-list-item/splash-list-item.styles'
 
 import { makeStyles } from './splash-list.styles'
 
-export type SplashListTabType = 'SplashWinners' | 'MyWinnings' | 'FAQs'
 interface SplashListComponentProps {
   splashModalRef: RefObject<SplashDistributionModalRef>
-  tabType: SplashListTabType
+  tabKey: string
   onScrollListener: (e: NativeSyntheticEvent<NativeScrollEvent>) => void
   tabFocused: boolean
 }
 
-const SplashItemSize = 127
+const Loader = () => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+  return config.ENABLE_SHIMMER_PLACEHOLDER
+    ? <CustomShimmerPlaceholder
+      count={7}
+      style={styles.ShimmerPlaceholder}
+      containerStyle={styles.ShimmerPlaceholderContainer}
+      incrementalDelay={0}
+      duration={1500}
+    />
+    : <LoadProgress visible={true} />
+}
 
-export const SplashList: FunctionComponent<SplashListComponentProps> = observer((props) => {
-  const { splashModalRef, tabType, tabFocused, onScrollListener } = props
+export const SplashList = observer((props: SplashListComponentProps) => {
+  const { splashModalRef, tabKey, tabFocused, onScrollListener } = props
   const store = useStores()
 
-  const { isGlobalSplashListError, isGlobalSplashListFetching, isUserSplashListError, isUserSplashListFetching, globalSplashList, userSplashList, filterDetails, fetchGlobalSplashList, fetchUserSplashList } = store.SplashHandLeaderboardStore
+  const { filterDetails } = store.SplashHandLeaderboardStore
 
-  const isFetching = tabType === 'SplashWinners' ? isGlobalSplashListFetching : isUserSplashListFetching
-  const isFailed = tabType === 'SplashWinners' ? isGlobalSplashListError : isUserSplashListError
-  const list = tabType === 'SplashWinners' ? globalSplashList : userSplashList
+  const list = tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey ? store.SplashHandLeaderboardStore.globalSplashList : store.SplashHandLeaderboardStore.userSplashList
+
+  const [isRefreshing, setRefreshing] = useState(false)
+  const [isFetchingData, setFetchingData] = useState(true)
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const Loader = () => (
-    config.ENABLE_SHIMMER_PLACEHOLDER
-      ? <CustomShimmerPlaceholder
-        count={7}
-        style={styles.ShimmerPlaceholder}
-        containerStyle={styles.ShimmerPlaceholderContainer}
-        incrementalDelay={0}
-        duration={1500}
-      />
-      : <LoadProgress visible={true} />
-  )
+  const fetchData = useCallback(async (isRefreshing = false) => {
+    const loaderSetter = isRefreshing ? setRefreshing : setFetchingData
+    loaderSetter(true)
+    const fetchList = tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey
+      ? store.SplashHandLeaderboardStore.fetchGlobalSplashList
+      : store.SplashHandLeaderboardStore.fetchUserSplashList
+    await fetchList()
+    loaderSetter(false)
+  }, [tabKey])
+
+  const onRefresh = useRef(() => {
+    fetchData(true)
+  }).current
 
   useEffect(() => {
     if (tabFocused) {
-      if (tabType === 'SplashWinners') {
-        fetchGlobalSplashList()
-      } else if (tabType === 'MyWinnings') {
-        fetchUserSplashList()
-      }
+      fetchData(false)
     }
   }, [tabFocused, filterDetails.numberOfFilters])
 
@@ -63,8 +72,8 @@ export const SplashList: FunctionComponent<SplashListComponentProps> = observer(
     return (
       <SplashListItem
         onPressShowDistributionModal={splashModalRef.current?.show || (() => {})}
-        isGlobalList={tabType === 'SplashWinners'}
-        isBiggestSplash={tabType === 'SplashWinners' && index === 0}
+        isGlobalList={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey}
+        isBiggestSplash={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey && index === 0}
         handTime={item?.handTime}
         handId={item?.handId}
         miniGameTypeId={item?.miniGameTypeId}
@@ -79,27 +88,28 @@ export const SplashList: FunctionComponent<SplashListComponentProps> = observer(
 
   return (
     <>
-      {isFetching ? (
-        <Loader />
-      ) : isFailed ? (
-        <GenericErrorLottie
-          detail={translate(`emptyStateMessages.noDataFound`)}
-          lottieSource={images['image_no_results']}
-          isLottie={false}
-          isImage={true}
-        />
-      ) : (
-        <View style={styles.Container}>
-          <CustomFlashList
-            data={list}
-            onScroll={onScrollListener}
-            renderItem={renderItem}
-            ListHeaderComponent={() => <CustomView style={styles.Header} />}
-            estimatedItemSize={SplashItemSize}
-            ListFooterComponent={() => <CustomView style={styles.Footer} />}
-          />
-        </View>
-      )}
+      {isFetchingData && !isRefreshing
+        ? <Loader />
+        : (
+          <View style={styles.Container}>
+            <CustomFlashList
+              data={list}
+              onScroll={onScrollListener}
+              renderItem={renderItem}
+              refreshControl={
+                <RefreshControl
+                  onRefresh={onRefresh}
+                  refreshing={isRefreshing}
+                  progressViewOffset={40}
+                />
+              }
+              ListHeaderComponent={() => <CustomView style={styles.Header} />}
+              estimatedItemSize={SplashItemSize}
+              ListFooterComponent={() => <CustomView style={styles.Footer} />}
+            />
+          </View>
+        )
+      }
     </>
   )
 })

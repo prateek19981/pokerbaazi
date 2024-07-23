@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -12,30 +12,32 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
-import { SplashDistributionModal, SplashDistributionModalRef, SplashList, SplashListTabType, SplashThePotFaq } from './components'
+import { SplashDistributionModal, SplashDistributionModalRef, SplashList, SplashThePotFaq } from './components'
 
 import { SplashHandSectionProps } from './splash-hand-section.props'
 import { FILTERS_CONTAINER_HEIGHT, LABEL_FONT_WEIGHT_FOCUSSED, LABEL_FONT_WEIGHT_UNFOCUSSED, makeStyles } from './splash-hand-section.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
-const TABS : {
-  key: string
+interface ISplashTabs {
+  tabKey: string
   name: string
   label: string
-}[] = [
+}
+
+const TABS :ISplashTabs[] = [
   {
-    key: SPLASH_HAND_SECTION_TABS.splashWinners.key,
+    tabKey: SPLASH_HAND_SECTION_TABS.splashWinners.tabKey,
     name: SPLASH_HAND_SECTION_TABS.splashWinners.name,
     label: SPLASH_HAND_SECTION_TABS.splashWinners.label
   },
   {
-    key: SPLASH_HAND_SECTION_TABS.myWinnings.key,
+    tabKey: SPLASH_HAND_SECTION_TABS.myWinnings.tabKey,
     name: SPLASH_HAND_SECTION_TABS.myWinnings.name,
     label: SPLASH_HAND_SECTION_TABS.myWinnings.label
   },
   {
-    key: SPLASH_HAND_SECTION_TABS.faqs.key,
+    tabKey: SPLASH_HAND_SECTION_TABS.faqs.tabKey,
     name: SPLASH_HAND_SECTION_TABS.faqs.name,
     label: SPLASH_HAND_SECTION_TABS.faqs.label
   },
@@ -77,27 +79,22 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
     }
   }).current
 
-  useFocusEffect(
-    useCallback(() => {
-      trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore, { screen_name: 'SplashHandSection' }).then(() => {})
-    }, []),
-  )
+  useFocusEffect(useCallback(() => {
+    trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore, { screen_name: 'SplashHandSection' }).then(() => {})
+  }, []))
 
-  const AnimatedFilters = useMemo(
-    () => (
-      <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
-        <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
-          <FilterButtonsNew
-            filterDetails={filterDetails}
-            showViewAll={false}
-            filters={SPLASH_HAND_FILTERS}
-            eventName={TRACK_EVENTS.STP_GAME_FILTER_CLICKED}
-          />
-        </Animated.View>
-      </View>
-    ),
-    [],
-  )
+  const AnimatedFilters = useMemo(() => (
+    <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
+      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+        <FilterButtonsNew
+          filterDetails={filterDetails}
+          showViewAll={false}
+          filters={SPLASH_HAND_FILTERS}
+          eventName={TRACK_EVENTS.STP_GAME_FILTER_CLICKED}
+        />
+      </Animated.View>
+    </View>
+    ), [])
 
   const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const newScrollYPosition = e?.nativeEvent?.contentOffset?.y
@@ -143,9 +140,9 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
     }
   }, [])
 
-  const renderTab = useRef((tab: { key: string }) => {
-    const isFaqTab = tab.key === 'FAQs'
-    trackEventCleverTap(TRACK_EVENTS.STP_TABS_CLICKED, store.AuthStore, { tab_name: tab.key })
+  const renderTab = useRef((tab: ISplashTabs) => {
+    const isFaqTab = tab.tabKey === SPLASH_HAND_SECTION_TABS.faqs.tabKey
+    trackEventCleverTap(TRACK_EVENTS.STP_TABS_CLICKED, store.AuthStore, { tab_name: tab.name })
     return (props: { navigation: { isFocused: () => boolean } }) => {
       if (props.navigation.isFocused()) {
         !isFaqTab ? showFilters() : hideFilters()
@@ -155,7 +152,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
         return (
           <SplashList
             splashModalRef={splashModalRef}
-            tabType={tab.key as SplashListTabType}
+            tabKey={tab.tabKey}
             onScrollListener={onScrollListener}
             tabFocused={props.navigation.isFocused()}
           />
@@ -164,6 +161,12 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
       return null
     }
   }).current
+
+  useEffect(() => {
+    return () => {
+      store.SplashHandLeaderboardStore.clearList()
+    }
+  }, [])
 
   return (
     <>
@@ -177,21 +180,19 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
             sceneContainerStyle={styles.TabBarSceneContainer}
             initialRouteName={tabName}
           >
-            {TABS.map((tab) => {
-              return (
-                <Tab.Screen
-                  name={tab.name}
-                  key={tab.key}
-                  options={getTabOptions(tab.label)}
-                  listeners={{
-                    tabPress: showFilters,
-                    swipeStart: showFilters,
-                  }}
-                >
-                  {renderTab(tab)}
-                </Tab.Screen>
-              )
-            })}
+            {TABS.map((tab: ISplashTabs) => (
+              <Tab.Screen
+                name={tab.name}
+                key={tab.tabKey}
+                options={getTabOptions(tab.label)}
+                listeners={{
+                  tabPress: showFilters,
+                  swipeStart: showFilters,
+                }}
+              >
+                {renderTab(tab)}
+              </Tab.Screen>
+            ))}
           </Tab.Navigator>
         </View>
       </View>

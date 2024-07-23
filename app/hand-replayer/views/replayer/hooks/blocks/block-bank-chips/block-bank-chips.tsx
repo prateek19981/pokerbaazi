@@ -298,7 +298,7 @@ export interface BlockBankChipsRef {
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
   updateSplashPotAmount: (splashPotAmount: number) => Promise<void>
   reset: (animate: boolean) => Promise<void>
-  resetSplashPotAmount: () => Promise<void>
+  resetSplashPotAmount: () => void
 }
 
 export interface BlockBankChipsProps {
@@ -356,7 +356,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     if(splashPotAmount.current !== splashAmount) {
       setIsSplashAmount(true)
       splashPotAmount.current = splashAmount
-      splashPotRef?.current.setNativeProps({ text: `Splash: ${splashAmount}`})
+      splashPotRef?.current.setNativeProps({ text: ` + Splash: ${splashAmount}`})
     }
   }
 
@@ -556,10 +556,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       await setSplashPotAmount(splashAmount)
     },
 
-    resetSplashPotAmount: async () => {
+    resetSplashPotAmount: () => {
       setIsSplashAmount(false)
       splashPotAmount.current = null
-      await splashPotRef?.current?.setNativeProps({text: ''})
+      splashPotRef?.current?.setNativeProps({text: ''})
     },
 
     collectChips: async (animate = true, chips: any = []) => {

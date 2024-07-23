@@ -9,11 +9,11 @@ import { CustomFastText, CustomText, Icon } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ErrorHandler } from '@services'
 
-export const SplashThePotFaq: React.FunctionComponent<any> = observer(() => {
+export const SplashThePotFaq = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const [activeSections, setActiveSections] = useState([])
+  const [activeSections, setActiveSections] = useState<Array<number>>([])
 
   const faqConfig = store.AppStaticConfigStore?.splashThePotConfig
 

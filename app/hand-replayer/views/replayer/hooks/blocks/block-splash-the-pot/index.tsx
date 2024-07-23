@@ -16,7 +16,7 @@ export const BlockSplashThePot: React.FunctionComponent<BlockSplashThePotProps> 
   const show = (params: ShowSplashParams) => {
     setSplashPotAmount(params.splashDropAmount)
     setIsMegaSplash(params.isMegaSplash)
-    setDisableSplash(false)
+    setDisableSplash(true)
   }
 
   const hide = () => {
