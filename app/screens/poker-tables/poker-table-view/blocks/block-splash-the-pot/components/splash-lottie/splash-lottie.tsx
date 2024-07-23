@@ -42,7 +42,7 @@ const SplashLottieComponent = forwardRef((props: SplashLottieProps, ref: Forward
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (splashData?.animate) {
+  if (splashData?.animate && splashData?.dropAmount) {
     return (
       <Reanimated.View style={[styles.SplashAnimationContainer, splashAnimationStyle]}>
         <SplashThePotAnimationLottie
