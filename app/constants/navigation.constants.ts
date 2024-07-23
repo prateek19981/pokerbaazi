@@ -301,17 +301,17 @@ export const POKER_TV_SERIES_LISTING_TABS = {
 export const SPLASH_HAND_SECTION_TABS = {
   splashWinners: {
     key: 'SplashWinners',
-    name: 'TAB1',
+    name: 'STP-TAB1',
     label: 'Splash Winners',
   },
   myWinnings: {
     key: 'MyWinnings',
-    name: 'TAB2',
+    name: 'STP-TAB2',
     label: 'My Winnings',
   },
   faqs: {
     key: 'FAQs',
-    name: 'TAB3',
+    name: 'STP-TAB3',
     label: 'FAQ’s',
   }
 }

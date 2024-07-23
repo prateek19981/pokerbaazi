@@ -56,7 +56,7 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
       <CustomView style={styles.Container}>
          {winnersData?.map((item, index) => {
            return (
-             <CustomView key={index} style={styles.SplashModalItem}>
+             <CustomView key={index}>
                <CustomView style={styles.UserInfoContainer}>
                  <CustomView style={styles.UserNameIconContainer}>
                    <CustomView style={styles.UserIconContainer}>
@@ -76,7 +76,7 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
                  </CustomView>
                  <CustomView style={styles.SplashAmountContainer}>
                    <CustomImage source={images.image_games_tournament_entry} style={styles.RupeeCoinImage} />
-                   <CustomText style={styles.SplashAmountText}>
+                   <CustomText style={styles.SplashAmountText} numberOfLines={1}>
                      {`₹${convertNumberToCommasKLC(item?.splashAmount || 0, false, true, true)}`}
                    </CustomText>
                  </CustomView>

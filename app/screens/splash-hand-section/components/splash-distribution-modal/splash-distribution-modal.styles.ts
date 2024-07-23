@@ -11,13 +11,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   Container: {
     backgroundColor: colors.palette.white,
-    paddingBottom: 60 + Device.insetBottom / 2
+    paddingBottom: 30 + Device.insetBottom / 2
   } as ViewStyle,
 
-  SplashModalItem: {} as ViewStyle,
-
   HeaderContainer: {
-    height: 60,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
     backgroundColor: colors.palette.grayF6,
@@ -26,10 +23,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   TitleContainer: {
-    height: 50,
-    width: 150,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginVertical: 20,
   } as ViewStyle,
 
   TitleText: {
@@ -40,8 +36,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   UserInfoContainer: {
     marginHorizontal: 20,
-    marginVertical: 10,
-    height: 50,
+    marginVertical: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
@@ -50,8 +45,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   UserNameIconContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    left: 0,
-    width: 250
   } as ViewStyle,
 
   UserIconContainer: {
@@ -65,9 +58,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   UserNameContainer: {
-    height: 30,
     justifyContent: 'center',
-    paddingLeft: 5
+    marginLeft: 8,
   } as ViewStyle,
 
   UserNameText: {
@@ -77,12 +69,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as TextStyle,
 
   SplashAmountContainer: {
-    height: 30,
-    width: 80,
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
-    paddingLeft: 10
+    flex: 1
   } as ViewStyle,
 
   RupeeCoinImage: {
@@ -98,8 +88,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as TextStyle,
 
   LineBreakContainer: {
-    height: 0.5,
-    width: 340,
+    height: 0.7,
     marginHorizontal: 20,
     backgroundColor: colors.palette.greyE9E
   } as ViewStyle
