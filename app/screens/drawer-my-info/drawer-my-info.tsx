@@ -610,7 +610,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     resetTimer={resetTimer}
                     isIncorrectOtp={otpError}
                     onOTPSubmit={async (otp, emailOtp) => {
-                      const resp = await store.UserStore.updateProfileDetails({ mobile: newMobile, otp, email_otp: emailOtp })
+                      const resp = await store.UserStore.updateProfileDetails({ mobile: newMobile, otp,  ...(isEmailVerified && { email_otp: emailOtp }) })
                       if (resp !== null) {
                         store.OtpStore.toggleOTPDialog(screenId, false)
                         setIsUpdatingPhoneNumber(false)
