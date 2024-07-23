@@ -202,15 +202,13 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
           <GameTypeBadge gameId={miniGameTypeId} styles={styles} />
           <StakesContainer smallBlind={smallBlind} bigBlind={bigBlind} styles={styles} isBiggestSplash={isBiggestSplash} />
         </CustomView>
-        <CustomView>
-          <CustomFastText
-            style={[styles.DashedText, isBiggestSplash && styles.BiggestSplashDashText]}
-            numberOfLines={1}
-            ellipsizeMode={'clip'}
-          >
-            {dashText}
-          </CustomFastText>
-        </CustomView>
+        <CustomFastText
+          style={[styles.DashedText, isBiggestSplash && styles.BiggestSplashDashText]}
+          numberOfLines={1}
+          ellipsizeMode={'clip'}
+        >
+          {dashText}
+        </CustomFastText>
         <CustomView style={styles.SplashInfoContainer}>
           <CustomView style={styles.UserIconAndInfoContainer}>
             <CustomView style={styles.UserIconContainer}>

@@ -55,7 +55,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     GameTagAndStakeContainer: {
-      marginVertical: 12,
+      marginTop: 12,
       marginHorizontal: 16,
       flexDirection: "row",
       justifyContent: "space-between",
@@ -119,7 +119,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     DashedText: {
       color: colors.palette.greyD0,
       marginHorizontal: 16,
-      lineHeight: 8,
+      marginTop: 4,
     } as TextStyle,
 
     VerticalDash: {
