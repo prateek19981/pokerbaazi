@@ -6,7 +6,7 @@ import { config } from '@config'
 import { StoreRef } from '@models'
 import { ErrorHandler } from '@services'
 import { colors } from '@theme'
-import { addCommasToNumber, AudioPlayer, SoundType } from '@utils'
+import { addCommasToNumber, AppHaptics, AudioPlayer, SoundType } from '@utils'
 import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Reanimated, {
@@ -99,7 +99,12 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
     clearTimeout(timeoutRef.amountVisible)
     clearTimeout(timeoutRef.sound)
     timeoutRef.amountVisible =  setTimeout(()=> setIsAmountVisible(true), animationDuration)
-    timeoutRef.sound = setTimeout(() => play(isMegaSplash ? 'splashMegaLottie' : 'splashNormalLottie', true), SECOND_IN_MS)
+    timeoutRef.sound = setTimeout(() => {
+      if (table.canVibrate && !StoreRef.store.isAppMinimized) {
+        AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+      }
+      play(isMegaSplash ? 'splashMegaLottie' : 'splashNormalLottie', true)
+    }, SECOND_IN_MS)
   }, [isMegaSplash])
 
   const onLottieFinished = useRef((isCancelled: boolean) => {

@@ -27,11 +27,9 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
   const [isVisible, setVisible] = useState(show)
 
   useEffect(() => {
-    (async () => {
-      if (store.PokerTables.isVibrationSelected) {
-        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-      }
-    })()
+    if (store.PokerTables.isVibrationSelected) {
+      AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
+    }
   }, [])
 
   useEffect(() => {
