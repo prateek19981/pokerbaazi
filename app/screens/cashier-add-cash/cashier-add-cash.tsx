@@ -35,9 +35,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [fetchingDepositLimits, setFetchingDepositLimits] = useState(false)
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
-  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits } = store.PaymentStore
-  const { personalInformation, isUpdatingProfileDetails, isKycDone } = store.UserStore
+  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits,getAddCashAmountSuggestions } = store.PaymentStore
+  const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData } = store.UserStore
   const { originalStore } = store.ResponsibleGamingStore.DepositLimitStore
+  const {getPromoCodes } = store.PromoCardStore
+  const {getCashierData}=store.CashierStore
 
   const { available, availableCount, typeAmount, typeCount } = depositLimits
 
@@ -77,10 +79,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
-      await store.UserStore.getCashierRelatedData()
-      await store.CashierStore.getCashierData()
-      await store.PaymentStore.getAddCashAmountSuggestions()
-      await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
+      const promise = [ getCashierRelatedData(),getCashierData(),getAddCashAmountSuggestions(),getPromoCodes(ScreenId, 'all', true)]
+      await Promise.all(promise)
       setLoadingStatus(false)
     })()
   }, [])
