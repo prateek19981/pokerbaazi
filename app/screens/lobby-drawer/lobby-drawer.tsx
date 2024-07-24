@@ -35,6 +35,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { missionsCount, activeMissions } = store.MissionsStore
   const { isMissionAssignedInLifetime } = activeMissions || {}
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
+  const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
 
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
@@ -226,6 +227,19 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             >
               <Icon name={'cash-leaderboard-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Cash Leaderboards</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && isSplashEnabled && (
+            <CustomTouchableOpacity
+              testID="lobby-drawer-splash-winners"
+              style={styles.Button}
+              onPress={() => {
+                trackEventCleverTap(TRACK_EVENTS.STP_WINNERS_CLICKED, store.AuthStore, { via: 'lobby' }, true)
+                onPressNavigateToScreen('SplashHandSection', { goBackRoute: null, goBackRouteParams: null })
+              }}
+            >
+              <Icon name={'treasure-rupee'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Splash Winners</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && showTournamentLeaderboard && (

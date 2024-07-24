@@ -121,6 +121,7 @@ const SPLASH_THE_POT_EVENTS = {
   STP_REPLAYER_CLICKED: 'stp_replayer_clicked',
   STP_FAQ_CLICKED: 'stp_faq_clicked',
   STP_OTHER_TABLE_NUDGE_CLICK: 'stp_other_table_nudge_click',
+  STP_WINNERS_CLICKED: 'splash_winners_clicked',
 }
 
 export const TRACK_EVENTS = {
