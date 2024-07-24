@@ -5,7 +5,7 @@ import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { makeStyles } from './splash-the-pot-faq.styles'
 import { View, ScrollView } from 'react-native'
-import { CustomFastText, CustomText, Icon } from '@components'
+import { CustomFastText, CustomText, Icon, CustomYoutubeIframe } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ErrorHandler } from '@services'
 
@@ -16,6 +16,9 @@ export const SplashThePotFaq = observer(() => {
   const [activeSections, setActiveSections] = useState<Array<number>>([])
 
   const faqConfig = store.AppStaticConfigStore?.splashThePotConfig
+
+  const videoId = faqConfig.faqVideoId
+  const title = 'SplashThePOT'
 
   const renderHeader = useCallback((section:ObjectType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === faqConfig?.faqs?.length - 1 ? 0 : 1
@@ -59,6 +62,14 @@ export const SplashThePotFaq = observer(() => {
   return (
     <>
       <ScrollView style={styles.FAQContainer} showsVerticalScrollIndicator={false}>
+        {videoId && (
+          <CustomYoutubeIframe
+            title={title}
+            videoId={videoId}
+            play={true}
+            mute={true}
+          />
+        )}
         <View style={styles.TitleContainer}>
           <CustomText style={styles.TitleText}>Frequently Asked Questions</CustomText>
         </View>
@@ -75,5 +86,4 @@ export const SplashThePotFaq = observer(() => {
       </ScrollView>
     </>
   )
-
 })

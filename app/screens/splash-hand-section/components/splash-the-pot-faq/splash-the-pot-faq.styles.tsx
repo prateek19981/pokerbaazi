@@ -1,13 +1,12 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
-// TODO: REVISIT STYLES
-
 export const makeStyles = (colors: any) => StyleSheet.create({
   FAQContainer: {
     backgroundColor: colors.palette.white,
     marginHorizontal: 16,
     marginTop: 20,
+    marginBottom: 30,
   } as ViewStyle,
 
   SectionContainerStyle: {
@@ -17,7 +16,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TitleContainer: {
     marginLeft: 10,
     marginBotton: 100,
-    height: 30
+    paddingBottom: 10
   } as ViewStyle,
 
   TitleText: {
@@ -58,5 +57,4 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     color: colors.palette.black80,
     fontSize: 14,
   },
-
 })

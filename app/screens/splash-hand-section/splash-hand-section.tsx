@@ -54,7 +54,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
 
   const splashModalRef = useRef<SplashDistributionModalRef>(null)
 
-  const translateY = useRef(new Animated.Value(0)).current
+  const translateY = useRef(new Animated.Value(tabName === SPLASH_HAND_SECTION_TABS.faqs.name ? FILTERS_CONTAINER_HEIGHT: 0)).current
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
 
@@ -185,10 +185,6 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
                 name={tab.name}
                 key={tab.tabKey}
                 options={getTabOptions(tab.label)}
-                listeners={{
-                  tabPress: showFilters,
-                  swipeStart: showFilters,
-                }}
               >
                 {renderTab(tab)}
               </Tab.Screen>

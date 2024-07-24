@@ -38,8 +38,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     fontStyle: 'normal',
-    lineHeight: 16,
-    letterSpacing: 0.056,
   } as TextStyle,
 
   ListContainer: {

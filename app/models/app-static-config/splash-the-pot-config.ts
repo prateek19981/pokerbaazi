@@ -2,6 +2,7 @@ export const splashThePotConfig = {
   isSplashEnabled: true,
   splashThePotMaxInfoSheetCount: 3,
   megaSplashNotificationThresholdBB: 100,
+  faqVideoId: 'QhnRM1hjfJc',
   faqs: [
     {
       id: 1,
