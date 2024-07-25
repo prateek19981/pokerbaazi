@@ -514,7 +514,6 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
   }
 
   const { userSeats, userSeatId } = getUserSeats(handHistory.playerDetails, username)
-  console.log(JSON.stringify(events))
   return {
     events,
     handId,

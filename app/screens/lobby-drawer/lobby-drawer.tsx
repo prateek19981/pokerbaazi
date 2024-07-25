@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomLottieView, CustomView } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView } from '@components'
 import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -26,7 +26,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const drawerRef = useRef(null)
+  const drawerRef = useRef<any>(null)
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
@@ -42,7 +42,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   }).current
 
   const closeDrawer = useRef(() => {
-    drawerRef?.current.hide()
+    drawerRef.current?.hide()
   }).current
 
   const onPressLogout = useRef(() => {
@@ -53,16 +53,9 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
 
   const handleEditIconPress = useRef(() => navigation.navigate('DrawerMyInfo')).current
 
-  const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
+  const onPressNavigateToScreen = useRef((screen: string, params = {}) => {
     closeDrawer()
-    trackEventCleverTap(
-      TRACK_EVENTS.DRAWER_OPTION_CLICKED,
-      store.AuthStore,
-      {
-        screen
-      },
-      true
-    )
+    trackEventCleverTap(TRACK_EVENTS.DRAWER_OPTION_CLICKED, store.AuthStore, { screen }, true)
     screen && navigation.navigate(screen, params)
   }).current
 
