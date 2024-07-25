@@ -66,6 +66,9 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
     get() = getDefaultReactHost(applicationContext, reactNativeHost)
 
   override fun onCreate() {
+    // To enable branch logging uncomment this
+    // RNBranchModule.enableLogging();
+
     ActivityLifecycleCallback.register(this)
     super.onCreate()
     AppPerformanceModule.startAppLoadTrace()

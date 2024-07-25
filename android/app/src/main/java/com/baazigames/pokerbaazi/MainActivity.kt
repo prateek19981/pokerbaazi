@@ -25,6 +25,11 @@ import kotlin.math.abs
 
 class MainActivity : ReactActivity() {
 
+  companion object {
+    const val POKER_BAAZI_URL = "https://www.pokerbaazi.com/"
+    const val POKER_BAAZI_HOST = "www.pokerbaazi.com"
+  }
+
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule
    * rendering of the component.
@@ -39,8 +44,37 @@ class MainActivity : ReactActivity() {
     return ReactActivityDelegateWrapper(this, DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled))
   }
 
+  private fun clearIntent(intent: Intent?){
+    if(intent != null && intent.data != null){
+      val dataURI = intent.data
+      // To show branch related logs
+      // Log.d(TAG, "clearIntent: " + dataURI)
+      // Log.d(TAG, "is full URL ")
+      // Log.d(TAG, " is root domain " + dataURI.path)
+      // Log.d(TAG, "onCreate: " + intent?.data)
+      // Log.d(TAG, "onStart: called")
+      // Log.d(TAG, "onStart: " + intent?.data)
+      // Log.d(TAG, "onNewIntent: base called " + intent)
+      // Log.d(TAG, "Ignoring URL: ${intent.data}")
+      // Log.d(TAG, "onNewIntent: " + intent?.data)
+      if(dataURI != null && dataURI.host == POKER_BAAZI_HOST){
+        if(dataURI.path.isNullOrEmpty() || dataURI.path == "/"){
+          setIntent(null)
+        }
+        else {
+          // do nothing
+        }
+      }
+      // Do nothing
+    }
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(null)
+    val intent: Intent? = intent
+
+    clearIntent(intent)
+
     when (BuildConfig.APP_TYPE) {
       "free" -> RNBootSplash.init(R.drawable.bootsplash_free, this)
       else -> RNBootSplash.init(R.drawable.bootsplash, this)
@@ -58,13 +92,19 @@ class MainActivity : ReactActivity() {
   // Override onStart, onNewIntent:
   override fun onStart() {
     super.onStart()
-    RNBranchModule.initSession(intent.data, this)
+
+    RNBranchModule.initSession(intent?.data, this)
   }
 
   override fun onNewIntent(intent: Intent?) {
     super.onNewIntent(intent)
-    this.intent = intent
-    RNBranchModule.reInitSession(this)
+    if (intent != null && intent.data?.toString() == POKER_BAAZI_URL) {
+      return // Exit early without updating the intent
+    }
+    setIntent(intent)
+    if (intent != null && intent.hasExtra("branch_force_new_session") && intent.getBooleanExtra("branch_force_new_session",false)) {
+      RNBranchModule.reInitSession(this)
+    }
   }
 
   override fun onDestroy() {
