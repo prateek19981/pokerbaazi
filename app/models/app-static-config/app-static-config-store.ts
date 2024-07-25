@@ -161,131 +161,24 @@ const staticConfigActions = (self) => ({
 
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
+
       if (data) {
+        Object.keys(data).forEach((configKey) => {
 
-        self.moreConfig = data.moreConfig || AppStaticConfigData.moreConfig
-        self.bottomTabsConfig = data.bottomTabsConfig || AppStaticConfigData.bottomTabsConfig
-        self.homeFaqConfig = data.homeFaqConfig || AppStaticConfigData.homeFaqConfig
-        self.supportConfig = data.supportConfig || AppStaticConfigData.supportConfig
-        self.appInboxConfig = data.appInboxConfig || AppStaticConfigData.appInboxConfig
-
-        if (data.appReviewConfig) self.appReviewConfig = data.appReviewConfig
-
-        if (data.sessionConfig) self.sessionConfig = data.sessionConfig
-
-        if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
-
-        if (data.chatConfig) self.chatConfig = data.chatConfig
-
-        if (data.cashierConfig) self.cashierConfig = data.cashierConfig
-
-        if (data.kycConfig) self.kycConfig = data.kycConfig
-
-        if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
-
-        if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
-
-        if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
-
-        if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
-
-        if (data.loaderConfig) self.loaderConfig = data.loaderConfig
-
-        if (data.fastGameConfig) self.fastGameConfig = data.fastGameConfig
-
-        if (data.tournamentConfig) self.tournamentConfig = data.tournamentConfig
-
-        if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
-
-        if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
-
-        if (data.sitAndGoConfig) self.sitAndGoConfig = data.sitAndGoConfig
-
-        if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
-
-        if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
-
-        if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
-
-        if (data.learnVideoConfig) self.learnVideoConfig = data.learnVideoConfig
-
-        if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
-
-        if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
-
-        if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
-
-        if (data.tutorialEnableConfig) self.tutorialEnableConfig = data.tutorialEnableConfig
-
-        if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
-
-        if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
-
-        if (data.emojiConfig) self.emojiConfig = data.emojiConfig
-
-        if (data.throwableConfig) self.throwableConfig = data.throwableConfig
-
-        if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
-
-        if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
-
-        if (data.specialSeriesConfig) self.specialSeriesConfig = data.specialSeriesConfig
-
-        if (data.handReplayerConfig) self.handReplayerConfig = data.handReplayerConfig
-
-        if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
-
-        if (data.gameSettingsConfig) self.gameSettingsConfig = data.gameSettingsConfig
-
-        if (data.missionsConfig) self.missionsConfig = data.missionsConfig
-
-        if (data.ngeEnvConfig) self.ngeEnvConfig = data.ngeEnvConfig
-
-        if (data.joinWaitListConfig) self.joinWaitListConfig = data.joinWaitListConfig
-
-        if (data.superHoldemGameConfig) self.superHoldemGameConfig = data.superHoldemGameConfig
-
-        if (data.gameTableConfig) self.gameTableConfig = data.gameTableConfig
-
-        if (data.highlightCardsConfig) self.highlightCardsConfig = data.highlightCardsConfig
-
-        if (data.plotlineConfig) self.plotlineConfig = data.plotlineConfig
-
-        if (data.pokerRushConfig) self.pokerRushConfig = data.pokerRushConfig
-
-        if (data.badBeatCounterConfig) self.badBeatCounterConfig = data.badBeatCounterConfig
-
-        if (data.gameAllConfig) self.gameAllConfig = data.gameAllConfig
-
-        if (data.pokerTvConfig) self.pokerTvConfig = data.pokerTvConfig
-
-        if (data.facebookPictureConfig) self.facebookPictureConfig = data.facebookPictureConfig
-
-        if (data.homeMusicConfig) self.homeMusicConfig = data.homeMusicConfig
-
-        if (data.ofcGameConfig) self.ofcGameConfig = data.ofcGameConfig
-
-        if (data.ofcRewardsConfig) self.ofcRewardsConfig = data.ofcRewardsConfig
-
-        if (data.raiseABugConfig) self.raiseABugConfig = data.raiseABugConfig
-
-        if (data.splashThePotConfig) self.splashThePotConfig = data.splashThePotConfig
-
-        const homeConfig = data.homeConfig
-
-        if (homeConfig?.sections) {
-          const sections = [...homeConfig.sections].map((section) => {
-            return section
-          })
-          if (self.leaderboardConfig.showBannerOnHome) {
-            sections.push({
-              order: self.leaderboardConfig.homeBannerOrder,
-              key: self.leaderboardConfig.key,
-            })
+          if (configKey === 'homeConfig') {
+            const homeConfig = {...(self[configKey] || {}), ...(data[configKey] || {})}
+            if (homeConfig.sections) {
+              const sections = [...homeConfig.sections].map((section) => section)
+              if (self.leaderboardConfig.showBannerOnHome) {
+                sections.push({ order: self.leaderboardConfig.homeBannerOrder, key: self.leaderboardConfig.key })
+              }
+              sections.sort((a, b) => a.order - b.order)
+              self.homeConfig = { ...homeConfig, sections }
+            }
+          } else {
+            self[configKey] = {...(self[configKey] || {}), ...(data[configKey] || {})}
           }
-          sections.sort((a, b) => a.order - b.order)
-          self.homeConfig = { ...homeConfig, sections }
-        }
+        })
       }
     } catch (err) {
       ErrorHandler.log(`Fetch static app config: ${err}`)
