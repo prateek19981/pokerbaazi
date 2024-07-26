@@ -28,13 +28,15 @@ import { styles } from './poker-table-main.styles'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
-  const isTutorial = props?.route?.params?.openTableIds?.[0]?.showTutorial || false
   const hideHandHistoryModal = props?.route?.params?.hideHandHistoryModal ?? false
 
-  const store = useStores()
-  const userId = store.AuthStore.userId
-  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const navigation = useNavigation()
+  const store = useStores()
+
+  const userId = store.AuthStore.userId
+  const isTutorial = store.PokerTables.isTutorialActive
+  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
+
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
@@ -111,7 +113,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onBlockerButtonPress = useRef(() => {
     const activeTable = store.PokerTables?.activeTable
-    if (isTutorial) {
+    if (store.PokerTables.isTutorialActive) {
       store.AppStateStore.setTutorialCompleted(false)
       activeTable.setTableExiting(true)
       store.PokerTables.exitTable(activeTable, false)
@@ -286,7 +288,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePrivateGames')
         } else if (gameState?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
-        } else if (isTutorial) {
+        } else if (store.PokerTables.isTutorialActive) {
           table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
         }
         else {
@@ -344,9 +346,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const activeTable = store.PokerTables.activeTable
 
-    if (isTutorial && activeTable?.showingBlocker) {
+    if (store.PokerTables.isTutorialActive && activeTable?.showingBlocker) {
       blockerRef.current?.show('Initializing...')
-    } else if (isTutorial && !activeTable?.showingBlocker) {
+    } else if (store.PokerTables.isTutorialActive && !activeTable?.showingBlocker) {
       blockerRef.current?.hide()
     }
   }, [store.PokerTables.activeTable?.showingBlocker])
@@ -360,10 +362,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const TabsComponent = useMemo(() => {
-    return !isTutorial ? (
-      <TableTabs ref={sharedComponents.componentsRef.tableTabs} onJoinSimilarPress={handleJoinSimilarTable} handleOpenTable={handleOpenTable} />
-    ) : null
-  }, [isTutorial])
+    return <TableTabs ref={sharedComponents.componentsRef.tableTabs} onJoinSimilarPress={handleJoinSimilarTable} handleOpenTable={handleOpenTable} />
+  }, [])
 
   const tables = useMemo(() => {
     if(store.PokerTables.openTables.length) {

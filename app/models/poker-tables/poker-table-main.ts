@@ -482,6 +482,10 @@ const pokerTableMainViews = (self: ObjectType) => ({
   get isChatMuteAll() {
     return self.pokerTableSettings.chatSettings?.muteAll
   },
+
+  get isTutorialActive() {
+    return !!self.openTables.find((table: PokerTableView) => table.isTutorial)
+  },
 })
 
 const pokerTableMainProps = {
