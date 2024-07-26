@@ -2,12 +2,12 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, SwipeModal } from '@components'
-import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './banned-state-dialog.styles'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
+import { getImage } from '@assets'
 
 interface BannedStateDialogProps {
   isVisible: boolean
