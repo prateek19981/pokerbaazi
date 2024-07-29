@@ -217,7 +217,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
   }, [table, leaderboardData])
 
   return useMemo(() => {
-    if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable) {
+    if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isPrivateTable) {
       return null
     } else {
       return (

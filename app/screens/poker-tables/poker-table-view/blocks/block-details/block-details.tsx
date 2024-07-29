@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { CustomFastText } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
-import { GameVariants } from '@constants'
+import { GameVariants, LOBBY_ID } from '@constants'
 
 import { TableRankAndPaidPlaces, TableRankAndPaidPlacesRef } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
@@ -72,7 +72,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       }
     },
 
-    showLeaderboardData: rankAndPaidPlacesRef.current?.showLeaderboardData,
+    showLeaderboardData: rankAndPaidPlacesRef?.current?.showLeaderboardData,
 
   }))
 
@@ -81,7 +81,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       <>
         {gameName ? <CustomFastText style={styles.TableName}>{gameName}</CustomFastText> : null}
         {gameInfo ? <CustomFastText style={styles.TableName}>{gameInfo}</CustomFastText> : null}
-        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
+        {table?.lobbyId !== LOBBY_ID.PRIVATE_TABLE? <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} /> : null}
         {timerInfo ? <CustomFastText style={styles.TableName}>{timerInfo}</CustomFastText> : null}
       </>
     </View>
