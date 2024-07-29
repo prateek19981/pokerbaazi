@@ -73,7 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     AbsoluteCenter: {
       justifyContent: 'center',
       alignItems: 'center',
-      zIndex: 2,
+      zIndex:112,
       position: 'absolute',
       left: 0,
       right: 0,
