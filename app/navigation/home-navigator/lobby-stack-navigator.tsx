@@ -121,7 +121,6 @@ const AppModals = observer(() => {
             <BannerModal />
             <BonusModal/>
             <PersonalisedTargetsBottomModal />
-            <UsernameUpdateModal />
             <UsernameUpdateConfirmationModal/>
             <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
             <OGEAuthorization />
@@ -136,6 +135,7 @@ const AppModals = observer(() => {
             <TdsDeductionModal />
             <ActiveTableBadge/>
             <Screens.LobbyDrawer />
+            <UsernameUpdateModal />
           </>
         ) : null
       }
