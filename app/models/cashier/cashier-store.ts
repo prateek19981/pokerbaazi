@@ -261,7 +261,7 @@ export const CashierModel = types
       const payload = [{ key: 'balance_types', value: 'practice,real' }]
       const data = yield Api.getCashierBalancesV2(payload)
       const { practice, real } = data?.msg || {}
-      return { balance: real?.totalBalance || undefined, practiceBalance: practice?.total || undefined }
+      return { balance: real?.totalBalance || 0, practiceBalance: practice?.total || 0 }
     }),
 
     getCashierData: flow(function* (recalculateCoinCriteria = false, showFailedError = true) {
