@@ -35,7 +35,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const { twoStepStatus, otpError } = store.TwoFactorVerificationStore
   const { passwordStatus } = store.ChangePasswordStore
   const { hasUserEnrolledForBiometrics, isBiometricsEnabled } = store.BiometricsStore
-  const { segmentKey } = store.AppConfigStore.userCurrentSegment
+  const userConfigSegment = store.AppConfigStore.userConfigSegment
 
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -127,10 +127,10 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   }, [])
 
   useEffect(() => {
-    if (segmentKey === REVIEW_POKER_SEGMENT) {
+    if (userConfigSegment === REVIEW_POKER_SEGMENT) {
       AppReview.reviewApp(APP_REVIEW_MODULES.ACCOUNT_SECURITY)
     }
-  }, [segmentKey])
+  }, [userConfigSegment])
 
   return (
     <View style={styles.Container}>

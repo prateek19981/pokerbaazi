@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, CleverTap, ErrorHandler } from '@services'
 import { Device, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
-import { CustomImagePreload, CustomImageSource } from '@components'
+import { CustomImagePreload } from '@components'
 import { withRootStore } from '../extensions'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
@@ -170,22 +170,16 @@ const appStaticActions = (self: any) => ({
     }
   }),
 
-  updateUserSegment: (userSegment:any) => {
+  updateUserConfigSegment: (userSegment: string) => {
     const configName = userSegment || DEFAULT_SEGMENT_KEY
-    self.userCurrentSegment = { segmentKey: configName }
+    self.userConfigSegment = configName
     CleverTap.profileSet({ configName })
   },
 
-})
-
-const appStaticViews = (self: any) => ({
-  get userSegmentKey() {
-    if (typeof self.userCurrentSegment?.segmentKey === 'string') {
-      return self.userCurrentSegment.segmentKey
-    } else {
-      return ''
-    }
+  updateUserBannerSegment: (userSegment: string) => {
+    self.userBannerSegment =  userSegment || DEFAULT_SEGMENT_KEY
   },
+
 })
 
 export const AppConfigData = {
@@ -268,10 +262,10 @@ export const AppConfigModel = types
     appAllGamesFree: types.maybe(types.frozen()),
     npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
-    userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
+    userConfigSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
+    userBannerSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
   })
   .actions(appStaticActions)
-  .views(appStaticViews)
   .extend(withRootStore)
   .volatile(() => ({
     displaySegments: [],

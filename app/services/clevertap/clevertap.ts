@@ -54,12 +54,13 @@ export const CleverTap = {
       CleverTapService.getAllDisplayUnits((error, response: any) => {
         const data = response?.[0]
         if (data) {
-          const clevertapUserSegment = data.custom_kv?.USER_SEGMENT_ID
+          const cleverTapUserConfigSegment = data.custom_kv?.USER_CONFIG_SEGMENT_ID || data.custom_kv?.USER_SEGMENT_ID
+          const cleverTapUserBannerSegment = data.custom_kv?.USER_BANNER_SEGMENT_ID || data.custom_kv?.USER_SEGMENT_ID
           const displayUnitId = data.wzrk_id
           CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
-          resolve(clevertapUserSegment)
+          resolve({ cleverTapUserConfigSegment, cleverTapUserBannerSegment })
         } else {
-          resolve(error)
+          resolve({})
         }
       })
     })

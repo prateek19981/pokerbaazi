@@ -220,17 +220,30 @@ const staticConfigActions = (self) => ({
 
       if (Device.isFull) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-        const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
-        const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
-        Logger.info(JSON.stringify({ localUserSegment, cleverTapUserSegment, finalUserSegment }, null, 2))
-        self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
-        if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedConfig !== finalUserSegment || force)) {
-          self.lastFetchedConfig = finalUserSegment
-          yield Promise.all([
-            new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
-            new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve)),
-          ])
+        const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = yield CleverTap.getCTUserSegment() || {}
+        const finalUserConfigSegment = forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userConfigSegment
+        const finalUserBannerSegment = forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userBannerSegment
+        Logger.info(JSON.stringify({ localUserSegment, cleverTapUserConfigSegment, cleverTapUserBannerSegment, finalUserConfigSegment, finalUserBannerSegment }, null, 2))
+
+        self.rootStore.AppConfigStore.updateUserConfigSegment(finalUserConfigSegment)
+        self.rootStore.AppConfigStore.updateUserBannerSegment(finalUserBannerSegment)
+
+        const requests: Promise<any>[] = []
+
+        if (finalUserConfigSegment && finalUserConfigSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedConfigSegment !== finalUserConfigSegment || force)) {
+          self.lastFetchedConfigSegment = finalUserConfigSegment
+          requests.push(new Promise((resolve) => self.fetchConfig(finalUserConfigSegment).then(resolve)))
         }
+
+        if (finalUserBannerSegment && finalUserBannerSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedBannerSegment !== finalUserBannerSegment || force)) {
+          self.lastFetchedBannerSegment = finalUserBannerSegment
+          requests.push(new Promise((resolve) => self.fetchConfig(finalUserBannerSegment).then(resolve)))
+        }
+
+        if(requests.length) {
+          yield Promise.all(requests)
+        }
+
       }
       self.fullHomeConfig = {
         homeConfig: { ...self.baseHomeConfig.homeConfig, ...self.homeConfig },
@@ -346,7 +359,8 @@ export const AppStaticConfigModel = types
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
-    lastFetchedConfig: '',
+    lastFetchedConfigSegment: '',
+    lastFetchedBannerSegment: '',
   }))
   .extend(withRootStore)
   .actions(staticConfigActions)

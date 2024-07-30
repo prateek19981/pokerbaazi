@@ -77,7 +77,7 @@ export const AppDebug = observer(() => {
 
   const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
-  const { displaySegments, userCurrentSegment } = store.AppConfigStore
+  const { displaySegments, userConfigSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -475,9 +475,9 @@ export const AppDebug = observer(() => {
 
   const segmentItems = useMemo(() => {
     const segmentsItemsData = [{
-      key: `${userCurrentSegment.segmentKey}`,
+      key: `${userConfigSegment}`,
       type: 'custom',
-      title: `User Segment Key - ${userCurrentSegment.segmentKey}`,
+      title: `User Segment Key - ${userConfigSegment}`,
       subTitle: '',
       onPress: () => store.AppConfigStore.fetchAllSegments()
     },
@@ -501,7 +501,7 @@ export const AppDebug = observer(() => {
       })
     })
     return segmentsItemsData
-  }, [displaySegments, userCurrentSegment, nativeData])
+  }, [displaySegments, userConfigSegment, nativeData])
 
   const handleNotificationPermission = () => {
     debugNotificationPermissionGranted()
