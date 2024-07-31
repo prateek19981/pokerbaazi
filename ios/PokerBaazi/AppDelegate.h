@@ -19,7 +19,7 @@
 #import <SafariServices/SafariServices.h>
 #import <FBSDKCoreKit/FBSDKCoreKit-swift.h>
 
-@interface AppDelegate : EXAppDelegateWrapper
+@interface AppDelegate : EXAppDelegateWrapper <UNUserNotificationCenterDelegate>
 
   // keep a reference to the React Native VC
   @property (nonatomic, strong) UIViewController *reactNativeViewController;
