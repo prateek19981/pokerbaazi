@@ -5,9 +5,40 @@ import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { makeStyles } from './splash-the-pot-faq.styles'
 import { View, ScrollView } from 'react-native'
-import { CustomFastText, CustomText, Icon, CustomYoutubeIframe } from '@components'
+import { CustomFastText, CustomText, Icon, CustomYoutubeIframe, CustomTouchableOpacity } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ErrorHandler } from '@services'
+
+const FaqVideoComponent = (props) => {
+  const { styles, videoId } = props
+  const [onVideoError, setOnVideoError] = useState(false)
+
+  const title = 'SplashThePOT'
+
+  const onErrorCustom = () => {
+    setOnVideoError(true)
+  }
+
+  const onVideoReload = () => {
+    setOnVideoError(false)
+  }
+
+  return (
+    <>
+      {onVideoError ? (
+        <View style={styles.VideoErrorContainer}>
+          <View style={styles.VideoError}>
+            <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onVideoReload}>
+              <CustomText style={styles.ButtonText}>Reload</CustomText>
+            </CustomTouchableOpacity>
+          </View>
+        </View>
+      ) : videoId ? (
+        <CustomYoutubeIframe title={title} videoId={videoId} play={true} mute={true} onErrorCustom={onErrorCustom} />
+      ) : null}
+    </>
+  )
+}
 
 export const SplashThePotFaq = observer(() => {
   const { colors } = useTheme()
@@ -18,7 +49,6 @@ export const SplashThePotFaq = observer(() => {
   const faqConfig = store.AppStaticConfigStore?.splashThePotConfig
 
   const videoId = faqConfig.faqVideoId
-  const title = 'SplashThePOT'
 
   const renderHeader = useCallback((section:ObjectType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === faqConfig?.faqs?.length - 1 ? 0 : 1
@@ -62,14 +92,7 @@ export const SplashThePotFaq = observer(() => {
   return (
     <>
       <ScrollView style={styles.FAQContainer} showsVerticalScrollIndicator={false}>
-        {videoId && (
-          <CustomYoutubeIframe
-            title={title}
-            videoId={videoId}
-            play={true}
-            mute={true}
-          />
-        )}
+        <FaqVideoComponent styles={styles} videoId={videoId} />
         <View style={styles.TitleContainer}>
           <CustomText style={styles.TitleText}>Frequently Asked Questions</CustomText>
         </View>

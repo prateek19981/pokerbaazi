@@ -25,7 +25,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   const isFocused = useIsFocused()
 
   const onError = (syntheticEvent) => {
-    onErrorCustom(syntheticEvent)
+    onErrorCustom?.(syntheticEvent)
   }
 
   const webViewConfig : WebViewProps = {

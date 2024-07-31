@@ -1,5 +1,6 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   FAQContainer: {
@@ -57,4 +58,28 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     color: colors.palette.black80,
     fontSize: 14,
   },
+
+  ButtonContainer: {
+    marginTop: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  VideoErrorContainer: {
+    marginBottom: 18,
+  },
+
+  VideoError: {
+    aspectRatio: 16/9,
+    backgroundColor: colors.palette.black,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
 })
