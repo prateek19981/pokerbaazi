@@ -4,24 +4,20 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any) => StyleSheet.create({
 
   OfcRewardsStakeText: {
-    lineHeight: 15,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
-    textTransform: 'uppercase'
+    textTransform: 'uppercase',
+    paddingHorizontal: 11,
+    paddingVertical: 2,
   },
 
   StakeContainer: {
     backgroundColor: colors.palette.green2D,
-    position: 'absolute',
-    left: 14,
-    top: -10,
     borderRadius: 2,
-    overflow: 'hidden',
-    elevation: 1000,
-    paddingVertical: 2,
-    paddingHorizontal: 11
+    marginVertical: 12,
+    marginHorizontal: 16,
   },
 
   DashContainer: {
@@ -51,9 +47,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   OfcDetailsContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  blindsContainer: {
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingBottom: 14,
-    paddingTop: 16,
-    marginHorizontal: 16
+    marginVertical: 12,
+    marginHorizontal: 16,
+
   }
 })

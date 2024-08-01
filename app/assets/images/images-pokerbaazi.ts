@@ -246,7 +246,13 @@ export const AllImages = [
   'image_kyc_documents_icon',
 
   //RAF
-  'image_raf_info_banner'
+  'image_raf_info_banner',
+
+  // MTR
+  'image_first_rank',
+  'image_second_rank',
+  'image_third_rank',
+  'instant_withdraw_rounded_background',
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -495,6 +501,10 @@ const getImageResource = (key: ImageType) => {
     case 'image_kyc_files_icon': return getSource(require('./kyc/files.webp'))
     case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))
     case 'image_raf_info_banner': return getSource(require('./refer-a-friend/raf-info-banner.webp'))
+    case 'image_first_rank': return getSource(require('./cashier/first-rank.webp'))
+    case 'image_second_rank': return getSource(require('./cashier/second-rank.webp'))
+    case 'image_third_rank': return getSource(require('./cashier/third-rank.webp'))
+    case 'instant_withdraw_rounded_background': return getSource(require('./others/instant-withdraw-rounded-background.webp'))
 
     default: return null
   }

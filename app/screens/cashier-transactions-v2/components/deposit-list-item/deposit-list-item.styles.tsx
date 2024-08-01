@@ -28,19 +28,20 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   FailedTextContainer: {
     backgroundColor: colors.palette.pink252,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    borderRadius: 54,
+    marginHorizontal: 16,
+    marginBottom: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
   },
   FailedText: {
+    paddingHorizontal: 24,
+    paddingVertical: 10,
     color: colors.palette.grey373,
-    fontSize: 12,
-    lineHeight: 18,
-    flex: 1
+    fontSize: 11,
+    flex: 1,
+    textAlign: 'center'
   },
   BankDetailsContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -48,8 +49,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 5,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16
   },
   TextAlignCenter: {
     textAlign: 'center',

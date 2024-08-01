@@ -87,7 +87,7 @@ export const TransactionDetails = (props) => {
       isTransactionSuccess(status) || status === TransactionStatus.REVERTED
         ? `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}`
         : ''
-    return { title, time, amountText, amountSubText, amountType }
+    return { title, time, amountText, amountSubText, amountType, isReward }
   }
 
   const cashierTransactionListItemData = getCashierTransactionListItemData()

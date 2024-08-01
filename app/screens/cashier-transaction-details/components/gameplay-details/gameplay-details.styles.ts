@@ -8,7 +8,7 @@ export const makeStyles = (colors: any) =>
       flex: 1
     },
     GamePlayListItemContainer: {
-      borderRadius: 8,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: colors.palette.greyE9E,
       marginHorizontal: 16,
@@ -28,7 +28,8 @@ export const makeStyles = (colors: any) =>
     },
     GameplayStacksResetHeadingText: {
       color: colors.palette.grey373,
-      fontFamily: fonts.medium
+      fontFamily: fonts.semibold,
+      fontSize: 14,
     },
 
     MoreButtonContainer: {
@@ -81,7 +82,8 @@ export const makeStyles = (colors: any) =>
     AmountDetails: {
       flex: 1,
       flexDirection: 'row',
-      alignItems: 'center'
+      alignItems: 'center',
+      paddingTop: 4,
     },
     HeadingText: {
       color: colors.palette.black212,
@@ -93,7 +95,7 @@ export const makeStyles = (colors: any) =>
       flex: 1
     },
     AmountText: {
-      fontSize: 18,
+      fontSize: 16,
       color: colors.palette.black212,
       fontFamily: fonts.semibold
     },

@@ -104,7 +104,7 @@ export const OfcAllCashRewards = () => {
             </CustomView>
             <CustomView style={styles.RowCenter}>
                 <CustomImage source={getImage('blinds_icon')} style={styles.BlindsIcon} />
-                <CustomText style={styles.BlindsText}>{item.blinds}</CustomText>
+                <CustomText style={styles.BlindsText}>{item.blinds.replaceAll(',','/')}</CustomText>
             </CustomView>
         </CustomView>
         <CustomView style={styles.DashContainer}>
@@ -120,10 +120,12 @@ export const OfcAllCashRewards = () => {
               <CustomImage source={getImage('cash_money')} style={styles.BlindsIcon} />
               <CustomText style={styles.AmountText}>{addCommasToNumber(item.amount || '')}</CustomText>
             </CustomView>
-            <CustomText style={styles.AmountSubText}>{'Cashback Earned'}</CustomText>
           </CustomView>
-          <CustomText style={styles.DateTime}>{getFormattedDate(item.date, DATE_FORMAT.Do_MMM) + ", " + getFormattedDate(item.date, DATE_FORMAT.hh_mm_A)}</CustomText>
         </CustomView>
+        <CustomView style = {styles.TimeContainer}>
+          <CustomText style={styles.AmountSubText}>{'Cashback Earned'}</CustomText>
+          <CustomText style={styles.DateTime}>{getFormattedDate(item.date, DATE_FORMAT.MMM_DD_H_MM_A)}</CustomText>
+          </CustomView>
       </CustomView>
     )
   }

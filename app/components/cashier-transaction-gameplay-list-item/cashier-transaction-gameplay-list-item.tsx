@@ -90,32 +90,49 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
   return (
     <CustomView>
       <CustomView style={styles.GameItemContainer}>
-        {subTypeKey === 'all_in_fold' ? <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
-          : subTypeKey === 'zoom' ? <CustomView style={styles.ZoomBadge}>
+        <CustomView style={styles.RowCenter}>
+          {subTypeKey === 'ofc' ? (
+            !!fantasyGroupContainerStyle && (
+              <CustomView style={[styles.OfcGameTypeBadge, fantasyGroupContainerStyle]}>
+                <CustomText style={styles.GameTypeBadgeText}>{fantasyGroup}</CustomText>
+              </CustomView>
+            )
+          ) : (
+            <GameTypeBadge gameId={transaction.miniGameTypeId} styles={styles} />
+          )}
+          <CustomView style={styles.TypeContainer}>
+          {subTypeKey === 'all_in_fold' ? (
+            <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
+          ) : subTypeKey === 'zoom' ? (
+            <CustomView style={styles.ZoomBadge}>
               <CustomFastText style={styles.GameTypeBadgeText}>SWITCH</CustomFastText>
             </CustomView>
-            : subTypeKey === 'ofc' ? <CustomView style={styles.StakeContainer}>
-                <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
+          ) : subTypeKey === 'ofc' ? (
+            <CustomView style={styles.StakeContainer}>
+              <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
             </CustomView>
-              : <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>}
+          ) : (
+            <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>
+          )}
+          </CustomView>
+        </CustomView>
         <CustomView style={styles.RowCenter}>
           <CustomImage source={getImage('blinds_icon')} style={styles.GameBlindsIcon} />
           <CustomText style={styles.GameBlinds}>{transaction.stakes}</CustomText>
-          {subTypeKey === 'ofc' ? !!fantasyGroupContainerStyle && <CustomView style={[styles.OfcGameTypeBadge, fantasyGroupContainerStyle]}>
-              <CustomText style={styles.GameTypeBadgeText}>{fantasyGroup}</CustomText>
-            </CustomView>
-            : <GameTypeBadge gameId={transaction.miniGameTypeId} styles={styles} />}
         </CustomView>
       </CustomView>
-      {transaction.gameProgressStatus === 'ended' ? <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.GameDottedLine}>
-        ------------------------------------------------------------------------------------------------------------------------------
-      </CustomText>
-        : <CustomView style={[styles.GameInprogressContainer, isStuckBuyOut && styles.GameStuckContainer]}>
-            {isStuckBuyOut ? <WarningIcom /> : <ClockIcon />}
-            <CustomText style={[styles.GameInProgressText, isStuckBuyOut && styles.GameStuckText]}>{isStuckBuyOut ? 'Buyout in progress' : 'Game Inprogress'}</CustomText>
-          </CustomView>
-        }
-
+      {transaction.gameProgressStatus === 'ended' ? (
+        <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.GameDottedLine}>
+          ------------------------------------------------------------------------------------------------------------------------------
+        </CustomText>
+      ) : (
+        <CustomView style={[styles.GameInprogressContainer, isStuckBuyOut && styles.GameStuckContainer]}>
+          {isStuckBuyOut ? <WarningIcom /> : <ClockIcon />}
+          <CustomText style={[styles.GameInProgressText, isStuckBuyOut && styles.GameStuckText]}>
+            {isStuckBuyOut ? 'Buyout in progress' : 'Game Inprogress'}
+          </CustomText>
+        </CustomView>
+      )}
     </CustomView>
   )
 })

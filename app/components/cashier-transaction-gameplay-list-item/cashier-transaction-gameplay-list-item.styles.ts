@@ -26,7 +26,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   AmountDetails: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingTop: 4,
   },
   BankDetailsContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -62,10 +63,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TransactionTimeText: {
     fontSize: 11,
     color: colors.palette.grey909,
-    flex: 1
+    flex: 1,
+    paddingLeft: 20, 
   },
   AmountText: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.palette.black212,
     fontFamily: fonts.semibold
   },
@@ -109,18 +111,17 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   AofTag: {
-    width: 55,
-    height: 17,
+    width: 52,
+    height: 16,
     overflow: 'hidden',
     elevation: 1000
   },
 
   ZoomBadge: {
-    height: 20,
     flexDirection: 'row',
     elevation: 1000,
     paddingHorizontal: 10,
-    paddingVertical: 1,
+    paddingVertical: 2,
     borderRadius: 3,
     borderCurve: 'continuous',
     backgroundColor: colors.palette.green2D,
@@ -140,9 +141,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   GameBlinds: {
     color: colors.palette.black212,
-    fontSize: 10,
+    fontSize: 12,
     marginLeft: 3,
-    marginRight: 8
+    // marginRight: 8
   },
 
   GameDottedLine: {
@@ -175,11 +176,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   GameTypeBadgeText: {
-    lineHeight: 15,
+    lineHeight: 12,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     textTransform: 'uppercase'
   },
 
@@ -210,11 +211,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   NetWinningsContainer: {
     backgroundColor: colors.palette.grayF9,
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 9,
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomLeftRadius: 7,
-    borderBottomRightRadius: 7
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16
   },
 
   NetWinCase: {
@@ -227,12 +228,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   NetWinningsTextPositive: {
-    fontFamily: fonts.medium
   },
 
   NetWinningsAmount: {
     fontSize: 16,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     color: colors.palette.black212
   },
 
@@ -265,7 +265,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   OfcRewardsStakeText: {
-    lineHeight: 15,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
@@ -282,5 +281,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 11,
     backgroundColor: colors.palette.green2D,
   },
+  TypeContainer: {
+    paddingLeft: 4,
+  }
 
 })

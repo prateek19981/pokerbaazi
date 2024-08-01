@@ -10,7 +10,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 13
+    paddingHorizontal: 13,
+    minWidth: 70,
   },
 
   TimerText: {

@@ -6,7 +6,7 @@ export const makeStyles = (colors: any) =>
     Container: {
       marginVertical: 8,
       marginHorizontal: 16,
-      borderRadius: 8,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: colors.palette.greyE9E,
       backgroundColor: colors.palette.white,

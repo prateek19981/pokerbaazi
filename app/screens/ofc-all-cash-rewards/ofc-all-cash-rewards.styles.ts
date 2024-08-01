@@ -21,12 +21,12 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   OfcRewardItem: {
     marginVertical: 8,
     marginHorizontal: 16,
-    borderRadius: 8,
+    borderRadius: 16,
     borderColor: colors.palette.greyD3D,
     borderWidth: 0.5
   },
   AmountDetailContainer: {
-    marginVertical: 12,
+    marginTop: 12,
     marginHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -39,11 +39,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   AmountSubText: {
     color: colors.palette.grey909,
-    fontSize: 10
+    fontSize: 9
   },
   DateTime: {
     color: colors.palette.gre7A7,
-    fontSize: 12
+    fontSize: 9
   },
   DashContainer: {
     flexDirection: 'row',
@@ -141,4 +141,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontFamily: fonts.medium,
     lineHeight: 24
   },
+  TimeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    paddingTop: 4,
+  }
 })

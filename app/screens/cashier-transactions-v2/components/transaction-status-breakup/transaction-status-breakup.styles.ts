@@ -6,10 +6,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemContainer: {
     backgroundColor: colors.palette.grayF9,
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomLeftRadius: 7,
-    borderBottomRightRadius: 7
+    marginHorizontal: 16,
+    paddingVertical: 8, 
+    borderRadius: 54,
+    marginBottom: 16,
   }as ViewStyle,
 
   TourneyWinBg: {
@@ -94,8 +94,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SubLabelText: {
-    fontSize: 12,
+    fontSize: 11,
     color: colors.palette.grey373,
+    textAlign: 'center',
+    paddingHorizontal: 24,
   },
 
   InnerPadding: {

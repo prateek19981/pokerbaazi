@@ -19,12 +19,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     elevation: 5,
   },
   LBItemContainer: {
+    flex: 1,
     paddingTop: 17,
     paddingBottom: 13,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
 
   LBBlindsIcon: {
@@ -39,7 +40,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   RowCenter: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1
   },
 
   JustifyRight: {
@@ -57,8 +57,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   LBDate: {
-    color: colors.palette.grey909,
-    fontSize: 10
+    color: colors.palette.grey373,
+    fontSize: 10,
+    fontFamily: fonts.medium,
   },
 
   MarginTop: {
@@ -83,14 +84,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   GameTypeBadge: {
     minWidth: 64,
     height: 20,
-    position: 'absolute',
-    top: -10,
-    left: 14,
     borderRadius: 2,
     overflow: 'hidden',
     elevation: 1000,
-    paddingVertical: 2,
-    paddingHorizontal: 11,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -115,4 +111,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   MarginTopLeaderboard: {
     marginTop: -11
   },
+  TimeContainer: {
+    backgroundColor: colors.palette.greyF2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 16,
+    borderRadius: 54,
+    marginBottom: 16,
+    paddingVertical: 5,
+  },
+  LBStaticText: {
+    fontSize: 10,
+    color: colors.palette.grey373,
+  }
 })

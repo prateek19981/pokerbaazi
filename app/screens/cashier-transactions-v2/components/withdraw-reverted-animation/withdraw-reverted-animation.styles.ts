@@ -56,14 +56,16 @@ export const makeStyles = (colors: any) =>
     },
     WithdrawFeeRefundContainer: {
       backgroundColor: colors.palette.greenED,
-      paddingHorizontal: 16,
-      paddingVertical: 8,
-      borderBottomLeftRadius: 7,
-      borderBottomRightRadius: 7,
+      marginHorizontal: 16,
+      marginBottom: 16,
+      borderRadius: 54,
     },
     WithdrawRefundText: {
       color: colors.palette.grey373,
-      fontSize: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      fontSize: 11,
       flex: 1,
+      textAlign: 'center'
     },
   })

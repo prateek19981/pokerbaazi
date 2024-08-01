@@ -18,44 +18,40 @@ interface LeaderboardTransactionListItemProps {
   refreshTransactionListWithoutLoading: FunctionType
 }
 
+const getLeaderboardTime = (startTime, endTime) => {
+  let time = ''
+  startTime = new Date(startTime)
+  endTime = new Date(endTime)
+  if (startTime.getDate() !== endTime.getDate()) {
+    time = getFormattedDate(startTime, DATE_FORMAT.MMM_DD_H_MM_A) + ' -\n' + getFormattedDate(endTime, DATE_FORMAT.MMM_DD_H_MM_A)
+  } else {
+    time = getFormattedDate(startTime, DATE_FORMAT.DD_MMM_YYYY) + ' (' + getFormattedDate(startTime, DATE_FORMAT.h_mm_A) + ' - ' + (Device.screenWidth < 360 ? '\n' : '') + getFormattedDate(endTime, DATE_FORMAT.h_mm_A) + ')'
+  }
+  return time
+}
 const LeaderBoardTransactionItem = React.memo((props: { transaction }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   const { transaction } = props
 
-  const getLeaderboardTime = (startTime, endTime) => {
-    let time = ''
-    startTime = new Date(startTime)
-    endTime = new Date(endTime)
-    if (startTime.getDate() !== endTime.getDate()) {
-      time = getFormattedDate(startTime, DATE_FORMAT.MMM_DD_H_MM_A) + ' -\n' + getFormattedDate(endTime, DATE_FORMAT.MMM_DD_H_MM_A)
-    } else {
-      time = getFormattedDate(startTime, DATE_FORMAT.MMM_DD) + ' (' + getFormattedDate(startTime, DATE_FORMAT.h_mm_A) + ' - ' + (Device.screenWidth < 360 ? '\n' : '') + getFormattedDate(endTime, DATE_FORMAT.h_mm_A) + ')'
-    }
-    return time
-  }
-
-  const time = getLeaderboardTime(transaction.leaderboardStartTime, transaction.leaderboardEndTime)
 
   return (
     <CustomView>
       <CustomView style={styles.LBItemContainer}>
-        <CustomView style={styles.RowCenter}>
-          <CustomImage source={getImage('blinds_icon')} style={styles.LBBlindsIcon} />
-          <CustomText style={styles.LBTitle}>{transaction.stakesGroup} ({transaction.leaderboardBlinds?.join(', ')})</CustomText>
-        </CustomView>
+        <GameTypeBadge gameId={transaction.miniGameTypeIds?.[0]} styles={styles} miniGameTypeIds={transaction.miniGameTypeIds} />
         <CustomView style={styles.JustifyRight}>
-          <CustomView style={styles.StopWatchIconContainer}>
-            <Icon name={'stopwatch'} size={20} />
+          <CustomView style={styles.RowCenter}>
+            <CustomImage source={getImage('blinds_icon')} style={styles.LBBlindsIcon} />
+            <CustomText style={styles.LBTitle}>
+              {transaction.stakesGroup} ({transaction.leaderboardBlinds?.join(', ')})
+            </CustomText>
           </CustomView>
-          <CustomText style={styles.LBDate}>{time}</CustomText>
         </CustomView>
       </CustomView>
       <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
         ------------------------------------------------------------------------------------------------------------------------------
       </CustomText>
-
     </CustomView>
   )
 })
@@ -79,8 +75,13 @@ export const LeaderboardListItem = React.memo((props: LeaderboardTransactionList
         amountType={cashierTransactionListItemData.amountType}
         isReward={cashierTransactionListItemData.isReward}
       />
-      <GameTypeBadge gameId={transaction.miniGameTypeIds?.[0]} styles={styles} miniGameTypeIds={transaction.miniGameTypeIds} />
-
+        <CustomView style={styles.TimeContainer}>
+          <CustomView style={styles.StopWatchIconContainer}>
+            <Icon name={'stopwatch'} size={16} />
+          </CustomView>
+          <CustomText style={styles.LBStaticText}>{'Leaderboard timing '}</CustomText>
+          <CustomText style={styles.LBDate}>{getLeaderboardTime(transaction.leaderboardStartTime,transaction.leaderboardEndTime)}</CustomText>
+        </CustomView>
     </>
   )
 })

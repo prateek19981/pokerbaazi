@@ -5,60 +5,65 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   WithdrawFeeRefundContainer: {
     backgroundColor: colors.palette.greenED,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomLeftRadius: 7,
-    borderBottomRightRadius: 7
+    marginHorizontal: 16,
+    borderRadius: 54,
+    marginBottom: 16,
   },
   WithdrawRefundText: {
     color: colors.palette.grey373,
-    fontSize: 12,
-    flex: 1
+    fontSize: 11,
+    paddingHorizontal: 24,
+    paddingVertical: 8,
+    textAlign: 'center',
+    flex: 1,
   },
   InstantWithdrawMessageContainer: {
     backgroundColor: colors.palette.orange248,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomLeftRadius: 7,
-    borderBottomRightRadius: 7,
+    marginHorizontal: 16,
+    borderRadius: 54,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginBottom: 16,
   },
   FailedTextContainer: {
     backgroundColor: colors.palette.pink252,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    borderRadius: 54,
+    marginHorizontal: 16,
+    marginBottom: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
+
   },
   FailedText: {
     color: colors.palette.grey373,
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 11,
+    paddingHorizontal: 32,
+    textAlign: 'center',
+    paddingVertical: 8,
     flex: 1
   },
 
   InstantWithdrawTagContainer: {
     position: 'absolute',
-    top: 0,
+    top: -2,
     right: 0,
-    overflow: 'hidden',
+    zIndex: 2
   },
 
   InstantWithdrawBackground: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    right: -9,
   },
   InstantWithdrawText: {
     fontSize: 10,
     color: colors.palette.black141,
     fontFamily: fonts.medium,
-    paddingLeft: 26,
-    paddingRight: 8,
-    paddingVertical: 4
+    paddingLeft: 30,
+    paddingRight: 18,
+    paddingVertical: 5,
+    top: -1,
   },
 
   LineThrough: {
@@ -66,5 +71,14 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   WithdrawRevertedGap: {
     marginTop: -11
+  },
+  InstantWithdrawTimerMessageContainer : {
+    backgroundColor: colors.palette.orange248,
+    paddingHorizontal: 16,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: "space-between"
   }
 })

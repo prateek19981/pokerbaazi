@@ -63,9 +63,8 @@ const InstantWithdrawTagAnimation = React.memo(({ showLineThrough }: { showLineT
     <CustomView style={styles.InstantWithdrawTagContainer}>
       <Animated.View style={animatedStyle}>
         <CustomImageBackground
-          source={getImage('instant_withdraw_background')}
+          source={getImage('instant_withdraw_rounded_background')}
           style={styles.InstantWithdrawBackground}
-          resizeMode={'stretch'}
         >
           <Animated.Text style={[textAnimatedStyle, styles.InstantWithdrawText, showLineThrough && styles.LineThrough]}>
             {'Instant Withdrawal'}
@@ -147,8 +146,8 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
       )}
 
       {isSubTypeWithdraw && transaction.withdrawType === WithdrawalType.INSTANT && isTransactionInProgress(status) && (
-        <CustomView style={styles.InstantWithdrawMessageContainer}>
-          <CustomText style={styles.WithdrawRefundText}>
+        <CustomView style={showTimer ? styles.InstantWithdrawTimerMessageContainer : styles.InstantWithdrawMessageContainer}>
+          <CustomText style={ styles.WithdrawRefundText}>
             {transaction.isFraud
               ? withdrawMessages.instant.fraudProcessing
               : transaction.feeDeducted > 0

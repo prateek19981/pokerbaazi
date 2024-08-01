@@ -10,7 +10,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    zIndex: 5,
   } as ViewStyle,
 
   ConfettiLottie: {
@@ -21,9 +22,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   TournamentRankBadge: {
     position: 'absolute',
-    top: -10,
-    right: 0,
+    top: -6,
+    right: 12,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    width: 26,
+    height: 23,
   },
 })

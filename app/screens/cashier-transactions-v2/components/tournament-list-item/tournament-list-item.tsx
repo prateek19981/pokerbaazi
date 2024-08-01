@@ -1,10 +1,10 @@
-import { CashierTransactionListItem, CustomLottieView, CustomView } from '@components'
+import { CashierTransactionListItem, CustomImage, CustomLottieView, CustomView } from '@components'
 import { TOURNAMENT_SUB_TYPES, TransactionType } from '@constants'
 import { useTheme } from '@theme'
 import React from 'react'
 import { makeStyles } from './tournament-list-item.styles'
 
-import { Lotties, SVGS } from '@assets'
+import { getImage, Lotties } from '@assets'
 
 interface TournamentTransactionListItemProps {
   transaction: any
@@ -23,9 +23,13 @@ export const TournamentListItem = React.memo((props: TournamentTransactionListIt
     const { colors } = useTheme()
     const styles = makeStyles(colors)
     if (rank > 3 || rank < 1) return null
-    return (<CustomView style={styles.TournamentRankBadge}>
-      {rank === 1 ? <SVGS.FirstRankIcon /> : rank === 2 ? <SVGS.SecondRankIcon /> : <SVGS.ThirdRankIcon />}
-    </CustomView>)
+    let imageSource = '';
+    if(rank===1) imageSource = 'image_first_rank'
+    else if(rank === 2) imageSource = 'image_second_rank'
+    else if(rank === 3) imageSource = 'image_third_rank'
+    return (
+      <CustomImage source={getImage(imageSource)} style={styles.TournamentRankBadge} />
+  )
   }
 
   return (

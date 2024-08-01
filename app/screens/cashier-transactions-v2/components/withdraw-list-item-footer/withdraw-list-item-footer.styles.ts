@@ -60,32 +60,32 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   TdsText: {
     color: colors.palette.black80,
-    fontSize: 10,
+    fontSize: 11,
     flex: 1,
-    lineHeight: 15
+    lineHeight: 15,
+    paddingRight: 8,
   },
   TdsApplicable: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: "center",
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.greyF2,
     paddingVertical: 8,
     marginHorizontal: 16,
     paddingHorizontal: 14,
-    borderRadius: 8,
-    borderColor: colors.palette.greyE9E,
-    borderWidth: 1,
+    borderRadius: 52,
     marginBottom: 12,
   },
   TdsApplicableIcon: {
     marginRight: 4,
+    paddingLeft: 8,
   },
   WithdrawBankDetailsContainer: {
     backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 16,
     alignItems: 'center',
     paddingVertical: 5,
-    borderRadius: 4,
+    borderRadius: 54,
     marginHorizontal: 16,
     marginBottom: 16
   },
@@ -207,14 +207,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   WithdrawMessageContainer: {
     backgroundColor: colors.palette.orange248,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    marginHorizontal: 16,
+    borderRadius: 54,
+    marginBottom: 16,
     flexDirection: 'row',
     alignItems: 'center'
   },
   WithdrawRefundText: {
+    textAlign: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 32,
     color: colors.palette.grey373,
-    fontSize: 12,
+    fontSize: 11,
     flex: 1
   },
 })

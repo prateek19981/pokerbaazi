@@ -76,7 +76,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
       </CustomView>
       {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
         <CustomView style={styles.TdsApplicable}>
-          <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+          <Icon name={'info-icon-cashier'} size={18} color={colors.palette.grey} style={styles.TdsApplicableIcon} />
           <CustomText style={styles.TdsText}>
             TDS will be calculated as per your tax ledger at the time of processing your request
           </CustomText>

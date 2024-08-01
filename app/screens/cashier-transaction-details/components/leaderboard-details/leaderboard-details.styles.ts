@@ -247,7 +247,6 @@ export const makeStyles = (colors: any) =>
     },
 
     LeaderBoardDetailsContainer: {
-      marginTop: 10,
       marginHorizontal: 16,
       marginBottom: 8,
     },
@@ -294,9 +293,9 @@ export const makeStyles = (colors: any) =>
     },
 
     LBDateText: {
-      marginLeft: 4,
-      color: colors.palette.grey909,
-      fontSize: 12,
+      color: colors.palette.grey373,
+      fontSize: 10,
+      fontFamily: fonts.medium,
     },
 
     LBClockIcon: {
@@ -304,7 +303,7 @@ export const makeStyles = (colors: any) =>
       height: 20,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.palette.white,
+      backgroundColor: colors.palette.blue427,
       borderRadius: 10,
     },
     BottomCTAContainer: {
@@ -350,4 +349,71 @@ export const makeStyles = (colors: any) =>
       fontSize: 16,
       fontFamily: fonts.medium
     },
+    LBStaticText: {
+      fontSize: 10,
+      color: colors.palette.grey373,
+      paddingLeft: 2,
+    },
+    LBItemContainer: {
+      flex: 1,
+      paddingTop: 17,
+      paddingBottom: 13,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      justifyContent: 'space-between',
+    },
+    JustifyRight: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginLeft: 8
+    },
+    RowCenter: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    LBBlindsIcon: {
+      width: 14,
+      height: 14
+    },
+    LBTitle: {
+      textTransform: 'capitalize',
+      marginLeft: 4,
+      color: colors.palette.black212,
+      fontSize: 12,
+      marginRight: 8
+    },
+    DottedLine: {
+      color: colors.palette.greyD0,
+      marginTop: -7,
+      opacity: 0.5
+    },
+    GameTypeBadge: {
+      minWidth: 64,
+      height: 20,
+      borderRadius: 2,
+      overflow: 'hidden',
+      elevation: 1000,
+      alignItems: 'center',
+      justifyContent: 'center'
+    } as ViewStyle,
+  
+    GameTypeBadgeSuperHoldem: {
+      minWidth: 84,
+    } as ViewStyle,
+  
+    GameTypeBadgeText: {
+      lineHeight: 15,
+      textAlign: 'center',
+      color: colors.palette.white,
+      fontSize: 10,
+      fontFamily: fonts.medium,
+      textTransform: 'uppercase'
+    } as TextStyle,
+    DottedLineRelative: {
+      position: 'absolute',
+      top: 27,
+      zIndex: -1
+    }
+
   })

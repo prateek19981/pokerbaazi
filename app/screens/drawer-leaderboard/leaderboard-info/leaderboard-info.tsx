@@ -88,7 +88,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const navigation = useNavigation()
   const store = useStores()
 
-  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, howItWorks } = store.LeaderboardStore
+  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, howItWorks} = store.LeaderboardStore
 
   const flatListRef = useRef()
   const infoRef = useRef(null)

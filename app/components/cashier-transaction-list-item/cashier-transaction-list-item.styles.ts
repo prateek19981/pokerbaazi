@@ -75,7 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 18
   },
   AmountText: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.palette.black212,
     fontFamily: fonts.semibold,
     lineHeight: 22

@@ -105,7 +105,7 @@ export const TourneyDetails = (props) => {
             )}
             {!isTournamentBuyIn && (
               <CustomView style={styles.MyWinningsContainer}>
-                <SVGS.Money />
+                <SVGS.CashierMoney />
                 <CustomView style={styles.MyWinningDetails}>
                   <CustomText style={styles.TourneyDetailsValue}>
                     {'₹'}

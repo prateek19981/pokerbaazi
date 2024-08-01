@@ -1,5 +1,5 @@
-import { SVGS } from '@assets'
-import { CardView, CashierTransactionListItem, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { getImage, SVGS } from '@assets'
+import { CardView, CashierTransactionListItem, CustomImage, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, GameplayListItemHeader, GameTypeBadge, Icon } from '@components'
 import { PRIZE_TYPES } from '@constants'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, convertNumberToCommasKLC, getFormattedDate } from '@utils'
@@ -8,6 +8,31 @@ import { makeStyles } from './leaderboard-details.styles'
 import { TransactionId } from '../transaction-id'
 import { ActivityIndicator } from 'react-native'
 
+const LeaderBoardTransactionItem = React.memo((props: { transaction }) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+
+  const { transaction } = props
+
+  return (
+    <CustomView>
+      <CustomView style={styles.LBItemContainer}>
+        <GameTypeBadge gameId={transaction.miniGameTypeIds?.[0]} styles={styles} miniGameTypeIds={transaction.miniGameTypeIds} />
+        <CustomView style={styles.JustifyRight}>
+          <CustomView style={styles.RowCenter}>
+            <CustomImage source={getImage('blinds_icon')} style={styles.LBBlindsIcon} />
+            <CustomText style={styles.LBTitle}>
+              {transaction.stakesGroup} ({transaction.leaderboardBlinds?.join(', ')})
+            </CustomText>
+          </CustomView>
+        </CustomView>
+      </CustomView>
+      <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
+        ------------------------------------------------------------------------------------------------------------------------------
+      </CustomText>
+    </CustomView>
+  )
+})
 export const LeaderboardDetails = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -24,7 +49,7 @@ export const LeaderboardDetails = (props) => {
       time = getFormattedDate(startTime, DATE_FORMAT.MMM_DD_H_MM_A) + ' - ' + getFormattedDate(endTime, DATE_FORMAT.MMM_DD_H_MM_A)
     } else {
       time =
-        getFormattedDate(startTime, DATE_FORMAT.MMM_DD) +
+        getFormattedDate(startTime, DATE_FORMAT.DD_MMM_YYYY) +
         ' (' +
         getFormattedDate(startTime, DATE_FORMAT.h_mm_A) +
         ' - ' +
@@ -50,20 +75,27 @@ export const LeaderboardDetails = (props) => {
   return (
     <CustomView style={styles.Container}>
       <CustomScrollView>
-        <CustomView style={styles.LBDateContainer}>
-          <CustomView style={styles.LBClockIcon}>
-            <Icon name={'stopwatch'} color={colors.palette.blue67} size={16} />
-          </CustomView>
-          <CustomText style={styles.LBDateText}>{leaderboardTime}</CustomText>
-        </CustomView>
+      <LeaderBoardTransactionItem transaction={transaction} />
         <CashierTransactionListItem
           title={cashierTransactionListItemData.title}
           transactionTime={cashierTransactionListItemData.time}
           amountText={cashierTransactionListItemData.amountText}
           amountSubText={cashierTransactionListItemData.amountSubText}
           amountType={cashierTransactionListItemData.amountType}
-          leaderboardDetails={leaderboardDetails}
+          isReward={cashierTransactionListItemData.isReward}
         />
+        <CustomView>
+          <CustomView style={styles.LBDateContainer}>
+            <CustomView style={styles.LBClockIcon}>
+              <Icon name={'stopwatch'} color={colors.palette.blue67} size={16} />
+            </CustomView>
+            <CustomText style={styles.LBStaticText}>{'Leaderboard timing '}</CustomText>
+            <CustomText style={styles.LBDateText}>{leaderboardTime}</CustomText>
+          </CustomView>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={[styles.DottedLine,styles.DottedLineRelative]}>
+            ------------------------------------------------------------------------------------------------------------------------------
+          </CustomText>
+        </CustomView>
         <CustomView style={styles.LeaderBoardDetailsContainer}>
           <CustomView style={styles.TourneyItemsContainer}>
             <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
@@ -79,7 +111,7 @@ export const LeaderboardDetails = (props) => {
             </CustomView>
             <CustomView style={styles.TourneyItemsGap} />
             <CustomView style={[styles.TourneyItems, styles.MyWinnings]}>
-              <SVGS.Money style={styles.LBMoneyIcon} />
+              <SVGS.CashierMoney style={styles.LBMoneyIcon} />
               <CustomText style={styles.TourneyDetailsValue}>₹{transactionDetails.amount}</CustomText>
               <CustomText style={styles.TourneyDetailsSubHeading}>{isReward ? 'My Rewards' : 'My Winnings'}</CustomText>
             </CustomView>

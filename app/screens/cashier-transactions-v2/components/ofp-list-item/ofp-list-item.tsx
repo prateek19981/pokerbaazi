@@ -23,8 +23,13 @@ export const OfpListItem = React.memo((props: OfpTransactionListItemProps) => {
     <>
       <CustomView>
         <CustomView style={styles.OfcDetailsContainer}>
-          <CustomImage source={getImage('blinds_icon')} style={styles.OfcBlindsIcon} />
-          <CustomText style={styles.OfcBlindsText}>{`${transaction.category} (${transaction.ofcBlinds})`}</CustomText>
+          <CustomView style={styles.StakeContainer}>
+            <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
+          </CustomView>
+          <CustomView style={styles.blindsContainer}>
+            <CustomImage source={getImage('blinds_icon')} style={styles.OfcBlindsIcon} />
+            <CustomText style={styles.OfcBlindsText}>{`${transaction.category} (${transaction.ofcBlinds})`}</CustomText>
+          </CustomView>
         </CustomView>
         <CustomView style={styles.DashContainer}>
           {Array(50)
@@ -43,9 +48,6 @@ export const OfpListItem = React.memo((props: OfpTransactionListItemProps) => {
         amountType={cashierTransactionListItemData.amountType}
         isReward={cashierTransactionListItemData.isReward}
       />
-      <CustomView style={styles.StakeContainer}>
-          <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
-      </CustomView>
     </>
   )
 })

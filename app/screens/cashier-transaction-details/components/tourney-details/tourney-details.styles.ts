@@ -238,12 +238,10 @@ export const makeStyles = (colors: any) =>
     },
 
     TransactionStatusBreakupContainer: {
-      marginHorizontal: 16
     },
 
     StatusTextStyle: {
-      fontSize: 14,
-      marginVertical: 8
+      fontSize: 11,
     },
     BottomCTAContainer: {
       paddingHorizontal: 8,
