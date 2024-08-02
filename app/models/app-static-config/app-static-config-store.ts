@@ -239,7 +239,7 @@ const staticConfigActions = (self) => ({
 
         if (finalUserBannerSegment && finalUserBannerSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedBannerSegment !== finalUserBannerSegment || force)) {
           self.lastFetchedBannerSegment = finalUserBannerSegment
-          requests.push(new Promise((resolve) => self.fetchConfig(finalUserBannerSegment).then(resolve)))
+          requests.push(new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserBannerSegment).then(resolve)))
         }
 
         if(requests.length) {
