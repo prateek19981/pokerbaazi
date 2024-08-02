@@ -175,7 +175,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
           )}
           {Device.isFull && (
             <CustomTouchableOpacity
-              testID={'lobby-drawer-winners'}
+              testID={'lobby-drawer-raf'}
               style={styles.Button}
               onPress={() => onPressNavigateToScreen('ReferralStack')}
             >
