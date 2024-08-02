@@ -20,6 +20,7 @@ import {
   Device,
   getGameListType,
   images,
+  removeNumberEmojis,
   TRACK_EVENTS,
   trackCustomEventFirebase,
 } from '@utils'
@@ -33,6 +34,7 @@ import { Logger } from '@services'
 import { useStores } from '@models'
 import * as RNFS from 'react-native-fs'
 import { ReplyInfoInterface } from '../../poker-modal-chat.props'
+import Clipboard from '@react-native-clipboard/clipboard'
 
 const DEFAULT_AUDIO_TIMER = {
   timerText: '00:00',
@@ -205,8 +207,16 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
   }).current
 
   const onChangeText = (text: string) => {
-    setChatInputText(text)
-    if (text.length > 0) {
+    const filteredText = removeNumberEmojis(text)
+    Clipboard.getString().then((clipboardContent) => {
+      if (filteredText.includes(clipboardContent)) {
+        // Revert to previous text if paste is detected
+        setChatInputText(filteredText.replace(clipboardContent, ""))
+        Clipboard.setString("")
+      }
+    });
+    setChatInputText(filteredText)
+    if (filteredText.length > 0) {
       expandInputAnim(true)
     } else {
       scaleDownInputAnim()
@@ -317,6 +327,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
                 underlineColorAndroid={null}
                 multiline={true}
                 value={chatInputText}
+                contextMenuHidden={true}
               />
               <View style={styles.SendMsgIconContainer}>
                 {!newGameEngine && isNotOFC && (

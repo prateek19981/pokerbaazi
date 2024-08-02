@@ -102,3 +102,12 @@ export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listTyp
 export const getTestId = (...args:string[]) => {
   return args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
 }
+
+
+/**
+ * This method replace the number emojies are returns the cleaned string
+ */
+export const removeNumberEmojis = (text: string) => {
+  // eslint-disable-next-line no-misleading-character-class
+  return text?.replace(/0️⃣|1️⃣|2️⃣|3️⃣|4️⃣|5️⃣|6️⃣|7️⃣|8️⃣|9️⃣|🔟/g, "")
+}

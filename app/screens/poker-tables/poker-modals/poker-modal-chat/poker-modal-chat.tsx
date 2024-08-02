@@ -144,16 +144,19 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
   }).current
 
-  const onLongPressOptionSelection = useRef((username: string, message: string, msgType: string, index: number) => {
-    chatActionComponentRef.current?.setReplyInfo({
-      replyUsername: username,
-      replyMessage: message,
-      replyMessageType: msgType,
-    })
-    if (index === 0) {
-      Clipboard.setString(message)
-    } else if (index === 1) {
-      onReplyToMessage(username, message, msgType)
+  const onLongPressOptionSelection = useRef((username: string, message: string, msgType: string, name: string) => {
+    switch (name) {
+      case "Reply":
+        chatActionComponentRef.current?.setReplyInfo({
+          replyUsername: username,
+          replyMessage: message,
+          replyMessageType: msgType,
+        })
+        onReplyToMessage(username, message, msgType)
+        return
+      case "Copy":
+        Clipboard.setString(message)
+        return
     }
   }).current
 

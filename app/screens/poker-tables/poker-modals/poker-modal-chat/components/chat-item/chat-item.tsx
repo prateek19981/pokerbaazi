@@ -36,7 +36,7 @@ const usernameColors = [
 const swipeVelocityMultiplier = Device.isAndroid ? 2 : 1.5
 
 const ContextMenuActions: Array<ContextMenuAction> = [
-  { title: "Copy", systemIcon: 'doc.on.doc' },
+  // { title: "Copy", systemIcon: 'doc.on.doc' },
   { title: "Reply", systemIcon: 'arrow.down.message' }
 ]
 
@@ -77,6 +77,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
 
   const [playing, setPlaying] = useState(false)
   const [currentAudio, setAudio] = useState(null)
+  const [isSwipeGestureActive, setSwipeGestureActive] = useState(false)
 
   const replyingToMessageType = path ? 'AUDIO' : 'TEXT'
   const filePath = Device.isIOS ? `file://${path}` : path
@@ -127,12 +128,18 @@ export const ChatItem = memo((props: ChatItemProps) => {
         translateX.value = translationX
         runOnJS(setIsReplying)(translationX > SWIPE_THRESHOLD_FOR_REPLY)
       }
+      if (translateX.value > SWIPE_THRESHOLD_FOR_REPLY/2) {
+        runOnJS(setSwipeGestureActive)(true)
+      }
     })
     .onEnd(({ translationX, velocityX }) => {
       runOnJS(dragFinish)(translationX > SWIPE_THRESHOLD_FOR_REPLY)
       translateX.value = withSpring(0, { velocity: (velocityX * swipeVelocityMultiplier), overshootClamping: true })
     })
-  , [])
+    .onFinalize(() => {
+      runOnJS(setSwipeGestureActive)(false)
+    })
+    , [])
 
   const onAudioClick = useCallback(() => {
     if (AudioRecorderPlayer.path === filePath) {
@@ -164,7 +171,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
   const onContextMenuPress = useRef(({ nativeEvent }) => {
     if (!isEmoji) {
       const msg = path ? `Voice Message ${voiceDuration}s` : message
-      onLongPressOptionSelection(username, msg, replyingToMessageType, nativeEvent?.index || 0)
+      onLongPressOptionSelection(username, msg, replyingToMessageType, nativeEvent?.name || "")
     }
   }).current
 
@@ -180,19 +187,28 @@ export const ChatItem = memo((props: ChatItemProps) => {
       messageText = pendingMessage
     }
 
+    const Children = <View style={[styles.BalloonOpponent, isSelf && styles.BalloonSelf]} testID={`${timestamp}`}>
+      <CustomText style={[styles.UsernameText, !isSelf && { color: usernameColor }]}>{isSelf ? 'You' : username}</CustomText>
+      {!!replyUsername && <ReplyContainer isSelf={isSelf} replyMessage={replyMessage} replyUsername={replyUsername} replyMessageType={replyMessageType} />}
+      {!path && <CustomText style={[styles.ChatText, isSelf && styles.AudioText]}><CustomText style={styles.TagText}>{tagText}</CustomText>{messageText}</CustomText>}
+      {!!path && <AudioMessageContainer animatedCircularRef={animatedCircularRef} onAudioClick={onAudioClick} playing={playing} voiceDuration={voiceDuration} />}
+      <Timestamp timestamp={timestamp} />
+    </View>
+
+    if (isSwipeGestureActive) {
+      return <>
+        {Children}
+      </>
+    }
+
     return (
       <ContextMenu
         actions={ContextMenuActions}
         onPress={onContextMenuPress}
         previewBackgroundColor={colors.palette.transparent}
+        testID={`${timestamp}`}
       >
-        <View style={[styles.BalloonOpponent, isSelf && styles.BalloonSelf]}>
-          <CustomText style={[styles.UsernameText, !isSelf && { color: usernameColor }]}>{isSelf ? 'You' : username}</CustomText>
-          {!!replyUsername && <ReplyContainer isSelf={isSelf} replyMessage={replyMessage} replyUsername={replyUsername} replyMessageType={replyMessageType} />}
-          {!path && <CustomText style={[styles.ChatText, isSelf && styles.AudioText]}><CustomText style={styles.TagText}>{tagText}</CustomText>{messageText}</CustomText>}
-          {!!path && <AudioMessageContainer animatedCircularRef={animatedCircularRef} onAudioClick={onAudioClick} playing={playing} voiceDuration={voiceDuration} />}
-          <Timestamp timestamp={timestamp} />
-        </View>
+        {Children}
       </ContextMenu>
     )
   }
@@ -201,8 +217,8 @@ export const ChatItem = memo((props: ChatItemProps) => {
     <>
       {!isEmoji
         ? <Animated.View style={[styles.ReplyChatImgContainer, replyStyle]}>
-            <CustomImage source={images['image_reply_chat']} style={styles.ReplyChatImg} />
-          </Animated.View>
+          <CustomImage source={images['image_reply_chat']} style={styles.ReplyChatImg} />
+        </Animated.View>
         : null
       }
       <GestureDetector gesture={panGesture}>
