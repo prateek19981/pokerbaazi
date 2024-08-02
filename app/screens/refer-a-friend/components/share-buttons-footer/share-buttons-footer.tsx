@@ -7,29 +7,25 @@ import { styles } from './share-buttons-footer.styles'
 import { translate } from '@translate'
 import { View } from 'react-native'
 import { useShare } from '../../hooks'
-import { RAF_PLOTLINE_TEST_ID, RAF_SHARE_IMAGE, RAF_TAB_NAMES, SHARE_FROM } from '@constants'
+import { RAF_PLOTLINE_TEST_ID, RAF_SHARE_IMAGE, SHARE_FROM } from '@constants'
 
 interface ShareButtonsFooterProps {
   style: any
+  showHindiText: boolean
 }
 
 export const ShareButtonsFooter: React.FC<ShareButtonsFooterProps> = observer((props) => {
   const store = useStores()
-  const {isReferrer, showNoReferralOnHome } = store?.ReferralStore || {}
-
-  const isAppLanguageEnglish = store.AppStateStore?.isAppLanguageEnglish
-  
+  const {showHindiText, style} = props
   const { onShare, onWhatsAppShare, referralCode } = useShare()
-  if (!referralCode) { return null }
-  const isCurrentRouteRefrral =  store.NavigationState.currentRouteName ===  "Referral"
 
-  const isCurrentRouteNoReferral = store.NavigationState.currentRouteName ===  RAF_TAB_NAMES.NO_REFERRALS
-  const showHindiText = !isAppLanguageEnglish && (isCurrentRouteNoReferral || (isCurrentRouteRefrral && (showNoReferralOnHome || !isReferrer)))
   const whatsappShareText = translate(showHindiText ? `referAndEarn.inviteFriendsWhatsappHi` : `referAndEarn.inviteFriendsWhatsapp`)
-  const referMessage = showHindiText ? translate(`inviteAndEarn.referRAFFooterMessageHi`) : translate(`inviteAndEarn.referRAFFooterMessage`)
+  const referMessage = translate(showHindiText ? `inviteAndEarn.referRAFFooterMessageHi` : `inviteAndEarn.referRAFFooterMessage`)
   const rafShareImage = showHindiText ? RAF_SHARE_IMAGE.HI : RAF_SHARE_IMAGE.EN   
+
+  if (!referralCode) { return null }
   return (
-    <View style={[props.style, styles.BottomButtons ]}>
+    <View style={[style, styles.BottomButtons ]}>
       <CustomPressable testID={RAF_PLOTLINE_TEST_ID.FOOTER_SHARE} style={styles.ShareButton} onPress={() => {
         onShare(store, referMessage, true, SHARE_FROM.FOOTER_BUTTONS)
         try {

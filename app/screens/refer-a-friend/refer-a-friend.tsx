@@ -21,9 +21,14 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
   const store = useStores()
   const isReferralStack = !isTab
   const [isLoading, setIsLoading] = useState(false)
+  const isAppLanguageEnglish = store.AppStateStore?.isAppLanguageEnglish
   const { isReferree, isReferrer, blockedMessage, rafFocusedTab, showNoReferralOnHome, setShowNoReferralOnHome, clearListData } =
     store?.ReferralStore || {}
-  const onBackButtonPress = () => {
+
+  const showFooterTextInHindi = (showNoReferralOnHome || (!showNoReferralOnHome&&!isReferrer))
+      && !isAppLanguageEnglish && rafFocusedTab !== FOCUSED_TAB_LABEL.RAF_REFERED_BY
+
+      const onBackButtonPress = () => {
     if (showNoReferralOnHome){
       setShowNoReferralOnHome(false)
     } else {
@@ -124,8 +129,10 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
               ? <RAFWithReferral />
               : <RAFWithoutReferral />
       }
-      <ShareButtonsFooter style={!isReferralStack ? styles.BottomPaddingFooter: styles.NoBottomPaddingFooter} />
-      
+      <ShareButtonsFooter
+        showHindiText={showFooterTextInHindi}
+        style={!isReferralStack ? styles.BottomPaddingFooter : styles.NoBottomPaddingFooter}
+      />
     </View>
   )
 })
