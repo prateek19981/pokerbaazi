@@ -179,7 +179,7 @@ export const WithdrawDetails = (props) => {
         {isSubTypeWithdraw && transactionDetails.withdrawType === WithdrawalType.INSTANT && isTransactionInProgress(status) && (
           <CustomView style={styles.InstantWithdrawMessageContainer}>
             <CustomText style={styles.WithdrawMessageText}>
-              {transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "4:59PM, " + getFraudDate(transaction.date))
+              {transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "5:00PM, " + getFraudDate(transaction.date))
                 : transactionDetails.feeDeducted > 0
                   ? transactionDetails.isRefunded
                     ? isTatBreached(transaction.date) ? withdrawMessages.instant.tatBreachedDetail : withdrawMessages.instant.feeRefundedDetail
@@ -237,7 +237,7 @@ export const WithdrawDetails = (props) => {
               <CustomView style={styles.InstantWithdrawMessageContainer}>
                 <CustomText style={styles.WithdrawMessageText}>
                   {
-                    transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "4:59PM, " + getFraudDate(transaction.date))
+                    transaction.isFraud ? withdrawMessages.instant.fraudProcessingDetail.replace("hh_mm_A_DD_MMM_YY", "5:00PM, " + getFraudDate(transaction.date))
                       : standardWithdrawTimer ? withdrawMessages.standard.placed.replace('hh_mm_A_DD_MMM_YY', formatDate(transaction?.feeRefundTime, DATE_FORMAT.hh_mm_A_DD_MMM_YY)) : withdrawMessages.standard.placedTatBreachedDetail
                   }
                 </CustomText>
