@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import {
   AndroidUtils,
+  appTrackingTransparency,
   deeplinkNavigate,
   Device,
   ExpoAudioPlayer,
@@ -17,7 +18,7 @@ import {
   pushNotificationPermission,
   RequestTrace,
   Storage,
-  trackScreenView,
+  trackScreenView
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -176,6 +177,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       try {
+        appTrackingTransparency()
         const homePageTrace = RequestTrace.startTrace("HOME_PAGE_LOAD_TIME")
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
