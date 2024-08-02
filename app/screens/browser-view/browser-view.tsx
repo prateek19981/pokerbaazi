@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, View } from 'react-native'
+import { KeyboardAvoidingView, Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
+import { WebView as RNWebView } from 'react-native-webview';
 import tinycolor from 'tinycolor2'
 
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
@@ -25,7 +26,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const webViewRef = useRef(null)
+  const webViewRef = useRef<RNWebView>(null)
   const [isLoading, setLoading] = useState(true)
 
   const {
@@ -102,6 +103,18 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     )
   }
 
+  const onShouldStartLoadHandler = (event) => {
+    if (!event || !event.url) return false
+    if (event.url.startsWith('http') || event.url.startsWith('www')) {
+      return true
+    } else {
+      Linking.openURL(event.url).catch((error) => {
+        ErrorHandler.log(`BrowserView:: Failed to open URL: ${JSON.stringify(error)} ${event.url}`)
+      })
+      return false
+    }
+  }
+
   return uri ? (
     <ContainerView behavior={'padding'} style={[styles.Container, { backgroundColor }]}>
       {parseBool(showHeader) && (
@@ -124,6 +137,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           domStorageEnabled={true}
           startInLoadingState={true}
           onNavigationStateChange={onNavigationStateChange}
+          onShouldStartLoadWithRequest={onShouldStartLoadHandler}
           injectedJavaScript={injectedJavaScript}
           originWhitelist={['*']}
           onMessage={handleBrowserMessage}
