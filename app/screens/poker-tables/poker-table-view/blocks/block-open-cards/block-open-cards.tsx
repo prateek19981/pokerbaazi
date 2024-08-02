@@ -1,216 +1,198 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle } from './block-card'
 import { AsyncQueue, delay } from '@utils'
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { SharedValue } from 'react-native-reanimated'
 import { styles } from './block-card.styles'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { CardType, DeckType } from '@assets'
-
-export interface BlockOpenCardsRef {
-  open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
-  reset: (animate: boolean) => Promise<void>
-  updateCards: (frontDeckType: string, backDeckType: string) => void
-}
-
-export interface BlockOpenCardsProps {
-  ref: Ref<BlockOpenCardsRef>
-  blocksNotInitialized: Animated.SharedValue<boolean>
-  supportBezel?: boolean
-}
-
-const openCardsCenter = {
-  x: BlockCardStyle[BlockCardSize.Larger].width / 2,
-}
+import { View } from 'react-native'
 
 enum CardOpenAnimationType {
   Flop,
   Turn,
 }
 
-interface BlockOpenCardsInternalCard extends BlockCardRef {
-  rit: boolean,
-  index: number,
-  type: CardOpenAnimationType,
+const OpenCardsTemplate = [
+  CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+]
+
+const DoubleBoardCardsTemplate = [
+  CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+]
+
+export interface BlockOpenCardsRef {
+  open: (animate: boolean, cards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished?: () => void) => Promise<void>
+  reset: (animate: boolean) => void
+  updateCards: (frontDeckType: DeckType) => void
 }
 
-export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forwardRef((
+export interface BlockOpenCardsProps {
+  ref: Ref<BlockOpenCardsRef>
+  blocksNotInitialized: SharedValue<boolean>
+  secondBoardSize?: BlockCardSize
+}
+
+const openCardsCenter = {
+  x: BlockCardStyle[BlockCardSize.Larger].width / 2,
+}
+
+interface BlockOpenCardsInternalCard extends BlockCardRef {
+  isSecondBoard: boolean
+  index: number
+  type: CardOpenAnimationType
+}
+
+export const BlockOpenCards = forwardRef((
   props: BlockOpenCardsProps,
   ref: Ref<BlockOpenCardsRef>) => {
 
-  const animQueue = new AsyncQueue()
+  const animQueue = useRef(new AsyncQueue()).current
 
-  const {
-    blocksNotInitialized,
-    supportBezel = false
-  } = props
+  const { blocksNotInitialized, secondBoardSize = BlockCardSize.Default } = props
 
-  const template = [
-    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
-    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
-  ]
-
-  const cardLength = useRef<number>(0)
   const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
-  const blockOpacity = useSharedValue(0, true)
 
-  const blockStyle = useAnimatedStyle(() => {
-    return {
-      opacity: blockOpacity.value,
-    }
+  const [openCards, setOpenCards] = useState<CardOpenAnimationType[]>([])
+  const [cards, setCards] = useState<CardType[]>([])
+  const prevCards = useRef<CardType[]>([])
 
-  }, [])
-
-  const _open = async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
-    // Resetting community cards before opening new cards
-    // Case - previous card not getting reset in some cases
-    // GPN - 117 https://moonshinetechnology.atlassian.net/browse/GPN-117
-    if (cardLength.current >= newCards.length) {
-      _reset()
-      await delay(100)
-    }
-    blockOpacity.value = 1
-
-    const blocks = newCards.slice(cardLength.current)
-      .reduce((previous, front: CardType, index) => {
-        const id = cardLength.current + index
-        const cardRef = cardRefs.current[id]
-        const blocks = previous[previous.length - 1]
-        if (
-          cardRef.type !== CardOpenAnimationType.Flop ||
-          (blocks[blocks.length - 1] && blocks[blocks.length - 1].cardRef.type !== CardOpenAnimationType.Flop)
-        ) {
-          previous.push([])
+  const _open = async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished, inSync = true) => {
+    const blocks = newCards
+      .reduce((previous: any, front: CardType, index) => {
+        if (prevCards.current[index] !== front && cardRefs.current[index]) {
+          const cardRef = cardRefs.current[index]
+          if (inSync) {
+            const blocks: any[] = previous[previous.length - 1]
+            if (
+              cardRef?.type !== CardOpenAnimationType.Flop ||
+              (blocks[blocks.length - 1] && blocks[blocks.length - 1].cardRef?.type !== CardOpenAnimationType.Flop)
+            ) {
+              previous.push([])
+            }
+            previous[previous.length - 1].push({ cardRef, front })
+          } else {
+            if (previous[index]) {
+              previous[index].push({ cardRef, front })
+            } else {
+              previous.push([{ cardRef, front }])
+            }
+          }
+          prevCards.current[index] = front
         }
-        previous[previous.length - 1].push({ cardRef, front })
         return previous
       }, [[]])
 
-    for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
-
-      await Promise.all(blocks[blockIndex].map(async ({ cardRef, front }) => {
-
-        if (!front || !cardRef) return
+    for (const block of blocks) {
+      const promiseBlocksArr = block.map(async ({ cardRef, front }: any) => {
+        if (!cardRef?.getVariables) return
 
         const { width } = cardRef.getVariables()
-        const firstX = openCardsCenter.x - 2.5 * width - (cardRef.rit ? 10 : 0)
+        const firstX = openCardsCenter.x - 2.5 * width
         const initialX = openCardsCenter.x
-        const x = firstX + ((width + (cardRef.rit ? 1.5 : 0)) * cardRef.index)
+        const x = firstX + (width * cardRef.index)
 
-        cardRef.setCard(front)
+        cardRef.setCard(front, false)
         cardRef.setDeck(backDeckType, frontDeckType)
+
+        if (!front) return
 
         await Promise.all([
           cardRef.setPosition(initialX, false),
-          cardRef.setVisibility(false, false),
+          cardRef.setVisibility(false),
         ])
 
         if (!animate) {
           await Promise.all([
-            cardRef.setVisibility(true, false),
+            cardRef.setVisibility(true),
             cardRef.setPosition(x, false),
           ])
           return
         }
 
-        switch (cardRef.type) {
-
+        switch (cardRef?.type) {
           case CardOpenAnimationType.Flop:
-
             cardRef.setFlip(true, false)
             cardRef.setPosition(firstX, false)
-            cardRef.setVisibility(true, false)
+            cardRef.setVisibility(true)
             await delay(50)
             await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
             await cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
             break
-
           case CardOpenAnimationType.Turn:
             cardRef.setFlip(true, false)
             cardRef.setPosition(x, false)
-            cardRef.setVisibility(true, false)
+            cardRef.setVisibility(true)
             await delay(50)
             await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
             break
-
         }
+      })
 
-      }))
+      if (inSync) {
+        await Promise.all(promiseBlocksArr)
+      } else {
+        Promise.all(promiseBlocksArr)
+      }
     }
 
-    cardLength.current = newCards.length
     onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
     animQueue.acknowledgement(`Open Cards ${newCards.join(' ')}`)
   }
 
-  const pauseAnimation = () => {
-    cancelAnimation(blockOpacity)
-    cardRefs.current.map(async card => {
-      card.pauseAnimation()
-    })
-  }
-
-  const _reset = async (animate = true) => {
-    pauseAnimation()
-    cardLength.current = 0
-
-    blockOpacity.value = 0
-
-    cardRefs.current.forEach((card) => {
-      card.setVisibility(false, false)
-      card.setPosition(0, false)
-      card.setCard('CB')
-      card.setBezel(0)
-    })
-
-    animQueue.acknowledgement('Reset OpenCards')
-  }
-
-  const _highlight = (highlightCards: CardType[]) => {
-    cardRefs.current.forEach((cardRef) => {
-      const card = cardRef?.getCard()
-      cardRef.setBezel(highlightCards?.includes(card))
-    })
-    animQueue.acknowledgement('Highlight OpenCards')
-  }
-
   useImperativeHandle(ref, () => ({
-
-    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
-      if (!newCards.length) return null
-      animQueue.enqueue(_open.bind(null, animate, newCards, frontDeckType, backDeckType, onOpenCardsAnimationFinished), `Open ${newCards.join(' ')}`)
+    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished, allTurns = false, inSync = true) => {
+      if (!newCards.length) return
+      setCards(newCards)
+      setOpenCards(allTurns ? DoubleBoardCardsTemplate.slice(0, newCards.length) : OpenCardsTemplate.slice(0, newCards.length))
+      await delay(50)
+      animQueue.enqueue(
+        _open.bind(null, animate, newCards, frontDeckType, backDeckType, onOpenCardsAnimationFinished, inSync),
+        `Open ${newCards.join(' ')}`,
+      )
     },
-    reset: async (animate = true) => {
+    reset: () => {
       animQueue.flush()
-      animQueue.enqueue(_reset.bind(null, animate), 'Reset OpenCards')
+      setOpenCards([])
+      setCards([])
+      prevCards.current = []
+      cardRefs.current = []
     },
     updateCards: (deck: DeckType) => {
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
     },
-    highlightCards: (highlightCards: CardType[]) => {
-      animQueue.enqueue(_highlight.bind(null, highlightCards))
-    }
-
+    highlightCards: async (highlightCards: CardType[]) => {
+      await delay(50)
+      cardRefs.current.forEach((cardRef: BlockCardRef) => {
+        const card = cardRef.getCard()
+        cardRef.setBezel(highlightCards?.includes(card as CardType))
+      })
+    },
   }))
 
-  const components = template.map((type: CardOpenAnimationType, key) => {
+  const components = openCards.map((type: CardOpenAnimationType, key) => {
     const id = `block-open-cards-${type}-${key}`
     const index = key % 5
-    const rit = key > 4
-    const size = rit ? BlockCardSize.Smaller : BlockCardSize.Larger
+    const isSecondBoard = key > 4
+    const size = isSecondBoard ? secondBoardSize : BlockCardSize.Larger
+
+    if (!cards[key]) {
+      return null
+    }
 
     return (
       <BlockCard
         id={id}
         key={id}
         size={size}
-        rit={rit}
-        supportBezel={supportBezel}
+        isSecondBoard={isSecondBoard}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
         blocksNotInitialized={blocksNotInitialized}
-        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
+        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, isSecondBoard, type }, ref) }}
       />
     )
   })
 
-  return (<Animated.View pointerEvents={'none'} style={[styles.BlockOpenCardsContainer, blockStyle]}>{components}</Animated.View>)
+  return (<View key={'block-open-cards'} pointerEvents={'none'} style={styles.BlockOpenCardsContainer}>{components}</View>)
 })

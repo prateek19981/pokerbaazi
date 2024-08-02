@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
 
   TestContainer: {
     position: 'absolute',
-    bottom: 70 * Device.tableScale,
+    bottom: 0 * Device.tableScale,
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
@@ -98,7 +98,7 @@ const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string
 
 const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
 
-  const result = []
+  const result: any = []
 
   for (let i = 0; i < props.points.length; i++) {
 
@@ -160,7 +160,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     return seatId.current
   }, [])
 
-  const shiftSeats = useCallback(async (type: SeatShiftAnimationType = null) => {
+  const shiftSeats = useCallback(async (type?: SeatShiftAnimationType) => {
     try {
       table && table.setShiftSeats(1)
 
@@ -195,6 +195,58 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C', '8H'], 'classic', 'classic')
     blocks.openCards.current.reset(false)
     blocks.openCards.current.open(false, ['2D', 'KH', 'KS', '9C'], 'classic', 'classic')
+  }
+
+  const showDoubleBoardCardsClassic = () => {
+    blocks.openCards.current.open(true, ['5D', '', '', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic')
+  }
+
+  const showDoubleBoardCardsClassic2 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '10H', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic')
+  }
+
+  const showDoubleBoardCardsClassic5 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '', '', '', '9C', '', '', '', ''], 'classic', 'classic')
+  }
+
+  const showDoubleBoardCardsClassic3 = () => {
+    blocks.openCards.current.open(true, ['5D', '', '', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, false, false)
+  }
+
+  const showDoubleBoardCardsClassic4 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '10H', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, false, false)
+  }
+
+  const showDoubleBoardCardsClassic6 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '', '', '', '9C', '', '', '', ''], 'classic', 'classic', null, false, false)
+  }
+
+  const showDoubleBoardCards = () => {
+    blocks.openCards.current.open(true, ['5D', '', '', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, true)
+  }
+
+  const showDoubleBoardCards2 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '10H', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, true)
+  }
+
+  const showDoubleBoardCards5 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '', '', '', '9C', '', '', '', ''], 'classic', 'classic', null, true)
+  }
+
+  const showDoubleBoardCards3 = () => {
+    blocks.openCards.current.open(true, ['5D', '', '', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, true, false)
+  }
+
+  const showDoubleBoardCards4 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '10H', '', '8H', '9C', '10D', 'CB', 'CB', ''], 'classic', 'classic', null, true, false)
+  }
+
+  const showDoubleBoardCards6 = () => {
+    blocks.openCards.current.open(true, ['5D', '8D', '', '', '', '9C', '', '', '', ''], 'classic', 'classic', null, true, false)
+  }
+
+  const resetDoubleBoardCards = () => {
+    blocks.openCards.current.reset()
   }
 
   const dealCards = async () => {
@@ -543,7 +595,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       'cards': []
     })
     // table.c.fireAnimationEvent('test-shift-seats', params)
-    table.c.fireAnimationEvent('table-zoom-players-show', params)
+    table?.c?.fireAnimationEvent('table-zoom-players-show', params)
   }
 
   const testActionButtons = () => {
@@ -560,7 +612,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       'isPotOpen': true,
       'gameBigBlind': 10
     }
-    table.c.fireAnimationEvent('table-player-action-show', params)
+    table?.c?.fireAnimationEvent('table-player-action-show', params)
   }
 
   const showOuts = () => {
@@ -572,7 +624,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         isAhead: false
       }
     }
-    table.c.fireAnimationEvent('table-win-percentage', { equities })
+    table?.c?.fireAnimationEvent('table-win-percentage', { equities })
   }
 
   const showTeaseAnimation = () => {
@@ -720,15 +772,28 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title="Show Outs" />*/}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title="Show Outs" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title="STPTease" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title="STPDrop" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title="STPMegaDrop" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title="STPFinish" />
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title="STPNotify" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title="STPNotify" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title="STPDropAlready" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic} title="DB => Classic" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic2} title="DB => Classic (more)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic5} title="DB => Classic (less)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic3} title="DB => Classic (WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic4} title="DB => Classic (more - WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCardsClassic6} title="DB => Classic (less - WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards} title="DB => All Turns" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards2} title="DB => All Turns (more)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards5} title="DB => All Turns (less)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards3} title="DB => All Turns (WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards4} title="DB => All Turns (more - WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardCards6} title="DB => All Turns (less - WO Sync)" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetDoubleBoardCards} title="Reset Double Board Cards" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

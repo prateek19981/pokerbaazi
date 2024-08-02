@@ -1,19 +1,22 @@
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import Reanimated, {
   cancelAnimation,
   Extrapolation,
+  FadeIn,
+  FadeOut,
   interpolate,
   SharedValue,
   useAnimatedStyle,
-  useSharedValue,
+  useSharedValue
 } from 'react-native-reanimated'
 
 import { animateTiming, AnimationConfig, Device, images, TOGGLE } from '@utils'
-import { CustomImage, ReanimatedCustomImage } from '@components'
+import { CustomImage } from '@components'
 
 import { styles } from './block-card.styles'
 import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
+import { BlockCardImage, BlockCardImageRef } from './block-card-image'
 
 const BlockCardStyle = styles
 
@@ -27,38 +30,23 @@ export enum BlockCardSize {
   Small = 'ContainerSmall', // 25 x 35
 }
 
-export enum BlockCardVisibilityAnimationType {
-  Default = 'default',
-  Top = 'top',
-  Right = 'right',
-  Bottom = 'bottom',
-  Left = 'left',
-  Reset = 'reset',
-}
-
 export interface BlockCardVars {
-  id: string,
-  width: number,
-  positionX: SharedValue<number>,
-  visibilityProgress: SharedValue<number>,
-  flipProgress: SharedValue<number>,
-  bezelProgress: SharedValue<number>,
+  id: string
+  width: number
+  positionX: SharedValue<number>
+  visibilityProgress: SharedValue<number>
+  flipProgress: SharedValue<number>
 }
 
 export interface BlockCardRef {
-  getVariables?: () => BlockCardVars,
-  getCard?: () => CardType
-  setCard?: (card: CardType) => void
-  getDeck?: () => DeckType
-  setDeck?: (backDeck: DeckType, frontDeck?: DeckType) => void
-  getPosition?: () => number
-  setPosition?:(x: number, animationConfig?: AnimationConfig) => Promise<void>
-  getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animationConfig?: AnimationConfig, animationType?: BlockCardVisibilityAnimationType) => Promise<void>
-  getFlip?: () => boolean
-  setFlip?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
-  getBezel?: () => boolean
-  setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
+  getVariables: () => BlockCardVars
+  getCard: () => CardType
+  setCard: (card: CardType, frontCompulsory?: boolean) => void
+  setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
+  setPosition: (x: number, animationConfig: AnimationConfig) => Promise<void>
+  setVisibility: (value: boolean) => void
+  setFlip: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
+  setBezel: (value: boolean | typeof TOGGLE) => void
   pauseAnimation: () => void
 }
 
@@ -68,25 +56,22 @@ export interface BlockCardProps {
   deck?: DeckType
   size?: BlockCardSize
   style?: StyleProp<ViewStyle>
-  supportBezel?: boolean
-  rit: boolean
-  blocksNotInitialized: SharedValue<boolean>,
-  ref: Ref<BlockCardRef>
+  isSecondBoard: boolean
+  blocksNotInitialized: SharedValue<boolean>
 }
 
-export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((props: BlockCardProps, ref: ForwardedRef<BlockCardRef>) => {
+export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<BlockCardRef>) => {
 
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
-  const { supportBezel = true, rit = false, blocksNotInitialized } = props
+  const { isSecondBoard = false, blocksNotInitialized } = props
 
   const sizeStyle = {
     width: styles[size].width,
     height: styles[size].height,
-    borderRadius: styles[size].borderRadius,
+    borderRadius: styles[size].borderRadius
   }
 
-  const cardImageSource = getPokerDeckCardImage(deck, card)
-  const cardImageRef = useRef(null)
+  const cardImageRef = useRef<BlockCardImageRef>(null)
 
   const positionX = useSharedValue(0, true)
   const positionXValueRef = useRef<number>(0)
@@ -97,91 +82,73 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const flipProgress = useSharedValue(0, true)
   const flipValueRef = useRef<boolean>(false)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const bezelProgress = supportBezel && useSharedValue(0, true)
-  const bezelValueRef = useRef<boolean>(false)
-
   const cardValueRef = useRef<CardType>(card as CardType)
   const deckBackValueRef = useRef<DeckType>(deck as DeckType)
   const deckFrontValueRef = useRef<DeckType>(deck as DeckType)
 
+  const [showBezel, setShowBezel] = useState<boolean>(false)
+
   const translateY = useMemo(() => {
     const height = styles[size].height
-    const openedY = -18 - (height / 2)
-    return openedY + (rit ? height + 5 * Device.tableScale : 0)
+    const openedY = -18 - height / 2
+    return openedY + (isSecondBoard ? height + 5 * Device.tableScale : 0)
   }, [])
 
   const cardContainerStyle = useAnimatedStyle(() => {
     const translateX = positionX.value
     const opacity = visibilityProgress.value
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX },
-        { translateY }
-      ],
-    } : {
-      opacity,
-      translateX,
-      translateY
-    }
-
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        opacity,
+        transform: [
+          { translateX },
+          { translateY }
+        ]
+      }
+      : {
+        opacity,
+        translateX,
+        translateY
+      }
   })
 
   const cardFlipStyle = useAnimatedStyle(() => {
-    const rotate = interpolate(
-      flipProgress.value,
-      [0, 0.5, 0.5, 1],
-      [0, -90, 90, 0],
-      Extrapolation.CLAMP,
-    )
+    const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0], Extrapolation.CLAMP)
+    const rotateY = `${rotate}deg`
+
     return {
-      transform: [{ rotateY: `${rotate}deg` }]
+      transform: [{ rotateY }]
     }
   })
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const bezelStyle = supportBezel ? useAnimatedStyle(() => {
-    return { opacity: bezelProgress.value }
-  }) : {}
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getVariables: () => {
-      return {
-        id,
-        width: styles[size].width,
-        margin: styles[size].margin,
-        positionX,
-        visibilityProgress,
-        flipProgress,
-        bezelProgress,
-      }
-    },
+    getVariables: () => ({
+      id,
+      width: styles[size].width,
+      margin: styles[size].margin,
+      positionX,
+      visibilityProgress,
+      flipProgress
+    }),
 
-    getCard: () => {
-      return cardValueRef.current
-    },
+    getCard: () => cardValueRef.current,
 
-    setCard: (card: CardType) => {
+    setCard: (card: CardType, frontCompulsory = true) => {
       if (!cardImageRef.current) {
         return
       }
       if (cardImageRef.current && (card !== cardValueRef.current)) {
-        if (!getPokerDeckCardImage(deckFrontValueRef.current, card)) {
+        if (frontCompulsory && !getPokerDeckCardImage(deckFrontValueRef.current as DeckType, card as CardType)) {
           return
         }
-        cardValueRef.current = card
+        cardValueRef.current = card as CardType
         if (!flipValueRef.current) {
-          cardImageRef.current.setNativeProps({ source: getPokerDeckCardImage(deckFrontValueRef.current, card) })
+          cardImageRef.current?.setImageSource(getPokerDeckCardImage(deckFrontValueRef.current, card as CardType))
         }
       }
-    },
-
-    getDeck: () => {
-      return deckBackValueRef.current
     },
 
     setDeck: (backDeck: DeckType, frontDeck?: DeckType) => {
@@ -190,42 +157,27 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         deckFrontValueRef.current = frontDeck || backDeck || deckFrontValueRef.current
         const card = flipValueRef.current ? 'CB' : cardValueRef.current
         const deck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
-        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(deck, card) })
+        cardImageRef.current?.setImageSource(getPokerDeckCardImage(deck, card))
       }
     },
 
-    getPosition: () => {
-      return positionXValueRef.current
-    },
-
     setPosition: async (x: number, animationConfig?: AnimationConfig): Promise<void> => {
-
       if (positionXValueRef.current === x) {
         return
       }
 
       positionXValueRef.current = x
-      // animationConfig = { duration: MOVE_DURATION }
       await animateTiming(positionX, x, animationConfig)
     },
 
-    getVisibility: () => {
-      return visibilityValueRef.current
-    },
-
-    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
+    setVisibility: (value: boolean | typeof TOGGLE): void => {
       if (visibilityValueRef.current === value && value !== TOGGLE) {
         return
       }
 
       const toValue = value ? 1 : 0
-      visibilityValueRef.current = (value === TOGGLE) ? !visibilityValueRef.current : value
-      // animationConfig = { duration: value ? SHOW_DURATION : HIDE_DURATION }
-      await animateTiming(visibilityProgress, toValue, animationConfig)
-    },
-
-    getFlip: () => {
-      return flipValueRef.current
+      visibilityValueRef.current = value === TOGGLE ? !visibilityValueRef.current : value
+      visibilityProgress.value = toValue
     },
 
     setFlip: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
@@ -233,55 +185,39 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         return
       }
       const toValue = value ? 1 : 0
-      flipValueRef.current = value = (value === TOGGLE) ? !flipValueRef.current : value
-      // animationConfig = { duration: FLIP_DURATION }
-      // animationConfig.duration = (animationConfig.duration / 2)
+      flipValueRef.current = value = value === TOGGLE ? !flipValueRef.current : value
       await animateTiming(flipProgress, 0.5, animationConfig)
       const source = value ? getPokerDeckCardImage(deckBackValueRef.current, 'CB') : getPokerDeckCardImage(deckFrontValueRef.current, cardValueRef.current)
-      cardImageRef.current?.setNativeProps({ source })
+      cardImageRef.current?.setImageSource(source)
       await animateTiming(flipProgress, toValue, animationConfig)
     },
 
-    getBezel: () => {
-      return bezelValueRef.current
-    },
-
-    setBezel: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
-      if (!supportBezel) {
-        return
-      }
-
-      if (bezelValueRef.current === value && value !== TOGGLE) {
-        return
-      }
-
-      const toValue = value ? 1 : 0
-      bezelValueRef.current = (value === TOGGLE) ? !bezelValueRef.current : value
-
-      // animationConfig = { duration: BEZEL_DURATION }
-      await animateTiming(bezelProgress, toValue, animationConfig)
+    setBezel: (value: boolean | typeof TOGGLE): void => {
+      const toValue = value === TOGGLE ? !showBezel : value
+      setShowBezel(toValue)
     },
 
     pauseAnimation: () => {
-      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, visibilityProgress, flipProgress, bezelProgress]
+      const sharedValueArray: Array<SharedValue<any> | false> = [positionX, visibilityProgress, flipProgress]
       sharedValueArray.forEach((sharedVal) => {
         if (sharedVal) {
           cancelAnimation(sharedVal)
         }
       })
     }
-
   }))
 
   return (
     <Reanimated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
       <Reanimated.View style={[styles.CardSide, cardFlipStyle]}>
-        {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} contentFit={'contain'} ref={cardImageRef} source={cardImageSource} />}
-        {supportBezel ? (
-          <Reanimated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
-            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} contentFit={'contain'} />
-          </Reanimated.View>
-        ) : null}
+        <BlockCardImage ref={cardImageRef} style={[sizeStyle, styles.Backer]} source={getPokerDeckCardImage('classic', 'CB')} />
+        {showBezel
+          ? (
+            <Reanimated.View entering={FadeIn} exiting={FadeOut} style={[sizeStyle, styles.Bezel]}>
+              <CustomImage style={[sizeStyle, styles.Highlight]} source={images.image_highlight_overlay} contentFit="contain" />
+            </Reanimated.View>
+          )
+          : null}
       </Reanimated.View>
     </Reanimated.View>
   )

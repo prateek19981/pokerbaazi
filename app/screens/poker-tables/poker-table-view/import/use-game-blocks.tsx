@@ -24,6 +24,7 @@ import {
   BlockLeaderboard,
   BlockLeaderboardRef,
   BlockOpenCards,
+  BlockOpenCardsRef,
   BlockPlayerPlaceholder,
   BlockPlayerPlaceholderRef,
   BlockPlayers,
@@ -44,6 +45,7 @@ import { BlockSplashThePotRef } from '../blocks/block-splash-the-pot/block-splas
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
+import { BlockCardSize } from '../blocks/block-open-cards/block-card'
 
 const FADE_DURATION = 500
 
@@ -53,14 +55,14 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
     /** Fix zIndex on Android, iOS is fine **/
     // zIndex: 1000,
   } as ViewStyle,
 
   Seat: {
     zIndex: Z_INDEX_BLOCKS.PLAYER
-  },
+  }
 
 })
 
@@ -79,11 +81,9 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
   const blocksNotInitialized = useSharedValue(true, true)
   const showBlocksValue = useSharedValue(0, true)
 
-  const blocksContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: showBlocksValue.value,
-    }
-  })
+  const blocksContainerStyle = useAnimatedStyle(() => ({
+    opacity: showBlocksValue.value
+  }))
 
   const store = useStores()
   const supportBezel = store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId)
@@ -93,7 +93,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     bankChips: useRef<BlockBankChipsRef>(null),
     userChips: useRef<BlockUserChipsRef>(null),
     rabbitCards: useRef<BlockRabbitCardsRef>(null),
-    openCards: useRef(null),
+    openCards: useRef<BlockOpenCardsRef>(null),
     player: useRef<BlockPlayersRef>(null),
     timing: useRef<BlockTimingsRef>(null),
     timeExtra: useRef(null),
@@ -191,7 +191,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} secondBoardSize={BlockCardSize.Default} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>

@@ -337,8 +337,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     ;(async () => {
       try {
-        await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType)
-        await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, false)
+        await blocks.dealCards?.current?.dealCards(false, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType, userSeats)
+        await blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, false, false, userSeats, params.userSeatId)
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && await blocks.dealCards?.current?.highlightCards(gameState?.userBestHand)
       } catch (err) {
         onCatch(err)
@@ -347,7 +347,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const isCurrentUserFolded = seats.find(user => params.userSeatId === user.seatId && user.state === 'fold')
     if (isCurrentUserFolded) {
-      blocks.dealCards?.current?.dimCards(false, params.userSeatId).catch(onCatch)
+      blocks.dealCards?.current?.dimCards(params.userSeatId, false).catch(onCatch)
     }
 
     sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
@@ -379,7 +379,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   useEffect(() => {
     const disposer1 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      (async (_) => {
+      ((_) => {
         try {
           const gameState = table?.c?.gameState
 
@@ -408,7 +408,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const disposer2 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      (async (_) => {
+      ((_) => {
         if (!table.isTableExiting && table.isAlive) {
           try {
             const gameState = table?.c?.gameState
@@ -462,7 +462,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const disposer3 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      (async (_) => {
+      ((_) => {
         const gameState = table?.c?.gameState
         if (gameState) {
           const currentUser = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)
@@ -1169,7 +1169,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
 
         statusClean(false, true)
-        blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, theme.backCardType, true, params.isShowDown)
+        blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, params.isShowDown, shouldAnimate, userCards, gameState?.userSeatId)
       } else if (event === 'table-deal-cards-deal-cards') {
 
         // Leaderboard winning animation
@@ -1190,19 +1190,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         ;(async () => {
           try {
-            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType)
-            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, false, setTableTabCards)
+            await blocks.dealCards?.current?.dealCards(shouldAnimate, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType, userSeats)
+            await blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, false, shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
           } catch (err) {
             onCatch(err)
           }
         })()
 
       } else if (event === 'table-deal-cards-show-cards') {
-        await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.frontCardType, theme.backCardType)
+        await blocks.dealCards?.current?.showCards(theme.frontCardType, theme.backCardType, shouldAnimate, params, gameState?.userSeatId)
       } else if (event === 'table-deal-cards-remove-cards') {
-        blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
+        blocks.dealCards?.current?.removeCards(params.seatId, false)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
-        blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
+        blocks.dealCards?.current?.dimCards(params.seatId, shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-rabbit-show' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
         blocks.rabbitCards?.current?.initCards(theme)
         modals.rabbit?.current?.show()

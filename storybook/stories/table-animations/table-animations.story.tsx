@@ -41,6 +41,7 @@ import {
   BlockWinners,
   BlockWinnersRef
 } from '../../../app/screens/poker-tables/poker-table-view/blocks'
+import { BlockCardSize } from '../../../app/screens/poker-tables/poker-table-view/blocks/block-open-cards/block-card'
 
 const play = (sound: SoundType, force = false): void => {
   AudioPlayer.playSound(sound, force)
@@ -125,7 +126,7 @@ const ChipsUseCase = ({ blocks }): JSX.Element => {
   }
 
   const onCollect = () => async (): Promise<void> => {
-    blocks.userChips?.current?.collectChips()
+    await blocks.userChips?.current?.collectChips()
   }
 
   return (
@@ -1189,7 +1190,7 @@ const StatusesUseCase = ({blocks}): JSX.Element => {
 const CardsHandStrengthUseCase = ({ points, blocks }): JSX.Element => {
 
   const show = (): void => {
-    points.seats.forEach(async (_: ObjectType, seatIndex: number) => {
+    points.seats.forEach((_: ObjectType, seatIndex: number) => {
       const tieOuts = getRandomNumber(-2, 10, false)
       const winOuts = getRandomNumber(-2, 10, false)
       blocks.dealCards?.current?.showPercentage(seatIndex, getRandomNumber(0, 100, true), !!Math.round(Math.random()), winOuts, tieOuts, seatIndex === 0)
@@ -1236,7 +1237,7 @@ const PlayerUseCase = ({ blocks }): JSX.Element => {
   }
 
   const show = useCallback((): void => {
-    blocks.players?.current?.getAll().forEach(async (player: BlockPlayerRef) => player.setVisibility(true))
+    blocks.players?.current?.getAll().forEach((player: BlockPlayerRef) => player.setVisibility(true))
   }, [blocks.players])
 
   const userReset = (): void => {
@@ -1445,7 +1446,7 @@ export const TableAnimationStory = (props: INewTableAnimationStory): JSX.Element
     emoji: useRef(null)
   }
 
-  const onCardPress = async (seatId: number, showCardDetails: ObjectType): Promise<boolean> => {
+  const onCardPress = (seatId: number, showCardDetails: ObjectType): boolean => {
     console.log('onCardPress', seatId, showCardDetails)
     return true
   }
