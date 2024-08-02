@@ -1,136 +1,74 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { fonts, colors } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
-  Container: {
-    marginHorizontal: 8,
-    marginTop: 14,
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+export const styles = StyleSheet.create({
+  TopContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    flexDirection: 'row'
   } as ViewStyle,
 
-  HeaderContainer: {
-    flexDirection: 'row',
-    minHeight: 35,
-    paddingLeft: 11,
-    paddingRight: 8,
-    justifyContent: 'space-between',
+  GameTypeTag: {
+    minWidth: 68,
+    alignSelf: 'flex-start',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 2,
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
+    justifyContent: 'center'
   } as ViewStyle,
 
-  HeaderIconContainer: {
+  GameTypeTagText: {
+    color: colors.palette.white,
+    fontSize: 10,
+    lineHeight: 13,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  MainTopContainer: {
+    marginBottom: 16,
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
 
-  MiniGameTypeTag: {
+  FlexContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Date: {
     fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    paddingHorizontal: 13,
-    paddingVertical: 1,
-    backgroundColor: colors.palette.blue67,
-    borderRadius: 2,
-    textTransform: 'uppercase'
+    lineHeight: 13,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey909
   } as TextStyle,
 
-  ZoomTag: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    paddingHorizontal: 13,
-    paddingVertical: 1,
-    backgroundColor: colors.palette.green2D,
-    borderRadius: 2,
-    textTransform: 'uppercase',
-    marginLeft: 4,
-  } as TextStyle,
+  DividerContainer: {
+    overflow: 'hidden',
+    height: 1
+  } as ViewStyle,
+
+  DashedDivider: {
+    borderStyle: 'dashed',
+    borderWidth: 0.8,
+    borderColor: colors.palette.greyD3D
+  } as ViewStyle,
+
+  MainBottomContainer: {
+    paddingTop: 16
+  } as ViewStyle,
 
   AofTag: {
     marginLeft: 6,
-    width: 55,
-    height: 17
+    width: '100%',
+    height: '100%'
   } as ImageStyle,
 
-  TimeIconContainer: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-  } as ViewStyle,
-
-  StartDate: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.greyB3,
-    marginLeft: 4
-  } as TextStyle,
-
-  ContentContainer: {
-    paddingVertical: 13,
-    paddingLeft: 12,
-    paddingRight: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  DataItemContainer: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  DataItemImage: {
-    height: 16,
-    width: 16,
-  } as ViewStyle,
-
-  DataItemValue: {
-    fontFamily: fonts.medium,
-    fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
-    marginLeft: 4,
-  } as TextStyle,
-
-  DataItemSubValue: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    color: colors.inverseBlackWhiteColor,
-  } as TextStyle,
-
-  DataItemLabel: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    color: colors.palette.greyA9A,
-    marginTop: 5,
-    marginLeft: 4,
-  } as TextStyle,
-
-  DataItemIcon: {
-    paddingHorizontal: 2
-  } as ViewStyle,
-
-  SuperHoldemType: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 1,
-    borderRadius: 2,
-  } as ViewStyle,
-
-  SuperTag: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    textTransform: 'uppercase',
-  } as TextStyle
-
+  AofTagContainer: {
+    width: 52,
+    maxHeight: 20,
+    alignSelf: 'center'
+  } as ViewStyle
 })

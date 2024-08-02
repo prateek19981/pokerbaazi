@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -8,7 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.greyF2,
       marginTop: 17 * Device.tableScale,
       marginHorizontal: 8 * Device.tableScale,
-      borderRadius: 16,
+      borderRadius: 16
     },
 
     Container: {
@@ -17,16 +17,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
       paddingHorizontal: 15 * Device.tableScale,
       paddingVertical: 4,
-      borderRadius: 16,
+      borderRadius: 16
     } as ViewStyle,
 
     HeaderContainer: {
       flexDirection: 'row',
       minHeight: 35 * Device.tableScale,
-      paddingLeft: 2 * Device.tableScale,
-      paddingRight: 8 * Device.tableScale,
       justifyContent: 'space-between',
-      alignItems: 'center',
+      alignItems: 'center'
     } as ViewStyle,
 
     HeaderIconContainer: {
@@ -34,13 +32,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       marginTop: 12 * Device.tableScale,
       marginBottom: 10 * Device.tableScale,
-      marginHorizontal: 18 * Device.tableScale,
+      marginHorizontal: 18 * Device.tableScale
     } as ViewStyle,
 
     DividerContainer: {
       overflow: 'hidden',
       height: 2,
-      marginVertical: 3,
+      marginVertical: 3
     },
 
     DashedDivider: {
@@ -48,20 +46,20 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderWidth: 1.5,
       margin: -1,
       marginBottom: 0,
-      borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB,
+      borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
     },
 
     TotalPlayedHandsContainer: {
-      marginLeft: 10 * Device.tableScale,
+      marginLeft: 10 * Device.tableScale
     },
 
     Row: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     CardsIcon: {
-      marginTop: -1 * Device.tableScale,
+      marginTop: -1 * Device.tableScale
     },
 
     GameTypeTag: {
@@ -74,7 +72,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.blue67,
       borderRadius: 2,
       overflow: 'hidden',
-      textTransform: 'uppercase',
+      textTransform: 'uppercase'
     } as TextStyle,
 
     HeadingText: {
@@ -82,19 +80,19 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 15,
       fontFamily: fonts.medium,
       color: colors.palette.black212,
-      marginLeft: 3 * Device.tableScale,
+      marginLeft: 3 * Device.tableScale
     },
 
     TimeIconContainer: {
       flexDirection: 'row',
-      alignSelf: 'center',
+      alignSelf: 'center'
     } as ViewStyle,
 
     StartDate: {
       fontSize: 10,
       fontFamily: fonts.regular,
       color: isDark ? colors.palette.whiteEA : colors.palette.grey909,
-      marginLeft: 4,
+      marginLeft: 4
     } as TextStyle,
 
     ContentContainer: {
@@ -102,12 +100,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingRight: 10 * Device.tableScale,
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
+      justifyContent: 'space-between'
     } as ViewStyle,
 
     DataItemContainer: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     } as ViewStyle,
 
     DataItemIconPadding: {
@@ -115,40 +113,40 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 4 * Device.tableScale,
       backgroundColor: colors.palette.greyF2,
       borderRadius: 4 * Device.tableScale,
-      marginRight: 4 * Device.tableScale,
+      marginRight: 4 * Device.tableScale
     },
 
     ProfitLossIconPadding: {
       paddingVertical: 6 * Device.tableScale,
       paddingHorizontal: 4 * Device.tableScale,
       borderRadius: 4 * Device.tableScale,
-      marginRight: 4 * Device.tableScale,
+      marginRight: 4 * Device.tableScale
     },
 
     ProfitAmountColor: {
-      backgroundColor: colors.palette.green729,
+      backgroundColor: colors.palette.green729
     },
 
     LossAmountColor: {
-      backgroundColor: colors.palette.red00F,
+      backgroundColor: colors.palette.red00F
     },
 
     DataItemImage: {
       height: 18 * Device.tableScale,
-      width: 18 * Device.tableScale,
-    } as ViewStyle,
+      width: 18 * Device.tableScale
+    } as ImageStyle,
 
     DataItemValue: {
       fontFamily: fonts.medium,
       fontSize: 14,
       color: colors.inverseBlackWhiteColor,
-      marginLeft: 4 * Device.tableScale,
+      marginLeft: 4 * Device.tableScale
     } as TextStyle,
 
     DataItemSubValue: {
       fontFamily: fonts.regular,
       fontSize: 10,
-      color: colors.inverseBlackWhiteColor,
+      color: colors.inverseBlackWhiteColor
     } as TextStyle,
 
     DataItemLabel: {
@@ -156,11 +154,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 10,
       color: colors.palette.greyA9A,
       marginTop: 4 * Device.tableScale,
-      marginLeft: 4 * Device.tableScale,
+      marginLeft: 4 * Device.tableScale
     } as TextStyle,
 
     DataItemIcon: {
-      paddingHorizontal: 2 * Device.tableScale,
+      paddingHorizontal: 2 * Device.tableScale
     } as ViewStyle,
 
     SuperHoldemType: {
@@ -169,7 +167,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
       paddingHorizontal: 8 * Device.tableScale,
       paddingVertical: Device.tableScale,
-      borderRadius: 2 * Device.tableScale,
+      borderRadius: 2 * Device.tableScale
     } as ViewStyle,
 
     SuperTag: {
@@ -177,6 +175,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 15,
       fontFamily: fonts.medium,
       color: colors.palette.white,
-      textTransform: 'uppercase',
-    } as TextStyle,
+      textTransform: 'uppercase'
+    } as TextStyle
   })

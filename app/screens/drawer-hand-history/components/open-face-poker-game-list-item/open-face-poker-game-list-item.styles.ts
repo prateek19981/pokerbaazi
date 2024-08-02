@@ -7,9 +7,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   GameTypeContainer: {
     backgroundColor: colors.palette.greyF2,
     marginTop: 17 * Device.tableScale,
-    marginHorizontal: 8 * Device.tableScale,
-    borderRadius: 16,
-  },
+    borderRadius: 16
+  } as ViewStyle,
 
   Container: {
     backgroundColor: colors.cardViewBackgroundColor,
@@ -17,7 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     paddingHorizontal: 15 * Device.tableScale,
     paddingVertical: 4,
-    borderRadius: 16,
+    borderRadius: 16
   } as ViewStyle,
 
   HeaderContainer: {
@@ -26,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 2 * Device.tableScale,
     paddingRight: 8 * Device.tableScale,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HeaderIconContainer: {
@@ -34,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginTop: 12 * Device.tableScale,
     marginBottom: 10 * Device.tableScale,
-    marginHorizontal: 18 * Device.tableScale,
+    marginHorizontal: 18 * Device.tableScale
   } as ViewStyle,
 
   DashedDivider: {
@@ -46,16 +45,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TotalPlayedHandsContainer: {
-    marginLeft: 10 * Device.tableScale,
+    marginLeft: 10 * Device.tableScale
   },
 
   Row: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   CardsIcon: {
-    marginTop: -1 * Device.tableScale,
+    marginTop: -1 * Device.tableScale
   },
 
   GameTypeTag: {
@@ -76,12 +75,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     fontFamily: fonts.medium,
     color: colors.palette.black212,
-    marginLeft: 3 * Device.tableScale,
+    marginLeft: 3 * Device.tableScale
   },
 
   TimeIconContainer: {
     flexDirection: 'row',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   StartDate: {
@@ -96,13 +95,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingRight: 10 * Device.tableScale,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
 
   } as ViewStyle,
 
   DataItemContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   DataItemIconPadding: {
@@ -121,29 +120,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ProfitAmountColor: {
-    backgroundColor: colors.palette.green729,
+    backgroundColor: colors.palette.green729
   },
 
   LossAmountColor: {
-    backgroundColor: colors.palette.red00F,
+    backgroundColor: colors.palette.red00F
   },
 
   DataItemImage: {
     height: 18 * Device.tableScale,
-    width: 18 * Device.tableScale,
+    width: 18 * Device.tableScale
   } as ViewStyle,
 
   DataItemValue: {
     fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    marginLeft: 4 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale
   } as TextStyle,
 
   DataItemSubValue: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   DataItemLabel: {
@@ -151,7 +150,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     color: colors.palette.greyA9A,
     marginTop: 4 * Device.tableScale,
-    marginLeft: 4 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale
   } as TextStyle,
 
   DataItemIcon: {
@@ -164,7 +163,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 8 * Device.tableScale,
     paddingVertical: Device.tableScale,
-    borderRadius: 2 * Device.tableScale,
+    borderRadius: 2 * Device.tableScale
   } as ViewStyle,
 
   SuperTag: {
@@ -172,7 +171,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    textTransform: 'uppercase',
+    textTransform: 'uppercase'
   } as TextStyle
 
 })

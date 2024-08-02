@@ -1,36 +1,57 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, FlatList, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-
-import { useTheme } from '@theme'
+import { CustomFastText, CustomText, CustomTouchableOpacity, CustomView, DoubleDeckerCard, Icon, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
-import { addCommasToNumber, convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { CustomFastText, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, OverlapCardHolder } from '@components'
-
-import { makeStyles } from './summary.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+
+import { colors, useTheme } from '@theme'
+import { translate } from '@translate'
+import { convertNumberToCommasKLC, Device, groupBy, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useCallback } from 'react'
+import { ScrollView } from 'react-native'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
-const ITEM_HEIGHT = 115
+import { makeStyles } from './summary.styles'
 
-const HandRecord = props => {
+const actionThemeColor = (action: string) => {
+  switch (action) {
+    case 'Fold':
+    case 'FOLD':
+      return { backgroundColor: colors.palette.green366, color: colors.palette.white, width: 48 }
+    case 'Muck':
+      return { backgroundColor: colors.palette.orangeC2, color: colors.palette.white, width: 48 }
+    default:
+      return { color: colors.palette.orange }
+  }
+}
+
+const HandRecord = ({
+  playerCards,
+  position,
+  username,
+  userId,
+  winLoss,
+  winType,
+  isMuckEnabled,
+  rit = false,
+  lastItem = false,
+  bigBlind,
+  splashAmount,
+  megaSplashDropped,
+  splashPotAmount
+}) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind, evUsed, splashDropped, megaSplashDropped, splashAmount, splashPotAmount } = props
-  const isWinning = winLoss > 0
+  const navigation = useNavigation()
   const store = useStores()
 
-  const navigation = useNavigation()
+  const isWinning = winLoss > 0
+  const isFolded = Array.isArray(playerCards) ? playerCards.includes('folded') : false
 
   const getWinType = () => {
-    const isFolded = Array.isArray(playerCards)
-      ? playerCards.filter((item) => item === 'folded').length
-      : false
     if (winType) {
       return winType && isFolded && isMuckEnabled ? 'Muck' : winType
     } else {
-      // For current user
       if (+winLoss < 0 && !isFolded) {
         return 'Fold'
       } else {
@@ -39,165 +60,91 @@ const HandRecord = props => {
     }
   }
 
+  const action = getWinType()
+  const { backgroundColor, color, width } = actionThemeColor(action)
+
   const handlePlayerInfo = () => {
     if (Device.isFull) {
       navigation.navigate('DrawerMyCareer', { userId, userName: username })
-    } else store.AppBannersStore.showBanner(true)
+    } else {
+      store.AppBannersStore.showBanner(true)
+    }
   }
 
   return (
-    <CustomShadowedView>
-      <View style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
-        <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderLeft}>
-          <View style={styles.ActionTextContainer}>
+    <CustomView
+      style={[
+        lastItem ? styles.CardContainerLastItem : styles.CardContainer,
+        rit && { ...styles.RITCard }
+      ]}
+    >
+      <CustomView style={styles.HeaderContainer}>
+        <CustomView>
+          <CustomView style={styles.ActionSplashContainer}>
+            <CustomView style={styles.ActionTextContainer}>
               <CustomText style={styles.ActionText}>{position}</CustomText>
-            </View>
-            <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
-              <CustomText style={styles.HeaderText}>{username}</CustomText>
-            </CustomTouchableOpacity>
-          </View>
-          {evUsed && <View style={styles.EVBadge}>
-              <CustomText style={styles.EVUsed}>EV Used</CustomText>
-          </View>}
-        </View>
-        <View style={styles.BodyContainer}>
-          <OverlapCardHolder cards={[playerCards]} />
-          {splashAmount ? <CustomView style={styles.SplashTextHeaderContainer}>
-            <CustomFastText style={styles.SplashTextHeader}>{`${megaSplashDropped ? `Mega ` : ``}Splash`}</CustomFastText>
-          </CustomView> : <View style={styles.AmountWinContainer}>
-            <View style={styles.AmountTextContainer}>
-              <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
-                {convertNumberToCommasKLC(winLoss, true)}
-                <CustomText style={[styles.BbInfoText, !isWinning && styles.BbInfoTextLoss]}>
-                  {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
-                </CustomText>
+            </CustomView>
+            {splashAmount
+              ? (
+                <CustomView style={styles.SplashTextHeaderContainer}>
+                  <CustomFastText style={styles.SplashTextHeader}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
+                </CustomView>
+              )
+              : (
+                <></>
+              )}
+          </CustomView>
+          <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
+            <CustomText style={styles.HeaderText}>{username}</CustomText>
+          </CustomTouchableOpacity>
+        </CustomView>
+        <CustomView style={styles.AmountWinContainer}>
+          <CustomView style={[styles.PositionTextContainer, { width, backgroundColor }]}>
+            <CustomText style={[styles.PositionText, { color }]}>{action}</CustomText>
+          </CustomView>
+          <CustomView style={styles.AmountTextContainer}>
+            <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
+              {convertNumberToCommasKLC(winLoss, true)}
+              <CustomText style={[styles.BbInfoText, !isWinning && styles.BbInfoTextLoss]}>
+                {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
               </CustomText>
-              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
-            </View>
-            <CustomText style={styles.PositionText}>{getWinType()}</CustomText>
-          </View>}
-        </View>
-        {splashAmount ? <View style={styles.SplashInfoContainer}>
-          <View style={styles.SplashItem}>
-            <CustomFastText style={styles.SplashAmount}>{addCommasToNumber(splashAmount)}</CustomFastText>
-            <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? `Mega ` : ``}Splash`}</CustomFastText>
-          </View>
-          <View style={styles.Operator}>
-            <CustomFastText style={styles.OperatorText}>+</CustomFastText>
-          </View>
-          <View style={styles.SplashItem}>
-            <CustomFastText style={styles.PotAmount}>{addCommasToNumber(splashPotAmount)}</CustomFastText>
-            <CustomFastText style={styles.PotText}>Pot</CustomFastText>
-          </View>
-          <View style={styles.Operator}>
-            <CustomFastText style={styles.OperatorText}>=</CustomFastText>
-          </View>
-          <View style={styles.SplashItem}>
-            <CustomFastText style={[styles.WinAmount, winLoss < 0 && styles.RedText]}>{`${winLoss > 0 ? '+' : ''}`}{convertNumberToCommasKLC(winLoss, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})</CustomFastText>
-            {winType ?
-              <CustomFastText style={[styles.WinHandStrength, winLoss < 0 && styles.LoseTypeText]}>{getWinType()}</CustomFastText>
-            : null}
-          </View>
-        </View> : null}
-      </View>
-    </CustomShadowedView>
-  )
-}
-
-const HandRitRecord = props => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const {
-    playerCards,
-    winLoss,
-    winType,
-    isMuckEnabled,
-    round,
-    tableRit,
-    onPress,
-    openRoundOne,
-    openRoundTwo,
-    roundOne,
-    roundTwo,
-    bigBlind
-  } = props
-
-  const animatedValue = useRef(new Animated.Value(0)).current
-  const isWinning = winLoss > 0
-  const DATA = round === 1 ? roundOne : roundTwo
-
-  const renderItem = useRef(({ item, index }) => <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} bigBlind={bigBlind} />).current
-
-  const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
-
-  const show = (openRoundOne && round === 1) || (openRoundTwo && round === 2)
-
-  useEffect(() => {
-    Animated.timing(animatedValue, {
-      toValue: show ? 1 : 0,
-      duration: 250,
-      easing: Easing.linear,
-      useNativeDriver: false,
-    }).start()
-  }, [openRoundOne, openRoundTwo])
-
-  const AnimatedArrow = useCallback(
-    () => (
-      <Animated.View
-        style={[
-          styles.Arrow,
-          {
-            transform: [
-              {
-                rotate: animatedValue.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: ['0deg', '180deg'],
-                }),
-              },
-            ],
-          },
-        ]}
-      >
-        <Icon style={styles.ArrowIcon} name={'table-arrow-down'} size={10} />
-      </Animated.View>
-    ),
-    [animatedValue],
-  )
-  return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity style={[styles.CardContainer, show && styles.RITMainCard]} disabled={!tableRit} onPress={onPress}>
-        <View style={styles.HeaderContainer}>
-          <View style={[styles.ActionTextContainer, styles.RITTextContainer]}>
-            <CustomText style={styles.ActionText}>RIT-ROUND {round}</CustomText>
-          </View>
-        </View>
-        <View style={styles.BodyContainer}>
-          <OverlapCardHolder cards={[playerCards]} />
-          <View>
-            <View style={styles.AmountTextContainer}>
-              <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
-                {convertNumberToCommasKLC(winLoss, true)}
-                <CustomText style={styles.BbInfoText}>
-                  {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
-                </CustomText>
-              </CustomText>
-              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
-              <AnimatedArrow />
-            </View>
-            <CustomText style={styles.PositionText}>{isMuckEnabled ? 'Muck' : winType}</CustomText>
-          </View>
-        </View>
-      </CustomTouchableOpacity>
-      {show && (
-        <FlatList
-          data={DATA}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-          getItemLayout={getItemLayout}
+            </CustomText>
+          </CustomView>
+        </CustomView>
+      </CustomView>
+      <CustomView style={styles.BodyContainer}>
+        <OverlapCardHolder
+          cards={[playerCards]}
+          style={styles.OverviewPlayerCard}
+          cardHeight={30}
+          cardWidth={20}
+          cardOverlapLeftMargin={18}
+          isBoardCard={false}
         />
-      )}
-    </CustomShadowedView>
+        {splashAmount
+          ? (
+            <CustomView style={styles.UserSplashContainer}>
+              <CustomView style={styles.UserSplashAmountContainer}>
+                <CustomFastText style={styles.SplashAmountValue}>{convertNumberToCommasKLC(splashAmount, true, false)}</CustomFastText>
+                <CustomFastText style={styles.SplashAmountLabel}>{`${megaSplashDropped ? 'Mega ' : ''}Splash`}</CustomFastText>
+              </CustomView>
+              <CustomView style={styles.AddIcon}>
+                <Icon
+                  color={colors.palette.gre7A7}
+                  name={'addition'}
+                  size={12}
+                />
+              </CustomView>
+
+              <CustomView style={styles.UserSplashAmountContainer}>
+                <CustomFastText style={styles.SplashAmountValue}>{convertNumberToCommasKLC(splashPotAmount, true, false)}</CustomFastText>
+                <CustomFastText style={styles.SplashAmountLabel}>Pot</CustomFastText>
+              </CustomView>
+            </CustomView>
+          )
+          : null}
+      </CustomView>
+    </CustomView>
   )
 }
 
@@ -206,6 +153,8 @@ interface SummaryProps {
   handData: any
   miniGamesTypeId: any
   tableId: any
+  containerStyle?: any
+  isSummaryScreen?: boolean
 }
 
 export const Summary = observer((props: SummaryProps) => {
@@ -213,69 +162,96 @@ export const Summary = observer((props: SummaryProps) => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { userNickname } = store.AuthStore
 
-  const { sessionData, handData, miniGamesTypeId, tableId } = props
-  const { bigBlind, handId } = handData
+  const { sessionData, handData, miniGamesTypeId, tableId, containerStyle, isSummaryScreen = true } = props
+  const { bigBlind, handId, tableCards, tableRitCards, tableRit } = handData
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
-  const { tableRit } = sessionData
+  const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
 
-  const [openRoundOne, setRoundOne] = useState(false)
-  const [openRoundTwo, setRoundTwo] = useState(false)
+  useFocusEffect(
+    useCallback(() => {
+      trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
+        big_blind: bigBlind,
+        list_type: sessionData.gameName || 'tournament',
+        game_type: miniGamesTypeId,
+        table_id: tableId,
+        hand_id: handData.handId,
+        tab: 'Summary'
+      })
+    }, [])
+  )
 
-  const userRitData = summaryData.filter(({ username }) => username === userNickname)
-  const roundOne = summaryData.filter(({ round }) => round === 1)
-  const roundTwo = summaryData.filter(({ round }) => round === 2)
+  const userHands = groupBy(summaryData, 'username')
+  const ritUsers: Array<ObjectType> = []
 
-  useFocusEffect(useCallback(() => {
-    trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
-      big_blind: bigBlind,
-      list_type: sessionData.gameName || 'tournament',
-      game_type: miniGamesTypeId,
-      table_id: tableId,
-      hand_id: handData.handId,
-      tab: 'Summary'
+  if (tableRit) {
+    Object.keys(userHands).forEach((userHand) => {
+      const winLossRoundOne = parseFloat(userHands[userHand][0]?.winLoss) || 0
+      const winLossRoundTwo = parseFloat(userHands[userHand][1]?.winLoss) || 0
+
+      const pushed: ObjectType = {
+        ...userHands[userHand][0],
+        winType: `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}`,
+        winLoss: (winLossRoundOne + winLossRoundTwo).toString()
+      }
+      ritUsers.push(pushed)
     })
-  }, []))
-
-  const onPress = selectedRound => {
-    if (selectedRound === 1) {
-      setRoundOne(prev => !prev)
-    } else {
-      setRoundTwo(prev => !prev)
-    }
   }
 
-  const renderItem = useCallback(
-    ({ item }) => {
-      return tableRit ? (
-        <HandRitRecord
-          {...item}
-          tableRit={tableRit}
-          onPress={() => onPress(item.round)}
-          openRoundOne={openRoundOne}
-          openRoundTwo={openRoundTwo}
-          roundOne={roundOne}
-          roundTwo={roundTwo}
-          bigBlind={bigBlind}
-        />
-      ) : (
-        <HandRecord {...item} bigBlind={bigBlind}/>
+  const summaryDataToRender = tableRit ? ritUsers : summaryData
+
+  const renderItem = useCallback(({ item, index }) => {
+    const lastItemIndex = summaryDataToRender.length - 1 === index
+    return tableRit
+      ? (
+        <HandRecord key={index} {...item} rit={true} lastItem={lastItemIndex} bigBlind={bigBlind} />
       )
-    },
-    [openRoundOne, openRoundTwo],
-  )
+      : (
+        <HandRecord key={index} {...item} bigBlind={bigBlind} lastItem={lastItemIndex} />
+      )
+  }, [])
 
-  const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
-
-  return (
-    <View style={styles.FullFlex}>
-      <FlatList
-        data={tableRit ? userRitData : summaryData}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-        getItemLayout={getItemLayout}
+  const TopContainer = () => (
+    <CustomView style={styles.SummaryCardHeader}>
+      <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.communityCards') : translate('handHistory.overview')}</CustomText>
+      <OverlapCardHolder
+        cards={[tableCards, tableRitCards]}
+        style={styles.OverviewHeaderCard}
+        cardHeight={30}
+        cardWidth={20}
+        cardOverlapLeftMargin={18}
+        isBoardCard={true}
       />
-    </View>
+    </CustomView>
   )
+
+  const MainContainer = () => (
+    <CustomView>
+      <CustomView style={styles.TotalPotContainer}>
+        <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
+        <CustomText style={styles.TotalPotValue}>
+          {convertNumberToCommasKLC(totalPotAmount, true, false)} ({PokerGameUtils.getFormattedGameBalance(totalPotAmount, bigBlind, true)})
+        </CustomText>
+      </CustomView>
+      {summaryDataToRender.map((item: any, index: number) => renderItem({ item, index }))}
+    </CustomView>
+  )
+
+  const doubleDeckerCardComponent = (
+    <DoubleDeckerCard
+      topContainerComponent={<TopContainer />}
+      mainInfoComponent={<MainContainer />}
+      mainInfoStyles={styles.SummaryMainContainer}
+    />
+  )
+
+  return isSummaryScreen
+    ? (
+      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle]} style={styles.Container}>
+        {doubleDeckerCardComponent}
+      </ScrollView>
+    )
+    : (
+      <>{doubleDeckerCardComponent}</>
+    )
 })

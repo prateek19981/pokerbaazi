@@ -2,20 +2,20 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
-import { useTheme } from '@theme'
+import { fonts, useTheme } from '@theme'
 import { Device } from '@utils'
 
 import { Summary } from '../../screens/drawer-hand-history-item-modal/components/summary/summary'
 import { Detail } from '../../screens/drawer-hand-history-item-modal/components/detail/detail'
-
-import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
-import { LoadProgress } from '@components'
+import { CustomView, LoadProgress } from '@components'
+import { Text } from 'react-native'
+import { getTopTabBarScreenOptions, styles } from './hand-history-item-modal-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
 const tabs: any[] = [
-  { name: 'SUMMARY', component: Summary },
-  { name: 'DETAILS', component: Detail },
+  { name: 'Summary', component: Summary },
+  { name: 'Details', component: Detail }
 ]
 
 interface DrawerHandHistoryItemModalTopNavigatorProps {
@@ -28,18 +28,19 @@ interface DrawerHandHistoryItemModalTopNavigatorProps {
 
 export const DrawerHandHistoryItemModalTopNavigator = observer((props: DrawerHandHistoryItemModalTopNavigatorProps) => {
   const { isLoading } = props
-  const { colors, isDark } = useTheme()
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, false, 2)
+  const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
 
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
+      initialLayout={styles.InitialLayout}
+      sceneContainerStyle={styles.ScreenContainer}
     >
       {tabs.map(({ name, component: Screen }) => (
-        <Tab.Screen key={name} name={name}>
-          {() => isLoading ? <LoadProgress absoluteCenter={true}/> : <Screen {...props}/>}
+        <Tab.Screen key={name} name={name} options={{
+          tabBarLabel: ({ focused }) => (<CustomView style={styles.TabBarViewStyle}><Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabelNotFocused}>{name}</Text></CustomView>)
+        }}>
+          {() => (isLoading ? <LoadProgress absoluteCenter={true} /> : <Screen {...props} />)}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

@@ -1,5 +1,5 @@
 import { colors } from '@theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   CardViewContainer: {
@@ -7,12 +7,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     padding: 1,
     justifyContent: 'flex-end',
-    width: '100%',
-    overflow: 'hidden'
-  },
+    width: '100%'
+  } as ViewStyle,
+
   MainInfoContainer: {
     backgroundColor: colors.palette.white,
     width: '100%',
-    borderRadius: 16,
-  },
+    borderRadius: 16
+  } as ViewStyle
 })

@@ -17,11 +17,11 @@ export const FREEROLL_PRACTICE_TABS = {
 export const HAND_HISTORY_TABS = {
   cashGames: {
     name: 'CashGameHandHistory',
-    label: 'CASH GAMES'
+    label: 'Cash Games'
   },
   tournaments: {
     name: 'TournamentHandHistory',
-    label: 'TOURNAMENTS'
+    label: 'Tournaments'
   },
   ofp: {
     name: 'OFPHandHistory',

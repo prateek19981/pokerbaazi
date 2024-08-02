@@ -1,11 +1,18 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
+import { HAND_HISTORY_LIST_PADDING_BOTTOM } from '@constants'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.palette.white,
+    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  SceneContainer: { flex: 1, backgroundColor: colors.palette.white } as ViewStyle,
+
+  FilterContainer: {
+    paddingLeft: 16
   } as ViewStyle,
 
   CardContainer: {
@@ -16,33 +23,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ItemHeaderContainer: {
-    paddingTop: 8,
-    paddingLeft: 8,
-    paddingBottom: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB,
+    paddingHorizontal: 16,
     flexDirection: 'row',
+    height: 48,
+    justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
 
   ItemBodyContainer: {
-    paddingTop: 12,
-    paddingBottom: 3,
-    paddingLeft: 8
+    padding: 16
   } as ViewStyle,
 
   DetailRowContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 11
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 12
+  } as ViewStyle,
+
+  DetailRowLastItem: {
+    marginBottom: 0
   } as ViewStyle,
 
   ActionTextContainer: {
     justifyContent: 'center',
-    alignSelf: 'center',
-    borderRadius: 2,
-    backgroundColor: colors.palette.blue67,
-    minWidth: 33
+    borderRadius: 4,
+    backgroundColor: colors.palette.black3F4,
+    width: 34
   } as ViewStyle,
 
   ActionText: {
@@ -55,21 +62,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UserActionTextContainer: {
     justifyContent: 'center',
-    alignSelf: 'center',
-    borderRadius: 2,
+    alignSelf: 'flex-end',
+    borderRadius: 4,
     backgroundColor: colors.palette.grey777,
-    width: 60,
-    height: 16,
-    marginRight: 14
+    width: 48,
+    height: 16
   } as ViewStyle,
 
   ItemHeaderText: {
-    fontSize: 10,
-    lineHeight: 15,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
-    width: Device.horizontalScale(110)
-  } as ViewStyle,
+    fontSize: 12,
+    lineHeight: 12,
+    color: colors.palette.black212,
+    fontFamily: fonts.semibold,
+    alignSelf: 'center',
+    letterSpacing: 0.018
+  } as TextStyle,
 
   SplashText: {
     position: 'absolute',
@@ -84,11 +91,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlignVertical: 'center',
     fontFamily: fonts.medium,
     color: colors.palette.brown432,
-    fontSize: 11,
+    fontSize: 11
   } as TextStyle,
 
   SplashTextAmount: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   UserActionText: {
@@ -97,31 +104,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  UsernameContainer: {
-    width: Device.horizontalScale(120),
-    paddingLeft: 12
-  } as ViewStyle,
-
   UsernameText: {
     fontSize: 12,
-    width: 100,
-    lineHeight: 15,
+    marginTop: 2,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ChipText: {
-    fontSize: 10,
-    lineHeight: 15,
+    fontSize: 12,
+    marginTop: 2,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
-    marginLeft: 3
+    fontFamily: fonts.medium,
+    alignSelf: 'flex-end'
   } as TextStyle,
 
   EVChopBackgroundImage: {
     width: 360,
     height: 'auto'
-    // height: 199
   },
 
   EVStatsContainer: {
@@ -136,7 +136,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    top: -10,
+    top: -10
   },
 
   EVValue: {
@@ -165,7 +165,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 8,
+    paddingTop: 8
   } as ViewStyle,
 
   EVStatsRow: {
@@ -195,7 +195,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 8,
     paddingTop: 4,
     borderBottomStartRadius: 8,
-    borderBottomEndRadius: 8,
+    borderBottomEndRadius: 8
   } as ViewStyle,
 
   EVPointText: {
@@ -217,6 +217,62 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 16,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
+
+  SummaryCardContainer: {
+    paddingHorizontal: 0,
+    paddingTop: 0,
+    paddingBottom: 0,
+    borderRadius: 16,
+    elevation: 0
+  } as ViewStyle,
+
+  UsernamePositionContainer: {
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
+  UserActionBetContainer: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  OverLapCardContainer: {
+    zIndex: -1,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  DetailCard: {
+    marginBottom: 16
+  } as ViewStyle,
+
+  DetailMainComponent: {
+    padding: 0
+  } as ViewStyle,
+
+  SplashDetailHeaderContainer: {
+    borderColor: colors.palette.brown432,
+    borderWidth: 0.5,
+    backgroundColor: colors.palette.yellowED,
+    borderRadius: 4,
+    marginLeft: 8,
+    alignItems: 'center',
+    height: 28
+  } as ViewStyle,
+
+  SplashType: {
+    fontSize: 10,
+    marginHorizontal: 8,
+    lineHeight: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.brown432
+  } as TextStyle,
+
+  SplashAmount: {
+    fontSize: 10,
+    fontFamily: fonts.bold,
+    lineHeight: 12,
+    color: colors.palette.brown763
+  } as TextStyle
 })

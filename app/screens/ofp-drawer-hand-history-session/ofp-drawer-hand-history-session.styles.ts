@@ -20,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     marginTop: 17,
     marginHorizontal: 8,
-    borderRadius: 16,
+    borderRadius: 16
   },
 
   ActivityIndicator: {
@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginTop: 10 * Device.tableScale,
     marginBottom: 10 * Device.tableScale,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   FantasyBadgeContainer: {
@@ -57,7 +57,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginTop: 12 * Device.tableScale,
     marginBottom: 10 * Device.tableScale,
-    marginHorizontal: 12 * Device.tableScale,
+    marginHorizontal: 12 * Device.tableScale
   } as ViewStyle,
 
   FlatListContainer: {
@@ -71,21 +71,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 16,
     borderCurve: 'continuous',
     overflow: 'hidden',
-    paddingHorizontal: 15 * Device.tableScale
+    paddingHorizontal: 16
   } as ViewStyle,
 
   ItemHeader: {
     flexDirection: 'row',
     minHeight: 35,
-    paddingRight: 8,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   DividerContainer: {
     overflow: 'hidden',
     height: 2,
-    marginVertical: 3,
+    marginVertical: 3
   },
 
   DashedDivider: {
@@ -93,14 +92,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1.5,
     margin: -1,
     marginBottom: 0,
-    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB,
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   },
 
   ItemHandIdContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 5 * Device.tableScale,
-    paddingHorizontal: 10 * Device.tableScale,
+    paddingVertical: 5 * Device.tableScale
   } as ViewStyle,
 
   TimeContainer: {
@@ -112,15 +110,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemLeftText: {
     fontSize: 11,
     fontFamily: fonts.medium,
-    color: colors.palette.black212,
+    color: colors.palette.black212
   } as TextStyle,
 
   HandIdText: {
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   CopyIcon: {
-    marginLeft: 4,
+    marginLeft: 4
   } as ViewStyle,
 
   ItemRightText: {
@@ -141,14 +139,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: 11,
     marginTop: 23 * Device.tableScale,
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey373,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey373
   } as TextStyle,
 
   DiscardCardText: {
     fontFamily: fonts.bold,
     fontSize: 11,
     marginTop: 6 * Device.tableScale,
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey373,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey373
   },
 
   Row: {
@@ -168,7 +166,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 15,
     color: colors.inverseBlackWhiteColor,
-    marginLeft: 4 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale
   } as TextStyle,
 
   DataItemLabel: {
@@ -176,7 +174,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.palette.greyA9A,
     marginTop: 2 * Device.tableScale,
-    marginLeft: 4 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale
   } as TextStyle,
 
   DataItemIcon: {
@@ -184,11 +182,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ProfitAmountColor: {
-    backgroundColor: colors.palette.green729,
+    backgroundColor: colors.palette.green729
   },
 
   LossAmountColor: {
-    backgroundColor: colors.palette.red00F,
+    backgroundColor: colors.palette.red00F
   },
 
   DiscardCardsContainer: {
@@ -197,7 +195,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-end',
     padding: 3 * Device.tableScale,
     borderRadius: 3,
-    width: DISCARD_CARD_WIDTH * 2.7,
+    width: DISCARD_CARD_WIDTH * 2.7
   },
 
   DiscardCard: {
@@ -208,20 +206,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.black00,
     shadowOffset: {
       width: 2,
-      height: 5,
+      height: 5
     },
     shadowOpacity: 0.3,
     shadowRadius: 7,
     elevation: 2,
     borderColor: colors.palette.greyEE,
     borderWidth: PixelRatio.roundToNearestPixel(1.5),
-    borderRadius: 3,
+    borderRadius: 3
   },
 
   LeftHandHistoryItemContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap-reverse',
-    width: (CARD_WIDTH + CARD_MARGIN) * 4 + 5 * Device.tableScale,
+    width: (CARD_WIDTH + CARD_MARGIN) * 4 + 5 * Device.tableScale
   },
 
   Card: {
@@ -233,7 +231,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.white,
     shadowOffset: {
       width: 2,
-      height: 5,
+      height: 5
     },
     shadowOpacity: 0.3,
     shadowRadius: 7,
@@ -244,7 +242,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TopHand: {
-    zIndex: 1,
+    zIndex: 1
   },
 
   MiddleHand: {
@@ -252,12 +250,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   BottomHand: {
-    zIndex: 3,
+    zIndex: 3
   },
 
   FantasyBadge: {
     width: CARD_WIDTH * 2 - CARD_MARGIN * 2,
-    aspectRatio: 3.25,
+    aspectRatio: 3.25
   }
 
 })

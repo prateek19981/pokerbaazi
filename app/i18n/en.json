@@ -20,7 +20,7 @@
   },
 
   "accountApi": {
-    "alreadyHaveTournamentTicket":"The ticket is available exclusively for the first entry in this tournament",
+    "alreadyHaveTournamentTicket": "The ticket is available exclusively for the first entry in this tournament",
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficient": "Withdrawal amount cannot be more than the total withdrawable balance.",
     "postWithdrawAmountInsufficientAmount": "Minimum withdrawal amount is ₹__AMOUNT__.",
@@ -43,8 +43,8 @@
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "updateProfileNote": "Note: To change your phone number and email address, contact customer support at __SUPPORT_MAIL__ or",
     "customerCareLink": "Note: Click here to chat with a customer care representative",
-    "completeKyc":"COMPLETE KYC NOW",
-    "changeBankDetails":"CHANGE BANK DETAILS",
+    "completeKyc": "COMPLETE KYC NOW",
+    "changeBankDetails": "CHANGE BANK DETAILS",
     "unableToFetchGovtDetails": "Oops! Unable to fetch your details at this time. Please try again later",
     "knockOffKyc": "Knock off your KYC now!",
     "enterOtp": "Enter the OTP you received on ",
@@ -86,7 +86,7 @@
     "responsibleGamingInfoMessage": "Responsible gaming can help you to self-regulate your gameplay by setting various limits and self-exclusion",
     "wrongOtp": "Incorrect OTP",
     "successWithdraw": "Your withdrawal request was successful",
-    "pendingWithdraw":"Your withdrawal request was Pending",
+    "pendingWithdraw": "Your withdrawal request was Pending",
     "instantWithdrawAvailableMessage": "__COUNT__ instant withdrawal upto ₹__DAILY_TRANSACTION_LIMIT__/-",
     "instantWithdrawalNote": "Each day, you will be permitted to make only __COUNT__ instant withdrawal transaction.",
     "depositLimitHeader": "Deposit Limits",
@@ -342,7 +342,8 @@
     "noMyOffers": "Sorry, no offers available right now. Watch out this space for the latest offers curated specially for you",
     "noOfferAvailable": "Sorry, no offers available right now. Watch out this space for the latest offers",
     "noHandHistoryAvailableText": "No Hand History Available",
-    "noHandHistoryDrawerAvailableText": "No hands found in this date range. Start playing cash games, tournaments or freerolls now",
+    "noHandHistoryDrawerAvailableText": "No hands found in this date range",
+    "noHandHistoryDrawerAvailableErrorHint": "Start playing cash games, tournaments or freerolls now",
     "noHandHistoryDrawerActionText": "GAME LOBBY",
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
@@ -539,7 +540,7 @@
     "superHoldemHeader": "Super Hold’em Rules",
     "superHoldemInfo": "• You will be dealt 3 hole cards to start with\n\n• All players must use at least one of their hole cards (at max 3 hole cards) along with the other community cards to make the best 5 card combination.\n\n• Similar to Texas Hold'em, Super Hold'em game follows the same process of bettings and hand rankings.",
     "superRule1": "You will be dealt 3 hole cards to start with",
-    "superRule2":"In addition to the 5 community cards, players have to use at least 1 or up-to 3 hole cards to make their best 5 card combination",
+    "superRule2": "In addition to the 5 community cards, players have to use at least 1 or up-to 3 hole cards to make their best 5 card combination",
     "superNote": "Similar to Texas Hold’em, Super Hold’em follows the same rules of wagering and hand rankings",
     "aofRule1": "Your chip-stack will ‘RESET’ to the initial buy-in of the table before the start of every hand",
     "aofRule2": "If its less, we will automatically top it up from your cash balance",
@@ -807,16 +808,16 @@
     "weeklyRewardSlabs": "Rewards Criteria",
     "lastWeekEarned": "Last week’s earnings: ",
     "bringMore&Upgrade": "Refer more friends to achieve next target",
-    "bringMore&GetReward":"Refer more friend to earn more rewards",
+    "bringMore&GetReward": "Refer more friend to earn more rewards",
     "activeUser": " Friend",
     "activeUsers": " Friends",
     "reward": " Reward",
-    "youAreHere":"You are here",
-    "target":"Target",
-    "referralRewardReceivedSuccessfully":"Referral reward received\nsuccessfully",
-    "congratulations":"Congratulations!\nReferral reward received",
+    "youAreHere": "You are here",
+    "target": "Target",
+    "referralRewardReceivedSuccessfully": "Referral reward received\nsuccessfully",
+    "congratulations": "Congratulations!\nReferral reward received",
     "creditedInWallet": "Credited in wallet",
-    "yourDailyEarnings":"Your daily earnings",
+    "yourDailyEarnings": "Your daily earnings",
     "weeklyEarningsGenerated": "Weekly earnings generated\n by your friends",
     "emptyScreenRAFAffliate": "Refer a Friend promotion is currently\nunavailable for you, as you are in the\nAffiliate program",
     "emptyScreenRAFminimumCriteria": "Refer a Friend is currently unavailable for\nyou, as you have not met the\nminimum criteria",
@@ -829,11 +830,11 @@
     "expiredDate": "Expired on: ",
     "lastActive": "Last active: ",
     "today": "Today",
-    "dayAgo":" Day ago",
-    "daysAgo":" Days ago",
+    "dayAgo": " Day ago",
+    "daysAgo": " Days ago",
     "cardTotalEarnings": "Total Earnings",
     "remind": "Remind",
-    "rafWithoutReferralTitle" : "Earn rewards weekly when friends play on PokerBaazi",
+    "rafWithoutReferralTitle": "Earn rewards weekly when friends play on PokerBaazi",
     "rafWithoutReferralTitleHi": "हर हफ्ते जीतो रेफरल रिवार्ड्स अपने फ्रेंड्स से",
     "rafWithoutReferralTitleTooltip": "These are your withdrawable earnings when your referred friends play & generate coins",
     "rafWithoutReferralTitleTooltipHi": "यह आपकी विन्निंग्स है जब आपके रेफर किये हुए फ्रेंड्स खेलते हैं और कॉइनस जेनेरेट करते हैं।",
@@ -862,17 +863,17 @@
     "faq": "FAQs",
     "faqHi": "पूछे जाने वाले प्रश्न ",
 
-    "referredYou" : "Your friend USERNAME referred you",
+    "referredYou": "Your friend USERNAME referred you",
     "na": "NA",
     "expiredBenefits": "Well Done Baazigar!\nYou have hit the maximum RAF benefit of ",
     "createTable": "Host a game for friends",
     "enjoyPoker": "Enjoy poker with friends",
     "create": "Create",
-    "totalAmountEarnedFromFriend":"Total amount you have earned from your friend",
+    "totalAmountEarnedFromFriend": "Total amount you have earned from your friend",
     "noActiveReferrals": "You currently have no Active friends!",
     "noActiveReferralsInfo": "Refer now and start earning referral rewards",
     "yourFriendsInactive": "Your friends are inactive. Remind them to play & earn",
-    "playNow": "Play Now" ,
+    "playNow": "Play Now",
     "rewardsReferedBy": "Rewards",
     "hitTable": "Hit the tables",
     "todayReward": "Today’s reward",
@@ -909,7 +910,7 @@
       "screenId": "ReferralTransaction"
     },
 
-    "inviteBanner":{
+    "inviteBanner": {
       "heading": "Refer. Reward. Repeat.",
       "subHeadingOne": "Invite your friends and",
       "subHeadingTwo": "Win upto 1 LAC per friend",
@@ -923,7 +924,7 @@
       "inviteButton": "Invite Now"
     },
 
-    "friendsInvited":{
+    "friendsInvited": {
       "screenId": "ReferAndEarn",
       "totalCoinsEarned": "Total Coins Earned",
       "pokeFriendButton": "Poke Friend",
@@ -939,11 +940,11 @@
     },
 
     "howToPlay": {
-      "description":"Learn the fundamentals of poker like Hand Rankings, Gameplay, Table Positions and Actions in just minutes.",
+      "description": "Learn the fundamentals of poker like Hand Rankings, Gameplay, Table Positions and Actions in just minutes.",
       "buttonTitle": "Visit 'How To Play' Page"
     },
 
-    "banners":{
+    "banners": {
       "bonusEarnedTitle": "The More, The Merrier",
       "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
       "referralEarnings": "Referral Earnings",
@@ -962,7 +963,6 @@
       "gotIt": "Got it",
       "tellMeMore": "Tell Me More"
     }
-
   },
 
   "pokerSchoolStatic": {
@@ -1052,13 +1052,12 @@
     "updateUsernameNote": "New username will be updated in your next table session."
   },
 
-  "blockedMessages" : {
+  "blockedMessages": {
     "locationBlockedTitle": "Access Restricted",
     "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
     "deviceParamsBlockedTitle": "Something isn’t right!",
     "deviceParamBlockedMessage": "Looks like there has been some activity that our system does not agree with. Please contact support.",
     "deviceParamBlockedSubMessage": ""
-
   },
 
   "biometrics": {
@@ -1067,51 +1066,51 @@
   },
 
   "zoomGame": {
-    "startingZoom":"Zoom starting",
-    "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
+    "startingZoom": "Zoom starting",
+    "couldNotStartZoom": "You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
   },
 
   "tutorial": {
-   "chipsAutoCredited": "Practice Chips Auto-Credited to wallet",
-   "headToPracticeTable": "Head over to Practice tables",
-   "5LacChipsCredited": "*5 Lac Practice Chips Auto-Credited to your wallet",
-   "newPlayers": "Over 25k new players",
-   "helpful": "found this helpful",
-   "startTutorial": "Start Tutorial",
-   "iamPro": "I am a Pro, take me to the games",
-   "startPlaying": "Start Playing",
-   "alreadyJoined": "Exit the game to start",
-   "alreadyActiveTable": "You are already in the middle of game. Either complete the game or exit the table to start the tutorial",
-   "learnInHindi": "हिन्दी में सीखें",
-   "wantToQuit": "Do you really want to skip?",
-   "quickVideo": "Or watch this quick tutorial video",
-   "takeMeBack": "Resume Tutorial",
-   "continueLater": "Skip Tutorial",
-   "next": "Next",
-   "welcome": "Welcome to",
-   "biggestPlatform": "India’s Biggest Poker Platform",
-   "understandPoker": "How well do you understand poker?",
-   "pro": "I PLAY POKER",
-   "beg": "NEW TO POKER",
-   "loadingTutorial": "Loading Your Tutorial",
-   "loadingExperience": "Loading Your Experience",
-   "flop": "Flop",
-   "turn": "Turn",
-   "river": "River",
-   "congratulations": "Congratulations",
-   "completedFirstHand": "You Have Completed Your First Hand",
-   "allSetToPlay": "You Are All Set To Play",
-   "playAnotherRound": "Play another tutorial round",
-   "playPracticeGames": "Play practice",
-   "restart": "RESTART",
-   "restartTableInfoMessage": "Are you sure you want to restart tutorial?",
-   "takeMeToGames": "Take me to the games",
-   "startMyTutorial": "Start my tutorial",
-   "reviewHandRankingInEnglish": "Click here to review hand rankings.",
-   "reviewHandRankingInHindi": "हैंड रैंकिंग देखने के लिए यहां क्लिक करें।",
-   "observeHandStrengthInEnglish": "Observe how hand strength changes.",
-   "observeHandStrengthInHindi": "ध्यान दें कि हैंड स्ट्रैंथ कैसे बदलती है।",
-   "loading": "Loading"
+    "chipsAutoCredited": "Practice Chips Auto-Credited to wallet",
+    "headToPracticeTable": "Head over to Practice tables",
+    "5LacChipsCredited": "*5 Lac Practice Chips Auto-Credited to your wallet",
+    "newPlayers": "Over 25k new players",
+    "helpful": "found this helpful",
+    "startTutorial": "Start Tutorial",
+    "iamPro": "I am a Pro, take me to the games",
+    "startPlaying": "Start Playing",
+    "alreadyJoined": "Exit the game to start",
+    "alreadyActiveTable": "You are already in the middle of game. Either complete the game or exit the table to start the tutorial",
+    "learnInHindi": "हिन्दी में सीखें",
+    "wantToQuit": "Do you really want to skip?",
+    "quickVideo": "Or watch this quick tutorial video",
+    "takeMeBack": "Resume Tutorial",
+    "continueLater": "Skip Tutorial",
+    "next": "Next",
+    "welcome": "Welcome to",
+    "biggestPlatform": "India’s Biggest Poker Platform",
+    "understandPoker": "How well do you understand poker?",
+    "pro": "I PLAY POKER",
+    "beg": "NEW TO POKER",
+    "loadingTutorial": "Loading Your Tutorial",
+    "loadingExperience": "Loading Your Experience",
+    "flop": "Flop",
+    "turn": "Turn",
+    "river": "River",
+    "congratulations": "Congratulations",
+    "completedFirstHand": "You Have Completed Your First Hand",
+    "allSetToPlay": "You Are All Set To Play",
+    "playAnotherRound": "Play another tutorial round",
+    "playPracticeGames": "Play practice",
+    "restart": "RESTART",
+    "restartTableInfoMessage": "Are you sure you want to restart tutorial?",
+    "takeMeToGames": "Take me to the games",
+    "startMyTutorial": "Start my tutorial",
+    "reviewHandRankingInEnglish": "Click here to review hand rankings.",
+    "reviewHandRankingInHindi": "हैंड रैंकिंग देखने के लिए यहां क्लिक करें।",
+    "observeHandStrengthInEnglish": "Observe how hand strength changes.",
+    "observeHandStrengthInHindi": "ध्यान दें कि हैंड स्ट्रैंथ कैसे बदलती है।",
+    "loading": "Loading"
   },
 
   "responsibleGaming": {
@@ -1204,7 +1203,7 @@
     "awayFromRewards": "away from rewards",
     "coinsToGo": "COINS TO GO",
     "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
-    "allMilestonesAchieved" : "All Milestones Completed!"
+    "allMilestonesAchieved": "All Milestones Completed!"
   },
   "nps": {
     "npsPodiumRules": "NPS Podium Rules",
@@ -1219,7 +1218,7 @@
     "notEligible": "Oops! You Are Not Eligible.",
     "notEligibleSecondaryText": "Please contact playerrelations@pokerbaazi.com \nin case of any queries.",
     "creditText": "Amount has been credited to your wallet",
-    "noMissionsAssigned" : "Play more games & Enable your tasks here",
+    "noMissionsAssigned": "Play more games & Enable your tasks here",
     "noRewardsEarned": "Your Reward history will show up here",
     "noRewardsEarnedSecondary": "Complete your active task & Get your reward history here",
     "playNow": "Play now",
@@ -1229,7 +1228,7 @@
     "rcb": "Real Cash",
     "rcc": "Reward"
   },
-  "notifSubscription" : {
+  "notifSubscription": {
     "enableNotif": "Enable Notifications?",
     "notifSubtitle": "Don't Miss any Exciting Offers \nTurn On your Notifications NOW!"
   },
@@ -1276,14 +1275,14 @@
     "errorUnderMaintenance": "We're in maintenance mode. Try again in a bit. Thanks for your patience.",
     "errorLanguageSwitch": "Sorry, we're currently streaming in one language only.",
     "errorPlayingVideo": "Video loading failed. Please retry.",
-    "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection.",
+    "errorNetworkPlayingVideoRedirect": "Connection Error: Unable to load video. Please check your internet connection.",
     "noContentAvailable": "Please refresh the feed in a bit.",
     "noInternetConnection": "No Internet Connection!",
     "noConnectionDescription": "Please check your internet connection or connect to wifi"
   },
   "moneyMaker": {
     "moreBracelets": "MORE BRACELETS TO BE WON",
-    "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection."
+    "errorNetworkPlayingVideoRedirect": "Connection Error: Unable to load video. Please check your internet connection."
   },
   "appInbox": {
     "noNotificationsPromotionsHeading": "No offers yet!",
@@ -1293,7 +1292,7 @@
     "noNotificationsUpdatesHeading": "No updates yet!",
     "noNotificationsUpdatesInfo": "Discover key announcements and updates here."
   },
-  "facebookPicture":{
+  "facebookPicture": {
     "yourAvatar": "Your Avatar",
     "sync": "Sync Facebook Pic",
     "useFacebookPic": "Use Facebook Profile Picture",
@@ -1394,21 +1393,21 @@
     "success": "Reported Successfully",
     "failure": "Something went wrong!",
     "successInfo": "We have received your concern and will update you at your registered email ID within next three working hours",
-    "failedInfo":  "Please try again later or send an email to playerrelations@pokerbaazi.com",
+    "failedInfo": "Please try again later or send an email to playerrelations@pokerbaazi.com",
     "backToTable": "Back to table",
     "backToHandHistory": "Back to hand details",
     "selectPlayers": "Select the player(s)",
     "asterisk": "*",
     "startTyping": "Start typing...",
     "verifyEmailHeading": "Verify your Email ID",
-    "verifyEmailDescription" : "This ensures we can assist you promptly",
+    "verifyEmailDescription": "This ensures we can assist you promptly",
     "emailVerified": "Email ID Verified",
     "bugRaisedSuccessfully": "Issue reported successfully",
     "commonError": "Something went wrong, please try after some time",
     "maxLimit": "Max limit reached",
     "maxLimitReached": "You have already reported 3 Issues in last 24hrs. Please try again after a day",
-    "requestAlmostComplete":"Your request is almost complete.\nAre you sure you want to cancel it now?",
-    "dataNotSaved":"The entered data will be lost.\nDo you wish to proceed?",
+    "requestAlmostComplete": "Your request is almost complete.\nAre you sure you want to cancel it now?",
+    "dataNotSaved": "The entered data will be lost.\nDo you wish to proceed?",
     "yes": "Yes",
     "no": "No",
     "uploadingDocs": "Uploading documents"
@@ -1438,5 +1437,11 @@
     "endsIn": "Ends In ",
     "prize": "Prize",
     "paid": "Paid"
+  },
+  "handHistory": {
+    "winningsHighToLow": "Winnings (High to Low)",
+    "selectInterval": "Select Interval",
+    "communityCards": "Community Cards",
+    "overview": "Overview"
   }
 }

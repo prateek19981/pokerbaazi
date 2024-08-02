@@ -1,90 +1,125 @@
-import React from 'react'
-import { View } from 'react-native'
-
-import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import React, { useMemo } from 'react'
+import { ViewStyle } from 'react-native'
+import { CustomImage, CustomText, CustomView, DoubleDeckerCard, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { useTheme } from '@theme'
-import { GameVariantColorPresets, GameVariants } from '@constants'
+import { colors } from '@theme'
+import { MINI_GAME_ID_MAPPING } from '@constants'
 
-import { makeStyles } from './cash-game-list-item.styles'
+import { styles } from './cash-game-list-item.styles'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
+import { HorizontalItemInfo } from '../horizontal-item-info'
+import { VerticalItemInfo } from '../vertical-item-info'
 
-export const CashGameItem = (props) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+interface CashGameItemProps {
+  blinds: string
+  buyIn: number
+  gameName?: string
+  gameType?: string
+  internalRef?: string
+  miniGamesTypeId: number
+  onItemPress?: () => void
+  rank?: number
+  totalRecords: string
+  startGameTime: string
+  tournamentName?: string
+  winLoss: number
+  customStyles?: ViewStyle
+  mainInfoStyles?: ViewStyle
+  buyInLabel?: string
+  profitLossLabel?: string
+  totalNoOfHands?: number
+}
 
-  const { blinds, buyIn, winLoss, miniGamesTypeId, startGameTime, gameName, onItemPress } = props
-  const isZoomGame = gameName === 'zoom'
+export const CashGameItem = (props: CashGameItemProps) => {
+  const {
+    blinds,
+    buyIn,
+    miniGamesTypeId,
+    onItemPress,
+    startGameTime,
+    winLoss,
+    customStyles,
+    mainInfoStyles,
+    buyInLabel,
+    profitLossLabel,
+    totalNoOfHands,
+    gameName
+  } = props
+
   const isAllInFold = gameName === 'all_in_fold'
-  const isWinning = +winLoss > 0
-  let stakes = 'NA'
-  const [smallBlind, bigBlind] = (blinds || '').toString().split('/')
-  if (smallBlind && bigBlind) {
-    stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
-      '/' + convertNumberToCommasKLC(bigBlind, true, false, false, false)
-  }
 
-  const displayConfig = [
-    {
-      key: 'blinds',
-      imageSource: images.image_games_chip,
-      label: 'Blinds',
-      value: stakes || 'NA',
-      subValue: '',
-      style: { flex: 1 },
-      showIcon: false
-    },
-    {
-      key: 'totalBuyIn',
-      imageSource: images.image_games_tournament_entry,
-      label: 'Total Buy-in',
-      value: convertNumberToCommasKLC(buyIn, true),
-      subValue: ` (${PokerGameUtils.getFormattedGameBalance(buyIn, bigBlind, true, true)})`,
-      style: { flex: 1 },
-      showIcon: false
-    },
-    {
-      key: 'profitLoss',
-      imageSource: null,
-      label: 'Profit/Loss',
-      value: convertNumberToCommasKLC(winLoss, true),
-      subValue: ` (${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true, true)})`,
-      style: { flex: 1 },
-      showIcon: true
-    }
-  ]
+  const isWinning = +winLoss > 0
+  const [smallBlind, bigBlind] = (blinds || '').toString().split('/')
+  const stakes = useMemo(() => smallBlind && bigBlind
+    ? convertNumberToCommasKLC(smallBlind, true, false, false, false) +
+          '/' +
+          convertNumberToCommasKLC(bigBlind, true, false, false, false)
+    : 'NA', [blinds])
+
+  const isWinningAmountZero = +winLoss === 0
+
+  const TopContainerComponent = () => (
+    <CustomView style={styles.TopContainer}>
+      <CustomView style={[styles.GameTypeTag, { backgroundColor: MINI_GAME_ID_MAPPING?.[miniGamesTypeId]?.color }]}>
+        <CustomText style={styles.GameTypeTagText}>{MINI_GAME_ID_MAPPING?.[miniGamesTypeId]?.name}</CustomText>
+      </CustomView>
+      {isAllInFold && <CustomView style={styles.AofTagContainer}><CustomImage source={images.image_aof_tag} style={styles.AofTag} resizeMode={'stretch'}/></CustomView>}
+    </CustomView>
+  )
+
+  const MainInfoComponent = () => (
+    <CustomView>
+      <CustomView style={styles.MainTopContainer}>
+        <CustomView style={styles.FlexContainer}>
+          <HorizontalItemInfo image={images.image_coin} information={stakes} label="Blinds" />
+          {!!totalNoOfHands && <HorizontalItemInfo image={images.image_hands} information={String(totalNoOfHands)} label="Hands" />}
+        </CustomView>
+        <CustomText style={styles.Date}>{formatDate(startGameTime, DATE_FORMAT.DD_MMM_H_MM_A)}</CustomText>
+      </CustomView>
+      <CustomView style={styles.DividerContainer}>
+        <CustomView style={styles.DashedDivider} />
+      </CustomView>
+      <CustomView style={styles.MainBottomContainer}>
+        <CustomView style={styles.FlexContainer}>
+          <VerticalItemInfo
+            image={images.image_cash_new}
+            information={`${convertNumberToCommasKLC(buyIn, true)}`}
+            subInformation={`(${PokerGameUtils.getFormattedGameBalance(buyIn, +bigBlind, true)})`}
+            label={buyInLabel}
+            primaryColor={colors.palette.black212}
+            secondaryColor={colors.palette.greyDEE}
+          />
+          <VerticalItemInfo
+            icon={
+              isWinningAmountZero
+                ? (
+                  <CustomView style={styles.FlexContainer}>
+                    <Icon size={10} name={'profit'} color={colors.palette.gre7A7} />
+                    <Icon size={10} name={'loss'} color={colors.palette.gre7A7} />
+                  </CustomView>
+                )
+                : (
+                  <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green0F : colors.palette.redA00} />
+                )
+            }
+            information={`${convertNumberToCommasKLC(winLoss, true)}`}
+            subInformation={`(${PokerGameUtils.getFormattedGameBalance(winLoss, +bigBlind, true)})`}
+            label={profitLossLabel}
+            primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+            secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green12 : colors.palette.red1606}
+          />
+        </CustomView>
+      </CustomView>
+    </CustomView>
+  )
 
   return (
-    <CustomShadowedView>
-      <CustomTouchableOpacity style={styles.Container} onPress={onItemPress}>
-        <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderIconContainer}>
-            <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>
-            {isZoomGame && <CustomText style={styles.ZoomTag}>SWITCH</CustomText>}
-            {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
-          </View>
-          <View style={styles.TimeIconContainer}>
-            <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-            <CustomText style={styles.StartDate}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
-          </View>
-        </View>
-        <View style={styles.ContentContainer}>
-          {displayConfig.map((item) => {
-            return (
-              <View key={item.key} style={item.style}>
-                <View style={styles.DataItemContainer}>
-                  {item.imageSource ? <CustomImage style={styles.DataItemImage} source={item.imageSource} /> : null}
-                  <CustomText style={styles.DataItemValue}>{item.value}</CustomText>
-                  {item.subValue ? <CustomText style={styles.DataItemSubValue}>{item.subValue}</CustomText> : null}
-                  {item.showIcon ? <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.DataItemIcon} /> : null}
-                </View>
-                <CustomText style={styles.DataItemLabel}>{item.label}</CustomText>
-              </View>
-            )
-          })}
-          <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
-        </View>
-      </CustomTouchableOpacity>
-    </CustomShadowedView>
+    <DoubleDeckerCard
+      topContainerComponent={<TopContainerComponent />}
+      mainInfoComponent={<MainInfoComponent />}
+      customStyles={customStyles}
+      onPress={onItemPress}
+      mainInfoStyles={mainInfoStyles}
+    />
   )
 }

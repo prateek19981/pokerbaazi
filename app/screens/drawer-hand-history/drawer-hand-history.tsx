@@ -10,9 +10,7 @@ import { DIALOG_STATE } from '@constants'
 import { DrawerHandHistoryTopNavigator } from '../../navigation/drawer-hand-history-navigator'
 import { styles } from './drawer-hand-history.style'
 
-export interface HandHistoryProps {}
-
-export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = observer(() => {
+export const DrawerHandHistory = observer(() => {
   const store = useStores()
 
   const openDialog = useRef(() => {
@@ -31,7 +29,7 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = obse
 
   return (
     <View style={styles.Flex}>
-      <ScreenHeader title={'Hand History'} rightComponent={<RightComponent/>} />
+      <ScreenHeader title="Game History" rightComponent={<RightComponent/>} />
       <DrawerHandHistoryTopNavigator/>
     </View>
   )

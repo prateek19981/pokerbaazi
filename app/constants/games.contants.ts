@@ -281,3 +281,9 @@ export const getOFCGameTypeImage = (fantasyGroupId: number) => {
 }
 
 export const getPointsText = (pointValue: number): string => `${convertNumberToCommasKLC(pointValue || 1, true, false, false, false)}`
+
+export enum TOURNAMENT_RANKS{
+  FIRST = 1,
+  SECOND =  2,
+  THIRD = 3
+}

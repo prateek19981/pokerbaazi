@@ -128,7 +128,7 @@ export const remoteImages = {
   image_daily_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/daily-reward-refree.webp`),
   image_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/reward-refree.webp`),
   image_expired_referrals: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/expired-referrals.webp`),
-  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`),
+  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`)
 }
 
 export const images = {
@@ -256,7 +256,9 @@ export const images = {
   'image_aof_buyin_bg': getSource(require('../../screens/home-cash-games/components/aof-buy-in-modal/assets/aof-buy-in-bg.webp')),
 
   'image_cash': getSource(require('../../screens/drawer-hand-history/assets/cash/cash.png')),
+  'image_cash_new': getSource(require('../../screens/drawer-hand-history/assets/cash-new/cash-new.png')),
   'image_coin': getSource(require('../../screens/drawer-hand-history/assets/coin/coin.png')),
+  'image_hands': getSource(require('../../screens/drawer-hand-history/assets/hands/hands.png')),
   'image_total_winnings': getSource(require('../../screens/drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')),
   'image_buy_in_icon': getSource(require('../../screens/drawer-my-tickets-details/components/list-item/assets/buy-in-icon.png')),
   'image_cash_games_blinds_icon': getSource(

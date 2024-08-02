@@ -1,61 +1,134 @@
-import { View, ViewStyle } from 'react-native'
-import React from 'react'
-
+import { ViewStyle } from 'react-native'
+import React, { useMemo } from 'react'
 import { useTheme } from '@theme'
-
-import { CustomText } from '../custom-native-components'
+import { CustomText, CustomView } from '../custom-native-components'
 import { IconCard } from '../icon-card'
-
 import { makeStyles } from './overlap-card-holder.styles'
 
 interface OverlapCardHolderProps {
-  cards: any[],
+  cards: any[]
   cardOverlapLeftMargin?: number
   cardOverlapTopMargin?: number
   cardHeight?: number
   cardWidth?: number
   style?: ViewStyle
+  isBoardCard?: boolean
+  noCardVisible?: boolean
+  cardDeckAlignment?: 'left' | 'right'
 }
 
 export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 34, cardWidth = 23, style = {} } = props
-  if (cards[0]?.length <= 0) {
-    return (
-      <View style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>
-        <CustomText style={styles.NoCardText}>No Cards</CustomText>
-      </View>
-    )
-  }
-  const cardsIcon = []
-  const totalRows = cards.length
-  let cardComponentHeight = cardHeight
-  let maxRowCard = 0
+  const {
+    cards,
+    cardOverlapLeftMargin = 19,
+    cardOverlapTopMargin = 24,
+    cardHeight = 30,
+    cardWidth = 20,
+    style = {},
+    isBoardCard = false,
+    noCardVisible = true,
+    cardDeckAlignment = 'left'
+  } = props
 
-  for (let row = 0; row < totalRows; row++) {
-    cardsIcon.push([])
-    maxRowCard = Math.max(maxRowCard, cards[row].length)
-    if (row > 0 && cards[row].length > 0) cardComponentHeight += cardOverlapTopMargin
-    for (let i = 0; i < cards[row].length; i++) {
-      cardsIcon[row].push(
-        <IconCard
-          key={`key${i}`}
-          cardType={cards[row][i]}
-          deckType={'classic'}
-          contentFit={'fill'}
-          style={[styles.CardIcon, styles.AbsolutePosition,
-            { width: cardWidth, height: cardHeight },
-            { left: i * cardOverlapLeftMargin, top: row * cardOverlapTopMargin }
-          ]}
-        />
+  const cardsData = useMemo(() => {
+    const cardsIcon: React.ReactNode[][] = []
+    const totalRows = cards.length
+    let cardComponentHeight = cardHeight
+    let maxRowCard = 0
+    let secondRowWidth = 0
+
+    for (let row = 0; row < totalRows; row++) {
+      if (row === 1) {
+        cards[row] = cards[row]?.filter((card, i) => card !== cards[0][i] && card !== 'folded')
+      }
+
+      cardsIcon.push([])
+      maxRowCard = isBoardCard ? 5 : Math.max(maxRowCard, cards[row].length)
+
+      if (isBoardCard && cards[row].length > 0 && cards[0]?.length < 5) {
+        while (cards[row].length < 5) {
+          cards[row]?.push('folded')
+        }
+      }
+
+      if (row > 0 && cards[row].length > 0) cardComponentHeight += cardOverlapTopMargin
+
+      for (let i = 0; i < cards[row].length; i++) {
+        const backCardType = cards[row][i]?.replace('CB', 'CBH')?.replace('folded', 'CBH')
+        cardsIcon[row]?.push(
+          <IconCard
+            key={`key${row}-${i}`}
+            cardType={backCardType}
+            deckType={'classic'}
+            resizeMode={'stretch'}
+            style={[
+              backCardType === 'CBH' ? styles.BackCardIcon : styles.CardIcon,
+              styles.AbsolutePosition,
+              { width: cardWidth, height: cardHeight },
+              { top: row * cardOverlapTopMargin },
+              cardDeckAlignment === 'left' ? { left: i * cardOverlapLeftMargin } : { right: i * cardOverlapLeftMargin }
+            ]}
+          />
+        )
+      }
+
+      if (row === 1) {
+        secondRowWidth = (cards[row].length - 1) * cardOverlapLeftMargin + cardWidth
+      }
+    }
+
+    const totalCardWidth = (maxRowCard - 1) * cardOverlapLeftMargin + cardWidth
+
+    return {
+      cardsIcon,
+      cardComponentHeight,
+      maxRowCard,
+      totalCardWidth,
+      secondRowWidth
+    }
+  }, [cards, cardHeight, cardOverlapLeftMargin, cardOverlapTopMargin, cardWidth, cardDeckAlignment, isBoardCard])
+
+  const { cardsIcon, cardComponentHeight, totalCardWidth, secondRowWidth } = cardsData
+
+  if (cards[0]?.length <= 0) {
+    if (noCardVisible) {
+      const backCards: React.ReactNode[] = []
+      for (let i = 0; i < 5; i++) {
+        backCards?.push(
+          <IconCard
+            key={`back-card-${i}`}
+            cardType={'CBH'}
+            deckType={'classic'}
+            resizeMode={'stretch'}
+            style={[
+              styles.BackCardIcon,
+              styles.AbsolutePosition,
+              { width: cardWidth, height: cardHeight },
+              cardDeckAlignment === 'left' ? { left: i * cardOverlapLeftMargin } : { right: i * cardOverlapLeftMargin }
+            ]}
+          />
+        )
+      }
+
+      return (
+        <CustomView style={[styles.CardsContainer, { height: cardComponentHeight, width: totalCardWidth }, style]}>{backCards}</CustomView>
+      )
+    } else {
+      return (
+        <CustomView style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>
+          <CustomText style={styles.NoCardText}> </CustomText>
+        </CustomView>
       )
     }
   }
+
   return (
-    <View style={[styles.CardsContainer, { height: cardComponentHeight, width: (maxRowCard - 1) * cardWidth }, style]}>
-      {cardsIcon}
-    </View>
+    <CustomView style={[styles.CardsContainer, { height: cardComponentHeight, width: totalCardWidth }, style]}>
+      {cardsIcon[0]}
+      <CustomView style={[{ width: secondRowWidth}, styles.secondRowCard]}>{cardsIcon[1]}</CustomView>
+    </CustomView>
   )
 }

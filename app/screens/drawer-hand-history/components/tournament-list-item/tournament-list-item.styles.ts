@@ -1,80 +1,109 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
+import { fonts, colors } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
-  Container: {
-    marginHorizontal: 15,
-    marginTop: 14,
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+export const styles = StyleSheet.create({
+  TopContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 8
   } as ViewStyle,
 
-  HeaderContainer: {
-    flexDirection: 'row',
-    paddingLeft: 11,
-    paddingRight: 8,
-    paddingVertical: 10,
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
-  } as ViewStyle,
-
-  TourneyName: {
+  TourneyNameText: {
+    color: colors.palette.black,
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
-    flex: 1
+    lineHeight: 13,
+    fontFamily: fonts.regular
   } as TextStyle,
 
-  TimeIconContainer: {
+  MainTopContainer: {
+    marginBottom: 16,
     flexDirection: 'row',
-    alignSelf: 'center',
-  } as ViewStyle,
-
-  StartDate: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.greyB3,
-    marginLeft: 4
-  } as TextStyle,
-
-  ContentContainer: {
-    paddingVertical: 13,
-    paddingHorizontal: 10,
-    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
 
-  DataItemContainer: {
+  FlexContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    justifyContent: 'space-between',
+    alignItems: 'center'
   } as ViewStyle,
 
-  DataItemImage: {
-    height: 16,
-    width: 16,
-  } as ViewStyle,
-
-  DataItemValue: {
-    fontFamily: fonts.medium,
-    fontSize: 15,
-    color: colors.inverseBlackWhiteColor,
-    marginHorizontal: 4
-  } as TextStyle,
-
-  DataItemIcon: {
-    paddingHorizontal: 2
-  } as ViewStyle,
-
-  DataItemLabel: {
-    fontFamily: fonts.regular,
+  Date: {
     fontSize: 10,
-    color: colors.palette.greyA9A,
-    marginTop: 5,
+    lineHeight: 13,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey909
   } as TextStyle,
 
+  DividerContainer: {
+    overflow: 'hidden',
+    height: 2
+  } as ViewStyle,
+
+  DashedDivider: {
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    margin: -1,
+    marginBottom: 0,
+    borderColor: colors.palette.greyD3D
+  } as ViewStyle,
+
+  MainBottomContainer: {
+    paddingTop: 16
+  } as ViewStyle,
+
+  TournamentRankBadge: {
+    position: 'absolute',
+    top: -10,
+    right: 20
+  } as ImageStyle,
+
+  TournamentHeaderRankBadge: {
+    position: 'absolute',
+    top: -10,
+    right: 16
+  } as ImageStyle,
+
+  GoldTriangle: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    borderTopWidth: 5,
+    borderLeftWidth: 4,
+    borderTopColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.brownF02,
+    borderRightColor: colors.palette.brownF02,
+    right: 3,
+    top: 5
+  } as ViewStyle,
+
+  SilverTriangle: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    borderTopWidth: 5,
+    borderLeftWidth: 4,
+    borderTopColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.black212,
+    borderRightColor: colors.palette.black212,
+    right: 2,
+    top: 5
+  } as ViewStyle,
+
+  BronzeTriangle: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    borderTopWidth: 5,
+    borderLeftWidth: 4,
+    borderTopColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.brown30B,
+    borderRightColor: colors.palette.brown30B,
+    right: 2,
+    top: 5
+  } as ViewStyle,
+
+  TicketStyle: {
+    height: 16,
+    width: 16
+  } as ImageStyle
 })

@@ -12,12 +12,12 @@ import {
   Icon,
   LoadProgress,
   OFPHandHistoryCard,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import { OFCGameVariantColorPresets, OFPGameType, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { formatDate, images, TRACK_EVENTS, trackCustomEventFirebase, DATE_FORMAT } from '@utils'
 
 import { makeStyles } from './ofp-drawer-hand-history-session.styles'
 import Clipboard from '@react-native-clipboard/clipboard'
@@ -29,12 +29,12 @@ const ITEM_HEIGHT = 308
 
 const TOASTER_DATA: SnackbarData = {
   status: SNACKBAR_STATUS.SUCCESS,
-  error: 'Hand ID Copied',
+  error: 'Hand ID Copied'
 }
 
 const TOASTER_OPTIONS: SnackbarOptions = {
   translate: false,
-  priority: ToasterPriority.HIGH,
+  priority: ToasterPriority.HIGH
 }
 
 const HandItem = ({ data, onItemPress }) => {
@@ -61,17 +61,16 @@ const HandItem = ({ data, onItemPress }) => {
             </CustomFastText>
             <Icon name={'copy-icon'} size={12} color={colors.palette.gre7A7} style={styles.CopyIcon} />
           </CustomTouchableOpacity>
-          {dateTime ? (
-            <View style={styles.TimeContainer}>
-              <CustomFastText style={styles.ItemRightText}>{`${formatDate(dateTime, 'Do MMMM')}, ${formatDate(
-                dateTime,
-                'h:mm A',
-              )}`}</CustomFastText>
-            </View>
-          ) : null}
+          {dateTime
+            ? (
+              <View style={styles.TimeContainer}>
+                <CustomFastText style={styles.ItemRightText}>{`${formatDate(dateTime, DATE_FORMAT.DD_MMM_H_MM_A)}`}</CustomFastText>
+              </View>
+            )
+            : null}
         </View>
         <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider}></View>
+          <View style={styles.DashedDivider} />
         </View>
         <View style={styles.ItemBody}>
           <View>
@@ -98,7 +97,7 @@ const HandItem = ({ data, onItemPress }) => {
           </View>
         </View>
         <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider}></View>
+          <View style={styles.DashedDivider} />
         </View>
         <View style={styles.Row}>
           <View style={[styles.ProfitLossIconPadding, isWinning ? styles.ProfitAmountColor : styles.LossAmountColor]}>
@@ -148,7 +147,7 @@ export const OFPDrawerHandHistorySession = observer((props: OFPDrawerHandHistory
       point_value: pointValue,
       total_buyin: totalBuyIn,
       game_type: gameType,
-      hand_id: handData.handId,
+      hand_id: handData.handId
     })
     navigation.navigate('OFPDrawerHandHistoryItemModal', { internalRefNo, sessionHandId: handData.handId, sessionDateTime: dateTime, playGroupId: handData.playGroupId })
   }
@@ -172,15 +171,17 @@ export const OFPDrawerHandHistorySession = observer((props: OFPDrawerHandHistory
   const renderItem = useCallback(
     ({ item, index }) => (
       <View style={styles.ListItemContainer}>
-        {item.isFantasy ? (
-          <View style={styles.FantasyBadgeContainer}>
-            <CustomImage source={getImage('image_fantasy_badge_hand_history')} style={styles.FantasyBadge} />
-          </View>
-        ) : null}
+        {item.isFantasy
+          ? (
+            <View style={styles.FantasyBadgeContainer}>
+              <CustomImage source={getImage('image_fantasy_badge_hand_history')} style={styles.FantasyBadge} />
+            </View>
+          )
+          : null}
         <HandItem data={item} onItemPress={() => onHandItemPress(item, index)} />
       </View>
     ),
-    [hands],
+    [hands]
   )
 
   const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
@@ -188,40 +189,44 @@ export const OFPDrawerHandHistorySession = observer((props: OFPDrawerHandHistory
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand History Session'} />
-      {dateTime ? (
-        <>
-          <OFPHandHistoryCard {...sessionData[internalRefNo]} customStyle={styles.BorderRadius}>
-            <View style={styles.HeaderIconContainer}>
-              <CustomFastText style={[styles.GameTypeTag, OFCGameVariantColorPresets[OFPGameType[gameType]]]}>
-                {gameType.toUpperCase()}
-              </CustomFastText>
-            </View>
-          </OFPHandHistoryCard>
+      {dateTime
+        ? (
+          <>
+            <OFPHandHistoryCard {...sessionData[internalRefNo]} customStyle={styles.BorderRadius}>
+              <View style={styles.HeaderIconContainer}>
+                <CustomFastText style={[styles.GameTypeTag, OFCGameVariantColorPresets[OFPGameType[gameType]]]}>
+                  {gameType.toUpperCase()}
+                </CustomFastText>
+              </View>
+            </OFPHandHistoryCard>
 
-          <FlatList
-            contentContainerStyle={styles.FlatListContainer}
-            data={hands}
-            renderItem={renderItem}
-            keyExtractor={(item, index) => `${index}`}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.2}
-            showsVerticalScrollIndicator={false}
-            getItemLayout={getItemLayout}
-            ListFooterComponent={
-              isLoadingMore ? <ActivityIndicator style={styles.ActivityIndicator} color={colors.palette.blue04} size="large" /> : null
-            }
-          />
-        </>
-      ) : !isLoading ? (
-        <GenericErrorLottie
-          detail={'Oops! We are facing some issues while fetching the data. Please try again later'}
-          actionText={'Go Back'}
-          onPress={navigation.goBack}
-          lottieSource={images['image_no_results']}
-          isLottie={false}
-          isImage={true}
-        />
-      ) : null}
+            <FlatList
+              contentContainerStyle={styles.FlatListContainer}
+              data={hands}
+              renderItem={renderItem}
+              keyExtractor={(item, index) => `${index}`}
+              onEndReached={onEndReached}
+              onEndReachedThreshold={0.2}
+              showsVerticalScrollIndicator={false}
+              getItemLayout={getItemLayout}
+              ListFooterComponent={
+                isLoadingMore ? <ActivityIndicator style={styles.ActivityIndicator} color={colors.palette.blue04} size="large" /> : null
+              }
+            />
+          </>
+        )
+        : !isLoading
+          ? (
+            <GenericErrorLottie
+              detail={'Oops! We are facing some issues while fetching the data. Please try again later'}
+              actionText={'Go Back'}
+              onPress={navigation.goBack}
+              lottieSource={images.image_no_results}
+              isLottie={false}
+              isImage={true}
+            />
+          )
+          : null}
       {isLoading ? <LoadProgress visible={true} absoluteCenter={true} /> : null}
     </View>
   )

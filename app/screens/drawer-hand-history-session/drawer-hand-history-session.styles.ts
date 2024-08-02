@@ -1,18 +1,25 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { HAND_HISTORY_LIST_PADDING_BOTTOM } from '@constants'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   ActivityIndicator: {
     marginVertical: 20
   } as ViewStyle,
 
+  FlashListStyle: {
+    flex: 1
+  } as ViewStyle,
+
   FlatListContainer: {
-    paddingBottom: 20
+    paddingTop: 10,
+    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -29,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     paddingHorizontal: 10,
     paddingTop: 14,
-    backgroundColor: isDark ? colors.inverseWhiteBlackColor : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.inverseWhiteBlackColor : colors.palette.blue2SK
   } as ViewStyle,
 
   ItemContainer: {
@@ -40,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
     borderCurve: 'continuous',
-    overflow: 'hidden',
+    overflow: 'hidden'
   } as ViewStyle,
 
   ItemHeader: {
@@ -56,7 +63,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemHandIdContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HeaderLeftText: {
@@ -75,7 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   TimeContainer: {
@@ -94,16 +101,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemLeftText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.gre7A7,
+    color: colors.palette.gre7A7
   } as TextStyle,
 
   HandIdText: {
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
-
-  CopyIcon: {
-    marginLeft: 4,
-  } as ViewStyle,
 
   IconWatch: {
     alignSelf: 'center'
@@ -127,7 +130,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContentHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   CardInfoText: {
@@ -145,19 +148,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LossText: {
-    color: colors.palette.redE85,
+    color: colors.palette.redE85
   } as TextStyle,
 
   BbAmountInfoText: {
     fontFamily: fonts.regular,
     fontSize: 9,
-    color: colors.palette.green8B,
+    color: colors.palette.green8B
   } as TextStyle,
 
   BbInfoText: {
     fontFamily: fonts.regular,
     fontSize: 9,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   CardInfoDescText: {
@@ -171,7 +174,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowCenter: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Cash: {
@@ -244,32 +247,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
-  } as ViewStyle,
-
-  SplashText: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-    backgroundColor: colors.palette.yellowED,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    borderWidth: 0.5,
-    borderColor: colors.palette.red895,
-    fontFamily: fonts.medium,
-    color: colors.palette.brown432,
-    fontSize: 11,
-  } as TextStyle,
-
-  SplashTextAmount: {
-    fontFamily: fonts.bold,
-  } as TextStyle,
-
-  VerticalDivider: {
-    height: 24,
-    width: 1,
-    borderRadius: 20,
-    backgroundColor: colors.palette.greyE9E,
-  } as ViewStyle,
+    paddingHorizontal: 10
+  } as ViewStyle
 
 })

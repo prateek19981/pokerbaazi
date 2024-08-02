@@ -128,6 +128,9 @@ export * from './collapsible-text'
 export * from './transactions-cta-modal'
 export * from './open-face-list'
 export * from './open-face-hand-history-card'
+export * from './filter-v2'
+export * from './filter-item'
+export * from './double-decker-card'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

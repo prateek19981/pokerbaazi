@@ -1,27 +1,29 @@
+import { CustomFastText, CustomView } from '@components'
 import * as React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { Device } from '@utils'
-import { API_GAME_TYPES, HAND_HISTORY_TABS } from '@constants'
+import { Device, handHistoryTabOptions } from '@utils'
 
-import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
-import { TableHistoryList } from '../../screens/drawer-hand-history/components'
+import { HAND_HISTORY_TABS_CONFIG } from '@constants'
+import { styles } from './drawer-hand-history-navigator.styles.ts'
 
 const Tab = createMaterialTopTabNavigator()
 
-const tabs: any[] = [
-  { name: HAND_HISTORY_TABS.cashGames.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.cashGames.label }, initialProps: { gameType: API_GAME_TYPES.CASH } },
-  { name: HAND_HISTORY_TABS.tournaments.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.tournaments.label }, initialProps: { gameType: API_GAME_TYPES.TOURNAMENT } },
-  { name: HAND_HISTORY_TABS.ofp.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.ofp.label }, initialProps: { gameType: API_GAME_TYPES.OFP } },
-]
+const TabBarLabel = ({ focused, tabLabel }) => (
+  <CustomView style={styles.TabBarLabelContainer}>
+    <CustomFastText style={
+      focused
+        ? styles.TabBarLabelFocused
+        : styles.TabBarLabel
+    }>{tabLabel}</CustomFastText>
+  </CustomView>
+)
 
-export interface DrawerHandHistoryTopNavigatorProps {}
-
-export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHistoryTopNavigatorProps> = observer(() => {
+export const DrawerHandHistoryTopNavigator = observer(() => {
   const { colors, isDark } = useTheme()
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3)
+  const topTabBarScreenOptions = handHistoryTabOptions(colors, isDark)
 
   return (
     <Tab.Navigator
@@ -29,12 +31,14 @@ export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHi
       initialLayout={{ width: Device.screenWidth, height: 100 }}
       sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorHigh }}
     >
-      {tabs.map(({ name, initialProps, component: Screen, options }) => (
-        <Tab.Screen key={name} name={name} options={options}>
-          {props => <Screen {...props} {...initialProps} />}
+      {HAND_HISTORY_TABS_CONFIG.map(({ name, initialProps, component: Screen, options }) => (
+        <Tab.Screen key={name} name={name} options={{
+          tabBarLabel: ({ focused }) => (
+            <TabBarLabel focused={focused} tabLabel={options.title}
+            />) }}>
+          {(props) => <Screen {...props} {...initialProps} />}
         </Tab.Screen>
       ))}
-
     </Tab.Navigator>
   )
 })

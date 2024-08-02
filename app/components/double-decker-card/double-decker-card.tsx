@@ -10,13 +10,12 @@ interface DoubleDeckerCardProps {
   customStyles?: ViewStyle
   onPress?: () => void
   testId?: string
+  mainInfoStyles?: ViewStyle
 }
 
-export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({ mainInfoComponent, topContainerComponent, customStyles, onPress, testId}) => {
-  return (
-    <CustomPressable testID={ testId || undefined } activeOpacity={0.7} style={[styles.CardViewContainer, !!customStyles && customStyles]} disabled={!onPress} onPress={onPress}>
-      {!!topContainerComponent && topContainerComponent}
-      <CardView style={styles.MainInfoContainer}>{mainInfoComponent}</CardView>
-    </CustomPressable>
-  )
-}
+export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({ mainInfoComponent, topContainerComponent, customStyles, onPress, testId, mainInfoStyles}) => (
+  <CustomPressable testID={ testId || undefined } activeOpacity={0.7} style={[styles.CardViewContainer, !!customStyles && customStyles]} disabled={!onPress} onPress={onPress}>
+    {!!topContainerComponent && topContainerComponent}
+    <CardView style={[styles.MainInfoContainer, mainInfoStyles ? mainInfoStyles : {}]}>{mainInfoComponent}</CardView>
+  </CustomPressable>
+)

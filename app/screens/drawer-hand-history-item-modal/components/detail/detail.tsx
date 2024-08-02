@@ -1,27 +1,45 @@
-import React, { useCallback } from 'react'
-import { ScrollView, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-
-import { CardView, CustomFastText, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView, OverlapCardHolder } from '@components'
-import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS, images, addCommasToNumber } from '@utils'
+import {
+  CustomFastText,
+  CustomFlatList,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  DoubleDeckerCard,
+  FilterComponent, FilterOptions,
+  OverlapCardHolder
+} from '@components'
+import { HAND_INFO_FILTER_OPTIONS } from '@constants'
 import { useStores } from '@models'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, useTheme } from '@theme'
+import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
+import { Summary } from '../summary/summary'
 
 import { makeStyles } from './detail.styles'
-import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
-const actionThemeColor = (action) => {
+const actionThemeColor = (action: string) => {
   switch (action) {
-    case 'CALL': return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
-    case 'RAISE': return { backgroundColor: colors.palette.orange15, color: colors.palette.white }
-    case 'FOLD': return { backgroundColor: colors.palette.green36, color: colors.palette.black21 }
-    case 'ALLIN': return { backgroundColor: colors.palette.redA8, color: colors.palette.white }
-    case 'CHECK': return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
-    case 'SB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
-    case 'BB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
-    case 'STRADDLE': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
-    default: return { backgroundColor: colors.palette.grey777, color: colors.palette.white }
+    case 'CALL':
+      return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
+    case 'RAISE':
+      return { backgroundColor: colors.palette.orangeC2, color: colors.palette.white }
+    case 'FOLD':
+      return { backgroundColor: colors.palette.green366, color: colors.palette.white }
+    case 'ALLIN':
+      return { backgroundColor: colors.palette.redA9, color: colors.palette.white }
+    case 'CHECK':
+      return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
+    case 'SB':
+      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+    case 'BB':
+      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+    case 'STRADDLE':
+      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+    default:
+      return { backgroundColor: colors.palette.grey777, color: colors.palette.white }
   }
 }
 
@@ -32,7 +50,10 @@ const DetailRow = (props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { action, bet, position, username, userId, bigBlind } = props
+  const { action, bet, position, username, userId, bigBlind, isLastItem } = props
+
+  const actionText = action?.length < 3 ? action : action?.charAt(0)?.toUpperCase() + action?.slice(1)?.toLowerCase()
+
   const { backgroundColor, color } = actionThemeColor(action)
 
   const handlePress = () => {
@@ -44,20 +65,30 @@ const DetailRow = (props) => {
   }
 
   return (
-    <View style={styles.DetailRowContainer}>
-      <View style={styles.ActionTextContainer}>
-        <CustomText style={styles.ActionText}>{position}</CustomText>
-      </View>
-      <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress} style={styles.UsernameContainer}>
-        <CustomText style={styles.UsernameText} numberOfLines={1}>{username}</CustomText>
-      </CustomTouchableOpacity>
-      <View style={[styles.UserActionTextContainer, { backgroundColor }]}>
-        <CustomText style={[styles.UserActionText, { color }]}>{action}</CustomText>
-      </View>
-      {bet && Number(bet) > 0 ? <CustomText style={styles.ChipText}>
-        {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(bet, bigBlind, true)})` : ''}
-      </CustomText> : null}
-    </View>
+    <CustomView style={[styles.DetailRowContainer, isLastItem && styles.DetailRowLastItem]}>
+      <CustomView style={styles.UsernamePositionContainer}>
+        <CustomView style={styles.ActionTextContainer}>
+          <CustomText style={styles.ActionText}>{position}</CustomText>
+        </CustomView>
+        <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress}>
+          <CustomText style={styles.UsernameText} numberOfLines={1}>
+            {username}
+          </CustomText>
+        </CustomTouchableOpacity>
+      </CustomView>
+      <CustomView style={styles.UserActionBetContainer}>
+        <CustomView style={[styles.UserActionTextContainer, { backgroundColor }]}>
+          <CustomText style={[styles.UserActionText, { color }]}>{actionText?.replace('Allin', 'All In')}</CustomText>
+        </CustomView>
+        {bet && Number(bet) > 0
+          ? (
+            <CustomText style={styles.ChipText}>
+              {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(bet, bigBlind, true)})` : ''}
+            </CustomText>
+          )
+          : null}
+      </CustomView>
+    </CustomView>
   )
 }
 
@@ -65,43 +96,53 @@ const DetailItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { type, tableCards, usersAction, bigBlind, summaryData = null, splashDetails, store } = props
+  const { type, tableCards, usersAction, bigBlind, splashData } = props
+  const { splashAmount, megaSplashDropped } = splashData
+
+  const HeaderComponent = () => (
+    <CustomView style={styles.ItemHeaderContainer}>
+      <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
+      {tableCards.length
+        ? (
+          <OverlapCardHolder
+            cards={[tableCards || []]}
+            style={styles.OverLapCardContainer}
+            cardHeight={30}
+            cardWidth={20}
+            cardOverlapLeftMargin={18}
+            isBoardCard={true}
+            noCardVisible={false}
+          />
+        )
+        : splashAmount
+          ? (
+            <CustomView style={styles.SplashDetailHeaderContainer}>
+              <CustomFastText style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
+              <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, false, true)}</CustomFastText>
+            </CustomView>
+          )
+          : (
+            <></>
+          )}
+    </CustomView>
+  )
+
+  const MainComponent = () => (
+    <>
+      <CustomView style={styles.ItemBodyContainer}>
+        {usersAction?.map((item, index) => (
+          <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={bigBlind} />
+        ))}
+      </CustomView>
+    </>
+  )
+
   return (
-    <CardView style={styles.CardContainer}>
-      <View style={styles.ItemHeaderContainer}>
-        <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
-        <OverlapCardHolder cards={[tableCards || []]}/>
-        {splashDetails?.splashAmount ? <CustomFastText style={styles.SplashText}>{`${splashDetails?.megaSplashDropped ? `Mega ` : ``}Splash`}: <CustomFastText style={styles.SplashTextAmount}>
-          {addCommasToNumber(splashDetails?.splashAmount)}
-        </CustomFastText></CustomFastText> : null}
-      </View>
-      <View style={styles.ItemBodyContainer}>
-        {(usersAction || []).map((item, index) => <DetailRow key={index} {...item} bigBlind={bigBlind}/>)}
-      </View>
-          {summaryData && summaryData.length > 0 && summaryData.map(playerDetail => {
-            const { amountWon, evUsed, potAmount, equityPercentage, userId, username } = playerDetail
-            const isSelf = username === store.AuthStore.userNickname
-            if (!evUsed) {
-              return null
-            }
-            return <CustomImageBackground source={isDark ? images['image_drawer_ev_line_bg_dark'] : images['image_drawer_ev_line_bg']} key={userId} style={styles.EVContainer} >
-            <View style={styles.EVUserRow}>
-              <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{username}</CustomText>
-              <CustomText style={styles.EVPointText}>
-                {convertNumberToCommasKLC(amountWon, true, false, parseFloat(amountWon) >= 100)} ({PokerGameUtils.getFormattedGameBalance(amountWon, bigBlind || props.bigBlind, true)})
-              </CustomText>
-            </View>
-            <View style={styles.EVStatsRow}>
-              <CustomText style={styles.EVStatsText}>Pot: </CustomText>
-              <CustomText style={styles.EVStatsBoldText}>{potAmount}</CustomText>
-              <CustomText style={styles.EVStatsDivider}>     </CustomText>
-              <CustomText style={styles.EVStatsText}>Equity: </CustomText>
-              <CustomText style={styles.EVStatsBoldText}>{equityPercentage}%</CustomText>
-            </View>
-          </CustomImageBackground>
-          })
-        }
-    </CardView>
+    <DoubleDeckerCard
+      topContainerComponent={<HeaderComponent />}
+      mainInfoComponent={<MainComponent />}
+      customStyles={styles.DetailCard}
+    />
   )
 }
 
@@ -112,36 +153,126 @@ interface DetailProps {
   tableId: any
 }
 
-export const Detail = observer((props:DetailProps) => {
+export const Detail = observer((props: DetailProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const { handData, sessionData, miniGamesTypeId, tableId } = props
-  const { bigBlind, handId, megaSplashDropped, splashAmount } = handData
-  const splashDetails = { megaSplashDropped, splashAmount }
+  const { bigBlind, handId } = handData
 
   const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
-  useFocusEffect(useCallback(() => {
-    trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
-      big_blind: bigBlind,
-      list_type: sessionData.gameName || 'tournament',
-      game_type: miniGamesTypeId,
-      table_id: tableId,
-      hand_id: handData.handId,
-      tab: 'Details'
-    })
-  }, []))
+  const flatListRef = useRef<any>(null)
+  const [activeFilter, setActiveFilter] = useState('')
+  const isScrollTriggeredByFilterClick = useRef<any>(null)
+
+  const [sections, filters] = useMemo(() => {
+    const sections: Array<ObjectType> = []
+    const filters: Array<FilterOptions> = []
+    if (preFlop?.usersAction?.length) {
+      sections?.push({ key: 'preFlop', data: preFlop, type: 'Pre-Flop' })
+      filters?.push(HAND_INFO_FILTER_OPTIONS.preflop)
+    }
+    if (flop?.usersAction?.length) {
+      sections?.push({ key: 'flop', data: flop, type: 'Flop' })
+      filters?.push(HAND_INFO_FILTER_OPTIONS.flop)
+    }
+    if (turn?.usersAction?.length) {
+      sections?.push({ key: 'turn', data: turn, type: 'Turn' })
+      filters?.push(HAND_INFO_FILTER_OPTIONS.turn)
+    }
+    if (river?.usersAction?.length) {
+      sections?.push({ key: 'river', data: river, type: 'River' })
+      filters?.push(HAND_INFO_FILTER_OPTIONS.river)
+    }
+
+    sections.push({ key: 'overview', data: sessionData, type: 'Community Cards' })
+    filters.push(HAND_INFO_FILTER_OPTIONS.overview)
+    return [sections, filters]
+  }, [])
+
+  useFocusEffect(
+    useCallback(() => {
+      trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
+        big_blind: bigBlind,
+        list_type: sessionData.gameName || 'tournament',
+        game_type: miniGamesTypeId,
+        table_id: tableId,
+        hand_id: handData.handId,
+        tab: 'Details'
+      })
+    }, [])
+  )
+
+  const onPressFilter = (filter: [string]) => {
+    const [filterName] = filter
+    const index = sections.findIndex((section) => section.key === filterName)
+    if (index !== -1 && flatListRef.current) {
+      isScrollTriggeredByFilterClick.current = true
+      flatListRef?.current?.scrollToIndex({ animated: true, index })
+      setActiveFilter(filterName)
+      // Resetting the Scroll Trigger once the scroll is done
+      setTimeout(() => {
+        isScrollTriggeredByFilterClick.current = false
+      }, 500)
+    }
+  }
+
+  const renderItem = ({ item }) => {
+    if (item?.key === 'overview') {
+      return (
+        <Summary
+          containerStyle={styles.SummaryCardContainer}
+          sessionData={sessionData}
+          handData={handData}
+          miniGamesTypeId={miniGamesTypeId}
+          tableId={tableId}
+          isSummaryScreen={false}
+        />
+      )
+    } else {
+      return item?.data?.usersAction?.length
+        ? (
+          <DetailItem
+            splashData={handData}
+            type={item.type}
+            {...item.data}
+            bigBlind={bigBlind}
+            summaryData={evRoundName === item.type ? summaryData : null}
+            store={store}
+          />
+        )
+        : null
+    }
+  }
+
+  const onViewableItemsChanged = useCallback(({ viewableItems }) => {
+    if (viewableItems.length > 0 && !isScrollTriggeredByFilterClick.current) {
+      const activeItem = viewableItems[0].item
+      setActiveFilter(activeItem.key)
+    }
+  }, [])
+
+  const viewabilityConfig = { itemVisiblePercentThreshold: 100 }
+  const viewabilityConfigCallbackPairs = useRef([{ viewabilityConfig, onViewableItemsChanged }])
+
+  const keyExtractor = useRef((item: ObjectType) => item?.key).current
 
   return (
-    <ScrollView style={styles.FullFlex}>
-      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} splashDetails={splashDetails} bigBlind={bigBlind} summaryData={evRoundName === 'PREFLOP' ? summaryData : null} store={store} />}
-      {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} summaryData={evRoundName === 'FLOP' ? summaryData : null} store={store} />}
-      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind} summaryData={evRoundName === 'TURN' ? summaryData : null} store={store} />}
-      {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind} summaryData={evRoundName === 'RIVER' ? summaryData : null} store={store} />}
-    </ScrollView>
+    <CustomView style={styles.SceneContainer}>
+      <FilterComponent filterItems={filters} onSelect={onPressFilter} activeFilter={activeFilter} />
+      <CustomFlatList
+        ref={flatListRef}
+        data={sections}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        contentContainerStyle={styles.FullFlex}
+        viewabilityConfigCallbackPairs={viewabilityConfigCallbackPairs.current}
+        showsVerticalScrollIndicator={false}
+      />
+    </CustomView>
   )
 })

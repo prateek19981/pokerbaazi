@@ -1,8 +1,8 @@
-import { flow, types } from 'mobx-state-tree'
+import { API_GAME_TYPES, HAND_HISTORY_FILTER_TYPES, HAND_HISTORY_WINNINGS_FILTER_VALUES } from '@constants'
 
 import { Api, ErrorHandler, OFPHandHistoryListResponse, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
-import { API_GAME_TYPES } from '@constants'
+import { flow, types } from 'mobx-state-tree'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -19,7 +19,7 @@ const initialSessionData = {
   winLoss: '',
   hands: [],
   rank: 0,
-  tourTypeId: 0,
+  tourTypeId: 0
 }
 export const GamingHistoryModel = types
   .model('GamingHistory')
@@ -28,7 +28,7 @@ export const GamingHistoryModel = types
     gameType: '',
     tableHistory: {
       [API_GAME_TYPES.CASH]: [],
-      [API_GAME_TYPES.TOURNAMENT]: [],
+      [API_GAME_TYPES.TOURNAMENT]: []
     },
     cashGameTableHistoryList: [],
     tournamentGameTableHistoryList: [],
@@ -36,47 +36,52 @@ export const GamingHistoryModel = types
     sessionData: {},
     totalRecords: {
       [API_GAME_TYPES.CASH]: 0,
-      [API_GAME_TYPES.TOURNAMENT]: 0,
+      [API_GAME_TYPES.TOURNAMENT]: 0
     },
     offsets: {
       [API_GAME_TYPES.CASH]: 0,
-      [API_GAME_TYPES.TOURNAMENT]: 0,
+      [API_GAME_TYPES.TOURNAMENT]: 0
     },
     selectedFilters: {
-      [API_GAME_TYPES.CASH]: 'today',
-      [API_GAME_TYPES.TOURNAMENT]: 'today',
-      [API_GAME_TYPES.OFP]: 'today',
+      [API_GAME_TYPES.CASH]: { date: 'lastSevenDays' },
+      [API_GAME_TYPES.TOURNAMENT]: { date: 'lastSevenDays' },
+      [API_GAME_TYPES.OFP]: { date: 'lastSevenDays' }
+    },
+    sessionSelectedFilters: {
+      [API_GAME_TYPES.CASH]: {}
     },
     handsData: {},
     filters: {
-      today: {
-        key: 'today',
-        label: 'Today',
-        fromDate: formatDate(null, dateFormat),
-        toDate: formatDate(null, dateFormat),
-      },
-      yesterday: {
-        key: 'yesterday',
-        label: 'Yesterday',
-        fromDate: subtractFromDate(null, 1, TIME_HANDS.DAYS, dateFormat),
-        toDate: subtractFromDate(null, 1, TIME_HANDS.DAYS, dateFormat),
-      },
-      lastSevenDays: {
-        key: 'lastSevenDays',
-        label: 'Last 7 Days',
-        fromDate: subtractFromDate(null, 7, TIME_HANDS.DAYS, dateFormat),
-        toDate: formatDate(null, dateFormat),
-      },
-      lastThirtyDays: {
-        key: 'lastThirtyDays',
-        label: 'Last 30 Days',
-        fromDate: subtractFromDate(null, 30, TIME_HANDS.DAYS, dateFormat),
-        toDate: formatDate(null, dateFormat),
-      },
-    },
+      date: {
+        today: {
+          key: 'today',
+          label: 'Today',
+          fromDate: formatDate(null, dateFormat),
+          toDate: formatDate(null, dateFormat)
+        },
+        yesterday: {
+          key: 'yesterday',
+          label: 'Yesterday',
+          fromDate: subtractFromDate(null, 1, TIME_HANDS.DAYS, dateFormat),
+          toDate: subtractFromDate(null, 1, TIME_HANDS.DAYS, dateFormat)
+        },
+        lastSevenDays: {
+          key: 'lastSevenDays',
+          label: 'Last 7 Days',
+          fromDate: subtractFromDate(null, 7, TIME_HANDS.DAYS, dateFormat),
+          toDate: formatDate(null, dateFormat)
+        },
+        lastThirtyDays: {
+          key: 'lastThirtyDays',
+          label: 'Last 30 Days',
+          fromDate: subtractFromDate(null, 30, TIME_HANDS.DAYS, dateFormat),
+          toDate: formatDate(null, dateFormat)
+        }
+      }
+    }
   }))
   .actions((self) => ({
-    getTableHistory: flow(function* (gameType: string, increaseOffset = false) {
+    getTableHistory: flow(function *(gameType: string, increaseOffset = false) {
       try {
         if (increaseOffset) {
           self.offsets[gameType] = self.offsets[gameType] + 1
@@ -86,13 +91,15 @@ export const GamingHistoryModel = types
 
         const payload = {
           game_type: gameType,
-          from_date: self.filters[self.selectedFilters[gameType]]?.fromDate || '',
-          to_date: self.filters[self.selectedFilters[gameType]]?.toDate || '',
+          from_date: self.filters?.date[self.selectedFilters[gameType]?.date]?.fromDate || '',
+          to_date: self.filters?.date[self.selectedFilters[gameType]?.date]?.toDate || '',
           offset: self.offsets[gameType],
           limit: 20,
+          sort_by: self.selectedFilters[gameType]?.sortByWinningsHighToLow ? HAND_HISTORY_WINNINGS_FILTER_VALUES.HIGH : HAND_HISTORY_WINNINGS_FILTER_VALUES.LOW,
+          minigame_type_id: self.selectedFilters[gameType]?.miniGameTypeIds,
+          tournament_type_name: self.selectedFilters[gameType]?.tournamentTypeNames
         }
         const data = yield Api.getTableHistory(payload)
-
         const { tableList, totalRecords } = data.msg
 
         self.totalRecords[gameType] = totalRecords
@@ -104,12 +111,12 @@ export const GamingHistoryModel = types
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getTableHistoryFailed', sentryLogText: 'getTableHistory' })
       }
-    }),
+    })
   }))
   .actions((self) => ({
-    getHandHistory: flow(function* (gameType: string, internalRef: string, increaseOffset = false) {
+    getHandHistory: flow(function *(gameType: string, internalRef: string, increaseOffset = false) {
       try {
-        if (increaseOffset && self.offsets[internalRef]) {
+        if (increaseOffset) {
           self.offsets[internalRef] = self.offsets[internalRef] + 1
         } else {
           self.offsets[internalRef] = 0
@@ -118,14 +125,16 @@ export const GamingHistoryModel = types
         const payload = {
           game_type: gameType,
           internal_ref_no: internalRef,
-          offset: self.offsets.session,
+          offset: self.offsets[internalRef],
+          sort_by: self.sessionSelectedFilters[gameType]?.sessionSortByWinningsHighToLow ? HAND_HISTORY_WINNINGS_FILTER_VALUES.HIGH : HAND_HISTORY_WINNINGS_FILTER_VALUES.LOW
         }
+
         const data = yield Api.getHandHistory(payload)
         if (increaseOffset) {
           self.sessionData[internalRef] = {
             gameName: gameType,
             ...data.msg,
-            hands: [...self.sessionData[internalRef].hands, ...data.msg.hands],
+            hands: [...self.sessionData[internalRef].hands, ...data.msg.hands]
           }
         } else {
           self.sessionData[internalRef] = { ...initialSessionData, gameName: gameType, ...data.msg }
@@ -135,14 +144,14 @@ export const GamingHistoryModel = types
       }
     }),
 
-    getHandHistoryDetail: flow(function* (gameType: string, handId: string, gameId: string, tournamentTypeId: string) {
+    getHandHistoryDetail: flow(function *(gameType: string, handId: string, gameId: string, tournamentTypeId: string) {
       try {
-        const payload: any= {}
+        const payload: any = {}
 
         if (gameType) payload.game_type = gameType
         if (handId) payload.hand_id = handId
-        if(gameId) payload.game_id = gameId
-        if(tournamentTypeId) payload.tournament_type_id = tournamentTypeId
+        if (gameId) payload.game_id = gameId
+        if (tournamentTypeId) payload.tournament_type_id = tournamentTypeId
 
         const data = yield Api.getHandHistoryDetail(payload)
         self.handsData = { ...self.handsData, [data.msg.handId || handId]: data.msg }
@@ -152,18 +161,54 @@ export const GamingHistoryModel = types
       }
     }),
 
-    setFilter: flow(function* (gameType: string, selectedFilter: string) {
-      if (self.selectedFilters[gameType] !== selectedFilter) {
-        self.selectedFilters = { ...self.selectedFilters, [gameType]: selectedFilter }
-      }
-    }),
+    setFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: string | string[] | boolean | undefined) => {
+      const existingFilters = self.selectedFilters[gameType]
+      switch (filterType) {
+        // For Days Filter
+        case HAND_HISTORY_FILTER_TYPES.DATE:
+          if (existingFilters?.date !== filterValue) {
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, date: filterValue}}
+          }
+          break
 
-    resetFilter: (gameType:string) => {
-      self.selectedFilters[gameType] = 'today'
+        // For Game Type Filters (For cash, MiniGameTypeIds and for Tournaments, TournamentTypeNames are to be updated
+        case HAND_HISTORY_FILTER_TYPES.GAME_TYPE:
+          if (gameType === API_GAME_TYPES.CASH)
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, miniGameTypeIds: filterValue}}
+          else if (gameType === API_GAME_TYPES.TOURNAMENT)
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, tournamentTypeNames: filterValue}}
+          break
+
+        // For Sort by Winnings High to Low Filter
+        case HAND_HISTORY_FILTER_TYPES.SORT_BY:
+          self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, sortByWinningsHighToLow: filterValue}}
+          break
+        default:
+          break
+      }
     },
+
+    setSessionFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: string | Array<string> | boolean) => {
+      const existingFilters = self.sessionSelectedFilters[gameType]
+      switch (filterType) {
+        case HAND_HISTORY_FILTER_TYPES.SORT_BY:
+          self.sessionSelectedFilters = { ...self.sessionSelectedFilters, [gameType]: {...existingFilters, sessionSortByWinningsHighToLow: filterValue}}
+          break
+        default:
+          break
+      }
+    },
+
+    resetFilter: (gameType: string) => {
+      self.selectedFilters[gameType] = { date: 'lastSevenDays'}
+    },
+
+    resetSessionFilter: (gameType: string) => {
+      self.sessionSelectedFilters[gameType] = {}
+    }
   }))
   .actions((self) => ({
-    getOFPTableHandHistory: flow(function* (tableId: number) {
+    getOFPTableHandHistory: flow(function *(tableId: number) {
       try {
         if (tableId) {
           const payload: TableHandHistoryOFCRequest = { tableId }
@@ -179,7 +224,7 @@ export const GamingHistoryModel = types
         return null
       }
     }),
-    getOFPLobbyHistory: flow(function* (gameType: string, increaseOffset = false) {
+    getOFPLobbyHistory: flow(function *(gameType: string, increaseOffset = false) {
       try {
         if (increaseOffset) {
           self.offsets[gameType] = self.offsets[gameType] + 1
@@ -188,10 +233,10 @@ export const GamingHistoryModel = types
         }
 
         const payload = {
-          fromDate: self.filters[self.selectedFilters[gameType]]?.fromDate || '',
-          toDate: self.filters[self.selectedFilters[gameType]]?.toDate || '',
+          fromDate: self.filters?.date[self.selectedFilters[gameType]?.date]?.fromDate || '',
+          toDate: self.filters?.date[self.selectedFilters[gameType]?.date]?.toDate || '',
           offset: self.offsets[gameType],
-          limit: 20,
+          limit: 20
         }
 
         const data = yield Api.getOFPLobbyHistory(payload)
@@ -208,7 +253,7 @@ export const GamingHistoryModel = types
         self.rootStore.onApiError({ error, defaultError: 'getOFPLobbyHistoryFailed', sentryLogText: 'getOFPLobbyHistory' })
       }
     }),
-    getOFPHandSession: flow(function* (gameType: string, internalRefNo: string, increaseOffset = false) {
+    getOFPHandSession: flow(function *(gameType: string, internalRefNo: string, increaseOffset = false) {
       try {
         if (increaseOffset && self.offsets[internalRefNo] >= 0) {
           self.offsets[internalRefNo] = self.offsets[internalRefNo] + 1
@@ -217,7 +262,7 @@ export const GamingHistoryModel = types
         }
 
         const payload = {
-          internalRefNo: internalRefNo,
+          internalRefNo,
           offset: self.offsets[internalRefNo],
           limit: 20
         }
@@ -227,7 +272,7 @@ export const GamingHistoryModel = types
           self.sessionData[internalRefNo] = {
             gameName: gameType,
             ...data.msg,
-            hands: [...self.sessionData[internalRefNo].hands, ...data.msg.handData],
+            hands: [...self.sessionData[internalRefNo].hands, ...data.msg.handData]
           }
         } else {
           self.sessionData[internalRefNo] = { ...initialSessionData, gameName: gameType, ...data.msg, hands: data.msg.handData }
@@ -237,7 +282,7 @@ export const GamingHistoryModel = types
       }
     }),
 
-    getOFPHandHistoryDetail: flow(function* (handId: string) {
+    getOFPHandHistoryDetail: flow(function *(handId: string) {
       try {
         if (!self.handsData[handId]) {
           const payload = { handId }
@@ -247,5 +292,5 @@ export const GamingHistoryModel = types
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getOFPHandHistoryDetailFailed', sentryLogText: 'getOFPHandHistoryDetail' })
       }
-    }),
+    })
   }))

@@ -9,8 +9,7 @@ export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = 
   lazy,
   tabBarIndicatorStyle: {
     backgroundColor: colors.tabBarActiveIndicatorColor,
-    width: Device.screenWidth / tabsVisibleInFirstView,
-    // marginHorizontal: TAB_INDICATOR_MARGIN,
+    width: Device.screenWidth / tabsVisibleInFirstView
   },
   tabBarActiveTintColor: colors.tabBarActiveTextColor,
   tabBarInactiveTintColor: colors.tabBarInactiveTextColor,
@@ -19,17 +18,17 @@ export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = 
     fontFamily: fonts.regular,
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.screenWidth / tabsVisibleInFirstView,
+    width: Device.screenWidth / tabsVisibleInFirstView
   },
   tabBarPressColor: colors.palette.transparent,
   tabBarBounces: true,
   tabBarScrollEnabled: true,
   tabBarItemStyle: {
-    width: Device.screenWidth / tabsVisibleInFirstView,
+    width: Device.screenWidth / tabsVisibleInFirstView
   },
   tabBarStyle: {
     backgroundColor: colors.tabBarBackgroundColor,
-    height: tabBarHeight,
+    height: tabBarHeight
   },
   lazyPreloadDistance: 0,
   ...(customOptions || {})

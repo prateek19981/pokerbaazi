@@ -1,0 +1,130 @@
+import React from 'react'
+import { useStores } from '@models'
+import Clipboard from '@react-native-clipboard/clipboard'
+import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
+import {
+  CustomFastText,
+  CustomLinearGradient,
+  CustomTouchableOpacity,
+  CustomView,
+  DoubleDeckerCard,
+  Icon,
+  OverlapCardHolder
+} from '@components'
+import { colors } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
+
+import { styles } from './hand-item-card.styles'
+import { VerticalItemInfo } from '../../../../screens/drawer-hand-history/components/vertical-item-info'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
+import { translate } from '@translate'
+
+export const HandItemCard = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
+  const store = useStores()
+
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, splashAmount, megaSplashDropped } = data
+  const isWinning = +winLoss > 0
+  const isWinningAmountZero = +winLoss === 0
+
+  const copyHandId = () => {
+    Clipboard.setString(handId)
+    store.ToasterStore.showSnackbar(TOASTER_DATA, TOASTER_OPTIONS)
+  }
+
+  const MainInfoComponent = () => (
+    <CustomView>
+      <CustomView style={styles.FlexContainerBetween}>
+        <CustomTouchableOpacity onPress={copyHandId}>
+          <CustomFastText style={styles.HandId}>
+            Hand Id: {handId} <Icon name="copy-icon" size={11} color={colors.palette.gre7A7} style={styles.CopyIcon} />
+          </CustomFastText>
+        </CustomTouchableOpacity>
+        <CustomFastText style={styles.Date}>{formatDate(startDateTime, DATE_FORMAT.DD_MMM_H_MM_A)}</CustomFastText>
+      </CustomView>
+      <CustomView style={styles.DividerContainer}>
+        <CustomView style={styles.DashedDivider} />
+      </CustomView>
+      <CustomView style={styles.FlexCardsContainer}>
+        <CustomView style={styles.CardsView}>
+          <CustomView style={styles.PlayCardsContainer}>
+            <OverlapCardHolder
+              cards={[playerCards]}
+              style={styles.CardMargin}
+              cardHeight={CARD_DIMENSIONS.cardHeight}
+              cardWidth={CARD_DIMENSIONS.cardWidth}
+              cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
+            />
+          </CustomView>
+          <CustomFastText style={styles.Label}>My Cards</CustomFastText>
+        </CustomView>
+        <CustomLinearGradient
+          colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]}
+          style={styles.GradientLine}
+        />
+        <CustomView style={styles.CardsView}>
+          <CustomView style={styles.BoardCardsContainer}>
+            <OverlapCardHolder
+              cards={[tableCards, tableRitCards]}
+              style={styles.CardMargin}
+              cardHeight={CARD_DIMENSIONS.cardHeight}
+              cardWidth={CARD_DIMENSIONS.cardWidth}
+              cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
+              isBoardCard={true}
+            />
+          </CustomView>
+          <CustomFastText style={styles.Label}>{translate('handHistory.communityCards')}</CustomFastText>
+        </CustomView>
+      </CustomView>
+      <CustomView style={styles.DividerContainer}>
+        <CustomView style={styles.DashedDivider} />
+      </CustomView>
+      <CustomView style={styles.FlexContainerBetween}>
+        <VerticalItemInfo
+          icon={
+            isWinningAmountZero
+              ? (
+                <CustomView style={styles.FlexContainerBetween}>
+                  <Icon size={10} name={'profit'} color={colors.palette.gre7A7} />
+                  <Icon size={10} name={'loss'} color={colors.palette.gre7A7} />
+                </CustomView>
+              )
+              : (
+                <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} />
+              )
+          }
+          information={`${convertNumberToCommasKLC(winLoss, true)}`}
+          subInformation={`(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})`}
+          label="Profit/Loss"
+          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+          secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
+        />
+        {showHandPlayIcon && (
+          <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+            <Icon name="play-circle" size={16} color={colors.palette.white} />
+            <CustomFastText style={styles.ReplayText}>Replay Hand</CustomFastText>
+          </CustomTouchableOpacity>
+        )}
+      </CustomView>
+    </CustomView>
+  )
+
+  const HeaderComponent = () =>
+    splashAmount
+      ? (
+        <CustomView style={styles.SplashContainer}>
+          <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</CustomFastText>
+          <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</CustomFastText>
+        </CustomView>
+      )
+      : null
+
+  return (
+    <DoubleDeckerCard
+      topContainerComponent={<HeaderComponent />}
+      mainInfoComponent={<MainInfoComponent />}
+      customStyles={styles.CustomStyles}
+      onPress={onItemPress}
+      mainInfoStyles={styles.MainInfo}
+    />
+  )
+}

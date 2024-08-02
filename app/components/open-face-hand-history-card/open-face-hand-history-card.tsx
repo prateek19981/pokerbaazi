@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomShadowedView, CustomFastText, CustomTouchableOpacity, Icon } from '@components'
-import { convertNumberToCommasKLC, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, formatDate, images, DATE_FORMAT } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './open-face-hand-history-card.styles'
@@ -21,7 +21,7 @@ export const OFPHandHistoryCard = (props) => {
       label: 'Total Buy-in',
       value: convertNumberToCommasKLC(totalBuyIn, true),
       style: { flex: 1 },
-      showTotalBuyinIcon: true,
+      showTotalBuyinIcon: true
     },
     {
       key: 'profitLoss',
@@ -29,8 +29,8 @@ export const OFPHandHistoryCard = (props) => {
       label: 'Profit/Loss',
       value: convertNumberToCommasKLC(profitLoss, true),
       style: { flex: 1 },
-      showProfitLossIcon: true,
-    },
+      showProfitLossIcon: true
+    }
   ]
 
   return (
@@ -39,43 +39,48 @@ export const OFPHandHistoryCard = (props) => {
         {children}
         <View style={styles.HeaderContainer}>
           <View style={styles.Row}>
-            {pointValue ? (
-              <View style={styles.Row}>
-                <CustomImage source={images['image_games_chip']} height={14} width={14} />
-                <CustomFastText style={styles.HeadingText}>{pointValue}</CustomFastText>
-              </View>
-            ) : null}
-            {totalPlayedHands ? (
-              <View style={[styles.TotalPlayedHandsContainer, styles.Row]}>
-                <CustomImage source={getImage('image_cards_hand_history_ofp')} style={styles.CardsIcon} height={14} width={14} />
-                <CustomFastText style={styles.HeadingText}>{`${totalPlayedHands} Hand(s)`}</CustomFastText>
-              </View>
-            ) : null}
+            {pointValue
+              ? (
+                <View style={styles.Row}>
+                  <CustomImage source={images.image_games_chip} height={14} width={14} />
+                  <CustomFastText style={styles.HeadingText}>{pointValue}</CustomFastText>
+                </View>
+              )
+              : null}
+            {totalPlayedHands
+              ? (
+                <View style={[styles.TotalPlayedHandsContainer, styles.Row]}>
+                  <CustomImage source={getImage('image_cards_hand_history_ofp')} style={styles.CardsIcon} height={14} width={14} />
+                  <CustomFastText style={styles.HeadingText}>{`${totalPlayedHands} Hand(s)`}</CustomFastText>
+                </View>
+              )
+              : null}
           </View>
-          {dateTime ? (
-            <View style={styles.TimeIconContainer}>
-              <CustomFastText style={styles.StartDate}>{`${formatDate(dateTime, 'Do MMMM')}, ${formatDate(
-                dateTime,
-                'h:mm A',
-              )}`}</CustomFastText>
-            </View>
-          ) : null}
+          {dateTime
+            ? (
+              <View style={styles.TimeIconContainer}>
+                <CustomFastText style={styles.StartDate}>{`${formatDate(dateTime, DATE_FORMAT.DD_MMM_H_MM_A)}`}</CustomFastText>
+              </View>
+            )
+            : null}
         </View>
         <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider}></View>
+          <View style={styles.DashedDivider} />
         </View>
         <View style={styles.ContentContainer}>
-          {displayConfig.map((item) => {
-            return (
-              <View key={item.key} style={item.style}>
-                <View style={styles.DataItemContainer}>
-                  <View>
-                    {item.showTotalBuyinIcon ? (
+          {displayConfig.map((item) => (
+            <View key={item.key} style={item.style}>
+              <View style={styles.DataItemContainer}>
+                <View>
+                  {item.showTotalBuyinIcon
+                    ? (
                       <View style={styles.DataItemIconPadding}>
                         <CustomImage style={styles.DataItemImage} source={item.imageSource} />
                       </View>
-                    ) : null}
-                    {item.showProfitLossIcon ? (
+                    )
+                    : null}
+                  {item.showProfitLossIcon
+                    ? (
                       <View style={[styles.ProfitLossIconPadding, isWinning ? styles.ProfitAmountColor : styles.LossAmountColor]}>
                         <Icon
                           name={isWinning ? 'profit' : 'loss'}
@@ -83,24 +88,26 @@ export const OFPHandHistoryCard = (props) => {
                           style={styles.DataItemIcon}
                         />
                       </View>
-                    ) : null}
-                  </View>
-                  <View>
-                    {item.key === 'profitLoss' ? (
+                    )
+                    : null}
+                </View>
+                <View>
+                  {item.key === 'profitLoss'
+                    ? (
                       <CustomFastText
                         style={[styles.DataItemValue, { color: isWinning ? colors.palette.green04A : colors.palette.redA00 }]}
                       >
                         {isWinning ? '+' + item.value : item.value}
                       </CustomFastText>
-                    ) : (
+                    )
+                    : (
                       <CustomFastText style={styles.DataItemValue}>{item.value}</CustomFastText>
                     )}
-                    <CustomFastText style={styles.DataItemLabel}>{item.label}</CustomFastText>
-                  </View>
+                  <CustomFastText style={styles.DataItemLabel}>{item.label}</CustomFastText>
                 </View>
               </View>
-            )
-          })}
+            </View>
+          ))}
         </View>
       </CustomTouchableOpacity>
     </CustomShadowedView>

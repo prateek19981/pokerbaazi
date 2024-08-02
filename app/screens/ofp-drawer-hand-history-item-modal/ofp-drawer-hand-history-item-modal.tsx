@@ -3,9 +3,8 @@ import React, { useEffect, useState, useCallback, useRef, memo } from 'react'
 import { View, ViewStyle, StyleProp } from 'react-native'
 
 import { CustomText, Icon, LoadProgress, ScreenHeader, CustomFastText, CustomImage } from '@components'
-import { API_GAME_NAME_TYPES } from '@constants'
 import { useTheme } from '@theme'
-import { FlatList, formatDate } from '@utils'
+import { FlatList, formatDate, DATE_FORMAT } from '@utils'
 
 import { makeStyles } from './ofp-drawer-hand-history-item-modal.styles'
 import { getImage } from '@assets'
@@ -37,9 +36,7 @@ interface TotalPointsProps {
   totalPoints: OFCPointsInterface
 }
 
-const transformOFCPoint = (point: number) => {
-  return `${point >= 0 ? '+' : ''}${point}`
-}
+const transformOFCPoint = (point: number) => `${point >= 0 ? '+' : ''}${point}`
 
 const BlankPoints: OFCPointsInterface = { totalPoints: 0, royaltyPoints: 0, boardPoints: 0, scoopPoints: 0 }
 
@@ -60,7 +57,7 @@ export const OFPDrawerHandHistoryItem = observer((props: OFPDrawerHandHistoryIte
     topHandPoints = BlankPoints,
     totalPoints = BlankPoints,
     isFoul = false,
-    isFantasy = false,
+    isFantasy = false
   } = playerDetails || {}
 
   const isWinning = +totalPoints.totalPoints > 0
@@ -70,28 +67,28 @@ export const OFPDrawerHandHistoryItem = observer((props: OFPDrawerHandHistoryIte
       const { totalPoints } = props
       const scoopText = totalPoints.scoopPoints !== 0 ? `(${'Scoop'}${transformOFCPoint(totalPoints.scoopPoints)})` : ''
       const totalPointsText = `${transformOFCPoint(totalPoints.totalPoints)} (${transformOFCPoint(
-        totalPoints.royaltyPoints,
+        totalPoints.royaltyPoints
       )}) (${transformOFCPoint(totalPoints.boardPoints)}) ${scoopText}`
       return <CustomFastText style={[styles.TotalPoints, totalPoints.totalPoints < 0 && styles.LossText]}>{totalPointsText}</CustomFastText>
     },
-    [props],
+    [props]
   )
 
   const HandRanking = useCallback(
     (props: HandRankingProps) => {
       const { rowPoint, style } = props
       const pointText = `${transformOFCPoint(rowPoint.totalPoints)} (${transformOFCPoint(rowPoint.royaltyPoints)}) (${transformOFCPoint(
-        rowPoint.boardPoints,
+        rowPoint.boardPoints
       )})`
       return <CustomFastText style={[styles.HandPointText, style]}>{pointText}</CustomFastText>
     },
-    [props],
+    [props]
   )
 
   return (
     <>
       <View style={styles.DividerContainer}>
-        <View style={styles.DashedDivider}></View>
+        <View style={styles.DashedDivider} />
       </View>
       <View style={styles.JustifyContent}>
         <CustomFastText style={styles.Username}>{userName}</CustomFastText>
@@ -164,21 +161,16 @@ const OFPDrawerHandHistoryItemModalComponent = observer((props: OFPDrawerHandHis
 
   const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
 
-  const HeaderComponent = useCallback(() => {
-    return (
-      <View style={styles.ItemHeader}>
-        <CustomText style={styles.ItemLeftText}>
-          Hand ID: <CustomText style={styles.HandIdText}>{sessionHandId}</CustomText>
-        </CustomText>
-        <View style={styles.TimeContainer}>
-          <CustomFastText style={styles.ItemRightText}>{`${formatDate(sessionDateTime, 'Do MMMM')}, ${formatDate(
-            sessionDateTime,
-            'h:mm A',
-          )}`}</CustomFastText>
-        </View>
+  const HeaderComponent = useCallback(() => (
+    <View style={styles.ItemHeader}>
+      <CustomText style={styles.ItemLeftText}>
+        Hand ID: <CustomText style={styles.HandIdText}>{sessionHandId}</CustomText>
+      </CustomText>
+      <View style={styles.TimeContainer}>
+        <CustomFastText style={styles.ItemRightText}>{`${formatDate(sessionDateTime, DATE_FORMAT.DD_MMM_H_MM_A)}`}</CustomFastText>
       </View>
-    )
-  }, [])
+    </View>
+  ), [])
 
   return (
     <View style={styles.Container}>
