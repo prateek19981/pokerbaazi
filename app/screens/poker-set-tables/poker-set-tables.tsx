@@ -191,10 +191,13 @@ export const PokerSetTables = observer(() => {
   }, [store.ngeLobbyCount])
 
   useEffect(() => {
-    if (store.ngeMainLobbyConnector) {
-      store.ngeMainLobbyConnector.on('ngeLobbyConnector', handleAutoOpenTables)
+    if (store.isNgeMainLobbyConnected) {
+        store.ngeMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
     }
-  }, [store.ngeMainLobbyConnector])
+    return () => {
+      store.ngeMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+    }
+  }, [store.isNgeMainLobbyConnected])
 
   useEffect(() => {
     if (store.isLobbyConnected) {
@@ -225,7 +228,6 @@ export const PokerSetTables = observer(() => {
           store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
         })
       }
-      store.ngeMainLobbyConnector && store.ngeMainLobbyConnector.removeListener('ngeLobbyConnector', handleAutoOpenTables)
     }
   }, [store.isLobbyOfcConnected])
 

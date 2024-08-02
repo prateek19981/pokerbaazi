@@ -157,7 +157,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
     setIsJoining(true)
     const data = await GameLobbyUtils.joinPrivateTable(inviteCode)
     setIsJoining(false)
-    const { serverAddress } = data
+    const { serverAddress } = data || {}
     if (!serverAddress) {
       Alert.alert('Error', data.errorMessage || 'Unable to open table. Please try again later.')
     }
@@ -165,7 +165,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
 
   const handleNavigateToTable = useRef(async (inviteCode: string) => {
     const data = await GameLobbyUtils.joinPrivateTable(inviteCode)
-    const { serverAddress } = data
+    const { serverAddress } = data || {}
     if (!serverAddress) {
       Alert.alert('Error', data.errorMessage || 'Unable to open table. Please try again later.')
     }
