@@ -21,7 +21,7 @@ const InitialLayout = {
 }
 
 const SceneContainerStyle = {
-  backgroundColor: colors.palette.transparent,
+  backgroundColor: colors.palette.transparent
 }
 
 const MainTabs = createMaterialTopTabNavigator()
@@ -31,10 +31,7 @@ let ResourceUsageModal = null
 export const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
 
-  const StackNavigatorComponent = useMemo(() => {
-    if (!store.AuthStore.isLoggedIn) {
-      return require('../home-navigator/guest-stack-navigator').GuestStackNavigator
-    }
+  const PrivateNavigatorComponent = useMemo(() => {
     if (Device.isFree) {
       return require('../home-navigator/lobby-stack-navigator.free').LobbyStackNavigatorFree
     } else if (Device.isSchool) {
@@ -42,7 +39,11 @@ export const SwitchTabsNavigator = observer((props) => {
     } else {
       return require('../home-navigator/lobby-stack-navigator').LobbyStackNavigator
     }
-  }, [store.AuthStore.isLoggedIn])
+  }, [Device])
+
+  const PublicNavigatorComponent = useMemo(() => {
+    return require('../home-navigator/guest-stack-navigator').GuestStackNavigator
+  }, [])
 
   const DebugModals = useMemo(() => {
     if (!Device.isRelease) {
@@ -85,9 +86,15 @@ export const SwitchTabsNavigator = observer((props) => {
         initialLayout={InitialLayout}
         {...props}
       >
-        <MainTabs.Screen name='HomeNavigator' getComponent={() => StackNavigatorComponent} />
-        <MainTabs.Screen name="PokerTableReplayer" getComponent={() => getScreen('PokerTableReplayer')} />
-        <MainTabs.Screen name="PokerTableMain" getComponent={() => getScreen('PokerTableMain')} />
+        {store.AuthStore.isLoggedIn ? (
+          <>
+            <MainTabs.Screen name="HomeNavigator" getComponent={() => PrivateNavigatorComponent} />
+            <MainTabs.Screen name="PokerTableReplayer" getComponent={() => getScreen('PokerTableReplayer')} />
+            <MainTabs.Screen name="PokerTableMain" getComponent={() => getScreen('PokerTableMain')} />
+          </>
+        ) : (
+          <MainTabs.Screen name="HomeNavigator" getComponent={() => PublicNavigatorComponent} />
+        )}
       </MainTabs.Navigator>
       {DebugModals}
       <LobbyBuyInModal />
