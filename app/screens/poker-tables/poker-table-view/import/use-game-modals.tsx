@@ -125,7 +125,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
           ? <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter} />
           : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
       )}
-      {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}
 
       {/** Non-critical buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalStraddleTable) && <PokerModalStraddle ref={modals.straddle} table={table} />}
@@ -158,7 +157,9 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
-
+      
+      {/* Modal for offloading chips */}
+      {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}
     </>
   ), [])
 
