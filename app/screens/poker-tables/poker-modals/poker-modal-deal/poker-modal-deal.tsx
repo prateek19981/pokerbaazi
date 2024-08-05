@@ -119,7 +119,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
 
   const toggleDealAccepted = (dealAccepted) => {
     dealAcceptedState.current = dealAccepted
-    glowButtonRef.current && glowButtonRef.current.toggleCheck(dealAccepted)
+    glowButtonRef.current?.setChecked(dealAccepted)
   }
 
   const setCountDown = useRef(value => {

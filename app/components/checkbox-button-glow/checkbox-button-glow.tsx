@@ -1,46 +1,36 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useState } from 'react'
+import { TextStyle, View, ViewStyle } from 'react-native'
 
 import { colors } from '@theme'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { Icon } from '../icon'
 
-import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'
 import { styles } from './checkbox-button-glow.styles'
 
+export interface CheckboxButtonGlowProps {
+  title: string
+  isChecked: boolean
+  containerStyle?: ViewStyle
+  titleStyle?: TextStyle
+  onPress? : () => void
+}
+
 const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
-  const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props
+  const { title = "Button", containerStyle, titleStyle, onPress, } = props
 
-  const checkIconRef = useRef(null)
-  const checkContainerRef = useRef(null)
+  const [isChecked, setChecked] = useState(props.isChecked ?? true)
 
-  const toggleCheck = (status) => {
-    if (status) {
-      checkContainerRef.current && checkContainerRef.current.setNativeProps({
-        style: {
-          backgroundColor: colors.palette.blue48,
-          borderColor: colors.palette.blue06
-        }
-      })
-      checkIconRef.current && checkIconRef.current.setNativeProps({ style: { color: colors.palette.blue2F } })
-    } else {
-      checkContainerRef.current && checkContainerRef.current.setNativeProps({
-        style: {
-          backgroundColor: colors.palette.black24,
-          borderColor: colors.palette.black24
-        }
-      })
-      checkIconRef.current && checkIconRef.current.setNativeProps({ style: { color: colors.palette.grey57 } })
-    }
-  }
+  useEffect(() => {
+    setChecked(props.isChecked)
+  }, [props.isChecked])
 
-  useImperativeHandle(ref, () => ({ toggleCheck }))
+  useImperativeHandle(ref, () => ({ setChecked }))
 
   return (
     <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
-      <View ref={checkContainerRef} style={[styles.CheckedButtonCommon, isChecked ? styles.CheckedButton : styles.UncheckedButton]}>
-        <Icon ref={checkIconRef} name={'tick'} size={16} color={isChecked ? colors.palette.blue2F : colors.palette.grey57} />
+      <View style={[styles.CheckedButtonCommon, isChecked ? styles.CheckedButton : styles.UncheckedButton]}>
+        <Icon name={'tick'} size={16} color={isChecked ? colors.palette.blue2F : colors.palette.grey57} />
         <CustomText style={[styles.ButtonLabel, titleStyle]} ellipsizeMode={'tail'}>{title}</CustomText>
       </View>
     </CustomTouchableOpacity>
