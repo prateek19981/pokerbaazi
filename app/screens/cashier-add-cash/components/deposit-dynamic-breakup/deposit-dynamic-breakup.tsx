@@ -5,6 +5,7 @@ import { CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, I
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
+import { round } from 'lodash'
 
 import { makeStyles } from './deposit-dynamic-breakup.styles'
 import { SVGS } from '@assets'
@@ -28,8 +29,8 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
   const amountYouWillGet = +(amount - (userGstCollectionRate ? gstBorneByUser : (gstToBePaid - gstToBeRefunded))).toFixed(2)
   const amountYouShouldGet = +(amount - gstToBePaid).toFixed(2)
 
-  const processingFeeToBePaid = +((amount * feeRate) / 100).toFixed(2)
-  const processingFeeActuallyPaid = +((amount * discFeeRate) / 100).toFixed(2)
+  const processingFeeToBePaid = round(+((amount * feeRate) / 100), 2)
+  const processingFeeActuallyPaid = round(+((amount * discFeeRate) / 100), 2)
   const totalProcessingFee = processingFeeActuallyPaid
   const totalProcessingFeeToBePaid = processingFeeToBePaid
 
