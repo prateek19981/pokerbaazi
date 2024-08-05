@@ -36,7 +36,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
           <CustomImage style={styles.GoldenMedal} source={images.medal_rank_1} />
           <CustomImageBackground style={styles.GoldenAvatarRing} source={images.money_maker_gold_ring}>
             <CustomView style={styles.GoldenAvatarContainer}>
-              <IconAvatar style={styles.GoldenAvatarImage} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+              <IconAvatar style={styles.GoldenAvatarImage} icon={getAvatarIcon(avatarId)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
             </CustomView>
           </CustomImageBackground>
           <CustomImageBackground style={styles.GoldenNameContainer} source={images.gold_label}>
@@ -56,7 +56,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
           <CustomImage style={styles.SilverMedal} source={images.medal_rank_2} />
           <CustomImageBackground style={styles.SmallAvatarRings} source={images.money_maker_silver_ring}>
             <CustomView style={styles.SmallAvatarContainer}>
-              <IconAvatar style={styles.SmallAvatarImage} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+              <IconAvatar style={styles.SmallAvatarImage} icon={getAvatarIcon(avatarId)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
             </CustomView>
           </CustomImageBackground>
           <CustomImageBackground style={styles.SmallNameContainer} source={images.silver_label}>
@@ -76,7 +76,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
           <CustomImage style={styles.BronzeMedal} source={images.medal_rank_3} />
           <CustomImageBackground style={styles.SmallAvatarRings} source={images.money_maker_bronze_ring}>
             <CustomView style={styles.SmallAvatarContainer}>
-              <IconAvatar style={styles.SmallAvatarImage} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+              <IconAvatar style={styles.SmallAvatarImage} icon={getAvatarIcon(avatarId)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
             </CustomView>
           </CustomImageBackground>
           <CustomImageBackground style={styles.SmallNameContainer} source={images.bronze_label}>

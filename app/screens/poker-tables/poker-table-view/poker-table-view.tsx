@@ -7,7 +7,7 @@ import { PortalHost } from '@gorhom/portal'
 
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
-import { GameVariants, TOURNEY_TYPE } from '@constants'
+import { GameVariants } from '@constants'
 import { useStores } from '@models'
 import { ErrorHandler } from '@services'
 import { translate } from '@translate'
@@ -273,10 +273,6 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
           table.setHideBlocker(true)
 
-          const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
-          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-          store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
-
           if (store.PokerTables.isJoinSimilarInProgress) {
 
             blocks.hideBlocks()
@@ -482,11 +478,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         style={StyleSheet.absoluteFill}
       />
       <TableFTDBonusButton table={table} />
-      {
-        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
-          ? null
-          : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
-      }
+      {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> :null}
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
       {table?.isTableAllInFold || table?.isSuperHoldem

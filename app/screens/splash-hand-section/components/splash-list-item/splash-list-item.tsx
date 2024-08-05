@@ -210,7 +210,7 @@ const SplashListItemComponent = (props: SplashListItemProps) => {
           <CustomView style={styles.UserIconAndInfoContainer}>
             <CustomView style={styles.UserIconContainer}>
               <IconAvatar
-                icon={getAvatarIcon(parseInt(userData?.avatarImg || '0'), store)}
+                icon={getAvatarIcon(parseInt(userData?.avatarImg || '0'))}
                 showRing={true}
                 style={styles.AvatarIcon}
                 activeAvatar={userData?.activeAvatar}

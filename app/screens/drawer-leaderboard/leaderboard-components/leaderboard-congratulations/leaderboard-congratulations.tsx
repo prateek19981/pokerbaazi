@@ -1,138 +1,134 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { ImageBackground, View } from 'react-native'
+import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { ICarouselInstance } from 'react-native-reanimated-carousel/src/types.ts'
 
-import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, GradientText, Icon, IconAvatar, ReanimatedCarousel } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { CONGRATULATIONS_MODAL_CONFIG } from '@constants'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar, ReanimatedCarousel } from '@components'
+import { addCommasToNumber,convertNumberToCommasKLC, Device } from '@utils'
+import { getImage } from '@assets'
 import { useStores } from '@models'
-import { colors } from '@theme'
 
-import { styles } from './leaderboard-congratulations.style'
-import { Lotties } from '@assets'
+import { styles } from './leaderboard-congratulations.styles'
 
-export const LeaderboardCongratulations = ({ data }) => {
+const CONGRATULATIONS_CONFIG = {
+
+  '0' : {
+    backgroundImage : 'leaderboard_background_4',
+    ringImage : 'ring_rank_4',
+    customRank: true
+  },
+  '1' : {
+    backgroundImage : 'leaderboard_background_1',
+    ringImage : 'ring_rank_1',
+  },
+  '2' : {
+    backgroundImage : 'leaderboard_background_2',
+    ringImage : 'ring_rank_2',
+  },
+  '3' : {
+    backgroundImage : 'leaderboard_background_3',
+    ringImage : 'ring_rank_3',
+  },
+}
+
+const LeaderboardCongratulationsFooterItem = ({ value, label, image }) => {
+
+  return (
+    <View style={styles.FooterItemContainer}>
+      <CustomImage source={image} style={styles.FooterImage} />
+      <View style={styles.FooterValueContainer}>
+        <CustomFastText style={styles.FooterValue}>{addCommasToNumber(value || 0)}</CustomFastText>
+        <CustomFastText style={styles.FooterLabel}>{label}</CustomFastText>
+      </View>
+    </View>
+  )
+}
+
+const LeaderboardCongratulationsItem = observer((props: { leaderboardData: ObjectType, onClosePress: FunctionType}) => {
+
   const store = useStores()
-  const { avatarImage, activeAvatar, avatarExternalImage } = store.AuthStore
 
-  const paginationViewRef = useRef([]).current
-  const carouselRef = useRef(null)
+  const { leaderboardData, onClosePress } = props
+  const { avatarImage, activeAvatar, avatarExternalImage, userNickname } = store.AuthStore
+
+  const { coins, rank, winnings, blinds, stake } = leaderboardData
+
+  const config = CONGRATULATIONS_CONFIG[rank] || CONGRATULATIONS_CONFIG[0]
+
+  const headerText = useMemo(() => {
+    return `${stake || ''}` + (blinds ? `(${blinds?.map((blind: any)=> `${convertNumberToCommasKLC(blind.smallBlind)}/${convertNumberToCommasKLC(blind.bigBlind)}`).join(', ')})` : '')
+  }, [stake, blinds])
+
+  return (
+    <View style={styles.ModalContainer}>
+      <CustomTouchableOpacity style={styles.CloseButton} onPress={onClosePress}>
+        <CustomImage source={getImage('cross_white_grey')} style={styles.CloseImage} />
+      </CustomTouchableOpacity>
+      <CustomImageBackground source={getImage(config.backgroundImage)} style={styles.BackgroundImage} resizeMode={'contain'}>
+        <CustomFastText style={styles.BlindsText} numberOfLines={1}>{headerText || ''}</CustomFastText>
+        <View style={styles.RingContainer}>
+          <CustomImage source={getImage(config.ringImage)} style={styles.RankRingImage} resizeMode={'contain'}/>
+          { config.customRank ? <View style={styles.RankTextContainer}><CustomFastText style={styles.RankText} numberOfLines={1}>RANK {rank}</CustomFastText></View> : null }
+          <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+          <CustomFastText style={styles.UsernameText} numberOfLines={1}>{userNickname}</CustomFastText>
+          {
+            winnings
+              ? <CustomImage source={getImage('text_congratulations')} style={styles.CongratulationsImage} />
+              : <View style={styles.StatusTextContainer}><CustomFastText style={styles.StatusText}>So Close to Cash Out!</CustomFastText></View>
+          }
+        </View>
+        <View style={styles.FooterContainer}>
+          <LeaderboardCongratulationsFooterItem value={coins} label={'Coins'} image={getImage('rupee_coin_round_gradient')} />
+          <LeaderboardCongratulationsFooterItem value={winnings} label={'Winnings'} image={getImage('notes_three')} />
+        </View>
+      </CustomImageBackground>
+      {!winnings ? (
+        <View style={styles.NoteContainer}>
+          <CustomImage source={getImage('left_quotes')} style={styles.NoteQuote} />
+          <CustomFastText style={styles.NoteText}>Play more and increase your winning chances!</CustomFastText>
+        </View>
+      ) : null}
+    </View>
+  )
+})
+
+const Pagination = forwardRef(({ data }: { data: any[]}, ref) => {
+
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const onProgressChange = (_, activeItemIndex) => {
-    activeItemIndex = Math.round(activeItemIndex) % data.length
-    setActiveIndex(activeItemIndex)
-  }
+  useImperativeHandle(ref, () => ({ setActiveIndex }))
 
-  const clearWinnings = (index) => {
+  return (
+    <View style={styles.PaginationContainer}>
+      {data.map((_: any, index: number) => (
+        <View key={index} style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot} />
+      ))}
+    </View>
+  )
+})
+
+
+const LeaderboardCongratulationsComponent = ({ data, onClose }) => {
+
+  const store = useStores()
+
+  const carouselRef = useRef<ICarouselInstance>(null)
+  const paginationRef = useRef<any>(null)
+  const enableCarousal = data.length > 1
+
+  const onProgressChange = useRef((index: number) => {
+    paginationRef.current?.setActiveIndex(index)
+  }).current
+
+  const clearWinnings = useRef(() => {
     carouselRef.current?.prev()
-    store.UserStore.clearLeaderboardWinnings(index)
-  }
+    onClose?.()
+    store.AppStateStore.clearLeaderboardWinnings()
+  }).current
 
-  useEffect(() => {
-    const unsubscribe = setTimeout(() => {
-      if (data?.length === 1) {
-        clearWinnings(0)
-      }
-    }, 10000)
-
-    return () => clearTimeout(unsubscribe)
-  }, [])
-
-  const renderItem = ({ item, index }) => {
-    const { coins, rank, stake, winnings } = item
-    const prizePool = convertNumberToCommasKLC(item?.prize_pool)
-    const modalContainer = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].backgroundColor, width: '99%' }
-    const WinningContainerStyle = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].dark }
-    const borderGradient = CONGRATULATIONS_MODAL_CONFIG[stake].borderGradient
-    const rankContainer = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].rankBackground }
-    const triangleStyle = { borderTopColor: CONGRATULATIONS_MODAL_CONFIG[stake].rankBackground }
-    const isVip = stake === 'vip'
-    return (
-      <CustomLinearGradient colors={borderGradient} style={styles.ModalContainer}>
-        <View style={[styles.ModalContainer, modalContainer]}>
-          <ImageBackground
-            source={images[CONGRATULATIONS_MODAL_CONFIG[stake].headerImage]}
-            style={styles.AvatarContainer}
-            contentFit={'fill'}
-          >
-            <CustomImage source={images['image_sun_rays']} height={160} width={160} />
-            <CustomLottieView source={Lotties.LeaderboardGoldMedal} autoPlay loop style={styles.AvatarLottie} />
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar ={activeAvatar } avatarExternalImage= { avatarExternalImage} />
-
-            <Icon name="header-cross" color={colors.text} style={styles.HeaderCross} size={20} onPress={() => clearWinnings(index)} />
-          </ImageBackground>
-
-          {
-            isVip ? (
-              <CustomImage source={images.image_vip_congrats_backdrop}
-                height={'100%'}
-                width={'100%'}
-                contentFit={'fill'}
-                style={styles.VipBackdrop}
-              />
-            ) : null
-          }
-          <View style={styles.PrizeContainer}>
-            <View style={[styles.RankContainer, rankContainer]}>
-              <CustomText style={styles.CoinsWinningText}>RANK</CustomText>
-              <GradientText style={styles.RankText}>#{rank}</GradientText>
-              <View style={[styles.DividerTriangle, triangleStyle]}></View>
-            </View>
-            <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
-            <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
-            <GradientText style={styles.PrizeMoney}>
-              {'\u20B9'} {prizePool}
-            </GradientText>
-          </View>
-          <View style={styles.CongratulationContainer}>
-            <CustomImage source={images['image_congratulations']} height={18} width={193} />
-          </View>
-
-          <View style={[styles.WalletContainer, WinningContainerStyle]}>
-            <View style={styles.WalletChildContainer}>
-              <View style={styles.durationInfo}>
-                <CustomImage source={images['image_coin_stack_icon']} height={16} width={16} />
-                <CustomText style={styles.durationText}>{coins}</CustomText>
-              </View>
-              <CustomText style={styles.CoinsWinningText}>COINS</CustomText>
-            </View>
-
-            <View style={styles.WalletChildContainer}>
-              <View style={styles.WinningAmountContainer}>
-                <CustomImage source={images['image_cash']} height={16} width={16} />
-                <CustomText style={styles.durationText}>
-                  {'\u20B9'} {winnings}
-                </CustomText>
-              </View>
-              <CustomText style={styles.CoinsWinningText}>MY WINNINGS</CustomText>
-            </View>
-          </View>
-
-          {/* <CustomText style={styles.durationText}>{'\u20B9'}</CustomText> */}
-          <View style={styles.FlexDirection}>
-            <CustomImage source={images['image_double_quote']} height={24} width={24} />
-            <CustomText style={styles.MotivationText}>{'Your hard work and perseverance has paid off. '}</CustomText>
-          </View>
-        </View>
-      </CustomLinearGradient>
-    )
-  }
-
-  const Pagination = () => {
-    return (
-      <View style={styles.PaginationContainer}>
-        {data.map((_, index) => (
-          <View
-            key={index}
-            ref={(ref) => {
-              paginationViewRef[index] = ref
-            }}
-            style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot}
-          />
-        ))}
-      </View>
-    )
-  }
+  const renderItem = useRef(({ item }) => {
+    return <LeaderboardCongratulationsItem leaderboardData={item} onClosePress={clearWinnings}/>
+  }).current
 
   return (
     <View style={styles.Container}>
@@ -142,11 +138,31 @@ export const LeaderboardCongratulations = ({ data }) => {
         width={Device.screenWidth}
         autoPlay={false}
         data={data}
+        enabled={enableCarousal}
         renderItem={renderItem}
-        height={450}
-        onProgressChange={onProgressChange}
+        height={Device.horizontalScreenScale(410)}
+        onSnapToItem={onProgressChange}
       />
-      <Pagination />
+      {enableCarousal ? <Pagination ref={paginationRef} data={data} /> : null}
     </View>
   )
 }
+
+export const LeaderboardCongratulations = observer(() => {
+
+  const store = useStores()
+  const [isVisible, setVisible] = useState(false)
+
+  useEffect(() => {
+    if(store.AppStateStore.leaderboardWinnings?.length){
+      setVisible(true)
+    }
+  }, [store.AppStateStore.leaderboardWinnings])
+
+  if(isVisible && store.AppStateStore.leaderboardWinnings?.length) {
+    return <LeaderboardCongratulationsComponent data={store.AppStateStore.leaderboardWinnings.slice(0, 5)} onClose={()=> setVisible(false)} />
+  }
+
+  return null
+
+})

@@ -1,7 +1,7 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { ErrorHandler, OFCConnector, OpenFaceEvents, PlayerStatusType } from '@services'
-import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
+import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS, TOURNEY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -40,7 +40,8 @@ const pokerTableInitState = () => ({
   shouldShiftSeats: true,
   isFantasyHand: false,
   isTableClosed: false,
-  pingDisconnect: false
+  pingDisconnect: false,
+
 })
 
 const pokerTableGameState = (self) => ({
@@ -69,6 +70,12 @@ const pokerTableGameState = (self) => ({
   /** @param coinType: {types.integer} */
   coinType: 1
 
+})
+
+const pokerTableLeaderboardState = () => ({
+  lbCurrentRank : 0,
+  lbWinnerData : null,
+  leaderboardData : null
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -484,6 +491,26 @@ const pokerTableViews = (self) => ({
     return self.roomId
   },
 
+  get isLeaderboardEnabled() {
+    return false
+  },
+
+})
+
+const pokerTableLeaderboardActions = (self) => ({
+
+  setLbCurrentRank : (value: number) => {
+    self.lbCurrentRank = value
+  },
+
+  setLbWinnerData : (value: ObjectType | null) => {
+    self.lbWinnerData = value
+  },
+
+  setLeaderboardData : (value: ObjectType | null) => {
+    self.leaderboardData = value
+  },
+
 })
 
 export const PokerTableModelOFC = types
@@ -494,9 +521,11 @@ export const PokerTableModelOFC = types
   .volatile(pokerTableInstances)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
+  .volatile(pokerTableLeaderboardState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableEventActions)
+  .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
 
 export interface PokerTableViewOFC extends Instance<typeof PokerTableModelOFC> {}

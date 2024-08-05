@@ -104,7 +104,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     userDeviceRef.current.setNativeProps({ text: device })
 
     // Setting user avatar id
-    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId, store), infoData?.activeAvatar, infoData?.avatarExternalImage)
+    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId), infoData?.activeAvatar, infoData?.avatarExternalImage)
 
     // Setting user stake
     stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
@@ -241,7 +241,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
-              <IconAvatar ref={avatarRef} icon={getAvatarIcon(0, store)} style={styles.PlayerIconStyle} />
+              <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={images.image_frame_avatar} />
             </View>
             <View style={styles.UserDetailView}>

@@ -1,14 +1,16 @@
 import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, cancelAnimation } from 'react-native-reanimated'
-import { Device, images, animateTiming } from '@utils'
-import { styles } from './block-dealer-tutorial.styles'
-import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
 import { StyleProp, ViewStyle } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, cancelAnimation, SharedValue } from 'react-native-reanimated'
+
+import { ReanimatedCustomImage } from '@components'
+import { PokerTableType } from '@models'
+import { Device, images, animateTiming } from '@utils'
+
+import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
-import { ReanimatedCustomImage } from '@components'
+
+import { styles } from './block-dealer-tutorial.styles'
 
 const VISIBILITY_SCALE = 0.75
 const ZOOM_SCALE = 2
@@ -18,7 +20,7 @@ export interface BlockDealerTutorialProps {
   visible?: boolean
   duration: DURATION_TYPE
   style?: StyleProp<ViewStyle>
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
@@ -150,8 +152,8 @@ export interface BlockDealersTutorialProps {
   ref?: Ref<BlockDealersTutorialRef>
   points: PlayerPoints
   duration: DURATION_TYPE
-  table: PokerTableView | PokerTableViewNew
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  table: PokerTableType
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export const BlockDealersTutorial = forwardRef((props: BlockDealersTutorialProps, ref: Ref<BlockDealersTutorialRef>) => {

@@ -3,19 +3,18 @@ import { StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { delay, Device, EVENT_INITIATIONS, parseBool } from '@utils'
+import { PokerTableType, useStores } from '@models'
+
+import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 import { styles } from './poker-modal-common.styles'
-import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { delay, Device, EVENT_INITIATIONS, parseBool } from '@utils'
-import { useStores } from '@models'
-import { PokerGameUtils } from '../../poker-table-main/utils'
-import { FastTextProps } from 'react-native-fast-text'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
   tableIndex?: number
-  table?: PokerTableView
+  table?: PokerTableType
 }
 
 export interface PokerModalCommonRef {

@@ -6,9 +6,7 @@ import { CustomButton, CustomFastText } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { ErrorHandler } from '@services'
-
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { PokerTableType } from '@models'
 
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
 import { getPointCoordinates } from './use-game-points-native'
@@ -101,7 +99,6 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
     const point = props.points[i]
     const label = i
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
       const coords = getPointCoordinates(
         point.params.value,
@@ -149,7 +146,7 @@ export const TestPerimeter = (props: { points, layoutType: LayoutType, color: st
   ))
 }
 
-export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableView | PokerTableViewNew) => {
+export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
 
   const seatId = useRef(0)
 

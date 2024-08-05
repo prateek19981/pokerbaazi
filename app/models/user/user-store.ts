@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 
-import { Api, ERROR_CODES, ErrorHandler, Firestore, launchHyperKyc, GoogleSignin, Logger } from '@services'
+import { Api, ERROR_CODES, ErrorHandler, launchHyperKyc, GoogleSignin, Logger } from '@services'
 import { defaultFilterValues, userInitialData } from './user-data'
 
 import {
@@ -17,7 +17,6 @@ import {
   SELFIE_FETCHING_STEPS,
   SNACKBAR_STATUS,
   SnackbarStatus,
-  STAKE_TYPES,
   ToasterPriority,
   TOURNEY_TYPE,
 } from '@constants'
@@ -757,38 +756,6 @@ const personalisedTargetsActions = (self) => ({
   }),
 })
 
-const leaderboardWinningActions = (self) => ({
-  fetchLeaderboardWinnings: flow(function* () {
-    try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
-        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings
-          .filter(
-            (item) =>
-              item.stake === STAKE_TYPES.NANO ||
-              item.stake === STAKE_TYPES.HIGH ||
-              item.stake === STAKE_TYPES.MID ||
-              item.stake === STAKE_TYPES.LOW ||
-              item.stake === STAKE_TYPES.MICRO ||
-              item.stake === STAKE_TYPES.VIP,
-          )
-          .slice(-3)
-      }
-    } catch (error) {
-      // return false
-    }
-  }),
-  clearLeaderboardWinnings: flow(function* (index) {
-    try {
-      const winnings = [...self.leaderboardWinningsModals]
-      winnings.splice(index, 1)
-      self.leaderboardWinningsModals = winnings
-      yield Firestore.updateUserData({ user_lb_winnings: winnings })
-    } catch (e) {
-      ErrorHandler.log(`Update LeaderboardWinnings Modal ERROR ${e}`)
-    }
-  }),
-})
 const newKycActions = (self) => ({
   updateIsHyperKycFlowVisible: (value: boolean) => {
     self.isHyperKycFlowVisible = value
@@ -1168,7 +1135,6 @@ export const UserModel = types
   .actions(fbProfileActions)
   .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
-  .actions(leaderboardWinningActions)
   .actions(newKycActions)
   .volatile(() => ({ ...userInitialData }))
   .props(userProps)

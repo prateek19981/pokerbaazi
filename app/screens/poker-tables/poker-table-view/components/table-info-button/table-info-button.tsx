@@ -4,16 +4,17 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { getGameListType, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { styles } from './table-info-button.styles'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { GameVariants } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
+
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { InfoType, PokerGameUtils } from '../../../poker-table-main/utils'
 
+import { styles } from './table-info-button.styles'
+
 interface TableInfoButtonProps {
   sharedComponents : SharedComponentsRef
-  table: PokerTableViewNew
+  table: PokerTableType
   modals: any
 }
 

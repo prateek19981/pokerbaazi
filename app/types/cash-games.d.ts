@@ -10,14 +10,14 @@ type CashGameGroupType = {
   lobbyId?: number
   roomName?: string
   isRit?: boolean
-  id?: number,
-  listType?: string,
-  gameId?: number,
-  coinType?: number,
-  bigBlind: number,
-  smallBlind: number,
-  playersCount?: number,
-  minBuyIn: number,
+  id?: number
+  listType?: string
+  gameId: number
+  coinType?: number
+  bigBlind: number
+  smallBlind: number
+  playersCount?: number
+  minBuyIn: number
   gameTitle? : string
   imageUrl?: string
   imageWidth?: number
@@ -31,6 +31,7 @@ type CashGameGroupType = {
   anonymous?: boolean
   flashItemPlayersCount?: number
   hasFlashStake?: boolean
+  miniGameTypeId?: number
 }
 
 interface CashGameTableType {

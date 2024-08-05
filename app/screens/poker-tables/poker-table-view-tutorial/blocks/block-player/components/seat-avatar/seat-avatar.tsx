@@ -43,7 +43,7 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
           avatarImageRef.current?.setNativeProps({ source })
         } else {
           Logger.log(`setting avatar internal`)
-          const source = getAvatarImage(getAvatarIcon(avatarId, store))
+          const source = getAvatarImage(getAvatarIcon(avatarId))
           avatarValueRef.current = avatarId
           avatarImageRef.current?.setNativeProps({ source })
         }

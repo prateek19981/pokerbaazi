@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
   ButtonHand: {
     position: 'absolute',
     bottom: 0,
-    left: 10 - Device.tableShiftHorizontal,
+    left: (6 * Device.tableScale) - Device.tableShiftHorizontal,
     height: 44,
     width: 44,
     borderRadius: 44,

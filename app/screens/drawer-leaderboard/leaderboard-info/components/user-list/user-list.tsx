@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip } from '@components'
+import { CardView, CustomLinearGradient, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip, CustomFastText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
@@ -14,7 +14,7 @@ import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles'
 import { WinnersDefault } from './winners-default'
 import { FlashList } from '@shopify/flash-list'
-import { LEADERBOARD_INFO_COLOR_CONFIG, LEADERBOARD_RANK_TOOLTIP, STAKES_IMAGE_BACKGROUND } from '@constants'
+import { LEADERBOARD_INFO_COLOR_CONFIG, LEADERBOARD_RANK_TOOLTIP, LeaderboardGameType, STAKES_IMAGE_BACKGROUND } from '@constants'
 import { translate } from '@translate'
 
 import GoldMedal from '../../../assets/gold-medal.svg'
@@ -32,13 +32,13 @@ enum LIST_SECTIONS {
 
 const Badge = ({ rank }) => {
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(colors, isDark, '')
 
   switch (rank) {
     case 1 : return <GoldMedal height={30} width={30}/>
     case 2 : return <SilverMedal height={30} width={30}/>
     case 3 : return <BronzeMedal height={30} width={30}/>
-    default: return <CustomText style={[styles.TextParagraph, styles.PrizeRankText]}>{rank}</CustomText>
+    default: return <CustomFastText style={[styles.TextParagraph, styles.PrizeRankText]}>{rank}</CustomFastText>
   }
 
 }
@@ -61,27 +61,25 @@ const ListItem = memo((props: ListItemProps) => {
             <View
               style={styles.UserInnerContainer}
             >
-             {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} height={60} width={'101%'} contentFit={'fill'} style={styles.VipRankBackdrop}/> : null}
+             {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} contentFit={'fill'} style={styles.VipRankBackdrop}/> : null}
               <CustomLinearGradient style={styles.FistItemRowContent} angle={90} useAngle={true} colors={isVip ? [colors.palette.yellow819, colors.palette.yellowE5D] : [LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer, LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer]}>
-                <CustomText style={isVip ? styles.VipText : styles.TextParagraph}>#{rank}</CustomText>
+                <CustomFastText style={isVip ? styles.VipText : styles.TextParagraph}>#{rank}</CustomFastText>
               </CustomLinearGradient>
               <View style={styles.SecondItemRowContent}>
-                <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
-                  {username || '-'}
-                </CustomText>
+                <CustomFastText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomFastText>
               </View>
               <View style={styles.ThirdItemRowContent}>
-                <CustomText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
+                <CustomFastText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomFastText>
               </View>
               <View style={styles.FourthItemRowContent}>
                 <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
                 {
                   prize === '' ? (
-                    <CustomText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomText>
+                    <CustomFastText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomFastText>
                   ) : (
-                    <CustomText style={styles.TextPrimaryLevel}>
-                      {translate('common.rupee')} {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-                    </CustomText>
+                    <CustomFastText style={styles.TextPrimaryLevel}>
+                      {translate('common.rupee')} {isPodium ? prize : convertNumberToCommasKLC(String(prize)?.split(' ')[0], true, false)}
+                    </CustomFastText>
                   )
                 }
               </View>
@@ -100,11 +98,11 @@ const ListItem = memo((props: ListItemProps) => {
         <View style={styles.PrizeContainer}>
           <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
           {prize === '' ? (
-            <CustomText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomText>
+            <CustomFastText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomFastText>
           ) : (
-            <CustomText style={styles.TextPrimaryLevel}>
+            <CustomFastText style={styles.TextPrimaryLevel}>
               {translate('common.rupee')} {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-            </CustomText>
+            </CustomFastText>
           )}
         </View>
       </View>
@@ -114,7 +112,7 @@ const ListItem = memo((props: ListItemProps) => {
   return showEmptyComponentInList ? <PrizeView /> : <UserView />
 })
 
-const ListEmptyComponent = ({ stakesGroup, isActive, updateNote, gameType, startingIn, promotionUri, leaderBoardFinished, children = null }) => {
+const ListEmptyComponent = ({ stakesGroup, isActive, updateNote, gameType, startingIn, promotionUri, leaderBoardFinished, children }) => {
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
@@ -126,13 +124,13 @@ const ListEmptyComponent = ({ stakesGroup, isActive, updateNote, gameType, start
         detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
         lottieSource={isActive ? Lotties.LeaderboardLiveGame : Lotties.LeaderboardNotStarted}
         style={styles.ErrorMessageImageSize}
-        lottieStyle={isActive ? styles.LiveLottieStyle : null}
+        lottieStyle={isActive ? styles.LiveLottieStyle : undefined}
         isLottie={true}
         isImage={false}
         info={
           isActive
             ? updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')
-            : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
+            : `Leaderboard ${startingIn?.toLowerCase()}. \n May the flops be with you!`
         }
         actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
         onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, showHeader: false  })}
@@ -156,60 +154,60 @@ const WinnersLic = ({ topUsers, onUserPress, stakesGroup, isPodium }) => {
     <View style={styles.WinnerTopContainer}>
       <View style={styles.LicTopWinnerView}>
         <View style={styles.LICWinnerSide}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank2?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.LicBadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank2)}>
             <CustomImage source={images.image_lic_2} style={styles.LICImage96} />
             {topUsers?.rank2?.prize === '' ? (
-              <CustomText style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>{translate('common.rupee')} 0</CustomText>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>{translate('common.rupee')} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>
                 {translate('common.rupee')}
                 {isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
-            <CustomText style={styles.LICScoreText}>
+            <CustomFastText style={styles.LICScoreText}>
               Score - {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
-            </CustomText>
+            </CustomFastText>
           </CustomTouchableOpacity>
         </View>
         <View>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank1?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.LicBadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank1)}>
             <CustomImage source={images.image_lic_1} style={styles.LICImage112} />
             {topUsers?.rank1?.prize === '' ? (
-              <CustomText style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>{translate('common.rupee')} 0</CustomText>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>{translate('common.rupee')} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>
                 {translate('common.rupee')}
                 {isPodium ? topUsers?.rank1?.prize : convertNumberToCommasKLC(topUsers?.rank1?.prize?.split(' ')[0], true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
-            <CustomText style={styles.LICScoreText}>
+            <CustomFastText style={styles.LICScoreText}>
               Score - {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
-            </CustomText>
+            </CustomFastText>
           </CustomTouchableOpacity>
         </View>
         <View style={styles.LICWinnerSide}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank3?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.LicBadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank3)}>
             <CustomImage source={images.image_lic_3} style={styles.LICImage96} />
             {topUsers?.rank3?.prize === '' ? (
-              <CustomText style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>{translate('common.rupee')} 0</CustomText>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>{translate('common.rupee')} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>
+              <CustomFastText style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>
                 {translate('common.rupee')}
                 {isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize?.split(' ')[0], true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
-            <CustomText style={styles.LICScoreText}>
+            <CustomFastText style={styles.LICScoreText}>
               Score - {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
-            </CustomText>
+            </CustomFastText>
           </CustomTouchableOpacity>
         </View>
       </View>
@@ -244,7 +242,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
   const promotionUri = leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
 
   const listItems = useMemo(() => {
-    const data = []
+    const data: any[] = []
 
     if (promotionType && (leaderboardUserList.length || topUsers?.rank1?.username)) {
       data.push({ section: LIST_SECTIONS.LIC_VIEW })
@@ -269,7 +267,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
   }, [leaderboardUserList, showEmptyComponentInList, isDummyList])
 
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    const currentIndex = viewableItems.findIndex((item) => item.item.rank === currentUser.rank)
+    const currentIndex = viewableItems.findIndex((item: { item: { rank: number } }) => item.item.rank === currentUser.rank)
 
     if (currentIndex > -1 && floatView) {
       setFloatView(false)
@@ -278,7 +276,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
     }
   }).current
 
-  const onUserPress = (userData) => {
+  const onUserPress = (userData: ObjectType) => {
     navigation.navigate('LeaderboardUserModal', {
       userData,
       gameType,
@@ -292,15 +290,15 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
   const UserListHeader = () => (
     <View style={styles.HeaderContentContainer}>
       <View style={styles.RankContainer}>
-        <CustomText style={styles.TextCaption}>Rank</CustomText>
+        <CustomFastText style={styles.TextCaption}>Rank</CustomFastText>
       </View>
       <View style={[styles.RankContainer, styles.PlayerHeader]}>
-        <CustomText style={styles.TextCaption}>Player</CustomText>
+        <CustomFastText style={styles.TextCaption}>Player</CustomFastText>
       </View>
       <View style={[styles.RankContainer, styles.ML20]}>
         {promotionType === 'lic' ? (
           <View style={styles.ScoreBlock}>
-            <CustomText style={styles.LicTextCaption}>Score</CustomText>
+            <CustomFastText style={styles.LicTextCaption}>Score</CustomFastText>
             {howItWorks && (
               <CustomTouchableOpacity
                 onPress={() => {
@@ -318,14 +316,14 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
           </View>
         ) : (
           <View style={styles.CoinsContainer}>
-            <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+            <CustomFastText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomFastText>
             {gameType !== 'tournament' && (
               <Tooltip
                 skipAndroidStatusBar={true}
                 containerStyle={styles.TooltipContainer}
                 backgroundColor={colors.palette.white}
                 overlayColor={colors.palette.transparent}
-                popover={<CustomText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomText>}
+                popover={<CustomFastText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomFastText>}
                 height={70}
                 width={160}
               >
@@ -338,15 +336,15 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
         )}
       </View>
       <View style={styles.RankContainer}>
-        <CustomText style={[styles.TextCaption, styles.MR10]}>Prize</CustomText>
+        <CustomFastText style={[styles.TextCaption, styles.MR10]}>Prize</CustomFastText>
       </View>
     </View>
   )
 
   const PrizeListHeader = () => (
     <View style={[styles.HeaderContentContainer, styles.PrizeListHeader]}>
-      <CustomText style={styles.PrizeListTitle}>Rank</CustomText>
-      <CustomText style={styles.PrizeListTitle}>Prize</CustomText>
+      <CustomFastText style={styles.PrizeListTitle}>Rank</CustomFastText>
+      <CustomFastText style={styles.PrizeListTitle}>Prize</CustomFastText>
     </View>
   )
 
@@ -363,16 +361,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
     >
       <CustomImage source={images.image_money_bag_2} style={styles.InsuranceImage} />
       <View style={styles.Flex}>
-        {!!cashBannerText && (
-          <CustomText style={styles.LICText} numberOfLines={1}>
-            {cashBannerText}
-          </CustomText>
-        )}
-        {!!cashBannerSubText && (
-          <CustomText style={styles.LICSubText} numberOfLines={1}>
-            {cashBannerSubText}
-          </CustomText>
-        )}
+        {!!cashBannerText && (<CustomFastText style={styles.LICText} numberOfLines={1}>{cashBannerText}</CustomFastText>)}
+        {!!cashBannerSubText && (<CustomFastText style={styles.LICSubText} numberOfLines={1}>{cashBannerSubText}</CustomFastText>)}
       </View>
       <Icon name={'ios-arrow-forward'} size={18} color={colors.palette.grey989} />
     </CustomTouchableOpacity>
@@ -395,6 +385,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
             startingIn={startingIn}
             promotionUri={promotionUri}
             leaderBoardFinished={leaderBoardFinished}
+            children={null}
           />
         )
 
@@ -422,14 +413,15 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
       case LIST_SECTIONS.PRIZE_STRUCTURE:
         return (
           <View style={styles.PrizeStructureView}>
-            <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
+            <CustomFastText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomFastText>
           </View>
         )
 
       case LIST_SECTIONS.HEADER :
         return showEmptyComponentInList ? <PrizeListHeader /> : <UserListHeader />
 
-      default : return (
+      default :
+        return (
         <ListItem
           styles={styles}
           username={item.username}
@@ -448,7 +440,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
     }
   }
 
-  const showEmptyView = listItems.length === 2 && gameType === 'cash'
+  const showEmptyView = listItems.length === 2 && gameType === LeaderboardGameType.CashLeaderboard
 
   return (
     <>
@@ -466,20 +458,18 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
             >
               { promotionType ? <LicComponent /> : null}
             </ListEmptyComponent>
-            )
-          : (
+          ) : (
             <FlashList
               onViewableItemsChanged={onViewableItemsChanged}
               ref={ref}
               data={listItems}
               renderItem={renderItem}
               keyExtractor={(item) => `${item.section || item.rank}`}
-              contentContainerStyle={styles.FlatListContentContainer}
               stickyHeaderIndices={showEmptyComponentInList || !!promotionType ? [2] : [1]}
               initialScrollIndex={0}
               estimatedItemSize={56}
             />
-            )
+          )
       }
     </>
   )

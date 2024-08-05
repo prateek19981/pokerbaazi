@@ -1,8 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
-
-const width = Device.screenWidth
 
 export const styles = StyleSheet.create({
   LinearGradientContainer: {
@@ -23,27 +20,23 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FistItemRowContent: {
-    flex: 0.4,
+    flex: 0.5,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
 
   SecondItemRowContent: {
-    flex: 1,
-    alignItems: 'center',
-    marginRight: 30,
-    // marginLeft: 30,
-    marginLeft: 10,
+    flex: 2,
     justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
     flex: 0.5,
     marginRight: 30,
-    // marginLeft: 10,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
+
   FourthItemRowContent: {
     flex: 1,
     alignItems: 'center',
@@ -68,6 +61,8 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     position: 'absolute',
     zIndex: -1,
-    top: -3
+    top: -3,
+    height: '120%',
+    width:'105%'
   }
 })

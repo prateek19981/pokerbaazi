@@ -1,8 +1,8 @@
 import { Ref } from 'react'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '@models'
 
 export interface PokerModalPlayerRaiseActionProps {
   ref?: Ref<{ show: any, hide: any, setData: any, isRaiseActionVisible?: any }>
-  table: PokerTableView
+  table: PokerTableType
   onCloseModal: () => void
 }

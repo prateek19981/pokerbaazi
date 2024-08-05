@@ -94,15 +94,7 @@ export const GameLobbyUtils = {
     }
 
     if (gameListType === GAME_LIST_TYPE.RECENTLY_PLAYED) {
-      trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, StoreRef.store.AuthStore, {
-        ...item,
-        from
-      })
-      trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, StoreRef.store.AuthStore, {
-        ...item,
-        from
-      })
-
+      trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, StoreRef.store.AuthStore, { ...item, from })
     }
 
     trackCustomEventFirebase(eventName, StoreRef.store.AuthStore, { ...item })
@@ -123,7 +115,7 @@ export const GameLobbyUtils = {
     }
   },
 
-  onCashGameItemPress: (item: ObjectType, gameTitle: string, listType?: GAME_LIST_TYPE) => {
+  onCashGameItemPress: (item: ObjectType, gameTitle: string, listType?: GAME_LIST_TYPE | string) => {
     if (item.tableSize > 8) {
       Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
       return

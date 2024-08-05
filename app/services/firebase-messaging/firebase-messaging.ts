@@ -1,6 +1,7 @@
 import messaging from '@react-native-firebase/messaging'
 
 import { config } from '@config'
+import { ErrorHandler } from '../error-handler'
 
 import { getFirebaseUser } from '../firebase-oauth/react-hooks/firebase-config'
 import { Storage } from '@baazi-games/rn-utils-storage'
@@ -9,9 +10,13 @@ import { Device } from '@baazi-games/rn-utils-device'
 type TokenRefreshCallback = ({ deviceToken, firebaseIdToken }) => void
 
 const requestUserPermission = async () => {
-  const authStatus = await messaging().requestPermission()
-  return authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL
-
+  try {
+    const authStatus = await messaging().requestPermission()
+    return authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL
+  } catch (error) {
+    ErrorHandler.log(`FirebaseMessaging::requestUserPermission - error: ${error}`)
+    return false
+  }
 }
 
 export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefreshCallback) => {

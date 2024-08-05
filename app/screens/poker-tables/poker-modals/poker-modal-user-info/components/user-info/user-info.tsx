@@ -106,7 +106,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
           activeOpacity={isOpponent ? 1 : 0.6}
           onPress={!isOpponent ? onEditAvatar : undefined}
         >
-          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} style={styles.PlayerIconStyle} />
+          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} style={styles.PlayerIconStyle} />
           {!isOpponent ? (
             <View style={styles.EditAvatarContainer}>
               <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar} />

@@ -1,14 +1,14 @@
+import { PokerTableType } from '@models'
 import React, { useRef } from 'react'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 
 import { styles } from './table-remove-chips.styles'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { observer } from 'mobx-react-lite'
 
 interface TableRemoveChipsProps {
-  table: PokerTableViewNew
+  table: PokerTableType
 }
 
 export const TableRemoveChipsButton: React.FunctionComponent<TableRemoveChipsProps> = observer((props) => {

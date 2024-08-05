@@ -172,3 +172,5 @@ export * from './double-decker-card'
 
 export * from './referral-reward-popup-modal'
 export * from './tooltip-with-bottomsheet'
+
+export * from './cash-game-list-leaderboard-item'

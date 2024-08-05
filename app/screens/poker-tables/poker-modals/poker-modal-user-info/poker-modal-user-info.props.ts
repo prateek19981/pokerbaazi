@@ -1,6 +1,5 @@
+import { PokerTableType } from '@models'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { colors } from '@theme'
 import { ACTIVE_AVATAR } from '@constants'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
@@ -73,7 +72,7 @@ export interface GameStatsFiltersDataInterface {
 }
 
 export interface PokerModalUserInfoRef {
-  show: (seatId: number, table: PokerTableView | PokerTableViewNew | PokerTableViewOFC, lbRank: number) => void
+  show: (seatId: number, table: PokerTableType | PokerTableViewOFC, lbRank: number) => void
   hide: () => void
 }
 

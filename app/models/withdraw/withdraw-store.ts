@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Api, Firestore, Logger } from '@services'
+import { Api, Logger } from '@services'
 import { formatNumber } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -66,7 +66,7 @@ const withdrawActions = (self) => ({
 
   resetWithdrawLimitsViewCount: flow(function* () {
     self.withdrawLimitsNoteDisplayedCount = 0
-    yield Firestore.updateUserData({ withdrawLimitsNoteDisplayedCount: 0 })
+    yield self.rootStore.AppStateStore.updateUserFireStoreData({ withdrawLimitsNoteDisplayedCount: 0 })
   }),
 
   getWithdrawData: flow(function* () {
@@ -100,12 +100,12 @@ const withdrawActions = (self) => ({
       const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayedCount
 
       if (updateViewCount && isNewWithdrawFlow && withdrawLimitsDiscVisitCount < withdrawLimitsDiscVisitCountLimit) {
-        const firebaseUserData = yield Firestore.getUserData()
-        const withdrawLimitsNoteViewCount = firebaseUserData?.withdrawLimitsNoteDisplayedCount || 0
+        const userFirestoreData = self.rootStore.AppStateStore.userFirestoreData
+        const withdrawLimitsNoteViewCount = userFirestoreData?.withdrawLimitsNoteDisplayedCount || 0
         self.withdrawLimitsNoteDisplayedCount = withdrawLimitsNoteViewCount
         if (withdrawLimitsNoteViewCount < withdrawLimitsDiscVisitCountLimit) {
           const updatedCount = withdrawLimitsNoteViewCount + 1
-          yield Firestore.updateUserData({ withdrawLimitsNoteDisplayedCount: updatedCount })
+          yield self.rootStore.AppStateStore.updateUserFireStoreData({ withdrawLimitsNoteDisplayedCount: updatedCount })
         }
       }
     }

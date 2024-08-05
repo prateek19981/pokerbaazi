@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api, Firestore } from '@services'
+import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { HOME_SECTIONS } from '@constants'
@@ -125,7 +125,7 @@ export const OfcRewardsModel = types
     }),
     resetInfoToolTipCount: flow(function* () {
       self.infoToolTipCount = 0
-      yield Firestore.updateUserData({ ofcRewardViewCount: 0 })
+      yield self.rootStore.AppStateStore.updateUserData({ ofcRewardViewCount: 0 })
     }),
     /**
      *  Claim OFC rewards

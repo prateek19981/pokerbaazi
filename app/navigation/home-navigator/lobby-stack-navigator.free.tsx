@@ -2,17 +2,7 @@ import { Device, getTabOptions, mainTabBarListeners } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores, RootStore } from '@models'
 import React, { useEffect, useMemo, useRef } from 'react'
-import {
-  ActiveTableBadge,
-  AppBlockModal,
-  BannerModal,
-  IOGEAuthorizationRef,
-  OGEAuthorization,
-  ScreenBlockerNew,
-  UsernameUpdateConfirmationModal,
-  UsernameUpdateModal,
-  VideoHome,
-} from '@components'
+import { ActiveTableBadge, AppBlockModal, BannerModal, OGEAuthorization, ScreenBlockerNew, UsernameUpdateConfirmationModal, UsernameUpdateModal, VideoHome } from '@components'
 import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
 import * as styles from '../app-navigator/app-navigator.styles'
@@ -64,15 +54,6 @@ const LobbyFreeTabsNavigator = !Device.isFree
 export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
-  const blockerLobbyRef = useRef<IOGEAuthorizationRef>(null)
-
-  const show = useRef(() => {
-    blockerLobbyRef.current?.setIsBlockerVisible(true)
-  }).current
-
-  const hide = useRef(() => {
-    blockerLobbyRef.current?.setIsBlockerVisible(false)
-  }).current
 
   const WelcomeTutorial = useMemo(() => {
     if (store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow) {
@@ -88,26 +69,10 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
 
   useEffect(() => {
     if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
-      blockerRef.current?.show('Initializing...')
     } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
       setTimeout(blockerRef.current?.hide, 200)
     }
   }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
-
-  useEffect(() => {
-    if (store.lobbyConnector) {
-      store.lobbyConnector.on('connected', hide)
-      store.lobbyConnector.on('disconnect', show)
-      store.lobbyConnector.isConnected && hide()
-    }
-
-    return () => {
-      if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', hide)
-        store.lobbyConnector.off('disconnect', show)
-      }
-    }
-  }, [store.lobbyConnector])
 
   return (
     <>
@@ -154,7 +119,7 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal />
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
-      <OGEAuthorization ref={blockerLobbyRef} />
+      <OGEAuthorization />
       <Screens.PokerSetTables />
       <VideoHome />
     </>

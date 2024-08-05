@@ -1,7 +1,10 @@
 import React, { useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
+import { PokerTableType, useStores } from '@models'
+import { GameVariants } from '@constants'
+
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 import {
@@ -22,16 +25,14 @@ import {
   PokerTutorialSecondHandEndingModal,
   PokerModalTutorialPlayerDetails,
 } from '../../poker-modals'
-import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
-import { useStores } from '@models'
-import { GameVariants } from '@constants'
+
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
   setData: (...args) => void
 }
 
-export const useGameModals = function(table: PokerTableView, sharedComponents?: SharedComponentsRef) {
+export const useGameModals = function(table: PokerTableType, sharedComponents?: SharedComponentsRef) {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 

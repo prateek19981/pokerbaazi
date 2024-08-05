@@ -9,7 +9,7 @@ export const DETAILS_OPACITY = 0.35
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    bottom: 140 * Device.tableScale,
+    bottom: 148 * Device.tableScale,
     left: '50%',
     width: 240 * Device.tableScale,
     marginLeft: -120 * Device.tableScale,
@@ -29,9 +29,10 @@ export const styles = StyleSheet.create({
   TableName: {
     color: colors.palette.whiteFF,
     marginRight: 8 * Device.tableScale,
-    fontSize: 10,
+    fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
-    opacity: DETAILS_OPACITY
+    opacity: DETAILS_OPACITY,
+    marginVertical: 2 * Device.tableScale,
   } as TextStyle,
 
 })

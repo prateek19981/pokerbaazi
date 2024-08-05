@@ -18,7 +18,6 @@ import { APP_REVIEW_MODULES, AppReview, TRACK_EVENTS, trackEventCleverTap } from
 import { DailyMissionsShimmer } from '../components/daily-missions-shimmer'
 
 import { OfcInfoVideoModal } from '../components/bottom-sheets/ofc-info-video-modal'
-import { Firestore } from '@services'
 
 export interface OfcPromotionScreenProps {
   route: {
@@ -123,12 +122,12 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
   }, [selectedPromotionData])
 
   const fetchAndUpdateOfcViewCount = async () => {
-    const firebaseUserData = await Firestore.getUserData()
-    const ofcViewCount = firebaseUserData?.ofcRewardViewCount || 0
+    const userFirestoreData = store.AppStateStore.userFirestoreData
+    const ofcViewCount = userFirestoreData?.ofcRewardViewCount || 0
     updateInfoToolTipCount(ofcViewCount)
     if (ofcViewCount <= infoTileMaxViewCount) {
       const updatedCount = ofcViewCount + 1
-      await Firestore.updateUserData({ ofcRewardViewCount: updatedCount })
+      await store.AppStateStore.updateUserFireStoreData({ ofcRewardViewCount: updatedCount })
       updateInfoToolTipCount(updatedCount)
     }
   }

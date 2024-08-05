@@ -105,7 +105,7 @@ async function enquireImageDetails() {
   })
 
   config.confirm = ['y','yes'].includes((await inquirer.input({
-    default: () => false,
+    default: () => 'y',
     message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start conversion! Confirm?'
   })).toLowerCase())
 

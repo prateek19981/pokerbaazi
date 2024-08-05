@@ -2,14 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, FilterButton, ScreenHeader } from '@components'
+import { CashGameListLeaderboardItem, CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, FilterButton, ScreenHeader } from '@components'
+import { CASH_TABLES_FILTERS, COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { AppHaptics, convertNumberToCommasKLC, GameLobbyUtils, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { CASH_TABLES_FILTERS, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { SVGS } from '@assets'
 
-import { QuickJoin } from './components/quick-join/quick-join'
+import { QuickJoin } from './components'
 
 import { makeStyles } from './home-cash-games-item-modal.styles'
 
@@ -23,8 +23,8 @@ interface CashGamesModalProps {
 }
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
-  const { item, gameType = 1 } = props.route.params
-  const { gameId, newGameEngine, listType } = item || {}
+  const { item: cashGameGroup, gameType = 1 } = props.route.params
+  const { gameId, newGameEngine, listType } = cashGameGroup || {}
 
   const store = useStores()
 
@@ -32,45 +32,20 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
 
   const flashItem = flashGameList?.find((flashItem: CashGameTableType) => {
-    return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
+    return flashItem.bigBlind === cashGameGroup.bigBlind && flashItem.gameId === cashGameGroup.gameId && flashItem.coinTypeId === cashGameGroup.coinTypeId
   })
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+  const isPractice = cashGameGroup.coinTypeId == COIN_TYPE.PRACTICE
 
   const [isFetchingData, setFetchingData] = useState(true)
 
   const buttonsRef = useRef<any[]>(CASH_TABLES_FILTERS.map(() => null)).current
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
-
-  useEffect(() => {
-    (async () => {
-      if (store.isLobbyConnected && !item.newGameEngine) {
-        await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
-        setFetchingData(false)
-      }
-    })()
-  }, [store.isLobbyConnected])
-
-  useEffect(() => {
-    if (item.newGameEngine) {
-      (async () => {
-        CASH_TABLES_FILTERS.map((filter, index) => buttonsRef[index]?.toggleFilter(filterDetails[filter.key] ? 1 : 0))
-        if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-          await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
-        } else {
-          await store.HomeCashGamesTables.getCashTableList(item.smallBlind, item.bigBlind, item.gameId, item.coinType)
-        }
-        setFetchingData(false)
-      })()
-    }
-    return () => {
-      store.HomeCashGamesTables.clearList()
-    }
-  }, [])
 
   const onItemPress = useCallback((item: CashGameTableType) => {
     GameLobbyUtils.onCashGameItemPress(item, gameTitle, listType)
@@ -82,6 +57,33 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     await buttonsRef[index]?.toggleFilter(currentValue ? 0 : 1)
     filterDetails.set(key, !currentValue)
   }).current
+
+  useEffect(() => {
+    (async () => {
+      if (store.isLobbyConnected && !cashGameGroup.newGameEngine) {
+        await store.HomeCashGamesTables.getCashGameTableList(cashGameGroup.gameId, gameType, cashGameGroup.coinType, cashGameGroup.bigBlind)
+        setFetchingData(false)
+      }
+    })()
+  }, [store.isLobbyConnected])
+
+  useEffect(() => {
+    if (cashGameGroup.newGameEngine) {
+      (async () => {
+        const isAllInFold = cashGameGroup.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+        CASH_TABLES_FILTERS.map((filter, index) => buttonsRef[index]?.toggleFilter(filterDetails[filter.key] ? 1 : 0))
+        if (isAllInFold) {
+          await store.HomeCashGamesTables.getTableList(cashGameGroup.configId, cashGameGroup.lobbyId)
+        } else {
+          await store.HomeCashGamesTables.getCashTableList(cashGameGroup.smallBlind, cashGameGroup.bigBlind, cashGameGroup.gameId, cashGameGroup.coinType)
+        }
+        setFetchingData(false)
+      })()
+    }
+    return () => {
+      store.HomeCashGamesTables.clearList()
+    }
+  }, [])
 
   const renderItem = ({ item }) => {
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
@@ -119,19 +121,20 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   ), [])
 
   const ListHeaderComponent = useMemo(() => {
-    if (flashItem) {
-      const onPress = () => {
-        GameLobbyUtils.onCashItemPress(flashItem, GAME_LIST_TYPE.ZOOM_GAME, '')
-      }
 
+    if (flashItem) {
+      const onPress = () => GameLobbyUtils.onCashItemPress(flashItem, GAME_LIST_TYPE.ZOOM_GAME, '')
       return (
-        <CashGameTableListFlashItem item={flashItem} onPress={onPress} />
+        <>
+          {isPractice ? null : <CashGameListLeaderboardItem cashGame={cashGameGroup} />}
+          <CashGameTableListFlashItem item={flashItem} onPress={onPress} />
+        </>
       )
     }
-    return (
-      <View style={styles.FlatListContainer} />
-    )
-  }, [flashItem])
+
+    return isPractice ? null : <CashGameListLeaderboardItem cashGame={cashGameGroup} />
+
+  }, [flashItem, isPractice])
 
   const ListFooterComponent = useMemo(() => (
     <View style={styles.FooterContainer} />
@@ -151,7 +154,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           ListHeaderComponent={ListHeaderComponent}
           ListFooterComponent={ListFooterComponent}
           keyExtractor={item => String(item.id)}
-          extraData={item}
+          extraData={cashGameGroup}
           ListEmptyComponent={ListEmptyComponent}
           initialNumToRender={10}
         />
@@ -182,15 +185,15 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [])
 
   const ModalHeader = useMemo(() => {
-    const totalPlayersCount = Number(item?.playersCount || 0) + Number(item?.flashItemPlayersCount || 0)
+    const totalPlayersCount = Number(cashGameGroup?.playersCount || 0) + Number(cashGameGroup?.flashItemPlayersCount || 0)
     return (
       <View style={styles.ModalHeader}>
         <View style={styles.ModalHeaderContainer}>
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
-              <CustomImage source={images['image_games_chip']} height={14} width={14} style={styles.ContentIconSvg}/>
+              <CustomImage source={images['image_games_chip']} style={styles.ContentIconSvg}/>
               <CustomText style={styles.ContentValue}>
-                {item && convertNumberToCommasKLC(item.smallBlind, true, false, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false, false)}
+                {cashGameGroup && convertNumberToCommasKLC(cashGameGroup.smallBlind, true, false, false, false)}/{cashGameGroup && convertNumberToCommasKLC(cashGameGroup.bigBlind, true, false, false, false)}
               </CustomText>
             </View>
             <CustomText style={styles.ContentText}>Blinds</CustomText>
@@ -205,7 +208,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
               <SVGS.Money width={14} height={14} style={styles.ContentIconSvg} />
-              <CustomText style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</CustomText>
+              <CustomText style={styles.ContentValue}>{cashGameGroup && convertNumberToCommasKLC(cashGameGroup.minBuyIn, true, false, true)}</CustomText>
             </View>
             <CustomText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomText>
           </View>
@@ -217,9 +220,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader rightComponent={RightComponent} title={gameTitle} containerStyle={styles.HeaderContainer} titleStyle={styles.CenterComponentText}/>
+      <ScreenHeader rightComponent={RightComponent} title={gameTitle} containerStyle={styles.HeaderContainer} titleStyle={styles.CenterComponentText} />
       {ModalHeader}
-      <QuickJoin item={item} />
+      <QuickJoin item={cashGameGroup} />
       {TableListing}
     </View>
   )

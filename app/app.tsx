@@ -25,7 +25,7 @@ import {
   getUnixTimeStamp,
   TraceUtils
 } from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService } from '@services'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
@@ -147,7 +147,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         }
       },
     }
-    ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
+    ApiService.getInstance().init({
+      configType: Device.isProd ? 'prod' : 'qa',
+      config, commonRequestParams,
+      logger: apiLogger,
+      getDecodedToken: getDecodedTokenResult,
+      getNewIdToken: getNewFirebaseToken
+    })
     ApiService.getInstance().logoutHandler(logout)
 
     // External packages required for Connector Services

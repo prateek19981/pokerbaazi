@@ -16,7 +16,7 @@ interface DateContainerProps {
   gameType?: string
 }
 
-const renderDivider = (stake: StakeType) => {
+const Divider = ({ stake }: { stake: StakeType }) => {
   const color = LEADERBOARD_INFO_COLOR_CONFIG[stake]?.timeContainer
   const leftColor = LEADERBOARD_INFO_COLOR_CONFIG[stake]?.dateContainer
   const colorStyle = { borderTopColor: color, borderBottomColor: color, borderLeftColor: leftColor }
@@ -42,7 +42,7 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
         </CustomText>
       </CustomTouchableOpacity>
 
-      {renderDivider(stakesGroup)}
+      <Divider stake={stakesGroup}/>
 
       <CustomTouchableOpacity
         onPress={!!time && gameType === 'cash' ? onTimePress : undefined}
@@ -50,20 +50,15 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
         disabled={!onPress}
         style={[styles.timeContainer, backgroundStyle]}
       >
-        <CustomImage
-          source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']}
-          height={65}
-          width={62}
-          contentFit={'contain'}
-          style={styles.DividerImage}
-        />
-
-        {time && gameType === 'cash' ? <CustomText style={styles.title}>SELECT TIME SLOT</CustomText> : null}
-        {time && gameType === 'cash' ? (
-          <CustomText style={styles.values}>
-            <Icon name="edit-time" /> {time}
-          </CustomText>
-        ) : null}
+        <CustomImage source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']} contentFit={'contain'} style={styles.DividerImage} />
+        {
+          time && gameType === 'cash' ? (
+            <>
+              <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>
+              <CustomText style={styles.values}><Icon name="edit-time" /> {time}</CustomText>
+            </>
+          ) : null
+        }
       </CustomTouchableOpacity>
     </View>
   )

@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { PortalHost } from '@gorhom/portal'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, checkIsAfter, Device, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams } from '@utils'
-import { useStores } from '@models'
+import { AppHaptics, Device, Logger, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams, transformStatsEventResponse } from '@utils'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
@@ -38,7 +38,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const blockerRef = useRef<ScreenBlockerType>(null)
-  const tableTabViewRef = useRef(null)
+  const tableTabViewRef = useRef<any>(null)
   const sharedComponents = useGameSharedComponents()
 
   const handleOpenMenu = useCallback(() => {
@@ -93,9 +93,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [])
 
-  const handleOpenTable = useCallback(async (table) => {
+  const handleOpenTable = useCallback(async (table: PokerTableType) => {
     requestAnimationFrame(() => {
-      const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table?.id)
+      const tableIndex = store.PokerTables.openTables.findIndex((openTable: PokerTableType) => openTable.id === table?.id)
       tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
     })
   }, [])
@@ -153,85 +153,129 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [props?.route?.params?.openTableIds]),
   )
 
-  /**
-   * Pusher Work
-   */
+  const processPushedEvent = useRef<PubSubEventCallbackType>((channelName, eventName, eventData) => {
 
-  // For Leaderboard Rank Update on Table
-  const processPusherEventAndDisplayRankOnTable = useRef((eventData: any) => {
-    if (Object.keys(eventData).length > 0 && eventData.eventName === PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT) {
-      eventData = JSON.parse(eventData?.data)
-      store.LeaderboardStore.setLeaderboardRankData(eventData)
-      store.PokerTables?.openTables.forEach(table => {
-        const gameState = table.c?.gameState
-        const { isAllInFold, isZoomGame, gameBigBlind } = gameState
-        const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = eventData
-        const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-        if (miniGameTypeIds?.includes(table.gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
-          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, end_date: endDate, top_five: topFive = [] } = eventData
-          if (checkIsAfter(endDate * 1000, Date.now() + 5000)) {
-            table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName, topFive })
+    if (!eventName || !eventData) return
+
+    if (eventName === PUSHER_EVENT_CONSTANTS.CURRENT_LEADERBOARD_RANK) {
+      store.PokerTables?.openTables.forEach((table: PokerTableType) => {
+        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+          table.c?.fireAnimationEvent('table-details-show-leaderboard-data', eventData)
+          table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', eventData)
+          table.setLbCurrentRank(eventData.rank || 0)
+        }
+      })
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.LEADERBOARD_TOP_PLAYERS) {
+      store.PokerTables.openTables.forEach((table: PokerTableType) => {
+        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+          table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', eventData)
+        }
+      })
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.LEADERBOARD_WINNERS) {
+
+      PubSubService.sendEvent(store.AuthStore.userId, PUSHER_EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
+
+      // Deleting current user from winners list if that user is excluded from showing winner animation
+      const currentUser = eventData.winners_list[store.AuthStore.userId]
+      if (currentUser?.is_excluded_from_prize) {
+        delete eventData.winners_list[store.AuthStore.userId]
+      }
+
+      store.PokerTables.openTables.forEach((table: PokerTableType) => {
+        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+          eventData.timestamp = Date.now()
+
+          // Resetting previous leaderboard data
+          table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', {})
+          table.c?.fireAnimationEvent('table-details-reset-leaderboard-data', {})
+
+          table.setLbWinnerData(eventData)
+
+        }
+      })
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.CURRENT_LEADERBOARD_STATS) {
+      const channelsToSubscribe: Set<string> = new Set()
+      const channelsToUnsubscribe: Set<string> = new Set()
+
+      store.PokerTables?.openTables.forEach((table: PokerTableType) => {
+        if (table.isLeaderboardEnabled) {
+          const leaderboard = eventData.find((leaderboard: LeaderboardEventDataType) => leaderboard.mini_game_type_ids?.includes(table.gameId) && leaderboard.big_blinds?.includes(table.c?.gameState?.gameBigBlind))
+          if (leaderboard) {
+
+            table.c?.fireAnimationEvent('table-details-show-leaderboard-data', leaderboard)
+            table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', leaderboard)
+            table.setLbCurrentRank(leaderboard.rank || 0)
+
+            channelsToSubscribe.add(leaderboard.public_channel)
+            const { gameBigBlind, isAllInFold, isZoomGame } = table.c?.gameState || {}
+            const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+            const transformedData: LeaderboardDataType = transformStatsEventResponse(leaderboard)
+            transformedData.bigBlind = gameBigBlind
+            transformedData.tournamentTypeId = tournamentTypeId
+            transformedData.miniGameTypeId = table.gameId
+            table.setLeaderboardData(transformedData)
           }
         }
       })
+
+      eventData.forEach((leaderboard: ObjectType) => {
+        if (!channelsToSubscribe.has(leaderboard.public_channel)) {
+          channelsToUnsubscribe.add(leaderboard.public_channel)
+        }
+      })
+
+      Logger.log(`PokerTableMain::processPushedEvent - channelsToSubscribe: ${channelsToSubscribe} channelsToUnsubscribe: ${channelsToUnsubscribe}`)
+
+      Array.from(channelsToUnsubscribe).forEach(channel=> PubSubService.unsubscribePublicChannel(channel))
+      Array.from(channelsToSubscribe).forEach(channel=> PubSubService.subscribePublicChannel(channel))
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.CURRENT_OFC_STATS) {
+      store.MissionsStore.updateOfcRewardsStatus(eventData)
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.MY_MISSION_EARNED_COINS) {
+      store.UserStore.updateMyMissionEarnedCoins(eventData)
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.USER_MISSION_PROGRESS) {
+      store.MissionsStore.updateExistingMissionProgress(eventData)
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.USER_MISSION_ASSIGNED_TASK) {
+      store.MissionsStore.addMissionAssignedViaPusher(eventData)
+
+    } else if (eventName === PUSHER_EVENT_CONSTANTS.ALL_USER_MISSION_INFO) {
+      store.MissionsStore.updateUserMissionsInfo(eventData)
+
     }
-  }).current
 
-  const processLeaderboardData = useRef((eventData: any) => {
-    store.LeaderboardStore.updatePusherTableLeaderboardData(JSON.parse(eventData?.data))
-  }).current
-
-  // PUSHER_MY_MISSION_EARNED_COINS = 'my_mission_earned_coins',
-  const processMyMissionCoinsEvent = useRef((eventData: any) => {
-    if (eventData.eventName === PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS) {
-      const allTargets = JSON.parse(eventData.data)
-      store.UserStore.updateMyMissionEarnedCoins(allTargets)
-    }
-  }).current
-
-  // 'user_mission_progress' -- updates data in chunk
-  const processMissionsProgressEvent = useRef((eventData: any) => {
-    store.MissionsStore.updateExistingMissionProgress(JSON.parse(eventData?.data))
-  }).current
-
-  // 'user-mission-assigned-task', -- findout
-  const processNewMissionsAssigned = useRef((eventData: any) => {
-    store.MissionsStore.addMissionAssignedViaPusher(JSON.parse(eventData?.data))
-  }).current
-
-  // 'all-user-mission-info' -- get all mission data from pusher
-  const processPusherMissionInfoEvent = useRef((eventData: any) => {
-    store.MissionsStore.updateUserMissionsInfo(JSON.parse(eventData?.data))
-  }).current
-
-  const processPusherCurrentOfcStats = useRef((eventData: any) => {
-    store.MissionsStore.updateOfcRewardsStatus(JSON.parse(eventData?.data))
   }).current
 
   useEffect(() => {
-    if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
+
+    if (store.PokerTables?.openTables.length) {
       (async () => {
-        const isSubscribed = await PubSubService.subscribeChannel(userId)
-        if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
-          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
-          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
-          if (store.PokerTables.activeTable.lobbyId === LOBBY_ID.OPEN_FACE) {
-            PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_CURRENT_OFC_STATS, processPusherCurrentOfcStats)
-            PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_JOIN_TABLE_OFC, {})
+        if(store.PokerTables.isReady) {
+          PubSubService.subscribeEvents(processPushedEvent)
+          const isPrivateChannelSubscribed = await PubSubService.subscribePrivateChannel(userId)
+          if (store.PokerTables.isLeaderboardTableOpen) {
+            if (isPrivateChannelSubscribed) {
+              PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.JOIN_TABLE)
+              PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
+            }
+          }
+
+          if (missionsEnabled && isPrivateChannelSubscribed) {
+            PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.ALL_USER_MISSION_INFO)
+          }
+
+          if (store.PokerTables.isOFCTableOpen) {
+            PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.JOIN_TABLE_OFC)
           }
         }
-        if (missionsEnabled && isSubscribed) {
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
-          PubSubService.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
-          PubSubService.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
-        }
       })()
-    } else if (store.PokerTables?.openTables.length === 0 || store.PokerTables.isReconnecting) {
-      PubSubService?.unsubscribeChannel(userId)
+    } else {
+      PubSubService.unsubscribeAllChannels()
     }
   }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 
@@ -317,8 +361,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           // TODO [Bhavya] - Confirm if event need to be sent for ping disconnect
           trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
             tables: JSON.stringify(store.PokerTables.openTables
-              .filter((table) => table.isReconnecting)
-              .map((table) => ({ roomId: table.roomId, lobbyId: table.lobbyId, serverAddress: table.serverAddress }))),
+              .filter((table: PokerTableType) => table.isReconnecting)
+              .map((table: PokerTableType) => ({ roomId: table.roomId, lobbyId: table.lobbyId, serverAddress: table.serverAddress }))),
             userName: parseString(store.AuthStore?.userNickname),
             userId: parseString(store.AuthStore?.userId),
           })
@@ -354,7 +398,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables.activeTable?.showingBlocker])
 
   const renderTable = useRef(({ item }) => {
-    const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === item.id)
+    const tableIndex = store.PokerTables.openTables.findIndex((openTable: PokerTableType) => openTable.id === item.id)
     if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
       return <PokerTableViewOFC key={item.id} tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} hideAllModals={sharedComponents.hideAllModals}/>
     }

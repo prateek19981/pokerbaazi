@@ -1416,5 +1416,12 @@
     "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
     "whatsAppShareUrl": "whatsapp://send?text=",
     "twitterShareUrl": "https://twitter.com/intent/tweet?"
+  },
+  "homeLeaderboard": {
+    "subTitleITM": "Keep Going! You are ITM",
+    "subTitleNonITM": "Fun has just begun!",
+    "endsIn": "Ends In ",
+    "prize": "Prize",
+    "paid": "Paid"
   }
 }

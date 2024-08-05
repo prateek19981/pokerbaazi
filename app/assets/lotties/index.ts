@@ -77,10 +77,15 @@ export const SplashLotties = {
   SplashPotWinnerPopup: { uri: 'splash_pot_popup.lottie' },
 }
 
+export const LeaderboardLotties = {
+  LeaderboardPrizePool: { uri: 'prize_pool.lottie' },
+}
+
 export const Lotties = {
   ...Emojis,
   ...Throwables,
   ...SplashLotties,
+  ...LeaderboardLotties,
 
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },

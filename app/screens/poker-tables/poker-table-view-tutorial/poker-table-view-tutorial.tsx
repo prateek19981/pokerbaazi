@@ -210,7 +210,6 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
           const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
           const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-          store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
 
           if (store.PokerTables.isJoinSimilarInProgress) {
 

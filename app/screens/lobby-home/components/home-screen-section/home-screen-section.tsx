@@ -111,9 +111,12 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
           <HomeScreenLeaderboard
             key={itemKey}
             HeaderComponent={HeaderComponent}
-            containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard, section.sectionStyle]}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
             PlotlineWidgetTop={PlotlineWidgetTop}
             PlotlineWidgetBottom={PlotlineWidgetBottom}
+            homeConfigTheme={homeConfigTheme}
+            section={section}
+            navigateTo={navigateTo}
           />
         )
 

@@ -14,7 +14,7 @@ export class Firestore {
   static rootStore: { AuthStore: { userId: number } }
   static userId: any
 
-  static cache = {
+  static cache: any = {
     userData: { data: null, dataExpiry: 0 },
     globalData: { data: null, dataExpiry: 0 },
   }
@@ -28,31 +28,44 @@ export class Firestore {
   /**
    *  This method can be used to fetch user specific data from the firestore.
    */
-  static async getUserData() {
+  static getUserData(onResult: { (value: SetStateAction<ObjectType>): void; (arg0: any): void }) {
     try {
-      const cacheUserData = Firestore.cache.userData
-      if ((!cacheUserData.data || cacheUserData.dataExpiry < Date.now()) && this.rootStore.AuthStore.userId) {
-        const userDoc = firestore().collection('user').doc(String(this.rootStore.AuthStore.userId))
-        if (!userDoc) {
-          return null
-        }
-        const userData = await userDoc.get()
-        if (userData?.exists && userData.data()) {
-          Firestore.cache.userData = {
-            data: userData.data(),
-            dataExpiry: Date.now() + CACHE_AGE_MILLIS,
-          }
-          return userData.data()
+      const onResultHandler = (documentSnapshot: { exists: any; data: () => any }) => {
+        const userData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (userData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getUserData - ${JSON.stringify(userData)}`)
+          onResult(userData)
         } else {
           ErrorHandler.addBreadcrumb(`Firestore::getUserData - userData not available`)
         }
       }
 
-      return Firestore.cache.userData.data
+      const onError = (error: any) => ErrorHandler.log(`Firestore::getUserData - error: ${error}`)
+
+      return firestore().collection('user').doc(String(this.rootStore.AuthStore.userId)).onSnapshot(onResultHandler, onError)
     } catch (error) {
       ErrorHandler.log(`Firestore::getUserData - error: ${error}`)
     }
     return null
+  }
+
+  static async updateUserData(userData: { [x: string]: any }, merge = true) {
+    try {
+      if (this.rootStore.AuthStore.userId) {
+        const userDoc = firestore().collection('user').doc(String(this.rootStore.AuthStore.userId))
+        if (userDoc) {
+          await userDoc.set(userData, { merge })
+        } else {
+          ErrorHandler.addBreadcrumb(`Firestore::updateUserData - userData not available`)
+        }
+      }
+    } catch (error) {
+      ErrorHandler.log(`Firestore::updateUserData - error: ${error}`)
+    }
+  }
+
+  static async resetUserData() {
+    Firestore.cache.userData = { data: null, dataExpiry: 0 }
   }
 
   /**
@@ -82,43 +95,24 @@ export class Firestore {
     return null
   }
 
-  static async updateUserData(userData: { [x: string]: any }, merge = true) {
+  static getOutageData(onResult: { (value: SetStateAction<ObjectType>): void; (arg0: any): void }) {
     try {
-      if (this.rootStore.AuthStore.userId) {
-        const userDoc = firestore().collection('user').doc(String(this.rootStore.AuthStore.userId))
-        if (userDoc) {
-          await userDoc.set(userData, { merge })
-          Firestore.cache.userData = {
-            data: { ...(Firestore.cache.userData.data || {}), ...userData },
-            dataExpiry: Date.now() + CACHE_AGE_MILLIS,
-          }
+      const onResultHandler = (documentSnapshot: { exists: any; data: () => any }) => {
+        const outageData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (outageData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getOutageData - ${JSON.stringify(outageData)}`)
+          onResult(outageData)
         } else {
-          ErrorHandler.addBreadcrumb(`Firestore::updateUserData - userData not available`)
+          ErrorHandler.addBreadcrumb(`Firestore::getOutageData - outageData not available`)
         }
       }
-    } catch (error) {
-      ErrorHandler.log(`Firestore::updateUserData - error: ${error}`)
-    }
-  }
 
-  static async resetUserData() {
-    Firestore.cache.userData = { data: null, dataExpiry: 0 }
-  }
+      const onError = (error: any) => ErrorHandler.log(`Firestore::getOutageData - error: ${error}`)
 
-  static getOutageData(onResult: { (value: SetStateAction<ObjectType>): void; (arg0: any): void }) {
-    const onResultHandler = (documentSnapshot: { exists: any; data: () => any }) => {
-      const outageData = documentSnapshot?.exists && documentSnapshot?.data()
-      if (outageData) {
-        ErrorHandler.addBreadcrumb(`Firestore::getOutageData - ${JSON.stringify(outageData)}`)
-        onResult(outageData)
-      } else {
-        ErrorHandler.addBreadcrumb(`Firestore::getOutageData - outageData not available`)
-      }
-    }
-    const onError = (error: any) => {
+      return firestore().collection('outages').doc('mobile').onSnapshot(onResultHandler, onError)
+    } catch (error){
       ErrorHandler.log(`Firestore::getOutageData - error: ${error}`)
     }
-
-    return firestore().collection('outages').doc('mobile').onSnapshot(onResultHandler, onError)
+    return null
   }
 }

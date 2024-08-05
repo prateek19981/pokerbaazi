@@ -1,11 +1,29 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { images, Device, animateTiming, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { styles } from './block-time-extra.styles'
 import { CustomFastText, CustomImageBackground, CustomTouchable } from '@components'
 import { useStores } from '@models'
-import { BlockTimeExtraProps, BlockTimeExtraRef } from './block-time-extra.props'
+import { PokerTableType } from '../../../../../models/poker-tables'
+import { DURATION_TYPE } from '../../poker-table-view.config.ts'
+
+import { styles } from './block-time-extra.styles'
+
+export interface BlockTimeExtraRef {
+  showPreflopTimer: (animate: boolean) => Promise<void>
+  setPreflopTimer: (time: number) => Promise<void>
+  hidePreflopTimer: (animate: boolean) => Promise<void>
+  show: (animate: boolean, time: number) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+  tick: (time: number, preflopTime: number) => void
+}
+
+export interface BlockTimeExtraProps {
+  duration: DURATION_TYPE
+  ref?: Ref<BlockTimeExtraRef>,
+  blocksNotInitialized: SharedValue<boolean>,
+  table: PokerTableType
+}
 
 export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<BlockTimeExtraRef>) => {
   const { table, blocksNotInitialized, duration: DURATION } = props
@@ -67,12 +85,12 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
 
     preflopScale.value = 0.8
     setButtonPressed(true)
-    table?.c?.preflopExtraTimeRequest()
+    table.c?.preflopExtraTimeRequest()
 
     trackEventCleverTap(TRACK_EVENTS.AVAIL_TIMEBANK_CLICKED, store.AuthStore, {
-      hand_id: table?.c?.gameState?.gameHandId,
-      table_id: table?.id,
-      big_blind: table?.c?.gameState?.gameBigBlind,
+      hand_id: table.c?.gameState?.gameHandId,
+      table_id: table.id,
+      big_blind: table.c?.gameState?.gameBigBlind,
     })
   }, [buttonPressed, table])
 

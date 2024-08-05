@@ -2,16 +2,14 @@ import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './poker-modal-addon.styles'
 
 interface PokerModalAddonProps {
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const PokerModalAddon = memo(

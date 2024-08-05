@@ -6,14 +6,19 @@ import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomPressable, Cus
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { translate } from '@translate'
+import { PokerTableType } from '@models'
 
-import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
 const maximumPlayer = 8
 const dealInfoLabels = ['rank', 'userName', 'chips', 'payout', 'icm', 'dealStatus']
 const AnimatedView = Animated.createAnimatedComponent(View)
+
+export interface PokerModalDealProps {
+  table: PokerTableType,
+  modals: any
+}
 
 export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) => {
   const { table, modals } = props

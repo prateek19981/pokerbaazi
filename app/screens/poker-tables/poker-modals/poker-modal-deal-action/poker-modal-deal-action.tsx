@@ -2,14 +2,14 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef,
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
-
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { styles } from './poker-modal-deal-action.styles'
 import { getImage } from '@assets'
+import { PokerTableType } from '@models'
+
+import { styles } from './poker-modal-deal-action.styles'
 
 interface PokerModalDealActionProps {
   ref?: Ref<{ show: any, hide: any }>
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionProps> = memo(

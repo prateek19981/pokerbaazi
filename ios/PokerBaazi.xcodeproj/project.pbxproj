@@ -252,6 +252,7 @@
 		B75093F62A3247BE0020800E /* h1d7_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093A42A3247BE0020800E /* h1d7_hi.mp3 */; };
 		B75093F82A33A4060020800E /* h1d29_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093F72A33A4060020800E /* h1d29_hi.mp3 */; };
 		B7738C722BC53619005BFA3D /* fantasy_lottie.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */; };
+		B776EA522C510444006A61B9 /* prize_pool.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B776EA512C510444006A61B9 /* prize_pool.lottie */; };
 		B7CBC1F02A3CDE8A00D915F4 /* h1d22_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */; };
 		B8E78FE728A3754B007FF107 /* AppUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE628A3754B007FF107 /* AppUtil.m */; };
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
@@ -572,6 +573,7 @@
 		B75093A42A3247BE0020800E /* h1d7_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d7_hi.mp3; sourceTree = "<group>"; };
 		B75093F72A33A4060020800E /* h1d29_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d29_hi.mp3; sourceTree = "<group>"; };
 		B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = fantasy_lottie.lottie; sourceTree = "<group>"; };
+		B776EA512C510444006A61B9 /* prize_pool.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = prize_pool.lottie; sourceTree = "<group>"; };
 		B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d22_hi.mp3; sourceTree = "<group>"; };
 		B8E78FE628A3754B007FF107 /* AppUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppUtil.m; sourceTree = "<group>"; };
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
@@ -783,6 +785,7 @@
 		2480DCCF2BA02C6C00E4E1EE /* Lotties */ = {
 			isa = PBXGroup;
 			children = (
+				B776EA512C510444006A61B9 /* prize_pool.lottie */,
 				BC247ABB2C3D4F4E007BF487 /* uploading.lottie */,
 				BB7F13522C3FDED1003EB3FF /* splash_pot_mega_mobile_v5.lottie */,
 				BB7F13542C3FDED1003EB3FF /* splash_pot_normal_mobile_v5.lottie */,
@@ -1230,6 +1233,7 @@
 				B75093BE2A3247BE0020800E /* h2d6_hi.mp3 in Resources */,
 				B75093F22A3247BE0020800E /* h2d8_hi.mp3 in Resources */,
 				B75093C72A3247BE0020800E /* h1d5_en.mp3 in Resources */,
+				B776EA522C510444006A61B9 /* prize_pool.lottie in Resources */,
 				B75093B82A3247BE0020800E /* h1d16_hi.mp3 in Resources */,
 				79B4978A2C46966600DDEEB1 /* splash_sound_mega_winner.mp3 in Resources */,
 				2480DD2B2BA02C6C00E4E1EE /* tutorial_finger_gesture.lottie in Resources */,

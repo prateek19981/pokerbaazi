@@ -26,7 +26,6 @@ import { translate } from '@translate'
 import { CleverTap, ErrorHandler, getFirebaseNotificationToken } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
-import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
 import { HomeScreenMain } from './components'
 
 import { makeStyles } from './lobby-home.styles'
@@ -54,6 +53,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { isBiometricVerified } = store.BiometricsStore
 
   const branchUnsubscribe = useRef<any>(null)
+  const fireStoreUnsubscribe = useRef<any>(null)
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
@@ -160,7 +160,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     let hardwareBackListener: NativeEventSubscription
     if (isFocused) {
-      store.UserStore.fetchLeaderboardWinnings()
       store.AppInboxStore.clearStore()
       store.OfcRewardsStore.getOfcPromotionNudges()
       getRequiredDetails(isInitialDataFetched.current)
@@ -178,6 +177,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     (async () => {
       try {
         appTrackingTransparency()
+        fireStoreUnsubscribe.current = store.AppStateStore.fetchUserFireStoreData()
         const homePageTrace = RequestTrace.startTrace("HOME_PAGE_LOAD_TIME")
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -196,6 +196,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
     })()
     return () => {
+      fireStoreUnsubscribe.current?.()
       branchUnsubscribe.current?.()
       logoutPlotline()
     }
@@ -204,9 +205,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <HomeScreenMain isRefreshing={isRefreshing} onRefresh={getAppConfig} isLoading={isInitialConfigLoading} />
-      {store.UserStore.leaderboardWinningsModals.length ? (
-        <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals} />
-      ) : null}
     </View>
   )
 })

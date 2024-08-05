@@ -11,11 +11,11 @@ export const CONNECTION_STATES = {
 }
 
 const PUSHER = Pusher.getInstance()
-const eventMap = {}
+const eventCallbacks: PubSubEventCallbackType[] = []
 
 export const PusherService = {
   pusher: PUSHER,
-  eventMap,
+  eventCallbacks,
   getChannel: PUSHER.getChannel,
 
   connect: async () => {
@@ -63,73 +63,70 @@ export const PusherService = {
   },
 
   eventHandler: (event: ObjectType) => {
-    Logger.log(`PUSHER::eventHandler - event: ${JSON.stringify(event)}`)
-    event = JSON.parse(JSON.stringify(event))
-    try {
-      if (event.eventName in eventMap) {
-        const callbacks = eventMap[event.eventName]
-        if (callbacks) {
-          callbacks.forEach((callback: (data: ObjectType) => void) => callback(event))
-        }
+    Logger.log(`PUSHER::eventHandler - event: ${JSON.stringify(event)}`, )
+    if(event?.data) {
+      try {
+        const { channelName, eventName } = event
+        const eventData = typeof event.data === 'string' ? JSON.parse(event.data) : event.data
+        Logger.log(`PUSHER::eventHandler - channelName: ${channelName}, eventName: ${eventName}`)
+        eventCallbacks.forEach((callback: PubSubEventCallbackType) => callback(channelName, eventName, eventData))
+      } catch (error) {
+        ErrorHandler.log(`PUSHER::eventHandler - error: ${error}`)
       }
-    } catch (error) {
-      ErrorHandler.log(`PUSHER::eventHandler - error: ${error}`)
     }
   },
 
-  subscribeEvent: (eventName: string, callback: FunctionType) => {
-    if (eventName in eventMap && eventMap[eventName].find((cb: FunctionType) => cb === callback)) {
-      Logger.log(`PUSHER::subscribeEvent - Event already exists, eventName: ${eventName}`)
-    } else if (eventName in eventMap) {
-      eventMap[eventName].push(callback)
+  subscribeEvents: (callback: FunctionType) => {
+    if (eventCallbacks.find((cb: FunctionType) => cb === callback)) {
+      Logger.log(`PUSHER::subscribeEvent - Event already exists, eventCallbacks: ${eventCallbacks.length}`)
     } else {
-      eventMap[eventName] = [callback]
+      eventCallbacks.push(callback)
     }
-    Logger.log(`PUSHER::subscribeEvent - eventMap: ${JSON.stringify(Object.keys(eventMap))}`)
+    Logger.log(`PUSHER::subscribeEvent - eventCallbacks: ${eventCallbacks.length}`)
   },
 
-  unsubscribeEvent: (eventName: string, callback: FunctionType) => {
-    eventMap[eventName] = eventMap[eventName].filter((func: FunctionType) => func !== callback)
-    if (eventMap[eventName].length === 0) delete eventMap[eventName]
-    Logger.log(`PUSHER::unsubscribeEvent - eventMap: ${JSON.stringify(Object.keys(eventMap))}`)
+  unsubscribeEvents: (callback: FunctionType) => {
+    const index = eventCallbacks.indexOf(callback)
+    if(index > -1) {
+      eventCallbacks.splice(index, 1)
+    }
+    Logger.log(`PUSHER::unsubscribeEvent - eventCallbacks: ${eventCallbacks.length}`)
   },
 
-  subscribeChannel: async (channelName: string, onSuccess: () => void, onError: () => void) => {
-    try {
-      Logger.log(`PUSHER::subscribeChannel - channelName: ${channelName}`)
-      await PusherService.connect()
-      if (!PUSHER.getChannel(channelName)) {
-        await PUSHER.subscribe({
-          channelName,
-          onSubscriptionError: (channel: string, message: string, error: any) => {
-            Logger.log(`PUSHER::onSubscriptionError - message: ${message}, channel: ${channel}, error: ${error}`)
-            onError()
-          },
-          onSubscriptionSucceeded: () => {
-            Logger.log(`PUSHER::onSubscriptionSucceeded - channelName: ${channelName}`)
-            onSuccess()
-          },
-          onEvent: PusherService.eventHandler
-        })
-      } else {
-        Logger.log(`PUSHER::subscribeChannel - Already Subscribed, channelName: ${channelName}`)
-        onSuccess()
+  subscribeChannel: async (channelName: string) : Promise<boolean> => {
+    await PusherService.connect()
+    return new Promise((resolve) => {
+      try {
+        Logger.log(`PUSHER::subscribeChannel - channelName: ${channelName}`)
+        if (!PUSHER.getChannel(channelName)) {
+          PUSHER.subscribe({
+            channelName,
+            onSubscriptionError: (channel: string, message: string, error: any) => {
+              Logger.log(`PUSHER::onSubscriptionError - message: ${message}, channel: ${channel}, error: ${error}`)
+              resolve(false)
+            },
+            onSubscriptionSucceeded: () => {
+              Logger.log(`PUSHER::onSubscriptionSucceeded - channelName: ${channelName}`)
+              resolve(true)
+            },
+            onEvent: PusherService.eventHandler
+          })
+        } else {
+          Logger.log(`PUSHER::subscribeChannel - Already Subscribed, channelName: ${channelName}`)
+          resolve(true)
+        }
+      } catch (error) {
+        ErrorHandler.log(`PUSHER::subscribeChannel - channelName: ${channelName}, error: ${error}`)
       }
-    } catch (error) {
-      ErrorHandler.log(`PUSHER::subscribeChannel - channelName: ${channelName}, error: ${error}`)
-    }
+    })
   },
 
   unsubscribeChannel: async (channelName: string) => {
     try {
       Logger.log(`PUSHER::unsubscribeChannel - channelName: ${channelName}`)
       if (PUSHER.getChannel(channelName)) {
-        for (let event in eventMap) {
-          Logger.log(`PUSHER::unsubscribeChannel - event: ${event}`)
-          delete eventMap[event]
-        }
         await PUSHER.unsubscribe({ channelName })
-        Logger.log(`PUSHER::unsubscribeChannel - ${channelName}`)
+        Logger.log(`PUSHER::unsubscribeChannel - Unsubscribing, channelName: ${channelName}`)
       } else {
         Logger.log(`PUSHER::unsubscribeChannel - No active channels, channelName: ${channelName}`)
       }
@@ -141,20 +138,25 @@ export const PusherService = {
   sendEvent: async (channelName: string, event: string, payload: any = {}) => {
     try {
       if (PUSHER.channels?.get(channelName)) {
-        Logger.log(`PUSHER::sendEvent - channelName: ${channelName}, event: ${event}, payload: ${payload}`)
+        Logger.log(`PUSHER::sendEvent - channelName: ${channelName}, event: ${event}, payload: ${JSON.stringify(payload)}`)
         await PUSHER.getChannel(channelName)?.trigger(new PusherEvent({ channelName, eventName: event, data: JSON.stringify(payload) }))
       } else {
         Logger.log(`PUSHER::sendEvent - Channel not active, channelName: ${channelName}`)
       }
     } catch (error) {
-      ErrorHandler.log(`PUSHER::sendEvent - error: ${error}, channelName: ${channelName}, event: ${event} payload: ${payload}`)
+      ErrorHandler.log(`PUSHER::sendEvent - error: ${error}, channelName: ${channelName}, event: ${event} payload: ${JSON.stringify(payload)}`)
     }
+  },
+
+  unsubscribeAllChannels : () => {
+    new Map(PUSHER.channels).forEach((channel) => PUSHER.unsubscribe({ channelName: channel.channelName }));
   },
 
   disconnect: async () => {
     Logger.log(`PUSHER::disconnect`)
     try {
       if (PUSHER.connectionState === CONNECTION_STATES.CONNECTED) {
+        eventCallbacks.length = 0
         await PUSHER.disconnect()
       }
     } catch (error) {

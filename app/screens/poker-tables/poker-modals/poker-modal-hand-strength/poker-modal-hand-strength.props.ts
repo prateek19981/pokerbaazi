@@ -1,8 +1,8 @@
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { PokerTableType } from '@models'
+
 export interface PokerModalHandStrengthProps {
   modals: any
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
 }
 
 export interface PokerModalHandStrengthRef {

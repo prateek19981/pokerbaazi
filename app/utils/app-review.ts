@@ -1,6 +1,5 @@
 import * as StoreReview from 'expo-store-review'
 import { Device } from '@baazi-games/rn-utils-device'
-import { Firestore } from '@services'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { Alert, Linking, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { translate } from '@translate'
@@ -42,8 +41,6 @@ interface AppReviewDataInterface {
   lastReviewAction: REVIEW_ACTION
 }
 
-let firebaseUserData = null
-
 enum REVIEW_ACTION {
   YES = 'Yes',
   NO = 'No',
@@ -54,21 +51,21 @@ enum REVIEW_ACTION {
 const BottomSheetID = 'APP_REVIEW_GIVE_FEEDBACK'
 
 const onReviewAction = async (reviewSelected: REVIEW_ACTION) => {
-  trackEventCleverTap(TRACK_EVENTS.APP_STORE_REVIEW_SELECTED, StoreRef.store.AuthStore, {
+  trackEventCleverTap(TRACK_EVENTS.APP_STORE_REVIEW_SELECTED, StoreRef.store?.AuthStore, {
     selection: reviewSelected,
     eventInitiationModule,
   })
   const appReviewData: AppReviewDataInterface = {
     lastRequestedTimestamp: Date.now(),
-    requestedCount: Number(firebaseUserData?.appReviewData?.requestedCount || 0) + 1,
+    requestedCount: Number(StoreRef.store?.AppStateStore.userFirestoreData?.appReviewData?.requestedCount || 0) + 1,
     lastReviewAction: reviewSelected
   }
   Logger.log('updating new firestore data', appReviewData)
-  await Firestore.updateUserData({ appReviewData })
+  await StoreRef.store?.AppStateStore.updateUserFireStoreData({ appReviewData })
 }
 
 const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
-  const appReviewConfig = StoreRef?.store?.AppStaticConfigStore?.appReviewConfig
+  const appReviewConfig = StoreRef.store?.AppStaticConfigStore?.appReviewConfig
   const isForced = appReviewConfig?.forcedModules?.includes(reviewModule)
   Logger.log({ appReviewConfig, isForced })
   if (!isForced && !appReviewConfig?.enabled) {
@@ -76,11 +73,9 @@ const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
     return false
   }
 
-  if (!firebaseUserData) {
-    firebaseUserData = await Firestore.getUserData()
-  }
-  Logger.log('shouldRequestReview', { firebaseUserData })
-  const appReviewData: AppReviewDataInterface = firebaseUserData?.appReviewData || {
+  const userFirestoreData = StoreRef.store?.AppStateStore.userFirestoreData
+  Logger.log('shouldRequestReview', { userFirestoreData })
+  const appReviewData: AppReviewDataInterface = userFirestoreData?.appReviewData || {
     lastRequestedTimestamp: 0,
     requestedCount: 0,
     lastReviewAction: REVIEW_ACTION.NO,

@@ -121,51 +121,6 @@ export const STAKES_COLOR_CONFIG = {
 
 export const MY_LEADERBOARD_LOADER_COLORS = ['#262626', '#252325', '#2b2b2b']
 
-export const CONGRATULATIONS_MODAL_CONFIG = {
-  nano: {
-    backgroundColor: colors.palette.blue083E,
-    dark: colors.palette.darkBlue82 + '70',
-    headerImage: 'nano-header-image',
-    borderGradient: [colors.palette.blue0F6D + '51', colors.palette.blue0F6C + 'ED', colors.palette.blue0F69 + '00'],
-    rankBackground: colors.palette.blue1677,
-  },
-  micro: {
-    backgroundColor: colors.palette.red401,
-    dark: colors.palette.red303 + '70',
-    headerImage: 'image_red_oval_shape',
-    borderGradient: [colors.palette.redF4A, colors.palette.redA0E, colors.palette.red34F],
-    rankBackground: colors.palette.brownF3B,
-  },
-  low: {
-    backgroundColor: colors.palette.blue753,
-    dark: colors.palette.purple13E + '70',
-    headerImage: 'image_blue_oval_shape',
-    borderGradient: [colors.palette.blue1CF + '51', colors.palette.blueCB5 + 'ED', colors.palette.blue5DD + '00'],
-    rankBackground: colors.palette.blueE81,
-  },
-  mid: {
-    backgroundColor: colors.palette.purple653,
-    dark: colors.palette.purple13E + '70',
-    headerImage: 'image_purple_oval_shape',
-    borderGradient: [colors.palette.purple8C, colors.palette.purple8C + 'DE', colors.palette.purple8C + '00'],
-    rankBackground: colors.palette.purpleB81,
-  },
-  high: {
-    backgroundColor: colors.palette.yellow500,
-    dark: colors.palette.yellow704 + '70',
-    headerImage: 'image_dark_yellow_oval_shape',
-    borderGradient: [colors.palette.yellow459 + '76', colors.palette.brown20 + 'FA', colors.palette.yellowC4F + '00'],
-    rankBackground: colors.palette.brown53B,
-  },
-  vip: {
-    backgroundColor: colors.palette.yellow500,
-    dark: colors.palette.yellow704 + '70',
-    headerImage: 'image_vip_oval_shape',
-    borderGradient: [colors.palette.yellow459 + '76', colors.palette.brown20 + 'FA', colors.palette.yellowC4F + '00'],
-    rankBackground: colors.palette.brown53B,
-  },
-}
-
 export const LEADERBOARD_INFO_COLOR_CONFIG = {
   nano: {
     gradient: ['#2A80DF', '#073DA1'],
@@ -279,3 +234,13 @@ export const leaderboardGameTypes = [
 export const HOME_LEADERBOARD_BANNER = "HOME_LEADERBOARD_BANNER"
 
 export type StakeType = keyof LEADERBOARD_INFO_COLOR_CONFIG
+
+
+export const LeaderboardGameFormat = {
+  '1': 'texas',
+  '18': 'texas',
+  '21': 'texas',
+  '2': 'plo',
+  '17': 'plo',
+  '20': 'plo'
+}

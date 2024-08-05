@@ -1,13 +1,16 @@
-import { colors } from '@theme'
-import { delay } from '@utils'
 import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
-import { PokerTableViewNew } from '../../../../../../../models/poker-tables/poker-table-view-new'
+
+import { PokerTableType } from '@models'
+import { colors } from '@theme'
+import { delay } from '@utils'
+
 import { PlayerPoints } from '../../../../import/use-game-points'
 import { SplashDropParams } from '../../block-splash-the-pot.props'
 import { SplashLottie, SplashLottieRef } from '../splash-lottie/splash-lottie'
 import { ISplashPotWrapperRef, SplashPotWrapper } from '../splash-pot'
 import { SplashThePotAnimationTease } from '../splash-the-pot-animation-tease/splash-the-pot-animation-tease'
+
 import { ISplashData } from './splash-animation.props'
 import { styles } from './splash-animation.styles'
 
@@ -18,7 +21,7 @@ export interface SplashAnimationRef {
 }
 
 export interface SplashAnimationProps {
-  table: PokerTableViewNew
+  table: PokerTableType
   points: PlayerPoints
   onSplashAnimationStarted: () => void
   reset: () => void

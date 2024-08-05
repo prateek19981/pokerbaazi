@@ -3,16 +3,15 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, Switch } from '@components'
+import { PokerTableType, useStores } from '@models'
 import { ScrollView } from '@utils'
 import { colors } from '@theme'
-import { useStores } from '@models'
 
-import { PokerTableView } from '../../../../../../models/poker-tables/poker-table-view'
 import { SETTINGS_OPTIONS } from '../../../../../../models/poker-tables'
 import { styles } from './poker-modal-settings-basic-options.styles'
 
 interface PokerModalSettingsBasicOptionsProps {
-  activeTable: PokerTableView
+  activeTable: PokerTableType
   settingOptions: any
 }
 

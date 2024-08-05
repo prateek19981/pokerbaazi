@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
   ButtonChat: {
     position: 'absolute',
     bottom: 0,
-    right: 10 - Device.tableShiftHorizontal,
+    right: (6 * Device.tableScale) - Device.tableShiftHorizontal,
     height: 44,
     width: 44,
     borderRadius: 44,

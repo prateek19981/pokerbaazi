@@ -2,8 +2,9 @@ import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PanGestureHandler, State } from '@utils'
 import { CarouselProps } from './carousel.props'
+import { styles } from './carousel.styles.ts'
 
-const isMoveEnd = (state) => (
+const isMoveEnd = (state: State) => (
   state !== State.ACTIVE && state !== State.BEGAN
 )
 
@@ -27,7 +28,8 @@ export const Carousel = memo((props: CarouselProps) => {
     renderPagination,
     interval = 4000,
     autoplay = false,
-    inactiveClickable = false
+    inactiveClickable = false,
+    disableScroll = false
   } = props
 
   const carouselData = useMemo(() => {
@@ -47,7 +49,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [data, loop])
 
   const self = useRef((() => {
-    const refs = []
+    const refs: (View | null)[] = []
     const index = loop ? initialIndex + 2 : initialIndex
 
     const x = {
@@ -60,8 +62,8 @@ export const Carousel = memo((props: CarouselProps) => {
       isAnimationFinished: true,
       isMoving: false,
       index,
-      loopTimer: null,
-      autoPlayTimer: null,
+      loopTimer: undefined as any,
+      autoPlayTimer: undefined as any,
       x,
       onGestureEvent: event(
         [{ nativeEvent: { translationX: x.offset } }],
@@ -70,13 +72,13 @@ export const Carousel = memo((props: CarouselProps) => {
     })
   })()).current
 
-  const setPointerEvents = (index, isEnabled) => {
+  const setPointerEvents = (index: number, isEnabled: boolean) => {
     if (!inactiveClickable) {
       self.refs[index] && self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
     }
   }
 
-  const setRef = (ref, index) => {
+  const setRef = (ref: View | null, index: number) => {
     self.refs[index] = ref
     if (ref && index !== self.index) {
       setPointerEvents(index, false)
@@ -172,7 +174,7 @@ export const Carousel = memo((props: CarouselProps) => {
 
   const stopAutoPlay = useCallback(() => {
     clearInterval(self.autoPlayTimer)
-    self.autoPlayTimer = null
+    self.autoPlayTimer = undefined
   }, [self])
 
   const runAutoPlay = useCallback(() => {
@@ -201,7 +203,7 @@ export const Carousel = memo((props: CarouselProps) => {
     }
   })
 
-  const onHandlerStateChange = useCallback((e) => {
+  const onHandlerStateChange = useCallback((e: ObjectType) => {
     const { nativeEvent: { velocityX = 0, translationX = 0, state = State.UNDETERMINED } } = e
 
     self.isMoving = true
@@ -226,25 +228,15 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [self, carouselData.length, itemWidth, resetAutoPlay, setIndex, runAnimation])
 
   return (
-    <View style={[{ width, overflow: 'hidden' }, style]}>
+    <View style={[styles.Container, { width}, style]}>
       <PanGestureHandler
         activeOffsetX={[-10, 10]}
         activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
         onGestureEvent={self.onGestureEvent}
         onHandlerStateChange={onHandlerStateChange}
-        maxPointers={1}
+        maxPointers={disableScroll ? 0 : 1}
       >
-        <Animated.View style={[
-          {
-            width: carouselData.length * itemWidth,
-            flexDirection: 'row',
-          },
-          contentContainerStyle,
-          {
-            transform: [
-              { translateX },
-            ],
-          }]}>
+        <Animated.View style={[styles.SubContainer, { width: carouselData.length * itemWidth }, contentContainerStyle, { transform: [{ translateX }] }]}>
           {carouselData.map((item, index) => (
             <View
               ref={(ref) => setRef(ref, index)}

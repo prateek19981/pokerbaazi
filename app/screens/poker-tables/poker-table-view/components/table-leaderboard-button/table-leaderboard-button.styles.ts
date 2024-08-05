@@ -1,62 +1,189 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
-
-import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { colors, fonts } from '@theme'
+import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
+const RANK_RING_SIZE = 49 * Device.tableScale
+const BUTTON_SIDE_MARGIN = 4 * Device.tableScale
+export const TABLE_LEADERBOARD_BUTTON_SIZE = 40 * Device.tableScale
+export const UP_DOWN_ARROW_HEIGHT = 150 * Device.tableScale
 export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
-export const LEADERBOARD_IMAGE_SIZE = 20 * Device.tableScale
-export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (8 * Device.tableScale)
+export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (13 * Device.tableScale)
 
 export const styles = StyleSheet.create({
+
   TableLeaderboardButton: {
-    height: LEADERBOARD_ICON_SIZE,
-    width: LEADERBOARD_ICON_SIZE,
+    height: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
     top: LEADERBOARD_ICON_POSITION,
-    right: 10,
+    right: BUTTON_SIDE_MARGIN,
     zIndex: Z_INDEX_BLOCKS.TOP_UP,
   } as ViewStyle,
 
-  LeaderboardIcon: {
-    height: LEADERBOARD_IMAGE_SIZE,
-    width: LEADERBOARD_IMAGE_SIZE,
-    zIndex: 1
-  } as ImageStyle,
-
-  CircleProgress: {
-    position: 'absolute',
-    top: 0,
-    backgroundColor: colors.palette.black18,
-    borderRadius: LEADERBOARD_ICON_SIZE / 2,
-    zIndex: -1
+  CircleProgressContainer: {
+    zIndex: 2
   } as ViewStyle,
 
-  TimeContainer: {
+  NudgeContainer: {
     position: 'absolute',
-    right: 35,
+    right: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: -2,
-    opacity: 0,
+    paddingVertical: 2,
+    zIndex: 0,
+    opacity: 1,
+    bottom: 0,
   } as ViewStyle,
 
   TimeInnerContainer: {
-    paddingEnd: 10,
-    alignItems:'center',
-    paddingVertical: 5,
+    height: TABLE_LEADERBOARD_BUTTON_SIZE - 2,
+    paddingLeft: 12,
+    paddingRight: 10,
+    marginTop: 10,
     alignSelf: 'stretch',
+    borderTopLeftRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 2,
+    borderBottomLeftRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 2,
+    borderTopRightRadius: 7,
+    borderBottomRightRadius: 7,
+    justifyContent:'center'
   } as ViewStyle,
 
   TimeText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 10,
+  } as TextStyle,
+
+  TimeTextSecondary: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 12,
+    fontWeight: 'bold',
     textTransform: 'uppercase'
-  } as TextStyle
+  } as TextStyle,
+
+  WinnerContainer: {
+    position: 'absolute',
+    zIndex: 6
+  } as ViewStyle,
+
+  WinnerRankText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    fontWeight: 'bold',
+    textTransform: 'uppercase'
+  } as TextStyle,
+
+  WinnerRankImage: {
+    position: 'absolute',
+    height: RANK_RING_SIZE,
+    width: RANK_RING_SIZE,
+    zIndex: 6,
+    top: -10,
+    right: -5
+  } as ImageStyle,
+
+  LeaderboardContainer: {
+    height: TABLE_LEADERBOARD_BUTTON_SIZE - 2,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE - 2,
+    position: 'absolute',
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 4
+  } as ViewStyle,
+
+  LeaderboardEmptyContainer: {
+    position: 'absolute',
+    zIndex: 1,
+  } as ViewStyle,
+
+  LeaderboardGlowingContainer: {
+    position: 'absolute',
+    zIndex: 3,
+    borderRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 1.9,
+  } as ViewStyle,
+
+  RankGlowImage: {
+    height: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE,
+  } as ImageStyle,
+
+  LeaderboardEmptyIcon: {
+    height: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE,
+  } as ImageStyle,
+
+  StarContainer: {
+    position: 'absolute',
+    zIndex: 2,
+  } as ViewStyle,
+
+  StarImage: {
+    height:20,
+    width: 20
+  } as ImageStyle,
+
+  LeaderboardIcon: {
+    position: 'absolute',
+    bottom: 8 * Device.tableScale,
+  } as ViewStyle,
+
+  RankPodium: {
+    height: 14,
+    width: 20,
+  } as ImageStyle,
+
+  RankBackgroundContainer: {
+    position: 'absolute',
+    top: 26 * Device.tableScale,
+    zIndex: 5,
+  } as ViewStyle,
+
+  RankBackground: {
+    height: 24 * Device.tableScale,
+    width: 35 * Device.tableScale,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
+
+  RankText: {
+    color: colors.palette.white,
+    fontSize: 9,
+    fontWeight: '600',
+    paddingLeft: 2
+  } as TextStyle,
+
+  UpwardArrows: {
+    position: 'absolute',
+    top: UP_DOWN_ARROW_HEIGHT / 4,
+    zIndex: 5
+  } as ViewStyle,
+
+  DownwardArrows: {
+    position: 'absolute',
+    top: -UP_DOWN_ARROW_HEIGHT - TABLE_LEADERBOARD_BUTTON_SIZE / 3,
+    zIndex: 5
+  } as ViewStyle,
+
+  UpDownArrows:{
+    height: UP_DOWN_ARROW_HEIGHT,
+    width: 25,
+  } as ImageStyle,
+
+  UpdatedRank: {
+    position: 'absolute',
+    color: colors.palette.white,
+    fontSize: 12,
+    fontWeight: 'bold',
+  } as TextStyle,
+
+  OverflowHidden: {
+    overflow: 'hidden',
+  } as ViewStyle,
 
 })

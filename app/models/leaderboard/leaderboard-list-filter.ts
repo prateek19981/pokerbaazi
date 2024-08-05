@@ -47,9 +47,9 @@ const sortComparator = (item1, item2) => {
   } else if (item1.isActive) {
     let difference = 0
 
-    if ('score' in item2.userData) {
+    if (item2.userData?.score) {
       difference = item2.userData.score - item1.userData.score
-    } else if ('coins' in item2.userData) {
+    } else if (item2.userData?.coins) {
       difference = item2.userData.coins - item1.userData.coins
     }
 
@@ -128,15 +128,13 @@ export const LeaderboardListFilterModel = types
     },
 
     getActivePromotion(promotionData) {
-      const getActiveIndex = promotionData?.findIndex((promotions) => {
+      return promotionData?.findIndex((promotions) => {
         const { promotionStartDate, promotionEndDate } = promotions
         const currentDate = getDateInUTC(new Date())
         const startDate = getDateInUTC(new Date(promotionStartDate))
         const endDate = getDateInUTC(new Date(promotionEndDate))
         return checkDateInBetween(startDate, endDate, currentDate)
       })
-
-      return getActiveIndex
     },
   }))
   .views((self) => ({

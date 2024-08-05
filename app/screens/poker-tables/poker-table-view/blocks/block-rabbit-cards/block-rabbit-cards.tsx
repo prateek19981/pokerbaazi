@@ -1,27 +1,18 @@
-import { colors } from '@theme'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, {
-  Extrapolation,
-  interpolate,
-  runOnJS,
-  SharedValue,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withTiming
-} from 'react-native-reanimated'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new.ts'
-import { styles } from './block-rabbit-cards.styles'
-import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { View } from 'react-native'
+import Animated, { Extrapolation, interpolate, runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
+
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
-import { useStores } from '@models'
+import { AppHaptics,Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
+import { colors } from '@theme'
+import { PokerTableType, useStores } from '@models'
+
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { getGameListType } from '../../../../../utils/game'
-import { View } from 'react-native'
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
-import { Device } from '@baazi-games/rn-utils-device'
-import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
+
+import { styles } from './block-rabbit-cards.styles'
 
 interface RabbitCardRef {
   flipCard: () => Promise<boolean | undefined>
@@ -109,7 +100,7 @@ export interface BlockRabbitCardsRef {
 
 interface BlockRabbitCardsProps {
   ref: Ref<BlockRabbitCardsRef>
-  table: PokerTableViewNew
+  table: PokerTableType
 }
 
 interface RabbitData {

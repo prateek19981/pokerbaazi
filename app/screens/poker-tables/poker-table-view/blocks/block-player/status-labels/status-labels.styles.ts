@@ -77,9 +77,10 @@ export const styles = StyleSheet.create({
 
   Blackout: {
     position: 'absolute',
-    width: PLAYER_WIDTH,
-    height: PLAYER_HEIGHT,
+    width: PLAYER_WIDTH + 1,
+    height: PLAYER_HEIGHT + 1,
     opacity: 0.5,
+    top: -6
   },
 
   BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 33 },

@@ -1,33 +1,31 @@
+import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 
 import { AnimationType, CustomImage, CustomPressable, CustomText, SwipeModal } from '@components'
-import { colors } from '@theme'
-
-import { styles } from './poker-modal-close-tutorial.styles'
-import { observer } from 'mobx-react-lite'
-import { translate } from '@translate'
 import { delay, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { LearningVideos } from './components/learning-videos'
-import { useStores } from '@models'
-import { CommonActions, useNavigation } from '@react-navigation/native'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { translate } from '@translate'
+import { colors } from '@theme'
+import { useStores, PokerTableType} from '@models'
 import { LOBBY_ID } from '@constants'
 
+import { styles } from './poker-modal-close-tutorial.styles'
+import { LearningVideos } from './components/learning-videos'
+
 interface PokerModalCloseTutorialProps {
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
 }
 
-export const PokerModalCloseTutorial = observer(
-  forwardRef((props: PokerModalCloseTutorialProps, ref) => {
+export const PokerModalCloseTutorial = observer(forwardRef((_props: PokerModalCloseTutorialProps, ref) => {
     const store = useStores()
     const navigation = useNavigation()
 
-    const closeTutorialRef = useRef(null)
+    const closeTutorialRef = useRef<SwipeModalRef>(null)
     const videoRef = useRef(null)
 
-    const goBack = useRef((navigateToHome) => {
+    const goBack = useRef((navigateToHome: boolean) => {
       if (navigateToHome) {
         navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
         navigation.navigate('LobbyNavigator')
@@ -65,7 +63,7 @@ export const PokerModalCloseTutorial = observer(
     }).current
 
     const closeTutorial = useRef(async (navigateToHome = true) => {
-      const tableToExit = store.PokerTables.openTables?.find(table => table.lobbyId === LOBBY_ID.TUTORIAL)
+      const tableToExit = store.PokerTables.openTables?.find((table: PokerTableType) => table.lobbyId === LOBBY_ID.TUTORIAL)
       store.AppStateStore.setTutorialCompleted(false)
       store.AppStateStore.setTutorialMiniJourneyEvent('')
 

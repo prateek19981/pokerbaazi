@@ -1,7 +1,6 @@
 import React, { useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 import {
@@ -37,7 +36,7 @@ import {
   PokerModalWinnerPopup,
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { GameVariants } from '@constants'
 
 interface Blocks {
@@ -46,7 +45,7 @@ interface Blocks {
   setData: (...args) => void
 }
 
-export const useGameModals = function(table: PokerTableView, sharedComponents?: SharedComponentsRef, handleJoinSimilarTable?: FunctionType) {
+export const useGameModals = function(table: PokerTableType, sharedComponents?: SharedComponentsRef, handleJoinSimilarTable?: FunctionType) {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
   const { showDebugInfo } = store.DebuggerStore
@@ -157,7 +156,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
-      
+
       {/* Modal for offloading chips */}
       {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}
     </>

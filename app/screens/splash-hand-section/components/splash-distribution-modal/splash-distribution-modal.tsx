@@ -61,7 +61,7 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
                  <CustomView style={styles.UserNameIconContainer}>
                    <CustomView style={styles.UserIconContainer}>
                      <IconAvatar
-                       icon={getAvatarIcon(parseInt(item?.avatarImg), store)}
+                       icon={getAvatarIcon(parseInt(item?.avatarImg))}
                        showRing={true}
                        style={styles.AvatarIcon}
                        activeAvatar={item?.activeAvatar}

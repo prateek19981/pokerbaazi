@@ -113,6 +113,7 @@ export const AllImages = [
   'image_ofc_button_cross',
   'image_ofc_button_tick',
   'image_ofc_rewards',
+  'image_leaderboard_star',
   'ofc_game_card_regular',
   'ofc_game_card_progressive',
   'ofc_game_card_ultimate',
@@ -247,13 +248,31 @@ export const AllImages = [
 
   //RAF
   'image_raf_info_banner',
+  'reverted_image',
 
-  // MTR
-  'image_first_rank',
-  'image_second_rank',
-  'image_third_rank',
-  'instant_withdraw_rounded_background',
-  'pineapple_blue',
+  //   Leaderboard
+  'leaderboard_round',
+  'hexagon_black',
+  'leaderboard_winner_round',
+  'leaderboard_background_1',
+  'leaderboard_background_2',
+  'leaderboard_background_3',
+  'leaderboard_background_4',
+  'ring_rank_1',
+  'ring_rank_2',
+  'ring_rank_3',
+  'ring_rank_4',
+  'text_congratulations',
+  'avatar_ring_rank_1',
+
+  'rupee_coin_round_gradient',
+  'notes_three',
+  'left_quotes',
+  'cross_white_grey',
+  'coins_two_background',
+  'trophy_star_background',
+  'podium_star'
+
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -288,27 +307,19 @@ const getImageResource = (key: ImageType) => {
     case 'verified_green': return getSource(require('./others/verified-green.webp'))
 
     // Poker Table
-    case 'table_switch_active':
-      return getSource(require('./poker-table/table-switch-active.webp'))
-    case 'table_switch_active_ofc':
-      return getSource(require('./poker-table/table-switch-active-ofc.webp'))
-    case 'table_switch_normal':
-      return getSource(require('./poker-table/table-switch-normal.webp'))
-    case 'table_switch_normal_ofc':
-      return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
-    case 'table_switch_normal_splash':
-      return getSource(require('./poker-table/table-switch-splash.webp'))
-    case 'table_switch_active_splash':
-      return getSource(require('./poker-table/table-switch-active-splash.webp'))
-
+    case 'table_switch_active':return getSource(require('./poker-table/table-switch-active.webp'))
+    case 'table_switch_active_ofc': return getSource(require('./poker-table/table-switch-active-ofc.webp'))
+    case 'table_switch_normal': return getSource(require('./poker-table/table-switch-normal.webp'))
+    case 'table_switch_normal_ofc':return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
+    case 'table_switch_normal_splash':return getSource(require('./poker-table/table-switch-splash.webp'))
+    case 'table_switch_active_splash':return getSource(require('./poker-table/table-switch-active-splash.webp'))
 
     case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
     case 'splash_pot_icon': return getSource(require('./splash-the-pot/splash-pot-icon.webp'))
     case 'splash_pot': return getSource(require('./splash-the-pot/splash-pot.webp'))
     case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
     case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
-
-    case 'outs_drawing_dead_icon': return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
+    case 'outs_drawing_dead_icon':return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
     case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
     case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
     case 'ofc_cell_badge_ready': return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
@@ -339,31 +350,31 @@ const getImageResource = (key: ImageType) => {
     case 'image_ofc_vip': return getSource(require('./ofc/ofc-vip.webp'))
     case 'image_ofc_right_arrow': return getSource(require('./ofc/right-arrow.webp'))
     case 'image_cards_hand_history_ofp': return getSource(require('./ofc/cards.webp'))
-    case 'image_cash_money_rupee': return getSource(require('./ofc/cash-money-rupee.webp'))
-    case 'progress_value_bg': return getSource(require('./ofc/progress-value-bg.webp'))
-    case 'ofc_expiry_time_bg': return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
-    case 'chevron_left': return getSource(require('./ofc/chevron-left.webp'))
-    case 'currency': return getSource(require('./ofc/currency.webp'))
-    case 'info': return getSource(require('./ofc/info.webp'))
-    case 'lock': return getSource(require('./ofc/lock.webp'))
-    case 'money_med': return getSource(require('./ofc/money-med.webp'))
-    case 'coin_balance': return getSource(require('./ofc/coin-balance.webp'))
-    case 'no_data': return getSource(require('./ofc/no-data.webp'))
-    case 'money_light_icon': return getSource(require('./ofc/money-light-icon.webp'))
-    case 'money_double': return getSource(require('./ofc/money-double.webp'))
-    case 'cash_money': return getSource(require('./ofc/cash-money.webp'))
-    case 'note': return getSource(require('./ofc/money.webp'))
-    case 'stars': return getSource(require('./ofc/stars.webp'))
-    case 'sparkling': return getSource(require('./ofc/sparkling.webp'))
-    case 'stopwatch': return getSource(require('./ofc/stopwatch.webp'))
-    case 'upgraded': return getSource(require('./ofc/upgraded.webp'))
-    case 'blinds_icon': return getSource(require('./ofc/blinds_icon.webp'))
+    case 'image_cash_money_rupee':return getSource(require('./ofc/cash-money-rupee.webp'))
+    case 'progress_value_bg':return getSource(require('./ofc/progress-value-bg.webp'))
+    case 'ofc_expiry_time_bg':return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
+    case 'chevron_left':return getSource(require('./ofc/chevron-left.webp'))
+    case 'currency':return getSource(require('./ofc/currency.webp'))
+    case 'info':return getSource(require('./ofc/info.webp'))
+    case 'lock':return getSource(require('./ofc/lock.webp'))
+    case 'money_med':return getSource(require('./ofc/money-med.webp'))
+    case 'coin_balance':return getSource(require('./ofc/coin-balance.webp'))
+    case 'no_data':return getSource(require('./ofc/no-data.webp'))
+    case 'money_light_icon':return getSource(require('./ofc/money-light-icon.webp'))
+    case 'money_double':return getSource(require('./ofc/money-double.webp'))
+    case 'cash_money':return getSource(require('./ofc/cash-money.webp'))
+    case 'note':return getSource(require('./ofc/money.webp'))
+    case 'stars':return getSource(require('./ofc/stars.webp'))
+    case 'sparkling':return getSource(require('./ofc/sparkling.webp'))
+    case 'stopwatch':return getSource(require('./ofc/stopwatch.webp'))
+    case 'upgraded':return getSource(require('./ofc/upgraded.webp'))
+    case 'blinds_icon':return getSource(require('./ofc/blinds_icon.webp'))
 
     // Legacy User Mobile Mandate
-    case 'login_infographic_bg': return getSource(require('./others/login-infographic-bg.webp'))
-    case 'login_infographic_left': return getSource(require('./others/login-infographic-left.webp'))
-    case 'login_infographic_right': return getSource(require('./others/login-infographic-right.webp'))
-    case 'mobile_otp_infographic': return getSource(require('./others/mobile-otp-infographic.webp'))
+    case 'login_infographic_bg':return getSource(require('./others/login-infographic-bg.webp'))
+    case 'login_infographic_left':return getSource(require('./others/login-infographic-left.webp'))
+    case 'login_infographic_right':return getSource(require('./others/login-infographic-right.webp'))
+    case 'mobile_otp_infographic':return getSource(require('./others/mobile-otp-infographic.webp'))
     case 'pineapple': return getSource(require("./ofc/pineapple.webp"))
     case 'ofp_reward_block': return getSource(require("./ofc/ofp-rewards-block.webp"))
     case 'arrow_send': return getSource(require("./ofc/send.webp"))
@@ -507,6 +518,28 @@ const getImageResource = (key: ImageType) => {
     case 'image_third_rank': return getSource(require('./cashier/third-rank.webp'))
     case 'instant_withdraw_rounded_background': return getSource(require('./others/instant-withdraw-rounded-background.webp'))
     case 'pineapple_blue': return getSource(require('./ofc/pineapple-blue.webp'))
+
+    case 'leaderboard_round': return getSource(require('./leaderboard/leaderboard-round.webp'))
+    case 'hexagon_black': return getSource(require('./leaderboard/hexagon-black.webp'))
+    case 'leaderboard_winner_round': return getSource(require('./leaderboard/leaderboard-winner-round.webp'))
+    case 'leaderboard_background_1': return getSource(require('./leaderboard/background-1.webp'))
+    case 'leaderboard_background_2': return getSource(require('./leaderboard/background-2.webp'))
+    case 'leaderboard_background_3': return getSource(require('./leaderboard/background-3.webp'))
+    case 'leaderboard_background_4': return getSource(require('./leaderboard/background-4.webp'))
+    case 'ring_rank_1': return getSource(require('./leaderboard/ring-rank-1.webp'))
+    case 'ring_rank_2': return getSource(require('./leaderboard/ring-rank-2.webp'))
+    case 'ring_rank_3': return getSource(require('./leaderboard/ring-rank-3.webp'))
+    case 'ring_rank_4': return getSource(require('./leaderboard/ring-rank-4.webp'))
+    case 'text_congratulations': return getSource(require('./leaderboard/text-congratulations.webp'))
+    case 'avatar_ring_rank_1': return getSource(require('./common/avatar-ring-rank-1.webp'))
+
+    case 'rupee_coin_round_gradient': return getSource(require('./common/rupee-coin-round_gradient.webp'))
+    case 'notes_three': return getSource(require('./common/notes-three.webp'))
+    case 'left_quotes': return getSource(require('./common/left-quotes.webp'))
+    case 'cross_white_grey': return getSource(require('./common/cross-white-grey.webp'))
+    case 'coins_two_background': return getSource(require('./common/coins-two-background.webp'))
+    case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
+    case 'podium_star': return getSource(require('./common/podium-star.webp'))
 
     default: return null
   }

@@ -1,29 +1,17 @@
-import { Lotties } from '@assets'
-import { Device } from '@baazi-games/rn-utils-device'
-import { useIsFocused } from '@react-navigation/native'
-import { CustomFastText, CustomLottieView, CustomLottieViewRef, CustomReanimatedFastText, ReanimatedSlots } from '@components'
-import { config } from '@config'
-import { StoreRef } from '@models'
-import { ErrorHandler } from '@services'
-import { colors } from '@theme'
-import { addCommasToNumber, AppHaptics, AudioPlayer, SoundType } from '@utils'
 import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-import Reanimated, {
-  FadeInUp,
-  interpolate,
-  interpolateColor,
-  runOnJS,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withSpring,
-  withTiming,
-  ZoomIn
-} from 'react-native-reanimated'
+import Reanimated, { FadeInUp, interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming, ZoomIn } from 'react-native-reanimated'
+import { useIsFocused } from '@react-navigation/native'
+
+import { CustomFastText, CustomLottieView, CustomLottieViewRef, CustomReanimatedFastText, ReanimatedSlots } from '@components'
+import { addCommasToNumber, AppHaptics, AudioPlayer, Device, SoundType } from '@utils'
+import { Lotties } from '@assets'
+import { config } from '@config'
+import { PokerTableType, StoreRef } from '@models'
+import { ErrorHandler } from '@services'
+import { colors } from '@theme'
 
 import { TimelineConstants } from '../../'
-import { PokerTableViewNew } from '../../../../../../../models/poker-tables/poker-table-view-new'
 import { ISplashData } from '../splash-animation/splash-animation.props'
 import { LOTTIE_SCREEN_RATIO, styles } from './splash-the-pot-animation-lottie.styles'
 
@@ -32,7 +20,7 @@ export interface SplashThePotAnimationLottieRef {
 }
 
 export interface SplashThePotAnimationLottieProps {
-  table: PokerTableViewNew
+  table: PokerTableType
   splashData: ISplashData
   onSplashAnimationStarted: () => void
   onAnimationFinished: () => void

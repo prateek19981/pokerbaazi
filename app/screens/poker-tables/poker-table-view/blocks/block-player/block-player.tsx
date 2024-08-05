@@ -33,6 +33,7 @@ export interface BlockPlayerRef {
   setBalance: (value: string) => void
   setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => void
   setLbRank: (lbRank: number) => void
+  getLbRank: () => number
   getVisibility: () => boolean | undefined
   setVisibility: (value: boolean) => void
   flip: (animate?: boolean) => void
@@ -114,6 +115,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     setLbRank: (lbRank: number) => {
       playerSeatRef.current?.setLbRank(lbRank)
       statusRef.current?.setLbRank(lbRank)
+    },
+
+    getLbRank: () => {
+      return playerSeatRef.current?.getLbRank() || 0
     },
 
     getVisibility: () => {

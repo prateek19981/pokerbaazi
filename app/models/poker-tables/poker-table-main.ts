@@ -39,7 +39,7 @@ export interface CashierBalanceResponse {
   practiceBalance: number | undefined;
 }
 
-type TableType = PokerTableViewNew | PokerTableView
+export type PokerTableType = PokerTableViewNew | PokerTableView
 
 export enum SETTINGS_OPTIONS {
   showHandStrength,
@@ -196,7 +196,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
       if (reconnectSwitchTables) return
 
-      const openTableIds = userJoinedTables?.filter((table: TableType) => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
+      const openTableIds = userJoinedTables?.filter((table: PokerTableType) => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
       if (openTableIds?.length) {
         GameLobbyUtils.navigateToTableNavigator(openTableIds)
       }
@@ -214,14 +214,14 @@ const pokerTableMainActions = (self: ObjectType) => ({
     // Check if table instance already exists
     try {
       tableInfo.id = String(tableInfo.id)
-      const sameTable = self.openTables.find((table: TableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+      const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
       if (sameTable) return sameTable
 
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
 
-      let table: TableType
+      let table: PokerTableType
       if (tableInfo.showTutorial) {
         table = PokerTableViewTutorialModel.create(tableInfo)
       }
@@ -245,7 +245,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     const lobbyConnector = self.activeTable.isOFC ? Environment.lobbyConnectorOFC : Environment.lobbyConnector
     const tableInfo = yield lobbyConnector?.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
-    const sameTable = self.openTables.find((table: TableType) => {
+    const sameTable = self.openTables.find((table: PokerTableType) => {
       return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
     })
     if (sameTable) return null
@@ -287,7 +287,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
   }),
 
   clearNotReadyTables: function() {
-    self.openTables.forEach((table: TableType) => {
+    self.openTables.forEach((table: PokerTableType) => {
       if (!table.isReady) self.removeTable(table)
     })
   },
@@ -296,20 +296,20 @@ const pokerTableMainActions = (self: ObjectType) => ({
     if (self.openTables.length) {
       self.setActiveTable(null)
       if (quitTable) {
-        yield Promise.all(self.openTables.map((table: TableType) => table.exit()))
+        yield Promise.all(self.openTables.map((table: PokerTableType) => table.exit()))
       }
-      self.openTables.forEach((table: TableType) => detach(table))
-      self.openTables.forEach((table: TableType) => table.setWillDestroy(true))
+      self.openTables.forEach((table: PokerTableType) => detach(table))
+      self.openTables.forEach((table: PokerTableType) => table.setWillDestroy(true))
     }
     return null
   }),
 
-  getNextActiveTable: (currentlyActiveTable: TableType) => {
+  getNextActiveTable: (currentlyActiveTable: PokerTableType) => {
     if (self.openTables.length === 1) {
       return null
     }
 
-    const oldActiveTableIndex = self.openTables.findIndex((table: TableType) => table === currentlyActiveTable)
+    const oldActiveTableIndex = self.openTables.findIndex((table: PokerTableType) => table === currentlyActiveTable)
     // Flash table can auto exit, so exiting table might not be an active table
     if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
       return self.activeTable
@@ -318,10 +318,10 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return self.openTables[newActiveTableIndex] ?? null
   },
 
-  setActiveTable: (table: TableType) => {
+  setActiveTable: (table: PokerTableType) => {
     if (self.activeTable !== table) {
       self.activeTable = table || undefined
-      self.openTables.forEach((table: TableType) => table.setForceActive(false))
+      self.openTables.forEach((table: PokerTableType) => table.setForceActive(false))
     }
   },
 
@@ -342,19 +342,19 @@ const pokerTableMainActions = (self: ObjectType) => ({
   },
 
   reconnectTables: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && !table.isOFC && table.reconnectTable())
+    self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && !table.isOFC && table.reconnectTable())
   },
 
   reconnectTablesOFC: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.isOFC && table.reconnectTable())
+    self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.reconnectTable())
   },
 
   disconnectTables: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && !table.isOFC && table.setConnectStatus(-1))
+    self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && !table.isOFC && table.setConnectStatus(-1))
   },
 
   disconnectTablesOFC: () => {
-    self.openTables.forEach((table: TableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
+    self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
   },
 
 })
@@ -370,25 +370,18 @@ const pokerTableMainViews = (self: ObjectType) => ({
   // - true, true, true => false (invalidate state + reactive update isReady)
   //
   get openTablesRoomIds() {
-    return self.openTables.map((table: TableType) => table.roomId)
+    return self.openTables.map((table: PokerTableType) => table.roomId)
   },
 
   get openTablesConfigIds() {
-    return self.openTables?.filter((table: TableType) => table.blocksReady).map((table: TableType) => table?.configId || table?.roomId || -1) || []
+    return self.openTables?.filter((table: PokerTableType) => table.blocksReady).map((table: PokerTableType) => table?.configId || table?.roomId || -1) || []
   },
 
   get isReady() {
-    // let result = true
-    // self.openTables.forEach((table: any) => {
-    //   result = result && table.isReady
-    // })
-    // return result
 
-    if (!self.openTables.length) {
-      return false
-    }
+    if (!self.openTables.length) return false
 
-    return !self.openTables.map((table: TableType) => table.isReady).includes(false)
+    return !self.openTables.find((table: PokerTableType) => !table.isReady)
   },
 
   get blocksReady() {
@@ -482,6 +475,14 @@ const pokerTableMainViews = (self: ObjectType) => ({
   get isTutorialActive() {
     return !!self.openTables.find((table: PokerTableView) => table.isTutorial)
   },
+
+  get isLeaderboardTableOpen() {
+    return !!self.openTables.find((table: PokerTableView) => table.isLeaderboardEnabled)
+  },
+
+  get isOFCTableOpen() {
+    return !!self.openTables.find((table: PokerTableView) => table.lobbyId === LOBBY_ID.OPEN_FACE)
+  },
 })
 
 const pokerTableMainProps = {
@@ -565,9 +566,9 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions, buyInPreferences)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
-      self.openTables.forEach((table: TableType) => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide', null))
+      self.openTables.forEach((table: PokerTableType) => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide', null))
     } else {
-      self.openTables.forEach((table: TableType) => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
+      self.openTables.forEach((table: PokerTableType) => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
     }
   }),
 
@@ -610,7 +611,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
-    self.openTables.forEach((table:TableType) => {
+    self.openTables.forEach((table:PokerTableType) => {
       table.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
     })
   },
@@ -849,7 +850,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
     }
     const notesAPIenabled = gameType ? notesConfig[gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
     if (!notesAPIenabled) {
-      self.openTables.forEach(table => table.c?.getPlayerNotes())
+      self.openTables.forEach((table: PokerTableType) => table.c?.getPlayerNotes())
     } else {
       const filteredUserIds = force ? userIds : userIds.filter(userId => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId && userId !== 0)
       if (filteredUserIds.length) {
@@ -860,7 +861,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
       }
     }
     userIds.forEach(userId => {
-      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, notesAPIenabled: true }))
+      self.openTables.forEach((table: PokerTableType) => table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, notesAPIenabled: true }))
     })
     return self.playerNotes
   }),
@@ -877,7 +878,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
         color: response.msg.color,
         message: response.msg.note
       }
-      self.openTables.forEach(table => {
+      self.openTables.forEach((table: PokerTableType) => {
         table.c?.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: playerNote })
         table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, userNotes: playerNote, notesAPIenabled: true })
       })

@@ -83,6 +83,7 @@ import InfoIcon from './info.svg'
 import Search from './search.svg'
 import CashIcon from './cash.svg'
 import CoinIcon from './coin.svg'
+import CoinPlain from './coin-plain.svg'
 import GreenCouponTag from './green-coupon-tag.svg'
 import OrangeCouponTag from './orange-coupon-tag.svg'
 import CoinsAccumulated from './coins-accumulated.svg'
@@ -199,6 +200,7 @@ export const SVGS = {
   TdsCertificate,
   CashIcon,
   CoinIcon,
+  CoinPlain,
   GreenCouponTag,
   OrangeCouponTag,
   CoinsAccumulated,

@@ -1,16 +1,18 @@
-import { CircularProgress, CustomImageBackground, CustomText, CustomTextInput } from '@components'
-import { colors } from '@theme'
-import { images } from '@utils'
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+
+import { CircularProgress, CustomImageBackground, CustomText, CustomTextInput } from '@components'
+import { PokerTableType } from '@models'
+import { colors } from '@theme'
+import { images } from '@utils'
+
 import { ActionButtonImage } from '../poker-modal-player-action/components'
+
 import { styles } from './poker-modal-ev-chop-action.styles'
 
 export interface PokerModalEVChopActionProps {
-  ref: Ref<{ show: (arg1) => void, hide: () => void }>
-  table: PokerTableView | PokerTableViewNew
+  ref: Ref<{ show: (arg1: ObjectType) => void, hide: () => void }>
+  table: PokerTableType
 }
 
 export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopActionProps> = memo(forwardRef((props, ref) => {
@@ -31,7 +33,7 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
     table.c?.gameEvChopAction(false)
   }, [])
 
-  const show = (data) => {
+  const show = (data: ObjectType) => {
     setVisible(true)
     setData(data)
   }

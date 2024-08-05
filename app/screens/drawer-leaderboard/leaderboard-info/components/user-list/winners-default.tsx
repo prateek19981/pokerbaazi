@@ -32,7 +32,6 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15, borderRadius: size / 2, overflow: 'hidden' } as ViewStyle
   const lottieStyle = { height: size + lottieSize, width: size + lottieSize, position: 'absolute' } as ViewStyle
-  console.log(avatar?.img)
   const userImage = getAvatarIcon(avatar?.img)
   const userActiveAvatar = avatar?.activeAvatar
   const userAvatarExternalImage = avatar?.avatarExternalImage
@@ -93,7 +92,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <CustomImage source={ images['image_sun_rays']} height={200} width={200} style={styles.GlowContainer}/>
         <AvatarInfo
           avatar={topUsers?.rank2}
-          points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
+          points={points + (convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-')}
           isPodium={isPodium}
           winning={topUsers?.rank2?.prize}
           size={40}
@@ -104,7 +103,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
 
         <AvatarInfo
           avatar={topUsers?.rank1}
-          points={points + convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
+          points={points + (convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-')}
           winning={topUsers?.rank1?.prize}
           isPodium={isPodium}
           size={45} // relatively scaled size (44.44), as to lottie size.
@@ -116,7 +115,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
 
         <AvatarInfo
           avatar={topUsers?.rank3}
-          points={points + convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
+          points={points + (convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-')}
           winning={topUsers?.rank3?.prize}
           isPodium={isPodium}
           size={40}

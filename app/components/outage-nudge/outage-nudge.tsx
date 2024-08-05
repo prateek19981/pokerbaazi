@@ -73,7 +73,7 @@ export const OutageNudge = observer(() => {
   useEffect(() => {
     const subscriber = Firestore.getOutageData(setOutageMobileData)
     // Stop listening for updates when no longer required
-    return () => subscriber()
+    return () => subscriber?.()
   }, [])
 
   useEffect(() => {

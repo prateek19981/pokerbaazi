@@ -3,6 +3,7 @@ import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUser
 
 import { ErrorHandler, getPokerStatsKey, TableConnector } from '@services'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
+import { Device } from '@utils'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -51,7 +52,7 @@ const pokerTableInitState = () => ({
   shiftSeatsProgress: 0,
   isTableExiting: false,
   isDetached: false,
-  pingDisconnect: false
+  pingDisconnect: false,
 })
 
 const pokerTableGameState = (self) => ({
@@ -68,6 +69,12 @@ const pokerTableGameState = (self) => ({
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
 
+})
+
+const pokerTableLeaderboardState = () => ({
+  lbCurrentRank : 0,
+  lbWinnerData : null as LeaderboardEventDataType,
+  leaderboardData : null as LeaderboardDataType
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -312,9 +319,9 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setPingDisconnect(value:boolean) {
+  setPingDisconnect(value: boolean) {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
-  }
+  },
 
 })
 
@@ -457,7 +464,28 @@ const pokerTableViews = (self) => ({
 
   get isStackBB() {
     return (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) || (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
-  }
+  },
+
+  get isLeaderboardEnabled() {
+    return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
+  },
+
+})
+
+const pokerTableLeaderboardActions = (self) => ({
+
+  setLbCurrentRank : (value: number) => {
+    self.lbCurrentRank = value
+  },
+
+  setLbWinnerData : (value: LeaderboardEventDataType) => {
+    self.lbWinnerData = value
+  },
+
+  setLeaderboardData : (value: LeaderboardDataType) => {
+    self.leaderboardData = value
+  },
+
 })
 
 export const PokerTableViewModel = types
@@ -468,9 +496,11 @@ export const PokerTableViewModel = types
   .volatile(pokerTableInstances)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
+  .volatile(pokerTableLeaderboardState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableEventActions)
+  .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> { }

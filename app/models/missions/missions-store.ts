@@ -162,7 +162,7 @@ const missionsActions = (self) => ({
   getActiveMissionForTable: (roomId : any, nextMission: boolean, tournamentBuyInAmount: number) => {
     let mission = null
     let active = []
-    const table = self.rootStore.PokerTables?.openTables.find((table) => table?.roomId === roomId)
+    const table = self.rootStore.PokerTables?.openTables?.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
       const { isAllInFold, isZoomGame, gameBigBlind, isSng, isTourney, isFreeRollTourney } = gameState
@@ -182,7 +182,7 @@ const missionsActions = (self) => ({
           isCashGameMissionActive || isSngMissionActive || isTournamentMissionActive)
       })
       Logger.log(`[MISSIONS]: All Missions: \n ${JSON.stringify(missions)}`)
-      Logger.log(`[MISSIONS]: Currently ${active.length} active missions on table with room Id : ${roomId}: \n ${JSON.stringify(active)}`)
+      Logger.log(`[MISSIONS]: Currently ${active?.length} active missions on table with room Id : ${roomId}: \n ${JSON.stringify(active)}`)
       if (active?.length) { /** mission with least target */
         mission = active.reduce(function (prev, curr) {
           return prev.targetValue < curr.targetValue ? prev : curr

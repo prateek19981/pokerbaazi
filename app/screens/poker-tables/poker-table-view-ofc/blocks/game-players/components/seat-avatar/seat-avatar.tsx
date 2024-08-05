@@ -21,10 +21,10 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
   const { avatar = 1 } = props
   const store = useStores()
 
-  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar, store)))
+  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
 
   const setAvatar = useRef((avatarId: number) => {
-    const avatarImage = getAvatarImage(getAvatarIcon(avatarId, store))
+    const avatarImage = getAvatarImage(getAvatarIcon(avatarId))
     setSeatAvatarImage(avatarImage)
   }).current
 

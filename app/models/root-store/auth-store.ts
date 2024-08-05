@@ -29,7 +29,6 @@ import {
   Logger,
   SessionData,
   SfsConnector,
-  updateFirebaseConfig
 } from '@services'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -152,7 +151,6 @@ const authSessionActions = (self: any) => ({
     try {
       // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
       const firebaseIdToken = yield user.getIdToken(true)
-      updateFirebaseConfig()
       yield ApiService.getInstance().setAuthToken(firebaseIdToken, 'checkFirebaseSession')
       if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
       self.userId = Number(user.uid)
@@ -579,6 +577,7 @@ const authSessionActions = (self: any) => ({
     yield self.rootStore.appResetSession()
     yield self.reset(true, true)
     yield signOutFirebase()
+    ApiService.getInstance().setAuthToken('', 'eject')
     self.env.lobbyConnector?.disconnect()
     self.env.lobbyConnectorOFC?.disconnect()
     Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {

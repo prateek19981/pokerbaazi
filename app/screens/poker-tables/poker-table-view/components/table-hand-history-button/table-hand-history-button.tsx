@@ -1,19 +1,18 @@
 import React, { useCallback } from 'react'
 
 import { CustomTouchableOpacity, Icon } from '@components'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS, AppHaptics } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { styles } from './table-hand-history-button.styles'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
 
 interface TableHandHistoryButtonProps {
   sharedComponents : SharedComponentsRef
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryButtonProps> = (props) => {

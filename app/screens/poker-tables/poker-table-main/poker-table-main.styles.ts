@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'absolute',
     top: TABS_BUTTON_POSITION,
-    left: 10,
+    left: 6 * Device.tableScale,
     zIndex: 1,
   },
 
@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'absolute',
     top: Device.tableTabsTop + 2,
-    right: 10,
+    right: 6 * Device.tableScale,
     zIndex: 1,
   },
 

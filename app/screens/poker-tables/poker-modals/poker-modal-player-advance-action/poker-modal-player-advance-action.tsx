@@ -1,17 +1,19 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CheckboxButtonGlow } from '@components'
-
-import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
-import { styles } from './poker-modal-player-advance-action.styles'
+import { PokerTableType } from '@models'
 import { ACTION_ID } from '@services'
-import { ActionButton } from '../poker-modal-player-action/components'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { animateTiming } from '@utils'
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+
+import { ActionButton } from '../poker-modal-player-action/components'
+import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
+
+import { styles } from './poker-modal-player-advance-action.styles'
 
 interface IAdvanceOption {
   key: number
@@ -22,6 +24,12 @@ interface IAdvanceOption {
 
 export interface IAdvanceOptions {
   [key: string]: IAdvanceOption
+}
+
+export interface PokerModalPlayerAdvanceActionProps {
+  ref: Ref<{ show: (arg1) => void, hide: () => void }>
+  table: PokerTableType
+  onCloseModal: () => void
 }
 
 const ADVANCE_OPTIONS: IAdvanceOptions = {

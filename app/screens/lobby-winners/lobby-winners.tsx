@@ -122,7 +122,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                       {item.userName}
                     </CustomText>
                     <View>
-                      <IconAvatar icon={getAvatarIcon(item.image, store)} activeAvatar={item.activeAvatar} avatarExternalImage={item.avatarExternalImage} style={styles.Avatar} />
+                      <IconAvatar icon={getAvatarIcon(item.image)} activeAvatar={item.activeAvatar} avatarExternalImage={item.avatarExternalImage} style={styles.Avatar} />
                     </View>
                   </View>
 

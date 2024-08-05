@@ -17,6 +17,7 @@ import { View } from 'react-native'
 
 interface FloatingRedirectionProps {
   type: 'cash' | 'tournament'
+  navigationType: 'cash' | 'tournament' | 'back'
   goBackRoute?: string
   goBackParams?: any
   isBottomTab?: boolean
@@ -25,15 +26,17 @@ interface FloatingRedirectionProps {
 
 export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const navigation = useNavigation()
-  const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
+  const { type, navigationType,  goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
   const right = useSharedValue(120, true)
   const onPress = () => {
-    if (type === 'cash') {
+    if (navigationType === 'cash') {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute, goBackParams })
-    } else {
+    } else if (type === 'tournament') {
       navigation.navigate('HomeTourney', { goBackRoute, goBackParams })
+    } else {
+      navigation.goBack()
     }
   }
 

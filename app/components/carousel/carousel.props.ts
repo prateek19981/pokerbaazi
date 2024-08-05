@@ -97,4 +97,9 @@ export interface CarouselProps {
    */
   inactiveClickable?: boolean
 
+  /**
+   * Disable scroll
+   */
+  disableScroll?: boolean
+
 }

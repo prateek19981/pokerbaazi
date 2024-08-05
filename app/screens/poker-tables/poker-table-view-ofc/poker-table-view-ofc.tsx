@@ -13,7 +13,7 @@ import { getImage } from '@assets'
 import { Logger } from '@services'
 import { Device } from '@utils'
 
-import { PokerTableViewOFC as PokerTableView } from '../../../models/poker-tables/poker-table-view-ofc'
+import { PokerTableViewOFC as PokerTableOFC } from '../../../models/poker-tables/poker-table-view-ofc'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 import { HandHistoryButtonOFC, RewardsButtonOFC, RulesInfoButtonOFC } from './components'
@@ -42,7 +42,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
   const { tableIndex, sharedComponents, hideAllModals } = props
   const store = useStores()
-  const table: PokerTableView = store.PokerTables.openTables[tableIndex]
+  const table: PokerTableOFC = store.PokerTables.openTables[tableIndex]
 
   const points = useGamePoints(table.numberOfSeats || 3)
 

@@ -51,6 +51,8 @@ export const styles = StyleSheet.create({
   DividerImage: {
     alignSelf: 'center',
     position: 'absolute',
+    height:65,
+    width:62,
     left: 0,
     transform: [{ translateX: -40 }]
   }

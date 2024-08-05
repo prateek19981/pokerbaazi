@@ -1,21 +1,15 @@
+import { PokerTableType } from '@models'
 import React, { forwardRef, useRef, useImperativeHandle, Ref, useState, ForwardedRef, memo } from 'react'
 import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
-import {
-  Device,
-  animateTiming,
-  AsyncQueue,
-  images,
-} from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
+import { Device, animateTiming, AsyncQueue, images, } from '@utils'
 import { colors } from '@theme'
 
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards-tutorial.styles'
 import { CardFanType, CardType, DeckType, getPokerDeckCardFanImage, getPokerDeckCardImage } from '@assets'
@@ -35,14 +29,14 @@ export interface BlockHandStrengthTutorialProps {
   point: AnimatedPoint,
   numberOfCards: number
   visibility?: boolean
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
-export const BlockHandStrengthTutorial: React.FunctionComponent<BlockHandStrengthTutorialProps> = forwardRef((props, ref) => {
+export const BlockHandStrengthTutorial = forwardRef((props: BlockHandStrengthTutorialProps, ref: Ref<BlockHandStrengthTutorialRef>) => {
   const { duration: DURATION, blocksNotInitialized, point, numberOfCards, visibility = false } = props
 
   const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-  const visibilityRef = useRef(!!visibility)
+  const visibilityRef = useRef(visibility)
   const positionX = useSharedValue(0, true)
 
   const percentageColor = useSharedValue<string>(colors.palette.red121, true)
@@ -340,7 +334,7 @@ export interface BlockDealCardsTutorialProps {
   duration: DURATION_TYPE
   points: PlayerPoints
   enableCardFan?: boolean
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
   blocksNotInitialized: Animated.SharedValue<boolean>,
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }

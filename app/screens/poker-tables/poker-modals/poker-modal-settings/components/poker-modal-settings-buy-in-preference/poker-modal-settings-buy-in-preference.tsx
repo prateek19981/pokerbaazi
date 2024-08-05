@@ -1,15 +1,14 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react'
 import { View } from 'react-native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 
 import { BUY_IN_OPTIONS } from '../../../../../../models/poker-tables'
 import { PokerModalSettingsBuyInItem } from '../poker-modal-settings-buy-in-item'
 import { styles } from './poker-modal-settings-buy-in-preference.styles'
-import { PokerTableView } from '../../../../../../models/poker-tables/poker-table-view'
 
 interface PokerModalSettingsBuyInPreferenceProps {
-  activeTable: PokerTableView
+  activeTable: PokerTableType
   sliderWidth: number
   onSettingsUpdated: (data: any) => void
 }

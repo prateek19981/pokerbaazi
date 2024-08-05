@@ -1,22 +1,22 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-
-import { styles } from './poker-modal-game-info.style'
-import { CustomFastText, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
-import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { SnackbarData } from '../../../../models/toaster'
 import Clipboard from '@react-native-clipboard/clipboard'
 
+import { CustomFastText, CustomTouchableOpacity } from '@components'
+import { PokerTableType, useStores } from '@models'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+
+import { SnackbarData } from '../../../../models/toaster'
+
+import { styles } from './poker-modal-game-info.style'
+
 export interface PokerModalGameInfoRef {
-  updateHandId: (string) => void
-  setServerName: (string) => void
+  updateHandId: (handId: string) => void
+  setServerName: (servername: string) => void
 }
 
 export interface PokerModalGameInfoProps {
   ref?: Ref<PokerModalGameInfoRef>
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
 }
 
 const TOASTER_DATA: SnackbarData = {
@@ -37,7 +37,7 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
   const [handId, setHandId] = useState('')
   const [serverLatency, setServerLatency] = useState(0)
 
-  const updateHandId = useCallback((handId) => {
+  const updateHandId = useCallback((handId: string) => {
     setHandId(handId)
   }, [handId])
 
@@ -45,10 +45,8 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
     setServerLatency(Math.ceil(serverLatency))
   }, [serverLatency])
 
-  const setServerName = useCallback((serverName:string) => {
-    if (typeof serverName === 'string') {
-      setServer(serverName)
-    }
+  const setServerName = useCallback((serverName: string) => {
+    setServer(String(serverName))
   }, [server])
 
   useImperativeHandle(ref, () => ({ updateHandId, setServerName, updateServerLatency }))

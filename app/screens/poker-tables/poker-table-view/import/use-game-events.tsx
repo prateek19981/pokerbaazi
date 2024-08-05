@@ -1,26 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { autorun } from 'mobx'
 
-import {
-  AppHaptics,
-  AudioPlayer,
-  convertNumberToCommasKLC,
-  getGameListType,
-  images,
-  PLOTLINE_EVENTS,
-  ReanimatedUtils,
-  SoundType,
-  trackPlotlineEvent
-} from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GAME_TYPE, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, IEquites, Logger } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
@@ -63,7 +51,7 @@ export interface ChipsRef {
   amount: number
 }
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
+export const useGameEvents = (table: PokerTableType, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
 
   const store = useStores()
   const potsRef = useRef<number[]>([])
@@ -408,6 +396,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       await blocks.showHideBlocks(true, true)
       blocks.hidePlaceholder()
     }
+
   }
 
   useEffect(() => {
@@ -683,6 +672,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           blocks.timeExtra?.current?.hidePreflopTimer(false)?.catch(onCatch)
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
         }
+
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
 
@@ -1224,6 +1214,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         statusClean(false, true)
         blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, theme.backCardType, true, params.isShowDown)
       } else if (event === 'table-deal-cards-deal-cards') {
+
+        // Leaderboard winning animation
+        if(table.lbWinnerData && gameState?.showLbWinnerAnimation) {
+          const showLbWinnerAnimation =  ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
+          showLbWinnerAnimation && blocks.leaderboard.current?.showWinnerAnimation(table.lbWinnerData || {})
+        }
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
           if (params.userCards.length) {
@@ -1592,7 +1588,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState?.isDealMaking
         if (isDealMaking) {
-          (table as PokerTableView).c.getDealMakingData(false)
+          table.c.getDealMakingData(false)
         }
       } else if (event === 'table-deal-making-action-show') {
         modals.dealAction?.current?.show()
@@ -1625,6 +1621,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
         table.setTableTabTimer(false)
       } else if (event === 'table-splash-the-pot-show') {
+
         blocks.splashThePot.current?.show(params)
       } else if (event === 'table-splash-the-pot-hide') {
         blocks.splashThePot.current?.hide(params)
@@ -1728,18 +1725,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
         if (!table?.isTourney && !table?.isPracticeTable) {
+          Logger.log("Showing Table Leaderboard Data - ", params)
           blocks.details?.current?.showLeaderboardData(params)
-          if (!gameState?.gameAnonymous && gameState?.userSeats?.length) {
-            gameState.userSeats.forEach(seat => {
-              const player = blocks.player?.current?.getByIndex(seat.seatId)
-              if (player) {
-                const { topFive = [] } = params
-                const topFiveUserOnTable = topFive?.find(topFiveUser => [1, 2, 3].includes(Number(topFiveUser.rank)) && Number(topFiveUser.user_id) === Number(seat.userId))
-                Logger.log(`GOING TO SET AVATAR FRAME WITH RANK ${topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0} - topFiveUserOnTable - ${topFiveUserOnTable} - seat - ${seat} `)
-                player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
-              }
-            })
-          }
         }
       } else if (event === 'table-show-straddle-button') {
         modals.straddle?.current.show()
@@ -1822,6 +1809,25 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)
+      } else if (event === 'table-leaderboard-show-winner-animation') {
+        blocks.leaderboard.current?.showWinnerAnimation(table?.lbWinnerData || {})
+      } else if (event === 'table-player-update-leaderboard-rank') {
+        if (!gameState?.gameAnonymous && gameState?.userSeats?.length) {
+          gameState.userSeats.forEach(seat => {
+            const player = blocks.player?.current?.getByIndex(seat.seatId)
+            if (player) {
+              const topFiveUserOnTable = params.top_five?.find((topFiveUser: ObjectType) => [1, 2, 3].includes(Number(topFiveUser.rank)) && Number(topFiveUser.user_id) === Number(seat.userId))
+              player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
+            }
+          })
+        }
+      } else if (event === 'table-player-current-rank-update') {
+        const player = blocks.player?.current?.getByIndex(params.seatId)
+        player.setLbRank(table.lbCurrentRank || 0)
+      } else if (event === 'table-details-reset-leaderboard-data') {
+        blocks.details.current?.resetLeaderboardData()
+        table.setLbCurrentRank(0)
+        table.setLbWinnerData(null)
       }
     } catch (e) {
       onCatch(e)

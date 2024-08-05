@@ -1,16 +1,21 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
 import { Button, CustomLottieView, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { Device } from '@utils'
 
 import { styles } from './poker-modal-player-action-tutorial.styles'
-import { PokerModalPlayerActionTutorialProps } from './poker-modal-player-action-tutorial.props'
 
 import pointerLottie from './assets/finger-gesture.json'
 import pulseLottie from './assets/pulse.json'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+
+export interface PokerModalPlayerActionTutorialProps {
+  ref?: Ref<{ show: any, hide: any, setData: any }>
+  table: PokerTableType
+  onRaisePress: () => void
+}
 
 export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalPlayerActionTutorialProps> = memo(
   forwardRef((props, ref) => {

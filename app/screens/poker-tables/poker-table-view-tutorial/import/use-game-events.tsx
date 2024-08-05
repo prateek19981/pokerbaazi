@@ -1,15 +1,13 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 import { useCallback, useEffect, useRef } from 'react'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
-import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
+import { GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { config } from '@config'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
 import { autorun } from 'mobx'
@@ -31,7 +29,7 @@ const garbageCollection = () => {
   gcISRun = false
 }
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
+export const useGameEvents = (table: PokerTableType, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
 
   const store = useStores()
   const potsRef = useRef([])
@@ -1250,7 +1248,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const roomId = table.roomId
         const leaveSeatAction = () => {
           try {
-            const table = store.PokerTables.openTables?.find((table) => table.roomId === roomId)
+            const table = store.PokerTables.openTables?.find((table: PokerTableType) => table.roomId === roomId)
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {
@@ -1278,7 +1276,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState?.isDealMaking
         if (isDealMaking) {
-          (table as PokerTableView).c.getDealMakingData(false)
+          table.c.getDealMakingData(false)
         }
       } else if (event === 'table-deal-making-action-show') {
         modals.dealAction?.current?.show()

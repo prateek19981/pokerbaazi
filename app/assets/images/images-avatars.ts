@@ -1,4 +1,5 @@
 import { getSource } from '@baazi-games/rn-utils-images'
+import { StoreRef } from '@models'
 
 export const AllAvatarImages = [
   'none',
@@ -90,9 +91,9 @@ export const getAvatarImage = (key: AvatarImageType) => {
   return AvatarsImageMap[key]
 }
 
-export const getAvatarIcon = (avatarId = 1, store: any = null): AvatarImageType => {
+export const getAvatarIcon = (avatarId = 1): AvatarImageType => {
 
-  const userAvatarConfig = store?.AppStaticConfigStore?.userAvatarConfig
+  const userAvatarConfig = StoreRef.store?.AppStaticConfigStore?.userAvatarConfig
   if (userAvatarConfig?.disabledAvatars) {
     const id = userAvatarConfig.disabledAvatars.find((id: number) => avatarId === Number(id))
     if (id) return 'image_avatar_1'

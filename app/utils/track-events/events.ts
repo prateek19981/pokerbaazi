@@ -316,24 +316,6 @@ export const TRACK_EVENTS = {
   BEGINNER_COMPACT_LIST_ITEM_CLICKED: 'beginner_compact_list_item_clicked',
   APP_LANGUAGE_CHANGED: 'app_language_changed',
 
-  // Personalised target events
-  TARGET_HOME_TILE_CLICKED: 'target_home_tile_clicked',
-  COIN_LEDGER_CLICKED: 'coin_ledger_clicked',
-  CLAIM_MILESTONE_CLICKED: 'claim_milestone_clicked',
-  ELIGIBILITY_CRITERIA_CLICKED: 'eligibility_criteria_clicked',
-  TARGET_MILESTONE_CLAIM_CANCEL_CLICKED: 'milestone_claim_cancel_clicked',
-  TARGET_MILESTONE_CLAIM_CONFIRM_CLICKED: 'milestone_claim_confirm_clicked',
-  CHECK_COINS_EARNED_CLICKED: 'check_coins_earned_clicked',
-  SHOW_TOTAL_WINNINGS_CLICKED: 'show_total_winnings_clicked',
-  TICKET_WINNINGS_CLICKED: 'ticket_winnings_clicked',
-  TARGET_TILE_CLICKED: 'target_tile_clicked',
-  VIEW_ALL_CLAIMS_CLICKED: 'view_all_claims_clicked',
-  TICKET_CLAIMS_CLICKED: 'ticket_claims_clicked',
-  VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
-  EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
-  MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
-  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
-
   SCREEN_VIEWED: 'SCREEN_VIEWED',
 
   // Poker school events
@@ -389,6 +371,12 @@ export const TRACK_EVENTS = {
   MY_LEADERBOARD_WITHDRAW_WINNINGS_CLICKED: 'my_lb_winnings_withdraw_clicked',
   LEADERBOARD_CASH_CLICKED: 'cash_games_leaderboard_button_clicked',
   LEADERBOARD_FILTER_APPLIED: 'leaderboard_filter_applied',
+  LB_LOBBY_CLICKED: 'lb_lobby_clicked',
+  LB_DETAILS_CLICKED: 'lb_details_clicked',
+  LEADERBOARD_RANK_CHANGE: 'lb_rank_delta',
+  LEADERBOARD_NUDGE_VIEWED: 'lb_icon_nudge_viewed',
+  LEADERBOARD_TABLE_NUDGE_VIEWED: 'lb_game_table_nudge_viewed',
+  LEADERBOARD_ITM_SHOW: 'lb_itm_shown',
 
   // PokerTable events
   NOTES_ADDED: 'notes_added',

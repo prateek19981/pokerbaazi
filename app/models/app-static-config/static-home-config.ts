@@ -211,7 +211,7 @@ export const homeConfig = {
       force: true,
       order: 110,
       mainTitle: 'Leaderboards',
-      subTitle: 'Dive into leaderboards and secure big wins',
+      subTitle: 'Keep Going! You are ITM',
       minSessions: 2,
     },
     {

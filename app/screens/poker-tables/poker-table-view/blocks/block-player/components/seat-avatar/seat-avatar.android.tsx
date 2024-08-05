@@ -15,7 +15,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const store = useStores()
 
   const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
-  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar, store)))
+  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
   const lbRankRef = useRef(0)
   const avatarIdRef = useRef(0)
 
@@ -24,15 +24,15 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
       const source = { uri: avatarExternalImage }
       setSeatAvatarImage(source)
     } else {
-      const source = getAvatarImage(getAvatarIcon(avatarId, store))
+      const source = getAvatarImage(getAvatarIcon(avatarId))
       setSeatAvatarImage(source)
       avatarIdRef.current = avatarId
     }
   }).current
 
   const onImageLoadError = () => {
-    // setting up default avatar in case of any imageload error
-    const source = images[getAvatarIcon(1, store)]
+    // setting up default avatar in case of any image load error
+    const source = images[getAvatarIcon(1)]
     setSeatAvatarImage(source)
   }
 

@@ -3,10 +3,9 @@ import { View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, RangeSlider, SliderType } from '@components'
 import { SnackbarStatus, ToasterPriority } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 
 import { styles } from './poker-modal-settings-bet-options.styles'
-import { PokerTableView } from '../../../../../../models/poker-tables/poker-table-view'
 
 const betOptionsConfig = [
   { label: '1/5Pot', value: { numerator: 1, denominator: 5 } },
@@ -24,7 +23,7 @@ const betOptionsConfig = [
 ]
 
 interface PokerModalSettingsBetOptionsProps {
-  activeTable: PokerTableView,
+  activeTable: PokerTableType,
   sliderWidth: number
   onSettingsUpdated : (data: any) => void
 }

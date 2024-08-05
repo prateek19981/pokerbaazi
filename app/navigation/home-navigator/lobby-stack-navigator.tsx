@@ -4,6 +4,7 @@ import { RootStore, useStores } from '@models'
 import React, { useEffect, useMemo, useRef } from 'react'
 import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
+import { LeaderboardCongratulations } from '../../screens/drawer-leaderboard'
 import * as styles from '../app-navigator/app-navigator.styles'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
@@ -136,6 +137,7 @@ const AppModals = observer(() => {
             <ActiveTableBadge/>
             <Screens.LobbyDrawer />
             <UsernameUpdateModal />
+            <LeaderboardCongratulations />
           </>
         ) : null
       }
@@ -236,7 +238,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="LeaderboardUserStats" getComponent={() => Screens.LeaderboardUserStats} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="LeaderboardUserModal" getComponent={() => Screens.LeaderboardUserModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="CashLeaderboardListing" getComponent={() => Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CompleteLeaderboardListing" getComponent={() => Screens.CompleteLeaderboardListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="FTDBonusDetails" getComponent={() => Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyInfo" getComponent={() => Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerUpdateUserAvatar" getComponent={() => Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />

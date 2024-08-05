@@ -1,11 +1,12 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref, Fragment } from 'react'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { animateTiming, delay, Device } from '@utils'
+import { PokerTableType } from '@models'
+
 import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCardTutorial, BlockCardVisibilityAnimationType } from './block-card'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import { animateTiming, delay, Device } from '@utils'
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 import { styles } from './block-open-cards-tutorial.styles'
 
 export interface BlockOpenCardsTutorialRef {
@@ -20,8 +21,8 @@ export interface BlockOpenCardsTutorialProps {
   duration: DURATION_TYPE
   pointInitial?: StaticPoint
   pointOpened?: StaticPoint
-  table: PokerTableView | PokerTableViewNew
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  table: PokerTableType
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 const openCardsCenter = {

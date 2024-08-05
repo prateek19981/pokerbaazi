@@ -1,12 +1,12 @@
-import { ACTIVE_AVATAR } from '@constants'
-import { useStores } from '@models'
-import { Logger } from '@services'
-import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+
+import { ACTIVE_AVATAR } from '@constants'
+import { PokerTableType, useStores } from '@models'
+import { Logger } from '@services'
+import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 import {
@@ -21,6 +21,8 @@ import {
   BlockDetails,
   BlockEmojis,
   BlockEmojisRef,
+  BlockLeaderboard,
+  BlockLeaderboardRef,
   BlockOpenCards,
   BlockPlayerPlaceholder,
   BlockPlayerPlaceholderRef,
@@ -70,7 +72,7 @@ export interface IBlockPlaceholderData {
   avatarExternalImage: string
 }
 
-export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
+export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef<View>(null)
   const blockPlaceholderRef = useRef<BlockPlayerPlaceholderRef>(null)
 
@@ -105,6 +107,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
     rit: useRef(null),
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
+    leaderboard: useRef<BlockLeaderboardRef>(null)
   }
 
   const onPlayerImagePress = useCallback((seatId: number, lbRank = 0) => {
@@ -189,7 +192,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table as PokerTableViewNew} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
@@ -198,10 +201,11 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
             {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockLeaderboard) && table.newGameEngine  && <BlockLeaderboard ref={blocks.leaderboard} points={points} table={table} />}
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && table.newGameEngine  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table as PokerTableViewNew} sharedComponents={sharedComponents} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && table.newGameEngine  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
         </Animated.View>
       </>
     )

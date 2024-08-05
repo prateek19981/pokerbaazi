@@ -5,14 +5,13 @@ import { CircularProgress, CustomPressable, CustomText, CustomTextInput, SwipeMo
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './poker-modal-rebuy.styles'
 
 interface PokerModalRebuyProps {
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {

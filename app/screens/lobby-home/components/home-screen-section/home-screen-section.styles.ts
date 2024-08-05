@@ -13,7 +13,4 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  SectionContainerLeaderboard: {
-    backgroundColor: colors.palette.greyF7
-  } as ViewStyle,
 })

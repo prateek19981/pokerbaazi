@@ -1,6 +1,5 @@
 import React from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { FadeInRight } from 'react-native-reanimated'
 
 import { AnimationType, CustomImage, CustomText, CustomTouchable, Icon } from '@components'

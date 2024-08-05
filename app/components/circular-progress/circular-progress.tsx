@@ -114,7 +114,7 @@ export interface CircularProgressRef {
 }
 
 interface CircularProgressProps {
-  value: number
+  value?: number
   fill?: number
   size?: number
   width: number
@@ -178,7 +178,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
       inputRange: [0, 100],
       outputRange: [tintColor, tintColorSecondary],
     })
-  }, [])
+  }, [tintColor])
 
   useImperativeHandle(ref, () => ({ animate }))
 

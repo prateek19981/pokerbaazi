@@ -1,6 +1,8 @@
 import { Ref } from 'react'
 import { SharedValue } from 'react-native-reanimated'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
+
+import { PokerTableType } from '@models'
+
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { PlayerPoints } from '../../import/use-game-points'
 
@@ -22,7 +24,7 @@ export interface SplashDropParams {
 
 export interface BlockSplashThePotProps {
   ref?: Ref<BlockSplashThePotRef>
-  table: PokerTableViewNew
+  table: PokerTableType
   points: PlayerPoints
   blocksNotInitialized: SharedValue<boolean>
   sharedComponents: SharedComponentsRef

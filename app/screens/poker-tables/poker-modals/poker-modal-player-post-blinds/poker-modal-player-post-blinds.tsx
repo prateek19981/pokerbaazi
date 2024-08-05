@@ -1,11 +1,18 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { PokerTableType } from '@models'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CheckboxButtonGlow, CustomText } from '@components'
-
-import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
-import { styles } from './poker-modal-player-post-blinds.styles'
 import { translate } from '@translate'
+
+import { styles } from './poker-modal-player-post-blinds.styles'
+
+export interface PokerModalPlayerPostBlindsProps {
+  ref?: Ref<{ show: any, hide: any }>
+  table: PokerTableType
+  onCloseModal?: () => void
+  onStateChange?: (state: boolean) => void
+}
 
 const showStyle = { display: 'flex', pointerEvents: 'auto' }
 const hideStyle = { display: 'none', pointerEvents: 'none' }
@@ -13,9 +20,9 @@ const hideStyle = { display: 'none', pointerEvents: 'none' }
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
   const { table } = props
 
-  const containerRef = useRef(null)
-  const isVisible = useRef(false)
-  const [isChecked, setChecked] = useState(false)
+  const containerRef = useRef<View>(null)
+  const isVisible = useRef<boolean>(false)
+  const [isChecked, setChecked] = useState<boolean>(false)
 
   const gameState = table?.c?.gameState
 

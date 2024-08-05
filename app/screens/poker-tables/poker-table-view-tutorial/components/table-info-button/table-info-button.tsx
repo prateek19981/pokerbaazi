@@ -3,16 +3,15 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS, getGameListType } from '@utils'
-
-import { styles } from './table-info-button.styles'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { translate } from '@translate'
 import { GameVariants, GAME_ID } from '@constants'
+import { PokerTableType, useStores } from '@models'
+
 import { PokerModalTableInfo } from '../../../poker-modals/poker-modal-table-info/poker-modal-table-info'
-import { useStores } from '@models'
+import { styles } from './table-info-button.styles'
 
 interface TableInfoButtonProps {
-  table: PokerTableViewNew
+  table: PokerTableType
 }
 
 export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = observer((props) => {

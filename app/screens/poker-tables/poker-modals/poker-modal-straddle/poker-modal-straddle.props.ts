@@ -1,7 +1,7 @@
 import { Ref } from 'react'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '@models'
 
 export interface PokerModalStraddleProps {
   ref?: Ref<{ show: any, hide: () => void }>
-  table: PokerTableView
+  table: PokerTableType
 }

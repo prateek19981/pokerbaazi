@@ -1,11 +1,9 @@
+import { PokerTableType } from '@models'
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { PokerTableViewNew } from '../../../../../../../models/poker-tables/poker-table-view-new'
+
 import { ISplashData } from '../splash-animation/splash-animation.props'
-import {
-  SplashThePotAnimationLottie,
-  SplashThePotAnimationLottieRef
-} from '../splash-the-pot-animation-lottie/splash-the-pot-animation-lottie'
+import { SplashThePotAnimationLottie, SplashThePotAnimationLottieRef } from '../splash-the-pot-animation-lottie'
 
 import { styles } from './splash-lottie.styles.ts'
 
@@ -15,7 +13,7 @@ export interface SplashLottieRef {
 }
 
 interface SplashLottieProps {
-  table: PokerTableViewNew
+  table: PokerTableType
   splashData: ISplashData
   onSplashAnimationStarted: () => void
   onAnimationFinished: () => void

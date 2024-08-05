@@ -15,6 +15,18 @@ export enum AppLanguage {
 
 const appStateActions = (self: any) => ({
 
+  setUserFireStoreData: (data: any) => {
+    self.userFirestoreData = data
+  },
+
+  fetchUserFireStoreData: () => {
+    return Firestore.getUserData(self.setUserFireStoreData)
+  },
+
+  updateUserFireStoreData: flow(function* (data: any) {
+    yield Firestore.updateUserData(data)
+  }),
+
   incrementNotificationShow: () => {
     self.notificationShowAttempts = self.notificationShowAttempts + 1
   },
@@ -57,19 +69,18 @@ const appStateActions = (self: any) => ({
   updateAppSessionCount: flow(function* () {
     const date = Date.now()
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.appSessionCount > 0) {
-        self.appSessionCount = firebaseUserData.appSessionCount
-        CleverTap.profileSet({ sessionCount: firebaseUserData.appSessionCount })
+      if (self.firebaseUserData?.appSessionCount) {
+        self.appSessionCount = self.firebaseUserData.appSessionCount
+        CleverTap.profileSet({ sessionCount: self.firebaseUserData.appSessionCount })
       }
-    } catch (e) {
-      ErrorHandler.log(`updateAppSessionCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateAppSessionCount - error: ${error}`)
     }
     const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
     if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
       self.lastSessionTimeStamp = date
       self.appSessionCount += 1
-      yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
+      yield self.updateUserFireStoreData({ appSessionCount: self.appSessionCount })
       CleverTap.profileSet({ sessionCount: self.appSessionCount })
     }
     ErrorHandler.addBreadcrumb(`AppStateStore::updateAppSessionCount - appSessionCount: ${self.appSessionCount}`)
@@ -80,24 +91,23 @@ const appStateActions = (self: any) => ({
       if (self.appSessionCount !== value) {
         self.appSessionCount = value
       }
-      yield Firestore.updateUserData({ appSessionCount: value })
+      yield self.updateUserFireStoreData({ appSessionCount: value })
       CleverTap.profileSet({ sessionCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setAppSessionCount - error: ${error}`)
     }
   }),
 
   updateAoFBuyInCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.aofBuyInCount > 0) {
-        self.aofBuyInCount = firebaseUserData.aofBuyInCount
+      if (self.firebaseUserData?.aofBuyInCount > 0) {
+        self.aofBuyInCount = self.firebaseUserData.aofBuyInCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateAoFBuyInCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateAoFBuyInCount - error: ${error}`)
     }
     self.aofBuyInCount += 1
-    yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
+    yield self.updateUserFireStoreData({ aofBuyInCount: self.aofBuyInCount })
     ErrorHandler.addBreadcrumb(`AppStateStore::updateAoFBuyInCount - aofBuyInCount: ${self.aofBuyInCount}`)
   }),
 
@@ -106,26 +116,23 @@ const appStateActions = (self: any) => ({
       if (self.aofBuyInCount !== value) {
         self.aofBuyInCount = value
       }
-      yield Firestore.updateUserData({ aofBuyInCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ aofBuyInCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setAoFBuyInCount - error: ${error}`)
     }
   }),
 
   updateChipsOffloadInfoPopUpCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.chipsOffloadInfoPopUpCount > 0) {
-        self.chipsOffloadInfoPopUpCount = firebaseUserData.chipsOffloadInfoPopUpCount
+      if (self.firebaseUserData?.chipsOffloadInfoPopUpCount > 0) {
+        self.chipsOffloadInfoPopUpCount = self.firebaseUserData.chipsOffloadInfoPopUpCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateChipsOffloadInfoPopUpCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoPopUpCount - error: ${error}`)
     }
     self.chipsOffloadInfoPopUpCount += 1
-    yield Firestore.updateUserData({ chipsOffloadInfoPopUpCount: self.chipsOffloadInfoPopUpCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`,
-    )
+    yield self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: self.chipsOffloadInfoPopUpCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`,)
   }),
 
   setChipsOffloadInfoPopUpCount: flow(function* (value: number) {
@@ -133,26 +140,23 @@ const appStateActions = (self: any) => ({
       if (self.chipsOffloadInfoPopUpCount !== value) {
         self.chipsOffloadInfoPopUpCount = value
       }
-      yield Firestore.updateUserData({ chipsOffloadInfoPopUpCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`)
     }
   }),
 
   updateOFCTipEnterFantasyCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.ofcTipEnterFantasyCount > 0) {
-        self.ofcTipEnterFantasyCount = firebaseUserData.ofcTipEnterFantasyCount
+      if (self.firebaseUserData?.ofcTipEnterFantasyCount > 0) {
+        self.ofcTipEnterFantasyCount = self.firebaseUserData.ofcTipEnterFantasyCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateOFCTipEnterFantasyCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
     }
     self.ofcTipEnterFantasyCount = (self.ofcTipEnterFantasyCount || 0) + 1
-    yield Firestore.updateUserData({ ofcTipEnterFantasyCount: self.ofcTipEnterFantasyCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`,
-    )
+    yield self.updateUserFireStoreData({ ofcTipEnterFantasyCount: self.ofcTipEnterFantasyCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`,)
   }),
 
   setOFCTipEnterFantasyCount: flow(function* (value: number) {
@@ -160,26 +164,23 @@ const appStateActions = (self: any) => ({
       if (self.ofcTipEnterFantasyCount !== value) {
         self.ofcTipEnterFantasyCount = value
       }
-      yield Firestore.updateUserData({ ofcTipEnterFantasyCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ ofcTipEnterFantasyCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setOFCTipEnterFantasyCount - error: ${error}`)
     }
   }),
 
   updateOFCTipReFantasyCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.ofcTipReFantasyCount > 0) {
-        self.ofcTipReFantasyCount = firebaseUserData.ofcTipReFantasyCount
+      if (self.firebaseUserData?.ofcTipReFantasyCount > 0) {
+        self.ofcTipReFantasyCount = self.firebaseUserData.ofcTipReFantasyCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateOFCTipEnterFantasyCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
     }
     self.ofcTipReFantasyCount = (self.ofcTipReFantasyCount || 0) + 1
-    yield Firestore.updateUserData({ ofcTipReFantasyCount: self.ofcTipReFantasyCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateOFCTipReFantasyCount - ofcTipReFantasyCount: ${self.ofcTipReFantasyCount}`,
-    )
+    yield self.updateUserFireStoreData({ ofcTipReFantasyCount: self.ofcTipReFantasyCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipReFantasyCount - ofcTipReFantasyCount: ${self.ofcTipReFantasyCount}`)
   }),
 
   setOFCTipReFantasyCount: flow(function* (value: number) {
@@ -187,26 +188,23 @@ const appStateActions = (self: any) => ({
       if (self.ofcTipReFantasyCount !== value) {
         self.ofcTipReFantasyCount = value
       }
-      yield Firestore.updateUserData({ ofcTipReFantasyCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ ofcTipReFantasyCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setOFCTipReFantasyCount - error: ${error}`)
     }
   }),
 
   updateOFCTipGameTypeCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.ofcTipGameTypeCount > 0) {
-        self.ofcTipGameTypeCount = firebaseUserData.ofcTipGameTypeCount
+      if (self.firebaseUserData?.ofcTipGameTypeCount > 0) {
+        self.ofcTipGameTypeCount = self.firebaseUserData.ofcTipGameTypeCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateOFCTipGameTypeCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateOFCTipGameTypeCount - error: ${error}`)
     }
     self.ofcTipGameTypeCount = (self.ofcTipGameTypeCount || 0) + 1
-    yield Firestore.updateUserData({ ofcTipGameTypeCount: self.ofcTipGameTypeCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`,
-    )
+    yield self.updateUserFireStoreData({ ofcTipGameTypeCount: self.ofcTipGameTypeCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`,)
   }),
 
   setOFCTipGameTypeCount: flow(function* (value: number) {
@@ -214,26 +212,23 @@ const appStateActions = (self: any) => ({
       if (self.ofcTipGameTypeCount !== value) {
         self.ofcTipGameTypeCount = value
       }
-      yield Firestore.updateUserData({ ofcTipGameTypeCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ ofcTipGameTypeCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setOFCTipGameTypeCount - error: ${error}`)
     }
   }),
 
   updateChipsOffloadInfoTooltipCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.chipsOffloadInfoTooltipCount > 0) {
-        self.chipsOffloadInfoTooltipCount = firebaseUserData.chipsOffloadInfoTooltipCount
+      if (self.firebaseUserData?.chipsOffloadInfoTooltipCount > 0) {
+        self.chipsOffloadInfoTooltipCount = self.firebaseUserData.chipsOffloadInfoTooltipCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateChipsOffloadInfoTooltipCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoTooltipCount - error: ${error}`)
     }
     self.chipsOffloadInfoTooltipCount += 1
-    yield Firestore.updateUserData({ chipsOffloadInfoTooltipCount: self.chipsOffloadInfoTooltipCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`,
-    )
+    yield self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: self.chipsOffloadInfoTooltipCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`,)
   }),
 
   setChipsOffloadInfoTooltipCount: flow(function* (value: number) {
@@ -241,26 +236,23 @@ const appStateActions = (self: any) => ({
       if (self.chipsOffloadInfoTooltipCount !== value) {
         self.chipsOffloadInfoTooltipCount = value
       }
-      yield Firestore.updateUserData({ chipsOffloadInfoTooltipCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setChipsOffloadInfoTooltipCount - error: ${error}`)
     }
   }),
 
   updateOFCTipAutomaticPlacementCount: flow(function* () {
     try {
-      const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.ofcTipAutomaticPlacementCount > 0) {
-        self.ofcTipAutomaticPlacementCount = firebaseUserData.ofcTipAutomaticPlacementCount
+      if (self.firebaseUserData?.ofcTipAutomaticPlacementCount > 0) {
+        self.ofcTipAutomaticPlacementCount = self.firebaseUserData.ofcTipAutomaticPlacementCount
       }
-    } catch (e) {
-      ErrorHandler.log(`updateOFCTipAutomaticPlacementCount ERROR ${e}`)
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateOFCTipAutomaticPlacementCount - error: ${error}`)
     }
     self.ofcTipAutomaticPlacementCount = (self.ofcTipAutomaticPlacementCount || 0) + 1
-    yield Firestore.updateUserData({ ofcTipAutomaticPlacementCount: self.ofcTipAutomaticPlacementCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`,
-    )
+    yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: self.ofcTipAutomaticPlacementCount })
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`,)
   }),
 
   setOFCTipAutomaticPlacementCount: flow(function* (value: number) {
@@ -268,9 +260,9 @@ const appStateActions = (self: any) => ({
       if (self.ofcTipAutomaticPlacementCount !== value) {
         self.ofcTipAutomaticPlacementCount = value
       }
-      yield Firestore.updateUserData({ ofcTipAutomaticPlacementCount: value })
-    } catch (e) {
-      ErrorHandler.log(e)
+      yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: value })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::setOFCTipAutomaticPlacementCount - error: ${error}`)
     }
   }),
 
@@ -413,6 +405,14 @@ const appStateActions = (self: any) => ({
       self.completedTxnNudgeModalData = value
     }
   },
+
+  clearLeaderboardWinnings: flow(function* () {
+    try {
+      yield self.updateUserFireStoreData({ user_lb_winnings_v2: [] })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::clearLeaderboardWinnings - error: ${error}`)
+    }
+  }),
 })
 
 const appStateViews = (self: any) => ({
@@ -466,6 +466,10 @@ const appStateViews = (self: any) => ({
     if (!ofcTipConfig.enabled) return false
     return (self.ofcTipAutomaticPlacementCount || 0) < (ofcTipConfig?.ofcTipAutomaticPlacementMaxCount || 2)
   },
+
+  get leaderboardWinnings() {
+    return self.rootStore.AppStateStore.userFirestoreData?.user_lb_winnings_v2
+  },
 })
 
 export const AppStateModel = types
@@ -502,6 +506,7 @@ export const AppStateModel = types
     isBadBeatsUnlocked: types.optional(types.boolean, false),
     badBeatPageVisitCount: types.optional(types.number, 0),
     isOFPCardTrackerTipVisible: types.optional(types.boolean, true),
+    userFirestoreData: types.frozen<any>(null),
   })
   .volatile(() => ({
     isGameAuthNetworkError: false,

@@ -1,8 +1,7 @@
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '@models'
 
 export interface PokerModalWinnerPopupProps {
-  table: PokerTableViewNew | PokerTableView
+  table: PokerTableType
 }
 
 export enum WinnerPopupType {

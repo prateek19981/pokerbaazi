@@ -1,4 +1,4 @@
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '@models'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 export interface PokerModalBuyInComponentProps {
@@ -20,6 +20,6 @@ export interface PokerModalBuyInComponentProps {
 }
 
 export interface PokerModalBuyInProps {
-  table: PokerTableView
+  table: PokerTableType
   sharedComponents: SharedComponentsRef
 }

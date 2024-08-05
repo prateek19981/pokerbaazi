@@ -1,0 +1,236 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
+index 858f71e..0f278c8 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
+@@ -1,3 +1,4 @@
++import { config } from '@config'
+ import ApiService from '../network/api-service'
+ import { API_PATH, API_OK } from '../network/api-constants'
+ import { getQueryString } from '../utils'
+@@ -6,8 +7,9 @@ export class GetMyLeaderboards implements BaseApiHandler {
+   async invoke(payload, transformResponse?: TransformResponseType): Promise<DefaultResult> {
+     const queryParams = getQueryString(payload)
+     const result = await ApiService.getInstance().get(
+-      API_PATH.RETRIEVE_MY_LEADERBOARDS_V2 + `?${queryParams}`,
++      API_PATH.RETRIEVE_MY_LEADERBOARDS_V3 + `?${queryParams}`,
+       {
++        baseURL: config.API_BASE_URL,
+         transformResponse: transformResponse ? transformResponse : this.transformResponse,
+       },
+     )
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-send-otp.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-send-otp.ts
+index 8f6012b..2dd3f1b 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-send-otp.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-send-otp.ts
+@@ -8,14 +8,12 @@ export class PostUserSendOTP implements BaseApiHandler {
+    */
+   async invoke(payload): Promise<AuthResult> {
+     const { body, isProtected } = payload
+-    const contextUrl = isProtected
+-      ? API_PATH.USER_SEND_OTP_PROTECTED
+-      : API_PATH.USER_SEND_OTP
++    const contextUrl = isProtected ? API_PATH.USER_SEND_OTP_PROTECTED : API_PATH.USER_SEND_OTP
++
+     const result = await ApiService.getInstance().post(`${contextUrl}`, body, {
+       baseURL: config.API_BASE_URL,
+-      extras: {
+-        timeout: AUTH_API_TIMEOUT,
+-      },
++      extras: { timeout: AUTH_API_TIMEOUT },
++      transformRequest: this.transformRequest,
+     })
+     const { data = {}, kind = '' } = result
+     if (kind === API_OK) {
+@@ -24,4 +22,10 @@ export class PostUserSendOTP implements BaseApiHandler {
+       throw new Error(result)
+     }
+   }
++
++  transformRequest = (data, headers) => {
++    // No need to pass authorization header in game token api
++    headers.Authorization && delete headers.Authorization
++    return data
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-creds.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-creds.ts
+index c4feef2..543495d 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-creds.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-creds.ts
+@@ -8,13 +8,12 @@ export class PostUserSignInCreds implements BaseApiHandler {
+    */
+   async invoke(payload): Promise<AuthResult> {
+     const result = await ApiService.getInstance().post(
+-      `${API_PATH.USER_SIGNIN_CREDS}`,
++      API_PATH.USER_SIGNIN_CREDS,
+       payload,
+       {
+         baseURL: config.API_BASE_URL,
+-        extras: {
+-          timeout: AUTH_API_TIMEOUT,
+-        },
++        extras: { timeout: AUTH_API_TIMEOUT, },
++        transformRequest: this.transformRequest,
+       },
+     )
+ 
+@@ -26,4 +25,10 @@ export class PostUserSignInCreds implements BaseApiHandler {
+       throw new Error(result)
+     }
+   }
++
++  transformRequest = (data, headers) => {
++    // No need to pass authorization header in game token api
++    headers.Authorization && delete headers.Authorization
++    return data
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-otp.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-otp.ts
+index 7518b03..f4ce340 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-otp.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-otp.ts
+@@ -12,9 +12,8 @@ export class PostUserSignInOTP implements BaseApiHandler {
+       payload,
+       {
+         baseURL: config.API_BASE_URL,
+-        extras: {
+-          timeout: AUTH_API_TIMEOUT,
+-        },
++        extras: { timeout: AUTH_API_TIMEOUT, },
++        transformRequest: this.transformRequest,
+       },
+     )
+     const { data = {}, kind = '' } = result
+@@ -24,4 +23,10 @@ export class PostUserSignInOTP implements BaseApiHandler {
+       throw new Error(result)
+     }
+   }
++
++  transformRequest = (data, headers) => {
++    // No need to pass authorization header in game token api
++    headers.Authorization && delete headers.Authorization
++    return data
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-truecaller.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-truecaller.ts
+index 919abea..e9220c8 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-truecaller.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signin-truecaller.ts
+@@ -16,6 +16,7 @@ export class PostUserSigninTrueCaller implements BaseApiHandler {
+           timeout: AUTH_API_TIMEOUT,
+           app_instance_id: payload.appInstanceId,
+         },
++        transformRequest: this.transformRequest,
+       },
+     )
+     const { data = {}, kind = '' } = result
+@@ -25,4 +26,10 @@ export class PostUserSigninTrueCaller implements BaseApiHandler {
+       throw new Error(result)
+     }
+   }
++
++  transformRequest = (data, headers) => {
++    // No need to pass authorization header in game token api
++    headers.Authorization && delete headers.Authorization
++    return data
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signup-otp.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signup-otp.ts
+index 458b3be..cc6e482 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signup-otp.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-user-signup-otp.ts
+@@ -8,13 +8,12 @@ export class PostUserSignupOTP implements BaseApiHandler {
+    */
+   async invoke(payload): Promise<AuthResult> {
+     const result = await ApiService.getInstance().post(
+-      `${API_PATH.USER_SIGNUP_OTP}`,
++      API_PATH.USER_SIGNUP_OTP,
+       payload,
+       {
+         baseURL: config.API_BASE_URL,
+-        extras: {
+-          timeout: AUTH_API_TIMEOUT,
+-        },
++        extras: { timeout: AUTH_API_TIMEOUT },
++        transformRequest: this.transformRequest,
+       },
+     )
+     const { data = {}, kind = '' } = result
+@@ -24,4 +23,10 @@ export class PostUserSignupOTP implements BaseApiHandler {
+       throw new Error(result)
+     }
+   }
++
++  transformRequest = (data, headers) => {
++    // No need to pass authorization header in game token api
++    headers.Authorization && delete headers.Authorization
++    return data
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+index 6579ced..847dfee 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+@@ -66,5 +66,5 @@ CASHIER_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ncashier',
+ 
+   PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
+ 
+-  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.pokerbaazi.com',
++  API_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/tour',
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+index 3f54119..2687da6 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+@@ -75,5 +75,5 @@ CASHIER_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/cashier',
+   NEW_GAME_API_HISTORY: 'https://new-game-api.alphabetabox.com/history',
+   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
+ 
+-  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.alphabetabox.com',
++  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour',
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index 0e20c66..e415659 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -79,6 +79,7 @@ export const API_PATH = {
+   RETRIEVE_LEADERBOARD_V2: '/v2/leaderboard',
+   RETRIEVE_LEADERBOARD_V3: '/promotion/v3/leaderboard',
+   RETRIEVE_MY_LEADERBOARDS_V2: 'v2/leaderboard/user/my-leaderboards',
++  RETRIEVE_MY_LEADERBOARDS_V3: '/promotion/v3/leaderboard/user/my-leaderboards',
+   RETRIEVE_LEADERBOARD_HISTORY_V2: 'v2/leaderboard/history',
+   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
+   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+index 6b37189..5b3c5f6 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+@@ -216,10 +216,11 @@ class ApiService {
+    */
+   setAuthToken = async (token: string, tag = 'UNKNOWN') => {
+     this.logInfo(`ApiService::setAuthToken - tag - ${tag}`)
+-    API_CONFIG.headers.Authorization = `Bearer ${token}`
+     if (token) {
++      API_CONFIG.headers.Authorization = `Bearer ${token}`
+       await this.setTokenExpirationTime(tag)
+     } else {
++      API_CONFIG.headers.Authorization = ''
+       this.tokenExpirationTime = Date.now()
+     }
+   }
+@@ -293,7 +294,7 @@ class ApiService {
+   }
+ 
+   refreshToken = (requestTag: string) => {
+-    this.logInfo(`ApiService::refreshToken - called by - ${requestTag}`)
++    this.logInfo(`ApiService::refreshToken - called by - ${requestTag}, length: ${this.refreshTokenRequestsArray.length}`)
+     return new Promise<string>((resolve) => {
+       if (!this.refreshTokenRequestsArray.length) {
+         this.refreshTokenRequestsArray.push({ resolver: resolve, requestTag })
+@@ -398,7 +399,6 @@ class ApiService {
+           const originalRequest = response.config
+ 
+           // Fetch new idToken from firebase, using force refresh = true
+-          console.log(response)
+           const idToken = await this.refreshToken(`handleUnauthorizedError_${originalRequest?.uri}`)
+ 
+           // Updating original request to use new valid idToken as authorization header

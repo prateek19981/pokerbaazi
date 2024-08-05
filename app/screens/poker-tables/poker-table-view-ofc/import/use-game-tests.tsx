@@ -1,14 +1,13 @@
 import React, { useMemo } from 'react'
 import { StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { PokerTableType } from '@models'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
-
 import { PlayerPoints } from './use-game-points'
-import { ScrollView } from 'react-native-gesture-handler'
 
 const styles = StyleSheet.create({
   TestContainer: {
@@ -58,7 +57,7 @@ const TestButton = ({ title, onPress }) => {
   )
 }
 
-export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableViewNew) => {
+export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
 
   const dealFantasyCards = async () => {
     const cards = ['5H', '5D', '2C', 'QD', '6D', 'QC', 'KH', 'KS', 'TH', '7S', 'AD', '3D', '8C', '8D']

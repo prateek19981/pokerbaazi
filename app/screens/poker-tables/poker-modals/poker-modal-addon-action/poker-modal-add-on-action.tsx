@@ -1,13 +1,12 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '@models'
 
 import { styles } from './poker-modal-add-on-action.styles'
 
 interface PokerModalAddOnActionProps {
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActionProps, ref) => {

@@ -1,4 +1,13 @@
 export const leaderboardConfig = {
+  lbRankDelta: 5,
+  tableRankMessages: {
+    winningsAway: 'Jump __RANKS_AWAY__ ranks to get paid',
+    payJump: 'Jump __PAY_JUMP__ ranks to earn more',
+    rankJumpCoins: 'Earn __RANK_JUMP_COINS__ coins to jump __RANK_JUMP_ ranks'
+  },
+  resetWinnerDataTime: 300000,
+  resetTableMessageTime: 60000,
+  lbButtonAnimationTime: 60000,
   nanoStakeStartDate: "2024-04-17 00:00:00",
   leaderboardCommissionDiscontinueTimestamp: 1685557800000,
   faq: [

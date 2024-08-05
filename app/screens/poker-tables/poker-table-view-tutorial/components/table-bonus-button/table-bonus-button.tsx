@@ -3,16 +3,14 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
-
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-
-import { styles } from './table-bonus-button-styles'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device } from '@utils'
+import { PokerTableType, useStores } from '@models'
 import { getImage } from '@assets'
 
+import { styles } from './table-bonus-button-styles'
+
 interface TableFTDBonusButtonProps {
-  table: PokerTableView
+  table: PokerTableType
 }
 
 export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) => {

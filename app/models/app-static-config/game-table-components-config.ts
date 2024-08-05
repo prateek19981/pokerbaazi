@@ -19,6 +19,7 @@ export const gameTableComponentsConfig = {
   blockChatsBubble: true,
   blockEmojis: true,
   blockSplashThePot: true,
+  blockLeaderboard: true,
 
   // Modals
   modalUserActionMain: true,

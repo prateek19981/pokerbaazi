@@ -59,6 +59,7 @@ const pokerTableInitState = () => ({
   lastPlayEventResolver: null,
   tutorialStarted: false,
   tutorialTimer: {},
+
 })
 
 const pokerTableGameState = (self) => ({
@@ -78,6 +79,12 @@ const pokerTableGameState = (self) => ({
   isJoiningSimilarTable: false,
 
   replacingTableData: null,
+})
+
+const pokerTableLeaderboardState = () => ({
+  lbCurrentRank : 0,
+  lbWinnerData : null,
+  leaderboardData : null
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -919,6 +926,30 @@ const pokerTableViews = (self) => ({
       )
   },
 
+  get isLeaderboardEnabled() {
+    return false
+  },
+
+  get leaderboardData() {
+    return null
+  }
+
+})
+
+const pokerTableLeaderboardActions = (self) => ({
+
+  setLbCurrentRank : (value: number) => {
+    self.lbCurrentRank = value
+  },
+
+  setLbWinnerData : (value: ObjectType | null) => {
+    self.lbWinnerData = value
+  },
+
+  setLeaderboardData : (value: ObjectType | null) => {
+    self.leaderboardData = value
+  },
+
 })
 
 export const PokerTableViewTutorialModel = types
@@ -928,8 +959,10 @@ export const PokerTableViewTutorialModel = types
   .props(pokerTableProps)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
+  .volatile(pokerTableLeaderboardState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
+  .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
 
 export interface PokerTableViewTutorial extends Instance<typeof PokerTableViewTutorialModel> {}

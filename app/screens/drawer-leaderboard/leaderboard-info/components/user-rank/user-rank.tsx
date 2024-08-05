@@ -2,10 +2,11 @@ import React from 'react'
 import { View, ViewStyle } from 'react-native'
 
 import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, CustomView } from '@components'
+import { LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { styles } from './user-rank.styles'
-import { LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
+
 interface UserRankProps {
   rank: number
   username: string
@@ -22,8 +23,6 @@ const ParentContainer = ({ containerStyle, gradientColors, isVip, children }) =>
       <CustomView style={containerStyle}>
         <CustomImage
           source={images.image_user_rank_winner_vip_backdrop}
-          height={'120%'}
-          width={'105%'}
           contentFit={'fill'}
           style={styles.VipWinnerBackdrop}
         />
@@ -37,18 +36,14 @@ const ParentContainer = ({ containerStyle, gradientColors, isVip, children }) =>
   )
 }
 
-export const UserRank: React.FunctionComponent<UserRankProps> = ({
-  rank,
-  username,
-  prize,
-  points,
-  isPodium,
-  stakesGroup = 'high',
-  style,
-}) => {
+export const UserRank = (props:UserRankProps) => {
+
+  const { rank, username, prize, points, isPodium, stakesGroup = 'high', style } = props
+
   const stopColor1 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[0]
   const stopColor2 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[1]
   const isVip = stakesGroup === 'vip'
+
   return (
     <>
       <ParentContainer containerStyle={[styles.LinearGradientContainer, style]} gradientColors={[stopColor1, stopColor2]} isVip={isVip}>
@@ -57,12 +52,10 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({
             <CustomText style={styles.LinearGradientText}>{rank ? `#${rank}` : 'N/R'}</CustomText>
           </View>
           <View style={styles.SecondItemRowContent}>
-            <CustomText style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>
-              {username}{' '}
-            </CustomText>
+            <CustomText style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>{username}</CustomText>
           </View>
           <View style={styles.ThirdItemRowContent}>
-            <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</CustomText>
+            <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points || 0, true, false) ?? '-'}</CustomText>
           </View>
           <CustomImageBackground
             source={!isVip ? images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.rankBackground] : null}
@@ -70,14 +63,9 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({
             style={styles.FourthItemRowContent}
           >
             <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
-            {prize === '' ? (
-              <CustomText style={styles.LinearGradientText}>{'\u20B9'} 0</CustomText>
-            ) : (
-              <CustomText style={styles.LinearGradientText}>
-                {'\u20B9'}
-                {isPodium ? prize : convertNumberToCommasKLC(prize.split(' ')[0], true, false)}
-              </CustomText>
-            )}
+            <CustomText style={styles.LinearGradientText}>
+              {'\u20B9'} {isPodium ? prize : convertNumberToCommasKLC(String(prize || 0)?.split(' ')[0], true, false)}
+            </CustomText>
           </CustomImageBackground>
         </View>
       </ParentContainer>

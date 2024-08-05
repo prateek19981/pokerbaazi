@@ -3,15 +3,13 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-
 import { styles } from './table-top-up-button.styles'
 
 interface TableTopUpProps {
-  table: PokerTableView
+  table: PokerTableType
   sharedComponents: SharedComponentsRef
 }
 

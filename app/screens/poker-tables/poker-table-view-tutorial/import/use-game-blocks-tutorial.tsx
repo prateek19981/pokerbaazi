@@ -2,6 +2,9 @@ import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
+import { PokerTableType, useStores } from '@models'
+import { Device } from '@utils'
+
 import {
   BlockBankChips,
   BlockChatsBubble,
@@ -20,13 +23,9 @@ import {
   BlockUserChipsTutorial,
   BlockWinners,
 } from '../blocks'
-import { useStores } from '@models'
-import { Device } from '@utils'
-
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-tutorial.config'
 import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -49,7 +48,7 @@ const styles = StyleSheet.create({
   },
 })
 
-export const useGameBlocksTutorial = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
+export const useGameBlocksTutorial = (table: PokerTableType, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
   const blocksNotInitialized = useSharedValue(true, true)
 

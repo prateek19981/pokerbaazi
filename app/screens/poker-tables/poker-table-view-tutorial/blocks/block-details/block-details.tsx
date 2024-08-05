@@ -1,13 +1,12 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing, SharedValue } from 'react-native-reanimated'
 
 import { CustomImage, CustomLottieView } from '@components'
 import { images, animateTiming } from '@utils'
 import { ErrorHandler } from '@services'
+import { PokerTableType } from '@models'
 
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import downArrowLottie from './assets/down-arrow.json'
 
@@ -21,11 +20,11 @@ export interface BlockDetailsRef {
 export interface BlockDetailsProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockDetailsRef>
-  table: PokerTableView | PokerTableViewNew
-  blocksNotInitialized: Animated.SharedValue<boolean>
+  table: PokerTableType
+  blocksNotInitialized: SharedValue<boolean>
 }
 
-export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
+export const BlockDetails = forwardRef((props:BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
   const { duration: DURATION, table } = props
 
   const gameInfoProgress = useSharedValue(0, true)
@@ -87,8 +86,8 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
     showLeaderboardData: async (eventData) => {
       try {
         if (!table?.isTourney && Object.keys(eventData).length > 0 && !table?.isPracticeTable) {
-          const { userRank, paidPlaces, promotionName } = eventData
-          rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
+          const { userRank, paidPlaces, promotionName, rankJump, payJump } = eventData
+          rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName, rankJump, payJump })
         }
       } catch (err) {
         ErrorHandler.log(`Fetch table leaderboard data ${err})}`)

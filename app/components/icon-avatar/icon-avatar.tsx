@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View, ActivityIndicator } from 'react-native'
 import { Logger, images } from '@utils'
 import { CustomImage } from '../custom-native-components'
@@ -74,7 +74,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
     <View style={[styles.Container, style]}>
       {avatarIconSource ? <CustomImage style={showRing ? styles.AvatarWithRing : styles.Avatar} source={avatarIconSource} onLoad={onLoad} onError={onError} onProgress={onProgress}/> : null}
       {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} /> : null}
-      <ActivityIndicator color={colors.palette.white} ref={loadingAvatarRef} style={styles.AbsoluteLoading} />
+      {/*<ActivityIndicator color={colors.palette.white} ref={loadingAvatarRef} style={styles.AbsoluteLoading} />*/}
     </View>
   )
 })

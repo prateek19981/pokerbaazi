@@ -1,8 +1,7 @@
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableType } from '../../../../models/poker-tables'
 
 export interface PokerModalRemoveChipsProps {
-  table: PokerTableView | PokerTableViewNew
+  table: PokerTableType
 }
 
 export interface PokerModalRemoveChipsRef {

@@ -38,6 +38,7 @@
   // Firebase
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
+    [application registerForRemoteNotifications];
   }
 
   [[FBSDKApplicationDelegate sharedInstance] application:application didFinishLaunchingWithOptions:launchOptions];
@@ -57,11 +58,11 @@
   #endif
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-  
+
   self.reactNativeViewController = [self createRootViewController];
 
   UIView *rootView = [self createRootViewWithBridge:self.bridge moduleName:self.moduleName initProps:self.initialProps];
-  
+
   [self setRootView:rootView toRootViewController:self.reactNativeViewController];
   //    Added to support haptik navigation
   UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
@@ -123,4 +124,7 @@
    // Add customization here
  }
 
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+  [FIRMessaging messaging].APNSToken = deviceToken;
+}
 @end
