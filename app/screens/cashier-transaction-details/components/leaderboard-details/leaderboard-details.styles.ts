@@ -264,6 +264,9 @@ export const makeStyles = (colors: any) =>
       flexDirection: 'row',
       alignItems: 'center',
       height: '100%',
+      borderRadius: 8,
+      borderColor: colors.palette.greyF2,
+      borderWidth: 1,
     },
 
     LBSubItemDetails: {
@@ -284,8 +287,7 @@ export const makeStyles = (colors: any) =>
       borderRadius: 54,
       marginHorizontal: 32,
       backgroundColor: colors.palette.greyF2,
-      paddingVertical: 4,
-      marginTop: 16,
+      paddingVertical: 8,
       marginBottom: 8,
       flexDirection: 'row',
       alignItems: 'center',
@@ -381,12 +383,12 @@ export const makeStyles = (colors: any) =>
       marginLeft: 4,
       color: colors.palette.black212,
       fontSize: 12,
-      marginRight: 8
     },
     DottedLine: {
       color: colors.palette.greyD0,
       marginTop: -7,
-      opacity: 0.5
+      opacity: 0.5,
+      marginHorizontal: 16,
     },
     GameTypeBadge: {
       minWidth: 64,
@@ -412,8 +414,9 @@ export const makeStyles = (colors: any) =>
     } as TextStyle,
     DottedLineRelative: {
       position: 'absolute',
-      top: 27,
-      zIndex: -1
+      top: 15,
+      zIndex: -1,
+      marginHorizontal: 0,
     }
 
   })

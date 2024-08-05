@@ -135,7 +135,7 @@ const ListEmptyComponent = ({ stakesGroup, isActive, updateNote, gameType, start
             : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
         }
         actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
-        onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })}
+        onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, showHeader: false  })}
         backgroundImage={images[STAKES_IMAGE_BACKGROUND[stakesGroup].backgroundContainer]}
         errorDetailStyle={styles.ErrorDetailText}
         errorInfoStyle={styles.ErrorInfoText}

@@ -39,7 +39,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
   },
 
   JustifyRight: {
@@ -53,7 +53,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     marginLeft: 4,
     color: colors.palette.black212,
     fontSize: 12,
-    marginRight: 8
   },
 
   LBDate: {
@@ -79,7 +78,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   DottedLine: {
     color: colors.palette.greyD0,
     marginTop: -7,
-    opacity: 0.5
+    opacity: 0.5,
+    marginHorizontal: 16,
   },
   GameTypeBadge: {
     minWidth: 64,
@@ -119,7 +119,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     marginHorizontal: 16,
     borderRadius: 54,
     marginBottom: 16,
-    paddingVertical: 5,
+    paddingVertical: 8,
   },
   LBStaticText: {
     fontSize: 10,

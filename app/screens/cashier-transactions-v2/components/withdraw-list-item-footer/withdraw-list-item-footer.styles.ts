@@ -6,7 +6,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   DottedLine: {
     color: colors.palette.greyD0,
     marginTop: -7,
-    opacity: 0.5
+    opacity: 0.5,
+    marginHorizontal: 16,
   },
 
   FooterContainer: {

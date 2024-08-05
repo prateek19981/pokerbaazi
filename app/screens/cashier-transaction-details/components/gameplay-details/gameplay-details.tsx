@@ -61,7 +61,7 @@ export const GameplayDetails = (props) => {
           </CustomView>
           <CustomView style={styles.AmountDetails}>
             <CustomText style={styles.TransactionTimeText}>
-              {item.date_time ? getFormattedDate(item.date_time, DATE_FORMAT.MMM_DD_H_MM_A) : ''}
+              {item.date_time ? getFormattedDate(item.date_time, DATE_FORMAT.DD_MMM_H_MM_A) : ''}
             </CustomText>
             <CustomText style={styles.ProcessingFeeText}>
               {'Closing Bal. ₹'}

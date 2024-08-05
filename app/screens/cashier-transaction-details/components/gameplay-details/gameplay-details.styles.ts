@@ -84,24 +84,26 @@ export const makeStyles = (colors: any) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingTop: 4,
+      fontSize: 14,
     },
     HeadingText: {
       color: colors.palette.black212,
-      flex: 1
+      flex: 1,
+      fontSize: 14,
     },
     TransactionTimeText: {
-      fontSize: 11,
+      fontSize: 10,
       color: colors.palette.grey909,
       flex: 1
     },
     AmountText: {
-      fontSize: 16,
+      fontSize: 14,
       color: colors.palette.black212,
       fontFamily: fonts.semibold
     },
     ProcessingFeeText: {
       color: colors.palette.black80,
-      fontSize: 11
+      fontSize: 10
     },
     BottomCTAContainer: {
       paddingHorizontal: 8,

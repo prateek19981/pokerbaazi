@@ -58,22 +58,23 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   HeadingText: {
     color: colors.palette.black212,
-    flex: 1
+    flex: 1,
+    fontSize: 14,
   },
   TransactionTimeText: {
-    fontSize: 11,
-    color: colors.palette.grey909,
+    fontSize: 10,
+    color: colors.palette.gre7A7,
     flex: 1,
     paddingLeft: 20, 
   },
   AmountText: {
-    fontSize: 16,
+    fontSize: 14,
     color: colors.palette.black212,
     fontFamily: fonts.semibold
   },
   ProcessingFeeText: {
-    color: colors.palette.black80,
-    fontSize: 11
+    color: colors.palette.grey646,
+    fontSize: 10
   },
   FontMedium: {
     fontFamily: fonts.medium
@@ -180,7 +181,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.medium,
     textTransform: 'uppercase'
   },
 
@@ -224,14 +225,15 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   NetWinningsText: {
     color: colors.palette.black212,
-    flex: 1
+    flex: 1,
+    fontSize: 14,
   },
 
   NetWinningsTextPositive: {
   },
 
   NetWinningsAmount: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.semibold,
     color: colors.palette.black212
   },

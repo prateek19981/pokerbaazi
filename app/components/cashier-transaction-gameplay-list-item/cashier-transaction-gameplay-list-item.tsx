@@ -48,7 +48,7 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
             <CustomText style={[styles.AmountText, buyOut.amount > 0 && styles.BuyOutColor]}>{isNumber(buyOut.amount) ? `${buyOut.amount > 0 ? '+' : ''}${'\u20B9'}${addCommasToNumber(buyOut.amount || 0)}` : 'NA'}</CustomText>
           </CustomView>
           {(!!buyOut.date_time || !!buyOut.closing_balance) && isNumber(buyOut.amount) && <CustomView style={styles.AmountDetails}>
-            <CustomText style={styles.TransactionTimeText}>{buyOut.date_time ? getFormattedDate(buyOut.date_time, DATE_FORMAT.MMM_DD_H_MM_A) : ''}</CustomText>
+            <CustomText style={styles.TransactionTimeText}>{buyOut.date_time ? getFormattedDate(buyOut.date_time, DATE_FORMAT.DD_MMM_H_MM_A) : ''}</CustomText>
             {!!buyOut.closing_balance && <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addCommasToNumber(buyOut.closing_balance) || 0}</CustomText>}
           </CustomView>}
         </CustomView>
@@ -61,7 +61,7 @@ export const CashierTransactionGameplayListItem = React.memo((props: { container
             <CustomText style={styles.AmountText}>{'-'}{'\u20B9'}{addCommasToNumber(buyIn.amount)}</CustomText>
           </CustomView>
           <CustomView style={styles.AmountDetails}>
-            <CustomText style={styles.TransactionTimeText}>{getFormattedDate(buyIn.date_time, DATE_FORMAT.MMM_DD_H_MM_A)}</CustomText>
+            <CustomText style={styles.TransactionTimeText}>{getFormattedDate(buyIn.date_time, DATE_FORMAT.DD_MMM_H_MM_A)}</CustomText>
             <CustomText style={styles.ProcessingFeeText}>Closing Bal. ₹{addCommasToNumber(buyIn.closing_balance)}</CustomText>
           </CustomView>
         </CustomView>

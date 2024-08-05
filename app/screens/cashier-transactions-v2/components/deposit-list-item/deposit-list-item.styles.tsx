@@ -37,7 +37,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   FailedText: {
     paddingHorizontal: 24,
-    paddingVertical: 10,
+    paddingVertical: 8,
     color: colors.palette.grey373,
     fontSize: 11,
     flex: 1,

@@ -33,7 +33,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4
   },
   BankDetailsContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -66,16 +65,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black212,
     flex: 1,
     lineHeight: 18,
-    marginRight: 8
+    marginRight: 8,
+    fontSize: 14,
   },
   TransactionTimeText: {
-    fontSize: 11,
+    fontSize: 10,
     color: colors.palette.grey909,
     flex: 1,
     lineHeight: 18
   },
   AmountText: {
-    fontSize: 16,
+    fontSize: 14,
     color: colors.palette.black212,
     fontFamily: fonts.semibold,
     lineHeight: 22
@@ -85,8 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ProcessingFeeText: {
     color: colors.palette.black80,
-    fontSize: 11,
-    lineHeight: 18
+    fontSize: 10,
   },
   FontMedium: {
     fontFamily: fonts.medium

@@ -67,7 +67,7 @@ export const TransactionDetails = (props) => {
 
   const getCashierTransactionListItemData = () => {
     const title = transactionDetails.subType || transaction.subType
-    const time = getFormattedDate(transaction.date, DATE_FORMAT.MMM_DD_H_MM_A)
+    const time = getFormattedDate(transaction.date, DATE_FORMAT.DD_MMM_H_MM_A)
     const amountText = addIndianLocaleToNumber(amount)
     const amountType =
       transaction.amountType === 'debit'

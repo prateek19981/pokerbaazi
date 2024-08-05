@@ -79,7 +79,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
 
   const cashierTransactionListItemData = useMemo(() => {
     const title = transaction.subType
-    const time = getFormattedDate(transaction.date, DATE_FORMAT.MMM_DD_H_MM_A)
+    const time = getFormattedDate(transaction.date, DATE_FORMAT.DD_MMM_H_MM_A)
     const amountText = addIndianLocaleToNumber(amount)
     const amountType = transaction.amountType === 'debit' ? '-' : transaction.amountType === 'credit' ? '+' : Number(amount) > 0 ? (isTransactionFailed(status) ? '' : ((isTournamentBuyIn) ? '-' : isSubTypeWithdrawFeeRefund ? '+' : TransactionsConfig[transactionType].amountType)) : ''
     const amountSubText = isDeposit ? (transaction.gatewayFeeRate ? `${transaction.gatewayFeeRate}% Processing fee` : '') : (isTransactionSuccess(status) || status === TransactionStatus.REVERTED ? `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}` : '')
