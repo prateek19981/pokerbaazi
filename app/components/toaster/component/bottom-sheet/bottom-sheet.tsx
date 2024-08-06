@@ -13,7 +13,7 @@ export interface ToasterFooterButtonsInterface {
   text: string
   textStyle?: StyleProp<TextStyle>
   buttonStyle?: StyleProp<ViewStyle>
-  onPress?: FunctionType
+  onPress?: (...args) => void
 }
 
 export interface BottomSheetDialogProps extends BottomSheetProps {
@@ -31,12 +31,13 @@ export interface BottomSheetDialogProps extends BottomSheetProps {
   appearsOnIndex?: number
   disappearsOnIndex?: number
   footerButtons?: ToasterFooterButtonsInterface[]
+  CustomContent?: React.FC
 }
 
 interface FooterButtonProps extends ToasterFooterButtonsInterface {
   header?: string
   message?: string
-  closeBottomSheet: FunctionType
+  closeBottomSheet: (...args) => void
 }
 
 const FooterButton = (props: FooterButtonProps) => {
@@ -94,6 +95,7 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
     enableContentPanningGesture = true,
     enableOverDrag = true,
     enablePanDownToClose = true,
+    CustomContent = null,
     footerButtons = DefaultFooterButtons
   } = props
 
@@ -115,15 +117,15 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
   }, [])
 
   const renderBackdrop = useCallback((props: BottomSheetDefaultBackdropProps) => (
-      <BottomSheetBackdrop
-        {...props}
-        style={[styles.BackdropStyle, backdropStyle]}
-        disappearsOnIndex={disappearsOnIndex}
-        appearsOnIndex={appearsOnIndex}
-        onPress={closeBottomSheet}
-      />
-    ),
-    []
+    <BottomSheetBackdrop
+      {...props}
+      style={[styles.BackdropStyle, backdropStyle]}
+      disappearsOnIndex={disappearsOnIndex}
+      appearsOnIndex={appearsOnIndex}
+      onPress={closeBottomSheet}
+    />
+  ),
+  []
   )
 
   const Footer = () => {
@@ -164,13 +166,17 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
         {children || (
           <BottomSheetScrollView contentContainerStyle={contentContainerStyle}>
             <View style={styles.ContentContainer}>
-              <View style={styles.TextImageContainer}>
-                <View style={[styles.TextContainer, !imageSource && styles.OnlyTextContainer]}>
-                  <CustomFastText style={[styles.Header, headerStyle]}>{header}</CustomFastText>
-                  <CustomFastText style={[styles.Message, messageStyle]}>{message}</CustomFastText>
-                </View>
-                {imageSource ? <CustomImage style={[styles.SheetImage, imageStyle]} source={imageSource} contentFit={'contain'} /> : null}
-              </View>
+              {
+                CustomContent
+                  ? <CustomContent/>
+                  : <View style={styles.TextImageContainer}>
+                    <View style={[styles.TextContainer, !imageSource && styles.OnlyTextContainer]}>
+                      <CustomFastText style={[styles.Header, headerStyle]}>{header}</CustomFastText>
+                      <CustomFastText style={[styles.Message, messageStyle]}>{message}</CustomFastText>
+                    </View>
+                    {imageSource ? <CustomImage style={[styles.SheetImage, imageStyle]} source={imageSource} contentFit={'contain'} /> : null}
+                  </View>
+              }
               <Footer />
             </View>
           </BottomSheetScrollView>

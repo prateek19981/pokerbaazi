@@ -532,6 +532,7 @@ export const TRACK_EVENTS = {
   RAF_BOTTOM_SHEET_CLICKED_REFERRER: 'raf_bottom_sheet_clicked_referrer',
   RAF_REFERER_TAB_CLICKED: 'raf_referer_tab_clicked',
   RAF_BLOCKED_SCREEN: 'raf_blocked_screen',
+  RAF_CONTACTS_PERMISSION_STATUS: 'raf_contacts_permission_status',
 
   // IPM Tournament Winners
   IPM_BOTTOM_SHEET_CLICKED: 'ipm_winners_bottom_sheet_clicked',

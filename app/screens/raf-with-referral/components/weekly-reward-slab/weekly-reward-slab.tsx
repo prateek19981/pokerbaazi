@@ -1,14 +1,15 @@
 import React from 'react'
+import { observer } from 'mobx-react-lite'
 import { CustomImage, CustomView, CustomFastText, Icon, DoubleDeckerCard, TooltipWithBottomsheet } from '@components'
 import { translate } from '@translate'
-import { styles } from './weekly-reward-slab.styles'
 import { colors } from '@theme'
-import { CustomDashed } from '../custom-dashed'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { RAF_PLOTLINE_TEST_ID } from '@constants'
+import { RAF_PLOTLINE_TEST_ID, PROGRESS_BLOCK_COLOR, WEEKLY_PROGRESS_MAIN_INFO_TYPE} from '@constants'
 import { getImage } from '@assets'
+import { CustomDashed } from '../custom-dashed'
+import { styles } from './weekly-reward-slab.styles'
+
 export const WeeklyRewardSlab = observer(() => {
   const store = useStores()
   const {
@@ -21,88 +22,108 @@ export const WeeklyRewardSlab = observer(() => {
     maxEarningLimit
   } = store?.ReferralStore || {}
   const info = store.AppStaticConfigStore?.rafConfig?.info || {}
-  const isMaxSlabReached = currentReward && !targetReward
+  const isCurrentOnly = Boolean(currentReward && !targetReward)
+  const isTargetOnly = Boolean(!currentReward && targetReward)
+
   const lastWeekEarnedValue = (weeklyTotalEarnings && totalEarnings)
-    ? `${translate(`common.rupee`)}${weeklyTotalEarnings} @${bonusPercent}%`
+    ? `${translate(`common.rupee`)}${convertNumberToCommasKLC(weeklyTotalEarnings, true, true, true, false, true)} @${bonusPercent}%`
     : `${translate(`common.rupee`)}0`
 
-  const progressInfo = translate(isMaxSlabReached ? `referAndEarn.bringMore&GetReward` : `referAndEarn.bringMore&Upgrade`)
+  const progressInfo = translate(isCurrentOnly 
+    ? `referAndEarn.bringMore&GetReward`
+    : isTargetOnly
+      ? `referAndEarn.yourFriendsInactive`
+      : `referAndEarn.bringMore&Upgrade`
+  )
+
   if (lifetimeEarningLimitReached)  {
     return(
       <CustomView style={styles.MaxLimitTextContainer}>
-          <CustomFastText style= {styles.MaxLimitText}>{translate(`referAndEarn.expiredBenefits`)}{convertNumberToCommasKLC(maxEarningLimit,true,true)}</CustomFastText>
+          <CustomFastText style= {styles.MaxLimitText}>{translate(`referAndEarn.expiredBenefits`)}{translate(`common.rupee`)}{convertNumberToCommasKLC(maxEarningLimit,true, true, true, false, true)}!</CustomFastText>
         </CustomView>
     ) 
   }
-  if (!currentReward) { // 0 active referral case.
+
+  if (!currentReward && !targetReward) {
     return null
   }
+
   return (
     <CustomView testID={RAF_PLOTLINE_TEST_ID.REWARD_SLAB_REFERRALS} style={styles.Container}>
       <CustomView style={styles.TitleContainer}>
         <CustomFastText style={styles.TitleSlabStyle}>{translate(`referAndEarn.weeklyRewardSlabs`)}</CustomFastText>
         <TooltipWithBottomsheet
-            header={info?.myReferralRewardSlab?.title}
-            message={info?.myReferralRewardSlab?.description}
-            imageSource={getImage('image_raf_info_banner')}
-            iconColor={colors.palette.blue04}
-          />
-      </CustomView>
-        <DoubleDeckerCard
-          topContainerComponent={
-            <CustomView style={styles.RewardsProgressHeadingContainer}>
-              <CustomFastText style={styles.LastWeekEarnedText}>
-                {translate(`referAndEarn.lastWeekEarned`)}
-                <CustomFastText style={styles.LastWeekEarnedValueText}>{lastWeekEarnedValue}</CustomFastText>
-              </CustomFastText>
-            </CustomView>
-          }
-          mainInfoComponent={
-            <CustomView style={styles.RewardsProgressBlockContainer}>
-                {
-                  isMaxSlabReached
-                    ? <CustomView style={styles.ProgressBlockMaxContainer}>
-                        <CustomView style={styles.BgDashSoloContainer}>
-                            <CustomDashed bgColor={colors.palette.greyD3D} width={Device.windowWidth - 96} />
-                        </CustomView>
-                        <CustomImage source = {images.image_connector} style={styles.ConnectorContainerSolo} />
-                        <ProgressBlock variant={ProgressBlockColor.blue} reward={currentReward} />
-                      </CustomView>
-                    : <CustomView style={styles.ProgressBlockContainer}>
-                        <CustomView style={styles.BgDashContainer}>
-                          <CustomDashed bgColor={colors.palette.greyD3D} width={Device.windowWidth - 64} />
-                        </CustomView>
-                        <ProgressBlock variant={ProgressBlockColor.blue} reward={currentReward}/>
-                        <CustomImage source = {images.image_connector} style={styles.ConnectorContainer} />
-                        <ProgressBlock variant={ProgressBlockColor.red} reward={targetReward}/>
-                      </CustomView>
-                }
-              <CustomView style={styles.BringMoreContainer}>
-                <CustomFastText style={styles.BringMoreText}>{progressInfo}</CustomFastText>
-              </CustomView>
-            </CustomView>
-          }
-          customStyles={styles.RewardProgressCustomStyle}
+          header={info?.myReferralRewardSlab?.title}
+          message={info?.myReferralRewardSlab?.description}
+          imageSource={getImage('image_raf_info_banner')}
+          iconColor={colors.palette.blue04}
         />
+      </CustomView>
+      <DoubleDeckerCard
+        topContainerComponent={
+          <CustomView style={styles.RewardsProgressHeadingContainer}>
+            <CustomFastText style={styles.LastWeekEarnedText}>
+              {translate(`referAndEarn.lastWeekEarned`)}
+              <CustomFastText style={styles.LastWeekEarnedValueText}>{lastWeekEarnedValue}</CustomFastText>
+            </CustomFastText>
+          </CustomView>
+        }
+        mainInfoComponent={
+          <WeeklyProgressMainInfo
+            currentReward={currentReward}
+            targetReward={targetReward}
+            progressInfoText={progressInfo}
+            type={isCurrentOnly || isTargetOnly ? WEEKLY_PROGRESS_MAIN_INFO_TYPE.SINGLE : WEEKLY_PROGRESS_MAIN_INFO_TYPE.DOUBLE}
+          />
+        }
+        customStyles={styles.RewardProgressCustomStyle}
+      />
     </CustomView>
   )
 })
 
-enum ProgressBlockColor {
-  blue = 'blue',
-  red = 'red',
+const WeeklyProgressMainInfo: React.FC<WeeklyProgressMainInfoProps> = ({currentReward, targetReward, progressInfoText, type }) => {
+
+  if (type === WEEKLY_PROGRESS_MAIN_INFO_TYPE.DOUBLE && currentReward && targetReward) {
+    return (
+      <CustomView style={styles.RewardsProgressBlockContainer}>
+      <CustomView style={styles.ProgressBlockContainer}>
+        <CustomView style={styles.BgDashContainer}>
+          <CustomDashed bgColor={colors.palette.greyD3D} width={Device.windowWidth - 64} />
+        </CustomView>
+        <ProgressBlock variant={PROGRESS_BLOCK_COLOR.BLUE} reward={currentReward} />
+        <CustomImage source={images.image_connector} style={styles.ConnectorContainer} />
+        <ProgressBlock variant={PROGRESS_BLOCK_COLOR.RED} reward={targetReward} />
+      </CustomView>
+      <CustomView style={styles.BringMoreContainer}>
+        <CustomFastText style={styles.BringMoreText}>{progressInfoText}</CustomFastText>
+      </CustomView>
+    </CustomView>
+    )
+  } 
+
+  const variant = targetReward ? PROGRESS_BLOCK_COLOR.RED : PROGRESS_BLOCK_COLOR.BLUE
+  const reward = targetReward || currentReward
+  return (
+    <CustomView style={styles.RewardsProgressBlockContainer}>
+      <CustomView style={styles.ProgressBlockMaxContainer}>
+        <CustomView style={styles.BgDashSoloContainer}>
+          <CustomDashed bgColor={colors.palette.greyD3D} width={Device.windowWidth - 96} />
+        </CustomView>
+        <CustomImage source={images.image_connector} style={styles.ConnectorContainerSolo} />
+        {!!reward && <ProgressBlock variant={variant} reward={reward} />}
+      </CustomView>
+      <CustomView style={styles.BringMoreContainer}>
+        <CustomFastText style={styles.BringMoreText}>{progressInfoText}</CustomFastText>
+      </CustomView>
+    </CustomView>
+  )
 }
 
-const ProgressBlock = (props:{
-  variant: ProgressBlockColor
-  reward: {
-    rewardPercent: number|null,
-    upperLimit: number|null,
-    lowerLimit: number|null,
-  }
-}) => {
-  const { reward, variant = ProgressBlockColor.blue } = props
+const ProgressBlock:React.FC<ProgressBlockProps> = (props) => {
+  const { reward, variant = PROGRESS_BLOCK_COLOR.BLUE } = props
   const { rewardPercent, upperLimit, lowerLimit } = reward || {}
+  const isVariantBlue = variant === PROGRESS_BLOCK_COLOR.BLUE
 
   const userRange =
   (lowerLimit === upperLimit)
@@ -114,48 +135,52 @@ const ProgressBlock = (props:{
   const rewardPercentageText = rewardPercent
     ? `${rewardPercent}%`
     : ''
-
-  // TODO: shorten this code
-  const parentContainerStyle = {
-    borderColor: variant === ProgressBlockColor.blue ? colors.palette.blue04 : colors.palette.redF27,
+  
+  const variantConfig ={
+    parentBlockContainerStyle : isVariantBlue ? styles.ProgressParentBlockContainerBlue : styles.ProgressParentBlockContainerRed,
+    childBlockContainerStyle : isVariantBlue ? styles.ProgressChildBlockContainerBlue : styles.ProgressChildBlockContainerRed,
+    activeUserValueText : isVariantBlue ? styles.ActiveUserValueTextBlue : styles.ActiveUserValueTextRed,
+    rewardValueText: isVariantBlue? styles.RewardValueTextBlue: styles.RewardValueTextRed,
+    progressBlockInfoStyle: isVariantBlue? styles.ProgressBlockInfoBlue: styles.ProgressBlockInfoRed,
+    iconColor: isVariantBlue ? colors.palette.blue04 : colors.palette.redF27,
+    progressBlockInfoText: isVariantBlue ? translate(`referAndEarn.youAreHere`) : translate(`referAndEarn.target`)
   }
-
-  const childContainerStyle = {
-    backgroundColor: variant === ProgressBlockColor.blue ? colors.palette.blueF4 : colors.palette.red4ED,
-  }
-
-  const activeUserValueTextStyle = {
-    color: variant === ProgressBlockColor.blue ? colors.palette.blue04 : colors.palette.redF27,
-  }
-  const rewardValueTextStyle = {
-    color: variant === ProgressBlockColor.blue ? colors.palette.blue04 : colors.palette.redF27,
-  }
-
-  const progressBlockInfoStyle = {
-    color: variant === ProgressBlockColor.blue ? colors.palette.blue04 : colors.palette.redF27,
-  }
-  const iconColor = variant === ProgressBlockColor.blue ? colors.palette.blue04 : colors.palette.redF27
-  const progressBlockInfo = variant === ProgressBlockColor.blue ? translate(`referAndEarn.youAreHere`) : translate(`referAndEarn.target`)
   return (
     <CustomView style={styles.BlockContainer}>
-      <CustomView style={[styles.ProgressParentBlockContainer, parentContainerStyle]}>
-        <CustomView style={[styles.ProgressChildBlockContainer, childContainerStyle]}>
+      <CustomView style={variantConfig.parentBlockContainerStyle}>
+        <CustomView style={variantConfig.childBlockContainerStyle}>
         <CustomView style={styles.RowText}>
-          <CustomFastText style={[styles.ActiveUserValueText, activeUserValueTextStyle]}>
+          <CustomFastText style={variantConfig.activeUserValueText}>
             {userRange}
           </CustomFastText>
             <CustomFastText style={styles.ActiveUserText}>{userRangeText}</CustomFastText>
         </CustomView>
           <CustomView style={styles.RowText}>
-            <CustomFastText style={[styles.RewardValueText, rewardValueTextStyle]}>
+            <CustomFastText style={variantConfig.rewardValueText}>
               {rewardPercentageText}
             </CustomFastText>
             <CustomFastText style={styles.RewardText}>{translate(`referAndEarn.reward`)}</CustomFastText>
           </CustomView>
         </CustomView>
       </CustomView>
-      <Icon name={"loss"} size={10} style={styles.CaretDownIcon} color={iconColor} />
-      <CustomFastText style={[styles.ProgressBlockInfo, progressBlockInfoStyle]}>{progressBlockInfo}</CustomFastText>
+      <Icon name={"loss"} size={10} style={styles.CaretDownIcon} color={variantConfig.iconColor} />
+      <CustomFastText style={variantConfig.progressBlockInfoStyle}>{variantConfig.progressBlockInfoText}</CustomFastText>
     </CustomView>
   )
+}
+
+interface ProgressBlockProps {
+  variant: PROGRESS_BLOCK_COLOR
+  reward: Reward
+}
+interface WeeklyProgressMainInfoProps {
+  currentReward: Reward | null
+  targetReward: Reward | null
+  progressInfoText: string
+  type: WEEKLY_PROGRESS_MAIN_INFO_TYPE
+}
+type Reward = {
+  rewardPercent: number|null,
+  upperLimit: number|null,
+  lowerLimit: number|null,
 }

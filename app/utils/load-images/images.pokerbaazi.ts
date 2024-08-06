@@ -1138,6 +1138,7 @@ export const images = {
   'image_clock_icon': getSource(require('../../screens/raf-with-referral/assets/clock.webp')),
   'image_cash_icon': getSource(require('../../screens/raf-with-referral/assets/cash.webp')),
   'image_whatsapp': getSource(require('../../screens/raf-with-referral/assets/whatsapp.webp')),
+  'image_contacts': getSource(require('../../screens/raf-with-referral/assets/contacts.webp')),
   'image_blue_share': getSource(require('../../screens/raf-with-referral/assets/share.webp')),
   'image_white_share': getSource(require('../../screens/raf-with-referral/assets/share-white.webp')),
   'image_connector': getSource(require('../../screens/raf-with-referral/assets/connector.webp')),

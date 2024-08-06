@@ -16,7 +16,7 @@ export const RewardsHeader = (props: {totalEarnings: number, tooltipInfo:{title:
     totalEarnings,
     tooltipInfo
   } = props
-  const rewardValue = `${translate(`common.rupee`)}${convertNumberToCommasKLC(totalEarnings, true, true)}`
+  const rewardValue = `${translate(`common.rupee`)}${convertNumberToCommasKLC(totalEarnings, true, true, true, false, true)}`
   const onEarningPress = () => {
     try {
       trackEventCleverTap(

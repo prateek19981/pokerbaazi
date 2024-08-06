@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     alignItems: 'center',
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green0F,
   } as ViewStyle,
 
   ShareButton: {
@@ -47,6 +47,8 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     alignItems: 'center',
-    backgroundColor: colors.palette.blue04,
+    borderColor: colors.palette.blue04,
+    borderWidth: 1,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 })

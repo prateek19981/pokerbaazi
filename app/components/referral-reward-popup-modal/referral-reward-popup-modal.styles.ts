@@ -73,7 +73,6 @@ export const styles = StyleSheet.create({
 
   PriceGraphicsAndTextContainer: {
     position: 'absolute',
-    top: -26,
     alignSelf: 'center'
   } as ViewStyle,
 
@@ -86,15 +85,17 @@ export const styles = StyleSheet.create({
   ReferralPopUpRewardInfo: {
     borderRadius: 16,
     width: Device.screenWidth - 64,
-    marginTop: 40,
+    marginTop: 32,
     marginBottom: 24,
     borderWidth: 1,
     borderColor: colors.palette.greyE9E
   } as ViewStyle,
 
   TickIconContainer: {
-    height: 160,
-    width: 160
+    height: 180,
+    width: 180,
+    marginTop: -20,
+    marginBottom: -20,
   } as ImageStyle,
 
   TickIcon: {
@@ -108,7 +109,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     letterSpacing: 0.027,
     color: colors.palette.black212,
-    marginTop: -20
+    lineHeight: 25,
   } as TextStyle,
 
   ReferralWinningAmount: {

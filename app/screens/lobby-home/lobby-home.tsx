@@ -29,6 +29,7 @@ import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
 
 import { makeStyles } from './lobby-home.styles'
+import { WHATSAPP_INSTALLED_STATUS } from '@constants'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -81,6 +82,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
     if (!store.ReferralStore.isModalSeenToday()) {
       await store.ReferralStore.fetchRefreeReferrerEarning()
+    }
+
+    if (store.ReferralStore.whatsappInstalledStatus === WHATSAPP_INSTALLED_STATUS.NOT_CHECKED) {
+      store.ReferralStore.checkIsWhatsappInstalled()
     }
   }
 

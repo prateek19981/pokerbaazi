@@ -3,25 +3,28 @@ import Share from 'react-native-share'
 import { ErrorHandler } from '@services'
 import { Device, REDIRECTION_TYPE, TRACK_EVENTS, generateBranchObjectLink, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { RAF_SHARE_IMAGE, SHARE_FROM } from '@constants'
+import { SHARE_FROM, WHATSAPP_INSTALLED_STATUS } from '@constants'
 
 import { translate } from '@translate'
 import { useEffect } from 'react'
-import { base64Whatsapp, base64WhatsappHindi } from '../assets'
 
-
-
-const onShareRAF = async (store: any, shareMessage:string, trackEvent= false, shareFrom = SHARE_FROM.FOOTER_BUTTONS ) => {
+/**
+ * @param store - root store reference.
+ * @param shareMessage - message to share.
+ * @param trackEvent - should log fb event if whatsapp selected on share.
+ * @param shareFrom - data point for firebase event share.
+ */
+const onShareRAF = async (store: any, shareMessage: string, trackEvent = false, shareFrom = SHARE_FROM.FOOTER_BUTTONS ) => {
   const { referralCode } = store.ReferralStore
-  const referShareMessage = shareMessage 
-  const referShareTitle =  translate(`inviteAndEarn.referShareTitle`)
-  const referLinkTitle =  translate(`inviteAndEarn.referLinkTitle`)
-  const referLinkDescription =  translate(`inviteAndEarn.referLinkDescription`)
-  
+  const referShareMessage = shareMessage
+  const referShareTitle =  translate('inviteAndEarn.referShareTitle')
+  const referLinkTitle =  translate('inviteAndEarn.referLinkTitle')
+  const referLinkDescription =  translate('inviteAndEarn.referLinkDescription')
+
   const referShareCustomMetadata = {
     redirection_type: REDIRECTION_TYPE.SCREEN,
     redirection_url: 'GuestLoginMobileNumber',
-    sign_up_code: referralCode.referralCode,
+    sign_up_code: referralCode.referralCode
   }
 
   try {
@@ -29,15 +32,15 @@ const onShareRAF = async (store: any, shareMessage:string, trackEvent= false, sh
       referLinkTitle,
       referLinkDescription,
       referShareCustomMetadata,
-      translate(`inviteAndEarn.branchShareReferFeature`),
-      translate(`inviteAndEarn.branchShareReferGenericChannel`),
-      translate(`inviteAndEarn.branchShareReferCampaign`),
-      translate(`inviteAndEarn.branchShareReferDesktopUrl`),
+      translate('inviteAndEarn.branchShareReferFeature'),
+      translate('inviteAndEarn.branchShareReferGenericChannel'),
+      translate('inviteAndEarn.branchShareReferCampaign'),
+      translate('inviteAndEarn.branchShareReferDesktopUrl')
     )
 
     const shareOptions = {
       message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-      title: referShareTitle,
+      title: referShareTitle
     }
 
     trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore,
@@ -58,56 +61,62 @@ const onShareRAF = async (store: any, shareMessage:string, trackEvent= false, sh
         ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
       })
   } catch (error) {
-      ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
+    ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
   }
 }
 
-const onWhatsAppShareRAF = async (store: any, shareMessage :string , rafShareImage= RAF_SHARE_IMAGE.EN) => {
+/**
+ * @param store - root store reference
+ * @param shareMessage - message to share
+ * @param rafShareImage - **base64** of image to share to whatsapp (works on android only)
+ * @param contactNumber - registered whatsapp number ( international format without +,(,),-  )
+ */
+const onWhatsAppShareRAF = async (store: any, shareMessage: string, rafShareImage: string, contactNumber: string|null) => {
   try {
     const { referralCode } = store.ReferralStore
     const referShareMessage = shareMessage
-    const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
-    const referLinkTitle =  translate(`inviteAndEarn.referLinkTitle`) 
-    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
-
+    const referShareTitle = translate('inviteAndEarn.referShareTitle')
+    const referLinkTitle =  translate('inviteAndEarn.referLinkTitle')
+    const referLinkDescription = translate('inviteAndEarn.referLinkDescription')
 
     const referShareCustomMetadata = {
       redirection_type: REDIRECTION_TYPE.SCREEN,
       redirection_url: 'GuestLoginMobileNumber',
-      sign_up_code: referralCode.referralCode,
+      sign_up_code: referralCode.referralCode
     }
-
-    const imageUrl = rafShareImage === RAF_SHARE_IMAGE.EN ?  base64Whatsapp : base64WhatsappHindi
 
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
       referShareCustomMetadata,
-      translate(`inviteAndEarn.branchShareReferFeature`),
-      translate(`inviteAndEarn.branchShareReferGenericChannel`),
-      translate(`inviteAndEarn.branchShareReferCampaign`),
-      translate(`inviteAndEarn.branchShareReferDesktopUrl`),
+      translate('inviteAndEarn.branchShareReferFeature'),
+      translate('inviteAndEarn.branchShareReferGenericChannel'),
+      translate('inviteAndEarn.branchShareReferCampaign'),
+      translate('inviteAndEarn.branchShareReferDesktopUrl')
     )
 
     const shareOptions = {
       title: referShareTitle,
       message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-      url: imageUrl,
-      social: Share.Social.WHATSAPP,
+      url: rafShareImage,
+      social: Share.Social.WHATSAPP
     }
 
     /** share on whatsapp android */
     const shareOnAndroidDevice = (shareOptions) => {
-        Share.shareSingle(shareOptions)
-          .then((res) => res)
-          .catch((error) => {
-            error && ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
-          })
-      }
+      if (contactNumber) shareOptions.whatsAppNumber = contactNumber
+      Share.shareSingle(shareOptions)
+        .then((res) => res)
+        .catch((error) => {
+          error && ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
+        })
+    }
 
-      /** share on whatsapp ios */
+    /** share on whatsapp ios */
     const shareOnIOSDevice = (url) => {
-      const whatsAppShareUrl =  translate(`inviteAndEarn.whatsAppShareUrl`)
+      const whatsAppShareUrl = contactNumber
+        ? translate('inviteAndEarn.whatsAppShareUrlForChat').replace('__NUMBER__', contactNumber)
+        : translate('inviteAndEarn.whatsAppShareUrl')
       const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', url)
       Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
         if (supported) {
@@ -115,8 +124,6 @@ const onWhatsAppShareRAF = async (store: any, shareMessage :string , rafShareIma
         }
       })
     }
-
-
 
     if (Device.isAndroid) {
       shareOnAndroidDevice(shareOptions)
@@ -128,10 +135,10 @@ const onWhatsAppShareRAF = async (store: any, shareMessage :string , rafShareIma
   }
 }
 
-
 export const useShare = () => {
   const store = useStores()
-  const { referralCode } = store.ReferralStore
+  const { referralCode, whatsappInstalledStatus } = store.ReferralStore
+  const isWhatsappInstalled = whatsappInstalledStatus === WHATSAPP_INSTALLED_STATUS.INSTALLED
 
   const getReferralCode = async () => {
     await store.ReferralStore.fetchReferralCode()
@@ -141,9 +148,16 @@ export const useShare = () => {
     !referralCode?.referralCode && getReferralCode()
   }, [referralCode?.referralCode])
 
+  useEffect(() => {
+    if (store.ReferralStore.whatsappInstalledStatus === WHATSAPP_INSTALLED_STATUS.NOT_CHECKED) {
+      store.ReferralStore.checkIsWhatsappInstalled()
+    }
+  }, [whatsappInstalledStatus])
+
   return {
+    isWhatsappInstalled,
     referralCode,
-    onShare : onShareRAF,
-    onWhatsAppShare : onWhatsAppShareRAF,
+    onShare: onShareRAF,
+    onWhatsAppShare: onWhatsAppShareRAF
   }
 }

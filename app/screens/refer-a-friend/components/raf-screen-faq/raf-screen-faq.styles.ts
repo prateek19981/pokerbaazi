@@ -5,7 +5,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FAQContainer: {
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.grayD4 : colors.palette.blueD0,
+    borderColor: isDark ? colors.palette.grayD4 : colors.palette.greyE2,
     backgroundColor: isDark ? colors.palette.black13 : colors.palette.white,
     marginHorizontal: 16,
     borderRadius: 16,

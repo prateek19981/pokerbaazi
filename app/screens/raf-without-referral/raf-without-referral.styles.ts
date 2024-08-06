@@ -3,13 +3,20 @@ import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  RewardsHiContainer: {flexDirection:'row',alignItems:'center'},
+  RewardsHiContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  NoBottomPaddingFooter:{
+    marginBottom:0
+  } as ViewStyle,
 
   ToolTipContent: {
     fontSize: 11,
     color: colors.palette.white,
     letterSpacing: 0.4,
-  },  
+  } as TextStyle,  
 
   ShimmerValuePlaceholder: {
     marginLeft: 20,
@@ -35,7 +42,7 @@ export const styles = StyleSheet.create({
 
   ScreenTitleContainer: {
     paddingTop: 24,
-  },
+  } as ViewStyle,
 
   ScreenTitle: {
     fontSize: 20,
@@ -62,10 +69,18 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   GetUptoText: {
-    fontSize: 10,
-    lineHeight: 14,
+    fontSize: 9,
+    lineHeight: 12,
     color: colors.palette.yellowF7,
     fontFamily: fonts.semibold,
+  } as TextStyle,
+
+  FriendsPlayText: {
+    fontSize: 9,
+    lineHeight: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    letterSpacing: 1
   } as TextStyle,
 
   RewardsAmountText: {

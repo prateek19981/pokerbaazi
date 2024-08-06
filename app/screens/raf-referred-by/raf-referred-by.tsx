@@ -45,6 +45,9 @@ export const RAFReferredBy = observer(() => {
   const isReferreeExpired = Boolean(expiringOn)
   const expiryDate = isReferreeExpired ? formatDate(expiringOn, DATE_FORMAT.DD_MMM_YYYY) : ''
   const referredYouText = translate(`referAndEarn.referredYou`).replace('USERNAME', referredBy)
+  const referredByMaxExceeded = lifetimeEarningLimitReachedReferredBy
+    ? `${translate(`referAndEarn.expiredBenefits`)}${translate(`common.rupee`)}${convertNumberToCommasKLC(maxEarningLimitReferredBy,true, true, true, false, true)}!`
+    : '' 
 
   const fetchReferredByInfoData = async () => {
     try {
@@ -105,7 +108,7 @@ export const RAFReferredBy = observer(() => {
           )}
           {
             !!lifetimeEarningLimitReachedReferredBy && <CustomView style={styles.MaxLimitTextContainer}>
-              <CustomFastText style= {styles.MaxLimitText}>{translate(`referAndEarn.expiredBenefits`)}{convertNumberToCommasKLC(maxEarningLimitReferredBy,true,true)}!</CustomFastText>
+              <CustomFastText style={styles.MaxLimitText}>{referredByMaxExceeded}</CustomFastText>
             </CustomView>
           }
         </CustomView>}

@@ -3,7 +3,7 @@ import { CustomView, CustomFastText, CustomImage, CustomPressable, TooltipWithBo
 import { observer } from 'mobx-react-lite'
 import { styles } from './refree-reward-card.styles'
 import { useNavigation } from '@react-navigation/native'
-import { trackEventCleverTap, images, TRACK_EVENTS } from '@utils'
+import { trackEventCleverTap, images, TRACK_EVENTS, convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { RAF_PLOTLINE_TEST_ID } from '@constants'
@@ -20,6 +20,7 @@ export const RefreeRewardCard: React.FC<RefreeRewardCardProps> = observer((props
   const store = useStores()
   const info = store.AppStaticConfigStore?.rafConfig?.info || {}
   const { rewardValue, hasEarnings, dailyEarnings } = props
+  const dailyEarningsKLC = convertNumberToCommasKLC(dailyEarnings, true, true, true, false, true)
   const navigation = useNavigation()
   const onPress = () => { 
 
@@ -66,7 +67,7 @@ export const RefreeRewardCard: React.FC<RefreeRewardCardProps> = observer((props
          <>
             <CustomText style={styles.RewardsTitle}>{ translate(`referAndEarn.todayReward`)}</CustomText>
             <CustomText style={styles.RewardsAmountText}>
-              <CustomText style={styles.RewardsBannerText}>{`₹${dailyEarnings}`}</CustomText>
+              <CustomText style={styles.RewardsBannerText}>{`₹${dailyEarningsKLC}`}</CustomText>
             </CustomText>
          </>
       }

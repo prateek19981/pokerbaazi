@@ -1,39 +1,56 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api, DATE_FORMAT, Logger, formatDate } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { FOCUSED_TAB_LABEL, PAGE_SIZE, RAF_FILTER_ID, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
+import { FOCUSED_TAB_LABEL, PAGE_SIZE, RAF_FILTER_ID, SnackbarDuration, SnackbarStatus, ToasterPriority, WHATSAPP_INSTALLED_STATUS } from '@constants'
 import { translate } from '@translate'
+import { Linking } from 'react-native'
+import { RESULTS } from 'react-native-permissions'
 
 const snackbarOptions = {
   translate: false,
   duration: SnackbarDuration.SHORT,
-  priority: ToasterPriority.HIGH,
+  priority: ToasterPriority.HIGH
 }
 
-const referralViews = (self) =>({
-  isModalSeenToday: () => { 
-    if(self.modalLastSeenDay === '') return false
-    return self.modalLastSeenDay === formatDate(new Date(),DATE_FORMAT.DD_MM_YYYY) 
-  },
+const referralViews = (self) => ({
+  isModalSeenToday: () => {
+    if (self.modalLastSeenDay === '') return false
+    return self.modalLastSeenDay === formatDate(new Date(), DATE_FORMAT.DD_MM_YYYY)
+  }
+
 })
 
 const referralActions = (self) => ({
-  updateModalLastSeenDay: () => { 
-    self.modalLastSeenDay= formatDate(new Date(),DATE_FORMAT.DD_MM_YYYY) },
+  checkIsWhatsappInstalled: flow(function *() {
+    try {
+      const url = 'whatsapp://send?text=ABC'
+      const supported = yield Linking.canOpenURL(url)
+      self.whatsappInstalledStatus = supported ? WHATSAPP_INSTALLED_STATUS.INSTALLED : WHATSAPP_INSTALLED_STATUS.NOT_INSTALLED
+    } catch (e) {
+      self.whatsappInstalledStatus = WHATSAPP_INSTALLED_STATUS.NOT_INSTALLED
+      Logger.log('[RAF]:error checking whatsapp installed status', JSON.stringify(e))
+    }
+  }),
+
+  updateModalLastSeenDay: () => {
+    self.modalLastSeenDay = formatDate(new Date(), DATE_FORMAT.DD_MM_YYYY)
+  },
 
   updateReferralCodeData: (data: {
-    referralCode: string,
-    friendsInvited: number,
-    invitationsLeft: number,
-    bonusLeft: number,
-    bonusEarned: number,
-    bonusBreakup: ObjectType,
-    rafStatus: string,
+    referralCode: string
+    friendsInvited: number
+    invitationsLeft: number
+    bonusLeft: number
+    bonusEarned: number
+    bonusBreakup: {
+      [key: string]: boolean | string | number
+    }
+    rafStatus: string
   }) => {
     if (data) self.referralCode = data
   },
 
-  fetchReferralCode: flow(function* () {
+  fetchReferralCode: flow(function *() {
     try {
       const { msg } = yield Api.getReferralCode()
       const { referralCodeData } = msg
@@ -44,7 +61,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  fetchRefreeReferrerInfo: flow(function* () {
+  fetchRefreeReferrerInfo: flow(function *() {
     try {
       const { msg } = yield Api.getRefreeReferrerInfo()
       const { isReferree, isReferrer } = msg || {}
@@ -58,13 +75,14 @@ const referralActions = (self) => ({
     }
   }),
 
-  fetchRefreeReferrerEarning: flow(function* () {
+  fetchRefreeReferrerEarning: flow(function *() {
     try {
       const { msg } = yield Api.getRefreeReferrerEarning()
-      const { reward, isRewardForReferrer } = msg || {}
-
+      const { reward, isRewardForReferrer, rafRewardInfo, isDailyReward  } = msg || {}
+      self.isDailyReward = isDailyReward
       self.homeReward = reward
       self.isRewardForReferrer = isRewardForReferrer
+      self.rafRewardInfo = rafRewardInfo
 
     } catch (error) {
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
@@ -72,7 +90,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  fetchReferredByInfo: flow(function* () {
+  fetchReferredByInfo: flow(function *() {
     try {
       const { msg } = yield Api.getReferredByInfo()
       const { pendingRewards, referrerInfo, lifetimeEarningLimitReached, maxEarningLimit } = msg || {}
@@ -89,7 +107,7 @@ const referralActions = (self) => ({
     self.selectedFilter = filter
   },
 
-  updateWeeklyActiveList: (payload, data) =>{
+  updateWeeklyActiveList: (payload, data) => {
     const {referralList, expiredReferralList, hasNext} = data
     self.weeklyActiveReferralList = [...self.weeklyActiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageActive = payload?.page_number
@@ -97,7 +115,7 @@ const referralActions = (self) => ({
     Boolean(self.weeklyActiveReferralList.length === 0 || self.weeklyActiveReferralList[0]?.isExpired) && self.setSelectedFilter(RAF_FILTER_ID.INACTIVE)
   },
 
-  updateWeeklyInactiveList: (payload, data)=>{
+  updateWeeklyInactiveList: (payload, data) => {
     const {referralList, expiredReferralList, hasNext} = data
     self.weeklyInactiveReferralList = [...self.weeklyInactiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageInactive = payload?.page_number
@@ -105,7 +123,7 @@ const referralActions = (self) => ({
     Boolean(self.weeklyInactiveReferralList.length === 0 || self.weeklyInactiveReferralList[0]?.isExpired) && self.setSelectedFilter(RAF_FILTER_ID.ACTIVE)
   },
 
-  fetchWeeklyReferrals: flow(function* (payload:{
+  fetchWeeklyReferrals: flow(function *(payload: {
     weekly_active: boolean
     page_number: number
     page_size: number
@@ -130,7 +148,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  fetchWeeklyRewardSlab: flow(function* () {
+  fetchWeeklyRewardSlab: flow(function *() {
     try {
       const { msg } = yield Api.getWeeklyRewardSlab()
       const { totalRewardLimit, rewardBanner, rewardSlabs } = msg || {}
@@ -141,9 +159,9 @@ const referralActions = (self) => ({
 
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
-        self.blockedMessage = translate(`referAndEarn.emptyScreenRAFAffliate`)
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffliate')
       } else if (error?.code === 'RAEO000003') {
-        self.blockedMessage = translate(`referAndEarn.emptyScreenRAFminimumCriteria`)
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFminimumCriteria')
       } else {
         self.blockedMessage = null
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
@@ -153,7 +171,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  fetchWeeklyRewardSlabTarget: flow(function* () {
+  fetchWeeklyRewardSlabTarget: flow(function *() {
     try {
       const { msg } = yield Api.getWeeklyRewardSlabTarget()
       const {
@@ -172,13 +190,13 @@ const referralActions = (self) => ({
       self.blockedMessage = null
       self.bonusPercent = bonusPercent
       self.lifetimeEarningLimitReached = lifetimeEarningLimitReached
-      self.maxEarningLimit=  maxEarningLimit
+      self.maxEarningLimit =  maxEarningLimit
 
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
-        self.blockedMessage = translate(`referAndEarn.emptyScreenRAFAffliate`)
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffliate')
       } else if (error?.code === 'RAEO000003') {
-        self.blockedMessage = translate(`referAndEarn.emptyScreenRAFminimumCriteria`)
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFminimumCriteria')
       } else {
         self.blockedMessage = null
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
@@ -187,7 +205,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  updateFocusedRAFTab: (tablabel: FOCUSED_TAB_LABEL| '')=>{
+  updateFocusedRAFTab: (tablabel: FOCUSED_TAB_LABEL| '') => {
     Logger.log('[RAF] : tab changed ', tablabel)
     self.rafFocusedTab = tablabel
   },
@@ -200,14 +218,15 @@ const referralActions = (self) => ({
     self.isReferree = false
     self.isReferrer = false
 
-    self.homeReward= 0
-    self.isRewardForReferrer= false
+    self.homeReward = 0
+    self.isRewardForReferrer = false
+    self.rafRewardInfo = null
+    self.isDailyReward = false
 
     self.pendingRewards = null
     self.referrerInfo = null
     self.lifetimeEarningLimitReachedReferredBy = false
     self.maxEarningLimitReferredBy = null
-
 
     self.totalActiveReferrals = 0
     self.weeklyActiveReferralList = []
@@ -228,26 +247,28 @@ const referralActions = (self) => ({
     self.blockedMessage = null
     self.bonusPercent = 0
     self.lifetimeEarningLimitReached = false
-    self.maxEarningLimit= null
+    self.maxEarningLimit = null
 
     self.rafFocusedTab = ''
-    self.modalLastSeenDay= ''
-    self.selectedFilter= RAF_FILTER_ID.ACTIVE
+    self.modalLastSeenDay = ''
+    self.selectedFilter = RAF_FILTER_ID.ACTIVE
     self.showNoReferralOnHome = false
-
+    self.whatsappInstalledStatus = WHATSAPP_INSTALLED_STATUS.NOT_CHECKED
+    self.nextDisplayDateContactPermission = Date.now(),
+    self.permissionGranted = false
   },
 
   /** clear data of active and inactive referral list. */
-  clearListData:  function() {
-    self.totalActiveReferrals= 0
-    self.totalExpiredReferrals= 0
-    self.weeklyActiveReferralList= []
-    self.weeklyInactiveReferralList= []
-    self.currentPageActive= 1
-    self.currentPageInactive= 1
-    self.hasNextActive= false
-    self.hasNextInactive= false
-    self.selectedFilter= RAF_FILTER_ID.ACTIVE
+  clearListData: function() {
+    self.totalActiveReferrals = 0
+    self.totalExpiredReferrals = 0
+    self.weeklyActiveReferralList = []
+    self.weeklyInactiveReferralList = []
+    self.currentPageActive = 1
+    self.currentPageInactive = 1
+    self.hasNextActive = false
+    self.hasNextInactive = false
+    self.selectedFilter = RAF_FILTER_ID.ACTIVE
   },
 
   /** clear list on filter change */
@@ -262,13 +283,13 @@ const referralActions = (self) => ({
   /** clear list on filter change */
   clearWeeklyActiveList: () => {
     if (self.weeklyActiveReferralList.length) {
-        self.weeklyActiveReferralList = []
-        self.currentPageActive = 1
-        self.hasNextActive = false
-      }
+      self.weeklyActiveReferralList = []
+      self.currentPageActive = 1
+      self.hasNextActive = false
+    }
   },
 
-  clearRefreeReferrerEarning:  function() {
+  clearRefreeReferrerEarning: function() {
     self.homeReward = 0
     self.isRewardForReferrer = false
   },
@@ -277,6 +298,17 @@ const referralActions = (self) => ({
     self.showNoReferralOnHome = value
   },
 
+  setPermissionAskedOnce: function(value: boolean) {
+    self.permissionAskedOnce = value
+  },
+
+  setPermissionSheetShownEarlier: function(value: boolean) {
+    self.permissionSheetShownEarlier = value
+  },
+
+  setLastSessionPermissionStatus: function (value: string){
+    self.lastSessionPermissionStatus = value
+  }
 })
 
 export const ReferralModel = types
@@ -295,13 +327,14 @@ export const ReferralModel = types
     // referee / referrer earning
     homeReward: 0,
     isRewardForReferrer: false,
+    rafRewardInfo: null,
+    isDailyReward: false,
 
     // referrer by info
     pendingRewards: null,
     referrerInfo: null,
     lifetimeEarningLimitReachedReferredBy: false,
     maxEarningLimitReferredBy: null,
-
 
     // listing of referrals
     totalActiveReferrals: 0,
@@ -332,7 +365,11 @@ export const ReferralModel = types
     rafFocusedTab: '',
     selectedFilter: RAF_FILTER_ID.ACTIVE,
     showNoReferralOnHome: false,
+    whatsappInstalledStatus: WHATSAPP_INSTALLED_STATUS.NOT_CHECKED
   }))
   .props({
     modalLastSeenDay: '',
+    permissionAskedOnce: false,
+    permissionSheetShownEarlier: false,
+    lastSessionPermissionStatus: RESULTS.DENIED
   })

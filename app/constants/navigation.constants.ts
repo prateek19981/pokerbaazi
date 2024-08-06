@@ -1,26 +1,27 @@
 import { ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Lotties } from '@assets'
+import { RAF_TAB_NAMES } from './refer-a-friend.constants'
 
 export const FREEROLL_PRACTICE_TABS = {
   freeroll: {
     name: 'Freerolls',
-    label: 'Free Entry Tournaments',
+    label: 'Free Entry Tournaments'
   },
   practice: {
     name: 'PracticeGames',
-    label: 'Practice Games',
-  },
+    label: 'Practice Games'
+  }
 }
 
 export const HAND_HISTORY_TABS = {
   cashGames: {
     name: 'CashGameHandHistory',
-    label: 'CASH GAMES',
+    label: 'CASH GAMES'
   },
   tournaments: {
     name: 'TournamentHandHistory',
-    label: 'TOURNAMENTS',
+    label: 'TOURNAMENTS'
   },
   ofp: {
     name: 'OFPHandHistory',
@@ -55,16 +56,16 @@ export const LEADERBOARD_TABS = {
 export const CASH_LEADERBOARD_TABS = {
   holdem: {
     name: 'holdem',
-    label: `Hold'em`,
+    label: 'Hold\'em'
   },
   plo: {
     name: 'plo',
-    label: 'PLO-4,5,6',
+    label: 'PLO-4,5,6'
   },
   myLeaderboards: {
     name: 'myLeaderboard',
-    label: 'My Leaderboards',
-  },
+    label: 'My Leaderboards'
+  }
 }
 
 export const CASH_LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomeCashGamesItemModal', 'HomePrivateGames']
@@ -81,12 +82,12 @@ export interface TabItem {
   iconSize?: number
   label: string
   key: string
-  isDark?: boolean,
-  isLottie?: boolean,
-  lottieLight?: any,
-  lottieDark?: any,
-  lottieSpeed?: number,
-  lottieStyle?: ViewStyle,
+  isDark?: boolean
+  isLottie?: boolean
+  lottieLight?: any
+  lottieDark?: any
+  lottieSpeed?: number
+  lottieStyle?: ViewStyle
 }
 
 export interface TabItemsData {
@@ -106,47 +107,47 @@ export const FooterTabsMain: TabItemsData = {
     lottieStyle: {
       width: 24,
       height: 24,
-      top: -2,
-    },
+      top: -2
+    }
   },
   Rewards: {
     iconActive: 'footer-refer-active',
     iconInactive: 'footer-refer-inactive',
     label: 'Rewards',
-    key: 'rewards',
+    key: 'rewards'
   },
   Referral: {
     iconActive: 'footer-refer-active',
     iconInactive: 'footer-refer-inactive',
-    label: 'Refer A Friend',
+    label: 'Refer a Friend',
     key: 'referral',
+    iconSize: 24,
     isLottie: true,
     lottieLight: Lotties.FooterRefer,
     lottieDark: Lotties.FooterRefer,
-    lottieSpeed: 1.5,
+    lottieSpeed: 2,
     lottieStyle: {
-      width: 27,
-      height: 27,
-      top: -0.5,
+      width: 28,
+      height: 28
     }
   },
   NpsHomeScreen: {
     iconActive: 'footer-nps-active',
     iconInactive: 'footer-nps-inactive',
     label: '',
-    key: 'nps-home',
+    key: 'nps-home'
   },
   Winners: {
     iconActive: 'footer-winners-active',
     iconInactive: 'footer-winners-inactive',
     label: 'Winners',
-    key: 'winners',
+    key: 'winners'
   },
   Career: {
     iconActive: 'footer-career-active',
     iconInactive: 'footer-career-inactive',
     label: 'My Career',
-    key: 'my-career',
+    key: 'my-career'
   },
   PokerShots: {
     iconActive: 'footer-poker-shots-inactive',
@@ -177,7 +178,7 @@ export const FooterTabsMain: TabItemsData = {
     lottieStyle: {
       width: 26,
       height: 26,
-      top: 0,
+      top: 0
     }
   },
   LearnPoker: {
@@ -194,7 +195,7 @@ export const FooterTabsMain: TabItemsData = {
     lottieStyle: {
       height: 30,
       width: 30,
-      top: 0,
+      top: 0
     }
   },
   Cashier: {
@@ -209,7 +210,7 @@ export const FooterTabsMain: TabItemsData = {
     lottieStyle: {
       width: 36,
       height: 36,
-      top: -6,
+      top: -6
     }
   },
   More: {
@@ -223,9 +224,9 @@ export const FooterTabsMain: TabItemsData = {
     lottieSpeed: 4,
     lottieStyle: {
       width: 26,
-      height: 26,
-    },
-  },
+      height: 26
+    }
+  }
 }
 export const FooterTabsFree: TabItemsData = {
   Home: FooterTabsMain.Home,
@@ -233,39 +234,39 @@ export const FooterTabsFree: TabItemsData = {
     iconActive: 'footer-profile-active',
     iconInactive: 'footer-profile-inactive',
     label: 'Profile',
-    key: 'profile',
+    key: 'profile'
   },
   Winners: FooterTabsMain.Winners,
   Cashier: FooterTabsMain.Cashier,
   More: FooterTabsMain.More,
   PokerTV: FooterTabsMain.PokerTV,
-  LearnPoker: FooterTabsMain.LearnPoker,
+  LearnPoker: FooterTabsMain.LearnPoker
 }
 export const FooterTabsSchool: TabItemsData = {
   Home: {
     icon: 'footer-home',
     label: 'Home',
-    key: 'school-home',
+    key: 'school-home'
   },
   Courses: {
     icon: 'footer-courses',
     label: 'Courses',
-    key: 'school-courses',
+    key: 'school-courses'
   },
   PracticeGames: {
     icon: 'footer-free-games',
     label: 'Free Games',
-    key: 'practice-games',
+    key: 'practice-games'
   },
   Learning: {
     icon: 'footer-learning',
     label: 'My Learning',
-    key: 'school-learning',
+    key: 'school-learning'
   },
   Feeds: {
     icon: 'footer-feeds',
     label: 'feeds',
-    key: 'school-feeds',
+    key: 'school-feeds'
   }
 }
 
@@ -288,7 +289,7 @@ export const POKER_TV_TABS = {
 }
 export const POKER_TV_TAB_NAME = {
   [POKER_TV_TABS.pokerTv.name]: 'poker_tv',
-  [POKER_TV_TABS.learn.name]: 'learn',
+  [POKER_TV_TABS.learn.name]: 'learn'
 }
 
 export const POKER_TV_SERIES_LISTING_TABS = {
@@ -306,24 +307,25 @@ export const SPLASH_HAND_SECTION_TABS = {
   splashWinners: {
     tabKey: 'SplashGlobalWinners',
     name: 'STP-TAB1',
-    label: 'Splash Winners',
+    label: 'Splash Winners'
   },
   myWinnings: {
     tabKey: 'SplashMyWinnings',
     name: 'STP-TAB2',
-    label: 'My Winnings',
+    label: 'My Winnings'
   },
   faqs: {
     tabKey: 'SplashFAQ',
     name: 'STP-TAB3',
-    label: 'FAQ’s',
+    label: 'FAQ’s'
   }
 }
 
 export const BottomTabScreens = [
   'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TAB_NAME[POKER_TV_TABS.learn.name], POKER_TV_TAB_NAME[POKER_TV_TABS.pokerTv.name],
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
-  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
+  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary',
+  'Referral', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY
 ]
 
 if (Device.isSchool) {

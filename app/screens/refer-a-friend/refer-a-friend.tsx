@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { BackHandler, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -28,13 +28,18 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
   const showFooterTextInHindi = (showNoReferralOnHome || (!showNoReferralOnHome&&!isReferrer))
       && !isAppLanguageEnglish && rafFocusedTab !== FOCUSED_TAB_LABEL.RAF_REFERED_BY
 
-      const onBackButtonPress = () => {
-    if (showNoReferralOnHome){
+  const onBackButtonPress = () => {
+    if (showNoReferralOnHome) {
       setShowNoReferralOnHome(false)
     } else {
       navigation.goBack()
     }
   }
+
+  const handleNavigateToHome = useRef(() => {
+    navigation.navigate("Home")
+  }).current
+
   useEffect(()=>{
     return () => {
       // clear list data
@@ -42,27 +47,37 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
     }
   },[])
 
+  const trackQuestionMarkClicked  = useRef(() => {
+    try {
+      trackEventCleverTap(
+        TRACK_EVENTS.RAF_QUESTIONS_MARK_CLICKED,
+        store.AuthStore,
+        {
+          screenName: store.NavigationState.currentRouteName || ""
+        },
+        true,
+        true
+      )
+    } catch (error) {
+      
+    }
+  }).current
 
+  const onPressHelp = useRef(() => {
+    setShowNoReferralOnHome(true)
+    trackQuestionMarkClicked()
+  }).current
+
+  const onPressHelpAtTab = useRef(() => {
+    navigation.navigate('RAFWithoutReferral', {showHeader: true, showFooter: true})
+    trackQuestionMarkClicked()
+  }).current
+  
   const RightComponent =
     rafFocusedTab === FOCUSED_TAB_LABEL.RAF_WITHOUT_REFERRAL ? (
       <RAFLangToggle />
     ) : rafFocusedTab === FOCUSED_TAB_LABEL.RAF_WITH_REFERRAL ? (
-      <CustomPressable onPress={()=>{
-        setShowNoReferralOnHome(true)
-        try {
-          trackEventCleverTap(
-            TRACK_EVENTS.RAF_QUESTIONS_MARK_CLICKED,
-            store.AuthStore,
-            {
-              screenName: store.NavigationState.currentRouteName || ""
-            },
-            true,
-            true
-          )
-        } catch (error) {
-          
-        }
-        }}>
+      <CustomPressable onPress={ isReferralStack ? onPressHelp : onPressHelpAtTab }>
         <CustomView style={styles.ToolTipIconContainer}>
           <Icon name={'healp'} size={20} color={colors.palette.white} />
         </CustomView>
@@ -106,7 +121,7 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
           containerStyle={styles.EmptyListContainer}
           actionText={'Back to Home'}
           buttonStyle={styles.BackToHomeButton}
-          onPress={onBackButtonPress}
+          onPress={handleNavigateToHome}
           onMount={onBlockedTrackEvent}
         />
       )
@@ -116,7 +131,7 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
       { 
       isReferralStack 
         ?   <ScreenHeader title={translate(`referAndEarn.refer&Earn`)} onBackButtonPress={onBackButtonPress} rightComponent={RightComponent} />
-        :   <ScreenHeader leftComponent={<></>} title={translate(`referAndEarn.refer&Earn`)} />
+        :   <ScreenHeader leftComponent={<></>} title={translate(`referAndEarn.refer&Earn`)} rightComponent={RightComponent}/>
       }
       {
       isLoading 
@@ -124,7 +139,7 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
         : showNoReferralOnHome
           ? <RAFWithoutReferral/>
           : isReferree
-            ? <ReferAndEarnNavigator isReferrer={isReferrer} />
+            ? <ReferAndEarnNavigator isReferrer={isReferrer} swipeEnabled={isReferralStack} />
             : isReferrer
               ? <RAFWithReferral />
               : <RAFWithoutReferral />

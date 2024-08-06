@@ -123,18 +123,20 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
                 {userNickname}
               </CustomText>
-              {isUsernameChangeAllowed ? (
-                <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
-                  <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
+              {isUsernameChangeAllowed
+                ? (
+                  <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+                    <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
                     Edit Username
-                  </CustomText>
-                  <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
-                </CustomTouchableOpacity>
-              ) : (
-                <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
+                    </CustomText>
+                    <CustomImage source={images.edit_icon} style={styles.EditUsernameIcon} />
+                  </CustomTouchableOpacity>
+                )
+                : (
+                  <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
                   Profile Information
-                </CustomText>
-              )}
+                  </CustomText>
+                )}
             </View>
             <View style={styles.ProfileArrow}>
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
@@ -197,24 +199,26 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               onPress={() => onPressNavigateToScreen('ReferralStack')}
             >
               <Icon name={'refer-friends-outline'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>Refer A Friend</CustomText>
+              <CustomText style={styles.MenuItemText}>Refer a Friend</CustomText>
             </CustomTouchableOpacity>
           )}
-          {missionsEnabled && isMissionAssignedInLifetime && Device.isFull ? (
-            <CustomTouchableOpacity
-              testID={'lobby-drawer-mission-marathon'}
-              style={styles.Button}
-              onPress={() => onPressNavigateToScreen('Missions')}
-            >
-              <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
-              <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
-              {missionsCount > 0 && (
-                <CustomView style={styles.MissionsCountContainer}>
-                  <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>
-                </CustomView>
-              )}
-            </CustomTouchableOpacity>
-          ) : null}
+          {missionsEnabled && isMissionAssignedInLifetime && Device.isFull
+            ? (
+              <CustomTouchableOpacity
+                testID={'lobby-drawer-mission-marathon'}
+                style={styles.Button}
+                onPress={() => onPressNavigateToScreen('Missions')}
+              >
+                <CustomImage source={isDark ? images?.image_mission_dart_light : images?.image_mission_dart} style={styles.MissionIcon} />
+                <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
+                {missionsCount > 0 && (
+                  <CustomView style={styles.MissionsCountContainer}>
+                    <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>
+                  </CustomView>
+                )}
+              </CustomTouchableOpacity>
+            )
+            : null}
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-my-tickets'}
@@ -367,35 +371,37 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
         <SocialMediaIcons />
 
         <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
-          {!Device.isFree ? (
-            <View testID="lobby-drawer-chat-with-us" style={styles.HelpIconText}>
-              <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.HelpText}>Chat with us</CustomText>
-              <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
-            </View>
-          ) : (
-            <></>
-          )}
+          {!Device.isFree
+            ? (
+              <View testID="lobby-drawer-chat-with-us" style={styles.HelpIconText}>
+                <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
+                <CustomText style={styles.HelpText}>Chat with us</CustomText>
+                <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
+              </View>
+            )
+            : (
+              <></>
+            )}
           <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={openDebugModal} disabled={Device.isRelease}>
             <CustomText style={styles.AppVersionText}>App Version: {PACK_VERSION}</CustomText>
             {Device.isIOS && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images?.image_ios_logo} contentFit={'contain'} />
               </View>
             )}
             {Device.isAndroid && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images?.image_android_logo} contentFit={'contain'} />
               </View>
             )}
             {!Device.isRelease && IS_HERMES && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images?.image_hermes_logo} contentFit={'contain'} />
               </View>
             )}
             {!Device.isRelease && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images?.image_bug} contentFit={'contain'} />
               </View>
             )}
           </CustomTouchableOpacity>

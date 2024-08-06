@@ -32,6 +32,7 @@ const TabBarLabel: React.FC<TabBarLabelProps> = (props) => {
 
 export interface ReferAndEarnTopNavigatorProps {
   isReferrer: boolean
+  swipeEnabled: boolean
 }
 
 export const ReferAndEarnNavigator: React.FC<ReferAndEarnTopNavigatorProps> = (props) => {
@@ -41,6 +42,8 @@ export const ReferAndEarnNavigator: React.FC<ReferAndEarnTopNavigatorProps> = (p
     tabBarIndicatorContainerStyle: styles.TabBarIndicatorContainerStyle,
     tabBarIndicatorStyle: styles.TabBarIndicatorStyle,
     tabBarActiveTintColor: colors.palette.white,
+    lazy: true,
+    swipeEnabled: props.swipeEnabled
   }
 
   const isReferrer = props.isReferrer

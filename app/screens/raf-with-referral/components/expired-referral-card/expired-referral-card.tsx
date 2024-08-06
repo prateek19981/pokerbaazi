@@ -14,7 +14,7 @@ export const ExpiredReferralCard: React.FC<ExpiredReferralCardProps> = React.mem
 
   const rupeeSymbol = translate(`common.rupee`)
   const totalEarningsTexts = totalEarnings
-    ? rupeeSymbol + convertNumberToCommasKLC(totalEarnings, true, true)
+    ? rupeeSymbol + convertNumberToCommasKLC(totalEarnings, true, true, true, false, true)
     : translate(`referAndEarn.na`)
   const signUpText = `${translate(`referAndEarn.expiredDate`)}${getFormattedDate(expiredDate, DATE_FORMAT.MMM_DD_YYYY)}`
   return (
