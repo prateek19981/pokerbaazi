@@ -317,7 +317,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       const gameState = table?.c?.gameState
 
       const hardwareBackAction = () => {
-        if (gameState?.isFreeRollTourney) {
+        if (Device.isFree) {
+          navigation.navigate('Home')
+        } else if (gameState?.isFreeRollTourney) {
           navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
         } else if (gameState?.isSng) {
           navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })

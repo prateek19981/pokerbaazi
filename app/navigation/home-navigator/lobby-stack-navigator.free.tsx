@@ -69,6 +69,7 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
 
   useEffect(() => {
     if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+      blockerRef.current?.show('Initializing...')
     } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
       setTimeout(blockerRef.current?.hide, 200)
     }

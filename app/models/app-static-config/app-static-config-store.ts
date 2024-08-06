@@ -479,7 +479,7 @@ export const AppStaticConfigModel = types
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return (
         !Device.isFull &&
-        Device.isRelease &&
+        Device.isProd &&
         satisfies(semverParse(config.VERSION_ROW)?.version || '', `> ${semverParse(approvedVersion)?.version}`)
       )
     },

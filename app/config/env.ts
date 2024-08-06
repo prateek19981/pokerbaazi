@@ -69,7 +69,7 @@ export default {
   HELP_DESK: 'https://msite.pokerbaazi.com/helpdesk',
   CHAT_WITH_US: 'https://msite.pokerbaazi.com/helpdesk',
   DEPOSIT_SUCCESS_EVENT_URL: 'https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=__DEPOSIT_AMOUNT__&transaction_id=__TRANSACTION_ID__&is_ftd=__IS_FTD__',
-  OFC_REWARDS_FAQ: "https://msite.pokerbaazi.com/ofcrewardfaq",
+  OFC_REWARDS_FAQ: 'https://msite.pokerbaazi.com/ofcrewardfaq',
   CASHIER_FAQ_MSITE: 'https://msite.pokerbaazi.com/faqdeposit',
   SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
   AOF_FAQ: 'https://msite.pokerbaazi.com/allinfold',
@@ -93,7 +93,7 @@ export default {
 
   // Poker Practice App
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',
-  TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use?type=app',
+  TERMS_OF_USE_FREE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
 
   // App Status Page
   SYSTEM_STATUS_URL: 'https://statuspage.pokerbaazi.com',
