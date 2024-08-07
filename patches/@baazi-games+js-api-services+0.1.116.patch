@@ -1,0 +1,368 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login-location-check.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login-location-check.ts
+index 3eafb00..13f43da 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login-location-check.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login-location-check.ts
+@@ -1,6 +1,7 @@
+ import ApiService from '../network/api-service'
+ import { API_PATH, API_SUCCESS, LOCATION_CHECK_API_TIMEOUT } from '../network/api-constants'
+ import { config } from '../config'
++import { BaaziLocationCheck } from '../types'
+ 
+ export class GameLoginLocationCheck implements BaseApiHandler {
+   /**
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login.ts
+index c53863d..ff89780 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/game-login.ts
+@@ -14,7 +14,6 @@ export class GameLogin implements BaseApiHandler {
+       {
+         baseURL: config.API_BASE_URL,
+         transformResponse: transformResponse ? transformResponse : this.transformResponse,
+-        transformRequest: this.transformRequest,
+       },
+     )
+     return { kind: response.kind, msg: response.data }
+@@ -30,8 +29,4 @@ export class GameLogin implements BaseApiHandler {
+     }
+     return res
+   }
+-
+-  transformRequest = (data) => {
+-    return data
+-  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+index 03b31a3..881010e 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+@@ -76,6 +76,11 @@ interface ApiServiceOptions {
+   getDecodedToken?: getDecodedTokenFunctionType
+ }
+ 
++interface IRefreshTokenRequest {
++  resolver: any
++  requestTag: string
++}
++
+ class ApiService {
+   /**
+    *
+@@ -103,6 +108,7 @@ class ApiService {
+   private readonly unAuthApiCount: ObjectTypeNumber
+   private readonly retryCounter: ObjectTypeNumber
+   private tokenExpirationTime: number
++  private refreshTokenRequestsArray: IRefreshTokenRequest[] = []
+   public configType: configType
+   public config: ObjectInterface
+   public getDecodedToken
+@@ -142,7 +148,7 @@ class ApiService {
+     }
+     if (firebaseIdToken) {
+       API_CONFIG.headers.Authorization = `Bearer ${firebaseIdToken}`
+-      ApiService.instance.setTokenExpirationTime().then(() => {})
++      ApiService.instance.setTokenExpirationTime('getInstance').then(() => {})
+     }
+     return ApiService.instance
+   }
+@@ -173,10 +179,12 @@ class ApiService {
+    * To set token expiration time
+    * @memberof ApiService
+    */
+-  setTokenExpirationTime = async () => {
++  setTokenExpirationTime = async (tag = 'UNKNOWN') => {
++    this.logInfo(`ApiService::setTokenExpirationTime - tag - ${tag} = this.getDecodedToken - ${!!this.getDecodedToken}`)
+     if (this.getDecodedToken) {
+       try {
+         const { issuedAtTime, expirationTime } = await this.getDecodedToken()
++        this.logInfo(`ApiService::setTokenExpirationTime - issuedAtTime - ${issuedAtTime} - expirationTime - ${expirationTime}`)
+         const expiryTime =
+           new Date(expirationTime || 0).getTime() -
+           new Date(issuedAtTime || 0).getTime()
+@@ -206,11 +214,14 @@ class ApiService {
+   /**
+    * Updates the auth token
+    */
+-  setAuthToken = (token: string) => {
++  setAuthToken = async (token: string, tag = 'UNKNOWN') => {
++    this.logInfo(`ApiService::setAuthToken - tag - ${tag}`)
++    API_CONFIG.headers.Authorization = `Bearer ${token}`
+     if (token) {
+-      this.setTokenExpirationTime().then(() => {})
++      await this.setTokenExpirationTime(tag)
++    } else {
++      this.tokenExpirationTime = Date.now()
+     }
+-    API_CONFIG.headers.Authorization = `Bearer ${token}`
+   }
+ 
+   /**
+@@ -281,6 +292,38 @@ class ApiService {
+     }
+   }
+ 
++  refreshToken = (requestTag: string) => {
++    this.logInfo(`ApiService::refreshToken - called by - ${requestTag}`)
++    return new Promise<string>((resolve) => {
++      if (!this.refreshTokenRequestsArray.length) {
++        this.refreshTokenRequestsArray.push({ resolver: resolve, requestTag })
++        this.logInfo(`ApiService::refreshToken refreshTokenRequestsArray is EMPTY - refreshTokenRequests - ${this.refreshTokenRequestsArray.map((refreshTokenRequest) => refreshTokenRequest.requestTag)}`)
++        this.getNewIdToken().then((idToken: string)=> {
++          this.logInfo(`ApiService::refreshToken GOT ID TOKEN - requestTag - ${requestTag} - ${idToken}`)
++          if (idToken) {
++            this.logInfo(`ApiService::refreshToken setting authToken`)
++            this.setAuthToken(idToken, requestTag).then(() => {
++              this.refreshTokenRequestsArray.forEach((refreshTokenRequest) => {
++                this.logInfo(`ApiService::refreshToken - Going to resolve tag - ${refreshTokenRequest.requestTag}`)
++                refreshTokenRequest.resolver(idToken)
++              })
++              this.refreshTokenRequestsArray.length = 0
++            })
++          } else {
++            this.logInfo(`ApiService::refreshToken COULD NOT GET idToken, going to resolve anyways`)
++            this.refreshTokenRequestsArray.forEach((refreshTokenRequest) => {
++              this.logInfo(`ApiService::refreshToken - resolving without idToken - tag - ${refreshTokenRequest.requestTag}`)
++              refreshTokenRequest.resolver('')
++            })
++          }
++        })
++      } else {
++        this.refreshTokenRequestsArray.push({ resolver: resolve, requestTag })
++        this.logInfo(`ApiService::refreshToken refreshTokenRequestsArray is PRESENT - refreshTokenRequests - ${this.refreshTokenRequestsArray.map((refreshTokenRequest) => refreshTokenRequest.requestTag)}`)
++      }
++    })
++  }
++
+   /**
+    *
+    * Setup interceptor
+@@ -288,25 +331,25 @@ class ApiService {
+    */
+   configureInterceptors = () => {
+     this.axiosClient.interceptors.request.use(async (request) => {
++      const requestTag = request.url
+       if (
+         request.headers.Authorization &&
+         this.tokenExpirationTime - Date.now() < REFRESH_TOKEN_TIME
+       ) {
+         try {
+-          this.logInfo('Fetching current user token for authorization header');
+-          const idToken = await this.getNewIdToken()
++          this.logInfo(`ApiService::configureInterceptors - ${requestTag} - Fetching current user idToken for authorization header`);
++          const idToken = await this.refreshToken(requestTag)
+           if (idToken) {
+-            this.logInfo('Got current user token for authorization header')
++            this.logInfo(`ApiService::configureInterceptors - ${requestTag} - Got current user idToken for authorization header`)
+             request.headers.Authorization = 'Bearer ' + idToken
+-            this.setAuthToken(idToken)
+           }
+         } catch (error) {
+           if (error?.code === 'auth/user-token-expired') {
+             // Token expired/invalidated from backend, showing custom message
+-            this.logError(`Axios API interceptor: ${request.url}: user logged out due to token expiry`)
++            this.logError(`ApiService::configureInterceptors - Axios API interceptor: ${request.url}: user logged out due to token expiry`)
+             this.logout('There was an error authenticating your session. Not able to get token')
+           } else {
+-            this.logInfo(`Axios API interceptor: ${request.url}: unknown error: ${error}`)
++            this.logInfo(`ApiService::configureInterceptors - Axios API interceptor: ${request.url}: unknown error: ${error}`)
+           }
+         }
+       }
+@@ -359,10 +402,8 @@ class ApiService {
+           const originalRequest = response.config
+ 
+           // Fetch new idToken from firebase, using force refresh = true
+-          const idToken = await this.getNewIdToken()
+-
+-          // Update auth token so upcoming requests will have a valid idToken
+-          this.setAuthToken(idToken)
++          console.log(response)
++          const idToken = await this.refreshToken(`handleUnauthorizedError_${originalRequest?.uri}`)
+ 
+           // Updating original request to use new valid idToken as authorization header
+           originalRequest.headers.Authorization = 'Bearer ' + idToken
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index f765987..7f61982 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -212,7 +212,7 @@ import { GetMySplashWinnings } from '../api-invokes/get-my-splash-winnings'
+ import { GetTableSplashStats } from '../api-invokes/get-table-splash-stats'
+ import { GetTournamentSpecialHighlights } from '../api-invokes/get-tournament-special-highlights'
+ 
+-import { ShotsGameStatsRequest, ShotsOFPGameStatsRequest, TableHandHistoryOFCRequest } from '../types'
++import { BaaziLocationCheck, GameLoginApiRequest, ShotsGameStatsRequest, ShotsOFPGameStatsRequest, TableHandHistoryOFCRequest } from '../types'
+ import { GetWithdrawData } from '../api-invokes/get-withdraw-data'
+ 
+ import { GetRaiseABugPresignedUrls } from '../api-invokes/get-raise-a-bug-presigned-urls'
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/api-types.ts b/node_modules/@baazi-games/js-api-services/src/types/api-types.ts
+new file mode 100644
+index 0000000..996aaaa
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/types/api-types.ts
+@@ -0,0 +1,13 @@
++export interface BaaziLocationCheck {
++  app_type: number
++  organization_name: string
++  login_ref_no: string
++  user_id_game?: string
++  geo_location?: {
++    latitude: number
++    longitude: number
++    hasPermission: boolean
++    [k: string]: unknown
++  }
++  [k: string]: unknown
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/game-api-types.ts b/node_modules/@baazi-games/js-api-services/src/types/game-api-types.ts
+index 0bdbe48..08e364f 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/game-api-types.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/game-api-types.ts
+@@ -1,3 +1,59 @@
++export type GameLoginApiRequest = commonRequestParamsType & {
++  app_type_info: {
++    /**
++     * 1 - Mobile 2 - Desktop
++     */
++    device_type: number
++    /**
++     * App Type for different platforms and partners
++     */
++    app_type: number
++    [k: string]: unknown
++  }
++  app_version_info: {
++    /**
++     * App Internal Version
++     */
++    pack_version: string
++    /**
++     * Native build version of the app (Hard Update Version)
++     */
++    build_version: string
++    [k: string]: unknown
++  }
++  device_identifiers: {
++    /**
++     * Device AD ID
++     */
++    device_ad_identifier: string
++    /**
++     * Device Fingerprint
++     */
++    device_fingerprint: string
++    /**
++     * Device Unique ID
++     */
++    device_unique_id: string
++    [k: string]: unknown
++  }
++  device_info: {
++    /**
++     * Device Model
++     */
++    device_model: string
++    /**
++     * Device OS Version
++     */
++    operating_system: string
++    /**
++     * Device Screen Size
++     */
++    screen_size: string
++    [k: string]: unknown
++  }
++  [k: string]: unknown
++}
++
+ export interface TableHandHistoryOFCRequest {
+   tableId: number
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/index.ts b/node_modules/@baazi-games/js-api-services/src/types/index.ts
+index fd027ae..8717e71 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/index.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/index.ts
+@@ -1,3 +1,4 @@
+ export * from './game-api-types'
+ export * from './splash-types'
++export * from './api-types'
+ export * from './poker-shots-api-types'
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 7b69161..71bcb99 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -145,76 +145,6 @@ type UserIdRequest = {
+   user_id: string
+ }
+ 
+-type GameLoginApiRequest = commonRequestParamsType & {
+-  app_type_info: {
+-    /**
+-     * 1 - Mobile 2 - Desktop
+-     */
+-    device_type: number
+-    /**
+-     * App Type for different platforms and partners
+-     */
+-    app_type: number
+-    [k: string]: unknown
+-  }
+-  app_version_info: {
+-    /**
+-     * App Internal Version
+-     */
+-    pack_version: string
+-    /**
+-     * Native build version of the app (Hard Update Version)
+-     */
+-    build_version: string
+-    [k: string]: unknown
+-  }
+-  device_identifiers: {
+-    /**
+-     * Device AD ID
+-     */
+-    device_ad_identifier: string
+-    /**
+-     * Device Fingerprint
+-     */
+-    device_fingerprint: string
+-    /**
+-     * Device Unique ID
+-     */
+-    device_unique_id: string
+-    [k: string]: unknown
+-  }
+-  device_info: {
+-    /**
+-     * Device Model
+-     */
+-    device_model: string
+-    /**
+-     * Device OS Version
+-     */
+-    operating_system: string
+-    /**
+-     * Device Screen Size
+-     */
+-    screen_size: string
+-    [k: string]: unknown
+-  }
+-  [k: string]: unknown
+-}
+-
+-interface BaaziLocationCheck {
+-  app_type: number
+-  organization_name: string
+-  login_ref_no: string
+-  user_id_game?: string
+-  geo_location?: {
+-    latitude: number
+-    longitude: number
+-    hasPermission: boolean
+-    [k: string]: unknown
+-  }
+-  [k: string]: unknown
+-}
+-
+ type configType = 'qa' | 'prod' | 'staging'
+ 
+ type commonRequestParamsType = {

@@ -6,7 +6,7 @@ import { BaaziLocationCheck, ErrorHandler, GameLoginApiRequest, getFirebaseNotif
 
 import { BUILD_VERSION, PACK_VERSION } from './version'
 
-let commonDeviceParams: CommonDeviceParamsInterface = null
+let commonDeviceParams: CommonDeviceParamsInterface | null = null
 
 const getScreenSize = (): string => {
   try {
@@ -142,7 +142,7 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
-let gameLoginParams = null
+let gameLoginParams: GameLoginApiRequest = null
 const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
   if (!gameLoginParams) {
     const commonParams = await getCommonParams()
@@ -164,7 +164,7 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
   return gameLoginParams
 }
 
-let gameLoginLocationCheckParams = null
+let gameLoginLocationCheckParams: BaaziLocationCheck | null = null
 const getGameLoginLocationCheckParams = async (userSession: any): Promise<BaaziLocationCheck> => {
   if (!gameLoginLocationCheckParams) {
     const commonParams = await getCommonParams()

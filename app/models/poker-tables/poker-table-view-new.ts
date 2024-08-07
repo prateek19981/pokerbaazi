@@ -275,7 +275,9 @@ const pokerTableModelHooks = (self: any) => ({
             const refreshToken = yield shouldRefreshToken()
             ErrorHandler.addBreadcrumb(`TableStore::disconnectedListener - Going to refresh token, roomId: ${self.serverAddress}|${self.roomId}, refreshToken: ${refreshToken}`)
             const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
-            if (refreshToken) ApiService.getInstance().setAuthToken(firebaseIdToken)
+            if (refreshToken) {
+              ApiService.getInstance().setAuthToken(firebaseIdToken, 'PokerTableViewNew_disconnectedListener')
+            }
             if (firebaseIdToken) {
               ErrorHandler.addBreadcrumb(`TableStore::disconnectedListener - Connecting with new firebaseIdToken, roomId: ${self.serverAddress}|${self.roomId}, connector: ${!!self.connector}`)
               self.connector.initSFS(self.rootStore.AuthStore.userNickname, firebaseIdToken, true)

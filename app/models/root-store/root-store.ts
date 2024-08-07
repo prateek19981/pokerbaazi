@@ -222,7 +222,9 @@ const rootAppStateActions = (self: any) => {
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
-              if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
+              if (refreshToken) {
+                ApiService.getInstance().setAuthToken(firebaseIdToken, 'ngeMainLobbyConnector_disconnected')
+              }
               if (firebaseIdToken) {
                 self.ngeMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
@@ -299,7 +301,9 @@ const rootAppStateActions = (self: any) => {
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
-              if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
+              if (refreshToken) {
+                ApiService.getInstance().setAuthToken(firebaseIdToken, 'ngeLobbyConnector_disconnected')
+              }
               if (firebaseIdToken) {
                 self.ngeLobbyConnector[address]?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }

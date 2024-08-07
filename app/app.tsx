@@ -45,6 +45,7 @@ interface AppProps {
 // react-native-sound, hyper-sdk-react, TrueCallerAuthPackage
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
 LogBox.ignoreLogs([
+  'device_result_state',
   'new NativeEventEmitter',
   'Non-serializable values were found in the navigation state',
   'POP_TO_TOP',

@@ -25,10 +25,11 @@ import {
   ERROR_CODES,
   ErrorHandler,
   Firestore,
+  GameLoginApiRequest,
   Logger,
   SessionData,
   SfsConnector,
-  updateFirebaseConfig,
+  updateFirebaseConfig
 } from '@services'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -151,8 +152,8 @@ const authSessionActions = (self: any) => ({
     try {
       // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
       const firebaseIdToken = yield user.getIdToken(true)
-      ApiService.getInstance().setAuthToken(firebaseIdToken)
       updateFirebaseConfig()
+      yield ApiService.getInstance().setAuthToken(firebaseIdToken, 'checkFirebaseSession')
       if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
       self.userId = Number(user.uid)
       self.isLoggedIn = true
@@ -161,7 +162,7 @@ const authSessionActions = (self: any) => ({
       self.autoLogout = false
 
       return { success: true, firebaseIdToken }
-    } catch (error) {
+    } catch (error: any) {
       ErrorHandler.log(`checkFirebaseSession failed :${error}`)
       if (error?.code === 'auth/user-token-expired') {
         // Token expired/invalidated from backend, showing custom message
@@ -282,33 +283,6 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  checkFirebaseIdToken: flow(function* () {
-    try {
-      // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
-      const user = yield getFirebaseUser()
-      const firebaseIdToken = yield user.getIdToken(true)
-      ApiService.getInstance().setAuthToken(firebaseIdToken) // Initialize ApiService
-      updateFirebaseConfig()
-      return { success: true, firebaseIdToken }
-    } catch (error) {
-      let errorMessage: string
-      let networkError = false
-      ErrorHandler.log(`AuthStore::getFirebaseIdToken - error: ${error}`)
-      if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR || error?.code === 'auth/network-request-failed') {
-        errorMessage = translate('authApi.networkError')
-        networkError = true
-      } else if (error?.code === 'auth/user-token-expired') {
-        // Token expired/invalidated from backend, showing custom message
-        errorMessage = translate('authApi.authTokenExpired')
-      } else if (!Device.isRelease && error.message) {
-        errorMessage = error.message
-      } else {
-        errorMessage = translate('authApi.getGameTokenFailed')
-      }
-      return { success: false, errorMessage, networkError }
-    }
-  }),
-
   retryLobbyConnection: (isOFC: boolean) => {
     const retryConfig = isOFC ? OGE_OFC_LOBBY_RETRY_CONFIG : OGE_LOBBY_RETRY_CONFIG
     if (retryConfig.retryCount < retryConfig.maxRetries) {
@@ -426,25 +400,20 @@ const authSessionActions = (self: any) => ({
         ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
 
         try {
-          const result = yield self.checkFirebaseIdToken()
-          if (result?.success) {
-            const gameLoginParams = yield getGameLoginParams()
-            const gameTokenResponseOFC = yield Api.gameLogin({ ...gameLoginParams, is_ofc: true })
+          const gameLoginParams: GameLoginApiRequest = yield getGameLoginParams()
+          const gameTokenResponseOFC = yield Api.gameLogin({ ...gameLoginParams, is_ofc: true })
 
-            if (gameTokenResponseOFC?.kind === 'ok' && gameTokenResponseOFC?.msg?.game_auth_token) {
-              ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC - Got OFC token for user, gameUserId: ${gameUserId}`)
-              const gameAuthTokenOFC = gameTokenResponseOFC.msg.game_auth_token
-              self.userNickname = gameTokenResponseOFC.msg.user_details?.username
-              self.isGameLoggedInOGEOFC = true
-              const sessionData: SessionData = { SESSION_ID: gameAuthTokenOFC, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OFC_LOBBY }
-              return yield self.connectMainLobbyOGE(sessionData, true)
-            } else {
-              ErrorHandler.log(`AuthStore::checkPokerSessionOGEOFC - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponseOFC)}`)
-              self.isGameLoggedInOGEOFC = false
-              return { success: false, message: translate('authApi.getGameTokenNotPresent') }
-            }
+          if (gameTokenResponseOFC?.kind === 'ok' && gameTokenResponseOFC?.msg?.game_auth_token) {
+            ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGEOFC - Got OFC token for user, gameUserId: ${gameUserId}`)
+            const gameAuthTokenOFC = gameTokenResponseOFC.msg.game_auth_token
+            self.userNickname = gameTokenResponseOFC.msg.user_details?.username
+            self.isGameLoggedInOGEOFC = true
+            const sessionData: SessionData = { SESSION_ID: gameAuthTokenOFC, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OFC_LOBBY }
+            return yield self.connectMainLobbyOGE(sessionData, true)
           } else {
-            return result
+            ErrorHandler.log(`AuthStore::checkPokerSessionOGEOFC - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponseOFC)}`)
+            self.isGameLoggedInOGEOFC = false
+            return { success: false, message: translate('authApi.getGameTokenNotPresent') }
           }
         } catch (error) {
           ErrorHandler.log(`AuthStore::checkPokerSessionOGEOFC - Get game token failed for user, gameUserId: ${gameUserId}, error: ${error}`)
@@ -473,40 +442,35 @@ const authSessionActions = (self: any) => ({
         ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE - Got gameUserId from firebase, gameUserId: ${gameUserId}`)
 
         try {
-          const result = yield self.checkFirebaseIdToken()
-          if (result?.success) {
-            const gameLoginParams = yield getGameLoginParams()
-            const gameTokenResponse = yield Api.gameLogin(gameLoginParams)
+          const gameLoginParams = yield getGameLoginParams()
+          const gameTokenResponse = yield Api.gameLogin(gameLoginParams)
 
-            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.game_auth_token) {
-              ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE - Got game token for user, gameUserId: ${gameUserId}`)
-              const gameAuthToken = gameTokenResponse.msg.game_auth_token
-              self.userNickname = gameTokenResponse.msg.user_details?.username
-              self.isGameLoggedInOGE = true
+          if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.game_auth_token) {
+            ErrorHandler.addBreadcrumb(`AuthStore::checkPokerSessionOGE - Got game token for user, gameUserId: ${gameUserId}`)
+            const gameAuthToken = gameTokenResponse.msg.game_auth_token
+            self.userNickname = gameTokenResponse.msg.user_details?.username
+            self.isGameLoggedInOGE = true
 
-              const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
-              const settingsData = {
-                autoMuck: parseBool(autoMuck),
-                showHandStrength: parseBool(showHandStrength),
-                isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
-                defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
-                isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),
-                autoTopUpStakeThreshold: parseInt(autoTopUpData?.autoTopUpStakeThreshold),
-                autoTopUpValue: parseInt(autoTopUpData?.autoTopUpValue)
-              }
-
-              self.rootStore.PokerTables.setSettingsData(settingsData)
-
-              // connect to Main lobby
-              const sessionData: SessionData = { SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OLD_LOBBY }
-              return yield self.connectMainLobbyOGE(sessionData, false)
-            } else {
-              ErrorHandler.log(`AuthStore::checkPokerSessionOGE - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
-              self.isGameLoggedInOGE = false
-              return { success: false, message: translate('authApi.getGameTokenNotPresent') }
+            const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
+            const settingsData = {
+              autoMuck: parseBool(autoMuck),
+              showHandStrength: parseBool(showHandStrength),
+              isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
+              defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
+              isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),
+              autoTopUpStakeThreshold: parseInt(autoTopUpData?.autoTopUpStakeThreshold),
+              autoTopUpValue: parseInt(autoTopUpData?.autoTopUpValue)
             }
+
+            self.rootStore.PokerTables.setSettingsData(settingsData)
+
+            // connect to Main lobby
+            const sessionData: SessionData = { SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId), USERNAME: self.userNickname, URL: config.OLD_LOBBY }
+            return yield self.connectMainLobbyOGE(sessionData, false)
           } else {
-            return result
+            ErrorHandler.log(`AuthStore::checkPokerSessionOGE - Game token not present for user, gameUserId: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
+            self.isGameLoggedInOGE = false
+            return { success: false, message: translate('authApi.getGameTokenNotPresent') }
           }
 
         } catch (error) {
@@ -581,7 +545,7 @@ const authSessionActions = (self: any) => ({
     if (Device.isSchool) {
       yield self.clearUserSchoolSessionData()
     }
-    ApiService.getInstance().setAuthToken('')
+    ApiService.getInstance().setAuthToken('', 'logout')
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
@@ -656,7 +620,7 @@ const authSessionActions = (self: any) => ({
     try {
       // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
       return yield user.getIdToken()
-    } catch (error) {
+    } catch (error: any) {
       ErrorHandler.log(`AuthStore::getFirebaseIdToken - Get game token failed for user, error: ${error}`)
       if (error?.code === 'auth/user-token-expired') {
         // Token expired/invalidated from backend, showing custom message
@@ -1171,7 +1135,7 @@ const authSignUpInOTP = (self: any) => ({
           }
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       ErrorHandler.log(`AuthStore::signInTrueCaller - error: ${error}`)
       self.handleError(error, 'signInTruecallerFailed', 'signInTruecaller')
       return { error: error?.message }
@@ -1193,7 +1157,7 @@ const activateLegacyUser = (self: any) => ({
           ErrorHandler.addBreadcrumb(`AuthStore::activateLegacyUser - Activate legacy user sending OTP success`)
           return result.msg
         }
-      } catch (error) {
+      } catch (error: any) {
         ErrorHandler.log(`AuthStore::activateLegacyUser - error: ${error}`)
         self.handleError(error, 'activateLegacyUserOtpFailed', 'activateLegacyUserOtp')
         return error.errCode
