@@ -109,7 +109,7 @@ const SettingsRow = observer(({ item, index, menuSection, handleNavigate }: Menu
       activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
       key={item.key}>
       <View style={styles.SettingsItemContainer}>
-        <View style={styles.SettingsIconTitleContainer}>
+        <View testID={`${item?.key}-left-content`} style={styles.SettingsIconTitleContainer}>
           <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
             <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
           </View>
