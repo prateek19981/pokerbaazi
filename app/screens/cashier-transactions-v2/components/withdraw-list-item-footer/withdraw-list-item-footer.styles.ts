@@ -217,7 +217,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   WithdrawRefundText: {
     textAlign: 'center',
     paddingVertical: 8,
-    paddingHorizontal: 32,
+    paddingHorizontal: 24,
     color: colors.palette.grey373,
     fontSize: 11,
     flex: 1

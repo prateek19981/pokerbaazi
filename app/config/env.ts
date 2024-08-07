@@ -83,7 +83,7 @@ export default {
   ABOUT_US: 'https://www.pokerbaazi.com/our-story?type=app',
   LEGALITY: 'https://www.pokerbaazi.com/legality?type=app',
   SUPPORT: 'https://www.pokerbaazi.com/support?type=app',
-  CASH_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/promotions/cash-smash-extreme?type=app',
+  CASH_PROMOTIONS_OFFERS: 'https://msite.pokerbaazi.com?type=app',
   TOURNAMENT_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/tournaments?type=app',
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
   TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',

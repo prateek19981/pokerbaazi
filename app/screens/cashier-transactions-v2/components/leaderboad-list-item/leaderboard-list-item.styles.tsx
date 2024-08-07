@@ -39,7 +39,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
+    alignItems: 'center',
   },
 
   JustifyRight: {
@@ -83,12 +83,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   GameTypeBadge: {
     minWidth: 64,
-    height: 20,
     borderRadius: 2,
     overflow: 'hidden',
     elevation: 1000,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    paddingVertical: 2,
+    paddingHorizontal: 11
   } as ViewStyle,
 
   GameTypeBadgeSuperHoldem: {
@@ -96,7 +97,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   GameTypeBadgeText: {
-    lineHeight: 15,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,

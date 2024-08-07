@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
@@ -112,8 +113,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   AofTag: {
-    width: 52,
-    height: 16,
+    width: 58,
+    height: 18,
     overflow: 'hidden',
     elevation: 1000
   },
@@ -123,7 +124,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     elevation: 1000,
     paddingHorizontal: 10,
     paddingVertical: 2,
-    borderRadius: 3,
+    borderRadius: 2,
     borderCurve: 'continuous',
     backgroundColor: colors.palette.green2D,
     alignItems: 'center',
@@ -136,15 +137,14 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   GameBlindsIcon: {
-    width: 16,
-    height: 16,
+    width: 14,
+    height: 14,
   },
 
   GameBlinds: {
     color: colors.palette.black212,
     fontSize: 12,
-    marginLeft: 3,
-    // marginRight: 8
+    marginLeft: 4,
   },
 
   GameDottedLine: {
@@ -177,12 +177,12 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   GameTypeBadgeText: {
-    lineHeight: 12,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.medium,
-    textTransform: 'uppercase'
+    textTransform: 'uppercase',
+    lineHeight: 14
   },
 
   GameInprogressContainer: {

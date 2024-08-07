@@ -848,7 +848,9 @@ export const WITHDRAW_MESSAGES = {
     "reversedFromBankDetail": "Transaction declined due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal.",
     "rejected": "Withdrawal declined and amount refunded to PB Wallet.",
     "rejectedDetail": "Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.",
-    "desc": "Processed by the end of next calendar day"
+    "desc": "Processed by the end of next calendar day",
+    "fraudProcessing": "Your standard withdrawal is under internal verification.",
+    "fraudProcessingDetail": "Your standard withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY.",
   }
 }
 

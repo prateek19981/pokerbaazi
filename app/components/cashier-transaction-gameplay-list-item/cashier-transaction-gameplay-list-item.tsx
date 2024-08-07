@@ -102,7 +102,7 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
           )}
           <CustomView style={styles.TypeContainer}>
           {subTypeKey === 'all_in_fold' ? (
-            <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
+            <CustomImage source={images.image_aof_tag} style={styles.AofTag} resizeMode='stretch' />
           ) : subTypeKey === 'zoom' ? (
             <CustomView style={styles.ZoomBadge}>
               <CustomFastText style={styles.GameTypeBadgeText}>SWITCH</CustomFastText>
@@ -112,7 +112,7 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
               <CustomText style={styles.OfcRewardsStakeText}>{'OFP'}</CustomText>
             </CustomView>
           ) : (
-            <CustomText style={styles.GameTitle}>{transaction.subType}</CustomText>
+              null
           )}
           </CustomView>
         </CustomView>

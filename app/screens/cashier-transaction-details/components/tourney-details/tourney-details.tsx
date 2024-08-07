@@ -120,7 +120,7 @@ export const TourneyDetails = (props) => {
             {!!tournamentTotalEntries && !!tournamentRank && !!prizePool && (
               <CustomView style={styles.TourneyItemsContainer}>
                 <CustomView style={[styles.TourneyItems, styles.TotalEntries]}>
-                  <SVGS.IcPlayer style={styles.TourneyItemsIcon} />
+                  <SVGS.IcPlayer style={[styles.TourneyItemsIcon,styles.marginImage]} />
                   <CustomText style={styles.TourneyDetailsValue}>{tournamentTotalEntries}</CustomText>
                   <CustomText style={styles.TourneyDetailsSubHeading}>{'Total Entries'}</CustomText>
                 </CustomView>
@@ -141,7 +141,7 @@ export const TourneyDetails = (props) => {
                 </CustomView>
                 <CustomView style={styles.TourneyItemsGap} />
                 <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
-                  <SVGS.Trophy style={styles.TourneyItemsIcon} />
+                  <SVGS.Trophy style={[styles.TourneyItemsIcon,styles.marginImage]} />
                   <CustomText style={styles.TourneyDetailsValue}>
                     {'₹'}
                     {convertNumberToCommasKLC(prizePool)}

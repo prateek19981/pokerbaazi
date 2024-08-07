@@ -253,6 +253,7 @@ export const AllImages = [
   'image_second_rank',
   'image_third_rank',
   'instant_withdraw_rounded_background',
+  'pineapple_blue',
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -505,6 +506,7 @@ const getImageResource = (key: ImageType) => {
     case 'image_second_rank': return getSource(require('./cashier/second-rank.webp'))
     case 'image_third_rank': return getSource(require('./cashier/third-rank.webp'))
     case 'instant_withdraw_rounded_background': return getSource(require('./others/instant-withdraw-rounded-background.webp'))
+    case 'pineapple_blue': return getSource(require('./ofc/pineapple-blue.webp'))
 
     default: return null
   }

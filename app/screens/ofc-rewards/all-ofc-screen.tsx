@@ -106,7 +106,7 @@ export const AllOfcScreen = (props) => {
               </View>
             </View>
             <View style={styles.PineAppleBackground}>
-              <CustomImage source={getImage('pineapple')} style={styles.PineApple} />
+              <CustomImage source={getImage('pineapple_blue')} style={styles.PineApple} />
             </View>
           </View>
           <View style = {styles.TimerContainer}>

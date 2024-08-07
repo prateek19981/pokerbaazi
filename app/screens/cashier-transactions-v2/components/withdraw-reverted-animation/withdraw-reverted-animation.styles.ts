@@ -31,7 +31,7 @@ export const makeStyles = (colors: any) =>
       position: 'absolute',
       height: '100%',
       width: '100%',
-      borderRadius: 8,
+      borderRadius: 16,
       overflow: 'hidden',
     },
 

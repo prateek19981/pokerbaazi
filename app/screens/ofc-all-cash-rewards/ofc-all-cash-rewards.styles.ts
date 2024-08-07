@@ -39,11 +39,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   AmountSubText: {
     color: colors.palette.grey909,
-    fontSize: 9
+    fontSize: 10
   },
   DateTime: {
     color: colors.palette.gre7A7,
-    fontSize: 9
+    fontSize: 10
   },
   DashContainer: {
     flexDirection: 'row',
@@ -94,9 +94,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   BlindsText: {
-    fontSize: 10,
+    fontSize: 12,
     color: colors.palette.black212,
-    marginLeft: 2
+    marginLeft: 4
   },
 
   EmptyViewContainer: {

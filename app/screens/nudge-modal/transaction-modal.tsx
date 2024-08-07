@@ -103,7 +103,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
     } else if (isPending && withdrawalType === WithdrawalType.NORMAL) {
       return item?.paymentStatus === PaymentStatus.PENDING
         ? item.isFraud
-          ? withdrawMessages.instant.fraudProcessing
+          ? withdrawMessages.standard.fraudProcessing
           : isNormalWithdrawTatBreached()
             ? withdrawMessages.standard.placedTatBreached
             : withdrawMessages.standard.placed.replace('hh_mm_A_DD_MMM_YY', formatDate(item?.feeRefundTime, DATE_FORMAT.hh_mm_A_DD_MMM_YY))

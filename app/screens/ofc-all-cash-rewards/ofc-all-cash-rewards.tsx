@@ -124,7 +124,7 @@ export const OfcAllCashRewards = () => {
         </CustomView>
         <CustomView style = {styles.TimeContainer}>
           <CustomText style={styles.AmountSubText}>{'Cashback Earned'}</CustomText>
-          <CustomText style={styles.DateTime}>{getFormattedDate(item.date, DATE_FORMAT.MMM_DD_H_MM_A)}</CustomText>
+          <CustomText style={styles.DateTime}>{getFormattedDate(item.date, DATE_FORMAT.DD_MMM_H_MM_A)}</CustomText>
           </CustomView>
       </CustomView>
     )

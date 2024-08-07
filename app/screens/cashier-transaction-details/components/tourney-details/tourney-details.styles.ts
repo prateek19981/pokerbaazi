@@ -151,7 +151,7 @@ export const makeStyles = (colors: any) =>
     },
 
     TourneyItemsIcon: {
-      marginBottom: 4,
+      marginVertical: 4,
     },
 
     TotalEntries: {
@@ -286,4 +286,7 @@ export const makeStyles = (colors: any) =>
       fontSize: 16,
       fontFamily: fonts.medium
     },
+    marginImage: {
+      marginVertical: 12,
+    }
   })
