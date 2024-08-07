@@ -5,6 +5,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '@services'
 import { StoreRef } from '../root-store/init-store'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
+import { settleAllPromises } from '@utils'
 
 /**
  * Tourney group list model.
@@ -98,9 +99,15 @@ export const HomeTourneyListModel = types
         if (fetchMyRegisteredTourneys) {
           fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1).then(resolve)))
         }
-        fetchListArr.push(new Promise((resolve) => Api.getTournamentSpecialHighlights({ segmentKey: StoreRef.store?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY }).then(resolve)))
-
-        const result = yield Promise.all(fetchListArr)
+        fetchListArr.push(
+          new Promise(
+            (resolve, reject) => Api.getTournamentSpecialHighlights(
+              { segmentKey: StoreRef.store?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY }
+            ).then(resolve)
+            .catch(e => reject(e))
+          )
+        )
+        const result = yield settleAllPromises(fetchListArr)
 
         const [tourneyList, registeredTourneyList, specialHighlights] = result || []
 
@@ -109,7 +116,7 @@ export const HomeTourneyListModel = types
         }
 
         if (tourneyList?.success) {
-          tourneyList.list.push(specialHighlights?.msg)
+          specialHighlights && tourneyList.list.push(specialHighlights?.msg)
           self.setList(tourneyList.list)
         } else {
           self.isFailed = true
