@@ -25,7 +25,7 @@ interface CashierEditPaymentModeProps {
 function validateUPI(upi) {
   const upiRegex = /^[a-zA-Z0-9._-]{2,80}@[a-zA-Z._]{2,20}$/
 
-  if (!upi.match(upiRegex)) {
+  if (!upi.match(upiRegex) || upi.includes('@paytm')) {
     return false
   }
 
