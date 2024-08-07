@@ -83,7 +83,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const advanceOptions = useRef(table.newGameEngine ? NEW_SERVER_ADVANCE_OPTIONS : ADVANCE_OPTIONS).current
   const [buttonsData, setButtonsData] = useState<IAdvanceOption[]>([])
   const [selectedKey, setSelectedKey] = useState(-1)
-  const [zoomGameActions, setZoomGameActions] = useState([])
+  const [zoomGameActions, setZoomGameActions] = useState<number[]>([])
+  const [reload, forceReload] = useState<boolean>(false)
 
   const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
   // const [isVisible, setIsVisible] = useState<boolean>(false)
@@ -107,7 +108,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const setData = useRef(actionData => {
     const { advanceBet, userTurnOptions = {}, selectedAdvanceAction = null } = actionData
-    const buttons = []
+    const buttons: IAdvanceOption[] = []
     if (table?.isTableAllInFold) {
       const userAdvanceOptions = Object.keys(userTurnOptions)
       if (userAdvanceOptions.includes(ACTION_ID.Fold.toString())) {
@@ -175,15 +176,17 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     table.c.gameFoldAction(1)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
+  const updateCallAmountText = () => forceReload(!reload)
 
-  const getCheckboxTitle = useRef((title, amount) => {
+  useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction, updateCallAmountText }))
+
+  const getCheckboxTitle = useCallback((title, amount) => {
     const gameState = table?.c?.gameState || {} as any
     const amountText = amount
       ? ` ${PokerGameUtils.getFormattedGameBalance(amount, gameState?.gameBigBlind, table?.isStackBB)}`
       : ''
     return `${title}${amountText}`
-  }).current
+  }, [table?.isStackBB])
 
   if (!buttonsData.length && !zoomGameActions?.includes(1)) {
     return null

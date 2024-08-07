@@ -33,7 +33,7 @@ import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-inf
 import { Notes } from '../../poker-table-main/poker-table-main-state'
 import { getImage } from '@assets'
 
-const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
+const getPots = (pots: number[] = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
   if (pots?.length) {
     pots.forEach(pot => finalPots.push(PokerGameUtils.getFormattedGameBalance(pot, bigBlind, isStackBB)))
@@ -57,11 +57,16 @@ const getBetRoundNameForRabbitCards = (cardLength: number) => {
   }
 }
 
+export interface ChipsRef {
+  seatId: number
+  amount: number
+}
+
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
 
   const store = useStores()
-  const potsRef = useRef([])
-  const chipsRef = useRef([])
+  const potsRef = useRef<number[]>([])
+  const chipsRef = useRef<ChipsRef[]>([])
   const currentUserSeatedRef = useRef<boolean>(false)
 
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
@@ -98,7 +103,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       if (animate) table.setShiftSeats(1)
 
-      await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
+      await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : undefined)
 
       blocks.dealCards?.current.hidePercentage()
       blocks.chatBubble?.current?.getAll()?.forEach(bubble => bubble.hide())
@@ -138,7 +143,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         player.updateBorder()
       }
     } else {
-      const note = store.PokerTables.playerNotes[userId]
+      const note = store.PokerTables.playerNotes[userId || 0]
       if (note) {
 
         if (note.color && colorRegex.test(note.color)) {
@@ -231,6 +236,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       if (playerTurnValue.current !== 'waitingForBlinds') {
         playerStatus?.showPlayerTurn(null)
       }
+
+      return true
     })
 
   }
@@ -256,7 +263,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     const gameState = table?.c?.gameState
 
     const theme = store.PokerTables.pokerTableSettings.currentTheme
-    const sittingUserIds = []
+    const sittingUserIds: number[] = []
 
     // Formatting users balances
     const seats = params.userSeats.map(user => {
@@ -404,6 +411,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
   useEffect(() => {
     const disposer1 = autorun(() => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       (async (_) => {
         try {
           const gameState = table?.c?.gameState
@@ -449,6 +457,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     })
 
     const disposer2 = autorun(() => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       (async (_) => {
         if (!table.isTableExiting && table.isAlive) {
           try {
@@ -486,6 +495,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               modals.raiseAction?.current?.updateStack()
             }
 
+            if (modals.advanceAction?.current) {
+              modals.advanceAction?.current?.updateCallAmountText()
+            }
+
             //  blocks.player?.current?.balance(usersBalance)
             usersBalance?.forEach(({ seatId, balance }) => {
               blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
@@ -498,6 +511,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     })
 
     const disposer3 = autorun(() => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       (async (_) => {
         const gameState = table?.c?.gameState
         if (gameState) {
@@ -524,7 +538,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
   }, [])
 
-  let flipCardResp = []
+  let flipCardResp: any[] = []
 
   const handleMain = useCallback(async (event: string, params: any) => {
     const roomId = table.roomId
@@ -1055,7 +1069,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
                 timestamp: Date.now(),
               }
               gameState?.setState({ chatMessages: [result, ...(gameState.chatMessages || [])].slice(0, 20) })
-              sharedComponents.chat?.current?.addMessage()
+              sharedComponents.chat?.current?.addMessage?.()
             }
 
             if (shouldAnimate) {
@@ -1276,7 +1290,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })
       } else if (event === 'table-top-up-show-status') {
         if (params?.isTopUpSuccess) {
-          sharedComponents?.topUpButton?.current[table.roomId]?.topUpSuccess()
+          sharedComponents?.topUpButton?.current?.[table.roomId]?.topUpSuccess()
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.REQUESTED,
@@ -1285,13 +1299,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'topup-arrow-animate') {
         if (params?.isTransactionWinnings) {
-          sharedComponents?.topUpButton?.current[table.roomId]?.setArrow(true, params?.transferableStack)
+          sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(true, params?.transferableStack)
         } else {
-          sharedComponents?.topUpButton?.current[table.roomId]?.setArrow(false, params?.transferableStack)
+          sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(false, params?.transferableStack)
         }
       } else if (event === 'table-buyout-status-show') {
         if (params?.id === GAME_MESSAGES.HAND_END_BUYOUT_SUCCESS) {
-          sharedComponents?.topUpButton?.current[table.roomId]?.chipsOffloadSuccess()
+          sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess()
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.SUCCESS,
             error: 'Winnings successfully credited to your wallet!',
@@ -1653,7 +1667,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if ((userId === params.chatMessage.userId) ||
           (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
           gameState?.setState({ chatMessages: [params.chatMessage, ...(gameState.chatMessages || [])].slice(0, 20) })
-          sharedComponents.chat?.current?.addMessage()
+          sharedComponents.chat?.current?.addMessage?.()
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
@@ -1697,7 +1711,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           error: `${params.message}`,
         }, { translate: false })
       } else if (event === 'table-zoom-exit') {
-        sharedComponents.menu?.current?.exitZoomTable()
+        sharedComponents.menu?.current?.exitZoomTable?.()
       } else if (event === 'table-show-finding-opponents') {
         modals.findingOpponents?.current?.show()
       } else if (event === 'table-hide-finding-opponents') {
@@ -1812,6 +1826,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       onCatch(e)
     }
 
+    return null
   }, [table, table?.c?.gameState])
 
   return {
