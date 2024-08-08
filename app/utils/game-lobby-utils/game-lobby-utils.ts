@@ -1,5 +1,5 @@
 import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
-import { Alert } from 'react-native'
+import { Alert, InteractionManager } from 'react-native'
 import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
@@ -17,39 +17,33 @@ interface PracticeTableConfigType {
 
 export const GameLobbyUtils = {
 
-  navigateToTableNavigator: async (openTableIds: any[], item?: ObjectType, clickEvent?: FunctionType) => {
+  navigateToTableNavigator: async (openTableIds: any[] = [], showLoader: boolean = false, hideHandHistoryModal: boolean = false) => {
 
-    StoreRef.store.setIsTableOpening(true)
-
-    if (item?.isPrivate) {
-      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
-      StoreRef.store.setIsTableOpening(false)
-      return
+    if (showLoader) {
+      StoreRef.store.setIsTableOpening(true)
     }
 
-    if (item) {
-      clickEvent?.()
-      // if (item.newGameEngine) await store.AuthStore.joinMainLobby()
-    }
-
-    setTimeout(() => {
-      RootNavigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
+    const navigateToTable = () => {
       if (StoreRef.store.NavigationState.currentRouteName !== 'Home') {
         RootNavigation.dispatch(StackActions.popToTop())
       }
-    }, 50)
+      InteractionManager.runAfterInteractions(() => {
+        RootNavigation.navigate('PokerTableMain', { openTableIds: openTableIds, disableAnimation: true, hideHandHistoryModal })
+      })
+    }
+
+    if (showLoader) {
+      setTimeout(navigateToTable, 50)
+    } else {
+      navigateToTable()
+    }
   },
 
   showAlert: () => {
     Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
       {
         text: translate(`commonMessages.gotoMyTables`),
-        onPress: () => {
-          RootNavigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
-          if (StoreRef.store.NavigationState.currentRouteName !== 'Home') {
-            RootNavigation.dispatch(StackActions.popToTop())
-          }
-        },
+        onPress: () => { GameLobbyUtils.navigateToTableNavigator() },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
     ])
@@ -149,9 +143,9 @@ export const GameLobbyUtils = {
         startingPlayerChips: 0,
         gameTitle,
       })
-      const clickEvent = () => {
-        trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, StoreRef.store.AuthStore,
-          {
+
+      if (item) {
+        trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, StoreRef.store.AuthStore, {
             averageStack: item.averageStack,
             bigBlind: item.bigBlind,
             currentPlayersCount: item.currentPlayersCount,
@@ -164,17 +158,21 @@ export const GameLobbyUtils = {
             gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
             screenName: StoreRef.store.NavigationState.currentRouteName || "",
             listType
-          },
-        )
+        })
       }
+
       RequestTrace.startTableTrace(item.serverAddress)
-      GameLobbyUtils.navigateToTableNavigator(openTableIds, item, clickEvent)
+      if (item?.isPrivate) {
+        Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+        return
+      }
+      GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
     } else {
       Alert.alert(
         translate(`commonMessages.maximumTableOpened`),
         translate(`commonMessages.3TablesAllowed`),
         [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator( []) } },
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator() } },
           { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )
@@ -209,7 +207,7 @@ export const GameLobbyUtils = {
         gameTitle: item.tournamentName,
         numberOfSeats: item.maxPlayers,
       })
-      const clickEvent = () => {
+      if (item) {
         trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, StoreRef.store.AuthStore,
           {
             buyIn: item.minBuyIn,
@@ -226,13 +224,17 @@ export const GameLobbyUtils = {
           },
         )
       }
-      GameLobbyUtils.navigateToTableNavigator(openTableIds, item, clickEvent)
+      if (item?.isPrivate) {
+        Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+        return
+      }
+      GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
     } else {
       Alert.alert(
         translate(`commonMessages.maximumTableOpened`),
         translate(`commonMessages.3TablesAllowed`),
         [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator([]) } },
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator() } },
           { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )

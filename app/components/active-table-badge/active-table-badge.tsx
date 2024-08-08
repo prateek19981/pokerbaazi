@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } fro
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, GameLobbyUtils, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
@@ -119,7 +119,6 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const navigation = useNavigation()
   const timeoutRef = useRef(null)
 
   const { homeScreenFocused } = store.AppStateStore
@@ -197,21 +196,16 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       return
     }
 
-    const table = store.PokerTables.activeTable
-    const gameState = table?.c?.gameState
-    const miniGamesTypeId = gameState?.gameId
-
-    navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true, hideHandHistoryModal: handReplayer })
+    const gameState = store.PokerTables.activeTable?.c?.gameState
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore, {
       big_blind: gameState?.gameBigBlind,
       list_type: PokerGameUtils.getGameNameFromGameState(gameState),
-      game_type: miniGamesTypeId,
-      table_id: table?.id,
+      game_type: gameState?.gameId,
+      table_id: store.PokerTables.activeTable?.id,
       hand_id: gameState?.gameHandId,
-    },)
-    if (store.NavigationState.currentRouteName !== 'Home') {
-      navigation.dispatch(StackActions.popToTop())
-    }
+    })
+
+    GameLobbyUtils.navigateToTableNavigator([], false, handReplayer)
   }, [handReplayer, isMinimizedMode, isNavigationStoppedForReportIssue])
 
   const openBadge = useCallback(() => {

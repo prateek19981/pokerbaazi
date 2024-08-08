@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { View, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomText, CustomTouchableOpacity, Icon, Header } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { Device } from '@utils'
+import { Device, GameLobbyUtils } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
 
@@ -17,7 +17,7 @@ export interface JoinTableProps {
   route: {
     params: {
       tab?: string,
-      inviteCode?: string
+      inviteCode?: string | null
     }
   }
 }
@@ -54,29 +54,26 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
     </View>
   )
 
-  const navigateToTableNavigator = (item) => {
+  const navigateToTableNavigator = (item: any) => {
     // Issue or restriction with stackPresentation:modal doesn't close the modal
     // when navigating away (works for 1st time)
     // Could be related to https://github.com/software-mansion/react-native-screens/issues/826
     if (Device.isIOS) {
       navigation.goBack()
     }
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [item && {
-        id: item.id,
-        roomId: item.roomId,
-        serverId: item.serverId,
-        tourneyId: 1, // Not getting this
-        gameType: item.gameId,
-        lobbyId: item.lobbyId,
-        serverUrl: item.serverUrl,
-        gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
-        numberOfSeats: item.numberOfSeats
-      }],
-      disableAnimation: true
-    })
-    navigation.dispatch(StackActions.popToTop())
+    const openTableIds = [item && {
+      id: item.id,
+      roomId: item.roomId,
+      serverId: item.serverId,
+      tourneyId: 1, // Not getting this
+      gameType: item.gameId,
+      lobbyId: item.lobbyId,
+      serverUrl: item.serverUrl,
+      gameId: item.gameId,
+      gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+      numberOfSeats: item.numberOfSeats
+    }]
+    GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
   }
 
   const handleJoinPrivateTable = async () => {
@@ -113,13 +110,9 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
 
   return (
     <View style={styles.Container}>
-      <Header
-        leftComponent={getLeftComponent()}
-        centerComponent={getCenterComponent()}
-        containerStyle={styles.HeaderContainer}
-      />
-      <CardView style={styles.CardView} >
-        <View style={styles.InputWrapper} >
+      <Header leftComponent={getLeftComponent()} centerComponent={getCenterComponent()} containerStyle={styles.HeaderContainer} />
+      <CardView style={styles.CardView}>
+        <View style={styles.InputWrapper}>
           <BetterInput
             style={styles.TextInput}
             containerStyle={styles.TextInputContainer}
@@ -129,20 +122,21 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
             returnKeyType={'done'}
             isUnderline={true}
             isError={errorMsg}
-            onChangeText={text => {
+            onChangeText={(text: React.SetStateAction<string>) => {
               errorMsg && setErrorMsg('')
               setInviteCode(text)
             }}
             errorText={errorMsg}
             contextMenuHidden={false}
           />
-          <CustomText style={styles.InfoText} >{translate(`privateTable.enterInviteCode`)}</CustomText>
+          <CustomText style={styles.InfoText}>{translate(`privateTable.enterInviteCode`)}</CustomText>
         </View>
         <CustomTouchableOpacity onPress={handleJoinPrivateTable} style={styles.JoinButton}>
-          {isLoading
-            ? <ActivityIndicator color={colors.palette.whiteFF}/>
-            : <CustomText style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</CustomText>}
-
+          {isLoading ? (
+            <ActivityIndicator color={colors.palette.whiteFF} />
+          ) : (
+            <CustomText style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</CustomText>
+          )}
         </CustomTouchableOpacity>
       </CardView>
     </View>

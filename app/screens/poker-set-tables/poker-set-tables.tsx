@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { StackActions } from '@react-navigation/native'
 
 import { useStores } from '@models'
-import { RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { RootNavigation, trackEventCleverTap, TRACK_EVENTS, GameLobbyUtils } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
 import { Logger, ErrorHandler } from '@services'
@@ -23,24 +22,12 @@ export const PokerSetTables = observer(() => {
     Logger.log('openPokerTable', table)
     if (store.PokerTables.openTables?.length < MAX_OPEN_TABLES) {
       // open game table right away
-      RootNavigation.navigate('PokerTableMain', {
-        openTableIds: [table],
-        disableAnimation: true,
-      })
-      if (store.NavigationState.currentRouteName !== 'Home') {
-        RootNavigation.dispatch(StackActions.popToTop())
-      }
+      GameLobbyUtils.navigateToTableNavigator([table])
     } else {
       if (table.isZoom) {
         const alreadyOpenTable = store.PokerTables.openTables?.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
         if (alreadyOpenTable) {
-          RootNavigation.navigate('PokerTableMain', {
-            openTableIds: [table],
-            disableAnimation: true,
-          })
-          if (store.NavigationState.currentRouteName !== 'Home') {
-            RootNavigation.dispatch(StackActions.popToTop())
-          }
+          GameLobbyUtils.navigateToTableNavigator([table])
         } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
@@ -73,13 +60,7 @@ export const PokerSetTables = observer(() => {
       openPokerTable(data.userTourneyTable)
       tourneyTables.current = null
     } else if (event === 'current-playing-table') {
-      RootNavigation.navigate('PokerTableMain', {
-        openTableIds: data,
-        disableAnimation: true,
-      })
-      if (store.NavigationState.currentRouteName !== 'Home') {
-        RootNavigation.dispatch(StackActions.popToTop())
-      }
+      GameLobbyUtils.navigateToTableNavigator(data)
     } else if (event === 'private-table-created') {
       store.HomePrivateGamesV2Store.addPrivateTable(data)
     } else if (event === 'go-to-table') {

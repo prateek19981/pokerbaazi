@@ -1,7 +1,6 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
-import { StackActions } from '@react-navigation/native'
 
-import { AppHaptics, RootNavigation } from '@utils'
+import { AppHaptics, GameLobbyUtils } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
 import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
 import { Environment } from '../environment.ts'
@@ -138,7 +137,7 @@ const RETRY_DURATION = 5000
 
 const pokerTableMainActions = (self: ObjectType) => ({
 
-  fetchAutoOpenTables: flow(function*() {
+  fetchAutoOpenTables: flow(function *() {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenTables`)
       yield Environment.lobbyConnector?.getUserOpenTableList(1)
@@ -197,12 +196,9 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
       if (reconnectSwitchTables) return
 
-      const openTableIds = userJoinedTables.filter((table: TableType) => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
-      if (openTableIds.length) {
-        RootNavigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
-        if (self.rootStore.NavigationState.currentRouteName !== 'Home') {
-          RootNavigation.dispatch(StackActions.popToTop())
-        }
+      const openTableIds = userJoinedTables?.filter((table: TableType) => table.lobbyId !== LOBBY_ID.ZOOM_GAME)
+      if (openTableIds?.length) {
+        GameLobbyUtils.navigateToTableNavigator(openTableIds)
       }
     } catch (error) {
       if (retryCount < MAX_RETRIES) {
@@ -538,7 +534,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
       false,
-      activeAvatar,
+      activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
 
@@ -547,7 +543,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
       false,
-      activeAvatar,
+      activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
     Environment.ngeMainLobbyConnector?.setTableSettings(
@@ -556,7 +552,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       requiredBuyInPreferences,
       self.rootStore.AuthStore.userId,
       avatarId,
-      activeAvatar,
+      activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
 

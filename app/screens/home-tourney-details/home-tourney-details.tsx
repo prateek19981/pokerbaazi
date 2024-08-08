@@ -1,12 +1,12 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, View } from 'react-native'
+import { Alert, InteractionManager, View } from 'react-native'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets } from '@constants'
 
@@ -177,22 +177,19 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   }, [tourneyDetails.regMessage])
 
   const navigateToTableNavigator = (table?) => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [table && {
-        id: table.id,
-        roomId: table.roomId,
-        serverId: table.serverId,
-        tourneyId: table.tourneyId,
-        gameType: table.gameId,
-        lobbyId: table.lobbyId,
-        serverUrl: table.serverUrl,
-        gameId: table.gameId,
-        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
-        numberOfSeats: table.numberOfSeats
-      }],
-      disableAnimation: true
-    })
-    navigation.dispatch(StackActions.popToTop())
+    const openTableIds = [table && {
+      id: table.id,
+      roomId: table.roomId,
+      serverId: table.serverId,
+      tourneyId: table.tourneyId,
+      gameType: table.gameId,
+      lobbyId: table.lobbyId,
+      serverUrl: table.serverUrl,
+      gameId: table.gameId,
+      gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
+      numberOfSeats: table.numberOfSeats
+    }]
+    GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
   }
 
   const sendFirebaseEvent = (eventName: string) => {
@@ -272,7 +269,9 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   const onBackButtonPress = useRef(() => {
     if (goBackRoute) {
       navigation.dispatch(StackActions.popToTop())
-      navigation.navigate(goBackRoute, goBackRouteParams)
+      InteractionManager.runAfterInteractions(() => {
+        navigation.navigate(goBackRoute, goBackRouteParams)
+      })
     } else {
       navigation.goBack()
     }

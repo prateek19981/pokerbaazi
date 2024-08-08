@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, Alert } from 'react-native'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, LoadProgress, CustomShimmerPlaceholder, CustomText, Icon } from '@components'
 import { useStores } from '@models'
 import { ErrorHandler } from '@services'
-import { images } from '@utils'
+import { GameLobbyUtils, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -113,38 +113,31 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     )
   }).current
 
-  const navigateToTableNavigator = (item? : any) => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [item && {
-        id: item.id,
-        roomId: item.roomId,
-        serverId: item.serverId,
-        tourneyId: 1,
-        gameType: item.gameId,
-        lobbyId: item.lobbyId,
-        serverUrl: item.serverUrl,
-        gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
-        numberOfSeats: item.numberOfSeats
-      }],
-      disableAnimation: true
-    })
-    navigation.dispatch(StackActions.popToTop())
-  }
-
   const handleJoinPrivateTable = async (inviteCode: string) => {
 
     const data = await store.HomePrivateGamesStore.joinPrivateTable(inviteCode, true)
     if (data.table) {
       const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
       if (store.PokerTables.canJoinTables || isOpenTable) {
-        navigateToTableNavigator(data.table)
+        const openTableIds = [data.table && {
+          id: data.table.id,
+          roomId: data.table.roomId,
+          serverId: data.table.serverId,
+          tourneyId: 1,
+          gameType: data.table.gameId,
+          lobbyId: data.table.lobbyId,
+          serverUrl: data.table.serverUrl,
+          gameId: data.table.gameId,
+          gameTitle: data.table.gameId ? GameVariants[data.table.gameId].toUpperCase() : '',
+          numberOfSeats: data.table.numberOfSeats
+        }]
+        GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
       } else {
         Alert.alert(
           translate(`commonMessages.maximumTableOpened`),
           translate(`commonMessages.3TablesAllowed`),
           [
-            { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator(data.table) } },
+            { text: translate(`commonMessages.gotoMyTables`), onPress: () => {  GameLobbyUtils.navigateToTableNavigator() } },
             { text: translate(`commonMessages.continue`), onPress: () => { } },
           ],
         )

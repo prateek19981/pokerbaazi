@@ -92,12 +92,6 @@ export const TutorialStartScreen = observer(() => {
       disableAnimation: true,
     })
 
-    // Commented by Bhupendra to fix navigation transitions issue
-    // Is this code required. To be removed after testing
-
-    // if (store.NavigationState.currentRouteName !== 'Home') {
-    //   navigation.dispatch(StackActions.popToTop())
-    // }
     buttonAnimationRef.current?.resetAnimation()
     store.AppStateStore.setTutorialCompleted(true)
 
