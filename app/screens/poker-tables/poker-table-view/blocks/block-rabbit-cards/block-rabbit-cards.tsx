@@ -1,13 +1,17 @@
+import { colors } from '@theme'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import Animated, {
+  Extrapolation,
+  interpolate,
   runOnJS,
   SharedValue,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
   withRepeat,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new.ts'
 import { styles } from './block-rabbit-cards.styles'
 import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
@@ -16,12 +20,12 @@ import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { getGameListType } from '../../../../../utils/game'
 import { View } from 'react-native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
-import { BlockRabbitCardsProps, BlockRabbitCardsRef, InitialRabbitData, RabbitData } from './block-rabbit-cards.props'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
 
 interface RabbitCardRef {
-  spreadRabbit: () => void
+  flipCard: () => Promise<boolean | undefined>
+  spreadCard: (animate?: boolean) => void
 }
 
 interface RabbitCardProps {
@@ -31,90 +35,134 @@ interface RabbitCardProps {
   translateX: number
   updateFinished: () => void
   scale: SharedValue<number>
-  cardTranslateX: SharedValue<number>
   onPress: FunctionType
 }
 
 const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((props: RabbitCardProps, ref: Ref<RabbitCardRef>) => {
 
-  const { card = 'CB', deck = 'classic', translateX, updateFinished, scale, cardTranslateX, onPress } = props
+  const { card = 'CB', deck = 'classic', translateX, updateFinished, scale, onPress } = props
   const rCardTranslateX = useSharedValue(0, true)
+  const flipProgress = useSharedValue(0, true)
 
   const rabbitAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: scale.value }],
-    }
+    return { transform: [{ scale: scale.value }] }
   }, [])
 
-  const upperCardAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ rotate: '55deg' }, { translateX: -cardTranslateX.value }],
-    }
-  }, [])
-
-  const lowerCardAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ rotate: '55deg' }, { translateX: cardTranslateX.value }],
-    }
+  const rabbitCardContainer = useAnimatedStyle(() => {
+    return { opacity: flipProgress.value < 0.5 ? 1 : 0 }
   }, [])
 
   const rabbitCardAnimatedStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0], Extrapolation.CLAMP)
     return {
-      transform: [{ translateX: rCardTranslateX.value }],
+      transform: [
+        { translateX: rCardTranslateX.value },
+        { rotateY: `${rotate}deg` }
+      ]
     }
   }, [])
 
-  useImperativeHandle(ref, () => ({
-    spreadRabbit: () => {
-      rCardTranslateX.value = withTiming(translateX, { duration: DURATION_BLOCKS.RABBIT_SPREAD }, (isFinished) => isFinished && runOnJS(updateFinished)())
-    }
-  }))
+  const flipCard = () => {
+    return new Promise<boolean | undefined>((resolve) => {
+      flipProgress.value = withDelay(
+        DURATION_BLOCKS.RABBIT_CARDS_FLIP_DELAY,
+        withTiming(1, { duration: DURATION_BLOCKS.RABBIT_CARDS_FLIP }, (finished) => {
+          runOnJS(resolve)(finished)
+        })
+      )
+    })
+  }
 
-  const cardImageSource = getPokerDeckCardImage(deck, card)
+  const spreadCard = (animate: boolean = true) => {
+    if (animate) {
+      rCardTranslateX.value = withDelay(
+        DURATION_BLOCKS.RABBIT_CARDS_SPREAD_DELAY,
+        withTiming(translateX, { duration: DURATION_BLOCKS.RABBIT_CARDS_SPREAD }, (isFinished) => {
+          isFinished && runOnJS(updateFinished)()
+        })
+      )
+    } else {
+      rCardTranslateX.value = withTiming(translateX, { duration: 10 }, (isFinished) => {
+        isFinished && runOnJS(updateFinished)()
+      })
+    }
+  }
+
+  useImperativeHandle(ref, () => ({ spreadCard, flipCard }))
+
   return (
-      <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
-        <CustomImage source={cardImageSource} style={styles.Card} contentFit={'contain'} />
-        <Animated.View style={[styles.CardBack, upperCardAnimatedStyle]} />
-        <Animated.View style={[styles.CardBack, lowerCardAnimatedStyle]} />
-        <ReanimatedCustomImage source={getImage('rabbit_icon')} style={[styles.Rabbit, styles.RabbitStyle, rabbitAnimatedStyle]} contentFit={'contain'} />
+    <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
+      <CustomImage source={getPokerDeckCardImage(deck, card)} style={styles.Card} contentFit={'contain'} />
+      <CustomImage tintColor={deck === 'bigFoot' ? colors.palette.white : colors.palette.blue0C5} source={getImage('rabbit_icon_black_small')} style={styles.RabbitOnCard} contentFit={'contain'} />
+      <Animated.View style={[styles.CardBack, rabbitCardContainer]}>
+        <ReanimatedCustomImage source={getImage('rabbit_icon_white_big')} style={[styles.Rabbit, rabbitAnimatedStyle]} contentFit={'contain'} />
       </Animated.View>
+    </Animated.View>
   )
 }))
 
+export interface BlockRabbitCardsRef {
+  runCards: (params: any, betRoundName: string) => void
+  initCards: (theme: any) => void
+  reset: () => void
+}
+
+interface BlockRabbitCardsProps {
+  ref: Ref<BlockRabbitCardsRef>
+  table: PokerTableViewNew
+}
+
+interface RabbitData {
+  cards: CardType[]
+  translateX: number
+}
+
+const InitialRabbitData: RabbitData = {
+  cards: [],
+  translateX: 0
+}
+
 const RabbitCardsContainer = Device.isIOS ? CustomTouchableOpacity : TouchableWithoutFeedback
 
-export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = memo(forwardRef((props: BlockRabbitCardsProps, ref: Ref<BlockRabbitCardsRef>) => {
+export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, ref: Ref<BlockRabbitCardsRef>) => {
   const { table } = props
 
   const store = useStores()
 
   const scale = useSharedValue(1, true)
-  const cardTranslateX = useSharedValue(Number(styles.CardSizeStyle.width) * 0.9, true)
 
   const [rabbitData, setRabbitData] = useState<RabbitData>(InitialRabbitData)
-  const eventName = useRef('')
+  const eventName = useRef<string>('')
   const finished = useRef<boolean>(false)
   const finishedCount = useRef<number>(0)
   const isCardHidden = useRef<boolean>(true)
   const deck = useRef<DeckType>('classic')
-  const rabbitCardRefs = useRef<any[]>([])
+  const rabbitCardRefs = useRef<Array<RabbitCardRef | null>>([])
   const hideRabbitTimeout = useRef<any>(null)
 
   const animateRabbit = useRef(() => {
     const showCardBack = isCardHidden.current || !finished.current
-
-    if (showCardBack) scale.value = withRepeat(withTiming(0.85, { duration: DURATION_BLOCKS.RABBIT_BLINK }), -1, true)
-    else {
-      scale.value = withDelay(DURATION_BLOCKS.RABBIT_CLICK_DELAY, withTiming(0, { duration: DURATION_BLOCKS.RABBIT_ICON_HIDE }))
-      cardTranslateX.value = withDelay(DURATION_BLOCKS.RABBIT_CLICK_DELAY, withTiming(Number(styles.CardSizeStyle.width) * 2, { duration: DURATION_BLOCKS.RABBIT_REVEAL }))
+    if (showCardBack) {
+      scale.value = withRepeat(withTiming(0.85, { duration: DURATION_BLOCKS.RABBIT_BLINK }), -1, true)
+    } else {
+      scale.value = withTiming(0, { duration: DURATION_BLOCKS.RABBIT_ICON_HIDE })
     }
   }).current
 
-  const spreadRabbitCards = useRef(() => {
-    rabbitCardRefs.current.forEach(cardRef => {
-      cardRef?.spreadRabbit()
+
+  const flipAndSpreadRabbit = useRef(() => {
+    rabbitCardRefs.current.forEach((cardRef) => {
+      cardRef?.flipCard().then(() => cardRef?.spreadCard(true))
     })
   }).current
+
+  const flipAndSpreadRabbitTurn = useRef(() => {
+    rabbitCardRefs.current[0]?.spreadCard(false)
+    rabbitCardRefs.current[1]?.spreadCard(false)
+    rabbitCardRefs.current[0]?.flipCard()
+    rabbitCardRefs.current[1]?.flipCard()
+  }).current
+
 
   const runCards = useRef((params: any, betRoundName: string) => {
     if (!isCardHidden.current) return
@@ -127,7 +175,13 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     scale.value = withTiming(0.5, { duration: DURATION_BLOCKS.RABBIT_CLICK })
     isCardHidden.current = false
     store.PokerTables.hideRabbitTapEmoji()
-    spreadRabbitCards()
+
+    if (params?.openCards?.length === 2) {
+      // Rabbit after flop opened
+      flipAndSpreadRabbitTurn()
+    } else {
+      flipAndSpreadRabbit()
+    }
 
     const gameState = table?.c?.gameState
     trackCustomEventFirebase(eventName.current, store.AuthStore, {
@@ -148,7 +202,6 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   }).current
 
   const initCards = useRef((theme: any) => {
-    cardTranslateX.value = Number(styles.CardSizeStyle.width) * 0.9
     scale.value = 1
     finished.current = false
     finishedCount.current = 0
@@ -194,7 +247,6 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
             deck={deck.current}
             translateX={Number(styles.CardSizeStyle.width) * index * 1.02}
             updateFinished={updateFinished}
-            cardTranslateX={cardTranslateX}
             scale={scale}
             onPress={onRabbitCardPress}
           />

@@ -123,8 +123,6 @@ export const TableTabs = observer(
       updateSplashTab,
     }))
 
-    console.log("TableTabs ==> Render", { splashTabs })
-
     return (
       <View style={styles.TableTabs}>
         {store.PokerTables.openTables?.map((table: any, index: number) => {

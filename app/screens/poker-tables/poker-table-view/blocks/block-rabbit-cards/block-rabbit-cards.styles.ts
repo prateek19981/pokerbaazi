@@ -6,6 +6,7 @@ import { colors } from '@theme'
 
 export const size = BlockCardSize.Larger
 const initialLeft = 1.65 * cardStyles[size].width
+const RABBIT_ON_CARD_SIZE = 14 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
@@ -21,11 +22,6 @@ export const styles = StyleSheet.create({
     height: cardStyles[size].height,
     borderRadius: cardStyles[size].borderRadius,
   } as ViewStyle,
-
-  RabbitStyle: {
-    height: cardStyles[size].height * 0.8,
-    width: cardStyles[size].width * 0.8,
-  },
 
   CardContainer: {
     position: 'absolute',
@@ -43,14 +39,25 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CardBack: {
-    width: '200%',
-    height: '150%',
+    width: '100%',
+    height: '100%',
     backgroundColor: colors.palette.purple26F,
     position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   Rabbit: {
+    height: cardStyles[size].height * 0.8,
+    width: cardStyles[size].width * 0.8,
+  } as ImageStyle,
+
+  RabbitOnCard: {
     position: 'absolute',
+    top: 4 * Device.tableScale,
+    right: 4 * Device.tableScale,
+    height: RABBIT_ON_CARD_SIZE,
+    width: RABBIT_ON_CARD_SIZE,
   } as ImageStyle,
 
 })

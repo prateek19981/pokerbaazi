@@ -2,6 +2,7 @@ import { Ref } from "react"
 import { DURATION_TYPE } from "../../poker-table-view.config"
 import { SharedValue } from "react-native-reanimated"
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 export interface BlockTimeExtraRef {
   showPreflopTimer: (animate: boolean) => Promise<void>
@@ -16,5 +17,5 @@ export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockTimeExtraRef>,
   blocksNotInitialized: SharedValue<boolean>,
-  table?: PokerTableView
+  table?: PokerTableView | PokerTableViewNew,
 }

@@ -171,10 +171,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 })
 
 export interface BlockPlayerPlaceholderRef {
-  setUsername?: (value: string) => void
-  setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
-  setVisibility?: (value: boolean) => void
+  setUsername: (value: string) => void
+  setBalance: (value: string) => void
+  setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
+  setVisibility: (value: boolean) => void
 }
 
 export interface BlockPlayerPlaceholderProps {

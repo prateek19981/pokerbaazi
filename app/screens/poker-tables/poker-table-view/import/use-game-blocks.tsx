@@ -1,3 +1,4 @@
+import { ACTIVE_AVATAR } from '@constants'
 import { useStores } from '@models'
 import { Logger } from '@services'
 import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -26,6 +27,7 @@ import {
   BlockPlayers,
   BlockPlayersRef,
   BlockRabbitCards,
+  BlockRabbitCardsRef,
   BlockRit,
   BlockSplashThePot,
   BlockTimeExtra,
@@ -60,6 +62,14 @@ const styles = StyleSheet.create({
 
 })
 
+export interface IBlockPlaceholderData {
+  stake: string
+  username: string
+  avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
+}
+
 export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef<View>(null)
   const blockPlaceholderRef = useRef<BlockPlayerPlaceholderRef>(null)
@@ -80,7 +90,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
     dealCards: useRef<BlockDealCardsRef>(null),
     bankChips: useRef<BlockBankChipsRef>(null),
     userChips: useRef<BlockUserChipsRef>(null),
-    rabbitCards: useRef(null),
+    rabbitCards: useRef<BlockRabbitCardsRef>(null),
     openCards: useRef(null),
     player: useRef<BlockPlayersRef>(null),
     timing: useRef<BlockTimingsRef>(null),
@@ -97,7 +107,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
     splashThePot: useRef<BlockSplashThePotRef>(null),
   }
 
-  const onPlayerImagePress = useCallback((seatId, lbRank = 0) => {
+  const onPlayerImagePress = useCallback((seatId: number, lbRank = 0) => {
     if (!table.isTableClosed) {
       const gameState = table?.c?.gameState
 
@@ -113,9 +123,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else {
         Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-        sharedComponents?.userInfo?.current.show(seatId, table, lbRank)
-        // sharedComponents?.playerDetails?.current.show(seatId, gameState)
-
+        sharedComponents?.userInfo?.current?.show(seatId, table, lbRank)
       }
     }
   }, [table])
@@ -157,7 +165,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
     }
   }).current
 
-  const showPlaceholder = useRef((userData) => {
+  const showPlaceholder = useRef((userData: IBlockPlaceholderData) => {
     blockPlaceholderRef.current?.setUsername(userData.username)
     blockPlaceholderRef.current?.setAvatar(userData.avatarId, userData.activeAvatar, userData.avatarExternalImage)
     blockPlaceholderRef.current?.setBalance(userData.stake)
@@ -181,7 +189,7 @@ export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points:
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table as PokerTableViewNew} />}
           {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}

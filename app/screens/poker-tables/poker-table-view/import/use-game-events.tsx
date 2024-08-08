@@ -22,6 +22,7 @@ import { colors } from '@theme'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
+import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -285,7 +286,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         avatarId: user.avatarId,
         activeAvatar: user.activeAvatar,
         avatarExternalImage: user.avatarExternalImage,
-      })
+      } as IBlockPlaceholderData)
 
       return
     }
@@ -946,7 +947,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             avatarId: selfUser.avatarId,
             activeAvatar: selfUser.activeAvatar,
             avatarExternalImage: selfUser.avatarExternalImage,
-          })
+          } as IBlockPlaceholderData)
         }
         await blocks.showHideBlocks(false, true)
         if (params.userWasSeated) {

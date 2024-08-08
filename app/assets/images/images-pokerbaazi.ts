@@ -74,7 +74,6 @@ export const AllImages = [
   'info_white_outline',
   'gift_white_outline',
   'hand_history_white_outline',
-  'rabbit_icon',
   'cancel_blue_solid',
   'verified_green',
 
@@ -93,6 +92,8 @@ export const AllImages = [
   'table_switch_normal_splash',
   'table_switch_active_splash',
   'outs_drawing_dead_icon',
+  'rabbit_icon_white_big',
+  'rabbit_icon_black_small',
 
   // OFC Images
   'background_ofc_1',
@@ -262,7 +263,8 @@ const getImageResource = (key: ImageType) => {
     case 'down_triangle_filled': return getSource(require('./others/down-triangle-filled.webp'))
     case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
     case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
-    case 'rabbit_icon': return getSource(require('./others/rabbit-icon.webp'))
+    case 'rabbit_icon_white_big': return getSource(require('./poker-table/rabbit-icon-white-big.webp'))
+    case 'rabbit_icon_black_small': return getSource(require('./poker-table/rabbit-icon-black-small.webp'))
     case 'button_light_blue': return getSource(require('./others/button-light-blue.webp'))
     case 'suit_heart_red_filled': return getSource(require('./others/suit-heart-red-filled.webp'))
     case 'suit_diamond_blue_filled': return getSource(require('./others/suit-diamond-blue-filled.webp'))
@@ -491,9 +493,9 @@ const getImageResource = (key: ImageType) => {
     case 'image_kyc_unchecked_icon': return getSource(require('./kyc/checkbox-unchecked.webp'))
     case 'image_kyc_gallery_icon': return getSource(require('./kyc/gallery.webp'))
     case 'image_kyc_files_icon': return getSource(require('./kyc/files.webp'))
-    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))    
+    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))
     case 'image_raf_info_banner': return getSource(require('./refer-a-friend/raf-info-banner.webp'))
-    
+
     default: return null
   }
 }
