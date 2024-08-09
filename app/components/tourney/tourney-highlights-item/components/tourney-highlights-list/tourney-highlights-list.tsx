@@ -1,8 +1,8 @@
 import { memo, useCallback, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { CustomFastText, CustomTouchableOpacity, CustomView, GestureScrollView } from '@components'
+import { ITourneyHighlights } from '../../../../../models/home-tourney'
 import { styles } from './tourney-highlights-list.styles'
-import { ITourneyHighlights } from './../../tourney-highlights-item'
 import { useStores } from '@models'
 import { TournamentHighlightsListItem } from './components/tourney-highlights-list-item'
 

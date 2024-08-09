@@ -3,16 +3,83 @@ import { TOURNEY_VARIANT } from '@constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '@services'
-import { StoreRef } from '../root-store/init-store'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { settleAllPromises } from '@utils'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 /**
  * Tourney group list model.
  */
+
+export interface ITourneyHighlightsList {
+  tournamentId: number
+  serverId: number
+  gameType: number
+  serverURL: string
+  listType: string
+  tournamentName: string
+  tournamentShortName: string
+  startTime: string
+  tournamentWinAmount: number
+  isPrizeTicket: boolean
+  firstRankPrize: number
+  isEntryTicket: boolean
+  buyIn: number
+  status: number
+}
+
+export interface ITourneyHighlights {
+  position: number
+  headerBannerPath: string
+  logoPath: string
+  isViewAll: boolean
+  destinationPath: string
+  tournaments: ITourneyHighlightsList[]
+  status: number
+}
+
+const transformHighlights = (specialHighlights, tourneyList) => {
+  const result: ITourneyHighlights = {
+    position: specialHighlights.position,
+    headerBannerPath: specialHighlights.headerBannerPath,
+    logoPath: specialHighlights.logoPath,
+    isViewAll: specialHighlights.isViewAll,
+    destinationPath: specialHighlights.destinationPath,
+    status: 101,
+    tournaments: []
+  }
+  const specialHighlightTournamentIds: number[] = specialHighlights.tournaments?.map((tournament: { tournamentId: number }) => tournament.tournamentId) || []
+  if (!specialHighlightTournamentIds?.length) {
+    return result
+  }
+  tourneyList.some((tournament) => {
+    if (specialHighlightTournamentIds.includes(tournament.tourneyId)) {
+      result.tournaments.push({
+        tournamentId: tournament.tourneyId,
+        serverId: tournament.serverId,
+        gameType: tournament.gameType,
+        serverURL: tournament.serverUrl,
+        listType: "tournament",
+        tournamentName: tournament.tourneyName,
+        tournamentShortName: tournament.tourneyShortName,
+        startTime: tournament.startTime,
+        tournamentWinAmount: tournament.winAmount,
+        isPrizeTicket: tournament.isPrizeTicket,
+        firstRankPrize: tournament.firstRankPrize,
+        isEntryTicket: tournament.isEntryTicket,
+        buyIn: tournament.buyIn,
+        status: 101,
+      })
+    }
+    return result.tournaments.length === specialHighlightTournamentIds.length;
+  })
+  return result
+}
+
 export const HomeTourneyListModel = types
   .model('TourneyList')
   .extend(withEnvironment)
+  .extend(withRootStore)
   .props({
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     filterDetailsFinished: types.optional(HomeTourneyFilterModel, defaultFilterValues),
@@ -99,14 +166,17 @@ export const HomeTourneyListModel = types
         if (fetchMyRegisteredTourneys) {
           fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1).then(resolve)))
         }
-        fetchListArr.push(
-          new Promise(
-            (resolve, reject) => Api.getTournamentSpecialHighlights(
-              { segmentKey: StoreRef.store?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY }
-            ).then(resolve)
-            .catch(e => reject(e))
+
+        if (self.rootStore?.AppStaticConfigStore?.tournamentHighlightsConfig?.showTournamentHighlights) {
+          fetchListArr.push(
+            new Promise(
+              (resolve, reject) => Api.getTournamentSpecialHighlights(
+                { segmentKey: self.rootStore?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY }
+              ).then(resolve)
+              .catch(e => reject(e))
+            )
           )
-        )
+        }
         const result = yield settleAllPromises(fetchListArr)
 
         const [tourneyList, registeredTourneyList, specialHighlights] = result || []
@@ -116,7 +186,12 @@ export const HomeTourneyListModel = types
         }
 
         if (tourneyList?.success) {
-          specialHighlights && tourneyList.list.push(specialHighlights?.msg)
+          if (specialHighlights?.msg) {
+            const specialHighlightsData = transformHighlights(specialHighlights.msg, tourneyList.list)
+            if (specialHighlightsData?.tournaments?.length) {
+              tourneyList.list.push(specialHighlightsData)
+            }
+          }
           self.setList(tourneyList.list)
         } else {
           self.isFailed = true

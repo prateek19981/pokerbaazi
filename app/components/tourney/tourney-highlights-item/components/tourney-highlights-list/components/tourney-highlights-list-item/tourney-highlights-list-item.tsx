@@ -1,10 +1,10 @@
 import { memo, useRef } from 'react'
-import { ITourneyHighlightsList } from '../../../../tourney-highlights-item'
 import { Image } from 'react-native'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@services'
 import { images } from '@utils'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { useNavigation } from '@react-navigation/native'
+import { ITourneyHighlightsList } from '../../../../../../../models/home-tourney'
 import { styles } from './tourney-highlights-list-item.styles'
 
 interface ITournamentItem {
