@@ -20,10 +20,10 @@ import {
 import React, { FC, memo, useRef } from 'react'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-import { parseAPIHandHistory, transformHandHistory } from '../../../../hand-replayer'
-import { HandHistory } from '../../../../hand-replayer/typings.ts'
+import { parseAPIHandHistory, transformHandHistory } from '@baazi-games/pb-hand-replayer'
 import { PokerModalWinnerPopupUtils } from '../../../poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.utils'
 import { makeStyles } from './splash-list-item.styles'
+import { HandHistory } from '@baazi-games/pb-hand-replayer/src/typings'
 
 export interface Winner {
   rank: number

@@ -14,15 +14,15 @@ import {
   parseAPIHandHistory,
   PokerTableReplayer as PTReplayer,
   transformHandHistory,
-  parseAPIResponseHandHistory,
-} from '../../hand-replayer'
+  parseAPIResponseHandHistory
+} from '@baazi-games/pb-hand-replayer'
 import { getGameListName, getGameNameType, getUserAvatar } from './utils'
 
 import { CrossIconSize, styles } from './poker-table-replayer.styles'
 
 const Config: any = {
   Device,
-  Logger,
+  Logger
 }
 
 interface RouteParams {
@@ -34,6 +34,7 @@ interface RouteParams {
   gameName: any
   miniGamesTypeId: any
   handData: any
+  numberOfSeats?: number
 }
 
 interface PokerTableReplayerProps {
@@ -45,7 +46,7 @@ interface PokerTableReplayerProps {
 export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route }) => {
   const index = route?.params?.index ?? -1
 
-  const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName } = route?.params || {}
+  const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName, numberOfSeats } = route?.params || {}
 
   const navigation = useNavigation()
   const [tableVisible, setTableVisible] = useState(false)
@@ -58,17 +59,15 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   const { handReplayerConfig } = store.AppStaticConfigStore
   Config.AvatarImages = getUserAvatar(avatarId)
 
-  function getCommonEventParams() {
-    return {
-      big_blind: handDetails?.roomProperty?.bigBlind,
-      list_type: getGameListName(gameName),
-      game_type: route?.params?.miniGamesTypeId || '',
-      table_id: route?.params?.tableId || '',
-      hand_id: handDetails?.handId,
-    }
-  }
+  const getCommonEventParams = () => ({
+    big_blind: handDetails?.roomProperty?.bigBlind,
+    list_type: getGameListName(gameName),
+    game_type: route?.params?.miniGamesTypeId || '',
+    table_id: route?.params?.tableId || '',
+    hand_id: handDetails?.handId
+  })
 
-  function handleClosePress() {
+  const handleClosePress = () => {
     // In case of Player launched from PokerTable Hand History,
     // navigation.goBack() was causing issue and hiding Hand History Modal
     // navigation.navigate works fine with params hideHandHistoryModal:false
@@ -78,47 +77,47 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_CLOSED, store.AuthStore, getCommonEventParams())
   }
 
-  function playHandIndex(index: number) {
+  const playHandIndex = (index: number) => {
     setCurrentHandIndex(index)
   }
 
-  function handlePreviousPress() {
+  const handlePreviousPress = () => {
     if (currentHandIndex > 0) {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
         ...getCommonEventParams(),
-        action: 'previous',
+        action: 'previous'
       })
 
       playHandIndex(currentHandIndex - 1)
     }
   }
 
-  function handleNextPress() {
+  const handleNextPress = () => {
     if (currentHandIndex < (handHistoryList?.length || 0) - 1) {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
         ...getCommonEventParams(),
-        action: 'next',
+        action: 'next'
       })
 
       playHandIndex(currentHandIndex + 1)
     }
   }
 
-  function handleActionPress(action: string) {
+  const handleActionPress = (action: string) => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
       ...getCommonEventParams(),
-      action,
+      action
     })
   }
 
-  function handleRoundPress(round: string) {
+  const handleRoundPress = (round: string) => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_BETTING_ROUND_BUTTON_CLICK, store.AuthStore, {
       ...getCommonEventParams(),
-      betting_round: round,
+      betting_round: round
     })
   }
 
-  async function updateHandHistoryDetails() {
+  const updateHandHistoryDetails = async () => {
     try {
       setLoading(true)
       let hand = handHistoryList?.[currentHandIndex] || handData
@@ -128,7 +127,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
         const { handId, gameId, tournamentTypeId } = hand
         const type = API_GAME_NAME_TYPES[gameName] || 'tournament'
         const handDetailResponse = await store.GamingHistoryStore.getHandHistoryDetail(type, handId, gameId, tournamentTypeId)
-        const { detailList, summaryList  } = handDetailResponse
+        const { detailList, summaryList } = handDetailResponse
         if (handData && handData?.splashDropped) {
           hand = parseAPIHandHistory({ ...hand, ...handDetailResponse }, detailList, summaryList)
         } else {
@@ -166,11 +165,13 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
         setTableVisible(false)
         setHandDetails(null)
       }
-    }, []),
+    }, [])
   )
 
   const disableNext = !handHistoryList?.length || currentHandIndex === handHistoryList?.length - 1
   const disablePrev = currentHandIndex === 0
+  // Statements after ?? are fallback until data is available in hand history and other API
+  const seats = numberOfSeats ?? (getGameNameType(gameName) === 'AOF' ? 4 : handDetails?.roomProperty?.numberOfSeats)
 
   return (
     <View style={styles.Container}>
@@ -190,6 +191,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
             onRoundPress={handleRoundPress}
             onActionPress={handleActionPress}
             sharingEnabled={handReplayerConfig?.sharingEnabled}
+            numberOfSeats={seats}
           />
           <ActiveTableBadge handReplayer style={styles.ActiveTableStyle} />
         </>

@@ -1,29 +1,29 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, GameLobbyUtils, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { colors } from '@theme'
 import { useStores } from '@models'
-import { useTheme } from '@theme'
+import { AppHaptics, GameLobbyUtils, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import {
   BottomTabScreens,
   CASH_LOBBY_LISTING_SCREENS,
   HAND_HISTORY_TABS,
-  LEADERBOARD_TABS, MISSIONS_TABS,
+  LEADERBOARD_TABS,
+  MISSIONS_TABS,
   OFC_LISTING_SCREENS,
   PaymentStatus,
   POKER_SCHOOL_SCREENS,
   POKER_TV_TABS,
   PRACTICE_LOBBY_LISTING_SCREENS,
-  TOURNEY_LISTING_SCREENS,
+  TOURNEY_LISTING_SCREENS
 } from '@constants'
 
 import { AnimationType, CustomPressable, CustomText } from '../custom-native-components'
 import { Icon } from '../icon'
 
-import { makeStyles } from './active-table-badge.style'
 import { Animated, View } from 'react-native'
 import { PokerGameUtils } from '../../screens/poker-tables/poker-table-main/utils'
+import { styles } from './active-table-badge.style'
 
 interface ActiveTableBadgeProps {
   handReplayer?: boolean
@@ -39,13 +39,20 @@ const NormalScreens = [
   'CashierOffers', // Deposit Offers
   'DrawerMyCareer', // My Career
   'CashierTransactions', // My Transactions
-  'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
-  LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
-  HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, HAND_HISTORY_TABS.ofp.name, // Hand History
+  'CURRENT TICKETS',
+  'PAST TICKETS', // My Tickets
+  LEADERBOARD_TABS.cashGames.name,
+  LEADERBOARD_TABS.tournaments.name, // Leaderboard
+  HAND_HISTORY_TABS.cashGames.name,
+  HAND_HISTORY_TABS.tournaments.name,
+  HAND_HISTORY_TABS.ofp.name, // Hand History
   'DrawerMyInfo',
   'CashLeaderboardListing',
-  'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsAllTickets',
-  'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetDetails',
+  'PersonalisedTargetCoinsLedger',
+  'PersonalisedTargetsRecentClaims',
+  'PersonalisedTargetsAllTickets',
+  'PersonalisedTargetExpiredTargetsList',
+  'PersonalisedTargetDetails',
   'PokerTableReplayer', // poker table replayer,
   'Missions',
   'BadBeatCounter',
@@ -82,7 +89,7 @@ const NormalScreens = [
   'DrawerHandHistorySession',
   'SUMMARY',
   'DETAILS',
-  'RaiseABug',
+  'RaiseABug'
 ]
 
 const MinimisedScreens = [
@@ -107,48 +114,35 @@ const MinimisedScreens = [
   'DrawerHandHistorySession',
   'SUMMARY',
   'DETAILS',
-  'RaiseABug',
+  'RaiseABug'
 ]
 
 const ScreensWithCustomBottomSpace = {
-  'RaiseABug': -90
+  RaiseABug: -90
 }
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
   const store = useStores()
   const timeoutRef = useRef(null)
 
   const { homeScreenFocused } = store.AppStateStore
   const { updateNudgeVisible } = store.AppUpdateStore
-  const {
-    depositTransactionData,
-    withdrawTransactionData,
-    closedTransactionIds,
-    withdrawTransactionIds,
-    depositTransactionIds,
-  } = store.CashierStore
+  const { depositTransactionData, withdrawTransactionData, closedTransactionIds, withdrawTransactionIds, depositTransactionIds } =
+    store.CashierStore
 
   const emailVerified = store?.UserStore?.personalInformation?.emailVerified || 0
-  const {
-    isUploading = false,
-    isGoBackModalVisible = false,
-    isDescriptionFilled = false
-  } = store?.RaiseABugStore || {}
+  const { isUploading = false, isGoBackModalVisible = false, isDescriptionFilled = false } = store?.RaiseABugStore || {}
 
   const isPendingNudge = useMemo(() => {
     if (Object.keys(withdrawTransactionData).length > 0 || Object.keys(depositTransactionData).length > 0) {
       const allTransactionIds = [...depositTransactionIds, ...withdrawTransactionIds]
       const transactions = [...Object.values(depositTransactionData), ...Object.values(withdrawTransactionData)]
-      return !!Object.values(transactions as any[])
-        .filter(
-          (transactionId) =>
-            !closedTransactionIds.includes(transactionId.txnid) &&
-            allTransactionIds.includes(transactionId.txnid) &&
-            [PaymentStatus.IN_PROCESS, PaymentStatus.PENDING].includes(transactionId?.paymentStatus?.toLowerCase()),
-        ).length
+      return !!Object.values(transactions as any[]).filter(
+        (transactionId) =>
+          !closedTransactionIds.includes(transactionId.txnid) &&
+          allTransactionIds.includes(transactionId.txnid) &&
+          [PaymentStatus.IN_PROCESS, PaymentStatus.PENDING].includes(transactionId?.paymentStatus?.toLowerCase())
+      ).length
     }
     return false
   }, [
@@ -156,7 +150,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     withdrawTransactionData,
     closedTransactionIds.length,
     depositTransactionIds.length,
-    withdrawTransactionIds.length,
+    withdrawTransactionIds.length
   ])
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
@@ -165,7 +159,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const { activeMissions, isMissionEnabledForUser, isMissionNudgeActive } = store.MissionsStore
   const missions = activeMissions?.missions || []
-  const isMinimizedMode = MinimisedScreens.includes(currentRouteName) || (homeScreenFocused && (isPendingNudge || (missions.length && isMissionEnabledForUser) || isMissionNudgeActive || updateNudgeVisible))
+  const isMinimizedMode =
+    MinimisedScreens.includes(currentRouteName) ||
+    (homeScreenFocused && (isPendingNudge || (missions.length && isMissionEnabledForUser) || isMissionNudgeActive || updateNudgeVisible))
 
   const translateY = useRef(new Animated.Value(0)).current
   const translateX = useRef(new Animated.Value(0)).current
@@ -202,7 +198,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       list_type: PokerGameUtils.getGameNameFromGameState(gameState),
       game_type: gameState?.gameId,
       table_id: store.PokerTables.activeTable?.id,
-      hand_id: gameState?.gameHandId,
+      hand_id: gameState?.gameHandId
     })
 
     GameLobbyUtils.navigateToTableNavigator([], false, handReplayer)
@@ -211,9 +207,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openBadge = useCallback(() => {
     isBadgeOpen.current = true
     Animated.timing(translateX, {
-      toValue: -15 - (isMinimizedMode ? -110 : style?.left ?? 0),
+      toValue: -15 - (isMinimizedMode ? -110 : (style?.left ?? 0)),
       duration: 250,
-      useNativeDriver: true,
+      useNativeDriver: true
     }).start()
   }, [isMinimizedMode])
 
@@ -223,7 +219,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       Animated.timing(translateX, {
         toValue: 0,
         duration: 250,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
     }, time)
   }).current
@@ -276,7 +272,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       Animated.timing(translateY, {
         toValue,
         duration: 250,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
     }
   }, [isBottomTab, isAllowedScreen, store.isAppMinimized, hasCustomBottomSpace, emailVerified, isUploading, isGoBackModalVisible])
@@ -286,22 +282,26 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
     }
   }, [isUserTurn])
-  return useMemo(() => {
-    return isVisible ? (
-      <CustomPressable
-        useRn={true}
-        animationType={AnimationType.OPACITY}
-        style={[styles.OpenTable, isMinimizedMode && styles.MinimizedModeStyle, style, containerStyle]}
-        onPress={openGameTables}
-      >
-        <CustomText style={[styles.OpenTableText, activeTablesCount > 1 && styles.OpenTableSamllText]}>
-          {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
-        </CustomText>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
-        {isUserTurn ? <View style={styles.UserTurnNotification}>
-          <CustomText style={styles.Exclamation}>!</CustomText>
-        </View> : null}
-      </CustomPressable>
-    ) : null
-  }, [isVisible, activeTablesCount, isUserTurn, isMinimizedMode, isNavigationStoppedForReportIssue])
+  return useMemo(
+    () =>
+      isVisible ? (
+        <CustomPressable
+          useRn={true}
+          animationType={AnimationType.OPACITY}
+          style={[styles.OpenTable, isMinimizedMode && styles.MinimizedModeStyle, style, containerStyle]}
+          onPress={openGameTables}
+        >
+          <CustomText style={[styles.OpenTableText, activeTablesCount > 1 && styles.OpenTableSamllText]}>
+            {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
+          </CustomText>
+          <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
+          {isUserTurn ? (
+            <View style={styles.UserTurnNotification}>
+              <CustomText style={styles.Exclamation}>!</CustomText>
+            </View>
+          ) : null}
+        </CustomPressable>
+      ) : null,
+    [isVisible, activeTablesCount, isUserTurn, isMinimizedMode, isNavigationStoppedForReportIssue]
+  )
 })
