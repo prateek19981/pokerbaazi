@@ -170,6 +170,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     registeredTourneyList,
     lobbyType = LOBBY_TYPE.TOURNEY,
     onlyCompleted = false,
+    showSpecialHighlights = false,
   } = props
 
   const store = useStores()
@@ -199,7 +200,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
 
     const lateReg: any[] = []
-    let highlights: any = null
     const startingNext: any[] = []
     const startingLater: any[] = []
     const finished: any[] = []
@@ -207,10 +207,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     tourneyList.forEach((item: { status: number; startTime: number }) => {
       if (item.status === 8) {
         lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
-      }
-
-      if (item.status === 101) {
-        highlights = item
       }
 
       if (item.status === 1 && Date.now() - item.startTime < 7200) {
@@ -235,14 +231,14 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const { sitAndGoConfig, tournamentHighlightsConfig } = store.AppStaticConfigStore || {}
 
-    if (tournamentHighlightsConfig?.showTournamentHighlights && highlights && (!lateReg.length || !highlights.position)) {
-      mergedData.push({ itemType: TITLE.HIGHLIGHTS , ...highlights })
+    if (showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights && (!lateReg.length || !tournamentHighlightsConfig?.position)) {
+      mergedData.push({ itemType: TITLE.HIGHLIGHTS })
     }
 
     if (lateReg.length) {
-      if (tournamentHighlightsConfig?.showTournamentHighlights && highlights && highlights.position) {
-        const highlightIndex = highlights.position - 1
-        lateReg.splice(highlightIndex === -1 ? 0 : highlightIndex, 0, { itemType: TITLE.HIGHLIGHTS, ...highlights })
+      if (showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights && tournamentHighlightsConfig?.position) {
+        const highlightIndex = tournamentHighlightsConfig?.position - 1
+        lateReg.splice(highlightIndex === -1 ? 0 : highlightIndex, 0, { itemType: TITLE.HIGHLIGHTS })
       }
       mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
     }
@@ -366,7 +362,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
     } else if (item.itemType === TITLE.HIGHLIGHTS) {
-      return <TourneyHighlightItem tourney={item} />
+      return <TourneyHighlightItem />
     } else {
       return <SectionTitle title={item.itemType} />
     }

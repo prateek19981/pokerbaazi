@@ -11,4 +11,5 @@ export interface TourneysListProps {
   tabFocused: boolean
   isSearchFilterEnabled?: boolean
   onlyCompleted?: boolean
+  showSpecialHighlights?: boolean
 }

@@ -144,12 +144,10 @@ export const HomeTourneyFilterModel = types
       return (
         (self.buyInLow && item.buyIn >= buyInLow.min && item.buyIn <= buyInLow.max) ||
         (self.buyInMid && item.buyIn >= buyInMid.min && item.buyIn <= buyInMid.max) ||
-        (self.buyInHigh && item.buyIn >= buyInHigh.min) ||
-        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
+        (self.buyInHigh && item.buyIn >= buyInHigh.min)
       )
     },
     getSearchFilteredResult(item) {
-      if (!item.tourneyName) return true
       return self.searchText !== '' && item.tourneyName.toLowerCase().includes(self.searchText.toLowerCase())
     },
     get isSearchFilterEnabled() {
@@ -165,8 +163,7 @@ export const HomeTourneyFilterModel = types
         (self.formatTimeBomb && item.timerTournament && !item.parentTournamentId) ||
         (self.formatMultiFlight && item.multiDayType === 2) ||
         (self.formatKnockOut && item.bountyTournament) ||
-        (self.formatWinTheButtons && item.winTheButtons) ||
-        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
+        (self.formatWinTheButtons && item.winTheButtons)
       )
     },
 
@@ -176,15 +173,14 @@ export const HomeTourneyFilterModel = types
         (!isCategorySelected ||
           (self.categoryUpcoming && checkUpcomingTourney(item)) ||
           (self.categoryStarted && item.status === TOURNEY_LIST_STATUS.STARTED) ||
-          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED) ||
-          (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
+          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)
         )
       )
     },
 
     getFeaturedFilteredResult(item) {
       if (self.categoryFeatured) {
-        return item.featured || (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
+        return item.featured
       }
       return true
     },
@@ -202,8 +198,7 @@ export const HomeTourneyFilterModel = types
         (self.gameTypeTexas && item.gameId === 1) ||
         (self.gameTypeTexas && item.gameId === 18) ||
         (self.gameTypePlo && item.gameId === 17) ||
-        (self.gameTypePlo && item.gameId === 2) ||
-        (item.status === TOURNEY_LIST_STATUS.HIGHLIGHTS)
+        (self.gameTypePlo && item.gameId === 2)
       )
     },
     get gameTypeCounter() {

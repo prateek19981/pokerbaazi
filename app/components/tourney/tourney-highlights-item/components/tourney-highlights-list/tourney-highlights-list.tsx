@@ -7,14 +7,14 @@ import { useStores } from '@models'
 import { TournamentHighlightsListItem } from './components/tourney-highlights-list-item'
 
 interface ITourneyHighlightsListProps {
-  tourney: ITourneyHighlights
+  specialHighlights: ITourneyHighlights
 }
 
 const MAX_TOURNAMENTS = 5
 const OTHER_TAB = 'OTHERS'
 
 const TourneyHighlightsListComponent = (props: ITourneyHighlightsListProps) => {
-  const { tourney } = props
+  const { specialHighlights: tourney } = props
 
   const store = useStores()
   const navigation = useNavigation()

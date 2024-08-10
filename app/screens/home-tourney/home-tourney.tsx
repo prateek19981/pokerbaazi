@@ -184,6 +184,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     list: filteredList,
     label: tournamentTabsData?.tab1?.name || "All",
     image: <TournamentTabIcon imageUri={tournamentTabsData?.tab1?.imageUri} />,
+    showSpecialHighlights: true,
   }, {
     name: 'TAB2',
     list: satelliteList,
@@ -315,6 +316,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                       onScrollListener={onScrollListener}
                       tabFocused={props.navigation.isFocused()}
                       tourneyList={tab.list}
+                      showSpecialHighlights={tab.showSpecialHighlights}
                       onRefresh={onTourneyRefresh}
                       isRefreshing={isRefreshing}
                       isPlaceholderVisible={isLoading}
