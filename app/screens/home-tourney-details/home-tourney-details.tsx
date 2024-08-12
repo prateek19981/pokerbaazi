@@ -216,24 +216,18 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
       }
 
       case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
+        const openTablesRoomIds = store.PokerTables.openTablesRoomIds
         const tableInfo = await tourneyDetails.joinMyTable(tourney.gameType, store.AuthStore.userNickname)
-        if (tableInfo) navigateToTableNavigator(tableInfo)
+        const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
+        if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+          navigateToTableNavigator(tableInfo)
+        } else {
+          GameLobbyUtils.showAlert()
+        }
         break
       }
       case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
-        if (store.PokerTables.canJoinTables) {
-          const tableInfo = await tourneyDetails.observeTable()
-          if (tableInfo) navigateToTableNavigator(tableInfo)
-        } else {
-          Alert.alert(
-            translate(`commonMessages.maximumTableOpened`),
-            translate(`commonMessages.3TablesAllowed`),
-            [
-              { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-              { text: translate(`commonMessages.continue`), onPress: () => { } },
-            ],
-          )
-        }
+        openTable()
 
         break
       }
@@ -244,26 +238,16 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyStatus])
 
-  const openTable = useRef(async (tableId: string) => {
+  const openTable = useRef(async (tableId?: string) => {
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-    if (tableId) {
-      const tableInfo = await tourneyDetails.observeTable(tableId, store.AuthStore.userNickname)
-      const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
+    const tableInfo = await tourneyDetails.observeTable(tableId, store.AuthStore.userNickname)
+    const isOpenTable = openTablesRoomIds?.includes(tableInfo?.roomId)
 
-      if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-        navigateToTableNavigator(tableInfo)
-      } else {
-        Alert.alert(
-          translate('commonMessages.maximumTableOpened'),
-          translate('commonMessages.3TablesAllowed'),
-          [
-            { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
-            { text: translate('commonMessages.continue'), onPress: () => { } },
-          ],
-        )
-      }
+    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+      navigateToTableNavigator(tableInfo)
+    } else {
+      GameLobbyUtils.showAlert()
     }
-
   }).current
 
   const onBackButtonPress = useRef(() => {
