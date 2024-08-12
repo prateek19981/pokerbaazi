@@ -1,16 +1,17 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  CustomFastText,
   CustomFlashList,
   CustomImage,
   CustomImageBackground,
   CustomShadowedView,
-  CustomText,
   CustomTouchableOpacity,
   GenericErrorLottie,
   IconHighlightActiveTable,
+  Switch
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
@@ -22,36 +23,81 @@ import { ListLoader } from '../loader/loader'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 
 export interface TablesScreenProps {
-  tourney: TourneyType,
+  tourney: TourneyType
   navigation: any
   openTable: FunctionType
   tourneyDetails: any
   showMainSatelliteNudge?: boolean
 }
 
-export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props) => {
+interface IMinMaxComponentProps {
+  bigBlind: number
+  min: number
+  max: number
+  showInBB: boolean
+}
+
+const MinMaxComponent = (props: IMinMaxComponentProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { bigBlind = 0, min = 0, max = 0, showInBB = false } = props
+
+
+  if (showInBB) {
+    const minStackBB = bigBlind && min >= 0 ? Math.round(Number(min) / Number(bigBlind)) || 0 : -1
+    const maxStackBB = bigBlind && max >= 0 ? Math.round(Number(max) / Number(bigBlind)) || 0 : -1
+
+    return minStackBB >= 0 && maxStackBB >= 0 ? (
+      <CustomFastText style={styles.ThirdItemOfRowText}>
+        {`${minStackBB}`}
+        <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{`BB`}</CustomFastText>
+        {`/${maxStackBB}`}
+        <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{`BB`}</CustomFastText>
+      </CustomFastText>
+    ) : (
+      <CustomFastText style={styles.ThirdItemOfRowText}>-</CustomFastText>
+    )
+  } else {
+    const minStake = convertNumberToCommasKLC(min, true, false, true)
+    const maxStake = convertNumberToCommasKLC(max, true, false, true)
+
+    return (
+      <CustomFastText style={styles.ThirdItemOfRowText}>
+        {minStake}/{maxStake}
+      </CustomFastText>
+    )
+  }
+}
+
+export const Tables = observer((props: TablesScreenProps) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { openTable, tourneyDetails } = props
-  const { tableList, isLoading, status, remainingPlayers } = tourneyDetails || {}
+  const { tableList, isLoading, status, remainingPlayers, currentLevel, entrants, reEntries, addOnCount } = tourneyDetails || {}
+  const bigBlind = currentLevel ? Number(currentLevel.split('/')[1]) : 0
 
   const activeTableListLength = tableList?.filter((table: { status: number }) => table.status !== 0)?.length || 0
   const tableListCount = convertNumberToCommasKLC(activeTableListLength, false, true, true, false)
-  const contents: ContentObject[] = [
-    { value: tableListCount, label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle }
-  ]
+  const contents: ContentObject[] = []
 
-  if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(status)) {
-    const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayers, false, true, true, false)
-    contents.push({ value: remainingPlayersCount, label: 'Remaining Players', image: images.image_games_tournament_players })
+  const totalEntries = Number(entrants) + Number(reEntries) + Number(addOnCount)
+  if (totalEntries > 0) {
+    const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries, false, true, true, false)
+
+    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(status)) {
+      const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayers, false, true, true, false)
+      contents.push({ value: `${remainingPlayersCount}/${totalEntriesFormatted}`, label: 'Remaining Players', image: images.image_games_tournament_players })
+    } else {
+      contents.push({ value: totalEntriesFormatted, label: 'Total Entries', image: images.image_games_tournament_players })
+    }
   }
+
+  contents.push({ value: tableListCount, label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle })
 
   const renderItem = useCallback(({ item }) => {
     const tableNumber = item.tableName?.split('#')[1] || 0
-    const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
-    const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
 
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -60,73 +106,74 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
 
     return (
       <CustomTouchableOpacity disabled={isEmptyTable} style={styles.ItemContainer} onPress={() => openTable(item.tableId)}>
-        <CustomShadowedView style={[styles.ItemContentContainer, {opacity}]}>
-        {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
-        <View style={styles.FirstItemOfRow}>
-          <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
-            <CustomText style={styles.FirstItemOfRowText}># {tableNumber}</CustomText>
-          </CustomImageBackground>
-        </View>
-        <View style={styles.SecondItemOfRow}>
-          <CustomImage width={14} height={14} style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players}/>
-          <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
-        </View>
-        <View style={styles.ThirdItemOfRow}>
-          <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} />
-          <CustomText style={styles.ThirdItemOfRowText}>
-            {minStake}/{maxStake}
-          </CustomText>
-        </View>
+        <CustomShadowedView style={[styles.ItemContentContainer, { opacity }]}>
+          {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection="right" />}
+          <View style={styles.FirstItemOfRow}>
+            <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle} contentFit={'contain'}>
+              <CustomFastText style={styles.FirstItemOfRowText}># {tableNumber}</CustomFastText>
+            </CustomImageBackground>
+          </View>
+          <View style={styles.SecondItemOfRow}>
+            <CustomImage style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players} contentFit={'contain'} />
+            <CustomFastText style={styles.TextPrimary}>{item.playerCount}</CustomFastText>
+          </View>
+          <View style={styles.ThirdItemOfRow}>
+            <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} contentFit={'contain'} />
+            <MinMaxComponent max={item.maxStake} min={item.minStake} bigBlind={bigBlind} showInBB={store.PokerTables.isStackInBBTourney} />
+          </View>
         </CustomShadowedView>
       </CustomTouchableOpacity>
     )
-  }, [isDark])
+  },[isDark, bigBlind, store.PokerTables.isStackInBBTourney])
 
-  const HeaderComponent = () => {
+  const onBBToggle = useRef(() => {
+    store.PokerTables.toggleStackInBB(true)
+  }).current
+
+  const HeaderComponent = useMemo(() => {
     return (
       <View>
-        <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle}/>
+        <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />
         <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderRowContainer}>
-            <View style={styles.HeaderFirstItemOfRow}>
-              <CustomText style={styles.TextCaption}>Table No.</CustomText>
-            </View>
-
-            <View style={styles.HeaderSecondItemOfRow}>
-              <CustomText style={styles.TextCaption}>Players</CustomText>
-            </View>
-
-            <View style={styles.HeaderThirdItemOfRow}>
-              <CustomText style={styles.TextCaption}>Min/Max</CustomText>
-            </View>
+          <View style={styles.HeaderFirstItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Table No.</CustomFastText>
           </View>
+
+          <View style={styles.HeaderSecondItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Players</CustomFastText>
+          </View>
+
+          <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
+            <CustomFastText style={styles.TextCaption}>Min/Max (Stack in BB)</CustomFastText>
+            <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+          </CustomTouchableOpacity>
         </View>
       </View>
     )
-  }
+  }, [contents, store.PokerTables.isStackInBBTourney])
 
   return (
     <View style={styles.Container}>
-      {
-        isLoading
-          ? <ListLoader />
-          : <CustomFlashList
-              data={tableList?.slice() || []}
-              ListHeaderComponent={() => <HeaderComponent />}
-              renderItem={renderItem}
-              estimatedItemSize={ITEM_HEIGHT}
-              contentContainerStyle={styles.FlatListContentContainer}
-              ListEmptyComponent={() => (
-                <GenericErrorLottie
-                  detail={'There are no tables available yet'}
-                  lottieSource={images['image_no_results']}
-                  actionText={''}
-                  isLottie={false}
-                  isImage={true}
-                />
-              )}
+      {isLoading ? (
+        <ListLoader />
+      ) : (
+        <CustomFlashList
+          data={tableList?.slice() || []}
+          ListHeaderComponent={HeaderComponent as any}
+          renderItem={renderItem}
+          estimatedItemSize={ITEM_HEIGHT}
+          contentContainerStyle={styles.FlatListContentContainer}
+          ListEmptyComponent={() => (
+            <GenericErrorLottie
+              detail={'There are no tables available yet'}
+              lottieSource={images['image_no_results']}
+              actionText={''}
+              isLottie={false}
+              isImage={true}
             />
-      }
+          )}
+        />
+      )}
     </View>
   )
 })

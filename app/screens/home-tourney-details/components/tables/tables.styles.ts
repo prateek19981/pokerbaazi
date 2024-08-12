@@ -25,13 +25,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 16,
     padding: 20,
     backgroundColor: colors.screenBackgroundColorHigh,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   FirstItemOfRow: {
-    width: 40,
+    width: 60,
     position: 'relative',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-start',
   } as ViewStyle,
 
   FirstItemOfRowIcon: {
@@ -57,7 +59,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 20,
   } as ViewStyle,
 
   SecondItemOfRowIcon: {
@@ -67,13 +68,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TextPrimary: {
-    fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey4F,
-    fontFamily: fonts.regular,
+    fontSize: 13,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   ThirdItemOfRow: {
-    flex: 1,
+    width: 124,
     flexDirection: 'row',
     alignItems: 'center',
     marginLeft: 0,
@@ -86,9 +87,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ThirdItemOfRowText: {
-    fontSize: 14,
+    fontSize: 13,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  ChipStackBBLabel: {
+    fontSize: 10,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   Line: {
@@ -103,31 +110,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    paddingHorizontal: 20,
     marginTop: 8,
-    marginBottom: 20,
-  } as ViewStyle,
-
-  HeaderRowContainer: {
+    borderBottomWidth: 0.5,
+    borderTopWidth: 0.5,
+    borderColor: colors.palette.black10,
+    paddingVertical: 4,
+    paddingLeft: 36,
+    paddingRight: 16,
+    marginBottom: 10,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flexDirection: 'row',
-    paddingHorizontal: 20,
   } as ViewStyle,
 
   HeaderFirstItemOfRow: {
-    flex: 1,
+    width: 60,
+    justifyContent: 'center',
   } as ViewStyle,
 
   HeaderSecondItemOfRow: {
     flex: 1,
+    paddingLeft: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   HeaderThirdItemOfRow: {
-    flex: 1,
+    width: 152 + 20,
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
   } as ViewStyle,
 
   TextCaption: {
-    fontSize: 12,
+    fontSize: 11,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -139,7 +154,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TableImageIconStyle: {
-    height: 19,
-    width: 38,
+    width: 28,
+    height: 28 / (424 / 216),
   },
+
+  SwitchStyle: {
+    transform: [{ scale: 0.85 }],
+    marginLeft: 4
+  } as ViewStyle,
 })

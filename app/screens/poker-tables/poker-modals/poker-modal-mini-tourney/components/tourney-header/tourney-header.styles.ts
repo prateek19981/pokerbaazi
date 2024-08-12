@@ -137,15 +137,30 @@ export const styles = StyleSheet.create({
     opacity: 1,
   } as ImageStyle,
 
+  CupImageNextPrize: {
+    width: 28,
+    height: 28,
+    marginTop: 2,
+    opacity: 1,
+  } as ImageStyle,
+
   Separator: {
     height: 10,
     // backgroundColor: colors.modalBackgroundColor,
   },
 
   InnerHeader: {
-    fontSize: 11,
+    fontSize: 10,
     fontFamily: fonts.medium,
     color: colors.noteTextColor,
+  } as TextStyle,
+
+  InnerHeaderRank: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue2A,
+    paddingTop: 2,
+    textAlign: 'center',
   } as TextStyle,
 
   LateRegButton: {

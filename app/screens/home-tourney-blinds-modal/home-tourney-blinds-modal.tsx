@@ -2,7 +2,7 @@ import React, { FunctionComponent } from 'react'
 import { FlatList, View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { CustomSafeAreaView, CustomText, ScreenHeader } from '@components'
+import { CustomFastText, CustomSafeAreaView, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './home-tourney-blinds-modal.styles'
@@ -20,16 +20,16 @@ const TableHeader = (props: any) => {
   return (
     <View style={styles.HeaderBlind}>
       <View style={styles.Column}>
-        <CustomText style={styles.Minion}> Level</CustomText>
+        <CustomFastText style={styles.Minion}> Level</CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Minion}> Blinds </CustomText>
+        <CustomFastText style={styles.Minion}> Blinds </CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Minion}> Ante</CustomText>
+        <CustomFastText style={styles.Minion}> Ante</CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Minion}> Blinds Up</CustomText>
+        <CustomFastText style={styles.Minion}> Blinds Up</CustomFastText>
       </View>
     </View>
   )
@@ -44,24 +44,24 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const renderItem = ({ item }) => (
     <View style={styles.TableItemContainer}>
       <View style={styles.Column}>
-        <CustomText style={styles.Paragraph}> {item.level}</CustomText>
+        <CustomFastText style={styles.Paragraph}> {item.level}</CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Paragraph}>
+        <CustomFastText style={styles.Paragraph}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
-        </CustomText>
+        </CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</CustomText>
+        <CustomFastText style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</CustomFastText>
       </View>
       <View style={styles.Column}>
-        <CustomText style={styles.Paragraph}> {item.levelPeriod}m</CustomText>
+        <CustomFastText style={styles.Paragraph}> {item.levelPeriod}m</CustomFastText>
       </View>
     </View>
   )
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? [] : []}>
       <ScreenHeader
         title={'Blind Structure'}
         isModal={true}
@@ -77,7 +77,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
           stickyHeaderIndices={[0]}
           keyExtractor={(item, index) => `blind-${index}`}
           ListHeaderComponent={<TableHeader styles={styles}/>}
-          ListEmptyComponent={() => (<View style={styles.Empty}><CustomText>Blind Structure Not Found</CustomText></View>)}
+          ListEmptyComponent={() => (<View style={styles.Empty}><CustomFastText>Blind Structure Not Found</CustomFastText></View>)}
         />
        </View>
     </CustomSafeAreaView>

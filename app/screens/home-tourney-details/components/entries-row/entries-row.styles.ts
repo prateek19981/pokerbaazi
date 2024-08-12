@@ -1,6 +1,6 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
 import { TOTAL_FOOTER_HEIGHT } from '../footer/footer.styles'
 
 export const ITEM_HEIGHT = 62
@@ -10,11 +10,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 8,
+    paddingRight: 6,
     justifyContent: 'center',
     marginVertical: 6,
     marginHorizontal: 16,
     height: ITEM_HEIGHT,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   CardContainerFadeout: {
@@ -41,24 +44,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: '12%',
-    // borderWidth: 1,
-    // borderColor: 'red',
+    width: 44,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
 
   SecondItemRowContent: {
-    width: '53%',
-    // borderWidth: 1,
-    // borderColor: 'red',
+    flex: 1,
     alignItems: 'flex-start',
     justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
-    width: '10%',
-    alignContent: 'center',
+    width: 54,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
@@ -75,19 +73,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    width: '28%',
+    width: 90,
     paddingLeft: 10,
   } as ViewStyle,
 
   FourthItemRowContentMoreWidth: {
-    width: '35%',
-    paddingLeft: 10,
+    width: 100,
+    justifyContent: 'flex-start',
   } as ViewStyle,
 
   TableImageStyle: {
-    width: 50,
-    height: 25,
-    marginRight: 20,
+    width: 46,
+    height: 46 / (424 / 216),
     alignItems: 'center',
     justifyContent: 'center'
   } as ImageStyle,
@@ -102,23 +99,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TextParagraph: {
-    fontSize: 12,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black,
-    fontFamily: fonts.medium,
+    fontSize: 13,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimary: {
     fontSize: 13,
-    lineHeight: 20,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
-    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextPrimaryPercent: {
@@ -130,8 +125,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   GamesChipIconStyle: {
-    width: 16,
-    height: 16,
+    width: 15,
+    height: 15,
     marginRight: 4,
   } as ImageStyle,
 
@@ -142,7 +137,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   ListFooterContainer: {
-    bottom: TOTAL_FOOTER_HEIGHT + 40,
+    bottom: TOTAL_FOOTER_HEIGHT + (Device.isIOS ? 40 : 65),
   } as ViewStyle,
 
   LinearGradientContainer: {
@@ -160,8 +155,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   BustedText: {
-    fontSize: 14,
+    fontSize: 13,
     color: colors.palette.redE85,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  ChipStackBBLabel: {
+    fontSize: 10,
+  } as TextStyle,
+
+  PodiumRankImage: {
+    width: 26,
+    height: 26,
+  } as ImageStyle,
 })

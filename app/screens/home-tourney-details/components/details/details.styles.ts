@@ -2,8 +2,6 @@ import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-nati
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-const BADGE_WIDTH = 120
-const BADGE_HEIGHT = 24
 const BORDER_RADIUS = 12
 export const ARROW_SIZE = 12
 export const TOOLTIP_WIDTH = 150
@@ -14,6 +12,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 20,
     padding: 20,
     backgroundColor: colors.cardViewBackgroundColor,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   TimeContentContainer: {
@@ -22,7 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TimeTitle: {
     color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey4F,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 12,
   } as TextStyle,
 
@@ -115,7 +115,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TextMinion: {
-    fontSize: 10,
+    fontSize: 12,
     color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -129,9 +129,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TextParagraph: {
-    fontSize: 12,
+    fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TextParagraphChipStackBB: {
+    color: colors.palette.green4E,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TextParagraphBB: {
+    fontSize: 9,
   } as TextStyle,
 
   BreakTextContainer: {
@@ -191,6 +200,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 16,
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   EntriesContainer: {
@@ -208,13 +219,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: BORDER_RADIUS,
     marginBottom: 20,
     padding: 20,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   TextHeadline: {
     fontSize: 16,
     lineHeight: 20,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextTicketHeadline: {
@@ -322,6 +335,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   BlindStructureImage: {

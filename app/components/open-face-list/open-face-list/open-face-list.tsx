@@ -1,5 +1,4 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList } from 'react-native'
 
 import {
   CustomPlotlineWidget,
@@ -7,10 +6,12 @@ import {
   GenericErrorLottie,
   LoadProgress,
   OpenFacePracticeList,
-  TinyCarouselReanimated,
+  ReanimatedFlatList,
+  TinyCarouselReanimated
 } from '@components'
 import { countOccurrencesArray, images, insertPlotlineWidgets } from '@utils'
 import { translate } from '@translate'
+import { FadeInDown } from 'react-native-reanimated'
 
 import { OpenFaceItem } from '../open-face-item/open-face-item'
 import { styles } from './open-face-list.styles'
@@ -51,7 +52,7 @@ const Loader = () => (
     : <LoadProgress visible={true} />
 )
 
-export const countOFCOccurrences = (openTablesConfigIds, item: OFCGameGroupType) => {
+export const countOFCOccurrences = (openTablesConfigIds: any, item: OFCGameGroupType) => {
   return openTablesConfigIds ? countOccurrencesArray(openTablesConfigIds, item.tableIds) : 0
 }
 
@@ -91,7 +92,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <FlatList
+          : <ReanimatedFlatList
               data={data}
               renderItem={renderItem}
               refreshing={isRefreshing}
@@ -102,6 +103,7 @@ const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) =>
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
+              entering={FadeInDown}
             />
       }
     </>

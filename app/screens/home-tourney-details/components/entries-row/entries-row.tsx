@@ -2,9 +2,18 @@ import React from 'react'
 import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
-import { CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, IconHeader } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomImageBackground,
+  CustomShadowedView,
+  CustomTouchableOpacity,
+  Icon,
+  IconHeader
+} from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, useTheme } from '@theme'
+import { getLbRankImage } from '../../../poker-tables/poker-modals/poker-modal-user-info/components/user-info/user-info.tsx'
 
 import { makeStyles } from './entries-row.styles'
 
@@ -24,55 +33,98 @@ export interface EntriesScreenRowProps {
   showTableIcon: boolean
   isBusted: boolean
   isFadeOut: boolean
+  bigBlind: number
+  showInBB: boolean
 }
 
 export const linearGradientPropsCurrentUser = {
   colors: [colors.palette.blue2F, colors.palette.blue04],
   start: { x: 0, y: 0.5 },
-  end: { x: 1, y: 0.5 },
+  end: { x: 1, y: 0.5 }
 }
 
-const ChipStackContainer = (props: any) => {
-  const { styles, isCurrentUser, walletAmount } = props
+interface IMinMaxComponentProps {
+  bigBlind: number
+  walletAmount: number
+  showInBB: boolean
+  isCurrentUser: boolean
+}
+
+const MinMaxComponent = (props: IMinMaxComponentProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { bigBlind = 0, walletAmount = 0, showInBB = false, isCurrentUser = false } = props
+
+
+  if (showInBB) {
+    const chipStackBB = bigBlind && walletAmount >= 0 ? Math.round(Number(walletAmount) / Number(bigBlind)) || 0 : -1
+    return (
+      <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>
+        {chipStackBB >= 0 ? `${chipStackBB}` : '-'}
+        {chipStackBB >= 0
+          ? <CustomFastText style={[styles.TextPrimary, styles.ChipStackBBLabel, isCurrentUser && styles.LinearGradientText]}>{'BB'}</CustomFastText>
+          : ''
+        }
+      </CustomFastText>
+    )
+  } else {
+    return (
+      <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>
+        {convertNumberToCommasKLC(walletAmount, false, false, true) || ' - '}
+      </CustomFastText>
+    )
+  }
+}
+
+interface IChipStackContainerProps {
+  styles: any
+  isCurrentUser: boolean
+  walletAmount: number
+  bigBlind: number
+  showInBB: boolean
+}
+
+const ChipStackContainer = (props: IChipStackContainerProps) => {
+  const { styles, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false } = props
+
   return (
     <>
       <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-      <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.LinearGradientText]}>
-        {convertNumberToCommasKLC(walletAmount, false, false, true) || ' - '}
-      </CustomText>
+      <MinMaxComponent walletAmount={walletAmount} isCurrentUser={isCurrentUser} bigBlind={bigBlind} showInBB={showInBB} />
     </>
   )
 }
 
 const BustedContainer = (props: any) => {
   const { styles } = props
-  return <CustomText style={styles.BustedText}>ELIMINATED</CustomText>
+  return <CustomFastText style={styles.BustedText}>ELIMINATED</CustomFastText>
 }
 
 const PrizeContainer = (props: any) => {
-
   const { styles, userPrize, isCurrentUser } = props
 
   if (userPrize?.isPrizeTicket) {
     return (
       <>
-        <Icon name={'my-tickets'}
+        <Icon
+          name={'my-tickets'}
           size={16}
           color={isCurrentUser ? colors.palette.white : colors.palette.black}
-          style={styles.MoneyIconStyle} />
-        <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.LinearGradientText]}>Ticket</CustomText>
+          style={styles.MoneyIconStyle}
+        />
+        <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>Ticket</CustomFastText>
       </>
     )
   } else {
     return (
       <>
-        <CustomImage width={16} height={16} style={styles.MoneyIconStyle} source={images.image_games_chip} />
-        <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.LinearGradientText]}>{`${convertNumberToCommasKLC(
+        <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
+        <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>{`${convertNumberToCommasKLC(
           +userPrize.amount,
           true,
           false,
-          true,
-        )}`}</CustomText>
+          true
+        )}`}</CustomFastText>
       </>
     )
   }
@@ -80,9 +132,15 @@ const PrizeContainer = (props: any) => {
 
 const FirstItemRowContent = (props: any) => {
   const { styles, isCurrentUser, rank } = props
+  const isPodium = [1,2,3].includes(Number(rank))
+  const lbRankImage = getLbRankImage(Number(rank))
   return (
     <View style={styles.FistItemRowContent}>
-      <CustomText style={[styles.TextParagraph, isCurrentUser && styles.LinearGradientText]}>{rank || '-'}</CustomText>
+      {isPodium && lbRankImage? (
+        <CustomImage source={images[lbRankImage]} style={styles.PodiumRankImage} contentFit={'contain'}/>
+      ) : (
+        <CustomFastText style={[styles.TextParagraph, isCurrentUser && styles.LinearGradientText]}>{rank || '-'}</CustomFastText>
+      )}
     </View>
   )
 }
@@ -91,8 +149,9 @@ const SecondItemRowContent = (props: any) => {
   const { styles, isCurrentUser, rank, userName } = props
   return (
     <View style={styles.SecondItemRowContent}>
-      <CustomText numberOfLines={1}
-        style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>{userName || `${'User'} ${rank || '-'}`} </CustomText>
+      <CustomFastText numberOfLines={1} style={[styles.TextParagraph, isCurrentUser && styles.LinearGradientText]}>
+        {userName || `${'User'} ${rank || '-'}`}{' '}
+      </CustomFastText>
     </View>
   )
 }
@@ -105,51 +164,79 @@ const ThirdItemRowContent = (props: any) => {
       onPress={showTableIcon ? onTablePress : onRowPress}
       style={styles.ThirdItemRowContent}
     >
-      {
-        showTableIcon
-          ? <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
-              <IconHeader onPress={null} icon={'header-back'} size={20} color={colors.palette.green22} style={styles.IconBack} />
-            </CustomImageBackground>
-          : null
-      }
+      {showTableIcon ? (
+        <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} contentFit={'contain'}>
+          <IconHeader onPress={undefined} icon={'header-back'} size={20} color={colors.palette.green22} style={styles.IconBack} />
+        </CustomImageBackground>
+      ) : null}
     </CustomTouchableOpacity>
   )
 }
 
 const FourthItemRowContent = (props: any) => {
-  const { styles, userPrize, isBusted, isCurrentUser, walletAmount, showTableIcon } = props
+  const { styles, userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false } = props
   return (
-    <View style={[
-      styles.FourthItemRowContent,
-      !showTableIcon && styles.FourthItemRowContentMoreWidth,
-    ]}>
-      {
-        userPrize
-          ? <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} styles={styles}/>
-          : isBusted ? <BustedContainer styles={styles} /> : <ChipStackContainer styles={styles} isCurrentUser={isCurrentUser} walletAmount={walletAmount} />
-      }
+    <View style={[styles.FourthItemRowContent, !userPrize && isBusted && styles.FourthItemRowContentMoreWidth]}>
+      {userPrize ? (
+        <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} styles={styles} />
+      ) : isBusted ? (
+        <BustedContainer styles={styles} />
+      ) : (
+        <ChipStackContainer styles={styles} isCurrentUser={isCurrentUser} walletAmount={walletAmount} bigBlind={bigBlind} showInBB={showInBB} />
+      )}
     </View>
   )
 }
 
 const RowContent = (props: any) => {
-  const { styles, isCurrentUser, showTableIcon, userPrize, isBusted, onTablePress, onRowPress, walletAmount, rank, userName } = props
+  const {
+    styles,
+    isCurrentUser,
+    showTableIcon,
+    userPrize,
+    isBusted,
+    onTablePress,
+    onRowPress,
+    walletAmount,
+    rank,
+    userName,
+    bigBlind = 0,
+    showInBB = false,
+  } = props
   return (
     <>
       <FirstItemRowContent styles={styles} isCurrentUser={isCurrentUser} rank={rank} />
       <SecondItemRowContent styles={styles} isCurrentUser={isCurrentUser} rank={rank} userName={userName} />
-      {showTableIcon ? <ThirdItemRowContent styles={styles} showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} /> : null}
-      <FourthItemRowContent styles={styles} userPrize={userPrize} isBusted={isBusted} isCurrentUser={isCurrentUser} walletAmount={walletAmount} showTableIcon={showTableIcon} />
+      {showTableIcon && <ThirdItemRowContent styles={styles} showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />}
+      <FourthItemRowContent
+        styles={styles}
+        userPrize={userPrize}
+        isBusted={isBusted}
+        isCurrentUser={isCurrentUser}
+        walletAmount={walletAmount}
+        bigBlind={bigBlind}
+        showInBB={showInBB}
+      />
     </>
   )
 }
 
-export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props: EntriesScreenRowProps) => {
-
+export const EntriesRow = (props: EntriesScreenRowProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, openTable, openCareerProfile, isCurrentUser = false, userPrize, showTableIcon = false, isBusted = false, isFadeOut = false } = props
+  const {
+    item,
+    openTable,
+    openCareerProfile,
+    isCurrentUser = false,
+    userPrize,
+    showTableIcon = false,
+    isBusted = false,
+    isFadeOut = false,
+    bigBlind = 0,
+    showInBB = false
+  } = props
 
   const onTablePress = () => {
     openTable(item.tableId)
@@ -160,21 +247,18 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   }
 
   return (
-
-    <CustomTouchableOpacity
-      onLongPress={showTableIcon ? onTablePress : onRowPress}
-      onPress={onRowPress}
-    >
-      <CustomShadowedView style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout, isCurrentUser && styles.ListFooterContainer]}>
-        {isCurrentUser
-          ? <LinearGradient
-              colors={linearGradientPropsCurrentUser.colors}
-              start={linearGradientPropsCurrentUser.start}
-              end={linearGradientPropsCurrentUser.end}
-              style={styles.LinearGradientContainer}
-            />
-          : null
-        }
+    <CustomTouchableOpacity onLongPress={showTableIcon ? onTablePress : onRowPress} onPress={onRowPress}>
+      <CustomShadowedView
+        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout, isCurrentUser && styles.ListFooterContainer]}
+      >
+        {isCurrentUser ? (
+          <LinearGradient
+            colors={linearGradientPropsCurrentUser.colors}
+            start={linearGradientPropsCurrentUser.start}
+            end={linearGradientPropsCurrentUser.end}
+            style={styles.LinearGradientContainer}
+          />
+        ) : null}
         <RowContent
           styles={styles}
           isCurrentUser={isCurrentUser}
@@ -186,8 +270,10 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
           walletAmount={item.walletAmount || 0}
           rank={item.rank || ''}
           userName={item.userName || ''}
+          bigBlind={bigBlind}
+          showInBB={showInBB}
         />
-        {!showTableIcon ? <View style={[styles.Badge, (!userPrize && isBusted) && styles.BustedBadge]} /> : null}
+        {!showTableIcon ? <View style={[styles.Badge, !userPrize && isBusted && styles.BustedBadge]} /> : null}
       </CustomShadowedView>
     </CustomTouchableOpacity>
   )

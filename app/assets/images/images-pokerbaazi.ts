@@ -269,6 +269,7 @@ export const AllImages = [
   'left_quotes',
   'cross_white_grey',
   'coins_two_background',
+  'coins_two_without_background',
   'trophy_star_background',
   'podium_star'
 
@@ -536,6 +537,7 @@ const getImageResource = (key: ImageType) => {
     case 'left_quotes': return getSource(require('./common/left-quotes.webp'))
     case 'cross_white_grey': return getSource(require('./common/cross-white-grey.webp'))
     case 'coins_two_background': return getSource(require('./common/coins-two-background.webp'))
+    case 'coins_two_without_background': return getSource(require('./common/coins-two-without-background.webp'))
     case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
     case 'podium_star': return getSource(require('./common/podium-star.webp'))
 

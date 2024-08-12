@@ -92,14 +92,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Minion: {
-    fontSize: 10,
+    fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey71,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   },
 
   Paragraph: {
     fontSize: 13,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00
   },
 

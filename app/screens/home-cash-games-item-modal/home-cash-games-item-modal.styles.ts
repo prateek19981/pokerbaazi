@@ -326,4 +326,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     transform: [{ rotate: '13deg' }],
   } as ViewStyle,
 
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 16,
+    marginTop: 10,
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    marginVertical: 6,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
+    width: '100%',
+    height: 70,
+  } as ViewStyle,
+
 })

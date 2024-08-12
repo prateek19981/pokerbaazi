@@ -1,8 +1,10 @@
+import { getImage } from '@assets'
+import { observer } from 'mobx-react-lite'
 import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomFlashList, FilterSearchInput, GenericErrorLottie } from '@components'
+import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchInput, GenericErrorLottie, Switch } from '@components'
 import { useStores } from '@models'
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -32,7 +34,7 @@ export interface PlayerEntries{
 }
 type PlayerEntriesList = PlayerEntries[] | []
 
-export const Entries = (props:EntriesScreenProps) => {
+export const Entries = observer((props:EntriesScreenProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -43,6 +45,7 @@ export const Entries = (props:EntriesScreenProps) => {
   const {
     playerEntriesList,
     lateRegAvailable,
+    prizeAmount,
     prizeList,
     remainingPlayers,
     status,
@@ -51,9 +54,16 @@ export const Entries = (props:EntriesScreenProps) => {
     entrants = 0,
     reEntries = 0,
     addOnCount = 0,
+    currentLevel,
+    startingStake = 0
   } = tourneyDetails || {}
 
   const contents: ContentObject[] = []
+
+  let bigBlind = currentLevel ? Number(currentLevel.split('/')[1]) : 0
+  if (status === TOURNEY_LIST_STATUS.REGISTERING) {
+    bigBlind = Number(tourneyDetails?.stakeDetails?.length ? tourneyDetails.stakeDetails[0]?.bigBlind || 0 : 0)
+  }
 
   const totalEntries = Number(entrants) + Number(reEntries) + Number(addOnCount)
   if (totalEntries > 0) {
@@ -65,6 +75,14 @@ export const Entries = (props:EntriesScreenProps) => {
     } else {
       contents.push({ value: totalEntriesFormatted, label: 'Total Entries', image: images.image_games_tournament_players })
     }
+  }
+
+  const totalPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true, false)
+  contents.push({ value: totalPrizeAmount, label: 'Prize Pool', image: images.image_games_tournament_prize })
+
+  if (prizeList?.length) {
+    const paidPlacesCount = convertNumberToCommasKLC(prizeList.length, false, true, true, false)
+    contents.push({ value: paidPlacesCount, label: 'Places Paid', image: getImage('coins_two_without_background') })
   }
 
   const [searchInput, setSearchInput] = useState('')
@@ -118,6 +136,10 @@ export const Entries = (props:EntriesScreenProps) => {
     const showTableIcon = !userPrize && !isBusted && [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED].includes(status)
     const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
 
+    if (status === TOURNEY_LIST_STATUS.REGISTERING && !(item.walletAmount > 0)) {
+      item.walletAmount = startingStake || 0
+    }
+
     return (
       <EntriesRow
         userPrize={userPrize}
@@ -128,9 +150,11 @@ export const Entries = (props:EntriesScreenProps) => {
         showTableIcon={showTableIcon}
         isBusted={isBusted}
         isFadeOut={isFadeOut}
+        bigBlind={bigBlind}
+        showInBB={store.PokerTables.isStackInBBTourney}
       />
     )
-  }, [currentUser, showPrize, status, prizeList])
+  }, [currentUser, showPrize, status, prizeList, bigBlind, store.PokerTables.isStackInBBTourney])
 
   const RenderFooter = useCallback(() => {
     return renderItem({ item: { ...currentUser, isFooter: true } })
@@ -147,6 +171,38 @@ export const Entries = (props:EntriesScreenProps) => {
     lottieSource: images['image_no_results'],
   }
 
+  const onBBToggle = useRef(() => {
+    store.PokerTables.toggleStackInBB(true)
+  }).current
+
+  const HeaderComponent = useMemo(() => {
+    return (
+      <>
+        <ListHeader contents={contents} />
+        <View style={styles.HeaderContainer}>
+          <View style={styles.HeaderFirstItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Rank</CustomFastText>
+          </View>
+
+          <View style={styles.HeaderSecondItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Username</CustomFastText>
+          </View>
+
+          {status === TOURNEY_LIST_STATUS.FINISHED ? (
+            <View style={styles.HeaderThirdItemOfRowFinished}>
+              <CustomFastText style={styles.TextCaption}>Prize</CustomFastText>
+            </View>
+            ) : (
+            <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
+              <CustomFastText style={styles.TextCaption}>Stack in BB</CustomFastText>
+              <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+            </CustomTouchableOpacity>
+          )}
+        </View>
+      </>
+    )
+  }, [contents, store.PokerTables.isStackInBBTourney, status])
+
   return (
     <View style={styles.Container}>
       {
@@ -159,7 +215,7 @@ export const Entries = (props:EntriesScreenProps) => {
               data={playerEntriesFilteredList}
               renderItem={renderItem}
               estimatedItemSize={ITEM_HEIGHT}
-              ListHeaderComponent={() => <ListHeader contents={contents} />}
+              ListHeaderComponent={HeaderComponent as any}
               ListEmptyComponent={() => (
                 <View style={styles.ErrorlottieTopMargin}>
                   <GenericErrorLottie
@@ -177,4 +233,4 @@ export const Entries = (props:EntriesScreenProps) => {
       }
     </View>
   )
-}
+})

@@ -1,8 +1,13 @@
 import React, { memo, useCallback } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import { FadeInLeft } from 'react-native-reanimated'
 
-import { CustomFastText, CustomImage, CustomReanimatedShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomShadowedView,
+  CustomTouchable,
+  CustomTouchableOpacity
+} from '../../custom-native-components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, getPointsText } from '@constants'
 import { useTheme } from '@theme'
@@ -86,14 +91,13 @@ const OpenFaceComponent = (props:OpenFaceItemProps) => {
 
   return (
     <Container testID={testID} onPress={onItemPress}>
-      <CustomReanimatedShadowedView
+      <CustomShadowedView
         style={[
           isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer,
           styles.Container,
           imageUrl ? styles.ContainerVIP : null,
           containerStyle
         ]}
-        entering={FadeInLeft}
       >
         <View style={styles.DetailsContainer}>
           <OpenFaceGameTypeImage points={getPointsText(item.pointValue)} fantasyGroupId={fantasyGroupId} scaleDown={isRecentlyPlayed || item.coinType === COIN_TYPE.PRACTICE} />
@@ -125,7 +129,7 @@ const OpenFaceComponent = (props:OpenFaceItemProps) => {
           </View>
         </View>
         {imageUrl ? <VipBadge imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
-      </CustomReanimatedShadowedView>
+      </CustomShadowedView>
     </Container>
   )
 }

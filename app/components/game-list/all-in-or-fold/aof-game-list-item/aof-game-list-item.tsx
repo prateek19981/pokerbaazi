@@ -2,9 +2,9 @@ import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
 import {
+  AnimationType,
   CustomFastText,
   CustomImage,
-  CustomReanimatedShadowedView,
   CustomShadowedView,
   CustomTouchable,
   CustomTouchableOpacity
@@ -15,7 +15,6 @@ import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { AofListItemProps, HomeAllInOrFoldGamesItemInterface } from './aof-game-list-item.props'
 import { makeStyles } from './aof-game-list-item.styles'
-import { FadeInLeft } from 'react-native-reanimated'
 import { useStores } from '@models'
 import { CustomLinearGradient } from '../../../custom-linear-gradient'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
@@ -161,8 +160,8 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   const testID = `games-lobby-aof-item-${gameId}-${getBlindsText(item)}`
 
   return (
-    <Container testID={testID} useRn={false} onPress={onItemPress} onLongPress={onItemLongPress}>
-      <CustomReanimatedShadowedView style={[styles.Container, containerStyle]} entering={FadeInLeft.springify()}>
+    <Container testID={testID} useRn={false} onPress={onItemPress} onLongPress={onItemLongPress} animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}>
+      <CustomShadowedView style={[styles.Container, containerStyle]}>
         <CustomLinearGradient
           style={styles.AofLG}
           colors={[colors.palette.redCDD, colors.palette.blueDCF]}
@@ -183,7 +182,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         </View>
         <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
         <GameTypeBadge gameId={gameId} styles={styles} />
-      </CustomReanimatedShadowedView>
+      </CustomShadowedView>
     </Container>
   )
 }

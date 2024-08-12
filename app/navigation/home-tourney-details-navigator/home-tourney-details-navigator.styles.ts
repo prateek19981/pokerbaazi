@@ -1,11 +1,12 @@
 import { ImageStyle, StyleSheet } from 'react-native'
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 const SCREEN_WIDTH = Device.screenWidth
 
 const MIN_TAB_WIDTH = 82
 
-export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => StyleSheet.create({
+export const makeStyles = (colors: any, _isDark: boolean, tabLength = 4) => StyleSheet.create({
 
   InitialLayout: {
     width: Device.screenWidth,
@@ -26,7 +27,8 @@ export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => Style
   },
 
   LabelStyle: {
-    fontSize: 11,
+    fontSize: 12,
+    fontFamily: fonts.medium,
     justifyContent: 'center',
     alignItems: 'center',
     textTransform: 'capitalize',

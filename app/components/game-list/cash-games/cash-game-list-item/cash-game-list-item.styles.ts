@@ -21,6 +21,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 12,
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'column',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   CardViewCustomPractice: {

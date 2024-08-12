@@ -10,17 +10,23 @@ import { useStores } from '@models'
 
 const Tab = createMaterialTopTabNavigator()
 
-const tabs = [
+interface ITourneyDetailsTabs {
+  name: string
+  icon: string | number
+  component: any
+}
+
+const TourneyDetailsTabs: ITourneyDetailsTabs[] = [
   { name: 'Details', icon: images.image_game_cards, component: Details },
   { name: 'Entries', icon: images.image_games_tournament_players, component: Entries },
   { name: 'Prize', icon: images.image_games_tournament_prize, component: Prize },
 ]
 
-const SatelliteTab = {
-  icon: images.image_satellite_icon, component: Sattelites
+const SatelliteTab: ITourneyDetailsTabs = {
+  name: 'Satellites', icon: images.image_satellite_icon, component: Sattelites
 }
 
-const TablesTab = {
+const TablesTab: ITourneyDetailsTabs = {
   name: 'Tables', icon: images.image_table_link, component: Tables
 }
 
@@ -51,11 +57,11 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
 
   const { satelliteTourneyCount, status, isFinalDay } = tourneyDetails || {}
 
-  const [initialTab, setInitialTab] = useState(tabs[0].name)
+  const [initialTab, setInitialTab] = useState<string>(TourneyDetailsTabs[0].name)
 
   const satelliteTabName = isFinalDay ? 'Qualifiers' : 'Satellites'
 
-  const tourneyTabs = [...tabs]
+  const tourneyTabs: ITourneyDetailsTabs[] = [...TourneyDetailsTabs]
 
   if (ShowTablesTabArray.includes(status)) {
     tourneyTabs.push(TablesTab)
@@ -70,8 +76,8 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   }
 
   if (status === TOURNEY_LIST_STATUS.FINISHED) {
-    if (initialTab !== tabs[1].name) {
-      setInitialTab(tabs[1].name)
+    if (initialTab !== TourneyDetailsTabs[1].name) {
+      setInitialTab(TourneyDetailsTabs[1].name)
     }
   }
 
@@ -79,14 +85,14 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const styles = makeStyles(colors, isDark, tourneyTabs?.length || 4)
   const store = useStores()
   const TabIcon = ({ source, name }) => {
-    return <CustomImage source={source} style={[styles.LargeIcon, name === 'Tables' && styles.LargeIconTables]} contentFit={'contain'}/>
+    return <CustomImage source={source} style={[styles.LargeIcon, name && name === 'Tables' && styles.LargeIconTables]} contentFit={'contain'}/>
   }
 
   return (
     <Tab.Navigator
       initialLayout={styles.InitialLayout}
       screenOptions={{
-        lazy: true,
+        lazy: false,
         tabBarStyle: styles.TabBarStyle,
         tabBarIndicatorStyle: styles.IndicatorStyle,
         tabBarShowIcon: true,

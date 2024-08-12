@@ -1,13 +1,26 @@
+import { config } from '@config'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameListLeaderboardItem, CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, FilterButton, ScreenHeader } from '@components'
+import {
+  CashGameListLeaderboardItem,
+  CashGameTableListFlashItem,
+  CashGameTableListItem,
+  CustomImage,
+  CustomShimmerPlaceholder,
+  CustomText,
+  FilterButton,
+  LoadProgress,
+  ReanimatedFlatList,
+  ScreenHeader
+} from '@components'
 import { CASH_TABLES_FILTERS, COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { AppHaptics, convertNumberToCommasKLC, GameLobbyUtils, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { SVGS } from '@assets'
+import { FadeInDown } from 'react-native-reanimated'
 
 import { QuickJoin } from './components'
 
@@ -20,6 +33,21 @@ interface CashGamesModalProps {
       gameType?: number
     }
   }
+}
+
+const Loader = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return config.ENABLE_SHIMMER_PLACEHOLDER
+    ? <CustomShimmerPlaceholder
+      count={10}
+      style={styles.ShimmerPlaceholder}
+      containerStyle={styles.ShimmerPlaceholderContainer}
+      incrementalDelay={0}
+      duration={1500}
+    />
+    : <LoadProgress visible={true} />
 }
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
@@ -143,7 +171,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const TableListing = useMemo(() => {
     if (!isLoading && !isFetchingData) {
       return (
-        <FlatList
+        <ReanimatedFlatList
           contentContainerStyle={[styles.FlatListContainer, !filteredList?.length && styles.FlatListContainerHeight]}
           data={filteredList}
           bounces={true}
@@ -157,10 +185,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           extraData={cashGameGroup}
           ListEmptyComponent={ListEmptyComponent}
           initialNumToRender={10}
+          entering={FadeInDown}
         />
       )
     }
-    return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
+    return <Loader />
   }, [filteredList, isLoading, isFetchingData])
 
   const FiltersContainer = useMemo(() => {

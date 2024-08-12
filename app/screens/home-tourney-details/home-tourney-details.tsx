@@ -176,7 +176,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyDetails.regMessage])
 
-  const navigateToTableNavigator = (table?) => {
+  const navigateToTableNavigator = (table: any = null) => {
     const openTableIds = [table && {
       id: table.id,
       roomId: table.roomId,

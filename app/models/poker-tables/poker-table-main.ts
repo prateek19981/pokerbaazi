@@ -483,6 +483,10 @@ const pokerTableMainViews = (self: ObjectType) => ({
   get isOFCTableOpen() {
     return !!self.openTables.find((table: PokerTableView) => table.lobbyId === LOBBY_ID.OPEN_FACE)
   },
+
+  get isStackInBBTourney() {
+    return self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes(BB_OPTIONS.TOURNEY)
+  }
 })
 
 const pokerTableMainProps = {
@@ -715,6 +719,28 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       settingOptions[SETTINGS].values = settingValue
 
       self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
+    }
+  },
+
+  toggleStackInBB: (tournament: boolean) => {
+    try {
+      const { settingOptions } = self.pokerTableSettings.currentSettings
+      if (settingOptions) {
+        const SETTINGS = SETTINGS_OPTIONS.showStackInBB
+        const VALUE = tournament ? BB_OPTIONS.TOURNEY : BB_OPTIONS.CASH_GAME
+
+        let settingValue = [...settingOptions[SETTINGS].values]
+        if (!settingValue.includes(VALUE)) {
+          settingValue.push(VALUE)
+        } else {
+          settingValue = [...settingValue].filter((value: string) => value !== VALUE)
+        }
+
+        settingOptions[SETTINGS].values = settingValue
+        self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
+      }
+    } catch (e) {
+      console.log('error', e)
     }
   },
 })

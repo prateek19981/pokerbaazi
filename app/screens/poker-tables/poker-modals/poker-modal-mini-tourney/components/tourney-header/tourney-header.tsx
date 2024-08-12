@@ -35,6 +35,7 @@ interface GameTableTournamentHeaderProps {
     isTourneyOnBreak: boolean
     firstPrize: string
     nextPrize: string
+    nextPrizeRank: number
   }
   isAddOnAvailable: boolean
   gameLevel: number
@@ -67,7 +68,8 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
     bountyCollected,
     isTourneyOnBreak,
     firstPrize = '-',
-    nextPrize = '-'
+    nextPrize = '-',
+    nextPrizeRank = 0
   } = tourneyDetails || {}
 
   const store = useStores()
@@ -210,9 +212,12 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
             </View>
           </View>
           <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
-            <CustomImage style={styles.CupImagePrize} source={images['image_next_prize']} />
+            <CustomImage style={styles.CupImageNextPrize} source={images['image_next_prize']} />
             <View>
-              <CustomFastText style={styles.InnerHeader}>Next Prize</CustomFastText>
+              <CustomFastText style={styles.InnerHeader}>
+                Next Prize
+                <CustomFastText style={[styles.InnerHeader, styles.InnerHeaderRank]}>{nextPrizeRank ? ` (Rank ${nextPrizeRank})` : ''}</CustomFastText>
+              </CustomFastText>
               <CustomFastText style={styles.Contents}>{`₹${convertNumberToCommasKLC(nextPrize, false, true, true)}`}</CustomFastText>
             </View>
           </View>

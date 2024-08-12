@@ -35,20 +35,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ImageStyle: {
-    height: 19,
-    width: 19,
+    height: 17,
+    width: 17,
   },
 
   Value: {
-    marginLeft: 10,
+    marginLeft: 4,
     fontSize: 16,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   Label: {
-    fontSize: 12,
+    fontSize: 11,
     color: colors.palette.grey9D,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle
 })
