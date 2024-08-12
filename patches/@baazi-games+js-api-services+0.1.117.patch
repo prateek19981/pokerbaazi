@@ -31,6 +31,28 @@ index c53863d..ff89780 100644
 -    return data
 -  }
  }
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+index 6579ced..847dfee 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+@@ -66,5 +66,5 @@ CASHIER_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ncashier',
+ 
+   PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
+ 
+-  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.pokerbaazi.com',
++  API_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/tour',
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+index 3f54119..2687da6 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+@@ -75,5 +75,5 @@ CASHIER_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/cashier',
+   NEW_GAME_API_HISTORY: 'https://new-game-api.alphabetabox.com/history',
+   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
+ 
+-  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.alphabetabox.com',
++  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour',
+ }
 diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
 index 03b31a3..881010e 100644
 --- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts

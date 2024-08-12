@@ -10,10 +10,11 @@ import { styles } from './tourney-highlights-list-item.styles'
 interface ITournamentItem {
   tournament: ITourneyHighlightsList
   logoPath: string
+  isLastItem: boolean
 }
 
 const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
-  const { tournament, logoPath } = props
+  const { tournament, logoPath, isLastItem = false } = props
 
   const navigation = useNavigation()
 
@@ -34,7 +35,7 @@ const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
   }).current
 
   return (
-    <CustomTouchableOpacity style={styles.TourneyContainer} activeOpacity={0.9} onPress={() => handleNavigation(tournament)}>
+    <CustomTouchableOpacity style={[styles.TourneyContainer, isLastItem && styles.LastTourneyContainer]} activeOpacity={0.9} onPress={() => handleNavigation(tournament)}>
       <CustomView style={styles.TourneyInfoContainer}>
         <Image source={{ uri: logoPath }} style={styles.TourneyLogo} resizeMode='contain' />
         <CustomView style={styles.TourneyInfo}>

@@ -128,5 +128,5 @@ export const coreEnv = {
   HAND_REPLAYER_URL: 'https://hrweb.pokerbaazi.com/',
   PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
 
-  API_GAME_BASE_URL: 'https://pokerbaazi-game-api.pokerbaazi.com',
+  API_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/tour',
 }

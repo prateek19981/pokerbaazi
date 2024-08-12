@@ -47,8 +47,8 @@ const TourneyHighlightsListComponent = (props: ITourneyHighlightsListProps) => {
 
   return (
     <GestureScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-      {tourney.tournaments.slice(0, tourneyCount).map(tournament => (
-        <TournamentHighlightsListItem key={tournament.tournamentName} logoPath={tourney.logoPath} tournament={tournament} />
+      {tourney.tournaments.slice(0, tourneyCount).map((tournament, index) => (
+        <TournamentHighlightsListItem key={tournament.tournamentName} isLastItem={tourney.tournaments.length - 1 === index} logoPath={tourney.logoPath} tournament={tournament} />
       ))}
       <FooterComponent />
     </GestureScrollView>

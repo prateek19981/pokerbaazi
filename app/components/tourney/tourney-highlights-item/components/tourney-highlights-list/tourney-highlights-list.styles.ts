@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
 
   ViewAllContainer: {
-    paddingHorizontal: 16,
+    paddingRight: 16,
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,

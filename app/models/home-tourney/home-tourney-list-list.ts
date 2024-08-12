@@ -25,6 +25,7 @@ export interface ITourneyHighlightsList {
   firstRankPrize: number
   isEntryTicket: boolean
   buyIn: number
+  status: number
 }
 
 export interface ITourneyHighlights {
@@ -51,14 +52,16 @@ const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): I
   if (!specialHighlightTournamentIds?.length) {
     return result
   }
+
+  const relevantTournaments: ITourneyHighlightsList[] = []
   tourneyList.some((tournament) => {
     if (specialHighlightTournamentIds.includes(tournament.tourneyId)) {
-      result.tournaments.push({
+      relevantTournaments.push({
         tournamentId: tournament.tourneyId,
         serverId: tournament.serverId,
         gameType: tournament.gameType,
         serverURL: tournament.serverUrl,
-        listType: "tournament",
+        listType: 'tournament',
         tournamentName: tournament.tourneyName,
         tournamentShortName: tournament.tourneyShortName,
         startTime: tournament.startTime,
@@ -67,10 +70,19 @@ const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): I
         firstRankPrize: tournament.firstRankPrize,
         isEntryTicket: tournament.isEntryTicket,
         buyIn: tournament.buyIn,
+        status: tournament.status,
       })
     }
-    return result.tournaments.length === specialHighlightTournamentIds.length;
+    return relevantTournaments.length === specialHighlightTournamentIds.length
   })
+
+  specialHighlightTournamentIds.forEach(tourneyId => {
+    const tournament = relevantTournaments.find(tourney => tourney.tournamentId === tourneyId)
+    if (tournament) {
+      result.tournaments.push(tournament)
+    }
+  })
+
   return result
 }
 

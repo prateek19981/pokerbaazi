@@ -13,6 +13,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
   } as ViewStyle,
 
+  LastTourneyContainer: {
+    marginRight: 16,
+  } as ViewStyle,
+
   TourneyInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
