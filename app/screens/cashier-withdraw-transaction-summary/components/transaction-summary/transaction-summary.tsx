@@ -214,7 +214,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
               {bankDetails.title}
             </CustomText>
             <CustomView style={styles.AccountNoContainer}>
-              <CustomText style={styles.AccountNo}>{bankDetails.subTitle}</CustomText>
+              <CustomText style={styles.AccountNo} numberOfLines={1}>{bankDetails.subTitle}</CustomText>
               <SVGS.VerifiedIcon />
             </CustomView>
           </CustomView>

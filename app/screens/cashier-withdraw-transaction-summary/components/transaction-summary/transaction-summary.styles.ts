@@ -262,6 +262,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     FlexDirectionRow: {
       flexDirection: 'row',
+      justifyContent: 'space-between',
     },
 
     StatusTitleContainer: {
@@ -285,12 +286,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     PaymentDetails: {
-      marginLeft: 60,
+      marginLeft:20,
+      maxWidth: '50%',
+      minWidth: '40%'
     },
 
     BankName: {
       flex: 1,
-      width: '70%',
       overflow: 'hidden',
       marginTop: 8,
       fontSize: 14,
@@ -309,6 +311,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 12,
       fontFamily: fonts.medium,
       textAlign: 'center',
+      overflow: 'hidden',
     },
 
     AmountDetailsSeparator: {
