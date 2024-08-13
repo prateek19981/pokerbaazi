@@ -126,5 +126,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelText: {
     color: colors.palette.white
   } as TextStyle,
+  
+  DescriptionRedText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    lineHeight: 12,
+    color: colors.palette.redAE3,
+    minHeight: 12
+  } as TextStyle,
 
 })
