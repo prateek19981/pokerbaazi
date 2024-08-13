@@ -33,6 +33,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isInstantWithdrawLimitUnavailable,
     taxes,
     withdrawalCountLimits,
+    isInstantUsed,
   } = props
 
   const instantLimits = withdrawalCountLimits?.instant
@@ -60,6 +61,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     normalFreeMonthlyWithdrawCount,
     normalFreeMonthlyWithdrawConsumedCount,
     isStandardWithdrawalChargable,
+    isInstantUsed,
   }
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee

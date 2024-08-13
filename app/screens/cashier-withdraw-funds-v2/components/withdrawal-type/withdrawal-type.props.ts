@@ -14,4 +14,5 @@ export type WithdrawTypeModalProps = {
   withdrawalCountLimits: any
   isOpenedFromFTW?: boolean
   withdrawalAmount?: string
+  isInstantUsed: boolean
 }

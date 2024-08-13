@@ -27,6 +27,7 @@ export type WithdrawModeProps = {
   normalFreeMonthlyWithdrawCount: number
   normalFreeMonthlyWithdrawConsumedCount: number
   isStandardWithdrawalChargable: boolean
+  isInstantUsed: boolean
 }
 export const WithdrawMode = (props: WithdrawModeProps) => {
   const { colors, isDark } = useTheme()
@@ -52,6 +53,7 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
     normalFreeMonthlyWithdrawCount,
     normalFreeMonthlyWithdrawConsumedCount,
     isStandardWithdrawalChargable,
+    isInstantUsed
   } = props
 
   const unSelectedBorder = isDark
@@ -73,7 +75,9 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
         <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
           {isInstantWithdrawLimitUnavailable
             ? 'Instant Withdrawals unavailable at the moment'
-            : 'The amount requested is not eligible for instant withdrawal'}
+            : isInstantUsed
+              ? 'The amount requested is not eligible for instant withdrawals'
+              : 'You have reached your instant withdrawal limit for today'}
         </CustomText>
       ) : withdrawCountLimits ? (
         `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`

@@ -156,6 +156,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
 
+  const isInstantUsed = (intAmount) => {
+    return intAmount > perTransactionAmountLimit || intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
+  }
+
   const isInstantWithdrawLimitExhaustedInitially = () => {
     return (
       !instantWithdrawalAvailableCount ||
@@ -303,6 +307,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     instantAvailableCount: instantWithdrawalAvailableCount,
     isInstantWithdrawLimitExhausted: isInstantWithdrawLimitExhausted(Number(withdrawalAmount)),
     isInstantWithdrawLimitUnavailable: userFlag === 3,
+    isInstantUsed: isInstantUsed(Number(withdrawalAmount)),
     taxes: fixedToDecimal(tds, 2, true, true),
     taxBreakup: [
       {
