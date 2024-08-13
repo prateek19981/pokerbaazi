@@ -281,6 +281,12 @@ export const AllImages = [
   'image_raf_info_banner',
   'reverted_image',
 
+  'image_first_rank',
+  'image_second_rank',
+  'image_third_rank',
+  'instant_withdraw_rounded_background',
+  'pineapple_blue',
+
   //   Leaderboard
   'leaderboard_round',
   'hexagon_black',
@@ -314,8 +320,12 @@ export const AllImages = [
   'trophy_yellow_icon_24px',
 
   // avatars
-  'avatar_ring'
+  'avatar_ring',
 
+  'image_birthday_cake',
+  'image_balloons',
+  'image_party_cap',
+  'image_eclipse'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -616,6 +626,11 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
 
     // avatars
     case 'avatar_ring': return getSource(require('./avatars/avatar-ring.webp'))
+
+    case 'image_birthday_cake': return getSource(require('./others/birthday-cake.webp'))
+    case 'image_balloons': return getSource(require('./others/balloons.webp'))
+    case 'image_party_cap': return getSource(require('./others/party-cap.webp'))
+    case 'image_eclipse': return getSource(require('./others/eclipse.webp'))
 
     default: return null
   }

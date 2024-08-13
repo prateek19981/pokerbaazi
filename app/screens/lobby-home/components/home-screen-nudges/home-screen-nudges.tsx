@@ -11,6 +11,7 @@ import NudgeStatusPolling from '../../../../components/cashier-payment-pending/n
 import { AppUpdateNudge } from './app-update-nudge'
 import { styles } from './home-screen-nudges.styles'
 import { MissionAvailableNudge } from './mission-nudge'
+import { BirthdayNudge } from './birthday-nudge'
 import { TransactionNudge } from './transaction-nudge'
 
 interface HomeScreenNudgesProps {
@@ -27,15 +28,32 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
     txnNudgesFetched
 
   } = store.CashierStore
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [nudgeList, setNudgeList] = useState([])
+  const [activeIndex, setActiveIndex] = useState<number>(0)
+  const [nudgeList, setNudgeList] = useState<{ nudgeType: string; txnid?: string }[]>([])
 
-  const { isMissionNudgeActive } = store.MissionsStore
+  const { isMissionNudgeActive, isBirthdayTaskNudgeActive } = store.MissionsStore
   const { updateNudgeVisible, setUpdateNudgeVisible, showUpdateNudge } = store.AppUpdateStore
 
   useEffect(() => {
     setUpdateNudgeVisible(parseBool(showUpdateNudge))
   }, [])
+
+  useEffect(() => {
+    setNudgeList(prevNudgeList => {
+      let homeNudge = [...prevNudgeList]
+
+      const birthdayTaskNudgeExists = homeNudge.some(item => item.nudgeType === NUDGE_TYPES.BIRTHDAY_NUDGE)
+
+      if (isBirthdayTaskNudgeActive && !birthdayTaskNudgeExists) {
+        homeNudge.push({ nudgeType: NUDGE_TYPES.BIRTHDAY_NUDGE })
+      } else if (!isBirthdayTaskNudgeActive && birthdayTaskNudgeExists) {
+        homeNudge = homeNudge.filter(item => item.nudgeType !== NUDGE_TYPES.BIRTHDAY_NUDGE)
+      }
+      return sortList(homeNudge)
+
+    })
+
+  }, [isBirthdayTaskNudgeActive])
 
   useEffect(() => {
     setNudgeList(prevNudgeList => {
@@ -53,6 +71,7 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
     })
 
   }, [isMissionNudgeActive])
+
   useEffect(() => {
     setNudgeList(prevNudgeList => {
       let homeNudge = [...prevNudgeList]
@@ -69,7 +88,7 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
   }, [updateNudgeVisible])
 
-  const updateTransactionsList:FunctionType = (items) => {
+  const updateTransactionsList: FunctionType = (items) => {
     setNudgeList(nudges => {
       const updatedNudgeList = nudges.filter(item => item.nudgeType !== NUDGE_TYPES.TXN_NUDGE)
       return sortList([...updatedNudgeList, ...items])
@@ -78,14 +97,18 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
   TransactionNudge(updateTransactionsList, store.CashierStore)
 
-  const onCloseNudge = (data) => {
-    let filterArr = []
+  const onCloseNudge = (data: { type: string; id: any }) => {
+    let filterArr: { nudgeType: string; txnid?: string }[] = []
     if (data.type === NUDGE_TYPES.APP_UPDATE_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.APP_UPDATE_NUDGE) {
 
       carouselRef.current?.prev()
 
     }
     else if (data.type === NUDGE_TYPES.MISSION_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.MISSION_NUDGE) {
+      carouselRef.current?.prev()
+
+    }
+    else if (data.type === NUDGE_TYPES.BIRTHDAY_NUDGE && nudgeList[nudgeList.length - 1].nudgeType === NUDGE_TYPES.BIRTHDAY_NUDGE) {
       carouselRef.current?.prev()
 
     }
@@ -99,8 +122,8 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
   }
 
-  const sortList = (list) => {
-    const typeOrder = [NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE, NUDGE_TYPES.TXN_NUDGE, NUDGE_TYPES.APP_UPDATE_NUDGE, NUDGE_TYPES.MISSION_NUDGE]
+  const sortList = (list: { nudgeType: string; txnid?: string }[]) => {
+    const typeOrder = [NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE, NUDGE_TYPES.TXN_NUDGE, NUDGE_TYPES.APP_UPDATE_NUDGE, NUDGE_TYPES.BIRTHDAY_NUDGE, NUDGE_TYPES.MISSION_NUDGE]
     const sortedList = [...list]
     sortedList.sort((item1, item2) =>
       typeOrder.indexOf(item1.nudgeType) - typeOrder.indexOf(item2.nudgeType))
@@ -109,7 +132,7 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
   }
 
   useEffect(() => {
-    setActiveIndex(carouselRef.current?.getCurrentIndex())
+    setActiveIndex(carouselRef?.current?.getCurrentIndex() ?? 0)
   }, [carouselRef])
 
   const isAppMinimized = store.isAppMinimized
@@ -147,6 +170,8 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
               return (<MissionAvailableNudge onCloseNudge={onCloseNudge} onPress={props.onMissionNudgePress} />)
             } else if (item?.nudgeType === NUDGE_TYPES.APP_UPDATE_NUDGE) {
               return (<AppUpdateNudge onCloseNudge={onCloseNudge} />)
+            } else if (item?.nudgeType === NUDGE_TYPES.BIRTHDAY_NUDGE){
+              return (<BirthdayNudge onCloseNudge={onCloseNudge} />)
             }
             return (<></>)
           }}

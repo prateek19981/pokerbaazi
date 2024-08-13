@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
       width: 0,
       height: 0
     },
-    shadowOpacity: 0,
+    shadowOpacity: 0
   } as ViewStyle,
 
   TopContainer: {
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: colors.palette.white0E9,
+    borderColor: colors.palette.white0E9
   } as ViewStyle,
 
   EndsInContainer: {
@@ -47,6 +47,11 @@ export const styles = StyleSheet.create({
     overflow: 'hidden'
   } as ViewStyle,
 
+  BirthdayTextContainer: {
+    width: null,
+    paddingHorizontal: 8
+  } as ViewStyle,
+
   TimerBackground: {
     borderTopEndRadius: 10,
     borderTopLeftRadius: 4,
@@ -58,13 +63,19 @@ export const styles = StyleSheet.create({
   Shimmer: {
     height: 18,
     width: 66,
-    borderTopEndRadius: 8,
+    borderTopEndRadius: 8
   } as ViewStyle,
+
+  ExpiresText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.black80
+  } as TextStyle,
 
   EndsInText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.redF27,
+    color: colors.palette.redF27
   } as TextStyle,
 
   RibbonBackground: {
@@ -83,8 +94,8 @@ export const styles = StyleSheet.create({
     width: 10,
     transform: [
       { translateX: -7 },
-      { rotate: '45deg' },
-    ],
+      { rotate: '45deg' }
+    ]
   } as ViewStyle,
 
   TitleText: {
@@ -113,19 +124,19 @@ export const styles = StyleSheet.create({
   CoinRupeeLottie: {
     height: 40,
     width: 40,
-    marginRight: 10,
+    marginRight: 10
   } as ViewStyle,
 
   PrizeLabelText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.grey646,
+    color: colors.palette.grey646
   } as TextStyle,
 
   PrizeValueText: {
     fontSize: 18,
     fontFamily: fonts.bold,
-    color: colors.palette.redF27,
+    color: colors.palette.redF27
   } as TextStyle,
 
   ActionButton: {
@@ -138,7 +149,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ActionButtonText: {
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   ActionButtonLoader: {
@@ -151,5 +162,5 @@ export const styles = StyleSheet.create({
     right: 0,
     alignItems: 'center',
     justifyContent: 'center'
-  } as TextStyle,
+  } as TextStyle
 })

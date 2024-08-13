@@ -18,6 +18,7 @@ import {
   CashierPaymentPending,
   EnableNotification,
   MissionsDailyTaskModal,
+  BirthdayModal,
   OGEAuthorization,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
@@ -211,6 +212,7 @@ const AppModals = observer(() => {
                 <Screens.PokerSetTables />
                 <VideoHome />
                 <PersonalisedTargetsMilestoneAchievedModal />
+                <BirthdayModal/>
                 <MissionsDailyTaskModal />
                 <EnableNotification />
                 <Screens.HomeNavigationModal />

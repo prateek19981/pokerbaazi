@@ -1132,5 +1132,95 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.grey909,
       fontSize: 14,
       fontFamily: fonts.regular
+    },
+
+    BirthdayCake: {
+      width: 64,
+      height: 64,
+      marginRight: 12
+    },
+
+    BirthdayOfferContainer: {
+      marginHorizontal: 16,
+      marginVertical: 12,
+      backgroundColor: colors.palette.grey4FA,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: colors.palette.grey4FA
+    },
+
+    BirthdayOfferDetails: {
+      paddingHorizontal: 12,
+      paddingVertical: 16,
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.palette.white,
+      borderRadius: 16
+    },
+
+    BirthdayOfferTitle: {
+      fontFamily: fonts.medium,
+      color: colors.palette.black212
+    },
+
+    BirthdayMoneyContainer: {
+      padding: 8,
+      backgroundColor: colors.palette.yellowBED,
+      borderWidth: 0.5,
+      borderColor: colors.palette.redF27,
+      borderRadius: 8,
+      borderStyle: 'dashed',
+      marginTop: 8
+
+    },
+
+    BirthdayMoneyDesc: {
+      fontFamily: fonts.semibold,
+      color: colors.palette.grey646
+    },
+
+    BirthdayMoney: {
+      fontFamily: fonts.bold,
+      color: colors.palette.redF27
+    },
+
+    ViewEarningsContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingLeft: 16,
+      paddingRight: 12,
+      paddingVertical: 10
+    },
+
+    ViewEarningsText: {
+      color: colors.palette.black212,
+      fontSize: 10
+    },
+
+    ViewEarningsButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginLeft: 16
+    },
+
+    ViewEarningsButtonText: {
+      fontFamily: fonts.medium,
+      color: colors.palette.blue67,
+      fontSize: 10,
+      marginRight: 4
+    },
+
+    RightArrow: {
+      transform: [{rotate: '90deg'}]
+    },
+
+    BirthdayCap: {
+      width: 44,
+      height: 44,
+      position: 'absolute',
+      top: -21,
+      left: -18
     }
+
   })

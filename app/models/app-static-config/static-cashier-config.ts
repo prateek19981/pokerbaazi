@@ -131,5 +131,6 @@ export const cashierConfig = {
   withdrawStatusFinalPollingInterval: 5000,
   withdrawStatusPollingInterval: 2000,
   withdrawTimeout: 10000,
-  withdrawalsUptoMessage: 'Up to ₹1Lac per transaction'
+  withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
+  birthdayDepositCode: 'BIRTHDAY'
 }

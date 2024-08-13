@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { CustomView, CustomFastText, CustomShadowedView, CustomLottieView, CustomTouchableOpacity } from '@components'
+import { CustomView, CustomFastText, CustomShadowedView, CustomLottieView, CustomTouchableOpacity, CustomText } from '@components'
 import { styles } from './missions-daily-task-card.styles'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/core'
@@ -10,8 +10,9 @@ import {
   Device,
   getCountDownInDHMSFormat,
   getDateDiffInMilliseconds,
+  cooldownDaysCalculator,
   TRACK_EVENTS,
-  trackEventCleverTap,
+  trackEventCleverTap
 } from '@utils'
 import { MISSIONS_NAVIGATION_TYPES, MISSIONS_REWARD_TYPES, MISSIONS_TASK_TYPES, MissionsTaskCardTimerShimmerColors } from '@constants'
 import { ActivityIndicator } from 'react-native'
@@ -25,6 +26,7 @@ interface MissionCardProps {
   mission: Mission
   onActionComplete?: FunctionType
   showTimer: boolean
+  isBirthdayMission?: boolean
 }
 
 export interface Mission {
@@ -44,10 +46,11 @@ export interface Mission {
     bigBlinds: Array<string>
   }
   minBuyInAmount?: number
+  minDeposit?: number
 }
 
 export const MissionsDailyTaskCard = (props: MissionCardProps) => {
-  const { mission, onActionComplete, showTimer = true } = props
+  const { mission, onActionComplete, showTimer = true, isBirthdayMission = false } = props
   const store = useStores()
   const navigation = useNavigation()
   const { navigateToGameTable } = useGameTableOpen()
@@ -65,13 +68,15 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
     targetValue = 0,
     gameType,
     tournamentTypeId,
-    stakesDetails
+    stakesDetails,
+    minDeposit = 0
   } = mission || {}
   const missionType = taskType === MISSIONS_TASK_TYPES.GAME ? gameType : taskType
-  const uptoText = taskType === MISSIONS_TASK_TYPES.DEPOSIT ? ' Upto' : ''
+  const uptoText = (taskType === MISSIONS_TASK_TYPES.DEPOSIT || taskType === MISSIONS_TASK_TYPES.BIRTHDAY || isBirthdayMission) ? ' Upto' : ''
   const missionsTaskConfig = getMissionsTaskConfig(missionType) || {}
   const missionsRewardText = getMissionsRewardText(rewardType) + uptoText || ''
   const hideActionButton = !(missionsTaskConfig)
+  const noOfDays = cooldownDaysCalculator(endTime)
 
   const onActionPress = useCallback(async () => {
     trackEventCleverTap(TRACK_EVENTS.MILESTONE_BUTTON_CLICKED,
@@ -80,8 +85,9 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
         milestone_name: title,
         task_level: taskType,
         screen_name: 'Home',
+        is_birthday_mission: isBirthdayMission
       },
-      true,
+      true
     )
     if (missionsTaskConfig?.navigationType === MISSIONS_NAVIGATION_TYPES.SCREEN) {
       navigation.navigate(missionsTaskConfig?.screenName)
@@ -98,7 +104,7 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
       <CustomView style={styles.Container}>
         <CustomShadowedView style={[Device.isAndroid && styles.ShadowContainer, styles.TopContainer]}>
           <CustomView style={styles.EndsInContainer}>
-            <CustomView style={styles.EndsInTextContainer}>
+            <CustomView style={[styles.EndsInTextContainer, isBirthdayMission && styles.BirthdayTextContainer]}>
               <CustomView style={styles.TimerBackground}/>
               {
                 showTimer
@@ -110,7 +116,9 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
                     shimmerPlaceholderColors={MissionsTaskCardTimerShimmerColors}
                     shimmerPlaceholderStyle={styles.Shimmer}
                   />
-                  : <CustomFastText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomFastText>
+                  : isBirthdayMission
+                    ? <CustomText style={styles.EndsInText}><CustomText style={styles.ExpiresText}>Expires in:</CustomText> {parseInt(getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.D))}{noOfDays === -1 ? 'day' : 'days'}</CustomText>
+                    : <CustomFastText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomFastText>
               }
             </CustomView>
             <CustomView style={styles.RibbonBackground}>
@@ -119,7 +127,8 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
           </CustomView>
           <CustomFastText style={styles.TitleText} ellipsizeMode={'tail'} numberOfLines={2}>{title}</CustomFastText>
           {
-            !missionsTaskConfig?.showProgress ? null
+            !missionsTaskConfig?.showProgress
+              ? null
               : <MissionsProgressBar currentProgress={currentProgress} targetValue={targetValue} />
           }
         </CustomShadowedView>
@@ -134,16 +143,20 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
             </CustomView>
           </CustomView>
           {
-            hideActionButton ? null : (
-              <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
-                <CustomFastText style={styles.ActionButtonText}>{missionsTaskConfig?.buttonText}</CustomFastText>
-                {isLoading ? (
-                  <CustomView style={styles.ActionButtonLoader}>
-                    <ActivityIndicator size={'small'} color={colors.palette.white} />
-                  </CustomView>
-                ) : null}
-              </CustomTouchableOpacity>
-            )
+            hideActionButton
+              ? null
+              : (
+                <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
+                  <CustomFastText style={styles.ActionButtonText}>{missionsTaskConfig?.buttonText}</CustomFastText>
+                  {isLoading
+                    ? (
+                      <CustomView style={styles.ActionButtonLoader}>
+                        <ActivityIndicator size={'small'} color={colors.palette.white} />
+                      </CustomView>
+                    )
+                    : null}
+                </CustomTouchableOpacity>
+              )
           }
         </CustomView>
       </CustomView>

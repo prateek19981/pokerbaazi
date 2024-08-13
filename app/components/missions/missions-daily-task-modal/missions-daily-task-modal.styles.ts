@@ -1,24 +1,24 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts, colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    justifyContent: "flex-end",
-    marginTop: Device.windowHeight * 0.35,
+    justifyContent: 'flex-end',
+    marginTop: Device.windowHeight * 0.35
   } as ViewStyle,
 
   ContainerBackground: {
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
-  MissionFlatlistHorizontalContainer: {
+  MissionFlatListHorizontalContainer: {
     flexDirection: 'row'
   } as ViewStyle,
 
-  MissonFlatlist: {
-    backgroundColor: colors.palette.white,
+  MissionFlatList: {
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HeaderContainer: {
@@ -32,8 +32,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     backgroundColor: colors.palette.grayF9,
     borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopRightRadius: 16
   } as ViewStyle,
+
+  HeaderMissionTargetIcon: {
+    height: 48,
+    width: 48
+  } as ImageStyle,
 
   HeaderText: {
     fontSize: 14,
@@ -44,7 +49,7 @@ export const styles = StyleSheet.create({
 
   HeaderSubText: {
     fontSize: 12,
-    color: colors.palette.black00,
+    color: colors.palette.black00
   } as TextStyle,
 
   HandleIndicatorStyle: {
@@ -56,26 +61,26 @@ export const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     left: 0,
-    right: 0,
+    right: 0
   } as ViewStyle,
 
   FlexBackDrop: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   Backdrop: {
     width: Device.screenWidth,
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Loading: {
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Footer: {
     height: 80
-  } as ViewStyle,
+  } as ViewStyle
 })

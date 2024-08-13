@@ -2,7 +2,7 @@ export const defaultCashGameTableConfig = {
   coinType: 1,
   bigBlind: 1,
   miniGamesTypeId: 1,
-  tournamentTypeId: 6,
+  tournamentTypeId: 6
 }
 
 export enum MISSIONS_TASK_TYPES {
@@ -10,6 +10,7 @@ export enum MISSIONS_TASK_TYPES {
   DEPOSIT = 'deposit',
   WITHDRAW = 'withdraw',
   KYC = 'kyc',
+  BIRTHDAY =  'birthday',
 }
 
 export enum MISSIONS_GAME_TYPES {

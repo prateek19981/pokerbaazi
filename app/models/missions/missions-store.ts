@@ -8,35 +8,34 @@ import { withRootStore } from '../extensions/with-root-store'
 import { OFCRewardSavedData } from '../../screens/poker-tables/poker-table-view-ofc/components'
 import { Mission } from '@components'
 
-const transformMissionItem = (missionItem) => {
-  return {
-    id: missionItem.id,
-    title: missionItem.title,
-    taskType: missionItem.task_type,
-    rewardType: missionItem.reward_type,
-    rewardAmount: missionItem.reward_amount || 0,
-    endTime: missionItem.end_time,
-    targetValue: missionItem.target_value || 0,
-    currentProgress: missionItem.current_progress || 0,
-    coinType: missionItem.coin_type,
-    miniGameTypeId: missionItem.mini_game_type_id,
-    minShieldScore: missionItem.min_shield_score,
-    tournamentTypeId: missionItem.tournament_type_id,
-    gameType: missionItem.game_type,
-    stakesDetails: {
-      bigBlinds: missionItem?.stakes_detail?.big_blinds || missionItem?.stake_details?.big_blinds
-    },
-    minBuyInAmount: missionItem?.stakes_detail?.min_buy_in_amount || missionItem?.stake_details?.min_buy_in_amount
-  }
-}
+const transformMissionItem = (missionItem) => ({
+  id: missionItem.id,
+  title: missionItem.title,
+  taskType: missionItem.task_type,
+  rewardType: missionItem.reward_type,
+  rewardAmount: missionItem.reward_amount || 0,
+  endTime: missionItem.end_time,
+  targetValue: missionItem.target_value || 0,
+  currentProgress: missionItem.current_progress || 0,
+  coinType: missionItem.coin_type,
+  miniGameTypeId: missionItem.mini_game_type_id,
+  minShieldScore: missionItem.min_shield_score,
+  tournamentTypeId: missionItem.tournament_type_id,
+  gameType: missionItem.game_type,
+  stakesDetails: {
+    bigBlinds: missionItem?.stakes_detail?.big_blinds || missionItem?.stake_details?.big_blinds
+  },
+  minBuyInAmount: missionItem?.stakes_detail?.min_buy_in_amount || missionItem?.stake_details?.min_buy_in_amount,
+  userName: missionItem?.user_name
+})
 
 const missionsActions = (self) => ({
 
   /* has one day passed after showing */
-  shouldShowMissionsDailyTaskModal () {
-    if (self.modalLastSeenTimestamp) {
+  shouldShowMissionsDailyTaskModal (lastSeenTimestamp: string, updateTimestampCallback: (newTimeStamp: string) => void) {
+    if (lastSeenTimestamp) {
       const newDate: any = new Date()
-      const lastDate: any = new Date(self.modalLastSeenTimestamp)
+      const lastDate: any = new Date(lastSeenTimestamp)
       // Check for a new calendar day
       const tempDate1: any = new Date(formatDate(newDate, DATE_FORMAT.YYYY_MM_DD))
       const tempDate2: any = new Date(formatDate(lastDate, DATE_FORMAT.YYYY_MM_DD))
@@ -47,20 +46,30 @@ const missionsActions = (self) => ({
       const diffInMilliseconds = Math.abs(newDate - lastDate)
       const diffInHours = Math.floor(diffInMilliseconds / (3600000))
       if (diffInDays >= 1 && diffInHours >= 3) {
-        self.modalLastSeenTimestamp = new Date().toString()
+        updateTimestampCallback(new Date().toString())
+        // self.modalLastSeenTimestamp = new Date().toString()
         return true
       } else {
         return false
       }
     } else {
-      self.modalLastSeenTimestamp = new Date().toString()
+      updateTimestampCallback(new Date().toString())
+      // self.modalLastSeenTimestamp = new Date().toString()
       return true
     }
   },
 
+  updateModalTimestamp: (newTimestamp: string) => {
+    self.modalLastSeenTimestamp = newTimestamp
+  },
+
+  updateBirthdayTimestamp: (newTimestamp: string) => {
+    self.birthdayLastSeenTimestamp = newTimestamp
+  },
+
   /* check the daily logic when we want it with value override */
-  setShowDailyTaskModal: (value : boolean) => {
-    self.showDailyTaskModal = value && self.shouldShowMissionsDailyTaskModal()
+  setShowDailyTaskModal: (value: boolean) => {
+    self.showDailyTaskModal = value && self.shouldShowMissionsDailyTaskModal(self.modalLastSeenTimestamp, self.updateModalTimestamp)
   },
 
   /* show the daily task nudge */
@@ -68,12 +77,27 @@ const missionsActions = (self) => ({
     self.showDailyTaskNudge = value
   },
 
+  /* check the daily logic when we want it with value override */
+  setShowBirthdayTaskModal: (value: boolean) => {
+    self.showBirthdayTaskModal = value && self.shouldShowMissionsDailyTaskModal(self.birthdayLastSeenTimestamp, self.updateBirthdayTimestamp)
+  },
+
+  /* show the birthday task nudge */
+  setShowBirthdayTaskNudge: (value: boolean) => {
+    self.showBirthdayTaskNudge = value
+  },
+
   /* fetchActiveMissions */
-  fetchActiveMissions: flow(function* () {
+  fetchActiveMissions: flow(function *() {
     try {
       const apiResp = yield Api.getActiveMissions()
       self.activeMissions = apiResp.msg
-      if (self.activeMissions?.missions.length) {
+      self.birthdayMission = apiResp.msg.birthdayMission
+      self.userName = apiResp.msg.userName
+      if (Object.keys(self.birthdayMission).length > 0) {
+        self.setShowBirthdayTaskModal(true)
+        self.showBirthdayTaskModal && self.setShowBirthdayTaskNudge(true)
+      } else if (self.activeMissions?.missions.length) {
         self.setShowDailyTaskModal(true)
         self.showDailyTaskModal && self.setShowDailyTaskNudge(true)
       }
@@ -84,7 +108,7 @@ const missionsActions = (self) => ({
   }),
 
   /* fetchRewardsWonForMissions */
-  fetchRewardsWonForMissions: flow(function* () {
+  fetchRewardsWonForMissions: flow(function *() {
     try {
       const apiResp = yield Api.getEarnedRewardsForMissions()
       self.rewardsWon = apiResp.msg
@@ -114,19 +138,15 @@ const missionsActions = (self) => ({
   /*
   Check if there are any new missions, if any missions have been removed, or if the progress of any mission has increased.
   */
-  handleReconnectionClevertapEvent: (oldData : any, newData : any) => {
+  handleReconnectionClevertapEvent: (oldData: any, newData: any) => {
     let trackEvent = false
-    const oldMissions = new Map(oldData.map(item => {
-      return [item.id, item]
-    }))
-    const newMissions = new Map(newData.map(item => {
-      return [item.id, item]
-    }))
+    const oldMissions = new Map(oldData.map(item => [item.id, item]))
+    const newMissions = new Map(newData.map(item => [item.id, item]))
     if (oldData.length === newData.length) {
       for (const [key, value] of newMissions) {
         const oldMissionItem: any = oldMissions.get(key)
         if (oldMissionItem) {
-          if (oldMissionItem.currentProgress < value['currentProgress']) {
+          if (oldMissionItem.currentProgress < value.currentProgress) {
             trackEvent = true
             break
           }
@@ -159,7 +179,7 @@ const missionsActions = (self) => ({
     nextMission: wether mission is achieved, if it is , then return next mission id, skips current one.
     tournamentBuyInAmount: needed for tournamnet case.
   */
-  getActiveMissionForTable: (roomId : any, nextMission: boolean, tournamentBuyInAmount: number) => {
+  getActiveMissionForTable: (roomId: any, nextMission: boolean, tournamentBuyInAmount: number) => {
     let mission = null
     let active = []
     const table = self.rootStore.PokerTables?.openTables?.find((table) => table?.roomId === roomId)
@@ -184,9 +204,7 @@ const missionsActions = (self) => ({
       Logger.log(`[MISSIONS]: All Missions: \n ${JSON.stringify(missions)}`)
       Logger.log(`[MISSIONS]: Currently ${active?.length} active missions on table with room Id : ${roomId}: \n ${JSON.stringify(active)}`)
       if (active?.length) { /** mission with least target */
-        mission = active.reduce(function (prev, curr) {
-          return prev.targetValue < curr.targetValue ? prev : curr
-        })
+        mission = active.reduce((prev, curr) => prev.targetValue < curr.targetValue ? prev : curr)
       }
       Logger.log(`[MISSIONS]: Showing mission on table : \n ${JSON.stringify(mission)}`)
       return mission ? mission.id : null
@@ -219,11 +237,15 @@ const missionsActions = (self) => ({
 
   clearMissionsData: () => {
     self.activeMissions = {}
+    self.birthdayMission = {}
     self.rewardsWon = {}
     self.showDailyTaskModal = false
     self.showDailyTaskNudge = false
+    self.showBirthdayTaskModal = false
+    self.showBirthdayTaskNudge = false
     self.missionsCount = 0
     self.modalLastSeenTimestamp = ''
+    self.birthdayLastSeenTimestamp = ''
     self.ofcRewardsStatus = {}
     self.ofcRewards = {}
   },
@@ -245,6 +267,10 @@ const missionsViews = (self: InstanceType<any>) => ({
 
   get isMissionNudgeActive() {
     return self.isMissionEnabledForUser && !self.showDailyTaskModal && self.showDailyTaskNudge
+  },
+
+  get isBirthdayTaskNudgeActive(){
+    return !self.showBirthdayTaskModal && self.showBirthdayTaskNudge && (Object.keys(self.birthdayMission).length > 0)
   }
 
 })
@@ -252,20 +278,25 @@ const missionsViews = (self: InstanceType<any>) => ({
 export const MissionsModel = types
   .model('MissionsStore', {
     showDailyTaskNudge: types.optional(types.boolean, false),
+    showBirthdayTaskNudge: types.optional(types.boolean, false),
     modalLastSeenTimestamp: types.optional(types.string, ''),
+    birthdayLastSeenTimestamp: types.optional(types.string, ''),
     lastDateOfcReward: types.optional(types.string, ''),
     hideUpcomingSlab: types.optional(types.boolean, true),
     hideResetMessageNotification: types.optional(types.boolean, true),
     currentCoins: types.optional(types.number, 0),
     ofcRewards: types.frozen({}),
+    userName: types.optional(types.string, '')
   })
   .extend(withRootStore)
   .actions(missionsActions)
   .views(missionsViews)
   .volatile(() => ({
     activeMissions: {},
+    birthdayMission: {},
     rewardsWon: {},
     showDailyTaskModal: false,
+    showBirthdayTaskModal: false,
     ofcRewardsStatus: {},
     missionsCount: 0
   }))

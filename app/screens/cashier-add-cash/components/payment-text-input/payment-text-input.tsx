@@ -30,6 +30,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     autoCapitalize,
     errorTextStyle = null,
     placeholderTextColor = null,
+    rightIconContainerStyle,
     ...rest
   } = props
 
@@ -49,14 +50,14 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
   const animatedConfig = {
     duration: 100,
     easing: Easing.ease,
-    useNativeDriver: true,
+    useNativeDriver: true
   }
 
   const onChangeFocus = (value) => {
     if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,
-        ...animatedConfig,
+        ...animatedConfig
       }).start(() => {
       })
     } else {
@@ -74,7 +75,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     if (isValue) {
       Animated.timing(animatedValue, {
         toValue: 1,
-        ...animatedConfig,
+        ...animatedConfig
       }).start()
     }
   }, [animatedConfig, animatedValue, isValue, value])
@@ -104,7 +105,8 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     if (secureTextEntry) {
       return (
         <CustomTouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
-          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} />
+          {secureEntry
+            ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} />
             : <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b} />}
         </CustomTouchableOpacity>
       )
@@ -112,9 +114,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     return rightIcon
   }
 
-  const renderLeftIcon = () => {
-    return leftIcon || false
-  }
+  const renderLeftIcon = () => leftIcon || false
 
   useImperativeHandle(ref, () => null)
 
@@ -126,7 +126,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
         containerStyle={[
           styles.ContentContainer,
           isUnderline && styles.Underline,
-          isUnderline && { borderBottomColor: color },
+          isUnderline && { borderBottomColor: color }
         ]}
         autoComplete={'off'}
         autoCorrect={false}
@@ -143,6 +143,8 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
         placeholder={placeholder}
         autoCapitalize={autoCapitalize}
         placeholderTextColor={placeholderTextColor}
+        numberOfLines={1}
+        rightIconContainerStyle={rightIconContainerStyle}
       />
     </View>
   )

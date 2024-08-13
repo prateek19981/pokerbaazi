@@ -195,6 +195,8 @@ export const Lotties = {
   /** IPM */
   IPMBottomSheet: { uri: 'ipm_bottom_sheet.lottie' },
 
+  BirthdayConfetti: require('./json/birthday-confetti.json'),
+
   LoaderV2Blue: require('./json/loader-v2-blue.json')
 }
 

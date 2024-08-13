@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import { useTheme } from '@theme'
 
-import { CustomButton, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomButton, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { useStores } from '@models'
 import { Keyboard } from 'react-native'
 import { makeStyles } from './add-cash-card-view.styles'
@@ -15,6 +15,7 @@ import { DepositDynamicBreakup } from '../deposit-dynamic-breakup'
 import { PaymentTextInput } from '../payment-text-input'
 import { ZoomIn } from 'react-native-reanimated'
 import { config } from '@config'
+import { getImage } from '@assets'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -46,6 +47,10 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
   const { available, consumed, availableCount, consumedCount, typeAmount, typeCount, perTxnLimit } = depositLimits
   const { suggestedAddCashAmounts } = store.AppStaticConfigStore
   const { minimumDeposit } = store.CashierStore
+  const { birthdayMission = {} } = store.MissionsStore
+  const isBirthdayMissionAvailable = !!Object.keys(birthdayMission).length
+
+  const currencySymbol = '₹'
 
   const updateDepositAmount = (text: string) => {
     let transformedString = text.split(',').join('')
@@ -63,7 +68,7 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
     }
   }
 
-  const onAddCash = async () => {
+  const onAddCash = () => {
     Keyboard.dismiss()
     setIsDepositLoading(true)
     store.PaymentStore.updateDepositAmount(parseInt(value))
@@ -72,7 +77,7 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
         id: ScreenId,
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.addCashMinimumDepositValidation',
-        dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) },
+        dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) }
       })
     } else {
       trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore, { amount: store.PaymentStore.amount }, true)
@@ -90,7 +95,7 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
     if (isKycVerified) {
       navigation.navigate('ResponsibleGaming')
     } else {
-      trackEventCleverTap(TRACK_EVENTS.KYC_LIMIT_EXCEEDED, store.AuthStore, { source: store.NavigationState.currentRouteName || "" })
+      trackEventCleverTap(TRACK_EVENTS.KYC_LIMIT_EXCEEDED, store.AuthStore, { source: store.NavigationState.currentRouteName || '' })
       navigation.navigate('DrawerKycWrapper')
     }
   }
@@ -107,17 +112,17 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
           errorMessageHeading = `${LimitType[typeCount]} transaction count limit exhausted`
           errorMessageSubHeading = ''
         } else {
-          errorMessageHeading = isLimitExceededInitiallly ? `${LimitType[typeAmount]} transaction amount limit exhausted` : `Deposit an amount upto `
+          errorMessageHeading = isLimitExceededInitiallly ? `${LimitType[typeAmount]} transaction amount limit exhausted` : 'Deposit an amount upto '
           errorMessageHeadingBoldPart = !isLimitExceededInitiallly ? `₹${addCommasToNumber(Math.min(available - consumed, perTxnLimit))}` : ''
           errorMessageHeadingLastPart = !isLimitExceededInitiallly ? ' or increase your deposit limit' : ''
           errorMessageSubHeading = ''
         }
       } else {
         if (availableCount - consumedCount < 1) {
-          errorMessageHeading = `Pre-KYC transaction count limit exhausted`
+          errorMessageHeading = 'Pre-KYC transaction count limit exhausted'
           errorMessageSubHeading = ''
         } else {
-          errorMessageHeading = isLimitExceededInitiallly ? `Pre-KYC transaction limit exhausted. Complete KYC to proceed.` : `Deposit an amount upto `
+          errorMessageHeading = isLimitExceededInitiallly ? 'Pre-KYC transaction limit exhausted. Complete KYC to proceed.' : 'Deposit an amount upto '
           errorMessageHeadingBoldPart = !isLimitExceededInitiallly ? `₹${addCommasToNumber(Math.min(available - consumed, perTxnLimit))}` : ''
           errorMessageHeadingLastPart = !isLimitExceededInitiallly ? ' or complete your KYC' : ''
           errorMessageSubHeading = ''
@@ -177,7 +182,7 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
             placeholderTextColor={colors.palette.grey909}
             isAnimationRequired={false}
             keyboardType="number-pad"
-            leftIcon={(showRupeeIcon || !!valueInNum) && <CustomReanimatedText entering={ZoomIn} style={styles.InputRupeeIconStyle}>{'₹'}</CustomReanimatedText>}
+            leftIcon={(showRupeeIcon || !!valueInNum) && <CustomReanimatedText entering={ZoomIn} style={styles.InputRupeeIconStyle}>{currencySymbol}</CustomReanimatedText>}
             contextMenuHidden={true}
             onFocus={() => setShowRupeeIcon(true)}
             onBlur={() => {
@@ -186,35 +191,38 @@ export const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goB
             }}
             setValue={onChangeText}
             returnKeyType={'done'}
-            rightIcon={appliedDepositCode ? (<CustomView style={[styles.CouponAppliedContainer, appliedCodeError && styles.CouponAppliedErrorContainer]}>
-              <CustomText style={[styles.CouponApplied, appliedCodeError && styles.CouponAppliedError]}>{(!value && appliedDepositCode.length > 8) ? appliedDepositCode.substr(0, 6) + '...' : appliedDepositCode}</CustomText>
-              <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={[styles.CouponRemoveIconContainer, appliedCodeError && isDark && styles.CouponAppliedCrossError]}>
-                <Icon name={'header-cross'} size={10} color={appliedCodeError ? (isDark ? colors.palette.white : colors.palette.redD5) : colors.inverseBlackWhiteColor} />
-              </CustomTouchableOpacity>
-            </CustomView>) : null}
+            rightIcon={appliedDepositCode
+              ? (<CustomView style={[styles.CouponAppliedContainer, appliedCodeError && styles.CouponAppliedErrorContainer]}>
+                <CustomText style={[styles.CouponApplied, appliedCodeError && styles.CouponAppliedError]}>{(!value && appliedDepositCode.length > 8) ? appliedDepositCode.substr(0, 6) + '...' : appliedDepositCode}</CustomText>
+                <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={[styles.CouponRemoveIconContainer, appliedCodeError && isDark && styles.CouponAppliedCrossError]}>
+                  <Icon name={'header-cross'} size={10} color={appliedCodeError ? (isDark ? colors.palette.white : colors.palette.redD5) : colors.inverseBlackWhiteColor} />
+                </CustomTouchableOpacity>
+              </CustomView>)
+              : null}
+            rightIconContainerStyle={styles.CouponAppliedContainerStyle}
           />
+          {isBirthdayMissionAvailable && <CustomImage source={getImage('image_party_cap')} style={styles.BirthdayCap} />}
         </CustomView>
 
-        {appliedCodeError ? <CustomText style={styles.AppliedCodeErrorText}>{`Minimum deposit amount to use this code is Rs. ${minDepositForAppliedCode}`}</CustomText>
+        {appliedCodeError
+          ? <CustomText style={styles.AppliedCodeErrorText}>{`Minimum deposit amount to use this code is Rs. ${minDepositForAppliedCode}`}</CustomText>
           : (showLessAmountErrorMessage && valueInNum > 0 && valueInNum < minimumDeposit) && <CustomText style={styles.AppliedCodeErrorText}>{`Please ensure that the amount entered is ₹${minimumDeposit} or above`}</CustomText>}
 
         { renderAmountValidations()}
 
         <CustomView style={styles.AddDefaultMoneyContainer}>
-          {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => {
-            return (
-              <CustomTouchableOpacity
-                key={index}
-                onPress={() => {
-                  updateDepositAmount(String(item.amount || item)) }}
-                style={styles.AddDefaultMoneyView}
-              >
-                <CustomText style={styles.AddDefaultMoneyText}>
-                  {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
-                </CustomText>
-              </CustomTouchableOpacity>
-            )
-          })}
+          {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => (
+            <CustomTouchableOpacity
+              key={index}
+              onPress={() => {
+                updateDepositAmount(String(item.amount || item)) }}
+              style={styles.AddDefaultMoneyView}
+            >
+              <CustomText style={styles.AddDefaultMoneyText}>
+                {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
+              </CustomText>
+            </CustomTouchableOpacity>
+          ))}
         </CustomView>
 
         {!paymentMode && <CustomButton

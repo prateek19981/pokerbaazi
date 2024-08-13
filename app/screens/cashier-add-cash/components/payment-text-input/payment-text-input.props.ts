@@ -22,19 +22,20 @@ export interface PaymentTextInputProps {
   autoFocus?: boolean
   ref?: Ref<typeof Input>
   isUnderline?: boolean
-  placeholderStyle?: object,
+  placeholderStyle?: object
   leftIcon?: any
   rightIcon?: any
-  placeholderY?: number,
-  setValue?: (defaultValue) => void,
-  defaultValue?: string,
-  editable?: boolean,
-  isAnimationRequired?: boolean,
-  allowSpacedValue?: boolean,
-  contextMenuHidden?: boolean,
-  onFocus?: () => void,
-  onBlur?: () => void,
-  focussed?: boolean,
-  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters' | undefined,
+  placeholderY?: number
+  setValue?: (defaultValue) => void
+  defaultValue?: string
+  editable?: boolean
+  isAnimationRequired?: boolean
+  allowSpacedValue?: boolean
+  contextMenuHidden?: boolean
+  onFocus?: () => void
+  onBlur?: () => void
+  focussed?: boolean
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters' | undefined
   placeholderInsideTextInput?: string
+  rightIconContainerStyle?: object
 }

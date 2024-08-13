@@ -12,7 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.grey81C : colors.palette.white,
     paddingHorizontal: 16,
     paddingTop: 10,
-    marginTop: 14,
+    marginTop: 14
   },
 
   TriangleContainer: {
@@ -27,17 +27,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 14,
     height: 7,
     backgroundColor: colors.palette.transparent,
-    borderStyle: "solid",
+    borderStyle: 'solid',
     borderLeftWidth: 7,
     borderRightWidth: 7,
     borderBottomWidth: 7,
     borderRightColor: colors.palette.transparent,
     borderLeftColor: colors.palette.transparent,
-    borderBottomColor: isDark ? colors.palette.gray3F : colors.palette.greyE5,
+    borderBottomColor: isDark ? colors.palette.gray3F : colors.palette.greyE5
   },
 
   TriangleError: {
-    borderBottomColor: isDark ? colors.palette.brown64 : colors.palette.orangeFDC,
+    borderBottomColor: isDark ? colors.palette.brown64 : colors.palette.orangeFDC
   },
 
   TriangleInside: {
@@ -45,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 7,
     zIndex: 1,
     backgroundColor: colors.palette.transparent,
-    borderStyle: "solid",
+    borderStyle: 'solid',
     borderLeftWidth: 7,
     borderRightWidth: 7,
     borderBottomWidth: 7,
@@ -56,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TriangleInsideError: {
-    borderBottomColor: isDark ? colors.palette.red2b : colors.palette.orangeF7,
+    borderBottomColor: isDark ? colors.palette.red2b : colors.palette.orangeF7
   },
 
   AmountAddedText: {
@@ -128,10 +128,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   DepositBreakupContainer: {
-    marginHorizontal: -16,
+    marginHorizontal: -16
   },
   Flex: {
-    flex: 1,
+    flex: 1
   },
 
   Row: {
@@ -154,7 +154,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   WithdrawInputContainer: {
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    paddingHorizontal: 5,
+    paddingHorizontal: 5
   } as ViewStyle,
 
   WithdrawInput: {
@@ -192,6 +192,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 20,
     color: colors.palette.grey909
   } as TextStyle,
+
+  CouponAppliedContainerStyle: {
+    position: 'absolute',
+    right: 0,
+    backgroundColor: colors.palette.white
+  },
 
   CouponAppliedContainer: {
     paddingHorizontal: 10,
@@ -252,23 +258,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ProceedButtonText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
 
   DisabledProceedButton: {
     borderRadius: 8,
-    backgroundColor: isDark ? colors.palette.black80 : colors.palette.greyA6A,
+    backgroundColor: isDark ? colors.palette.black80 : colors.palette.greyA6A
   } as ViewStyle,
 
   DisabledProceedButtonText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
 
   Divider: {
     padding: 0.4,
-    backgroundColor: isDark ? colors.palette.white15 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.white15 : colors.palette.white
   } as ViewStyle,
 
   AddDefaultMoneyContainer: {
@@ -276,7 +282,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 12,
     flexWrap: 'wrap',
-    marginHorizontal: 15,
+    marginHorizontal: 15
   } as ViewStyle,
 
   AddDefaultMoneyView: {
@@ -294,14 +300,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.gre7A7,
     fontFamily: fonts.regular,
     fontSize: 16,
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
 
   AddCashText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
-    lineHeight: 19,
+    lineHeight: 19
   } as TextStyle,
 
   AddCashButton: {
@@ -310,7 +316,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: BIG_BUTTON_BORDER_RADIUS,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 10
   } as ViewStyle,
 
   DescriptiveText: {
@@ -319,11 +325,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: 8
   } as TextStyle,
 
   DescriptionCardContainer: {
-    marginLeft: 10,
+    marginLeft: 10
   } as ViewStyle,
 
   DescriptiveRedText: {
@@ -334,5 +340,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     textDecorationLine: 'underline'
   } as TextStyle,
+
+  BirthdayCap: {
+    width: 56,
+    height: 47,
+    position: 'absolute',
+    top: -22,
+    right: -7,
+    transform: [{rotateY: '180deg'}]
+  }
 
 })

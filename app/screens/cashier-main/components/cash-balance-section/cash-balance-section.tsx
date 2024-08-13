@@ -1,8 +1,8 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { RefreshControl, View } from 'react-native'
 import { convertNumberToCommasKLC, delay, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { AnimatedNumber, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomTouchableOpacity, Icon } from '@components'
+import { AnimatedNumber, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomReanimatedText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { translate } from '@translate'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -13,6 +13,7 @@ import { TransferSuccessButton } from '../transfer-success-button'
 import { observer } from 'mobx-react-lite'
 import { DIALOG_STATE } from '@constants'
 import { getImage, Lotties } from '@assets'
+import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated'
 
 export interface CashBalanceSectionProps {
   total: number
@@ -50,7 +51,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
     setRewards,
     setWithdrawable,
     setRewardsTransferSuccess,
-    setIsWithdrawDataLoading,
+    setIsWithdrawDataLoading
   } = props
 
   const { colors, isDark } = useTheme()
@@ -58,8 +59,39 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
   const isFocused = useIsFocused()
   const store = useStores()
   const { bonus, commission, depositAmount, winAmount } = store.CashierStore
+  const { birthdayMission = {} } = store.MissionsStore
   const navigation = useNavigation()
   const coinsLottieRef = useRef(null)
+
+  const capAnimationRotation = useSharedValue('0deg')
+  const birthdayGiftTextOpacity = useSharedValue(0)
+
+  const isBirthdayMissionAvailable = !!Object.keys(birthdayMission).length
+
+  const runBirthdayAnimation = useRef((val) => {
+    birthdayGiftTextOpacity.value = withTiming(val, { duration: 2000 }, () => {
+      runOnJS(runBirthdayAnimation)(val === 0.8 ? 0.1 : 0.8)
+    })
+  }).current
+
+  useEffect(() => {
+    if (isBirthdayMissionAvailable) {
+      capAnimationRotation.value = withSequence(
+        withTiming('-15deg', {duration: 500}),
+        withTiming('0deg', {duration: 700, easing: Easing.elastic(5)}, () => {
+          runOnJS(runBirthdayAnimation)(0.8)
+        })
+      )
+    }
+  }, [isBirthdayMissionAvailable])
+
+  const birthdayCapAnimationStyle = useAnimatedStyle(() => ({
+    transform: [{rotateZ: capAnimationRotation.value}]
+  }))
+
+  const birthdayGiftTextAnimationStyle = useAnimatedStyle(() => ({
+    opacity: birthdayGiftTextOpacity.value
+  }))
 
   const onTransactionNavigation = useRef(() => {
     navigation.navigate('CashierTransactions')
@@ -81,7 +113,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
   const onAddCashPress = useRef((text: string, section: string) => {
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
       clicked_item_text: text,
-      clicked_item_section: section,
+      clicked_item_section: section
     })
     navigation.navigate('CashierAddCash')
   }).current
@@ -95,7 +127,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
   const openDialog = useRef((header: string, message: string, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     const dynamicValues = {
       header: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
-      message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+      message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
     store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
   }).current
@@ -119,8 +151,8 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
           {
             actionText: 'CANCEL',
             action: () => trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'CANCEL' }),
-            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
-          },
+            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText }
+          }
         ])
       }
     } catch (error) {
@@ -169,7 +201,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
                   <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
                 </CustomTouchableOpacity>
               </View>
-
+              <CustomView>
                 <CustomPressable
                   testID="cashier-main-deposit-button"
                   animated={true}
@@ -179,70 +211,81 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
                   <CustomImage source={getImage('image_deposit_arrow')} height={20} width={20} resizeMode={'contain'} />
                   <CustomFastText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomFastText>
                 </CustomPressable>
-              </View>
-
-              <CustomImage source={getImage('image_divider')} style={styles.Divider} />
-
-              <View style={styles.WithdrawContainer} testID="withdrawable-balance">
-                <View testID="withdrawable-balance-1">
-                  <View style={styles.Flex}>
-                    <CustomFastText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomFastText>
-                    <AnimatedNumber
-                      value={convertNumberToCommasKLC(withdrawable, false, true)}
-                      numberStyle={styles.UnusedAmount}
-                      decimalStyle={styles.DecimalCommaText}
-                      height={20}
-                      duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
-                      animateOnLoad={false}
-                    />
-                  </View>
-                  <CustomTouchableOpacity style={styles.InfoContainer} onPress={openWithdrawableModal}>
-                    <CustomFastText style={styles.Desc}>Withdrawable</CustomFastText>
-                    <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
-                  </CustomTouchableOpacity>
-                </View>
-
-                <CustomPressable
-                  testID="cashier-main-withdraw-button"
-                  animated={true}
-                  onPress={() => onWithdrawPress(translate('cashier.withdraw'), 'Cash Balance Section')}
-                  style={styles.WithdrawButton}
-                >
-                  <CustomImage source={getImage('image_withdraw_arrow')} height={20} width={20} />
-                  <CustomFastText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomFastText>
-                </CustomPressable>
-              </View>
+                {isBirthdayMissionAvailable && <>
+                  <Animated.Image source={getImage('image_party_cap')} style={[styles.BirthdayCap, birthdayCapAnimationStyle]} />
+                  <Animated.Image source={getImage('image_eclipse')} style={[styles.CapEclipse, birthdayCapAnimationStyle]} />
+                  <CustomReanimatedText style={[styles.BirthdayGiftText, birthdayGiftTextAnimationStyle]}>{'Your Gift is Waiting'}</CustomReanimatedText>
+                </>}
+              </CustomView>
             </View>
 
-            {commission >= 1 ? (
+            <CustomImage source={getImage('image_divider')} style={styles.Divider} />
+
+            <View style={styles.WithdrawContainer} testID="withdrawable-balance">
+              <View testID="withdrawable-balance-1">
+                <View style={styles.Flex}>
+                  <CustomFastText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomFastText>
+                  <AnimatedNumber
+                    value={convertNumberToCommasKLC(withdrawable, false, true)}
+                    numberStyle={styles.UnusedAmount}
+                    decimalStyle={styles.DecimalCommaText}
+                    height={20}
+                    duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
+                    animateOnLoad={false}
+                  />
+                </View>
+                <CustomTouchableOpacity style={styles.InfoContainer} onPress={openWithdrawableModal}>
+                  <CustomFastText style={styles.Desc}>Withdrawable</CustomFastText>
+                  <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
+                </CustomTouchableOpacity>
+              </View>
+
+              <CustomPressable
+                testID="cashier-main-withdraw-button"
+                animated={true}
+                onPress={() => onWithdrawPress(translate('cashier.withdraw'), 'Cash Balance Section')}
+                style={styles.WithdrawButton}
+              >
+                <CustomImage source={getImage('image_withdraw_arrow')} height={20} width={20} />
+                <CustomFastText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomFastText>
+              </CustomPressable>
+            </View>
+          </View>
+
+          {commission >= 1
+            ? (
               <View style={styles.RewardsContainer} testID="reward-balance">
                 <View style={styles.Rewards}>
                   <View style={styles.LeftRewards}>
                     <View style={styles.GiftImageContainer}>
                       <CustomImage source={getImage('image_rewards_gift')} style={styles.GiftImage} height={45} width={45} />
-                      {isFocused ? (
-                        <>
-                          <CustomLottieView style={styles.StarBlink} source={Lotties.StarBlink} autoPlay={true} loop={true} speed={2} />
-                          <CustomLottieView style={styles.StarBlinkLeft} source={Lotties.StarBlink} autoPlay={true} loop={true} speed={1} />
-                          <CustomLottieView
-                            style={styles.StarBlinkRight}
-                            source={Lotties.StarBlink}
-                            autoPlay={true}
-                            loop={true}
-                            speed={1.5}
-                          />
-                          {rewardsTransferSuccess ? (
+                      {isFocused
+                        ? (
+                          <>
+                            <CustomLottieView style={styles.StarBlink} source={Lotties.StarBlink} autoPlay={true} loop={true} speed={2} />
+                            <CustomLottieView style={styles.StarBlinkLeft} source={Lotties.StarBlink} autoPlay={true} loop={true} speed={1} />
                             <CustomLottieView
-                              ref={coinsLottieRef}
-                              style={styles.CoinAnimation}
-                              source={Lotties.CoinAnimation}
-                              autoPlay={false}
-                              speed={2}
-                              loop={false}
+                              style={styles.StarBlinkRight}
+                              source={Lotties.StarBlink}
+                              autoPlay={true}
+                              loop={true}
+                              speed={1.5}
                             />
-                          ) : null}
-                        </>
-                      ) : null}
+                            {rewardsTransferSuccess
+                              ? (
+                                <CustomLottieView
+                                  ref={coinsLottieRef}
+                                  style={styles.CoinAnimation}
+                                  source={Lotties.CoinAnimation}
+                                  autoPlay={false}
+                                  speed={2}
+                                  loop={false}
+                                />
+                              )
+                              : null}
+                          </>
+                        )
+                        : null}
                     </View>
                     <View testID="rewards-balance-1">
                       <View style={styles.Flex}>
@@ -268,13 +311,15 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
                     onPress={onTransferPress}
                     disabled={rewards < 1}
                   >
-                    {rewardsTransferInProgress ? (
-                      <CustomLottieView source={Lotties.LoaderDots} autoPlay={true} loop={true} style={styles.RewardsLoader} />
-                    ) : (
-                      <CustomFastText style={styles.TransferNow}>
-                        {translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}
-                      </CustomFastText>
-                    )}
+                    {rewardsTransferInProgress
+                      ? (
+                        <CustomLottieView source={Lotties.LoaderDots} autoPlay={true} loop={true} style={styles.RewardsLoader} />
+                      )
+                      : (
+                        <CustomFastText style={styles.TransferNow}>
+                          {translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}
+                        </CustomFastText>
+                      )}
                     {rewardsTransferSuccess ? <TransferSuccessButton onShow={onTransferSuccessShow} onHide={onTransferSuccessHide} /> : null}
                   </CustomPressable>
                 </View>
@@ -282,9 +327,10 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
                   <CustomFastText style={styles.BottomText}>{translate('cashier.rewardsInfo')}</CustomFastText>
                 </View>
               </View>
-            ) : null}
-          </View>
+            )
+            : null}
         </View>
-      </ScrollView>
+      </View>
+    </ScrollView>
   )
 })

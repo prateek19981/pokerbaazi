@@ -5,7 +5,7 @@ import {
   CustomFlatList,
   GenericErrorLottie,
   CustomShadowedView,
-  CustomTouchableOpacity, MissionsDailyTaskCard,
+  CustomTouchableOpacity, MissionsDailyTaskCard
 } from '@components'
 import { styles } from './missions-rewards-won-tab.styles'
 import { useStores } from '@models'
@@ -18,11 +18,11 @@ import Clipboard from '@react-native-clipboard/clipboard'
 import { getMissionsRewardText } from '../../../../components/missions/missions-daily-task-card/missions-utils'
 
 interface MissionsRewardsWonItem {
-  creditDate: string,
-  referenceNo: string,
-  title: string,
-  rewardType: string,
-  rewardAmount: number,
+  creditDate: string
+  referenceNo: string
+  title: string
+  rewardType: string
+  rewardAmount: number
 }
 
 const MissionRewardsWonItem = memo((props: MissionsRewardsWonItem) => {
@@ -55,7 +55,7 @@ const MissionRewardsWonItem = memo((props: MissionsRewardsWonItem) => {
           </CustomView>
         </CustomView>
         <CustomView style={styles.BottomContainer}>
-          <CustomFastText style={styles.RefText}>{`Ref No. `}
+          <CustomFastText style={styles.RefText}>{'Ref No. '}
             <CustomFastText style={styles.RefNo}>{referenceNo}</CustomFastText>
           </CustomFastText>
 
@@ -83,27 +83,25 @@ export const MissionsRewardsWonTab = () => {
   const keyExtractor = (item: MissionsRewardsWonItem, index: number) => `missions-reward-item-${item.title}-${index}`
   const onPressActionButton = useRef(() => navigation.navigate('HomeCashGames')).current
 
-  const renderItem = useCallback(({ item, index }) => {
-    return (
-      <MissionRewardsWonItem key={index} creditDate={item.creditDate}
-        referenceNo={item.referenceNo}
-        title={item.title}
-        rewardType={item.rewardType}
-        rewardAmount={item.rewardAmount}
-      />
-    )
-  }, [])
+  const renderItem = useCallback(({ item, index }) => (
+    <MissionRewardsWonItem key={index} creditDate={item.creditDate}
+      referenceNo={item.referenceNo}
+      title={item.title}
+      rewardType={item.rewardType}
+      rewardAmount={item.rewardAmount}
+    />
+  ), [])
 
   const EmptyComponent = () => useRef((
     <CustomView style={styles.ErrorContainer}>
       <GenericErrorLottie
         containerStyle={styles.LottieContainer}
-        detail={translate(hasActiveMission ? "missions.noRewardsEarnedSecondary" : "missions.noRewardsEarned")}
+        detail={translate(hasActiveMission ? 'missions.noRewardsEarnedSecondary' : 'missions.noRewardsEarned')}
         errorDetailStyle={styles.ErrorDetail}
-        lottieSource={images['image_no_missions']}
+        lottieSource={images.image_no_missions}
         isLottie={false}
         isImage={true}
-        actionText={!hasActiveMission && translate("missions.playNow")}
+        actionText={!hasActiveMission && translate('missions.playNow')}
         actionTextStyle={styles.ButtonTextStyle}
         buttonStyle={styles.ButtonStyle}
         onPress={onPressActionButton}

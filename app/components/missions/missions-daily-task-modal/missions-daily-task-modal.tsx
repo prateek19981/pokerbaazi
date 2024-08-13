@@ -7,8 +7,7 @@ import {
   MissionsDailyTaskCard,
   CustomView,
   CustomImage,
-  CustomTouchable,
-  CustomTouchableOpacity,
+  CustomTouchableOpacity
 } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap, images } from '@utils'
 import { useStores } from '@models'
@@ -26,7 +25,7 @@ export const MissionsDailyTaskModal = observer(() => {
 
   const closeModal = () => {
     trackEventCleverTap(TRACK_EVENTS.MILESTONE_SCREEN_CLOSE, store.AuthStore, { screen_name: 'Daily Task UI' })
-    bottomSheetRef.current.close()
+    bottomSheetRef.current?.close()
   }
 
   const onClose = () => {
@@ -35,7 +34,7 @@ export const MissionsDailyTaskModal = observer(() => {
 
   const ListHeader = useMemo(() => (
     <CustomView style={styles.HeaderContainer}>
-      <CustomImage source={images['image_missions_target_icon']} height={48} width={48} />
+      <CustomImage source={images.image_missions_target_icon} style={styles.HeaderMissionTargetIcon} />
       <CustomFastText style={styles.HeaderText}>Daily Task</CustomFastText>
       <CustomFastText style={styles.HeaderSubText}>To improve Poker skill and Earn rewards</CustomFastText>
     </CustomView>
@@ -43,9 +42,7 @@ export const MissionsDailyTaskModal = observer(() => {
 
   const ListFooter = useMemo(() => <View style={styles.Footer}/>, [])
 
-  const renderItem = useRef(({ item }) => {
-    return (<MissionsDailyTaskCard mission={item} onActionComplete={closeModal} showTimer={true} />)
-  }).current
+  const renderItem = useRef(({ item }) => (<MissionsDailyTaskCard mission={item} onActionComplete={closeModal} showTimer={true} />)).current
 
   if (showDailyTaskModal && isMissionEnabledForUser && missions?.length) {
     return (
@@ -56,23 +53,23 @@ export const MissionsDailyTaskModal = observer(() => {
         onClose={onClose}
         enablePanDownToClose={true}
         snapPoints={['100%']}
-        >
-          <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
-          <CustomView style={styles.Container} >
-            <CustomTouchableOpacity onPress={onClose} style={styles.FlexBackDrop} />
-            {ListHeader}
-            <CustomView style={styles.MissionFlatlistHorizontalContainer}>
-              <BottomSheetFlatList
-                data={missions}
-                renderItem={renderItem}
-                keyExtractor={keyExtractor}
-                ListFooterComponent={ListFooter}
-                ListEmptyComponent={ListEmpty}
-                showsVerticalScrollIndicator={false}
-                style={styles.MissonFlatlist}
-                bounces={false}
-              />
-            </CustomView>
+      >
+        <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
+        <CustomView style={styles.Container} >
+          <CustomTouchableOpacity onPress={onClose} style={styles.FlexBackDrop} />
+          {ListHeader}
+          <CustomView style={styles.MissionFlatListHorizontalContainer}>
+            <BottomSheetFlatList
+              data={missions}
+              renderItem={renderItem}
+              keyExtractor={keyExtractor}
+              ListFooterComponent={ListFooter}
+              ListEmptyComponent={ListEmpty}
+              showsVerticalScrollIndicator={false}
+              style={styles.MissionFlatList}
+              bounces={false}
+            />
+          </CustomView>
         </CustomView>
       </BottomSheet>
     )

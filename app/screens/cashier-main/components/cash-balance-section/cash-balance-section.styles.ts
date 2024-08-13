@@ -14,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TotalBalance: {
     fontSize: 28,
     fontFamily: fonts.semibold,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   Transactions: {
@@ -27,13 +27,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TransactionContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   BalanceContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 16,
+    padding: 16
   } as ViewStyle,
 
   BalanceCard: {
@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.palette.purple50,
     borderWidth: 0.2,
     borderRadius: 22,
-    marginBottom: 16,
+    marginBottom: 16
   } as ViewStyle,
 
   BalanceSubContainer: {
@@ -59,7 +59,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Divider: {
     height: 1,
     width: '100%',
-    resizeMode: 'stretch',
+    resizeMode: 'stretch'
   } as ImageStyle,
 
   WithdrawContainer: {
@@ -78,7 +78,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DecimalCommaText: {
     fontSize: 10,
     color: colors.inverseWhiteBlackColor,
-    height: '100%',
+    height: '100%'
   } as TextStyle,
   InfoContainer: {
     flexDirection: 'row',
@@ -99,7 +99,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 8,
     height: 40,
-    width: 127
+    width: 127,
+    zIndex: 5
   } as ViewStyle,
 
   WithdrawButton: {
@@ -119,18 +120,45 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 4
   } as TextStyle,
 
+  BirthdayCap: {
+    position: 'absolute',
+    top: -24,
+    left: -20,
+    width: 44,
+    height: 44,
+    zIndex: 10
+  },
+
+  CapEclipse: {
+    width: 25,
+    height: 19,
+    position: 'absolute',
+    top: -4,
+    left: -4,
+    zIndex: 1
+  },
+
+  BirthdayGiftText: {
+    fontSize: 8,
+    color: colors.palette.white,
+    lineHeight: 12,
+    position: 'absolute',
+    top: -14,
+    left: 27
+  },
+
   RewardsContainer: {
     backgroundColor: colors.palette.blue031,
     paddingHorizontal: 15,
     paddingVertical: 15,
     borderBottomLeftRadius: 22,
     borderBottomRightRadius: 22,
-    marginBottom: 1,
+    marginBottom: 1
   } as ViewStyle,
 
   LeftRewards: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   GiftImageContainer: {
@@ -140,7 +168,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   GiftImage: {
     margin: 5,
     height: 36,
-    width: 32,
+    width: 32
   } as ImageStyle,
 
   StarBlink: {
@@ -178,14 +206,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TransferNow: {
     color: colors.palette.white,
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   BottomText: {
     color: colors.palette.greyD3D,
     fontSize: 11,
     fontFamily: fonts.regular,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   BottomBG: {
@@ -216,7 +244,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 32,
     width: 109,
     borderWidth: 1,
-    borderColor: colors.palette.white,
+    borderColor: colors.palette.white
   } as ViewStyle,
 
   DisabledButton: {
@@ -224,6 +252,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   RewardsLoader: {
-    height: 100,
-  } as ViewStyle,
+    height: 100
+  } as ViewStyle
 })

@@ -4,23 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-clipboard/clipboard'
 
-import {
-  LoadProgress,
-  ScreenHeader,
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  CustomText,
-  Icon,
-  CustomHorizontalList,
-  GenericErrorLottie,
-  CustomLottieView,
-  DepositBreakupGst,
-  CustomView,
-  RecentlyPlayedGames,
-  CustomShimmerPlaceholder,
-  ShimmerType
-} from '@components'
+import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakupGst, CustomView, RecentlyPlayedGames, CustomFastText, CustomShimmerPlaceholder, ShimmerType } from '@components'
 import {
   convertNumberToCommasKLC,
   images,
@@ -166,6 +150,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
 
   const { depositCode, rcb, tickets, depositCodeDesc, fppBonus } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
+  const isBirthdayOfferAvailable = depositCode === (store.AppStaticConfigStore.cashierConfig?.birthdayDepositCode || 'BIRTHDAY')
 
   const { recentlyPlayedCashGames } = store.PokerTables
 
@@ -188,6 +173,16 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
     const downloadPercentage = (res.bytesWritten * 100) / res.contentLength
     setDownloadPercentage(fixedToDecimal(downloadPercentage, 0, false, false))
   }
+
+  const onTransactionNavigation = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.BIRTHDAY_VIEW_EARNING_BUTTON_CLICKED,
+      store.AuthStore,
+      {},
+      true,
+      true
+    )
+    navigation.navigate('CashierTransactions')
+  }).current
 
   const downloadInvoice = () => {
     (async () => {
@@ -227,11 +222,43 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
     const timerInterval = setTimeout(() => {
       setDownloadShimmer(false)
     }, 2000)
-
     return () => {
       clearTimeout(timerInterval)
     }
-  }, [])
+  }, [] )
+
+  const renderBirthdayOffer = () => {
+    if (!isBirthdayOfferAvailable) {
+      return null
+    }
+    return (<CustomView style={styles.BirthdayOfferContainer}>
+      <CustomView style={styles.BirthdayOfferDetails}>
+        <CustomImage
+          style={styles.BirthdayCake}
+          source={getImage('image_birthday_cake')}
+          resizeMode={'contain'}
+        />
+        <CustomView>
+          <CustomFastText style={styles.BirthdayOfferTitle}>{'Birthday Offer Redeemed'}</CustomFastText>
+          <CustomView style={styles.BirthdayMoneyContainer}>
+            <CustomFastText style={styles.BirthdayMoneyDesc}>
+              {'Claimed '}
+              <CustomFastText style={styles.BirthdayMoney}>{'₹'}{addCommasToNumber(Math.round(rcb))}</CustomFastText>
+              {' Real Cash'}
+            </CustomFastText>
+          </CustomView>
+        </CustomView>
+      </CustomView>
+      <CustomView style={styles.ViewEarningsContainer}>
+        <CustomFastText style={styles.ViewEarningsText}>{'Amount has been credited to your wallet'}</CustomFastText>
+        <CustomTouchableOpacity onPress={onTransactionNavigation} style={styles.ViewEarningsButton}>
+          <CustomFastText style={styles.ViewEarningsButtonText}>{'View earnings'}</CustomFastText>
+          <Icon name={'table-arrow-up'} size={12} style={styles.RightArrow} />
+        </CustomTouchableOpacity>
+      </CustomView>
+      <CustomImage source={getImage('image_party_cap')} style={styles.BirthdayCap} />
+    </CustomView>)
+  }
 
   return (
     <CustomView style={styles.SuccessScreenContainer}>
@@ -308,7 +335,9 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
         </CustomView>
       </CustomView>
 
-      {!!depositCode && (
+      {renderBirthdayOffer()}
+
+      {!!depositCode && !isBirthdayOfferAvailable && (
         <CustomView style={styles.DepositCodeContainer}>
           <CustomView style={styles.OfferCodeDetailsContainer}>
             {fppBonus > 0 ? <SVGS.LockedBonusIcon width={38} /> : <SVGS.DepositCodeIcon width={38} />}
