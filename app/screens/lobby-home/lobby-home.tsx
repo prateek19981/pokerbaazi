@@ -152,7 +152,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
-
+        store.TournamentWinnersStore.shouldShowWinnerModal()
       }
     })()
   }, [isBiometricVerified])
@@ -184,13 +184,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
 
         handleDeviceLanguage()
         RequestTrace.endTrace(homePageTrace)
-
       } catch (err) {
         ErrorHandler.log('ERROR', err)
       }

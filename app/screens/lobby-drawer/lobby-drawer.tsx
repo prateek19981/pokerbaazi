@@ -5,7 +5,18 @@ import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView } from '@components'
-import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
+import {
+  deeplinkNavigate,
+  Device,
+  PACK_VERSION,
+  images,
+  IS_HERMES,
+  REDIRECTION_TYPE,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+  trackPokerSchoolEvent,
+  trackCustomEventFirebase
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
@@ -173,6 +184,12 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
+          {Device.isFull && store.AppStaticConfigStore?.tournamentWinnersConfig?.enabled && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('TournamentWinners')}>
+              <Icon name={'ipm-winners'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>IPM Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-raf'}
@@ -183,22 +200,21 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Refer A Friend</CustomText>
             </CustomTouchableOpacity>
           )}
-          {
-            missionsEnabled && isMissionAssignedInLifetime && Device.isFull
-              ? (
-                <CustomTouchableOpacity testID={'lobby-drawer-mission-marathon'} style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
-                  <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
-                  <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
-                  {
-                    missionsCount > 0 && (
-                      <CustomView style={styles.MissionsCountContainer}>
-                        <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>
-                      </CustomView>
-                    )
-                  }
-                  </CustomTouchableOpacity>
-                ) : null
-          }
+          {missionsEnabled && isMissionAssignedInLifetime && Device.isFull ? (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-mission-marathon'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('Missions')}
+            >
+              <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
+              <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
+              {missionsCount > 0 && (
+                <CustomView style={styles.MissionsCountContainer}>
+                  <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>
+                </CustomView>
+              )}
+            </CustomTouchableOpacity>
+          ) : null}
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-my-tickets'}

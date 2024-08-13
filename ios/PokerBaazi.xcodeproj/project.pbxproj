@@ -152,6 +152,7 @@
 		24FC05F82BAD4CE800DF2796 /* emoji_lottie_201.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05F62BAD4CE800DF2796 /* emoji_lottie_201.lottie */; };
 		24FC05F92BAD4CE800DF2796 /* emoji_lottie_200.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */; };
 		24FC05FB2BADAA6700DF2796 /* emoji_lottie_114.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */; };
+		275C12C32C760AA6001F41AE /* ipm_bottom_sheet.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 275C12C22C760AA6001F41AE /* ipm_bottom_sheet.lottie */; };
 		277921B82BFF4596008BFD3D /* shahid1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 277921B72BFF4596008BFD3D /* shahid1.mp3 */; };
 		2B3781362108468A81573C62 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5A2A338135834F30986F4C58 /* Inter-Medium.ttf */; };
 		398A34A11A634F5391B97C3E /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */; };
@@ -465,6 +466,7 @@
 		24FC05F72BAD4CE800DF2796 /* emoji_lottie_200.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_200.lottie; sourceTree = "<group>"; };
 		24FC05FA2BADAA6700DF2796 /* emoji_lottie_114.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_114.lottie; sourceTree = "<group>"; };
 		2615969943F506BEB1C7338E /* Pods-PokerBaazi.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtest.xcconfig"; sourceTree = "<group>"; };
+		275C12C22C760AA6001F41AE /* ipm_bottom_sheet.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = ipm_bottom_sheet.lottie; sourceTree = "<group>"; };
 		277921B72BFF4596008BFD3D /* shahid1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = shahid1.mp3; sourceTree = "<group>"; };
 		2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter-SemiBold.ttf"; path = "../assets/fonts/Inter-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -785,6 +787,7 @@
 		2480DCCF2BA02C6C00E4E1EE /* Lotties */ = {
 			isa = PBXGroup;
 			children = (
+				275C12C22C760AA6001F41AE /* ipm_bottom_sheet.lottie */,
 				B776EA512C510444006A61B9 /* prize_pool.lottie */,
 				BC247ABB2C3D4F4E007BF487 /* uploading.lottie */,
 				BB7F13522C3FDED1003EB3FF /* splash_pot_mega_mobile_v5.lottie */,
@@ -1146,6 +1149,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				275C12C32C760AA6001F41AE /* ipm_bottom_sheet.lottie in Resources */,
 				2480DD112BA02C6C00E4E1EE /* footer_cashier_light.lottie in Resources */,
 				B75093E22A3247BE0020800E /* h1d21_en.mp3 in Resources */,
 				2459E9AE29A24F81009CFC5E /* card_deal_turn.mp3 in Resources */,

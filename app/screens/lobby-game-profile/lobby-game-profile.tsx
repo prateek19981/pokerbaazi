@@ -2,7 +2,14 @@ import React, { useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated'
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue
+} from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -25,6 +32,7 @@ interface LobbyGameProfilePropsProps {
     params: {
       userId: number
       userName: string
+      activeTab?: number
     }
   }
 }
@@ -44,10 +52,10 @@ export const LobbyGameProfile = observer((props: LobbyGameProfilePropsProps) => 
     { name: 'Cash Games', component: <CashGames userId={userId} /> },
     { name: '⚡Fast', component: <Zoom userId={userId} /> },
     { name: 'Tournaments', component: <Tournaments userId={userId} /> },
-    { name: 'Career ', component: <Career userId={userId} /> },
+    { name: 'Career ', component: <Career userId={userId} /> }
   ]
 
-  const [activeTab, setActiveTab] = useState(0)
+  const [activeTab, setActiveTab] = useState(route?.params?.activeTab || 0)
 
   const scrollY = useSharedValue(0, true)
 
@@ -59,11 +67,14 @@ export const LobbyGameProfile = observer((props: LobbyGameProfilePropsProps) => 
     return { height: headerHeight.value }
   })
 
-  const onScrollEvent = useAnimatedScrollHandler({
-    onScroll: (event) => {
-      scrollY.value = event.contentOffset.y
-    }
-  }, [])
+  const onScrollEvent = useAnimatedScrollHandler(
+    {
+      onScroll: (event) => {
+        scrollY.value = event.contentOffset.y
+      }
+    },
+    []
+  )
 
   return (
     <View style={styles.Flex}>
@@ -86,8 +97,7 @@ export const LobbyGameProfile = observer((props: LobbyGameProfilePropsProps) => 
         />
         <View style={styles.ContentContainer}>
           <ScrollView horizontal={true} ref={tabScrollRef} showsHorizontalScrollIndicator={false}>
-          {
-            tabs.map((tab, index) => {
+            {tabs?.map((tab, index) => {
               const isActiveTab = index === activeTab
               return (
                 <TouchableOpacity
@@ -102,11 +112,10 @@ export const LobbyGameProfile = observer((props: LobbyGameProfilePropsProps) => 
                   <CustomText style={[styles.TabTitle, { color: isActiveTab ? colors.palette.white : colors.tabBarInactiveTextColor }]}>
                     {tab.name}
                   </CustomText>
-                  { isActiveTab ? <View style={styles.ActiveTabIndicator} /> : null }
+                  {isActiveTab ? <View style={styles.ActiveTabIndicator} /> : null}
                 </TouchableOpacity>
               )
-            }
-            )}
+            })}
           </ScrollView>
         </View>
       </Animated.View>

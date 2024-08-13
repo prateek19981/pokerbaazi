@@ -1,7 +1,15 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { getActiveRouteName, TRACK_EVENTS, trackScreenView, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent, } from '@utils'
+import {
+  getActiveRouteName,
+  TRACK_EVENTS,
+  trackScreenView,
+  trackClevertapScreenViewedEvent,
+  RootNavigation,
+  TUTORIAL_TABLE_JOINED,
+  trackPlotlineScreenViewedEvent
+} from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
@@ -62,7 +70,7 @@ import { BuyinModalModel } from '../buyin-modal'
 import { BadBeatCounterModel } from '../bad-beat-counter'
 import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 import { PokerTvModel } from '../poker-tv-store'
-import { TimerModel } from "../timer"
+import { TimerModel } from '../timer'
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
@@ -71,6 +79,7 @@ import { RaiseABugModel } from '../raise-a-bug'
 
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 import { SplashHandLeaderboardModel } from '../splash-hand-leaderboard'
+import { TournamentWinnersModel } from '../tournament-winners'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -144,7 +153,8 @@ const rootStoreProps = {
   PlotlineStore: types.optional(PlotlineStore, {}),
   AppInboxStore: types.optional(AppInboxModel, {}),
   RaiseABugStore: types.optional(RaiseABugModel, {}),
-  SplashHandLeaderboardStore: types.optional(SplashHandLeaderboardModel, {})
+  SplashHandLeaderboardStore: types.optional(SplashHandLeaderboardModel, {}),
+  TournamentWinnersStore: types.optional(TournamentWinnersModel, {})
 }
 
 const rootStoreVolatileProps = () => ({
@@ -218,7 +228,9 @@ const rootAppStateActions = (self: any) => {
           self.ngeMainLobbyConnector?.on('disconnected', async (reason: string) => {
             self.setNgeMainLobbyConnected(false)
             ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - disconnected, reason: ${reason}`)
-            const isNewGameTableOpened = self.PokerTables.openTables.find((table:CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(
+              (table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in')
+            )
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
@@ -229,12 +241,14 @@ const rootAppStateActions = (self: any) => {
                 self.ngeMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
-              ErrorHandler.addBreadcrumb(`RootStore::setSfsMainLobbyConnector - Trying to reconnect, isAppMinimized: ${self.isAppMinimized}`)
+              ErrorHandler.addBreadcrumb(
+                `RootStore::setSfsMainLobbyConnector - Trying to reconnect, isAppMinimized: ${self.isAppMinimized}`
+              )
               self.ngeMainLobbyConnector?.onReconnect()
             } else if (reason === SFS_IDLE_DISCONNECTION) {
               self.ngeMainLobbyConnector.removeAllListeners()
               self.ngeMainLobbyConnector.removeAllSfsListeners()
-              Object.values(self.ngeLobbyConnector).forEach((address:string) => {
+              Object.values(self.ngeLobbyConnector).forEach((address: string) => {
                 self.ngeLobbyConnector[address]?.removeAllListeners()
                 self.ngeLobbyConnector[address]?.removeAllSfsListeners()
                 self.setNgeLobbyConnector(null, address)
@@ -246,7 +260,6 @@ const rootAppStateActions = (self: any) => {
           })
 
           self.ngeMainLobbyConnector?.on('join-zoom-lobby', (data: ObjectType) => {
-
             try {
               /** Exiting the tutorial if user has already joined rooms for new game server  */
               const tableToExit = self.PokerTables.activeTable
@@ -260,8 +273,8 @@ const rootAppStateActions = (self: any) => {
                       text: translate(`commonMessages.continue`),
                       onPress: () => {
                         RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
-                      },
-                    },
+                      }
+                    }
                   ])
                 } else {
                   self.PokerTables.setShowTutorialErrorMessage(true)
@@ -296,7 +309,9 @@ const rootAppStateActions = (self: any) => {
           })
           self.ngeLobbyConnector[address].on('disconnected', async (reason: string) => {
             self.isNgeLobbyConnected[address] = false
-            const isNewGameTableOpened = self.PokerTables.openTables.find((table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(
+              (table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in')
+            )
             ErrorHandler.log(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}`)
             if (reason === 'reconnect') {
               const refreshToken = await shouldRefreshToken()
@@ -308,7 +323,9 @@ const rootAppStateActions = (self: any) => {
                 self.ngeLobbyConnector[address]?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
-              ErrorHandler.addBreadcrumb(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}, isAppMinimized: ${self.isAppMinimized}`)
+              ErrorHandler.addBreadcrumb(
+                `RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}, isAppMinimized: ${self.isAppMinimized}`
+              )
               self.ngeLobbyConnector[address]?.onReconnect()
             } else if (reason === SFS_IDLE_DISCONNECTION) {
               self.ngeLobbyConnector[address]?.removeAllListeners()
@@ -332,7 +349,7 @@ const rootAppStateActions = (self: any) => {
     },
     setZoomServerFull: (value: boolean) => {
       if (self.isNewServerFull !== value) self.isNewServerFull = value
-    },
+    }
   }
 }
 
@@ -347,7 +364,7 @@ const rootNavStateActions = (self: any) => {
           // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
           // const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
           const gameType = ''
-          self.AppStateStore.setShowVideoPlayer(false, "")
+          self.AppStateStore.setShowVideoPlayer(false, '')
           currentRouteName = self.PokerTables.activeTable?.isTutorial ? TUTORIAL_TABLE_JOINED : currentRouteName
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
           trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
@@ -363,7 +380,7 @@ const rootNavStateActions = (self: any) => {
       self.NavigationState = {
         state: navState,
         currentRouteName,
-        previousRouteName,
+        previousRouteName
       }
       const screenViewLog = `Screen View - ${JSON.stringify({ currentRouteName, previousRouteName })}`
       ErrorHandler.addBreadcrumb(screenViewLog)
@@ -386,7 +403,7 @@ const rootNavStateActions = (self: any) => {
 
     logout: flow(function* () {
       yield self.AuthStore.logout()
-    }),
+    })
   }
 }
 
@@ -411,7 +428,7 @@ const rootCommonAppActions = (self: any) => {
         dynamicValues = {},
         sentryLogText = '',
         noSnackbar = false,
-        snackbarOptions = {},
+        snackbarOptions = {}
       } = params || {}
 
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
@@ -424,17 +441,17 @@ const rootCommonAppActions = (self: any) => {
       if (!noSnackbar) {
         self.ToasterStore.showSnackbar(
           { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
-          { ...snackbarOptions, translate: false },
+          { ...snackbarOptions, translate: false }
         )
       }
-    },
+    }
   }
 }
 
 const rootNavStateViews = (self: any) => ({
   get isTableFocused() {
     return self.NavigationState.currentRouteName?.startsWith('table-') || self.NavigationState.currentRouteName?.includes('PokerTableMain')
-  },
+  }
 })
 
 export const RootStoreModel = types

@@ -10,11 +10,10 @@ const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
-  HINDI = 'hi',
+  HINDI = 'hi'
 }
 
 const appStateActions = (self: any) => ({
-
   setUserFireStoreData: (data: any) => {
     self.userFirestoreData = data
   },
@@ -132,7 +131,9 @@ const appStateActions = (self: any) => ({
     }
     self.chipsOffloadInfoPopUpCount += 1
     yield self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: self.chipsOffloadInfoPopUpCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`,)
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`
+    )
   }),
 
   setChipsOffloadInfoPopUpCount: flow(function* (value: number) {
@@ -156,7 +157,7 @@ const appStateActions = (self: any) => ({
     }
     self.ofcTipEnterFantasyCount = (self.ofcTipEnterFantasyCount || 0) + 1
     yield self.updateUserFireStoreData({ ofcTipEnterFantasyCount: self.ofcTipEnterFantasyCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`,)
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`)
   }),
 
   setOFCTipEnterFantasyCount: flow(function* (value: number) {
@@ -204,7 +205,7 @@ const appStateActions = (self: any) => ({
     }
     self.ofcTipGameTypeCount = (self.ofcTipGameTypeCount || 0) + 1
     yield self.updateUserFireStoreData({ ofcTipGameTypeCount: self.ofcTipGameTypeCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`,)
+    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`)
   }),
 
   setOFCTipGameTypeCount: flow(function* (value: number) {
@@ -228,7 +229,9 @@ const appStateActions = (self: any) => ({
     }
     self.chipsOffloadInfoTooltipCount += 1
     yield self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: self.chipsOffloadInfoTooltipCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`,)
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`
+    )
   }),
 
   setChipsOffloadInfoTooltipCount: flow(function* (value: number) {
@@ -252,7 +255,9 @@ const appStateActions = (self: any) => ({
     }
     self.ofcTipAutomaticPlacementCount = (self.ofcTipAutomaticPlacementCount || 0) + 1
     yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: self.ofcTipAutomaticPlacementCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`,)
+    ErrorHandler.addBreadcrumb(
+      `AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`
+    )
   }),
 
   setOFCTipAutomaticPlacementCount: flow(function* (value: number) {
@@ -288,7 +293,7 @@ const appStateActions = (self: any) => ({
       isVisible,
       videoUrl,
       videoWidth,
-      videoHeight,
+      videoHeight
     }
   },
 
@@ -297,7 +302,7 @@ const appStateActions = (self: any) => ({
       self.appLanguage = value
       trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore, {
         appLanguage: value,
-        screenName: self.rootStore?.NavigationState.currentRouteName,
+        screenName: self.rootStore?.NavigationState.currentRouteName
       })
     }
   },
@@ -319,9 +324,13 @@ const appStateActions = (self: any) => ({
   },
 
   setAchievedMilestone: (targetId: number, milestoneId: number) => {
-    const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find((target: { targetId: number }) => target.targetId === Number(targetId))
+    const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find(
+      (target: { targetId: number }) => target.targetId === Number(targetId)
+    )
     if (target) {
-      const achievedMilestone = target.milestones?.find((milestone: { milestoneId: number }) => milestone.milestoneId === Number(milestoneId))
+      const achievedMilestone = target.milestones?.find(
+        (milestone: { milestoneId: number }) => milestone.milestoneId === Number(milestoneId)
+      )
       if (achievedMilestone) {
         self.achievedMilestone = { ...achievedMilestone, targetId, targetName: target.targetName }
       }
@@ -406,17 +415,25 @@ const appStateActions = (self: any) => ({
     }
   },
 
+  setWinnerModalSeenCount: (value: number) => {
+    self.winnerModalSeenCount = value
+  },
+
+  setWinnerModalSeenDate: (value: string) => {
+    self.winnerModalSeenDate = value
+  },
+
   clearLeaderboardWinnings: flow(function* () {
     try {
       yield self.updateUserFireStoreData({ user_lb_winnings_v2: [] })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::clearLeaderboardWinnings - error: ${error}`)
     }
-  }),
+  })
 })
 
 const appStateViews = (self: any) => ({
-  get isAppLanguageEnglish () {
+  get isAppLanguageEnglish() {
     return self.appLanguage === AppLanguage.ENGLISH
   },
 
@@ -469,7 +486,7 @@ const appStateViews = (self: any) => ({
 
   get leaderboardWinnings() {
     return self.rootStore.AppStateStore.userFirestoreData?.user_lb_winnings_v2
-  },
+  }
 })
 
 export const AppStateModel = types
@@ -507,6 +524,10 @@ export const AppStateModel = types
     badBeatPageVisitCount: types.optional(types.number, 0),
     isOFPCardTrackerTipVisible: types.optional(types.boolean, true),
     userFirestoreData: types.frozen<any>(null),
+
+    // States for Tournament Winners Modal
+    winnerModalSeenDate: types.optional(types.string, ''),
+    winnerModalSeenCount: types.optional(types.number, 0)
   })
   .volatile(() => ({
     isGameAuthNetworkError: false,
@@ -533,5 +554,5 @@ export const AppStateModel = types
     tutorialMiniJourneyEvent: '',
     nudgeModalData: [],
     outageDismissedScreens: [],
-    completedTxnNudgeModalData: {},
+    completedTxnNudgeModalData: {}
   }))

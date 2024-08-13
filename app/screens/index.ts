@@ -185,6 +185,11 @@ export const AllScreens = [
   // Raise a bug
   'RaiseABug',
 
+  // Tournament Winners
+  'TournamentWinners',
+  'TournamentWinnersAllEvents',
+  'TournamentWinnersFinalTable',
+
   // PokerSchool Screens
   'PokerSchoolChapter',
   'PokerSchoolCourses',
@@ -200,7 +205,7 @@ export const AllScreens = [
   'PokerSchoolLearning',
   'PokerSchoolIntro'
 ] as const
-export type ScreenType = typeof AllScreens[number]
+export type ScreenType = (typeof AllScreens)[number]
 
 const getScreenResource = (key: ScreenType) => {
   switch (key) {
@@ -254,7 +259,7 @@ const getScreenResource = (key: ScreenType) => {
     case 'MoneyMaker':
       return require('./money-maker/money-maker').MoneyMaker
 
-      // Poker TV
+    // Poker TV
     case 'PokerTvHome':
       return require('./poker-tv-home/poker-tv-home').PokerTvHome
     case 'PokerTvVideoDetails':
@@ -315,6 +320,16 @@ const getScreenResource = (key: ScreenType) => {
     // Raise a bug
     case 'RaiseABug':
       return require('./raise-a-bug/raise-a-bug').RaiseABug
+
+    // Tournament Winners
+    case 'TournamentWinners':
+      return require('./tournament-winners/tournament-winners').TournamentWinners
+
+    case 'TournamentWinnersAllEvents':
+      return require('./tournament-winners-all-events/tournament-winners-all-events').TournamentWinnersAllEvents
+
+    case 'TournamentWinnersFinalTable':
+      return require('./tournament-winners-final-table/tournament-winners-final-table').TournamentWinnersFinalTable
 
     // PokerSchool Screens
     case 'PokerSchoolChapter':

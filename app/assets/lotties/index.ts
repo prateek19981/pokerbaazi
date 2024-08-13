@@ -190,6 +190,9 @@ export const Lotties = {
   GstConfetti: require('./json/gst-confetti.json'),
   Heart: require('./json/heart.json'),
   Hurray: require('./json/hurray.json'),
+
+  /** IPM */
+  IPMBottomSheet: { uri: 'ipm_bottom_sheet.lottie' },
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => {

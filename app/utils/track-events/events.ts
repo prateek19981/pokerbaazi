@@ -21,7 +21,7 @@ const TRACK_EVENTS_SCHOOL = {
   QUIZ_CLICKED: 'quiz_clicked',
   COURSES_CLICKED: 'courses_clicked',
   FREE_LESSONS_CLICKED: 'free_lessons_clicked',
-  FREE_QUIZ_CLICKED: 'free_quizzes_clicked',
+  FREE_QUIZ_CLICKED: 'free_quizzes_clicked'
 }
 
 const TRUECALLER_EVENTS = {
@@ -30,7 +30,7 @@ const TRUECALLER_EVENTS = {
   TRUECALLER_ACCEPTED: 'truecaller_accepted',
   TRUECALLER_DENIED: 'truecaller_denied',
   TRUECALLER_LOGIN_SUCCESSFUL: 'login_successful_truecaller',
-  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller',
+  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller'
 }
 
 const INTERACTIVE_TUTORIAL_EVENTS = {
@@ -47,7 +47,7 @@ const INTERACTIVE_TUTORIAL_EVENTS = {
   INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand',
   INTERACTIVE_TUTORIAL_VIDEO_VIEWED: 'tutorial_video_viewed',
   INTERACTIVE_TUTORIAL_SCREEN_VIEW: 'tutorial_screen_view',
-  INTERACTIVE_TUTORIAL_PRACTICE_MODAL_CLOSED: 'tutorial_practice_modal_closed',
+  INTERACTIVE_TUTORIAL_PRACTICE_MODAL_CLOSED: 'tutorial_practice_modal_closed'
 }
 
 const PERSONALISED_TARGET_EVENTS = {
@@ -66,7 +66,7 @@ const PERSONALISED_TARGET_EVENTS = {
   VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
   EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
-  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
+  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked'
 }
 
 const HAND_REPLAYER_EVENTS = {
@@ -80,7 +80,7 @@ const HAND_REPLAYER_EVENTS = {
   HAND_SESSION_TABS_CLICKED: 'hand_session_tabs_clicked',
   HAND_HISTORY_SESSION_HAND_CLICKED: 'hand_history_session_hand_clicked',
   HAND_HISTORY_HAND_SESSION_REPLAYER_CLICKED: 'hand_history_hand_session_replayer_clicked',
-  HAND_HISTORY_SESSION_HAND_ID_REPLAYER_CLICKED: 'hand_history_session_hand_id_replayer_clicked',
+  HAND_HISTORY_SESSION_HAND_ID_REPLAYER_CLICKED: 'hand_history_session_hand_id_replayer_clicked'
 }
 
 const MISSIONS_EVENTS = {
@@ -88,18 +88,18 @@ const MISSIONS_EVENTS = {
   MILESTONE_SCREEN_CLOSE: 'milestone_screen_close',
   GAME_TABLE_MILESTONE_BUTTON_CLICKED: 'game_table_milestone_button_clicked',
   GAME_TABLE_MILESTONE_COMPLETED: 'game_table_milestone_completed',
-  MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked',
+  MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked'
 }
 
 const DEV_EVENTS = {
-  REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect',
+  REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect'
 }
 
 const CASHIER_MAIN_EVENTS = {
   GST_ON_DEPOSIT_CLICKED: 'GST_ON_DEPOSIT_CLICKED',
   DEPOSIT_REQUEST_CLICK: 'DEPOSIT_REQUEST_CLICK',
   SHIELD_BUTTON_CLICKED: 'SHIELD_BUTTON_CLICKED',
-  KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED',
+  KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED'
 }
 
 const BAD_BEAT_COUNTER_EVENTS = {
@@ -108,7 +108,7 @@ const BAD_BEAT_COUNTER_EVENTS = {
   BAD_BEAT_QUESTION_ICON_CLICKED: 'bad_beat_question_mark_clicked',
   BAD_BEAT_INFO_ICON_CLICKED: 'bad_beat_info_button_clicked',
   BAD_BEAT_FAQ_CLICKED: 'bad_beat_faq_clicked',
-  MY_BAD_BEATS_CLICKED: 'my_bad_beats_clicked',
+  MY_BAD_BEATS_CLICKED: 'my_bad_beats_clicked'
 }
 
 const SPLASH_THE_POT_EVENTS = {
@@ -121,7 +121,7 @@ const SPLASH_THE_POT_EVENTS = {
   STP_REPLAYER_CLICKED: 'stp_replayer_clicked',
   STP_FAQ_CLICKED: 'stp_faq_clicked',
   STP_OTHER_TABLE_NUDGE_CLICK: 'stp_other_table_nudge_click',
-  STP_WINNERS_CLICKED: 'splash_winners_clicked',
+  STP_WINNERS_CLICKED: 'splash_winners_clicked'
 }
 
 export const TRACK_EVENTS = {
@@ -518,19 +518,25 @@ export const TRACK_EVENTS = {
 
   TRANSFER_WINNINGS_CLICKED: 'transfer_winnings_clicked',
 
-
   //RAF 2.0
   RAF_PRIVATE_TABLE_BANNER_CLICKED: 'raf_private_table_banner_clicked',
   RAF_LANG_CHANGED: 'raf_lang_changed',
   RAF_PLAY_NOW_BUTTON_CLICKED: 'raf_play_now_button_clicked',
   RAF_TOTAL_EARNINGS_CLICKED: 'raf_total_earnings_clicked',
   RAF_REMIND_BUTTON: 'raf_remind_button',
-  RAF_QUESTIONS_MARK_CLICKED:'raf_questions_mark_clicked',
+  RAF_QUESTIONS_MARK_CLICKED: 'raf_questions_mark_clicked',
   RAF_FAQ_CLICKED: 'raf_faq_clicked',
   RAF_BOTTOM_SHEET_CLICKED_REFREE: 'raf_bottom_sheet_clicked_refree',
   RAF_BOTTOM_SHEET_CLICKED_REFERRER: 'raf_bottom_sheet_clicked_referrer',
   RAF_REFERER_TAB_CLICKED: 'raf_referer_tab_clicked',
   RAF_BLOCKED_SCREEN: 'raf_blocked_screen',
+
+  // IPM Tournament Winners
+  IPM_BOTTOM_SHEET_CLICKED: 'ipm_winners_bottom_sheet_clicked',
+  IPM_WINNER_CARD_CLICKED: 'ipm_winner_card_clicked',
+  IPM_WINNER_CARD_SWIPED: 'ipm_winner_swipe',
+  IPM_VIEW_ALL_EVENTS_CLICKED: 'ipm_view_all_events_clicked',
+  IPM_ALL_EVENTS_TOURNAMENT_CLICKED: 'ipm_all_events_tournament_clicked',
 
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
@@ -541,7 +547,7 @@ export const TRACK_EVENTS = {
   ...DEV_EVENTS,
   ...CASHIER_MAIN_EVENTS,
   ...BAD_BEAT_COUNTER_EVENTS,
-  ...SPLASH_THE_POT_EVENTS,
+  ...SPLASH_THE_POT_EVENTS
 }
 
 export const EVENT_INITIATIONS = {
@@ -568,7 +574,7 @@ export const EVENT_INITIATIONS = {
   INVALID_SESSION_SCREEN: 'INVALID_SESSION_SCREEN',
   LOGOUT_SCREEN: 'LOGOUT_SCREEN',
   PUSH_NOTIFICATION: 'PUSH_NOTIFICATION',
-  HOME_PRIVATE_GAMES_SHARE_TABLE_MODAL: 'HOME_PRIVATE_GAMES_SHARE_TABLE_MODAL',
+  HOME_PRIVATE_GAMES_SHARE_TABLE_MODAL: 'HOME_PRIVATE_GAMES_SHARE_TABLE_MODAL'
 }
 
 export const TUTORIAL_TABLE_JOINED = 'TutorialTableJoined'

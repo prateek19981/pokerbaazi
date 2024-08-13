@@ -66,7 +66,7 @@ import { tournamentHighlightsConfig } from './static-tournament-highlights-confi
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
-import { pokerRushConfig } from "./static-poker-config"
+import { pokerRushConfig } from './static-poker-config'
 import { pokerTvConfig } from './poker-tv-config'
 import { facebookPictureConfig } from './facebook-picture-config'
 import { ofcGameConfig } from './ofc-game-config'
@@ -77,6 +77,7 @@ import { splashThePotConfig } from './splash-the-pot-config'
 import { userSegmentConfig } from './user-segment-config'
 import { parseBool } from '@baazi-games/js-common-utils'
 import { rafConfig } from './raf-config'
+import { tournamentWinnersConfig } from './tournament-winners.config.ts'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -86,7 +87,7 @@ export const AppStaticConfigData = {
   appReviewConfig,
   baseHomeConfig: {
     homeConfig,
-    homeBanners: {},
+    homeBanners: {}
   },
   biometricsConfig,
   bottomTabsConfig,
@@ -98,7 +99,7 @@ export const AppStaticConfigData = {
   freeAppConfig,
   fullHomeConfig: {
     homeConfig,
-    homeBanners: {},
+    homeBanners: {}
   },
   gameSettingsConfig,
   gameTableComponentsConfig,
@@ -153,26 +154,25 @@ export const AppStaticConfigData = {
   splashThePotConfig,
   rafConfig,
   userSegmentConfig,
+  tournamentWinnersConfig
 }
 
 export enum AppTheme {
   DEFAULT = 'default',
   LIGHT = 'light',
-  DARK = 'dark',
+  DARK = 'dark'
 }
 
 const staticConfigActions = (self) => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
-
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
 
       if (data) {
         Object.keys(data).forEach((configKey) => {
-
           if (configKey === 'homeConfig') {
-            const homeConfig = {...(self[configKey] || {}), ...(data[configKey] || {})}
+            const homeConfig = { ...(self[configKey] || {}), ...(data[configKey] || {}) }
             if (homeConfig.sections) {
               const sections = [...homeConfig.sections].map((section) => section)
               if (self.leaderboardConfig.showBannerOnHome) {
@@ -182,7 +182,7 @@ const staticConfigActions = (self) => ({
               self.homeConfig = { ...homeConfig, sections }
             }
           } else {
-            self[configKey] = {...(self[configKey] || {}), ...(data[configKey] || {})}
+            self[configKey] = { ...(self[configKey] || {}), ...(data[configKey] || {}) }
           }
         })
       }
@@ -206,14 +206,14 @@ const staticConfigActions = (self) => ({
   fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
-      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
+      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
     ])
     if (Device.isFull) {
       self.fetchErrorsConfig(DEFAULT_SEGMENT_KEY)
     }
     self.baseHomeConfig = {
       homeConfig: self.homeConfig,
-      homeBanners: self.rootStore.AppConfigStore.homeBanners,
+      homeBanners: self.rootStore.AppConfigStore.homeBanners
     }
     self.isDefaultConfigFetched = true
   }),
@@ -227,33 +227,48 @@ const staticConfigActions = (self) => ({
       if (Device.isFull) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
         const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = yield CleverTap.getCTUserSegment() || {}
-        const finalUserConfigSegment = forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userConfigSegment
-        const finalUserBannerSegment = forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userBannerSegment
-        Logger.info(JSON.stringify({ localUserSegment, cleverTapUserConfigSegment, cleverTapUserBannerSegment, finalUserConfigSegment, finalUserBannerSegment }, null, 2))
+        const finalUserConfigSegment =
+          forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userConfigSegment
+        const finalUserBannerSegment =
+          forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userBannerSegment
+        Logger.info(
+          JSON.stringify(
+            { localUserSegment, cleverTapUserConfigSegment, cleverTapUserBannerSegment, finalUserConfigSegment, finalUserBannerSegment },
+            null,
+            2
+          )
+        )
 
         self.rootStore.AppConfigStore.updateUserConfigSegment(finalUserConfigSegment)
         self.rootStore.AppConfigStore.updateUserBannerSegment(finalUserBannerSegment)
 
         const requests: Promise<any>[] = []
 
-        if (finalUserConfigSegment && finalUserConfigSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedConfigSegment !== finalUserConfigSegment || force)) {
+        if (
+          finalUserConfigSegment &&
+          finalUserConfigSegment !== DEFAULT_SEGMENT_KEY &&
+          (self.lastFetchedConfigSegment !== finalUserConfigSegment || force)
+        ) {
           self.lastFetchedConfigSegment = finalUserConfigSegment
           requests.push(new Promise((resolve) => self.fetchConfig(finalUserConfigSegment).then(resolve)))
         }
 
-        if (finalUserBannerSegment && finalUserBannerSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedBannerSegment !== finalUserBannerSegment || force)) {
+        if (
+          finalUserBannerSegment &&
+          finalUserBannerSegment !== DEFAULT_SEGMENT_KEY &&
+          (self.lastFetchedBannerSegment !== finalUserBannerSegment || force)
+        ) {
           self.lastFetchedBannerSegment = finalUserBannerSegment
           requests.push(new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserBannerSegment).then(resolve)))
         }
 
-        if(requests.length) {
+        if (requests.length) {
           yield Promise.all(requests)
         }
-
       }
       self.fullHomeConfig = {
         homeConfig: { ...self.baseHomeConfig.homeConfig, ...self.homeConfig },
-        homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners },
+        homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners }
       }
     } catch (err) {
       ErrorHandler.log(`'[fetchAppStaticConfig_error]': ${err}`)
@@ -285,8 +300,10 @@ const staticConfigActions = (self) => ({
   }),
 
   isOutsEnabled: function (isNewGameEngine: boolean): boolean {
-    return isNewGameEngine ? parseBool(self.gameTableConfig.equityConfig?.ngeOutsEnabled) : parseBool(self.gameTableConfig.equityConfig?.ogeOutsEnabled)
-  },
+    return isNewGameEngine
+      ? parseBool(self.gameTableConfig.equityConfig?.ngeOutsEnabled)
+      : parseBool(self.gameTableConfig.equityConfig?.ogeOutsEnabled)
+  }
 })
 
 export const AppStaticConfigModel = types
@@ -298,7 +315,7 @@ export const AppStaticConfigModel = types
     apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     appTheme: types.optional(
       types.enumeration(Object.values(AppTheme)),
-      Device.isFull ? AppTheme.DEFAULT : Device.isFree ? AppTheme.DARK : AppTheme.LIGHT,
+      Device.isFull ? AppTheme.DEFAULT : Device.isFree ? AppTheme.DARK : AppTheme.LIGHT
     ),
     baseHomeConfig: types.frozen<any>(AppStaticConfigData.baseHomeConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
@@ -364,12 +381,13 @@ export const AppStaticConfigModel = types
     ofcGameConfig: types.frozen<any>(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen<any>(AppStaticConfigData.ofcRewardsConfig),
     splashThePotConfig: types.frozen<any>(AppStaticConfigData.splashThePotConfig),
-    userSegmentConfig: types.frozen<any>(AppStaticConfigData.userSegmentConfig)
+    userSegmentConfig: types.frozen<any>(AppStaticConfigData.userSegmentConfig),
+    tournamentWinnersConfig: types.frozen<any>(AppStaticConfigData.tournamentWinnersConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
     lastFetchedConfigSegment: '',
-    lastFetchedBannerSegment: '',
+    lastFetchedBannerSegment: ''
   }))
   .extend(withRootStore)
   .actions(staticConfigActions)
@@ -393,10 +411,10 @@ export const AppStaticConfigModel = types
               [key]: {
                 imageUrl: tagInfoItem?.imageUrl,
                 imageWidth: tagInfoItem?.imageWidth,
-                imageHeight: tagInfoItem?.imageHeight,
-              },
+                imageHeight: tagInfoItem?.imageHeight
+              }
             }
-          },
+          }
         )
       }
       return tableTags
@@ -414,10 +432,10 @@ export const AppStaticConfigModel = types
               [key]: {
                 imageUrl: tagInfoItem?.imageUrl,
                 imageWidth: tagInfoItem?.imageWidth,
-                imageHeight: tagInfoItem?.imageHeight,
-              },
+                imageHeight: tagInfoItem?.imageHeight
+              }
             }
-          },
+          }
         )
       }
       return tableTags
@@ -435,10 +453,10 @@ export const AppStaticConfigModel = types
                 lbPrize: featureItem?.lbPrize,
                 rit: featureItem?.rit,
                 turbo: featureItem?.turbo,
-                anonymous: featureItem?.anonymous,
-              },
+                anonymous: featureItem?.anonymous
+              }
             }
-          },
+          }
         )
       }
       return features
@@ -453,7 +471,7 @@ export const AppStaticConfigModel = types
           const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
           buyInData = {
             ...buyInData,
-            [key]: buyIn.buyInPercent,
+            [key]: buyIn.buyInPercent
           }
         })
       }
@@ -482,7 +500,7 @@ export const AppStaticConfigModel = types
     },
     get socialMedia() {
       return self.socialMediaConfig
-    },
+    }
   }))
   .actions((self) => ({
     validateGameTableComponentsConfig: () => {
@@ -508,13 +526,13 @@ export const AppStaticConfigModel = types
     toggleAllinOrFoldGame: () => {
       self.allinOrFoldGameConfig = {
         ...self.allinOrFoldGameConfig,
-        allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled,
+        allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled
       }
     },
     toggleBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
-        force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force,
+        force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force
       }
       if (!self.biometricsConfig.enabled) {
         self.rootStore.BiometricsStore.toggleBiometrics(false, false)
@@ -526,12 +544,12 @@ export const AppStaticConfigModel = types
     toggleForceBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
-        force: !self.biometricsConfig.force,
+        force: !self.biometricsConfig.force
       }
     },
     setNgeEnv: (env: string) => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
-    },
+    }
   }))
   .actions((self) => ({
     setAppTheme: (theme: AppTheme) => {
@@ -560,7 +578,7 @@ export const AppStaticConfigModel = types
     toggleGameTableComponents: (componentName: string) => {
       self.gameTableComponentsConfig = {
         ...self.gameTableComponentsConfig,
-        [componentName]: !self.gameTableComponentsConfig[componentName],
+        [componentName]: !self.gameTableComponentsConfig[componentName]
       }
-    },
+    }
   }))

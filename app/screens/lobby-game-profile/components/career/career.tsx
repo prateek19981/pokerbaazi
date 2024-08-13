@@ -1,15 +1,11 @@
-import React, { useEffect, useRef } from 'react'
-import { ScrollView, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
+import { CardView, CustomImage, CustomText, LoadProgress, TournamentScore } from '@components'
 
 import { useStores } from '@models'
-import { CardView, CustomImage, CustomText, LoadProgress, TournamentScore } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
 import { useTheme } from '@theme'
-
-import Medal from '../../assets/medal.svg'
-import Trophy from '../../assets/trophy.svg'
-import Cup from '../../assets/cup.svg'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useMemo, useRef } from 'react'
+import { ScrollView, View } from 'react-native'
 
 import { makeStyles } from './career.styles'
 
@@ -24,8 +20,12 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
 
   const { userId } = props
 
-  useEffect(() => {
-    store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], false)
+  useMemo(() => {
+    (async () => {
+      store.WinnersStore.setBasicUserDetailLoading(true)
+      await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], false)
+      store.WinnersStore.setBasicUserDetailLoading(false)
+    })()
   }, [userId])
 
   const { winnersData, defaultWinnerData, isUserDetailLoading } = store.WinnersStore
