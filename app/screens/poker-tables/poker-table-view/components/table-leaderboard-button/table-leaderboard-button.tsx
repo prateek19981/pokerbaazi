@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import Reanimated, { useAnimatedStyle, useSharedValue, interpolate, runOnJS } from 'react-native-reanimated'
 
-import { CircularProgress, CustomFastText, CustomImage, CustomImageBackground, CustomLinearGradient, CustomTouchableOpacity, GradientText } from '@components'
+import { CircularProgress, CustomFastText, CustomImage, CustomImageBackground, CustomLinearGradient, CustomTouchableOpacity, GradientText, ReanimatedCustomImage } from '@components'
 import { AppHaptics, Device, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap, animateTiming } from '@utils'
 import { Logger, PubSubService, PUSHER_EVENT_CONSTANTS } from '@services'
 import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
@@ -213,19 +213,21 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const animatedPrevRankStar = useAnimatedStyle(() => {
     const defaultPrevRankValue = !previousRankState || previousRankState > 3 || previousRankState === 0
-    const scaleValue = defaultPrevRankValue ? 0.4 : 1
+    const size = interpolate(translatePrevRankStar.value, [0, 1], [defaultPrevRankValue ? 8 : 20, 0])
     return {
-      top: (defaultPrevRankValue ? 0 : -7) * Device.tableScale,
-      transform: [{ scale: interpolate(translatePrevRankStar.value, [0, 1], [scaleValue, 0]) }]
+      height: size,
+      width: size,
+      top: (defaultPrevRankValue ? 5 : -7) * Device.tableScale,
     }
   })
 
   const animatedCurrentRankStar = useAnimatedStyle(() => {
     const defaultCurrRankValue = !lbCurrentRank || lbCurrentRank > 3 || lbCurrentRank === 0
-    const scaleValue = defaultCurrRankValue ? 0.4 : 1
+    const size = interpolate(translateCurrRankStar.value, [0, 1], [defaultCurrRankValue ? 8 : 20, 0])
     return {
-      top: (defaultCurrRankValue ? 0 : -7) * Device.tableScale,
-      transform: [{ scale: interpolate(translateCurrRankStar.value, [0, 1], [scaleValue, 0]) }]
+      height : size,
+      width : size,
+      top: (defaultCurrRankValue ? 5 : -7) * Device.tableScale,
     }
   })
 
@@ -744,12 +746,8 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
             </Reanimated.View>
           ) : null}
         </View>
-        <Reanimated.View style={[styles.StarContainer, animatedPrevRankStar]}>
-          <CustomImage source={images[getCurrentRankImage(previousRank.current).rankImageName]} style={styles.StarImage} />
-        </Reanimated.View>
-        <Reanimated.View style={[styles.StarContainer, animatedCurrentRankStar]}>
-          <CustomImage source={images[getCurrentRankImage(lbCurrentRank).rankImageName]} style={styles.StarImage} />
-        </Reanimated.View>
+        <ReanimatedCustomImage source={images[getCurrentRankImage(previousRank.current).rankImageName]} style={[styles.StarImage, animatedPrevRankStar]} />
+        <ReanimatedCustomImage source={images[getCurrentRankImage(lbCurrentRank).rankImageName]} style={[styles.StarImage, animatedCurrentRankStar]} />
       </Reanimated.View>
 
       {previousRankState ? (

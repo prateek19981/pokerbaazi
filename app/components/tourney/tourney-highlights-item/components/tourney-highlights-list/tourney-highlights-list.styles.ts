@@ -5,6 +5,7 @@ export const styles = StyleSheet.create({
 
   ViewAllContainer: {
     paddingRight: 16,
+    paddingLeft: 8,
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,

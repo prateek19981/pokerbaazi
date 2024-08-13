@@ -119,13 +119,13 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   StarContainer: {
-    position: 'absolute',
-    zIndex: 2,
   } as ViewStyle,
 
   StarImage: {
-    height:20,
-    width: 20
+    position: 'absolute',
+    zIndex: 2,
+    height: 20,
+    width: 20,
   } as ImageStyle,
 
   LeaderboardIcon: {
