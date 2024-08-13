@@ -1,3 +1,3 @@
 export const fastGameConfig = {
-  showBanners: true
+  showBanners: false
 }

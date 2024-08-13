@@ -1,274 +1,390 @@
 export const homeConfig = {
+  sections: [
+    {
+      activeOpacity: 0.96,
+      isCarousel: true,
+      isHorizontal: false,
+      itemHeight: 869,
+      itemShadow: false,
+      itemWidth: 1125,
+      items: [],
+      itemsKey: 'homeLobbyBanners',
+      key: 'HOME_BANNERS',
+      marginBottom: 16,
+      marginLeft: 0,
+      marginRight: 0,
+      order: 10,
+      screenMargin: 0,
+      sectionStyle: {
+        marginBottom: 0,
+        paddingVertical: 0
+      },
+      touchableType: 'opacity'
+    },
+    {
+      buttonTextStyle: null,
+      force: true,
+      isTabView: true,
+      itemShadow: false,
+      items: [
+        {
+          isTabItem: true,
+          itemHeight: 212,
+          itemWidth: 156,
+          items: [],
+          itemsKey: 'homePopularFormats',
+          itemsPerColumn: 2,
+          itemsPerRow: 2,
+          key: 'HOME_POPULAR_FORMATS',
+          mainTitle: 'Popular',
+          marginBottom: 16,
+          marginLeft: 16,
+          marginRight: 0,
+          order: 0
+        },
+        {
+          isTabItem: true,
+          itemHeight: 212,
+          itemWidth: 156,
+          items: [],
+          itemsKey: 'homeFunFormats',
+          itemsPerColumn: 2,
+          itemsPerRow: 2,
+          key: 'HOME_FUN_FORMATS',
+          mainTitle: 'Quick & Fun',
+          marginBottom: 16,
+          marginLeft: 16,
+          marginRight: 0,
+          order: 1
+        },
+        {
+          isTabItem: true,
+          itemHeight: 212,
+          itemWidth: 156,
+          items: [],
+          itemsKey: 'homeFreeGameFormats',
+          itemsPerColumn: 2,
+          itemsPerRow: 2,
+          key: 'HOME_FREE_FORMATS',
+          mainTitle: 'Free Games',
+          marginBottom: 16,
+          marginLeft: 16,
+          marginRight: 0,
+          order: 2
+        }
+      ],
+      itemsPerRow: 2,
+      key: 'HOME_POKER_FORMATS',
+      mainTitle: 'Let\'s Explore',
+      mainTitleStyle: {
+        color: '#ACADAE',
+        fontSize: 18,
+        fontWeight: '500'
+      },
+      marginBottom: 16,
+      marginRight: 0,
+      order: 20,
+      sectionHeight: 612,
+      sectionRedirection: {
+        deeplinkParams: {
+          redirectionParams: {
+            redirectionUrl: 'HomeNavigationModal'
+          },
+          redirectionType: 'MODAL'
+        },
+        redirectionAvailable: true,
+        redirectionContainerStyle: null,
+        redirectionText: 'View All',
+        redirectionTextStyle: null
+      },
+      sectionStyle: {
+        backgroundColor: '#FFFFFF',
+        paddingVertical: 16
+      },
+      showPlotlineWidgetOnBottom: true,
+      showPlotlineWidgetOnTop: true,
+      showTitle: false,
+      subTitle: 'Poker Formats',
+      subTitleStyle: {
+        color: '#727577',
+        fontSize: 32,
+        fontWeight: '700'
+      }
+    },
+    {
+      force: true,
+      key: 'UPDATE_USERNAME',
+      order: 30
+    },
+    {
+      force: true,
+      isHorizontal: true,
+      itemHeight: 100,
+      itemWidth: 160,
+      key: 'RECENTLY_PLAYED',
+      mainTitle: 'Recently Played',
+      marginBottom: 16,
+      marginRight: 20,
+      minSessions: 2,
+      order: 40,
+      sectionRedirection: {
+        deeplinkParams: {
+          redirectionParams: {
+            gameType: 'CASH'
+          },
+          redirectionType: 'GAMELISTING'
+        },
+        redirectionAvailable: true,
+        redirectionText: 'View All'
+      },
+      showCustomScrollbar: true
+    },
+    {
+      isCarousel: true,
+      isHorizontal: false,
+      itemHeight: 201,
+      itemWidth: 295,
+      itemsKey: 'homeHighlightFeature1',
+      key: 'HOME_FEATURED_HIGHLIGHT_1',
+      mainTitle: 'Introducing Refer a Friend 2.0',
+      subTitle: 'Get your gang to the tables',
+      marginLeft: 0,
+      marginRight: 0,
+      order: 45,
+      paginationActiveDotStyle: {
+        backgroundColor: '#041b67'
+      },
+      paginationContainerStyle: {
+        bottom: 8
+      },
+      paginationInActiveDotStyle: {
+        backgroundColor: '#D3D3D4',
+        borderColor: '#00000000',
+        borderWidth: 0
+      },
+      sectionStyle: {
+        backgroundColor: '#FFFFFF',
+        marginBottom: 0,
+        paddingVertical: 16
+      },
+      subTitleStyle: {
+        color: '#7A7C7D',
+        marginBottom: 12
+      }
+    },
+    {
+      key: 'MISSIONS',
+      mainTitle: 'Daily Task',
+      order: 50,
+      sectionRedirection: {
+        deeplinkParams: {
+          redirectionParams: {
+            redirectionUrl: 'Missions'
+          },
+          redirectionType: 'SCREEN'
+        },
+        redirectionAvailable: true,
+        redirectionText: 'View All'
+      }
+    },
+    {
+      force: true,
+      key: 'PERSONALISED_TARGET',
+      mainTitle: 'Personalised Target',
+      order: 60
+    },
+    {
+      key: 'OFC_MISSIONS',
+      mainTitle: 'OFP Rewards',
+      order: 65,
+      titleImageStyle: {
+        height: 50,
+        marginLeft: 16,
+        marginRight: -16,
+        width: 50
+      },
+      titleImageUrl: 'https://mobile.pokerbaazi.com/config/assets/ofc/ofc_pineapple_logo.webp'
+    },
+    {
+      itemHeight: 100,
+      itemWidth: 328,
+      itemsKey: 'homeKyc',
+      key: 'KYC',
+      mainTitle: '',
+      order: 70,
+      sectionStyle: {
+        backgroundColor: '#F7F7F7',
+        paddingVertical: 16
+      }
+    },
+    {
+      isHorizontal: true,
+      itemHeight: 107,
+      itemWidth: 295,
+      itemsKey: 'homeUpcomingTournaments',
+      key: 'UPCOMING_TOURNAMENTS',
+      mainTitle: 'Upcoming Tournaments',
+      marginBottom: 16,
+      marginLeft: 0,
+      marginRight: 16,
+      order: 80,
+      sectionStyle: {
+        backgroundColor: '#F7F7F7',
+        marginBottom: 0,
+        paddingVertical: 16
+      }
+    },
+    {
+      isCarousel: true,
+      isHorizontal: false,
+      itemHeight: 233,
+      itemWidth: 295,
+      itemsKey: 'homePokerShots',
+      key: 'POKER_SHOTS',
+      mainTitle: 'My Career',
+      marginLeft: 0,
+      marginRight: 0,
+      order: 100,
+      paginationActiveDotStyle: {
+        backgroundColor: '#041b67'
+      },
+      paginationContainerStyle: {
+        bottom: 18
+      },
+      paginationInActiveDotStyle: {
+        backgroundColor: '#D3D3D4',
+        borderColor: '#00000000',
+        borderWidth: 0
+      },
+      sectionStyle: {
+        backgroundColor: '#FFFFFF',
+        marginBottom: 0,
+        paddingVertical: 16
+      },
+      subTitle: 'Review your performance & Dive into comprehensive insights',
+      subTitleStyle: {
+        color: '#7A7C7D',
+        marginBottom: 12
+      }
+    },
+    {
+      force: true,
+      key: 'LEADERBOARDS',
+      mainTitle: 'Leaderboards',
+      minSessions: 2,
+      order: 110,
+      subTitle: 'Dive into leaderboards and secure big wins'
+    },
+    {
+      itemHeight: 364,
+      itemWidth: 1125,
+      itemsKey: 'homePrivateTable',
+      key: 'PRIVATE_TABLE',
+      order: 120
+    },
+    {
+      itemHeight: 36,
+      itemWidth: 160,
+      itemsContainerStyle: {
+        flexDirection: 'row',
+        flexWrap: 'wrap'
+      },
+      itemsKey: 'homeAllGames',
+      itemsPerRow: 2,
+      key: 'ALL_GAMES',
+      mainTitle: 'All Game Categories',
+      mainTitleStyle: {
+        marginBottom: 10,
+        marginTop: 16
+      },
+      marginBottom: 3,
+      marginTop: 6,
+      order: 130
+    },
+    {
+      activeOpacity: 0.96,
+      itemHeight: 1220,
+      itemShadow: false,
+      itemWidth: 1440,
+      itemsKey: 'homeFooterImage',
+      key: 'TRUSTED',
+      order: 140,
+      touchableType: 'opacity'
+    },
+    {
+      forceDimensionsOverride: true,
+      isHorizontal: true,
+      itemHeight: 42,
+      itemShadow: false,
+      itemWidth: 42,
+      itemsKey: 'homeSocialIcons',
+      itemsPerRow: 5,
+      key: 'SOCIAL',
+      mainTitle: 'Follow Us',
+      marginBottom: 16,
+      marginLeft: 0,
+      marginRight: 16,
+      order: 150,
+      showCustomScrollbar: false
+    },
+    {
+      key: 'COPYRIGHT',
+      mainTitle: 'Copyright © 2014-2024, Baazi Games',
+      mainTitleStyle: {
+        color: '#767676',
+        fontSize: 14,
+        marginLeft: 16
+      },
+      order: 160
+    }
+  ],
   theme: {
-    isDarkThemeEnabled: true,
     darkTheme: {},
+    isDarkThemeEnabled: true,
     lightTheme: {
+      buttonTextStyle: {
+        color: '#4F4F4F',
+        fontSize: 10,
+        marginTop: 12
+      },
       headerStyle: {
         backgroundColor: '#FFF',
-        borderBottomWidth: 1,
+        borderBottomWidth: 1
       },
       homeContainerStyle: {
-        backgroundColor: '#FFF',
+        backgroundColor: '#FFF'
       },
       mainTitleStyle: {
         color: '#041B67',
         fontSize: 18,
-        marginHorizontal: 16,
         fontWeight: '600',
+        marginHorizontal: 16
       },
-      subTitleStyle: {
-        color: '#7A7C7D',
-        marginHorizontal: 16,
-        fontSize: 12,
-        marginTop: 6,
-      },
-      redirectionTextStyle: {
-        color: '#4D4D4D',
-        fontSize: 14,
-        marginRight: 8,
+      redirectionContainerStyle: {
+        alignItems: 'center',
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        marginRight: 22,
+        marginTop: 4
       },
       redirectionIconStyle: {
         fill: '#000',
-        width: 20,
+        width: 20
       },
-      redirectionContainerStyle: {
-        marginRight: 22,
-        marginTop: 4,
-        flex: 1,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-      },
-      buttonTextStyle: {
-        fontSize: 10,
-        color: '#4F4F4F',
-        marginTop: 12,
+      redirectionTextStyle: {
+        color: '#041b67',
+        fontSize: 14,
+        marginRight: 8
       },
       screenMargin: 16,
-    },
-    screenMargin: 16,
-  },
-  sections: [
-    {
-      key: 'HOME_BANNERS',
-      order: 10,
-      isHorizontal: false,
-      isCarousel: true,
-      itemShadow: true,
-      marginRight: 0,
-      marginLeft: 0,
-      itemHeight: 834,
-      itemWidth: 1080,
-      marginBottom: 16,
-      screenMargin: 0,
-      itemsKey: 'homeLobbyBanners',
-      items: [],
-    },
-    {
-      key: 'HOME_POKER_FORMATS',
-      order: 20,
-      force: true,
-      mainTitle: "Let's Explore",
-      subTitle: 'Best Games',
-      mainTitleStyle: {
-        color: '#ACADAE',
-        fontWeight: '500',
-        fontSize: 18,
-      },
       subTitleStyle: {
-        color: '#727577',
-        fontWeight: '700',
-        fontSize: 32,
-      },
-      sectionRedirection: {
-        redirectionAvailable: true,
-        redirectionText: 'View all',
-        redirectionTextStyle: null,
-        redirectionContainerStyle: null,
-        deeplinkParams: {
-          redirectionType: 'MODAL',
-          redirectionParams: {
-            redirectionUrl: 'HomeNavigationModal',
-          },
-        },
-      },
-      isTabView: true,
-      itemsPerRow: 2,
-      itemShadow: true,
-      marginRight: 0,
-      marginBottom: 16,
-      showTitle: false,
-      buttonTextStyle: null,
-      sectionHeight: 720,
-      items: [
-        {
-          key: 'HOME_POPULAR_FORMATS',
-          order: 0,
-          mainTitle: 'Popular',
-          itemsPerColumn: 2,
-          itemsPerRow: 2,
-          itemsKey: 'homePopularFormats',
-          isTabItem: true,
-          marginRight: 0,
-          marginLeft: 16,
-          items: [],
-        },
-        {
-          key: 'HOME_FUN_FORMATS',
-          order: 1,
-          mainTitle: 'Quick & Fun',
-          itemsPerColumn: 2,
-          itemsPerRow: 2,
-          itemsKey: 'homeFunFormats',
-          isTabItem: true,
-          marginRight: 0,
-          marginLeft: 16,
-          items: [],
-        },
-        {
-          key: 'HOME_FREE_FORMATS',
-          order: 2,
-          mainTitle: 'Free Games',
-          itemsPerColumn: 2,
-          itemsPerRow: 2,
-          itemsKey: 'homeFreeGameFormats',
-          isTabItem: true,
-          marginRight: 0,
-          marginLeft: 16,
-          screenStyle: { flexDirection: 'row' },
-          items: [],
-        },
-      ],
+        color: '#7A7C7D',
+        fontSize: 12,
+        marginHorizontal: 16,
+        marginTop: 6
+      }
     },
-    {
-      key: 'UPDATE_USERNAME',
-      force: true,
-      order: 30,
-    },
-    {
-      key: 'RECENTLY_PLAYED',
-      force: true,
-      order: 40,
-      mainTitle: 'Recently Played',
-      minSessions: 2,
-      sectionRedirection: {
-        redirectionAvailable: true,
-        redirectionText: 'View All',
-        deeplinkParams: {
-          redirectionType: 'GAMELISTING',
-          redirectionParams: {
-            gameType: 'CASH',
-          },
-        },
-      },
-      isHorizontal: true,
-      showCustomScrollbar: true,
-      itemWidth: 160,
-      itemHeight: 100,
-      marginRight: 20,
-      marginBottom: 16,
-    },
-    {
-      key: 'MISSIONS',
-      order: 50,
-      mainTitle: 'Daily Task',
-      sectionRedirection: {
-        redirectionAvailable: true,
-        redirectionText: 'View all',
-        deeplinkParams: {
-          redirectionType: 'SCREEN',
-          redirectionParams: {
-            redirectionUrl: 'Missions',
-          },
-        },
-      },
-    },
-    {
-      key: 'PERSONALISED_TARGET',
-      force: true,
-      order: 60,
-      mainTitle: 'Personalised Target',
-    },
-    {
-      key: 'KYC',
-      order: 70,
-      mainTitle: 'Complete Your KYC',
-      itemsKey: 'homeKyc',
-    },
-    {
-      key: 'UPCOMING_TOURNAMENTS',
-      order: 80,
-      mainTitle: 'Upcoming Tournaments',
-      itemsKey: 'homeUpcomingTournaments',
-    },
-    {
-      key: 'POKER_SHOTS',
-      order: 100,
-      itemsKey: 'homePokerShots',
-    },
-    {
-      key: 'LEADERBOARDS',
-      force: true,
-      order: 110,
-      mainTitle: 'Leaderboards',
-      subTitle: 'Keep Going! You are ITM',
-      minSessions: 2,
-    },
-    {
-      key: 'PRIVATE_TABLE',
-      order: 120,
-      itemsKey: 'homePrivateTable',
-    },
-    {
-      key: 'ALL_GAMES',
-      order: 130,
-      mainTitle: 'All Game Categories',
-      itemsPerRow: 2,
-      itemsKey: 'homeAllGames',
-      itemsContainerStyle: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-      },
-    },
-    {
-      key: 'TRUSTED',
-      order: 140,
-      itemWidth: 1440,
-      itemHeight: 1108,
-      itemShadow: false,
-      marginBottom: 16,
-      itemsKey: 'homeFooterImage',
-    },
-    {
-      key: 'SOCIAL',
-      order: 150,
-      mainTitle: 'Follow Us',
-      itemsPerRow: 5,
-      forceDimensionsOverride: true,
-      itemWidth: 42,
-      itemHeight: 42,
-      itemShadow: false,
-      marginRight: 0,
-      marginBottom: 16,
-      isHorizontal: true,
-      showCustomScrollbar: false,
-      itemsKey: 'homeSocialIcons',
-    },
-    {
-      key: 'COPYRIGHT',
-      order: 160,
-      mainTitle: 'Copyright © 2014-2024, Baazi Games',
-      mainTitleStyle: {
-        fontSize: 14,
-        marginLeft: 16,
-        color: '#767676',
-      },
-    },
-    {
-      key: 'OFC_MISSIONS',
-      order: 1,
-      mainTitle: 'Daily OFC Missions',
-      itemsKey: 'homeOfcMissions',
-    },
-  ],
+    screenMargin: 16
+  }
 }

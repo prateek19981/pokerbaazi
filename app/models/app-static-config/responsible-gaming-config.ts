@@ -1,50 +1,50 @@
 export const responsibleGamingConfig = {
   catA: {
-    maxLimitPerDay: 500000,
-    maxLimitPerMonth: 500000 * 30,
-    maxLimitPerWeek: 500000 * 7,
-    numberOfTransactions: {
-      numberOfDaysInWeek: 7,
-      numberOfDaysInMonth: 30,
-      numberOfWeeksInMonth: 3,
-      maxValue: 13
-    },
     depositLimitAmount: {
-      numberOfDaysInWeek: 7,
+      maxValue: 1000000,
       numberOfDaysInMonth: 30,
-      numberOfWeeksInMonth: 4,
-      maxValue: 1000000
+      numberOfDaysInWeek: 7,
+      numberOfWeeksInMonth: 4
     },
+    maxLimitPerDay: 500000,
+    maxLimitPerMonth: 15000000,
+    maxLimitPerWeek: 3500000,
+    numberOfTransactions: {
+      maxValue: 13,
+      numberOfDaysInMonth: 30,
+      numberOfDaysInWeek: 7,
+      numberOfWeeksInMonth: 3
+    }
   },
   catB: {
-    maxLimitPerDay: 150000,
-    maxLimitPerMonth: 150000 * 30,
-    maxLimitPerWeek: 150000 * 7,
-    numberOfTransactions: {
-      numberOfDaysInWeek: 7,
-      numberOfDaysInMonth: 30,
-      numberOfWeeksInMonth: 3,
-      maxValue: 13
-    },
     depositLimitAmount: {
-      numberOfDaysInWeek: 7,
+      maxValue: 1000000,
       numberOfDaysInMonth: 30,
-      numberOfWeeksInMonth: 4,
-      maxValue: 1000000
+      numberOfDaysInWeek: 7,
+      numberOfWeeksInMonth: 4
     },
+    maxLimitPerDay: 150000,
+    maxLimitPerMonth: 4500000,
+    maxLimitPerWeek: 1050000,
+    numberOfTransactions: {
+      maxValue: 13,
+      numberOfDaysInMonth: 30,
+      numberOfDaysInWeek: 7,
+      numberOfWeeksInMonth: 3
+    }
   },
   catC: {
-    numberOfTransactions: {
-      numberOfDaysInWeek: 6,
-      numberOfDaysInMonth: 24,
-      numberOfWeeksInMonth: 3,
-      maxValue: 13
-    },
     depositLimitAmount: {
-      numberOfDaysInWeek: 6,
+      maxValue: 1000000,
       numberOfDaysInMonth: 24,
-      numberOfWeeksInMonth: 4,
-      maxValue: 1000000
+      numberOfDaysInWeek: 6,
+      numberOfWeeksInMonth: 4
     },
+    numberOfTransactions: {
+      maxValue: 13,
+      numberOfDaysInMonth: 24,
+      numberOfDaysInWeek: 6,
+      numberOfWeeksInMonth: 3
+    }
   }
 }

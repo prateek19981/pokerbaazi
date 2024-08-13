@@ -1,30 +1,30 @@
 export const raiseABugConfig = {
-  "cashGames": {
-    "enabled": true,
-    "bigBlinds": [5, 100]
+  aof: {
+    enabled: false
   },
-  "tournament": {
-    "enabled": true
+  cashGames: {
+    bigBlinds: [2, 10, 100, 200, 1000, 5, 50, 500],
+    enabled: true
   },
-  "sng": {
-    "enabled": true
+  freerolls: {
+    enabled: false
   },
-  "freerolls": {
-    "enabled": true
+  ofc: {
+    enabled: false
   },
-  "privateTables": {
-    "enabled": true
+  practice: {
+    enabled: false
   },
-  "aof": {
-    "enabled": true
+  privateTables: {
+    enabled: false
   },
-  "zoom": {
-    "enabled": true
+  sng: {
+    enabled: false
   },
-  "practice": {
-    "enabled": true
+  tournament: {
+    enabled: false
   },
-  "ofc": {
-    "enabled": false
-  },
+  zoom: {
+    enabled: false
+  }
 }

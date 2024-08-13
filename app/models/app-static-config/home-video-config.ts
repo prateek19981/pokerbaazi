@@ -1,6 +1,6 @@
 export const homeVideoConfig = {
   videoEnabled: false,
-  videoUrl: "",
-  videoAspectRatio: 1,
-  videoPlayCount: 0,
+  videoUrl: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/nps-promo.mp4',
+  videoAspectRatio: 0.66,
+  videoPlayCount: 3
 }

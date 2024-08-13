@@ -1,31 +1,38 @@
 export const gameAllConfig = {
   sections: [
     {
-      key: 'ALL_GAMES_POPULAR',
-      order: 0,
-      mainTitle: "Popular",
-      mainTitleStyle: null,
+      isHorizontal: true,
+      itemHeight: 127,
+      itemWidth: 100,
+      items: [],
       itemsKey: 'appAllGamesPopular',
-      isHorizontal: true,
-      items: [],
+      key: 'ALL_GAMES_POPULAR',
+      mainTitle: 'Popular',
+      mainTitleStyle: null,
+      order: 0
     },
     {
-      key: 'ALL_GAMES_QUICK_FUN',
-      order: 0,
-      mainTitle: "Quick & Fun",
-      mainTitleStyle: null,
+      isHorizontal: true,
+      itemHeight: 127,
+      itemWidth: 100,
+      items: [],
       itemsKey: 'appAllGamesQuickFun',
-      isHorizontal: true,
-      items: [],
+      key: 'ALL_GAMES_QUICK_FUN',
+      mainTitle: 'Quick & Fun',
+      mainTitleStyle: null,
+      order: 0,
+      showNewTag: true
     },
     {
-      key: 'ALL_GAMES_FREE',
-      order: 0,
-      mainTitle: "Free Games",
-      mainTitleStyle: null,
-      itemsKey: 'appAllGamesFree',
       isHorizontal: true,
+      itemHeight: 127,
+      itemWidth: 100,
       items: [],
-    },
+      itemsKey: 'appAllGamesFree',
+      key: 'ALL_GAMES_FREE',
+      mainTitle: 'Free Games',
+      mainTitleStyle: null,
+      order: 0
+    }
   ]
 }

@@ -1,3 +1,3 @@
 export const highlightCardsConfig = {
-  enabledGameIds: []
+  enabledGameIds: [21]
 }

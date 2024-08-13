@@ -1,6 +1,6 @@
 export const handReplayerConfig = {
-  enabledForNGE: false,
+  enabledForNGE: true,
   enabledForOGE: false,
-  enabledForAPI: false,
-  sharingEnabled: true
+  enabledForAPI: true,
+  sharingEnabled: false
 }

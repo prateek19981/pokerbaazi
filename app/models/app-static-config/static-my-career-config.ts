@@ -1,22 +1,99 @@
 export const myCareerConfig = {
   showWhatAreStats: true,
-  whatAreStatsText: "What Are Stats?",
-  whatAreStatsLink: "https://www.pokerbaazi.com",
-  whatAreStatsLinkTitle: "What Are Stats?",
-  headerImageUri: "https://mobile.pokerbaazi.com/config/assets/game-profile/career-header-image.webp",
-  uriEn: "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-en.mp4",
-  uriHi: "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-hi.mp4",
-  videoWidthDeviceRatio: 0.95,
+  whatAreStatsText: 'What Are Stats?',
+  whatAreStatsLink: 'https://www.pokerbaazi.com',
+  whatAreStatsLinkTitle: 'What Are Stats?',
+  headerImageUri: 'https://mobile.pokerbaazi.com/config/assets/game-profile/career-header-image.webp',
+  uriEn: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-en.mp4',
+  uriHi: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-hi.mp4',
+  shotsLogoUri: 'https://mobile.pokerbaazi.com/config/assets/game-profile/shots-logo.webp',
   videoAspectRatio: 1.25,
-  shotsLogoUri: "https://mobile.pokerbaazi.com/config/assets/game-profile/shots-logo.webp",
-  shotsLogoAspectRatio: 4.84,
+  videoWidthDeviceRatio: 0.95,
+  shotsLogoAspectRatio: 4.57,
   gameStatsConfig: {
     defaultPeriod: 7,
     gameStatsFilters: [
-      { title: "7 Days", key: "7-days", value: 7, selected: true, desc: '' },
-      { title: "30 Days", key: "30-days", value: 30, selected: false, desc: '' },
-      { title: "90 Days", key: "90-days", value: 90, selected: false, desc: '' },
-      { title: "Lifetime", key: "lifetime", value: 0, selected: false, desc: '' }
+      {
+        desc: '',
+        key: '7-days',
+        selected: true,
+        title: '7 Days',
+        value: 7
+      },
+      {
+        desc: '',
+        key: '30-days',
+        selected: false,
+        title: '30 Days',
+        value: 30
+      },
+      {
+        desc: '',
+        key: '90-days',
+        selected: false,
+        title: '90 Days',
+        value: 90
+      },
+      {
+        desc: '',
+        key: 'lifetime',
+        selected: false,
+        title: 'Lifetime',
+        value: 0
+      }
+    ],
+    gameStatsMiniGameTypeFilters: [
+      {
+        desc: '',
+        key: 'holdem',
+        selected: true,
+        title: 'Holdem',
+        value: 1
+      },
+      {
+        desc: '',
+        key: '4-plo',
+        selected: false,
+        title: '4 PLO',
+        value: 2
+      },
+      {
+        desc: '',
+        key: '5-plo',
+        selected: false,
+        title: '5 PLO',
+        value: 17
+      },
+      {
+        desc: '',
+        key: '6-plo',
+        selected: false,
+        title: '6 PLO',
+        value: 20
+      },
+      {
+        desc: '',
+        key: 'super-holdem',
+        selected: false,
+        title: 'Super Holdem',
+        value: 21
+      }
+    ],
+    ofpGameStatsFantasyGroupIdFilters: [
+      {
+        desc: '',
+        key: 'progressive',
+        selected: true,
+        title: 'Progressive',
+        value: 2
+      },
+      {
+        desc: '',
+        key: 'ultimate',
+        selected: false,
+        title: 'Ultimate',
+        value: 17
+      }
     ]
   }
 }

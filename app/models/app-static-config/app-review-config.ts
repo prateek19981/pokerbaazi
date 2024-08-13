@@ -1,10 +1,14 @@
 export const appReviewConfig = {
-  enabled: false,
-  futureMinutesYes: 43200,
-  futureMinutesNo: 14400,
+  enabled: true,
   forcedModules: [
-    "CASH_GAME_BIG_RANK_WINNER",
-    "CASH_GAME_BIG_POT_WINNER",
-    "TOURNAMENT_WINNER"
-  ]
+    'TOURNAMENT_WINNER',
+    'DEPOSIT_SUCCESS_TOUR_TICKET',
+    'CASH_GAME_BIG_RANK_WINNER',
+    'CASH_GAME_BIG_POT_WINNER',
+    'TOURNAMENT_WINNER',
+    'CASHIER_TRANSFER_WINNINGS',
+    'OFP_REWARD_CLAIM'
+  ],
+  futureMinutesNo: 10080,
+  futureMinutesYes: 43200
 }

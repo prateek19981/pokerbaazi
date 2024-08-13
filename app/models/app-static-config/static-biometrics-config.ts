@@ -1,4 +1,4 @@
 export const biometricsConfig = {
-  enabled: false,
+  enabled: true,
   force: false
 }

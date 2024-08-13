@@ -1,5 +1,5 @@
 export const sitAndGoConfig = {
-  showInTourneyListing: true,
+  showBanners: false,
   showInFreerollListing: false,
-  showBanners: true,
+  showInTourneyListing: false
 }

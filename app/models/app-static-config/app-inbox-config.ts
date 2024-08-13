@@ -1,3 +1,3 @@
 export const appInboxConfig = {
-  enabled: false
+  enabled: true
 }

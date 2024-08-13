@@ -1,3 +1,3 @@
 export const joinWaitListConfig = {
-  "enabledForNGE": true
+  enabledForNGE: true
 }
