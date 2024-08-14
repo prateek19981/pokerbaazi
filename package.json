@@ -43,8 +43,8 @@
     "react-native-gesture-handler": "$react-native-gesture-handler"
   },
   "dependencies": {
-    "@baazi-games/connector-services": "0.0.42",
-    "@baazi-games/js-api-services": "0.1.119",
+    "@baazi-games/connector-services": "0.0.43",
+    "@baazi-games/js-api-services": "0.1.121",
     "@baazi-games/js-common-utils": "0.2.39",
     "@baazi-games/poker-rush": "0.0.10",
     "@baazi-games/rn-components-swipe-modal": "0.2.10",

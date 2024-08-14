@@ -42,7 +42,7 @@ const LeaderboardMessageComponent = ({ leaderboardData } : { leaderboardData: Le
       case userRank === 1: return 'Keep playing & hold your rank 1'
       case userRank === 2: return 'Keep playing & hold your rank 2'
       case userRank === 3: return 'Keep playing & hold your rank 3'
-      case userRank && userRank <= paidPlaces: return 'Yaay! Entered the paid position!'
+      case userRank && userRank <= paidPlaces: return 'Entered the paid positions!'
       case !!userRank : return 'Grind & get in the bubble!'
       default: return 'Play, Rank up, Win!'
     }

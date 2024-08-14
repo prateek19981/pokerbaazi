@@ -42,7 +42,7 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
     const { rank = 0, paidPlaces = 0 } = currentLBWinnings[0]
     if (rank) {
       if (rank <= paidPlaces) {
-        sectionSubTitle = 'Hurray, you are in paid positions!'
+        sectionSubTitle = 'You are in paid positions!'
       } else {
         sectionSubTitle = 'Play more to rank in paid position!'
       }

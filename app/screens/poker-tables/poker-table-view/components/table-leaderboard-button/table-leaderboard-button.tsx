@@ -388,7 +388,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const showChangeInNudge = async () => {
     Logger.log(`TableLeaderboardButton::showChangeInNudge`)
-    sendShowingNudgeEvent(`MOVED_UP_${Math.abs(lbCurrentRank - previousRank.current)}_RANKS`)
+    sendShowingNudgeEvent(isRankIncreased ? 'MOVED_UP_RANKS' : 'MOVED_DOWN_RANKS')
 
     updateNudgeData({
       title: isRankIncreased ? 'Advanced' : 'Lowered',
