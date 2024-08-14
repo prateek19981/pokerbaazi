@@ -36,13 +36,13 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity onPress={onPress} style={[styles.DateContainer, backgroundDateStyle]} activeOpacity={0.9} disabled={!onPress}>
-        <CustomText style={styles.title}>SELECT DATE</CustomText>
+        <CustomText style={styles.title}>{`${!onPress ? '' : 'SELECT '}DATE`}</CustomText>
         <CustomText style={styles.values}>
           <Icon name="edit-calendar" /> {date}
         </CustomText>
       </CustomTouchableOpacity>
 
-      <Divider stake={stakesGroup}/>
+      <Divider stake={stakesGroup} />
 
       <CustomTouchableOpacity
         onPress={!!time && gameType === 'cash' ? onTimePress : undefined}
@@ -51,14 +51,14 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
         style={[styles.timeContainer, backgroundStyle]}
       >
         <CustomImage source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']} contentFit={'contain'} style={styles.DividerImage} />
-        {
-          time && gameType === 'cash' ? (
-            <>
-              <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>
-              <CustomText style={styles.values}><Icon name="edit-time" /> {time}</CustomText>
-            </>
-          ) : null
-        }
+        {time && gameType === 'cash' ? (
+          <>
+            <CustomText style={styles.title}>{`${!onTimePress ? '' : 'SELECT '}TIME SLOT`}</CustomText>
+            <CustomText style={styles.values}>
+              <Icon name="edit-time" /> {time}
+            </CustomText>
+          </>
+        ) : null}
       </CustomTouchableOpacity>
     </View>
   )
