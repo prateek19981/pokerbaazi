@@ -6,7 +6,6 @@ import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import { AppHaptics,Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
-import { colors } from '@theme'
 import { PokerTableType, useStores } from '@models'
 
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
@@ -84,7 +83,6 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
   return (
     <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
       <CustomImage source={getPokerDeckCardImage(deck, card)} style={styles.Card} contentFit={'contain'} />
-      <CustomImage tintColor={deck === 'bigFoot' ? colors.palette.white : colors.palette.blue0C5} source={getImage('rabbit_icon_black_small')} style={styles.RabbitOnCard} contentFit={'contain'} />
       <Animated.View style={[styles.CardBack, rabbitCardContainer]}>
         <ReanimatedCustomImage source={getImage('rabbit_icon_white_big')} style={[styles.Rabbit, rabbitAnimatedStyle]} contentFit={'contain'} />
       </Animated.View>

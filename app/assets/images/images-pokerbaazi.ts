@@ -93,7 +93,6 @@ export const AllImages = [
   'table_switch_active_splash',
   'outs_drawing_dead_icon',
   'rabbit_icon_white_big',
-  'rabbit_icon_black_small',
 
   // OFC Images
   'background_ofc_1',
@@ -290,7 +289,6 @@ const getImageResource = (key: ImageType) => {
     case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
     case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
     case 'rabbit_icon_white_big': return getSource(require('./poker-table/rabbit-icon-white-big.webp'))
-    case 'rabbit_icon_black_small': return getSource(require('./poker-table/rabbit-icon-black-small.webp'))
     case 'button_light_blue': return getSource(require('./others/button-light-blue.webp'))
     case 'suit_heart_red_filled': return getSource(require('./others/suit-heart-red-filled.webp'))
     case 'suit_diamond_blue_filled': return getSource(require('./others/suit-diamond-blue-filled.webp'))
