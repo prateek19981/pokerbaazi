@@ -495,6 +495,17 @@ const pokerTableViews = (self) => ({
     return false
   },
 
+  get tableLbConfig() {
+    return {
+      lbRankDelta: 3,
+      tableMessageEnabled : false,
+      tableMessageInterval : 60000,
+      tableNudgeEnabled : false,
+      tableNudgeInterval : 60000,
+      ceilCoins: false
+    }
+  },
+
 })
 
 const pokerTableLeaderboardActions = (self) => ({

@@ -2,14 +2,12 @@ import React, { useCallback } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { TRACK_EVENTS, images, formatDecimal, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, images, formatDecimal, trackEventCleverTap, formatBlinds, getLeaderboardEndsIn, formatPrizePool } from '@utils'
 import { GAME_LIST_TYPE, HOME_LEADERBOARD_BANNER } from '@constants'
 import { colors } from '@theme'
 import { SVGS } from '@assets'
 import { useStores } from '@models'
 import { translate } from '@translate'
-
-import { formatPrizePool, getLeaderboardEndsIn } from './utils'
 
 import { styles } from './leaderboard-winnings.styles'
 
@@ -18,7 +16,7 @@ interface LeaderboardWinningsProps {
   username: string
 }
 
-export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ username, currentLBWinnings }) => {
+export const LeaderboardWinnings = ({ username, currentLBWinnings }: LeaderboardWinningsProps) => {
   const { lbEndTime, promotionName, stakeGroup, bigBlinds, prizePool, paidPlaces, rank, coins, winning } = currentLBWinnings ?? {}
 
   const navigation = useNavigation()
@@ -53,7 +51,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ userna
         <CustomView style={styles.TopContainer}>
           <CustomView style={styles.FlexRow}>
             <SVGS.CoinPlain />
-            <CustomFastText style={styles.StakesText} numberOfLines={1}>{String(stakeGroup).toUpperCase()} ({bigBlinds})</CustomFastText>
+            <CustomFastText style={styles.StakesText} numberOfLines={1}>{stakeGroup} {bigBlinds ? `(${formatBlinds(bigBlinds)})` : ''}</CustomFastText>
           </CustomView>
           <CustomView style={styles.EndsInContainer}>
             <Icon name="edit-time" size={8} color={colors.palette.white} />

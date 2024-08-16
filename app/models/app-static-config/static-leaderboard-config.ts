@@ -1,15 +1,29 @@
 export const leaderboardConfig = {
-  lbRankDelta: 5,
   tableRankMessages: {
     winningsAway: 'Jump __RANKS_AWAY__ ranks to get paid',
     payJump: 'Jump __PAY_JUMP__ ranks to earn more',
     rankJumpCoins: 'Earn __RANK_JUMP_COINS__ coins to jump __RANK_JUMP_ ranks'
   },
+  tableMessageConfig: {
+    '_1_2_5_10_' : {
+      lbRankDelta: 3,
+      tableMessageEnabled: true,
+      tableMessageInterval: 60000,
+      tableNudgeEnabled: true,
+      tableNudgeInterval: 60000,
+      ceilCoins : false
+    },
+    '_50_100_200_500_1000_2000_': {
+      lbRankDelta: 1,
+      tableMessageEnabled: true,
+      tableMessageInterval: 3000000,
+      tableNudgeEnabled: true,
+      tableNudgeInterval: 30000,
+      ceilCoins : true
+    }
+  },
   resetWinnerDataTime: 300000,
-  resetTableMessageTime: 60000,
-  lbButtonAnimationTime: 60000,
   nanoStakeStartDate: "2024-04-17 00:00:00",
-  leaderboardCommissionDiscontinueTimestamp: 1685557800000,
   faq: [
     {
       id: 1,

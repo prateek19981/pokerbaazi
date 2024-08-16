@@ -153,7 +153,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [props?.route?.params?.openTableIds]),
   )
 
-  const processPushedEvent = useRef<PubSubEventCallbackType>((channelName, eventName, eventData) => {
+  const processPusherEvent = useRef<PubSubEventCallbackType>((channelName, eventName, eventData) => {
 
     if (!eventName || !eventData) return
 
@@ -227,7 +227,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       })
 
-      Logger.log(`PokerTableMain::processPushedEvent - channelsToSubscribe: ${channelsToSubscribe} channelsToUnsubscribe: ${channelsToUnsubscribe}`)
+      Logger.log(`PokerTableMain::processPusherEvent - channelsToSubscribe: ${channelsToSubscribe} channelsToUnsubscribe: ${channelsToUnsubscribe}`)
 
       Array.from(channelsToUnsubscribe).forEach(channel=> PubSubService.unsubscribePublicChannel(channel))
       Array.from(channelsToSubscribe).forEach(channel=> PubSubService.subscribePublicChannel(channel))
@@ -256,7 +256,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (store.PokerTables?.openTables.length) {
       (async () => {
         if(store.PokerTables.isReady) {
-          PubSubService.subscribeEvents(processPushedEvent)
+          PubSubService.subscribeEvents(processPusherEvent)
           const isPrivateChannelSubscribed = await PubSubService.subscribePrivateChannel(userId)
           if (store.PokerTables.isLeaderboardTableOpen) {
             if (isPrivateChannelSubscribed) {

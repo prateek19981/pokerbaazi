@@ -1,10 +1,14 @@
-import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
 import { Alert, InteractionManager } from 'react-native'
-import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
-import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
+import { Device } from '@baazi-games/rn-utils-device'
+
+import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
+import { translate } from '@translate'
 import { RootStore, StoreRef } from '@models'
-import { Device, RequestTrace, RootNavigation } from '@utils'
+
+import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from './track-events'
+import { RequestTrace } from './request-trace'
+import { RootNavigation } from './navigation'
 
 interface PracticeTableConfigType {
   configId: number,

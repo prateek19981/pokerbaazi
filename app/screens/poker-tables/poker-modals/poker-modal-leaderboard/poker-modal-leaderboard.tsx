@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { FlashList } from '@shopify/flash-list'
 
 import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, ModalType, SwipeModal, SwipeModalRef } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, formatDate, images, trackEventCleverTap, TRACK_EVENTS, getGameListType } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, formatDate, images, trackEventCleverTap, TRACK_EVENTS, getGameListType, formatBlinds } from '@utils'
 import { LeaderboardGameType } from '@constants'
 import { translate } from '@translate'
 import { getImage, SVGS } from '@assets'
@@ -243,7 +243,7 @@ const LeaderboardInfo = (props: any) => {
               <View style={styles.StakeContainer}>
                 <SVGS.CoinPlain />
                 <CustomFastText style={styles.StakeText}>
-                  {String(stakesGroup).toUpperCase()} ({smallBlind}/{bigBlind})
+                  {String(stakesGroup).toUpperCase()} ({formatBlinds(`${smallBlind}/${bigBlind}`)})
                 </CustomFastText>
               </View>
               {isCurrentSelected ? <CountDown endTime={endTime} /> : null}
@@ -291,7 +291,6 @@ const LeaderboardInfo = (props: any) => {
           </View>
 
           <View style={styles.UserListContainer} onLayout={onContainerLayout}>
-
             <FlashList
               ref={scrollRef}
               onScroll={currentUserIndex ? onScroll : undefined}
@@ -302,7 +301,7 @@ const LeaderboardInfo = (props: any) => {
               onLoad={onListLoad}
               initialScrollIndex={isCurrentSelected ? Math.max(currentUserIndex - 10, 0) : 0}
             />
-            <Reanimated.View style={[styles.UserStickyTile, animatedStyle]} >
+            <Reanimated.View style={[styles.UserStickyTile, animatedStyle]}>
               <UserItem user={currentUserData} active={isCurrentSelected} />
             </Reanimated.View>
           </View>

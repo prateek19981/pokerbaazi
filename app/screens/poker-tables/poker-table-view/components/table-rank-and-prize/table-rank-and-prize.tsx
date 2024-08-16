@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
@@ -93,9 +93,9 @@ export const TableRankAndPrize = forwardRef((props: TableRankAndPrizeProps, ref:
   })
 
   const sendShowingTableNudgeEvent = () => {
-    if(nudgeType.current) {
+    if (nudgeType.current) {
 
-      const { gameState } = table?.c || {}
+      const { gameState } = table.c || {}
       trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_TABLE_NUDGE_VIEWED, store.AuthStore, {
         gameType: 'CASH',
         bigBlind: gameState?.gameBigBlind,
@@ -104,7 +104,6 @@ export const TableRankAndPrize = forwardRef((props: TableRankAndPrizeProps, ref:
         tableId: table.roomId,
         nudgeType: nudgeType.current
       })
-
       nudgeType.current = ''
     }
   }
@@ -154,21 +153,36 @@ export const TableRankAndPrize = forwardRef((props: TableRankAndPrizeProps, ref:
 
 
   useEffect(() => {
-    if (leaderboardData) {
-      if (tableMessageTimestamp.current + (store.AppStaticConfigStore.leaderboardConfig?.resetTableMessageTime || 60000) < Date.now()) {
+    if (leaderboardData && table.tableLbConfig.tableMessageEnabled) {
+      if (tableMessageTimestamp.current + table.tableLbConfig.tableMessageInterval < Date.now()) {
         const { rankJump, payJump, rank, paidPlaces, rankJumpCoins } = leaderboardData
         const tableRankMessages = store.AppStaticConfigStore.leaderboardConfig?.tableRankMessages
         if (rank && tableRankMessages) {
           const ranksAway = rank - paidPlaces
-          if (ranksAway > 0 && ranksAway <= 5) {
+          if (ranksAway > 0 && ranksAway <= 5 && tableRankMessages.winningsAway) {
             nudgeType.current = `JUMP_RANKS_TO_GET_PAID`
-            setTextMessage(tableRankMessages.winningsAway?.replace('__RANKS_AWAY__', ranksAway))
-          } else if (payJump) {
+            setTextMessage(
+              tableRankMessages.winningsAway
+                .replace('__RANKS_AWAY__', ranksAway)
+                .replace('ranks', Number(ranksAway) === 1 ? 'rank' : 'ranks')
+            )
+          } else if (payJump && tableRankMessages.payJump) {
             nudgeType.current = `JUMP_RANKS_TO_EARN_MORE`
-            setTextMessage(tableRankMessages.payJump?.replace('__PAY_JUMP__', payJump))
-          } else if (rankJump && rankJumpCoins) {
+            setTextMessage(
+              tableRankMessages.payJump
+                .replace('__PAY_JUMP__', payJump)
+                .replace('ranks', Number(payJump) === 1 ? 'rank' : 'ranks')
+            )
+          } else if (rankJump && rankJumpCoins && tableRankMessages.rankJumpCoins) {
             nudgeType.current = `EARN_COINS_TO_JUMP_RANKS`
-            setTextMessage(tableRankMessages.rankJumpCoins?.replace('__RANK_JUMP_COINS__', Number(rankJumpCoins).toFixed(2)).replace('__RANK_JUMP_', rankJump))
+            const coins = table.tableLbConfig.ceilCoins ? Math.ceil(rankJumpCoins) : +Number(rankJumpCoins).toFixed(2)
+            setTextMessage(
+              tableRankMessages.rankJumpCoins
+                .replace('__RANK_JUMP_COINS__', coins)
+                .replace('__RANK_JUMP_', rankJump)
+                .replace('ranks', Number(rankJump) === 1 ? 'rank' : 'ranks')
+                .replace('coins', Number(coins) === 1 ? 'coin' : 'coins')
+            )
           }
         }
       }

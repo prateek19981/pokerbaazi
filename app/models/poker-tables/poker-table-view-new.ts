@@ -1185,6 +1185,30 @@ const pokerTableViews = (self) => ({
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
+  get tableLbConfig() {
+    const config = {
+      lbRankDelta: 3,
+      tableMessageEnabled : false,
+      tableMessageInterval : 60000,
+      tableNudgeEnabled : false,
+      tableNudgeInterval : 60000,
+      ceilCoins: false
+    }
+    if (self.rootStore.AppStaticConfigStore.leaderboardConfig?.tableMessageConfig && self.c.gameState?.gameBigBlind) {
+      const blindsKey = Object.keys(self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig).find(key => key.includes(`_${self.c.gameState?.gameBigBlind}_`))
+      if(blindsKey) {
+        const lbConfig = self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig[blindsKey]
+        config.lbRankDelta = lbConfig.lbRankDelta ?? config.lbRankDelta
+        config.tableMessageEnabled = lbConfig.tableMessageEnabled ?? config.tableMessageEnabled
+        config.tableMessageInterval = lbConfig.tableMessageInterval ?? config.tableMessageInterval
+        config.tableNudgeEnabled = lbConfig.tableNudgeEnabled ?? config.tableNudgeEnabled
+        config.tableNudgeInterval = lbConfig.tableNudgeInterval ?? config.tableNudgeInterval
+        config.ceilCoins = lbConfig.ceilCoins ?? config.ceilCoins
+      }
+    }
+    return config
+  },
+
 })
 
 const pokerTableLeaderboardActions = (self) => ({

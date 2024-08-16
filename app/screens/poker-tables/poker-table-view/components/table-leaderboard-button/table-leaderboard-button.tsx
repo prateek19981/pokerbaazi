@@ -139,7 +139,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   const userId = store.AuthStore.userId
   const { lbWinnerData, lbCurrentRank, leaderboardData } = table
   const { gameState } = table.c
-  const { leaderboardConfig } = store.AppStaticConfigStore
 
   const circleRef = useRef<any>(null)
   const tableButtonAnimationTimestamp = useRef(0)
@@ -165,8 +164,13 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   const [previousRankState, setPreviousRank] = useState<number>(0)
   const [nudgeData, setNudgeData] = useState<NudeType>(null)
 
-  const isRankDecreased = !!(lbCurrentRank && previousRank.current && ((lbCurrentRank - previousRank.current) > leaderboardConfig.lbRankDelta))
-  const isRankIncreased = !!(lbCurrentRank && previousRank.current && ((previousRank.current - lbCurrentRank) > leaderboardConfig.lbRankDelta))
+  const isRankDecreased = useMemo(() => {
+    return !!(lbCurrentRank && previousRank.current && ((lbCurrentRank - previousRank.current) >= table.tableLbConfig.lbRankDelta))
+  }, [lbCurrentRank, previousRank.current])
+
+  const isRankIncreased = useMemo(() => {
+    return !!(lbCurrentRank && previousRank.current && previousRank.current - lbCurrentRank >= table.tableLbConfig.lbRankDelta)
+  }, [lbCurrentRank, previousRank.current])
 
   const progressRingColor = useMemo(() => {
 
@@ -302,6 +306,10 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
   })
 
+  const canRunAnimation = () => {
+    return table.tableLbConfig.tableNudgeEnabled && (tableButtonAnimationTimestamp.current + table.tableLbConfig.tableNudgeInterval < Date.now())
+  }
+
   const getCurrentRankImage = (rank: number) => {
     switch (rank) {
       case 1:
@@ -374,8 +382,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const showTimeNudge = async () => {
     Logger.log(`TableLeaderboardButton::showTimeNudge`)
-    const checkNudgeTiming = tableButtonAnimationTimestamp.current + (store.AppStaticConfigStore.leaderboardConfig?.lbButtonAnimationTime || 60000) < Date.now()
-    if (checkNudgeTiming && interval.current.remainingTime) {
+    if (canRunAnimation() && interval.current.remainingTime) {
       sendShowingNudgeEvent(`TIME_LEFT_${interval.current.remainingTime.toUpperCase()}`)
       const subTitleColor = remainingTimeLabel === '5m' ? TEXT_COLORS.RED : remainingTimeLabel === '15m' ? TEXT_COLORS.ORANGE : TEXT_COLORS.DEFAULT
       updateNudgeData({
@@ -390,9 +397,10 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     Logger.log(`TableLeaderboardButton::showChangeInNudge`)
     sendShowingNudgeEvent(isRankIncreased ? 'MOVED_UP_RANKS' : 'MOVED_DOWN_RANKS')
 
+    const rankJump = Math.abs(lbCurrentRank - previousRank.current)
     updateNudgeData({
       title: isRankIncreased ? 'Advanced' : 'Lowered',
-      subTitle: `${Math.abs(lbCurrentRank - previousRank.current)} Ranks`,
+      subTitle: `${rankJump} ${rankJump === 1 ? 'Rank' : 'Ranks'}`,
       subTitleColor: isRankIncreased ? TEXT_COLORS.GREEN : TEXT_COLORS.RED
     })
   }
@@ -428,9 +436,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     Logger.log(`TableLeaderboardButton::showWinnerNudge - lbWinner: ${JSON.stringify(lbWinner)}`)
     if (!lbWinner) return
 
-    const checkNudgeTiming = tableButtonAnimationTimestamp.current + (store.AppStaticConfigStore.leaderboardConfig?.lbButtonAnimationTime || 60000) < Date.now()
-
-    if (checkNudgeTiming) {
+    if (canRunAnimation()) {
       sendShowingNudgeEvent(`WINNER_NUDGE`)
 
       setLbWinner(lbWinner)
@@ -472,7 +478,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     const inTopRanking = TOP_RANKS.includes(lbCurrentRank)
 
     Logger.log(`TableLeaderboardButton::animateLeaderboardButton - inTopRanking: ${inTopRanking}, inPlaidPlace:${inPlaidPlace} showChangeInRankAnimation: ${showChangeInRankAnimation}, lbCurrentRank:${lbCurrentRank}, previousRank: ${previousRank.current}, paidPlaces: ${leaderboardData?.paidPlaces}`)
-    const checkButtonAnimationTiming = tableButtonAnimationTimestamp.current + (store.AppStaticConfigStore.leaderboardConfig?.lbButtonAnimationTime || 60000) < Date.now()
+    const checkButtonAnimationTiming = canRunAnimation()
 
     if (checkButtonAnimationTiming) {
       if (inTopRanking) {

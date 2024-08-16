@@ -1,10 +1,10 @@
-import { useNavigation } from '@react-navigation/native'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import  { FadeInUp, interpolate, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomReanimatedFastText, CustomReanimatedShadowedView, CustomTouchableOpacity, Icon } from '@components'
-import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap, transformDateTime } from '@utils'
+import { DATE_FORMAT, Device, formatDate, TRACK_EVENTS, trackEventCleverTap, transformDateTime } from '@utils'
 import { LeaderboardGameFormat, LeaderboardGameType, LOBBY_ID, TOURNEY_TYPE } from '@constants'
 import { StoreRef, useStores } from '@models'
 import { translate } from '@translate'
@@ -80,22 +80,33 @@ const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: Lead
 
   const animatedValue = useSharedValue(1)
 
-  const animatedTimingStyle = useAnimatedStyle(()=>{
+  const intervalText = useMemo(() => {
+    const roundOffInterval = Math.ceil(intervalInMins/ 10) * 10
+    if (roundOffInterval >= 120) {
+      const minutes = roundOffInterval % 60
+      const hours = Math.floor(roundOffInterval / 60)
+      return `${hours} hrs ${minutes ? `${minutes} mins` : ''}`
+    }
+    return `${roundOffInterval} mins`
+  }, [intervalInMins])
+
+  const timerText = isIntervalVisible
+    ? ` Runs in every ${intervalText}`
+    : ` ${transformDateTime(startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)} : ${transformDateTime(endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)}`
+
+
+  const animatedTimingStyle = useAnimatedStyle(() => {
     return {
-      width: interpolate(animatedValue.value, [0, 1], [0, isIntervalVisible ? 100 : 60] ),
+      width: interpolate(animatedValue.value, [0, 1], [0, isIntervalVisible ? 100 + Math.max(intervalText.length - 7, 0) * 5 : 60] ),
     }
   },[isIntervalVisible])
 
   const startAnimation = useRef((reverse = true) => {
-
     if(!reverse) setIntervalVisible((value) => !value)
-
     animatedValue.value = withDelay(reverse ? 2000 : 100, withTiming(reverse ? 0 : 1, { duration: 1000 },(finished) => {
       finished && runOnJS(startAnimation)(!reverse)
     }))
-
   }).current
-
 
   useEffect(() => {
     startAnimation()
@@ -104,16 +115,10 @@ const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: Lead
     }
   }, [])
 
-
-  const timerText = isIntervalVisible
-    ? ` Runs in every ${intervalInMins} mins`
-    : ` ${transformDateTime(startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)} : ${transformDateTime(endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)}`
   return (
     <View style={styles.LeaderboardTimerContainer}>
       <Icon name={'watch'} size={10}/>
-      <View>
-        <CustomReanimatedFastText style={[styles.TimeText, animatedTimingStyle]} numberOfLines={1} ellipsizeMode={'clip'}>{timerText}</CustomReanimatedFastText>
-      </View>
+      <CustomReanimatedFastText style={[styles.TimeText, animatedTimingStyle]} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{timerText}</CustomReanimatedFastText>
     </View>
   )
 }

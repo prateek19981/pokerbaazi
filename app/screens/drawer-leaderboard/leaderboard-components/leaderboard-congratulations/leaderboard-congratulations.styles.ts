@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     marginTop: Device.horizontalScreenScale(20),
     marginRight: Device.horizontalScreenScale(16),
-    textTransform: 'capitalize',
+    textTransform: 'uppercase',
     textAlign: 'right',
     width: '50%'
   } as TextStyle,

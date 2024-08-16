@@ -1,10 +1,10 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { ICarouselInstance } from 'react-native-reanimated-carousel/src/types.ts'
+import { ICarouselInstance } from 'react-native-reanimated-carousel/src/types'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar, ReanimatedCarousel } from '@components'
-import { addCommasToNumber,convertNumberToCommasKLC, Device } from '@utils'
+import { addCommasToNumber, Device, formatBlinds } from '@utils'
 import { getImage } from '@assets'
 import { useStores } from '@models'
 
@@ -55,9 +55,7 @@ const LeaderboardCongratulationsItem = observer((props: { leaderboardData: Objec
 
   const config = CONGRATULATIONS_CONFIG[rank] || CONGRATULATIONS_CONFIG[0]
 
-  const headerText = useMemo(() => {
-    return `${stake || ''}` + (blinds ? `(${blinds?.map((blind: any)=> `${convertNumberToCommasKLC(blind.smallBlind)}/${convertNumberToCommasKLC(blind.bigBlind)}`).join(', ')})` : '')
-  }, [stake, blinds])
+  const headerText = useMemo(() => `${stake || ''}` + (blinds ? `(${formatBlinds(blinds)})` : ''), [stake, blinds])
 
   return (
     <View style={styles.ModalContainer}>

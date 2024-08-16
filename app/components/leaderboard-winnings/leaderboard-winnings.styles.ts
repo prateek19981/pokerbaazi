@@ -49,7 +49,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.white,
     marginLeft: 4,
-    flex: 1
+    flex: 1,
+    textTransform: 'uppercase',
   } as TextStyle,
 
   FlexRow: {

@@ -1,6 +1,6 @@
 import cardType from 'credit-card-type'
 import { PaymentMethodSections } from '@constants'
-import { RNShare } from '@utils'
+import { RNShare } from './index.ts'
 import RNFileSystem from 'react-native-fs'
 import { Device } from '@baazi-games/rn-utils-device'
 import { SVGS } from '@assets'
@@ -135,7 +135,7 @@ const getFilePath = (fileName: string, toCache?: boolean) => {
   return `${basePath}/${fileName}`
 }
 
-const downloadInvoice = async (fromUrl: string, toFile?: string, progressCallback?: FunctionType) => {
+const downloadInvoice = async (fromUrl: string, toFile: string, progressCallback?: FunctionType) => {
   try {
     const result = await RNFileSystem.downloadFile({
       fromUrl,
