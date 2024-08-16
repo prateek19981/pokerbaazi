@@ -78,7 +78,7 @@ const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): I
 
   specialHighlightTournamentIds.forEach(tourneyId => {
     const tournament = relevantTournaments.find(tourney => tourney.tournamentId === tourneyId)
-    if (tournament) {
+    if (tournament && parseInt(tournament.startTime) > Date.now()) {
       result.tournaments.push(tournament)
     }
   })

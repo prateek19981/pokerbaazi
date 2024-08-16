@@ -190,6 +190,24 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const getSectionWithHighlight = useRef((tourneyList: any[] = [], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: TITLE) => {
+    const heading: any[] = []
+    if (tourneyList.length) {
+      heading.push({ itemType })
+    }
+    let sectionItems: any[] = [...heading, ...tourneyList]
+    if (isShowHighlight) {
+      if (tournamentHighlightsConfig?.alignPosition === -1) {
+        sectionItems = [{ itemType: TITLE.HIGHLIGHTS }, ...heading, ...tourneyList]
+      } else if (tournamentHighlightsConfig?.alignPosition === 0) {
+        sectionItems = [...heading, { itemType: TITLE.HIGHLIGHTS }, ...tourneyList]
+      } else {
+        sectionItems = [...heading, ...tourneyList, { itemType: TITLE.HIGHLIGHTS }]
+      }
+    }
+    return sectionItems
+  }).current
+
   const data = useMemo(() => {
     if (onlyCompleted) {
       const finished: any[] = []
@@ -231,29 +249,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const { sitAndGoConfig, tournamentHighlightsConfig } = store.AppStaticConfigStore || {}
 
-    if (showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights && (!lateReg.length || !tournamentHighlightsConfig?.position)) {
-      mergedData.push({ itemType: TITLE.HIGHLIGHTS })
-    }
+    const isShowHighlight = showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights
 
-    if (lateReg.length) {
-      if (showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights && tournamentHighlightsConfig?.position) {
-        const highlightIndex = tournamentHighlightsConfig?.position - 1
-        lateReg.splice(highlightIndex === -1 ? 0 : highlightIndex, 0, { itemType: TITLE.HIGHLIGHTS })
-      }
-      mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
-    }
+    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === "LATE_REG", tournamentHighlightsConfig, TITLE.LATE_REG))
 
-    if (startingNext.length) {
-      mergedData.push(...[{ itemType: TITLE.STARTING_NEXT }, ...startingNext])
-    }
+    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTING_NEXT", tournamentHighlightsConfig, TITLE.STARTING_NEXT))
 
-    if (startingLater.length) {
-      mergedData.push(...[{ itemType: TITLE.STARTING_LATER }, ...startingLater])
-    }
+    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTING_LATER", tournamentHighlightsConfig, TITLE.STARTING_LATER))
 
-    if (finished.length) {
-      mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
-    }
+    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === "FINISHED", tournamentHighlightsConfig, TITLE.FINISHED))
 
     if (tourneyList?.length) {
       if (
@@ -329,9 +333,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (!store.AppStaticConfigStore?.playStoreHideDetails && banners?.length) {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? (
         <View style={styles.HeaderContainer}>
-          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
+          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid} />
         </View>
-      ) : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid}/>
+      ) : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid} />
     } else {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }
