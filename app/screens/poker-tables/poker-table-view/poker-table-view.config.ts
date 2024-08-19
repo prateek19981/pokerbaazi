@@ -65,6 +65,7 @@ export const DURATION_BLOCKS = {
   USER_CHIPS_BET: 150,
   USER_CHIPS_COLLECTION: 650,
   USER_CHIPS_BUMP: 150,
+  USER_CHIPS_RETURN: 700,
 
   BANK_CHIPS_UPDATE: 100,
   BANK_CHIPS_SHOW: 200,
@@ -144,6 +145,8 @@ export const Z_INDEX_BLOCKS = {
   TIMING_SPINNER: 5,
 
   PLAYER: 4,
+
+  RETURN_CHIPS: 5,
 
   WINNER_LOTTIE_BUTTON: 5,
 
@@ -244,17 +247,17 @@ export const Z_INDEX_MODALS = {
 
   TABLE_LOGS: 21,
 
-  WINNER_CONGRATS_POPUP: 22,
+  WINNER_CONGRATS_POPUP: 22
 
-}
-
-export const SPEED_BLOCKS = {
-  THROWING_OBJECT: 0.5
 }
 
 export type DURATION_TYPE = typeof DURATION_BLOCKS
 
-const EVENTS_EXPIRY = {
+interface IEventsExpiry {
+  [event: string]: number
+}
+
+const EVENTS_EXPIRY: IEventsExpiry = {
 
   'table-spinner-timing-show': 0,
   'table-spinner-timing-hide': DURATION_BLOCKS.TIMING_HIDE,
@@ -288,16 +291,16 @@ const EVENTS_EXPIRY = {
   'table-shift-seats': DURATION_BLOCKS.SHIFT_SEATS,
   'table-winner-show': DURATION_BLOCKS.WINNER_PARTICLES,
   'table-chat-bubble-show': DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
-  'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW,
+  'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW
 
 }
 
-export const getEventExpiry = (event) => {
+export const getEventExpiry = (event: ObjectType): number => {
 
   if (event.type === 'table-spinner-timing-show') {
     return (event.params.spinnerInfo.timerTime + 1) * 1000
   } else {
-    return EVENTS_EXPIRY[event.type]
+    return EVENTS_EXPIRY[event.type] ? EVENTS_EXPIRY[event.type] : 0
   }
 
 }

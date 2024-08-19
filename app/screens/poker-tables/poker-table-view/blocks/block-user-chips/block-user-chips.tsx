@@ -1,32 +1,33 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
-
-import { Device, images } from '@utils'
 import { CustomFastText, CustomImage } from '@components'
 
-import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { Device, images } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { View } from 'react-native'
 import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 
 import { styles } from './block-user-chips.style'
+import { ReturnChips, ReturnChipsRef } from './components'
 
 export interface BlockUserChipRef {
   setAmount: (amount: string) => void
 }
 
 export interface BlockUserChipProps {
-  ref?: Ref<BlockUserChipRef>,
-  point: AnimatedPoint,
-  blocksNotInitialized: SharedValue<boolean>,
+  ref?: Ref<BlockUserChipRef>
+  point: AnimatedPoint
+  blocksNotInitialized: SharedValue<boolean>
 }
 
-const chipImageSource = images['image_chip_default']
+const chipImageSource = images.image_chip_default
 const InitialBankData = {
   bankAmount: '',
   isBB: false
 }
 
-export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwardRef((props, ref: Ref<BlockUserChipRef>) => {
+export const BlockUserChip = forwardRef((props: BlockUserChipProps, ref: Ref<BlockUserChipRef>) => {
   const { point, blocksNotInitialized } = props
 
   const [bank, setBank] = useState(InitialBankData)
@@ -36,20 +37,18 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   const seatShiftTimeline = point.seatShiftTimeline
 
   const containerStyle = useAnimatedStyle(() => {
-
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
     const translateX = coords.translateX
     const translateY = coords.translateY
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      transform: [
-        { translateX },
-        { translateY },
-      ],
-    } : {
-      translateX,
-      translateY,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        transform: [{ translateX }, { translateY }]
+      }
+      : {
+        translateX,
+        translateY
+      }
   })
 
   const setAmount = useRef((amount: string) => {
@@ -65,8 +64,8 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   return (
     <Reanimated.View style={[styles.Container, containerStyle]}>
-      {
-        bank.bankAmount ? (
+      {bank.bankAmount
+        ? (
           <View style={styles.ContentContainer}>
             <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} contentFit={'contain'} />
             <CustomFastText style={styles.Amount}>
@@ -74,9 +73,8 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
               {bank.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
             </CustomFastText>
           </View>
-        ) : null
-      }
-
+        )
+        : null}
     </Reanimated.View>
   )
 })
@@ -90,40 +88,62 @@ export interface BlockUserChipsRef {
   betChips: (seats: Seat[]) => void
   collectChips: () => void
   reset: () => void
+  returnChips: (returnChipsSeatId: number, animate?: boolean) => void
 }
 
 export interface BlockUserChipsProps {
   ref?: Ref<BlockUserChipsRef>
-  points: PlayerPoints,
-  blocksNotInitialized: SharedValue<boolean>,
+  points: PlayerPoints
+  blocksNotInitialized: SharedValue<boolean>
 }
 
-export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forwardRef((props, ref: Ref<BlockUserChipsRef>) => {
+export const BlockUserChips = forwardRef((props: BlockUserChipsProps, ref: Ref<BlockUserChipsRef>) => {
   const { points, blocksNotInitialized } = props
 
-  const chipsRefs = useRef<BlockUserChipRef[]>([])
+  const chipsRefs = useRef<Array<BlockUserChipRef | null>>([])
+  const returnChipsRef = useRef<ReturnChipsRef>(null)
 
-  const reset = useRef(() => {
-    chipsRefs.current?.forEach(chipRef => chipRef?.setAmount(''))
+  const resetChips = useRef(() => {
+    chipsRefs.current?.forEach((chipRef) => chipRef?.setAmount(''))
   }).current
 
-  const betChips = useRef((chips = []) => {
+  const resetReturnChips = useRef(() => {
+    returnChipsRef.current?.reset()
+  }).current
+
+  const betChips = useRef((chips: Seat[] = []) => {
     if (!chips?.length) return
     chips.forEach(({ seatId, amount }) => chipsRefs.current[seatId]?.setAmount(amount))
   }).current
 
-  useImperativeHandle(ref, () => ({ betChips, collectChips: reset, reset }))
+  const returnChips = useRef((returnChipsSeatId: number, animate = true) => {
+    if (animate && returnChipsSeatId >= 0) {
+      returnChipsRef.current?.returnChips(returnChipsSeatId)
+    }
+  }).current
 
-  const components = points.chips.map((point, index) => {
-    return (
-      <BlockUserChip
-        key={`block-bet-chip-${index}`}
-        point={point}
-        ref={(ref) => { chipsRefs.current[index] = ref }}
-        blocksNotInitialized={blocksNotInitialized}
-      />
-    )
-  })
+  const reset = useRef(() => {
+    resetChips()
+    resetReturnChips()
+  }).current
 
-  return (<>{components}</>)
+  useImperativeHandle(ref, () => ({ betChips, collectChips: resetChips, reset, returnChips }))
+
+  const components = points.chips.map((point, index) => (
+    <BlockUserChip
+      key={`block-bet-chip-${index}`}
+      point={point}
+      ref={(blockUserChipRef) => {
+        chipsRefs.current[index] = blockUserChipRef
+      }}
+      blocksNotInitialized={blocksNotInitialized}
+    />
+  ))
+
+  return (
+    <>
+      {components}
+      <ReturnChips ref={returnChipsRef} points={points} />
+    </>
+  )
 })

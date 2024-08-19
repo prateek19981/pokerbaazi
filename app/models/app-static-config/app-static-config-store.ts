@@ -499,6 +499,12 @@ export const AppStaticConfigModel = types
     },
     get socialMedia(): ObjectType[] {
       return self.socialMediaConfig
+    },
+    get isReturnChipsAnimationEnabled(): boolean {
+      return self.gameTableConfig?.returnChipsAnimationConfig?.isEnabled
+    },
+    get returnChipsAnimationDuration(): number {
+      return Number(self.gameTableConfig?.returnChipsAnimationConfig?.animationDuration || 0) || 0
     }
   }))
   .actions((self) => ({

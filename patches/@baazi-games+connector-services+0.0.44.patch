@@ -1,0 +1,62 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index 8475361..242e095 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -33,6 +33,7 @@ import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
+ import seatInfo from './methods/game-table/table-seat-info'
+ import seatAction from './methods/game-table/table-seat-action'
+ import potInfo from './methods/game-table/table-pot-info'
++import returnChips from './methods/game-table/table-return-chips'
+ import gameStart from './methods/game-table/table-start-game-details'
+ import userTurn from './methods/game-table/table-user-turn'
+ import dealerCards from './methods/game-table/table-dealer-cards-details'
+@@ -490,6 +491,7 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.SEAT_INFO]: seatInfo,
+       [TABLE_EVENT.SEAT]: seatAction,
+       [TABLE_EVENT.POT_INFO]: potInfo,
++      [TABLE_EVENT.RETURN_CHIPS]: returnChips,
+       [TABLE_EVENT.AUTO_POST_BB]: autoPostBB,
+       [TABLE_EVENT.RABBIT]: rabbitRunCards,
+       [TABLE_EVENT.GAME_START]: gameStart,
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts
+new file mode 100644
+index 0000000..3492b6f
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-return-chips.ts
+@@ -0,0 +1,24 @@
++import { TABLE_EVENT } from '../sfs-connector-methods'
++import { RoomHandler } from '../../connector'
++
++/**
++ * processes the information of the return chips message and throws relevant events with data in desired format
++ * @param this RoomHandler
++ * @param response any
++ */
++function processReturnChips(this: RoomHandler, response: any) {
++  const chipsToReturn = this.parseFloat(response?.chipsToReturn || 0)
++  const seatId = this.parseInt(response?.seatId || 0) - 1
++  if (chipsToReturn > 0 && seatId >= 0) {
++    this.fireAnimationEvent('table-move-chips-return-chips', { returnChipsSeatId: seatId, timestamp: response.timestamp })
++  }
++}
++
++export default {
++  responseHandlers: [
++    {
++      triggerAction: TABLE_EVENT.RETURN_CHIPS,
++      processMethod: processReturnChips,
++    },
++  ],
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+index 495928a..c0dab5d 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+@@ -27,6 +27,7 @@ export enum TABLE_EVENT {
+   GAME_INIT = 'game.game_init',
+   SEAT_INFO = 'game.seatInfo',
+   POT_INFO = 'game.potInfo',
++  RETURN_CHIPS = 'game.return_chips',
+   SEAT = 'game.seat',
+   GAME_START = 'game.game_start',
+   HOLE_CARDS = 'game.hole_cards',

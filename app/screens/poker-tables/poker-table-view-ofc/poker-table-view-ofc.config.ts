@@ -114,7 +114,7 @@ export const DURATION_BLOCKS = {
 
   STRADDLE_IDLE_TIMEOUT: 3500,
 
-  OFC_REWARDS_SHOW: 5000,
+  OFC_REWARDS_SHOW: 5000
 }
 
 export const Z_INDEX_BLOCKS = {
@@ -176,7 +176,7 @@ export const Z_INDEX_BLOCKS = {
 
   CARD_TRACKER: 30,
 
-  CARD_TRACKER_MINI: 31,
+  CARD_TRACKER_MINI: 31
 }
 
 export const Z_INDEX_MODALS = {
@@ -240,55 +240,7 @@ export const Z_INDEX_MODALS = {
 
   TABLE_LOGS: 21,
 
-  WINNER_CONGRATS_POPUP: 22,
-}
-
-export const SPEED_BLOCKS = {
-  THROWING_OBJECT: 0.5,
+  WINNER_CONGRATS_POPUP: 22
 }
 
 export type DURATION_TYPE = typeof DURATION_BLOCKS
-
-const EVENTS_EXPIRY = {
-  'table-spinner-timing-show': 0,
-  'table-spinner-timing-hide': DURATION_BLOCKS.TIMING_HIDE,
-
-  'table-dealer-show': DURATION_BLOCKS.DEALER_SHOW,
-
-  'table-player-image-init': 0,
-  'table-player-image-show': DURATION_BLOCKS.PLAYER_IMAGE_SHOW,
-  'table-player-image-status': DURATION_BLOCKS.PLAYER_IMAGE_STATUS,
-  'table-player-image-hide': DURATION_BLOCKS.PLAYER_IMAGE_HIDE,
-
-  'table-player-badge-init': 0,
-  'table-player-badge-show': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
-  'table-player-badge-status': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
-  'table-player-badge-balance': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
-  'table-player-badge-hide': DURATION_BLOCKS.PLAYER_BADGE_HIDE,
-
-  'table-move-chips-bet-chips': DURATION_BLOCKS.USER_CHIPS_BET,
-  'table-move-chips-win-chips': DURATION_BLOCKS.BANK_CHIPS_WIN_MERGE + DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE,
-  'table-move-chips-collect-chips': DURATION_BLOCKS.USER_CHIPS_COLLECTION,
-  'table-move-chips-update-pot-amounts': DURATION_BLOCKS.BANK_CHIPS_SHOW,
-
-  'table-deal-cards-open-cards': DURATION_BLOCKS.DEAL_CARDS_OPEN,
-  'table-deal-cards-deal-cards': DURATION_BLOCKS.DEAL_CARDS_DEALING,
-  'table-deal-cards-remove-cards': DURATION_BLOCKS.DEAL_CARDS_REMOVE,
-
-  'table-rabbit-show': DURATION_BLOCKS.RABBIT_RUN_CARDS,
-  'table-open-cards-open': DURATION_BLOCKS.OPEN_CARDS_TURN_FLIP,
-  'table-open-cards-highlight': 0,
-
-  'table-shift-seats': DURATION_BLOCKS.SHIFT_SEATS,
-  'table-winner-show': DURATION_BLOCKS.WINNER_ANIMATION_DURATION,
-  'table-chat-bubble-show': DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
-  'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW,
-}
-
-export const getEventExpiry = (event) => {
-  if (event.type === 'table-spinner-timing-show') {
-    return (event.params.spinnerInfo.timerTime + 1) * 1000
-  } else {
-    return EVENTS_EXPIRY[event.type]
-  }
-}

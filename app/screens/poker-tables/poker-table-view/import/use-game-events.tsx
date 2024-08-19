@@ -189,7 +189,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const statusClean = (roundResp = false, flipResp = false) => {
 
     const players = blocks.player?.current?.getAll()
-    if (!players || !players.length) {
+    if (!players?.length) {
       return
     }
 
@@ -407,10 +407,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
             if (!isFinalGame && !tableThemeId) {
               // Updating Desk image
-              sharedComponents.desk.current[table.roomId] && sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[deskType] })
+              sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[deskType] })
 
               // Updating Background image
-              sharedComponents.background.current[table.roomId] && sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
+              sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
             }
 
             // Updating table and deal cards front and back
@@ -972,6 +972,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-move-chips-collect-chips') {
         blocks.userChips?.current?.collectChips()
         chipsRef.current = []
+      } else if (event === 'table-move-chips-return-chips') {
+        if (store.AppStaticConfigStore.isReturnChipsAnimationEnabled) {
+          const { returnChipsSeatId } = params
+          if (returnChipsSeatId >= 0) {
+            blocks.userChips?.current?.returnChips(returnChipsSeatId, shouldAnimate)
+          }
+        }
       } else if (event === 'table-move-chips-update-pot-amounts') {
         potsRef.current = [...(params?.gamePots) || [], ...(params?.gamePotsRit || [])]
         const pots = getPots(params?.gamePots || [], params?.gamePotsRit || [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
@@ -1149,7 +1156,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-win-type-show') {
         params.winTypeInfo.forEach((user) => {
           const player = blocks.player?.current?.getByIndex(user.seatId)
-          if (!player || !player?.getVisibility()) {
+          if (!player?.getVisibility()) {
             return
           }
           player.handStrength([user.winType, user.winTypeRIT])

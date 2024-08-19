@@ -95,5 +95,9 @@ export const gameTableConfig = {
   splashThePotConfigs: {
     isSplashEnabled: true,
     splashThePotMaxInfoSheetCount: 3
+  },
+  returnChipsAnimationConfig: {
+    isEnabled: false,
+    animationDuration: 700
   }
 }
