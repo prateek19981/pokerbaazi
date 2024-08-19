@@ -5,11 +5,11 @@ import { colors, fonts } from '@theme'
 import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
 const RANK_RING_SIZE = 49 * Device.tableScale
-const BUTTON_SIDE_MARGIN = 4 * Device.tableScale
-export const TABLE_LEADERBOARD_BUTTON_SIZE = 40 * Device.tableScale
+const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
+export const TABLE_LEADERBOARD_BUTTON_SIZE = 42 * Device.tableScale
 export const UP_DOWN_ARROW_HEIGHT = 150 * Device.tableScale
 export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
-export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (13 * Device.tableScale)
+export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (11 * Device.tableScale)
 
 export const styles = StyleSheet.create({
 
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
 
   LeaderboardIcon: {
     position: 'absolute',
-    bottom: 8 * Device.tableScale,
+    bottom: 9 * Device.tableScale,
   } as ViewStyle,
 
   RankPodium: {
@@ -140,12 +140,12 @@ export const styles = StyleSheet.create({
 
   RankBackgroundContainer: {
     position: 'absolute',
-    top: 26 * Device.tableScale,
+    top: 27 * Device.tableScale,
     zIndex: 5,
   } as ViewStyle,
 
   RankBackground: {
-    height: 24 * Device.tableScale,
+    height: 23 * Device.tableScale,
     width: 35 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',

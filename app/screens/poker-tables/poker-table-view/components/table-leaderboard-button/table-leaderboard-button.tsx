@@ -701,7 +701,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }, [])
 
   return (
-    <CustomTouchableOpacity style={[styles.TableLeaderboardButton, { right: 5 * Device.tableScale }]} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
+    <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
 
       <Reanimated.View style={[styles.LeaderboardEmptyContainer, animatedEmptyButton]}>
         <CustomImage source={images['image_table_leaderboard_empty']} style={styles.LeaderboardEmptyIcon} resizeMode={'contain'} />
@@ -712,7 +712,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
           <CircularProgress
             ref={circleRef}
             size={Math.round(TABLE_LEADERBOARD_BUTTON_SIZE / 2)}
-            width={2.5}
+            width={2}
             maxValue={100}
             tintColor={progressRingColor}
             backgroundColor={colors.palette.black18}
