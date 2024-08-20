@@ -69,9 +69,9 @@ const appStateActions = (self: any) => ({
   updateAppSessionCount: flow(function* () {
     const date = Date.now()
     try {
-      if (self.firebaseUserData?.appSessionCount) {
-        self.appSessionCount = self.firebaseUserData.appSessionCount
-        CleverTap.profileSet({ sessionCount: self.firebaseUserData.appSessionCount })
+      if (self.userFirestoreData?.appSessionCount) {
+        self.appSessionCount = self.userFirestoreData.appSessionCount
+        CleverTap.profileSet({ sessionCount: self.userFirestoreData.appSessionCount })
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateAppSessionCount - error: ${error}`)
@@ -100,8 +100,8 @@ const appStateActions = (self: any) => ({
 
   updateAoFBuyInCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.aofBuyInCount > 0) {
-        self.aofBuyInCount = self.firebaseUserData.aofBuyInCount
+      if (self.userFirestoreData?.aofBuyInCount > 0) {
+        self.aofBuyInCount = self.userFirestoreData.aofBuyInCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateAoFBuyInCount - error: ${error}`)
@@ -124,8 +124,8 @@ const appStateActions = (self: any) => ({
 
   updateChipsOffloadInfoPopUpCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.chipsOffloadInfoPopUpCount > 0) {
-        self.chipsOffloadInfoPopUpCount = self.firebaseUserData.chipsOffloadInfoPopUpCount
+      if (self.userFirestoreData?.chipsOffloadInfoPopUpCount > 0) {
+        self.chipsOffloadInfoPopUpCount = self.userFirestoreData.chipsOffloadInfoPopUpCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoPopUpCount - error: ${error}`)
@@ -148,8 +148,8 @@ const appStateActions = (self: any) => ({
 
   updateOFCTipEnterFantasyCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.ofcTipEnterFantasyCount > 0) {
-        self.ofcTipEnterFantasyCount = self.firebaseUserData.ofcTipEnterFantasyCount
+      if (self.userFirestoreData?.ofcTipEnterFantasyCount > 0) {
+        self.ofcTipEnterFantasyCount = self.userFirestoreData.ofcTipEnterFantasyCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
@@ -172,8 +172,8 @@ const appStateActions = (self: any) => ({
 
   updateOFCTipReFantasyCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.ofcTipReFantasyCount > 0) {
-        self.ofcTipReFantasyCount = self.firebaseUserData.ofcTipReFantasyCount
+      if (self.userFirestoreData?.ofcTipReFantasyCount > 0) {
+        self.ofcTipReFantasyCount = self.userFirestoreData.ofcTipReFantasyCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
@@ -196,8 +196,8 @@ const appStateActions = (self: any) => ({
 
   updateOFCTipGameTypeCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.ofcTipGameTypeCount > 0) {
-        self.ofcTipGameTypeCount = self.firebaseUserData.ofcTipGameTypeCount
+      if (self.userFirestoreData?.ofcTipGameTypeCount > 0) {
+        self.ofcTipGameTypeCount = self.userFirestoreData.ofcTipGameTypeCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateOFCTipGameTypeCount - error: ${error}`)
@@ -220,8 +220,8 @@ const appStateActions = (self: any) => ({
 
   updateChipsOffloadInfoTooltipCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.chipsOffloadInfoTooltipCount > 0) {
-        self.chipsOffloadInfoTooltipCount = self.firebaseUserData.chipsOffloadInfoTooltipCount
+      if (self.userFirestoreData?.chipsOffloadInfoTooltipCount > 0) {
+        self.chipsOffloadInfoTooltipCount = self.userFirestoreData.chipsOffloadInfoTooltipCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoTooltipCount - error: ${error}`)
@@ -244,8 +244,8 @@ const appStateActions = (self: any) => ({
 
   updateOFCTipAutomaticPlacementCount: flow(function* () {
     try {
-      if (self.firebaseUserData?.ofcTipAutomaticPlacementCount > 0) {
-        self.ofcTipAutomaticPlacementCount = self.firebaseUserData.ofcTipAutomaticPlacementCount
+      if (self.userFirestoreData?.ofcTipAutomaticPlacementCount > 0) {
+        self.ofcTipAutomaticPlacementCount = self.userFirestoreData.ofcTipAutomaticPlacementCount
       }
     } catch (error) {
       ErrorHandler.log(`AppStateStore::updateOFCTipAutomaticPlacementCount - error: ${error}`)
