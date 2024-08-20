@@ -4,10 +4,9 @@ import {
   InitialOFPStatsData,
   InitialStatsData,
   NoteColorTags,
-  NoteData,
-  ScreenId,
+  ScreenId
 } from '../poker-modal-user-info/poker-modal-user-info.props'
-import { GAME_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import {
   getOFPStatsKey,
   getPokerStatsKey,
@@ -15,19 +14,17 @@ import {
   ShotsGameStatsInterface,
   ShotsGameStatsUserData,
   ShotsOFPGameStatsInterface,
-  ShotsOFPGameStatsUserData,
+  ShotsOFPGameStatsUserData
 } from '@services'
 import { CareerStatsInterface, CareerStatsType, DefaultCareerData, StoreRef, UserCareerStatsData } from '@models'
 
 export const PokerModalUserInfoUtils = {
 
-  getShotsGameType: (isTourney, isZoom, isAllInFold): SHOTS_GAME_STATS_GAME_TYPE => {
-    return isTourney
-      ? SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT
-      : isZoom
-        ? SHOTS_GAME_STATS_GAME_TYPE.ZOOM_GAME
-        : isAllInFold ? SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD : SHOTS_GAME_STATS_GAME_TYPE.CASH
-  },
+  getShotsGameType: (isTourney, isZoom, isAllInFold): SHOTS_GAME_STATS_GAME_TYPE => isTourney
+    ? SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT
+    : isZoom
+      ? SHOTS_GAME_STATS_GAME_TYPE.ZOOM_GAME
+      : isAllInFold ? SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD : SHOTS_GAME_STATS_GAME_TYPE.CASH,
 
   getShotsGameStats: async (userIds: Array<number>, miniGameTypeIds: Array<number>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, period: number = 7): Promise<ShotsGameStatsInterface> => {
 
@@ -95,46 +92,16 @@ export const PokerModalUserInfoUtils = {
     const data = badBeatSummaryData?.[userIds[0]] || {}
 
     return {
-      showdownHands: data ? data['showdownHands'] || 0 : 0,
-      badBeatsReceived: data ? data['badBeatsReceived'] || 0 : 0,
-      badBeatsGiven: data ? data['badBeatsGiven'] || 0 : 0,
-      runMeterValue: data ? data['runMeterValue'] || 0 : 1,
-      showAnimation: true,
+      showdownHands: data ? data.showdownHands || 0 : 0,
+      badBeatsReceived: data ? data.badBeatsReceived || 0 : 0,
+      badBeatsGiven: data ? data.badBeatsGiven || 0 : 0,
+      runMeterValue: data ? data.runMeterValue || 0 : 1,
+      showAnimation: true
     } as BadBeatSummaryData
   },
 
-  getNotes: (table, username, userId): NoteData => {
-    const gameState = table?.c?.gameState
-    const userInfo = table?.newGameEngine ? username : userId
-    const note = gameState?.playerUserNotes ? gameState?.playerUserNotes[userInfo] : {}
-    const { message = '', color = NoteColorTags[0] } = note || {}
-    return {
-      note: message,
-      activeColorIndex: color ? NoteColorTags.findIndex(cl => color === cl) : 0
-    }
-  },
-
-  saveNotes: async (table, seatId, newGameEngine, oldNote, oldColorIndex, note: string, color: string, toasterStore, username, userId, pokerTableStore): Promise<boolean> => {
-    if (table) {
-      const userInfo = newGameEngine ? username : userId
-      const userNote = note === null ? oldNote : note
-      const selectedColor = oldColorIndex ? NoteColorTags[oldColorIndex] : ''
-      const noteColor = color === null ? selectedColor : color
-      const response = await table?.c?.updatePlayerNotes(userInfo, userNote, noteColor)
-      if (response?.success) {
-        return true
-      }
-    }
-    toasterStore.showSnackbar({
-      id: ScreenId,
-      status: SNACKBAR_STATUS.ERROR,
-      error: 'pokerTable.playerNotesUpdateFail'
-    }, { priority: ToasterPriority.HIGH })
-    return false
-  },
-
-  getPlayerNotes: async (userIds: number[], pokerTableStore: any, gameType: GAME_TYPE): Promise<any> => {
-    const response = await pokerTableStore.getPlayerNotes(userIds, gameType)
+  getPlayerNotes: async (userIds: number[]): Promise<any> => {
+    const response = await StoreRef.store.PokerTables.getPlayerNotes(userIds)
     const result = {}
     Object.keys(response)?.forEach((userId: string) => {
       const { note = '', color = NoteColorTags[0] } = response[userId] || {}
@@ -146,11 +113,11 @@ export const PokerModalUserInfoUtils = {
     return result
   },
 
-  savePlayerNotes: async (oldNote: string, oldColorIndex: number, note: string, color: string, toasterStore: any, userId: number, pokerTableStore: any): Promise<boolean> => {
+  savePlayerNotes: async (oldNote: string, oldColorIndex: number, note: string, color: string, toasterStore: any, userId: number): Promise<boolean> => {
     const userNote = note === null ? oldNote : note
     const selectedColor = oldColorIndex ? NoteColorTags[oldColorIndex] : ''
     const noteColor = color === null ? selectedColor : color
-    const response = await pokerTableStore.updatePlayerNotes(userId, userNote, noteColor)
+    const response = await StoreRef.store.PokerTables.updatePlayerNotes(userId, userNote, noteColor)
     if (response?.success) {
       return true
     }
@@ -160,5 +127,5 @@ export const PokerModalUserInfoUtils = {
       error: 'pokerTable.playerNotesUpdateFail'
     }, { priority: ToasterPriority.HIGH })
     return false
-  },
+  }
 }

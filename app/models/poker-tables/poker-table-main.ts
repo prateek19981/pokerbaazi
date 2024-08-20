@@ -13,13 +13,13 @@ import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 
-interface BetOptionValue {numerator:number, denominator:number}
+interface BetOptionValue {numerator: number; denominator: number}
 
 interface PokerTableSettingOptions {
-  buyInPreferences: { title: string, options: Array<{title: string, info: string, isSelected: boolean, checkMessage?: string, isChecked?: boolean, defaultBuyInPct?: number, autoTopUpStakeThreshold?: number, autoTopUpValue?: number}>}
-  settingOptions: Array<{title: string, isSelected?: boolean, desc?: string, values?: string[]}>
-  preFlop: Array<{ label: string, value: number, isSelected: boolean }>
-  betOptions: Array<{ label: string, value: BetOptionValue, isSelected: boolean }>
+  buyInPreferences: { title: string; options: Array<{title: string; info: string; isSelected: boolean; checkMessage?: string; isChecked?: boolean; defaultBuyInPct?: number; autoTopUpStakeThreshold?: number; autoTopUpValue?: number}>}
+  settingOptions: Array<{title: string; isSelected?: boolean; desc?: string; values?: string[]}>
+  preFlop: Array<{ label: string; value: number; isSelected: boolean }>
+  betOptions: Array<{ label: string; value: BetOptionValue; isSelected: boolean }>
 }
 
 interface PokerTableThemes {
@@ -35,8 +35,8 @@ interface PokerTableChatOptions {
 }
 
 export interface CashierBalanceResponse {
-  balance: number | undefined;
-  practiceBalance: number | undefined;
+  balance: number | undefined
+  practiceBalance: number | undefined
 }
 
 export type PokerTableType = PokerTableViewNew | PokerTableView
@@ -63,9 +63,9 @@ export enum BB_OPTIONS {
 export const initialBuyInPreferences = {
   title: 'Buy-in Preferences',
   options: [
-    { title: 'Default Buy-in', desc: 'If your buy-in setting is lower than the table\'s minimum, you will be seated with minimum buy-in', info: 'infoMessage', isSelected: false, checkMessage: 'Seat me directly on the game table as per my default buy-in preference', isChecked: false, defaultBuyInPct: 100, },
-    { title: 'Auto Top-up', desc: 'You can only top-up if your total balance meets the table minimum buy-in criteria', info: 'infoMessage', isSelected: false, autoTopUpStakeThreshold: 100, autoTopUpValue: 100, },
-  ],
+    { title: 'Default Buy-in', desc: 'If your buy-in setting is lower than the table\'s minimum, you will be seated with minimum buy-in', info: 'infoMessage', isSelected: false, checkMessage: 'Seat me directly on the game table as per my default buy-in preference', isChecked: false, defaultBuyInPct: 100 },
+    { title: 'Auto Top-up', desc: 'You can only top-up if your total balance meets the table minimum buy-in criteria', info: 'infoMessage', isSelected: false, autoTopUpStakeThreshold: 100, autoTopUpValue: 100 }
+  ]
 }
 
 export const initialListSwitchItems = [
@@ -74,26 +74,26 @@ export const initialListSwitchItems = [
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },
-  { title: 'Vibration', isSelected: true },
+  { title: 'Vibration', isSelected: true }
 ]
 
 export const initialPreFlops = [
   { label: '2X', value: 2, isSelected: true },
   { label: '3X', value: 3, isSelected: false },
-  { label: '4X', value: 4, isSelected: false },
+  { label: '4X', value: 4, isSelected: false }
 ]
 
 export const initialBetOptions = [
   { label: '1/2Pot', value: { numerator: 1, denominator: 2 }, isSelected: true },
   { label: '3/4Pot', value: { numerator: 3, denominator: 4 }, isSelected: false },
-  { label: 'Pot', value: { numerator: 1, denominator: 1 }, isSelected: false },
+  { label: 'Pot', value: { numerator: 1, denominator: 1 }, isSelected: false }
 ]
 
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
   smallBlind: types.optional(types.number, 0),
   bigBlind: types.optional(types.number, 0),
-  lobbyId: types.number,
+  lobbyId: types.number
 })
 
 const PokerTableSettingsModel = types.model({
@@ -119,7 +119,7 @@ const PokerTableSettingsModel = types.model({
     backgroundType: 'classic',
     backCardType: 'fourColor',
     frontCardType: 'fourColor'
-  }),
+  })
 })
 
 const FORMAT_BALANCE_TOASTER_DATA: SnackbarData = {
@@ -139,23 +139,23 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
   fetchAutoOpenTables: flow(function *() {
     try {
-      ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenTables`)
+      ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenTables')
       yield Environment.lobbyConnector?.getUserOpenTableList(1)
     } catch (error) {
       ErrorHandler.log(`PokerTableMain::fetchAutoOpenTables - error: ${error}`)
     }
   }),
 
-  fetchAutoOpenOFCTables: flow(function*() {
+  fetchAutoOpenOFCTables: flow(function *() {
     try {
-      ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenOFCTables`)
+      ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenOFCTables')
       yield Environment.lobbyConnectorOFC?.getUserOpenTableList(1)
     } catch (error) {
       ErrorHandler.log(`PokerTableMain::fetchAutoOpenOFCTables - error: ${error}`)
     }
   }),
 
-  joinZoomLobbies: flow(function* (userJoinedLobbies: string[]) {
+  joinZoomLobbies: flow(function *(userJoinedLobbies: string[]) {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomLobbies - userJoinedLobbies: ${JSON.stringify(userJoinedLobbies)}`)
       if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
@@ -181,7 +181,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     }
   }),
 
-  getUserJoinedRooms: flow(function* (reconnectSwitchTables: boolean = false, retryCount: number = 0) {
+  getUserJoinedRooms: flow(function *(reconnectSwitchTables: boolean = false, retryCount: number = 0) {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - userJoinedLobbies: ${reconnectSwitchTables}, retryCount:${retryCount}`)
       const response = yield Api.getUserJoinedRooms()
@@ -239,19 +239,17 @@ const pokerTableMainActions = (self: ObjectType) => ({
     }
   },
 
-  joinTable: flow(function*() {
+  joinTable: flow(function *() {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     const lobbyConnector = self.activeTable.isOFC ? Environment.lobbyConnectorOFC : Environment.lobbyConnector
     const tableInfo = yield lobbyConnector?.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
-    const sameTable = self.openTables.find((table: PokerTableType) => {
-      return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
-    })
+    const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id)))
     if (sameTable) return null
 
     if (tableInfo?.success && tableInfo?.data) {
-      let table : PokerTableView | PokerTableViewOFC
+      let table: PokerTableView | PokerTableViewOFC
 
       if (tableInfo.data.lobbyId === LOBBY_ID.OPEN_FACE) {
         table = PokerTableModelOFC.create(tableInfo.data)
@@ -267,7 +265,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return null
   }),
 
-  exitTable: flow(function*(openTable: any = null, quitTable = true) {
+  exitTable: flow(function *(openTable: any = null, quitTable = true) {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
     if (openTable) {
@@ -278,21 +276,21 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return null
   }),
 
-  removeTable: flow(function*(openTable: any = null) {
+  removeTable: function (openTable: PokerTableType | null): void {
     if (openTable) {
       // ErrorHandler.log('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
       detach(openTable)
     }
-  }),
+  },
 
-  clearNotReadyTables: function() {
+  clearNotReadyTables: function(): void {
     self.openTables.forEach((table: PokerTableType) => {
       if (!table.isReady) self.removeTable(table)
     })
   },
 
-  exitAllTables: flow(function*(quitTable = false) {
+  exitAllTables: flow(function *(quitTable = false) {
     if (self.openTables.length) {
       self.setActiveTable(null)
       if (quitTable) {
@@ -355,7 +353,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
   disconnectTablesOFC: () => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
-  },
+  }
 
 })
 
@@ -402,7 +400,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
 
   get isSwitchTableReconnecting() {
     let result = false
-    self.openTables.filter((table:PokerTableViewNew) => table.lobbyId === LOBBY_ID.ZOOM_GAME).forEach((table: PokerTableViewNew) => {
+    self.openTables.filter((table: PokerTableViewNew) => table.lobbyId === LOBBY_ID.ZOOM_GAME).forEach((table: PokerTableViewNew) => {
       result = result || table.isReconnecting
     })
     return result
@@ -491,7 +489,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.late(() => types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel, PokerTableModelOFC)))),
-  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel, PokerTableModelOFC)),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel, PokerTableModelOFC))
 }
 
 const pokerTableMainInstances = () => ({
@@ -516,18 +514,18 @@ const pokerTableModalProps = {
   rabbitTapEmoji: types.optional(types.boolean, true),
   preflopExtraTimerInfoCount: types.optional(types.number, 0),
   preflopExtraTimerSheetCount: types.optional(types.number, 0),
-  splashThePotInfoSheetCount: types.optional(types.number, 0),
+  splashThePotInfoSheetCount: types.optional(types.number, 0)
 }
 
 const pokerTableSettingsActions = (self: ObjectType) => ({
 
-  setTableSettings: flow(function*(settingOptions, buyInPreferences) {
+  setTableSettings: flow(function *(settingOptions, buyInPreferences) {
     const requiredBuyInPreferences = {
       isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
       defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
       isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
       autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
-      autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
+      autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue
     }
 
     const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
@@ -565,7 +563,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     // self.setSettingsData(false)
   }),
 
-  saveTableSettings: flow(function*(tableSettings: any) {
+  saveTableSettings: flow(function *(tableSettings: any) {
     const { buyInPreferences, settingOptions } = tableSettings
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions, buyInPreferences)
@@ -576,7 +574,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
   }),
 
-  saveTableSwitchSettings: flow(function*(settingOptions: any, buyInPreferences: any) {
+  saveTableSwitchSettings: flow(function *(settingOptions: any, buyInPreferences: any) {
     self.pokerTableSettings.currentSettings.settingOptions = settingOptions
     self.pokerTableSettings.currentSettings.buyInPreferences = buyInPreferences
     yield self.setTableSettings(settingOptions, buyInPreferences)
@@ -599,7 +597,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   setSettingsData: (data: any) => {
     const oldSettings = self.pokerTableSettings.currentSettings
     const settingOptions = [...oldSettings.settingOptions]
-    const buyInPreferences: { title: string, options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
+    const buyInPreferences: { title: string; options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
 
     if (data) {
       const { autoMuck, showHandStrength, isDefaultBuyInAllowed, defaultBuyInPct, isAutoTopUpAllowed, autoTopUpStakeThreshold, autoTopUpValue } = data
@@ -617,7 +615,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
-    self.openTables.forEach((table:PokerTableType) => {
+    self.openTables.forEach((table: PokerTableType) => {
       table.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
     })
   },
@@ -744,7 +742,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     } catch (e) {
       console.log('error', e)
     }
-  },
+  }
 })
 
 const newServerTableMainActions = (self: ObjectType) => ({
@@ -753,7 +751,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
     self.zoomLobbyName = name
   },
 
-  joinZoomLobbyServer: flow(function*(zoomLobbyAddress) {
+  joinZoomLobbyServer: flow(function *(zoomLobbyAddress) {
     const isZoomLobbyAddressSame = connectorConfig.SFS_SERVER.address === zoomLobbyAddress
     let ngeLobbyConnector: ObjectType
     if (isZoomLobbyAddressSame) {
@@ -766,11 +764,14 @@ const newServerTableMainActions = (self: ObjectType) => ({
       ngeLobbyConnector = Environment.getSfsConnector(zoomLobbyAddress)
     }
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
-    yield ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
+    yield ngeLobbyConnector.makeConnectionToServer(
+      self.rootStore.AuthStore.userNickname,
+      yield self.rootStore.AuthStore.getFirebaseIdToken()
+    )
     return ngeLobbyConnector
   }),
 
-  joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+  joinZoomLobby: flow(function *(zoomLobbyName, zoomLobbyAddress) {
     Logger.info('going to call joinZoomLobbyServer')
     const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
     Logger.info('joinZoomLobbyServer joined')
@@ -781,7 +782,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
     return { lobbyConnector, joinRoomResponse }
   }),
 
-  leaveZoomLobby: flow(function* () {
+  leaveZoomLobby: flow(function *() {
     const roomJoined = Environment.sfsConnectors[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
       yield Environment.sfsConnectors[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
@@ -789,7 +790,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
     self.setZoomLobby('', '')
   }),
 
-  joinZoomGameRequest: flow(function* (data) {
+  joinZoomGameRequest: flow(function *(data) {
     try {
       const {
         buyInAmount,
@@ -840,13 +841,13 @@ const newServerTableMainActions = (self: ObjectType) => ({
     }
   }),
 
-  joinGameRequest: flow(function* (
+  joinGameRequest: flow(function *(
     configId,
     buyInAmount: number,
     gameType: GAME_TYPE,
     bigblind?: number,
     miniGameType?: number,
-    coinType?: number,
+    coinType?: number
   ) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     const result = yield sfsConnector.joinGameRequest({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
@@ -855,12 +856,12 @@ const newServerTableMainActions = (self: ObjectType) => ({
     }
   }),
 
-  getUserBalance: flow(function* () {
+  getUserBalance: flow(function *() {
     const response: CashierBalanceResponse = yield self.rootStore.CashierStore.getCashierBalance()
     return response
   }),
 
-  joinPrivateTable: flow(function* (inviteCode) {
+  joinPrivateTable: flow(function *(inviteCode) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     const { table, error } = yield sfsConnector.joinPrivateTable(inviteCode)
     if (error?.errorCode) {
@@ -869,37 +870,28 @@ const newServerTableMainActions = (self: ObjectType) => ({
     return table
   }),
 
-  getPlayerNotes: flow(function* (userIds: number[], gameType: GAME_TYPE, force: boolean = false) {
-    const notesConfig = self.rootStore.AppStaticConfigStore.gameTableConfig?.notesConfig?.notesAPIenabled || {
-      'Ring': true,
-      'Tournament': false,
-      'Allinfold': true,
-      'Zoom': true
+  getPlayerNotes: flow(function *(userIds: number[], force: boolean = false) {
+    const filteredUserIds = force
+      ? userIds
+      : userIds.filter((userId) => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId && userId !== 0)
+    if (filteredUserIds.length) {
+      const params = { userId: filteredUserIds }
+      const response = yield Api.getPlayerNotes(params)
+      const newPlayerNotes = response?.msg?.playerNotes
+      if (newPlayerNotes) self.playerNotes = { ...self.playerNotes, ...newPlayerNotes }
     }
-    const notesAPIenabled = gameType ? notesConfig[gameType] : notesConfig[GAME_TYPE.TOURNAMENT]
-    if (!notesAPIenabled) {
-      self.openTables.forEach((table: PokerTableType) => table.c?.getPlayerNotes())
-    } else {
-      const filteredUserIds = force ? userIds : userIds.filter(userId => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId && userId !== 0)
-      if (filteredUserIds.length) {
-        const params = { userId: filteredUserIds }
-        const response = yield Api.getPlayerNotes(params)
-        const newPlayerNotes = response?.msg?.playerNotes
-        if (newPlayerNotes) self.playerNotes = { ...self.playerNotes, ...newPlayerNotes }
-      }
-    }
-    userIds.forEach(userId => {
-      self.openTables.forEach((table: PokerTableType) => table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, notesAPIenabled: true }))
+    userIds.forEach((userId) => {
+      self.openTables.forEach((table: PokerTableType) =>
+        table.c?.fireAnimationEvent('table-user-update-player-notes', { userId })
+      )
     })
     return self.playerNotes
   }),
-  updatePlayerNotes: flow(function* (userId: number = 0, note: string = '', color: string = '') {
+  updatePlayerNotes: flow(function *(userId: number = 0, note: string = '', color: string = '') {
     try {
       const data: any = { userId, note, color }
       const response = yield Api.putPlayerNotes(data)
       self.playerNotes[userId] = { note: response.msg.note, color: response.msg.color }
-      // self.playerNotes[userId].note = data.note
-      // self.playerNotes[userId].color = data.color
       const playerNote = {}
       playerNote[userId] = {
         userId,
@@ -907,8 +899,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
         message: response.msg.note
       }
       self.openTables.forEach((table: PokerTableType) => {
-        table.c?.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: playerNote })
-        table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, userNotes: playerNote, notesAPIenabled: true })
+        table.c?.fireAnimationEvent('table-user-update-player-notes', { userId, userNotes: playerNote })
       })
       return { success: true }
     } catch (err) {
@@ -917,7 +908,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
   }),
   clearPlayerNotes: function () {
     self.playerNotes = {}
-  },
+  }
 })
 
 export const PokerTableMainModel = types

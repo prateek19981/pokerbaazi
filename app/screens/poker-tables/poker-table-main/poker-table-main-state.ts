@@ -1,15 +1,6 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
-export interface Notes {
-  color: string
-  message: string
-  userId?: number
-  userName?: string
-}
-
 export class GameState {
-
-  playerUserNotes = {}
 
   gameId = 2
 
@@ -42,8 +33,6 @@ export class GameState {
   currentBetAmount = 0
 
   isHandFinished = false
-
-  userNotes = []
 
   gameTotalPotAmount = null
 
@@ -174,17 +163,11 @@ export class GameState {
   }
 
   setGameState = this.setState
-  // TODO - Handle notes using only one variable either userNotes or playerUserNotes
-  updatePlayerUserNotes({ _playerUserNotes } : {[key: string]: Notes}) {
-    Object.keys(_playerUserNotes).forEach((key) => {
-      this.playerUserNotes[key] = _playerUserNotes[key]
-    })
-  }
 
   public setState(params: any) {
     if (params) {
       Object.keys(params).forEach((key) => {
-        if (key === "gameHandId" || key === "lastGameResetHandId") {
+        if (key === 'gameHandId' || key === 'lastGameResetHandId') {
           Logger.log(`Key - ${key} value - ${params[key]}`)
         }
         this[key] = params[key]
@@ -197,7 +180,6 @@ export class GameState {
       flopState: null,
       currentBetAmount: 0,
       isHandFinished: false,
-      userNotes: [],
       gameTotalPotAmount: null,
       openCards: [],
       turnSeatId: null,
@@ -230,11 +212,6 @@ export class GameState {
       }
     } else if (event === 'table-join-seat') {
       this.userSeats.push(params.joinSeat)
-      this.playerUserNotes[params?.joinSeat?.userNotes?.userId] = {
-        color: params?.joinSeat?.userNotes?.color,
-        message: params?.joinSeat?.userNotes?.message
-      }
-      // this.userNotes = [...this.userNotes, ...params.joinSeat.userNotes].
     } else if (event === 'table-free-seat') {
       const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
       userPosition >= 0 && this.userSeats.splice(userPosition, 1)
@@ -261,8 +238,6 @@ export class GameState {
       }
     } else if (event === 'table-final-table') {
       this.isFinalGame = true
-    } else if (event === 'table-update-user-notes') {
-      this.updatePlayerUserNotes(params)
     }
     // Updating in case of zoom games
     else if (event === 'table-update-auto-sitout-status') {

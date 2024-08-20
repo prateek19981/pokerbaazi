@@ -5,11 +5,11 @@ import { Easing, SharedValue, runOnJS, runOnUI, useDerivedValue, useSharedValue,
 import { Layout, LayoutType } from './use-game-points-layout'
 import { destroyTable, initializePoint, initializeTable } from './use-game-points-native'
 export interface PointParams {
-  tableId: string,
+  tableId: string
   seatId: SharedValue<number> | number
-  type: LayoutType,
-  min: number,
-  len: number,
+  type: LayoutType
+  min: number
+  len: number
 }
 
 export interface StaticPoint {
@@ -31,7 +31,7 @@ abstract class BasePoint {
   protected constructor
   (
     points: PlayerPoints,
-    params: SharedValue<PointParams>,
+    params: SharedValue<PointParams>
   ) {
     // We duplicate references to all table-shift animations,
     // since using points was causing circular reference problem
@@ -50,7 +50,7 @@ export class AnimatedPoint extends BasePoint {
   (
     points: PlayerPoints,
     params: SharedValue<PointParams>,
-    seatId: number,
+    seatId: number
   ) {
     super(points, params)
     this._seatId = seatId
@@ -64,7 +64,7 @@ export class AnimatedPoint extends BasePoint {
     // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
     const seatShiftActual = points.seatShiftActual
     const seatShiftTarget = points.seatShiftTarget
-    return config.layout.map(function(seatValue, seatId) {
+    return config.layout.map((seatValue, seatId) => {
       const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId, seatShiftActual, seatShiftTarget))
       return new AnimatedPoint(points, params, seatId)
     })
@@ -80,7 +80,7 @@ export class FloatingPoint extends BasePoint {
   (
     points: PlayerPoints,
     params: SharedValue<PointParams>,
-    seatId: SharedValue<number>,
+    seatId: SharedValue<number>
   ) {
     super(points, params)
     this._seatId = seatId
@@ -90,7 +90,7 @@ export class FloatingPoint extends BasePoint {
   public set seatId(seatId: number) { this._seatId.value = seatId }
 
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType, numberOfPoints: number): FloatingPoint[] {
-    return Array(numberOfPoints).fill(0).map(function() {
+    return Array(numberOfPoints).fill(0).map(() => {
       // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
       // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
       const seatShiftActual = points.seatShiftActual
@@ -192,7 +192,7 @@ export class PlayerPoints {
     runOnUI(destroyTable)(tableId)
   }
 
-  public async shiftSeats(seatId: number, animationType: SeatShiftAnimationType = null) {
+  public async shiftSeats(seatId: number, animationType: SeatShiftAnimationType | null) {
 
     const seatShiftTimeline = this.seatShiftTimeline
     const seatShiftActual = this.seatShiftActual
@@ -201,7 +201,8 @@ export class PlayerPoints {
     // Clockwise for the right-side seats and the top seat.
     // Counterclockwise for the left-side seats.
     const seatShiftTargetValue = seatId >= this.numberOfSeats / 2
-      ? this.numberOfSeats - seatId : -seatId
+      ? this.numberOfSeats - seatId
+      : -seatId
 
     if (seatShiftTargetValue !== seatShiftActual.value) {
 
@@ -220,7 +221,7 @@ export class PlayerPoints {
           seatShiftTimeline.value = withTiming(1, {
             duration: SeatShiftAnimationTypeDuration.Orbiting,
             easing: Easing.inOut(Easing.cubic)
-          }, function(finished) {
+          }, (finished) => {
             if (finished) {
               seatShiftTimeline.value = 0
               seatShiftActual.value = seatShiftTarget.value
@@ -238,14 +239,14 @@ export class PlayerPoints {
             seatShiftTimeline.value = withTiming(1, {
               duration: 750,
               easing: Easing.in(Easing.cubic)
-            }, function(finished) {
+            }, (finished) => {
               if (finished) {
                 seatShiftTimeline.value = 0
                 seatShiftActual.value = seatShiftTarget.value
                 runOnJS(resolve)(finished)
               }
             })
-          }),
+          })
         ])
       }
     }
