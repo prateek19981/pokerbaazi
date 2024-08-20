@@ -1,17 +1,21 @@
 import React, { forwardRef, memo } from 'react'
-import { ImageStyle, HostComponent, Image, NativeModules, requireNativeComponent, ViewProps } from 'react-native'
+import { ImageStyle, HostComponent, Image, NativeModules, requireNativeComponent, ViewProps, StyleProp } from 'react-native'
 import Reanimated from 'react-native-reanimated'
 
 const FastImageViewNativeModule = NativeModules.FastImageView
 
 export type CustomImageSource = { uri: string } | number
 
+export interface ICustomImageSource {
+  uri: string
+}
+
 export interface OnLoadEvent {
-  nativeEvent: { width: number, height: number }
+  nativeEvent: { width: number; height: number }
 }
 
 export interface OnProgressEvent {
-  nativeEvent: { loaded: number, total: number }
+  nativeEvent: { loaded: number; total: number }
 }
 
 export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
@@ -23,7 +27,7 @@ export interface CustomImageProps extends ViewProps {
   resizeMode?: ResizeMode
   tintColor?: number | string
   testID?: string
-  style?: ImageStyle | (ImageStyle | undefined)[]
+  style?: ImageStyle | StyleProp<ImageStyle> | (ImageStyle | undefined)[]
 
   onLoadStart?(): void
   onProgress?(event: OnProgressEvent): void
@@ -38,9 +42,8 @@ export interface CustomImageProps extends ViewProps {
   onFastImageLoadEnd?(): void
 }
 
-
 const getResizeMode = (contentFit: ResizeMode | 'fill') => {
-  if(contentFit === 'fill'){
+  if (contentFit === 'fill') {
     return 'stretch'
   }
   return contentFit
@@ -48,7 +51,7 @@ const getResizeMode = (contentFit: ResizeMode | 'fill') => {
 
 const FastImageView: HostComponent<CustomImageProps & { resizeMode: ResizeMode}> = requireNativeComponent('FastImageView')
 
-const FastImage = forwardRef((props : CustomImageProps, ref: React.Ref<any>) => {
+const FastImage = forwardRef((props: CustomImageProps, ref: React.Ref<any>) => {
 
   const {
     source,

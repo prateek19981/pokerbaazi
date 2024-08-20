@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
 
 })
 
-const TestStaticPoints = (props: { points: readonly StaticPoint[] }) => {
+const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string }) => {
 
   const result = props.points.map((point, label) => {
 
@@ -96,7 +96,7 @@ const TestStaticPoints = (props: { points: readonly StaticPoint[] }) => {
 
 }
 
-const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[] }) => {
+const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
 
   const result = []
 
@@ -131,7 +131,7 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
 
 }
 
-const TestPerimeter = (props: { points }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
+const TestPerimeter = (props: { points; layoutType: LayoutType; color: string }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
   <Animated.View
     key={`${index}`}
     style={[
@@ -710,25 +710,25 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     return (
       <>
         <View style={styles.TestContainer}>
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title='Shift #1' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title='Test Action Buttons' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title='Shift #2' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title='Shift #1' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title='Shift #3' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title='Shift #5' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title='Shift #5' debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title='Open Cards' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title='Deal Cards' /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title='Show Cards' /> */}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title='Show Outs' />*/}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title='STPTease' />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title='STPDrop' />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title='STPMegaDrop' />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title='STPFinish' />
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title='STPNotify' />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title='STPPopup' />*/}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title='STPDropAlready' />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title='STPReset' />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title="Show Outs" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title="STPTease" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title="STPDrop" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title="STPMegaDrop" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title="STPFinish" />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title="STPNotify" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title="STPDropAlready" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

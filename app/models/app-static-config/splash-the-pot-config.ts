@@ -12,6 +12,7 @@ export const splashThePotConfig = {
   },
   splashThePotMaxInfoSheetCount: 3,
   megaSplashNotificationThresholdBB: 100,
+  isMegaSplashThemeEnabled: false,
   faqVideoId: 'QhnRM1hjfJc',
   faqs: [
     {

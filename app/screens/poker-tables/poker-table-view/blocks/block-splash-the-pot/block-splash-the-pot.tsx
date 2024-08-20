@@ -4,8 +4,8 @@ import { SPLASH_TAB_TYPE } from '../../../poker-table-main/components'
 import { BlockSplashThePotComponentRef, BlockSplashThePotProps, BlockSplashThePotRef, SplashDropParams } from './block-splash-the-pot.props'
 import { SplashAnimation, SplashAnimationRef } from './components/splash-animation/splash-animation'
 import { ISplashPlaceholderRef, SplashPlaceholder, VISIBLE_ELEMENT } from './components/splash-placeholder'
-import { StoreRef } from '@models'
 import { GameVariants } from '@constants'
+import { useStores } from '@models'
 
 export const TimelineConstants = {
   ResetSplash: 100,
@@ -17,6 +17,8 @@ export const TimelineConstants = {
 
 export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotProps, ref: Ref<BlockSplashThePotComponentRef>) => {
   const { table, points, sharedComponents } = props
+
+  const store = useStores()
 
   const splashAnimationRef = useRef<SplashAnimationRef>(null)
   const splashPlaceholderRef = useRef<ISplashPlaceholderRef>(null)
@@ -58,7 +60,7 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
   const handleSplashStatsOpen = useRef(() => {
     sharedComponents.splashStats?.current?.show()
     const gameState = table?.c?.gameState
-    trackEventCleverTap(TRACK_EVENTS.STP_ICON_CLICKED, StoreRef.store?.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.STP_ICON_CLICKED, store.AuthStore, {
       list_type: getGameListType(gameState),
       game_type: GameVariants[table?.gameId],
       big_blind: gameState?.gameBigBlind,

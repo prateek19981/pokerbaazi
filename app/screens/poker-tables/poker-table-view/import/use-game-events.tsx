@@ -390,27 +390,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           if (currentTheme) {
 
             const { frontCardType, backCardType } = currentTheme
-
-            let { backgroundType } = currentTheme
-            let deskType = backgroundType
-
-            if (table.isZoom) {
-              backgroundType = 'tourneyBackgroundZoom'
-              deskType = 'tourneyDeskZoom'
-            } else if (table.isTableAllInFold) {
-              backgroundType = 'tourneyBackgroundAof'
-              deskType = 'tourneyDeskAof'
-            } else if (table.isTutorial) {
-              backgroundType = 'tutorialBackground1'
-              deskType = 'tutorialDesk1'
-            }
+            const { backgroundType, deskType } = store.PokerTables.currentTheme
 
             if (!isFinalGame && !tableThemeId) {
-              // Updating Desk image
-              sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[deskType] })
-
-              // Updating Background image
-              sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
+              table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
             }
 
             // Updating table and deal cards front and back
@@ -600,6 +583,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true)
         sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
         blocks.splashThePot?.current?.reset()
+
+        const { deskType, backgroundType } = store.PokerTables.currentTheme
+        table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
@@ -1577,7 +1563,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         table.setTableTabTimer(false)
       } else if (event === 'table-splash-the-pot-show') {
-
         blocks.splashThePot.current?.show(params)
       } else if (event === 'table-splash-the-pot-hide') {
         blocks.splashThePot.current?.hide(params)
@@ -1641,14 +1626,23 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
         //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
         // }
-      } else if (event === 'table-final-table') {
-        const finalTableThemeId = gameState?.finalTableThemeId || 0
-        sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })
-        sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${finalTableThemeId}`] })
       } else if (event === 'table-update-theme') {
-        const { tableThemeId } = params
-        sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${tableThemeId}`] })
-        sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
+        const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
+        const tableTheme = isFinalTable ? gameState?.finalTableThemeId : tableThemeId || 0
+
+        let deskTheme = `tourneyDesk${tableTheme}`
+        let backgroundTheme = `tourneyDesk${tableTheme}`
+
+        if (deskType && backgroundType) {
+          deskTheme = deskType
+          backgroundTheme = backgroundType
+        } else if (isMegaSplash && store.AppStaticConfigStore.splashThePotConfig?.isMegaSplashThemeEnabled) {
+          deskTheme = table.isTableAllInFold ? 'megaSplashDeskAof' : 'megaSplashDesk'
+          backgroundTheme = table.isTableAllInFold ? 'megaSplashBackgroundAof' : 'megaSplashBackground'
+        }
+
+        sharedComponents.desk.current?.[table.roomId]?.setSource(tableDesks[deskTheme], duration)
+        sharedComponents.background.current?.[table.roomId]?.setSource(tableBackgrounds[backgroundTheme], duration)
       } else if (event === 'table-throw-objects-show') {
         if (!shouldAnimate) return null
         blocks.emoji?.current?.getByIndex(params.fromSeatId)?.throwEmoji(params.toSeatId, Number(params.objectId))

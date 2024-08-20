@@ -484,7 +484,27 @@ const pokerTableMainViews = (self: ObjectType) => ({
 
   get isStackInBBTourney() {
     return self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes(BB_OPTIONS.TOURNEY)
-  }
+  },
+
+  get currentTheme() {
+    const currentTheme = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+    let { backgroundType } = currentTheme
+    let deskType = backgroundType
+    const table = self.activeTable
+
+    if (table.isZoom) {
+      backgroundType = 'tourneyBackgroundZoom'
+      deskType = 'tourneyDeskZoom'
+    } else if (table.isTableAllInFold) {
+      backgroundType = 'tourneyBackgroundAof'
+      deskType = 'tourneyDeskAof'
+    } else if (table.isTutorial) {
+      backgroundType = 'tutorialBackground1'
+      deskType = 'tutorialDesk1'
+    }
+
+    return { deskType, backgroundType }
+  },
 })
 
 const pokerTableMainProps = {

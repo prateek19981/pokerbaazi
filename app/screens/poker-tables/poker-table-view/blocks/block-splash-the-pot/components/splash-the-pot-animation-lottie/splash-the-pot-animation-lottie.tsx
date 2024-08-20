@@ -7,7 +7,7 @@ import { CustomFastText, CustomLottieView, CustomLottieViewRef, CustomReanimated
 import { addCommasToNumber, AppHaptics, AudioPlayer, Device, SoundType } from '@utils'
 import { Lotties } from '@assets'
 import { config } from '@config'
-import { PokerTableType, StoreRef } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { ErrorHandler } from '@services'
 import { colors } from '@theme'
 
@@ -30,7 +30,6 @@ export const SPLASH_POT_HEIGHT_OFFSET = 100
 export const SPLASH_SHRINK = 0
 export const SECOND_IN_MS = 1000
 
-
 const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnimationLottieProps, ref: ForwardedRef<SplashThePotAnimationLottieRef>) => {
   const { table, splashData, onSplashAnimationStarted, onAnimationFinished } = props
 
@@ -38,6 +37,7 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
 
   const lottieRef = useRef<CustomLottieViewRef>(null)
   const isFocused = useIsFocused()
+  const store = useStores()
 
   const [showMegaSplashAmount, setShowMegaSplashAmount] = useState<boolean>(false)
   const [isAmountVisible, setIsAmountVisible] = useState<boolean>(false)
@@ -45,18 +45,16 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
   const timeoutRef = useRef<any>({
     amountVisible: null,
     sound: null,
-    slotAnimationFinish: null
+    slotAnimationFinish: null,
   }).current
 
   const scale = useSharedValue<number>(1, true)
   const normalSplashAmount = useSharedValue<number>(0, true)
 
-  const suitcaseAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: scale.value,
-      transform: [{ scale: scale.value }]
-    }
-  }, [])
+  const suitcaseAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: scale.value,
+    transform: [{ scale: scale.value }]
+  }), [])
 
   const normalSplashAmountAnimatedStyle = useAnimatedStyle(() => {
     const scale = interpolate(normalSplashAmount.value, [0, 1, 2], [0, 1, 1])
@@ -71,24 +69,30 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
     }
   }, [])
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
+  const play = useRef((sound: SoundType, force = false) => {
     try {
-      if (table.isAudible && !StoreRef.store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+      if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
+        AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       ErrorHandler.log(`Cannot play sound: ${err}`)
     }
-  }, [table])
+  }).current
 
   const onLottieLoaded = useCallback(() => {
     onSplashAnimationStarted()
     const animationDuration = (isMegaSplash ? 10 : 5.85) * SECOND_IN_MS
     clearTimeout(timeoutRef.amountVisible)
     clearTimeout(timeoutRef.sound)
-    timeoutRef.amountVisible =  setTimeout(()=> setIsAmountVisible(true), animationDuration)
+    if (isMegaSplash) {
+      clearTimeout(timeoutRef.splashTypeReveal)
+      timeoutRef.splashTypeReveal = setTimeout(() => {
+        table.c.fireAnimationEvent('table-update-theme', { isMegaSplash: true })
+      }, 5.85 * SECOND_IN_MS)
+    }
+    timeoutRef.amountVisible =  setTimeout(() => setIsAmountVisible(true), animationDuration)
     timeoutRef.sound = setTimeout(() => {
-      if (table.canVibrate && !StoreRef.store.isAppMinimized) {
+      if (table.canVibrate && !store.isAppMinimized) {
         AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
       }
       play(isMegaSplash ? 'splashMegaLottie' : 'splashNormalLottie', true)
@@ -134,15 +138,13 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
     }
   }, [isFocused])
 
-  useEffect(() => {
-    return () => {
-      AudioPlayer.stopAudio('splashMegaLottie')
-      AudioPlayer.stopAudio('splashNormalLottie')
-      clearTimeout(timeoutRef.amountVisible)
-      clearTimeout(timeoutRef.sound)
-      clearTimeout(timeoutRef.slotAnimationFinish)
-    }
-  }, [])
+  useEffect(() => (() => {
+    AudioPlayer.stopAudio('splashMegaLottie')
+    AudioPlayer.stopAudio('splashNormalLottie')
+    clearTimeout(timeoutRef.amountVisible)
+    clearTimeout(timeoutRef.sound)
+    clearTimeout(timeoutRef.slotAnimationFinish)
+  }), [])
 
   if (!dropAmount) {
     return null
@@ -162,8 +164,8 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
       />
       {
         isAmountVisible
-        ? isMegaSplash
-          ? (
+          ? isMegaSplash
+            ? (
               <Reanimated.View entering={ZoomIn.springify()} style={styles.SplashLottieAmountContainer}>
                 {showMegaSplashAmount
                   ? <CustomReanimatedFastText entering={FadeInUp.springify()} style={styles.SplashLottieAmount}>{addCommasToNumber(dropAmount)}</CustomReanimatedFastText>
@@ -187,7 +189,7 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
                 <CustomFastText style={styles.SplashLottieNormalAmount}>{`+${addCommasToNumber(dropAmount)}`}</CustomFastText>
               </Reanimated.View>
             )
-        : null
+          : null
       }
     </Reanimated.View>
   )

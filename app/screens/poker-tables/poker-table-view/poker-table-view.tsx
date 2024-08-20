@@ -1,11 +1,11 @@
-import React, { useEffect, useCallback, useRef, memo } from 'react'
+import React, { useEffect, useCallback, useRef, memo, Ref } from 'react'
 import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { autorun } from 'mobx'
 import { PortalHost } from '@gorhom/portal'
 
-import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
+import { CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
@@ -36,17 +36,18 @@ import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-
 
 import { styles } from './poker-table-view.styles'
 import { ThemeConfigData } from '../poker-modals'
+import { CustomImageXFade } from './components/custom-image-xfade'
 
 interface PokerTableViewProps {
   roomId: number|string
-  sharedComponents: SharedComponentsRef,
+  sharedComponents: SharedComponentsRef
   handleJoinSimilarTable: FunctionType
   hideAllModals: FunctionType
 }
 
 const PERIMETER_POINTS_COUNT = 100
 
-const TableDebugButtons = observer(({ points, blocks, modals, table } : any) => {
+const TableDebugButtons = observer(({ points, blocks, modals, table }: any) => {
   const store = useStores()
   const tests = useGameTests(points, blocks, modals, table)
   if (store.DebuggerStore.gameTableDebugEnabled) {
@@ -74,6 +75,8 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const appMaximizeTime = useRef<number>(0)
   const isEventSent = useRef(false)
 
+  const { backgroundType, deskType } = store.PokerTables.currentTheme
+
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
     const listType = getGameListType(gameState)
@@ -91,7 +94,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         gameType: GameVariants[table.gameId],
         listType,
         bigBlind: gameState.gameBigBlind,
-        screenName: store.NavigationState.currentRouteName || "",
+        screenName: store.NavigationState.currentRouteName || ''
       })
     }
   }, [])
@@ -182,7 +185,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       if (
         (!table.isReady) ||
         (table.isAnimationShiftSeats && event !== 'table-player-show') ||
-        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
+        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === 'table-zoom-players-show' || event === 'table-hide-finding-opponents'))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -426,7 +429,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     const disposer = autorun(() => {
       (async (_) => {
         if (!table.isTableClosed && (table.pingDisconnect || table.isReconnecting)) {
-          blockerRef.current?.show("Reconnecting....")
+          blockerRef.current?.show('Reconnecting....')
         } else {
           blockerRef.current?.hide()
         }
@@ -472,13 +475,18 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   return (
     <View style={styles.Container}>
 
-      <CustomImage
-        ref={(ref) => { sharedComponents.background.current[roomId] = ref }}
-        source={tableBackgrounds['classic']}
+      <CustomImageXFade
+        ref={(ref) => {
+          if (sharedComponents.background.current) {
+            sharedComponents.background.current[roomId] = ref
+          }
+        }}
+        source={tableBackgrounds[backgroundType]}
         style={StyleSheet.absoluteFill}
       />
+
       <TableFTDBonusButton table={table} />
-      {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> :null}
+      {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> : null}
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
       {table?.isTableAllInFold || table?.isSuperHoldem
@@ -488,9 +496,13 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
-        <CustomImage
-          ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
-          source={tableDesks['classic']}
+        <CustomImageXFade
+          ref={(ref) => {
+            if (sharedComponents.desk.current) {
+              sharedComponents.desk.current[roomId] = ref
+            }
+          }}
+          source={tableDesks[deskType]}
           style={styles.TableBackground}
           contentFit={'contain'}
         />

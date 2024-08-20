@@ -29,6 +29,7 @@ import {
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 import { TableTabsRef } from '../components/table-tabs/table-tabs'
 import { ModalHandHistoryOFC, ModalHandHistoryOFCRef, ModalMenuOFC, ModalRulesOFC, ModalStatsOFC } from '../../poker-table-view-ofc/modals'
+import { ICustomImageXFadeRef } from '../../poker-table-view/components/custom-image-xfade'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -62,8 +63,8 @@ export interface SharedComponentsRef {
   topUp: RefObject<Modal>
   topUpButton: RefObject<TableTopUpButtonRef[]>
   tableTabs: RefObject<TableTabsRef>
-  desk: RefObject<any>
-  background: RefObject<any>
+  desk: RefObject<ICustomImageXFadeRef[]>
+  background: RefObject<ICustomImageXFadeRef[]>
   commonModal: RefObject<any>
   commonModalTableInfo: RefObject<PokerModalTableInfoRef>
   buyIn: RefObject<any>
@@ -99,8 +100,8 @@ export const useGameSharedComponents = function() {
     commonModal: useRef<Modal>(null),
     commonModalTableInfo: useRef<PokerModalTableInfoRef>(null),
     buyIn: useRef<Modal>(null),
-    desk: useRef(new Array(3).fill(null)),
-    background: useRef(new Array(3).fill(null)),
+    desk: useRef<ICustomImageXFadeRef[]>(new Array(3).fill(null)),
+    background: useRef<ICustomImageXFadeRef[]>(new Array(3).fill(null)),
     personalisedTarget: useRef<Modal>(null),
     missions: useRef<Modal>(null),
     ofcStats: useRef<Modal>(null),

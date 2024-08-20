@@ -103,6 +103,11 @@ export const remoteImages = {
   image_table_thumb_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-5.webp`),
   image_table_thumb_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-6.webp`),
   my_career_header_bg_image: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-profile/career-header-image.webp`),
+  // Splash table theme images
+  image_desk_mega_splash: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-cash-mega-splash-0.webp`),
+  image_background_mega_splash: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-cash-mega-splash-0.webp`),
+  image_desk_mega_splash_aof: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-aof-mega-splash-0.webp`),
+  image_background_mega_splash_aof: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-aof-mega-splash-0.webp`),
 
   // Bad Beat Counter Images
   image_bad_beat_video_thumbnail: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/bad-beat-video-thumbnail.webp`),
@@ -123,7 +128,7 @@ export const remoteImages = {
   image_daily_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/daily-reward-refree.webp`),
   image_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/reward-refree.webp`),
   image_expired_referrals: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/expired-referrals.webp`),
-  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`)
+  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`),
 }
 
 export const images = {
