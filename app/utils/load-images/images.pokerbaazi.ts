@@ -1058,9 +1058,7 @@ export const images = {
   'image_translate_english': getSource(require('../../screens/poker-tv-video-details/assets/translate-english.webp')),
   'image_translate_hindi': getSource(require('../../screens/poker-tv-video-details/assets/translate-hindi.webp')),
   'image_poker_shorts_play': getSource(require('../../screens/poker-tv-shorts/assets/play.webp')),
-  'image_poker_tv_no_content': getSource(
-    require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')
-  ),
+  'image_poker_tv_no_content': getSource(require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')),
 
   // facebook picture
   'facebook_logo': getSource(require('../../screens/drawer-my-info-modal/assets/facebook.webp')),

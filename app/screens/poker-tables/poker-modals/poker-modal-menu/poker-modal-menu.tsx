@@ -1,5 +1,6 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, Icon, IconAvatar, ModalType, SwipeModal } from '@components'
@@ -388,17 +389,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     PokerGameUtils.showInfoPopup(componentsRef, null, InfoType.SPLASH_THE_POT, store, gameState)
   }
 
-  const onHtpPress = useRef(() => {
-    hide()
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_HOW_TO_PLAY_CLICKED, store.AuthStore, { })
-    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_HOW_TO_PLAY_CLICKED, store.AuthStore, { })
-    if (learnVideoConfig?.videoUrlEn) {
-      const width = 200
-      const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
-      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
-    }
-  }).current
-
   const onPressAddCash = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
@@ -588,18 +578,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           )
           : null}
         <Divider style={styles.Divider} />
-        {
-          store?.AppStateStore?.isM0M3User
-            ? <HowToPlayTile
-              width={MODAL_WIDTH - 12}
-              containerStyle={styles.HowToPlayTile}
-              source={'POKER_TABLE'}
-              onPress={onHtpPress}
-            />
-            : null
-        }
       </ScrollView>
-      <Divider style={styles.Divider} />
       {Device.isFull && (
         <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton} debounceDelay={DEBOUNCE_DELAY}>
           <CustomImage source={images.header_wallet} style={styles.CashierWalletIcon} />

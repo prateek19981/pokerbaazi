@@ -15,10 +15,11 @@ interface HowToPlayTileProps {
   width?: number
   source?: string
   onPress?: FunctionType
+  img_source?: string
 }
 
 export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props) => {
-  const { onPress, containerStyle, width = Device.screenWidth - 32, source = 'UNKNOWN' } = props
+  const { onPress, containerStyle, width = Device.screenWidth - 32, source = 'UNKNOWN', img_source = 'how_to_play_tile_background' } = props
 
   const store = useStores()
   const navigation = useNavigation()
@@ -34,7 +35,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
         banner_name: 'How to play tile',
         lobby_name: source,
         redirection: 'Interactive Tutorial Screen',
-        banner_type: 'Interactive tutorial',
+        banner_type: 'Interactive tutorial'
       })
 
       trackCustomEventFirebase(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
@@ -43,10 +44,10 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
         navigation.navigate('TutorialStartScreen')
       } else {
         Alert.alert(
-          translate(`tutorial.alreadyJoined`),
-          translate(`tutorial.alreadyActiveTable`),
+          translate('tutorial.alreadyJoined'),
+          translate('tutorial.alreadyActiveTable'),
           [
-            { text: translate(`commonMessages.continue`), onPress: () => { } }
+            { text: translate('commonMessages.continue'), onPress: () => { } }
           ]
         )
       }
@@ -55,7 +56,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
 
   return (
     <CustomPressable testID='how-to-play-banner' onPress={onContainerPress} style={[styles.Container, containerStyle]}>
-      <CustomImage source={images['how_to_play_tile_background']} contentFit={'contain'} style={[styles.LearnImage, { width, height }]} />
+      <CustomImage source={images[img_source]} contentFit={'contain'} style={[styles.LearnImage, { width, height }]} />
     </CustomPressable>
   )
 }

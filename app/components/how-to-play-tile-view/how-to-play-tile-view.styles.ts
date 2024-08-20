@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device/index'
 
 export const styles = StyleSheet.create({
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: Device.screenWidth - 54,
     borderRadius: 12,
-    overflow: 'hidden',
-  } as ViewStyle,
+    overflow: 'hidden'
+  } as ImageStyle
 
 })

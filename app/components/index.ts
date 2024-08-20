@@ -173,7 +173,6 @@ export * from './under-verification-badge'
 export * from './double-decker-card'
 
 // Referral component
-
 export * from './referral-reward-popup-modal'
 export * from './tooltip-with-bottomsheet'
 
