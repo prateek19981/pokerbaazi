@@ -231,8 +231,6 @@ export const images = {
   'image_tap_to_celebrate': getSource(require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/tap-to-celebrate.png')),
   'image_shadow_card': getSource(require('../../components/icon-card/assets/shadow/card-shadow.webp')),
   'image_card_placeholder': getSource(require('../../components/icon-card/assets/shadow/card-placeholder.webp')),
-  'image_bonus_kyc': getSource(require('../../components/bonus-modal/assets/bonus-kyc.png')),
-  'image_bonus_cash': getSource(require('../../components/bonus-modal/assets/bonus-cash.png')),
   'image_checkbox_checked': getSource(require('../../components/rn-elements/assets/checked.png')),
   'image_checkbox_unchecked': getSource(require('../../components/rn-elements/assets/unchecked.png')),
   'image_aof_allin_button': getSource(

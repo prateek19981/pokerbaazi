@@ -247,6 +247,8 @@ export const AllImages = [
   'image_kyc_gallery_icon',
   'image_kyc_files_icon',
   'image_kyc_documents_icon',
+  'image_bonus_kyc',
+  'image_bonus_cash',
 
   //RAF
   'image_raf_info_banner',
@@ -546,6 +548,8 @@ const getImageResource = (key: ImageType) => {
     case 'coins_two_without_background': return getSource(require('./common/coins-two-without-background.webp'))
     case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
     case 'podium_star': return getSource(require('./common/podium-star.webp'))
+    case 'image_bonus_kyc': return getSource(require('./kyc/bonus-kyc.webp'))
+    case 'image_bonus_cash': return getSource(require('./kyc/bonus-cash.webp'))
 
     default: return null
   }

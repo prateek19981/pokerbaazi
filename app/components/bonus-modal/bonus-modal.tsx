@@ -1,9 +1,9 @@
+import { getImage } from '@assets'
 import React, { FunctionComponent, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { BonusType, DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -79,11 +79,11 @@ export const BonusModal: FunctionComponent = observer(() => {
       <View style={styles.Container}>
         <View style={styles.DragButton}/>
         <View style={styles.ContentContainer}>
-          <CustomImage source={images['image_bonus_kyc']} style={styles.KycImage}/>
+          <CustomImage source={getImage('image_bonus_kyc')} style={styles.KycImage}/>
           <View style={styles.DetailsContainer}>
 
             <CustomText style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', bonusReleaseDocType)}
-              <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
+              <CustomImage source={getImage('image_bonus_cash')} style={styles.InlineImage}/>
               {translate('bonusModal.bonus').replace('__BONUS__', bonusAmount)}
             </CustomText>
 
