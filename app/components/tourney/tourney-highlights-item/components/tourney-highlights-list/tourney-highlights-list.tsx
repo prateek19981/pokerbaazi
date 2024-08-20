@@ -31,7 +31,7 @@ const TourneyHighlightsListComponent = (props: ITourneyHighlightsListProps) => {
   }, [tourney, redirectNoWhere])
 
   const FooterComponent = useCallback(() => {
-    if (!tourney.isViewAll || (tourneyCount === tourney.tournaments.length && redirectNoWhere)) {
+    if (!tourney.isViewAll || (tourneyCount >= tourney.tournaments.length && redirectNoWhere)) {
       return null
     }
 

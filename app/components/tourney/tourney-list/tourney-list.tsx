@@ -257,7 +257,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTING_LATER", tournamentHighlightsConfig, TITLE.STARTING_LATER))
 
-    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === "FINISHED", tournamentHighlightsConfig, TITLE.FINISHED))
+    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === "STARTED", tournamentHighlightsConfig, TITLE.FINISHED))
 
     if (tourneyList?.length) {
       if (
