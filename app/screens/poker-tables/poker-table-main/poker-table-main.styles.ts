@@ -2,7 +2,7 @@ import { StatusBar, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const TABS_BUTTON_SIZE = 44
+export const TABS_BUTTON_SIZE = 44 * Device.tableScale
 export const TABS_BUTTON_POSITION = Device.tableTabsTop + 2
 export const styles = StyleSheet.create({
   Container: {

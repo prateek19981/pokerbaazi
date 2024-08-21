@@ -56,7 +56,7 @@ const Nudge = ({ data, onAnimationComplete }) => {
 
   const animatedNudgeStyle = useAnimatedStyle(() => {
     const titleLength = Math.max(title?.length || 0, 12)
-    const width = (Math.max((titleLength * 5), 50) + 30) * Device.tableScale
+    const width = (Math.max((titleLength * 5), 50) + 32) * Device.tableScale
     return {
       width: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, width, width, 0]),
       opacity: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0]),
@@ -221,7 +221,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     return {
       height: size,
       width: size,
-      top: (defaultPrevRankValue ? 5 : -7) * Device.tableScale,
+      top: (defaultPrevRankValue ? 6 : -7) * Device.tableScale,
     }
   })
 
@@ -231,7 +231,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     return {
       height : size,
       width : size,
-      top: (defaultCurrRankValue ? 5 : -7) * Device.tableScale,
+      top: (defaultCurrRankValue ? 6 : -7) * Device.tableScale,
     }
   })
 
@@ -262,7 +262,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const animatedGlowingButton = useAnimatedStyle(() => {
     return {
-      transform: [{ scale: interpolate(glowingButton.value, [0, 1, 2], [1, 1, 1.3]) }],
+      transform: [{ scale: interpolate(glowingButton.value, [0, 1, 2], [1, 1, 1.2]) }],
       opacity: interpolate(glowingButton.value, [0, 1, 2], [0, 1, 1])
     }
   })
@@ -499,7 +499,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
       await animateTiming(progressOpacity, 0, { duration: 200, delay: 100 })
       animateTiming(glowingButton, 1, { duration: 200 })
       animateTiming(glowingButton, 2, { duration: 300, delay: 100 })
-      animateTiming(scaleEmptyButton, 1.3, { duration: 400, delay: 400 })
+      animateTiming(scaleEmptyButton, 1.2, { duration: 400, delay: 400 })
 
       if (isRankIncreased) {
         await animateTiming(upwardArrows, 0.4, { duration: 600 })
@@ -702,10 +702,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   return (
     <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
-
-      <Reanimated.View style={[styles.LeaderboardEmptyContainer, animatedEmptyButton]}>
-        <CustomImage source={images['image_table_leaderboard_empty']} style={styles.LeaderboardEmptyIcon} resizeMode={'contain'} />
-      </Reanimated.View>
+      <Reanimated.View style={[styles.LeaderboardEmptyContainer, animatedEmptyButton]} />
 
       {leaderboardData?.leaderboardId ? (
         <Reanimated.View style={[styles.CircleProgressContainer, animatedProgressOpacity]}>
@@ -715,7 +712,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
             width={2}
             maxValue={100}
             tintColor={progressRingColor}
-            backgroundColor={colors.palette.black18}
+            backgroundColor={colors.palette.blue48}
             defaultDuration={0}
           />
         </Reanimated.View>

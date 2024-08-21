@@ -4,9 +4,9 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { colors, fonts } from '@theme'
 import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
-const RANK_RING_SIZE = 49 * Device.tableScale
+const RANK_RING_SIZE = 54 * Device.tableScale
 const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
-export const TABLE_LEADERBOARD_BUTTON_SIZE = 42 * Device.tableScale
+export const TABLE_LEADERBOARD_BUTTON_SIZE = 44 * Device.tableScale
 export const UP_DOWN_ARROW_HEIGHT = 150 * Device.tableScale
 export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
 export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (11 * Device.tableScale)
@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
     width: RANK_RING_SIZE,
     zIndex: 6,
     top: -10,
-    right: -5
+    right: -5,
   } as ImageStyle,
 
   LeaderboardContainer: {
@@ -99,7 +99,13 @@ export const styles = StyleSheet.create({
 
   LeaderboardEmptyContainer: {
     position: 'absolute',
+    height: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE,
     zIndex: 1,
+    borderRadius: TABS_BUTTON_SIZE / 2,
+    borderWidth: 2,
+    borderColor: colors.palette.blue48,
+    backgroundColor: colors.palette.black0E,
   } as ViewStyle,
 
   LeaderboardGlowingContainer: {
@@ -134,7 +140,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RankPodium: {
-    height: 14,
+    height: 15,
     width: 20,
   } as ImageStyle,
 
