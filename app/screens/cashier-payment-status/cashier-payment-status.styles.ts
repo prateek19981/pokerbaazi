@@ -1081,6 +1081,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     minWidth: 76,
     backgroundColor: isDark ? colors.palette.black81C : colors.palette.white
   },
+  DownloadShimmer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 6,
+    height: 38,
+    width: 77,
+    borderCurve: 'continuous'
+  },
 
   DownloadInvoiceText: {
     marginLeft: 4,

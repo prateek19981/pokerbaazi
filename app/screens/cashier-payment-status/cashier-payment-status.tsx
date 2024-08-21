@@ -4,7 +4,23 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-clipboard/clipboard'
 
-import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
+import {
+  LoadProgress,
+  ScreenHeader,
+  CardView,
+  CustomImage,
+  CustomTouchableOpacity,
+  CustomText,
+  Icon,
+  CustomHorizontalList,
+  GenericErrorLottie,
+  CustomLottieView,
+  DepositBreakupGst,
+  CustomView,
+  RecentlyPlayedGames,
+  CustomShimmerPlaceholder,
+  ShimmerType
+} from '@components'
 import {
   convertNumberToCommasKLC,
   images,
@@ -51,7 +67,6 @@ const Tickets = observer<any>(({ data, ticketRedirection }) => {
   }
 
   const renderTicketItem = ({ item }) => {
-
     const style = styles.TicketLarge
     const onClickEvent = () => {
       trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_CLICK, store.AuthStore, { ...item })
@@ -71,7 +86,6 @@ const Tickets = observer<any>(({ data, ticketRedirection }) => {
         endDate={item.endDate}
       />
     )
-
   }
 
   if (!tickets.length) return null
@@ -122,7 +136,7 @@ export const DepositCodeDetails = (props) => {
               </CustomView>
             )}
           </CustomView>
-          {(fppBonus > 0) && (
+          {fppBonus > 0 && (
             <CustomTouchableOpacity style={styles.LearnMoreButton} onPress={() => navigation.navigate('FTDBonusDetails')}>
               <CustomText style={styles.LearnMoreText}>{'Learn more >'}</CustomText>
             </CustomTouchableOpacity>
@@ -143,6 +157,8 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
   const [showTotalSummary, setShowTotalSummary] = useState<boolean>(false)
   const [downloadPercentage, setDownloadPercentage] = useState(0)
   const [downloading, setDownloading] = useState(false)
+  const [isDownloadShimmer, setDownloadShimmer] = useState(true)
+  const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
@@ -174,11 +190,17 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
   }
 
   const downloadInvoice = () => {
-    (async() => {
-      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || '' }, true, true)
+    (async () => {
+      trackEventCleverTap(
+        TRACK_EVENTS.DOWNLOAD_INVOICE,
+        store.AuthStore,
+        { screenName: store.NavigationState.currentRouteName || '' },
+        true,
+        true
+      )
       setDownloadPercentage(0)
       setDownloading(true)
-      const url = await store.PaymentStore.getGstInvoiceUrl(paymentStatusInfo.txnId)
+      const url = await store.PaymentStore.getGstInvoiceUrl(paymentStatusInfo.txnid || paymentStatusInfo.txnId)
       if (!url) {
         showDownloadFailed()
         setDownloading(false)
@@ -188,7 +210,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       if (supported) {
         Linking.openURL(url)
       } else {
-        (async() => {
+        (async () => {
           const isDownloadSuccessful = await downloadFile(url, progressCallback)
           if (isDownloadSuccessful) {
             showDownloadSuccess()
@@ -200,6 +222,16 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       setDownloading(false)
     })()
   }
+
+  useEffect(() => {
+    const timerInterval = setTimeout(() => {
+      setDownloadShimmer(false)
+    }, 2000)
+
+    return () => {
+      clearTimeout(timerInterval)
+    }
+  }, [])
 
   return (
     <CustomView style={styles.SuccessScreenContainer}>
@@ -239,13 +271,23 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
             )}
         </CustomView>
         <CustomView style={styles.DownloadInvoiceContainer}>
-          <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
-            {!downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon width={16} height={16} />)}
-            {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
-            <CustomText style={styles.DownloadInvoiceText}>
-              {downloading ? downloadPercentage > 0 && downloadPercentage + '%' : 'Invoice'}
-            </CustomText>
-          </CustomTouchableOpacity>
+          {isDownloadShimmer ? (
+            <CustomView>
+              <CustomShimmerPlaceholder
+                shimmerType={ShimmerType.SHIMMER}
+                style={styles.DownloadShimmer}
+                shimmerColors={lightShimmerColors}
+              />
+            </CustomView>
+          ) : (
+            <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
+              {!downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon width={16} height={16} />)}
+              {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
+              <CustomText style={styles.DownloadInvoiceText}>
+                {downloading ? downloadPercentage > 0 && downloadPercentage + '%' : 'Invoice'}
+              </CustomText>
+            </CustomTouchableOpacity>
+          )}
           <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
             <CustomText style={styles.ViewDetailText}>{showTotalSummary ? 'Hide Details' : 'View Details'}</CustomText>
             <Icon
@@ -353,7 +395,13 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
       offer_applied: depositCode,
       payment_mode: selectedPaymentMethod
     })
-    navigateTo('CashierAddCash', { amount, couponApplied: depositCode, couponMinDeposit: minDepositForAppliedCode, goBackRoute, goBackRouteParams })
+    navigateTo('CashierAddCash', {
+      amount,
+      couponApplied: depositCode,
+      couponMinDeposit: minDepositForAppliedCode,
+      goBackRoute,
+      goBackRouteParams
+    })
   }
 
   return (
@@ -397,7 +445,13 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
       </View>
 
       <View style={styles.FaqContainer}>
-        <CustomText style={styles.FaqText}> Need help? <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Contact chat support</CustomText></CustomText>
+        <CustomText style={styles.FaqText}>
+
+          Need help?
+          <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>
+            Contact chat support
+          </CustomText>
+        </CustomText>
       </View>
     </View>
   )
@@ -413,12 +467,11 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
   let releaseDocument = paymentStatusInfo?.releaseDocument
-  const  { rcb, bonusStatus, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  const { rcb, bonusStatus, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   releaseDocument = 'KYC'
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
-
   const [isLoading, setLoading] = useState(true)
 
   const paymentStatus = currentPaymentInfo.paymentStatus?.toLowerCase()
@@ -431,7 +484,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     navigation.navigate(screenName, params)
   }
   const onPlayCashGamesPress = () => {
-
     if (['HomeCashGames', 'PokerTableMain', 'HomeTourneyDetails'].includes(goBackRoute)) {
       trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, { redirection_screen: goBackRoute })
       navigateTo(goBackRoute, goBackRouteParams)
@@ -449,13 +501,16 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     if (digiLockerUrlError) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
     } else if (releaseMessage) {
-      store.ToasterStore.showDialog({
-        status: DIALOG_STATE.REQUESTED,
-        header: translate('accountApi.ftdHeader'),
-        message: releaseMessage,
-        note: null,
-        buttons: []
-      }, { translate: false })
+      store.ToasterStore.showDialog(
+        {
+          status: DIALOG_STATE.REQUESTED,
+          header: translate('accountApi.ftdHeader'),
+          message: releaseMessage,
+          note: null,
+          buttons: []
+        },
+        { translate: false }
+      )
     } else {
       navigateTo('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     }
@@ -498,7 +553,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const isRcbExist = !!(rcb + '').trim()
 
   if (!paymentStatus || isLoading) {
-    return (<LoadProgress visible={true} />)
+    return <LoadProgress visible={true} />
   } else if (currentPaymentInfo.error) {
     return (
       <View style={styles.ErrorContainer}>
@@ -513,60 +568,57 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomTouchableOpacity>
       </View>
     )
-  }
-  else {
+  } else {
     return (
       <View style={styles.Container}>
-        {
-          paymentStatus !== PaymentStatus.PENDING
-            ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} />
-            : null
-        }
+        {paymentStatus !== PaymentStatus.PENDING ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} /> : null}
 
         <ScrollView contentContainerStyle={styles.ScrollView}>
-          {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
-          {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
+          {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? (
+            <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo} />
+          ) : null}
+          {paymentStatus === PaymentStatus.SUCCESS ? (
+            <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute} />
+          ) : null}
 
-          {isBonusPending && isRcbExist
-            ? (
-              <View>
-                <View style={styles.FtdImageContainer}>
-                  <CustomImage source={getImage('image_bonus_kyc')} style={styles.FtdImage} />
-                  <View style={styles.FdtTextContainer}>
-                    <CustomText style={styles.VerifyPanTitleText}>
-                      {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
-                      <View style={styles.CashIconContainer}>
-                        <CustomImage source={getImage('image_bonus_cash')} style={styles.CashIcon} />
-                      </View>
-                      {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
+          {isBonusPending && isRcbExist ? (
+            <View>
+              <View style={styles.FtdImageContainer}>
+                <CustomImage source={getImage('image_bonus_kyc')} style={styles.FtdImage} />
+                <View style={styles.FdtTextContainer}>
+                  <CustomText style={styles.VerifyPanTitleText}>
+                    {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
+                    <View style={styles.CashIconContainer}>
+                      <CustomImage source={getImage('image_bonus_cash')} style={styles.CashIcon} />
+                    </View>
+                    {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
+                  </CustomText>
+                  <CustomText style={styles.VerifyPanDescText}>
+                    <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
+                      {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
                     </CustomText>
-                    <CustomText style={styles.VerifyPanDescText}>
-                      <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
-                        {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
-                      </CustomText>
-                      {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
-                    </CustomText>
-                  </View>
-                </View>
-                <View style={styles.DisclaimerContainer}>
-                  <View style={styles.NoteContainer}>
-                    <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
-                    <CustomText numberOfLines={1} style={styles.Note}>
-                      {translate('bonusModal.disclaimer')}
-                    </CustomText>
-                  </View>
-                </View>
-                <View style={styles.FtdButtonContainer}>
-                  <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
-                    <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
-                    <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
-                  </CustomTouchableOpacity>
+                    {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
+                  </CustomText>
                 </View>
               </View>
-            )
-            : null}
+              <View style={styles.DisclaimerContainer}>
+                <View style={styles.NoteContainer}>
+                  <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
+                  <CustomText numberOfLines={1} style={styles.Note}>
+                    {translate('bonusModal.disclaimer')}
+                  </CustomText>
+                </View>
+              </View>
+              <View style={styles.FtdButtonContainer}>
+                <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
+                  <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
+                  <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
+                </CustomTouchableOpacity>
+              </View>
+            </View>
+          ) : null}
         </ScrollView>
       </View>
     )
