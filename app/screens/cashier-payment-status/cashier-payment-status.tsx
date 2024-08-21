@@ -271,23 +271,25 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
             )}
         </CustomView>
         <CustomView style={styles.DownloadInvoiceContainer}>
-          {isDownloadShimmer ? (
-            <CustomView>
-              <CustomShimmerPlaceholder
-                shimmerType={ShimmerType.SHIMMER}
-                style={styles.DownloadShimmer}
-                shimmerColors={lightShimmerColors}
-              />
-            </CustomView>
-          ) : (
-            <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
-              {!downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon width={16} height={16} />)}
-              {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
-              <CustomText style={styles.DownloadInvoiceText}>
-                {downloading ? downloadPercentage > 0 && downloadPercentage + '%' : 'Invoice'}
-              </CustomText>
-            </CustomTouchableOpacity>
-          )}
+          {isDownloadShimmer
+            ? (
+              <CustomView>
+                <CustomShimmerPlaceholder
+                  shimmerType={ShimmerType.SHIMMER}
+                  style={styles.DownloadShimmer}
+                  shimmerColors={lightShimmerColors}
+                />
+              </CustomView>
+            )
+            : (
+              <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
+                {!downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon width={16} height={16} />)}
+                {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
+                <CustomText style={styles.DownloadInvoiceText}>
+                  {downloading ? downloadPercentage > 0 && downloadPercentage + '%' : 'Invoice'}
+                </CustomText>
+              </CustomTouchableOpacity>
+            )}
           <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
             <CustomText style={styles.ViewDetailText}>{showTotalSummary ? 'Hide Details' : 'View Details'}</CustomText>
             <Icon
@@ -574,51 +576,57 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         {paymentStatus !== PaymentStatus.PENDING ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} /> : null}
 
         <ScrollView contentContainerStyle={styles.ScrollView}>
-          {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? (
-            <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo} />
-          ) : null}
-          {paymentStatus === PaymentStatus.SUCCESS ? (
-            <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute} />
-          ) : null}
+          {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus)
+            ? (
+              <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo} />
+            )
+            : null}
+          {paymentStatus === PaymentStatus.SUCCESS
+            ? (
+              <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute} />
+            )
+            : null}
 
-          {isBonusPending && isRcbExist ? (
-            <View>
-              <View style={styles.FtdImageContainer}>
-                <CustomImage source={getImage('image_bonus_kyc')} style={styles.FtdImage} />
-                <View style={styles.FdtTextContainer}>
-                  <CustomText style={styles.VerifyPanTitleText}>
-                    {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
-                    <View style={styles.CashIconContainer}>
-                      <CustomImage source={getImage('image_bonus_cash')} style={styles.CashIcon} />
-                    </View>
-                    {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
-                  </CustomText>
-                  <CustomText style={styles.VerifyPanDescText}>
-                    <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
-                      {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
+          {isBonusPending && isRcbExist
+            ? (
+              <View>
+                <View style={styles.FtdImageContainer}>
+                  <CustomImage source={getImage('image_bonus_kyc')} style={styles.FtdImage} />
+                  <View style={styles.FdtTextContainer}>
+                    <CustomText style={styles.VerifyPanTitleText}>
+                      {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
+                      <View style={styles.CashIconContainer}>
+                        <CustomImage source={getImage('image_bonus_cash')} style={styles.CashIcon} />
+                      </View>
+                      {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
                     </CustomText>
-                    {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
-                  </CustomText>
+                    <CustomText style={styles.VerifyPanDescText}>
+                      <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
+                        {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
+                      </CustomText>
+                      {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
+                    </CustomText>
+                  </View>
+                </View>
+                <View style={styles.DisclaimerContainer}>
+                  <View style={styles.NoteContainer}>
+                    <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
+                    <CustomText numberOfLines={1} style={styles.Note}>
+                      {translate('bonusModal.disclaimer')}
+                    </CustomText>
+                  </View>
+                </View>
+                <View style={styles.FtdButtonContainer}>
+                  <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
+                    <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
+                    <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
+                  </CustomTouchableOpacity>
                 </View>
               </View>
-              <View style={styles.DisclaimerContainer}>
-                <View style={styles.NoteContainer}>
-                  <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
-                  <CustomText numberOfLines={1} style={styles.Note}>
-                    {translate('bonusModal.disclaimer')}
-                  </CustomText>
-                </View>
-              </View>
-              <View style={styles.FtdButtonContainer}>
-                <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
-                  <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
-                  <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
-                </CustomTouchableOpacity>
-              </View>
-            </View>
-          ) : null}
+            )
+            : null}
         </ScrollView>
       </View>
     )
