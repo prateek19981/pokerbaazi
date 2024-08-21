@@ -429,12 +429,12 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   useEffect(() => {
     const disposer = autorun(() => {
       ((_) => {
-        if (!table.isTableClosed && (table.pingDisconnect || table.isReconnecting)) {
+        if (!table.isTableClosed && !store.PokerTables.isScreenBlockerVisible && (table.pingDisconnect || table.isReconnecting)) {
           blockerRef.current?.show('Reconnecting....')
         } else {
           blockerRef.current?.hide()
         }
-      })(`${table.pingDisconnect}, ${table.isReconnecting}, ${table.isTableClosed}`)
+      })(`${table.pingDisconnect}, ${table.isReconnecting}, ${table.isTableClosed}, ${store.PokerTables.isScreenBlockerVisible}`)
 
     })
     return () => {

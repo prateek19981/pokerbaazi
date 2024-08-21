@@ -354,6 +354,10 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
   disconnectTablesOFC: () => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
+  },
+
+  setScreenBlockerVisible: (value: boolean) => {
+    if (self.screenBlockerVisible !== value) self.screenBlockerVisible = value
   }
 
 })
@@ -485,6 +489,10 @@ const pokerTableMainViews = (self: ObjectType) => ({
 
   get isStackInBBTourney() {
     return self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes(BB_OPTIONS.TOURNEY)
+  },
+
+  get isScreenBlockerVisible() {
+    return self.screenBlockerVisible
   }
 })
 
@@ -504,7 +512,8 @@ const pokerTableMainInstances = () => ({
   zoomLobbyAddress: '',
 
   showTutorialErrorMessage: true,
-  playerNotes: {}
+  playerNotes: {},
+  screenBlockerVisible: false
 })
 
 const pokerTableModalProps = {

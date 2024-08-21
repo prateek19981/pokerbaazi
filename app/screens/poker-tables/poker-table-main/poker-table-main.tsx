@@ -129,6 +129,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.PokerTables.setActiveTable(store.PokerTables.openTables[index])
   }
 
+  const showScreenBlocker = (message: string) => {
+    blockerRef.current?.show(message)
+    store.PokerTables.setScreenBlockerVisible(true)
+  }
+
+  const hideScreenBlocker = () => {
+    blockerRef.current?.hide()
+    store.PokerTables.setScreenBlockerVisible(false)
+  }
+
   useFocusEffect(
     useCallback(() => {
       store.setIsTableOpening(false)
@@ -351,9 +361,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (!store.PokerTables.isReady) {
         ErrorHandler.addBreadcrumb('PokerTableMain::BLOCK')
         if (store.PokerTables.isReplacingTable) {
-          blockerRef.current?.show('Shifting to new table...')
+          showScreenBlocker('Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
-          blockerRef.current?.show('Cannot connect...')
+          showScreenBlocker('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
           // TODO [Bhavya] - Confirm if event need to be sent for ping disconnect
           trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
@@ -364,14 +374,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             userId: parseString(store.AuthStore?.userId)
           })
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current?.show('Initializing...')
+          showScreenBlocker('Initializing...')
         } else if (store.PokerTables.isJoiningSimilarTable) {
-          blockerRef.current?.show('Joining a table...')
+          showScreenBlocker('Joining a table...')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         ErrorHandler.addBreadcrumb('PokerTableMain::UNBLOCK')
         store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-        blockerRef.current?.hide()
+        hideScreenBlocker()
       }
     }, [
       store.PokerTables.isReady,
@@ -388,9 +398,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const activeTable = store.PokerTables.activeTable
 
     if (store.PokerTables.isTutorialActive && activeTable?.showingBlocker) {
-      blockerRef.current?.show('Initializing...')
+      showScreenBlocker('Initializing...')
     } else if (store.PokerTables.isTutorialActive && !activeTable?.showingBlocker) {
-      blockerRef.current?.hide()
+      hideScreenBlocker()
     }
   }, [store.PokerTables.activeTable?.showingBlocker])
 
