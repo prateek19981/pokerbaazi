@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
-import { ScrollView, TouchableWithoutFeedback, View } from 'react-native'
+import { ScrollView, TextStyle, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import {
@@ -18,7 +18,7 @@ import {
   Icon,
   CustomView,
 } from '@components'
-import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, REDIRECTION_TYPE } from '@utils'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, REDIRECTION_TYPE, validate } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, useTheme } from '@theme'
@@ -54,6 +54,21 @@ const GENDERS = [
   },
 ]
 
+const usernameConstraints = {
+  username: {
+    presence: true,
+    length: {
+      minimum: 5,
+      maximum: 15,
+      message: translate('userProfile.usernameError'),
+    },
+    format: {
+      pattern: "^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$",
+      message: translate('userProfile.usernameError'),
+    }
+  },
+}
+
 const screenId = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
@@ -71,6 +86,7 @@ interface FieldProps {
   showResendButton?: boolean
   isEditable?: boolean
   onUserNameChange?: (username) => void
+  actionTextStyle?: TextStyle
 }
 
 const Field = memo((props: FieldProps) => {
@@ -143,6 +159,7 @@ const UsernameField = memo((props: FieldProps) => {
     isDialogOpen = false,
     showInputField = false,
     showResendButton = false,
+    actionTextStyle = {},
     onUserNameChange
   } = props
 
@@ -180,7 +197,7 @@ const UsernameField = memo((props: FieldProps) => {
         {
           onPress ? (
             <CustomTouchableOpacity onPress={() => onPress(value)}>
-              <CustomText style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</CustomText>
+              <CustomText style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText, actionTextStyle]}>{actionText}</CustomText>
             </CustomTouchableOpacity>
           ) : null
         }
@@ -452,7 +469,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   const handleUsernameChange = async (editedUserName) => {
     setNewUsername(editedUserName)
-    if (isUsernameChangeAllowed) {
+    if (isUsernameChangeAllowed && !usernameErrorMsg) {
       switch (userNameEditStatus) {
         case USERNAME_CHANGE_STATUS.NOT_EDITABLE:
           setUserNameEditStatus(USERNAME_CHANGE_STATUS.EDITABLE)
@@ -505,6 +522,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   const onUserNameChange = (username) => {
     setNewUsername(username)
+    const errors = validate(usernameConstraints, { username })
+    setUsernameErrorMsg(errors?.username ? errors.username[0] : '')
     setUsernameAvailableStatus(false)
     setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
     setIsUpdatingUsername(true)
@@ -549,6 +568,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   label={'User Name'}
                   value={newUsername}
                   actionText={ isUsernameChangeAllowed ? getUsernameActionText() : ''}
+                  actionTextStyle={usernameErrorMsg ? styles.GreyText : {}}
                   onPress={handleUsernameChange}
                   showEditOption={userNameEditStatus === USERNAME_CHANGE_STATUS.EDITABLE}
                   showInputField={isUsernameChangeAllowed && isUpdatingUsername}

@@ -1070,6 +1070,7 @@
   },
 
   "userProfile": {
+    "usernameError": "Should be between 5-15 characters without any special characters and atleast 1 alphabet.",
     "updateUsername": "Are you sure you want to proceed with the username",
     "updateUsernameNote": "New username will be updated in your next table session."
   },

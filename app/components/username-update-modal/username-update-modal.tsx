@@ -1,9 +1,10 @@
+import { translate } from '@translate'
 import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { images } from '@utils'
+import { images, validate } from '@utils'
 import { useStores } from '@models'
 
 import { BetterInput } from '../better-input'
@@ -13,6 +14,21 @@ import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import { makeStyles } from './username-update-modal.styles'
 import { getImage } from '@assets'
+
+const usernameConstraints = {
+  username: {
+    presence: true,
+    length: {
+      minimum: 5,
+      maximum: 15,
+      message: translate('userProfile.usernameError'),
+    },
+    format: {
+      pattern: "^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$",
+      message: translate('userProfile.usernameError'),
+    }
+  },
+}
 
 export const UsernameUpdateModal = observer(() => {
   const store = useStores()
@@ -55,11 +71,8 @@ export const UsernameUpdateModal = observer(() => {
   const handleUsernameChange = useRef((text) => {
     if (text.match(/^[a-zA-Z0-9]*$/)) {
       setNewUsername(text)
-      if (text.length < 5) {
-        store.UserStore.setUsernameErrorMessage('Minimum 5 characters are required in Username')
-      } else {
-        store.UserStore.setUsernameErrorMessage('')
-      }
+      const errors = validate(usernameConstraints, {username: text })
+      store.UserStore.setUsernameErrorMessage(errors?.username ? errors?.username[0] : '')
     }
   }).current
 

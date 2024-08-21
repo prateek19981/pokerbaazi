@@ -116,7 +116,8 @@ export const makeStyles = (colors, isDark) => ({
     fontSize: 10,
     color: colors.error,
     marginHorizontal: 10,
-    height: 25,
+    height: 31,
+    marginTop: -6,
   } as TextStyle,
 
   ContinueButtonContainer: {
