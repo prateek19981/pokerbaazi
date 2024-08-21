@@ -12,6 +12,7 @@ export const OTPReader = {
       RNOtpVerify.getOtp().then(() => RNOtpVerify.addListener((message: string) => {
         try {
           if (message) {
+            OTP_REGEX.lastIndex = 0
             const matches = OTP_REGEX.exec(message)
             if (matches?.length) {
               otpHandler?.(matches[0], message)

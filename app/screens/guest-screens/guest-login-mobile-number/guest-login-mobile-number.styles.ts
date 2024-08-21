@@ -155,7 +155,7 @@ export const styles = StyleSheet.create({
   },
 
   ActivityIndicator: {
-    marginTop: -150,
+    marginBottom: 40,
   } as ViewStyle,
 
   BrandLogoContainer: {
@@ -163,6 +163,14 @@ export const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     justifyContent: 'flex-end',
+  } as ViewStyle,
+
+  BrandLogoContainerMB: {
+    marginBottom: 50
+  } as ViewStyle,
+
+  BrandLogoContainerMB0: {
+    marginBottom: 0
   } as ViewStyle,
 
   TitleImage: {

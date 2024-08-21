@@ -303,7 +303,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const ImageComponent = useMemo(() => {
     return (
       <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
-        <Reanimated.View style={[styles.BrandLogoContainer, imageStyle]}>
+        <Reanimated.View style={[styles.BrandLogoContainer, imageStyle, trueCallerLoading ? styles.BrandLogoContainerMB : styles.BrandLogoContainerMB0]}>
           <CustomImage contentFit={'contain'} source={getImage('shahid_cards_pb_logo')} style={styles.TitleImage} />
         </Reanimated.View>
         <Reanimated.View style={[styles.TitleLogoContainer, imageLogoStyle]}>
@@ -312,7 +312,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         </Reanimated.View>
       </CustomTouchableOpacity>
     )
-  }, [])
+  }, [trueCallerLoading])
 
   const TrueCallerLoadingComponent = useMemo(() => {
     return (
