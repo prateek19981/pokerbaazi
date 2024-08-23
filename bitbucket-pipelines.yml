@@ -1,1 +1,20 @@
-#added bitbucket-pipelines.yml file for pipeline
+#  Template NodeJS build
+
+#  This template allows you to validate your NodeJS code.
+#  The workflow allows running tests and code linting on the default branch.
+
+image: node:20
+
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step:
+              name: Verify linting
+              caches:
+                - node
+              script:
+                - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+                - npm install --legacy-peer-deps
+                - npx eslint $(git diff origin/${BITBUCKET_PR_DESTINATION_BRANCH} --name-only)
+                - echo "Complete"
