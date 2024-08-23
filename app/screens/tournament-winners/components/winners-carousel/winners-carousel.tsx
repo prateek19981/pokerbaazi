@@ -252,7 +252,7 @@ const CarouselCard = ({
 
         {!isLastItem && (
           <CustomImageBackground resizeMode={'contain'} style={styles.AmountContainer} source={images['image_amount_background']}>
-            <CustomFastText style={styles.WinText}>{'WON - '}</CustomFastText>
+            <CustomFastText style={styles.WinText}>{`WON - ${translate('common.rupee')}`}</CustomFastText>
             <CustomFastText style={[styles.WinText, styles.Amount]}>
               {addCommasToNumber(fixedToDecimal(amount, 0, true, true))}
             </CustomFastText>

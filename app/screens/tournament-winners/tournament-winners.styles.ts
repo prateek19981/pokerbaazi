@@ -3,26 +3,25 @@ import { Device } from '@utils'
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
+const HEADER_IMAGE_HEIGHT = 183
+
 export const styles = StyleSheet.create({
   ScreenContainer: {
     flexGrow: 1
   } as ViewStyle,
 
-  SceneBackground: {
-    height: '100%',
-    width: '100%',
-    position: 'absolute',
-    zIndex: -2
-  } as ImageStyle,
+  ScreenHeader: {
+    backgroundColor: colors.transparent
+  } as ViewStyle,
 
   Logo: {
-    height: 183,
+    height: HEADER_IMAGE_HEIGHT,
     width: Device.screenWidth,
     position: 'absolute',
     zIndex: -1
   } as ImageStyle,
 
-  ContentContainerBackground: { flexGrow: 1, marginTop: 183 - HEADER_HEIGHT } as ViewStyle,
+  ContentContainerBackground: { flexGrow: 1, marginTop: HEADER_IMAGE_HEIGHT - HEADER_HEIGHT } as ViewStyle,
   Background: { flexGrow: 1 } as ImageStyle,
 
   HeaderContainer: {

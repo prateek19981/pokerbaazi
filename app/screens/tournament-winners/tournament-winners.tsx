@@ -68,15 +68,15 @@ export const TournamentWinners = observer(() => {
   const onPressRetryButton = () => {
     fetchData()
   }
-  
-  const winnerHeaderImage = isFirstItem !== null ? isFirstItem ? 'image_champion_header' : 'image_winner_header' : ''
+
+  const winnerHeaderImage = isFirstItem !== null ? (isFirstItem ? 'image_champion_header' : 'image_winner_header') : ''
 
   return (
     <CustomView style={styles.ScreenContainer}>
-      <ScreenHeader showBackButton={!isShareModalOpen} containerStyle={{ backgroundColor: colors.transparent }} />
       <CustomView style={styles.Logo}>
         <CustomImage resizeMode={'stretch'} style={styles.HeaderImage} source={images['image_ipm_main_bg_header']} />
       </CustomView>
+      <ScreenHeader showBackButton={!isShareModalOpen} containerStyle={styles.ScreenHeader} />
       <CustomView style={styles.ContentContainerBackground}>
         <CustomImageBackground style={styles.Background} resizeMode={'cover'} source={images['image_ipm_main_bg']}>
           {isLoading ? (
@@ -85,11 +85,7 @@ export const TournamentWinners = observer(() => {
             <>
               <CustomView style={styles.HeaderContainer}>
                 <CustomView style={isFirstItem ? styles.HeaderChampion : styles.HeaderWinner}>
-                  <CustomImage
-                    resizeMode={'contain'}
-                    style={styles.HeaderImage}
-                    source={images[winnerHeaderImage]}
-                  />
+                  <CustomImage resizeMode={'contain'} style={styles.HeaderImage} source={images[winnerHeaderImage]} />
                 </CustomView>
                 <CustomView style={styles.TitleContainer}>
                   <CustomImage style={styles.Arrow} source={images.image_gradient_arrow} />
