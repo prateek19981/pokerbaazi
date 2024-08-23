@@ -292,10 +292,13 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
       if (animate) {
         showCardRotation.value = 0
         // 90deg rotation of current card
-        await animateTiming(showCardRotation, 1, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
-        cardImageRef.current?.setNativeProps({ source })
-        showCardRotation.value = 2 // 270deg rotation
-        await animateTiming(showCardRotation, 3, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
+        const animationFinished = await animateTiming(showCardRotation, 1, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
+        // update card source if animation is finished, this is a fix for previous deal cards visible of opponent in iOS
+        if (animationFinished) {
+          cardImageRef.current?.setNativeProps({ source })
+          showCardRotation.value = 2 // 270deg rotation
+          await animateTiming(showCardRotation, 3, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
+        }
       } else {
         cardImageRef.current?.setNativeProps({ source })
       }
