@@ -192,7 +192,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RedirectionIcon: {
-    backgroundColor: colors.palette.black252,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,

@@ -1,12 +1,20 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { MODAL_WIDTH } from '../constants'
+import { CONTAINER_TOTAL_HEIGHT as CHAT_ACTION_HEIGHT } from './components/chat-action-component/chat-action-component.styles'
+import { CHAT_PHRASES_EXPAND_BUTTON_HEIGHT, CHAT_PHRASES_MIN_HEIGHT } from './components/chat-templates/chat-templates.styles'
 
 export const styles = StyleSheet.create({
   ChatContentContainer: {
-    paddingBottom: 100,
+    paddingBottom: CHAT_ACTION_HEIGHT,
+  } as ViewStyle,
+
+  ChatContentContainerChatPhrases: {
+    paddingTop: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT,
   } as ViewStyle,
 
   FlexOne: {
@@ -15,7 +23,7 @@ export const styles = StyleSheet.create({
 
   MainContainer: {
     width: MODAL_WIDTH,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     height: Device.screenHeight,
   } as ViewStyle,
 
@@ -62,62 +70,40 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  HeaderStyle: {
-    position: 'absolute',
-    width: MODAL_WIDTH,
-    top: 0,
-    right: 0,
-    paddingTop: Device.statusBarHeight,
-    height: 40 + Device.statusBarHeight,
-    paddingBottom: 10,
-    paddingHorizontal: 10,
-    paddingRight: 20,
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  } as ViewStyle,
-
-  HeaderStyleAndroid: {
-    backgroundColor: colors.palette.black75,
-  } as ViewStyle,
-
-  BlurView: {
-    position: 'absolute',
-    width: MODAL_WIDTH,
-    paddingTop: Device.statusBarHeight,
-    height: 40 + Device.statusBarHeight,
-  } as ViewStyle,
-
-  TipContainer: {
-    width: MODAL_WIDTH - 70,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  TipImage: {
-    width: 30,
-    height: 30,
-  },
-
-  TipTextStyle: {
-    flex: 1,
-    color: colors.palette.greyCC,
-    fontSize: 11,
-  } as TextStyle,
-
-  ChatActionIcon: {
-
-  } as ViewStyle,
-
   MutedContainer: {
-    backgroundColor: colors.palette.black00,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.palette.red9B2,
     paddingVertical: 10,
     paddingHorizontal: 10,
   } as ViewStyle,
 
+  MutedContainerChatPhrases: {
+    paddingBottom: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT + 4,
+  } as ViewStyle,
+
+  MutedIconContainer: {
+    marginRight: 12,
+    width: 26,
+    height: 26,
+    borderRadius: 26 / 2,
+    borderWidth: 2,
+    borderColor: colors.palette.white,
+    backgroundColor: colors.palette.redC5T80,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MutedIconTextStyle: {
+    color: colors.palette.white,
+    fontSize: 18,
+    fontFamily: fonts.bold,
+  } as TextStyle,
+
   MutedTextStyle: {
-    color: colors.palette.greyCC,
-    fontSize: 11,
+    flex: 1,
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
   } as TextStyle
 })

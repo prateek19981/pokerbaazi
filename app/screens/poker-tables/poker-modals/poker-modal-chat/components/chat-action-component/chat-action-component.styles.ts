@@ -3,6 +3,13 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { MODAL_WIDTH } from '../../../constants'
 
+const PADDING_TOP = 16
+const PADDING_BOTTOM = Device.insetBottom || 16
+const CONTAINER_INNER_HEIGHT = 44
+const CONTAINER_FULL_INNER_HEIGHT = 440
+export const CONTAINER_TOTAL_HEIGHT = CONTAINER_INNER_HEIGHT + PADDING_TOP + PADDING_BOTTOM
+export const CONTAINER_FULL_TOTAL_HEIGHT = CONTAINER_FULL_INNER_HEIGHT + PADDING_TOP + PADDING_BOTTOM
+
 export const styles = StyleSheet.create({
   MessageOptionContainer: {
     flexDirection: 'row',
@@ -25,14 +32,16 @@ export const styles = StyleSheet.create({
   ChatActionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    padding: 10,
-    minHeight: Device.isIOS ? 85 : 65,
-    maxHeight: Device.isIOS ? 135 : 115,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
+    paddingHorizontal: 10,
+    paddingBottom: PADDING_BOTTOM,
+    paddingTop: PADDING_TOP,
+    height: CONTAINER_TOTAL_HEIGHT,
   } as ViewStyle,
 
   InputContainer: {
-    minHeight: 40,
+    height: CONTAINER_INNER_HEIGHT,
+    width: MODAL_WIDTH - 20,
     display: 'flex',
     flexDirection: 'row',
     flex: 1,
@@ -42,8 +51,8 @@ export const styles = StyleSheet.create({
     width: '100%',
     display: 'flex',
     flexDirection: 'row',
-    borderRadius: 20,
-    backgroundColor: colors.palette.grey2B,
+    borderRadius: CONTAINER_INNER_HEIGHT / 2,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingRight: 9,
@@ -92,8 +101,8 @@ export const styles = StyleSheet.create({
     paddingLeft: 9,
     paddingRight: 8,
     paddingVertical: 6,
-    fontFamily: fonts.regular,
-    fontSize: 11,
+    fontFamily: fonts.medium,
+    fontSize: 12,
     color: colors.palette.white,
     maxWidth: MODAL_WIDTH - 50,
     marginRight: 30,
@@ -115,12 +124,6 @@ export const styles = StyleSheet.create({
     width: 36,
     height: 36,
   },
-
-  ChatActionIcon: {
-    marginLeft: 10,
-  } as ViewStyle,
-
-  Row: { flexDirection: 'row' },
 
   SendButtonContainer: {
     position: 'absolute',

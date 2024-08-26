@@ -5,7 +5,13 @@ import { CustomImage, CustomText } from '@components'
 import { colors } from '@theme'
 import { styles } from './reply-container.style'
 import { styles as chatItemStyles } from '../chat-item/chat-item.style'
-import { ReplyContainerProps } from './reply-container.props'
+
+export interface ReplyContainerProps {
+  isSelf: boolean
+  replyMessage: string
+  replyUsername: string
+  replyMessageType: string
+}
 
 export const ReplyContainer = memo((props: ReplyContainerProps) => {
   const {

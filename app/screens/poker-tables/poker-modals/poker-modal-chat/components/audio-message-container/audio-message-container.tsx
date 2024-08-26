@@ -1,11 +1,17 @@
-import React, { memo } from 'react'
+import React, { memo, Ref } from 'react'
 import { View } from 'react-native'
 import { images } from '@utils'
-import { CircularProgress, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CircularProgress, CircularProgressRef, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { styles } from './audio-message-container.style'
 import { styles as chatItemStyles } from '../chat-item/chat-item.style'
-import { AudioMessageContainerProps } from './audio-message-container.props'
+
+export interface AudioMessageContainerProps {
+  playing: boolean
+  onAudioClick: FunctionType
+  animatedCircularRef: Ref<CircularProgressRef>
+  voiceDuration: number
+}
 
 export const AudioMessageContainer = memo((props: AudioMessageContainerProps) => {
   const {

@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: BALLOON_BORDER_RADIUS,
     borderTopLeftRadius: 0,
     borderTopRightRadius: BALLOON_BORDER_RADIUS,
-    backgroundColor: colors.palette.grey45,
+    backgroundColor: colors.palette.black1A1,
     justifyContent: 'center',
   } as ViewStyle,
 

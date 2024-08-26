@@ -1,21 +1,19 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, Platform, StatusBar, View } from 'react-native'
 import Clipboard from '@react-native-clipboard/clipboard'
-import { BlurView } from '@react-native-community/blur'
 
-import { CustomImage, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
-import { AndroidUtils, AppHaptics, AudioRecorderPlayer, delay, Device, FlatList, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomFastText, CustomKeyboardAvoidingView, CustomTouchableOpacity, GenericErrorLottie, SwipeModal, SwipeModalRef } from '@components'
 import { useStores } from '@models'
-import { translate } from '@translate'
 import { colors } from '@theme'
+import { translate } from '@translate'
+import { AndroidUtils, AppHaptics, AudioRecorderPlayer, delay, Device, FlatList, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
-import { ChatActionComponent, ChatActionComponentRef, ChatBlockedComponent, ChatItem, ChatModals, ChatModalsRef, ReplyOuterContainer, ReplyOuterContainerRef } from './components'
-import { ChatModalType, InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
+import { ChatActionComponent, ChatActionComponentRef, ChatBlockedComponent, ChatHeader, IChatHeaderRef, TIP_MESSAGES, ChatItem, ReplyOuterContainer, ReplyOuterContainerRef, IUserListModalRef, UserListModal  } from './components'
+import { InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
 import { styles } from './poker-modal-chat.styles.ts'
 
 const DeprecatedChat = () => (
   <GenericErrorLottie
-    containerStyle={{}}
     detail={'Chat is only supported on Android Version 10 & above'}
     lottieSource={images['image_no_chats']}
     isLottie={false}
@@ -29,37 +27,18 @@ const Loader = () => (
   </View>
 )
 
-const TIP_MESSAGES = [
-  'Swipe right to reply to a message',
-  'Long press on a message to copy',
-  'Press @ to tag a player in message'
-]
-
 const getTipMessages = () => {
   return TIP_MESSAGES[Math.floor(Math.random() * TIP_MESSAGES.length)]
 }
 
-const ChatHeader = ({ message, toggleOptionSheet }) => (
-  <View style={[styles.HeaderStyle, !Device.isIOS && styles.HeaderStyleAndroid]}>
-    {Device.isIOS ? <BlurView style={styles.BlurView} blurType={'extraDark'} blurAmount={5} /> : null}
-    <View style={styles.TipContainer}>
-      <CustomImage source={images.image_bulb} style={styles.TipImage} />
-      <CustomText style={styles.TipTextStyle}>{message}</CustomText>
-    </View>
-    <Icon
-      name={'table-drawer-table-settings'}
-      onPress={toggleOptionSheet}
-      style={styles.ChatActionIcon}
-      size={22}
-      color={colors.palette.white}
-    />
-  </View>
-)
 
-const MutedContainer = ({ onPress }) => {
+const MutedContainer = ({ onPress, showChatPhrases }) => {
   return (
-    <CustomTouchableOpacity style={styles.MutedContainer} onPress={onPress}>
-      <CustomText style={styles.MutedTextStyle}>All chats are currently muted. Click here to change this</CustomText>
+    <CustomTouchableOpacity style={[styles.MutedContainer, showChatPhrases && styles.MutedContainerChatPhrases]} onPress={onPress}>
+      <View style={styles.MutedIconContainer}>
+        <CustomFastText style={styles.MutedIconTextStyle}>!</CustomFastText>
+      </View>
+      <CustomFastText style={styles.MutedTextStyle}>All chats are currently muted. Manage this in settings on the top-right corner</CustomFastText>
     </CustomTouchableOpacity>
   )
 }
@@ -67,17 +46,23 @@ const MutedContainer = ({ onPress }) => {
 export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
 
   const [isVisible, setIsVisible] = useState(false)
-  const [tipMessage, setTipMessage] = useState(TIP_MESSAGES[0])
   const [data, setData] = useState(InitialChatData)
 
   const store = useStores()
 
-  const gameModalRef = useRef(null)
+  const gameModalRef = useRef<SwipeModalRef>(null)
   const replyOuterContainerRef = useRef<ReplyOuterContainerRef>(null)
   const chatActionComponentRef = useRef<ChatActionComponentRef>(null)
-  const chatModalsRef = useRef<ChatModalsRef>(null)
+  const userListModalRef = useRef<IUserListModalRef>(null)
+  const chatHeaderRef = useRef<IChatHeaderRef>(null)
 
-  const [isMuteAll, setIsMuteAll] = useState(store.PokerTables?.isChatMuteAll)
+  const [isMuteAll, setIsMuteAll] = useState<boolean>(store.PokerTables?.isChatMuteAll)
+
+  useEffect(() => {
+    if (data && data.loaded) {
+      userListModalRef.current?.setUserList(data?.users || [])
+    }
+  }, [data])
 
   const refreshChatData = useRef(() => {
     const table = store.PokerTables.activeTable
@@ -93,26 +78,18 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
     setData({ ...chatData, replyData, inputText: inputData?.text || '', isInputFocused: inputData?.isInputFocused || false })
   }).current
 
-  const toggleOptionSheet = useRef(() => {
-    chatModalsRef.current?.toggle(ChatModalType.OPTIONS)
-  }).current
-
-  const toggleActionSheet = useRef(() => {
-    chatModalsRef.current?.toggle(ChatModalType.PHRASES)
-  }).current
-
   const toggleUserSheet = useRef(() => {
-    chatModalsRef.current?.toggle(ChatModalType.USERS)
+    userListModalRef.current?.toggle()
   }).current
 
   const closeAllSheets = useRef((dismissKeyboard = false) => {
-    chatModalsRef.current?.hide()
+    userListModalRef.current?.hide()
     if (dismissKeyboard) {
       Keyboard.dismiss()
     }
   }).current
 
-  const onClickChatPhrases = useRef(async (item: ObjectType) => {
+  const onClickChatPhrases = useRef(async (item: string) => {
     const replyInfo = chatActionComponentRef.current?.getReplyInfo()
     const data = {
       message: item,
@@ -227,8 +204,10 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
   }).current
 
   const onMutedContainerPress = useRef(() => {
-    chatModalsRef.current?.show(ChatModalType.OPTIONS)
+    chatHeaderRef.current?.show()
   }).current
+
+  const showChatPhrases= !store.PokerTables.activeTable?.isOFC
 
   const ChatContent = () => (
     <View style={styles.FlexOne}>
@@ -239,7 +218,7 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
             renderItem={renderItem}
             keyExtractor={(item, index) => `${item.timestamp || String(Date.now()) + String(index)}`}
             inverted={true}
-            contentContainerStyle={[styles.ChatContentContainer, !data?.chatMessages?.length && styles.FlexOne]}
+            contentContainerStyle={[styles.ChatContentContainer, showChatPhrases && styles.ChatContentContainerChatPhrases, !data?.chatMessages?.length && styles.FlexOne]}
             ListHeaderComponent={<ReplyOuterContainer ref={replyOuterContainerRef} initialData={data.replyData} />}
           />
         ) : (
@@ -247,17 +226,18 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
         )
       }
 
-      {isMuteAll ? <MutedContainer onPress={onMutedContainerPress} /> : null}
+      {isMuteAll ? <MutedContainer onPress={onMutedContainerPress} showChatPhrases={showChatPhrases} /> : null}
       {data?.isChatBlocked ? (
         <ChatBlockedComponent />
       ) : (
         <View style={styles.ReplySection}>
           <ChatActionComponent
             ref={chatActionComponentRef}
-            newGameEngine={store.PokerTables.activeTable?.newGameEngine}
+            showChatPhrases={showChatPhrases}
+            showAudioChat={!store.PokerTables.activeTable?.isOFC && !store.PokerTables.activeTable?.newGameEngine}
+            onClickChatPhrases={onClickChatPhrases}
             userListLength={data?.users?.length}
             toggleUserSheet={toggleUserSheet}
-            toggleActionSheet={toggleActionSheet}
             closeAllSheets={closeAllSheets}
             onSendPress={onSendPress}
             initialInputText={data.inputText}
@@ -277,7 +257,7 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
 
   const show = useCallback(() => {
     StatusBar.setHidden(false)
-    setTipMessage(getTipMessages())
+    chatHeaderRef.current?.setTipMessage(getTipMessages())
     setIsVisible(true)
   }, [data])
 
@@ -319,6 +299,7 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
         onModalHide={onModalHide}
         onModalShow={refreshChatData}
       >
+
         <View style={styles.FlexOne}>
           <CustomKeyboardAvoidingView
             style={styles.FlexOne}
@@ -332,10 +313,9 @@ export const PokerModalChat = memo(forwardRef((_: PokerModalChatProps, ref) => {
             }
           </CustomKeyboardAvoidingView>
         </View>
-        {!AndroidUtils.isDeprecatedAndroid() && data?.loaded ? <ChatHeader message={tipMessage} toggleOptionSheet={toggleOptionSheet} /> : null}
+        {!AndroidUtils.isDeprecatedAndroid() && data?.loaded ? <ChatHeader ref={chatHeaderRef} setIsMuteAll={setIsMuteAll} /> : null}
       </SwipeModal>
-      {!AndroidUtils.isDeprecatedAndroid() && data?.loaded ? <ChatModals ref={chatModalsRef} onClickUserPress={onClickUserPress} onClickChatPhrases={onClickChatPhrases} userList={data?.users} setIsMuteAll={setIsMuteAll} /> : null}
+      {!AndroidUtils.isDeprecatedAndroid() && data?.loaded ? <UserListModal ref={userListModalRef} onClickUserPress={onClickUserPress} /> : null}
     </>
   )
-}),
-)
+}))

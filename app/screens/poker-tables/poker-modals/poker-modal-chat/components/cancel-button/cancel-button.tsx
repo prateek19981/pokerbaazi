@@ -3,7 +3,10 @@ import { View } from 'react-native'
 import { CustomText, CustomTouchableOpacity } from '@components'
 
 import { styles } from './cancel-button.style'
-import { CancelButtonProps } from './cancel-button.props'
+
+export interface CancelButtonProps {
+  onPress: FunctionType
+}
 
 export const CancelButton = memo((props: CancelButtonProps) => {
   const { onPress } = props

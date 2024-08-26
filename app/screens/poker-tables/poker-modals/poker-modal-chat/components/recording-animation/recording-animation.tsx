@@ -1,9 +1,14 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { View } from 'react-native'
 import { styles } from './recording-animation.style'
 
-export const RecordingAnimation = memo(forwardRef((props, ref) => {
+export interface IRecordingAnimationRef {
+  start: () => void
+  stop: () => void
+}
+
+export const RecordingAnimation = memo(forwardRef((_, ref: Ref<IRecordingAnimationRef>) => {
 
   const scaleY = useSharedValue(0, true)
   const scaleY2 = useSharedValue(0, true)
@@ -26,7 +31,7 @@ export const RecordingAnimation = memo(forwardRef((props, ref) => {
     return { transform: [{ scaleY: scaleY4.value }] }
   })
 
-  const start = async () => {
+  const start = () => {
     scaleY.value = withRepeat(withSequence(
       withTiming(8, { duration: 200 }),
       withTiming(12, { duration: 200 })

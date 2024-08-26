@@ -1,3 +1,4 @@
+import { ACTIVE_AVATAR } from '@constants'
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Easing, View } from 'react-native'
 import Animated, {
@@ -13,11 +14,10 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 
 import { useStores } from '@models'
 import { AudioRecorderPlayer, Device, images } from '@utils'
-import { CustomImage, CustomText, IconAvatar } from '@components'
+import { CircularProgressRef, CustomImage, CustomText, IconAvatar } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './chat-item.style'
-import { ChatItemProps } from './chat-item.props'
 import { ReplyContainer } from '../reply-container/reply-container'
 import { AudioMessageContainer } from '../audio-message-container/audio-message-container'
 import { MESSAGE_TYPE } from '../../poker-modal-chat.props'
@@ -46,6 +46,26 @@ if (Device.isIOS) {
 
 const SWIPE_THRESHOLD_FOR_REPLY = 40
 
+export interface ChatItemProps {
+  avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
+  username: string
+  message: string
+  messageType: MESSAGE_TYPE
+  isSelf: boolean
+  onReplyToMessage: FunctionType
+  onLongPressOptionSelection: FunctionType
+  replyMessage: string
+  replyUsername: string
+  path: string
+  replyMessageType: string
+  voiceDuration: number
+  timestamp: number
+  isSwipeable: boolean
+  vibrate: FunctionType
+}
+
 export const ChatItem = memo((props: ChatItemProps) => {
   const {
     avatarId,
@@ -72,7 +92,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
 
   const store = useStores()
   const translateX = useSharedValue(0, true)
-  const animatedCircularRef = useRef(null)
+  const animatedCircularRef = useRef<CircularProgressRef>(null)
   const isReplying = useRef(false)
 
   const [playing, setPlaying] = useState(false)
@@ -106,7 +126,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
     }
   }).current
 
-  const dragFinish = useRef((force) => {
+  const dragFinish = useRef((force: boolean) => {
     if (isReplying.current || force) {
       if (force && !isReplying.current) {
         vibrate()
@@ -153,13 +173,14 @@ export const ChatItem = memo((props: ChatItemProps) => {
     } else {
       setPlaying(true)
       if (currentAudio !== filePath) {
-        setAudio(filePath)
+        setAudio(filePath as any)
       }
-      AudioRecorderPlayer.startPlayer(filePath, data => {
+      AudioRecorderPlayer.startPlayer(filePath, (data: { totalDuration: number; progress: number; message: any }) => {
         const { totalDuration, progress, message } = data
         if (filePath === message) {
-          animatedCircularRef.current &&
-          animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
+          if (animatedCircularRef.current) {
+            animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
+          }
           if (totalDuration === progress) {
             setPlaying(false)
           }

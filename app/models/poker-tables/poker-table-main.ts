@@ -591,7 +591,9 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setChatSettings: (key: string) => {
-    self.pokerTableSettings.chatSettings[key] = !self.pokerTableSettings.chatSettings[key]
+    const oldSettings = { ...self.pokerTableSettings.chatSettings }
+    const oldValue = self.pokerTableSettings.chatSettings[key]
+    self.pokerTableSettings.chatSettings = { ...oldSettings, [key]: !oldValue }
   },
 
   setSettingsData: (data: any) => {

@@ -31,7 +31,7 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   })
 }
 
-export const trackEventCleverTap = async(eventName: string, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
+export const trackEventCleverTap = async(eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false) => {
   const deviceParams = await getCommonParams()
 
   CleverTap.recordEvent(eventName,

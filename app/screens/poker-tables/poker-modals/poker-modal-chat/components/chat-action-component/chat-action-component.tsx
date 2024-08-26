@@ -1,75 +1,81 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Keyboard, TextInput, View } from 'react-native'
-import {
-  CustomImage,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  Icon,
-  ReanimatedCustomImage,
-} from '@components'
-import { colors } from '@theme'
-
-import { styles } from './chat-action-component.style'
-import { ChatActionComponentProps, ChatActionComponentRef } from './chat-action-component.props'
-import {
-  AndroidUtils,
-  animateTiming,
-  AudioRecorderPlayer,
-  Device,
-  getGameListType,
-  images,
-  removeNumberEmojis,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-} from '@utils'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { RecordingAnimation } from '../recording-animation/recording-animation'
-import { translate } from '@translate'
-import { MODAL_WIDTH } from '../../../constants'
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
-import { GameVariants, LOBBY_ID, SnackbarStatus, ToasterPriority } from '@constants'
-import { Logger } from '@services'
-import { useStores } from '@models'
 import * as RNFS from 'react-native-fs'
-import { ReplyInfoInterface } from '../../poker-modal-chat.props'
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import Clipboard from '@react-native-clipboard/clipboard'
+
+import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
+import { AndroidUtils, animateTiming, AudioRecorderPlayer, Device, getGameListType, images, TRACK_EVENTS, trackCustomEventFirebase, removeNumberEmojis } from '@utils'
+import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
+import { useStores } from '@models'
+import { Logger } from '@services'
+import { colors } from '@theme'
+import { translate } from '@translate'
+
+import { ChatTemplates } from '../chat-templates'
+import { IRecordingAnimationRef, RecordingAnimation } from '../recording-animation'
+
+import { styles } from './chat-action-component.styles'
+
+export interface ReplyInfoInterface {
+  replyUsername: string,
+  replyMessage: string,
+  replyMessageType: string
+}
 
 const DEFAULT_AUDIO_TIMER = {
   timerText: '00:00',
-  timeValue: 0,
+  timeValue: 0
 }
 
-const SCALE_DOWN_WIDTH = MODAL_WIDTH - 60
-const SCALE_UP_WIDTH = MODAL_WIDTH - 20
+export interface ChatActionComponentProps {
+  showAudioChat: boolean
+  showChatPhrases: boolean
+  userListLength: number
+  onClickChatPhrases: (item: string) => void
+  toggleUserSheet: () => void
+  closeAllSheets: (dismissKeyboard?: boolean) => void
+  onSendPress: (msg: ObjectType) => Promise<void>
+  initialInputText: string
+  initialInputFocused: boolean
+}
+
+export interface ChatActionComponentRef {
+  expandInputAnim: (animate: boolean) => void
+  scaleDownInputAnim: () => void
+  setReplyInfo: (data: ReplyInfoInterface | null) => void
+  getReplyInfo: () => ReplyInfoInterface | null
+  setInputText: (text: string, shouldFocus?: boolean) => void
+  getInputText: () => ObjectType
+  focus: () => void
+}
 
 export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentProps, ref: Ref<ChatActionComponentRef>) => {
 
   const {
-    newGameEngine,
+    showChatPhrases,
+    showAudioChat,
     userListLength,
     toggleUserSheet,
-    toggleActionSheet,
     closeAllSheets,
     onSendPress,
     initialInputText = '',
-    initialInputFocused = false
+    initialInputFocused = false,
+    onClickChatPhrases,
   } = props
 
   const store = useStores()
   const voiceMaxDuration = store.AppStaticConfigStore.voiceMaxDuration
 
-  const [replyInfo, setReplyInfo] = useState<ReplyInfoInterface>(null)
+  const [replyInfo, setReplyInfo] = useState<ReplyInfoInterface | null>(null)
   const [chatInputText, setChatInputText] = React.useState(initialInputText)
   const [audioTimerText, setAudioTimerText] = React.useState(DEFAULT_AUDIO_TIMER)
   const [isAudio, setIsAudio] = useState(false)
 
   const chatInputRef = useRef<TextInput>(null)
-  const recordingAnimationRef = useRef(null)
+  const recordingAnimationRef = useRef<IRecordingAnimationRef>(null)
 
-  const iconTranslateX = useSharedValue(0, true)
-  const width = useSharedValue(SCALE_DOWN_WIDTH, true)
   const iconOpacity = useSharedValue(1, true)
 
   const audioButtonContainerStyle = useAnimatedStyle(() => {
@@ -84,34 +90,20 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     return { zIndex: 1 - iconOpacity.value }
   })
 
-  const inputContainerStyle = useAnimatedStyle(() => {
-    return { width: width.value }
-  })
-
   const sendButtonImageStyle = useAnimatedStyle(() => {
     return { opacity: 1 - iconOpacity.value }
   })
 
-  const rowStyle = useAnimatedStyle(() => {
-    return { transform: [{ translateX: iconTranslateX.value }] }
-  })
-
   const expandInputAnim = useRef((animate: boolean) => {
     if (animate) {
-      animateTiming(iconTranslateX, 100, { duration: 200 })
       animateTiming(iconOpacity, 0, { duration: 200 })
-      animateTiming(width, SCALE_UP_WIDTH, { duration: 200 })
     } else {
-      iconTranslateX.value = 100
       iconOpacity.value = 0
-      width.value = SCALE_UP_WIDTH
     }
   }).current
 
   const scaleDownInputAnim = useRef(() => {
-    animateTiming(iconTranslateX, 0, { duration: 200 })
     animateTiming(iconOpacity, 1, { duration: 200 })
-    animateTiming(width, SCALE_DOWN_WIDTH, { duration: 200 })
   }).current
 
   const onLongPressAudioRecord = useRef(async () => {
@@ -119,7 +111,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     expandInputAnim(true)
     setIsAudio(true)
     recordingAnimationRef.current?.start()
-    await AudioRecorderPlayer.startRecorder(time => {
+    await AudioRecorderPlayer.startRecorder((time: number) => {
       const _time = parseInt(`${time / 1000}`)
       const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
       setAudioTimerText({ timerText: timeToShow, timeValue: _time })
@@ -243,7 +235,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
       big_blind: gameState?.gameBigBlind,
       min_buy_in: gameState?.gameMinBuyIn
     })
-    await onSendPress(data)
+    onSendPress(data)
     Keyboard.dismiss()
     setChatInputText('')
     setReplyInfo(null)
@@ -291,71 +283,67 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     }
   }, [])
 
-  const isNotOFC = store.PokerTables.activeTable.lobbyId !== LOBBY_ID.OPEN_FACE
-
   return (
-    <View style={styles.ChatActionContainer}>
-      <Animated.View style={[styles.InputContainer, inputContainerStyle]}>
-        <View style={styles.InputContainerGradient}>
-          {isAudio ? (
-            <View style={styles.AudioContainer}>
-              <CustomTouchableOpacity onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
-                <CustomImage source={images['image_bin']} style={styles.BinImage} />
-              </CustomTouchableOpacity>
-              <RecordingAnimation ref={recordingAnimationRef} />
-              <CustomText style={styles.TimerText}>{audioTimerText.timerText}</CustomText>
-              <View style={styles.SendAudioImage}>
-                <CustomTouchableOpacity onPress={onSendAudio}>
-                  <CustomImage source={images['image_send_button']} style={styles.SendButton} contentFit={'contain'} />
+    <>
+      {showChatPhrases ? <ChatTemplates onClickChatPhrases={onClickChatPhrases} /> : null}
+      <View style={styles.ChatActionContainer}>
+        <View style={styles.InputContainer}>
+          <View style={styles.InputContainerGradient}>
+            {isAudio ? (
+              <View style={styles.AudioContainer}>
+                <CustomTouchableOpacity onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                  <CustomImage source={images['image_bin']} style={styles.BinImage} />
                 </CustomTouchableOpacity>
+                <RecordingAnimation ref={recordingAnimationRef} />
+                <CustomFastText style={styles.TimerText}>{audioTimerText.timerText}</CustomFastText>
+                <View style={styles.SendAudioImage}>
+                  <CustomTouchableOpacity onPress={onSendAudio}>
+                    <CustomImage source={images['image_send_button']} style={styles.SendButton} contentFit={'contain'} />
+                  </CustomTouchableOpacity>
+                </View>
               </View>
-            </View>
-          ) : (
-            <View style={styles.RowCentred}>
-              <CustomTouchableOpacity style={styles.TagUserContainer} onPress={toggleUserSheet} disabled={userListLength === 0}>
-                <CustomText style={styles.TagText}>@</CustomText>
-              </CustomTouchableOpacity>
-              <CustomTextInput
-                ref={chatInputRef}
-                onFocus={onTextFocus}
-                autoFocus={initialInputFocused}
-                placeholder={translate('pokerTable.typeYourMessage')}
-                placeholderTextColor={colors.palette.greyCC}
-                style={styles.InputStyle}
-                autoCorrect={false}
-                onChangeText={onChangeText}
-                underlineColorAndroid={null}
-                multiline={true}
-                value={chatInputText}
-                contextMenuHidden={true}
-              />
-              <View style={styles.SendMsgIconContainer}>
-                {!newGameEngine && isNotOFC && (
-                  <CustomPressable style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]} onPress={checkPermissionAudio}>
-                    <ReanimatedCustomImage source={images['image_audio_note']} style={[styles.StartRecordButton, audioButtonStyle]} contentFit={'contain'} />
+            ) : (
+              <View style={styles.RowCentred}>
+                <CustomTouchableOpacity style={styles.TagUserContainer} onPress={toggleUserSheet} disabled={userListLength === 0}>
+                  <CustomFastText style={styles.TagText}>@</CustomFastText>
+                </CustomTouchableOpacity>
+                <CustomTextInput
+                  ref={chatInputRef}
+                  onFocus={onTextFocus}
+                  autoFocus={initialInputFocused}
+                  placeholder={translate('pokerTable.typeYourMessage')}
+                  placeholderTextColor={colors.palette.white48}
+                  style={styles.InputStyle}
+                  autoCorrect={false}
+                  onChangeText={onChangeText}
+                  underlineColorAndroid={colors.palette.transparent}
+                  multiline={true}
+                  value={chatInputText}
+                contextMenuHidden={true}/>
+                <View style={styles.SendMsgIconContainer}>
+                  {showAudioChat && (
+                    <CustomPressable style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]} onPress={checkPermissionAudio}>
+                      <ReanimatedCustomImage
+                        source={images['image_audio_note']}
+                        style={[styles.StartRecordButton, audioButtonStyle]}
+                        contentFit={'contain'}
+                      />
+                    </CustomPressable>
+                  )}
+                  <CustomPressable style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
+                    <ReanimatedCustomImage
+                      source={images['image_send_button']}
+                      style={[styles.SendButton, sendButtonImageStyle]}
+                      contentFit={'contain'}
+                    />
                   </CustomPressable>
-                )}
-                <CustomPressable style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
-                  <ReanimatedCustomImage source={images['image_send_button']} style={[styles.SendButton, sendButtonImageStyle]} contentFit={'contain'} />
-                </CustomPressable>
+                </View>
               </View>
-            </View>
-          )}
+            )}
+          </View>
         </View>
-      </Animated.View>
-      {isNotOFC && (
-        <Animated.View style={[styles.Row, rowStyle]}>
-          <Icon
-            onPress={toggleActionSheet}
-            style={styles.ChatActionIcon}
-            name={'table-chat'}
-            key={'table-chat'}
-            size={26}
-            color={colors.palette.grey}
-          />
-        </Animated.View>
-      )}
-    </View>
+      </View>
+    </>
   )
 
 }))

@@ -5,9 +5,18 @@ import { colors } from '@theme'
 
 import { styles } from './reply-outer-container.style'
 import { ReplyBoxData } from '../../poker-modal-chat.props'
-import { ReplyOuterContainerProps, ReplyOuterContainerRef } from './reply-outer-container.props'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '@utils'
+
+export interface ReplyOuterContainerProps {
+  initialData: ReplyBoxData
+}
+
+export interface ReplyOuterContainerRef {
+  showReplyBox: (data: ReplyBoxData) => void
+  closeReplyBox: () => void
+  getReplyBoxData: () => ReplyBoxData
+}
 
 export const ReplyOuterContainer = memo(forwardRef((props: ReplyOuterContainerProps, ref: Ref<ReplyOuterContainerRef>) => {
 

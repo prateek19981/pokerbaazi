@@ -8,7 +8,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatPhrasesFooterContainer: {
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalContentBackgroundColorV2,
+    borderWidth: 1,
+    borderColor: colors.modalBorderColorV2,
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -18,7 +20,6 @@ export const styles = StyleSheet.create({
   ChatPhrasesFooterText: {
     fontSize: 14,
     color: colors.palette.redAE,
-    lineHeight: 20,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
   } as TextStyle,
 })

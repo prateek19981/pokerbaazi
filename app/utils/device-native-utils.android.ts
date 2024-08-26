@@ -41,9 +41,7 @@ export const AndroidUtils = {
         const response = await NativeModules.AndroidUtils.getApps()
         const installedApps = JSON.parse(response || '')?.installedApps || ''
         if (installedApps) {
-          const userApps = installedApps.filter((item: { isSystem: boolean }) => {
-            return item.isSystem === false
-          })
+          const userApps = installedApps.filter((item: { isSystem: boolean }) => !item.isSystem)
           getAppsResponse.success = true
           getAppsResponse.installedApps = userApps
         }

@@ -1,6 +1,8 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
+import { MODAL_WIDTH, POPUP_WIDTH } from '../../../constants.ts'
 
 export const styles = StyleSheet.create({
 
@@ -9,20 +11,22 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContentContainer: {
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalContentBackgroundColorV2,
     borderRadius: 16
   } as ViewStyle,
 
   CloseOptionModal: {
+    width: POPUP_WIDTH,
+    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
     justifyContent: 'flex-end',
     paddingBottom: 20,
     paddingHorizontal: 25,
   } as ViewStyle,
 
   ChatPhrasesText: {
-    fontSize: 12,
+    fontSize: 14,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     textAlign: 'left',
     includeFontPadding: false,
   } as TextStyle,
@@ -72,7 +76,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 50,
     alignItems: 'center',
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalContentBackgroundColorV2,
     paddingRight: 12,
     paddingLeft: 10,
     justifyContent: 'space-between',
