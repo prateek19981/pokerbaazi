@@ -75,6 +75,7 @@ export const SplashLotties = {
   SplashPotMega: { uri: 'splash_pot_mega_mobile_v5.lottie' },
   SplashPotWinner: { uri: 'splash_pot_winner.lottie' },
   SplashPotWinnerPopup: { uri: 'splash_pot_popup.lottie' },
+  SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' }
 }
 
 export const LeaderboardLotties = {
@@ -195,6 +196,6 @@ export const Lotties = {
   IPMBottomSheet: { uri: 'ipm_bottom_sheet.lottie' },
 }
 
-export const getEmojiSource = (lottieId: number, required = false) => {
-  return Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
-}
+export const getEmojiSource = (lottieId: number, required = false) => (
+  Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
+)

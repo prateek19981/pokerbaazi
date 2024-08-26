@@ -3,24 +3,25 @@ import { PlayerPoints } from '../../import/use-game-points'
 import { SoundType } from '@utils'
 
 export enum ChipType {
-  Default = "image_chip_default",
-  Blue = "image_chip_blue",
-  Maroon = "image_chip_maroon",
-  Green = "image_chip_green",
-  Purple = "image_chip_purple",
-  Yellow = "image_chip_yellow"
+  Default = 'image_chip_default',
+  Blue = 'image_chip_blue',
+  Maroon = 'image_chip_maroon',
+  Green = 'image_chip_green',
+  Purple = 'image_chip_purple',
+  Yellow = 'image_chip_yellow'
 }
 
 export enum StackChipType {
-  Default = "image_stack_chip_default",
-  Blue = "image_stack_chip_blue",
-  Maroon = "image_stack_chip_maroon",
-  Green = "image_stack_chip_green",
-  Purple = "image_stack_chip_purple",
-  Yellow = "image_stack_chip_yellow"
+  Default = 'image_stack_chip_default',
+  Blue = 'image_stack_chip_blue',
+  Maroon = 'image_stack_chip_maroon',
+  Green = 'image_stack_chip_green',
+  Purple = 'image_stack_chip_purple',
+  Yellow = 'image_stack_chip_yellow'
 }
 
 export interface BlockBankChipsRef {
+  animateSplashPot: (duration?: number) => void
   winChips: (animate: boolean, winnerSeatIds: number[], play: FunctionType, soundName: SoundType) => Promise<void>
   updatePotsAmounts: (pots: string[]) => void
   updateTotalPotAmount: (totalPotAmount: string) => void
@@ -29,7 +30,7 @@ export interface BlockBankChipsRef {
 
 export interface BlockBankChipsProps {
   ref: Ref<BlockBankChipsRef>
-  points: PlayerPoints,
+  points: PlayerPoints
 }
 
 export const getChipType = (index: number) => {

@@ -169,7 +169,7 @@ export const styles = StyleSheet.create({
   WinText: {
     fontSize: 12,
     fontWeight: '400',
-    color: colors.palette.greenA95
+    color: colors.palette.green2CB
   } as TextStyle,
 
 })

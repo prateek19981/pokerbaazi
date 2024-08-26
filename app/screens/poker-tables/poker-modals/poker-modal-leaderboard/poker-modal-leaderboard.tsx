@@ -1,10 +1,10 @@
 import React, { forwardRef, Fragment, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { FlashList } from '@shopify/flash-list'
 
-import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, ModalType, SwipeModal, SwipeModalRef } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, ModalType, Shimmer, SwipeModal, SwipeModalRef } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, formatDate, images, trackEventCleverTap, TRACK_EVENTS, getGameListType, formatBlinds } from '@utils'
 import { LeaderboardGameType } from '@constants'
 import { translate } from '@translate'
@@ -27,7 +27,7 @@ interface LeaderboardData extends LeaderboardModalData {
   leaderboardId: number
   leaderboardGroupId: number
   promotionName: string
-  gameFormat : string
+  gameFormat: string
   stakesGroup: string
   leaderboardStartDateTime: string
   isAfterStartTime: boolean
@@ -39,7 +39,7 @@ interface LeaderboardData extends LeaderboardModalData {
 }
 
 export interface PokerModalLeaderboardRef {
-  show: (data: LeaderboardModalData) => void,
+  show: (data: LeaderboardModalData) => void
   hide: () => void
 }
 
@@ -53,31 +53,6 @@ const Loader = () => (
   </View>
 )
 
-const Shimmer = () => {
-
-  const translateX = useSharedValue(-50)
-
-  const translateStyle = useAnimatedStyle(()=>{
-    return {
-      transform:[
-        { translateX: translateX.value },
-        { rotate: '-20deg' }
-      ]
-    }
-  })
-
-  useEffect(() => {
-    translateX.value = withRepeat(withTiming(Device.screenWidth, { duration: 1500 }), -1)
-  }, [])
-
-  return (
-    <Reanimated.View style={[styles.UserHighlightContainer, translateStyle]}>
-      <View style={styles.UserHighlight1}/>
-      <View style={styles.UserHighlight2}/>
-    </Reanimated.View>
-  )
-}
-
 const CountDown = ({ endTime }) => {
 
   const [timeLeft, setTimeLeft] = useState('00:00:00')
@@ -90,7 +65,7 @@ const CountDown = ({ endTime }) => {
 
     if (endTimeInMillis && typeof endTimeInMillis === 'number') {
       const diffInMillis = endTimeInMillis - Date.now()
-      if(diffInMillis > 0) {
+      if (diffInMillis > 0) {
         const diffInSeconds = Math.round(diffInMillis / 1000)
         const diffInMinutes = Math.floor(diffInSeconds / 60)
         const diffInHours = Math.floor(diffInMinutes / 60)
@@ -130,13 +105,13 @@ const UserItem = (props: any) => {
       <View style={isCurrentUser ? active ? styles.CurrentUserListItemContainer : styles.CurrentUserListItemDisabledContainer : styles.RankListItemContainer} onLayout={isCurrentUser ? onLayout : undefined}>
         <View style={styles.RankColumnValue}>
           <View style={styles.RankStatusColumn}>
-          {
-            rankUp
-              ? <Icon name={'profit'} size={8} color={colors.palette.green036} />
-              : rankDown
-                ? <Icon name={'loss'} size={8} color={colors.palette.red}/>
-                : <CustomFastText style={styles.RankStatus}>-</CustomFastText>
-          }
+            {
+              rankUp
+                ? <Icon name={'profit'} size={8} color={colors.palette.green036} />
+                : rankDown
+                  ? <Icon name={'loss'} size={8} color={colors.palette.red}/>
+                  : <CustomFastText style={styles.RankStatus}>-</CustomFastText>
+            }
           </View>
           <CustomFastText style={styles.RankColumnValue}>{rank || 'N/R'}</CustomFastText>
         </View>
@@ -146,7 +121,7 @@ const UserItem = (props: any) => {
         </View>
         <CustomFastText style={styles.RankColumnValue} numberOfLines={1}>{convertNumberToCommasKLC(points || 0)}</CustomFastText>
         <CustomFastText style={styles.PrizeColumn} numberOfLines={1}>{translate('common.rupee')}{convertNumberToCommasKLC(prize || 0)}</CustomFastText>
-        {(isCurrentUser && active) ? (<Shimmer/>) : null}
+        {(isCurrentUser && active) ? (<Shimmer />) : null}
       </View>
       <View style={styles.ListItemDivider} />
     </Fragment>
@@ -164,14 +139,12 @@ const LeaderboardInfo = (props: any) => {
 
   const currentUserIndex = currentUserData?.index || 0
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: floatingAnimatedValue.value,
-    }
-  })
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: floatingAnimatedValue.value
+  }))
 
   const checkFloatingVisibility = useCallback(() => {
-    if(currentUserIndex && containerHeight.current > LIST_ITEM_HEIGHT * (currentUserIndex + 1)){
+    if (currentUserIndex && containerHeight.current > LIST_ITEM_HEIGHT * (currentUserIndex + 1)){
       floatingAnimatedValue.value = 0
     } else {
       floatingAnimatedValue.value = 1
@@ -179,13 +152,13 @@ const LeaderboardInfo = (props: any) => {
   }, [currentUserIndex])
 
   const onContainerLayout = useCallback(({ nativeEvent }) => {
-    containerHeight.current = nativeEvent.layout.height -20
+    containerHeight.current = nativeEvent.layout.height - 20
     checkFloatingVisibility()
-  },[currentUserIndex])
+  }, [currentUserIndex])
 
   const onListLoad = useCallback(() => {
     isCurrentSelected && currentUserIndex && scrollRef.current?.scrollToIndex({ animated: true,  index: currentUserIndex })
-  },[currentUserIndex])
+  }, [currentUserIndex])
 
   const onScroll = useCallback(({ nativeEvent }) => {
     if (currentUserIndex && nativeEvent.contentOffset.y + containerHeight.current > LIST_ITEM_HEIGHT * (currentUserIndex + 1)) {
@@ -195,118 +168,130 @@ const LeaderboardInfo = (props: any) => {
     }
   }, [currentUserIndex])
 
-  const renderItem = useCallback(({ item }) => <UserItem key={`user-${item.username}`} user={item} active={isCurrentSelected} />,[isCurrentSelected])
+  const renderItem = useCallback(({ item }) => <UserItem key={`user-${item.username}`} user={item} active={isCurrentSelected} />, [isCurrentSelected])
 
   return (
     <View style={styles.LeaderboardContainer}>
-      {showTabs || promotionName ? (
-        <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderSubContainer}>
-            <CustomImage source={getImage('podium_star')} style={styles.HeaderImage} />
-            <CustomFastText style={styles.HeaderTitleText}>Leaderboard</CustomFastText>
+      {showTabs || promotionName
+        ? (
+          <View style={styles.HeaderContainer}>
+            <View style={styles.HeaderSubContainer}>
+              <CustomImage source={getImage('podium_star')} style={styles.HeaderImage} />
+              <CustomFastText style={styles.HeaderTitleText}>Leaderboard</CustomFastText>
+            </View>
+            {isCurrentSelected
+              ? (
+                <View style={styles.LeaderboardTagContainer}>
+                  <View style={styles.TagDot}>
+                    <View style={styles.TagDotInner} />
+                  </View>
+                  <CustomFastText style={styles.TagText}>Live</CustomFastText>
+                </View>
+              )
+              : null}
           </View>
-          {isCurrentSelected ? (
-            <View style={styles.LeaderboardTagContainer}>
-              <View style={styles.TagDot}>
-                <View style={styles.TagDotInner} />
+        )
+        : null}
+      {showTabs
+        ? (
+          <View style={styles.TabsContainer}>
+            <CustomTouchableOpacity style={styles.TabItemContainer} onPress={onCurrentPress}>
+              <CustomFastText style={styles.TabTitle}>Current</CustomFastText>
+              {isCurrentSelected ? <View style={styles.TabBottomBar} /> : null}
+            </CustomTouchableOpacity>
+
+            <CustomTouchableOpacity style={styles.TabItemContainer} onPress={onPreviousPress}>
+              <CustomFastText style={styles.TabTitle}>Previous</CustomFastText>
+              {!isCurrentSelected ? <View style={styles.TabBottomBar} /> : null}
+            </CustomTouchableOpacity>
+          </View>
+        )
+        : null}
+
+      {promotionName
+        ? (
+          <View style={styles.LeaderboardDetailsContainer}>
+            <CustomTouchableOpacity style={styles.LeaderboardNameContainer} onPress={onLeaderboardPress}>
+              <CustomFastText style={styles.LeaderboardName}>{promotionName}</CustomFastText>
+              <View style={styles.ArrowButton}>
+                <Icon name={'more-arrow'} color={colors.palette.white} size={8} />
               </View>
-              <CustomFastText style={styles.TagText}>Live</CustomFastText>
-            </View>
-          ) : null}
-        </View>
-      ) : null}
-      {showTabs ? (
-        <View style={styles.TabsContainer}>
-          <CustomTouchableOpacity style={styles.TabItemContainer} onPress={onCurrentPress}>
-            <CustomFastText style={styles.TabTitle}>Current</CustomFastText>
-            {isCurrentSelected ? <View style={styles.TabBottomBar} /> : null}
-          </CustomTouchableOpacity>
+            </CustomTouchableOpacity>
 
-          <CustomTouchableOpacity style={styles.TabItemContainer} onPress={onPreviousPress}>
-            <CustomFastText style={styles.TabTitle}>Previous</CustomFastText>
-            {!isCurrentSelected ? <View style={styles.TabBottomBar} /> : null}
-          </CustomTouchableOpacity>
-        </View>
-      ) : null}
-
-      {promotionName ? (
-        <View style={styles.LeaderboardDetailsContainer}>
-          <CustomTouchableOpacity style={styles.LeaderboardNameContainer} onPress={onLeaderboardPress}>
-            <CustomFastText style={styles.LeaderboardName}>{promotionName}</CustomFastText>
-            <View style={styles.ArrowButton}>
-              <Icon name={'more-arrow'} color={colors.palette.white} size={8} />
-            </View>
-          </CustomTouchableOpacity>
-
-          <View style={styles.LeaderboardTileContainer}>
-            <View style={styles.LeaderboardStakeContainer}>
-              <View style={styles.StakeContainer}>
-                <SVGS.CoinPlain />
-                <CustomFastText style={styles.StakeText}>
-                  {String(stakesGroup).toUpperCase()} ({formatBlinds(`${smallBlind}/${bigBlind}`)})
-                </CustomFastText>
+            <View style={styles.LeaderboardTileContainer}>
+              <View style={styles.LeaderboardStakeContainer}>
+                <View style={styles.StakeContainer}>
+                  <SVGS.CoinPlain />
+                  <CustomFastText style={styles.StakeText}>
+                    {String(stakesGroup).toUpperCase()} ({formatBlinds(`${smallBlind}/${bigBlind}`)})
+                  </CustomFastText>
+                </View>
+                {isCurrentSelected ? <CountDown endTime={endTime} /> : null}
               </View>
-              {isCurrentSelected ? <CountDown endTime={endTime} /> : null}
-            </View>
-            <View style={styles.LeaderboardDetailsBottomContainer}>
-              <View style={styles.LeaderboardDetailsItemBottomContainer}>
-                <CustomImage source={getImage('trophy_star_background')} style={styles.BottomIcon} />
-                <View style={styles.BottomItemTextContainer}>
-                  <CustomFastText style={styles.BottomItemLabel}>Prize</CustomFastText>
-                  <CustomFastText style={styles.BottomItemValue}>{prizePool}</CustomFastText>
+              <View style={styles.LeaderboardDetailsBottomContainer}>
+                <View style={styles.LeaderboardDetailsItemBottomContainer}>
+                  <CustomImage source={getImage('trophy_star_background')} style={styles.BottomIcon} />
+                  <View style={styles.BottomItemTextContainer}>
+                    <CustomFastText style={styles.BottomItemLabel}>Prize</CustomFastText>
+                    <CustomFastText style={styles.BottomItemValue}>{prizePool}</CustomFastText>
+                  </View>
+                </View>
+                <View style={styles.LeaderboardDetailsItemBottomContainer}>
+                  <CustomImage source={getImage('coins_two_background')} style={styles.BottomIcon} />
+                  <View style={styles.BottomItemTextContainer}>
+                    <CustomFastText style={styles.BottomItemLabel}>Paid Places</CustomFastText>
+                    <CustomFastText style={styles.BottomItemValue}>{paidPlaces}</CustomFastText>
+                  </View>
                 </View>
               </View>
-              <View style={styles.LeaderboardDetailsItemBottomContainer}>
-                <CustomImage source={getImage('coins_two_background')} style={styles.BottomIcon} />
-                <View style={styles.BottomItemTextContainer}>
-                  <CustomFastText style={styles.BottomItemLabel}>Paid Places</CustomFastText>
-                  <CustomFastText style={styles.BottomItemValue}>{paidPlaces}</CustomFastText>
-                </View>
-              </View>
             </View>
           </View>
-        </View>
-      ) : isLoading ? (
-        <Loader />
-      ) : (
-        <View style={styles.LoaderContainer}>
-          <GenericErrorLottie
-            detail={'Unable to fetch data. Please try again after some time'}
-            lottieSource={images.image_no_chats}
-            isLottie={false}
-            isImage={true}
-            actionText={'RETRY'}
-            onPress={onRetryPress}
-          />
-        </View>
-      )}
+        )
+        : isLoading
+          ? (
+            <Loader />
+          )
+          : (
+            <View style={styles.LoaderContainer}>
+              <GenericErrorLottie
+                detail={'Unable to fetch data. Please try again after some time'}
+                lottieSource={images.image_no_chats}
+                isLottie={false}
+                isImage={true}
+                actionText={'RETRY'}
+                onPress={onRetryPress}
+              />
+            </View>
+          )}
 
-      {userList?.length ? (
-        <>
-          <View style={styles.RankingHeaderContainer}>
-            <CustomFastText style={styles.RankColumn}> Rank</CustomFastText>
-            <CustomFastText style={styles.UsernameColumn}>Player</CustomFastText>
-            <CustomFastText style={styles.RankColumn}>Coins</CustomFastText>
-            <CustomFastText style={styles.PrizeColumn}>Prize</CustomFastText>
-          </View>
+      {userList?.length
+        ? (
+          <>
+            <View style={styles.RankingHeaderContainer}>
+              <CustomFastText style={styles.RankColumn}> Rank</CustomFastText>
+              <CustomFastText style={styles.UsernameColumn}>Player</CustomFastText>
+              <CustomFastText style={styles.RankColumn}>Coins</CustomFastText>
+              <CustomFastText style={styles.PrizeColumn}>Prize</CustomFastText>
+            </View>
 
-          <View style={styles.UserListContainer} onLayout={onContainerLayout}>
-            <FlashList
-              ref={scrollRef}
-              onScroll={currentUserIndex ? onScroll : undefined}
-              contentContainerStyle={styles.UserListScrollContainer}
-              renderItem={renderItem}
-              data={userList}
-              estimatedItemSize={LIST_ITEM_HEIGHT}
-              onLoad={onListLoad}
-              initialScrollIndex={isCurrentSelected ? Math.max(currentUserIndex - 10, 0) : 0}
-            />
-            <Reanimated.View style={[styles.UserStickyTile, animatedStyle]}>
-              <UserItem user={currentUserData} active={isCurrentSelected} />
-            </Reanimated.View>
-          </View>
-        </>
-      ) : null}
+            <View style={styles.UserListContainer} onLayout={onContainerLayout}>
+              <FlashList
+                ref={scrollRef}
+                onScroll={currentUserIndex ? onScroll : undefined}
+                contentContainerStyle={styles.UserListScrollContainer}
+                renderItem={renderItem}
+                data={userList}
+                estimatedItemSize={LIST_ITEM_HEIGHT}
+                onLoad={onListLoad}
+                initialScrollIndex={isCurrentSelected ? Math.max(currentUserIndex - 10, 0) : 0}
+              />
+              <Reanimated.View style={[styles.UserStickyTile, animatedStyle]}>
+                <UserItem user={currentUserData} active={isCurrentSelected} />
+              </Reanimated.View>
+            </View>
+          </>
+        )
+        : null}
     </View>
   )
 }
@@ -320,7 +305,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
   const leaderboardModalRef = useRef<SwipeModalRef | null>(null)
   const leaderboardModalData = useRef<LeaderboardModalData | null>(null)
   const previousLeaderboardId = useRef<number | null>(null)
-  const previousLeaderboardRanks = useRef<{ [key: number] : ObjectTypeNumber }>({})
+  const previousLeaderboardRanks = useRef<{ [key: number]: ObjectTypeNumber }>({})
 
   const [commonLeaderboardData, setCommonLeaderboardData] = useState<LeaderboardData | null>(null)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -340,7 +325,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState
 
-    if(gameState) {
+    if (gameState) {
       trackEventCleverTap(TRACK_EVENTS.LB_DETAILS_CLICKED, store.AuthStore, {
         gameType: gameState.gameType,
         listType: getGameListType(gameState),
@@ -361,13 +346,13 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
       const { miniGameTypeId, bigBlind } = leaderboardModalData.current.leaderboardData
       const leaderboardData = commonLeaderboardData ? commonLeaderboardData : await store.LeaderboardStore.fetchLeaderboardForTable({ miniGameTypeId, bigBlind })
 
-      if(!leaderboardData) return
+      if (!leaderboardData) return
 
       const leaderboardId = isCurrent ? leaderboardData.leaderboardId : previousLeaderboardId.current
 
       const userData = await store.LeaderboardStore.fetchTableLeaderBoardUsers(
         leaderboardId,
-        currentData?.isTourney ? LeaderboardGameType.TournamentLeaderboard : LeaderboardGameType.CashLeaderboard,
+        currentData?.isTourney ? LeaderboardGameType.TournamentLeaderboard : LeaderboardGameType.CashLeaderboard
       )
 
       if (userData) {
@@ -378,7 +363,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
           }
         }
 
-        userData.userList.forEach((user: LeaderboardUserType, index: number)=> {
+        userData.userList.forEach((user: LeaderboardUserType, index: number) => {
           if (isCurrent) {
             if (previousLeaderboardRanks.current[leaderboardId][user.userId]) {
               user.rankUp = previousLeaderboardRanks.current[leaderboardId][user.userId] > user.rank
@@ -397,7 +382,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
         if (userData.currentUserData) {
           userData.currentUserData.isCurrentUser = true
         } else {
-          userData.currentUserData = { username : userNickname, isCurrentUser : true }
+          userData.currentUserData = { username: userNickname, isCurrentUser: true }
         }
 
         if (leaderboardModalData.current) {
@@ -498,33 +483,35 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
       modalType={ModalType.REANIMATED}
     >
       {
-        isCurrent ? (
-          <LeaderboardInfo
-            key={'current-leaderboard'}
-            data={currentData}
-            isLoading={isLoading}
-            closeModal={hide}
-            isCurrentSelected={isCurrent}
-            onCurrentPress={onCurrentPress}
-            onPreviousPress={onPreviousPress}
-            onRetryPress={onRetryPress}
-            onLeaderboardPress={onLeaderboardPress}
-            showTabs={previousLeaderboardId.current}
-          />
-        ) : (
-          <LeaderboardInfo
-            key={'previous-leaderboard'}
-            data={previousData}
-            isLoading={isLoading}
-            closeModal={hide}
-            isCurrentSelected={isCurrent}
-            onCurrentPress={onCurrentPress}
-            onPreviousPress={onPreviousPress}
-            onRetryPress={onRetryPress}
-            onLeaderboardPress={onLeaderboardPress}
-            showTabs={previousLeaderboardId.current}
-          />
-        )
+        isCurrent
+          ? (
+            <LeaderboardInfo
+              key={'current-leaderboard'}
+              data={currentData}
+              isLoading={isLoading}
+              closeModal={hide}
+              isCurrentSelected={isCurrent}
+              onCurrentPress={onCurrentPress}
+              onPreviousPress={onPreviousPress}
+              onRetryPress={onRetryPress}
+              onLeaderboardPress={onLeaderboardPress}
+              showTabs={previousLeaderboardId.current}
+            />
+          )
+          : (
+            <LeaderboardInfo
+              key={'previous-leaderboard'}
+              data={previousData}
+              isLoading={isLoading}
+              closeModal={hide}
+              isCurrentSelected={isCurrent}
+              onCurrentPress={onCurrentPress}
+              onPreviousPress={onPreviousPress}
+              onRetryPress={onRetryPress}
+              onLeaderboardPress={onLeaderboardPress}
+              showTabs={previousLeaderboardId.current}
+            />
+          )
       }
     </SwipeModal>
   )

@@ -1,5 +1,15 @@
 export const splashThePotConfig = {
   isSplashEnabled: true,
+  splashPromotionBannerStakes: {
+    '1': true,
+    '2': true,
+    '5': true,
+    '10': true,
+    '25': true,
+    '50': true,
+    '100': true,
+    '200': true,
+  },
   splashThePotMaxInfoSheetCount: 3,
   megaSplashNotificationThresholdBB: 100,
   faqVideoId: 'QhnRM1hjfJc',

@@ -62,7 +62,7 @@ export default [
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/prefer-find': 'error',
       '@typescript-eslint/prefer-for-of': 'error',
-      '@typescript-eslint/prefer-optional-chain': 'error',
+      '@typescript-eslint/prefer-optional-chain': 'off',
       '@typescript-eslint/type-annotation-spacing': 'error',
       'arrow-body-style': ['error', 'as-needed'],
       'arrow-spacing': 'error',

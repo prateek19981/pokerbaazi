@@ -3,7 +3,7 @@ import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useStat
 import { SPLASH_TAB_TYPE } from '../../../poker-table-main/components'
 import { BlockSplashThePotComponentRef, BlockSplashThePotProps, BlockSplashThePotRef, SplashDropParams } from './block-splash-the-pot.props'
 import { SplashAnimation, SplashAnimationRef } from './components/splash-animation/splash-animation'
-import { ISplashPlaceholderRef, SplashPlaceholder } from './components/splash-placeholder'
+import { ISplashPlaceholderRef, SplashPlaceholder, VISIBLE_ELEMENT } from './components/splash-placeholder'
 import { StoreRef } from '@models'
 import { GameVariants } from '@constants'
 
@@ -29,7 +29,7 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
     AudioPlayer.stopAudio('splashNormalLottie')
     // AudioPlayer.stopAudio('splashMegaWinner')
     // AudioPlayer.stopAudio('splashNormalWinner')
-    splashPlaceholderRef.current?.setIsVisible(true)
+    splashPlaceholderRef.current?.setIsVisible(VISIBLE_ELEMENT.SPLASH)
   }).current
 
   const showSplashAnimation = useRef((splashDrop: SplashDropParams, animate: boolean) => {
@@ -48,7 +48,11 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
   }).current
 
   const onSplashAnimationStarted = useRef(() => {
-    splashPlaceholderRef.current?.setIsVisible(false)
+    splashPlaceholderRef.current?.setIsVisible(VISIBLE_ELEMENT.NONE)
+  }).current
+
+  const onSplashAnimationFinished = useRef(() => {
+    splashPlaceholderRef.current?.setIsVisible(VISIBLE_ELEMENT.SPLASHED)
   }).current
 
   const handleSplashStatsOpen = useRef(() => {
@@ -67,11 +71,9 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
     showSplashWinnerAnimation,
   }))
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timeoutRef.current)
-    }
-  }, [])
+  useEffect(() => (() => {
+    clearTimeout(timeoutRef.current)
+  }), [])
 
   return (
     <>
@@ -79,6 +81,7 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
       <SplashAnimation
         ref={splashAnimationRef}
         onSplashAnimationStarted={onSplashAnimationStarted}
+        onSplashAnimationFinished={onSplashAnimationFinished}
         table={table}
         points={points}
         reset={reset}

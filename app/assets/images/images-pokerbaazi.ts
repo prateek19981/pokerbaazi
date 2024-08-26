@@ -79,7 +79,10 @@ export const AllImages = [
 
   // Splash the pot
   'splash_icon',
+  'splashed_icon',
+  'splash_stats_icon',
   'splash_pot_icon',
+  'splash_pool_icon',
   'splash_pot',
   'mega_splash_pot',
   'splash_winner_popup',
@@ -314,7 +317,10 @@ const getImageResource = (key: ImageType) => {
     case 'table_switch_active_splash':return getSource(require('./poker-table/table-switch-active-splash.webp'))
 
     case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
+    case 'splashed_icon': return getSource(require('./splash-the-pot/splashed-icon.webp'))
+    case 'splash_stats_icon': return getSource(require('./splash-the-pot/splash-stats-icon.webp'))
     case 'splash_pot_icon': return getSource(require('./splash-the-pot/splash-pot-icon.webp'))
+    case 'splash_pool_icon': return getSource(require('./splash-the-pot/splash-pool-icon.webp'))
     case 'splash_pot': return getSource(require('./splash-the-pot/splash-pot.webp'))
     case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
     case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
@@ -374,9 +380,9 @@ const getImageResource = (key: ImageType) => {
     case 'login_infographic_left':return getSource(require('./others/login-infographic-left.webp'))
     case 'login_infographic_right':return getSource(require('./others/login-infographic-right.webp'))
     case 'mobile_otp_infographic':return getSource(require('./others/mobile-otp-infographic.webp'))
-    case 'pineapple': return getSource(require("./ofc/pineapple.webp"))
-    case 'ofp_reward_block': return getSource(require("./ofc/ofp-rewards-block.webp"))
-    case 'arrow_send': return getSource(require("./ofc/send.webp"))
+    case 'pineapple': return getSource(require('./ofc/pineapple.webp'))
+    case 'ofp_reward_block': return getSource(require('./ofc/ofp-rewards-block.webp'))
+    case 'arrow_send': return getSource(require('./ofc/send.webp'))
 
     case 'image_cash_games_buyIn_icon': return getSource(require('./wallet/cash-games-buy-in-icon.webp'))
     case 'image_chip': return getSource(require('./wallet/chip.webp'))

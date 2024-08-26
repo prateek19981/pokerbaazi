@@ -41,7 +41,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue77
   },
 
-
   TestButtonTitle: {
     fontSize: 12,
     textAlign: 'center'
@@ -56,24 +55,24 @@ const styles = StyleSheet.create({
     marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
     marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.red,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   Perimeter: {
     position: 'absolute',
     height: 4,
-    width: 4,
+    width: 4
   },
 
   PointLabel: {
     lineHeight: 16,
     fontSize: 12,
-    textAlign: 'center',
-  },
+    textAlign: 'center'
+  }
 
 })
 
-const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string }) => {
+const TestStaticPoints = (props: { points: readonly StaticPoint[] }) => {
 
   const result = props.points.map((point, label) => {
 
@@ -81,8 +80,8 @@ const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string
       backgroundColor: props.color,
       transform: [
         { translateX: point.x },
-        { translateY: point.y },
-      ],
+        { translateY: point.y }
+      ]
     }
 
     return (
@@ -97,7 +96,7 @@ const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string
 
 }
 
-const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[], color: string }) => {
+const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[] }) => {
 
   const result = []
 
@@ -116,8 +115,8 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
         backgroundColor: props.color,
         transform: [
           { translateX: coords.translateX },
-          { translateY: coords.translateY },
-        ],
+          { translateY: coords.translateY }
+        ]
       }
     })
 
@@ -132,23 +131,20 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
 
 }
 
-const TestPerimeter = (props: { points, layoutType: LayoutType, color: string }) => {
-
-  return props.points.tableConfig[props.layoutType].points.map((point, index) => (
-    <Animated.View
-      key={`${index}`}
-      style={[
-        styles.Perimeter,
-        {
-          backgroundColor: props.color,
-          transform: [
-            { translateX: point.x },
-            { translateY: point.y }
-          ]
-        }]}
-    />
-  ))
-}
+const TestPerimeter = (props: { points }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
+  <Animated.View
+    key={`${index}`}
+    style={[
+      styles.Perimeter,
+      {
+        backgroundColor: props.color,
+        transform: [
+          { translateX: point.x },
+          { translateY: point.y }
+        ]
+      }]}
+  />
+))
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
 
@@ -169,7 +165,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       table && table.setShiftSeats(1)
 
       await Promise.all([
-        blocks.dealCards.current.hidePercentage(),
+        blocks.dealCards.current.hidePercentage()
       ].concat(
         blocks.emoji?.current?.getAll().map(emoji => emoji.hide())
       ).concat(
@@ -194,11 +190,11 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const openCards = () => {
     // blocks.openCards.current.reset(true)
-    blocks.openCards.current.open(true, ["5D", "9H", "QS"], 'classic', 'classic')
-    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C"], 'classic', 'classic')
-    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C", "8H"], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS'], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C'], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C', '8H'], 'classic', 'classic')
     blocks.openCards.current.reset(false)
-    blocks.openCards.current.open(false, ["2D", "KH", "KS", "9C"], 'classic', 'classic')
+    blocks.openCards.current.open(false, ['2D', 'KH', 'KS', '9C'], 'classic', 'classic')
   }
 
   const dealCards = async () => {
@@ -215,7 +211,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 4,
           userId: 10709,
@@ -226,7 +222,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 3,
           userId: 10709,
@@ -237,7 +233,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 2,
@@ -249,7 +245,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 1,
@@ -261,7 +257,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'sb',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 0,
@@ -273,12 +269,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: 'Goa',
           state: 'bb',
-          cards: ['5S', '2C'],
-        },
+          cards: ['5S', '2C']
+        }
       ],
       userCards: ['5S', '2C'],
       userSeatId: 0,
-      timestamp: 1675846701010,
+      timestamp: 1675846701010
     }
 
     const userSeats = {
@@ -293,7 +289,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['4H', '4S'],
+          cards: ['4H', '4S']
         }, {
           seatId: 4,
           userId: 10709,
@@ -304,7 +300,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 3,
           userId: 10709,
@@ -315,7 +311,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 2,
@@ -327,7 +323,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 1,
@@ -339,7 +335,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'sb',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 0,
@@ -351,12 +347,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: 'Goa',
           state: 'bb',
-          cards: ['9D', 'JH'],
-        },
+          cards: ['9D', 'JH']
+        }
       ],
       userCards: ['9D', 'JH'],
       userSeatId: 0,
-      timestamp: 1675846701010,
+      timestamp: 1675846701010
     }
     await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
@@ -384,7 +380,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', '4S'],
+          cards: ['CB', '4S']
         }, {
           seatId: 4,
           userId: 10709,
@@ -395,7 +391,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 3,
           userId: 10709,
@@ -406,7 +402,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 2,
@@ -418,7 +414,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 1,
@@ -430,7 +426,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'sb',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 0,
@@ -442,12 +438,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: 'Goa',
           state: 'bb',
-          cards: ['2C'],
-        },
+          cards: ['2C']
+        }
       ],
       userCards: ['2C'],
       userSeatId: 0,
-      timestamp: 1675846701010,
+      timestamp: 1675846701010
     }
     await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
@@ -455,96 +451,96 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const testPlayerShifting = () => {
     const params = {
-      "seats": [
+      'seats': [
         {
-          "seatId": 0,
-          "userId": 10781,
-          "avatarId": 5,
-          "username": "user781",
-          "stake": 396,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 0,
+          'userId': 10781,
+          'avatarId': 5,
+          'username': 'user781',
+          'stake': 396,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 1,
-          "userId": 10461,
-          "avatarId": 24,
-          "username": "user461",
-          "stake": 303.62,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 1,
+          'userId': 10461,
+          'avatarId': 24,
+          'username': 'user461',
+          'stake': 303.62,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 2,
-          "userId": 10442,
-          "avatarId": 24,
-          "username": "user442",
-          "stake": 125.38,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 2,
+          'userId': 10442,
+          'avatarId': 24,
+          'username': 'user442',
+          'stake': 125.38,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 3,
-          "userId": 10423,
-          "avatarId": 4,
-          "username": "user423",
-          "stake": 310.14,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 3,
+          'userId': 10423,
+          'avatarId': 4,
+          'username': 'user423',
+          'stake': 310.14,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 4,
-          "userId": 10471,
-          "avatarId": 1,
-          "username": "user471",
-          "stake": 406.45,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 4,
+          'userId': 10471,
+          'avatarId': 1,
+          'username': 'user471',
+          'stake': 406.45,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 5,
-          "userId": 10472,
-          "avatarId": 1,
-          "username": "user472",
-          "stake": 4060.45,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 5,
+          'userId': 10472,
+          'avatarId': 1,
+          'username': 'user472',
+          'stake': 4060.45,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         }
       ],
-      "timestamp": 1650454256091,
-      "userSeatId": (userSeatId + 1) % points.numberOfSeats,
-      "previousUserSeatId": userSeatId
+      'timestamp': 1650454256091,
+      'userSeatId': (userSeatId + 1) % points.numberOfSeats,
+      'previousUserSeatId': userSeatId
     }
     userSeatId = params.userSeatId
     params.seats.splice(userSeatId, 1, {
-      "seatId": params.userSeatId,
-      "userId": 10795,
-      "avatarId": 2,
-      "username": "bhupendra07",
-      "stake": 98765,
-      "level": "1",
-      "device": "",
-      "location": "",
-      "state": "none",
-      "cards": []
+      'seatId': params.userSeatId,
+      'userId': 10795,
+      'avatarId': 2,
+      'username': 'bhupendra07',
+      'stake': 98765,
+      'level': '1',
+      'device': '',
+      'location': '',
+      'state': 'none',
+      'cards': []
     })
     // table.c.fireAnimationEvent('test-shift-seats', params)
     table.c.fireAnimationEvent('table-zoom-players-show', params)
@@ -552,24 +548,24 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const testActionButtons = () => {
     const params = {
-      "callAmount": 10,
-      "fold": true,
-      "check": false,
-      "allIn": null,
-      "raiseMax": 960,
-      "userBalance": 960,
-      "raiseMin": 30,
-      "roundMaxBet": 20,
-      "totalPotAmount": 30,
-      "isPotOpen": true,
-      "gameBigBlind": 10,
+      'callAmount': 10,
+      'fold': true,
+      'check': false,
+      'allIn': null,
+      'raiseMax': 960,
+      'userBalance': 960,
+      'raiseMin': 30,
+      'roundMaxBet': 20,
+      'totalPotAmount': 30,
+      'isPotOpen': true,
+      'gameBigBlind': 10
     }
     table.c.fireAnimationEvent('table-player-action-show', params)
   }
 
   const showOuts = () => {
     const equities: IEquites = {
-      "0": {
+      '0': {
         equity: 79.87,
         winOuts: 12,
         tieOuts: 0,
@@ -610,7 +606,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         winnerSeatId,
         '100',
         false,
-        true,
+        true
       )
     })
   }
@@ -626,27 +622,27 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       sentTime: '',
       duration: 10000,
       redirectionData: {
-        "tableId": 282212,
-        "configId": 200512,
-        "serverAddress": "3.6.194.29:8080",
-        "lobbyId": 1,
-        "gameId": 1,
-        "roomId": "Texas 5-10 Normal Table 282212",
-        "id": "Texas 5-10 Normal Table 282212_200512",
-        "maxPlayersCount": 6,
-        "newGameEngine": true,
-        "uniquePlayerId": 282212,
-        "zoomConfigId": 200512,
-        isMegaSplash: true,
+        'tableId': 282212,
+        'configId': 200512,
+        'serverAddress': '3.6.194.29:8080',
+        'lobbyId': 1,
+        'gameId': 1,
+        'roomId': 'Texas 5-10 Normal Table 282212',
+        'id': 'Texas 5-10 Normal Table 282212_200512',
+        'maxPlayersCount': 6,
+        'newGameEngine': true,
+        'uniquePlayerId': 282212,
+        'zoomConfigId': 200512,
+        'isMegaSplash': true
       },
       containerStyle: {
-        justifyContent: 'space-between',
+        justifyContent: 'space-between'
       },
       actionButton: store.PokerTables.canJoinTables && 'View Table',
       actionButtonStyle: {},
       titleStyle: {
         color: colors.palette.yellowF7
-      },
+      }
     })
   }
 
@@ -656,8 +652,8 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       noOfWinners: 1,
       userWinType: {
         seatId: 5,
-        winType: "",
-        winTypeRIT: ""
+        winType: '',
+        winTypeRIT: ''
       },
       winInfo: {
         isMegaSplash: false,
@@ -667,40 +663,40 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       },
       winnerInfo: [
         {
-          activeAvatar: "internal",
-          avatarExternalImage: "",
+          activeAvatar: 'internal',
+          avatarExternalImage: '',
           avatarId: 2,
           balance: 1852.5,
           isSplashPotWinner: true,
           isWinTheButton: false,
           seatId: 5,
           userCards: [Array],
-          userName: "user571",
-          winnerProfit: 7.5,
+          userName: 'user571',
+          winnerProfit: 7.5
         },
         {
-          activeAvatar: "internal",
-          avatarExternalImage: "",
+          activeAvatar: 'internal',
+          avatarExternalImage: '',
           avatarId: 5,
           balance: 1852.5,
           isSplashPotWinner: true,
           isWinTheButton: false,
           seatId: 5,
           userCards: [Array],
-          userName: "user1010",
-          winnerProfit: 7.5,
+          userName: 'user1010',
+          winnerProfit: 7.5
         },
         {
-          activeAvatar: "internal",
-          avatarExternalImage: "",
+          activeAvatar: 'internal',
+          avatarExternalImage: '',
           avatarId: 8,
           balance: 1852.5,
           isSplashPotWinner: true,
           isWinTheButton: false,
           seatId: 5,
           userCards: [Array],
-          userName: "user958",
-          winnerProfit: 7.5,
+          userName: 'user958',
+          winnerProfit: 7.5
         }
       ],
       winningInBB: 0.8
@@ -714,25 +710,25 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     return (
       <>
         <View style={styles.TestContainer}>
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title="Show Outs" />*/}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title="STPTease" />
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title="STPDrop" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title="STPMegaDrop" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title="STPFinish" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title="STPNotify" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title="STPDropAlready" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" />*/}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title='Shift #1' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title='Test Action Buttons' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title='Shift #2' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title='Shift #1' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title='Shift #3' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title='Shift #5' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title='Shift #5' debounceDelay={0} /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title='Open Cards' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title='Deal Cards' /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title='Show Cards' /> */}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOuts} title='Show Outs' />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title='STPTease' />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title='STPDrop' />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title='STPMegaDrop' />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title='STPFinish' />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title='STPNotify' />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title='STPPopup' />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title='STPDropAlready' />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title='STPReset' />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
@@ -746,6 +742,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }, [])
 
   return {
-    renderButtons: () => cachedButtons,
+    renderButtons: () => cachedButtons
   }
 }

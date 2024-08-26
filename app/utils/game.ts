@@ -1,4 +1,4 @@
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, STAKE_GROUPS } from '@constants'
 import { GameState } from '@services'
 
 export const getGameListType = (gameState: GameState) => {
@@ -12,4 +12,30 @@ export const getGameListType = (gameState: GameState) => {
     else if (gameState?.isTourney) return GAME_LIST_TYPE.TOURNAMENT
   }
   return GAME_LIST_TYPE.CASH_GAME
+}
+
+export const getStakeType = (stake: string) => {
+  switch (stake) {
+    case '0.5/1':
+    case '1/2':
+      return STAKE_GROUPS.NANO
+    case '2/5':
+    case '5/10':
+      return STAKE_GROUPS.MICRO
+    case '10/25':
+    case '25/50':
+      return STAKE_GROUPS.LOW
+    case '50/100':
+    case '100/200':
+      return STAKE_GROUPS.MID
+    case '250/500':
+      return STAKE_GROUPS.HIGH
+    case '500/1000':
+    case '500/1k':
+    case '1000/2000':
+    case '1k/2k':
+      return STAKE_GROUPS.VIP
+    default:
+      return ''
+  }
 }

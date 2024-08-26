@@ -10,7 +10,7 @@ import {
   TransactionType
 } from '@constants'
 import { StoreRef } from '@models'
-import { OFCNotificationType, sfsLoginDetails } from '@services'
+import { addCommasToNumber, OFCNotificationType, sfsLoginDetails } from '@services'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'
 import {
@@ -34,12 +34,12 @@ const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, prio
 
 const ofcReadySnackbarData: SnackbarData = {
   status: SNACKBAR_STATUS.PENDING,
-  error: translate('ofc.readySnackbarMessage'),
+  error: translate('ofc.readySnackbarMessage')
 }
 
 const ofcGameStartingSnackbarData: SnackbarData = {
   status: SNACKBAR_STATUS.SUCCESS,
-  error: translate('ofc.gameStartingSnackbarMessage'),
+  error: translate('ofc.gameStartingSnackbarMessage')
 }
 
 const ofcNotificationData = {
@@ -48,25 +48,25 @@ const ofcNotificationData = {
   messageId: '',
   numberOfLinesDescription: 12,
   duration: 10000,
-  redirectionData: {},
+  redirectionData: {}
 }
 
 const ofcTipReFantasyNotificationData = {
   ...ofcNotificationData,
   title: translate('ofc.ofcTipReFantasyHeader'),
-  description: translate('ofc.ofcTipReFantasyMessage'),
+  description: translate('ofc.ofcTipReFantasyMessage')
 }
 
 const ofcTipGameTypeNotificationData = {
   ...ofcNotificationData,
   title: translate('ofc.ofcTipGameTypeHeader'),
-  description: translate('ofc.ofcTipGameTypeMessage'),
+  description: translate('ofc.ofcTipGameTypeMessage')
 }
 
 const ofcTipEnterFantasyNotificationData = {
   ...ofcNotificationData,
   title: translate('ofc.ofcTipEnterFantasyHeader'),
-  description: translate('ofc.ofcTipEnterFantasyMessage'),
+  description: translate('ofc.ofcTipEnterFantasyMessage')
 }
 
 export enum InfoType {
@@ -79,60 +79,59 @@ export enum InfoType {
 
 const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
   {
-    image: images['image_super_rule_1'],
+    image: images.image_super_rule_1,
     text: translate('pokerTable.superRule1')
   },
   {
-    image: images['image_super_rule_2'],
+    image: images.image_super_rule_2,
     text: translate('pokerTable.superRule2')
   }
 ]
 
 const AofInfoMessages: TableInfoDescritptionInterface[] = [
   {
-    image: images['image_aof_rule_1'],
+    image: images.image_aof_rule_1,
     text: translate('pokerTable.aofRule1')
   },
   {
-    image: images['image_aof_rule_2'],
+    image: images.image_aof_rule_2,
     text: translate('pokerTable.aofRule2')
   },
   {
-    image: images['image_aof_rule_3'],
+    image: images.image_aof_rule_3,
     text: translate('pokerTable.aofRule3')
   },
   {
-    image: images['image_aof_rule_4'],
+    image: images.image_aof_rule_4,
     text: translate('pokerTable.aofRule4')
   }
 ]
 
 const TimeBankInfoMessages: TableInfoDescritptionInterface[] = [
   {
-    image: images['image_time_bank_rule_1'],
+    image: images.image_time_bank_rule_1,
     TextComponent: TimeBankInfoRule1
   },
   {
-    image: images['image_time_bank_rule_2'],
+    image: images.image_time_bank_rule_2,
     TextComponent: TimeBankInfoRule2
   }
 ]
 
 const SplashThePotInfoMessages: TableInfoDescritptionInterface[] = [
   {
-    image: images['image_splash_the_pot_rule_1'],
+    image: images.image_splash_the_pot_rule_1,
     text: translate('pokerTable.splashThePotRule1')
   },
   {
-    image: images['image_splash_the_pot_rule_2'],
+    image: images.image_splash_the_pot_rule_2,
     text: translate('pokerTable.splashThePotRule2')
   }
 ]
 
-
 export const PokerGameUtils = {
 
-  handleAddCash: (initiationPoint = "") => {
+  handleAddCash: (initiationPoint = '') => {
     const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null, initiationPoint } }
     RootNavigation.navigate('CashierAddCash', params)
   },
@@ -145,15 +144,15 @@ export const PokerGameUtils = {
   handleProfile: () => {
     RootNavigation.navigate('HomeNavigator', {
       screen: 'DrawerMyInfo',
-      params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
+      params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
     })
   },
 
-  handleOFPRewards: (initiationPoint = "") => {
+  handleOFPRewards: (initiationPoint = '') => {
     RootNavigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain', initiationPoint })
   },
 
-  handleOFPHowToPlay: (initiationPoint = "", ofcHowToPlayVideoUrl = '') => {
+  handleOFPHowToPlay: (initiationPoint = '', ofcHowToPlayVideoUrl = '') => {
     if (ofcHowToPlayVideoUrl) {
       const navigationItem = {
         redirectionType: REDIRECTION_TYPE.MODAL,
@@ -232,17 +231,13 @@ export const PokerGameUtils = {
     RootNavigation.navigate(screen, navigationParams)
   },
 
-  showMenuLeaderboard: (gameState: GameState) => {
-    return Device.isFull && !gameState?.isTourney
-  },
+  showMenuLeaderboard: (gameState: GameState) => Device.isFull && !gameState?.isTourney,
 
-  showMenuRewardsOFC: (gameState) => {
-    return (
-      Device.isFull &&
+  showMenuRewardsOFC: (gameState) => (
+    Device.isFull &&
       StoreRef.store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
       gameState?.coinType === COIN_TYPE.CASH
-    )
-  },
+  ),
 
   showStatsHelper: Device.isFull,
 
@@ -252,12 +247,12 @@ export const PokerGameUtils = {
       errorMessage || 'No similar table found!',
       [
         {
-          text: "Cancel",
-          style: "cancel"
+          text: 'Cancel',
+          style: 'cancel'
         },
         {
-          text: "Lobby",
-          style: "default",
+          text: 'Lobby',
+          style: 'default',
           onPress: () => {
             const table = store.PokerTables.activeTable
             const gameState = table?.c?.gameState
@@ -322,26 +317,38 @@ export const PokerGameUtils = {
         isPracticeGame: gameState?.isPracticeGame,
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
-        isTournament: gameState?.isTourney,
+        isTournament: gameState?.isTourney
       })
     }
   },
 
-  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false) => {
+  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false, convertToKLC = true) => {
     bigBlind = bigBlind || 1
 
     if (convertToBB) {
       if (balance && bigBlind) {
-        return convertNumberToCommasKLC((balance / bigBlind) || 0, false, true, forceRound) + 'BB'
+        if (convertToKLC) {
+          return convertNumberToCommasKLC((balance / bigBlind) || 0, false, true, forceRound) + 'BB'
+        } else {
+          return addCommasToNumber(Math.floor((balance / bigBlind) || 0)) + 'BB'
+        }
       } else {
         return balance ? String(balance) : (bigBlind ? '0BB' : '0')
       }
     } else {
-      return balance ? convertNumberToCommasKLC(balance, false, true, forceRound) + '' : '0'
+      if (balance) {
+        if (convertToKLC) {
+          return `${convertNumberToCommasKLC(balance, false, true, forceRound)}`
+        } else {
+          return `${addCommasToNumber(Math.floor(balance))}`
+        }
+      } else {
+        return '0'
+      }
     }
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, store: any = null, gameState: any = {}, modals, infoType: InfoType) => {
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, infoType: InfoType, store: any = null, gameState: any = {}) => {
     const buttons: TableInfoButtonInterface[] = []
     const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
     let note = ''
@@ -370,7 +377,7 @@ export const PokerGameUtils = {
           },
           customTextStyle: {
             color: colors.palette.blueA2,
-            textDecorationLine: 'underline',
+            textDecorationLine: 'underline'
           }
         })
       }
@@ -379,7 +386,7 @@ export const PokerGameUtils = {
       imageRatio = 3
       imageWidth = 48
       imageHeight = 48
-      headerBackground = images['image_aof_header_bg']
+      headerBackground = images.image_aof_header_bg
     } else if (infoType === InfoType.SUPER_HOLDEM) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
       note = translate('pokerTable.superNote')
@@ -397,16 +404,16 @@ export const PokerGameUtils = {
       imageWidth = 60
       imageHeight = 71.2
       headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
-      noteContainerStyle = { marginTop: -16, } as ViewStyle
+      noteContainerStyle = { marginTop: -16 } as ViewStyle
     } else if (infoType === InfoType.CHIPS_OFFLOADING) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
       note = bottomSheetNote
       isMultipleNotes = true
       description = [
         {
-          image: images['image_transfer_winnings'],
+          image: images.image_transfer_winnings,
           text: bottomSheetDesc.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
-        },
+        }
       ]
       header = bottomSheetHeader
       imageRatio = 1
@@ -437,7 +444,7 @@ export const PokerGameUtils = {
       imageHeight,
       headerBackground,
       headerStyle,
-      noteContainerStyle,
+      noteContainerStyle
     })
   },
 

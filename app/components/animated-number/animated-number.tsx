@@ -57,7 +57,7 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
 
   const valuesArray = String(value).split('')
 
-  const finalHeight = height || containerStyle.height || 50
+  const finalHeight = height || containerStyle?.height || 50
 
   const onNumberUpdated = onAnimationFinished ? () => {
     if (!animationEventSent.current) {

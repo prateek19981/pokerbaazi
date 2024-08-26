@@ -4,23 +4,23 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { FilterDetail, defaultFilterValues } from './splash-hand-leaderboard-filter'
 
 interface Winner {
-  rank: number,
-  avatar: number,
-  userName: string,
-  userId: number,
+  rank: number
+  avatar: number
+  userName: string
+  userId: number
   splashNumber: number
 }
 
 interface SplashWinningsItem {
-  handTime: string,
-  minigamesType: string,
-  minigameTypeId: number,
-  bigBlind: number,
-  smallBlind: number,
-  isMegaSplash: boolean,
-  totalSplashAmount: number,
-  handId: number,
-  winners: Winner[],
+  handTime: string
+  minigamesType: string
+  minigameTypeId: number
+  bigBlind: number
+  smallBlind: number
+  isMegaSplash: boolean
+  totalSplashAmount: number
+  handId: number
+  winners: Winner[]
 }
 
 export const SplashHandLeaderboardModel = types
@@ -30,8 +30,8 @@ export const SplashHandLeaderboardModel = types
   })
   .extend(withRootStore)
   .volatile(() => ({
-    globalSplashList: [],
-    userSplashList: [],
+    globalSplashList: [] as SplashWinningsItem[],
+    userSplashList: [] as SplashWinningsItem[],
     isGlobalSplashListLoading: false,
     isUserSplashListLoading: false
   }))
@@ -48,7 +48,7 @@ export const SplashHandLeaderboardModel = types
     }
   }))
   .actions((self) => ({
-    fetchGlobalSplashList: flow(function* () {
+    fetchGlobalSplashList: flow(function *() {
       try {
         self.isGlobalSplashListLoading = true
         const result = yield Api.getGlobalSplashWinners(self.filterDetails.getPayload)
@@ -61,7 +61,7 @@ export const SplashHandLeaderboardModel = types
       self.isGlobalSplashListLoading = false
     }),
 
-    fetchUserSplashList: flow(function* () {
+    fetchUserSplashList: flow(function *() {
       try {
         self.isUserSplashListLoading = true
         const result = yield Api.getMySplashWinnings(self.filterDetails.getPayload)
@@ -74,11 +74,11 @@ export const SplashHandLeaderboardModel = types
       self.isUserSplashListLoading = false
     }),
 
-    fetchTableSplashStats: flow(function* (payload: any) {
+    fetchTableSplashStats: flow(function *(payload: any) {
       try {
         const result = yield Api.getTableSplashStats(payload)
         if (result?.kind === API_OK) {
-          return result.msg?.list || []
+          return result.msg || {}
         }
         return []
       } catch (e) {

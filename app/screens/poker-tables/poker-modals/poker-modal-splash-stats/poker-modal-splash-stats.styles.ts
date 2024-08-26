@@ -6,8 +6,12 @@ import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { MODAL_WIDTH } from '../constants'
 
-const ListContentHeight = 44
+const ListHeaderContentMargin = 62
+const ListContentHeight = 40
 const ListContentMargin = 20
+
+export const SPLASH_POOL_WIDTH = MODAL_WIDTH - 40
+const SPLASH_POOL_HEIGHT = SPLASH_POOL_WIDTH / (832 / 280)
 
 export const styles = StyleSheet.create({
 
@@ -16,7 +20,7 @@ export const styles = StyleSheet.create({
     width: MODAL_WIDTH,
     alignSelf: 'flex-end',
     backgroundColor: colors.sideDrawerBackgroundColorV2,
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   Modal: {
@@ -25,24 +29,88 @@ export const styles = StyleSheet.create({
 
   StatsContainer: {
     flex: 1,
-    paddingBottom: Device.insetBottom || 10,
+    paddingBottom: Device.insetBottom || 10
+  } as ViewStyle,
+
+  StatsListContainer: {
+    flex: 1,
+    marginTop: 28
   } as ViewStyle,
 
   StatsHeaderContainer: {
     paddingTop: (Device.statusBarHeight || 10) + 12,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
+  } as ViewStyle,
+
+  StatsDarkHeader: {
     paddingBottom: 12,
-    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
-    justifyContent: 'center',
+    backgroundColor: colors.palette.black61B
+  } as ViewStyle,
+
+  SplashHeaderTextContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 12,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  SplashHeadingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SplashIcon: {
+    height: 24,
+    width: 24
+  } as ImageStyle,
+
+  SplashDropsHeading: {
+    marginLeft: 5,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    color: colors.palette.white
+  } as TextStyle,
+
+  SplashTimeInfoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SplashTimeBlinkerContainer: {
+    backgroundColor: colors.palette.green2CB04,
+    height: 10,
+    width: 10,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SplashTimeBlinker: {
+    backgroundColor: colors.palette.green5AD,
+    height: 5,
+    width: 5,
+    borderRadius: 2.5
+  } as ViewStyle,
+
+  SplashTime: {
+    marginLeft: 5,
+    color: colors.palette.green5AD,
+    fontFamily: fonts.medium,
+    fontSize: 12
+  } as TextStyle,
+
+  SplashHeaderDivider: {
+    backgroundColor: colors.palette.grey744,
+    height: 0.5
   } as ViewStyle,
 
   StatsHeaderInfoContainer: {
-    backgroundColor: colors.palette.whiteO1,
     flexDirection: 'row',
-    padding: 8,
-    borderRadius: 8,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12
   } as ViewStyle,
 
   StatsHeaderText: {
@@ -50,7 +118,7 @@ export const styles = StyleSheet.create({
     marginLeft: 18,
     marginVertical: 12,
     fontFamily: fonts.semibold,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   StatsHeaderGameTypeTextContainer: {
@@ -58,39 +126,45 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 18,
     paddingVertical: 4,
-    borderRadius: 3,
+    borderRadius: 3
   } as ViewStyle,
 
   StatsHeaderGameTypeText: {
     fontSize: 10,
     color: colors.palette.white,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   StatsHeaderGameStakeContainer: {
     flexDirection: 'row',
     marginLeft: 8,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   StatsHeaderGameStakesIcon: {
     height: 16,
     width: 16,
-    marginRight: 5,
+    marginRight: 5
   } as ImageStyle,
 
   StatsHeaderGameStakes: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
+
+  LottieAnimation: {
+    width: '100%',
+    height: 60,
+    alignSelf: 'center'
+  } as ViewStyle,
 
   ListSeparator: {
     height: 1,
     width: '90%',
     alignSelf: 'center',
-    backgroundColor: colors.modalListSeparatorColorV2,
+    backgroundColor: colors.modalListSeparatorColorV2
   } as ViewStyle,
 
   ContentListHeader: {
@@ -99,13 +173,25 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: colors.modalListHeaderBackgroundColorV2,
     paddingHorizontal: ListContentMargin,
-    height: ListContentHeight,
+    height: ListHeaderContentMargin,
+    paddingBottom: 12
   } as ViewStyle,
 
   ContentListHeaderText: {
     color: colors.palette.greyA6A,
     fontFamily: fonts.medium,
-    fontSize: 14,
+    fontSize: 11
+  } as TextStyle,
+
+  ContentListHeaderAmount: {
+    marginTop: 2,
+    color: colors.palette.yellow72,
+    fontFamily: fonts.bold,
+    fontSize: 12
+  } as TextStyle,
+
+  ContentListHeaderDropCount: {
+    textAlign: 'center'
   } as TextStyle,
 
   ContentListItem: {
@@ -114,52 +200,93 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: ListContentMargin,
-    height: ListContentHeight,
+    height: ListContentHeight
+  } as ViewStyle,
+
+  FirstListItem: {
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    backgroundColor: colors.modalContentBackgroundColorV2,
+    marginTop: -12
   } as ViewStyle,
 
   ContentItem: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
-  ChipStyle: {
-    width: 16,
-    height: 16,
-    marginRight: 10,
-  },
+  ContentListLeftColumn: {
+    flex: 0.69
+  } as ViewStyle,
+
+  ContentListRightColumn: {
+    flex: 0.31,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 
   ContentListItemText: {
+    minWidth: 67,
     color: colors.palette.white,
     fontFamily: fonts.semibold,
-    fontSize: 14,
+    fontSize: 12
+  } as TextStyle,
+
+  ContentListItemCount: {
+    fontFamily: fonts.medium,
+    textAlign: 'center'
+  } as TextStyle,
+
+  MegaSplashTextContainer: {
+    paddingHorizontal: 3,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginLeft: 6,
+    borderWidth: 1,
+    borderColor: colors.palette.yellow72,
+    backgroundColor: colors.palette.yellow09,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  MegaSplashText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.yellow54,
+    fontSize: 10
   } as TextStyle,
 
   Divider: {
     width: 1,
     height: '80%',
-    backgroundColor: colors.palette.black25,
+    backgroundColor: colors.palette.black25
   } as ViewStyle,
 
-  ContentListAmount: {
-    color: colors.palette.orangeE9C
-  } as TextStyle,
+  SplashPoolContainer: {
+    width: SPLASH_POOL_WIDTH,
+    height: SPLASH_POOL_HEIGHT,
+    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ImageStyle,
 
-  ContentListRank: {
-    color: colors.palette.green11B
-  } as TextStyle,
-
-  FlatList: {
-    // backgroundColor: 'red',
+  SplashPoolAmountContainer: {
+    flexDirection: 'row',
+    overflow: 'hidden',
+    height: 30,
+    marginTop: -SPLASH_POOL_WIDTH * 0.07
   } as ViewStyle,
+
+  SplashPoolAmount: {
+    fontSize: SPLASH_POOL_WIDTH * 0.07,
+    color: colors.palette.yellowFCE,
+    fontFamily: fonts.bold
+  } as TextStyle,
 
   FlatListContentContainer: {
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: colors.modalContentBackgroundColorV2,
-    borderWidth: 1,
-    borderColor: colors.modalListBorderColorV2,
+    backgroundColor: colors.modalContentBackgroundColorV2
   } as ViewStyle,
 
   LoaderContainer: {
@@ -180,7 +307,7 @@ export const styles = StyleSheet.create({
   SplashStatsButtonText: {
     color: colors.palette.white,
     fontSize: 16,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HowItWorksContainer: {
@@ -188,7 +315,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    marginBottom: 16,
+    marginBottom: 16
   } as ViewStyle,
 
   RedirectionIcon: {
@@ -205,7 +332,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 14,
     paddingVertical: 6,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 
 })

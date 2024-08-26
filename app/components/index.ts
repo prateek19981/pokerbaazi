@@ -178,3 +178,5 @@ export * from './cash-game-list-leaderboard-item'
 // IPM Winner component
 
 export * from './ipm-winner-popup-modal'
+
+export * from './shimmer'

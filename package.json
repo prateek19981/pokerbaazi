@@ -16,7 +16,7 @@
     "format:ts": "prettier --write '**/*.ts{,x}'",
     "hack": "npm-run-all hack:*",
     "hack:lottie-react-native": "cd ./node_modules/lottie-react-native && npm run build",
-    "lint": "eslint",
+    "lint": "eslint --fix",
     "patch": "patch-package",
     "postinstall": "npm-run-all -s solidarity patch hack",
     "pods": "cd ios && pod install && cd ..",

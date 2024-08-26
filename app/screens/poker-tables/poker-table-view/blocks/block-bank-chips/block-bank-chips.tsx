@@ -10,7 +10,7 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
   const winChipsRef = useRef<WinChipsRef>(null)
   const potChipsRef = useRef<PotChipsRef>(null)
 
-  const winChips = useRef(async (animate = true, winnerSeatIds: number[] = [], play, soundName = 'chipDistributionOpponent') => {
+  const winChips = useRef(async (animate = true, winnerSeatIds: number[] = [], play: FunctionType = (sound: string) => {}, soundName = 'chipDistributionOpponent') => {
     // const finished = await potChipsRef.current?.collectChips(animate)
     potChipsRef.current?.collectChips()
     if (animate && winnerSeatIds?.length) {
@@ -27,13 +27,17 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
     totalPotComponentRef.current?.updateTotalPotAmount(amount, splashAmount)
   }).current
 
+  const animateSplashPot = useRef((duration?: number) => {
+    totalPotComponentRef.current?.animateSplashPot(duration)
+  }).current
+
   const reset = useRef(() => {
     potChipsRef.current?.reset()
     totalPotComponentRef.current?.reset()
     winChipsRef.current?.reset()
   }).current
 
-  useImperativeHandle(ref, () => ({ winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
+  useImperativeHandle(ref, () => ({ animateSplashPot, winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
 
   return (
     <>

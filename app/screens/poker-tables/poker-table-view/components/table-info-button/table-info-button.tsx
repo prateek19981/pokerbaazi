@@ -13,7 +13,7 @@ import { InfoType, PokerGameUtils } from '../../../poker-table-main/utils'
 import { styles } from './table-info-button.styles'
 
 interface TableInfoButtonProps {
-  sharedComponents : SharedComponentsRef
+  sharedComponents: SharedComponentsRef
   table: PokerTableType
   modals: any
 }
@@ -40,12 +40,12 @@ export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = ob
       gameType: GameVariants[table.gameId],
       listType: getGameListType(gameState)
     })
-    PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, infoModalType)
+    PokerGameUtils.showInfoPopup(sharedComponents, modals, infoModalType, store, gameState)
   }).current
 
   return (
     <CustomTouchableOpacity style={styles.TableInfoButton} onPress={handleOpenInfoButtonModal}>
-      <CustomImage source={images['image_table_info']} style={styles.InfoIcon} />
+      <CustomImage source={images.image_table_info} style={styles.InfoIcon} />
     </CustomTouchableOpacity>
   )
 })

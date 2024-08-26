@@ -22,8 +22,8 @@ interface TableTopUpProps {
 }
 
 type NudeType = {
-  title: string,
-  subTitle: string,
+  title: string
+  subTitle: string
   titleColor?: ColorValue
   subTitleColor?: ColorValue
   subTitleGradient?: ColorValue[]
@@ -37,7 +37,7 @@ const TEXT_COLORS = {
   ORANGE: colors.palette.orangeC3E,
   RED: colors.palette.red4C,
   WHITE: colors.palette.white,
-  GREEN: colors.palette.greenA95,
+  GREEN: colors.palette.green2CB,
   SILVER: colors.palette.grey145,
   BRONZE: colors.palette.yellow821
 }
@@ -46,7 +46,7 @@ const NUDGE_ANIMATION_TIMELINE = {
   INIT: 0,
   SHOW: 300,
   HIDE: 3700,
-  RESET: 4000,
+  RESET: 4000
 }
 
 const Nudge = ({ data, onAnimationComplete }) => {
@@ -59,7 +59,7 @@ const Nudge = ({ data, onAnimationComplete }) => {
     const width = (Math.max((titleLength * 5), 50) + 32) * Device.tableScale
     return {
       width: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, width, width, 0]),
-      opacity: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0]),
+      opacity: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0])
     }
   }, [])
 
@@ -76,13 +76,17 @@ const Nudge = ({ data, onAnimationComplete }) => {
     <Reanimated.View style={[styles.NudgeContainer, animatedNudgeStyle]}>
       <CustomLinearGradient style={styles.TimeInnerContainer} colors={['#183848', '#0B0B0C']} useAngle={true} angle={90}>
         {title ? <CustomFastText style={[styles.TimeText, titleColor ? { color: titleColor } : {}]} numberOfLines={1}>{title}</CustomFastText> : null}
-        {subTitle ? (
-          subTitleGradient ? (
-            <GradientText gradientColors={subTitleGradient} angle={-90} style={styles.WinnerRankText} numberOfLines={1}>{subTitle}</GradientText>
-          ) : (
-            <CustomFastText style={[styles.TimeTextSecondary, subTitleColor ? { color: subTitleColor } : {}]} numberOfLines={1}>{subTitle}</CustomFastText>
+        {subTitle
+          ? (
+            subTitleGradient
+              ? (
+                <GradientText gradientColors={subTitleGradient} angle={-90} style={styles.WinnerRankText} numberOfLines={1}>{subTitle}</GradientText>
+              )
+              : (
+                <CustomFastText style={[styles.TimeTextSecondary, subTitleColor ? { color: subTitleColor } : {}]} numberOfLines={1}>{subTitle}</CustomFastText>
+              )
           )
-        ): null}
+          : null}
       </CustomLinearGradient>
     </Reanimated.View>
   )
@@ -92,7 +96,7 @@ const AVATAR_ANIMATION_TIMELINE = {
   INIT: 0,
   SHOW: 200,
   HIDE: 3800,
-  RESET: 4000,
+  RESET: 4000
 }
 
 const Avatar = ({ data, onAnimationComplete }) => {
@@ -103,7 +107,7 @@ const Avatar = ({ data, onAnimationComplete }) => {
   const animatedWinnerAvatar = useSharedValue(0, true)
 
   const animatedWinnerAvatarStyle = useAnimatedStyle(() => {
-    const value= interpolate(animatedWinnerAvatar.value, [AVATAR_ANIMATION_TIMELINE.INIT, AVATAR_ANIMATION_TIMELINE.SHOW, AVATAR_ANIMATION_TIMELINE.HIDE, AVATAR_ANIMATION_TIMELINE.RESET], [0,1, 1, 0])
+    const value = interpolate(animatedWinnerAvatar.value, [AVATAR_ANIMATION_TIMELINE.INIT, AVATAR_ANIMATION_TIMELINE.SHOW, AVATAR_ANIMATION_TIMELINE.HIDE, AVATAR_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0])
     return {
       transform: [{ scale: value }],
       opacity: value
@@ -164,13 +168,9 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   const [previousRankState, setPreviousRank] = useState<number>(0)
   const [nudgeData, setNudgeData] = useState<NudeType>(null)
 
-  const isRankDecreased = useMemo(() => {
-    return !!(lbCurrentRank && previousRank.current && ((lbCurrentRank - previousRank.current) >= table.tableLbConfig.lbRankDelta))
-  }, [lbCurrentRank, previousRank.current])
+  const isRankDecreased = useMemo(() => !!(lbCurrentRank && previousRank.current && ((lbCurrentRank - previousRank.current) >= table.tableLbConfig.lbRankDelta)), [lbCurrentRank, previousRank.current])
 
-  const isRankIncreased = useMemo(() => {
-    return !!(lbCurrentRank && previousRank.current && previousRank.current - lbCurrentRank >= table.tableLbConfig.lbRankDelta)
-  }, [lbCurrentRank, previousRank.current])
+  const isRankIncreased = useMemo(() => !!(lbCurrentRank && previousRank.current && previousRank.current - lbCurrentRank >= table.tableLbConfig.lbRankDelta), [lbCurrentRank, previousRank.current])
 
   const progressRingColor = useMemo(() => {
 
@@ -197,23 +197,19 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   }, [lbCurrentRank, previousRankState, remainingTimeLabel, isRankIncreased, isRankDecreased])
 
-  const animatedPrevRankBackground = useAnimatedStyle(() => {
-    return {
-      transform: [
-        { scale: interpolate(prevRankBackgroundScale.value, [0, 1], [0, previousRankState > 3 ? 1 : 0]) },
-        { translateY: interpolate(prevRankBackgroundScale.value, [1, 0], [0, -5]) }
-      ]
-    }
-  })
+  const animatedPrevRankBackground = useAnimatedStyle(() => ({
+    transform: [
+      { scale: interpolate(prevRankBackgroundScale.value, [0, 1], [0, previousRankState > 3 ? 1 : 0]) },
+      { translateY: interpolate(prevRankBackgroundScale.value, [1, 0], [0, -5]) }
+    ]
+  }))
 
-  const animatedCurrRankBackground = useAnimatedStyle(() => {
-    return {
-      transform: [
-        { scale: interpolate(currRankBackgroundScale.value, [0, 1], [0, lbCurrentRank > 3 ? 1 : 0]) },
-        { translateY: interpolate(currRankBackgroundScale.value, [1, 0], [0, -5]) }
-      ]
-    }
-  })
+  const animatedCurrRankBackground = useAnimatedStyle(() => ({
+    transform: [
+      { scale: interpolate(currRankBackgroundScale.value, [0, 1], [0, lbCurrentRank > 3 ? 1 : 0]) },
+      { translateY: interpolate(currRankBackgroundScale.value, [1, 0], [0, -5]) }
+    ]
+  }))
 
   const animatedPrevRankStar = useAnimatedStyle(() => {
     const defaultPrevRankValue = !previousRankState || previousRankState > 3 || previousRankState === 0
@@ -221,7 +217,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     return {
       height: size,
       width: size,
-      top: (defaultPrevRankValue ? 6 : -7) * Device.tableScale,
+      top: (defaultPrevRankValue ? 6 : -7) * Device.tableScale
     }
   })
 
@@ -229,86 +225,66 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     const defaultCurrRankValue = !lbCurrentRank || lbCurrentRank > 3 || lbCurrentRank === 0
     const size = interpolate(translateCurrRankStar.value, [0, 1], [defaultCurrRankValue ? 8 : 20, 0])
     return {
-      height : size,
-      width : size,
-      top: (defaultCurrRankValue ? 6 : -7) * Device.tableScale,
+      height: size,
+      width: size,
+      top: (defaultCurrRankValue ? 6 : -7) * Device.tableScale
     }
   })
 
-  const animatedPrevRankLeaderboardIcon = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: interpolate(translatePrevRankPodium.value, [0, 1], [0, 30]) }]
-    }
-  })
+  const animatedPrevRankLeaderboardIcon = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(translatePrevRankPodium.value, [0, 1], [0, 30]) }]
+  }))
 
-  const animatedCurrRankLeaderboardIcon = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: interpolate(translateCurrRankPodium.value, [0, 1], [0, 30]) }]
-    }
-  })
+  const animatedCurrRankLeaderboardIcon = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(translateCurrRankPodium.value, [0, 1], [0, 30]) }]
+  }))
 
-  const animatedEmptyButton = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: scaleEmptyButton.value }],
-      opacity: scaleEmptyButton.value
-    }
-  })
+  const animatedEmptyButton = useAnimatedStyle(() => ({
+    transform: [{ scale: scaleEmptyButton.value }],
+    opacity: scaleEmptyButton.value
+  }))
 
-  const animatedLeaderBoardContainer = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: scaleEmptyButton.value }]
-    }
-  })
+  const animatedLeaderBoardContainer = useAnimatedStyle(() => ({
+    transform: [{ scale: scaleEmptyButton.value }]
+  }))
 
-  const animatedGlowingButton = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: interpolate(glowingButton.value, [0, 1, 2], [1, 1, 1.2]) }],
-      opacity: interpolate(glowingButton.value, [0, 1, 2], [0, 1, 1])
-    }
-  })
+  const animatedGlowingButton = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(glowingButton.value, [0, 1, 2], [1, 1, 1.2]) }],
+    opacity: interpolate(glowingButton.value, [0, 1, 2], [0, 1, 1])
+  }))
 
-  const animatedProgressOpacity = useAnimatedStyle(() => {
-    return { opacity: progressOpacity.value }
-  })
+  const animatedProgressOpacity = useAnimatedStyle(() => ({ opacity: progressOpacity.value }))
 
-  const animatedUpwardArrows = useAnimatedStyle(() => {
-    return {
-      transform: [{
+  const animatedUpwardArrows = useAnimatedStyle(() => ({
+    transform: [{
+      translateY: interpolate(
+        upwardArrows.value,
+        [0, 0.4, 0.8, 1],
+        [0, -UP_DOWN_ARROW_HEIGHT / 4, -UP_DOWN_ARROW_HEIGHT, -UP_DOWN_ARROW_HEIGHT * 1.3]
+      )
+    }],
+    opacity: 1
+  }))
+
+  const animatedDownwardArrows = useAnimatedStyle(() => ({
+    transform: [
+      {
         translateY: interpolate(
-          upwardArrows.value,
+          downwardArrows.value,
           [0, 0.4, 0.8, 1],
-          [0, -UP_DOWN_ARROW_HEIGHT / 4, -UP_DOWN_ARROW_HEIGHT, -UP_DOWN_ARROW_HEIGHT * 1.3]
+          [0, TABLE_LEADERBOARD_BUTTON_SIZE * 1.1, UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.8, UP_DOWN_ARROW_HEIGHT * 1.4]
         )
-      }],
-      opacity: 1
-    }
-  })
+      }
+    ],
+    opacity: interpolate(downwardArrows.value, [0, 0.4, 0.8, 1], [0, 1, 1, 0])
+  }))
 
-  const animatedDownwardArrows = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {
-          translateY: interpolate(
-            downwardArrows.value,
-            [0, 0.4, 0.8, 1],
-            [0, TABLE_LEADERBOARD_BUTTON_SIZE * 1.1, UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.8, UP_DOWN_ARROW_HEIGHT * 1.4]
-          )
-        }
-      ],
-      opacity: interpolate(downwardArrows.value, [0, 0.4, 0.8, 1], [0, 1, 1, 0])
-    }
-  })
+  const animatedRanking = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1]) }],
+    opacity: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1])
+  }))
 
-  const animatedRanking = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1]) }],
-      opacity: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1])
-    }
-  })
-
-  const canRunAnimation = () => {
-    return table.tableLbConfig.tableNudgeEnabled && (tableButtonAnimationTimestamp.current + table.tableLbConfig.tableNudgeInterval < Date.now())
-  }
+  const canRunAnimation = () => table.tableLbConfig.tableNudgeEnabled && (tableButtonAnimationTimestamp.current + table.tableLbConfig.tableNudgeInterval < Date.now())
 
   const getCurrentRankImage = (rank: number) => {
     switch (rank) {
@@ -368,25 +344,25 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const resetData = () => {
-    Logger.log(`TableLeaderboardButton::resetData`)
+    Logger.log('TableLeaderboardButton::resetData')
     previousRank.current = lbCurrentRank
     setPreviousRank(lbCurrentRank)
     setRemainingTimeLabel('')
   }
 
   const updateNudgeData = (data: NudeType) => {
-    Logger.log(`TableLeaderboardButton::updateNudgeData`)
+    Logger.log('TableLeaderboardButton::updateNudgeData')
     tableButtonAnimationTimestamp.current = Date.now()
     setNudgeData(data)
   }
 
   const showTimeNudge = async () => {
-    Logger.log(`TableLeaderboardButton::showTimeNudge`)
+    Logger.log('TableLeaderboardButton::showTimeNudge')
     if (canRunAnimation() && interval.current.remainingTime) {
       sendShowingNudgeEvent(`TIME_LEFT_${interval.current.remainingTime.toUpperCase()}`)
       const subTitleColor = remainingTimeLabel === '5m' ? TEXT_COLORS.RED : remainingTimeLabel === '15m' ? TEXT_COLORS.ORANGE : TEXT_COLORS.DEFAULT
       updateNudgeData({
-        title: `Ends in`,
+        title: 'Ends in',
         subTitle: `${interval.current.remainingTime.replace('m', ' mins')}`,
         subTitleColor: subTitleColor
       })
@@ -394,7 +370,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const showChangeInNudge = async () => {
-    Logger.log(`TableLeaderboardButton::showChangeInNudge`)
+    Logger.log('TableLeaderboardButton::showChangeInNudge')
     sendShowingNudgeEvent(isRankIncreased ? 'MOVED_UP_RANKS' : 'MOVED_DOWN_RANKS')
 
     const rankJump = Math.abs(lbCurrentRank - previousRank.current)
@@ -406,7 +382,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const showTopRankNudge = async () => {
-    Logger.log(`TableLeaderboardButton::showTopRankNudge`)
+    Logger.log('TableLeaderboardButton::showTopRankNudge')
     if (!TOP_RANKS.includes(lbCurrentRank)) return
 
     sendShowingNudgeEvent(`STANDING_AT_${lbCurrentRank}_RANK`)
@@ -419,7 +395,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const showPaidPlacesNudge = async () => {
-    Logger.log(`TableLeaderboardButton::showPaidPlacesNudge`)
+    Logger.log('TableLeaderboardButton::showPaidPlacesNudge')
     sendChangeInRankEvent(TRACK_EVENTS.LEADERBOARD_ITM_SHOW)
 
     sendShowingNudgeEvent('IN_PAID_PLACES')
@@ -437,7 +413,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     if (!lbWinner) return
 
     if (canRunAnimation()) {
-      sendShowingNudgeEvent(`WINNER_NUDGE`)
+      sendShowingNudgeEvent('WINNER_NUDGE')
 
       setLbWinner(lbWinner)
       updateNudgeData({
@@ -544,7 +520,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const syncTableLeaderboards = async () => {
-    Logger.log(`TableLeaderboardButton::syncTableLeaderboards`)
+    Logger.log('TableLeaderboardButton::syncTableLeaderboards')
     try {
       circleRef.current?.animate(0.1)
       const isSubscribed = await PubSubService.subscribePrivateChannel(userId)
@@ -557,7 +533,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const updateLeaderBoardStatus = () => {
-    Logger.log(`TableLeaderboardButton::updateLeaderBoardStatus`)
+    Logger.log('TableLeaderboardButton::updateLeaderBoardStatus')
     clearTimeout(timeout.current)
     if (leaderboardData?.leaderboardId) {
       try {
@@ -597,7 +573,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }
 
   const handleOpenLeaderboard = useCallback(async () => {
-    Logger.log(`TableLeaderboardButton::handleOpenLeaderboard`)
+    Logger.log('TableLeaderboardButton::handleOpenLeaderboard')
     trackEventCleverTap(
       TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED,
       store.AuthStore,
@@ -634,13 +610,13 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   }, [table, leaderboardData])
 
   const onNudgeAnimationComplete = () => {
-    Logger.log(`TableLeaderboardButton::onNudgeAnimationComplete`)
+    Logger.log('TableLeaderboardButton::onNudgeAnimationComplete')
     setNudgeData(null)
     resetData()
   }
 
   const onWinnerAnimationComplete = () => {
-    Logger.log(`TableLeaderboardButton::onWinnerAnimationComplete`)
+    Logger.log('TableLeaderboardButton::onWinnerAnimationComplete')
     setLbWinner(null)
     table.setLbCurrentRank(0)
   }
@@ -674,7 +650,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
           rank: winnerUser.r,
           prize: winnerUser.p,
           avatarDetails: {
-            avatarImg : winnerUser.avatar_details.avatar_img,
+            avatarImg: winnerUser.avatar_details.avatar_img,
             activeAvatar: winnerUser.avatar_details.active_avatar,
             avatarExternalImage: winnerUser.avatar_details.avatar_external_image
           }
@@ -691,11 +667,10 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
   }, [lbCurrentRank])
 
-
   useEffect(() => {
-    Logger.log(`TableLeaderboardButton::MOUNT`)
+    Logger.log('TableLeaderboardButton::MOUNT')
     return () => {
-      Logger.log(`TableLeaderboardButton::UNMOUNT`)
+      Logger.log('TableLeaderboardButton::UNMOUNT')
       clearTimeout(timeout.current)
     }
   }, [])
@@ -704,29 +679,33 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
       <Reanimated.View style={[styles.LeaderboardEmptyContainer, animatedEmptyButton]} />
 
-      {leaderboardData?.leaderboardId ? (
-        <Reanimated.View style={[styles.CircleProgressContainer, animatedProgressOpacity]}>
-          <CircularProgress
-            ref={circleRef}
-            size={Math.round(TABLE_LEADERBOARD_BUTTON_SIZE / 2)}
-            width={2}
-            maxValue={100}
-            tintColor={progressRingColor}
-            backgroundColor={colors.palette.blue48}
-            defaultDuration={0}
-          />
-        </Reanimated.View>
-      ) : null}
+      {leaderboardData?.leaderboardId
+        ? (
+          <Reanimated.View style={[styles.CircleProgressContainer, animatedProgressOpacity]}>
+            <CircularProgress
+              ref={circleRef}
+              size={Math.round(TABLE_LEADERBOARD_BUTTON_SIZE / 2)}
+              width={2}
+              maxValue={100}
+              tintColor={progressRingColor}
+              backgroundColor={colors.palette.blue48}
+              defaultDuration={0}
+            />
+          </Reanimated.View>
+        )
+        : null}
 
-      {(isRankIncreased || isRankDecreased) ? (
-        <Reanimated.View style={[styles.LeaderboardGlowingContainer, animatedGlowingButton]}>
-          <CustomImage
-            style={styles.RankGlowImage}
-            source={images[isRankIncreased ? 'image_table_leaderboard_rank_increase_button' : 'image_table_leaderboard_rank_decreased_button']}
-            resizeMode={'contain'}
-          />
-        </Reanimated.View>
-      ) : null}
+      {(isRankIncreased || isRankDecreased)
+        ? (
+          <Reanimated.View style={[styles.LeaderboardGlowingContainer, animatedGlowingButton]}>
+            <CustomImage
+              style={styles.RankGlowImage}
+              source={images[isRankIncreased ? 'image_table_leaderboard_rank_increase_button' : 'image_table_leaderboard_rank_decreased_button']}
+              resizeMode={'contain'}
+            />
+          </Reanimated.View>
+        )
+        : null}
 
       <Reanimated.View style={[styles.LeaderboardContainer, animatedLeaderBoardContainer]}>
         <View style={[styles.LeaderboardContainer, styles.OverflowHidden]}>
@@ -739,37 +718,43 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
           <Reanimated.Text style={[styles.UpdatedRank, animatedRanking]}>{lbCurrentRank}</Reanimated.Text>
 
-          {(isRankIncreased || isRankDecreased) ? (
-            <Reanimated.View style={[isRankIncreased ? styles.UpwardArrows : styles.DownwardArrows, isRankIncreased ? animatedUpwardArrows : animatedDownwardArrows]}>
-              <CustomImage
-                style={styles.UpDownArrows}
-                source={images[isRankIncreased ? 'image_table_leaderboard_rank_increased' : 'image_table_leaderboard_rank_decreased']}
-                resizeMode={'contain'}
-              />
-            </Reanimated.View>
-          ) : null}
+          {(isRankIncreased || isRankDecreased)
+            ? (
+              <Reanimated.View style={[isRankIncreased ? styles.UpwardArrows : styles.DownwardArrows, isRankIncreased ? animatedUpwardArrows : animatedDownwardArrows]}>
+                <CustomImage
+                  style={styles.UpDownArrows}
+                  source={images[isRankIncreased ? 'image_table_leaderboard_rank_increased' : 'image_table_leaderboard_rank_decreased']}
+                  resizeMode={'contain'}
+                />
+              </Reanimated.View>
+            )
+            : null}
         </View>
         <ReanimatedCustomImage source={images[getCurrentRankImage(previousRank.current).rankImageName]} style={[styles.StarImage, animatedPrevRankStar]} />
         <ReanimatedCustomImage source={images[getCurrentRankImage(lbCurrentRank).rankImageName]} style={[styles.StarImage, animatedCurrentRankStar]} />
       </Reanimated.View>
 
-      {previousRankState ? (
-        <Reanimated.View style={[styles.RankBackgroundContainer, animatedPrevRankBackground]}>
-          <CustomImageBackground source={images['image_table_leaderboard_rank_background']} style={styles.RankBackground}>
-            <CustomFastText style={styles.RankText}>{previousRankState}</CustomFastText>
-          </CustomImageBackground>
-        </Reanimated.View>
-      ) : null}
+      {previousRankState
+        ? (
+          <Reanimated.View style={[styles.RankBackgroundContainer, animatedPrevRankBackground]}>
+            <CustomImageBackground source={images.image_table_leaderboard_rank_background} style={styles.RankBackground}>
+              <CustomFastText style={styles.RankText}>{previousRankState}</CustomFastText>
+            </CustomImageBackground>
+          </Reanimated.View>
+        )
+        : null}
 
-      {lbCurrentRank ? (
-        <Reanimated.View style={[styles.RankBackgroundContainer, animatedCurrRankBackground]}>
-          <CustomImageBackground source={images['image_table_leaderboard_rank_background']} style={styles.RankBackground}>
-            <CustomFastText style={styles.RankText}>{lbCurrentRank}</CustomFastText>
-          </CustomImageBackground>
-        </Reanimated.View>
-      ) : null}
+      {lbCurrentRank
+        ? (
+          <Reanimated.View style={[styles.RankBackgroundContainer, animatedCurrRankBackground]}>
+            <CustomImageBackground source={images.image_table_leaderboard_rank_background} style={styles.RankBackground}>
+              <CustomFastText style={styles.RankText}>{lbCurrentRank}</CustomFastText>
+            </CustomImageBackground>
+          </Reanimated.View>
+        )
+        : null}
 
-      {lbWinner && nudgeData ? <Avatar data={lbWinner} onAnimationComplete={onWinnerAnimationComplete}/>: null}
+      {lbWinner && nudgeData ? <Avatar data={lbWinner} onAnimationComplete={onWinnerAnimationComplete}/> : null}
 
       {nudgeData ? <Nudge data={nudgeData} onAnimationComplete={onNudgeAnimationComplete}/> : null}
 

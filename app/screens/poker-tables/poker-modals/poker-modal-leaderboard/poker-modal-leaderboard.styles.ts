@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
 
   TabsContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TabItemContainer: {
@@ -120,7 +120,7 @@ export const styles = StyleSheet.create({
 
   LeaderboardDetailsContainer: {
     backgroundColor: colors.sideDrawerBackgroundColorV2,
-    padding: 16,
+    padding: 16
   } as ViewStyle,
 
   LeaderboardNameContainer: {
@@ -172,7 +172,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    marginLeft: 5,
+    marginLeft: 5
   } as TextStyle,
 
   TimeContainer: {
@@ -182,7 +182,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
-    paddingVertical: 5,
+    paddingVertical: 5
   } as ViewStyle,
 
   TimeLabel: {
@@ -262,7 +262,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CurrentUserListItemContainer: {
-    overflow:'hidden',
+    overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
@@ -274,7 +274,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CurrentUserListItemDisabledContainer: {
-    overflow:'hidden',
+    overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
@@ -300,13 +300,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   UserListScrollContainer: {
-    paddingBottom: 100,
+    paddingBottom: 100
   } as ViewStyle,
 
   UserStickyTile: {
-    position :'absolute',
-    left:0,
-    right:0,
+    position: 'absolute',
+    left: 0,
+    right: 0,
     bottom: 20,
     backgroundColor: colors.palette.blueE2C
   } as ViewStyle,
@@ -316,7 +316,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyBA1,
     fontSize: 11,
     fontFamily: fonts.medium,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as TextStyle,
 
   RankColumnValue: {
@@ -324,7 +324,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 11,
     fontFamily: fonts.medium,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as TextStyle,
 
   YouTagContainer: {
@@ -338,7 +338,7 @@ export const styles = StyleSheet.create({
   YouTag: {
     fontSize: 9,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
 
   } as TextStyle,
 
@@ -348,14 +348,14 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.medium,
     alignItems: 'center',
-    justifyContent:'center'
+    justifyContent: 'center'
   } as TextStyle,
 
   RankStatus: {
     color: colors.palette.greyBA1,
     fontSize: 11,
     fontFamily: fonts.medium,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as TextStyle,
 
   UsernameColumn: {
@@ -364,7 +364,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.medium,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as TextStyle,
 
   UsernameColumnValue: {
@@ -385,28 +385,6 @@ export const styles = StyleSheet.create({
     height: DIVIDER_HEIGHT,
     marginHorizontal: 24,
     backgroundColor: colors.palette.white008
-  } as TextStyle,
-
-  UserHighlightContainer: {
-    flexDirection:'row',
-    zIndex:-1,
-    position: 'absolute',
-    top: -10,
-    bottom: -10,
-    width: 50,
-  } as ViewStyle,
-
-  UserHighlight1 : {
-    backgroundColor:colors.palette.greyD9T20,
-    height:'100%',
-    width: 10
-  } as ViewStyle,
-
-  UserHighlight2 : {
-    backgroundColor:colors.palette.greyD9T20,
-    height:'100%',
-    width: 3,
-    marginLeft: 2
-  } as ViewStyle
+  } as TextStyle
 
 })

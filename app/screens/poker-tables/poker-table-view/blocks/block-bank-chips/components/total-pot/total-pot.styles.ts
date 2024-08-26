@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     top: ((Device.tableHeight / 2) - (101 * Device.tableScale)),
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   TotalPotContainer: {
@@ -17,13 +17,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.palette.blackT30,
     borderRadius: 12 * Device.tableScale,
-    paddingHorizontal: 8 * Device.tableScale
+    paddingHorizontal: 8 * Device.tableScale,
+    overflow: 'hidden'
   } as ViewStyle,
 
   SplashPotParentContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashPotPlusContainer: {
@@ -34,17 +35,17 @@ export const styles = StyleSheet.create({
     paddingBottom: 0.7 * Device.tableScale,
     marginLeft: 4 * Device.tableScale,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashPotPlusText: {
     color: colors.palette.yellowF7,
     fontFamily: fonts.semibold,
-    fontSize: 14 * Device.tableScale,
+    fontSize: 14 * Device.tableScale
   } as TextStyle,
 
   SplashPotContainer: {
-    marginLeft: 4 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale
   } as ViewStyle,
 
   Pot: {
@@ -52,11 +53,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     fontSize: 12 * Device.tableScale,
     lineHeight: 17 * Device.tableScale,
-    color: colors.palette.blue3F,
+    color: colors.palette.blue3F
   } as TextStyle,
 
   SplashPot: {
-    color: colors.palette.yellowF7,
+    color: colors.palette.yellowF7
   } as TextStyle,
 
   TotalPot: {
@@ -71,5 +72,5 @@ export const styles = StyleSheet.create({
     fontSize: 9 * Device.tableScale,
     color: colors.palette.yellow6D6,
     fontFamily: fonts.medium
-  } as TextStyle,
+  } as TextStyle
 })

@@ -82,7 +82,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }, [table])
 
-  const shiftSeats = async (animate = true, seatId: number) => {
+  const shiftSeats = async (seatId: number, animate = true) => {
 
     if (seatId === null || seatId === undefined || seatId < 0) {
       return
@@ -106,7 +106,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   }
 
-  const updateBorder = (seatId: number, notes : {[key: string]: Notes}, username = '', userId?: number, notesAPIenabled: boolean = true) => {
+  const updateBorder = (seatId: number, notes: {[key: string]: Notes}, username = '', userId?: number, notesAPIenabled: boolean = true) => {
     const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
 
     const gameState = table?.c?.gameState
@@ -273,7 +273,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         stake: user.stake,
         avatarId: user.avatarId,
         activeAvatar: user.activeAvatar,
-        avatarExternalImage: user.avatarExternalImage,
+        avatarExternalImage: user.avatarExternalImage
       } as IBlockPlaceholderData)
 
       return
@@ -313,7 +313,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     // if (params.isZoomGame && params.userSeated) await blocks.player?.current?.showPlaceholder(currentUserData)
 
-    shiftSeats(false, params.userSeatId)
+    shiftSeats(params.userSeatId, false)
 
     if (gameState?.isTourney) {
       blocks.player?.current?.getAll()?.forEach((player) => {
@@ -631,7 +631,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
           Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
             await winner.reset(shouldAnimateOnReset)
-          }) || []),
+          }) || [])
         ])?.catch(onCatch)
 
         ReanimatedUtils.garbageCollection(true)
@@ -661,7 +661,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
           table?.setTableClosed(true)
           blocks.hidePlaceholder()
-          modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate(`tableTourneyMessages.tableClosed`), showLoader: false })
+          modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate('tableTourneyMessages.tableClosed'), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
           modals.handStrengthMeter.current?.hide()
@@ -695,17 +695,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           if (selfTimer && params.spinnerInfo.preflopExtraTime && gameState.flopState === 'preFlop')
             blocks.timeExtra?.current?.setPreflopTimer(params.spinnerInfo.preflopExtraTime)
 
-          const callback = selfTimer ? (currentTime: number) => {
-            if (currentTime === 5) {
-              play('timeEnding', true).then(() => {})
+          const callback = selfTimer
+            ? (currentTime: number) => {
+              if (currentTime === 5) {
+                play('timeEnding', true).then(() => {})
+              }
+              sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
+              if (params.isExtraTimer) {
+                blocks.timeExtra?.current?.hidePreflopTimer(true)
+                const extraTime = params.spinnerInfo.availableExtraTime - params.spinnerInfo.timerTime + currentTime
+                blocks.timeExtra?.current?.tick(extraTime, currentTime)
+              }
             }
-            sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
-            if (params.isExtraTimer) {
-              blocks.timeExtra?.current?.hidePreflopTimer(true)
-              const extraTime = params.spinnerInfo.availableExtraTime - params.spinnerInfo.timerTime + currentTime
-              blocks.timeExtra?.current?.tick(extraTime, currentTime)
-            }
-          } : undefined
+            : undefined
 
           const isPreflopExtraTimer = gameState.flopState === 'preFlop' && params.spinnerInfo.timerName === 'extraTime' && params.spinnerInfo.timerTime
           if (gameState.flopState !== 'preFlop') blocks.timeExtra?.current?.hidePreflopTimer(true)
@@ -841,7 +843,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         })
 
       } else if (event === 'table-player-init-clear') {
-        shiftSeats(true, params.userSeatId)
+        shiftSeats(params.userSeatId, true)
 
         const seats = params.seats.map(user => {
           const stake = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
@@ -901,7 +903,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         // const currentUserData = seats.find(user => user.seatId === params.userSeatId)
         // if (!table.isTutorial && currentUserData) { blocks.player?.current?.showPlaceholder(currentUserData) }
 
-        shiftSeats(false, params.userSeatId)
+        shiftSeats(params.userSeatId, false)
 
         if (gameState?.isZoomGame) setPlayerSeatEmpty(true)
 
@@ -936,7 +938,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             username: selfUser.username,
             avatarId: selfUser.avatarId,
             activeAvatar: selfUser.activeAvatar,
-            avatarExternalImage: selfUser.avatarExternalImage,
+            avatarExternalImage: selfUser.avatarExternalImage
           } as IBlockPlaceholderData)
         }
         await blocks.showHideBlocks(false, true)
@@ -1057,7 +1059,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
                 path: null,
                 replyMessageType: null,
                 voiceDuration: null,
-                timestamp: Date.now(),
+                timestamp: Date.now()
               }
               gameState?.setState({ chatMessages: [result, ...(gameState.chatMessages || [])].slice(0, 20) })
               sharedComponents.chat?.current?.addMessage?.()
@@ -1076,7 +1078,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const winningBestHandRankByGameId = winningBestHandRank ? Number(winningBestHandRank[table?.gameId || GAME_ID.HOLD_EM] || 4) : 4
 
         const response: WinnerDataInterface = {
-          handStrength: userWinType?.winType || "",
+          handStrength: userWinType?.winType || '',
           message: '',
           handId: gameState.gameHandId,
           potAmount: gameState.gameTotalPotAmount,
@@ -1135,13 +1137,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           winnerPopupType,
           participants: gameState.isSng ? 0 : participants,
           isChildTournament,
-          ticket: ticketTournamentName ? {
-            name: ticketTournamentName,
-            date: ticketTournamentStartTime,
-            tournamentId,
-            serverId,
-            serverUrl,
-          } : null,
+          ticket: ticketTournamentName
+            ? {
+              name: ticketTournamentName,
+              date: ticketTournamentStartTime,
+              tournamentId,
+              serverId,
+              serverUrl
+            }
+            : null
         }
 
         if (showTournamentWinnerPopups) {
@@ -1180,7 +1184,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             winner.seatId,
             formattedProfit,
             winner.isWinTheButton,
-            winner.isSplashPotWinner,
+            winner.isSplashPotWinner
           )
 
         })
@@ -1216,7 +1220,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-deal-cards-deal-cards') {
 
         // Leaderboard winning animation
-        if(table.lbWinnerData && gameState?.showLbWinnerAnimation) {
+        if (table.lbWinnerData && gameState?.showLbWinnerAnimation) {
           const showLbWinnerAnimation =  ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
           showLbWinnerAnimation && blocks.leaderboard.current?.showWinnerAnimation(table.lbWinnerData || {})
         }
@@ -1270,9 +1274,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const openCards = params.openCards
         gameState.setState({ openCards })
         blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
-
+        blocks.bankChips?.current?.animateSplashPot()
       } else if (event === 'table-shift-seats') {
-        shiftSeats(shouldAnimate, params.userSeatId)
+        shiftSeats(params.userSeatId, shouldAnimate)
       } else if (event === 'table-rit-show') {
         blocks.rit?.current?.show(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-rit-hide') {
@@ -1291,7 +1295,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.REQUESTED,
-            error: `${params.topUpMessage}`,
+            error: `${params.topUpMessage}`
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
       } else if (event === 'topup-arrow-animate') {
@@ -1305,23 +1309,23 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess()
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.SUCCESS,
-            error: 'Winnings successfully credited to your wallet!',
+            error: 'Winnings successfully credited to your wallet!'
           }, { translate: false, priority: ToasterPriority.HIGH })
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.FAILURE,
-            error: `${params?.message}`,
+            error: `${params?.message}`
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
       } else if (event === 'table-rebuy-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
-          error: `${params.reBuyMessage}`,
+          error: `${params.reBuyMessage}`
         }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-add-on-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
-          error: `${params.addOnMessage}`,
+          error: `${params.addOnMessage}`
         }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-user-update-player-notes') {
         const { userName, userId, userNotes, notesAPIenabled } = params
@@ -1352,7 +1356,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             seat.bountyAmount,
             true,
             false,
-            true,
+            true
           )
           return { ...seat, bountyAmount }
         })
@@ -1434,14 +1438,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.advanceAction?.current?.reset()
       } else if (event === 'table-maintenance-message-show') {
         store.ToasterStore.showNotification({
-          title: translate(`pokerTable.serverMaintenanceHeader`),
-          description: String(params?.message) || translate(`pokerTable.serverMaintenanceMessage`),
+          title: translate('pokerTable.serverMaintenanceHeader'),
+          description: String(params?.message) || translate('pokerTable.serverMaintenanceMessage'),
           imageUrl: images.image_maintenance_icon.uri,
           data: '',
           messageId: '',
           sentTime: '',
           duration: 10000,
-          redirectionData: {},
+          redirectionData: {}
         })
       } else if (event === 'table-player-ev-chop-action-show') {
         modals.evChopAction?.current?.show(params)
@@ -1456,16 +1460,16 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (isSng && params.gameTableMessagesDetails) {
           const messageId = params.gameTableMessagesDetails?.id
           if (messageId === 304) {
-            params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoFinished`)
+            params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoFinished')
           } else if (messageId === 310) {
-            params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndGoCancelled`)
-            params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoCancelledDesc`)
+            params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndGoCancelled')
+            params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoCancelledDesc')
           } else if (messageId === 312) {
-            params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndGoReschedule`)
-            params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoRescheduleDesc`)
+            params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndGoReschedule')
+            params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoRescheduleDesc')
           } else if (messageId === 313) {
-            params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndTimesUp`)
-            params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndTimesUpDesc`)
+            params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndTimesUp')
+            params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
         }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
@@ -1518,7 +1522,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           message: params.message,
           buttons: [
             { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
-            { label: 'Join Now', handler: joinNowHandler, customStyle: { backgroundColor: colors.palette.green04 } },
+            { label: 'Join Now', handler: joinNowHandler, customStyle: { backgroundColor: colors.palette.green04 } }
           ],
           hideOnBackdropPress: false,
           messageStyle: { fontSize: 12 }
@@ -1605,9 +1609,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (isSng && params) {
           const messageId = params?.id
           if (messageId === 323) {
-            params.message = translate(`sitAndGo.tourneyFinishOnDealSuccessful`)
+            params.message = translate('sitAndGo.tourneyFinishOnDealSuccessful')
           } else if (messageId === 324) {
-            params.message = translate(`sitAndGo.dealUnsuccessful`)
+            params.message = translate('sitAndGo.dealUnsuccessful')
           }
         }
         modals.dealMessage?.current?.show(params)
@@ -1653,7 +1657,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             redirectionData: params,
             containerStyle,
             actionButton,
-            actionButtonStyle,
+            actionButtonStyle
           })
         }
       } else if (event === 'table-player-tab-cards-show') {
@@ -1671,15 +1675,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         table.setUserSeated(params.userSeated)
         if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
           store.PokerTables.incrementPreflopExtraTimerSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.TIME_BANK)
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
         }
         if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp && store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled) {
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.CHIPS_OFFLOADING)
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.CHIPS_OFFLOADING, store, gameState)
         }
         if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
           store.PokerTables.incrementSplashThePotInfoSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.SPLASH_THE_POT)
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
         }
         // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
         //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
@@ -1701,12 +1705,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-throw-objects-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
-          error: `${params.message}`,
+          error: `${params.message}`
         }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-closed-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
-          error: `${params.message}`,
+          error: `${params.message}`
         }, { translate: false })
       } else if (event === 'table-zoom-exit') {
         sharedComponents.menu?.current?.exitZoomTable?.()
@@ -1721,11 +1725,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})
-      } else if (event === "table-common-message-modal-hide") {
+      } else if (event === 'table-common-message-modal-hide') {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
         if (!table?.isTourney && !table?.isPracticeTable) {
-          Logger.log("Showing Table Leaderboard Data - ", params)
+          Logger.log('Showing Table Leaderboard Data - ', params)
           blocks.details?.current?.showLeaderboardData(params)
         }
       } else if (event === 'table-show-straddle-button') {
@@ -1734,9 +1738,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.straddle?.current.hide()
       } else if (event === 'table-get-latest-vpip') {
         if (params.seats?.length) {
-          table.getGamePlayerStats(params.seats.map(user => {
-            return { userId: user.userId, seatId: user.seatId }
-          }))
+          table.getGamePlayerStats(params.seats.map(user => ({ userId: user.userId, seatId: user.seatId })))
         }
       } else if (event === 'table-update-vpip') {
         if (params.seatId === 0 || params.seatId) {

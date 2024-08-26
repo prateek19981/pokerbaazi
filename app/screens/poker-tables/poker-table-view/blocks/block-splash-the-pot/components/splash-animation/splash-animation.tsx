@@ -16,7 +16,7 @@ import { styles } from './splash-animation.styles'
 
 export interface SplashAnimationRef {
   showSplashWinnerAnimation: (winnerSeatIds: number[] | string[]) => void
-  reset: FunctionType
+  reset: () => void
   showSplashAnimation: (splashDrop: SplashDropParams, animate: boolean) => void
 }
 
@@ -24,6 +24,7 @@ export interface SplashAnimationProps {
   table: PokerTableType
   points: PlayerPoints
   onSplashAnimationStarted: () => void
+  onSplashAnimationFinished: () => void
   reset: () => void
 }
 
@@ -42,7 +43,7 @@ enum BACKGROUND_DURATIONS {
 }
 
 const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: ForwardedRef<SplashAnimationRef>) => {
-  const { table, points, onSplashAnimationStarted } = props
+  const { table, points, onSplashAnimationStarted, onSplashAnimationFinished } = props
 
   const [splashData, setSplashData] = useState<ISplashData>(null)
 
@@ -60,18 +61,18 @@ const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: F
     splashPotWrapperRef.current?.setWinnerSeatIds([])
   }).current
 
-  const splashBackgroundAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      backgroundColor: backgroundColor.value,
-      opacity: backgroundOpacity.value,
-    }
-  }, [])
+  const splashBackgroundAnimatedStyle = useAnimatedStyle(() => ({
+    backgroundColor: backgroundColor.value,
+    opacity: backgroundOpacity.value,
+  }), [])
 
   const onTeaseAnimationFinished = useRef(() => {
     props.reset()
   }).current
 
-  const showSplashWinnerAnimation = useRef((winnerSeatIds: number[] | string[] = []) => {
+  const showSplashWinnerAnimation = useRef(async (winnerSeatIds: number[] | string[] = []) => {
+    splashPotWrapperRef.current?.setWinnerSeatIds([''])
+    await delay(200)
     splashPotWrapperRef.current?.setWinnerSeatIds(winnerSeatIds)
     animationRef.current?.hide()
   }).current
@@ -81,7 +82,7 @@ const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: F
   }).current
 
   const onAnimationFinished = useRef(() => {
-    splashPotWrapperRef.current?.setWinnerSeatIds([''])
+    onSplashAnimationFinished()
     backgroundColor.value = transparentBackgroundColor
     backgroundOpacity.value = withTiming(0, { duration: 10 })
     setSplashData((prevState) => prevState ? ({ ...prevState, animate: false }) : prevState)
@@ -119,8 +120,8 @@ const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: F
           })
         )
       } else {
-         onSplashAnimationStarted()
-         splashPotWrapperRef.current?.setWinnerSeatIds([''])
+        onSplashAnimationStarted()
+        onSplashAnimationFinished()
       }
     }
   }, [splashData])

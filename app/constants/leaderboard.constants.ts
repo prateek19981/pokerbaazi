@@ -12,29 +12,38 @@ export const STAKE_TYPES = {
   LOW: 'low',
   MID: 'mid',
   HIGH: 'high',
-  VIP: 'vip',
+  VIP: 'vip'
+}
+
+export const STAKE_GROUPS = {
+  NANO: 'Nano',
+  MICRO: 'Micro',
+  LOW: 'Low',
+  MID: 'Mid',
+  HIGH: 'High',
+  VIP: 'VIP'
 }
 
 export const TEXAS_STAKE_GROUPS = {
-  [STAKE_TYPES.NANO]: ["0.5/1", "1/2"],
-  [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
-  [STAKE_TYPES.LOW]: ["10/25", "25/50"],
-  [STAKE_TYPES.MID]: ["50/100", "100/200"],
-  [STAKE_TYPES.HIGH]: ["250/500"],
-  [STAKE_TYPES.VIP]: ["500/1k"],
+  [STAKE_TYPES.NANO]: ['0.5/1', '1/2'],
+  [STAKE_TYPES.MICRO]: ['2/5', '5/10'],
+  [STAKE_TYPES.LOW]: ['10/25', '25/50'],
+  [STAKE_TYPES.MID]: ['50/100', '100/200'],
+  [STAKE_TYPES.HIGH]: ['250/500'],
+  [STAKE_TYPES.VIP]: ['500/1k']
 }
 
 export const PLO_STAKE_GROUPS = {
-  [STAKE_TYPES.NANO]: ["0.5/1", "1/2"],
-  [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
-  [STAKE_TYPES.LOW]: ["10/25", "25/50"],
-  [STAKE_TYPES.MID]: ["50/100", "100/200"],
-  [STAKE_TYPES.HIGH]: ["250/500"],
-  [STAKE_TYPES.VIP]: ["500/1k", "1k/2k"],
+  [STAKE_TYPES.NANO]: ['0.5/1', '1/2'],
+  [STAKE_TYPES.MICRO]: ['2/5', '5/10'],
+  [STAKE_TYPES.LOW]: ['10/25', '25/50'],
+  [STAKE_TYPES.MID]: ['50/100', '100/200'],
+  [STAKE_TYPES.HIGH]: ['250/500'],
+  [STAKE_TYPES.VIP]: ['500/1k', '1k/2k']
 }
 
 export enum GAME_VARIANT {
-  texas = `HOLD'EM`,
+  texas = 'HOLD\'EM',
   plo = 'PLO',
 }
 
@@ -45,33 +54,33 @@ export const STAKES_IMAGE_BACKGROUND = {
   nano: {
     winnerBackground: 'image_nano_stake_background',
     rankBackground: 'image_user_rank_winning_nano',
-    backgroundContainer: 'nano-stake-container',
+    backgroundContainer: 'nano-stake-container'
   },
   micro: {
     winnerBackground: 'image_micro_stake_background',
     rankBackground: 'image_user_rank_winning_micro',
-    backgroundContainer: 'micro-stake-container',
+    backgroundContainer: 'micro-stake-container'
   },
   low: {
     winnerBackground: 'image_low_stake_background',
     rankBackground: 'image_user_rank_winning_low',
-    backgroundContainer: 'low-stake-container',
+    backgroundContainer: 'low-stake-container'
   },
   mid: {
     winnerBackground: 'image_mid_stake_background',
     rankBackground: 'image_user_rank_winning_mid',
-    backgroundContainer: 'mid-stake-container',
+    backgroundContainer: 'mid-stake-container'
   },
   high: {
     winnerBackground: 'image_high_stake_background',
     rankBackground: 'image_user_rank_winning_high',
-    backgroundContainer: 'high-stake-container',
+    backgroundContainer: 'high-stake-container'
   },
   vip: {
     winnerBackground: 'image_vip_stake_background',
     rankBackground: 'image_user_rank_winning_high',
-    backgroundContainer: 'vip-stake-container',
-  },
+    backgroundContainer: 'vip-stake-container'
+  }
 }
 
 export const STAKES_COLOR_CONFIG = {
@@ -116,7 +125,7 @@ export const STAKES_COLOR_CONFIG = {
     dark: colors.palette.yellow704 + '70',
     listDivider: '#FFD97A',
     primaryColor: colors.palette.yellowD0E
-  },
+  }
 }
 
 export const MY_LEADERBOARD_LOADER_COLORS = ['#262626', '#252325', '#2b2b2b']
@@ -131,7 +140,7 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userContainer: colors.palette.blue083E,
     userListRankContainer: colors.palette.blue0B5B,
     userRankGradient: [colors.palette.blue127F, `${colors.palette.white437E}`],
-    headerColor: colors.palette.transparent,
+    headerColor: colors.palette.transparent
   },
   micro: {
     gradient: ['#000000', '#CE3E10'],
@@ -142,7 +151,7 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userContainer: colors.palette.red200,
     userListRankContainer: colors.palette.redD08,
     userRankGradient: [colors.palette.red615, `${colors.palette.grey050}`],
-    headerColor: colors.palette.transparent,
+    headerColor: colors.palette.transparent
   },
   low: {
     gradient: ['#2A80DF', '#073DA1'],
@@ -153,7 +162,7 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userContainer: colors.palette.blue753,
     userListRankContainer: colors.palette.blue369,
     userRankGradient: [colors.palette.blue3CE, `${colors.palette.grey050}`],
-    headerColor: colors.palette.transparent,
+    headerColor: colors.palette.transparent
   },
   mid: {
     gradient: ['#621EAA', '#8026E0', '#311381'],
@@ -164,7 +173,7 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userContainer: colors.palette.purple653,
     userListRankContainer: colors.palette.purple969,
     userRankGradient: [colors.palette.purpleBA, `${colors.palette.grey050}`],
-    headerColor: colors.palette.transparent,
+    headerColor: colors.palette.transparent
   },
   high: {
     gradient: ['#B56700', '#FFD97A'],
@@ -175,7 +184,7 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userContainer: colors.palette.yellow500,
     userListRankContainer: colors.palette.yellowF08,
     userRankGradient: [colors.palette.yellow700, `${colors.palette.grey050}`],
-    headerColor: colors.palette.transparent,
+    headerColor: colors.palette.transparent
   },
   vip: {
     gradient: ['#B56700', '#FFD97A'],
@@ -188,14 +197,14 @@ export const LEADERBOARD_INFO_COLOR_CONFIG = {
     userRankGradient: [colors.palette.yellow700, `${colors.palette.grey050}`],
     headerColor: '#27100390',
     primaryColor: colors.palette.yellowD0E
-  },
+  }
 }
 
 export const filterConfig = [
   { key: 'timeSlot1', title: '12AM-6AM', start: 0, end: 6 },
   { key: 'timeSlot2', title: '6AM-12PM', start: 6, end: 12 },
   { key: 'timeSlot3', title: '12PM-6PM', start: 12, end: 18 },
-  { key: 'timeSlot4', title: '6PM-12AM', start: 18, end: 24 },
+  { key: 'timeSlot4', title: '6PM-12AM', start: 18, end: 24 }
 ]
 
 export enum GAME_TILES {
@@ -207,34 +216,33 @@ export enum GAME_TILES {
 export const leaderboardGameTypes = [
   {
     id: GAME_TILES.TEXAS,
-    title: "Hold'em",
+    title: 'Hold\'em',
     subtitle: 'Coming soon..',
-    img: images['image_leaderboard_texas_tile'],
+    img: images.image_leaderboard_texas_tile,
     primaryColor: colors.palette.pink058,
-    secondaryColor: colors.palette.pinkBCD,
+    secondaryColor: colors.palette.pinkBCD
   },
   {
     id: GAME_TILES.PLO,
     title: 'PLO - 4,5,6',
     subtitle: 'Coming soon..',
-    img: images['image_leaderboard_plo_tile'],
+    img: images.image_leaderboard_plo_tile,
     primaryColor: colors.palette.green917,
-    secondaryColor: colors.palette.green9B0,
+    secondaryColor: colors.palette.green9B0
   },
   {
     id: GAME_TILES.LEADERBOARDS,
     title: 'My Leaderboards',
     subtitle: 'Lifetime Winnings',
-    img: images['image_leaderboard_my_leaderboard_tile'],
+    img: images.image_leaderboard_my_leaderboard_tile,
     primaryColor: colors.palette.purple4DC,
-    secondaryColor: colors.palette.purpleAFF,
-  },
+    secondaryColor: colors.palette.purpleAFF
+  }
 ]
 
-export const HOME_LEADERBOARD_BANNER = "HOME_LEADERBOARD_BANNER"
+export const HOME_LEADERBOARD_BANNER = 'HOME_LEADERBOARD_BANNER'
 
-export type StakeType = keyof LEADERBOARD_INFO_COLOR_CONFIG
-
+export type StakeType = typeof LEADERBOARD_INFO_COLOR_CONFIG
 
 export const LeaderboardGameFormat = {
   '1': 'texas',

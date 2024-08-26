@@ -45,7 +45,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{view: View|null, image: CustomImageRef | null}>>(topRanks.map(() => ({ view: null, image: null }))).current
+  const tourneyOptionRef = useRef<Array<{view: View|null; image: CustomImageRef | null}>>(topRanks.map(() => ({ view: null, image: null }))).current
 
   const setAutoReBuy = (value: boolean, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
@@ -70,7 +70,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
         tourneyOptionRef[0].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoReBuy(isActive, false)
-      },
+      }
     },
     {
       name: 'Auto 2x Re-buy',
@@ -79,7 +79,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
         tourneyOptionRef[1].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoReBuy(isActive, true)
-      },
+      }
     },
     {
       name: 'Auto Add-on',
@@ -88,8 +88,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
         tourneyOptionRef[2].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoAddOn(isActive)
-      },
-    },
+      }
+    }
   ]
 
   const updateActiveItems = (index: number) => {
@@ -113,7 +113,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const themeConfig = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState.isZoomGame,
       cardEnabled: true,
-      cardBackEnabled: true,
+      cardBackEnabled: true
     }
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
       {
@@ -125,7 +125,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
     await delay(MODAL_CLOSING_DURATION)
     themeRef.current?.show(themeConfig)
@@ -139,7 +139,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     commonModalRef.current?.show({
       message: translate(messageKey),
       header: translate(headerKey),
-      buttons: [{ label: 'Okay', handler: hideCommonModal }],
+      buttons: [{ label: 'Okay', handler: hideCommonModal }]
     })
   }
 
@@ -151,7 +151,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameOptionAutoDoubleReBuyChecked: false,
       gameOptionAutoReBuyChecked: false,
       gameOptionRitChecked: false,
-      gameOptionStraddleChecked: false,
+      gameOptionStraddleChecked: false
     })
     if (gameState?.isZoomGame) {
       activeTable?.exit()
@@ -169,8 +169,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       buttons: [
         { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
         { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
-        { label: 'Cancel', handler: hideCommonModal },
-      ],
+        { label: 'Cancel', handler: hideCommonModal }
+      ]
     })
   }
 
@@ -186,7 +186,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
     await delay(MODAL_CLOSING_DURATION)
     settingsRef.current?.show()
@@ -204,7 +204,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
     await delay(MODAL_CLOSING_DURATION)
     topUpRef.current?.show(gameState)
@@ -252,8 +252,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
         buttons: [
           { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
-          { label: 'Cancel', handler: hideCommonModal },
-        ],
+          { label: 'Cancel', handler: hideCommonModal }
+        ]
       })
     } else {
       exitTableHandler()
@@ -278,12 +278,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
     navigation.navigate('Leaderboards', {
       screen: 'Cash',
       goBackRouteParams: { openTableIds: null },
-      goBackRoute: 'PokerTableMain',
+      goBackRoute: 'PokerTableMain'
     })
   }
 
@@ -300,7 +300,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const toggleRit = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
-    ritImageRef.current?.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage, })
+    ritImageRef.current?.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     activeTable.c.setRit(gameState?.gameOptionRitChecked)
   }
 
@@ -325,7 +325,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (gameState?.gameAutoReBuyAllowed) {
         tourneyOptionRef[0].view?.setNativeProps({ display: 'flex' })
         tourneyOptionRef[0].image?.setNativeProps({
-          style: gameState?.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+          style: gameState?.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'none' })
@@ -333,10 +333,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
       if (gameState?.gameAutoDoubleReBuyAllowed) {
         tourneyOptionRef[1].view?.setNativeProps({ display: 'flex' })
-          tourneyOptionRef[1].image?.setNativeProps({
+        tourneyOptionRef[1].image?.setNativeProps({
           style: gameState?.gameOptionAutoDoubleReBuyChecked
             ? styles.CheckBoxActiveImage
-            : styles.CheckBoxImage,
+            : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[1].view && tourneyOptionRef[1].view.setNativeProps({ display: 'none' })
@@ -345,7 +345,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (gameState?.gameAutoAddOnAllowed) {
         tourneyOptionRef[2].view?.setNativeProps({ display: 'flex' })
         tourneyOptionRef[2].image?.setNativeProps({
-          style: gameState?.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+          style: gameState?.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[2].view?.setNativeProps({ display: 'none' })
@@ -354,7 +354,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
     if (gameState?.userSeated) {
       sitOutImageRef.current?.setNativeProps({
-        style: gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+        style: gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage
       })
     }
 
@@ -363,7 +363,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         style:
           gameState?.gameOptionStraddleChecked && !gameState?.isSitOut
             ? styles.CheckBoxActiveImage
-            : styles.CheckBoxImage,
+            : styles.CheckBoxImage
       })
       if (gameState?.gameOptionStraddleChecked && gameState?.isSitOut) {
         gameState.setGameState({ gameOptionStraddleChecked: false })
@@ -371,9 +371,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
 
     if (!gameState?.isTourney && gameState?.userSeated && !gameState?.gameRitAllowed) {
-        ritImageRef.current?.setNativeProps({
-          style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
-        })
+      ritImageRef.current?.setNativeProps({
+        style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
+      })
     }
   }, [JSON.stringify(gameState)])
 
@@ -385,7 +385,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onSplashThePotPress = () => {
     hide()
-    PokerGameUtils.showInfoPopup(componentsRef, store, gameState, null, InfoType.SPLASH_THE_POT)
+    PokerGameUtils.showInfoPopup(componentsRef, null, InfoType.SPLASH_THE_POT, store, gameState)
   }
 
   const onHtpPress = useRef(() => {
@@ -423,59 +423,71 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <CustomText style={styles.MenuItemText}>Back to Lobby</CustomText>
         </CustomTouchableOpacity>
 
-        {gameState?.userSeated && !(gameState?.isTourney || gameState?.isZoomGame) ? (
-          <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>Leave Seat</CustomText>
-          </CustomTouchableOpacity>
-        ) : null}
+        {gameState?.userSeated && !(gameState?.isTourney || gameState?.isZoomGame)
+          ? (
+            <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Leave Seat</CustomText>
+            </CustomTouchableOpacity>
+          )
+          : null}
         {gameState?.userSeated &&
         !gameState?.isTourney &&
-        !activeTable?.isTableAllInFold ? (
-          <CustomTouchableOpacity testID='game-table-menu-top-up-button' onPress={onTopUpPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>Top up</CustomText>
-          </CustomTouchableOpacity>
-            ) : null}
-
-        {PokerGameUtils.showMenuLeaderboard(gameState) ? (
-          <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'cash-leaderboard-outline'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
-          </CustomTouchableOpacity>
-        ) : null}
-
-        {gameState?.userSeated && gameState?.isTourney && gameState?.gameReBuyAllowed ? (
-          <CustomTouchableOpacity onPress={reBuy} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>Rebuy</CustomText>
-          </CustomTouchableOpacity>
-        ) : null}
-
-        {gameState?.userSeated ? (
-          <>
-            <CustomTouchableOpacity onPress={updateStepAwayData} style={styles.DrawerRowContainer}>
-              <View style={styles.RightRowContainer}>
-                <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
-                <CustomText style={styles.MenuItemText}>Sitout Next Hand</CustomText>
-              </View>
-              <CustomImage ref={sitOutImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
+        !activeTable?.isTableAllInFold
+          ? (
+            <CustomTouchableOpacity testID='game-table-menu-top-up-button' onPress={onTopUpPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Top up</CustomText>
             </CustomTouchableOpacity>
-          </>
-        ) : null}
-        {store.PokerTables.openTables.length ? (
-          <>
-            <CustomTouchableOpacity testID='game-table-menu-table-settings-button' onPress={onTableSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-              <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
-              <CustomText style={styles.MenuItemText}>Table Settings</CustomText>
-            </CustomTouchableOpacity>
+          )
+          : null}
 
-            <CustomTouchableOpacity testID='game-table-menu-table-themes-button' onPress={onThemeSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-              <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
-              <CustomText style={styles.MenuItemText}>Table Themes</CustomText>
+        {PokerGameUtils.showMenuLeaderboard(gameState)
+          ? (
+            <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'cash-leaderboard-outline'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
             </CustomTouchableOpacity>
-          </>
-        ) : null}
+          )
+          : null}
+
+        {gameState?.userSeated && gameState?.isTourney && gameState?.gameReBuyAllowed
+          ? (
+            <CustomTouchableOpacity onPress={reBuy} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Rebuy</CustomText>
+            </CustomTouchableOpacity>
+          )
+          : null}
+
+        {gameState?.userSeated
+          ? (
+            <>
+              <CustomTouchableOpacity onPress={updateStepAwayData} style={styles.DrawerRowContainer}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
+                  <CustomText style={styles.MenuItemText}>Sitout Next Hand</CustomText>
+                </View>
+                <CustomImage ref={sitOutImageRef} style={styles.CheckBoxImage} source={images.image_checkbox} />
+              </CustomTouchableOpacity>
+            </>
+          )
+          : null}
+        {store.PokerTables.openTables.length
+          ? (
+            <>
+              <CustomTouchableOpacity testID='game-table-menu-table-settings-button' onPress={onTableSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+                <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
+                <CustomText style={styles.MenuItemText}>Table Settings</CustomText>
+              </CustomTouchableOpacity>
+
+              <CustomTouchableOpacity testID='game-table-menu-table-themes-button' onPress={onThemeSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+                <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
+                <CustomText style={styles.MenuItemText}>Table Themes</CustomText>
+              </CustomTouchableOpacity>
+            </>
+          )
+          : null}
         <Divider style={styles.Divider} />
 
         {gameState?.userSeated &&
@@ -490,49 +502,47 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
                 <CustomText style={styles.MenuItemText}>{item.name}</CustomText>
               </View>
-              <CustomImage ref={ref => { tourneyOptionRef[index].image = ref }} style={styles.CheckBoxImage} source={images['image_checkbox']} />
+              <CustomImage ref={ref => { tourneyOptionRef[index].image = ref }} style={styles.CheckBoxImage} source={images.image_checkbox} />
             </CustomTouchableOpacity>
           ))}
 
         {gameState?.userSeated &&
-          itemsList.map((item, index) => {
-            return (
-              <CustomTouchableOpacity
-                onPress={() => updateActiveItems(index)}
-                key={`item-${index}`}
-                style={styles.DrawerRowContainer}
-              >
-                <View style={styles.RightRowContainer}>
-                  <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                  <CustomText style={styles.MenuItemText}>{item.name}</CustomText>
-                </View>
-                <CustomImage
-                  style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                  source={images['image_checkbox']}
-                />
-              </CustomTouchableOpacity>
-            )
-          })}
+          itemsList.map((item, index) => (
+            <CustomTouchableOpacity
+              onPress={() => updateActiveItems(index)}
+              key={`item-${index}`}
+              style={styles.DrawerRowContainer}
+            >
+              <View style={styles.RightRowContainer}>
+                <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+                <CustomText style={styles.MenuItemText}>{item.name}</CustomText>
+              </View>
+              <CustomImage
+                style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                source={images.image_checkbox}
+              />
+            </CustomTouchableOpacity>
+          ))}
 
         {gameTableConfig.showStraddleInMenu &&
           gameState?.userSeated &&
           gameState?.gameStraddleAllowed &&
           !gameState?.isSitOut &&
           gameState?.userInGame && (
-            <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
-              <View style={styles.RightRowContainer}>
-                <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                <CustomText style={styles.MenuItemText}>Straddle</CustomText>
-                <CustomTouchableOpacity
-                  onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')}
-                  style={styles.InfoIconContainer}
-                  hitSlop={styles.InfoIconContainerHitSlop}
-                >
-                  <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
-                </CustomTouchableOpacity>
-              </View>
-              <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
-            </CustomTouchableOpacity>
+          <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
+            <View style={styles.RightRowContainer}>
+              <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Straddle</CustomText>
+              <CustomTouchableOpacity
+                onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')}
+                style={styles.InfoIconContainer}
+                hitSlop={styles.InfoIconContainerHitSlop}
+              >
+                <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
+              </CustomTouchableOpacity>
+            </View>
+            <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images.image_checkbox} />
+          </CustomTouchableOpacity>
         )}
 
         {!gameState?.isTourney && gameState?.userSeated && !gameState?.gameRitAllowed && !activeTable?.isTableAllInFold && (
@@ -541,14 +551,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Run it Twice</CustomText>
             </View>
-            <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
+            <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images.image_checkbox} />
           </CustomTouchableOpacity>
         )}
 
         {gameState?.userSeated && activeTable?.isTableAllInFold && (
           <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
             <View style={styles.RightRowContainer}>
-              <CustomImage source={images['image_remove_chips']} style={styles.RemoveChipsImage} />
+              <CustomImage source={images.image_remove_chips} style={styles.RemoveChipsImage} />
               <CustomText style={styles.MenuItemText}>Offload Chips</CustomText>
             </View>
           </CustomTouchableOpacity>
@@ -567,21 +577,23 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {store.PokerTables.openTables.length ? (
-          <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>{gameState?.isZoomGame ? 'Leave and Exit Table' : 'Exit Table'}</CustomText>
-          </CustomTouchableOpacity>
-        ) : null}
+        {store.PokerTables.openTables.length
+          ? (
+            <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>{gameState?.isZoomGame ? 'Leave and Exit Table' : 'Exit Table'}</CustomText>
+            </CustomTouchableOpacity>
+          )
+          : null}
         <Divider style={styles.Divider} />
         {
           store?.AppStateStore?.isM0M3User
             ? <HowToPlayTile
-                width={MODAL_WIDTH - 12}
-                containerStyle={styles.HowToPlayTile}
-                source={'POKER_TABLE'}
-                onPress={onHtpPress}
-              />
+              width={MODAL_WIDTH - 12}
+              containerStyle={styles.HowToPlayTile}
+              source={'POKER_TABLE'}
+              onPress={onHtpPress}
+            />
             : null
         }
       </ScrollView>
