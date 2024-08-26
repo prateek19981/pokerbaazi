@@ -4,6 +4,8 @@
 #  The workflow allows running tests and code linting on the default branch.
 
 image: node:20
+clone:
+  depth: 1
 
 pipelines:
   pull-requests:
@@ -16,5 +18,5 @@ pipelines:
               script:
                 - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
                 - npm install --legacy-peer-deps
-                - npx eslint $(git diff origin/${BITBUCKET_PR_DESTINATION_BRANCH} --name-only)
+                - npx eslint $(git diff origin/${BITBUCKET_PR_DESTINATION_BRANCH} --diff-filter=d --name-only) --no-warn-ignored
                 - echo "Complete"
