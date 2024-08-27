@@ -31,11 +31,11 @@ const renderTournamentRankBadge = (rank: number) => {
 }
 
 export const FinalTableItem = (props: FinalTableItemProps) => {
-  const { fullName, dealDone, image, amount, rank, username, userId, activeAvatar, avatarExternalImage } = props
+  const { fullName, dealDone, image, amount, rank, username, userId, avatarExternalImage } = props
   const navigation = useNavigation()
 
   const onPressTableItem = () => {
-    navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: username })
+    navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: fullName })
   }
 
   return (
@@ -57,7 +57,7 @@ export const FinalTableItem = (props: FinalTableItemProps) => {
         <CustomView style={styles.UserNamePrizeContainer}>
           <CustomFastText style={styles.Username}>{username}</CustomFastText>
           <CustomView style={styles.PrizeContainer}>
-            <CustomImage source={images['image_games_tournament_entry']} style={styles.Cash} />
+            <CustomImage source={images.image_games_tournament_entry} style={styles.Cash} />
             <CustomFastText
               style={styles.Prize}
             >{`${translate('common.rupee')}${convertNumberToCommasKLC(amount, true, false)}`}</CustomFastText>
@@ -66,7 +66,7 @@ export const FinalTableItem = (props: FinalTableItemProps) => {
       </CustomView>
       {dealDone ? (
         <CustomView style={styles.DealIconContainer}>
-          <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={images['image_deal']} />
+          <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={images.image_deal} />
         </CustomView>
       ) : (
         <></>

@@ -11,30 +11,30 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     marginHorizontal: 18,
-    borderRadius: 8,
+    borderRadius: 8
   } as ViewStyle,
 
   LinearGradientContentContainer: {
     flexDirection: 'row',
-    height: '100%',
+    height: '100%'
   } as ViewStyle,
 
   FistItemRowContent: {
     flex: 0.5,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SecondItemRowContent: {
     flex: 2,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
-    flex: 0.5,
-    marginRight: 30,
+    flex: 0.7,
+    marginRight: 20,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   FourthItemRowContent: {
@@ -45,17 +45,17 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 8,
     borderBottomRightRadius: 8,
     height: 58,
-    alignSelf: 'center',
+    alignSelf: 'center'
   },
   LinearGradientText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
   PrizeIcon: {
     width: 16,
     height: 16,
-    marginRight: 5,
+    marginRight: 5
   },
   VipWinnerBackdrop: {
     alignSelf: 'center',
@@ -63,6 +63,6 @@ export const styles = StyleSheet.create({
     zIndex: -1,
     top: -3,
     height: '120%',
-    width:'105%'
+    width: '105%'
   }
 })

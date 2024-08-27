@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
 
   UsernameContainer: {
     marginLeft: 16,
-    flexGrow: 1,
+    flexGrow: 1
   } as ViewStyle,
 
   PlayerNameContainer: {
@@ -45,22 +45,20 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.bold,
     lineHeight: 20,
-    marginRight: 3,
-    textTransform: 'capitalize'
+    marginRight: 3
   } as TextStyle,
 
   Username: {
     fontSize: 14,
     color: colors.palette.gre7A7,
-    fontFamily: fonts.medium,
-    textTransform: 'lowercase'
+    fontFamily: fonts.medium
   } as TextStyle,
 
   PrizeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    width: 80,
+    width: 80
   } as ViewStyle,
 
   Cash: {
@@ -103,6 +101,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 4,
-    flex:1
+    flex: 1
   } as ViewStyle
 })
