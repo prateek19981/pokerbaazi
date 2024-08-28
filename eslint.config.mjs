@@ -7,6 +7,7 @@ import pluginStylistic from '@stylistic/eslint-plugin'
 import eslintPrettier from 'eslint-plugin-prettier'
 import { fixupPluginRules } from '@eslint/compat'
 import globals from 'globals'
+import { Types } from './app/types/index.mjs'
 
 export default [
   {
@@ -19,7 +20,7 @@ export default [
     languageOptions: {
       globals: {
         ...globals.node,
-        myCustomGlobal: 'readonly'
+        ...Types
       },
       parserOptions: {
         project: './tsconfig.json',
@@ -78,7 +79,7 @@ export default [
       'no-empty': 'warn',
       'no-undef': 'error',
       'no-unexpected-multiline': 'warn',
-      'no-unused-vars': 'warn',
+      // 'no-unused-vars': 'off',
       'no-use-before-define': 'warn',
       'padded-blocks': 'off',
       'prefer-arrow-callback': 'warn',
