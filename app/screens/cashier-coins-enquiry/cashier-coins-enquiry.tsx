@@ -13,7 +13,7 @@ import {
   Icon,
   LoadProgress,
   RNDateTimePickerModal,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import { addCommasToNumber, DATE_FORMAT, Device, fixedToDecimal, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -105,30 +105,33 @@ const CashierCoinsEnquiryComponent = observer(() => {
         <View style={styles.DetailsContainer}>
           {
             isLoadingCoinsEnquiry
-              ? <LoadProgress visible={true} absoluteCenter={true}/> : (
+              ? <LoadProgress visible={true} absoluteCenter={true}/>
+              : (
                 <>
                   {
-                    totalCoins ? (
-                      <>
-                        <SVGS.CoinsAccumulated style={styles.CoinsIcon} />
-                        <CustomText style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</CustomText>
-                        <CustomText style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</CustomText>
-                        <AnimatedNumber
-                          value={addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}
-                          numberStyle={styles.CoinAccumulatedValueText}
-                          containerStyle={styles.CoinAccumulatedValueContainer}
-                          height={60}
+                    totalCoins
+                      ? (
+                        <>
+                          <SVGS.CoinsAccumulated style={styles.CoinsIcon} />
+                          <CustomText style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</CustomText>
+                          <CustomText style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</CustomText>
+                          <AnimatedNumber
+                            value={addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}
+                            numberStyle={styles.CoinAccumulatedValueText}
+                            containerStyle={styles.CoinAccumulatedValueContainer}
+                            height={60}
+                          />
+                          <CustomText style={styles.SubText}>Coins are equivalent to Rake generated excluding Service Fee</CustomText>
+                        </>
+                      )
+                      : (
+                        <GenericErrorLottie
+                          detail={translate('emptyStateMessages.noCoinsEarned')}
+                          lottieSource={images.image_no_results}
+                          isLottie={false}
+                          isImage={true}
                         />
-                        <CustomText style={styles.SubText}>Coins are equivalent to Rake generated excluding GST</CustomText>
-                      </>
-                    ) : (
-                      <GenericErrorLottie
-                        detail={translate(`emptyStateMessages.noCoinsEarned`)}
-                        lottieSource={images['image_no_results']}
-                        isLottie={false}
-                        isImage={true}
-                      />
-                    )
+                      )
                   }
                 </>
               )
