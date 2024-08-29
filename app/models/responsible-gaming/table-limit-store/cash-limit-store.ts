@@ -24,9 +24,8 @@ const cashLimitActions = (self) => ({
 
   getFilteredOptionsList: (isKYCApproved: boolean) => {
     const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
-    return self.cashLimitOptionList.filter(({ label, value }, index) => {
-      return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
-    })
+    return self.cashLimitOptionList.filter(({ label, value }, index) => isKYCApproved || (!isKYCApproved && index <= defaultIndex)
+    )
   },
 
   updateSelectedOption: (screenId: string, value) => {
@@ -40,10 +39,13 @@ const cashLimitActions = (self) => ({
     }
     self.selectedOption = value
   },
+  updateDaysForCooldown: (daysForCooldown: number) => {
+    self.daysForCooldown = daysForCooldown
+  },
 
   postCashLimitData: flow(function* (screenId: string, depositLevel: string) {
-    if (self.isCoolDown && depositLevel === 'CAT_C') {
-      const coolDownDays = self.daysForCooldown + 7 - cooldownDaysCalculator(self.updatedDate)
+    if (self.isCoolDown) {
+      const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
       self.onCancelClick()
       self.rootStore.ToasterStore.showDialog({
         id: screenId,

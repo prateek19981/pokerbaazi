@@ -17,6 +17,9 @@ export const responsibleGamingConfig = {
     }
   },
   catB: {
+    maxLimitPerDayV3: 250000,
+    maxLimitPerMonthV3: 7500000,
+    maxLimitPerWeekV3: 1750000,
     depositLimitAmount: {
       maxValue: 1000000,
       numberOfDaysInMonth: 30,
@@ -34,6 +37,9 @@ export const responsibleGamingConfig = {
     }
   },
   catC: {
+    maxLimitPerDay: 250000,
+    maxLimitPerMonth: 7500000,
+    maxLimitPerWeek: 1750000,
     depositLimitAmount: {
       maxValue: 1000000,
       numberOfDaysInMonth: 24,

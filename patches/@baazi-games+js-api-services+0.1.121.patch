@@ -1,0 +1,39 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-deposit-limit-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-deposit-limit-data.ts
+index 1518172..88cbbcb 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-deposit-limit-data.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-deposit-limit-data.ts
+@@ -29,6 +29,9 @@ export class GetDepositLimitData implements BaseApiHandler {
+       is_winning_player: isWinningPlayer,
+       deposit_level: depositLevel,
+       deposit_limit_cooling_period: depositLimitCoolingPeriod,
++      table_limit_cooling_period: tableLimitCoolingPeriod,
++      is_limit_set_by_admin: isLimitSetByAdmin,
++      max_daily_limit: maxDailyLimit
+     } = data
+ 
+     const { amt_limit: transactionAmountLimit } = transaction
+@@ -68,6 +71,10 @@ export class GetDepositLimitData implements BaseApiHandler {
+       isWinningPlayer,
+       depositLevel,
+       depositLimitCoolingPeriod,
++      tableLimitCoolingPeriod,
++      isLimitSetByAdmin,
++      maxDailyLimit
+     }
+   }
+ }
++
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 947ec8a..a469830 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -302,6 +302,9 @@ interface DepositLimitDataResponse {
+   isWinningPlayer: boolean
+   depositLevel: string
+   depositLimitCoolingPeriod: number
++  tableLimitCoolingPeriod: number,
++  isLimitSetByAdmin: boolean,
++  maxDailyLimit: number,
+ }
+ 
+ interface FantasyGameUrlResponse {

@@ -89,13 +89,18 @@ const depositLimitActions = (self) => ({
     try {
       const response = yield Api.getDepositLimitData()
       const { msg } = response
-      const { updatedDate, isWinningPlayer, depositLevel, depositLimitCoolingPeriod } = msg
+      const { updatedDate, isWinningPlayer, depositLevel, depositLimitCoolingPeriod, tableLimitCoolingPeriod, isLimitSetByAdmin, maxDailyLimit } = msg
       self.isWinningPlayer = isWinningPlayer
       self.depositLevel = depositLevel
       self.depositLimitCoolingPeriod = depositLimitCoolingPeriod
       self.updateUpdatedDate(updatedDate)
       self.updateOriginalStore(JSON.parse(JSON.stringify(msg)))
       self.updateEditStore(JSON.parse(JSON.stringify(msg)))
+      self.tableLimitCoolingPeriod = tableLimitCoolingPeriod
+      self.rootStore.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.updateDaysForCooldown(tableLimitCoolingPeriod)
+      self.rootStore.ResponsibleGamingStore.TableLimitStore.CashLimitStore.updateDaysForCooldown(tableLimitCoolingPeriod)
+      self.isLimitSetByAdmin = isLimitSetByAdmin
+      self.maxDailyLimit = maxDailyLimit
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDepositLimitData' })
     }
@@ -351,14 +356,17 @@ export const DepositLimitModel = types
     isEditable: DEPOSIT_LIMIT_DEFAULT_EDIT_STATE,
     updatedDate: '',
     isWinningPlayer: false,
+    tableLimitCoolingPeriod: 0,
+    isLimitSetByAdmin: false,
+    maxDailyLimit: 0,
   }))
   .views((self) => ({
     get isUserInCooldown() {
       if (self.depositLimitCoolingPeriod === 0) return false
-      return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+      return cooldownDaysCalculator(self.updatedDate) < self.depositLimitCoolingPeriod
     },
 
     get daysTillCooldown() {
-      return self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+      return self.depositLimitCoolingPeriod - cooldownDaysCalculator(self.updatedDate)
     },
   }))

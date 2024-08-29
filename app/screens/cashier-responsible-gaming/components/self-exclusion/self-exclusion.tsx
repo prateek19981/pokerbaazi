@@ -22,7 +22,7 @@ interface SelfExclusionProps {
   route?: any
 }
 
-export const SelfExclusion = observer((props:SelfExclusionProps) => {
+export const SelfExclusion = observer((props: SelfExclusionProps) => {
 
   const store = useStores()
   const { colors, isDark } = useTheme()
@@ -40,15 +40,15 @@ export const SelfExclusion = observer((props:SelfExclusionProps) => {
   const { isOTPDialogOpen, otpError } = store.OtpStore
 
   const isMaxDays = (date) => {
-    if(selectedOption.value != CUSTOM) return false
+    if (selectedOption.value != CUSTOM) return false
     const updatedDate = new Date(date)
     const currentDate = new Date()
-    updatedDate.setHours(0, 0, 0, 0);
-    currentDate.setHours(0, 0, 0, 0);
-  
-    const differenceInDays = (updatedDate.getTime() - currentDate.getTime())/ (1000*60*60*24)
-  
-    return differenceInDays >90
+    updatedDate.setHours(0, 0, 0, 0)
+    currentDate.setHours(0, 0, 0, 0)
+
+    const differenceInDays = (updatedDate.getTime() - currentDate.getTime()) / (1000 * 60 * 60 * 24)
+
+    return differenceInDays > 90
   }
 
   const { sendingOTP } = store.OtpStore
@@ -95,7 +95,7 @@ export const SelfExclusion = observer((props:SelfExclusionProps) => {
     setLoading(false)
   }
 
-    const onSubmit = () => {
+  const onSubmit = () => {
     store.ToasterStore.showDialog({
       id: 'screenId',
       status: DIALOG_STATE.REQUESTED,
@@ -125,10 +125,10 @@ export const SelfExclusion = observer((props:SelfExclusionProps) => {
       tillDate = dateFormatToShown(selfExclusionDate)
     }
     return tillDate
-  },[selectedOption, selfExclusionDate])
+  }, [selectedOption, selfExclusionDate])
 
   const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !dateTillExclusion || isMaxDays(selfExclusionDate))
-  
+
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
     if (deleteAccount) {
@@ -145,16 +145,17 @@ export const SelfExclusion = observer((props:SelfExclusionProps) => {
       <CardView style={styles.CardView}>
         {!deleteAccount ? (
           <PickerText
-            text={selectedOption.value === CUSTOM && isDatePicked ? dateTillExclusion || "Custom" : selectedOption.label || DEFAULT_OPTION.label}
+            text={selectedOption.value === CUSTOM && isDatePicked ? dateTillExclusion || 'Custom' : selectedOption.label || DEFAULT_OPTION.label}
             style={{
               pickerView: {},
               pickerText: styles.InputAndroidPicker
             }}
             onPress={() => setShow(true)}
           />
-        ) : null}
+        )
+          : null}
         <CustomFastText style={isMaxDays(selfExclusionDate) ? styles.DescriptionRedText : styles.DescriptionText}>
-          { dateTillExclusion ? isMaxDays(selfExclusionDate)  ? "Date must be less than 90 days" : `You will be restricted from playing till ${dateTillExclusion}` : ''}
+          { dateTillExclusion ? isMaxDays(selfExclusionDate)  ? 'Date must be less than 90 days' : `You will be restricted from playing till ${dateTillExclusion}` : ''}
         </CustomFastText>
         <DatePicker
           date={selfExclusionDate || new Date()}
@@ -168,7 +169,7 @@ export const SelfExclusion = observer((props:SelfExclusionProps) => {
           <CustomFastText style={styles.ButtonText}>{buttonText}</CustomFastText>
         </CustomTouchableOpacity>
         <CustomText style={styles.FooterText}>
-          {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
+          {`By clicking ${deleteAccount ? 'delete account, I' : 'self exclude, I confirm my self-exclusion and'} agree to`}
           <CustomText
             style={styles.TermsText}
             onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak)}

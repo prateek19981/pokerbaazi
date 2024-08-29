@@ -43,16 +43,16 @@ export const DepositLimit = observer(() => {
     updatedDate,
     originalStore,
     depositLevel,
-    isEditable
+    isEditable,
+    isLimitSetByAdmin,
+    maxDailyLimit
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { isKycDone } = store.UserStore
   const { responsibleGamingConfig } = store.AppStaticConfigStore
 
   const fomData = editStore
-  const textUpdater = useCallback((key: string, type: string) => {
-    return (text: string) => {
-      store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
-    }
+  const textUpdater = useCallback((key: string, type: string) => (text: string) => {
+    store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
   }, [])
 
   const getFieldError = (key: string, errorType: string) => {
@@ -216,25 +216,61 @@ export const DepositLimit = observer(() => {
       if (!isDecreaseLimitMode) {
         if (depositLevel === PLAYER_CATEGORY.A) {
           if (
-            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerDay)) ||
-            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerMonth)) ||
-            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerWeek))
+            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount &&
+              editStore.limitPerDay.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catA.maxLimitPerDay, maxDailyLimit)
+                  : responsibleGamingConfig.catA.maxLimitPerDay)) ||
+            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount &&
+              editStore.limitPerMonth.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catA.maxLimitPerMonth, maxDailyLimit * 30)
+                  : responsibleGamingConfig.catA.maxLimitPerMonth)) ||
+            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount &&
+              editStore.limitPerWeek.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catA.maxLimitPerWeek, maxDailyLimit * 7)
+                  : responsibleGamingConfig.catA.maxLimitPerWeek))
           ) {
             showDeclarationForm = true
           }
         } else if (depositLevel === PLAYER_CATEGORY.B) {
           if (
-            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerDay)) ||
-            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerMonth)) ||
-            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerWeek))
+            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount &&
+              editStore.limitPerDay.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catB.maxLimitPerDayV3, maxDailyLimit)
+                  : responsibleGamingConfig.catB.maxLimitPerDayV3)) ||
+            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount &&
+              editStore.limitPerMonth.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catB.maxLimitPerMonthV3, maxDailyLimit * 30)
+                  : responsibleGamingConfig.catB.maxLimitPerMonthV3)) ||
+            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount &&
+              editStore.limitPerWeek.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catB.maxLimitPerWeekV3, maxDailyLimit * 7)
+                  : responsibleGamingConfig.catB.maxLimitPerWeekV3))
           ) {
             showDeclarationForm = true
           }
         } else if (depositLevel === PLAYER_CATEGORY.C) {
           if (
-            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) ||
-            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) ||
-            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount)
+            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount &&
+              editStore.limitPerDay.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catC.maxLimitPerDay, maxDailyLimit)
+                  : responsibleGamingConfig.catC.maxLimitPerDay)) ||
+            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount &&
+              editStore.limitPerMonth.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catC.maxLimitPerMonth, maxDailyLimit * 30)
+                  : responsibleGamingConfig.catC.maxLimitPerMonth)) ||
+            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount &&
+              editStore.limitPerWeek.depositLimitAmount >
+                ((isLimitSetByAdmin && !!maxDailyLimit)
+                  ? Math.min(responsibleGamingConfig.catC.maxLimitPerWeek, maxDailyLimit * 7)
+                  : responsibleGamingConfig.catC.maxLimitPerWeek))
           ) {
             showDeclarationForm = true
           }
@@ -379,14 +415,14 @@ export const DepositLimit = observer(() => {
                     <CustomText style={styles.ButtonText}>SUBMIT</CustomText>
                   </CustomTouchableOpacity>
                   <CustomText style={styles.FooterText}>
-                      {isDecreaseLimitMode ? translate("responsibleGaming.depositLimitDecreaseMessage") : translate("responsibleGaming.depositLimitIncreaseMessage") }
-                      <CustomText style={styles.TermsText} onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.depositLimit)} suppressHighlighting={true}>{translate("responsibleGaming.termsAndConditions")}</CustomText>
+                    {isDecreaseLimitMode ? translate('responsibleGaming.depositLimitDecreaseMessage') : translate('responsibleGaming.depositLimitIncreaseMessage') }
+                    <CustomText style={styles.TermsText} onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.depositLimit)} suppressHighlighting={true}>{translate('responsibleGaming.termsAndConditions')}</CustomText>
                   </CustomText>
                 </CardView>
               )
             }
             {isPostDepositLimitDataLoading ? <LoadProgress visible={true} absoluteCenter={true}/> : null}
-        </>
+          </>
         )
       }
     </View>
