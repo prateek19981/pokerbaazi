@@ -34,8 +34,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     focussed,
     onBlur,
     autoCapitalize,
-    placeholderInsideTextInput ,
+    placeholderInsideTextInput,
     errorTextStyle = null,
+    autoComplete = 'off',
     ...rest
   } = props
 
@@ -138,15 +139,13 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     return rightIcon
   }
 
-  const renderLeftIcon = () => {
-    return (
-      !!leftIcon && (
-        <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
-          {typeof leftIcon === 'string' ? <CustomText style={styles.PhoneCode}>{leftIcon}</CustomText> : leftIcon}
-        </Animated.View>
-      )
+  const renderLeftIcon = () => (
+    !!leftIcon && (
+      <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
+        {typeof leftIcon === 'string' ? <CustomText style={styles.PhoneCode}>{leftIcon}</CustomText> : leftIcon}
+      </Animated.View>
     )
-  }
+  )
   let placeholderJSX
   if (isAnimationRequired) {
     placeholderJSX = <>
@@ -178,7 +177,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
           isUnderline && styles.Underline,
           isUnderline && { borderBottomColor: color },
         ]}
-        autoComplete={'off'}
+        autoComplete={autoComplete}
         autoCorrect={false}
         inputStyle={[styles.Input, style]}
         inputContainerStyle={styles.InputContainer}

@@ -312,6 +312,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
               onChangeText={handleCardNumberTextChange}
               contextMenuHidden={true}
               rightIcon={renderCardImage}
+              autoComplete={'new-password'}
+              textContentType={'none'}
             />
             {errorMsgForCardNumber || isUnsupportedCard
               ? (
@@ -337,6 +339,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                   maxLength={isPayU || isRazorPay ? 7 : 5}
                   onChangeText={handleExpiryTextChanges}
                   contextMenuHidden={true}
+                  autoComplete={'new-password'}
+                  textContentType={'none'}
                 />
                 {errorMsgForExpiry
                   ? (
@@ -368,6 +372,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                   onBlur={enableExpand}
                   maxLength={4}
                   contextMenuHidden={true}
+                  autoComplete={'new-password'}
+                  textContentType={'none'}
                 />
                 {errorMsgForCVV
                   ? (
