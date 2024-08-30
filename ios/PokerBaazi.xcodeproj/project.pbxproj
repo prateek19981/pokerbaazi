@@ -616,6 +616,7 @@
 		EA2B70C07616113654C51584 /* Pods-PokerBaazi.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F3AFD1969BA38D4480C31A48 /* libPods-PokerBaazi-CleverTapNotification.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PokerBaazi-CleverTapNotification.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD42838C2C81ED4C00805AC3 /* PokerBaaziDebugTest.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziDebugTest.entitlements; path = PokerBaazi/PokerBaaziDebugTest.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -643,6 +644,7 @@
 		13B07FAE1A68108700A75B9A /* PokerBaazi */ = {
 			isa = PBXGroup;
 			children = (
+				FD42838C2C81ED4C00805AC3 /* PokerBaaziDebugTest.entitlements */,
 				2470DBE42B10F36800DB17BF /* AppCenter-Config.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				2470DBE32B10F36800DB17BF /* AppDelegate.mm */,
@@ -1117,9 +1119,7 @@
 				LastUpgradeCheck = 1340;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
-						DevelopmentTeam = RWGLSYDNDS;
 						LastSwiftMigration = 1200;
-						ProvisioningStyle = Automatic;
 					};
 					5494BAEB26B198ED00A262D5 = {
 						CreatedOnToolsVersion = 12.5.1;
@@ -2755,7 +2755,9 @@
 				CLEVERTAP_ACCOUNT_ID = "TEST-798-RK6-K75Z";
 				CLEVERTAP_TOKEN = "TEST-632-bca";
 				CODE_PUSH_DEPLOYMENT_KEY = "";
-				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaazi.entitlements;
+				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaaziDebugTest.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
@@ -2795,6 +2797,7 @@
 				PRESERVE_DEAD_CODE_INITS_AND_TERMS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				PUSHER_APP_KEY = fa97c5d105c7b2219424;
 				RAZORPAY_KEY = rzp_test_4ggWwEACv8O2u2;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;

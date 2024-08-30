@@ -30,6 +30,7 @@ import { HomeScreenMain } from './components'
 
 import { makeStyles } from './lobby-home.styles'
 import { WHATSAPP_INSTALLED_STATUS } from '@constants'
+import { useLinking } from '../../utils/custom-hooks/useLinking'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -126,6 +127,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     ])
     return true
   }).current
+
+  useLinking()
 
   useEffect(() => {
     (async (): Promise<void> => {

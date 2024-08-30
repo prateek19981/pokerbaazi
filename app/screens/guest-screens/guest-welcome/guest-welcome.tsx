@@ -10,10 +10,10 @@ import { translate } from '@translate'
 import { config } from '@config'
 
 import { styles } from './guest-welcome.styles'
+import { useLinking } from '../../../utils/custom-hooks/useLinking'
+import { observer } from 'mobx-react-lite'
 
-export interface GuestWelcomeProps {}
-
-export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
+export const GuestWelcome: React.FunctionComponent = observer(() => {
   const store = useStores()
 
   const navigation = useNavigation()
@@ -31,11 +31,13 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
     trackCustomEventFirebase(TRACK_EVENTS.PRE_LOGIN_FAQ_CLICKED, store.AuthStore)
     navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
-      title: translate("auth.contactUs"),
+      title: translate('auth.contactUs'),
       showHeader: true,
       avoidKeyboard: Device.isAndroid
     })
   }).current
+
+  useLinking()
 
   useEffect(() => {
 
@@ -48,8 +50,8 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
     }
   }, [])
 
-  const BackgroundComponent = useCallback(() => {
-    return isFocused ? (
+  const BackgroundComponent = useCallback(() => isFocused
+    ? (
       <>
         <CustomVideo
           ref={videoRef}
@@ -64,8 +66,8 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
         />
         <View style={styles.VideoOverlay} />
       </>
-    ) : null
-  }, [isFocused])
+    )
+    : null, [isFocused])
 
   return (
     <View style={styles.Wrapper}>
@@ -77,9 +79,10 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.BottomActionContainer} onPress={goToContactUs}>
           <CustomText style={styles.ContactTextOne}>{translate('auth.needHelp')}</CustomText>
-          <CustomText style={styles.ContactTextTwo}>{translate("auth.contactUs")}</CustomText>
+          <CustomText style={styles.ContactTextTwo}>{translate('auth.contactUs')}</CustomText>
         </CustomTouchableOpacity>
       </CustomBlurView>
     </View>
   )
 }
+)

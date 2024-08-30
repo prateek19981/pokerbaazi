@@ -67,6 +67,7 @@ type AppStateVolatileType = {
   nudgeModalData: ObjectType[] | null
   outageDismissedScreens: string[]
   completedTxnNudgeModalData: ObjectType[]
+  linkingHandled: boolean
 }
 
 type AppStateViewsType = {
@@ -149,6 +150,7 @@ type AppStateActionsType = ModelActions & {
   setWinnerModalSeenCount: (value: number) => void
   setWinnerModalSeenDate: (value: string) => void
   clearLeaderboardWinnings: () => void
+  setLinkingHandled: (value: boolean) => void
   clearAppStateData: () => void
 }
 
@@ -473,6 +475,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.winnerModalSeenDate = value
   },
 
+  setLinkingHandled: (value: boolean): void => {
+    self.linkingHandled = value
+  },
+
+  resetHandleLinking(): void {
+    self.setLinkingHandled(false)
+  },
+
   clearLeaderboardWinnings: (): void => {
     try {
       self.updateUserFireStoreData({ user_lb_winnings_v2: [] })
@@ -677,5 +687,6 @@ export const AppStateModel = types
     tutorialMiniJourneyEvent: '',
     nudgeModalData: [],
     outageDismissedScreens: [],
-    completedTxnNudgeModalData: []
+    completedTxnNudgeModalData: [],
+    linkingHandled: false
   }))

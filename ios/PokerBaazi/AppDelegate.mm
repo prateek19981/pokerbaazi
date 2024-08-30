@@ -105,6 +105,7 @@
 
   [RNBranch application:app openURL:url options:options];
   [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
+  [RCTLinkingManager application:app openURL:url options:options];
   return YES;
 }
 
@@ -139,12 +140,15 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
   [RNBranch continueUserActivity:userActivity];
+  [RCTLinkingManager application:application
+                  continueUserActivity:userActivity
+                    restorationHandler:restorationHandler];
   return YES;
 }
 
  - (void)customizeRootView:(RCTRootView *)rootView {
    // Add customization here
- }
+}
 
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
   [FIRMessaging messaging].APNSToken = deviceToken;
