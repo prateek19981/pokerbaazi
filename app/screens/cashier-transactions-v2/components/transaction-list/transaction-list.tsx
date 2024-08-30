@@ -19,11 +19,11 @@ import { TransactionListItem } from '../transaction-list-item'
 
 export interface TransactionListProps{
   transactionType: TransactionType
-  onRevert?: FunctionType
+  onRevert?: () => void
   shouldFetchLastTransaction: boolean
-  onScroll?: FunctionType
-  resetFilters?: FunctionType
-  navigateToAddCash?: FunctionType
+  onScroll?: () => void
+  resetFilters?: () => void
+  navigateToAddCash?: () => void
 }
 
 export const TransactionList: React.FunctionComponent<TransactionListProps> = observer((props) => {
@@ -103,7 +103,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
         amount: item?.amount || 0,
         processing_fee: item?.feeDeducted || 0,
         tds: item?.tdsDeducted || 0,
-        mode: item?.paidMode || '',
+        mode: item?.paidMode || ''
       })
       onRevert(item.transId, item.txnType, 'cash', showRevertModal)
       setShowWithdrawRevertedAnimationId(item.transId)
@@ -135,11 +135,9 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     })()
   }
 
-  const isDefaultFilterActive = () => {
-    return filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY] === TRANSACTIONS_FILTERS_DEFAULT_STATE[TRANSACTIONS_FILTER_TYPE.CATEGORY] &&
+  const isDefaultFilterActive = () => filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY] === TRANSACTIONS_FILTERS_DEFAULT_STATE[TRANSACTIONS_FILTER_TYPE.CATEGORY] &&
       filterValues[TRANSACTIONS_FILTER_TYPE.DURATION] === TRANSACTIONS_FILTERS_DEFAULT_STATE[TRANSACTIONS_FILTER_TYPE.DURATION] &&
       filterValues[TRANSACTIONS_FILTER_TYPE.SORT] === TRANSACTIONS_FILTERS_DEFAULT_STATE[TRANSACTIONS_FILTER_TYPE.SORT]
-  }
 
   const ListEmptyComponent = () => {
     const showDepositCta = (isDefaultFilterActive() && !transactions.length) || (transactionType === TransactionType.DEPOSIT && totalRecordDetails?.[TransactionType.DEPOSIT] < 1)
@@ -164,20 +162,22 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
   const ListFooterComponent = () => (
     <CustomView style={styles.ListFooterHeight}>
-      {isRefreshingFromBottom ? (
-        <ActivityIndicator
-          hidesWhenStopped={true}
-          color={isDark ? colors.palette.white : colors.palette.blue04}
-          size='large'
-        />
-      ) : null}
+      {isRefreshingFromBottom
+        ? (
+          <ActivityIndicator
+            hidesWhenStopped={true}
+            color={isDark ? colors.palette.white : colors.palette.blue04}
+            size='large'
+          />
+        )
+        : null}
     </CustomView>
   )
 
   const rootStore = useStores()
   const onPressTDSToggle = async (isTdsEnable) => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_TDS_CLICKED, rootStore?.AuthStore, {
-      source: 'withdraw',
+      source: 'withdraw'
     })
     setIsPageLoading(true)
     store.WalletTransactionStore.toggleTdsEnable(isTdsEnable)
@@ -209,27 +209,30 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     <CustomView style={styles.Container}>
       <PaymentPolling refreshTransactionList={refreshTransactionListWithoutLoading} transactionType={transactionType} />
       {TDSToggle()}
-      {isPageLoading ? <TransactionListShimmer /> : apiError ? <>
-          <ListErrorComponent />
-        </>
-        : <>
-          <Animated.FlatList
-            keyExtractor={(item, index) => `${item.transId}-${item.subTypeKey}-${index}`}
-            data={transactions}
-            renderItem={renderItem}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.7}
-            onRefresh={onRefresh}
-            refreshing={isRefreshing}
-            ListEmptyComponent={(isPageLoading) ? null : ListEmptyComponent}
-            ListFooterComponent={ListFooterComponent}
-            style={styles.ListingContainer}
-            contentContainerStyle={styles.ListingContentContainer}
-            onScroll={onScroll}
-            extraData={refreshedTransactionList}
-            scrollEventThrottle={1000}
-          />
-        </>
+      {isPageLoading
+        ? <TransactionListShimmer />
+        : apiError
+          ? <>
+            <ListErrorComponent />
+          </>
+          : <>
+            <Animated.FlatList
+              keyExtractor={(item, index) => `${item.transId}-${item.subTypeKey}-${index}`}
+              data={transactions}
+              renderItem={renderItem}
+              onEndReached={onEndReached}
+              onEndReachedThreshold={0.7}
+              onRefresh={onRefresh}
+              refreshing={isRefreshing}
+              ListEmptyComponent={(isPageLoading) ? null : ListEmptyComponent}
+              ListFooterComponent={ListFooterComponent}
+              style={styles.ListingContainer}
+              contentContainerStyle={styles.ListingContentContainer}
+              onScroll={onScroll}
+              extraData={refreshedTransactionList}
+              scrollEventThrottle={16}
+            />
+          </>
       }
 
     </CustomView>
