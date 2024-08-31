@@ -1274,7 +1274,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const openCards = params.openCards
         gameState.setState({ openCards })
         blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
-        blocks.bankChips?.current?.animateSplashPot()
+        // blocks.bankChips?.current?.animateSplashPot()
       } else if (event === 'table-shift-seats') {
         shiftSeats(params.userSeatId, shouldAnimate)
       } else if (event === 'table-rit-show') {

@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import Reanimated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Reanimated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { Pressable, View } from 'react-native'
 
 import { CustomFastText } from '@components'
@@ -65,9 +65,9 @@ const TotalPotComponent = forwardRef((_: TotalPotProps, ref: Ref<TotalPotRef>) =
   const animateSplashPot = useCallback((duration: number = ANIMATION_DURATION): void => {
     if (bank.splashPotAmount) {
       splashAnimatedValue.value = 0
-      splashAnimatedValue.value = withTiming(8, { duration }, () => {
+      splashAnimatedValue.value = withDelay(1000, withTiming(8, { duration }, () => {
         splashAnimatedValue.value = 0
-      })
+      }))
     }
   }, [bank.splashPotAmount])
 
