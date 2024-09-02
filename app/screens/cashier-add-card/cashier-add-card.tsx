@@ -2,7 +2,21 @@ import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CheckBox, CustomKeyboardAvoidingView, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ProcessingFeeStrip, ScreenHeader, TotalAmountBottomSheet, TotalAmountBottomSheetGst } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CheckBox,
+  CustomKeyboardAvoidingView,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  LoadProgress,
+  ProcessingFeeStrip,
+  ScreenHeader,
+  TotalAmountBottomSheet,
+  TotalAmountBottomSheetGst
+} from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce, addCommasToNumber } from '@utils'
@@ -22,24 +36,26 @@ const REGEX = {
   EXPIRY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
   EXPIRY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
   CARD_NUMBER:
-    /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/,
+    /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
 export interface AddCardProps {
   route?: any
 }
-
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const { unsupportedCardTypes = [], unsupportedCardMessage = '' } = store.AppStaticConfigStore?.cashierConfig || {}
 
   const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
-  const SVG = getCardImage(getCardType(cardNumber))
+  const cardProviderType = getCardType(cardNumber)
+  const isUnsupportedCard = unsupportedCardTypes.includes(cardProviderType)
+  const SVG = getCardImage(cardProviderType)
   const [saveCard, setSaveCard] = useState(true)
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
@@ -57,8 +73,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY
   const showProcessingFeeStrip = cardNumber.length > 6 && (cardType === PaymentMethodModes.CC || cardType === PaymentMethodModes.DC)
   const showTotalAmountBottomSheet = (cardNumber.replace(/\W/gi, '').length > 6 && cardType !== '')
-  const isPaymentEnabled = (cardNumber.replace(/\W/gi, '').length > 12 && expiry.length > 4 && !errorMsgForExpiry && cvv.length > 2 && (cardType === PaymentMethodModes.CC || cardType === PaymentMethodModes.DC))
-  const evaluateBottomSpace = useMemo (() => {
+  const isPaymentEnabled = (cardNumber.replace(/\W/gi, '').length > 12 && expiry.length > 4 && !errorMsgForExpiry && cvv.length > 2 && (cardType === PaymentMethodModes.CC || cardType === PaymentMethodModes.DC)) && !isUnsupportedCard
+  const evaluateBottomSpace = useMemo(() => {
     switch (bottomSpace) {
       case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
       case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
@@ -68,7 +84,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     }
   }, [bottomSpace, gstApplicableOnDeposit])
 
-  const isExpiryInvalid = (expiry:string) : boolean => {
+  const isExpiryInvalid = (expiry: string): boolean => {
     let hasError = false
     const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     if (!expiryRegex.test(expiry)) {
@@ -107,7 +123,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const onSubmit = async () => {
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
-    let hasError:boolean
+    let hasError: boolean
     hasError = isExpiryInvalid(expiry)
     enableErrorHandle.current = false
 
@@ -125,7 +141,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
           cardNo: String(cardNo),
           expiryDate: expiry,
           cvv: String(cvv),
-          paymentOptionId: '',
+          paymentOptionId: ''
         }
         store.PaymentStore.addNewCard(card)
       }
@@ -134,13 +150,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         clicked_item_text: 'PROCEED',
         selected_amount: amount,
         payment_method: PaymentMethods.CARD,
-        deposit_code: appliedDepositCode || '',
+        deposit_code: appliedDepositCode || ''
       })
       await onDeposit(
         cardType,
-        async (clientAuthToken, orderId) => {
-          return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
-        },
+        async (clientAuthToken, orderId) => await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       )
     }
   }
@@ -203,8 +217,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   }
 
   const debounceAndSetCardType = debounce(async (text) => {
-    const type : PaymentMethodModes.CC | PaymentMethodModes.DC | 'unknown' | undefined = await getCardInfo(Number(text.replaceAll(' ', '')))
-    setCardTypeWithType (type)
+    const type: PaymentMethodModes.CC | PaymentMethodModes.DC | 'unknown' | undefined = await getCardInfo(Number(text.replaceAll(' ', '')))
+    setCardTypeWithType(type)
     if (type === PaymentMethodModes.CC || type === PaymentMethodModes.DC) {
       memoisedCard.current[text] = type
     } else {
@@ -247,7 +261,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       id: ScreenId,
       status: DIALOG_STATE.NONE,
       header: 'accountApi.cvvInfoHeader',
-      message: 'accountApi.cvvInfoMessage',
+      message: 'accountApi.cvvInfoMessage'
     })
   }
 
@@ -299,11 +313,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
               contextMenuHidden={true}
               rightIcon={renderCardImage}
             />
-            {errorMsgForCardNumber ? (
-              <CustomText numberOfLines={1} style={styles.ErrorText}>
-                {errorMsgForCardNumber}
-              </CustomText>
-            ) : null}
+            {errorMsgForCardNumber || isUnsupportedCard
+              ? (
+                <CustomText numberOfLines={2} style={styles.ErrorText}>
+                  {isUnsupportedCard ? unsupportedCardMessage : errorMsgForCardNumber}
+                </CustomText>
+              )
+              : null}
             <View style={styles.CVVContainer}>
               <View style={styles.ExpiryInputContainer}>
                 <BetterInput
@@ -322,11 +338,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                   onChangeText={handleExpiryTextChanges}
                   contextMenuHidden={true}
                 />
-                {errorMsgForExpiry ? (
-                  <CustomText numberOfLines={1} style={styles.ErrorText}>
-                    {errorMsgForExpiry}
-                  </CustomText>
-                ) : null}
+                {errorMsgForExpiry
+                  ? (
+                    <CustomText numberOfLines={1} style={styles.ErrorText}>
+                      {errorMsgForExpiry}
+                    </CustomText>
+                  )
+                  : null}
               </View>
               <View style={styles.CVVInputContainer}>
                 <BetterInput
@@ -351,11 +369,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                   maxLength={4}
                   contextMenuHidden={true}
                 />
-                {errorMsgForCVV ? (
-                  <CustomText numberOfLines={1} style={styles.ErrorText}>
-                    {errorMsgForCVV}
-                  </CustomText>
-                ) : null}
+                {errorMsgForCVV
+                  ? (
+                    <CustomText numberOfLines={1} style={styles.ErrorText}>
+                      {errorMsgForCVV}
+                    </CustomText>
+                  )
+                  : null}
                 <CustomText style={styles.CVVSecureText}>Your CVV will not be saved</CustomText>
               </View>
             </View>
@@ -374,18 +394,20 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 }}
               />
             )}
-            {showProcessingFeeStrip ? (
+            {showProcessingFeeStrip
+              ? (
                 <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={cardType} onInfoIconPress={onInfoIconPress} />
-            ) : null}
+              )
+              : null}
           </CardView>
           <View style={evaluateBottomSpace} />
         </ScrollView>
         <View style={styles.BottomSheetContianer}>
-        {
-          gstApplicableOnDeposit
-            ? <TotalAmountBottomSheetGst isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
-            : <TotalAmountBottomSheet isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
-        }
+          {
+            gstApplicableOnDeposit
+              ? <TotalAmountBottomSheetGst isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+              : <TotalAmountBottomSheet isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+          }
         </View>
         <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
       </CustomKeyboardAvoidingView>

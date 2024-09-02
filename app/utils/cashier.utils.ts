@@ -5,10 +5,10 @@ import RNFileSystem from 'react-native-fs'
 import { Device } from '@baazi-games/rn-utils-device'
 import { SVGS } from '@assets'
 
-export const payOptionImageName = (name = '', method = '', isDark) => {
+export const payOptionImageName = (name = '', method = '', isDark = false) => {
   name = (name || '').toLowerCase().replace(' ', '')
   if (method === PaymentMethodSections.UPI) {
-    if ((name.includes('gpay') || name.includes('googlepay'))) return 'image_gpay'
+    if (name.includes('gpay') || name.includes('googlepay')) return 'image_gpay'
     else if (name.includes('phonepe')) return 'image_phonepe'
     else if (name.includes('paytm')) return 'image_paytm'
     return null
@@ -46,7 +46,7 @@ export const payOptionImageName = (name = '', method = '', isDark) => {
     }
   }
 }
-export const payOptionImageNameUpiList = (name = '',) => {
+export const payOptionImageNameUpiList = (name = '') => {
   name = (name || '').toLowerCase().replace(' ', '')
   if (name.includes('axis')) return 'image_axis'
   else if (name.includes('icici')) return 'image_icici'
@@ -89,37 +89,49 @@ export const getCardTypeFormLogo = (logoUrl = '') => {
 }
 export const getCardImage = (type) => {
   switch (type) {
-    case 'VISA': return SVGS.VISA
-    case 'MASTERCARD': return SVGS.MASTER
-    case 'MASTER': return SVGS.MASTER
-    case 'AMERICAN-EXPRESS': return SVGS.AMEX
-    case 'AMEX': return SVGS.AMEX
-    case 'DISCOVER': return SVGS.DISCOVER
-    case 'JCB': return SVGS.JCB
-    case 'MAESTRO': return SVGS.MAESTRO
-    case 'RUPAY': return SVGS.RUPAY
-    case 'DINERS': return SVGS.DINERS
-    default: return SVGS.MAESTRO
+    case 'VISA':
+      return SVGS.VISA
+    case 'MASTERCARD':
+      return SVGS.MASTER
+    case 'MASTER':
+      return SVGS.MASTER
+    case 'AMERICAN-EXPRESS':
+      return SVGS.AMEX
+    case 'AMEX':
+      return SVGS.AMEX
+    case 'DISCOVER':
+      return SVGS.DISCOVER
+    case 'JCB':
+      return SVGS.JCB
+    case 'MAESTRO':
+      return SVGS.MAESTRO
+    case 'RUPAY':
+      return SVGS.RUPAY
+    case 'DINERS':
+    case 'DINERS-CLUB':
+      return SVGS.DINERS
+    default:
+      return SVGS.MAESTRO
   }
 }
-export function convertNumberToString(num: number) : string {
+export const convertNumberToString = (num: number): string => {
   if (num < 0 || num >= 10) return num.toString()
   const numberStringMap = {
-    0: "zero",
-    1: "one",
-    2: "two",
-    3: "three",
-    4: "four",
-    5: "five",
-    6: "six",
-    7: "seven",
-    8: "eight",
-    9: "nine"
+    0: 'zero',
+    1: 'one',
+    2: 'two',
+    3: 'three',
+    4: 'four',
+    5: 'five',
+    6: 'six',
+    7: 'seven',
+    8: 'eight',
+    9: 'nine'
   }
   return numberStringMap[num]
 }
 
-function getFileNameFromUrl(url) {
+const getFileNameFromUrl = (url = '') => {
   // Split the URL on the '/' character.
   const splitUrl = url.split('/')
 
@@ -127,7 +139,7 @@ function getFileNameFromUrl(url) {
   const fileName = splitUrl[splitUrl.length - 1]
 
   // Return the file name.
-  return fileName.split("?")[0]
+  return fileName.split('?')[0]
 }
 
 const getFilePath = (fileName: string, toCache?: boolean) => {

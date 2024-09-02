@@ -7,7 +7,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 20,
     backgroundColor: colors.inverseWhiteBlackColor,
     borderBottomWidth: 1,
-    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB
   } as ViewStyle,
 
   UpiNameContainerSelected: {
@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1.5,
     backgroundColor: colors.palette.blue100 + '10',
     paddingHorizontal: 20,
-    borderRadius: 8,
+    borderRadius: 8
   } as ViewStyle,
 
   BottomSheetContianer: { zIndex: 0 },
@@ -30,11 +30,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   },
   ErrorText: {
-    marginLeft: Device.isAndroid ? 20 : 28,
-    marginTop: Device.isAndroid ? -10 : -5,
+    marginLeft: 10,
+    marginTop: Device.isAndroid ? -7 : -5,
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.redFF,
+    color: colors.palette.redFF
   },
   ExpiryContainer: {
     width: 152
@@ -62,33 +62,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.grey7b : colors.palette.black494,
     borderRadius: 8,
-    paddingLeft: 16,
+    paddingLeft: 16
   },
   FlexGap: {
-    flex: 1,
+    flex: 1
   },
   HeaderContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: colors.headerColor,
-    padding: 10,
+    padding: 10
   } as ViewStyle,
   HeaderText: {
     fontSize: 14,
     color: colors.text,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   HeaderPaymentText: {
     fontSize: 18,
     color: colors.text,
     fontFamily: fonts.medium,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   SubTitle: {
     fontSize: 10,
     color: colors.text,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   RowCenter: {
     flexDirection: 'row',
@@ -96,7 +96,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   InfoIconContainer: {
     height: 14,
-    width: 14,
+    width: 14
   },
   AddAmountContainer: {
     height: 50,
@@ -122,7 +122,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardImageContainer: {
     alignItems: 'center',
-    marginTop: 5,
+    marginTop: 5
   } as ViewStyle,
 
   AddAmountValue: {
@@ -145,18 +145,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
   ContentContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   CVVContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 14,
+    marginTop: 14
   } as ViewStyle,
 
   Form: {
@@ -174,11 +174,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ExpiryInputContainer: {
-    minWidth: Device.horizontalScale(117),
+    minWidth: Device.horizontalScale(117)
   } as ViewStyle,
 
   CVVInputContainer: {
-    minWidth: Device.horizontalScale(117),
+    minWidth: Device.horizontalScale(117)
   } as ViewStyle,
 
   PlaceholderStyle: {
@@ -192,7 +192,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center',
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
 
   Button: {
@@ -207,7 +207,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   KeyboardView: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   CVVSecureTextContainer: {
@@ -231,14 +231,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 0,
     padding: 0,
     marginTop: 14,
-    marginBottom: 18,
+    marginBottom: 18
   } as ViewStyle,
 
   CheckBoxText: {
     fontFamily: fonts.regular,
     fontSize: 10,
     textAlign: 'left',
-    color: isDark ? colors.palette.grey7C : colors.palette.grey909,
+    color: isDark ? colors.palette.grey7C : colors.palette.grey909
   } as ViewStyle,
 
   RecommendedContainer: {
@@ -250,7 +250,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RecommendedImageContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   QuickPayButton: {
@@ -267,22 +267,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
 
   UpiAppName: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   PaytmLogoContainer: {
-    marginRight: 10,
+    marginRight: 10
   } as ViewStyle,
 
   PaytmLogo: {
     height: 36,
-    width: 36,
+    width: 36
   } as ImageStyle,
 
   MoreOptionWrapper: {
@@ -313,5 +313,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
   BottomSpaceSheetAllOpenWithGst: {
     height: 440
-  } as ViewStyle,
+  } as ViewStyle
 })
