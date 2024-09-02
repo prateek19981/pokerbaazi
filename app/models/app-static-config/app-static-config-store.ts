@@ -1,83 +1,83 @@
+import { parseBool } from '@baazi-games/js-common-utils'
+import { config } from '@config'
+import { flow, types } from 'mobx-state-tree'
 import { camelCase } from 'lodash'
-import { types, flow } from 'mobx-state-tree'
-
-import satisfies from 'semver/functions/satisfies'
+import { ModelActions } from 'mobx-state-tree/dist/types/complex-types/model'
 import semverParse from 'semver/functions/parse'
+import satisfies from 'semver/functions/satisfies'
 
 import { Api, CleverTap, ErrorHandler, Logger } from '@services'
-import { config } from '@config'
 import { Device } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-import { chatConfig } from './static-chat-config'
-import { homeFaqConfig } from './static-home-faq-config'
-import { cashierConfig } from './static-cashier-config'
-import { registerScreenConfig } from './static-auth-config'
-import { socialMediaConfig } from './social-media-config'
-import { homeConfig } from './static-home-config'
-import { appInboxConfig } from './app-inbox-config'
-import { apiErrorConfig } from './static-api-error-config'
-import { specialThemeAnthemConfig } from './special-theme-anthem-config'
-import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
-import { kycConfig } from './static-kyc-config'
-import { loaderConfig } from './static-loader-config'
-import { moreConfig } from './static-more-config'
-import { leaderboardConfig } from './static-leaderboard-config'
-import { fastGameConfig } from './static-fast-game-config'
-import { tournamentConfig } from './static-tournament-config'
+import { DEFAULT_SEGMENT_KEY } from '../app-config'
+import { achievementsConfig } from './achievements-config'
 import { allinOrFoldGameConfig } from './allin-fold-game-config'
-import { biometricsConfig } from './static-biometrics-config'
-import { practiceGamesConfig } from './static-practice-games-config'
+import { appInboxConfig } from './app-inbox-config'
+import { appReviewConfig } from './app-review-config'
+import { badBeatCounterConfig } from './bad-beat-counter-config'
+import { bottomTabsConfig } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
+import { facebookPictureConfig } from './facebook-picture-config'
+import { freeAppConfig } from './free-app-config'
+import { gameAllConfig } from './game-all-config'
+import { gameTableComponentsConfig } from './game-table-components-config'
+import { gameTableConfig } from './game-table-config'
+import { handReplayerConfig } from './hand-replayer-config'
+import { highlightCardsConfig } from './highlight-cards-config'
 import { homeVideoConfig } from './home-video-config'
 import { learnVideoConfig } from './learn-video-config'
-import { freeAppConfig } from './free-app-config'
-import { responsibleGamingConfig } from './responsible-gaming-config'
-import { privateTableConfig } from './private-table-config'
-import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
-import { tutorialEnableConfig } from './tutorial-enable-config'
-import { sitAndGoConfig } from './static-sit-and-go-config'
-import { myCareerConfig } from './static-my-career-config'
-import { emojiConfig } from './static-emoji-config'
-import { throwableConfig } from './static-throwable-config'
-import { ngeSelectedEnvConfig, ngeEnvConfig } from './static-nge-env-config'
-import { userAvatarConfig } from './static-user-avatar-config'
-import { snowfallConfig } from './snowfall-config'
-import { sessionConfig } from './session-config'
-import { achievementsConfig } from './achievements-config'
-import { specialSeriesConfig } from './special-series-config'
-import { gameTableComponentsConfig } from './game-table-components-config'
-import { supportConfig } from './static-support-config'
-import { handReplayerConfig } from './hand-replayer-config'
-import { rabbitCardsConfig } from './static-rabbit-cards-config'
-import { missionsConfig } from './static-missions-config'
-import { gameSettingsConfig } from './static-game-settings-config'
-import { joinWaitListConfig } from './static-join-waitlist-config'
-import { superHoldemGameConfig } from './super-holdem-game-config'
-import { highlightCardsConfig } from './highlight-cards-config'
-import { gameTableConfig } from './game-table-config'
 import { notificationConfig } from './notification-config'
-import { badBeatCounterConfig } from './bad-beat-counter-config'
-import { gameAllConfig } from './game-all-config'
-import { bottomTabsConfig } from './bottom-tabs-config'
-import { homeMusicConfig } from './static-home-music-config'
-import { tournamentHighlightsConfig } from './static-tournament-highlights-config'
-
-import { DEFAULT_SEGMENT_KEY } from '../app-config'
-import { plotlineConfig } from './static-plotline-config'
-import { pokerRushConfig } from './static-poker-config'
-import { pokerTvConfig } from './poker-tv-config'
-import { facebookPictureConfig } from './facebook-picture-config'
 import { ofcGameConfig } from './ofc-game-config'
 import { ofcRewardsConfig } from './ofc-rewards-config'
-import { appReviewConfig } from './app-review-config'
-import { raiseABugConfig } from './raise-a-bug-config'
-import { splashThePotConfig } from './splash-the-pot-config'
-import { userSegmentConfig } from './user-segment-config'
-import { parseBool } from '@baazi-games/js-common-utils'
+import { pokerTvConfig } from './poker-tv-config'
+import { privateTableConfig } from './private-table-config'
 import { rafConfig } from './raf-config'
+import { raiseABugConfig } from './raise-a-bug-config'
+import { responsibleGamingConfig } from './responsible-gaming-config'
+import { sessionConfig } from './session-config'
+import { snowfallConfig } from './snowfall-config'
+import { socialMediaConfig } from './social-media-config'
+import { specialSeriesConfig } from './special-series-config'
+import { specialThemeAnthemConfig } from './special-theme-anthem-config'
+import { splashThePotConfig } from './splash-the-pot-config'
+import { apiErrorConfig } from './static-api-error-config'
+import { registerScreenConfig } from './static-auth-config'
+import { biometricsConfig } from './static-biometrics-config'
+import { cashierConfig } from './static-cashier-config'
+
+import { chatConfig } from './static-chat-config'
+import { emojiConfig } from './static-emoji-config'
+import { fastGameConfig } from './static-fast-game-config'
+import { gameSettingsConfig } from './static-game-settings-config'
+import { homeConfig } from './static-home-config'
+import { homeFaqConfig } from './static-home-faq-config'
+import { homeMusicConfig } from './static-home-music-config'
+import { joinWaitListConfig } from './static-join-waitlist-config'
+import { kycConfig } from './static-kyc-config'
+import { leaderboardConfig } from './static-leaderboard-config'
+import { loaderConfig } from './static-loader-config'
+import { missionsConfig } from './static-missions-config'
+import { moreConfig } from './static-more-config'
+import { myCareerConfig } from './static-my-career-config'
+import { ngeEnvConfig, ngeSelectedEnvConfig } from './static-nge-env-config'
+import { plotlineConfig } from './static-plotline-config'
+import { pokerRushConfig } from './static-poker-config'
+import { practiceGamesConfig } from './static-practice-games-config'
+import { rabbitCardsConfig } from './static-rabbit-cards-config'
+import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
+import { sitAndGoConfig } from './static-sit-and-go-config'
+import { supportConfig } from './static-support-config'
+import { throwableConfig } from './static-throwable-config'
+import { tournamentConfig } from './static-tournament-config'
+import { tournamentHighlightsConfig } from './static-tournament-highlights-config'
+import { tutorialConfig, tutorialUsersData } from './static-tutorial-events'
+import { userAvatarConfig } from './static-user-avatar-config'
+import { superHoldemGameConfig } from './super-holdem-game-config'
 import { tournamentWinnersConfig } from './tournament-winners.config.ts'
+import { tutorialEnableConfig } from './tutorial-enable-config'
+import { userSegmentConfig } from './user-segment-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -163,23 +163,23 @@ export enum AppTheme {
   DARK = 'dark'
 }
 
-const staticConfigActions = (self) => ({
-  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+const staticConfigActions = (self): ModelActions => ({
+  fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
-      const data = response?.msg
+      const data = JSON.parse(JSON.stringify(response?.msg).replace(/\\\\n/g, '\\n'))
 
       if (data) {
         Object.keys(data).forEach((configKey) => {
           if (configKey === 'homeConfig') {
-            const homeConfig = { ...(self[configKey] || {}), ...(data[configKey] || {}) }
-            if (homeConfig.sections) {
-              const sections = [...homeConfig.sections].map((section) => section)
+            const newHomeConfig = { ...(self[configKey] || {}), ...(data[configKey] || {}) }
+            if (newHomeConfig.sections) {
+              const sections = [...newHomeConfig.sections].map((section) => section)
               if (self.leaderboardConfig.showBannerOnHome) {
                 sections.push({ order: self.leaderboardConfig.homeBannerOrder, key: self.leaderboardConfig.key })
               }
               sections.sort((a, b) => a.order - b.order)
-              self.homeConfig = { ...homeConfig, sections }
+              self.homeConfig = { ...newHomeConfig, sections }
             }
           } else {
             self[configKey] = { ...(self[configKey] || {}), ...(data[configKey] || {}) }
@@ -191,7 +191,7 @@ const staticConfigActions = (self) => ({
     }
   }),
 
-  fetchErrorsConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchErrorsConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getErrorsConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
@@ -203,7 +203,7 @@ const staticConfigActions = (self) => ({
     }
   }),
 
-  fetchDefaultAppStaticConfig: flow(function* () {
+  fetchDefaultAppStaticConfig: flow(function *() {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
@@ -218,7 +218,7 @@ const staticConfigActions = (self) => ({
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function* (force = false, forceFetchSegmentKey = '') {
+  fetchAppStaticConfig: flow(function *(force = false, forceFetchSegmentKey = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
@@ -242,7 +242,7 @@ const staticConfigActions = (self) => ({
         self.rootStore.AppConfigStore.updateUserConfigSegment(finalUserConfigSegment)
         self.rootStore.AppConfigStore.updateUserBannerSegment(finalUserBannerSegment)
 
-        const requests: Promise<any>[] = []
+        const requests: Promise<ObjectType>[] = []
 
         if (
           finalUserConfigSegment &&
@@ -276,7 +276,7 @@ const staticConfigActions = (self) => ({
     }
   }),
 
-  getErrorText: function (error: { message: string; code: string }, defaultErrorMessage = '') {
+  getErrorText: function (error: { message: string; code: string }, defaultErrorMessage = ''): string {
     const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
     const errorCode = error?.code + ''
     const message = camelCase(errorMessage)
@@ -289,11 +289,10 @@ const staticConfigActions = (self) => ({
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 
-  getMSiteConfig: flow(function* (mSiteConfigFileName) {
+  getMSiteConfig: flow(function *(mSiteConfigFileName) {
     try {
       const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
-      const data = response?.msg
-      return data
+      return response?.msg
     } catch (err) {
       ErrorHandler.log(`Fetch static MSite config: ${err}`)
     }
@@ -308,81 +307,81 @@ const staticConfigActions = (self) => ({
 
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
-    achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
-    allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
-    appInboxConfig: types.frozen<any>(AppStaticConfigData.appInboxConfig),
-    appReviewConfig: types.frozen<any>(AppStaticConfigData.appReviewConfig),
-    apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
+    achievementsConfig: types.frozen(AppStaticConfigData.achievementsConfig),
+    allinOrFoldGameConfig: types.frozen(AppStaticConfigData.allinOrFoldGameConfig),
+    appInboxConfig: types.frozen(AppStaticConfigData.appInboxConfig),
+    appReviewConfig: types.frozen(AppStaticConfigData.appReviewConfig),
+    apiErrorConfig: types.frozen(AppStaticConfigData.apiErrorConfig),
     appTheme: types.optional(
       types.enumeration(Object.values(AppTheme)),
       Device.isFull ? AppTheme.DEFAULT : Device.isFree ? AppTheme.DARK : AppTheme.LIGHT
     ),
-    baseHomeConfig: types.frozen<any>(AppStaticConfigData.baseHomeConfig),
-    biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
-    bottomTabsConfig: types.frozen<any>(AppStaticConfigData.bottomTabsConfig),
-    cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
-    cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
-    chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
+    baseHomeConfig: types.frozen(AppStaticConfigData.baseHomeConfig),
+    biometricsConfig: types.frozen(AppStaticConfigData.biometricsConfig),
+    bottomTabsConfig: types.frozen(AppStaticConfigData.bottomTabsConfig),
+    cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
+    cashierConfig: types.frozen(AppStaticConfigData.cashierConfig),
+    chatConfig: types.frozen(AppStaticConfigData.chatConfig),
     drawerStatus: types.optional(types.string, 'closed'),
-    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
-    fastGameConfig: types.frozen<any>(AppStaticConfigData.fastGameConfig),
-    freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
-    fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
-    gameAllConfig: types.frozen<any>(AppStaticConfigData.gameAllConfig),
-    gameSettingsConfig: types.frozen<any>(AppStaticConfigData.gameSettingsConfig),
-    gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
-    gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
-    handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
-    highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
-    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
-    homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
-    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
-    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
-    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
-    leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
-    loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
-    missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
-    moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
-    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
+    emojiConfig: types.frozen(AppStaticConfigData.emojiConfig),
+    fastGameConfig: types.frozen(AppStaticConfigData.fastGameConfig),
+    freeAppConfig: types.frozen(AppStaticConfigData.freeAppConfig),
+    fullHomeConfig: types.frozen(AppStaticConfigData.fullHomeConfig),
+    gameAllConfig: types.frozen(AppStaticConfigData.gameAllConfig),
+    gameSettingsConfig: types.frozen(AppStaticConfigData.gameSettingsConfig),
+    gameTableComponentsConfig: types.frozen(AppStaticConfigData.gameTableComponentsConfig),
+    gameTableConfig: types.frozen(AppStaticConfigData.gameTableConfig),
+    handReplayerConfig: types.frozen(AppStaticConfigData.handReplayerConfig),
+    highlightCardsConfig: types.frozen(AppStaticConfigData.highlightCardsConfig),
+    homeConfig: types.frozen(AppStaticConfigData.homeConfig),
+    homeFaqConfig: types.frozen(AppStaticConfigData.homeFaqConfig),
+    homeVideoConfig: types.frozen(AppStaticConfigData.homeVideoConfig),
+    joinWaitListConfig: types.frozen(AppStaticConfigData.joinWaitListConfig),
+    kycConfig: types.frozen(AppStaticConfigData.kycConfig),
+    leaderboardConfig: types.frozen(AppStaticConfigData.leaderboardConfig),
+    learnVideoConfig: types.frozen(AppStaticConfigData.learnVideoConfig),
+    loaderConfig: types.frozen(AppStaticConfigData.loaderConfig),
+    missionsConfig: types.frozen(AppStaticConfigData.missionsConfig),
+    moreConfig: types.frozen(AppStaticConfigData.moreConfig),
+    myCareerConfig: types.frozen(AppStaticConfigData.myCareerConfig),
+    ngeEnvConfig: types.frozen(AppStaticConfigData.ngeEnvConfig),
     ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
-    notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
+    notificationConfig: types.frozen(AppStaticConfigData.notificationConfig),
     optionsOpen: types.optional(types.boolean, true),
-    plotlineConfig: types.frozen<any>(AppStaticConfigData.plotlineConfig),
-    pokerRushConfig: types.frozen<any>(AppStaticConfigData.pokerRushConfig),
-    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
-    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
-    rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
-    registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
-    raiseABugConfig: types.frozen<any>(AppStaticConfigData.raiseABugConfig),
-    rafConfig: types.frozen<any>(AppStaticConfigData.rafConfig),
-    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
-    sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
-    sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
-    tournamentHighlightsConfig: types.frozen<any>(AppStaticConfigData.tournamentHighlightsConfig),
-    snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
-    socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
-    specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
-    specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
-    superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
-    supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),
-    throwableConfig: types.frozen<any>(AppStaticConfigData.throwableConfig),
-    tournamentConfig: types.frozen<any>(AppStaticConfigData.tournamentConfig),
-    tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
-    tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
-    tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
-    badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
-    pokerTvConfig: types.frozen<any>(AppStaticConfigData.pokerTvConfig),
-    facebookPictureConfig: types.frozen<any>(AppStaticConfigData.facebookPictureConfig),
-    homeMusicConfig: types.frozen<any>(AppStaticConfigData.homeMusicConfig),
-    ofcGameConfig: types.frozen<any>(AppStaticConfigData.ofcGameConfig),
-    ofcRewardsConfig: types.frozen<any>(AppStaticConfigData.ofcRewardsConfig),
-    splashThePotConfig: types.frozen<any>(AppStaticConfigData.splashThePotConfig),
-    userSegmentConfig: types.frozen<any>(AppStaticConfigData.userSegmentConfig),
-    tournamentWinnersConfig: types.frozen<any>(AppStaticConfigData.tournamentWinnersConfig)
+    plotlineConfig: types.frozen(AppStaticConfigData.plotlineConfig),
+    pokerRushConfig: types.frozen(AppStaticConfigData.pokerRushConfig),
+    practiceGamesConfig: types.frozen(AppStaticConfigData.practiceGamesConfig),
+    privateTableConfig: types.frozen(AppStaticConfigData.privateTableConfig),
+    rabbitCardsConfig: types.frozen(AppStaticConfigData.rabbitCardsConfig),
+    registerScreenConfig: types.frozen(AppStaticConfigData.registerScreenConfig),
+    raiseABugConfig: types.frozen(AppStaticConfigData.raiseABugConfig),
+    rafConfig: types.frozen(AppStaticConfigData.rafConfig),
+    responsibleGamingConfig: types.frozen(AppStaticConfigData.responsibleGamingConfig),
+    satelliteDescriptionConfig: types.frozen(AppStaticConfigData.satelliteDescriptionConfig),
+    sessionConfig: types.frozen(AppStaticConfigData.sessionConfig),
+    sitAndGoConfig: types.frozen(AppStaticConfigData.sitAndGoConfig),
+    tournamentHighlightsConfig: types.frozen(AppStaticConfigData.tournamentHighlightsConfig),
+    snowfallConfig: types.frozen(AppStaticConfigData.snowfallConfig),
+    socialMediaConfig: types.frozen(AppStaticConfigData.socialMediaConfig),
+    specialSeriesConfig: types.frozen(AppStaticConfigData.specialSeriesConfig),
+    specialThemeAnthemConfig: types.frozen(AppStaticConfigData.specialThemeAnthemConfig),
+    superHoldemGameConfig: types.frozen(AppStaticConfigData.superHoldemGameConfig),
+    supportConfig: types.frozen(AppStaticConfigData.supportConfig),
+    throwableConfig: types.frozen(AppStaticConfigData.throwableConfig),
+    tournamentConfig: types.frozen(AppStaticConfigData.tournamentConfig),
+    tutorialConfig: types.frozen(AppStaticConfigData.tutorialConfig),
+    tutorialEnableConfig: types.frozen(AppStaticConfigData.tutorialEnableConfig),
+    tutorialUsersData: types.frozen(AppStaticConfigData.tutorialUsersData),
+    userAvatarConfig: types.frozen(AppStaticConfigData.userAvatarConfig),
+    badBeatCounterConfig: types.frozen(AppStaticConfigData.badBeatCounterConfig),
+    pokerTvConfig: types.frozen(AppStaticConfigData.pokerTvConfig),
+    facebookPictureConfig: types.frozen(AppStaticConfigData.facebookPictureConfig),
+    homeMusicConfig: types.frozen(AppStaticConfigData.homeMusicConfig),
+    ofcGameConfig: types.frozen(AppStaticConfigData.ofcGameConfig),
+    ofcRewardsConfig: types.frozen(AppStaticConfigData.ofcRewardsConfig),
+    splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
+    userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
+    tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
@@ -392,19 +391,19 @@ export const AppStaticConfigModel = types
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({
-    get notificationShow() {
+    get notificationShow(): boolean {
       return notificationConfig.notificationShow
     },
 
-    get maxNotificationShowAttempts() {
+    get maxNotificationShowAttempts(): number {
       return notificationConfig.maxNotificationShowAttempts
     },
 
-    get cashGameListTags() {
+    get cashGameListTags(): ObjectType {
       let tableTags = {}
       if (self.cashGameConfig.tagsEnabled) {
         self.cashGameConfig?.tagInfo?.forEach(
-          (tagInfoItem: { gameId: any; bigBlind: any; imageUrl: any; imageWidth: any; imageHeight: any }) => {
+          (tagInfoItem: { gameId: number; bigBlind: number; imageUrl: string; imageWidth: number; imageHeight: number }) => {
             const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
             tableTags = {
               ...tableTags,
@@ -420,7 +419,7 @@ export const AppStaticConfigModel = types
       return tableTags
     },
 
-    get ofcListTags() {
+    get ofcListTags(): ObjectType {
       let tableTags = {}
       const { ofcTagsConfig } = self.ofcGameConfig
       if (ofcTagsConfig?.tagsEnabled) {
@@ -441,11 +440,11 @@ export const AppStaticConfigModel = types
       return tableTags
     },
 
-    get cashGameFeatures() {
+    get cashGameFeatures(): ObjectType {
       let features = {}
       if (self.cashGameConfig?.features?.enabled) {
         self.cashGameConfig?.features?.featureConfig?.forEach(
-          (featureItem: { gameId: any; bigBlind: any; lbPrize: any; rit: any; turbo: any; anonymous: any }) => {
+          (featureItem: { gameId: number; bigBlind: number; lbPrize: number; rit: boolean; turbo: boolean; anonymous: boolean }) => {
             const key = `${featureItem?.gameId}_${featureItem?.bigBlind}`
             features = {
               ...features,
@@ -461,13 +460,13 @@ export const AppStaticConfigModel = types
       }
       return features
     },
-    get isCashGameFeaturesEnabled() {
+    get isCashGameFeaturesEnabled(): boolean {
       return self.cashGameConfig?.features?.enabled
     },
-    get cashGameBuyInPercent() {
+    get cashGameBuyInPercent(): ObjectType {
       let buyInData = {}
       if (self.cashGameConfig.buyInEnabled) {
-        self.cashGameConfig?.buyInInfo?.forEach((buyIn: { gameId: any; bigBlind: any; buyInPercent: any }) => {
+        self.cashGameConfig?.buyInInfo?.forEach((buyIn: { gameId: number; bigBlind: number; buyInPercent: number }) => {
           const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
           buyInData = {
             ...buyInData,
@@ -478,7 +477,7 @@ export const AppStaticConfigModel = types
 
       return buyInData
     },
-    get playStoreHideDetails() {
+    get playStoreHideDetails(): boolean {
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return (
         !Device.isFull &&
@@ -486,50 +485,50 @@ export const AppStaticConfigModel = types
         satisfies(semverParse(config.VERSION_ROW)?.version || '', `> ${semverParse(approvedVersion)?.version}`)
       )
     },
-    get bannedState() {
+    get bannedState(): string[] {
       return self.cashierConfig?.bannedState || AppStaticConfigData.cashierConfig.bannedState
     },
-    get suggestedAddCashAmounts() {
+    get suggestedAddCashAmounts(): number[] {
       return self.cashierConfig?.suggestedAddCashAmounts || AppStaticConfigData.cashierConfig.suggestedAddCashAmounts
     },
-    get chatPhrases() {
+    get chatPhrases(): string[] {
       return self.chatConfig?.chatPhrases || AppStaticConfigData.chatConfig.chatPhrases
     },
-    get voiceMaxDuration() {
+    get voiceMaxDuration(): number {
       return self.chatConfig?.voiceMaxDuration || AppStaticConfigData.chatConfig.voiceMaxDuration
     },
-    get socialMedia() {
+    get socialMedia(): ObjectType[] {
       return self.socialMediaConfig
     }
   }))
   .actions((self) => ({
-    validateGameTableComponentsConfig: () => {
-      const newKey = Object.keys(AppStaticConfigData.gameTableComponentsConfig).find((key) => {
-        return self.gameTableComponentsConfig[key] === undefined
-      })
+    validateGameTableComponentsConfig: (): void => {
+      const newKey = Object.keys(AppStaticConfigData.gameTableComponentsConfig).find(
+        (key): boolean => self.gameTableComponentsConfig[key] === undefined
+      )
       if (newKey) {
         self.gameTableComponentsConfig = AppStaticConfigData.gameTableComponentsConfig
       }
     },
-    toggleRabbitCards: () => {
+    toggleRabbitCards: (): void => {
       self.rabbitCardsConfig = { ...self.rabbitCardsConfig, rabbitCardsEnabled: !self.rabbitCardsConfig.rabbitCardsEnabled }
     },
-    toggleBuyInPreferences: () => {
+    toggleBuyInPreferences: (): void => {
       self.gameSettingsConfig = { ...self.gameSettingsConfig, buyInPreferencesEnabled: !self.gameSettingsConfig.buyInPreferencesEnabled }
     },
-    toggleDefaultBuyIn: () => {
+    toggleDefaultBuyIn: (): void => {
       self.gameSettingsConfig = { ...self.gameSettingsConfig, defaultBuyinEnabled: !self.gameSettingsConfig.defaultBuyinEnabled }
     },
-    toggleAutoTopUp: () => {
+    toggleAutoTopUp: (): void => {
       self.gameSettingsConfig = { ...self.gameSettingsConfig, autoTopUpEnabled: !self.gameSettingsConfig.autoTopUpEnabled }
     },
-    toggleAllinOrFoldGame: () => {
+    toggleAllinOrFoldGame: (): void => {
       self.allinOrFoldGameConfig = {
         ...self.allinOrFoldGameConfig,
         allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled
       }
     },
-    toggleBiometrics: () => {
+    toggleBiometrics: (): void => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
         force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force
@@ -538,44 +537,44 @@ export const AppStaticConfigModel = types
         self.rootStore.BiometricsStore.toggleBiometrics(false, false)
       }
     },
-    toggleSuperHoldemGame: () => {
+    toggleSuperHoldemGame: (): void => {
       self.superHoldemGameConfig = { ...self.superHoldemGameConfig, superHoldemEnabled: !self.superHoldemGameConfig.superHoldemEnabled }
     },
-    toggleForceBiometrics: () => {
+    toggleForceBiometrics: (): void => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
         force: !self.biometricsConfig.force
       }
     },
-    setNgeEnv: (env: string) => {
+    setNgeEnv: (env: string): void => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
     }
   }))
   .actions((self) => ({
-    setAppTheme: (theme: AppTheme) => {
+    setAppTheme: (theme: AppTheme): void => {
       self.appTheme = theme
     },
-    toggleOptionsOpen: () => {
+    toggleOptionsOpen: (): void => {
       self.optionsOpen = !self.optionsOpen
     },
 
-    setDrawerStatus: (status: string) => {
+    setDrawerStatus: (status: string): void => {
       self.drawerStatus = status
     },
 
-    toggleEnableTutorial: () => {
+    toggleEnableTutorial: (): void => {
       self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
     },
 
-    togglePrivateGames: () => {
+    togglePrivateGames: (): void => {
       self.privateTableConfig = { ...self.privateTableConfig, ngePrivateGamesEnabled: !self.privateTableConfig.ngePrivateGamesEnabled }
     },
 
-    toggleNpsEnable: () => {
+    toggleNpsEnable: (): void => {
       self.specialSeriesConfig = { ...self.specialSeriesConfig, specialSeriesEnabled: !self.specialSeriesConfig.specialSeriesEnabled }
     },
 
-    toggleGameTableComponents: (componentName: string) => {
+    toggleGameTableComponents: (componentName: string): void => {
       self.gameTableComponentsConfig = {
         ...self.gameTableComponentsConfig,
         [componentName]: !self.gameTableComponentsConfig[componentName]
