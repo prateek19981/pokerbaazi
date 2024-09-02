@@ -2,9 +2,18 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ColorValue, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import Reanimated, { useAnimatedStyle, useSharedValue, interpolate, runOnJS } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue, interpolate, runOnJS, withTiming, Easing } from 'react-native-reanimated'
 
-import { CircularProgress, CustomFastText, CustomImage, CustomImageBackground, CustomLinearGradient, CustomTouchableOpacity, GradientText, ReanimatedCustomImage } from '@components'
+import {
+  CircularProgress,
+  CustomFastText,
+  CustomImage,
+  CustomImageBackground,
+  CustomLinearGradient,
+  CustomTouchableOpacity,
+  GradientText,
+  ReanimatedCustomImage
+} from '@components'
 import { AppHaptics, Device, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap, animateTiming } from '@utils'
 import { Logger, PubSubService, EVENT_CONSTANTS } from '@services'
 import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
@@ -46,27 +55,73 @@ const NUDGE_ANIMATION_TIMELINE = {
   INIT: 0,
   SHOW: 300,
   HIDE: 3700,
-  RESET: 4000
+  RESET: 4400
+}
+
+const LB_RANK_CHANGE_ANIMATION_TIMELINE = {
+  INIT: 0,
+  RANK_DISAPPEAR: 300,
+  STAR_DISAPPEAR: 400,
+  HIDE_PROGRESS_BAR: 500,
+  PODIUM_DISAPPEAR: 500,
+
+  GLOWING_BUTTON_SHOW: 800,
+  GLOWING_BUTTON_SCALE_UP: 1000,
+  SCALE_EMPTY_BACKGROUND: 1000,
+
+  ANIMATE_ARROWS_SCROLL_TO_FIRST: 1300,
+  ANIMATE_ARROWS_STOP_ON_FIRST: 1700,
+  ANIMATE_ARROWS_SCROLL_TO_LAST: 2400,
+  ANIMATE_ARROWS_STOP_TO_LAST: 2800,
+  ANIMATE_ARROWS_COMPLETE: 3000,
+
+  SCALE_DOWN_EMPTY_BACKGROUND: 3200,
+  GLOWING_BUTTON_SCALE_DOWN: 3200,
+
+  SHOW_RANK: 3300,
+  START_HIDING_RANK: 4500,
+  HIDE_RANK: 4600,
+  GLOWING_BUTTON_HIDE: 4700,
+
+  SHOW_PROGRESS_BAR: 4800,
+  STAR_APPEAR: 5000,
+  PODIUM_APPEAR: 5000,
+  RANK_APPEAR: 5200,
+  RESET: 5200,
+
+  HIDE_LB_BUTTON: 5400
 }
 
 const Nudge = ({ data, onAnimationComplete }) => {
-
   const { title, titleColor, subTitle, subTitleColor, subTitleGradient } = data
   const animatedNudgeValue = useSharedValue(0)
 
   const animatedNudgeStyle = useAnimatedStyle(() => {
     const titleLength = Math.max(title?.length || 0, 12)
-    const width = (Math.max((titleLength * 5), 50) + 32) * Device.tableScale
+    const width = (Math.max(titleLength * 5, 50) + 32) * Device.tableScale
     return {
-      width: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, width, width, 0]),
-      opacity: interpolate(animatedNudgeValue.value, [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0])
+      width: interpolate(
+        animatedNudgeValue.value,
+        [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET],
+        [0, width, width, 0]
+      ),
+      opacity: interpolate(
+        animatedNudgeValue.value,
+        [NUDGE_ANIMATION_TIMELINE.INIT, NUDGE_ANIMATION_TIMELINE.SHOW, NUDGE_ANIMATION_TIMELINE.HIDE, NUDGE_ANIMATION_TIMELINE.RESET],
+        [0, 1, 1, 0]
+      )
     }
   }, [])
 
   useEffect(() => {
     if (data) {
       animatedNudgeValue.value = NUDGE_ANIMATION_TIMELINE.INIT
-      animateTiming(animatedNudgeValue, NUDGE_ANIMATION_TIMELINE.RESET, {duration: NUDGE_ANIMATION_TIMELINE.RESET}, onAnimationComplete ? () => runOnJS(onAnimationComplete)() : undefined)
+      animateTiming(
+        animatedNudgeValue,
+        NUDGE_ANIMATION_TIMELINE.RESET,
+        { duration: NUDGE_ANIMATION_TIMELINE.RESET },
+        onAnimationComplete ? () => runOnJS(onAnimationComplete)() : undefined
+      )
     } else {
       animatedNudgeValue.value = NUDGE_ANIMATION_TIMELINE.INIT
     }
@@ -75,15 +130,25 @@ const Nudge = ({ data, onAnimationComplete }) => {
   return (
     <Reanimated.View style={[styles.NudgeContainer, animatedNudgeStyle]}>
       <CustomLinearGradient style={styles.TimeInnerContainer} colors={['#183848', '#0B0B0C']} useAngle={true} angle={90}>
-        {title ? <CustomFastText style={[styles.TimeText, titleColor ? { color: titleColor } : {}]} numberOfLines={1}>{title}</CustomFastText> : null}
+        {title
+          ? (
+            <CustomFastText style={[styles.TimeText, titleColor ? { color: titleColor } : {}]} numberOfLines={1}>
+              {title}
+            </CustomFastText>
+          )
+          : null}
         {subTitle
           ? (
             subTitleGradient
               ? (
-                <GradientText gradientColors={subTitleGradient} angle={-90} style={styles.WinnerRankText} numberOfLines={1}>{subTitle}</GradientText>
+                <GradientText gradientColors={subTitleGradient} angle={-90} style={styles.WinnerRankText} numberOfLines={1}>
+                  {subTitle}
+                </GradientText>
               )
               : (
-                <CustomFastText style={[styles.TimeTextSecondary, subTitleColor ? { color: subTitleColor } : {}]} numberOfLines={1}>{subTitle}</CustomFastText>
+                <CustomFastText style={[styles.TimeTextSecondary, subTitleColor ? { color: subTitleColor } : {}]} numberOfLines={1}>
+                  {subTitle}
+                </CustomFastText>
               )
           )
           : null}
@@ -100,14 +165,17 @@ const AVATAR_ANIMATION_TIMELINE = {
 }
 
 const Avatar = ({ data, onAnimationComplete }) => {
-
   const { activeAvatar, avatarImg, avatarExternalImage } = data?.avatarDetails || {}
   const winnerImage = activeAvatar === ACTIVE_AVATAR.INTERNAL ? getAvatarImage(getAvatarIcon(avatarImg)) : { uri: avatarExternalImage }
 
   const animatedWinnerAvatar = useSharedValue(0, true)
 
   const animatedWinnerAvatarStyle = useAnimatedStyle(() => {
-    const value = interpolate(animatedWinnerAvatar.value, [AVATAR_ANIMATION_TIMELINE.INIT, AVATAR_ANIMATION_TIMELINE.SHOW, AVATAR_ANIMATION_TIMELINE.HIDE, AVATAR_ANIMATION_TIMELINE.RESET], [0, 1, 1, 0])
+    const value = interpolate(
+      animatedWinnerAvatar.value,
+      [AVATAR_ANIMATION_TIMELINE.INIT, AVATAR_ANIMATION_TIMELINE.SHOW, AVATAR_ANIMATION_TIMELINE.HIDE, AVATAR_ANIMATION_TIMELINE.RESET],
+      [0, 1, 1, 0]
+    )
     return {
       transform: [{ scale: value }],
       opacity: value
@@ -117,7 +185,12 @@ const Avatar = ({ data, onAnimationComplete }) => {
   useEffect(() => {
     if (data) {
       animatedWinnerAvatar.value = AVATAR_ANIMATION_TIMELINE.INIT
-      animateTiming(animatedWinnerAvatar, AVATAR_ANIMATION_TIMELINE.RESET, {duration: AVATAR_ANIMATION_TIMELINE.RESET}, onAnimationComplete ? () => runOnJS(onAnimationComplete)() : undefined)
+      animateTiming(
+        animatedWinnerAvatar,
+        AVATAR_ANIMATION_TIMELINE.RESET,
+        { duration: AVATAR_ANIMATION_TIMELINE.RESET },
+        onAnimationComplete ? () => runOnJS(onAnimationComplete)() : undefined
+      )
     } else {
       animatedWinnerAvatar.value = AVATAR_ANIMATION_TIMELINE.INIT
     }
@@ -150,70 +223,105 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   const timeout = useRef<any>(null)
   const interval = useRef({ startTime: 0, endTime: 0, remainingTime: '', shouldAnimate: true })
 
-  const prevRankBackgroundScale = useSharedValue(1, true)
-  const currRankBackgroundScale = useSharedValue(0, true)
-  const translatePrevRankStar = useSharedValue(0, true)
-  const translateCurrRankStar = useSharedValue(1, true)
-  const translatePrevRankPodium = useSharedValue(0, true)
-  const translateCurrRankPodium = useSharedValue(1, true)
-  const scaleEmptyButton = useSharedValue(1, true)
-  const progressOpacity = useSharedValue(1, true)
-  const glowingButton = useSharedValue(0, true)
-  const downwardArrows = useSharedValue(0, true)
-  const upwardArrows = useSharedValue(0, true)
-  const updatedRank = useSharedValue(0, true)
+  const lbButtonAnimation = useSharedValue(0, true)
 
   const [remainingTimeLabel, setRemainingTimeLabel] = useState('')
   const [lbWinner, setLbWinner] = useState<LeaderboardUserType | null>(null)
   const [previousRankState, setPreviousRank] = useState<number>(0)
   const [nudgeData, setNudgeData] = useState<NudeType>(null)
 
-  const isRankDecreased = useMemo(() => !!(lbCurrentRank && previousRank.current && ((lbCurrentRank - previousRank.current) >= table.tableLbConfig.lbRankDelta)), [lbCurrentRank, previousRank.current])
+  const isRankDecreased = useMemo(
+    () => !!(lbCurrentRank && previousRank.current && lbCurrentRank - previousRank.current >= table.tableLbConfig.lbRankDelta),
+    [lbCurrentRank, previousRank.current]
+  )
 
-  const isRankIncreased = useMemo(() => !!(lbCurrentRank && previousRank.current && previousRank.current - lbCurrentRank >= table.tableLbConfig.lbRankDelta), [lbCurrentRank, previousRank.current])
+  const isRankIncreased = useMemo(
+    () => !!(lbCurrentRank && previousRank.current && previousRank.current - lbCurrentRank >= table.tableLbConfig.lbRankDelta),
+    [lbCurrentRank, previousRank.current]
+  )
 
   const progressRingColor = useMemo(() => {
+    Logger.log('TableLeaderboardButton:: Change Ring Color', lbCurrentRank, previousRankState, remainingTimeLabel, isRankIncreased, isRankDecreased)
 
     const inTopRanking = TOP_RANKS.includes(lbCurrentRank)
-    const inPlaidPlace = leaderboardData && lbCurrentRank <= leaderboardData?.paidPlaces && previousRank.current > leaderboardData?.paidPlaces
+    const inPlaidPlace =
+      leaderboardData && lbCurrentRank <= leaderboardData?.paidPlaces && previousRank.current > leaderboardData?.paidPlaces
 
     if (inPlaidPlace && !inTopRanking) {
+      Logger.log('TableLeaderboardButton:: Ring Color - White')
       return TEXT_COLORS.WHITE
     } else if (isRankIncreased) {
+      Logger.log('TableLeaderboardButton:: Ring Color - Green')
       return TEXT_COLORS.GREEN
     } else if (isRankDecreased) {
+      Logger.log('TableLeaderboardButton:: Ring Color - Red')
       return TEXT_COLORS.RED
     } else if (remainingTimeLabel === '15m') {
+      Logger.log('TableLeaderboardButton:: Ring Color - Orange')
       return TEXT_COLORS.ORANGE
     } else if (remainingTimeLabel === '5m') {
+      Logger.log('TableLeaderboardButton:: Ring Color - Timer - Red')
       return TEXT_COLORS.RED
     } else if (lbCurrentRank === 2) {
+      Logger.log('TableLeaderboardButton:: Ring Color - Silver')
       return TEXT_COLORS.SILVER
     } else if (lbCurrentRank === 3) {
+      Logger.log('TableLeaderboardButton:: Ring Color - Bronze')
       return TEXT_COLORS.BRONZE
     }
+    Logger.log('TableLeaderboardButton:: Ring Color - Default')
 
     return TEXT_COLORS.DEFAULT
-
   }, [lbCurrentRank, previousRankState, remainingTimeLabel, isRankIncreased, isRankDecreased])
 
   const animatedPrevRankBackground = useAnimatedStyle(() => ({
     transform: [
-      { scale: interpolate(prevRankBackgroundScale.value, [0, 1], [0, previousRankState > 3 ? 1 : 0]) },
-      { translateY: interpolate(prevRankBackgroundScale.value, [1, 0], [0, -5]) }
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_DISAPPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [previousRankState > 3 ? 1 : 0, 0, 0]
+        )
+      }
     ]
-  }))
+  })
+  )
 
   const animatedCurrRankBackground = useAnimatedStyle(() => ({
     transform: [
-      { scale: interpolate(currRankBackgroundScale.value, [0, 1], [0, lbCurrentRank > 3 ? 1 : 0]) },
-      { translateY: interpolate(currRankBackgroundScale.value, [1, 0], [0, -5]) }
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_APPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_APPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [0, 0, lbCurrentRank > 3 ? 1 : 0, lbCurrentRank > 3 ? 1 : 0]
+        )
+      }
     ]
-  }))
+  })
+  )
 
   const animatedPrevRankStar = useAnimatedStyle(() => {
     const defaultPrevRankValue = !previousRankState || previousRankState > 3 || previousRankState === 0
-    const size = interpolate(translatePrevRankStar.value, [0, 1], [defaultPrevRankValue ? 8 : 20, 0])
+
+    const size = interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_DISAPPEAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.STAR_DISAPPEAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [defaultPrevRankValue ? 8 : 20, defaultPrevRankValue ? 8 : 20, 0, 0]
+    )
     return {
       height: size,
       width: size,
@@ -223,7 +331,16 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const animatedCurrentRankStar = useAnimatedStyle(() => {
     const defaultCurrRankValue = !lbCurrentRank || lbCurrentRank > 3 || lbCurrentRank === 0
-    const size = interpolate(translateCurrRankStar.value, [0, 1], [defaultCurrRankValue ? 8 : 20, 0])
+    const size = interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SHOW_PROGRESS_BAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.STAR_APPEAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [0, 0, defaultCurrRankValue ? 8 : 20, defaultCurrRankValue ? 8 : 20]
+    )
     return {
       height: size,
       width: size,
@@ -232,59 +349,265 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
   })
 
   const animatedPrevRankLeaderboardIcon = useAnimatedStyle(() => ({
-    transform: [{ translateY: interpolate(translatePrevRankPodium.value, [0, 1], [0, 30]) }]
+    transform: [
+      {
+        translateY: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_DISAPPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_DISAPPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [0, 0, 30, 30]
+        )
+      }
+    ]
   }))
 
   const animatedCurrRankLeaderboardIcon = useAnimatedStyle(() => ({
-    transform: [{ translateY: interpolate(translateCurrRankPodium.value, [0, 1], [0, 30]) }]
+    transform: [
+      {
+        translateY: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SHOW_PROGRESS_BAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_APPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [30, 30, 0, 0]
+        )
+      }
+    ]
   }))
 
   const animatedEmptyButton = useAnimatedStyle(() => ({
-    transform: [{ scale: scaleEmptyButton.value }],
-    opacity: scaleEmptyButton.value
+    transform: [
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_UP,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_DOWN_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_LB_BUTTON
+          ],
+          [1, 1, 1.2, 1.2, 1, 1, 0]
+        )
+      }
+    ],
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_UP,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_DOWN_EMPTY_BACKGROUND,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_LB_BUTTON
+      ],
+      [1, 1, 1, 1, 1, 1, 0]
+    )
   }))
 
   const animatedLeaderBoardContainer = useAnimatedStyle(() => ({
-    transform: [{ scale: scaleEmptyButton.value }]
+    transform: [
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_UP,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_DOWN_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [1, 1, 1.2, 1.2, 1, 1]
+        )
+      }
+    ]
   }))
 
   const animatedGlowingButton = useAnimatedStyle(() => ({
-    transform: [{ scale: interpolate(glowingButton.value, [0, 1, 2], [1, 1, 1.2]) }],
-    opacity: interpolate(glowingButton.value, [0, 1, 2], [0, 1, 1])
+    transform: [
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_DISAPPEAR,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SHOW,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_UP,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_DOWN,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_RANK,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [1, 1, 1, 1.2, 1.2, 1, 1, 1]
+        )
+      }
+    ],
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_DISAPPEAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SHOW,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_UP,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_DOWN,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_RANK,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [0, 0, 1, 1, 1, 1, 1, 0]
+    )
   }))
 
-  const animatedProgressOpacity = useAnimatedStyle(() => ({ opacity: progressOpacity.value }))
+  const animatedProgressOpacity = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.STAR_DISAPPEAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_PROGRESS_BAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_HIDE,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SHOW_PROGRESS_BAR,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [1, 1, 0, 0, 1, 1]
+    )
+  }))
 
   const animatedUpwardArrows = useAnimatedStyle(() => ({
-    transform: [{
-      translateY: interpolate(
-        upwardArrows.value,
-        [0, 0.4, 0.8, 1],
-        [0, -UP_DOWN_ARROW_HEIGHT / 4, -UP_DOWN_ARROW_HEIGHT, -UP_DOWN_ARROW_HEIGHT * 1.3]
-      )
-    }],
-    opacity: 1
+    transform: [
+      {
+        translateY: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_FIRST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_ON_FIRST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_LAST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_TO_LAST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [
+            0,
+            0,
+            -UP_DOWN_ARROW_HEIGHT / 4.1,
+            -UP_DOWN_ARROW_HEIGHT / 4.1,
+            -UP_DOWN_ARROW_HEIGHT,
+            -UP_DOWN_ARROW_HEIGHT,
+            -UP_DOWN_ARROW_HEIGHT * 1.3,
+            -UP_DOWN_ARROW_HEIGHT * 1.3,
+            -UP_DOWN_ARROW_HEIGHT * 1.3
+          ]
+        )
+      }
+    ],
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_FIRST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_ON_FIRST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_LAST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_TO_LAST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [0, 1, 1, 1, 1, 1, 0]
+    )
   }))
 
   const animatedDownwardArrows = useAnimatedStyle(() => ({
     transform: [
       {
         translateY: interpolate(
-          downwardArrows.value,
-          [0, 0.4, 0.8, 1],
-          [0, TABLE_LEADERBOARD_BUTTON_SIZE * 1.1, UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.8, UP_DOWN_ARROW_HEIGHT * 1.4]
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_FIRST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_ON_FIRST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_LAST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_TO_LAST,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [
+            0,
+            0,
+            TABLE_LEADERBOARD_BUTTON_SIZE * 1.1,
+            TABLE_LEADERBOARD_BUTTON_SIZE * 1.1,
+            UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.7,
+            UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.8,
+            UP_DOWN_ARROW_HEIGHT * 1.4,
+            UP_DOWN_ARROW_HEIGHT * 1.4,
+            UP_DOWN_ARROW_HEIGHT * 1.4
+          ]
         )
       }
     ],
-    opacity: interpolate(downwardArrows.value, [0, 0.4, 0.8, 1], [0, 1, 1, 0])
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SCALE_EMPTY_BACKGROUND,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_FIRST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_ON_FIRST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_SCROLL_TO_LAST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_STOP_TO_LAST,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [0, 0, 1, 1, 1, 1, 0]
+    )
   }))
 
   const animatedRanking = useAnimatedStyle(() => ({
-    transform: [{ scale: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1]) }],
-    opacity: interpolate(updatedRank.value, [0, 0.3, 1], [0, 1, 1])
+    transform: [
+      {
+        scale: interpolate(
+          lbButtonAnimation.value,
+          [
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_DOWN,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.SHOW_RANK,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.START_HIDING_RANK,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_RANK,
+            LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+          ],
+          [0, 0, 1, 1, 0, 0]
+        )
+      }
+    ],
+    opacity: interpolate(
+      lbButtonAnimation.value,
+      [
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.INIT,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.GLOWING_BUTTON_SCALE_DOWN,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.SHOW_RANK,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.START_HIDING_RANK,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.HIDE_RANK,
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
+      ],
+      [0, 0, 1, 1, 0, 0]
+    )
   }))
 
-  const canRunAnimation = () => table.tableLbConfig.tableNudgeEnabled && (tableButtonAnimationTimestamp.current + table.tableLbConfig.tableNudgeInterval < Date.now())
+  const canRunAnimation = () => (
+    table.tableLbConfig.tableNudgeEnabled && tableButtonAnimationTimestamp.current + table.tableLbConfig.tableNudgeInterval < Date.now()
+  )
 
   const getCurrentRankImage = (rank: number) => {
     switch (rank) {
@@ -360,7 +683,8 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     Logger.log('TableLeaderboardButton::showTimeNudge')
     if (canRunAnimation() && interval.current.remainingTime) {
       sendShowingNudgeEvent(`TIME_LEFT_${interval.current.remainingTime.toUpperCase()}`)
-      const subTitleColor = remainingTimeLabel === '5m' ? TEXT_COLORS.RED : remainingTimeLabel === '15m' ? TEXT_COLORS.ORANGE : TEXT_COLORS.DEFAULT
+      const subTitleColor =
+        remainingTimeLabel === '5m' ? TEXT_COLORS.RED : remainingTimeLabel === '15m' ? TEXT_COLORS.ORANGE : TEXT_COLORS.DEFAULT
       updateNudgeData({
         title: 'Ends in',
         subTitle: `${interval.current.remainingTime.replace('m', ' mins')}`,
@@ -421,39 +745,25 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         subTitle: `₹${lbWinner.prize}`,
         subTitleGradient: ['rgba(255, 255, 204, 1)', 'rgba(226, 142, 0, 1)']
       })
-
-      animateTiming(scaleEmptyButton, 0, { duration: 300 })
-      animateTiming(prevRankBackgroundScale, 0, { duration: 300 })
-      animateTiming(progressOpacity, 0, { duration: 100 })
-      animateTiming(currRankBackgroundScale, 0, { duration: 300 })
-
-      animateTiming(scaleEmptyButton, 1, { duration: 300, delay: 3500 })
-      animateTiming(progressOpacity, 1, { duration: 200, delay: 4000 })
     } else {
       table.setLbCurrentRank(0)
     }
   }
 
   const animateLeaderboardButton = async () => {
-
-    prevRankBackgroundScale.value = 1
-    currRankBackgroundScale.value = 0
-    scaleEmptyButton.value = 1
-    progressOpacity.value = 1
-    glowingButton.value = 0
-    upwardArrows.value = 0
-    downwardArrows.value = 0
-    updatedRank.value = 0
-    translatePrevRankStar.value = 0
-    translatePrevRankPodium.value = 0
-    translateCurrRankStar.value = 1
-    translateCurrRankPodium.value = 1
+    lbButtonAnimation.value = 0
 
     const showChangeInRankAnimation = previousRank.current && lbCurrentRank && (isRankIncreased || isRankDecreased)
-    const inPlaidPlace = leaderboardData && lbCurrentRank && lbCurrentRank <= leaderboardData?.paidPlaces && (!previousRank.current || previousRank.current > leaderboardData?.paidPlaces)
+    const inPlaidPlace =
+      leaderboardData &&
+      lbCurrentRank &&
+      lbCurrentRank <= leaderboardData?.paidPlaces &&
+      (!previousRank.current || previousRank.current > leaderboardData?.paidPlaces)
     const inTopRanking = TOP_RANKS.includes(lbCurrentRank)
 
-    Logger.log(`TableLeaderboardButton::animateLeaderboardButton - inTopRanking: ${inTopRanking}, inPlaidPlace:${inPlaidPlace} showChangeInRankAnimation: ${showChangeInRankAnimation}, lbCurrentRank:${lbCurrentRank}, previousRank: ${previousRank.current}, paidPlaces: ${leaderboardData?.paidPlaces}`)
+    Logger.log(
+      `TableLeaderboardButton::animateLeaderboardButton - inTopRanking: ${inTopRanking}, inPlaidPlace:${inPlaidPlace} showChangeInRankAnimation: ${showChangeInRankAnimation}, lbCurrentRank:${lbCurrentRank}, previousRank: ${previousRank.current}, paidPlaces: ${leaderboardData?.paidPlaces}`
+    )
     const checkButtonAnimationTiming = canRunAnimation()
 
     if (checkButtonAnimationTiming) {
@@ -469,52 +779,21 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     if (showChangeInRankAnimation && checkButtonAnimationTiming && !inPlaidPlace) {
       sendChangeInRankEvent(TRACK_EVENTS.LEADERBOARD_RANK_CHANGE)
 
-      await animateTiming(prevRankBackgroundScale, 0, { duration: 300 })
-      animateTiming(translatePrevRankStar, 1, { duration: 300, delay: 150 })
-      animateTiming(translatePrevRankPodium, 1, { duration: 300, delay: 150 })
-      await animateTiming(progressOpacity, 0, { duration: 200, delay: 100 })
-      animateTiming(glowingButton, 1, { duration: 200 })
-      animateTiming(glowingButton, 2, { duration: 300, delay: 100 })
-      animateTiming(scaleEmptyButton, 1.2, { duration: 400, delay: 400 })
-
-      if (isRankIncreased) {
-        await animateTiming(upwardArrows, 0.4, { duration: 600 })
-        await animateTiming(upwardArrows, 0.8, { duration: 600 })
-        animateTiming(upwardArrows, 1, { duration: 600, delay: 600 })
-        animateTiming(upwardArrows, 0, { duration: 0, delay: 600 })
-
-      } else if (isRankDecreased) {
-        await animateTiming(downwardArrows, 0.4, { duration: 700 })
-        await animateTiming(downwardArrows, 0.8, { duration: 700 })
-        animateTiming(downwardArrows, 1, { duration: 600, delay: 600 })
-        animateTiming(downwardArrows, 0, { duration: 0, delay: 600 })
-
-      }
-      animateTiming(scaleEmptyButton, 1, { duration: 300, delay: 1000 })
-      animateTiming(glowingButton, 1, { duration: 400, delay: 950 })
-      await animateTiming(updatedRank, 1, { duration: 2000, delay: 200 })
-      animateTiming(updatedRank, 0, { duration: 100, delay: 100 })
-      await animateTiming(glowingButton, 0, { duration: 250, delay: 100 })
-      animateTiming(progressOpacity, 1, { duration: 200, delay: 300 })
-      animateTiming(translateCurrRankStar, 0, { duration: 300, delay: 10 })
-      await animateTiming(translateCurrRankPodium, 0, { duration: 300, delay: 10 })
-      await animateTiming(currRankBackgroundScale, 1, { duration: 200, delay: 150 })
-
-    } else if (!previousRank.current && !lbCurrentRank) {
-      resetData()
-      await animateTiming(prevRankBackgroundScale, 0, { duration: 300 })
-      await animateTiming(currRankBackgroundScale, 0, { duration: 300 })
-
+      lbButtonAnimation.value = withTiming(
+        LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET,
+        { duration: LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET, easing: Easing.linear },
+        () => {
+          runOnJS(resetData)()
+        }
+      )
     } else {
       resetData()
-      translatePrevRankStar.value = 1
-      translateCurrRankStar.value = 0
-      prevRankBackgroundScale.value = 0
-      currRankBackgroundScale.value = 1
+      animateTiming(lbButtonAnimation, LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_DISAPPEAR, { duration: 0 })
+      animateTiming(lbButtonAnimation, LB_RANK_CHANGE_ANIMATION_TIMELINE.RANK_APPEAR, { duration: 0 })
 
       if (TOP_RANKS.includes(lbCurrentRank) || TOP_RANKS.includes(previousRank.current)) {
-        translatePrevRankPodium.value = 1
-        translateCurrRankPodium.value = 0
+        animateTiming(lbButtonAnimation, LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_DISAPPEAR, { duration: 0 })
+        animateTiming(lbButtonAnimation, LB_RANK_CHANGE_ANIMATION_TIMELINE.PODIUM_APPEAR, { duration: 0 })
       }
     }
   }
@@ -556,7 +835,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         if (progress && progress > 0 && progress < 100) circleRef.current?.animate(progress)
 
         if (!progress || progress >= 100) syncTableLeaderboards()
-
       } catch (error) {
         ErrorHandler.log(`TableLeaderBoardButton::updateLeaderBoardStatus - error: ${error}`)
       }
@@ -565,7 +843,11 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
 
     const remainingTime = Math.max(interval.current.endTime - Date.now(), 0)
-    const timeoutDuration = leaderboardData?.leaderboardId ? (remainingTime > 60000 ? 60000 : remainingTime + Math.round(Math.random() * 5000)) : 30000
+    const timeoutDuration = leaderboardData?.leaderboardId
+      ? remainingTime > 60000
+        ? 60000
+        : remainingTime + Math.round(Math.random() * 5000)
+      : 30000
     timeout.current = setTimeout(updateLeaderBoardStatus, timeoutDuration)
   }
 
@@ -628,7 +910,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     updateLeaderBoardStatus()
 
     return () => clearTimeout(timeout.current)
-
   }, [leaderboardData?.leaderboardId])
 
   useEffect(() => {
@@ -654,7 +935,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         })
       }
     }
-
   }, [lbWinnerData])
 
   useEffect(() => {
@@ -692,12 +972,14 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         )
         : null}
 
-      {(isRankIncreased || isRankDecreased)
+      {isRankIncreased || isRankDecreased
         ? (
           <Reanimated.View style={[styles.LeaderboardGlowingContainer, animatedGlowingButton]}>
             <CustomImage
               style={styles.RankGlowImage}
-              source={images[isRankIncreased ? 'image_table_leaderboard_rank_increase_button' : 'image_table_leaderboard_rank_decreased_button']}
+              source={
+                images[isRankIncreased ? 'image_table_leaderboard_rank_increase_button' : 'image_table_leaderboard_rank_decreased_button']
+              }
               resizeMode={'contain'}
             />
           </Reanimated.View>
@@ -715,9 +997,14 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
           <Reanimated.Text style={[styles.UpdatedRank, animatedRanking]}>{lbCurrentRank}</Reanimated.Text>
 
-          {(isRankIncreased || isRankDecreased)
+          {isRankIncreased || isRankDecreased
             ? (
-              <Reanimated.View style={[isRankIncreased ? styles.UpwardArrows : styles.DownwardArrows, isRankIncreased ? animatedUpwardArrows : animatedDownwardArrows]}>
+              <Reanimated.View
+                style={[
+                  isRankIncreased ? styles.UpwardArrows : styles.DownwardArrows,
+                  isRankIncreased ? animatedUpwardArrows : animatedDownwardArrows
+                ]}
+              >
                 <CustomImage
                   style={styles.UpDownArrows}
                   source={images[isRankIncreased ? 'image_table_leaderboard_rank_increased' : 'image_table_leaderboard_rank_decreased']}
@@ -727,8 +1014,14 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
             )
             : null}
         </View>
-        <ReanimatedCustomImage source={images[getCurrentRankImage(previousRank.current).rankImageName]} style={[styles.StarImage, animatedPrevRankStar]} />
-        <ReanimatedCustomImage source={images[getCurrentRankImage(lbCurrentRank).rankImageName]} style={[styles.StarImage, animatedCurrentRankStar]} />
+        <ReanimatedCustomImage
+          source={images[getCurrentRankImage(previousRank.current).rankImageName]}
+          style={[styles.StarImage, animatedPrevRankStar]}
+        />
+        <ReanimatedCustomImage
+          source={images[getCurrentRankImage(lbCurrentRank).rankImageName]}
+          style={[styles.StarImage, animatedCurrentRankStar]}
+        />
       </Reanimated.View>
 
       {previousRankState
@@ -751,10 +1044,9 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         )
         : null}
 
-      {lbWinner && nudgeData ? <Avatar data={lbWinner} onAnimationComplete={onWinnerAnimationComplete}/> : null}
+      {lbWinner && nudgeData ? <Avatar data={lbWinner} onAnimationComplete={onWinnerAnimationComplete} /> : null}
 
-      {nudgeData ? <Nudge data={nudgeData} onAnimationComplete={onNudgeAnimationComplete}/> : null}
-
+      {nudgeData ? <Nudge data={nudgeData} onAnimationComplete={onNudgeAnimationComplete} /> : null}
     </CustomTouchableOpacity>
   )
 })
