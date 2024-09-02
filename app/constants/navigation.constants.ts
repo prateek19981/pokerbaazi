@@ -322,7 +322,7 @@ export const SPLASH_HAND_SECTION_TABS = {
 }
 
 export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TAB_NAME[POKER_TV_TABS.learn.name], POKER_TV_TAB_NAME[POKER_TV_TABS.pokerTv.name],
+  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots',  POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary',
   'Referral', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY
