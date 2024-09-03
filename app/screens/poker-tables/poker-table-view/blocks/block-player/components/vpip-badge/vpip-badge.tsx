@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { styles } from './vpip-badge.styles'
-import { CustomFastText } from '@components'
+import { CustomFastText, CustomView } from '@components'
 
 export interface VpipBadgeRef {
-  show: (value: string)=> void
-  hide: ()=> void
+  show: (value: string) => void
+  hide: () => void
   setIsBlackout: (value: boolean) => void
 }
 
@@ -33,7 +33,11 @@ const VpipBadgeComponent = forwardRef((props: VpipBadgeProps, ref: Ref<VpipBadge
     return null
   }
 
-  return <CustomFastText style={[styles.VPIPText, isBlackout && styles.VPIPTextBlackout]}>{value}</CustomFastText>
+  return (
+    <CustomView style={[styles.VPIPContainer, isBlackout && styles.VPIPContainerBlackout]}>
+      <CustomFastText style={[styles.VPIPText, isBlackout && styles.VPIPTextBlackout]}>{value}</CustomFastText>
+    </CustomView>
+  )
 })
 
 export const VpipBadge = memo(VpipBadgeComponent)
