@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   NotStartedContainer: {
     minHeight: 88,
     zIndex: 3,
-    width: Device.screenWidth - 76 - 20,
+    width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.blue1C3,
     borderColor: colors.palette.blue477,
@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
   InProgressContainer: {
     minHeight: 88,
     zIndex: 3,
-    width: Device.screenWidth - 76 - 20,
+    width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.purple4C2,
     borderColor: colors.palette.purple935,
@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
   CompletedContainer: {
     minHeight: 88,
     zIndex: 3,
-    width: Device.screenWidth - 76 - 20,
+    width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.green2E6,
     borderColor: colors.palette.green5AA,
