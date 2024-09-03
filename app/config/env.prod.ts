@@ -32,7 +32,7 @@ export const coreEnv = {
   REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-prod',
 
   // Responsible Gaming Url
-  RESPONSIBLE_GAMING_URL: "https://www.pokerbaazi.com/responsible-gaming",
+  RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
 
   // Juspay configuration
   JUSPAY_CONFIG: {
@@ -105,11 +105,15 @@ export const coreEnv = {
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
   },
 
-  POKER_SHOTS_URL: "https://psf.pokerbaazi.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
+  POKER_SHOTS_URL: 'https://psf.pokerbaazi.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__',
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://nxtgenapi.pokerbaazi.com/promotion/v1/leaderboard/pusher/auth'
+  },
+
+  CENTRIFUGE_CONFIG: {
+    AUTH_ENDPOINT: 'wss://centrifugo.pokerbaazi.com/connection/websocket'
   },
 
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config',
@@ -120,7 +124,7 @@ export const coreEnv = {
   GOOGLE_WEB_CLIENT_ID: '845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.pokerbaazi.com/config',
 
-  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com",
+  POKER_PUZZLE_BASE_URL: 'https://gamerush.managemytestbox.com',
 
   // Private Table API
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.pokerbaazi.com/',

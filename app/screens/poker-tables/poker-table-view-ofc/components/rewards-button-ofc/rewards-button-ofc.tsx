@@ -94,6 +94,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
   const activeCategories = useRef(null)
   const circleRef = useRef(null)
   const progress = useRef(0)
+  const [isFetchedOfcTableCategory, setIsFetchedOfcTableCategory] = useState(false)
 
   const { currentCoins, ofcRewardsStatus } = store.MissionsStore
 
@@ -109,7 +110,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
   }).current
 
   const handleOpenOfcRules = useCallback(async () => {
-    const ofcTableCategory: string = await getOfcTableCategory(table.c?.gameState?.pointValue || 0)
+    const ofcTableCategory: string = await getOfcTableCategory(table.pointValue || 0)
     trackEventCleverTap(TRACK_EVENTS.TABLE_OFP_REWARDS_CLICKED, store.AuthStore, {
       current_coins: currentCoins,
       points: table.c?.gameState?.pointValue,
@@ -135,9 +136,8 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
     await animateTiming(buttonScale, 1, { duration: 700 })
   }
 
-  const buttonStyle = useAnimatedStyle(() => {
-    return { transform: [{ scale: buttonScale.value }] }
-  }, [])
+  const buttonStyle = useAnimatedStyle(() =>
+    ({ transform: [{ scale: buttonScale.value }] }), [])
 
   const textContainerStyle = useAnimatedStyle(() => {
     const opacity = interpolate(textContainerWidth.value, [0, 1], [0, 1])
@@ -178,7 +178,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
   }).current
 
   const show = useCallback(async (response: OFCRewardResponse[]) => {
-    const ofcTableCategory: string = await getOfcTableCategory(table.c?.gameState?.pointValue || 0)
+    const ofcTableCategory: string = await getOfcTableCategory(table.pointValue || 0)
 
     if (!ofcTableCategory) return
 
@@ -242,11 +242,13 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
   }, [table])
 
   useEffect(() => {
-    const data = Object.values(ofcRewardsStatus)
-    if (data.length) {
-      show(Object.values(ofcRewardsStatus))
+    if (isFetchedOfcTableCategory) {
+      const data = Object.values(ofcRewardsStatus)
+      if (data.length) {
+        show(Object.values(ofcRewardsStatus))
+      }
     }
-  }, [ofcRewardsStatus])
+  }, [ofcRewardsStatus, isFetchedOfcTableCategory])
 
   useEffect(() => {
     (async () => {
@@ -255,6 +257,7 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
         if (ofcTableCategory) {
           setOfcRewardVisible(true)
         }
+        setIsFetchedOfcTableCategory(true)
       }
     })()
 

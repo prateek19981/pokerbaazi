@@ -1,22 +1,32 @@
 import { Pusher, PusherAuthorizerResult, PusherEvent } from '@pusher/pusher-websocket-react-native'
 import { config } from '@config'
-import { ErrorHandler, Logger } from '@services'
+import { EVENT_SERVICES, ErrorHandler, Logger } from '@services'
 import { Device } from '@utils'
 import { getDecodedToken } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { StoreRef } from '@models'
 
-export const CONNECTION_STATES = {
+const CONNECTION_STATES = {
   CONNECTED: 'CONNECTED',
   CONNECTING: 'CONNECTING',
   RECONNECTING: 'RECONNECTING'
 }
 
+export enum PUSHER_PREFIX {
+  CHANNEL_PREFIX = 'private-',
+  CLIENT_EVENT_PREFIX = 'client-'
+}
+
 const PUSHER = Pusher.getInstance()
 const eventCallbacks: PubSubEventCallbackType[] = []
+const sendEventsQueue: { eventName: string; payload: any }[] = []
 
 export const PusherService = {
   pusher: PUSHER,
   eventCallbacks,
+  sendEventsQueue,
   getChannel: PUSHER.getChannel,
+  subscribeChannelPromise: null,
+  subscribeChannelPromiseResolved: false,
 
   connect: async () => {
     try {
@@ -29,7 +39,7 @@ export const PusherService = {
         })
         await PUSHER.connect()
       } else {
-        ErrorHandler.addBreadcrumb(`PUSHER::connect - Already Connected`)
+        ErrorHandler.addBreadcrumb('PUSHER::connect - Already Connected')
       }
     } catch (error) {
       ErrorHandler.addBreadcrumb(`PUSHER::connect - error: ${String(error)}`)
@@ -63,10 +73,15 @@ export const PusherService = {
   },
 
   eventHandler: (event: ObjectType) => {
-    Logger.log(`PUSHER::eventHandler - event: ${JSON.stringify(event)}`, )
-    if(event?.data) {
+    Logger.log(`PUSHER::eventHandler - event: ${JSON.stringify(event)}` )
+    if (event?.data) {
       try {
         const { channelName, eventName } = event
+        const eventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.eventServiceMapping || {}
+        const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
+        if (eventServiceMapping[eventName] === EVENT_SERVICES.centrifuge || publicEventServiceMapping[eventName] === EVENT_SERVICES.centrifuge) {
+          return
+        }
         const eventData = typeof event.data === 'string' ? JSON.parse(event.data) : event.data
         Logger.log(`PUSHER::eventHandler - channelName: ${channelName}, eventName: ${eventName}`)
         eventCallbacks.forEach((callback: PubSubEventCallbackType) => callback(channelName, eventName, eventData))
@@ -77,6 +92,7 @@ export const PusherService = {
   },
 
   subscribeEvents: (callback: FunctionType) => {
+    PusherService.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${StoreRef.store.AuthStore.userId}`)
     if (eventCallbacks.find((cb: FunctionType) => cb === callback)) {
       Logger.log(`PUSHER::subscribeEvent - Event already exists, eventCallbacks: ${eventCallbacks.length}`)
     } else {
@@ -87,13 +103,13 @@ export const PusherService = {
 
   unsubscribeEvents: (callback: FunctionType) => {
     const index = eventCallbacks.indexOf(callback)
-    if(index > -1) {
+    if (index > -1) {
       eventCallbacks.splice(index, 1)
     }
     Logger.log(`PUSHER::unsubscribeEvent - eventCallbacks: ${eventCallbacks.length}`)
   },
 
-  subscribeChannel: async (channelName: string) : Promise<boolean> => {
+  subscribeChannel: async (channelName: string): Promise<boolean> => {
     await PusherService.connect()
     return new Promise((resolve) => {
       try {
@@ -107,6 +123,9 @@ export const PusherService = {
             },
             onSubscriptionSucceeded: () => {
               Logger.log(`PUSHER::onSubscriptionSucceeded - channelName: ${channelName}`)
+              PusherService.sendEventsQueue.forEach(({ eventName, payload }) => {
+                PusherService.sendEvent(eventName, payload)
+              })
               resolve(true)
             },
             onEvent: PusherService.eventHandler
@@ -121,7 +140,7 @@ export const PusherService = {
     })
   },
 
-  unsubscribeChannel: async (channelName: string) => {
+  unsubscribeChannel: async (channelName) => {
     try {
       Logger.log(`PUSHER::unsubscribeChannel - channelName: ${channelName}`)
       if (PUSHER.getChannel(channelName)) {
@@ -135,25 +154,31 @@ export const PusherService = {
     }
   },
 
-  sendEvent: async (channelName: string, event: string, payload: any = {}) => {
+  sendEvent: async (eventName: string, payload: any = {}) => {
+    const channelName = `${PUSHER_PREFIX.CHANNEL_PREFIX}${StoreRef.store.AuthStore.userId}`
+    const event = `${PUSHER_PREFIX.CLIENT_EVENT_PREFIX}${eventName}`
     try {
       if (PUSHER.channels?.get(channelName)) {
         Logger.log(`PUSHER::sendEvent - channelName: ${channelName}, event: ${event}, payload: ${JSON.stringify(payload)}`)
         await PUSHER.getChannel(channelName)?.trigger(new PusherEvent({ channelName, eventName: event, data: JSON.stringify(payload) }))
       } else {
         Logger.log(`PUSHER::sendEvent - Channel not active, channelName: ${channelName}`)
+        if (PusherService.sendEventsQueue.findIndex(item => item.eventName === eventName) === -1) {
+          PusherService.sendEventsQueue.push({ eventName, payload })
+        }
       }
     } catch (error) {
       ErrorHandler.log(`PUSHER::sendEvent - error: ${error}, channelName: ${channelName}, event: ${event} payload: ${JSON.stringify(payload)}`)
     }
   },
 
-  unsubscribeAllChannels : () => {
-    new Map(PUSHER.channels).forEach((channel) => PUSHER.unsubscribe({ channelName: channel.channelName }));
+  unsubscribeAllChannels: () => {
+    new Map(PUSHER.channels).forEach((channel) => PUSHER.unsubscribe({ channelName: channel.channelName }))
+    PusherService.sendEventsQueue = []
   },
 
   disconnect: async () => {
-    Logger.log(`PUSHER::disconnect`)
+    Logger.log('PUSHER::disconnect')
     try {
       if (PUSHER.connectionState === CONNECTION_STATES.CONNECTED) {
         eventCallbacks.length = 0

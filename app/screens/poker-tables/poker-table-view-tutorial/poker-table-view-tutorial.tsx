@@ -121,7 +121,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
         // (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
         (!table.isReady) ||
         (table.isAnimationShiftSeats && event !== 'table-player-show') ||
-        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
+        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === 'table-zoom-players-show' || event === 'table-hide-finding-opponents'))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -170,7 +170,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
     table.setPointsReady(true)
 
-    Logger.log(`PokerTableViewTutorial - MOUNT`)
+    Logger.log('PokerTableViewTutorial - MOUNT')
 
     const disposer1 = autorun(() => {
 
@@ -207,9 +207,6 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
           Logger.log(`PokerTableViewTutorial - 03 - Everything's ready, roomId:  ${table.roomId}`)
 
           table.setHideBlocker(true)
-
-          const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
-          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
 
           if (store.PokerTables.isJoinSimilarInProgress) {
 
@@ -317,7 +314,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
     return () => {
 
-      Logger.log(`PokerTableViewTutorial - UNMOUNT`)
+      Logger.log('PokerTableViewTutorial - UNMOUNT')
       appStateListener?.remove()
 
       // Dispose autorun listeners
@@ -370,7 +367,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
       <CustomImage
         ref={(ref) => { sharedComponents.background.current[roomId] = ref }}
-        source={tableBackgrounds['classic']}
+        source={tableBackgrounds.classic}
         style={StyleSheet.absoluteFill}
       />
 
@@ -383,7 +380,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
         <CustomImage
           ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
-          source={tableDesks['classic']}
+          source={tableDesks.classic}
           style={styles.TableBackground}
           contentFit={'contain'}
         />

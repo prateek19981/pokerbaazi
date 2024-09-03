@@ -1,5 +1,5 @@
-const QA_SERVER : 'qa' | 'qa2' | 'qaofc' = 'qa'
-const OFC_SERVER : 'qa' | 'qa2' | 'qaofc' = 'qaofc'
+const QA_SERVER: 'qa' | 'qa2' | 'qaofc' = 'qa'
+const OFC_SERVER: 'qa' | 'qa2' | 'qaofc' = 'qaofc'
 
 export const coreEnv = {
 
@@ -119,11 +119,15 @@ export const coreEnv = {
   },
 
   // M-SITE PAGES
-  POKER_SHOTS_URL: "https://pokershots-ui-pb-qa.alphabetabox.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
+  POKER_SHOTS_URL: 'https://pokershots-ui-pb-qa.alphabetabox.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__',
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://nxtgenapiqa.alphabetabox.com/promotion/v1/leaderboard/pusher/auth'
+  },
+
+  CENTRIFUGE_CONFIG: {
+    AUTH_ENDPOINT: 'wss://centrifugo.alphabetabox.com/connection/websocket'
   },
 
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
@@ -134,7 +138,7 @@ export const coreEnv = {
   GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
-  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com",
+  POKER_PUZZLE_BASE_URL: 'https://gamerush.managemytestbox.com',
 
   // Private Table API
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.alphabetabox.com/',

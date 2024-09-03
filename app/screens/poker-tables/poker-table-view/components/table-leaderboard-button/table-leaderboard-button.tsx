@@ -6,7 +6,7 @@ import Reanimated, { useAnimatedStyle, useSharedValue, interpolate, runOnJS } fr
 
 import { CircularProgress, CustomFastText, CustomImage, CustomImageBackground, CustomLinearGradient, CustomTouchableOpacity, GradientText, ReanimatedCustomImage } from '@components'
 import { AppHaptics, Device, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap, animateTiming } from '@utils'
-import { Logger, PubSubService, PUSHER_EVENT_CONSTANTS } from '@services'
+import { Logger, PubSubService, EVENT_CONSTANTS } from '@services'
 import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
 import { ACTIVE_AVATAR, LEADERBOARD_TABS } from '@constants'
 import { PokerTableType, useStores } from '@models'
@@ -523,10 +523,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     Logger.log('TableLeaderboardButton::syncTableLeaderboards')
     try {
       circleRef.current?.animate(0.1)
-      const isSubscribed = await PubSubService.subscribePrivateChannel(userId)
-      if (isSubscribed) {
-        PubSubService.sendEvent(store.AuthStore.userId, PUSHER_EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
-      }
+      PubSubService.sendEvent(EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
     } catch (error) {
       Logger.log(error)
     }

@@ -1,13 +1,14 @@
-import { PusherService } from '@services'
+import { StoreRef } from '@models'
+import { CentrifugeService, PUSHER_PREFIX, PusherService } from '@services'
 
 export interface IPubSubService {
   connect: () => void
 
-  subscribePrivateChannel: (channelName: string) => Promise<boolean>
-  subscribePublicChannel: (channelName: string) => Promise<boolean>
+  subscribePrivateChannel: () => Promise<boolean>
+  subscribePublicChannel: (channelName: string) => void
   subscribeEvents: (callback: PubSubEventCallbackType) => void
 
-  sendEvent: (channelName: string, eventName: string, payload?: any) => void
+  sendEvent: (eventName: string, payload?: any) => void
 
   unsubscribeEvents: (callback: PubSubEventCallbackType) => void
   unsubscribePrivateChannel: (channelName: string) => void
@@ -18,7 +19,7 @@ export interface IPubSubService {
 }
 
 // SERVICE CONSTANTS
-export enum PUSHER_EVENT_CONSTANTS {
+export enum EVENT_CONSTANTS {
   CURRENT_LEADERBOARD_RANK = 'current_leaderboard_rank_v2',
   JOIN_TABLE = 'join_table',
   ALL_ACTIVE_LB_DATA = 'all_active_lb_data',
@@ -33,32 +34,83 @@ export enum PUSHER_EVENT_CONSTANTS {
   CURRENT_OFC_STATS = 'current_ofc_stats'
 }
 
-export enum PUSHER_PREFIX {
-  CHANNEL_PREFIX = 'private-',
-  CLIENT_EVENT_PREFIX = 'client-'
+export enum EVENT_SERVICES {
+  pusher = 'pusher',
+  centrifuge = 'centrifuge'
+}
+
+// SERVICE CONSTANTS
+export const EVENT_SERVICE_MAPPING = {
+  'current_leaderboard_rank': 'centrifuge',
+  'join_table': 'centrifuge',
+  'all_active_lb_data': 'centrifuge',
+  'current_leaderboard_stats': 'centrifuge',
+  'my_mission_earned_coins': 'pusher',
+  'user_mission_progress': 'pusher',
+  'user-mission-assigned-task': 'pusher',
+  'all-user-mission-info': 'pusher',
+  'join_table_ofc': 'pusher',
+  'current_ofc_stats': 'pusher'
 }
 
 export const PUSHER_PUBLIC_LB_CHANNEL = 'public-poker-app'
 
 const service = PusherService
+const primaryService = PusherService
+const secondaryService = CentrifugeService
+
+const getActiveServices = () => {
+  const activeServices = []
+  const isPusherEnabled = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.isPusherEnabled
+  const isCentrifugeEnabled = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.isCentrifugeEnabled
+  if (isPusherEnabled) {
+    activeServices.push(primaryService)
+  }
+  if (isCentrifugeEnabled) {
+    activeServices.push(secondaryService)
+  }
+  return activeServices
+}
+
+const getService = (eventName) => {
+  const eventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.eventServiceMapping || {}
+  return eventServiceMapping[eventName] === EVENT_SERVICES.centrifuge ? secondaryService : primaryService
+}
 
 // Service Implementation
 export const PubSubService: IPubSubService = {
 
   connect: async () => {
-    await service.connect()
+    const activeServices = getActiveServices()
+    activeServices.forEach((service) => {
+      service.connect()
+    })
   },
 
-  subscribePrivateChannel: async (userId: string) => {
-    return await service.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`)
+  subscribePrivateChannel: async () => {
+    const isPusherEnabled = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.isPusherEnabled
+    if (isPusherEnabled) {
+      return await service.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${StoreRef.store.AuthStore.userId}`)
+    }
+    return true
   },
 
   subscribePublicChannel: async (channelName: string) => {
-    return await service.subscribeChannel(channelName)
+    const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
+    const isPusherEnabledForPublicChannel = Object.values(publicEventServiceMapping).indexOf('pusher') !== -1
+    if (isPusherEnabledForPublicChannel) {
+      primaryService.subscribeChannel(channelName)
+    } else {
+      secondaryService.subscribeChannel(channelName)
+    }
+
   },
 
   subscribeEvents: (callback: PubSubEventCallbackType) => {
-    service.subscribeEvents(callback)
+    const activeServices = getActiveServices()
+    activeServices.forEach((service) => {
+      service.subscribeEvents(callback)
+    })
   },
 
   unsubscribePrivateChannel: async (userId: string) => {
@@ -66,19 +118,50 @@ export const PubSubService: IPubSubService = {
   },
 
   unsubscribePublicChannel: async (channelName: string) => {
-    await service.unsubscribeChannel(channelName)
+    const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
+    const isPusherEnabledForPublicChannel = Object.values(publicEventServiceMapping).indexOf('pusher') !== -1
+    if (isPusherEnabledForPublicChannel) {
+      primaryService.unsubscribeChannel(channelName)
+    } else {
+      secondaryService.unsubscribeChannel(channelName)
+    }
   },
 
   unsubscribeEvents: (callback: PubSubEventCallbackType) => {
     service.unsubscribeEvents(callback)
   },
 
-  sendEvent: async (userId: string, eventName: string, payload: any = {}) => {
-    await service.sendEvent(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, `${PUSHER_PREFIX.CLIENT_EVENT_PREFIX}${eventName}`, payload)
+  unsubscribeAllChannels: async() => {
+    const activeServices = getActiveServices()
+    activeServices.forEach((service) => {
+      service.unsubscribeAllChannels()
+    })
   },
 
-  unsubscribeAllChannels: async() => {
-    service.unsubscribeAllChannels()
+  disconnect: async() => {
+    const activeServices = getActiveServices()
+    activeServices.forEach((service) => {
+      service.disconnect()
+    })
   },
+
+  unsubscribeChannel: async () => {
+    const activeServices = getActiveServices()
+    activeServices.forEach((service) => {
+      service.unsubscribeChannel()
+    })
+  },
+
+  subscribeChannel: async () => {
+    const activeServices = getActiveServices()
+    activeServices.forEach(async (service) => {
+      await service.subscribeChannel()
+    })
+  },
+
+  sendEvent: async (eventName: string, payload: any = {}) => {
+    const service = getService(eventName)
+    await service.sendEvent(eventName, payload)
+  }
 
 }

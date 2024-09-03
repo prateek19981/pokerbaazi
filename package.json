@@ -83,6 +83,7 @@
     "@rneui/base": "4.0.0-rc.8",
     "@shopify/flash-list": "1.7.0",
     "@sparkfabrik/react-native-idfa-aaid": "1.2.0",
+    "centrifuge": "5.2.2",
     "clevertap-react-native": "2.2.1",
     "credit-card-type": "10.0.1",
     "d3": "7.9.0",

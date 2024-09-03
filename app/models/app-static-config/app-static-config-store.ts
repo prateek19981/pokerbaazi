@@ -78,6 +78,7 @@ import { superHoldemGameConfig } from './super-holdem-game-config'
 import { tournamentWinnersConfig } from './tournament-winners.config.ts'
 import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
+import { pubSubEventsConfig } from './pubsub-events-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -154,7 +155,8 @@ export const AppStaticConfigData = {
   splashThePotConfig,
   rafConfig,
   userSegmentConfig,
-  tournamentWinnersConfig
+  tournamentWinnersConfig,
+  pubSubEventsConfig
 }
 
 export enum AppTheme {
@@ -381,7 +383,8 @@ export const AppStaticConfigModel = types
     ofcRewardsConfig: types.frozen(AppStaticConfigData.ofcRewardsConfig),
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
-    tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig)
+    tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
+    pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
