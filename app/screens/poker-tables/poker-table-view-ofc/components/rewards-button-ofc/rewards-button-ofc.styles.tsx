@@ -3,6 +3,8 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-ofc.config'
 
+const BUTTON_BOTTOM_POSITION = 40 * Device.tableScale
+
 export const styles = StyleSheet.create({
   Container: {
     width: 162,
@@ -11,14 +13,14 @@ export const styles = StyleSheet.create({
 
   RewardsButton: {
     position: 'absolute',
-    bottom: 40 * Device.tableScale,
+    bottom: BUTTON_BOTTOM_POSITION,
     right: 60,
     zIndex: Z_INDEX_BLOCKS.OFC_REWARDS_BUTTON
   } as ViewStyle,
 
   RewardsTextContainer: {
     position: 'absolute',
-    bottom: 40 * Device.tableScale,
+    bottom: BUTTON_BOTTOM_POSITION,
     right: -210,
     width: 190,
     height: 44,
