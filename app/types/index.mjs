@@ -1,4 +1,4 @@
-export const Types = {
+const CustomTypes = {
   /* cash-games types */
   COIN_TYPE: 'readonly',
   CashGameGroupType: 'readonly',
@@ -12,6 +12,7 @@ export const Types = {
   FunctionTypeNumber: 'readonly',
   FunctionTypeString: 'readonly',
   FunctionTypeObject: 'readonly',
+  ObjectTypeWithFunction: 'readonly',
   CustomImageSourceType: 'readonly',
   CommonDeviceParamsInterface: 'readonly',
 
@@ -48,6 +49,16 @@ export const Types = {
   /* toaster types */
   SnackbarOptions: 'readonly',
 
-  /* tourney types */
-  TourneyType: 'readonly'
+  /* node types */
+  BufferEncoding: 'readonly'
+
+}
+
+const GlobalTypes = {
+  requestAnimationFrame: 'readonly'
+}
+
+export const Types = {
+  ...GlobalTypes,
+  ...CustomTypes
 }

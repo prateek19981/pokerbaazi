@@ -1,31 +1,21 @@
+import React, { JSX } from 'react'
 import { Dimensions, View } from 'react-native'
-import React from 'react'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { styles } from './test-perf-bokeh.styles'
 
 const { width, height } = Dimensions.get('window')
 
-function getRandomWidth() {
-  return Math.random() * width
-}
+const getRandomWidth = (): number => Math.random() * width
 
-function getRandomHeight() {
-  return Math.random() * height
-}
+const getRandomHeight = (): number => Math.random() * height
 
-function getRandomHue() {
-  return 100 + Math.random() * 100
-}
+const getRandomHue = (): number => 100 + Math.random() * 100
 
-function getRandomPositionDiff() {
-  return -100 + Math.random() * 200
-}
+const getRandomPositionDiff = (): number => -100 + Math.random() * 200
 
-function getRandomHueDiff() {
-  return Math.random() * 100
-}
+const getRandomHueDiff = (): number => Math.random() * 100
 
-function Circle() {
+const Circle = (): JSX.Element => {
   const left = useSharedValue(getRandomWidth(), true)
   const top = useSharedValue(getRandomHeight(), true)
   const hue = useSharedValue(getRandomHue(), true)
@@ -34,7 +24,7 @@ function Circle() {
   const power = Math.random()
   const config = { duration, easing: Easing.linear }
 
-  const update = () => {
+  const update = (): void => {
     left.value = withTiming(left.value + getRandomPositionDiff(), config)
     top.value = withTiming(top.value + getRandomPositionDiff(), config)
     hue.value = withTiming(hue.value + getRandomHueDiff(), config)
@@ -43,7 +33,7 @@ function Circle() {
   React.useEffect(() => {
     update()
     const id = setInterval(update, duration)
-    return () => clearInterval(id)
+    return (): void => clearInterval(id)
   })
 
   const animatedStyle = useAnimatedStyle(() => {
@@ -54,7 +44,7 @@ function Circle() {
       height: size,
       top: top.value - size / 2,
       left: left.value - size / 2,
-      opacity: 0.1 + (1 - power) * 0.1,
+      opacity: 0.1 + (1 - power) * 0.1
       // transform: [
       //   { translateX: top.value - size / 2 },
       //   { translateY: left.value - size / 2 },
@@ -69,20 +59,16 @@ interface BokehProps {
   count: number
 }
 
-function Bokeh({ count }: BokehProps) {
-  return (
-    <>
-      {[...Array(count)].map((_, i) => (
-          <Circle key={i} />
-      ))}
-    </>
-  )
-}
+const Bokeh = ({ count }: BokehProps): JSX.Element => (
+  <>
+    {[...Array(count)].map((_, i) => (
+      <Circle key={i} />
+    ))}
+  </>
+)
 
-export function TestPerfBokehStory() {
-  return (
-    <View style={styles.Container}>
-      <Bokeh count={100} />
-    </View>
-  )
-}
+export const TestPerfBokehStory = (): JSX.Element => (
+  <View style={styles.Container}>
+    <Bokeh count={100} />
+  </View>
+)

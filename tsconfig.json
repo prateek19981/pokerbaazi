@@ -33,7 +33,7 @@
       "@translate": ["./app/i18n"],
       "@constants": ["./app/constants"],
       "@assets": ["./app/assets"]
-    }
+    },
   },
   "exclude": [
     "node_modules"
@@ -50,5 +50,5 @@
     "./jest.config.js",
     "./wdio.config.js",
     "./custom.d.ts",
-  ]
+  ],
 }

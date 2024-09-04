@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { JSX, useCallback, useMemo, useState } from 'react'
 import Animated, { runOnUI, SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { View, Text, ScrollView, TextInput, TextInputProps } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
@@ -9,32 +9,31 @@ import { styles } from './test-performance.styles'
 
 const AnimatedText = Animated.createAnimatedComponent(TextInput)
 
-// Suppress TypeScript error
-declare let performance: any
+declare let performance: { now: () => number }
 
-function start(count: number) {
+const start = (count: number): void => {
   'worklet'
-  global['count'] = count
-  global['start'] = null
-  global['ticks'] = []
+  global.count = count
+  global.start = null
+  global.ticks = []
 }
 
-function count() {
+const calculate = (): void => {
   'worklet'
   const time = performance.now()
-  global['ticks'].push(global['start'] ? time - global['start'] : 0)
-  global['start'] = time
+  global.ticks.push(global.start ? time - global.start : 0)
+  global.start = time
 }
 
-function print(loggerText: SharedValue<string>) {
+const print = (loggerText: SharedValue<string>): void => {
   'worklet'
 
-  const count = global['count']
-  const ticks = global['ticks'].length
-  const total = global['ticks'].reduce((t, i) => t + i, 0)
+  const count = global.count
+  const ticks = global.ticks.length
+  const total = global.ticks.reduce((t: number, i: number) => t + i, 0)
   const frame = Math.round((total / ticks) * count * 100) / 100
-  const min = Math.min(...global['ticks'])
-  const max = Math.max(...global['ticks'])
+  const min = Math.min(...global.ticks)
+  const max = Math.max(...global.ticks)
 
   const output: string[] = []
 
@@ -47,9 +46,9 @@ function print(loggerText: SharedValue<string>) {
 
   output.push('')
 
-  while (global['ticks'].length > 0) {
-    const frameTicks = global['ticks'].splice(0, count)
-    const frameTotal = frameTicks.reduce((t, i) => t + i, 0)
+  while (global.ticks.length > 0) {
+    const frameTicks = global.ticks.splice(0, count)
+    const frameTotal = frameTicks.reduce((t: number, i: number) => t + i, 0)
     output.push(frameTicks + ` = ${frameTotal}`)
   }
 
@@ -59,12 +58,12 @@ function print(loggerText: SharedValue<string>) {
 }
 
 interface AnimatedPointsProps {
-  timeline: SharedValue<number>,
-  sourceAngle: SharedValue<number>,
-  targetAngle: SharedValue<number>,
+  timeline: SharedValue<number>
+  sourceAngle: SharedValue<number>
+  targetAngle: SharedValue<number>
 }
 
-const AnimatedPoint = (props: AnimatedPointsProps) => {
+const AnimatedPoint = (props: AnimatedPointsProps): JSX.Element => {
 
   const { timeline, sourceAngle, targetAngle } = props
 
@@ -72,13 +71,13 @@ const AnimatedPoint = (props: AnimatedPointsProps) => {
   const [phase] = useState(Math.random() * Math.PI * 2)
 
   const style = useAnimatedStyle(() => {
-    timeline.value > 0 && count()
+    timeline.value > 0 && calculate()
     const angleValue = sourceAngle.value + (targetAngle.value - sourceAngle.value) * timeline.value
     return {
       // backgroundColor: (timelineValue === 0 || timelineValue === 1) ? 'red' : 'green',
       transform: [
         { translateX: Math.cos(angleValue + phase) * orbit },
-        { translateY: Math.sin(angleValue + phase) * orbit },
+        { translateY: Math.sin(angleValue + phase) * orbit }
       ]
     }
   })
@@ -89,20 +88,14 @@ const AnimatedPoint = (props: AnimatedPointsProps) => {
 
 }
 
-export const TestPerformanceStory = () => {
+export const TestPerformanceStory = (): JSX.Element => {
 
   const [count, setCount] = useState<number>(25)
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
   const timeline = useSharedValue<number>(0, true)
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
   const sourceAngle = useSharedValue<number>(0, true)
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
   const targetAngle = useSharedValue<number>(0, true)
 
   // Logger text
@@ -121,19 +114,15 @@ export const TestPerformanceStory = () => {
         print(loggerText)
       }
     })
-  }, [count])
+  }, [count, loggerText, sourceAngle, targetAngle, timeline])
 
-  const points = useMemo(() => {
-    return Array(count).fill(0).map((v, i) => {
-      return (
-        <AnimatedPoint key={`point-${i}`} timeline={timeline} sourceAngle={sourceAngle} targetAngle={targetAngle}/>
-      )
-    })
-  }, [count])
+  const points = useMemo(() => (
+    Array(count).fill(0).map((_, i) => (
+      <AnimatedPoint key={`point-${i}`} timeline={timeline} sourceAngle={sourceAngle} targetAngle={targetAngle}/>
+    ))
+  ), [count, sourceAngle, targetAngle, timeline])
 
-  const loggerProps = useAnimatedProps(() => {
-    return { text: loggerText.value } as TextInputProps
-  })
+  const loggerProps = useAnimatedProps(() => ({ text: loggerText.value } as TextInputProps))
 
   return (
     <View style={styles.Container}>

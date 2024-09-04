@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { JSX, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { CustomFastText } from '@components'
@@ -68,7 +68,7 @@ const FANTASY_RIGHT_POSITION: GamePoint = { x: 100 * Device.tableScale, y: -240 
 const FANTASY_BOTTOM_POSITION: GamePoint = {
   x: 0,
   y: Device.screenHeight / 2 - OFC_FOOTER_HEIGHT - LARGER_CARD_SIZE.height / 3,
-  position: PointPosition.Bottom,
+  position: PointPosition.Bottom
 }
 
 const CELL_BADGE_LEFT_POSITION: GamePoint = { x: -100 * Device.tableScale, y: -240 * Device.tableScale, position: PointPosition.Left }
@@ -97,15 +97,15 @@ export enum LayoutFillAlignment {
 }
 
 export interface GamePoints {
-  pickedCardCells?: GamePoint[][]
-  unusedCardCells?: GamePoint[][]
-  bottomCardCells?: GamePoint[][]
-  fantasyCards?: GamePointWithAngle[][]
-  players?: GamePoint[][]
-  dealers?: GamePoint[][]
-  cellBadgeStatus?: GamePoint[][]
-  rankMessages?: GamePoint[][]
-  fantasyBadges?: GamePoint[][]
+  pickedCardCells: GamePoint[][]
+  unusedCardCells: GamePoint[][]
+  bottomCardCells: GamePoint[][]
+  fantasyCards: GamePointWithAngle[][]
+  players: GamePoint[][]
+  dealers: GamePoint[][]
+  cellBadgeStatus: GamePoint[][]
+  rankMessages: GamePoint[][]
+  fantasyBadges: GamePoint[][]
 }
 
 export interface UseGamePoints extends GamePoints {
@@ -126,14 +126,14 @@ const styles = StyleSheet.create({
     marginLeft: Device.tableScale + Device.tableWidth / 2,
     marginTop: Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.whiteFF,
-    borderRadius: 5 * Device.tableScale,
+    borderRadius: 5 * Device.tableScale
   },
 
   Label: {
     lineHeight: 16,
     fontSize: 12,
-    textAlign: 'center',
-  },
+    textAlign: 'center'
+  }
 })
 
 export const generateCardFantasy = (pointPosition?: PointPosition, numberOfCards?: number, center?: GamePoint, radius?: number, spreadAngle?: number): GamePointWithAngle[] => {
@@ -204,7 +204,7 @@ export class PlayerPoints {
     size: GameCardSize,
     column: number,
     align: LayoutFillAlignment = LayoutFillAlignment.Left,
-    start: LayoutFillDirection = LayoutFillDirection.BottomLeft,
+    start: LayoutFillDirection = LayoutFillDirection.BottomLeft
   ): Array<GamePoint> {
     const cardStyle = GameCardStyle[size]
     const cardWidth = cardStyle.width
@@ -331,7 +331,7 @@ export class PlayerPoints {
       { color: '#FF23AA', id: 'players' },
       { color: '#530912', id: 'cellBadgeStatus' },
       { color: '#d11f35', id: 'fantasyBadges' },
-      { color: '#236710', id: 'rankMessages' },
+      { color: '#236710', id: 'rankMessages' }
     ]
 
     // Structure example: points[typeId][seatId][pointId]
@@ -339,35 +339,31 @@ export class PlayerPoints {
     return <>{
 
       // Iterate through type groups
-      groups.map(({ color: typeColor, id: typeId }, typeIndex) => {
+      groups.map(({ color: typeColor, id: typeId }, typeIndex) =>
 
         // Iterate through seat groups: 0..1 or 0..2
-        return this[typeId]?.map((seatGroups, seatIndex) => {
+        this[typeId]?.map((seatGroups, seatIndex) => this[typeId]?.[seatIndex]?.map((point, index) => {
 
-          return this[typeId]?.[seatIndex]?.map((point, index) => {
+          const width = point.width || (16 * Device.tableScale)
+          const height = point.height || (16 * Device.tableScale)
 
-            const width = point.width || (16 * Device.tableScale)
-            const height = point.height || (16 * Device.tableScale)
+          return (<View
+            key={`point-${typeIndex}-${seatIndex}-${index}`}
+            style={[styles.Point, { width, height }, {
+              backgroundColor: typeColor,
+              transform: [
+                { translateX: point.x - (width / 2) },
+                { translateY: point.y - (height / 2) },
+                { rotateZ: `${point.angle || 0}deg` }
+              ]
+            }]}
+          >
+            <CustomFastText style={styles.Label}>{index}</CustomFastText>
+          </View>)
 
-            return (<View
-              key={`point-${typeIndex}-${seatIndex}-${index}`}
-              style={[styles.Point, { width, height }, {
-                backgroundColor: typeColor,
-                transform: [
-                  { translateX: point.x - (width / 2) },
-                  { translateY: point.y - (height / 2) },
-                  { rotateZ: `${point.angle || 0}deg` },
-                ],
-              }]}
-            >
-              <CustomFastText style={styles.Label}>{index}</CustomFastText>
-            </View>)
+        }))
 
-          })
-
-        })
-
-      })
+      )
 
     }</>
 

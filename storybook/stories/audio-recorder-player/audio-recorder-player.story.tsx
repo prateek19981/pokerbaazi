@@ -8,9 +8,7 @@ import { CustomButton, CustomText } from '@components'
 
 import { styles } from './audio-recorder-player.styles'
 
-const formatString = (str: string, length = 12) => {
-  return str.padEnd(length, '-')
-}
+const formatString = (str: string, length = 12): string => str.padEnd(length, '-')
 
 enum ENCODINGS {
   'ascii',
@@ -47,8 +45,8 @@ export const AudioRecorderPlayerStory = () => {
     setRecording(false)
 
     const base64String = await RNFS.readFile(filePath, 'base64')
-    const compressedData = []
-    const decompressedData = []
+    const compressedData: string[] = []
+    const decompressedData: string[] = []
 
     for (let index = 0; index < ENCODINGS.LENGTH; index++) {
       const startTime = Date.now()
@@ -63,14 +61,14 @@ export const AudioRecorderPlayerStory = () => {
     setDecompressedContent(decompressedData)
   }
 
-  const stopPlaying = async() => {
+  const stopPlaying = async(): Promise<void> => {
     await AudioRecorderPlayer.stopPlayer()
     playingStarted.current = false
     setPlaying(false)
     setPlayProgress(0)
   }
 
-  const onRecordProgress = async (duration) => {
+  const onRecordProgress = async (duration: number): Promise<void> => {
     setRecordDuration(duration)
     if (duration >= 10000) {
       await stopRecording()
@@ -145,26 +143,22 @@ export const AudioRecorderPlayerStory = () => {
       <CustomText style={styles.Header}>Compression</CustomText>
       <View style={styles.Column}>
         <CustomText style={styles.CompressionInfoHeader}>Compressed length</CustomText>
-        { compressedContent.map((item, index) => {
-          return <CustomText style={styles.CompressionInfo} key = {`${index}`}>{formatString(ENCODINGS[index])}{item.length}</CustomText>
-        })}
+        { compressedContent.map((item, index) => <CustomText style={styles.CompressionInfo} key = {`${index}`}>{formatString(ENCODINGS[index])}{item.length}</CustomText>)}
       </View>
       <CustomText style={styles.Header}>Audio Player</CustomText>
       <View style={styles.ProgressContainer}><View style={[styles.Progress, { width: `${playProgress}%` }]}/></View>
       <View style={styles.Row}>
         {
-          compressedContent.map((item, index) => {
-            return (
-              <CustomButton
-                type={'solid'}
-                key={`${index}`}
-                title={`${isPlaying ? 'Pause ' : 'Play '} ${ENCODINGS[index]}`}
-                onPress={() => togglePlaying(!isPlaying, index)}
-                style={styles.Button}
-                titleStyle={styles.ButtonTitle}
-              />
-            )
-          })
+          compressedContent.map((item, index) => (
+            <CustomButton
+              type={'solid'}
+              key={`${index}`}
+              title={`${isPlaying ? 'Pause ' : 'Play '} ${ENCODINGS[index]}`}
+              onPress={() => togglePlaying(!isPlaying, index)}
+              style={styles.Button}
+              titleStyle={styles.ButtonTitle}
+            />
+          ))
         }
 
         <CustomButton

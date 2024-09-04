@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState, useMemo } from 'react'
+import React, { memo, useEffect, useRef, useState, useMemo, JSX } from 'react'
 import { View } from 'react-native'
 import DropDownPicker from 'react-native-dropdown-picker'
 
@@ -9,18 +9,13 @@ import { Story, UseCase } from '../../../views'
 
 import { styles } from './lottie-perf.styles'
 
-const getLottieList = (): any => {
-  const lotties: string[] = Object.keys(Lotties)
-  const lottieList: object[] = []
-
-  for (let lottie: number = 0; lottie < lotties.length; lottie++) {
-    lottieList.push({ label: lotties[lottie], value: lotties[lottie] })
-  }
-  return lottieList
+type LottieItem = {
+  label: string
+  value: string
 }
 
-interface LottieProps {
-  lottieKey: any
+type LottieProps  = {
+  lottieKey: string
   lottiePlay: number
   lottieLoop: boolean
   lottieDefault: boolean
@@ -28,13 +23,16 @@ interface LottieProps {
   handlePlay: () => void
 }
 
-interface arrowInputProps {
+type arrowInputProps  = {
   increaseFnx: () => void
   decreaseFnx: () => void
   label: string
   value: number
 }
-const ArrowInput = (props: arrowInputProps) => {
+
+const getLottieList = (): LottieItem[] => Object.keys(Lotties).map(lottie => ({ label: lottie, value: lottie }))
+
+const ArrowInput = (props: arrowInputProps): JSX.Element => {
   const { decreaseFnx, increaseFnx, label, value } = props
   return (
     <View style={styles.ArrowButtonWrapper}>
@@ -76,7 +74,7 @@ const Lottie = memo((props: LottieProps) => {
     }
   }, [lottiePlay])
 
-  const resetFunction = async () => {
+  const resetFunction = async (): Promise<void> => {
     lottieRef.current?.reset()
     if (lottiePlay === 1) {
       setTimeout(() => {
@@ -92,8 +90,28 @@ const Lottie = memo((props: LottieProps) => {
   return <CustomLottieView source={Lotties[lottieKey]} style={styles.LottieStyle} ref={lottieRef} loop={lottieLoop} />
 })
 
-export const LottiePerf = () => {
-  const [lottieKey, setLottieKey] = useState<any>('Timer')
+const DropDown = ({lottieKey, setLottieKey}): JSX.Element => {
+
+  const lottieItems: LottieItem[] = useMemo(() => getLottieList(), [])
+
+  const [open, setOpen] = useState<boolean>(false)
+  const [items, setItems] = useState<LottieItem[]>(lottieItems)
+
+  return (
+    <DropDownPicker
+      open={open}
+      value={lottieKey}
+      items={items}
+      setOpen={setOpen}
+      setValue={setLottieKey}
+      setItems={setItems}
+      searchable={true}
+    />
+  )
+}
+
+export const LottiePerf = (): JSX.Element => {
+  const [lottieKey, setLottieKey] = useState<string>('Timer')
   const [occurrence, setOccurrence] = useState<number>(1)
   const [render, setRender] = useState<boolean>(true)
   const [onLoop, setOnLoop] = useState<boolean>(true)
@@ -102,7 +120,7 @@ export const LottiePerf = () => {
   const [defaultLottie, setDefaultLottie] = useState<boolean>(true)
   const [list, updateList] = useState<Array<string>>([])
 
-  const initializeOccurrence = () => {
+  const initializeOccurrence = (): void => {
     const lotties: string[] = []
     for (let lottie: number = 0; lottie < occurrence; lottie++) {
       lotties.push(lottie.toString())
@@ -110,72 +128,53 @@ export const LottiePerf = () => {
     updateList([...lotties])
   }
 
-  const lottieItems: object[] = useMemo(() => getLottieList(), [])
-
-  const DropDown = () => {
-    const [open, setOpen] = useState<boolean>(false)
-    const [items, setItems] = useState<Array<any>>(lottieItems)
-
-    return (
-      <DropDownPicker
-        open={open}
-        value={lottieKey}
-        items={items}
-        setOpen={setOpen}
-        setValue={setLottieKey}
-        setItems={setItems}
-        searchable={true}
-      />
-    )
-  }
-
-  const handlePlay = () => {
+  const handlePlay = (): void => {
     if (play === 0 && render) setPlay(1)
     else if (play === 0 && !render) setPlay(2)
     else setPlay(0)
   }
-  const handleLoop = () => {
+  const handleDefault = (): void => {
+    setDefaultLottie(!defaultLottie)
+  }
+  const handleLoop = (): void => {
     setOnLoop(!onLoop)
     handleDefault()
   }
-  const handleRender = () => {
+  const handleRender = (): void => {
     if (render && play === 1) {
       setPlay(2)
     }
     setRender(!render)
   }
-  const handleDefault = () => {
-    setDefaultLottie(!defaultLottie)
-  }
-  const increaseSpeed = () => {
+  const increaseSpeed = (): void => {
     setSpeed(Number(parseFloat((speed + 0.1).toString()).toFixed(2)))
     setPlay(0)
   }
-  const decreaseSpeed = () => {
+  const decreaseSpeed = (): void => {
     setSpeed(Number(parseFloat((speed - 0.1).toString()).toFixed(2)))
     setPlay(0)
   }
-  const increaseOccurrence = () => {
+  const increaseOccurrence = (): void => {
     setOccurrence(occurrence + 1)
     setPlay(0)
   }
-  const decreaseOccurrence = () => {
+  const decreaseOccurrence = (): void => {
     setOccurrence(occurrence - 1)
     setPlay(0)
   }
 
-  useEffect(() => {
+  useEffect((): void => {
     initializeOccurrence()
   }, [occurrence])
 
-  useEffect(() => {
+  useEffect((): void => {
     if (play === 2 && render) {
       setPlay(1)
     }
   }, [render])
 
-  const PageComponent = () => {
-    return (
+  return (
+    <Story isScrollable={false}>
       <UseCase text="Lotties Performace">
         <View>
           <View style={styles.ButtonContainer}>
@@ -215,30 +214,27 @@ export const LottiePerf = () => {
               value={occurrence}
             />
 
-            <DropDown />
+            <DropDown lottieKey={lottieKey} setLottieKey={setLottieKey} />
           </View>
           <View style={styles.LottieWrapperContainer}>
             {render && (
               <View style={styles.LottieContainer}>
-                {list.map((e) => {
-                  return (
-                    <Lottie
-                      lottieKey={lottieKey}
-                      key={e}
-                      lottiePlay={play}
-                      lottieLoop={onLoop}
-                      lottieDefault={defaultLottie}
-                      lottieSpeed={speed}
-                      handlePlay={handlePlay}
-                    />
-                  )
-                })}
+                {list.map((e) => (
+                  <Lottie
+                    lottieKey={lottieKey}
+                    key={e}
+                    lottiePlay={play}
+                    lottieLoop={onLoop}
+                    lottieDefault={defaultLottie}
+                    lottieSpeed={speed}
+                    handlePlay={handlePlay}
+                  />
+                ))}
               </View>
             )}
           </View>
         </View>
       </UseCase>
-    )
-  }
-  return <Story isScrollable={false}><PageComponent/></Story>
+    </Story>
+  )
 }

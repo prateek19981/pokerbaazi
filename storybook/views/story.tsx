@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { JSX } from 'react'
 import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
@@ -10,11 +10,11 @@ export interface StoryProps {
 const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
+    backgroundColor: colors.palette.white
+  } as ViewStyle
 })
 
-export function Story(props: StoryProps) {
+export const Story = (props: StoryProps): JSX.Element => {
 
   const { isScrollable = true } = props
 

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { JSX, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomButton, CustomTabView, CustomText } from '@components'
@@ -16,16 +16,16 @@ const TabsBackground = [
   colors.palette.yellow00
 ]
 
-export const CircularTabsStory = () => {
+export const CircularTabsStory = (): JSX.Element => {
   const tableTabViewRef = useRef<any>(null)
 
   const [openTables, setOpenTables] = useState([0])
 
-  const onActiveIndexChange = (index: number) => {
+  const onActiveIndexChange = (index: number): void => {
     console.log('onActiveIndexChange', index)
   }
 
-  const onActiveScreenChange = (index: number) => {
+  const onActiveScreenChange = (index: number): void => {
     tableTabViewRef.current?.setActiveTabIndex(index)
   }
 
@@ -33,55 +33,51 @@ export const CircularTabsStory = () => {
   //   console.log('handleJoinSimilarTable', index)
   // }
 
-  const handleOpenTable = () => {
+  const handleOpenTable = (): void => {
     setOpenTables([...openTables, openTables[openTables.length - 1] + 1])
   }
 
-  const handleCloseTable = (index: number) => {
+  const handleCloseTable = (index: number): void => {
     openTables.splice(index, 1)
     setOpenTables([...openTables])
   }
 
-  const renderTable = ({ item, index }) => {
-    return (
-      <View key={`${item}-${index}`} style={[styles.Container, { backgroundColor: TabsBackground[index] }]}>
-        <CustomText style={styles.Text}>Screen - {item}</CustomText>
-        <CustomButton
-          type={'solid'}
-          title={'Remove Tab'}
-          onPress={() => handleCloseTable(index)}
-          containerStyle={styles.Button}
-          titleStyle={styles.ButtonTitle}
-        />
-      </View>
-    )
-  }
+  const renderTable = ({ item, index }): JSX.Element => (
+    <View key={`${item}-${index}`} style={[styles.Container, { backgroundColor: TabsBackground[index] }]}>
+      <CustomText style={styles.Text}>Screen - {item}</CustomText>
+      <CustomButton
+        type={'solid'}
+        title={'Remove Tab'}
+        onPress={() => handleCloseTable(index)}
+        containerStyle={styles.Button}
+        titleStyle={styles.ButtonTitle}
+      />
+    </View>
+  )
 
-  const renderTabs = () => {
-    return (
-      <>
-        <CustomButton
-          type={'solid'}
-          title={'Add New Tab'}
-          onPress={handleOpenTable}
-          containerStyle={styles.Button}
-          titleStyle={styles.ButtonTitle}
-        />
-        <View style={styles.TabsContainer}>
-          {openTables.map((item, index) => (
-            <CustomButton
-              type={'solid'}
-              key={`tab-${item}`}
-              title={`Tab ${item}`}
-              onPress={() => onActiveScreenChange(index)}
-              containerStyle={styles.ButtonTabs}
-              titleStyle={styles.ButtonTitle}
-            />
-          ))}
-        </View>
-      </>
-    )
-  }
+  const renderTabs = (): JSX.Element => (
+    <>
+      <CustomButton
+        type={'solid'}
+        title={'Add New Tab'}
+        onPress={handleOpenTable}
+        containerStyle={styles.Button}
+        titleStyle={styles.ButtonTitle}
+      />
+      <View style={styles.TabsContainer}>
+        {openTables.map((item, index) => (
+          <CustomButton
+            type={'solid'}
+            key={`tab-${item}`}
+            title={`Tab ${item}`}
+            onPress={() => onActiveScreenChange(index)}
+            containerStyle={styles.ButtonTabs}
+            titleStyle={styles.ButtonTitle}
+          />
+        ))}
+      </View>
+    </>
+  )
 
   return (
     <Story isScrollable={false}>

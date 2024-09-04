@@ -1,7 +1,6 @@
 export * from './check-services/check-services.story'
 export * from './notifications/notifications.story'
 export * from './all-components/all-components.story'
-export * from './table-tabs/table-tabs.story'
 export * from './swipe-modals/swipe-modals.story'
 export * from './card-images/card-images.story'
 export * from './function-tests/function-tests.story'

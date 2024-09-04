@@ -2,12 +2,13 @@ import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle,
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFastText, CustomImage, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, Icon, IconCard } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomImageSource, CustomLottieView, CustomTouchableOpacity, Icon, IconCard } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GAME_ID, GameVariantsShort, LOBBY_ID } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { CardType, getImage, Lotties } from '@assets'
+import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc.ts'
 
 import { styles } from './table-tabs.styles'
 
@@ -30,18 +31,16 @@ export interface TableTabsRef {
 
 export interface TableTabsProps {
   ref: ForwardedRef<TableTabsRef>
-  handleOpenTable: (route: any) => void
+  handleOpenTable: (index: number) => void
   onJoinSimilarPress: () => void
 }
 
-const convertAmountToNonBB = (amount: string) => {
-  return {
-    amount: String(amount).replace('BB', ''),
-    isBB: String(amount).includes('BB'),
-  }
-}
+const convertAmountToNonBB = (amount: string): { amount: string; isBB: boolean } => ({
+  amount: String(amount).replace('BB', ''),
+  isBB: String(amount).includes('BB')
+})
 
-const getTableTabImage = (isActive: boolean, isOFC: boolean, isSplash: boolean) => {
+const getTableTabImage = (isActive: boolean, isOFC: boolean, isSplash: boolean): CustomImageSource => {
   if (isOFC) {
     return isActive ? getImage('table_switch_active_ofc') : getImage('table_switch_normal_ofc')
   } else if (isSplash) {
@@ -51,93 +50,93 @@ const getTableTabImage = (isActive: boolean, isOFC: boolean, isSplash: boolean) 
   }
 }
 
-export const TableTabs = observer(
-  forwardRef((props: TableTabsProps, ref: Ref<TableTabsRef>) => {
-    const { handleOpenTable, onJoinSimilarPress } = props
+export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<TableTabsRef>) => {
+  const { handleOpenTable, onJoinSimilarPress } = props
+  const store = useStores()
 
-    const onTabPress = useRef((index: number) => {
-      if (handleOpenTable && index < store.PokerTables.openTables.length) {
-        handleOpenTable(store.PokerTables.openTables[index])
-      }
-    }).current
+  const onTabPress = useRef((index: number) => {
+    if (handleOpenTable && index < store.PokerTables.openTables.length) {
+      handleOpenTable(store.PokerTables.openTables[index])
+    }
+  }).current
 
-    const store = useStores()
+  const [cards, setCards] = useState<string[][]>([])
+  const [pots, setPots] = useState<string[]>([])
+  const [turnTimers, setTurnTimers] = useState<string[]>([])
+  const [splashTabs, setSplashTabs] = useState<number[]>([])
 
-    const [cards, setCards] = useState<string[][]>([])
-    const [pots, setPots] = useState<string[]>([])
-    const [turnTimers, setTurnTimers] = useState<string[]>([])
-    const [splashTabs, setSplashTabs] = useState<number[]>([])
+  const hideTabTimer = useCallback((index: number) => {
+    if (turnTimers[index] !== '') {
+      turnTimers[index] = ''
+      setTurnTimers([...turnTimers])
+    }
+  }, [turnTimers])
 
-    const hideTabTimer = useCallback((index: number) => {
-      if (turnTimers[index] !== '') {
-        turnTimers[index] = ''
-        setTurnTimers([...turnTimers])
-      }
-    }, [turnTimers])
+  const setTabTimer = useCallback(
+    (index: number, time: number | string) => {
+      turnTimers[index] = String(time)
+      setTurnTimers([...turnTimers])
+    },
+    [turnTimers]
+  )
 
-    const setTabTimer = useCallback(
-      (index: number, time: number | string) => {
-        turnTimers[index] = String(time)
-        setTurnTimers([...turnTimers])
-      },
-      [turnTimers],
-    )
+  const hideTabCards = useCallback((index: number) => {
+    if (cards[index]) {
+      cards[index] = []
+      setCards([...cards])
+    }
+  }, [cards])
 
-    const hideTabCards = useCallback((index: number) => {
-      if (cards[index]) {
-        cards[index] = []
-        setCards([...cards])
-      }
-    }, [cards])
+  const showTabCards = useCallback(
+    (index: number, newCards: string[]) => {
+      cards[index] = newCards
+      setCards([...cards])
+    },
+    [cards]
+  )
 
-    const showTabCards = useCallback(
-      (index: number, newCards: string[]) => {
-        cards[index] = newCards
-        setCards([...cards])
-      },
-      [cards],
-    )
+  const updateTotalPotAmount = useCallback((index: number, amount: string, hidePot?: boolean) => {
+    const isHide = hidePot || amount === '0' || amount === '0BB' || amount === ''
+    const newAmount = isHide ? '' : amount
+    if (pots[index] !== newAmount) {
+      pots[index] = newAmount
+      setPots([...pots])
+    }
+  }, [pots])
 
-    const updateTotalPotAmount = useCallback((index: number, amount: string, hidePot?: boolean) => {
-      const isHide = hidePot || amount === '0' || amount === '0BB' || amount === ''
-      const newAmount = isHide ? '' : amount
-      if (pots[index] !== newAmount) {
-        pots[index] = newAmount
-        setPots([...pots])
-      }
-    }, [pots])
+  const updateSplashTab = useCallback((index: number, splashType: SPLASH_TAB_TYPE) => {
+    if (splashTabs[index] !== splashType) {
+      splashTabs[index] = splashType
+      setSplashTabs([...splashTabs])
+    }
+  }, [splashTabs])
 
-    const updateSplashTab = useCallback((index: number, splashType: SPLASH_TAB_TYPE) => {
-      if (splashTabs[index] !== splashType) {
-        splashTabs[index] = splashType
-        setSplashTabs([...splashTabs])
-      }
-    }, [splashTabs])
+  useImperativeHandle(ref, () => ({
+    hideTabTimer,
+    setTabTimer,
+    showTabCards,
+    hideTabCards,
+    updateTotalPotAmount,
+    updateSplashTab
+  }))
 
-    useImperativeHandle(ref, () => ({
-      hideTabTimer,
-      setTabTimer,
-      showTabCards,
-      hideTabCards,
-      updateTotalPotAmount,
-      updateSplashTab,
-    }))
-
-    return (
-      <View style={styles.TableTabs}>
-        {store.PokerTables.openTables?.map((table: any, index: number) => {
-          const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
-          const isSplash = IS_SPLASH.includes(splashTabs[index])
-          const tabImageSource = getTableTabImage(isActive, table?.isOFC, isSplash)
-          const potData = pots[index]
-          return (
-            <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
-              <CustomImageBackground
-                style={styles.PokerTableTabsButtonImage}
-                source={tabImageSource}
-                contentFit={'contain'}
-              >
-                {table.lobbyId === LOBBY_ID.OPEN_FACE ? null : (
+  return (
+    <View style={styles.TableTabs}>
+      {store.PokerTables.openTables?.map((table: PokerTableType | PokerTableViewOFC, index: number) => {
+        const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
+        const isSplash = IS_SPLASH.includes(splashTabs[index])
+        const tabImageSource = getTableTabImage(isActive, table?.isOFC, isSplash)
+        const potData = pots[index]
+        return (
+          <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
+            <CustomImageBackground
+              style={styles.PokerTableTabsButtonImage}
+              source={tabImageSource}
+              contentFit={'contain'}
+            >
+              {table.lobbyId === LOBBY_ID.OPEN_FACE
+                ? null
+                : (
                   <>
                     {!cards[index]?.length ?
                       isSplash
@@ -148,65 +147,74 @@ export const TableTabs = observer(
                           </CustomFastText>
                         )
                       : (
-                      <View style={styles.TabCardsContainer} pointerEvents={'none'}>
-                        {cards[index].map((item, cardIndex) => (
-                          <IconCard
-                            key={item + cardIndex}
-                            cardType={item as CardType}
-                            deckType={'tabIcons'}
-                            style={
-                              table.gameId === GAME_ID.HOLD_EM
-                                ? styles.TabCard
-                                : table.gameId === GAME_ID.PLO_6
-                                  ? styles.TabCardPLO6
-                                  : styles.TabCardPLO
-                            }
-                          />
-                        ))}
-                      </View>
-                    )}
+                        <View style={styles.TabCardsContainer} pointerEvents={'none'}>
+                          {cards[index].map((item, cardIndex) => (
+                            <IconCard
+                              key={item + cardIndex}
+                              cardType={item as CardType}
+                              deckType={'tabIcons'}
+                              style={
+                                table.gameId === GAME_ID.HOLD_EM
+                                  ? styles.TabCard
+                                  : table.gameId === GAME_ID.PLO_6
+                                    ? styles.TabCardPLO6
+                                    : styles.TabCardPLO
+                              }
+                            />
+                          ))}
+                        </View>
+                      )}
                   </>
                 )}
 
-                {turnTimers[index] ? (
+              {turnTimers[index]
+                ? (
                   <View style={[styles.UserTurnNotification, turnTimers[index].length > 2 && styles.UserFantasyTurnNotification]}>
                     <CustomFastText style={styles.Exclamation}>{turnTimers[index]}</CustomFastText>
                   </View>
-                ) : null}
-                {potData ? (
+                )
+                : null}
+              {potData
+                ? (
                   <View style={styles.ChipContainer}>
                     <CustomImage source={images.image_chip_default} style={styles.Chip} />
                     <CustomFastText style={styles.ChipAmount}>
                       {convertAmountToNonBB(potData).amount}
-                      {convertAmountToNonBB(potData).isBB ? (
-                        <CustomFastText style={[styles.ChipAmount, styles.ChipAmountBB]}>BB</CustomFastText>
-                      ) : null}
+                      {convertAmountToNonBB(potData).isBB
+                        ? (
+                          <CustomFastText style={[styles.ChipAmount, styles.ChipAmountBB]}>BB</CustomFastText>
+                        )
+                        : null}
                     </CustomFastText>
                   </View>
-                ) : null}
-              </CustomImageBackground>
-            </CustomTouchableOpacity>
-          )
-        })}
-        {store.PokerTables.openTables?.length <= 2 ? (
+                )
+                : null}
+            </CustomImageBackground>
+          </CustomTouchableOpacity>
+        )
+      })}
+      {store.PokerTables.openTables?.length <= 2
+        ? (
           <CustomTouchableOpacity onPress={onJoinSimilarPress}>
             <CustomImageBackground
               style={styles.PokerTableTabsButtonImage}
               source={getTableTabImage(false, false, false)}
               contentFit={'contain'}
             >
-              {store.PokerTables.isJoinSimilarInProgress ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <>
-                  <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-                  <CustomFastText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomFastText>
-                </>
-              )}
+              {store.PokerTables.isJoinSimilarInProgress
+                ? (
+                  <ActivityIndicator size={'small'} />
+                )
+                : (
+                  <>
+                    <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+                    <CustomFastText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomFastText>
+                  </>
+                )}
             </CustomImageBackground>
           </CustomTouchableOpacity>
-        ) : null}
-      </View>
-    )
-  }),
-)
+        )
+        : null}
+    </View>
+  )
+}))

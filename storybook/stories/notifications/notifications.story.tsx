@@ -1,14 +1,17 @@
-import React, { useRef, useState } from 'react'
+import React, { JSX, useRef, useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { CustomFastText, CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
-import { Story, UseCase } from '../../views'
-import { styles } from './notifications.styles'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-export const Notification = ({ image = false }) => {
-  const title = image ? `SERVER MAINTENANCE TILL 9:00 AM` : `Server Maintenance Till 9:00 AM`
-  const message = image ? `For a better experience, we will start updating our servers in 30 minutes. We request you to close any active table(s) before time.` : `We are updating our servers for a better gaming experience, because you deserve the best.`
+import { Story, UseCase } from '../../views'
+import { styles } from './notifications.styles'
+
+export const Notification = (props: { image?: boolean }): JSX.Element => {
+  const { image} = props
+
+  const title = image ? 'SERVER MAINTENANCE TILL 9:00 AM' : 'Server Maintenance Till 9:00 AM'
+  const message = image ? 'For a better experience, we will start updating our servers in 30 minutes. We request you to close any active table(s) before time.' : 'We are updating our servers for a better gaming experience, because you deserve the best.'
 
   return (
     <View style={styles.Container}>
@@ -21,7 +24,7 @@ export const Notification = ({ image = false }) => {
   )
 }
 
-export const Notifications = () => {
+export const Notifications = (): JSX.Element => {
 
   const store = useStores()
 
@@ -31,7 +34,7 @@ export const Notifications = () => {
   const descInputRef = useRef<TextInput>(null)
   const [descText, onChangeDescText] = useState<string>('New Notification')
 
-  const onNotificationPress = (image = false) => {
+  const onNotificationPress = (image = false): void => {
     store.ToasterStore.showNotification({
       title: titleText,
       description: descText,
@@ -41,7 +44,7 @@ export const Notifications = () => {
       messageId: '',
       sentTime: '',
       duration: 5000000,
-      redirectionData: {},
+      redirectionData: {}
     })
   }
 
@@ -68,7 +71,7 @@ export const Notifications = () => {
             placeholderTextColor={colors.palette.grey83}
             onChangeText={onChangeTitleText}
             value={titleText}
-            underlineColorAndroid={null}
+            underlineColorAndroid={colors.palette.transparent}
           />
           <CustomTextInput
             ref={descInputRef}
@@ -79,7 +82,7 @@ export const Notifications = () => {
             placeholderTextColor={colors.palette.grey83}
             onChangeText={onChangeDescText}
             value={descText}
-            underlineColorAndroid={null}
+            underlineColorAndroid={colors.palette.transparent}
           />
           <CustomTouchableOpacity style={styles.NotificationButton} onPress={() => onNotificationPress(true)}>
             <CustomFastText style={styles.NotificationText}>Show Notification (Image)</CustomFastText>

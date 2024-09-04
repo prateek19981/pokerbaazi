@@ -22,13 +22,12 @@ import {
   SwipeModalsStory,
   TableAnimationsConfigStory,
   TableAnimationStory,
-  TableTabsStory,
   TestPerfBokehStory,
   TestPerformanceStory,
   ToasterStory,
   TruecallerAuthStory,
   ShadowStory,
-  RiveSplash,
+  RiveSplash
 } from './stories'
 
 export const Stories = [
@@ -44,7 +43,6 @@ export const Stories = [
   { name: 'Shadow', title: 'Shadow', component: ShadowStory },
 
   { name: 'CircularTabsStory', title: 'Circular Tabs Story', component: CircularTabsStory },
-  { name: 'TableTabsStory', title: 'Table Tabs', component: TableTabsStory },
 
   { name: 'AppReviewStory', title: 'App Review', component: AppReviewStory },
   { name: 'ToasterStory', title: 'Toaster', component: ToasterStory },
@@ -65,5 +63,5 @@ export const Stories = [
   { name: 'GetInstalledAppsStory', title: 'Get Installed Apps', component: GetInstalledAppsStory },
   { name: 'Notifications', title: 'Notifications', component: Notifications },
   { name: 'CylindricalProgressBarStory', title: 'Cylindrical Progress Bar', component: CylindricalProgressBarStory },
-  { name: 'CylindricalProgressBarWrapperStory', title: 'Cylindrical Progress Bar Wrapper', component: CylindricalProgressBarWrapperStory },
+  { name: 'CylindricalProgressBarWrapperStory', title: 'Cylindrical Progress Bar Wrapper', component: CylindricalProgressBarWrapperStory }
 ]

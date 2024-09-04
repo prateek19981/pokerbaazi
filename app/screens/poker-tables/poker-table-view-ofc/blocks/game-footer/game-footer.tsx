@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { PanResponder, StyleProp, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { styles } from './game-footer.styles'
 import { TOGGLE } from '../common/common'
 import Svg, { G, LinearGradient, Path, RadialGradient, Stop, Text, TSpan } from 'react-native-svg'
@@ -9,18 +9,18 @@ import { HandStrength } from '@services'
 
 export interface GameFooterProps {
   style?: StyleProp<ViewStyle>
-  visibility?: boolean,
+  visibility?: boolean
   activeHands?: Array<HandStrength>
   onVariantPress?: (type: HandStrength) => void
-  onHandTapped?: () => void,
-  onChatTapped?: () => void,
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  onHandTapped?: () => void
+  onChatTapped?: () => void
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export interface GameFooterRef {
-  getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animate?: boolean) => void
-  setActiveHands?: (hands: Array<HandStrength>) => void
+  getVisibility: () => boolean
+  setVisibility: (value: boolean, animate?: boolean) => void
+  setActiveHands: (hands: Array<HandStrength>) => void
 }
 
 const FLIP_PERSPECTIVE = 250
@@ -44,41 +44,41 @@ export const GameFooter = forwardRef((props: GameFooterProps, ref: ForwardedRef<
     HandStrength.Flush,
     HandStrength.FullHouse,
     HandStrength.Quads,
-    HandStrength.StraightFlush,
+    HandStrength.StraightFlush
   ])
-  const [pressedHand, setPressedHand] = useState<HandStrength>(null)
+  const [pressedHand, setPressedHand] = useState<HandStrength | null>(null)
 
   const containerStyle = useAnimatedStyle(() => {
     const translateY = (1 - visibilityProgress.value) * MOVE_DISTANCE
     const scale = 1 + (1 - visibilityProgress.value) * SCALE_FACTOR
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      transform: [
-        { perspective: FLIP_PERSPECTIVE },
-        { translateY },
-        { scale },
-      ],
-      opacity: visibilityProgress.value,
-    } : {
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
-      perspective: FLIP_PERSPECTIVE,
-      opacity: visibilityProgress.value,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        transform: [
+          { perspective: FLIP_PERSPECTIVE },
+          { translateY },
+          { scale }
+        ],
+        opacity: visibilityProgress.value
+      }
+      : {
+        translateY,
+        scaleX: scale,
+        scaleY: scale,
+        perspective: FLIP_PERSPECTIVE,
+        opacity: visibilityProgress.value
+      }
   })
 
-  const handleHandPress = useCallback((hand: HandStrength) => () => {
+  const handleHandPress = useCallback((hand: HandStrength) => (): void => {
     activeHands.includes(hand) && onVariantPress && onVariantPress(hand)
   }, [activeHands, onVariantPress])
 
   useImperativeHandle(ref, () => ({
 
-    getVisibility: () => {
-      return visible
-    },
+    getVisibility: (): boolean => visible,
 
-    setVisibility: (value: boolean | typeof TOGGLE, animate = true) => {
+    setVisibility: (value: boolean | typeof TOGGLE, animate = true): void => {
       if (visible !== value || value === TOGGLE) {
         const _visible = value = (value === TOGGLE) ? !visible : value
 
@@ -104,9 +104,9 @@ export const GameFooter = forwardRef((props: GameFooterProps, ref: ForwardedRef<
       }
     },
 
-    setActiveHands: (value: Array<HandStrength>) => {
+    setActiveHands: (value: Array<HandStrength>): void => {
       setActiveHands(value)
-    },
+    }
 
   }))
 
@@ -120,18 +120,16 @@ export const GameFooter = forwardRef((props: GameFooterProps, ref: ForwardedRef<
     onPanResponderStart(event) {
       const targetElem = event._targetInst.memoizedProps.name
       setPressedHand(targetElem)
-    },
+    }
   })).current
 
-  const showOverlayButton = useCallback((handStrength: HandStrength): boolean => {
-    return !activeHands.includes(handStrength) || pressedHand === handStrength
-  }, [activeHands, pressedHand])
+  const showOverlayButton = useCallback((handStrength: HandStrength): boolean => !activeHands.includes(handStrength) || pressedHand === handStrength, [activeHands, pressedHand])
 
   return (
     <>
       {visible && (
         <Animated.View style={[styles.Container, style, containerStyle]} pointerEvents="box-none">
-          <Svg x={0} y={0} viewBox={`0 0 590.4 200.9`} style={styles.SvgContainer}>
+          <Svg x={0} y={0} viewBox={'0 0 590.4 200.9'} style={styles.SvgContainer}>
             <G id={HandStrength.Straight} {...panResponder.panHandlers}>
               <RadialGradient
                 id="SVGID_1_"

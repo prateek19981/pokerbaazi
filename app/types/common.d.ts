@@ -1,9 +1,9 @@
 type ObjectType = {
-  [key:string]: boolean | string | number | ObjectType | any
+  [key: string]: boolean | string | number | ObjectType
 }
 
 type ObjectTypeNumber = {
-  [key:string]: number
+  [key: string]: number
 }
 
 type FunctionType = (...args) => void
@@ -14,8 +14,12 @@ type FunctionTypeString = (...args) => string
 
 type FunctionTypeObject = (...args) => ObjectType
 
+type ObjectTypeWithFunction = {
+  [key: string]: boolean | string | number | ObjectType | FunctionType
+}
+
 type CustomImageSourceType = {
-  uri: string,
+  uri: string
   isLocal?: boolean
 }
 

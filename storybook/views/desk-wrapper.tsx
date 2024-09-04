@@ -1,3 +1,4 @@
+import { JSX } from 'react'
 import * as React from 'react'
 import { View, ViewStyle } from 'react-native'
 import { Device } from '@utils'
@@ -6,7 +7,7 @@ const Container: ViewStyle = {
   justifyContent: 'center',
   alignItems: 'center',
   overflow: 'hidden',
-  backgroundColor: '#eee',
+  backgroundColor: '#eee'
 }
 
 const Desk: ViewStyle = {
@@ -14,10 +15,10 @@ const Desk: ViewStyle = {
   height: Device.tableHeight,
   flexDirection: 'row',
   justifyContent: 'center',
-  alignItems: 'center',
+  alignItems: 'center'
 }
 
-export const DeskWrapper = (props) => (
+export const DeskWrapper = (props: {children: JSX.Element; style: ViewStyle}): JSX.Element => (
   <View style={[Container, props.style]}>
     <View style={[Desk, props.style]}>
       {props.children}

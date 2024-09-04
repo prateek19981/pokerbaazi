@@ -13,34 +13,32 @@ export const GetInstalledAppsStory = observer(() => {
   const { installedApps } = store.InstalledAppsStore
   const [isLoading, setIsLoading] = useState(true)
 
-  const getInstalledApps = async () => {
+  const getInstalledApps = async (): Promise<void> => {
     if (Device.isAndroid) {
       await store.InstalledAppsStore.getInstalledApps()
     }
   }
 
   useEffect(() => {
-    (async() => {
+    (async(): Promise<void> => {
       setIsLoading(true)
       await getInstalledApps()
       setIsLoading(false)
     })()
   }, [])
 
-  const renderInstalledApps = useCallback(({ item }) => {
-    return (
-      <CardView style={styles.CardViewStyle}>
-        <View>
-          <CustomText style={styles.AppNameTextStyle}>{item.appName}</CustomText>
-          <CustomText style={styles.PackageNameTextStyle}>{`Installed on: ${item.appInstallTime}`}</CustomText>
-          <CustomText style={styles.PackageNameTextStyle}>{item.packageName}</CustomText>
-        </View>
-        <View>
-          <CustomText style={item.isSystem ? styles.SystemAppTextStyle : styles.UserAppTextStyle}>{item.isSystem ? 'System App' : 'User App'}</CustomText>
-        </View>
-      </CardView>
-    )
-  }, [installedApps])
+  const renderInstalledApps = useCallback(({ item }) => (
+    <CardView style={styles.CardViewStyle}>
+      <View>
+        <CustomText style={styles.AppNameTextStyle}>{item.appName}</CustomText>
+        <CustomText style={styles.PackageNameTextStyle}>{`Installed on: ${item.appInstallTime}`}</CustomText>
+        <CustomText style={styles.PackageNameTextStyle}>{item.packageName}</CustomText>
+      </View>
+      <View>
+        <CustomText style={item.isSystem ? styles.SystemAppTextStyle : styles.UserAppTextStyle}>{item.isSystem ? 'System App' : 'User App'}</CustomText>
+      </View>
+    </CardView>
+  ), [])
 
   if (Device.isIOS) {
     return null

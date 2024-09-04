@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect } from 'react'
+import React, { FunctionComponent, JSX, useEffect } from 'react'
 import { StatusBar, StyleSheet } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -33,7 +33,7 @@ export const Storybook: FunctionComponent = () => {
     RNBootSplash.hide()
   }, [])
 
-  const headerLeft = () => (
+  const headerLeft = (): JSX.Element => (
     <IconHeader onPress={navigation.goBack} icon="header-back" size={41} color={colors.palette.white} style={styles.HeaderLeft} />
   )
 

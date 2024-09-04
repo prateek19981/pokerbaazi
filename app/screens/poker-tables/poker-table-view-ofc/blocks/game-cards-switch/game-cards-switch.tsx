@@ -11,7 +11,7 @@ import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-tabl
 export type GameCardSwitchType = 'Suits' | 'Rank'
 interface ITabs {
   key: GameCardSwitchType
-  title: string,
+  title: string
   style: any
   placeHolder: string
 }
@@ -21,8 +21,8 @@ const TABS: ITabs[] = [
 ]
 
 export interface GameCardsSwitchRef {
-  getVisibility?: () => boolean
-  setVisibility?: (value: boolean) => void
+  getVisibility: () => boolean
+  setVisibility: (value: boolean) => void
 }
 
 interface GameCardsSwitchProps {
@@ -40,13 +40,13 @@ const GameCardsSwitchComponent = forwardRef((props: GameCardsSwitchProps, ref: F
   const store = useStores()
 
   useImperativeHandle(ref, () => ({
-    getVisibility: () => visible,
-    setVisibility: (value: boolean) => {
+    getVisibility: (): boolean => visible,
+    setVisibility: (value: boolean): void => {
       if (value !== visible) {
         setVisible(value)
         setSelectedTab('Suits')
       }
-    },
+    }
   }))
 
   const play = useCallback(async (sound: SoundType, force = false) => {

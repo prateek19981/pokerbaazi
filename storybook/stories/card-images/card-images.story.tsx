@@ -1,12 +1,14 @@
-import React, { useCallback, useState } from 'react'
+import React, { JSX, useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
-import { makeStyles } from './card-images.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Device } from '@utils'
+
+import { CustomFastText, IconCard, Switch } from '@components'
 import { makeTopTabBarScreenOptions } from '@navigation'
 import { colors, darkColors } from '@theme'
-import { CustomFastText, IconCard, Switch } from '@components'
+import { Device } from '@utils'
+
 import { AllCards, CardType, DeckType } from '../../../app/assets/images/images-poker-cards'
+import { makeStyles } from './card-images.styles'
 
 const CardImagesTabs = createMaterialTopTabNavigator()
 
@@ -20,7 +22,7 @@ const tabs: ICardImagesTab[] = [
   { name: 'Big Foot', deckType: 'bigFoot' },
   { name: 'Four Color', deckType: 'fourColor' },
   { name: 'Full Color', deckType: 'fullColor' },
-  { name: 'Tab Icons', deckType: 'tabIcons' },
+  { name: 'Tab Icons', deckType: 'tabIcons' }
 ]
 
 interface ICardTabScreen {
@@ -42,19 +44,17 @@ const Card = (props: ICard) => {
   )
 }
 
-const CardTabScreen = (props: ICardTabScreen) => {
+const CardTabScreen = (props: ICardTabScreen): JSX.Element => {
   const { deckType } = props
 
   const [isDark, setIsDark] = useState(false)
   const styles = makeStyles(isDark ? darkColors : colors)
 
-  const onToggleDarkMode = useCallback((value) => {
+  const onToggleDarkMode = useCallback((value: boolean) => {
     setIsDark(value)
-  }, [isDark])
+  }, [])
 
-  const renderItem = useCallback(({ item }) => {
-    return <Card deckType={deckType} cardType={item} styles={styles} />
-  }, [isDark])
+  const renderItem = useCallback(({ item }) => <Card deckType={deckType} cardType={item} styles={styles} />, [deckType, styles])
 
   return (
     <View style={styles.TabContainer}>
@@ -74,7 +74,7 @@ const CardTabScreen = (props: ICardTabScreen) => {
   )
 }
 
-export const CardImagesStory = () => {
+export const CardImagesStory = (): JSX.Element => {
 
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, false, true, 5)
 
@@ -88,7 +88,7 @@ export const CardImagesStory = () => {
         sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
       >
         {tabs.map(({ name, deckType }) => {
-          const Component = () => <CardTabScreen deckType={deckType} />
+          const Component = (): JSX.Element => <CardTabScreen deckType={deckType} />
           return <CardImagesTabs.Screen name={name} key={name} component={Component} />
         })}
       </CardImagesTabs.Navigator>

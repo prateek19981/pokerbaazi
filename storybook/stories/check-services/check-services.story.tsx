@@ -6,14 +6,12 @@ import { UpdaterService } from './services/updater'
 
 import { styles } from './check-services.styles'
 
-export const CheckServicesStory: React.FunctionComponent = () => {
-  return (
-    <SafeAreaView style={styles.Container}>
-      <StatusBar barStyle={'light-content'} translucent={true} backgroundColor={'transparent'} />
-      <ScrollView contentContainerStyle={styles.SubContainer}>
-        <BranchService/>
-        <UpdaterService/>
-      </ScrollView>
-    </SafeAreaView>
-  )
-}
+export const CheckServicesStory: React.FunctionComponent = () => (
+  <SafeAreaView style={styles.Container}>
+    <StatusBar barStyle={'light-content'} translucent={true} backgroundColor={'transparent'} />
+    <ScrollView contentContainerStyle={styles.SubContainer}>
+      <BranchService/>
+      <UpdaterService/>
+    </ScrollView>
+  </SafeAreaView>
+)

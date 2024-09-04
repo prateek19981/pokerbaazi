@@ -1,4 +1,5 @@
-import React, { memo, useMemo, useState } from 'react'
+import { UpdaterInfo } from '@baazi-games/rn-services-updater/src/types/types.ts'
+import React, { JSX, memo, useMemo, useState } from 'react'
 import { Alert, ActivityIndicator, View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
@@ -11,9 +12,7 @@ import { Box } from '../components/box'
 
 import { styles } from '../check-services.styles'
 
-export interface UpdaterServiceProps {}
-
-export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
+export const UpdaterService: JSX.Element = memo(() => {
   const update = useMemo(
     () =>
       new Updater({
@@ -37,20 +36,20 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
         enabled: {
           apk: !Device.isDebug && Device.isAndroid,
           ipa: !Device.isDebug && Device.isIOS,
-          app: !Device.isDebug,
-        },
+          app: !Device.isDebug
+        }
       }),
-    [config],
+    []
   )
 
   const [isLoading, setLoading] = useState<boolean>(false)
-  const [info, setInfo] = useState<any>(null)
+  const [info, setInfo] = useState<UpdaterInfo | null>(null)
   const [progress, setProgress] = useState<number>(0)
 
   const isUpdates = !!info
-  const isDownload = isUpdates && (progress >= 1 || info.type === 'app-store')
+  const isDownload = isUpdates && (progress >= 1 || info?.type === 'app-store')
 
-  const onDownload = async () => {
+  const onDownload = async (): Promise<void> => {
     await update.download(({ progress }) => {
       setProgress(progress)
     })
@@ -74,7 +73,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
         if (info) {
           setInfo(info)
         } else {
-          Alert.alert(translate(`commonMessages.noNewUpdate`))
+          Alert.alert(translate('commonMessages.noNewUpdate'))
         }
       } catch (err) {
         ErrorHandler.log(JSON.stringify({ err }))
@@ -84,7 +83,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
 
       setLoading(false)
     } else {
-      Alert.alert(translate(`commonMessages.doesntWorkInDebugMode`))
+      Alert.alert(translate('commonMessages.doesntWorkInDebugMode'))
     }
   }
 
@@ -92,37 +91,45 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
     <Box
       title={'Updater'}
       subTitle={
-        !isLoading ? (
-          <CustomText style={styles.SubTitle}>{info && `(${info.version})`}</CustomText>
-        ) : (
-          <ActivityIndicator animating size="small" style={styles.Indicator} />
-        )
+        !isLoading
+          ? (
+            <CustomText style={styles.SubTitle}>{info && `(${info.version})`}</CustomText>
+          )
+          : (
+            <ActivityIndicator animating size="small" style={styles.Indicator} />
+          )
       }
       headerRight={
-        !info ? (
-          <CustomTouchableOpacity onPress={onCheck} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
-            <CustomText style={styles.AlignRight}> Update </CustomText>
-          </CustomTouchableOpacity>
-        ) : (
-          <View style={styles.Row}>
-            {!info.force && (
-              <CustomTouchableOpacity onPress={onSkip} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button" style={styles.MR20}>
-                <CustomText style={styles.AlignRight}> Skip </CustomText>
-              </CustomTouchableOpacity>
-            )}
-            {isDownload ? (
-              <CustomTouchableOpacity onPress={onInstall} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
-                <CustomText style={styles.AlignRight}> Install </CustomText>
-              </CustomTouchableOpacity>
-            ) : progress > 0 ? (
-              <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
-            ) : (
-              <CustomTouchableOpacity onPress={onDownload} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
-                <CustomText style={styles.AlignRight}> Download </CustomText>
-              </CustomTouchableOpacity>
-            )}
-          </View>
-        )
+        !info
+          ? (
+            <CustomTouchableOpacity onPress={onCheck} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
+              <CustomText style={styles.AlignRight}> Update </CustomText>
+            </CustomTouchableOpacity>
+          )
+          : (
+            <View style={styles.Row}>
+              {!info.force && (
+                <CustomTouchableOpacity onPress={onSkip} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button" style={styles.MR20}>
+                  <CustomText style={styles.AlignRight}> Skip </CustomText>
+                </CustomTouchableOpacity>
+              )}
+              {isDownload
+                ? (
+                  <CustomTouchableOpacity onPress={onInstall} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
+                    <CustomText style={styles.AlignRight}> Install </CustomText>
+                  </CustomTouchableOpacity>
+                )
+                : progress > 0
+                  ? (
+                    <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
+                  )
+                  : (
+                    <CustomTouchableOpacity onPress={onDownload} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
+                      <CustomText style={styles.AlignRight}> Download </CustomText>
+                    </CustomTouchableOpacity>
+                  )}
+            </View>
+          )
       }
     />
   )

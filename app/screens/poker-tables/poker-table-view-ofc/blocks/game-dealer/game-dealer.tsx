@@ -2,7 +2,7 @@ import { CustomImage } from '@components'
 import { Device, images } from '@utils'
 import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated'
+import Animated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated'
 import { UseGamePoints } from '../../import/use-game-points'
 import { GamePoint, TOGGLE } from '../common/common'
 import { styles } from './game-dealer.styles'
@@ -17,14 +17,14 @@ export interface GameDealerProps {
   position?: GamePoint
   visibility?: boolean
   style?: StyleProp<ViewStyle>
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export interface GameDealerRef {
-  getPosition?: () => GamePoint
-  setPosition?: (value: GamePoint, animate?: boolean) => void
-  getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animate?: boolean) => void
+  getPosition: () => GamePoint
+  setPosition: (value: GamePoint, animate?: boolean) => void
+  getVisibility: () => boolean
+  setVisibility: (value: boolean, animate?: boolean) => void
 }
 
 export enum GameDealerPositionAnimationType {
@@ -39,7 +39,7 @@ export const GameDealer = forwardRef((props: GameDealerProps, ref: ForwardedRef<
   const { position = points.dealers[0][0] } = props
 
   const containerRef = useRef(null)
-  const imageSource = images['image_dealer_button']
+  const imageSource = images.image_dealer_button
 
   const positionX = useSharedValue(position.x, true)
   const positionY = useSharedValue(position.y, true)
@@ -50,29 +50,29 @@ export const GameDealer = forwardRef((props: GameDealerProps, ref: ForwardedRef<
 
   const containerStyle = useAnimatedStyle(() => {
     const scaleValue = interpolate(visibilityProgress.value, [0, 1], [VISIBILITY_SCALE, 1])
-    return Device.isIOS || blocksNotInitialized.value ? {
-      transform: [
-        { translateX: positionX.value },
-        { translateY: positionY.value },
-        { scale: scaleValue },
-      ],
-      opacity: visibilityProgress.value,
-    } : {
-      translateX: positionX.value,
-      translateY: positionY.value,
-      scaleX: scaleValue,
-      scaleY: scaleValue,
-      opacity: visibilityProgress.value,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        transform: [
+          { translateX: positionX.value },
+          { translateY: positionY.value },
+          { scale: scaleValue }
+        ],
+        opacity: visibilityProgress.value
+      }
+      : {
+        translateX: positionX.value,
+        translateY: positionY.value,
+        scaleX: scaleValue,
+        scaleY: scaleValue,
+        opacity: visibilityProgress.value
+      }
   })
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getPosition: () => {
-      return positionValueRef.current
-    },
+    getPosition: (): GamePoint => positionValueRef.current,
 
-    setPosition: (value: GamePoint, animate = true, animationType: GameDealerPositionAnimationType = GameDealerPositionAnimationType.HideRepositionShow) => {
+    setPosition: (value: GamePoint, animate = true, animationType: GameDealerPositionAnimationType = GameDealerPositionAnimationType.HideRepositionShow): void => {
       if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
         positionValueRef.current = { x: value.x, y: value.y }
         if (animationType === GameDealerPositionAnimationType.ContinuousMovement) {
@@ -98,16 +98,14 @@ export const GameDealer = forwardRef((props: GameDealerProps, ref: ForwardedRef<
       }
     },
 
-    getVisibility: () => {
-      return visibilityValueRef.current
-    },
+    getVisibility: (): boolean => visibilityValueRef.current,
 
-    setVisibility: (value: boolean | typeof TOGGLE, animate = true) => {
+    setVisibility: (value: boolean | typeof TOGGLE, animate = true): void => {
       if (visibilityValueRef.current !== value || value === TOGGLE) {
         visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
         visibilityProgress.value = animate ? withTiming(value ? 1 : 0, { duration: value ? SHOW_DURATION : HIDE_DURATION }) : (value ? 1 : 0)
       }
-    },
+    }
 
   }))
 

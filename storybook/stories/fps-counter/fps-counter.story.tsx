@@ -1,23 +1,19 @@
-import React, { useEffect, useState } from 'react'
+import React, { JSX, useEffect, useState } from 'react'
 import { View } from 'react-native'
-import Animated, {
-  runOnJS,
-  runOnUI,
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated'
-import { styles } from './fps-counter.styles'
+import Reanimated, { runOnJS, runOnUI, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
+
 import { CustomFastText } from '@components'
 
+import { styles } from './fps-counter.styles'
+
 declare const global: {
-  frameTimestamps: number[];
-  __frameTimestamp: number;
+  frameTimestamps: number[]
+  __frameTimestamp: number
 }
 
 declare const _WORKLET: boolean
 
-export const FpsCounterStory = () => {
+export const FpsCounterStory = (): JSX.Element => {
   const [state, setState] = useState(false)
   const [customFPS, setCustomFPS] = useState('0')
   const x = useSharedValue(0, true)
@@ -30,8 +26,8 @@ export const FpsCounterStory = () => {
     x.value = withSpring(state ? 360 : 0)
   }, [state, x])
 
-  const handlePress = () => {
-    setState((state) => !state)
+  const handlePress = (): void => {
+    setState((value) => !value)
   }
 
   const animatedStyle = useAnimatedStyle(() => {
@@ -46,13 +42,13 @@ export const FpsCounterStory = () => {
     }
 
     return {
-      transform: [{ rotate: `${x.value}deg` }],
+      transform: [{ rotate: `${x.value}deg` }]
     }
   })
 
   return (
     <View style={styles.Container}>
-      <Animated.View
+      <Reanimated.View
         style={[styles.AnimatedContainer, animatedStyle]}
         onTouchStart={handlePress}
       />

@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 24,
+    marginTop: 24
   } as ViewStyle,
 
   Button: {
@@ -20,18 +20,18 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderColor: colors.palette.grayB7,
     borderWidth: 1,
-    borderRadius: 5,
+    borderRadius: 5
   } as ViewStyle,
 
   ButtonText: {
-    fontSize: 18,
-  } as TextStyle,
+    fontSize: 18
+  } as TextStyle
 
 })
 
 export interface TestContainerProps {
   style?: StyleProp<ViewStyle>
-  children: React.ReactNode,
+  children: React.ReactNode
 }
 
 export const TestContainer: React.FunctionComponent<TestContainerProps> = (props: TestContainerProps) => {

@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useRef, useState } from 'react'
+import React, { JSX, memo, useCallback, useMemo, useRef, useState } from 'react'
 import { makeStyles } from './lottie-json.styles'
 import { View } from 'react-native'
 import { Lotties } from '@assets'
@@ -6,7 +6,7 @@ import { CustomFastText, CustomFlashList, CustomLottieView, CustomLottieViewRef,
 import { colors, darkColors } from '@theme'
 
 interface ILottieItem {
-  source: any
+  source: string
   name: string
 }
 
@@ -15,13 +15,11 @@ interface LottieProps {
   isDark: boolean
 }
 
-const LottieComponent = (props: LottieProps) => {
+const LottieComponent = (props: LottieProps): JSX.Element => {
 
   const { lottieItem, isDark } = props
 
-  const styles = useMemo(() => {
-    return makeStyles(isDark ? darkColors : colors)
-  }, [isDark])
+  const styles = useMemo(() => makeStyles(isDark ? darkColors : colors), [isDark])
 
   const lottieRef = useRef<CustomLottieViewRef>(null)
   const [loop, setLoop] = useState<boolean>(false)
@@ -72,24 +70,18 @@ const LottieComponent = (props: LottieProps) => {
 }
 
 const Lottie = memo(LottieComponent, (prevProps, nextProps) => prevProps.isDark === nextProps.isDark)
-export const LottieStory = () => {
+export const LottieStory = (): JSX.Element => {
 
   const [isDark, setIsDark] = useState(false)
   const styles = makeStyles(isDark ? darkColors : colors)
 
-  const allLotties: ILottieItem[] = useMemo(() => {
-    return Object.keys(Lotties).map(key => {
-      return ({ source: Lotties[key], name: key })
-    })
+  const allLotties: ILottieItem[] = useMemo(() => Object.keys(Lotties).map(key => ({ source: Lotties[key], name: key })), [])
+
+  const onToggleDarkMode = useCallback((value: boolean) => {
+    setIsDark(value)
   }, [])
 
-  const onToggleDarkMode = useCallback((value) => {
-    setIsDark(value)
-  }, [isDark])
-
-  const renderItem = useCallback(({ item }) => {
-    return <Lottie lottieItem={item} isDark={isDark} />
-  }, [isDark])
+  const renderItem = useCallback(({ item }) => <Lottie lottieItem={item} isDark={isDark} />, [isDark])
 
   return (
     <View style={styles.Container}>

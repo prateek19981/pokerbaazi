@@ -1,14 +1,13 @@
 import { CustomFastText, CustomTextInput, CustomTouchableOpacity, Switch } from '@components'
 import { colors } from '@theme'
 import { addCommasToNumber } from '@utils'
-import React, { useCallback, useRef, useState } from 'react'
+import React, { JSX, useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { Story, UseCase } from '../../../views'
 import { styles } from './rive-splash.styles'
 
-
-const SplashArtboardName = 'Splash_the_pot'
+// const SplashArtboardName = 'Splash_the_pot'
 const SplashStateMachineName = 'State Machine 1'
 
 enum SplashInputNames {
@@ -18,14 +17,14 @@ enum SplashInputNames {
   Reset = 'Reset'
 }
 
-enum SplashInputStates {
-  Idle = 'Idle',
-  EndState = 'End State'
-}
+// enum SplashInputStates {
+//   Idle = 'Idle',
+//   EndState = 'End State'
+// }
 
 const BIG_BLIND = 100
 
-const getInputName = (dropAmount, isMegaSplash, gameBigBlind ) => {
+const getInputName = (dropAmount: number, isMegaSplash: boolean, gameBigBlind: number): SplashInputNames => {
   if (isMegaSplash) {
     const dropAmountInBB = String(Math.floor(dropAmount / (gameBigBlind || 1)))
     if (dropAmountInBB.length < 4) {
@@ -38,14 +37,20 @@ const getInputName = (dropAmount, isMegaSplash, gameBigBlind ) => {
   }
 }
 
-export const RiveSplash = () => {
+export const RiveSplash = (): JSX.Element => {
 
-  const riveRef = useRef<any>(null)
+  const riveRef = useRef<ObjectTypeWithFunction>(null)
 
   const [dropAmount, setDropAmount] = useState<number>(2000)
   const [isMegaSplash, setIsMegaSplash] = useState<boolean>(false)
   const isAnimationStarted = useRef<boolean>(false)
 
+  const reset = useRef((): void => {
+    console.log('SplashThePotAnimationRive ==> reset')
+    isAnimationStarted.current = false
+    riveRef.current?.fireState(SplashStateMachineName, SplashInputNames.Reset)
+    riveRef.current?.stop()
+  }).current
 
   const playAnimation = useCallback(() => {
 
@@ -56,17 +61,17 @@ export const RiveSplash = () => {
       return
     }
 
-    console.log("SplashThePotAnimationRive playAnimation 1", isAnimationStarted.current)
+    console.log('SplashThePotAnimationRive playAnimation 1', isAnimationStarted.current)
     if (!isAnimationStarted.current) {
-      console.log("SplashThePotAnimationRive playAnimation 1.5 setInputState before", isAnimationStarted.current)
+      console.log('SplashThePotAnimationRive playAnimation 1.5 setInputState before', isAnimationStarted.current)
       const inputName = getInputName(dropAmount, isMegaSplash, BIG_BLIND)
       // AudioPlayer.playSound(isMegaSplash ? 'splashMegaRive' : 'splashNormalRive', true)
       riveRef.current?.play()
       riveRef.current?.fireState(SplashStateMachineName, inputName)
-      console.log("SplashThePotAnimationRive playAnimation 1.5 setInputState after", isAnimationStarted.current)
+      console.log('SplashThePotAnimationRive playAnimation 1.5 setInputState after', isAnimationStarted.current)
       isAnimationStarted.current = true
     }
-    console.log("SplashThePotAnimationRive playAnimation 2", dropAmount, isMegaSplash)
+    console.log('SplashThePotAnimationRive playAnimation 2', dropAmount, isMegaSplash)
 
     // onSplashAnimationStarted()
 
@@ -87,23 +92,16 @@ export const RiveSplash = () => {
     } else {
       riveRef.current?.setTextRunValue('amount', `${splashAmount}`)
     }
-  }, [dropAmount, isMegaSplash])
+  }, [dropAmount, isMegaSplash, reset])
 
-  const onStateChanged = useRef((_, state) => {
-    console.log('SplashThePotAnimationRive onStateChanged', _, state)
-    if (state === SplashInputStates.EndState) {
-      isAnimationStarted.current = false
-      // onAnimationFinished()
-      reset()
-    }
-  }).current
-
-  const reset = useRef(() => {
-    console.log('SplashThePotAnimationRive ==> reset')
-    isAnimationStarted.current = false
-    riveRef.current?.fireState(SplashStateMachineName, SplashInputNames.Reset)
-    riveRef.current?.stop()
-  }).current
+  // const onStateChanged = useRef((_, state) => {
+  //   console.log('SplashThePotAnimationRive onStateChanged', _, state)
+  //   if (state === SplashInputStates.EndState) {
+  //     isAnimationStarted.current = false
+  //     // onAnimationFinished()
+  //     reset()
+  //   }
+  // }).current
 
   console.log({dropAmount, isMegaSplash})
 

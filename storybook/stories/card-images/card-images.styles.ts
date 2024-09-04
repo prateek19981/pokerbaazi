@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: ObjectType) => StyleSheet.create({
 
   ScreenContainer: {
     flex: 1
@@ -10,7 +10,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   TabContainer: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   SwitchContainer: {
@@ -18,7 +18,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginVertical: 20,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   DarkModeText: {
@@ -30,7 +30,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   ListContainer: {
     paddingHorizontal: 16,
     alignItems: 'center',
-    paddingBottom: Device.insetBottom || 10,
+    paddingBottom: Device.insetBottom || 10
   } as ViewStyle,
 
   CardContainer: {
@@ -40,12 +40,12 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     padding: 10,
     borderWidth: 1,
     borderColor: colors.cardViewSeparatorColor,
-    borderRadius: 12,
+    borderRadius: 12
   } as ViewStyle,
 
   Card: {
     width: 40,
-    height: 60,
+    height: 60
   },
 
   CardName: {
@@ -55,6 +55,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.inverseBlackWhiteColor
-  } as TextStyle,
+  } as TextStyle
 
 })
