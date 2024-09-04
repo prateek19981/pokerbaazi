@@ -13,10 +13,10 @@ import { makeStyles } from './notification.style'
 import { GameVariants, LOBBY_LIST_TYPE } from '@constants'
 
 export type NotificationDataType = {
-  messageId: string,
-  title: string,
-  description: string,
-  imageUrl: string,
+  messageId: string
+  title: string
+  description: string
+  imageUrl: string
   duration?: number
   redirectionData?: any
   numberOfLinesDescription?: number
@@ -65,7 +65,7 @@ export const Notification = (props: NotificationProps) => {
 
     if (redirectionData.isMegaSplash) {
       const table = store.PokerTables.activeTable
-      const gameState = table?.c?.gameState
+      const gameState = table?.c?.gameState ?? {}
       GameLobbyUtils.onCashGameItemPress(redirectionData, redirectionData.roomName)
       trackEventCleverTap(TRACK_EVENTS.STP_OTHER_TABLE_NUDGE_CLICK, store.AuthStore, {
         target_big_blind: redirectionData.bigBlind,

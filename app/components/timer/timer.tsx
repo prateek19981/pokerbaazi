@@ -29,10 +29,10 @@ export const Timer = memo(forwardRef((props: TimerProps, ref: Ref<TimerRef>) => 
     const minutes = String(Math.floor(timerValue / 60)).padStart(2, '0')
     const seconds = String(timerValue % 60).padStart(2, '0')
 
-    minutesRef[0].setNativeProps({ text: minutes[0] })
-    minutesRef[1].setNativeProps({ text: minutes[1] })
-    secondsRef[0].setNativeProps({ text: seconds[0] })
-    secondsRef[1].setNativeProps({ text: seconds[1] })
+    minutesRef[0]?.setNativeProps({ text: minutes[0] })
+    minutesRef[1]?.setNativeProps({ text: minutes[1] })
+    secondsRef[0]?.setNativeProps({ text: seconds[0] })
+    secondsRef[1]?.setNativeProps({ text: seconds[1] })
 
   }).current
 
@@ -67,10 +67,8 @@ export const Timer = memo(forwardRef((props: TimerProps, ref: Ref<TimerRef>) => 
     }
   }).current
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timerInterval.current)
-    }
+  useEffect(() => () => {
+    clearTimeout(timerInterval.current)
   }, [])
 
   useImperativeHandle(ref, () => ({ startTimer }))
