@@ -346,65 +346,65 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
       const { miniGameTypeId, bigBlind } = leaderboardModalData.current.leaderboardData
       const leaderboardData = commonLeaderboardData ? commonLeaderboardData : await store.LeaderboardStore.fetchLeaderboardForTable({ miniGameTypeId, bigBlind })
 
-      if (!leaderboardData) return
+      if (leaderboardData) {
+        const leaderboardId = isCurrent ? leaderboardData.leaderboardId : previousLeaderboardId.current
 
-      const leaderboardId = isCurrent ? leaderboardData.leaderboardId : previousLeaderboardId.current
+        const userData = await store.LeaderboardStore.fetchTableLeaderBoardUsers(
+          leaderboardId,
+          currentData?.isTourney ? LeaderboardGameType.TournamentLeaderboard : LeaderboardGameType.CashLeaderboard
+        )
 
-      const userData = await store.LeaderboardStore.fetchTableLeaderBoardUsers(
-        leaderboardId,
-        currentData?.isTourney ? LeaderboardGameType.TournamentLeaderboard : LeaderboardGameType.CashLeaderboard
-      )
-
-      if (userData) {
-        if (isCurrent) {
-          previousLeaderboardId.current = userData.previousLeaderboardId
-          if (!previousLeaderboardRanks.current[leaderboardId]) {
-            previousLeaderboardRanks.current[leaderboardId] = {}
-          }
-        }
-
-        userData.userList.forEach((user: LeaderboardUserType, index: number) => {
+        if (userData) {
           if (isCurrent) {
-            if (previousLeaderboardRanks.current[leaderboardId][user.userId]) {
-              user.rankUp = previousLeaderboardRanks.current[leaderboardId][user.userId] > user.rank
-              user.rankDown = previousLeaderboardRanks.current[leaderboardId][user.userId] < user.rank
-            } else {
-              user.rankUp = true
+            previousLeaderboardId.current = userData.previousLeaderboardId
+            if (!previousLeaderboardRanks.current[leaderboardId]) {
+              previousLeaderboardRanks.current[leaderboardId] = {}
             }
-            previousLeaderboardRanks.current[leaderboardId][user.userId] = user.rank
           }
-          if (user.userId === currentUserId) {
-            user.index = index
-            userData.currentUserData = user
-          }
-        })
 
-        if (userData.currentUserData) {
-          userData.currentUserData.isCurrentUser = true
-        } else {
-          userData.currentUserData = { username: userNickname, isCurrentUser: true }
-        }
-
-        if (leaderboardModalData.current) {
-          const dataSetter = isCurrent ? setCurrentData : setPreviousData
-          leaderboardData && setCommonLeaderboardData(leaderboardData)
-          dataSetter({
-            ...(leaderboardModalData.current.leaderboardData || {}),
-            ...(leaderboardData || {}),
-            leaderboardId,
-            leaderboardGroupId: userData.leaderboardGroupId,
-            smallBlind: leaderboardModalData.current.smallBlind,
-            bigBlind: leaderboardModalData.current.bigBlind,
-            isTourney: leaderboardModalData.current.isTourney,
-            userList: userData.userList || [],
-            filterType: userData.filterType,
-            startDate: userData.startDate,
-            startTime: userData.startTime,
-            endDate: userData.endDate,
-            endTime: userData.endTime,
-            gameFormat: userData.gameFormat,
-            currentUserData: userData.currentUserData
+          userData.userList.forEach((user: LeaderboardUserType, index: number) => {
+            if (isCurrent) {
+              if (previousLeaderboardRanks.current[leaderboardId][user.userId]) {
+                user.rankUp = previousLeaderboardRanks.current[leaderboardId][user.userId] > user.rank
+                user.rankDown = previousLeaderboardRanks.current[leaderboardId][user.userId] < user.rank
+              } else {
+                user.rankUp = true
+              }
+              previousLeaderboardRanks.current[leaderboardId][user.userId] = user.rank
+            }
+            if (user.userId === currentUserId) {
+              user.index = index
+              userData.currentUserData = user
+            }
           })
+
+          if (userData.currentUserData) {
+            userData.currentUserData.isCurrentUser = true
+          } else {
+            userData.currentUserData = { username: userNickname, isCurrentUser: true }
+          }
+
+          if (leaderboardModalData.current) {
+            const dataSetter = isCurrent ? setCurrentData : setPreviousData
+            leaderboardData && setCommonLeaderboardData(leaderboardData)
+            dataSetter({
+              ...(leaderboardModalData.current.leaderboardData || {}),
+              ...(leaderboardData || {}),
+              leaderboardId,
+              leaderboardGroupId: userData.leaderboardGroupId,
+              smallBlind: leaderboardModalData.current.smallBlind,
+              bigBlind: leaderboardModalData.current.bigBlind,
+              isTourney: leaderboardModalData.current.isTourney,
+              userList: userData.userList || [],
+              filterType: userData.filterType,
+              startDate: userData.startDate,
+              startTime: userData.startTime,
+              endDate: userData.endDate,
+              endTime: userData.endTime,
+              gameFormat: userData.gameFormat,
+              currentUserData: userData.currentUserData
+            })
+          }
         }
       }
     }
