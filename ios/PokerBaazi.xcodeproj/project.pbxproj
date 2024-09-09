@@ -33,7 +33,7 @@
 		2459E9BD29A24F81009CFC5E /* player_action_zoom_fast_fold.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E95F29A24F80009CFC5E /* player_action_zoom_fast_fold.mp3 */; };
 		2459E9C029A24F81009CFC5E /* card_deal_community.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96229A24F80009CFC5E /* card_deal_community.mp3 */; };
 		2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */; };
-		246B16002BDB622900B6A9FA /* (null) in Resources */ = {isa = PBXBuildFile; };
+		246B16002BDB622900B6A9FA /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		2470DBE62B10F36800DB17BF /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2470DBE32B10F36800DB17BF /* AppDelegate.mm */; };
 		2470DBE72B10F36800DB17BF /* AppCenter-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2470DBE42B10F36800DB17BF /* AppCenter-Config.plist */; };
 		2480DCD02BA02C6C00E4E1EE /* bbc_unlock.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2480DC672BA02C6C00E4E1EE /* bbc_unlock.lottie */; };
@@ -1368,7 +1368,7 @@
 				2480DD2D2BA02C6C00E4E1EE /* update.lottie in Resources */,
 				B75093CB2A3247BE0020800E /* h2d9_en.mp3 in Resources */,
 				248AF9B02C0D6525006710FC /* emoji_lottie_40.lottie in Resources */,
-				246B16002BDB622900B6A9FA /* (null) in Resources */,
+				246B16002BDB622900B6A9FA /* BuildFile in Resources */,
 				B75093DC2A3247BE0020800E /* h1d20_en.mp3 in Resources */,
 				2480DCDD2BA02C6C00E4E1EE /* emoji_lottie_1.lottie in Resources */,
 				B75093F42A3247BE0020800E /* h2d8_en.mp3 in Resources */,
