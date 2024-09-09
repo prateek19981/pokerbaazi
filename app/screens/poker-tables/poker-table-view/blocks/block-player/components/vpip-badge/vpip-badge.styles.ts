@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     right: 0.75 * Device.tableScale,
     width: VPIP_WIDTH,
     backgroundColor: colors.palette.red2b,
-    borderRadius: 4 * Device.tableScale,
+    borderRadius: 2.2 * Device.tableScale,
     borderColor: colors.palette.white,
     borderWidth: 0.5 * Device.tableScale,
   } as ViewStyle,

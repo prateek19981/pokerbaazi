@@ -584,8 +584,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
         blocks.splashThePot?.current?.reset()
 
-        const { deskType, backgroundType } = store.PokerTables.currentTheme
-        table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
+        // reset table theme in case of splash only
+        if (gameState.gameSplashPotAmount) {
+          const { deskType, backgroundType } = store.PokerTables.currentTheme
+          table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
+        }
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
@@ -1610,18 +1613,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
-        if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
-          store.PokerTables.incrementPreflopExtraTimerSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
-        }
-        if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp && store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled) {
+        if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp) {
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
           PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.CHIPS_OFFLOADING, store, gameState)
         }
-        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
-          store.PokerTables.incrementSplashThePotInfoSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
-        }
+        // if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
+        //   store.PokerTables.incrementSplashThePotInfoSheetCount()
+        //   PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
+        //   return
+        // }
+        // if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
+        //   store.PokerTables.incrementPreflopExtraTimerSheetCount()
+        //   PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
+        // }
         // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
         //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
         //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)

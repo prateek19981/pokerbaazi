@@ -1,11 +1,11 @@
-import React, { FunctionComponent, forwardRef, useLayoutEffect, useImperativeHandle, useState } from 'react'
+import React, { forwardRef, useLayoutEffect, useImperativeHandle, useState, Ref } from 'react'
 import { StyleProp, View, ViewStyle, TextStyle } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   useAnimatedGestureHandler,
-  runOnJS,
+  runOnJS
 } from 'react-native-reanimated'
 import { makeStyles } from './range-slider.reanimated.styles'
 import { CustomFastText, CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
@@ -13,21 +13,26 @@ import { Device, convertNumberToCommasKLC, debounce, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
+export interface RangeSliderReanimatedRef {
+  getValues: () => { min: number; max: number; value: number }
+  setValue: (value: number) => void
+}
+
 export interface RangeSliderReanimatedProps {
-  ref?: React.Ref<any>
+  ref?: Ref<RangeSliderReanimatedRef>
   sliderWidth?: number
   min: number
   max: number
-  step?: number;
+  step?: number
   unit?: string
   minIntValue?: number
   maxIntValue?: number
   rangeValue?: number
   single?: boolean
   editable?: boolean
-  minThumb?: any
-  maxThumb?: any
-  sliderId?: string
+  minThumb?: string
+  maxThumb?: string
+  sliderId?: string | null
   showMinValue?: boolean
   showMaxValue?: boolean
   onValueChange?: (value: number, isMinimum?: boolean) => void
@@ -35,9 +40,9 @@ export interface RangeSliderReanimatedProps {
   sliderType?: string
   debounceDelay?: number
   isVertical?: boolean
-  thumbWidth?: number,
-  thumbHeight?: number,
-  customSliderStyle?: any
+  thumbWidth?: number
+  thumbHeight?: number
+  customSliderStyle?: StyleProp<ViewStyle>
   maxMinIntValue?: number
   minMaxIntValue?: number
   getPointerTextValue?: (isMinValue: boolean, minValue, maxValue, single, sliderValue) => string
@@ -51,7 +56,7 @@ export interface RangeSliderReanimatedProps {
 const SLIDER_OFFSET = 26
 const SLIDER_WIDTH_OFFSET = 32
 
-export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps> = forwardRef(
+export const RangeSliderReanimated = forwardRef(
   (
     {
       sliderWidth = Device.screenWidth - SLIDER_WIDTH_OFFSET,
@@ -61,7 +66,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       unit = '',
       minIntValue = 0,
       maxIntValue = 0,
-      rangeValue,
+      rangeValue = 0,
       single = true,
       editable = false,
       minThumb,
@@ -76,8 +81,8 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       thumbWidth = 44,
       thumbHeight = 22,
       customSliderStyle,
-      maxMinIntValue = null,
-      minMaxIntValue = null,
+      maxMinIntValue = 0,
+      minMaxIntValue = 0,
       getPointerTextValue,
       minLabelStyle,
       maxLabelStyle,
@@ -85,7 +90,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       labelTextStyle,
       currentStack = 0
     }: RangeSliderReanimatedProps,
-    ref: React.Ref<any>,
+    ref: Ref<RangeSliderReanimatedRef>
   ) => {
     const POSITION_OFFSET = isVertical ? 6 : 10
     const isNoRangeAvailable = min === max
@@ -121,7 +126,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
-    const updateSliderValues = (minPosition?: number, maxPosition?: number) => {
+    const updateSliderValues = (minPosition: number = 0, maxPosition: number = 0) => {
       if (single) {
         const newSliderValue = maxPosition <= 0 ? min : maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
         _onValueChange && _onValueChange(newSliderValue)
@@ -187,7 +192,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
           firstPosition.value = translatedX
           runOnJS(updateSliderValues)(translatedX)
         }
-      },
+      }
     })
 
     const maxPositionGestureHandler = useAnimatedGestureHandler({
@@ -204,16 +209,16 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
         if (Math.round(translatedX) < Math.round(firstPosition.value) || secondPosition.value === firstPosition.value + SLIDER_OFFSET) return
         if (translatedX > sliderWidth) {
           secondPosition.value = sliderWidth
-          runOnJS(updateSliderValues)(null, sliderWidth)
+          runOnJS(updateSliderValues)(undefined, sliderWidth)
         } else if (translatedX <= firstPosition.value + SLIDER_OFFSET && !single) {
           const newSliderPosition = firstPosition.value + SLIDER_OFFSET > sliderWidth ? firstPosition.value : firstPosition.value + SLIDER_OFFSET
           secondPosition.value = single ? firstPosition.value : newSliderPosition
-          runOnJS(updateSliderValues)(null, firstPosition.value)
+          runOnJS(updateSliderValues)(undefined, firstPosition.value)
         } else {
           secondPosition.value = translatedX
-          runOnJS(updateSliderValues)(null, translatedX)
+          runOnJS(updateSliderValues)(undefined, translatedX)
         }
-      },
+      }
     })
 
     const sliderPositionGestureHandler = useAnimatedGestureHandler({
@@ -224,13 +229,13 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
         if (translatedX > sliderWidth || sliderWidth - event.x < event.x - translatedX) {
           secondPosition.value = sliderWidth
-          runOnJS(updateSliderValues)(null, sliderWidth)
+          runOnJS(updateSliderValues)(undefined, sliderWidth)
         } else if (translatedX < 0 && !single) {
           firstPosition.value = 0
           runOnJS(updateSliderValues)(0)
         } else if (translatedX < firstPosition.value && single) {
           secondPosition.value = firstPosition.value
-          runOnJS(updateSliderValues)(null, firstPosition.value)
+          runOnJS(updateSliderValues)(undefined, firstPosition.value)
         } else if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
           if (maxMinIntValue && translatedX > maxTranslation) {
             firstPosition.value = maxMinIntValue * positionStep
@@ -242,10 +247,10 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
         } else {
           if (minMaxIntValue && translatedX < minTranslation) {
             secondPosition.value = minMaxIntValue * positionStep
-            runOnJS(updateSliderValues)(null, minMaxIntValue * positionStep)
+            runOnJS(updateSliderValues)(undefined, minMaxIntValue * positionStep)
           } else {
             secondPosition.value = translatedX
-            runOnJS(updateSliderValues)(null, translatedX)
+            runOnJS(updateSliderValues)(undefined, translatedX)
           }
         }
       },
@@ -261,14 +266,14 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
             runOnJS(updateSliderValues)(translatedX)
           } else {
             secondPosition.value = translatedX
-            runOnJS(updateSliderValues)(null, translatedX)
+            runOnJS(updateSliderValues)(undefined, translatedX)
           }
         }
-      },
+      }
     })
 
     const minPositionStyle = useAnimatedStyle(() => ({
-      transform: [{ translateX: single ? 0 : firstPosition.value < 0 ? 0 : firstPosition.value > sliderWidth - SLIDER_OFFSET ? sliderWidth - SLIDER_OFFSET : firstPosition.value }],
+      transform: [{ translateX: single ? 0 : firstPosition.value < 0 ? 0 : firstPosition.value > sliderWidth - SLIDER_OFFSET ? sliderWidth - SLIDER_OFFSET : firstPosition.value }]
     }))
 
     const maxPositionStyle = useAnimatedStyle(() => {
@@ -280,13 +285,13 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       }
 
       return {
-        transform: [{ translateX }],
+        transform: [{ translateX }]
       }
     })
 
     const sliderStyle = useAnimatedStyle(() => ({
       transform: [{ translateX: single ? 0 : firstPosition.value }],
-      width: single ? secondPosition.value : secondPosition.value - firstPosition.value,
+      width: single ? secondPosition.value : secondPosition.value - firstPosition.value
     }))
 
     const handleMaxValueChange = (value: string) => {
@@ -331,18 +336,16 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
     }
 
     useImperativeHandle(ref, () => ({
-      getValues: () => {
-        return {
-          min: minValue,
-          max: maxValue,
-          value: sliderValue,
-        }
-      },
+      getValues: () => ({
+        min: minValue,
+        max: maxValue,
+        value: sliderValue
+      }),
       setValue: (value: number) => {
         setMaxValue(value)
         setSliderValue(value)
         updateSliderPositions(value)
-      },
+      }
     }))
 
     return (
@@ -352,10 +355,10 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
             <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.currentStack')}</CustomFastText>
             <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack)}</CustomFastText>
           </View>
-          <CustomImage source={images['image_double_arrow']} width={20} height={20} />
+          <CustomImage style={styles.ImageDoubleArrow} source={images.image_double_arrow} />
           <View style={styles.CurrentStack}>
-              <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
-              <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
+            <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
+            <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
           </View>
         </View>}
         <TouchableHighlight>
@@ -409,5 +412,5 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
         {sliderId === 'transfer-winnings' && <CustomText style={styles.TransferSliderText}>{`₹${convertNumberToCommasKLC(sliderValue)} chips will be removed from your current stack and will be credited to your wallet`}</CustomText>}
       </View>
     )
-  },
+  }
 )

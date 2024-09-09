@@ -1,7 +1,7 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, RangeSlider, SliderType, SwipeModal } from '@components'
+import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, RangeSlider, SliderType, SwipeModal, SwipeModalRef } from '@components'
 import { Device, convertNumberToCommasKLC } from '@utils'
 import { ErrorHandler } from '@services'
 import { useStores } from '@models'
@@ -9,13 +9,14 @@ import { colors } from '@theme'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-transfer-winnings.styles'
+import { RangeSliderReanimatedRef } from 'app/components/range-slider/range-slider.reanimated/range-slider.reanimated'
 
 interface PokerModalTransferWinningsProps {
   componentsRef: SharedComponentsRef
 }
 
 type TransferDataRef = {
-  roomId: number
+  roomId: string | number
   gameBigBlind: number
   gameTransferLimit: number
   userBalance: number
@@ -26,8 +27,8 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
   const store = useStores()
 
   const [modalData, setModalData] = useState<TransferDataRef>(null)
-  const transferWinningsRef = useRef<any>(null)
-  const sliderRef = useRef<any>(null)
+  const transferWinningsRef = useRef<SwipeModalRef>(null)
+  const sliderRef = useRef<RangeSliderReanimatedRef>(null)
 
   const bottomSheetHeader  = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig?.bottomSheetHeader || ''
 
@@ -54,14 +55,10 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
     setModalData(null)
   }).current
 
-  const onSliderValueChange = useRef((value: number) => {
-    sliderRef.current?.setValue(value)
-  }).current
-
   const onTransferPress = useRef(() => {
     try {
       const table = store.PokerTables.activeTable
-      const { value } = sliderRef.current.getValues()
+      const value = sliderRef.current?.getValues().value || 0
       table?.c?.offloadUserChips(false, value)
       store.AppStateStore.setChipsOffloadInfoTooltipCount(4)
       transferWinningsRef.current?.hide()
@@ -70,9 +67,9 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
     }
   }).current
 
-  const getTextValue = useRef((_isMinValue: boolean, _minValue: any, _maxValue: any, _single: any, sliderValue: number) => {
-    return `₹${convertNumberToCommasKLC(Math.round(sliderValue * 100) / 100)}`
-  }).current
+  const getTextValue = useRef((_isMinValue: boolean, _minValue: any, _maxValue: any, _single: any, sliderValue: number) => (
+    `₹${convertNumberToCommasKLC(Math.round(sliderValue * 100) / 100)}`
+  )).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -109,7 +106,6 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
               ref={sliderRef}
               sliderId={'transfer-winnings'}
               step={1}
-              onValueChange={onSliderValueChange}
               rangeValue={(modalData.userBalance - modalData.gameTransferLimit) / 2}
               min={1}
               max={modalData.userBalance - modalData.gameTransferLimit}

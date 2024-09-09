@@ -5,50 +5,50 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
   RaiseSliderContainer: {
     transform: [{ rotate: '-90deg' }],
     left: -90,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
   SliderContainer: {
     justifyContent: 'center',
     alignSelf: 'center',
-    paddingVertical: 25,
+    paddingVertical: 25
   } as ViewStyle,
   SliderBack: {
     backgroundColor: colors.palette.greyBDB,
-    borderRadius: 20,
+    borderRadius: 20
   } as ViewStyle,
   SliderFront: {
     backgroundColor: colors.palette.blue066,
     borderRadius: 20,
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
   Thumb: {
     left: -THUMB_WIDTH / 2,
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
   VerticalThumb: {
-    left: -THUMB_HEIGHT + 4,
+    left: -THUMB_HEIGHT + 4
   } as ViewStyle,
   ThumbImage: {
     width: THUMB_WIDTH,
-    height: THUMB_HEIGHT,
+    height: THUMB_HEIGHT
   } as ImageStyle,
   RaiseThumb: {
-    transform: [{ rotate: '90deg' }],
+    transform: [{ rotate: '90deg' }]
   } as ImageStyle,
   MinLabel: {
     bottom: 20,
     position: 'absolute',
     alignItems: 'center',
-    width: 70,
+    width: 70
   } as ViewStyle,
   MinLabelText: {
     color: colors.palette.redF27,
-    fontSize: 13,
+    fontSize: 13
   } as TextStyle,
   SingleText: {
     left: 5,
     top: 48,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
   MaxLabel: {
     top: 20,
@@ -58,34 +58,34 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     right: -5
   } as ViewStyle,
   SingleMaxLabel: {
-    top: -17,
+    top: -17
   } as ViewStyle,
   MaxLabelText: {
     color: colors.palette.green22,
-    fontSize: 13,
+    fontSize: 13
   } as TextStyle,
   NormalText: {
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
   SliderText: {
     paddingTop: 8,
     paddingHorizontal: 16,
     fontSize: 12,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
   MinimumValueText: {
     color: colors.palette.redF27,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
   MaximumValueText: {
     color: colors.palette.green22,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
   TransferSliderText: {
     paddingVertical: 16,
     paddingHorizontal: 8,
     fontSize: 12,
-    color: colors.palette.greyBDB,
+    color: colors.palette.greyBDB
   } as TextStyle,
   StackTextHeader: {
     color: colors.palette.greyBDB,
@@ -105,6 +105,10 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     justifyContent: 'center',
     paddingVertical: 16
   } as ViewStyle,
+  ImageDoubleArrow: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
   CurrentStack: {
     borderRadius: 8,
     backgroundColor: colors.palette.black111,
@@ -119,6 +123,6 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     color: colors.palette.white,
     fontSize: 12,
     fontFamily: fonts.medium,
-    lineHeight: 20,
-  } as TextStyle,
+    lineHeight: 20
+  } as TextStyle
 })

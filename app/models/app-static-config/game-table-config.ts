@@ -82,7 +82,7 @@ export const gameTableConfig = {
       'Enjoy an uninterrupted cash game experience! You can now transfer your chips to your wallet when your stack exceeds __TRANSFER_LIMIT__BB without having to leave table.',
     bottomSheetHeader: 'Offload Chips',
     bottomSheetNote:
-      '• Your final withdrawable balance will be updated once you leave the table\n• Offloading chips to wallet are subjected to your current table stakes',
+      '• Your final withdrawable balance will be updated once you leave the table\\n• Offloading chips to wallet are subjected to your current table stakes',
     transferWinningsHeader: 'What is offload chips?',
     transferWinningsInfo1: 'If your stack goes above',
     transferWinningsInfo2: ', you can transfer the extra winnings to your wallet without having to leave seat'
