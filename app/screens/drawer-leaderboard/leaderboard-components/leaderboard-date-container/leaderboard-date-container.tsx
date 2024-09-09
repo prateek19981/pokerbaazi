@@ -22,7 +22,7 @@ const Divider = ({ stake }: { stake: StakeType }) => {
   const colorStyle = { borderTopColor: color, borderBottomColor: color, borderLeftColor: leftColor }
   return (
     <View style={styles.DividerContainer}>
-      <View style={[styles.DividerTriangle, colorStyle]}></View>
+      <View style={[styles.DividerTriangle, colorStyle]} />
     </View>
   )
 }
@@ -51,14 +51,16 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
         style={[styles.timeContainer, backgroundStyle]}
       >
         <CustomImage source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']} contentFit={'contain'} style={styles.DividerImage} />
-        {time && gameType === 'cash' ? (
-          <>
-            <CustomText style={styles.title}>{`${!onTimePress ? '' : 'SELECT '}TIME SLOT`}</CustomText>
-            <CustomText style={styles.values}>
-              <Icon name="edit-time" /> {time}
-            </CustomText>
-          </>
-        ) : null}
+        {time && gameType === 'cash'
+          ? (
+            <>
+              <CustomText style={styles.title}>{`${!onTimePress ? '' : 'SELECT '}TIME SLOT`}</CustomText>
+              <CustomText style={styles.values}>
+                <Icon name="edit-time" /> {time}
+              </CustomText>
+            </>
+          )
+          : null}
       </CustomTouchableOpacity>
     </View>
   )

@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
   Container: {
     paddingLeft: 4 + 11,
     marginBottom: 14,
-    paddingRight: 8,
+    paddingRight: 8
   },
   NotStartedContainer: {
     minHeight: 88,
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.blue1C3,
-    borderColor: colors.palette.blue477,
+    borderColor: colors.palette.blue477
   },
   NotStartedAbsoluteContainer: {
     width: 10,
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     top: 22,
     backgroundColor: colors.palette.blue1C3,
     zIndex: 3,
-    position: 'absolute',
+    position: 'absolute'
   },
   NotStartedTooltipPoint: {
     width: 13,
@@ -33,32 +33,32 @@ export const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
     left: -6.5,
     backgroundColor: colors.palette.blue1C3,
-    borderColor: colors.palette.blue477,
+    borderColor: colors.palette.blue477
   },
   MilestoneTitle: {
     fontFamily: fonts.medium,
     fontSize: 10,
     lineHeight: 12,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   TargetCompletedText: {
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.white,
-    marginTop: 10,
+    marginTop: 10
   },
   NotStartedPrizeContainer: {
     borderColor: colors.palette.yellowFFD5,
     backgroundColor: colors.palette.blue0B3,
-    paddingVertical: 3,
+    paddingVertical: 3
   },
   MoneyIcon: {
     width: 22,
-    height: 16,
+    height: 16
   },
   PrizeText: {
-    fontSize: 12,
+    fontSize: 12
   },
   NotStartedBottomCutView: {
     position: 'absolute',
@@ -69,7 +69,7 @@ export const styles = StyleSheet.create({
     right: -6,
     transform: [{ rotate: '45deg' }],
     borderColor: colors.palette.blue477,
-    borderLeftWidth: 1,
+    borderLeftWidth: 1
   },
   InProgressContainer: {
     minHeight: 88,
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.purple4C2,
-    borderColor: colors.palette.purple935,
+    borderColor: colors.palette.purple935
   },
   InProgressAbsoluteContainer: {
     width: 10,
@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
     top: 22,
     backgroundColor: colors.palette.purple4C2,
     zIndex: 3,
-    position: 'absolute',
+    position: 'absolute'
   },
   InProgressTooltipPoint: {
     width: 13,
@@ -95,38 +95,38 @@ export const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
     left: -6.5,
     backgroundColor: colors.palette.purple4C2,
-    borderColor: colors.palette.purple935,
+    borderColor: colors.palette.purple935
   },
 
   InProgressPrizeContainer: {
     borderColor: colors.palette.yellowFFD5,
     backgroundColor: colors.palette.purple401,
-    paddingVertical: 3,
+    paddingVertical: 3
   },
   ProgressContainer: {
-    marginTop: 14,
+    marginTop: 14
   },
   ProgressContentContainer: {
     marginTop: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
+    width: '100%'
   },
   EarnText: {
     fontFamily: fonts.medium,
     fontSize: 10,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   InProgressMoneyCoin: {
     width: 12,
-    height: 12,
+    height: 12
   },
   InProgressMoreCoinText: {
     fontFamily: fonts.medium,
     fontSize: 10,
     lineHeight: 12,
     color: colors.palette.white,
-    marginLeft: 2,
+    marginLeft: 2
   },
   InProgressBottomCutView: {
     position: 'absolute',
@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
     right: -6,
     transform: [{ rotate: '45deg' }],
     borderColor: colors.palette.purple935,
-    borderLeftWidth: 1,
+    borderLeftWidth: 1
   },
   CompletedContainer: {
     minHeight: 88,
@@ -145,7 +145,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 76,
     borderWidth: 1,
     backgroundColor: colors.palette.green2E6,
-    borderColor: colors.palette.green5AA,
+    borderColor: colors.palette.green5AA
   },
   CompletedAbsoluteContainer: {
     width: 10,
@@ -153,7 +153,7 @@ export const styles = StyleSheet.create({
     top: 22,
     backgroundColor: colors.palette.green2E6,
     zIndex: 3,
-    position: 'absolute',
+    position: 'absolute'
   },
   CompletedTooltipPoint: {
     width: 13,
@@ -163,30 +163,30 @@ export const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
     left: -6.5,
     backgroundColor: colors.palette.green2E6,
-    borderColor: colors.palette.green5AA,
+    borderColor: colors.palette.green5AA
   },
   CompletedContentContainer: {
     paddingLeft: 4 + 11,
     marginBottom: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingRight: 8,
+    paddingRight: 8
   },
   CompletedPrizeContainer: {
     borderColor: colors.palette.yellowFFD5,
     backgroundColor: colors.palette.green0C5,
     marginHorizontal: 5,
-    paddingVertical: 3,
+    paddingVertical: 3
   },
   ClaimContainer: {
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   },
   ClaimedText: {
     fontFamily: fonts.medium,
     fontSize: 10,
     lineHeight: 12,
     color: colors.palette.green55C,
-    marginBottom: 4,
+    marginBottom: 4
   },
   ClaimButton: {
     width: 58,
@@ -194,7 +194,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greenB9D,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 0,
+    borderRadius: 0
   },
   ClaimCutView: {
     position: 'absolute',
@@ -203,13 +203,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green2E6,
     bottom: -10,
     right: -1,
-    transform: [{ rotate: '47deg' }],
+    transform: [{ rotate: '47deg' }]
   },
   ClaimText: {
     fontFamily: fonts.medium,
     fontSize: 14,
     lineHeight: 19,
-    color: colors.palette.green043,
+    color: colors.palette.green043
   },
   CompletedBottomCutView: {
     position: 'absolute',
@@ -220,11 +220,11 @@ export const styles = StyleSheet.create({
     right: -6,
     transform: [{ rotate: '45deg' }],
     borderColor: colors.palette.green5AA,
-    borderLeftWidth: 1,
+    borderLeftWidth: 1
   },
   Milestone: {
     width: 75,
-    height: 12,
+    height: 12
   },
   MilestoneStyle: {
     marginLeft: -9,

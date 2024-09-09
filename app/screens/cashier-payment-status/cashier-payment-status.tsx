@@ -349,7 +349,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
           <CustomView style={styles.RecentlyPlayedContainer}>
             <CustomText style={styles.RecentlyPlayedText}>{'Recently played games'}</CustomText>
             <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
-            ------------------------------------------------------------------------------------------------------------------------------
+              ------------------------------------------------------------------------------------------------------------------------------
             </CustomText>
             <RecentlyPlayedGames from={'CASHIER_ADD_CASH_SUCCESS'} />
           </CustomView>

@@ -117,8 +117,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         onPress: () => {
           isExitingApp.current = true
           BackHandler.exitApp()
-        },
-      },
+        }
+      }
     ])
     return true
   }).current
@@ -178,7 +178,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       try {
         appTrackingTransparency()
         fireStoreUnsubscribe.current = store.AppStateStore.fetchUserFireStoreData()
-        const homePageTrace = RequestTrace.startTrace("HOME_PAGE_LOAD_TIME")
+        const homePageTrace = RequestTrace.startTrace('HOME_PAGE_LOAD_TIME')
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)

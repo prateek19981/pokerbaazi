@@ -21,13 +21,13 @@ const usernameConstraints = {
     length: {
       minimum: 5,
       maximum: 15,
-      message: translate('userProfile.usernameError'),
+      message: translate('userProfile.usernameError')
     },
     format: {
-      pattern: "^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$",
-      message: translate('userProfile.usernameError'),
+      pattern: '^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$',
+      message: translate('userProfile.usernameError')
     }
-  },
+  }
 }
 
 export const UsernameUpdateModal = observer(() => {
@@ -99,7 +99,7 @@ export const UsernameUpdateModal = observer(() => {
         <View style={styles.ViewContainer}>
           <CustomText style={styles.ChangeUsernameText}>Change Your Username</CustomText>
           <View style={styles.AlertContainer}>
-            <CustomImage source={images['username_alert']} style={styles.AlertImage} />
+            <CustomImage source={images.username_alert} style={styles.AlertImage} />
             <CustomText style={styles.AlertText}>Last chance to update your username</CustomText>
           </View>
           <View style={styles.InputContainer}>

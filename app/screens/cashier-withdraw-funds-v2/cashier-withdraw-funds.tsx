@@ -11,7 +11,7 @@ import {
   fixedToDecimal,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  trackEventCleverTap,
+  trackEventCleverTap
 } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -55,7 +55,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     upiTransactionAmountLimit,
     withdrawalCountLimits,
     withdrawLimitsNoteDisplayedCount,
-    isStandardWithdrawalChargable,
+    isStandardWithdrawalChargable
   } = store.WithDrawStore
   const { account: bankDetails } = store.UserStore
 
@@ -109,7 +109,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       toValue: showAlert ? 1 : 0,
       duration: 300,
       easing: Easing.out(Easing.ease),
-      useNativeDriver: false,
+      useNativeDriver: false
     }).start()
   }, [showAlert])
 
@@ -139,41 +139,33 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
   }
 
-  const isUPIDefault = () => {
-    return bankDetails.defaultMethod === 'upi'
-  }
+  const isUPIDefault = () => bankDetails.defaultMethod === 'upi'
 
   const closeWithdrawTypeModal = () => {
     store.WithDrawStore.toggleTDSDialog(false)
     setPaymentModeVisible(false)
   }
 
-  const isInstantWithdrawLimitExhausted = (intAmount) => {
-    return (
-      !instantWithdrawalAvailableCount ||
+  const isInstantWithdrawLimitExhausted = (intAmount) => (
+    !instantWithdrawalAvailableCount ||
       intAmount > perTransactionAmountLimit ||
       intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
-    )
-  }
+  )
 
-  const isInstantUsed = (intAmount) => {
-    return intAmount > perTransactionAmountLimit || intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
-  }
+  const isInstantUsed = (intAmount) => intAmount > perTransactionAmountLimit || intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
 
-  const isInstantWithdrawLimitExhaustedInitially = () => {
-    return (
-      !instantWithdrawalAvailableCount ||
+  const isInstantWithdrawLimitExhaustedInitially = () => (
+    !instantWithdrawalAvailableCount ||
       perTransactionAmountLimit < minimumWithdrawAllowed ||
       dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
-    )
-  }
+  )
 
   const getPerTransactionAmountLimitText = () => {
     const dailyTransactionAmountLimitRemaining = dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
     return addCommasToNumber(Math.min(perTransactionAmountLimit, dailyTransactionAmountLimitRemaining))
   }
 
-  function updateDynamicValues(config, dynamicValuesObject) {
+  const updateDynamicValues = (config, dynamicValuesObject) => {
     const result = { ...config }
     for (const key in dynamicValuesObject) {
       const dynamicValues = dynamicValuesObject[key]
@@ -195,7 +187,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           setWithdrawState(WithdrawConfig[WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST_INITIAL])
         } else {
           setWithdrawState(
-            updateDynamicValues(WithdrawConfig[WithdrawType.INITIAL], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } }),
+            updateDynamicValues(WithdrawConfig[WithdrawType.INITIAL], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } })
           )
         }
       } else if (intAmount > withdrawableAmount) {
@@ -205,28 +197,28 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       } else if (intAmount > upiTransactionAmountLimit && isUPIDefault()) {
         setWithdrawState(
           updateDynamicValues(WithdrawConfig[WithdrawType.UPI_LIMIT_EXCEED], {
-            note: { __AMOUNT__: convertNumberToCommasKLC(upiTransactionAmountLimit, true) },
-          }),
+            note: { __AMOUNT__: convertNumberToCommasKLC(upiTransactionAmountLimit, true) }
+          })
         )
       } else if (isInstantWithdrawLimitExhausted(intAmount)) {
         setWithdrawState(
           updateDynamicValues(WithdrawConfig[WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST], {
-            note: { __AMOUNT__: getPerTransactionAmountLimitText() },
-          }),
+            note: { __AMOUNT__: getPerTransactionAmountLimitText() }
+          })
         )
       } else {
         setWithdrawState(
-          updateDynamicValues(WithdrawConfig[WithdrawType.NO_ERROR], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } }),
+          updateDynamicValues(WithdrawConfig[WithdrawType.NO_ERROR], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } })
         )
       }
     }, 300),
-    [isLoading, bankDetails],
+    [isLoading, bankDetails]
   )
 
   const onWithdrawDone = () => {
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore, {
       clicked_item_text: 'SUBMIT',
-      selected_amount: withdrawalAmount,
+      selected_amount: withdrawalAmount
     })
     const task = InteractionManager.runAfterInteractions(() => {
       timeoutRef.current = setTimeout(() => {
@@ -255,10 +247,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         amount: isInstantWithdraw ? instant.amount : normal.amount,
         tds: fixedToDecimal(tds, 2, true, true),
         withdrawal_fee: isInstantWithdraw ? instant.discountAmountApplicableOnFee : normal.discountAmountApplicableOnFee,
-        taxes_breakup: isTaxesBreakupExpanded ? 'yes' : 'no',
+        taxes_breakup: isTaxesBreakupExpanded ? 'yes' : 'no'
       },
       true,
-      true,
+      true
     )
     closeWithdrawTypeModal()
     const resp = await store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
@@ -266,7 +258,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       navigation.navigate('CashierTransactions', {
         errorMessage: 'We have faced an unexpected error. Please check your withdrawal transaction history before placing another one.',
         tab: TransactionType.WITHDRAWALS,
-        shouldFetchLastTransaction: true,
+        shouldFetchLastTransaction: true
       })
     }
   }
@@ -287,7 +279,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       status: DIALOG_STATE.SETTINGS,
       header: 'accountApi.WithdrawLimitsPopupHeader',
       style: styles.SupportMailText,
-      renderCustomView: PopUpForWithdrawLimits,
+      renderCustomView: PopUpForWithdrawLimits
     })
   }
 
@@ -312,23 +304,23 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     taxBreakup: [
       {
         info: 'TDS Exempted Limit',
-        value: nonTaxableAmount,
+        value: nonTaxableAmount
       },
       {
         info: 'Taxable Amount',
-        value: taxableAmount,
+        value: taxableAmount
       },
       {
         info: `TDS on Winnings @${tdsPercentage || 30}%`,
         value: tds,
-        isNegative: tds > 0,
-      },
+        isNegative: tds > 0
+      }
     ],
     instantWithdraw: instant,
     normalWithdraw: normal,
     selectedMethod: 'normal',
     withdrawalCountLimits,
-    withdrawalAmount,
+    withdrawalAmount
   }
   const isWithdrawLoading = isPostWithdrawAmountLoading || isWithdrawAmountLoading
   return (

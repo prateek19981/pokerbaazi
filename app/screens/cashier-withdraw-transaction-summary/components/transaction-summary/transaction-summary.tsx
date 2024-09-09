@@ -10,7 +10,7 @@ import {
   CustomView,
   Dots,
   Icon,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import { Device } from '@baazi-games/rn-utils-device'
 import { useTheme } from '@theme'
@@ -76,7 +76,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     sendEventsOnTap,
     onPressNeedHelp,
     requestedAmount,
-    onBackButtonPress,
+    onBackButtonPress
   } = props
   const [showBreakup, setShowBreakup] = useState(false)
   const scrollViewRef = useRef()
@@ -90,7 +90,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  function handleAppStateChange(nextAppState: AppStateStatus) {
+  const handleAppStateChange = (nextAppState: AppStateStatus) => {
     if (nextAppState === 'active') {
       lottieRef.current?.play()
     }
@@ -116,7 +116,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       navigation.navigate('CashierTransactions', {
         tab: TransactionType.WITHDRAWALS,
         shouldFetchLastTransaction: true,
-        goBackRoute: 'Home',
+        goBackRoute: 'Home'
       })
     }
   }, [isFailedTransaction])
@@ -142,9 +142,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     setCopied(true)
   }
 
-  const isSuccessLottie = () => {
-    return statusType === WithdrawPaymentStatus.SUCCESS || statusType === WithdrawPaymentStatus.WITHDRAW_PLACED
-  }
+  const isSuccessLottie = () => statusType === WithdrawPaymentStatus.SUCCESS || statusType === WithdrawPaymentStatus.WITHDRAW_PLACED
 
   const onRefreshScrollView = async () => {
     setRefreshing(true)
@@ -156,7 +154,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       () => {
         setIsFetchingStatus(false)
       },
-      3000 - (currentTime - time > 3000 ? 3000 : currentTime - time),
+      3000 - (currentTime - time > 3000 ? 3000 : currentTime - time)
     )
     setRefreshing(false)
   }
@@ -168,7 +166,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       store.AuthStore,
       { screenName: store.NavigationState.currentRouteName || '' },
       true,
-      true,
+      true
     )
   }
   const getShortString = (title) => {
@@ -177,10 +175,10 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     return '....' + title.substring(title.length - 12)
   }
 
-  const RenderAmountDetails = () => {
-    return (
-      <CustomView style={styles.AmountDetailsContainer}>
-        {utrNumber || txnId ? (
+  const RenderAmountDetails = () => (
+    <CustomView style={styles.AmountDetailsContainer}>
+      {utrNumber || txnId
+        ? (
           <CustomView>
             <CustomText style={styles.AmountTitle}>{utrNumber ? 'UTR Number' : 'Transaction ID'}</CustomText>
             <CustomView style={styles.UserInteractionSubTitle}>
@@ -194,51 +192,49 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             </CustomView>
             <CustomView style={styles.AmountDetailsSeparator} />
           </CustomView>
-        ) : null}
-        <CustomView style={styles.FlexDirectionRow}>
-          <CustomView>
-            <CustomText style={styles.AmountTitle}>
-              {modeType === WithdrawalType.INSTANT
-                ? statusType === WithdrawPaymentStatus.SUCCESS
-                  ? 'Amount paid'
-                  : 'To be paid'
-                : 'Requested Amount'}
-            </CustomText>
-            <CustomText style={styles.Amount}>{`₹${modeType === WithdrawalType.INSTANT ? amount : requestedAmount}`}/-</CustomText>
-          </CustomView>
-          <CustomView style={styles.PaymentDetails}>
-            <CustomText style={styles.AmountTitle}>
-              {statusType === WithdrawPaymentStatus.SUCCESS ? 'Credited to' : 'Linked Account'}
-            </CustomText>
-            <CustomText style={styles.BankName} numberOfLines={1}>
-              {bankDetails.title}
-            </CustomText>
-            <CustomView style={styles.AccountNoContainer}>
-              <CustomText style={styles.AccountNo} numberOfLines={1}>{bankDetails.subTitle}</CustomText>
-              <SVGS.VerifiedIcon />
-            </CustomView>
+        )
+        : null}
+      <CustomView style={styles.FlexDirectionRow}>
+        <CustomView>
+          <CustomText style={styles.AmountTitle}>
+            {modeType === WithdrawalType.INSTANT
+              ? statusType === WithdrawPaymentStatus.SUCCESS
+                ? 'Amount paid'
+                : 'To be paid'
+              : 'Requested Amount'}
+          </CustomText>
+          <CustomText style={styles.Amount}>{`₹${modeType === WithdrawalType.INSTANT ? amount : requestedAmount}`}/-</CustomText>
+        </CustomView>
+        <CustomView style={styles.PaymentDetails}>
+          <CustomText style={styles.AmountTitle}>
+            {statusType === WithdrawPaymentStatus.SUCCESS ? 'Credited to' : 'Linked Account'}
+          </CustomText>
+          <CustomText style={styles.BankName} numberOfLines={1}>
+            {bankDetails.title}
+          </CustomText>
+          <CustomView style={styles.AccountNoContainer}>
+            <CustomText style={styles.AccountNo} numberOfLines={1}>{bankDetails.subTitle}</CustomText>
+            <SVGS.VerifiedIcon />
           </CustomView>
         </CustomView>
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
 
-  const showUserInteractionDetails = ({ title, subtitle, time }: ObjectType) => {
-    return (
-      <CustomView style={styles.UserInteractionDetailContainer}>
-        <CustomText style={styles.DidYouKnowText}>{title}</CustomText>
-        <CustomView style={styles.UserInteractionSubTitle}>
-          <CustomText style={styles.DidYouKnowDetailText}>{subtitle}</CustomText>
-          {time > 0 && (
-            <CustomView>
-              <SVGS.InstantSuccessful />
-              <CustomText style={styles.InstantSuccessMessage}>{`IN JUST ${time} SECONDS`}</CustomText>
-            </CustomView>
-          )}
-        </CustomView>
+  const showUserInteractionDetails = ({ title, subtitle, time }: ObjectType) => (
+    <CustomView style={styles.UserInteractionDetailContainer}>
+      <CustomText style={styles.DidYouKnowText}>{title}</CustomText>
+      <CustomView style={styles.UserInteractionSubTitle}>
+        <CustomText style={styles.DidYouKnowDetailText}>{subtitle}</CustomText>
+        {time > 0 && (
+          <CustomView>
+            <SVGS.InstantSuccessful />
+            <CustomText style={styles.InstantSuccessMessage}>{`IN JUST ${time} SECONDS`}</CustomText>
+          </CustomView>
+        )}
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
   const isHideInteraction =
     statusType === WithdrawPaymentStatus.SUCCESS && !(userInteractionDetail?.time > 0 && userInteractionDetail?.time < 31)
 
@@ -254,43 +250,51 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
         <CustomView>
           {enablePullDownToRefresh && (
             <CustomView style={styles.PullDownToRefreshContainer}>
-              {isFetchingStatus ? (
-                <CustomText style={styles.PullDownToRefreshText}>{'Fetching payment status...'}</CustomText>
-              ) : (
-                <>
-                  <Icon
-                    name={'arrow-up'}
-                    color={isDark ? colors.palette.grey909 : colors.palette.gre7A7}
-                    size={12}
-                    style={styles.ArrowDown}
-                  />
-                  <CustomText style={styles.PullDownToRefreshText}>{'Pull down to refresh'}</CustomText>
-                </>
-              )}
+              {isFetchingStatus
+                ? (
+                  <CustomText style={styles.PullDownToRefreshText}>{'Fetching payment status...'}</CustomText>
+                )
+                : (
+                  <>
+                    <Icon
+                      name={'arrow-up'}
+                      color={isDark ? colors.palette.grey909 : colors.palette.gre7A7}
+                      size={12}
+                      style={styles.ArrowDown}
+                    />
+                    <CustomText style={styles.PullDownToRefreshText}>{'Pull down to refresh'}</CustomText>
+                  </>
+                )}
             </CustomView>
           )}
 
-          {userInteractionDetail?.title && !isHideInteraction ? (
-            showUserInteractionDetails(userInteractionDetail)
-          ) : (
-            <CustomView style={styles.HeadingEmptyView} />
-          )}
+          {userInteractionDetail?.title && !isHideInteraction
+            ? (
+              showUserInteractionDetails(userInteractionDetail)
+            )
+            : (
+              <CustomView style={styles.HeadingEmptyView} />
+            )}
 
           {!enablePullDownToRefresh && (
             <CustomView style={styles.LottieContainer}>
-              {lottieSource ? (
-                isSuccessLottie() ? (
-                  <CustomLottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay={true} loop={true} />
-                ) : (
-                  <ActivityIndicator
-                    size={'large'}
-                    style={styles.ImageView}
-                    color={Device.isAndroid ? (isDark ? colors.palette.lightblue : colors.palette.blue67) : colors.palette.grey999}
-                  />
+              {lottieSource
+                ? (
+                  isSuccessLottie()
+                    ? (
+                      <CustomLottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay={true} loop={true} />
+                    )
+                    : (
+                      <ActivityIndicator
+                        size={'large'}
+                        style={styles.ImageView}
+                        color={Device.isAndroid ? (isDark ? colors.palette.lightblue : colors.palette.blue67) : colors.palette.grey999}
+                      />
+                    )
                 )
-              ) : (
-                ImageSource && <ImageSource />
-              )}
+                : (
+                  ImageSource && <ImageSource />
+                )}
             </CustomView>
           )}
           <CustomView style={styles.StatusTitleContainer}>

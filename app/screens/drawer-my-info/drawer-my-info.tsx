@@ -16,7 +16,7 @@ import {
   CustomText,
   CustomTextInput,
   Icon,
-  CustomView,
+  CustomView
 } from '@components'
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, REDIRECTION_TYPE, validate } from '@utils'
 import { useStores } from '@models'
@@ -38,20 +38,20 @@ const GENDERS = [
     name: 'MALE',
     value: 'male',
     iconName: 'male-icon',
-    activeColor: colors.palette.blue6F3,
+    activeColor: colors.palette.blue6F3
   },
   {
     name: 'FEMALE',
     value: 'female',
     iconName: 'female-icon',
-    activeColor: colors.palette.redD5,
+    activeColor: colors.palette.redD5
   },
   {
     name: 'OTHER',
     value: 'other',
     iconName: 'lgbt-icon',
-    activeColor: colors.palette.yellowA1D,
-  },
+    activeColor: colors.palette.yellowA1D
+  }
 ]
 
 const usernameConstraints = {
@@ -60,23 +60,23 @@ const usernameConstraints = {
     length: {
       minimum: 5,
       maximum: 15,
-      message: translate('userProfile.usernameError'),
+      message: translate('userProfile.usernameError')
     },
     format: {
-      pattern: "^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$",
-      message: translate('userProfile.usernameError'),
+      pattern: '^[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*$',
+      message: translate('userProfile.usernameError')
     }
-  },
+  }
 }
 
 const screenId = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 interface FieldProps {
-  label: string,
-  value: string,
-  onPress?: any,
-  actionText?: string,
+  label: string
+  value: string
+  onPress?: any
+  actionText?: string
   actionCompleted?: boolean
   lowSpace?: boolean
   showEditOption?: boolean
@@ -101,7 +101,7 @@ const Field = memo((props: FieldProps) => {
     onEdit,
     isDialogOpen = false,
     showInputField = false,
-    showResendButton = false,
+    showResendButton = false
   } = props
 
   const [newMobile, setNewMobile] = useState(value)
@@ -125,7 +125,8 @@ const Field = memo((props: FieldProps) => {
         )}
       </View>
       <View style={styles.FieldActionContainer}>
-        {!showInputField ? (<CustomText numberOfLines={1} style={styles.InfoText}>{value}</CustomText>)
+        {!showInputField
+          ? (<CustomText numberOfLines={1} style={styles.InfoText}>{value}</CustomText>)
           : (<CustomTextInput numberOfLines={1}
             style={styles.InputText}
             keyboardType={'number-pad'}
@@ -182,7 +183,7 @@ const UsernameField = memo((props: FieldProps) => {
           !showInputField
             ? (
               <CustomText numberOfLines={1} style={styles.InfoText}>{value}</CustomText>
-              )
+            )
             : (
               <CustomTextInput numberOfLines={1}
                 style={styles.InputText}
@@ -192,14 +193,16 @@ const UsernameField = memo((props: FieldProps) => {
                 autoFocus={true}
                 value={value}
                 onChangeText={onUserNameChange} />
-              )
+            )
         }
         {
-          onPress ? (
-            <CustomTouchableOpacity onPress={() => onPress(value)}>
-              <CustomText style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText, actionTextStyle]}>{actionText}</CustomText>
-            </CustomTouchableOpacity>
-          ) : null
+          onPress
+            ? (
+              <CustomTouchableOpacity onPress={() => onPress(value)}>
+                <CustomText style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText, actionTextStyle]}>{actionText}</CustomText>
+              </CustomTouchableOpacity>
+            )
+            : null
         }
       </View>
     </View>
@@ -225,7 +228,7 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
     isLoading = false,
     resetTimer = false,
     showEmailOTPOption = false,
-    showResendButton = () => {},
+    showResendButton = () => {}
   } = props
   const [timerValue, setTimerValue] = useState(25)
   const [visible, setVisible] = useState(!!enabled)
@@ -290,13 +293,15 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
   return (
     <View>
       <View style={styles.OTPTextContainer}>
-        {timerValue > 0 ? (
-          <View style={styles.TimerContainer}>
-            <CustomText style={styles.OtpText}>
-              {translate('accountApi.otpTimerMsg')}<CustomText style={styles.TimerText}> {timerValue}s</CustomText>
-            </CustomText>
-          </View>
-        ) : null}
+        {timerValue > 0
+          ? (
+            <View style={styles.TimerContainer}>
+              <CustomText style={styles.OtpText}>
+                {translate('accountApi.otpTimerMsg')}<CustomText style={styles.TimerText}> {timerValue}s</CustomText>
+              </CustomText>
+            </View>
+          )
+          : null}
       </View>
       <View style={styles.OTPContainer}>
         <CustomText style={styles.OtpText}>{translate('accountApi.enterOtp')}Mobile</CustomText>
@@ -307,19 +312,21 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
           autoFocussed={false}
         />
         {
-          showEmailOTPOption ? (
-            <View>
-              <View style={styles.OtpPartition} />
-              <CustomText style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</CustomText>
-              <OtpView isFocused={visible}
-                onOTPFilled={emailOtpReceived}
-                message={message}
-                isOpen={visible}
-                autoFocussed={false}
-                isEmailOtp={true}
-              />
-            </View>
-          ) : null
+          showEmailOTPOption
+            ? (
+              <View>
+                <View style={styles.OtpPartition} />
+                <CustomText style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</CustomText>
+                <OtpView isFocused={visible}
+                  onOTPFilled={emailOtpReceived}
+                  message={message}
+                  isOpen={visible}
+                  autoFocussed={false}
+                  isEmailOtp={true}
+                />
+              </View>
+            )
+            : null
         }
       </View>
       <View style={styles.ContainerSubmitButton}>
@@ -380,10 +387,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
-  useEffect(() => {
-    return () => {
-      store.OtpStore.toggleOTPDialog(screenId, false)
-    }
+  useEffect(() => () => {
+    store.OtpStore.toggleOTPDialog(screenId, false)
   }, [])
 
   useEffect(() => {
@@ -441,8 +446,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             setUsernameAvailableStatus(false)
             setUsernameErrorMsg('')
             setUserNameEditStatus(USERNAME_CHANGE_STATUS.NOT_EDITABLE)
-          },
-        },
+          }
+        }
       ]
     }, {
       translate: false
@@ -533,95 +538,99 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-       <ScreenHeader
-         containerStyle={styles.ScreenHeader}
-         title={'My Info'}
-         onBackButtonPress={onBackButtonPress}
-       />
+      <ScreenHeader
+        containerStyle={styles.ScreenHeader}
+        title={'My Info'}
+        onBackButtonPress={onBackButtonPress}
+      />
 
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {sendingOTP ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
-      {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
+      {isLoadingProfileDetails
+        ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView style={styles.FlexGrowContainer} keyboardShouldPersistTaps={'handled'}>
           <>
-          <TouchableWithoutFeedback onPress={handleUsernameReset} style={styles.ContentContainer} >
-            <View style={styles.ContentContainer}>
-              {passwordStatus ? <View style={styles.AccountSecurityView}>
-                <CustomTouchableOpacity style={styles.RowCenter}
-                  onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}>
-                  <CardLockIcon height={18} width={18} />
-                  <CustomText style={styles.AccountSecurityText}>ACCOUNT SECURITY</CustomText>
-                  {arrow}
-                </CustomTouchableOpacity>
-              </View> : null}
-              <CustomText style={styles.HeadingText}>Personal Information</CustomText>
-              <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
-                <View style={styles.AvatarWrapper}>
-                  <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerUpdateUserAvatar', { goBackRoute: null })}>
-                  <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
-                    <EditAvatarIcon style={styles.AvatarIcon} />
-                  </CustomTouchableOpacity>
-                  <Field label={'Name'}
-                    value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
-                </View>
-                <UsernameField
-                  label={'User Name'}
-                  value={newUsername}
-                  actionText={ isUsernameChangeAllowed ? getUsernameActionText() : ''}
-                  actionTextStyle={usernameErrorMsg ? styles.GreyText : {}}
-                  onPress={handleUsernameChange}
-                  showEditOption={userNameEditStatus === USERNAME_CHANGE_STATUS.EDITABLE}
-                  showInputField={isUsernameChangeAllowed && isUpdatingUsername}
-                  onEdit={handleOnEditClick}
-                  onUserNameChange={onUserNameChange}
-                  isEditable={isUsernameChangeAllowed}
-                />
+            <TouchableWithoutFeedback onPress={handleUsernameReset} style={styles.ContentContainer} >
+              <View style={styles.ContentContainer}>
+                {passwordStatus
+                  ? <View style={styles.AccountSecurityView}>
+                    <CustomTouchableOpacity style={styles.RowCenter}
+                      onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}>
+                      <CardLockIcon height={18} width={18} />
+                      <CustomText style={styles.AccountSecurityText}>ACCOUNT SECURITY</CustomText>
+                      {arrow}
+                    </CustomTouchableOpacity>
+                  </View>
+                  : null}
+                <CustomText style={styles.HeadingText}>Personal Information</CustomText>
+                <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
+                  <View style={styles.AvatarWrapper}>
+                    <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerUpdateUserAvatar', { goBackRoute: null })}>
+                      <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+                      <EditAvatarIcon style={styles.AvatarIcon} />
+                    </CustomTouchableOpacity>
+                    <Field label={'Name'}
+                      value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
+                  </View>
+                  <UsernameField
+                    label={'User Name'}
+                    value={newUsername}
+                    actionText={ isUsernameChangeAllowed ? getUsernameActionText() : ''}
+                    actionTextStyle={usernameErrorMsg ? styles.GreyText : {}}
+                    onPress={handleUsernameChange}
+                    showEditOption={userNameEditStatus === USERNAME_CHANGE_STATUS.EDITABLE}
+                    showInputField={isUsernameChangeAllowed && isUpdatingUsername}
+                    onEdit={handleOnEditClick}
+                    onUserNameChange={onUserNameChange}
+                    isEditable={isUsernameChangeAllowed}
+                  />
 
-                {usernameErrorMsg !== '' && <CustomText style={styles.ErrorText}>{usernameErrorMsg}</CustomText>}
+                  {usernameErrorMsg !== '' && <CustomText style={styles.ErrorText}>{usernameErrorMsg}</CustomText>}
 
-                {usernameAvailableStatus && <CustomText style={[styles.ErrorText, styles.GreenText]}>{`Username Available!`}</CustomText>}
+                  {usernameAvailableStatus && <CustomText style={[styles.ErrorText, styles.GreenText]}>{'Username Available!'}</CustomText>}
 
-                {
-                  !usernameAvailableStatus && !usernameErrorMsg && isUsernameChangeAllowed
-                    ? <View style={styles.AlertContainer}>
+                  {
+                    !usernameAvailableStatus && !usernameErrorMsg && isUsernameChangeAllowed
+                      ? <View style={styles.AlertContainer}>
                         <CustomImage source={getImage('image_info')} style={styles.AlertImage} />
                         <CustomText style={styles.AlertText}>
                           {newUsername === userNickname ? 'You can only change your username once' : 'Should be 5-15 characters long and special character not allowed'}
                         </CustomText>
-                    </View> : null
-                }
+                      </View>
+                      : null
+                  }
 
-                {
-                  passwordStatus ? (<Field label={'Password'} value={'*********'} actionText={'CHANGE'} onPress={() => navigation.navigate('DrawerChangePassword')} />) : null
-                }
+                  {
+                    passwordStatus ? (<Field label={'Password'} value={'*********'} actionText={'CHANGE'} onPress={() => navigation.navigate('DrawerChangePassword')} />) : null
+                  }
 
-                <Field label={'Phone Number'}
-                  value={newMobile !== '' ? newMobile : (personalInformation.mobile ? String(personalInformation.mobile) : '')}
-                  actionText={isUpdatingPhoneNumber ? (isOTPDialogOpen[screenId] ? 'RESEND OTP' : 'GET OTP') : 'VERIFIED'}
-                  actionCompleted={!isUpdatingPhoneNumber}
-                  onPress={(text) => {
-                    if (isUpdatingPhoneNumber && (isOTPDialogOpen[screenId] ? isResendButtonActive : true)) {
-                      if (String(text) !== String(personalInformation.mobile)) {
-                        setErrorMsg('')
-                        setNewMobile(text)
-                        setResendButtonActive(false)
-                        const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
-                        store.OtpStore.requestOtp(screenId, payload)
-                        setTimer(true)
-                        isUpdatingPhoneNumber && store.OtpStore.toggleOTPDialog(screenId, true)
-                      } else {
-                        setErrorMsg(translate('accountApi.mobileErrorMsg'))
+                  <Field label={'Phone Number'}
+                    value={newMobile !== '' ? newMobile : (personalInformation.mobile ? String(personalInformation.mobile) : '')}
+                    actionText={isUpdatingPhoneNumber ? (isOTPDialogOpen[screenId] ? 'RESEND OTP' : 'GET OTP') : 'VERIFIED'}
+                    actionCompleted={!isUpdatingPhoneNumber}
+                    onPress={(text) => {
+                      if (isUpdatingPhoneNumber && (isOTPDialogOpen[screenId] ? isResendButtonActive : true)) {
+                        if (String(text) !== String(personalInformation.mobile)) {
+                          setErrorMsg('')
+                          setNewMobile(text)
+                          setResendButtonActive(false)
+                          const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
+                          store.OtpStore.requestOtp(screenId, payload)
+                          setTimer(true)
+                          isUpdatingPhoneNumber && store.OtpStore.toggleOTPDialog(screenId, true)
+                        } else {
+                          setErrorMsg(translate('accountApi.mobileErrorMsg'))
+                        }
                       }
-                    }
-                  }}
-                  showEditOption={!isUpdatingPhoneNumber}
-                  showInputField={isUpdatingPhoneNumber}
-                  onEdit={() => setIsUpdatingPhoneNumber(true)}
-                  isDialogOpen={isOTPDialogOpen[screenId]}
-                  showResendButton={isResendButtonActive}
-                />
-                {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
-                {isOTPDialogOpen[screenId] &&
+                    }}
+                    showEditOption={!isUpdatingPhoneNumber}
+                    showInputField={isUpdatingPhoneNumber}
+                    onEdit={() => setIsUpdatingPhoneNumber(true)}
+                    isDialogOpen={isOTPDialogOpen[screenId]}
+                    showResendButton={isResendButtonActive}
+                  />
+                  {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
+                  {isOTPDialogOpen[screenId] &&
                   <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={store.OtpStore.showEmailOTPOption}
                     showResendButton={() => {
                       setResendButtonActive(true)
@@ -636,18 +645,20 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         setIsUpdatingPhoneNumber(false)
                       }
                     }} />}
-                {
-                  !Device.isFree ? (
-                    <Field label={'Email Address'}
-                      value={personalInformation.email}
-                      actionCompleted={isEmailVerified}
-                      actionText={isEmailVerified ? 'VERIFIED' : 'COMPLETE KYC'}
-                      onPress={() => { !isEmailVerified && navigation.navigate('DrawerKycWrapper') }}
-                    />
-                  ) : null
-                }
-                {
-                  Device.isFull &&
+                  {
+                    !Device.isFree
+                      ? (
+                        <Field label={'Email Address'}
+                          value={personalInformation.email}
+                          actionCompleted={isEmailVerified}
+                          actionText={isEmailVerified ? 'VERIFIED' : 'COMPLETE KYC'}
+                          onPress={() => { !isEmailVerified && navigation.navigate('DrawerKycWrapper') }}
+                        />
+                      )
+                      : null
+                  }
+                  {
+                    Device.isFull &&
                   <Field
                     label={'DATE OF BIRTH'}
                     value={
@@ -655,79 +666,83 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         ? (personalInformation.dateOfBirth !== '0000-00-00' ? formatDate(personalInformation.dateOfBirth, DATE_FORMAT.L_L) : '')
                         : ''}
                   />
-                }
-                <CustomText style={styles.Label}>Gender</CustomText>
-                <View style={styles.GenderButtonContainer}>
-                  {GENDERS.map(({ name, value, iconName, activeColor }) => {
-                    const theme = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
-                    const iconColor = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
-                    return (
-                      <Button
-                        key={value}
-                        onPress={updateGender.bind(null, value)}
-                        type={'outline'}
-                        title={name}
-                        icon={<Icon name={iconName} color={iconColor} size={18} style={styles.GenderIcon} />}
-                        buttonStyle={[styles.GenderButton, { borderColor: theme }]}
-                        titleStyle={[styles.GenderText, { color: theme }]}
-                        disabled={personalInformation.gender === value}
-                        disabledStyle={[styles.GenderButton, { borderColor: theme }]}
-                        disabledTitleStyle={[styles.GenderText, { color: theme }]}
-                      />
-                    )
-                  })}
-                </View>
-              </CardView>
-            </View>
-          </TouchableWithoutFeedback>
+                  }
+                  <CustomText style={styles.Label}>Gender</CustomText>
+                  <View style={styles.GenderButtonContainer}>
+                    {GENDERS.map(({ name, value, iconName, activeColor }) => {
+                      const theme = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
+                      const iconColor = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
+                      return (
+                        <Button
+                          key={value}
+                          onPress={updateGender.bind(null, value)}
+                          type={'outline'}
+                          title={name}
+                          icon={<Icon name={iconName} color={iconColor} size={18} style={styles.GenderIcon} />}
+                          buttonStyle={[styles.GenderButton, { borderColor: theme }]}
+                          titleStyle={[styles.GenderText, { color: theme }]}
+                          disabled={personalInformation.gender === value}
+                          disabledStyle={[styles.GenderButton, { borderColor: theme }]}
+                          disabledTitleStyle={[styles.GenderText, { color: theme }]}
+                        />
+                      )
+                    })}
+                  </View>
+                </CardView>
+              </View>
+            </TouchableWithoutFeedback>
             <View style={styles.FlexGrowContainer}>
-              {Device.isFull ? (
-                <>
-                  <CustomText style={[styles.HeadingText, styles.TopMargin]}>KYC Information</CustomText>
-                  <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
-                    {isKycDone ? (
-                      <CustomTouchableOpacity style={styles.VerifiedKycStyle} activeOpacity={0.9} onPress={() => navigationHandler(true)}>
-                        <CustomView style={styles.Row}>
-                          <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
-                          <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
-                            Your PokerBaazi account is KYC-verified
-                          </CustomText>
-                        </CustomView>
-                        <CustomText style={styles.CompleteNow}>View KYC Details</CustomText>
-                      </CustomTouchableOpacity>
-                    ) : (
-                      <>
-                        <CustomTouchableOpacity style={styles.VerifyKyc} activeOpacity={0.9} onPress={() => navigationHandler()}>
-                          <View style={styles.Note}>
-                            <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
-                              {translate('accountApi.futurePokerMove')}
-                            </CustomText>
-                            <CustomText style={[styles.ContactText, styles.KnockOffText]}>
-                              {translate('accountApi.knockOffKyc')}
-                            </CustomText>
-                          </View>
-                          <CustomView style={styles.CompleteNowContainer}>
-                            <CustomText style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</CustomText>
-                          </CustomView>
-                        </CustomTouchableOpacity>
-                      </>
-                    )}
-                  </CardView>
-                  <CustomText style={styles.NoteText}>
-                    {translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}
-                  </CustomText>
-                  <CustomTouchableOpacity
-                    style={styles.Link}
-                    onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
-                  >
-                    <CustomText style={styles.ContactText}>{translate('accountApi.customerCareLink')}</CustomText>
-                  </CustomTouchableOpacity>
-                </>
-              ) : (
-                <View style={styles.HowToPlayContainer}>
-                  <HowToPlayTile source={'FREE_APP_DRAWER_MY_INFO'} />
-                </View>
-              )}
+              {Device.isFull
+                ? (
+                  <>
+                    <CustomText style={[styles.HeadingText, styles.TopMargin]}>KYC Information</CustomText>
+                    <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
+                      {isKycDone
+                        ? (
+                          <CustomTouchableOpacity style={styles.VerifiedKycStyle} activeOpacity={0.9} onPress={() => navigationHandler(true)}>
+                            <CustomView style={styles.Row}>
+                              <CustomImage source={getImage('image_kyc_circle_tick')} style={styles.TickStyle} />
+                              <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
+                                Your PokerBaazi account is KYC-verified
+                              </CustomText>
+                            </CustomView>
+                            <CustomText style={styles.CompleteNow}>View KYC Details</CustomText>
+                          </CustomTouchableOpacity>
+                        )
+                        : (
+                          <>
+                            <CustomTouchableOpacity style={styles.VerifyKyc} activeOpacity={0.9} onPress={() => navigationHandler()}>
+                              <View style={styles.Note}>
+                                <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
+                                  {translate('accountApi.futurePokerMove')}
+                                </CustomText>
+                                <CustomText style={[styles.ContactText, styles.KnockOffText]}>
+                                  {translate('accountApi.knockOffKyc')}
+                                </CustomText>
+                              </View>
+                              <CustomView style={styles.CompleteNowContainer}>
+                                <CustomText style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</CustomText>
+                              </CustomView>
+                            </CustomTouchableOpacity>
+                          </>
+                        )}
+                    </CardView>
+                    <CustomText style={styles.NoteText}>
+                      {translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}
+                    </CustomText>
+                    <CustomTouchableOpacity
+                      style={styles.Link}
+                      onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
+                    >
+                      <CustomText style={styles.ContactText}>{translate('accountApi.customerCareLink')}</CustomText>
+                    </CustomTouchableOpacity>
+                  </>
+                )
+                : (
+                  <View style={styles.HowToPlayContainer}>
+                    <HowToPlayTile source={'FREE_APP_DRAWER_MY_INFO'} />
+                  </View>
+                )}
             </View>
           </>
         </ScrollView>
