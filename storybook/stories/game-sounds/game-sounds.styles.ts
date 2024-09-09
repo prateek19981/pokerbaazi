@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device'
+
+import { Device } from '@utils'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -11,7 +12,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   ContentContainer: {

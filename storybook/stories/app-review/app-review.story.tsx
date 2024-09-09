@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { JSX } from 'react'
 
 import { Story, UseCase } from '../../views'
 import { CustomPressable, CustomText } from '@components'
@@ -6,9 +6,9 @@ import { styles } from './app-review.styles'
 import { View } from 'react-native'
 import { APP_REVIEW_MODULES, AppReview } from '@utils'
 
-export const AppReviewStory = () => {
+export const AppReviewStory = (): JSX.Element => {
 
-  const onPress = async () => {
+  const onPress = async (): Promise<void> => {
     AppReview.reviewApp(APP_REVIEW_MODULES.STORYBOOK)
   }
 

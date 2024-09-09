@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   NotificationContainer: {
-    marginTop: 20,
+    marginTop: 20
   },
   Container: {
     display: 'flex',
@@ -18,17 +18,17 @@ export const styles = StyleSheet.create({
   Title: {
     fontFamily: fonts.semibold,
     fontSize: 14,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   Message: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    color: colors.palette.greyDC,
+    color: colors.palette.greyDC
   },
   DangerImage: {
     height: 40,
     width: 40,
-    marginRight: 8,
+    marginRight: 8
   },
   WithImageView: {
     width: '85%'
@@ -46,16 +46,16 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 16,
     borderRadius: 12,
-    marginVertical: 10,
+    marginVertical: 10
   } as ViewStyle,
 
   NotificationText: {
     color: colors.palette.white,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   Input: {
     backgroundColor: colors.palette.greyDC,
-    marginVertical: 10,
-  } as TextStyle,
+    marginVertical: 10
+  } as TextStyle
 })

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
 
   Title: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: 'bold'
   } as TextStyle,
 
   ShadowStyle: {

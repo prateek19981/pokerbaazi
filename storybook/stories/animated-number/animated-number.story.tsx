@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { JSX, useState } from 'react'
 
 import { AnimatedNumber, CustomButton } from '@components'
 
@@ -7,7 +7,7 @@ import { styles } from './animated-number.story.styles'
 
 const VALUES = [1, 23, 345, 46789, 2931809, 2000, 5000, 987654321, '1,23,34,567.11']
 
-export const AnimatedNumberStory = () => {
+export const AnimatedNumberStory = (): JSX.Element => {
 
   const [value, setValue] = useState<number | string>(1000)
 

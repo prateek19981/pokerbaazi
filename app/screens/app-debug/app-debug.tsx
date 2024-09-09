@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { JSX, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
@@ -50,7 +50,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
   ResetCountType.WITHDRAW_NOTE_VIEW,
-  ResetCountType.EQUITY_OUTS,
+  ResetCountType.EQUITY_OUTS
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -71,7 +71,7 @@ export const AppDebug = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
   const [activeTab, setActiveTab] = useState('toggle')
-  const [nativeData, setNativeData] = useState<any>(null)
+  const [nativeData, setNativeData] = useState<ObjectType | null>(null)
 
   const appSessionCountRef = useRef(null)
 
@@ -97,12 +97,12 @@ export const AppDebug = observer(() => {
 
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
-      ? store?.AppStateStore?.setAppSessionCount(1000)
-      : store?.AppStateStore?.setAppSessionCount(0)
+      ? store?.AppStateStore?.setAppSessionCount(1000, true)
+      : store?.AppStateStore?.setAppSessionCount(0, true)
     store?.AppStaticConfigStore?.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
   }).current
 
-  const onPressWelcomeScreenShow = () => {
+  const onPressWelcomeScreenShow = (): void => {
     store.AuthStore.setTutorialShow(!store.AuthStore.tutorialShow)
   }
 
@@ -119,8 +119,8 @@ export const AppDebug = observer(() => {
       store.DebuggerStore.setShowDebugModal(false)
       navigation.navigate('TutorialStartScreen')
     } else {
-      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
+        { text: translate('commonMessages.continue'), onPress: (): void => { console.log('openTutorial')} }
       ])
     }
   }).current
@@ -129,7 +129,7 @@ export const AppDebug = observer(() => {
 
   const resetWithdrawViewCount = useRef(store.WithDrawStore.resetWithdrawLimitsViewCount).current
 
-  const onOpenVideoPlayerPress = () => {
+  const onOpenVideoPlayerPress = (): void => {
     const { learnVideoConfig } = store.AppStaticConfigStore
     if (learnVideoConfig?.videoUrlEn) {
       const width = 200
@@ -138,13 +138,13 @@ export const AppDebug = observer(() => {
     }
   }
 
-  const onShareLogsPress = async () => {
+  const onShareLogsPress = async (): Promise<void> => {
     const logFiles = await Logger.getLogFiles()
     if (logFiles?.length) {
       try {
         const result = await Share.open({
           title: 'Error Logs',
-          urls: logFiles.map((file: { path: string }) => (Device.isAndroid ? 'file://' : '') + file.path),
+          urls: logFiles.map((file: { path: string }) => (Device.isAndroid ? 'file://' : '') + file.path)
         })
         if (result?.success) {
           store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs shared successfully!' }, { translate: false })
@@ -157,26 +157,27 @@ export const AppDebug = observer(() => {
     }
   }
 
-  const onDeleteLogsPress = async () => {
+  const onDeleteLogsPress = async (): Promise<void> => {
     await Logger.deleteFiles()
     store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs deleted successfully!' }, { translate: false })
   }
 
-  const onChangeIconPress = async () => {
+  const onChangeIconPress = async (): Promise<void> => {
     const res: {[key: string]: string} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
-      return store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
+    } else {
+      setImageChanged(!imageChanged)
     }
-    return setImageChanged(!imageChanged)
   }
 
-  const getNativeDisplayData = async () => {
-    const response = await CleverTap.getCTUserSegment()
+  const getNativeDisplayData = async (): Promise<void> => {
+    const response = await CleverTap.getCTUserSegment() as ObjectType
     store.AppStaticConfigStore.fetchAppStaticConfig(false, response)
     setNativeData(response)
   }
 
-  const changeNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }) => {
+  const changeNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }): void => {
     config.SFS_SERVER.address = item.address
     apiConfig.POKER_NEW_GAME_BASE_URL = item.apiUrl
     config.SFS_SERVER.useSSL = item.useSSL
@@ -315,14 +316,14 @@ export const AppDebug = observer(() => {
       type: 'toggle',
       title: 'Reset OFPReward count',
       onPress: resetOFPViewCount,
-      value: false,
+      value: false
     },
     {
       key: ResetCountType.WITHDRAW_NOTE_VIEW,
       type: 'toggle',
       title: 'Reset Withdraw Note Count',
       onPress: resetWithdrawViewCount,
-      value: isM0M3User,
+      value: isM0M3User
     },
 
     {
@@ -371,23 +372,23 @@ export const AppDebug = observer(() => {
       key: 'enable-light-theme',
       type: 'toggle',
       title: 'Enable Light Theme',
-      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.LIGHT),
+      onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.LIGHT),
       value: store.AppStaticConfigStore.appTheme === AppTheme.LIGHT
     },
     {
       key: 'enable-dark-theme',
       type: 'toggle',
       title: 'Enable Dark Theme',
-      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.DARK),
+      onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.DARK),
       value: store.AppStaticConfigStore.appTheme === AppTheme.DARK
     },
     {
       key: 'enable-system-theme',
       type: 'toggle',
       title: 'Enable System Theme',
-      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.DEFAULT),
+      onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.DEFAULT),
       value: store.AppStaticConfigStore.appTheme === AppTheme.DEFAULT
-    },
+    }
   ]
 
   const navigationItems = [
@@ -423,7 +424,7 @@ export const AppDebug = observer(() => {
       key: 'network-logs',
       type: 'navigation',
       title: 'Network Logs',
-      onPress: handleOpenNetworkLogs,
+      onPress: handleOpenNetworkLogs
     },
     {
       key: 'fantasy-cricket',
@@ -450,7 +451,7 @@ export const AppDebug = observer(() => {
       key: 'open-floating-player',
       type: 'navigation',
       title: 'Open Floating Player',
-      onPress: onOpenVideoPlayerPress,
+      onPress: onOpenVideoPlayerPress
     },
     {
       key: 'dial-pad',
@@ -463,14 +464,14 @@ export const AppDebug = observer(() => {
       key: 'share-logs',
       type: 'navigation',
       title: 'Share Logs',
-      onPress: onShareLogsPress,
+      onPress: onShareLogsPress
     },
     {
       key: 'delete-logs',
       type: 'navigation',
       title: 'Delete Logs',
-      onPress: onDeleteLogsPress,
-    },
+      onPress: onDeleteLogsPress
+    }
   ]
 
   const segmentItems = useMemo(() => {
@@ -479,14 +480,14 @@ export const AppDebug = observer(() => {
       type: 'custom',
       title: `User Segment Key - ${userConfigSegment}`,
       subTitle: '',
-      onPress: () => store.AppConfigStore.fetchAllSegments()
+      onPress: store.AppConfigStore.fetchAllSegments
     },
     {
       key: `native-data-${nativeData?.segmentKey}`,
       type: 'custom',
       title: `Native Segment: ${nativeData ? JSON.stringify(nativeData) : 'NOT FOUND'} `,
       subTitle: '',
-      onPress: () => getNativeDisplayData()
+      onPress: getNativeDisplayData
     }]
 
     displaySegments.forEach((segment: { segmentKey: string; segmentName: string }, index: number) => {
@@ -497,17 +498,17 @@ export const AppDebug = observer(() => {
         type: 'custom',
         title: segment.segmentName,
         subTitle: segment.segmentKey,
-        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey),
+        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey)
       })
     })
     return segmentsItemsData
   }, [displaySegments, userConfigSegment, nativeData])
 
-  const handleNotificationPermission = () => {
+  const handleNotificationPermission = (): void => {
     debugNotificationPermissionGranted()
   }
 
-  const handleResetNotificationSubs = () => {
+  const handleResetNotificationSubs = (): void => {
     resetNotificationValues()
   }
   const customItems = [
@@ -527,33 +528,31 @@ export const AppDebug = observer(() => {
       key: 'notification permission',
       type: 'custom',
       title: 'Check Notification Permission',
-      onPress: handleNotificationPermission,
+      onPress: handleNotificationPermission
     },
     {
       key: 'reset notification subs',
       type: 'custom',
       title: 'reset notification subs',
-      onPress: handleResetNotificationSubs,
+      onPress: handleResetNotificationSubs
     }
   ]
 
-  const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item: { key: string }) => {
-    return {
-      ...item,
-      onPress: changeNgeEnv,
-      type: 'toggle',
-      value: item.key === ngeSelectedEnvConfig.env,
-    }
-  })
+  const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item: { key: string }) => ({
+    ...item,
+    onPress: changeNgeEnv,
+    type: 'toggle',
+    value: item.key === ngeSelectedEnvConfig.env
+  }))
 
   const gameTableComponents = useMemo(() => {
     if (!gameTableDebugEnabled) return []
     const items = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
       key,
       type: 'toggle',
-      title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, " $1").slice(1),
+      title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, ' $1').slice(1),
       value: store.AppStaticConfigStore.gameTableComponentsConfig[key],
-      onPress: () => store.AppStaticConfigStore.toggleGameTableComponents(key)
+      onPress: (): void => store.AppStaticConfigStore.toggleGameTableComponents(key)
     }))
     items.push({
       key: 'enable-animated-tabs',
@@ -605,7 +604,7 @@ export const AppDebug = observer(() => {
     { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
     { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
-    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
+    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' }
   ]
 
   gameTableDebugEnabled && tabs.push({ key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' })
@@ -620,63 +619,63 @@ export const AppDebug = observer(() => {
     ...(Device.isTest && { qaEnv: ngeEnvItems })
   }
 
-  const handleValueChange = (text: string) => {
+  const handleValueChange = (text: string): void => {
     appSessionCountValueRef.current = Number(text)
   }
 
-  const onPressAppSessionCountSave = () => {
-    store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
+  const onPressAppSessionCountSave = (): void => {
+    store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current), true)
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
   }
 
-  const resetChipsOffloadPopUpCount = () => {
+  const resetChipsOffloadPopUpCount = (): void => {
     store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
   }
 
-  const resetOFCTipGameTypeCount = () => {
+  const resetOFCTipGameTypeCount = (): void => {
     store.AppStateStore.setOFCTipGameTypeCount(0)
   }
 
-  const resetOFCTipReFantasyCount = () => {
+  const resetOFCTipReFantasyCount = (): void => {
     store.AppStateStore.setOFCTipReFantasyCount(0)
   }
 
-  const resetOFCTipEnterFantasyCount = () => {
+  const resetOFCTipEnterFantasyCount = (): void => {
     store.AppStateStore.setOFCTipEnterFantasyCount(0)
   }
 
-  const resetOFCTipAutomaticPlacementCount = () => {
+  const resetOFCTipAutomaticPlacementCount = (): void => {
     store.AppStateStore.setOFCTipAutomaticPlacementCount(0)
   }
 
-  const resetOFCTipCardTrackerMessage = () => {
+  const resetOFCTipCardTrackerMessage = (): void => {
     store.AppStateStore.setIsOFPCardTrackerTipVisible(true)
   }
 
-  useEffect(() => {
+  useEffect((): void => {
     if (activeTab === 'segment') {
       getNativeDisplayData()
       store.AppConfigStore.fetchAllSegments()
     }
   }, [activeTab])
 
-  const resetRabbitTapEmoji = () => {
+  const resetRabbitTapEmoji = (): void => {
     store?.PokerTables?.showRabbitTapEmoji()
   }
 
-  const resetPreflopExtraTimerInfo = () => {
+  const resetPreflopExtraTimerInfo = (): void => {
     store?.PokerTables?.resetPreflopExtraTimerInfoCount()
   }
 
-  const resetPreflopExtraTimerSheet = () => {
+  const resetPreflopExtraTimerSheet = (): void => {
     store?.PokerTables?.resetPreflopExtraTimerSheetCount()
   }
 
-  const resetSplashThePotInfoSheet = () => {
+  const resetSplashThePotInfoSheet = (): void => {
     store?.PokerTables?.resetSplashThePotInfoSheetCount()
   }
 
-  const ResetContent = ({ type }) => {
+  const ResetContent = ({ type }): JSX.Element => {
     let onPress: FunctionType | null = null
     switch (type) {
       case ResetCountType.PF_ET:
@@ -783,7 +782,7 @@ export const AppDebug = observer(() => {
                   }
                 }}
               >
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} contentFit={'contain'}/>
+                <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'}/>
                 <View style={styles.TitleContainer}>
                   {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
                   {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
@@ -796,7 +795,7 @@ export const AppDebug = observer(() => {
                 }
               </CustomTouchableOpacity>
             )
-          },
+          }
         )}
       </ScrollView>
     </View>

@@ -7,6 +7,7 @@ import pluginStylistic from '@stylistic/eslint-plugin'
 import eslintPrettier from 'eslint-plugin-prettier'
 import { fixupPluginRules } from '@eslint/compat'
 import globals from 'globals'
+
 import { Types } from './app/types/index.mjs'
 
 export default [
@@ -50,20 +51,19 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'warn',
       '@typescript-eslint/explicit-member-accessibility': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'warn',
-      '@typescript-eslint/indent': ['error', 2],
-      '@typescript-eslint/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
       '@typescript-eslint/no-empty-function': 'warn',
       '@typescript-eslint/no-empty-interface': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',
+      "@typescript-eslint/no-require-imports": "off",
       '@typescript-eslint/no-shadow': 'warn',
       '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'error',
+      '@typescript-eslint/no-unused-expressions': 'off',
       '@typescript-eslint/no-unused-vars': 'warn',
       '@typescript-eslint/no-use-before-define': 'warn',
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/prefer-find': 'error',
       '@typescript-eslint/prefer-for-of': 'error',
       '@typescript-eslint/prefer-optional-chain': 'off',
-      '@typescript-eslint/type-annotation-spacing': 'error',
       'arrow-body-style': ['error', 'as-needed'],
       'arrow-spacing': 'error',
       'brace-style': 'off',
@@ -74,12 +74,15 @@ export default [
       'func-call-spacing': ['error', 'never'],
       'func-style': ['error', 'expression'],
       'generator-star-spacing': 'warn',
+      'key-spacing': 'error',
       'keyword-spacing': 'error',
       'multiline-ternary': ['warn', 'always-multiline'],
       'no-empty': 'warn',
+      'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0 }],
+      // 'no-unused-vars': 'off',
+      'no-trailing-spaces': 'error',
       'no-undef': 'error',
       'no-unexpected-multiline': 'warn',
-      // 'no-unused-vars': 'off',
       'no-use-before-define': 'warn',
       'padded-blocks': 'off',
       'prefer-arrow-callback': 'warn',
@@ -99,9 +102,9 @@ export default [
       'semi': ['error', 'never'],
       'space-before-function-paren': 'off',
       'space-infix-ops': 'error',
-      'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0 }],
-      'key-spacing': 'error',
-      'no-trailing-spaces': 'error'
+      'stylistic/indent': ['error', 2],
+      'stylistic/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
+      'stylistic/type-annotation-spacing': 'error'
     }
   }
 ]

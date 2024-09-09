@@ -1,19 +1,20 @@
-import React, { useState } from 'react'
-
-import { Story, UseCase } from '../../views'
-import { CustomImage, CustomPressable, CustomText } from '@components'
-import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
-import { styles } from './social-login.styles'
+import React, { JSX, useState } from 'react'
 import { View } from 'react-native'
+import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
 import { firebase } from '@react-native-firebase/auth'
+
+import { CustomImage, CustomPressable, CustomText } from '@components'
 import { getFirebaseInstance, getFirebaseUser } from '../../../app/services/firebase-oauth/react-hooks/firebase-config'
 
-export const SocialLoginStory = () => {
+import { Story, UseCase } from '../../views'
+import { styles } from './social-login.styles'
+
+export const SocialLoginStory = (): JSX.Element => {
 
   const [profilePicUrl, setProfilePicUrl] = useState('')
   const [facebookData, setFacebookData] = useState({ })
 
-  const graphRequestCallback = (error, result) => {
+  const graphRequestCallback = (error: Error, result: ObjectType): void => {
     if (error) {
       console.log('error', JSON.stringify(error, null, 2))
     } else if (result) {
@@ -27,8 +28,8 @@ export const SocialLoginStory = () => {
     }
   }
 
-  const onCustomFacebookPress = async () => {
-    let facebookAccessToken
+  const onCustomFacebookPress = async (): Promise<void> => {
+    let facebookAccessToken: string | null = null
     try {
       const result = await LoginManager.logInWithPermissions(['public_profile', 'email'])
       console.log('result', JSON.stringify(result, null, 2))

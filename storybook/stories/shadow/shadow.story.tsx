@@ -1,13 +1,14 @@
-import { CustomFastText } from '@components'
-import { Slider } from '@rneui/base'
-import { getShadowStyle } from '@theme'
-import React, { useState } from 'react'
+import React, { JSX, useState } from 'react'
 import { View } from 'react-native'
+import { Slider } from '@rneui/base'
+
+import { CustomFastText } from '@components'
+import { getShadowStyle } from '@theme'
 
 import { Story, UseCase } from '../../views'
 import { styles } from './shadow.styles.ts'
 
-export const ShadowStory = () => {
+export const ShadowStory = (): JSX.Element => {
 
   const [elevation, setElevation] = useState<number>(12)
 

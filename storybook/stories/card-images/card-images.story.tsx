@@ -1,5 +1,5 @@
 import React, { JSX, useCallback, useState } from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList, View, ViewStyle } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { CustomFastText, IconCard, Switch } from '@components'
@@ -32,9 +32,9 @@ interface ICardTabScreen {
 interface ICard {
   deckType: DeckType
   cardType: CardType
-  styles: any
+  styles: { [key: string]: ViewStyle }
 }
-const Card = (props: ICard) => {
+const Card = (props: ICard): JSX.Element => {
   const { cardType, deckType, styles } = props
   return (
     <View style={styles.CardContainer}>

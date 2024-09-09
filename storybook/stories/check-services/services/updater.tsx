@@ -1,5 +1,5 @@
 import { UpdaterInfo } from '@baazi-games/rn-services-updater/src/types/types.ts'
-import React, { JSX, memo, useMemo, useState } from 'react'
+import React, { JSX, useMemo, useState } from 'react'
 import { Alert, ActivityIndicator, View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
@@ -12,7 +12,8 @@ import { Box } from '../components/box'
 
 import { styles } from '../check-services.styles'
 
-export const UpdaterService: JSX.Element = memo(() => {
+export const UpdaterService = (): JSX.Element => {
+
   const update = useMemo(
     () =>
       new Updater({
@@ -43,35 +44,35 @@ export const UpdaterService: JSX.Element = memo(() => {
   )
 
   const [isLoading, setLoading] = useState<boolean>(false)
-  const [info, setInfo] = useState<UpdaterInfo | null>(null)
-  const [progress, setProgress] = useState<number>(0)
+  const [info, setInfo] = useState<UpdaterInfo | { networkError: boolean } | null>(null)
+  const [downloadProgress, setDownloadProgress] = useState<number>(0)
 
   const isUpdates = !!info
-  const isDownload = isUpdates && (progress >= 1 || info?.type === 'app-store')
+  const isDownload = isUpdates && (downloadProgress >= 1 || info?.type === 'app-store')
 
   const onDownload = async (): Promise<void> => {
     await update.download(({ progress }) => {
-      setProgress(progress)
+      setDownloadProgress(progress)
     })
   }
 
-  const onInstall = async () => {
-    setProgress(0)
+  const onInstall = async (): Promise<void> => {
+    setDownloadProgress(0)
     await update.install()
   }
 
-  const onSkip = async () => {
+  const onSkip = async (): Promise<void> => {
     // await update.skip()
   }
 
-  const onCheck = async () => {
+  const onCheck = async (): Promise<void> => {
     if (!Device.isDebug) {
       setLoading(true)
       try {
-        const info = await update.checkForUpdate()
+        const updatedInfo = await update.checkForUpdate()
 
-        if (info) {
-          setInfo(info)
+        if (updatedInfo) {
+          setInfo(updatedInfo)
         } else {
           Alert.alert(translate('commonMessages.noNewUpdate'))
         }
@@ -119,9 +120,9 @@ export const UpdaterService: JSX.Element = memo(() => {
                     <CustomText style={styles.AlignRight}> Install </CustomText>
                   </CustomTouchableOpacity>
                 )
-                : progress > 0
+                : downloadProgress > 0
                   ? (
-                    <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
+                    <CustomText style={styles.AlignRight}> {Math.round(downloadProgress * 100)} % </CustomText>
                   )
                   : (
                     <CustomTouchableOpacity onPress={onDownload} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
@@ -133,4 +134,4 @@ export const UpdaterService: JSX.Element = memo(() => {
       }
     />
   )
-})
+}

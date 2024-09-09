@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { JSX, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import * as RNFS from 'react-native-fs'
 import { Buffer } from 'buffer'
@@ -13,8 +13,8 @@ const formatString = (str: string, length = 12): string => str.padEnd(length, '-
 enum ENCODINGS {
   'ascii',
   'utf8',
-  'utf16le',
-  'ucs2',
+  // 'utf16le',
+  // 'ucs2',
   'latin1',
   'binary',
   'hex',
@@ -23,7 +23,7 @@ enum ENCODINGS {
 
 const downloadPath = Device.isIOS ? `file:///${RNFS.CachesDirectoryPath}/converted.m4a` : `${RNFS.CachesDirectoryPath}/converted.mp3`
 
-export const AudioRecorderPlayerStory = () => {
+export const AudioRecorderPlayerStory = (): JSX.Element => {
 
   const [base64Content, setBase64Content] = useState('')
 
@@ -39,7 +39,7 @@ export const AudioRecorderPlayerStory = () => {
   const recordingStarted = useRef(false)
   const playingStarted = useRef(false)
 
-  const stopRecording = async() => {
+  const stopRecording = async(): Promise<void> => {
     const filePath = await AudioRecorderPlayer.stopRecorder()
     recordingStarted.current = false
     setRecording(false)
@@ -75,15 +75,15 @@ export const AudioRecorderPlayerStory = () => {
     }
   }
 
-  const onPlayProgress = async (data) => {
+  const onPlayProgress = async (data: { progress: number; totalDuration: number }): Promise<void> => {
     const { progress, totalDuration } = data
-    setPlayProgress(100 * progress / totalDuration)
+    setPlayProgress((100 * progress) / totalDuration)
     if (progress === totalDuration) {
       await stopPlaying()
     }
   }
 
-  const toggleRecording = async(record = true) => {
+  const toggleRecording = async(record = true): Promise<void> => {
     if (recordingStarted.current) {
       if (record) {
         await AudioRecorderPlayer.resumeRecorder()
@@ -98,7 +98,7 @@ export const AudioRecorderPlayerStory = () => {
     setRecording(record)
   }
 
-  const togglePlaying = async(play = true, encoding?: ENCODINGS) => {
+  const togglePlaying = async(play = true, encoding?: ENCODINGS): Promise<void> => {
     if (playingStarted.current) {
       if (play) {
         await AudioRecorderPlayer.resumePlayer()
@@ -149,7 +149,7 @@ export const AudioRecorderPlayerStory = () => {
       <View style={styles.ProgressContainer}><View style={[styles.Progress, { width: `${playProgress}%` }]}/></View>
       <View style={styles.Row}>
         {
-          compressedContent.map((item, index) => (
+          compressedContent.map((_, index) => (
             <CustomButton
               type={'solid'}
               key={`${index}`}

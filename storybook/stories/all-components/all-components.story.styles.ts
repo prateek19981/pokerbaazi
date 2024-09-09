@@ -3,13 +3,13 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   PokerTvContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
 
   AudioButtonsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   Button: {
@@ -29,33 +29,33 @@ export const styles = StyleSheet.create({
   HorizontalSliders: {} as ViewStyle,
   VerticalSliders: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'space-around'
   } as ViewStyle,
   LottieStyle: {
     width: 155,
     height: 155,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
   CardView: {
     alignSelf: 'center',
     borderRadius: 10,
     width: 1095 * 0.12,
-    height: 1607 * 0.12,
+    height: 1607 * 0.12
   } as ViewStyle,
   CardViewImage: {
     borderRadius: 10,
     overflow: 'hidden',
     width: '100%',
-    height: '100%',
+    height: '100%'
   } as ImageStyle,
   Switch: {
     paddingHorizontal: 0,
-    alignItems: 'center',
+    alignItems: 'center'
   },
   CustomIcon: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
   M10: {
     margin: 10

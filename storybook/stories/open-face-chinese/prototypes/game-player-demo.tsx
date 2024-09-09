@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useRef } from 'react'
+import { useSharedValue } from 'react-native-reanimated'
+
+import { SoundType } from '@utils'
+
 import { DeskWrapper, TestButton, TestContainer, UseCase } from '../../../views'
 import { GamePlayer, GamePlayerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-players/game-players'
 import { GameWinner, GameWinnerRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/game-winner/game-winner'
-import { TOGGLE } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks/common/common'
 import {  GameTimingsComponent, GameTimingsComponentRef } from '../../../../app/screens/poker-tables/poker-table-view-ofc/blocks'
 import { useGamePoints } from '../../../../app/screens/poker-tables/poker-table-view-ofc/import/use-game-points'
-import { useSharedValue } from 'react-native-reanimated'
-import { SoundType } from '@utils'
 
 export const GamePlayerDemo: React.FunctionComponent = () => {
   const points = useGamePoints(3)
@@ -14,13 +15,8 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
   const winnerRef = useRef<GameWinnerRef>(null)
   const timingRef = useRef<GameTimingsComponentRef>(null)
 
-  useEffect(() => {
-    handlePositionHideShow()
-    handleChangeBadge()
-  }, [])
-
   const handleToggleTiming = useCallback(() => {
-    timingRef.current?.show(8000, () => {})
+    timingRef.current?.show(8000, () => { console.log('GamePlayerDemo::handleToggleTiming')})
   }, [])
 
   const handleToggleWinning = useCallback(() => {
@@ -45,7 +41,7 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
   }, [])
 
   const handleVisibility = useCallback(() => {
-    playerRef.current?.setVisibility(TOGGLE)
+    playerRef.current?.setVisibility(false)
   }, [])
 
   const handleReset = useCallback(() => {
@@ -56,9 +52,14 @@ export const GamePlayerDemo: React.FunctionComponent = () => {
 
   const blocksNotInitialized = useSharedValue(true, true)
 
-  const play = async (sound: SoundType, force = false) => {
+  const play = async (sound: SoundType, force = false): Promise<void> => {
     console.log(sound, force)
   }
+
+  useEffect(() => {
+    handlePositionHideShow()
+    handleChangeBadge()
+  }, [])
 
   return (
     <UseCase text={'Player'}>

@@ -6,20 +6,20 @@ export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
     padding: 20,
-    paddingBottom: 50,
+    paddingBottom: 50
   },
 
   Header: {
     fontSize: 18,
     fontFamily: fonts.semibold,
-    textAlign: 'center',
+    textAlign: 'center'
   },
 
   Row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-around',
-    marginVertical: 10,
+    marginVertical: 10
   },
 
   Button: {
@@ -50,13 +50,13 @@ export const styles = StyleSheet.create({
   CompressionInfoHeader: {
     marginBottom: 20,
     fontSize: 12,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   },
 
   CompressionInfo: {
     marginBottom: 20,
     fontSize: 12,
-    fontFamily: 'Courier',
+    fontFamily: 'Courier'
   },
 
   ProgressContainer: {
@@ -71,6 +71,6 @@ export const styles = StyleSheet.create({
   Progress: {
     height: 5,
     backgroundColor: colors.palette.blue,
-    borderRadius: 5,
-  },
+    borderRadius: 5
+  }
 })

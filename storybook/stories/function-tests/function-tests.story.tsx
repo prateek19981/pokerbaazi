@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { JSX, useState } from 'react'
 import { View } from 'react-native'
 
 import { CheckBox, CustomButton, CustomText, Input, Icon } from '@components'
@@ -11,7 +11,7 @@ import { styles } from './function-tests.story.styles'
 
 const bigBlind = 0.1
 
-export const FormattingFunctionsStory = () => {
+export const FormattingFunctionsStory = (): JSX.Element => {
 
   const [value, setValue] = useState(0.00)
   const [forceKLC, setForceKLC] = useState(false)
@@ -20,7 +20,7 @@ export const FormattingFunctionsStory = () => {
   const [forceBB, setForceBB] = useState(false)
   const [result, setResult] = useState('')
 
-  const testMoneyConversion = () => {
+  const testMoneyConversion = (): void => {
     const finalValue = forceBB ? (value / bigBlind) : value
     const suffix = forceBB ? 'BB' : ''
     setResult(convertNumberToCommasKLC(finalValue, forceKLC, forceComma, forceRound) + suffix)
@@ -32,7 +32,7 @@ export const FormattingFunctionsStory = () => {
 
         <View style={styles.Row}>
 
-          <Input label='value' containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
+          <Input label='value' containerStyle={styles.ContainerStyle} onChangeText={text => setValue(parseFloat(text))} />
           <CustomText style={result ? styles.ResultText : styles.NoResultText}>{result || '(no result)'}</CustomText>
 
         </View>

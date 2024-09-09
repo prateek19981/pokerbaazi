@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.black1A,
     borderBottomColor: colors.palette.cyan01,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   },
 
   Table: {
@@ -17,19 +17,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
-    flex: 1,
+    flex: 1
   },
 
   TableBackground: {
     position: 'absolute',
     width: '100%',
-    height: '100%',
+    height: '100%'
   } as ImageStyle,
 
   Column: {
     flexDirection: 'row',
     // paddingLeft: 0,
-    flex: 1,
+    flex: 1
     // justifyContent: 'center',
   },
   Buttons: {
@@ -43,14 +43,14 @@ export const styles = StyleSheet.create({
     paddingTop: 5,
     paddingBottom: 5,
     paddingLeft: 5,
-    paddingRight: 5,
+    paddingRight: 5
   },
   ButtonContainer: {
     flex: 1,
     marginHorizontal: 4,
     marginVertical: 2,
     backgroundColor: colors.palette.blueDC,
-    borderRadius: 3,
+    borderRadius: 3
   },
 
   TableButtonTitle: {
@@ -62,18 +62,18 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginVertical: 3,
     paddingTop: 5,
-    paddingBottom: 5,
+    paddingBottom: 5
   },
 
   ConfigContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    paddingVertical: 10,
+    paddingVertical: 10
   },
 
   ConfigButtonContainer: {
     marginHorizontal: 4,
-    backgroundColor: colors.palette.blueDC,
-  },
+    backgroundColor: colors.palette.blueDC
+  }
 })

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { JSX, useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
@@ -8,10 +8,17 @@ import { Box } from '../components/box'
 
 import { styles } from '../check-services.styles'
 
-export const CodePushScreen: React.FunctionComponent = () => {
+type MetaDataType = {
+  version: string
+  description: string
+  deploymentKey: string
+}
+
+export const CodePushScreen = (): JSX.Element => {
   const [hasLoading, setLoading] = useState<boolean>(false)
-  const [metadata, setMetadata] = useState(null)
-  const onCheck = async () => {
+  const [metadata, setMetadata] = useState<MetaDataType | null>(null)
+
+  const onCheck = async (): Promise<void> => {
     setLoading(true)
     try {
       const isUpdate = await CodePush.checkForUpdate()
@@ -23,7 +30,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
           setMetadata({
             version: `${update.appVersion}-${update.label}`,
             description: update.description,
-            deploymentKey: update.deploymentKey,
+            deploymentKey: update.deploymentKey
           })
         }
       }

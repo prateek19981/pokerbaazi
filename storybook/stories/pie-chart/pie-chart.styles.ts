@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
 
   TabsContainer: {
     height: 120,
-    backgroundColor: colors.palette.black1A,
+    backgroundColor: colors.palette.black1A
   } as ViewStyle,
 
   Container: {
@@ -23,10 +23,10 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     width: 120,
-    marginHorizontal: 2,
+    marginHorizontal: 2
   } as ViewStyle,
 
   ButtonTitle: {
-    fontSize: 12,
-  } as ViewStyle,
+    fontSize: 12
+  } as ViewStyle
 })

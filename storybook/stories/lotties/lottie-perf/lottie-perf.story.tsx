@@ -74,16 +74,17 @@ const Lottie = memo((props: LottieProps) => {
     }
   }, [lottiePlay])
 
-  const resetFunction = async (): Promise<void> => {
-    lottieRef.current?.reset()
-    if (lottiePlay === 1) {
-      setTimeout(() => {
-        lottieRef.current?.play()
-      }, 10)
-    }
-  }
-
   useEffect(() => {
+
+    const resetFunction = async (): Promise<void> => {
+      lottieRef.current?.reset()
+      if (lottiePlay === 1) {
+        setTimeout(() => {
+          lottieRef.current?.play()
+        }, 10)
+      }
+    }
+
     resetFunction()
   }, [lottieDefault])
 

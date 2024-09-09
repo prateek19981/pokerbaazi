@@ -154,5 +154,5 @@ export const darkColors = {
 
   ...darkColorsFree,
   ...darkColorsSchool,
-  ...pokerTableColors,
+  ...pokerTableColors
 }

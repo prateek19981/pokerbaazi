@@ -2,7 +2,7 @@ import { LobbyConnector, SessionData, TableConnector, TourneyConnector, SfsConne
 import { config } from '@config'
 
 interface SFSConnectorInterface {
-  [key: number] : SfsConnector
+  [key: number]: SfsConnector
 }
 
 type EnvironmentType = {
@@ -23,12 +23,12 @@ type EnvironmentType = {
 }
 
 export const Environment: EnvironmentType = {
-  lobbyConnector : null,
+  lobbyConnector: null,
   lobbyConnectorOFC: null,
   ngeMainLobbyConnector: null,
   sfsConnectors: { },
 
-  getLobbyConnector : (sessionData: SessionData) => {
+  getLobbyConnector: (sessionData: SessionData) => {
     if (!Environment.lobbyConnector && sessionData.SESSION_ID) {
       Environment.lobbyConnector = new LobbyConnector(connectorConfig, sessionData, 'MainLobby')
     } else if (Environment.lobbyConnector && sessionData.SESSION_ID && sessionData.SESSION_ID !== Environment.lobbyConnector.getSession().SESSION_ID) {
@@ -37,7 +37,6 @@ export const Environment: EnvironmentType = {
     }
     return Environment.lobbyConnector as LobbyConnector
   },
-
 
   getLobbyConnectorOFC: (sessionData: SessionData) => {
     if (!Environment.lobbyConnectorOFC && sessionData.SESSION_ID) {
@@ -49,19 +48,17 @@ export const Environment: EnvironmentType = {
     return Environment.lobbyConnectorOFC
   },
 
-
-  getTableConnector: (gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) => {
+  getTableConnector: (gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) =>
     // Note that we're not storing table connector instances here,
     // since this would require to maintain a map of [tableId -> connectorInstance].
-    return new TableConnector(connectorConfig, Environment.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
-  },
+    new TableConnector(connectorConfig, Environment.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
+  ,
 
-
-  getOFCConnector: (gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) => {
+  getOFCConnector: (gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) =>
     // Note that we're not storing table connector instances here,
     // since this would require to maintain a map of [tableId -> connectorInstance].
-    return new OFCConnector(config, Environment.lobbyConnectorOFC, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
-  },
+    new OFCConnector(config, Environment.lobbyConnectorOFC, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
+  ,
 
   getTourneyConnector: (tourneyId: number, serverId: number, serverUrl: string) => {
     if (tourneyId && serverId && serverUrl) {

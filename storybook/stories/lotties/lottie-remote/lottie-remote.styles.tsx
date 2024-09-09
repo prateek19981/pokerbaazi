@@ -4,14 +4,14 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   LottieWrapperContainer: {
-    zIndex: -1,
+    zIndex: -1
   },
   LottieContainer: {
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center',
     flexWrap: 'wrap',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   LottieStyle: {
@@ -26,20 +26,20 @@ export const styles = StyleSheet.create({
     paddingTop: 5,
     paddingBottom: 5,
     paddingLeft: 5,
-    paddingRight: 5,
+    paddingRight: 5
   },
   ButtonTitle: {
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   ButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
-    flexWrap: 'wrap',
+    flexWrap: 'wrap'
   },
   ArrowButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    margin: 3,
+    margin: 3
   },
 
   ArrowButton: {
@@ -51,12 +51,12 @@ export const styles = StyleSheet.create({
     marginVertical: 2 * Device.tableScale,
     backgroundColor: colors.palette.blueDC,
     zIndex: 1000,
-    borderRadius: 3,
+    borderRadius: 3
   },
 
   ArrowButtonSmall: {
     alignItems: 'center',
-    width: 20,
+    width: 20
   },
 
   ElementsCountText: {
@@ -64,19 +64,19 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     fontWeight: 'bold',
     lineHeight: 20 * Device.tableScale,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   ArrowButtonWrapper: {
     justifyContent: 'center',
     alignItems: 'center',
     marginVertical: 12,
-    zIndex: 3,
+    zIndex: 3
   },
 
   LottieUrlTextInput: {
     height: 50,
     backgroundColor: colors.palette.blue2SK,
     padding: 12,
-    borderRadius: 10,
+    borderRadius: 10
   } as TextStyle
 })

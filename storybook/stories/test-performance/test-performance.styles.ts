@@ -8,12 +8,12 @@ export const styles = StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   },
 
   TestButtonContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
 
   Button: {
@@ -25,17 +25,17 @@ export const styles = StyleSheet.create({
     marginVertical: 2 * Device.tableScale,
     backgroundColor: colors.palette.blueDC,
     zIndex: 1000,
-    borderRadius: 3,
+    borderRadius: 3
   },
 
   ButtonTitle: {
     fontSize: 12,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
 
   TestButtonSmall: {
     alignItems: 'center',
-    width: 20,
+    width: 20
   },
 
   ElementsCountText: {
@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     fontWeight: 'bold',
     lineHeight: 20 * Device.tableScale,
-    textAlign: 'center',
+    textAlign: 'center'
   },
 
   PointsContainer: {
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     aspectRatio: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.greyEE,
+    backgroundColor: colors.palette.greyEE
   },
 
   Point: {
@@ -64,16 +64,16 @@ export const styles = StyleSheet.create({
     marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
     marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.red,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   LoggerView: {
     width: '100%',
-    paddingHorizontal: 16 * Device.tableScale,
+    paddingHorizontal: 16 * Device.tableScale
     // backgroundColor: 'red',
   },
 
   LoggerViewText: {
-    color: colors.palette.black,
-  },
+    color: colors.palette.black
+  }
 })

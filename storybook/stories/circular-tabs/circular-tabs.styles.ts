@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: Device.screenWidth,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Text: {
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     marginVertical: 2,
     backgroundColor: colors.palette.blueDC,
     borderRadius: 3,
-    paddingVertical: 10,
+    paddingVertical: 10
   } as ViewStyle,
 
   ButtonTitle: {

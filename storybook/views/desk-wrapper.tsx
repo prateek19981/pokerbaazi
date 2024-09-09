@@ -18,7 +18,7 @@ const Desk: ViewStyle = {
   alignItems: 'center'
 }
 
-export const DeskWrapper = (props: {children: JSX.Element; style: ViewStyle}): JSX.Element => (
+export const DeskWrapper = (props: {children: JSX.Element | JSX.Element[]; style: ViewStyle}): JSX.Element => (
   <View style={[Container, props.style]}>
     <View style={[Desk, props.style]}>
       {props.children}

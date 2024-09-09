@@ -3,7 +3,7 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Row: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
   CheckboxContainer: {
     flexDirection: 'row',
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     width: 90,
     padding: 0,
     borderWidth: 0,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   },
   Button: {
     flex: 1,
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     marginVertical: 2,
     backgroundColor: colors.palette.blueDC,
     borderRadius: 3,
-    paddingVertical: 10,
+    paddingVertical: 10
   },
   ButtonTitle: {
     fontSize: 12,

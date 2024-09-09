@@ -1,15 +1,16 @@
 import { StyleSheet } from 'react-native'
+
+import { Device } from '@utils'
 import { colors } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   Container: {
-    height: Device.screenHeight,
+    height: Device.screenHeight
   },
 
   SwipeContainer: {
     backgroundColor: colors.palette.green8B,
-    height: Device.screenHeight - 100,
+    height: Device.screenHeight - 100
   },
 
   Button: {
@@ -26,7 +27,7 @@ export const styles = StyleSheet.create({
 
   UseCaseContainer: {
     paddingHorizontal: 0,
-    alignItems: 'center',
+    alignItems: 'center'
   }
 
 })

@@ -17,7 +17,7 @@ const TabsBackground = [
 ]
 
 export const CircularTabsStory = (): JSX.Element => {
-  const tableTabViewRef = useRef<any>(null)
+  const tableTabViewRef = useRef(null)
 
   const [openTables, setOpenTables] = useState([0])
 

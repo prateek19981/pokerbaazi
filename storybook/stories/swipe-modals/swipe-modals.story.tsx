@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { JSX, useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomButton, SwipeModal } from '@components'
@@ -7,11 +7,11 @@ import { Story, UseCase } from '../../views'
 
 import { styles } from './swipe-modals.story.styles'
 
-export const SwipeModalsStory = () => {
+export const SwipeModalsStory = (): JSX.Element => {
   const [isVisibleHorizontal, setVisibleHorizontal] = useState(false)
   const [isVisibleVertical, setVisibleVertical] = useState(false)
 
-  const toggleHorizontalModal = () => {
+  const toggleHorizontalModal = (): void => {
     setVisibleHorizontal(!isVisibleHorizontal)
   }
   const toggleVerticalModal = useCallback(() => {

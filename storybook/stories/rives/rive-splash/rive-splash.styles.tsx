@@ -1,10 +1,7 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import {
-  LEADERBOARD_ICON_POSITION,
-  LEADERBOARD_ICON_SIZE
-} from '../../../../app/screens/poker-tables/poker-table-view/components/table-leaderboard-button/table-leaderboard-button.styles.ts'
+import { LEADERBOARD_ICON_POSITION, LEADERBOARD_ICON_SIZE } from '../../../../app/screens/poker-tables/poker-table-view/components/table-leaderboard-button/table-leaderboard-button.styles.ts'
 
 const RIVE_ASPECT_RATIO = 720 / 360
 export const RIVE_SCREEN_RATIO = Device.screenWidth / 360
@@ -23,7 +20,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue2SK,
     padding: 12,
     borderRadius: 10,
-    marginRight: 20,
+    marginRight: 20
   } as TextStyle,
 
   ControlContainer: {
@@ -40,13 +37,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     paddingHorizontal: 30,
     borderRadius: 10,
-    height: 44,
+    height: 44
   } as ViewStyle,
 
   ControlText: {
     fontSize: 14,
     color: colors.palette.white,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   SplashAnimationContainer: {
@@ -54,13 +51,13 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashRive: {
     position: 'absolute',
     height: Device.screenWidth * RIVE_ASPECT_RATIO,
     width: Device.screenWidth,
-    top: RIVE_POSITION,
-  } as ViewStyle,
+    top: RIVE_POSITION
+  } as ViewStyle
 })

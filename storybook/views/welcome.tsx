@@ -14,19 +14,19 @@ const styles = StyleSheet.create({
   SubContainer: {
     paddingHorizontal: 50,
     alignItems: 'center',
-    paddingVertical: 32,
+    paddingVertical: 32
   } as ViewStyle,
 
   Welcome: {
     lineHeight: 24,
     textAlign: 'center',
-    marginBottom: 24,
+    marginBottom: 24
   } as TextStyle,
 
   Button: {
     width: '100%',
-    margin: 10,
-  } as ViewStyle,
+    margin: 10
+  } as ViewStyle
 })
 
 export const Welcome: React.FunctionComponent = () => {

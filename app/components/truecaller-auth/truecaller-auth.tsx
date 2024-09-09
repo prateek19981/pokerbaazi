@@ -16,15 +16,15 @@ import { styles } from './truecaller-auth.styles'
 
 interface TruecallerAuthProps {
   onSubmit: (userData: Record<string, string | null | number | undefined>) => void
-  showProfile?: boolean,
-  errorStatus?: boolean,
+  showProfile?: boolean
+  errorStatus?: boolean
 }
 
 export enum TRUECALLER_ERROR_CODES {
-  ERROR_TYPE_NETWORK = "ERROR_TYPE_NETWORK",
-  ERROR_TYPE_USER_DENIED = "ERROR_TYPE_USER_DENIED",
-  ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE",
-  APP_NOT_INSTALLED_OR_NOT_LOGGED_IN = "APP_NOT_INSTALLED_OR_NOT_LOGGED_IN"
+  ERROR_TYPE_NETWORK = 'ERROR_TYPE_NETWORK',
+  ERROR_TYPE_USER_DENIED = 'ERROR_TYPE_USER_DENIED',
+  ERROR_TYPE_INVALID_ACCOUNT_STATE = 'ERROR_TYPE_INVALID_ACCOUNT_STATE',
+  APP_NOT_INSTALLED_OR_NOT_LOGGED_IN = 'APP_NOT_INSTALLED_OR_NOT_LOGGED_IN'
 }
 
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
@@ -37,7 +37,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const { isSplashVisible } = store.AppStateStore
   const isAppMinimized = store.isAppMinimized
 
-  const handleAuthenticate = async (buttonClicked = false) => {
+  const handleAuthenticate = async (buttonClicked = false): Promise<void> => {
     isAuthenticationInProgress.current = true
 
     if (buttonClicked) {
@@ -73,7 +73,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   }, [isSplashVisible])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       if (!isAppMinimized) {
         setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
       }
@@ -91,12 +91,12 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
       {
         isTrueCallerUsable
           ? <View>
-              <CustomDivider />
-              <CustomTouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer}>
-                <CustomFastText style={styles.ButtonText}>Get started with</CustomFastText>
-                <TrueCallerLogo width={84} height={16}/>
-              </CustomTouchableOpacity>
-            </View>
+            <CustomDivider />
+            <CustomTouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer}>
+              <CustomFastText style={styles.ButtonText}>Get started with</CustomFastText>
+              <TrueCallerLogo width={84} height={16}/>
+            </CustomTouchableOpacity>
+          </View>
           : null
       }
     </>

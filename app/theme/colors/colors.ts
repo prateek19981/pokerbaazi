@@ -4,6 +4,7 @@ import { pokerTableColors } from './poker-table/colors.pokertable'
 
 const colorsSchool = Device.isSchool ? require('./school/colors.school').colors : {}
 const colorsFree = Device.isFree ? require('./free/colors.free').colors : {}
+
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -64,7 +65,7 @@ export const colors = {
 
   /**
    * Storybook background for Text stories, or any stories where
-   * the text color is color.text, which is white by default, and does not show
+   * the text color is color\.text, which is white by default, and does not show
    * in Stories against the default white background
    */
   storybookDarkBg: palette.black,
@@ -154,5 +155,5 @@ export const colors = {
 
   ...colorsFree,
   ...colorsSchool,
-  ...pokerTableColors,
+  ...pokerTableColors
 }

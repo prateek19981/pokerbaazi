@@ -28,27 +28,27 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.palette.white,
     textAlign: 'center',
-    textTransform: 'uppercase',
+    textTransform: 'uppercase'
   } as TextStyle,
 
   ProfilePicStyle: {
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: colors.palette.grey99,
+    backgroundColor: colors.palette.grey99
   } as ViewStyle,
 
   CustomFacebookKey: {
     fontFamily: fonts.regular,
     color: colors.palette.black,
     textAlign: 'center',
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
 
   CustomFacebookValue: {
     fontFamily: fonts.medium,
     color: colors.palette.black00,
     textAlign: 'center',
-    fontSize: 18,
-  } as TextStyle,
+    fontSize: 18
+  } as TextStyle
 })

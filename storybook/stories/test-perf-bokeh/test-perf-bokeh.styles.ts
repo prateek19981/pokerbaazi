@@ -9,12 +9,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black,
-    overflow: 'hidden',
+    overflow: 'hidden'
   } as ViewStyle,
 
   Bokeh: {
     position: 'absolute',
-    borderRadius: Device.tableScale * 9999,
-  } as ViewStyle,
+    borderRadius: Device.tableScale * 9999
+  } as ViewStyle
 
 })

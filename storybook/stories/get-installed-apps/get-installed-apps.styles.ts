@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0
   },
 
   CardViewStyle: {
@@ -15,26 +15,26 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     marginHorizontal: 16,
-    marginBottom: 10,
+    marginBottom: 10
   } as ViewStyle,
 
   SystemAppTextStyle: {
-    color: colors.palette.red4E,
+    color: colors.palette.red4E
   } as TextStyle,
 
   UserAppTextStyle: {
-    color: colors.palette.green22,
+    color: colors.palette.green22
   } as TextStyle,
 
   PackageNameTextStyle: {
     fontSize: 10,
     marginTop: 4,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   AppNameTextStyle: {
     fontSize: 16,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 
 })

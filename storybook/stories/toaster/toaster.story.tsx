@@ -12,7 +12,7 @@ import { Story, UseCase } from '../../views'
 export const ToasterStory = observer(() => {
 
   const store = useStores()
-  const onPress = async (status = SNACKBAR_STATUS.SUCCESS, error = 'Hello') => {
+  const onPress = async (status = SNACKBAR_STATUS.SUCCESS, error = 'Hello'): Promise<void> => {
     store.ToasterStore.showSnackbar({ status, error }, { translate: false, priority: ToasterPriority.HIGH, autoHide: false })
   }
 

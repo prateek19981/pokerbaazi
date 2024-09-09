@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { JSX } from 'react'
 import { View } from 'react-native'
 
 import { PieChart } from '@components'
@@ -8,24 +8,24 @@ import { colors } from '@theme'
 import { Story, UseCase } from '../../views'
 import { styles } from './pie-chart.styles'
 
-export const PieChartStory = () => {
+export const PieChartStory = (): JSX.Element => {
 
   const chartData = [
     {
       label: translate('pokerTable.onSB'),
       valueInPercent: 10,
-      color: colors.palette.green8B,
+      color: colors.palette.green8B
     },
     {
       label: translate('pokerTable.onBB'),
       valueInPercent: 20,
-      color: colors.palette.orange43,
+      color: colors.palette.orange43
     },
     {
       label: translate('pokerTable.others'),
       valueInPercent: 70,
       color: colors.palette.red4E
-    },
+    }
   ]
 
   return (

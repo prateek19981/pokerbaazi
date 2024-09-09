@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { JSX, useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomButton, CustomLottieView, CustomLottieViewRef, CustomText, CustomTextInput } from '@components'
@@ -14,7 +14,7 @@ interface arrowInputProps {
   value: number
 }
 
-const ArrowInput = (props: arrowInputProps) => {
+const ArrowInput = (props: arrowInputProps): JSX.Element => {
   const { decreaseFnx, increaseFnx, label, value } = props
   return (
     <View style={styles.ArrowButtonWrapper}>
@@ -43,7 +43,7 @@ const ArrowInput = (props: arrowInputProps) => {
   )
 }
 
-export const LottieRemote = () => {
+export const LottieRemote = (): JSX.Element => {
   const [lottieUrl, setLottieUrl] = useState<string>('')
   const [isLoop, setIsLoop] = useState<boolean>(true)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)

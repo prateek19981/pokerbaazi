@@ -4,63 +4,63 @@ import { colors } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0
   },
   SubContainer: {
-    flex: 1,
+    flex: 1
   },
   LottieWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 200,
+    height: 200
   },
   SubTitle: {
     fontSize: 14,
     marginLeft: 10,
     marginRight: 10,
-    color: colors.palette.whiteAD,
+    color: colors.palette.whiteAD
   },
   ButtonText: {
     textAlign: 'center',
     color: colors.palette.whiteAD,
     fontSize: 14,
-    fontWeight: '100',
+    fontWeight: '100'
   },
   version: {
     fontSize: 14,
     marginLeft: 10,
     marginRight: 10,
-    color: colors.palette.whiteAD,
+    color: colors.palette.whiteAD
   },
   SendEvent: {
-    textAlign: 'right',
+    textAlign: 'right'
   },
   Loader: {
     marginLeft: 10,
-    marginRight: 10,
+    marginRight: 10
   },
   UpdateText: {
-    textAlign: 'right',
+    textAlign: 'right'
   },
   ConvertText: {
-    textAlign: 'right',
+    textAlign: 'right'
   },
   FetchLocationText: {
-    textAlign: 'right',
+    textAlign: 'right'
   },
   AlignRight: {
-    textAlign: 'right',
+    textAlign: 'right'
   },
   Row: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
   Indicator: {
     marginLeft: 10,
-    marginRight: 10,
+    marginRight: 10
   },
   MR20: {
-    marginRight: 20,
+    marginRight: 20
   },
 
   KeyChainModalContainer: {
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     height: 500,
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
-    paddingTop: 10,
+    paddingTop: 10
   } as ViewStyle,
 
   KeyChainButton: {
@@ -81,11 +81,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
-    margin: 8,
+    margin: 8
   } as ViewStyle,
 
   KeyChainButtonLabel: {
     color: colors.palette.white
-  } as ViewStyle,
+  } as ViewStyle
 
 })

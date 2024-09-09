@@ -13,19 +13,16 @@ export const GetInstalledAppsStory = observer(() => {
   const { installedApps } = store.InstalledAppsStore
   const [isLoading, setIsLoading] = useState(true)
 
-  const getInstalledApps = async (): Promise<void> => {
-    if (Device.isAndroid) {
-      await store.InstalledAppsStore.getInstalledApps()
-    }
-  }
-
   useEffect(() => {
     (async(): Promise<void> => {
       setIsLoading(true)
-      await getInstalledApps()
+      if (Device.isAndroid) {
+        await store.InstalledAppsStore.getInstalledApps()
+      }
       setIsLoading(false)
     })()
-  }, [])
+
+  }, [store.InstalledAppsStore])
 
   const renderInstalledApps = useCallback(({ item }) => (
     <CardView style={styles.CardViewStyle}>
@@ -48,16 +45,13 @@ export const GetInstalledAppsStory = observer(() => {
     <SafeAreaView style={styles.Container}>
       <StatusBar barStyle={'light-content'} translucent={true} backgroundColor={'transparent'} />
       <View>
-        {
-          isLoading
-            ? <ActivityIndicator color={'#000'} size={'large'}/>
-            : <FlatList
-              extraData={isLoading}
-              data={installedApps}
-              renderItem={renderInstalledApps}
-              keyExtractor={(item) => item}
-            />
-        }
+        {isLoading
+          ? (
+            <ActivityIndicator color={'#000'} size={'large'} />
+          )
+          : (
+            <FlatList extraData={isLoading} data={installedApps} renderItem={renderInstalledApps} keyExtractor={(item) => `${item}`} />
+          )}
       </View>
     </SafeAreaView>
   )
