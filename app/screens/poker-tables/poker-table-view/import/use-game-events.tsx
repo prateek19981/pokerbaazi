@@ -3,7 +3,6 @@ import { autorun } from 'mobx'
 import { onSnapshot } from 'mobx-state-tree'
 import { useCallback, useEffect, useRef } from 'react'
 
-import { config } from '@config'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
 import { IAICMemberData, PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
@@ -104,8 +103,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   const play = useCallback(async (sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
-      if ((table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+      if ((table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized) {
+        AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       Logger.error(`Cannot play sound: ${err}`, err)

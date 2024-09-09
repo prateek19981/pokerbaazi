@@ -219,7 +219,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
             {(Device.isRelease || gameTableComponentsConfig.blockLeaderboard) && (table.newGameEngine && !table.isTourney)  && <BlockLeaderboard ref={blocks.leaderboard} points={points} table={table} />}
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && (table.newGameEngine && !table.isTourney)  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
           {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} />}
           {(Device.isRelease || gameTableComponentsConfig.tourneyMicroNotification) && (table.newGameEngine && table.isTourney) && <BlockTourneyMicroNotification ref={blocks.tourneyMicroNotification} table={table} points={points} />}

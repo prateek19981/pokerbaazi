@@ -11,7 +11,6 @@ import {
   ModalType,
   SwipeModal
 } from '@components'
-import { config } from '@config'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@services'
@@ -119,7 +118,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
 
   const play = useCallback(async (sound: SoundType) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO)
+      if (table.isAudible && !store.isAppMinimized)
         await AudioPlayer.playSound(sound, true)
     } catch (err) {
       Logger.error(`Cannot play sound: ${sound}`, err)

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
 import { GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { config } from '@config'
 import { PokerTableType, useStores } from '@models'
 import { Logger } from '@services'
 import { translate } from '@translate'
@@ -38,8 +37,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   const play = useCallback(async (sound: SoundType, force = false) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+      if (table.isAudible && !store.isAppMinimized) {
+        AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       Logger.error(`Cannot play sound: ${JSON.stringify({ err })}`, err)

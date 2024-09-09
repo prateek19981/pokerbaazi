@@ -54,10 +54,9 @@ import { GameChatsBubble, GameChatsBubbleRef } from '../blocks/game-chat-bubble/
 import { translate } from '@translate'
 import { GameStateOFC, Logger } from '@services'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { config } from '@config'
 import { useStores } from '@models'
 import { View } from 'react-native'
-import { BlockAllInClub, BlockPersonalizedTargets, BlockPersonalizedTargetsRef } from '../../poker-table-view/blocks'
+import { BlockAllInClub, BlockPersonalizedTargetsRef } from '../../poker-table-view/blocks'
 import { BlockAllInClubRef } from '../../poker-table-view/blocks/block-all-in-club/block-all-in-club.props'
 
 const FADE_DURATION = 500
@@ -330,7 +329,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
 
   const play = useRef(async (sound: SoundType, force = false) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+      if (table.isAudible && !store.isAppMinimized) {
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {

@@ -6,7 +6,6 @@ import { AnimationType, CustomLottieView, CustomPressable, CustomText, CustomTex
 import { AudioPlayer, SoundType, animateTiming } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
 import { Logger } from '@services'
 import { GAME_ID } from '@constants'
 
@@ -136,7 +135,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const play = useCallback(
       async (sound: SoundType) => {
         try {
-          if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          if (table.isAudible && !store.isAppMinimized) {
             await AudioPlayer.playSound(sound, true)
           }
         } catch (err) {

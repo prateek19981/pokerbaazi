@@ -7,7 +7,6 @@ import { CustomPressable, CustomReanimatedTextInput, CustomText, CustomTouchable
 import { AudioPlayer, Device } from '@utils'
 import { colors } from '@theme'
 import { BETTING_SETTINGS_OPTIONS, useStores } from '@models'
-import { config } from '@config'
 import { Logger } from '@services'
 
 import { PresetButton, SliderButton } from './components'
@@ -160,13 +159,13 @@ export const PokerModalPlayerRaiseAction = memo(forwardRef((props: PokerModalPla
 
   const isRaiseActionVisible = (): boolean => isRaiseVisible.current
 
-  const play = useCallback((): void => {
+  const play = useCallback(async () => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+      if (table.isAudible && !store.isAppMinimized) {
         AudioPlayer.playSound('raiseBar', true)
       }
-    } catch (error) {
-      Logger.log(`PokerModalPlayerRaiseAction::play - Cannot play sound, error: ${error}`)
+    } catch (err) {
+      console.error('Cannot play sound: raiseBar', err)
     }
   }, [store.isAppMinimized])
 

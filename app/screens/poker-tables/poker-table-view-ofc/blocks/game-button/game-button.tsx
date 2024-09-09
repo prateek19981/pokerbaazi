@@ -1,7 +1,6 @@
 import React, { forwardRef, useCallback, useImperativeHandle, ForwardedRef, useState, memo } from 'react'
 import { PokerTableViewOFC } from 'app/models/poker-tables/poker-table-view-ofc'
 import { AudioPlayer, SoundType } from '@utils'
-import { config } from '@config'
 import { Logger } from '@services'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -33,14 +32,14 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
   const play = useCallback(
     async (sound: SoundType, force = false) => {
       try {
-        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          await AudioPlayer.playSound(sound, force)
+        if (table.isAudible && !store.isAppMinimized) {
+          AudioPlayer.playSound(sound, force)
         }
       } catch (err) {
         Logger.error(`Cannot play sound: ${err}`, err)
       }
     },
-    [table],
+    [table]
   )
 
   const onPressJoinBack = useCallback(() => {
@@ -56,16 +55,12 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
     onConfirm()
   }, [])
 
-  const getJoinBackButtonVisibility = useCallback(() => {
-    return showJoinBackButton
-  }, [showJoinBackButton])
+  const getJoinBackButtonVisibility = useCallback(() => showJoinBackButton, [showJoinBackButton])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
     getJoinBackButtonVisibility,
-    getConfirmButtonVisibility: () => {
-      return showConfirmButton
-    },
+    getConfirmButtonVisibility: () => showConfirmButton,
     setShowHideConfirmButton: (status: boolean) => {
       if (status !== showConfirmButton) {
         setShowConfirmButton(status)

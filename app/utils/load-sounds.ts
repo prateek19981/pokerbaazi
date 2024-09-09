@@ -4,6 +4,8 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { config } from '@config'
 import { Logger } from '@services'
 
+type AudioSessionCategory = 'Ambient' | 'SoloAmbient' | 'Playback' | 'Record' | 'PlayAndRecord' | 'AudioProcessing' | 'MultiRoute' | 'Alarm'
+
 if (Device.isIOS) {
   RNSound.setCategory('Ambient', true)
 }
@@ -50,7 +52,14 @@ export const sounds = {
   aicOpponentPowerUp: { file: 'aic_opponent_power_up_sound.mp3', title: 'AIC Opponent Power-Up', icon: '', count: 1 },
   showdown: { file: 'showdown.mp3', title: 'Showdown', icon: '', count: 1 },
   drawingDead: { file: 'drawing_dead.mp3', title: 'Drawing Dead', icon: '', count: 1 },
-  delightWinning: { file: 'delight_winning.mp3', title: 'Drawing Dead', icon: '', count: 1 }
+  delightWinning: { file: 'delight_winning.mp3', title: 'Drawing Dead', icon: '', count: 1 },
+  blast: { file: 'blast.mp3', title: 'Blast', icon: '', count: 1 },
+  laugh1: { file: 'laugh_1.mp3', title: 'Laugh 1', icon: '', count: 1 },
+  laugh2: { file: 'laugh_2.mp3', title: 'Laugh 2', icon: '', count: 1 },
+  money: { file: 'money.mp3', title: 'Money', icon: '', count: 1 },
+  sinLove: { file: 'sin_love.mp3', title: 'SinLove', icon: '', count: 1 },
+  sorry: { file: 'sorry.mp3', title: 'Sorry', icon: '', count: 1 },
+  youAreDead: { file: 'you_are_dead.mp3', title: 'You are Dead', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds
@@ -58,11 +67,11 @@ export type SoundType = keyof typeof sounds
 class Sound {
   adapters: RNSound[] = []
   playing: boolean[] = []
-  filepath: string | number
-  title: string
-  icon: string
+  filepath: string | number = ''
+  title: string = ''
+  icon: string = ''
 
-  load(source: string | number, title: string, icon: string, count: number) {
+  load(source: string | number, title: string, icon: string, count: number): Promise<RNSound[]> {
     return new Promise((resolve, reject) => {
       this.filepath = source
       this.title = title
@@ -70,89 +79,96 @@ class Sound {
       let soundsLoadedCount = 0
       for (let i = 0; i < count; i++) {
         this.playing[i] = false
-        this.adapters.push(new RNSound(this.filepath, RNSound.MAIN_BUNDLE,
-          error => {
+        this.adapters.push(
+          new RNSound(this.filepath, RNSound.MAIN_BUNDLE, (error) => {
             if (error) reject(error)
             else {
               soundsLoadedCount++
-              (soundsLoadedCount === count) && resolve(this.adapters)
+              soundsLoadedCount === count && resolve(this.adapters)
             }
-          }
-        ))
+          })
+        )
       }
     })
   }
 
-  async replay(force = false) {
+  async replay(force = false): Promise<void> {
     if (this.playing[0] && !force) {
-      return null
+      return
     }
+
     const indexOfFreeSoundAdapter = this.playing.indexOf(false)
     if (indexOfFreeSoundAdapter >= 0) {
       const freeSoundAdapter = this.adapters[indexOfFreeSoundAdapter]
       this.playing[indexOfFreeSoundAdapter] = true
       try {
         await this.stop(freeSoundAdapter)
-        await new Promise(resolve => freeSoundAdapter.play(resolve))
+        await new Promise((resolve) => freeSoundAdapter.play(resolve))
       } catch (error) {
         Logger.error(`replay error found: ${error}`, error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
+    } else {
+      const soundAdapter = this.adapters[0]
+      await this.stop(soundAdapter)
+      await new Promise((resolve) => soundAdapter.play(resolve))
     }
   }
 
-  getTitle() {
+  getTitle(): string {
     return this.title
   }
 
-  getIcon() {
+  getIcon(): string {
     return this.icon
   }
 
-  play(onEnd: FunctionType, soundCategory = 'Playback') {
+  play(onEnd: FunctionType, soundCategory: AudioSessionCategory = 'Playback'): RNSound {
     if (soundCategory) {
-      this.adapters[0].setCategory(soundCategory as any)
+      this.adapters[0].setCategory(soundCategory)
     }
     this.adapters[0].play(onEnd)
     return this.adapters[0]
   }
 
-  pause() {
+  pause(): Promise<void> {
     return new Promise((resolve: FunctionType) => this.adapters[0].pause(resolve))
   }
 
-  getProgress() {
+  getProgress(): Promise<void> {
     return new Promise((resolve: FunctionType) => this.adapters[0].getCurrentTime(resolve))
   }
 
-  getTotalDuration() {
+  getTotalDuration(): number {
     return this.adapters[0].getDuration()
   }
 
   // -1 => Infinite loops
   //  0 => Play once
   // >0 => number of loops
-  setNumberOfLoops(loops: number) {
+  setNumberOfLoops(loops: number): void {
     this.adapters[0].setNumberOfLoops(loops)
   }
 
   // Set time in seconds
-  setCurrentTime(time: number) {
+  setCurrentTime(time: number): void {
     this.adapters[0].setCurrentTime(time)
   }
 
-  stop(adapter?: RNSound) {
+  stop(adapter?: RNSound): Promise<void> | void {
     try {
       if (adapter) {
         return new Promise((resolve: FunctionType) => adapter.stop(resolve))
       } else {
         return new Promise((resolve: FunctionType) => {
           let stoppedCount = 0
-          this.adapters.forEach((adapter, index) => adapter.stop(() => {
-            this.playing[index] = false
-            stoppedCount++
-            if (this.adapters.length === stoppedCount) resolve()
-          }))
+          this.adapters.forEach((soundAdapter, index) =>
+            soundAdapter.stop(() => {
+              this.playing[index] = false
+              stoppedCount++
+              if (this.adapters.length === stoppedCount) resolve()
+            })
+          )
         })
       }
     } catch (error) {
@@ -160,12 +176,12 @@ class Sound {
     }
   }
 
-  release(adapter?: RNSound) {
+  release(adapter?: RNSound): void {
     try {
       if (adapter) {
         adapter.release()
       } else {
-        this.adapters.forEach(adapter => adapter.release())
+        this.adapters.forEach((soundAdapter: RNSound) => soundAdapter.release())
       }
     } catch (error) {
       Logger.error(`Adapter release error found: ${error}`, error)
@@ -178,17 +194,16 @@ class Sound {
    * for setting the volume of sound played
    * @param volume: { value lies between 0(min) to 1(max) }
    */
-  setVolume(volume = 1) {
+  setVolume(volume = 1): void {
     this.adapters[0]?.setVolume(volume)
   }
-
 }
 
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 
-const loadSound = async (id: SoundType, source?: string | number, title?: string, icon?: string, count = 1): Promise<void | Sound> => {
+const loadSound = async (id: SoundType, source: string | number, title: string, icon: string, count = 1): Promise<void | Sound> => {
   try {
-    if (!config.ENABLE_AUDIO) return null
+    if (!config.ENABLE_AUDIO) return
     if (assets[id]) {
       return assets[id]
     }
@@ -200,8 +215,8 @@ const loadSound = async (id: SoundType, source?: string | number, title?: string
   }
 }
 
-export const initSounds = async () => {
-  const keys = Object.keys(sounds)
+export const initSounds = async (): Promise<void> => {
+  const keys = Object.keys(sounds) as SoundType[]
   await Promise.all(keys.map((id: SoundType) => loadSound(id, sounds[id].file, sounds[id].title, sounds[id].icon, sounds[id].count)))
 }
 
@@ -219,11 +234,11 @@ export const playSound = (id: SoundType, force = false): Sound | void => {
   }
 }
 
-export const playClickSound = async () => {
+export const playClickSound = async (): Promise<void> => {
   // Avneet - Commenting below as sound synchronization with click is not very accurate
 }
 
-export const playSoundNew = (id: SoundType, force = false) => {
+export const playSoundNew = (id: SoundType, force = false): void => {
   if (config.ENABLE_AUDIO) {
     playSound(id, force)
   }
@@ -243,12 +258,12 @@ export const releaseSounds = (): void => {
   })
 }
 
-export const stopAudio = (id: SoundType) => {
+export const stopAudio = (id: SoundType): void => {
   const sound = assets[id] as Sound
   sound?.stop()
 }
 
-export const stopAllAudio = () => {
+export const stopAllAudio = (): void => {
   Object.keys(sounds).forEach((soundType: string) => {
     stopAudio(soundType as SoundType)
   })

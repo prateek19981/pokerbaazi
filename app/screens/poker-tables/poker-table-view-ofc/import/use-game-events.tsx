@@ -19,7 +19,6 @@ import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constant
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
 import { IAICMemberData, StatsUsersInterface, useStores } from '@models'
 import { AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, ReanimatedUtils, RootNavigation, SoundType } from '@utils'
-import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { autorun } from 'mobx'
 import { SeatType } from '../blocks/game-players/components'
@@ -69,8 +68,8 @@ export const useGameEvents = (
 
   const play = useCallback(async (sound: SoundType, force = false) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+      if (table.isAudible && !store.isAppMinimized) {
+        AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       Logger.error(`Cannot play sound: ${err}`, err)

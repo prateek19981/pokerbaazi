@@ -3,7 +3,6 @@ import { View } from 'react-native'
 import { styles } from './game-cards-switch.styles'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
-import { config } from '@config'
 import { Logger } from '@services'
 import { useStores } from '@models'
 import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
@@ -51,7 +50,7 @@ const GameCardsSwitchComponent = forwardRef((props: GameCardsSwitchProps, ref: F
 
   const play = useCallback(async (sound: SoundType, force = false) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+      if (table.isAudible && !store.isAppMinimized) {
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {

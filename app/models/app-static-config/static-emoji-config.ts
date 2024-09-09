@@ -37,5 +37,6 @@ export const emojiConfig = {
   loopDisabled: [41, 42, 43, 44, 45, 46, 47],
   newTag: [41, 42, 43, 44, 45, 46, 47],
   newTagCount: 3,
-  aicPremium: []
+  aicPremium: [],
+  emojiSoundMapping: {}
 }

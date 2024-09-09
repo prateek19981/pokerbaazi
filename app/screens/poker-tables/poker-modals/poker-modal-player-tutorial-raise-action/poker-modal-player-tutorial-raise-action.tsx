@@ -6,7 +6,6 @@ import { AnimationType, CustomLottieView, CustomPressable, CustomText, RangeSlid
 import { AudioPlayer, SoundType, animateTiming } from '@utils'
 import { colors } from '@theme'
 import { BETTING_SETTINGS_OPTIONS, useStores } from '@models'
-import { config } from '@config'
 import { Logger } from '@services'
 import { GAME_ID, getBetOption } from '@constants'
 
@@ -150,7 +149,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
     const play = useCallback(
       async (sound: SoundType) => {
         try {
-          if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          if (table.isAudible && !store.isAppMinimized) {
             AudioPlayer.playSound(sound, true)
           }
         } catch (err) {
