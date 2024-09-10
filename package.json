@@ -31,6 +31,7 @@
     "clean:js": "./bin/clean.sh js",
     "deps-check": "./bin/deps-check.sh",
     "deploy": "node ./bin/deploy.mjs",
+    "trace": "node ./bin/decode-stacktrace.mjs",
     "splash": "node ./bin/splash-native.mjs",
     "images": "node ./bin/images.mjs",
     "watchman:clean": "watchman watch-del './'; watchman watch-project './'"
@@ -220,6 +221,7 @@
     "lint-staged": "15.2.10",
     "metro-config": "0.80.11",
     "metro-react-native-babel-transformer": "0.77.0",
+    "metro-symbolicate": "0.80.12",
     "npm-run-all": "4.1.5",
     "patch-package": "8.0.0",
     "postinstall-prepare": "2.0.0",
