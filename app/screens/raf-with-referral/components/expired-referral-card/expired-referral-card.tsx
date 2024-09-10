@@ -12,11 +12,11 @@ export const ExpiredReferralCard: React.FC<ExpiredReferralCardProps> = React.mem
   const { expiredReferralItem, expiredEarningsCount, isExpiredCardHeaderVisible, isPrivateBannerVisible } = props
   const { userName, totalEarnings, expiredDate } = expiredReferralItem || {}
 
-  const rupeeSymbol = translate(`common.rupee`)
+  const rupeeSymbol = translate('common.rupee')
   const totalEarningsTexts = totalEarnings
     ? rupeeSymbol + convertNumberToCommasKLC(totalEarnings, true, true, true, false, true)
-    : translate(`referAndEarn.na`)
-  const signUpText = `${translate(`referAndEarn.expiredDate`)}${getFormattedDate(expiredDate, DATE_FORMAT.MMM_DD_YYYY)}`
+    : translate('referAndEarn.na')
+  const signUpText = `${translate('referAndEarn.expiredDate')}${getFormattedDate(expiredDate, DATE_FORMAT.MMM_DD_YYYY)}`
   return (
     <>
       {!!isPrivateBannerVisible && <PrivateBanner />}
@@ -24,7 +24,7 @@ export const ExpiredReferralCard: React.FC<ExpiredReferralCardProps> = React.mem
         <CustomView testID={RAF_PLOTLINE_TEST_ID.PAST_REFERRAL} style={styles.ExpiredReferralTitleAndImageContainer}>
           <CustomView style={styles.ExpireReferralTitleContainer}>
             <CustomFastText style={styles.ExpiredTitleStyle}>
-              {translate(`referAndEarn.expiredReferrals`)}
+              {translate('referAndEarn.expiredReferrals')}
               <CustomFastText style={styles.ExpiredCount}>{`(${expiredEarningsCount})`}</CustomFastText>
             </CustomFastText>
           </CustomView>
@@ -39,7 +39,7 @@ export const ExpiredReferralCard: React.FC<ExpiredReferralCardProps> = React.mem
           </CustomView>
           <CustomView style={styles.SignupAndRewardTextContainer}>
             <CustomFastText style={styles.SignUpDate}>{signUpText}</CustomFastText>
-            <CustomFastText style={styles.WeeklyRewardTextFaded}>{translate(`referAndEarn.cardTotalEarnings`)}</CustomFastText>
+            <CustomFastText style={styles.WeeklyRewardTextFaded}>{translate('referAndEarn.cardTotalEarnings')}</CustomFastText>
           </CustomView>
         </CustomView>
       </CustomView>

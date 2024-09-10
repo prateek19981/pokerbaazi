@@ -9,21 +9,21 @@ import { colors } from '@theme'
 import { RAF_PLOTLINE_TEST_ID, TransactionType } from '@constants'
 import { getImage } from '@assets'
 
-export const RewardsHeader = (props: {totalEarnings: number, tooltipInfo:{title: string, description: string}}) => {
+export const RewardsHeader = (props: {totalEarnings: number; tooltipInfo: {title: string; description: string}}) => {
   const store = useStores()
   const navigation = useNavigation()
   const {
     totalEarnings,
     tooltipInfo
   } = props
-  const rewardValue = `${translate(`common.rupee`)}${convertNumberToCommasKLC(totalEarnings, true, true, true, false, true)}`
+  const rewardValue = `${translate('common.rupee')}${convertNumberToCommasKLC(totalEarnings, true, true, true, false, true)}`
   const onEarningPress = () => {
     try {
       trackEventCleverTap(
         TRACK_EVENTS.RAF_TOTAL_EARNINGS_CLICKED,
         store.AuthStore,
         {
-          screenName: store.NavigationState.currentRouteName || ""
+          screenName: store.NavigationState.currentRouteName || ''
         },
         true,
         true
@@ -50,7 +50,7 @@ export const RewardsHeader = (props: {totalEarnings: number, tooltipInfo:{title:
                 />
               </CustomView>
               <CustomTouchableOpacity activeOpacity={1} style={styles.EarningsContainer} onPress={onEarningPress}>
-                <CustomFastText style={styles.EarningText}>{translate(`referAndEarn.totalEarnings`)}</CustomFastText>
+                <CustomFastText style={styles.EarningText}>{translate('referAndEarn.totalEarnings')}</CustomFastText>
                 <CustomView style={styles.ForwardIconContainer}>
                   <Icon name={'ios-arrow-forward'} color={colors.palette.white} size={9} />
                 </CustomView>

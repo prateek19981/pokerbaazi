@@ -127,14 +127,14 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
                 ? (
                   <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
                     <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
-                    Edit Username
+                      Edit Username
                     </CustomText>
                     <CustomImage source={images.edit_icon} style={styles.EditUsernameIcon} />
                   </CustomTouchableOpacity>
                 )
                 : (
                   <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
-                  Profile Information
+                    Profile Information
                   </CustomText>
                 )}
             </View>

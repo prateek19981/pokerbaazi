@@ -22,20 +22,20 @@ export const RefreeRewardCard: React.FC<RefreeRewardCardProps> = observer((props
   const { rewardValue, hasEarnings, dailyEarnings } = props
   const dailyEarningsKLC = convertNumberToCommasKLC(dailyEarnings, true, true, true, false, true)
   const navigation = useNavigation()
-  const onPress = () => { 
+  const onPress = () => {
 
     try {
       trackEventCleverTap(
         TRACK_EVENTS.RAF_PLAY_NOW_BUTTON_CLICKED,
         store.AuthStore,
         {
-          screenName: store.NavigationState.currentRouteName || ""
+          screenName: store.NavigationState.currentRouteName || ''
         },
         true,
         true
       )
     } catch (error) {
-      
+
     }
     navigation.navigate('HomeCashGames')
   }
@@ -47,34 +47,34 @@ export const RefreeRewardCard: React.FC<RefreeRewardCardProps> = observer((props
       />
 
       <CustomView style={styles.RewardContainer}>
-      {
-         !hasEarnings ?
-         <>
-           <CustomText style={styles.RewardsTitle}>{ `${translate(`referAndEarn.hitTable`)} `}
-           {<TooltipWithBottomsheet
-            header={info?.hitTheTables?.title}
-            message={info?.hitTheTables?.description}
-            imageSource={getImage('image_raf_info_banner')}
-            iconColor={colors.palette.grayBE}
-            iconSize={12}
-          />}
-           </CustomText>
-           <CustomText style={styles.RewardsAmountText}>
-              {`${rewardValue}% `}<CustomText style={styles.RewardsBannerText}>{translate(`referAndEarn.rewardsReferedBy`)}</CustomText>
-            </CustomText>
-         </>
-         :
-         <>
-            <CustomText style={styles.RewardsTitle}>{ translate(`referAndEarn.todayReward`)}</CustomText>
-            <CustomText style={styles.RewardsAmountText}>
-              <CustomText style={styles.RewardsBannerText}>{`₹${dailyEarningsKLC}`}</CustomText>
-            </CustomText>
-         </>
-      }
+        {
+          !hasEarnings ?
+            <>
+              <CustomText style={styles.RewardsTitle}>{ `${translate('referAndEarn.hitTable')} `}
+                {<TooltipWithBottomsheet
+                  header={info?.hitTheTables?.title}
+                  message={info?.hitTheTables?.description}
+                  imageSource={getImage('image_raf_info_banner')}
+                  iconColor={colors.palette.grayBE}
+                  iconSize={12}
+                />}
+              </CustomText>
+              <CustomText style={styles.RewardsAmountText}>
+                {`${rewardValue}% `}<CustomText style={styles.RewardsBannerText}>{translate('referAndEarn.rewardsReferedBy')}</CustomText>
+              </CustomText>
+            </>
+            :
+            <>
+              <CustomText style={styles.RewardsTitle}>{ translate('referAndEarn.todayReward')}</CustomText>
+              <CustomText style={styles.RewardsAmountText}>
+                <CustomText style={styles.RewardsBannerText}>{`₹${dailyEarningsKLC}`}</CustomText>
+              </CustomText>
+            </>
+        }
       </CustomView>
 
       <CustomPressable testID={RAF_PLOTLINE_TEST_ID.PLAY_NOW} style={styles.Button} onPress={onPress}>
-        <CustomFastText style={styles.ButtonLabel}>{translate(`referAndEarn.playNow`)}</CustomFastText>
+        <CustomFastText style={styles.ButtonLabel}>{translate('referAndEarn.playNow')}</CustomFastText>
       </CustomPressable>
     </CustomView>
   )

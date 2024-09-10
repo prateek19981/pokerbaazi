@@ -12,13 +12,13 @@ const Tab = createMaterialTopTabNavigator()
 
 const tabsNoReferral: any[] = [
   { name: RAF_TAB_NAMES.NO_REFERRALS, label: RAF_TAB_LABELS.NO_REFERRALS, component: RAFWithoutReferral },
-  { name: RAF_TAB_NAMES.REFERRED_BY, label: RAF_TAB_LABELS.REFERRED_BY, component: RAFReferredBy },
+  { name: RAF_TAB_NAMES.REFERRED_BY, label: RAF_TAB_LABELS.REFERRED_BY, component: RAFReferredBy }
 ]
 const tabsWithReferral: any[] = [
   { name: RAF_TAB_NAMES.MY_REFERRALS, label: RAF_TAB_LABELS.MY_REFERRALS, component: RAFWithReferral },
-  { name: RAF_TAB_NAMES.REFERRED_BY, label: RAF_TAB_LABELS.REFERRED_BY, component: RAFReferredBy },
+  { name: RAF_TAB_NAMES.REFERRED_BY, label: RAF_TAB_LABELS.REFERRED_BY, component: RAFReferredBy }
 ]
-export interface TabBarLabelProps { focused: boolean, tabLabel: RAF_TAB_LABELS}
+export interface TabBarLabelProps { focused: boolean; tabLabel: RAF_TAB_LABELS}
 
 const TabBarLabel: React.FC<TabBarLabelProps> = (props) => {
   const { focused, tabLabel } = props
@@ -55,8 +55,8 @@ export const ReferAndEarnNavigator: React.FC<ReferAndEarnTopNavigatorProps> = (p
       initialLayout={{ width: Device.screenWidth, height: 100 }}
       screenListeners={({ route }) => ({
         swipeEnd: () => {
-          trackEventCleverTap( TRACK_EVENTS.RAF_REFERER_TAB_CLICKED, store.AuthStore,{tab_name: route.name}, true , true)
-        },
+          trackEventCleverTap( TRACK_EVENTS.RAF_REFERER_TAB_CLICKED, store.AuthStore, {tab_name: route.name}, true, true)
+        }
       })}
     >
       {tabs.map((tab) => (

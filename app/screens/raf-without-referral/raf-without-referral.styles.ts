@@ -8,15 +8,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  NoBottomPaddingFooter:{
-    marginBottom:0
+  NoBottomPaddingFooter: {
+    marginBottom: 0
   } as ViewStyle,
 
   ToolTipContent: {
     fontSize: 11,
     color: colors.palette.white,
-    letterSpacing: 0.4,
-  } as TextStyle,  
+    letterSpacing: 0.4
+  } as TextStyle,
 
   ShimmerValuePlaceholder: {
     marginLeft: 20,
@@ -24,12 +24,12 @@ export const styles = StyleSheet.create({
     width: 30,
     marginVertical: 8,
     borderRadius: 100,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   ScrollContainer: {
@@ -37,11 +37,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollContentContainer: {
-    paddingBottom: 40,
+    paddingBottom: 40
   } as ViewStyle,
 
   ScreenTitleContainer: {
-    paddingTop: 24,
+    paddingTop: 24
   } as ViewStyle,
 
   ScreenTitle: {
@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     fontFamily: fonts.bold,
     // lineHeight: 24,
-    color: colors.palette.blue67,
+    color: colors.palette.blue67
   } as TextStyle,
 
   RewardBanner: {
@@ -61,18 +61,18 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   RewardTextContainer: {
-    marginLeft: 16,
+    marginLeft: 16
   } as ViewStyle,
 
   GetUptoText: {
     fontSize: 9,
     lineHeight: 12,
     color: colors.palette.yellowF7,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   FriendsPlayText: {
@@ -87,17 +87,17 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 30,
     color: colors.palette.yellowF7,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   RewardsBannerText: {
     color: colors.palette.white,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   RewardsAmountImage: {
     height: Device.windowWidth * 0.24,
-    width: Device.windowWidth * 0.289,
+    width: Device.windowWidth * 0.289
   } as ImageStyle,
 
   RewardsBannerBottomBar: {
@@ -110,21 +110,21 @@ export const styles = StyleSheet.create({
     paddingBottom: 8,
     top: -16,
     borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
+    borderBottomRightRadius: 12
   } as ViewStyle,
 
   RewardsBannerBottomBarText: {
     fontSize: 12,
     lineHeight: 18,
     color: colors.palette.black212,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   RewardsBannerBottomBarAmount: {
     fontSize: 10,
     lineHeight: 16,
     color: colors.palette.redF27,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   SlabsContainer: {
@@ -132,18 +132,18 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
     backgroundColor: colors.palette.blueF4,
     marginTop: 24,
-    paddingBottom: 24,
+    paddingBottom: 24
   } as ViewStyle,
 
   SlabsTitleImageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: 16
   } as ViewStyle,
 
   SlabsTitleContainer: {
-    paddingTop: 16,
+    paddingTop: 16
   } as ViewStyle,
 
   SlabsTitle: {
@@ -151,7 +151,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     // lineHeight: 24,
     color: colors.palette.blue67,
-    marginHorizontal: 24,
+    marginHorizontal: 24
   } as TextStyle,
 
   SlabsSubTitle: {
@@ -161,13 +161,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black212,
     marginHorizontal: 24,
     marginTop: 4,
-    width: Device.windowWidth * 0.52,
+    width: Device.windowWidth * 0.52
   } as TextStyle,
 
   SlabsTitleBanner: {
     height: Device.windowWidth * 0.18,
     width: Device.windowWidth * 0.23,
-    marginRight: 16,
+    marginRight: 16
   } as ImageStyle,
 
   FAQTitle: {
@@ -177,9 +177,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     color: colors.palette.black212,
     marginLeft: 16,
-    marginTop: 24,
+    marginTop: 24
   } as TextStyle,
 
-  InfoIcon: { marginLeft: 8, marginTop: 4 } as ImageStyle,
+  InfoIcon: { marginLeft: 8, marginTop: 4 } as ImageStyle
 
 })

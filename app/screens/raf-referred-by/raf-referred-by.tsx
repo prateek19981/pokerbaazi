@@ -4,7 +4,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { CustomView, CustomText, CustomScrollView, IconAvatar, CustomFastText ,CustomImage, LoadProgress} from '@components'
+import { CustomView, CustomText, CustomScrollView, IconAvatar, CustomFastText, CustomImage, LoadProgress} from '@components'
 import { DATE_FORMAT, TRACK_EVENTS, convertNumberToCommasKLC, formatDate, images } from '@utils'
 
 import { makeStyles } from './raf-referred-by.styles'
@@ -38,16 +38,16 @@ export const RAFReferredBy = observer(() => {
     referrerAvatar,
     expiringOn = null,
     activeAvatar = ACTIVE_AVATAR.INTERNAL,
-    avatarExternalImage = '',
-  } = referrerInfo || {} 
+    avatarExternalImage = ''
+  } = referrerInfo || {}
 
   const hasData = referrerInfo || pendingRewards
   const isReferreeExpired = Boolean(expiringOn)
   const expiryDate = isReferreeExpired ? formatDate(expiringOn, DATE_FORMAT.DD_MMM_YYYY) : ''
-  const referredYouText = translate(`referAndEarn.referredYou`).replace('USERNAME', referredBy)
+  const referredYouText = translate('referAndEarn.referredYou').replace('USERNAME', referredBy)
   const referredByMaxExceeded = lifetimeEarningLimitReachedReferredBy
-    ? `${translate(`referAndEarn.expiredBenefits`)}${translate(`common.rupee`)}${convertNumberToCommasKLC(maxEarningLimitReferredBy,true, true, true, false, true)}!`
-    : '' 
+    ? `${translate('referAndEarn.expiredBenefits')}${translate('common.rupee')}${convertNumberToCommasKLC(maxEarningLimitReferredBy, true, true, true, false, true)}!`
+    : ''
 
   const fetchReferredByInfoData = async () => {
     try {
@@ -76,7 +76,7 @@ export const RAFReferredBy = observer(() => {
     return (
       <CustomView style={styles.Container}>
         <LoadProgress/>
-      </CustomView> 
+      </CustomView>
     )
   }
 
@@ -85,7 +85,7 @@ export const RAFReferredBy = observer(() => {
       <CustomScrollView showsVerticalScrollIndicator={false} bounces={false} contentContainerStyle={styles.ScrollContainer}>
         {!!hasData && <CustomView style={styles.InformationContainer}>
 
-          {totalEarnings>0 && <RewardsHeader totalEarnings={totalEarnings} tooltipInfo={tooltipInfo} /> }
+          {totalEarnings > 0 && <RewardsHeader totalEarnings={totalEarnings} tooltipInfo={tooltipInfo} /> }
           {!!referrerInfo && (
             <CustomView style={styles.ReferrerContainer}>
               <CustomView style={ isReferreeExpired ? styles.ReferrerAvatarExpired : styles.ReferrerAvatar}>
@@ -93,13 +93,13 @@ export const RAFReferredBy = observer(() => {
               </CustomView>
               <CustomView style={styles.ReferrerTextContainer}>
                 <CustomText style={styles.ReferrerText}>{referredYouText}</CustomText>
-              {
-                isReferreeExpired && <CustomView style={styles.ExpiredTagRed}>
-                  <CustomImage source={ images?.image_clock_icon} height={7} width={7}/>
-                  <CustomText style={styles.ExpiredText}>{'Expired:'} <CustomText 
+                {
+                  isReferreeExpired && <CustomView style={styles.ExpiredTagRed}>
+                    <CustomImage source={ images?.image_clock_icon} height={7} width={7}/>
+                    <CustomText style={styles.ExpiredText}>{'Expired:'} <CustomText
                       style={styles.ExpiredDaysRed}>{expiryDate}</CustomText></CustomText>
-                </CustomView>
-              }
+                  </CustomView>
+                }
               </CustomView>
             </CustomView>
           )}

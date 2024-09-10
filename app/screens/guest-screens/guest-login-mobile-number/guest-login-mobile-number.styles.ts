@@ -244,7 +244,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyFA,
     borderWidth: 1,
     borderColor: colors.palette.greyE6,
-  }as TextStyle,
+  } as TextStyle,
 
   FooterContainer: {
     marginTop: SPACING,
