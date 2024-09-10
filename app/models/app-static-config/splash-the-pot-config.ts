@@ -10,7 +10,7 @@ export const splashThePotConfig = {
     '100': true,
     '200': true,
   },
-  splashThePotMaxInfoSheetCount: 3,
+  splashThePotMaxInfoSheetCount: 0,
   megaSplashNotificationThresholdBB: 100,
   isMegaSplashThemeEnabled: false,
   faqVideoId: 'QhnRM1hjfJc',

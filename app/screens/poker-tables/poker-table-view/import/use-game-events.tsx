@@ -1616,20 +1616,18 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp) {
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
           PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.CHIPS_OFFLOADING, store, gameState)
+          return
         }
-        // if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.splashThePotMaxInfoSheetCount) {
-        //   store.PokerTables.incrementSplashThePotInfoSheetCount()
-        //   PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
-        //   return
-        // }
-        // if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
-        //   store.PokerTables.incrementPreflopExtraTimerSheetCount()
-        //   PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
-        // }
-        // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
-        //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-        //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
-        // }
+        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.splashThePotConfig?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.splashThePotConfig?.splashThePotMaxInfoSheetCount) {
+          store.PokerTables.incrementSplashThePotInfoSheetCount()
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
+          return
+        }
+        if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
+          store.PokerTables.incrementPreflopExtraTimerSheetCount()
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
+          return
+        }
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
         const tableTheme = isFinalTable ? gameState?.finalTableThemeId : tableThemeId || 0
