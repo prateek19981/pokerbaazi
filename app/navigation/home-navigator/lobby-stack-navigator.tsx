@@ -181,7 +181,9 @@ const AppModals = observer(() => {
     if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
       blockerRef.current?.show('Initializing...')
     } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
-      setTimeout(blockerRef.current?.hide, 200)
+      setTimeout(() => {
+        blockerRef.current?.hide?.()
+      }, 200)
     }
   }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
 
