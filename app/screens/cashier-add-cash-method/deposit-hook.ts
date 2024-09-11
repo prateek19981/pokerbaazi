@@ -33,16 +33,15 @@ export const useDeposit = () => {
         await cb?.(clientAuthToken, orderId)
       }
     } else if (selectedPaymentMode === PaymentModes.RAZORPAY) {
-      const { orderId = '', customerDetails = {}, amount = 0, txnId = '' } = orderInfo
+      const { orderId = '', amount: payAmount = 0, txnId = '' } = orderInfo
       // Need customer mobile, email and id for RazorPay payments
-      const { email } = customerDetails
-      const emailId = email ? getMaskedEmailId(email) : config.PAYMENT_CONFIG.EMAIL_ID.replace('__USERID__', userId)
+      const emailId = config.PAYMENT_CONFIG.EMAIL_ID.replace('__USERID__', userId)
       PaymentService.setAdditionalInfo({
         email: emailId,
         mobile: String(userId).padStart(10, '4'),
         id: customerId
       },
-      { amount, txnId })
+      { amount: payAmount, txnId })
 
       await cb?.(null, orderId)
 
