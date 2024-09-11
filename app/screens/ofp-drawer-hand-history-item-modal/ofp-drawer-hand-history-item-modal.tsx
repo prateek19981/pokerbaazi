@@ -3,6 +3,7 @@ import React, { useEffect, useState, useCallback, useRef, memo } from 'react'
 import { View, ViewStyle, StyleProp } from 'react-native'
 
 import { CustomText, Icon, LoadProgress, ScreenHeader, CustomFastText, CustomImage } from '@components'
+import { RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 import { useTheme } from '@theme'
 import { FlatList, formatDate, DATE_FORMAT } from '@utils'
 
@@ -11,6 +12,7 @@ import { getImage } from '@assets'
 import { OFCPointsInterface, OFCHandHistoryPlayerDetailsInterface } from '@services'
 import { getOFPCardImage } from '../poker-tables/poker-table-view-ofc/modals/modal-hand-history-ofc/components'
 import { useStores } from '@models'
+import { RaiseABugIngressButton, RaiseABugIngressButtonProps } from '../raise-a-bug/components'
 
 const ITEM_HEIGHT = 250
 interface OFPDrawerHandHistoryItemModalProps {
@@ -19,6 +21,7 @@ interface OFPDrawerHandHistoryItemModalProps {
       sessionHandId: number
       sessionDateTime: string
       playGroupId: number
+      pointValue: number
     }
   }
 }
@@ -88,7 +91,7 @@ export const OFPDrawerHandHistoryItem = observer((props: OFPDrawerHandHistoryIte
   return (
     <>
       <View style={styles.DividerContainer}>
-        <View style={styles.DashedDivider} />
+        <View style={styles.DashedDivider}/>
       </View>
       <View style={styles.JustifyContent}>
         <CustomFastText style={styles.Username}>{userName}</CustomFastText>
@@ -145,7 +148,7 @@ const OFPDrawerHandHistoryItemModalComponent = observer((props: OFPDrawerHandHis
   const store = useStores()
 
   const [isLoading, setLoading] = useState(true)
-  const { sessionHandId, sessionDateTime, playGroupId } = props?.route?.params || {}
+  const { sessionHandId, sessionDateTime, playGroupId, pointValue } = props?.route?.params || {}
   const { handsData } = store.GamingHistoryStore
   const { playerDetails } = handsData?.[playGroupId] || {}
 
@@ -172,9 +175,35 @@ const OFPDrawerHandHistoryItemModalComponent = observer((props: OFPDrawerHandHis
     </View>
   ), [])
 
+  const handInfo: RaiseABugIngressButtonProps['handInfo'] = {
+    pointValue,
+    gameInfo: {
+      isAllInFold: false,
+      isCashGame: false,
+      isFreeRollTourney: false,
+      isOfc: true,
+      isPracticeGame: false,
+      isPrivateTable: false,
+      isSng: false,
+      isTournament: false,
+      isZoomGame: false
+    },
+    handId: sessionHandId || '',
+    tableId: handsData?.[playGroupId]?.tableId || ''
+  }
+
+  const playerDetailsForReporting = playerDetails?.map(item => ({ username: item.userName })) || []
+
+  const RightComponent = (
+    <RaiseABugIngressButton
+      handInfo={handInfo}
+      variant={RAISE_A_BUG_NAVIGATION_FROM.HAND_HISTORY}
+      playerDetails={playerDetailsForReporting}
+    />
+  )
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={`Hand ID: ${sessionHandId}`} />
+      <ScreenHeader title={'Hand Info'} rightComponent={RightComponent} />
       <View style={styles.ItemContainer}>
         <FlatList
           data={playerDetails}

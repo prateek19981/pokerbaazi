@@ -149,7 +149,7 @@ export const OFPDrawerHandHistorySession = observer((props: OFPDrawerHandHistory
       game_type: gameType,
       hand_id: handData.handId
     })
-    navigation.navigate('OFPDrawerHandHistoryItemModal', { internalRefNo, sessionHandId: handData.handId, sessionDateTime: dateTime, playGroupId: handData.playGroupId })
+    navigation.navigate('OFPDrawerHandHistoryItemModal', { pointValue, internalRefNo, sessionHandId: handData.handId, sessionDateTime: dateTime, playGroupId: handData.playGroupId })
   }
 
   const onEndReached = async () => {

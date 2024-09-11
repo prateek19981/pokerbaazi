@@ -1,5 +1,5 @@
-import { colors, fonts } from "@theme"
-import { Device } from "@utils"
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const MODAL_WIDTH = Math.min(Device.screenWidth * 0.8, 350)
@@ -8,21 +8,28 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
     width: MODAL_WIDTH,
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalHeaderBackgroundColor
   },
 
   SafeAreaContainer: {
     height: '100%',
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalHeaderBackgroundColor
   },
 
   HeaderContainer: {
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    backgroundColor: colors.modalHeaderBackgroundColor
   },
   HeaderTextContainer: {
     flexDirection: 'row',
-    marginLeft: Device.horizontalScale(71),
-    marginBottom: 15,
+    justifyContent: 'space-between',
+    marginHorizontal: 16
+  },
+  HandHistoryIconContainer: {
+    flexDirection: 'row'
   },
   HeaderText: {
     marginTop: 4,
@@ -30,78 +37,79 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 17,
     lineHeight: 23,
-    marginLeft: 6,
+    marginLeft: 6
   },
   IdContainer: {
     flexDirection: 'row',
-    margin: 8,
+    marginHorizontal: 16,
+    marginVertical: 8
   },
   HandId: {
     color: colors.palette.white,
     fontSize: 12,
-    fontWeight: '400',
+    fontWeight: '400'
   },
   HandIdText: {
     color: colors.palette.grey82,
     fontSize: 12,
     fontWeight: '400',
-    marginLeft: 5,
+    marginLeft: 5
   },
 
   FooterContainer: {
     backgroundColor: colors.modalHeaderBackgroundColor,
     padding: 8,
     paddingTop: 14,
-    alignItems: 'center',
+    alignItems: 'center'
   },
   HandSummary: {
     fontSize: 14,
     fontWeight: '400',
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   HandNavigationContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 20
   },
 
   totalHistoryWrapper: {
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'center',
-  }as ViewStyle,
+    justifyContent: 'center'
+  } as ViewStyle,
 
   RecordHelper: {
     width: Device.screenWidth * 0.33,
     justifyContent: 'center',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   RecordText: {
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   RecordHelperText: {
     color: colors.palette.grey9E,
     fontSize: 11,
     fontFamily: fonts.regular,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   Icon: {
     height: 30,
     width: 30,
-    resizeMode: 'contain',
+    resizeMode: 'contain'
   },
 
   TotalHistoryWrapper: {
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
 
   HandsCount: {
@@ -109,17 +117,17 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     textAlign: 'center',
-    width: 80,
+    width: 80
   },
 
   HandHistoryContainer: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalBackgroundColor
   },
 
   LoaderContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center'
-  } as ViewStyle,
+  } as ViewStyle
 
 })

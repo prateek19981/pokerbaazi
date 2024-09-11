@@ -4,7 +4,7 @@ export const raiseABugConfig = {
   },
   cashGames: {
     bigBlinds: [2, 10, 100, 200, 1000, 5, 50, 500],
-    enabled: true
+    enabled: false
   },
   freerolls: {
     enabled: false

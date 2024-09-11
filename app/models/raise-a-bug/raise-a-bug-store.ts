@@ -4,6 +4,65 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { Device } from '@baazi-games/rn-utils-device'
 import { SNACKBAR_STATUS } from '@constants'
 import { flow, types } from 'mobx-state-tree'
+
+interface RaiseABugSignedUrlPayload {
+  media_files: {
+    file_name: string
+    file_size: number
+  }[]
+}
+
+  type MediaFiles = {
+    file_name: string
+    file_uri: string
+    file_size: number
+    file_type: string
+  }[]
+
+  type MediaPresignedData = {
+    url: string
+    id: string
+  }[]
+interface RaiseABugSignedUrlResponse{
+  msg: {
+    data: MediaPresignedData
+  }
+  kind: string
+}
+interface BugSubmittedResponse {
+  msg: {
+    timestamp: number
+  }
+  kind: string
+}
+
+interface BugRequestRequestJson {
+  category: string
+  description: string
+  hand_id: string
+  game_info: {
+    table_id: string
+    game_type: string
+    minigames_type_id?: string
+    stake_bb?: string
+    tournament_id?: string
+    hand_replayer_link?: string
+    pointValue?: string
+  }
+  device_info: {
+    ip?: string
+    os_name?: string
+    os_version?: string
+    device_name?: string
+    device_type?: string
+  }
+  other_info: {
+    app_version?: string
+  }
+  reported_users_list?: Array<string>
+  media_files?: Array<string>
+}
+
 const raiseABugActions = (self) => ({
   /***
    * 1. Flow A.
@@ -15,7 +74,7 @@ const raiseABugActions = (self) => ({
    */
 
   // flow A
-  submitBugs: flow(function* (payload:BugRequestRequestJson) {
+  submitBugs: flow(function *(payload: BugRequestRequestJson) {
     try {
       self.updateLimitExhaustedFlag(false)
       const requestJson: BugRequestRequestJson = {
@@ -24,7 +83,7 @@ const raiseABugActions = (self) => ({
         hand_id: payload.hand_id,
         game_info: payload.game_info,
         device_info: payload.device_info,
-        other_info: payload.other_info,
+        other_info: payload.other_info
       }
       if (payload?.reported_users_list) { requestJson.reported_users_list = payload.reported_users_list }
       if (payload?.media_files) { requestJson.media_files = payload.media_files }
@@ -32,28 +91,24 @@ const raiseABugActions = (self) => ({
       if (kind === 'ok') {
         // success
         self.updateLastBugRaisedTimestamp(msg?.timestamp)
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'raiseABug.bugRaisedSuccessfully',
-        })
         return true
       } else {
         // failure
-        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `raiseABug.commonError` })
+        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'raiseABug.commonError' })
         return false
       }
     } catch (error) {
       // failure
-      error?.code === "PAV04290001"
+      error?.code === 'PAV04290001'
         ? self.updateLimitExhaustedFlag(true)
         : self.rootStore.onApiError({ error, defaultError: 'fallbackMessage' })
-      Logger.log("Error in submitBugs:flow ~ submitBugs:", JSON.stringify (error))
+      Logger.log('Error in submitBugs:flow ~ submitBugs:', JSON.stringify(error))
       return false
     }
   }),
 
   // flow B
-  submitBugsWithMedia: flow(function* (payload:BugRequestRequestJson, mediaFiles: MediaFiles) {
+  submitBugsWithMedia: flow(function *(payload: BugRequestRequestJson, mediaFiles: MediaFiles) {
     let presignedUrlData: MediaPresignedData
     const uploadSuccess: boolean[] = []
     const successfullyUploadedMedia: string[] = []
@@ -77,16 +132,16 @@ const raiseABugActions = (self) => ({
         presignedUrlData = msg.data
       } else {
         // failure - getting presigned url failed
-        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `raiseABug.commonError` })
+        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'raiseABug.commonError' })
         self.isUploading = false
         return false
       }
     } catch (error) {
       // failure - getting presigned url failed
-      error?.code === "PAV04290001"
+      error?.code === 'PAV04290001'
         ? self.updateLimitExhaustedFlag(true)
         : self.rootStore.onApiError({ error, defaultError: 'fallbackMessage' })
-      Logger.log("Error in submitBugsWithMedia:flow ~ getRaiseABugPresignedUrls:", JSON.stringify(error))
+      Logger.log('Error in submitBugsWithMedia:flow ~ getRaiseABugPresignedUrls:', JSON.stringify(error))
       self.isUploading = false
       return false
     }
@@ -99,7 +154,7 @@ const raiseABugActions = (self) => ({
           uri: Device.isIOS ? mediaFiles[i]?.file_uri?.replace('file://', '') : mediaFiles[i]?.file_uri,
           uploadUrl: presignedUrlData[i].url,
           fileType: mediaFiles[i]?.file_type,
-          fileName: mediaFiles[i]?.file_name,
+          fileName: mediaFiles[i]?.file_name
         }
         const controller = new AbortController()
         self.apiAbortControllers[i] = controller
@@ -115,8 +170,8 @@ const raiseABugActions = (self) => ({
       } catch (e) {
         // upload api failure
         if (!self.isAbortedByUser) {
-          self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `raiseABug.commonError` })
-          Logger.log("Error in  getPresignedUrlsAndUpload:flow ~ putUploadImage:", JSON.stringify(e))
+          self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'raiseABug.commonError' })
+          Logger.log('Error in  getPresignedUrlsAndUpload:flow ~ putUploadImage:', JSON.stringify(e))
         }
         self.isAbortedByUser = false
         self.isUploading = false
@@ -128,8 +183,8 @@ const raiseABugActions = (self) => ({
     self.apiAbortControllers = null
     if (!uploadSuccess.length) {
       // failure - none of user selected media files were uploaded
-      Logger.log("Error in media uploading")
-      self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `raiseABug.commonError` })
+      Logger.log('Error in media uploading')
+      self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'raiseABug.commonError' })
       self.isUploading = false
       return false
     } else {
@@ -175,7 +230,7 @@ const raiseABugActions = (self) => ({
 
   cancelUploads: () => {
     if (Array.isArray(self.apiAbortControllers) && self.apiAbortControllers) {
-      self.apiAbortControllers.map(controllers => controllers.abort("USER_CANCEL"))
+      self.apiAbortControllers.map(controllers => controllers.abort('USER_CANCEL'))
       self.apiAbortControllers = null
       self.isAbortedByUser = true
     }
@@ -190,7 +245,7 @@ const raiseABugActions = (self) => ({
     self.isUploading = false
     self.isGoBackModalVisible = false
     self.isDescriptionFilled = false
-  },
+  }
 
 })
 
@@ -205,61 +260,6 @@ export const RaiseABugModel = types
     uploadedMediaFiles: 0,
     isUploading: false,
     isGoBackModalVisible: false,
-    isDescriptionFilled: false,
+    isDescriptionFilled: false
   }))
   .actions(raiseABugActions)
-  interface RaiseABugSignedUrlPayload {
-      media_files: {
-          file_name: string
-          file_size: number
-      }[];
-  }
-
-  type MediaFiles = {
-    file_name: string
-    file_uri: string
-    file_size: number
-    file_type: string
-  }[]
-
-  type MediaPresignedData = {
-    url: string
-    id: string
-  }[]
-  interface RaiseABugSignedUrlResponse{
-    msg:{
-      data: MediaPresignedData
-    }
-    kind: string
-  }
-  interface BugSubmittedResponse {
-    msg:{
-      timestamp: number
-    }
-    kind: string
-  }
-  interface BugRequestRequestJson {
-      category: string,
-      description: string
-      hand_id: string
-      game_info: {
-        table_id: string,
-        game_type: string
-        minigames_type_id: number
-        stake_bb: string
-        tournament_id?: string
-        hand_replayer_link?: string
-      },
-      device_info: {
-        ip?: string
-        os_name?: string
-        os_version?: string
-        device_name?: string
-        device_type?: string
-      },
-      other_info: {
-        app_version?: string
-      },
-      reported_users_list?: Array<string>
-      media_files?:Array<string>
-  }

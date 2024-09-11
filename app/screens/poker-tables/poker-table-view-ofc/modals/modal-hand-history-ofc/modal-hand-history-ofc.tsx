@@ -2,7 +2,7 @@ import React, { forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useR
 import { ActivityIndicator, StatusBar, View } from 'react-native'
 import { MODAL_WIDTH, styles } from './modal-hand-history-ofc.styles'
 
-import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, ModalType, SwipeModal } from '@components'
 import { Device, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -10,6 +10,8 @@ import { PlayerHand } from './components'
 import { FlatList } from 'react-native-gesture-handler'
 import { OFCHandHistoryHandInterface } from '@baazi-games/js-api-services'
 import { useStores } from '@models'
+import { RaiseABugIngressButton, RaiseABugIngressButtonProps } from '../../../../raise-a-bug/components'
+import { RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 
 export interface ModalHandHistoryOFCRef {
   show: () => void
@@ -27,7 +29,7 @@ interface ModalHandHistoryOFCDataRef {
 
 const InitialOFCHandHistoryData: ModalHandHistoryOFCDataRef = {
   loaded: false,
-  handHistory: [],
+  handHistory: []
 }
 
 const ARROW_IN_ACTIVE_OPACITY = 0.2
@@ -38,23 +40,22 @@ const Loader = () => (
   </View>
 )
 
-const EmptyHandHistory = () => {
-  return (
-    <View style={styles.LoaderContainer}>
-      <GenericErrorLottie
-        detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
-        lottieSource={images.image_no_chats}
-        isLottie={false}
-        isImage={true}
-      />
-    </View>
-  )
-}
+const EmptyHandHistory = () => (
+  <View style={styles.LoaderContainer}>
+    <GenericErrorLottie
+      detail={translate('emptyStateMessages.noHandHistoryAvailableText')}
+      lottieSource={images.image_no_chats}
+      isLottie={false}
+      isImage={true}
+    />
+  </View>
+)
 
 export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, ref: Ref<ModalHandHistoryOFCRef>) => {
 
   const store = useStores()
 
+  const table = store.PokerTables.activeTable
   const modalRef = useRef(null)
   const isModalOpen = useRef(false)
   const ofcHandHistoryDataRef = useRef<ModalHandHistoryOFCDataRef>(null)
@@ -103,7 +104,7 @@ export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, 
     modalRef.current?.hide()
   }).current
 
-  const onModalShow = useRef(async () => {
+  const onModalShow = useRef(() => {
     isModalOpen.current = true
     putData()
   }).current
@@ -116,9 +117,7 @@ export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, 
     ofcHandHistoryDataRef.current = null
   }).current
 
-  const renderPlayerHand = useCallback(({ item }) => {
-    return <PlayerHand playerDetails={item} />
-  }, [])
+  const renderPlayerHand = useCallback(({ item }) => (<PlayerHand playerDetails={item} />), [])
 
   const handHistory = useMemo(() => {
     const handDetails = ofcHandHistoryData.handHistory?.[currentHandIndex]
@@ -136,40 +135,77 @@ export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, 
     )
   }, [currentHandIndex, ofcHandHistoryData.handHistory])
 
-  const HandHistoryData = () => {
-    return (
-      <View style={[styles.SafeAreaContainer, { paddingTop: Device.isAndroid ? StatusBar.currentHeight : Device.insetTop, paddingBottom: Device.insetBottom }]}>
-        <View style={styles.HeaderContainer}>
-          <View style={styles.IdContainer}>
-            <CustomFastText style={styles.HandId}>{translate('ofc.handId')}</CustomFastText>
-            <CustomFastText style={styles.HandIdText}>{ofcHandHistoryData.handHistory?.[currentHandIndex]?.handId ?? '--'}</CustomFastText>
-          </View>
+  const tableIdSplitted = String(table?.roomId || '')?.split(' ')
+  const tableId = tableIdSplitted?.[tableIdSplitted?.length - 1]
+  const handInfo: RaiseABugIngressButtonProps['handInfo'] = {
+    handId: ofcHandHistoryData.handHistory?.[currentHandIndex]?.handId || '',
+    tableId,
+    gameInfo: {
+      isCashGame: false,
+      isPrivateTable: false,
+      isSng: false,
+      isFreeRollTourney: false,
+      isTournament: false,
+      isAllInFold: false,
+      isPracticeGame: false,
+      isZoomGame: false,
+      isOfc: true
+    },
+    pointValue: ofcHandHistoryData.handHistory?.[currentHandIndex]?.pointValue || ''
+  }
+  const playerDetails = ofcHandHistoryData.handHistory?.[currentHandIndex]?.playerDetails?.map((item) => ({ username: item.userName }))
+  const HandHistoryData = () => (
+    <View
+      style={[
+        styles.SafeAreaContainer,
+        { paddingTop: Device.isAndroid ? StatusBar.currentHeight : Math.max(Device.insetTop, 20), paddingBottom: Device.insetBottom }
+      ]}
+    >
+      <View style={styles.HeaderTextContainer}>
+        <View style={styles.HandHistoryIconContainer}>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+          <CustomText style={styles.HeaderText}>Hand History</CustomText>
         </View>
-        {handHistory}
-        <View style={styles.FooterContainer}>
-          <CustomFastText style={styles.HandSummary}>{translate('ofc.handSummary')}</CustomFastText>
-          <View style={styles.HandNavigationContainer}>
-            <CustomTouchableOpacity disabled={!showLeftArrow} onPress={goToPreviousHand} style={!showLeftArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }} debounceDelay={0}>
-              <CustomImage style={styles.Icon} source={images['image_left_arrow']}/>
-            </CustomTouchableOpacity>
-            <View style={styles.totalHistoryWrapper}>
-              <CustomFastText style={styles.RecordText}>
-                {`${ofcHandHistoryData.handHistory.length - currentHandIndex} / ${ofcHandHistoryData.handHistory.length}`}
+        <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
+      </View>
+      <View style={styles.IdContainer}>
+        <CustomFastText style={styles.HandId}>{translate('ofc.handId')}</CustomFastText>
+        <CustomFastText style={styles.HandIdText}>{ofcHandHistoryData.handHistory?.[currentHandIndex]?.handId ?? '--'}</CustomFastText>
+      </View>
+      {handHistory}
+      <View style={styles.FooterContainer}>
+        <CustomFastText style={styles.HandSummary}>{translate('ofc.handSummary')}</CustomFastText>
+        <View style={styles.HandNavigationContainer}>
+          <CustomTouchableOpacity
+            disabled={!showLeftArrow}
+            onPress={goToPreviousHand}
+            style={!showLeftArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
+            debounceDelay={0}
+          >
+            <CustomImage style={styles.Icon} source={images?.image_left_arrow} />
+          </CustomTouchableOpacity>
+          <View style={styles.totalHistoryWrapper}>
+            <CustomFastText style={styles.RecordText}>
+              {`${ofcHandHistoryData.handHistory.length - currentHandIndex} / ${ofcHandHistoryData.handHistory.length}`}
+            </CustomFastText>
+            <View style={styles.RecordHelper}>
+              <CustomFastText style={styles.RecordHelperText}>
+                {`Showing last ${ofcHandHistoryData.handHistory.length} hands`}
               </CustomFastText>
-              <View style={styles.RecordHelper}>
-                <CustomFastText style={styles.RecordHelperText}>
-                  {`Showing last ${ofcHandHistoryData.handHistory.length} hands`}
-                </CustomFastText>
-              </View>
             </View>
-            <CustomTouchableOpacity disabled={!showRightArrow} onPress={goToNextHand} style={!showRightArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }} debounceDelay={0}>
-              <CustomImage style={styles.Icon} source={images['image_right_arrow']}/>
-            </CustomTouchableOpacity>
           </View>
+          <CustomTouchableOpacity
+            disabled={!showRightArrow}
+            onPress={goToNextHand}
+            style={!showRightArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
+            debounceDelay={0}
+          >
+            <CustomImage style={styles.Icon} source={images?.image_right_arrow} />
+          </CustomTouchableOpacity>
         </View>
       </View>
-    )
-  }
+    </View>
+  )
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -200,8 +236,8 @@ export const ModalHandHistoryOFC = forwardRef((props: ModalHandHistoryOFCProps, 
       {!ofcHandHistoryData.loaded
         ? <Loader />
         : !ofcHandHistoryData?.handHistory?.length
-            ? <EmptyHandHistory />
-            : <HandHistoryData />
+          ? <EmptyHandHistory />
+          : <HandHistoryData />
       }
     </SwipeModal>
   )
