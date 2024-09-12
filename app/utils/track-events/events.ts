@@ -519,6 +519,8 @@ export const TRACK_EVENTS = {
   APP_STORE_GIVE_FEEDBACK_SELECTED: 'app_store_give_feedback_selected',
 
   TRANSFER_WINNINGS_CLICKED: 'transfer_winnings_clicked',
+  TRANSFER_WINNINGS_RAISE_BAR: 'transfer_winnings_raise_bar',
+  TRANSFER_WINNINGS_ENABLE: 'transfer_winnings_enable',
 
   //RAF 2.0
   RAF_PRIVATE_TABLE_BANNER_CLICKED: 'raf_private_table_banner_clicked',

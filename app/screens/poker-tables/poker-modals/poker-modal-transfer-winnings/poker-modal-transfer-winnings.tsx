@@ -2,7 +2,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, RangeSlider, SliderType, SwipeModal, SwipeModalRef } from '@components'
-import { Device, convertNumberToCommasKLC } from '@utils'
+import { Device, TRACK_EVENTS, convertNumberToCommasKLC, getGameListType, trackEventCleverTap } from '@utils'
 import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -10,6 +10,8 @@ import { colors } from '@theme'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-transfer-winnings.styles'
 import { RangeSliderReanimatedRef } from 'app/components/range-slider/range-slider.reanimated/range-slider.reanimated'
+import { GameVariants } from '@constants'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 interface PokerModalTransferWinningsProps {
   componentsRef: SharedComponentsRef
@@ -29,11 +31,13 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
   const [modalData, setModalData] = useState<TransferDataRef>(null)
   const transferWinningsRef = useRef<SwipeModalRef>(null)
   const sliderRef = useRef<RangeSliderReanimatedRef>(null)
+  const transferableStackValue = useRef<number>(0)
 
   const bottomSheetHeader  = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig?.bottomSheetHeader || ''
 
   const show = useRef((transferableStack: number) => {
-    const table = store.PokerTables.activeTable
+    const table = store.PokerTables.activeTable as PokerTableView
+    transferableStackValue.current = transferableStack
     if (table?.connected) {
       const gameState = table?.c?.gameState || {}
       const { gameTransferLimit, gameBigBlind, userSeats, userSeatId } = gameState
@@ -71,6 +75,26 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
     `₹${convertNumberToCommasKLC(Math.round(sliderValue * 100) / 100)}`
   )).current
 
+  const onSliderValueChange = useRef((value: number) => {
+    const table = store.PokerTables.activeTable as PokerTableView
+    const gameState = table.c.gameState
+    trackEventCleverTap(TRACK_EVENTS.TRANSFER_WINNINGS_RAISE_BAR, store.AuthStore,
+      {
+        big_blind: gameState?.gameBigBlind,
+        min_buyin: gameState?.gameMinBuyIn,
+        game_type: GameVariants[gameState?.gameId],
+        list_type: getGameListType(gameState),
+        max_players: gameState?.gameNumberOfSeats,
+        eligibility_limit: gameState?.gameTransferLimit,
+        raised_amount: value,
+        total_amount: transferableStackValue.current,
+        current_stack: gameState?.userStake
+      },
+      true,
+      true
+    )
+  }).current
+
   useImperativeHandle(ref, () => ({ show, hide }))
 
   if (!modalData) {
@@ -107,6 +131,8 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
               sliderId={'transfer-winnings'}
               step={1}
               rangeValue={(modalData.userBalance - modalData.gameTransferLimit) / 2}
+              onValueChange={onSliderValueChange}
+              debounceDelay={1000}
               min={1}
               max={modalData.userBalance - modalData.gameTransferLimit}
               sliderType={SliderType.REANIMATED}

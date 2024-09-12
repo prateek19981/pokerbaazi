@@ -2,7 +2,7 @@ import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useStat
 import { observer } from 'mobx-react-lite'
 
 import { CustomFastText, CustomLottieView, CustomLottieViewRef, CustomTouchableOpacity, Icon } from '@components'
-import { AppHaptics, getGameListType, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, getGameListType, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -13,6 +13,7 @@ import { colors } from '@theme'
 import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
 import { View } from 'react-native'
 import { GameVariants } from '@constants'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 interface TableTopUpButtonProps {
   sharedComponents: SharedComponentsRef
@@ -25,7 +26,7 @@ export interface TableTopUpButtonRef {
 export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProps, ref: Ref<TableTopUpButtonRef>) => {
   const store = useStores()
 
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.activeTable as PokerTableView
   const { sharedComponents } = props
 
   const [lottieSource, setLottieSource] = useState<any>(undefined)
@@ -55,7 +56,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -70,7 +71,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
   const handleOpenTransferWinnings = useRef(() => {
     const { gameState } = table.c
 
-    trackCustomEventFirebase(TRACK_EVENTS.TRANSFER_WINNINGS_CLICKED, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.TRANSFER_WINNINGS_CLICKED, store.AuthStore,
       {
         big_blind: gameState?.gameBigBlind,
         min_buyin: gameState?.gameMinBuyIn,
@@ -80,6 +81,8 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
         eligibility_limit: gameState?.gameTransferLimit,
         total_amount: transferableStack.current
       },
+      true,
+      true
     )
 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -113,6 +116,22 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
         setTimeout(() => {
           setIsTooltipVisible(false)
         }, 2000)
+
+        const gameState = table.c.gameState
+        trackEventCleverTap(TRACK_EVENTS.TRANSFER_WINNINGS_ENABLE, store.AuthStore,
+          {
+            big_blind: gameState?.gameBigBlind,
+            min_buyin: gameState?.gameMinBuyIn,
+            game_type: GameVariants[gameState?.gameId],
+            list_type: getGameListType(gameState),
+            max_players: gameState?.gameNumberOfSeats,
+            eligibility_limit: gameState?.gameTransferLimit,
+            total_amount: transferableStack.current,
+            current_stack: gameState?.userStake
+          },
+          true,
+          true
+        )
       }
     } else {
       setArrowAnimation(false)
@@ -147,17 +166,19 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
           </View>
         )}
         <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTransferWinnings} testID="game-table-top-up-button">
-          {lottieSource ? (
-            <CustomLottieView
-              ref={lottieRef}
-              source={lottieSource}
-              style={styles.OffloadLottie}
-              autoPlay={true}
-              loop={false}
-              speed={1.5}
-              onAnimationFinish={onAnimationFinish}
-            />
-          ) : null}
+          {lottieSource
+            ? (
+              <CustomLottieView
+                ref={lottieRef}
+                source={lottieSource}
+                style={styles.OffloadLottie}
+                autoPlay={true}
+                loop={false}
+                speed={1.5}
+                onAnimationFinish={onAnimationFinish}
+              />
+            )
+            : null}
           <View style={styles.TopUpIcon}>
             <Icon name="topup" size={24} color={colors.palette.whiteFF} />
             <Animated.View style={containerStyle}>
