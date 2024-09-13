@@ -1,23 +1,24 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
-import { Pressable, View } from 'react-native'
+import { Pressable } from 'react-native'
 
-import { CustomFastText } from '@components'
+import { CustomFastText, CustomImage, CustomView } from '@components'
 import { useStores } from '@models'
 
 import { styles } from './total-pot.styles'
+import { getImage } from '@assets'
 
 export interface TotalPotRef {
   animateSplashPot: (duration?: number) => void
-  updateTotalPotAmount: (amount: string, splashAmount: string) => void
+  updateTotalPotAmount: (amount: string, splashAmount: string, isBombPot: boolean) => void
   reset: () => void
 }
 
-export interface TotalPotProps {
-  ref: Ref<TotalPotRef>
-}
+// export interface TotalPotProps {
+// }
 
 const InitialBankData = {
+  isBombPot: false,
   bankAmount: '',
   splashPotAmount: '',
   isBB: false
@@ -28,12 +29,12 @@ const ANGLE_OUTPUT = [0, 7.5, 0, -7.5, 0]
 const ANIMATION_DURATION = 1400
 
 const SplashPotPlus = memo(() => (
-  <View style={styles.SplashPotPlusContainer}>
+  <CustomView style={styles.SplashPotPlusContainer}>
     <CustomFastText style={styles.SplashPotPlusText}>+</CustomFastText>
-  </View>
+  </CustomView>
 ))
 
-const TotalPotComponent = forwardRef((_: TotalPotProps, ref: Ref<TotalPotRef>) => {
+const TotalPotComponent = forwardRef((_, ref: Ref<TotalPotRef>) => {
 
   const store = useStores()
 
@@ -50,11 +51,11 @@ const TotalPotComponent = forwardRef((_: TotalPotProps, ref: Ref<TotalPotRef>) =
     }
   })
 
-  const updateTotalPotAmount = useRef((amount: string, splashAmount: string) => {
+  const updateTotalPotAmount = useRef((amount: string, splashAmount: string, isBombPot: boolean = false) => {
     const isBB = String(amount).includes('BB')
     const bankAmount = String(amount).replace('BB', '')
     const splashPotAmount = String(splashAmount).replace('BB', '')
-    setBank({ bankAmount, splashPotAmount, isBB })
+    setBank({ isBombPot, bankAmount, splashPotAmount, isBB })
   }).current
 
   const reset = useRef(() => {
@@ -85,16 +86,21 @@ const TotalPotComponent = forwardRef((_: TotalPotProps, ref: Ref<TotalPotRef>) =
 
   return (
     <Pressable style={styles.CombinedPotContainer} onPress={store.PokerTables.formatBalance}>
-      <View key={'total-pot-amount'} style={styles.TotalPotContainer}>
+      <CustomView key={'total-pot-amount'} style={[styles.TotalPotContainer, bank.isBombPot && styles.TotalBombPotContainer]}>
+        {bank.isBombPot
+          ? <CustomView style={styles.BombPotIconContainer}>
+            <CustomImage contentFit={'contain'} source={getImage('bomb_pot_bomb_icon')} style={styles.BombPotIcon} />
+          </CustomView>
+          : null}
         <CustomFastText style={styles.Pot}>Pot</CustomFastText>
         <CustomFastText style={styles.TotalPot}>
           {bank.bankAmount}
           {bank.isBB ? <CustomFastText style={[styles.TotalPot, styles.AmountBB]}>BB</CustomFastText> : null}
         </CustomFastText>
-      </View>
+      </CustomView>
       {(bank.splashPotAmount && bank.splashPotAmount !== '0')
         ? (
-          <View style={styles.SplashPotParentContainer}>
+          <CustomView style={styles.SplashPotParentContainer}>
             <SplashPotPlus />
             <Reanimated.View key={'splash-pot-amount'} style={[styles.TotalPotContainer, styles.SplashPotContainer, splashPotContainerStyle]}>
               <CustomFastText style={[styles.Pot, styles.SplashPot]}>Splash</CustomFastText>
@@ -103,7 +109,7 @@ const TotalPotComponent = forwardRef((_: TotalPotProps, ref: Ref<TotalPotRef>) =
                 {bank.isBB ? <CustomFastText style={[styles.TotalPot, styles.AmountBB]}>BB</CustomFastText> : null}
               </CustomFastText>
             </Reanimated.View>
-          </View>
+          </CustomView>
         )
         : null
       }

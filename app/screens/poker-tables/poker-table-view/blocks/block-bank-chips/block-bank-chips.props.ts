@@ -22,14 +22,14 @@ export enum StackChipType {
 
 export interface BlockBankChipsRef {
   animateSplashPot: (duration?: number) => void
-  winChips: (animate: boolean, winnerSeatIds: number[], play: FunctionType, soundName: SoundType) => Promise<void>
+  winChips: (animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: SoundType) => void
   updatePotsAmounts: (pots: string[]) => void
-  updateTotalPotAmount: (totalPotAmount: string) => void
+  updateTotalPotAmount: (totalPotAmount: string, splashPotAmount?: string, isBombPot?: boolean) => void
   reset: () => void
+  collectAnteChips: (seatIds: number[], animate?: boolean) => Promise<void>
 }
 
 export interface BlockBankChipsProps {
-  ref: Ref<BlockBankChipsRef>
   points: PlayerPoints
 }
 

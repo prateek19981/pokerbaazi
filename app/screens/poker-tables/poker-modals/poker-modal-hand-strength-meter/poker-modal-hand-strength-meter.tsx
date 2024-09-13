@@ -18,67 +18,67 @@ const AnimatedView = Animated.createAnimatedComponent(View)
 export const handStrengthDetails = [
   {
     rank: 'High card',
-    color: colors.palette.orange05,
+    color: colors.palette.orange05
   },
   {
     rank: 'One pair',
-    color: colors.palette.orange805,
+    color: colors.palette.orange805
   },
   {
     rank: 'Two pair',
-    color: colors.palette.orange505,
+    color: colors.palette.orange505
   },
   {
     rank: 'Three of a kind',
-    color: colors.palette.orange205,
+    color: colors.palette.orange205
   },
   {
     rank: 'Straight',
-    color: colors.palette.orange10,
+    color: colors.palette.orange10
   },
   {
     rank: 'Flush',
-    color: colors.palette.greenF00,
+    color: colors.palette.greenF00
   },
   {
     rank: 'Full house',
-    color: colors.palette.green600,
+    color: colors.palette.green600
   },
   {
     rank: 'Four of a kind',
-    color: colors.palette.green337,
+    color: colors.palette.green337
   },
   {
     rank: 'Straight flush',
-    color: colors.palette.green2A,
+    color: colors.palette.green2A
   },
   {
     rank: 'Royal Flush',
-    color: colors.palette.green2A,
-  },
+    color: colors.palette.green2A
+  }
 ]
 
 const POSITION = {
   0: {
     top: Device.tableHeight + Device.tableShift,
-    left: Device.screenWidth / 2 + 5 * Device.tableScale,
+    left: Device.screenWidth / 2 + 5 * Device.tableScale
   },
   1: {
     top: Device.tableHeight - 18 * Device.tableScale,
-    left: 0,
+    left: 0
   },
   2: {
     top: Device.tableShift + (Device.isAndroid ? 18 : 25) * Device.tableScale,
-    left: 50 * Device.tableScale,
+    left: 50 * Device.tableScale
   },
   3: {
     top: Device.tableShift + 25 * Device.tableScale,
-    right: 50 * Device.tableScale,
+    right: 50 * Device.tableScale
   },
   4: {
     top: Device.tableHeight - (Device.isAndroid ? 10 : 18) * Device.tableScale,
-    right: 0,
-  },
+    right: 0
+  }
 }
 
 export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
@@ -100,22 +100,19 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const [handRanking, setHandRanking] = useState({
       strength: '',
       sequence: '',
-      seatId: 0,
+      seatId: 0
     })
 
-    const selectionStyle = useAnimatedStyle(() => {
-      return { transform: [{ translateY: translateY.value }] }
-    }, [])
+    const selectionStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.value }] }), [])
 
-    const borderWidth = useAnimatedStyle(() => {
-      return { borderWidth: border.value }
-    }, [])
+    const borderWidth = useAnimatedStyle(() => ({ borderWidth: border.value }), [])
 
     const { table, modals } = props
 
     const updateHandStrengthSelection = async (index: number) => {
       const value = (9 - index) * 43.7 * Device.tableScale + 8 * Device.tableScale
       handStrengthTextRef?.current?.setNativeProps({ text: `${handStrengthDetails[index]?.rank}` })
+      barContainerRef?.current?.setNativeProps({ style: { backgroundColor: colors.palette.gray13 } })
       await animateSpring(translateY, value)
     }
 
@@ -153,13 +150,14 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
       selectionRef?.current?.setNativeProps(selectionDisabledStyle)
       handStrengthTextRef?.current?.setNativeProps({ display: 'none' })
+      barContainerRef?.current?.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
       translateY.value = 0
 
       prvRankIndex.current = null
     }).current
 
     const hide = useRef(() => {
-      barContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      barContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative', backgroundColor: colors.palette.transparent } })
       modalContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
       handStrengthTextRef?.current?.setNativeProps({ display: 'none', text: '' })
       reset()
@@ -167,7 +165,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     }).current
 
     const show = useRef((rank: string) => {
-      barContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      barContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute', backgroundColor: colors.palette.transparent } })
       handStrengthTextRef?.current?.setNativeProps({ display: rank ? 'flex' : 'none' })
       update(rank, false)
     }).current
@@ -211,7 +209,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         }
         return table.c.userActionPerformed(
           'userHandStrengthClicked',
-          handleShowHandRankModal({ show: hideModal ? !hideModal : !isRankModalOpen.current }),
+          handleShowHandRankModal({ show: hideModal ? !hideModal : !isRankModalOpen.current })
         )
       } else {
         handleShowHandRankModal({ show: hideModal ? !hideModal : !isRankModalOpen.current })
@@ -228,13 +226,13 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         setHandRanking({
           seatId,
           sequence,
-          strength: ranking,
+          strength: ranking
         })
       } else {
         setHandRanking({
           seatId: 0,
           sequence: '',
-          strength: '',
+          strength: ''
         })
       }
     }
@@ -256,30 +254,30 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       showBorder,
       showHandRanking,
       highlightStrengthMeter,
-      disableStrengthMeter,
+      disableStrengthMeter
     }))
 
     return (
       <>
         <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={() => toggleRankModal()}>
-          <CustomTextInput ref={handStrengthTextRef} style={styles.HandStrengthInput} editable={false} underlineColorAndroid={null} />
           <Animated.View testID="game-table-hand-strength-meter" style={[styles.MeterContainer, borderWidth]}>
             {handStrengthDetails.map((handStrength, index) => (
               <View key={handStrength.rank} ref={barColorRefs[index]} style={styles.Bars} />
             ))}
           </Animated.View>
+          <CustomTextInput ref={handStrengthTextRef} style={styles.HandStrengthInput} editable={false} />
         </CustomTouchableOpacity>
-        <CustomImage ref={modalContainerRef} source={images['image_hand_strength_meter']} style={styles.ModalContainer} />
+        <CustomImage ref={modalContainerRef} source={images.image_hand_strength_meter} style={styles.ModalContainer} />
         <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]} />
         <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={() => toggleRankModal(true)} />
         {handRanking.strength && (
           <ImageBackground
-            source={images['image_hand_strength_bg']}
+            source={images.image_hand_strength_bg}
             style={[styles.HandRankingTextContainer, POSITION[handRanking.seatId]]}
           >
             <CustomText style={styles.HandRankingText}>{'- ' + handRanking.strength + ' -'}</CustomText>
             <CustomText style={styles.HandRankingSequence}>{handRanking.sequence}</CustomText>
-            <CustomImage source={images['image_highlighter']} style={styles.Highlighter} contentFit={'contain'} />
+            <CustomImage source={images.image_highlighter} style={styles.Highlighter} contentFit={'contain'} />
           </ImageBackground>
         )}
         {showArrowRanking && (
@@ -295,5 +293,5 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         )}
       </>
     )
-  }),
+  })
 )

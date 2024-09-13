@@ -11,25 +11,25 @@ export const styles = StyleSheet.create({
     borderRadius: 3 * Device.tableScale,
     borderWidth: 0,
     borderColor: colors.palette.white,
-    aspectRatio: cardAspectRatio,
+    aspectRatio: cardAspectRatio
   } as ViewStyle,
 
   Dim: {
     position: 'absolute',
     borderColor: colors.palette.black00,
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   Highlight: {
     position: 'absolute',
     borderWidth: 2 * Device.tableScale,
     borderColor: colors.palette.orange20,
-    backgroundColor: colors.transparent,
+    backgroundColor: colors.transparent
   },
 
   Image: {
     width: '100%',
-    height: '100%',
+    height: '100%'
   }
 
 })

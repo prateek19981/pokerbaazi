@@ -6,23 +6,23 @@ enum COIN_TYPE {
 type CashGameGroupType = {
   coinTypeId: COIN_TYPE
   newGameEngine?: boolean
-  configId?: number
-  lobbyId?: number
-  roomName?: string
+  configId: number
+  lobbyId: number
+  roomName: string
   isRit?: boolean
-  id?: number
+  id?: number | string
   listType?: string
   gameId: number
-  coinType?: number
+  coinType: number
   bigBlind: number
   smallBlind: number
-  playersCount?: number
+  playersCount: number
   minBuyIn: number
-  gameTitle? : string
+  gameTitle?: string
   imageUrl?: string
   imageWidth?: number
   imageHeight?: number
-  gameType?:string
+  gameType?: string
   lbPrize?: number
   rit?: boolean
   turbo?: boolean
@@ -30,8 +30,16 @@ type CashGameGroupType = {
   replayer?: boolean
   anonymous?: boolean
   flashItemPlayersCount?: number
+  joinedUserCount: number
   hasFlashStake?: boolean
-  miniGameTypeId?: number
+  miniGameTypeId: number
+  isBombpot?: boolean
+  isFixedHandBombpot?: boolean
+  serverAddress: string
+  isAutoJoinEnabled: boolean
+  tableSize: number
+  onlyBombPot: boolean
+  configIds: number[]
 }
 
 interface CashGameTableType {
@@ -73,6 +81,7 @@ interface CashGameTableType {
   zoomConfigId: number
   showFlashFooter?: boolean
   tableName?: string
+  coinType?: number
 }
 
 interface OFPGameTableType {

@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
@@ -18,7 +18,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blackT30,
     borderRadius: 12 * Device.tableScale,
     paddingHorizontal: 8 * Device.tableScale,
-    overflow: 'hidden'
+    overflow: 'hidden',
+    gap: 2 * Device.tableScale
+  } as ViewStyle,
+
+  TotalBombPotContainer: {
+    overflow: 'visible'
   } as ViewStyle,
 
   SplashPotParentContainer: {
@@ -48,6 +53,20 @@ export const styles = StyleSheet.create({
     marginLeft: 4 * Device.tableScale
   } as ViewStyle,
 
+  BombPotIconContainer: {
+    width: 10 * Device.tableScale,
+    height: 10 * Device.tableScale,
+    overflow: 'visible'
+  } as ViewStyle,
+
+  BombPotIcon: {
+    height: 20 * Device.tableScale,
+    width: 20 * Device.tableScale,
+    top: -8 * Device.tableScale,
+    left: -8 * Device.tableScale,
+    position: 'absolute'
+  } as ImageStyle,
+
   Pot: {
     textAlign: 'center',
     fontFamily: fonts.semibold,
@@ -61,11 +80,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TotalPot: {
-    textAlign: 'center',
     fontFamily: fonts.medium,
     fontSize: 12 * Device.tableScale,
-    color: colors.palette.white,
-    marginLeft: 4 * Device.tableScale
+    color: colors.palette.white
   } as TextStyle,
 
   AmountBB: {

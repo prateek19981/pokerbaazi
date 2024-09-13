@@ -72,6 +72,7 @@ export interface BlockDealCardRef {
   setBezel: (value: boolean) => void
   showCard: (value: CardType, animate?: boolean, isReveal?: boolean) => Promise<void>
   setShowCard: (value: boolean, isReveal: boolean) => void
+  dimCard: (value: boolean) => void
 }
 
 export interface BlockDealCardProps {
@@ -128,6 +129,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
   const isRevealCard = useSharedValue(true, true)
 
   const [showBezel, setShowBezel] = useState(false)
+  const [cardDim, setCardDim] = useState(false)
   const [showCardVisible, setShowCardVisible] = useState(false)
 
   const getCardDeckByValue = useRef((cardType: CardType) => {
@@ -266,6 +268,10 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
       setShowBezel(value)
     },
 
+    dimCard: (value) => {
+      setCardDim(value)
+    },
+
     showCard: async (value: CardType, animate = true, isReveal = false) => {
       isRevealCard.value = isReveal
       const source = getPokerDeckCardImage(getCardDeckByValue(value), value)
@@ -306,6 +312,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
     <ReanimatedPressable testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onPress={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} contentFit={'fill'} ref={cardImageRef} source={cardImageSource} />
       {showCardVisible && <CustomImage source={images.show_card_icon} style={styles.ShowCardIcon} />}
+      <Animated.View entering={FadeIn} exiting={FadeOut} style={[styles.Card, styles.CardDim, cardDim && styles.ShowCardDim, cardStyle]} />
       {showBezel &&
         <Animated.View entering={FadeIn} exiting={FadeOut} style={[styles.BorderStyle, styles.Bezel, cardStyle]} >
           <CustomImage style={[styles.BorderStyle, styles.Highlight]} source={images.image_highlight_overlay} resizeMode="contain" />
@@ -323,8 +330,9 @@ export interface BlockDealCardsRef {
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
   reset: () => void
   removeCards: (seatId: number, animate: boolean) => void
-  showPercentage: (seatId: number | string, equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip?: boolean) => void
+  showPercentage: (seatId: number | string, equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip?: boolean, isDoubleBoard?: boolean) => void
   hidePercentage: () => void
+  showBestCards: (cards: CardType[]) => void
 }
 
 export interface BlockDealCardsProps {
@@ -613,7 +621,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
           const cardRef = cardRefs.current[cardId]
 
           cardRef?.setDeck(frontDeckType, backDeckType)
-          if (card && card !== 'CB') {
+          if ((card && card !== 'CB') || (cardRef?.getCard() && cardRef?.getCard() !== 'CB')) {
             cardRef?.showCard(card, animate, isReveal)
           } else {
             cardRef?.setCard(card)
@@ -682,6 +690,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       card?.setBezel(false)
       card?.setShowCard(false, true)
       card?.setCard('CB')
+      card?.dimCard(false)
     })
 
     dealing.value = 0
@@ -707,6 +716,14 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
 
     animQueue.acknowledgement('Deal Cards - dimCards')
 
+  }
+
+  const _showBestCards = (cards: CardType[]): void => {
+    cardRefs.current.forEach((cardRef) => {
+      const card = cardRef?.getCard()
+      card && cardRef?.dimCard(!cards?.includes(card as CardType))
+    })
+    animQueue.acknowledgement('Deal Cards - showBestCards')
   }
 
   const _highlight = (highlightCards: CardType[]) => {
@@ -766,7 +783,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
 
     showCards: (frontDeckType, backDeckType, animate = true, userSeats = [], userCurrentSeatId = -1, onFinished = () => {}) => {
       Logger.log(`BlockDealCards::showCards - animate: ${animate}, userCurrentSeatId: ${userCurrentSeatId}, frontDeckType: ${frontDeckType}, backDeckType: ${backDeckType}, userSeats: ${JSON.stringify(userSeats)}`)
-      animQueue.enqueue(() => _showCards( userSeats, frontDeckType, backDeckType, animate, userCurrentSeatId, onFinished), 'Deal Card - showCards')
+      animQueue.enqueue(() => _showCards(userSeats, frontDeckType, backDeckType, animate, userCurrentSeatId, onFinished), 'Deal Card - showCards')
     },
 
     removeCards: (seatId: number, animate = true) => {
@@ -785,6 +802,11 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       animQueue.enqueue(_dimCards.bind(null, seatId, animate), 'Deal Cards - dimCards')
     },
 
+    showBestCards: (cards: CardType[]): void => {
+      Logger.log(`BlockDealCards::showBestCards - cards: ${cards}`)
+      animQueue.enqueue(_showBestCards.bind(null, cards), 'Deal Cards - showBestCards')
+    },
+
     updateCards: (frontDeckType, backDeckType) => {
       Logger.log(`BlockDealCards::updateCards - frontDeckType: ${frontDeckType}, backDeckType: ${backDeckType}`)
       cardRefs.current.forEach((cardRef) => {
@@ -793,12 +815,12 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       cardFanRefs.current?.forEach(cardFanRef => cardFanRef?.setDeck(backDeckType))
     },
 
-    showPercentage: (seatId, equity, isAhead, winOuts, tieOuts, showOutsTooltip = false) => {
-      Logger.log(`BlockDealCards::showPercentage - seatId: ${seatId}, equity: ${equity}, isAhead: ${isAhead}, winOuts: ${winOuts}, tieOuts: ${tieOuts}, showOutsTooltip: ${showOutsTooltip}`)
+    showPercentage: (seatId, equity, isAhead, winOuts, tieOuts, showOutsTooltip = false, isDoubleBoard = false) => {
+      Logger.log(`BlockDealCards::showPercentage - seatId: ${seatId}, equity: ${equity}, isAhead: ${isAhead}, winOuts: ${winOuts}, tieOuts: ${tieOuts}, showOutsTooltip: ${showOutsTooltip}, isDoubleBoard: ${isDoubleBoard}`)
       const percentage = handStrengthRefs.current[Number(seatId)]
       const seat = seatValues[seatId]
       if (!seat || !percentage) return
-      percentage.show(equity, isAhead, winOuts, tieOuts, showOutsTooltip)
+      percentage.show(equity, isAhead, winOuts, tieOuts, showOutsTooltip, isDoubleBoard)
     },
 
     hidePercentage: () => {

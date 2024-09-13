@@ -14,7 +14,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import React, { JSX, useCallback, useMemo, useRef, useState } from 'react'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 import { Summary } from '../summary/summary'
 
@@ -33,11 +33,11 @@ const actionThemeColor = (action: string) => {
     case 'CHECK':
       return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
     case 'SB':
-      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+      return { backgroundColor: colors.palette.blueEC9, color: colors.palette.white }
     case 'BB':
-      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+      return { backgroundColor: colors.palette.blueEC9, color: colors.palette.white }
     case 'STRADDLE':
-      return { backgroundColor: colors.palette.blue056, color: colors.palette.white }
+      return { backgroundColor: colors.palette.blueEC9, color: colors.palette.white }
     default:
       return { backgroundColor: colors.palette.grey777, color: colors.palette.white }
   }
@@ -96,29 +96,45 @@ const DetailItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { type, tableCards, usersAction, bigBlind, splashData } = props
-  const { splashAmount, megaSplashDropped } = splashData
+  const { type, tableCards, usersAction, bigBlind, handData } = props
+  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
+  const filteredTableCards = tableCards.filter(card => card !== 'folded')
 
-  const HeaderComponent = () => (
+  const HeaderComponent = (): JSX.Element  => (
     <CustomView style={styles.ItemHeaderContainer}>
       <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
-      {tableCards.length
+      {tableCards.length && type !== 'Pre-Flop'
         ? (
           <OverlapCardHolder
-            cards={[tableCards || []]}
+            cards={[filteredTableCards, doubleBoardCards.slice(0, filteredTableCards.length)]}
             style={styles.OverLapCardContainer}
             cardHeight={30}
             cardWidth={20}
             cardOverlapLeftMargin={18}
             isBoardCard={true}
             noCardVisible={false}
+            isDoubleBoard={doubleBoardCards.length}
           />
         )
-        : splashAmount
+        : splashAmount || isBombPot
           ? (
-            <CustomView style={styles.SplashDetailHeaderContainer}>
-              <CustomFastText style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
-              <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, false, true)}</CustomFastText>
+            <CustomView style={styles.PreflopHeaderContainer}>
+              {splashAmount
+                ? (
+                  <CustomView style={styles.SplashDetailHeaderContainer}>
+                    <CustomFastText style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
+                    <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, false, true)}</CustomFastText>
+                  </CustomView>
+                )
+                : null}
+              {isBombPot
+                ? (
+                  <CustomView style={styles.SplashDetailHeaderContainer}>
+                    <CustomFastText style={styles.SplashType}>BOMB POT</CustomFastText>
+                    <CustomFastText style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</CustomFastText>
+                  </CustomView>
+                )
+                : null}
             </CustomView>
           )
           : (
@@ -129,11 +145,13 @@ const DetailItem = (props) => {
 
   const MainComponent = () => (
     <>
-      <CustomView style={styles.ItemBodyContainer}>
-        {usersAction?.map((item, index) => (
-          <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={bigBlind} />
-        ))}
-      </CustomView>
+      {usersAction.length
+        ? <CustomView style={styles.ItemBodyContainer}>
+          {usersAction?.map((item, index) => (
+            <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={bigBlind} />
+          ))}
+        </CustomView>
+        : null}
     </>
   )
 
@@ -161,7 +179,7 @@ export const Detail = observer((props: DetailProps) => {
   const { handData, sessionData, miniGamesTypeId, tableId } = props
   const { bigBlind, handId } = handData
 
-  const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
+  const { flop, preFlop, river, turn, ante } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
@@ -172,7 +190,7 @@ export const Detail = observer((props: DetailProps) => {
   const [sections, filters] = useMemo(() => {
     const sections: Array<ObjectType> = []
     const filters: Array<FilterOptions> = []
-    if (preFlop?.usersAction?.length) {
+    if (preFlop?.usersAction?.length || ante?.usersAction?.length) {
       sections?.push({ key: 'preFlop', data: preFlop, type: 'Pre-Flop' })
       filters?.push(HAND_INFO_FILTER_OPTIONS.preflop)
     }
@@ -234,10 +252,10 @@ export const Detail = observer((props: DetailProps) => {
         />
       )
     } else {
-      return item?.data?.usersAction?.length
+      return item?.data?.usersAction?.length || item?.key === 'preFlop'
         ? (
           <DetailItem
-            splashData={handData}
+            handData={handData}
             type={item.type}
             {...item.data}
             bigBlind={bigBlind}

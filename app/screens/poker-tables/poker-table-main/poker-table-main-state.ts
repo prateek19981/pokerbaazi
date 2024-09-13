@@ -118,6 +118,8 @@ export class GameState {
    * WARNING: Do not update this in any other event. */
   lastGameResetHandId = null
 
+  gameTransferLimit = 0
+
   tableThemeId = 0
 
   finalTableThemeId = 0
@@ -147,6 +149,8 @@ export class GameState {
   handStrength = null
 
   userBestHand = []
+
+  userBestHandDoubleBoard = []
 
   seatId = null
 

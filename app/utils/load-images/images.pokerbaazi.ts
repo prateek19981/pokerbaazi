@@ -306,7 +306,6 @@ export const images = {
   'player_logo_icon': getSource(require('../../screens/home-cash-games-item-modal/assets/player-logo-icon.png')),
   'stakes_icon': getSource(require('../../screens/home-cash-games-item-modal/assets/stakes-icon.png')),
   'anonymous_available_icon': getSource(require('../../screens/home-cash-games-item-modal/assets/anonymous-available-icon.webp')),
-  'rit_icon': getSource(require('../../screens/home-cash-games-item-modal/assets/rit-icon.png')),
   'straddle_icon': getSource(require('../../screens/home-cash-games-item-modal/assets/straddle-icon.png')),
   'image_open_table_white': getSource(require('../../components/icon-highlight-active-table/assets/open-table-icon-white.png')),
   'image_open_table_yellow': getSource(require('../../components/icon-highlight-active-table/assets/open-table-icon-yellow.png')),
@@ -1051,7 +1050,9 @@ export const images = {
   'image_translate_english': getSource(require('../../screens/poker-tv-video-details/assets/translate-english.webp')),
   'image_translate_hindi': getSource(require('../../screens/poker-tv-video-details/assets/translate-hindi.webp')),
   'image_poker_shorts_play': getSource(require('../../screens/poker-tv-shorts/assets/play.webp')),
-  'image_poker_tv_no_content': getSource(require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')),
+  'image_poker_tv_no_content': getSource(
+    require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')
+  ),
 
   // facebook picture
   'facebook_logo': getSource(require('../../screens/drawer-my-info-modal/assets/facebook.webp')),
@@ -1204,6 +1205,7 @@ export const images = {
   'image_table_leaderboard_rank_decreased': getSource(
     require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/leaderboard-rank-decreased.webp')
   ),
+  'range_slider_thumb': getSource(require('../../assets/images/poker-table/range-slider-thumb.webp')),
 
   // Tournament Winners
   'image_amount_background': getSource(require('../../screens/tournament-winners/assets/amount-background.webp')),

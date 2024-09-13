@@ -23,7 +23,7 @@ export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = ob
   const store = useStores()
 
   let eventName = ''
-  let infoModalType = null
+  let infoModalType: InfoType
   if (table?.isTableAllInFold) {
     eventName = TRACK_EVENTS.AOF_INFO_BUTTON
     infoModalType = InfoType.AOF

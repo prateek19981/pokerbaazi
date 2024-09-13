@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { JSX } from 'react'
 import { useStores } from '@models'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
@@ -22,7 +22,7 @@ import { translate } from '@translate'
 export const HandItemCard = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const store = useStores()
 
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, splashAmount, megaSplashDropped } = data
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot } = data
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
@@ -46,10 +46,9 @@ export const HandItemCard = ({ data, onItemPress, onHandPlayPress, showHandPlayI
       </CustomView>
       <CustomView style={styles.FlexCardsContainer}>
         <CustomView style={styles.CardsView}>
-          <CustomView style={styles.PlayCardsContainer}>
+          <CustomView style={{ height: CARD_DIMENSIONS.cardHeight, width: playerCards.length * CARD_DIMENSIONS.cardWidth }}>
             <OverlapCardHolder
               cards={[playerCards]}
-              style={styles.CardMargin}
               cardHeight={CARD_DIMENSIONS.cardHeight}
               cardWidth={CARD_DIMENSIONS.cardWidth}
               cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
@@ -61,18 +60,18 @@ export const HandItemCard = ({ data, onItemPress, onHandPlayPress, showHandPlayI
           colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]}
           style={styles.GradientLine}
         />
-        <CustomView style={styles.CardsView}>
-          <CustomView style={styles.BoardCardsContainer}>
+        <CustomView style={[styles.CardsView, doubleBoardCards.length && styles.DoubleCardsView]}>
+          <CustomView style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
             <OverlapCardHolder
-              cards={[tableCards, tableRitCards]}
-              style={styles.CardMargin}
+              cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
               cardHeight={CARD_DIMENSIONS.cardHeight}
               cardWidth={CARD_DIMENSIONS.cardWidth}
               cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
               isBoardCard={true}
+              isDoubleBoard={doubleBoardCards.length}
             />
           </CustomView>
-          <CustomFastText style={styles.Label}>{translate('handHistory.communityCards')}</CustomFastText>
+          <CustomFastText style={styles.Label}>{translate('handHistory.boardCards')}</CustomFastText>
         </CustomView>
       </CustomView>
       <CustomView style={styles.DividerContainer}>
@@ -108,15 +107,29 @@ export const HandItemCard = ({ data, onItemPress, onHandPlayPress, showHandPlayI
     </CustomView>
   )
 
-  const HeaderComponent = () =>
-    splashAmount
-      ? (
-        <CustomView style={styles.SplashContainer}>
-          <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</CustomFastText>
-          <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</CustomFastText>
-        </CustomView>
-      )
-      : null
+  const HeaderComponent = (): JSX.Element | null => {
+    if (splashAmount || isBombPot) {
+      return <CustomView style={styles.HeaderContainer}>
+        {isBombPot
+          ? (
+            <CustomView style={styles.SplashContainer}>
+              <CustomFastText style={styles.SplashText}>BOMB POT: </CustomFastText>
+              <CustomFastText style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</CustomFastText>
+            </CustomView>
+          )
+          : null}
+        {splashAmount
+          ? (
+            <CustomView style={styles.SplashContainer}>
+              <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</CustomFastText>
+              <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</CustomFastText>
+            </CustomView>
+          )
+          : null}
+      </CustomView>
+    }
+    return null
+  }
 
   return (
     <DoubleDeckerCard

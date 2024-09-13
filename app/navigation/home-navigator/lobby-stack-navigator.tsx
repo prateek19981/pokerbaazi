@@ -1,7 +1,7 @@
 import { Device, getTabOptions, mainTabBarListeners } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { RootStore, useStores } from '@models'
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { JSX, useEffect, useMemo, useRef } from 'react'
 import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
 import { LeaderboardCongratulations } from '../../screens/drawer-leaderboard'
@@ -39,7 +39,7 @@ const LobbyTabs = createBottomTabNavigator()
 
 const DEFAULT_TABS = [{ name: 'Home' }, { name: 'LearnPoker' }, { name: 'PokerShots' }, { name: 'Cashier' }, { name: 'More' }]
 
-const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
+const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element => {
   switch (tabItem.name) {
     case 'Home': {
       return (
@@ -274,201 +274,69 @@ export const LobbyStackNavigator = !Device.isFull
           {WelcomeTutorial}
           <LobbyStack.Screen name="LobbyNavigator" getComponent={() => LobbyTabsNavigator} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGames" getComponent={() => Screens.HomeCashGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeCashGamesSuperHoldem"
-            getComponent={() => Screens.HomeCashGamesSuperHoldem}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeCashGamesSuperHoldem" getComponent={() => Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGamesAof" getComponent={() => Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeCashGamesFlash"
-            getComponent={() => Screens.HomeCashGamesFlash}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="HomeCashGamesItemModal"
-            getComponent={() => Screens.HomeCashGamesItemModal}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeCashGamesFlash" getComponent={() => Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeCashGamesBombPot" getComponent={() => Screens.HomeCashGamesBombPot} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeCashGamesItemModal" getComponent={() => Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
           {store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled
             ? (
               <>
-                <LobbyStack.Screen
-                  name="HomePrivateGames"
-                  getComponent={() => getScreen('HomePrivateGamesV2')}
-                  options={styles.mainScreenConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesJoinTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesJoinTable')}
-                  options={styles.mainScreenConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesCreateTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesCreateTable')}
-                  options={styles.mainScreenConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesShareTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesShareTable')}
-                  options={styles.mainScreenConfig}
-                />
+                <LobbyStack.Screen name="HomePrivateGames" getComponent={() => getScreen('HomePrivateGamesV2')} options={styles.mainScreenConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => getScreen('HomePrivateGamesJoinTable')} options={styles.mainScreenConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => getScreen('HomePrivateGamesCreateTable')} options={styles.mainScreenConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => getScreen('HomePrivateGamesShareTable')} options={styles.mainScreenConfig} />
               </>
             )
             : (
               <>
-                <LobbyStack.Screen
-                  name="HomePrivateGames"
-                  getComponent={() => getScreen('HomePrivateGames')}
-                  options={styles.mainScreenConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesJoinTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesJoinTableModal')}
-                  options={styles.baseModalConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesCreateTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesCreateTableModal')}
-                  options={styles.baseModalConfig}
-                />
-                <LobbyStack.Screen
-                  name="HomePrivateGamesShareTableModal"
-                  getComponent={() => getScreen('HomePrivateGamesShareTableModal')}
-                  options={styles.baseModalConfig}
-                />
+                <LobbyStack.Screen name="HomePrivateGames" getComponent={() => getScreen('HomePrivateGames')} options={styles.mainScreenConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" getComponent={() => getScreen('HomePrivateGamesJoinTableModal')} options={styles.baseModalConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" getComponent={() => getScreen('HomePrivateGamesCreateTableModal')} options={styles.baseModalConfig} />
+                <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => getScreen('HomePrivateGamesShareTableModal')} options={styles.baseModalConfig} />
               </>
             )}
           <LobbyStack.Screen name="HomeOpenFace" getComponent={() => getScreen('HomeOpenFace')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeOpenFaceItemModal"
-            getComponent={() => getScreen('HomeOpenFaceItemModal')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeOpenFaceItemModal" getComponent={() => getScreen('HomeOpenFaceItemModal')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeOpenFaceHtp" getComponent={() => getScreen('HomeOpenFaceHtp')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierTdsCertificatePreviewModal"
-            getComponent={() => Screens.CashierTdsCertificatePreviewModal}
-            options={styles.baseModalConfig}
-          />
-          <LobbyStack.Screen
-            name="HomeTourneyBlindsModal"
-            getComponent={() => Screens.HomeTourneyBlindsModal}
-            options={styles.baseModalConfig}
-          />
+          <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
+          <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeTourneyFinished"
-            getComponent={() => getScreen('HomeTourneyFinished')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeTourneyFinished" getComponent={() => getScreen('HomeTourneyFinished')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeSitAndGo" getComponent={() => Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeTourneyDetails"
-            getComponent={() => Screens.HomeTourneyDetails}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="TourneySatelliteListing"
-            getComponent={() => Screens.TourneySatelliteListing}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeTourneyDetails" getComponent={() => Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TourneySatelliteListing" getComponent={() => Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomePracticeGames" getComponent={() => Screens.HomePracticeGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="HomeTourneyRegistered"
-            getComponent={() => Screens.HomeTourneyRegistered}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="ReferralStack"
-            getComponent={() => Screens.ReferAFriend}
-            initialParams={RAF_FROM_OTHER_NAVIGATION}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="HomeTourneyRegistered" getComponent={() => Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="ReferralStack" getComponent={() => Screens.ReferAFriend} initialParams={RAF_FROM_OTHER_NAVIGATION} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCash" getComponent={() => Screens.CashierAddCash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierOffers" getComponent={() => Screens.CashierOffers} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierTransactions"
-            getComponent={() => Screens.CashierTransactions}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="CashierTransactionDetails"
-            getComponent={() => Screens.CashierTransactionDetails}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierTransactions" getComponent={() => Screens.CashierTransactions} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="CashierTransactionDetails" getComponent={() => Screens.CashierTransactionDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerKycWrapper" getComponent={() => Screens.DrawerHyperKyc} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierWithdrawFunds"
-            getComponent={() => Screens.CashierWithdrawFunds}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierWithdrawFunds" getComponent={() => Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="OfcAllCashRewards" getComponent={() => Screens.OfcAllCashRewards} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="OfcRewardsCoinBalance"
-            getComponent={() => Screens.OfcRewardsCoinBalance}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="OfcClaimRewardPopup"
-            getComponent={() => Screens.OfcClaimRewardPopup}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="CashierWithdrawPaymentMode"
-            getComponent={() => Screens.CashierWithdrawPaymentMode}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="CashierEditPaymentMode"
-            getComponent={() => Screens.CashierEditPaymentMode}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="OfcRewardsCoinBalance" getComponent={() => Screens.OfcRewardsCoinBalance} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OfcClaimRewardPopup" getComponent={() => Screens.OfcClaimRewardPopup} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="CashierWithdrawPaymentMode" getComponent={() => Screens.CashierWithdrawPaymentMode} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="CashierEditPaymentMode" getComponent={() => Screens.CashierEditPaymentMode} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCard" getComponent={() => Screens.CashierAddCard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierAddCashMethod"
-            getComponent={() => Screens.CashierAddCashMethod}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierAddCashMethod" getComponent={() => Screens.CashierAddCashMethod} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyCareer" getComponent={() => getScreen('GameCareer')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="GameCareerSkillLeaderboard" getComponent={() => getScreen('GameCareerSkillLeaderboard')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Leaderboards" getComponent={() => Screens.CashLeaderboardsHome} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="LeaderboardGameDashboard"
-            getComponent={() => Screens.LeaderboardGameDashboard}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="LeaderboardGameDashboard" getComponent={() => Screens.LeaderboardGameDashboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="LeaderboardList" getComponent={() => Screens.LeaderboardList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MyLeaderboards" getComponent={() => Screens.MyLeaderboard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="TournamentLeaderboard"
-            getComponent={() => Screens.TournamentLeaderboardTab}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="TournamentLeaderboard" getComponent={() => Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="LeaderboardInfo" getComponent={() => Screens.LeaderboardInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="LeaderboardUserStats"
-            getComponent={() => Screens.LeaderboardUserStats}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="LeaderboardUserModal"
-            getComponent={() => Screens.LeaderboardUserModal}
-            options={styles.baseModalConfig}
-          />
-          <LobbyStack.Screen
-            name="CashLeaderboardListing"
-            getComponent={() => Screens.CashLeaderboardListing}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="LeaderboardUserStats" getComponent={() => Screens.LeaderboardUserStats} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="LeaderboardUserModal" getComponent={() => Screens.LeaderboardUserModal} options={styles.baseModalConfig} />
+          <LobbyStack.Screen name="CashLeaderboardListing" getComponent={() => Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="FTDBonusDetails" getComponent={() => Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyInfo" getComponent={() => Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="DrawerUpdateUserAvatar"
-            getComponent={() => Screens.DrawerUpdateUserAvatar}
-            options={styles.baseModalConfig}
-          />
+          <LobbyStack.Screen name="DrawerUpdateUserAvatar" getComponent={() => Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="DrawerMyTickets" getComponent={() => Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
           <LobbyStack.Screen
             name="DrawerMyTicketsDetails"
@@ -516,120 +384,44 @@ export const LobbyStackNavigator = !Device.isFull
           />
           <LobbyStack.Screen name="UserNotifications" getComponent={() => Screens.HomeNotifications} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AppInboxNotifications" getComponent={() => Screens.AppInbox} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierBankAccount"
-            getComponent={() => Screens.CashierBankAccount}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="CashierWithdrawTransactionSummary"
-            getComponent={() => Screens.WithdrawTransactionSummary}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierBankAccount" getComponent={() => Screens.CashierBankAccount} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="CashierWithdrawTransactionSummary" getComponent={() => Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AccountLedger" getComponent={() => Screens.AccountLedger} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TaxLedgerReset" getComponent={() => Screens.TaxLedgerReset} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerHandHistory" getComponent={() => Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="DrawerHandHistorySession"
-            getComponent={() => Screens.DrawerHandHistorySession}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="OFPDrawerHandHistorySession"
-            getComponent={() => Screens.OFPDrawerHandHistorySession}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="DrawerHandHistoryItemModal"
-            getComponent={() => Screens.DrawerHandHistoryItemModal}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="OFPDrawerHandHistoryItemModal"
-            getComponent={() => Screens.OFPDrawerHandHistoryItemModal}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="DrawerHandHistorySession" getComponent={() => Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OFPDrawerHandHistorySession" getComponent={() => Screens.OFPDrawerHandHistorySession} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DrawerHandHistoryItemModal" getComponent={() => Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="OFPDrawerHandHistoryItemModal" getComponent={() => Screens.OFPDrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerWinners" getComponent={() => getScreen('LobbyWinners')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierPaymentStatus"
-            getComponent={() => Screens.CashierPaymentStatus}
-            options={styles.fromBottomScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierPaymentStatus" getComponent={() => Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig} />
           <LobbyStack.Screen name="CashierNetBanking" getComponent={() => Screens.CashierNetBanking} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddUpi" getComponent={() => Screens.CashierAddUpi} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWalletList" getComponent={() => Screens.CashierWalletList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddName" getComponent={() => Screens.CashierAddName} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierUpiList" getComponent={() => Screens.CashierUpiList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="SpecialSeriesLeaderboardDetails"
-            getComponent={() => Screens.SpecialSeriesLeaderboardDetails}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="CashierCoinsEnquiry"
-            getComponent={() => Screens.CashierCoinsEnquiry}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" getComponent={() => Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="CashierCoinsEnquiry" getComponent={() => Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierGiftCard" getComponent={() => Screens.CashierGiftCard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="CashierGiftCardStatus"
-            getComponent={() => Screens.CashierGiftCardStatus}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="CashierGiftCardStatus" getComponent={() => Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PostSignupBonus" getComponent={() => getScreen('PostSignupBonus')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="FantasyGameView" getComponent={() => Screens.FantasyGameView} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="PokerSchoolIntro"
-            getComponent={() => getScreen('PokerSchoolIntro')}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="HomeTourneySatelliteExplanation"
-            getComponent={() => Screens.HomeTourneySatelliteExplanation}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="PokerSchoolIntro" getComponent={() => getScreen('PokerSchoolIntro')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeTourneySatelliteExplanation" getComponent={() => Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AppSettingsTheme" getComponent={() => Screens.AppSettingsTheme} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="AppSettingsUpdates" getComponent={() => Screens.AppSettingsUpdates} options={styles.baseModalConfig} />
-          <LobbyStack.Screen
-            name="PersonalisedTargetCoinsLedger"
-            getComponent={() => Screens.PersonalisedTargetsCoinsLedger}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PersonalisedTargetsRecentClaims"
-            getComponent={() => Screens.PersonalisedTargetsRecentClaims}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PersonalisedTargetsAllTickets"
-            getComponent={() => Screens.PersonalisedTargetsAllTickets}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PersonalisedTargetExpiredTargetsList"
-            getComponent={() => Screens.PersonalisedTargetExpiredTargetsList}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PersonalisedTargetSummary"
-            getComponent={() => Screens.PersonalisedTargetSummary}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PersonalisedTargetDetails"
-            getComponent={() => Screens.PersonalisedTargetDetails}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="PersonalisedTargetCoinsLedger" getComponent={() => Screens.PersonalisedTargetsCoinsLedger} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsRecentClaims" getComponent={() => Screens.PersonalisedTargetsRecentClaims} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsAllTickets" getComponent={() => Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetExpiredTargetsList" getComponent={() => Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetSummary" getComponent={() => Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetDetails" getComponent={() => Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="VideoPlayer" getComponent={() => Screens.VideoPlayer} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Missions" getComponent={() => Screens.Missions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="BadBeatCounter" getComponent={() => Screens.BadBeatCounter} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MyBadBeatList" getComponent={() => Screens.MyBadBeatList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerShots" getComponent={() => Screens.PokerShots} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="TutorialStartScreen"
-            getComponent={() => Screens.TutorialStartScreen}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="TutorialStartScreen" getComponent={() => Screens.TutorialStartScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="OfcPromotionScreen" component={Screens.OfcPromotionScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AllOfcPromotions" component={Screens.AllOfcScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MSite" component={Screens.LobbyMSite} options={styles.mainScreenConfig} />
@@ -645,54 +437,22 @@ export const LobbyStackNavigator = !Device.isFull
 
           {/** Poker TV */}
           <LobbyStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="PokerTvVideoDetails"
-            getComponent={() => getScreen('PokerTvVideoDetails')}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PokerTvSeriesDetails"
-            getComponent={() => getScreen('PokerTvSeriesDetails')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="PokerTvVideoDetails" getComponent={() => getScreen('PokerTvVideoDetails')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvSeriesDetails" getComponent={() => getScreen('PokerTvSeriesDetails')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen
-            name="PokerTvShortsList"
-            getComponent={() => getScreen('PokerTvShortsList')}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="PokerTvVideosList"
-            getComponent={() => getScreen('PokerTvVideosList')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
 
           <LobbyStack.Screen name="MoneyMaker" getComponent={() => getScreen('MoneyMaker')} options={styles.mainScreenConfig} />
 
           {/*IPM Tournament Winners*/}
-          <LobbyStack.Screen
-            name="TournamentWinners"
-            getComponent={() => getScreen('TournamentWinners')}
-            options={styles.mainScreenConfig}
-          />
-          <LobbyStack.Screen
-            name="TournamentWinnersFinalTable"
-            getComponent={() => getScreen('TournamentWinnersFinalTable')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="TournamentWinners" getComponent={() => getScreen('TournamentWinners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TournamentWinnersFinalTable" getComponent={() => getScreen('TournamentWinnersFinalTable')} options={styles.mainScreenConfig} />
 
-          <LobbyStack.Screen
-            name="TournamentWinnersAllEvents"
-            getComponent={() => getScreen('TournamentWinnersAllEvents')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="TournamentWinnersAllEvents" getComponent={() => getScreen('TournamentWinnersAllEvents')} options={styles.mainScreenConfig} />
 
           {/* GOAT Tournament Winners*/}
-          <LobbyStack.Screen
-            name="GoatWinners"
-            getComponent={() => getScreen('GoatWinners')}
-            options={styles.mainScreenConfig}
-          />
+          <LobbyStack.Screen name="GoatWinners" getComponent={() => getScreen('GoatWinners')} options={styles.mainScreenConfig} />
 
           {/** Storybook for non-release modes */}
           {StoryBook}

@@ -19,6 +19,8 @@ import {
   BlockDealers,
   BlockDealersRef,
   BlockDetails,
+  BlockDetailsNew,
+  BlockDetailsNewRef,
   BlockEmojis,
   BlockEmojisRef,
   BlockLeaderboard,
@@ -45,7 +47,6 @@ import { BlockSplashThePotRef } from '../blocks/block-splash-the-pot/block-splas
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
-import { BlockCardSize } from '../blocks/block-open-cards/block-card'
 
 const FADE_DURATION = 500
 
@@ -103,6 +104,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     handStrength: useRef(null),
     winningHand: useRef(null),
     details: useRef(null),
+    detailsNew: useRef<BlockDetailsNewRef>(null),
     rit: useRef(null),
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
@@ -186,9 +188,10 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
         {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && table?.isZoom && <BlockPlayerPlaceholder points={points} ref={blockPlaceholderRef} />}
         <Animated.View ref={blocksRef} style={[styles.Container, blocksContainerStyle]} onLayout={onBlocksLayout}>
           {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockDetails) && !table.newGameEngine && <BlockDetails ref={blocks.details} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockDetails) && table.newGameEngine && <BlockDetailsNew ref={blocks.detailsNew} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} secondBoardSize={BlockCardSize.Default} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>

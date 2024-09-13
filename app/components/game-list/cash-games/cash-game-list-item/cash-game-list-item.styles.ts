@@ -22,24 +22,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'column',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   CardViewCustomPractice: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    height: CARD_HEIGHT_CUSTOM_PRACTICE,
+    height: CARD_HEIGHT_CUSTOM_PRACTICE
   } as ViewStyle,
 
   CardViewZoom: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
     borderWidth: isDark ? 0.5 : 0,
-    borderColor: colors.palette.green0F,
+    borderColor: colors.palette.green0F
   } as ViewStyle,
 
   CardViewWithFooter: {
     height: CARD_HEIGHT_WITH_FOOTER,
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.blue1CF2 : colors.palette.greyEC,
+    borderColor: isDark ? colors.palette.blue1CF2 : colors.palette.greyEC
   } as ViewStyle,
 
   CardViewFooter: {
@@ -52,11 +52,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingLeft: 8,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   FeatureContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   LeaderboardInfoContainer: {
@@ -67,33 +67,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     borderBottomRightRadius: CARD_BORDER_RADIUS,
     justifyContent: 'center',
-    paddingRight: 8,
+    paddingRight: 8
   } as ViewStyle,
 
   LeaderboardEdge: {
     width: 0,
     height: 0,
     backgroundColor: colors.palette.transparent,
-    borderStyle: "solid",
+    borderStyle: 'solid',
     borderRightWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
     borderTopWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
     borderRightColor: colors.palette.transparent,
     borderTopColor: colors.palette.orangeFB30,
-    transform: [{ rotate: "180deg" }],
+    transform: [{ rotate: '180deg' }],
     left: -30,
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   LeaderboardPrizeIcon: {
     width: 14,
     height: 14,
-    marginHorizontal: 4,
+    marginHorizontal: 4
   } as ImageStyle,
 
   LeaderboardPrizeText: {
     fontSize: 12,
     color: colors.palette.orange43,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   FeatureIconContainer: {
@@ -102,11 +102,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FeatureIconContainerHitSlop: {
     top: 10,
-    bottom: 10,
+    bottom: 10
   } as Insets,
 
   FeatureIcon: {
-    marginHorizontal: 8,
+    marginHorizontal: 8
   },
 
   PlaceholderGameTypeBadge: {
@@ -117,7 +117,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -9,
     left: 16,
     borderRadius: 2,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   GameTypeBadgeBack: {
@@ -127,7 +127,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     right: 0,
     bottom: 0,
-    left: 0,
+    left: 0
   } as ViewStyle,
 
   GameTypeBadge: {
@@ -144,8 +144,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  BombPotBadge: {
+    right: 14,
+    position: 'absolute',
+    top: -10,
+    borderRadius: 2,
+    borderCurve: 'continuous',
+    overflow: 'hidden',
+    elevation: 1000,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.brown2C1,
+    paddingHorizontal: 4,
+    paddingVertical: 2
+  } as ViewStyle,
+
+  BombPotBadgeText: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.white
+  } as TextStyle,
+
   GameTypeBadgeSuperHoldem: {
-    minWidth: 90,
+    minWidth: 90
   } as ViewStyle,
 
   ActiveBadge: {
@@ -164,7 +185,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DetailsContainer: {
     flexDirection: 'row',
-    height: CARD_HEIGHT,
+    height: CARD_HEIGHT
   } as ViewStyle,
 
   ContentContainer: {
@@ -174,19 +195,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16,
     width: '100%',
     height: CARD_HEIGHT,
-    overflow: 'visible',
+    overflow: 'visible'
   } as ViewStyle,
 
   TopContent: {
-    width: 100,
+    width: 100
   } as ViewStyle,
 
   MiddleContent: {
-    width: 60,
+    width: 60
   } as ViewStyle,
 
   BottomContent: {
-    width: 80,
+    width: 80
   } as ViewStyle,
 
   GameTypeBadgeText: {
@@ -207,24 +228,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PlaceholderContent: {
     width: 50,
-    height: 20,
+    height: 20
   } as ViewStyle,
 
   ContentIconContainer: {
     position: 'absolute',
     opacity: 0.9,
     top: 9,
-    left: 0,
+    left: 0
   } as ViewStyle,
 
   ContentIcon: {
     width: 14,
-    height: 14,
+    height: 14
   } as ImageStyle,
 
   ContentIconSvg: {
     width: 14,
-    height: 14,
+    height: 14
   } as ImageStyle,
 
   ContentValue: {
@@ -233,7 +254,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 32,
     fontFamily: fonts.medium,
     opacity: 0.9,
-    color: isDark ? colors.palette.white : colors.palette.black27,
+    color: isDark ? colors.palette.white : colors.palette.black27
   } as TextStyle,
 
   ShimmerValuePlaceholder: {
@@ -242,7 +263,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 30,
     marginVertical: 8,
     borderRadius: 100,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   ContentValueTag: {
@@ -251,13 +272,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 32,
     fontFamily: fonts.medium,
     opacity: 0.9,
-    color: colors.palette.yellow68,
+    color: colors.palette.yellow68
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E
   } as TextStyle,
 
   ZoomListBackgroundImg: {
@@ -265,7 +286,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 17,
     right: -3,
     width: 34,
-    height: 50,
+    height: 50
   } as ImageStyle,
 
   ZoomBadge: {
@@ -281,12 +302,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: colors.palette.green2D,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   FlashLogo: {
     width: 30,
-    height: 57,
+    height: 57
   } as ImageStyle,
 
   RITBadge: {
@@ -305,8 +326,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
     flexDirection: 'row',
-    marginRight: 6,
+    marginRight: 6
   } as ViewStyle,
+
+  RitIcon: {
+    height: 10,
+    width: 27
+  } as ImageStyle,
 
   TestLabel: {
     fontSize: 8,
@@ -321,13 +347,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.red4E,
     width: 8,
     borderTopLeftRadius: 12,
-    borderBottomLeftRadius: 12,
+    borderBottomLeftRadius: 12
   } as ViewStyle,
 
   BottomContentFree: {
     // width: 80,
     flexDirection: 'column',
-    marginRight: 30,
+    marginRight: 30
   } as ViewStyle,
 
   BigLabelContentValue: {
@@ -343,7 +369,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E
   } as TextStyle,
 
   BigLabelContainer: {
@@ -360,13 +386,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 6,
     justifyContent: 'space-around',
     borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
+    borderBottomRightRadius: 12
   } as ViewStyle,
 
   PracticeGameBadge: {
     backgroundColor: colors.palette.red4E,
     borderRadius: 4,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   PracticeGameBadgeText: {
@@ -374,7 +400,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     fontSize: 10,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   PracticeGameBadgeHelperText: {
@@ -382,7 +408,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     fontSize: 10,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   CardBackground: {
@@ -394,18 +420,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderCurve: 'continuous',
     position: 'absolute',
     height: '100%',
-    width: '100%',
+    width: '100%'
   } as ImageStyle,
 
   CardViewGradient: {
     borderRadius: CARD_BORDER_RADIUS,
     borderCurve: 'continuous',
-    resizeMode: "center",
+    resizeMode: 'center',
     position: 'absolute',
     flex: 1,
     width: '100%',
     height: '100%',
-    backgroundColor: isDark ? colors.palette.black1C : colors.palette.blueE8,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.blueE8
   } as ViewStyle,
 
   VipTagView: {
@@ -413,7 +439,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     right: 0,
     overflow: 'hidden',
-    borderTopRightRadius: CARD_BORDER_RADIUS,
+    borderTopRightRadius: CARD_BORDER_RADIUS
   } as ImageStyle,
 
   PlayingCountContainer: {
@@ -431,29 +457,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     top: 6,
-    marginLeft: 8,
+    marginLeft: 8
   } as ViewStyle,
 
   PlayingIcon: {
     height: 8,
-    width: 8,
+    width: 8
   } as ImageStyle,
 
   PlayingIconValue: {
     color: colors.palette.white,
     marginLeft: 4,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   SuperVIPCardView: {
     borderWidth: 1,
     borderColor: colors.palette.yellow232,
-    backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4
   } as ViewStyle,
 
   FlashCardView: {
-    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK
   } as ViewStyle,
 
   FlashCardViewWithFooter: {
@@ -468,13 +494,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomLeftRadius: CARD_BORDER_RADIUS,
     alignItems: 'flex-start',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 12
   } as ViewStyle,
 
   FlashFooterText: {
     color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black2A3,
     fontSize: 12,
-    fontFamily: fonts.regular,
-  } as TextStyle,
+    fontFamily: fonts.regular
+  } as TextStyle
 
 })

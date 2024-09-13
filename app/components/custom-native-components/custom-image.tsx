@@ -42,7 +42,7 @@ export interface CustomImageProps extends ViewProps {
   onFastImageLoadEnd?(): void
 }
 
-const getResizeMode = (contentFit: ResizeMode | 'fill') => {
+const getResizeMode = (contentFit: ResizeMode | 'fill'): ResizeMode => {
   if (contentFit === 'fill') {
     return 'stretch'
   }
@@ -88,7 +88,7 @@ FastImage.displayName = 'FastImage'
 export const CustomImage = memo(FastImage)
 export const ReanimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
 
-export const CustomImagePreload = (sources: CustomImageSource[]) => {
+export const CustomImagePreload = (sources: string[]): void => {
   FastImageViewNativeModule.preload(sources.map(uri => ({ uri, priority: 'high', cache: 'immutable' })))
 }
 

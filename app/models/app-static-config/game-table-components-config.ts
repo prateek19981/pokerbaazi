@@ -78,6 +78,7 @@ export const gameTableComponentsConfig = {
 
   // Modal Blocks
   modalBlocksGameMessage: true,
+  modalBlockBombPot: true,
 
   // OFC Blocks
   gameCells: true,
@@ -97,5 +98,5 @@ export const gameTableComponentsConfig = {
   ofcStats: true,
   ofcModalMenu: true,
   ofcRules: true,
-  ofcHandHistory: true,
+  ofcHandHistory: true
 }

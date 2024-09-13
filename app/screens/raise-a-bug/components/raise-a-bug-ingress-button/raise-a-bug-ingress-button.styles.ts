@@ -5,22 +5,26 @@ export const styles = StyleSheet.create({
   IngressContainer: {
     height: 24,
     borderRadius: 34,
-    width: 96,
-    backgroundColor: colors.palette.blueF8,
+    width: 100,
+    backgroundColor: colors.palette.black252,
     alignItems: 'center',
     justifyContent: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
   TableIngress: {
     backgroundColor: colors.palette.black11,
-    height: 26,
+    height: 26
   },
   Icon: {
-    marginRight: 5,
+    marginRight: 5
+  },
+  ReportIcon: {
+    height: 14,
+    width: 14
   },
   Title: {
     fontSize: 10,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   BetaBadge: {
     height: 10,
@@ -31,12 +35,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4,
     position: 'absolute',
     top: -5,
-    right: 8,
+    right: 8
   },
   BetaText: {
     fontSize: 8,
     lineHeight: 10,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
   PlotlineTest: {
     position: 'absolute',
@@ -44,6 +48,6 @@ export const styles = StyleSheet.create({
     top: -10,
     bottom: -5,
     right: -5,
-    left: -5,
+    left: -5
   }
 })

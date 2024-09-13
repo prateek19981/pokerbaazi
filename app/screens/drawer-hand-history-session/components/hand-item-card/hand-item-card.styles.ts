@@ -9,15 +9,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlexCardsContainer: {
-    flex: 1,
     flexDirection: 'row',
+    alignItems: 'flex-end',
     justifyContent: 'space-evenly'
   } as ViewStyle,
 
   CardsView: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center'
+    alignItems: 'center'
+  } as ViewStyle,
+
+  DoubleCardsView: {
+    gap: 10
   } as ViewStyle,
 
   CustomStyles: {
@@ -52,16 +54,6 @@ export const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderWidth: 0.5,
     borderColor: colors.palette.greyD3D
-  } as ViewStyle,
-
-  PlayCardsContainer: {
-    flex: 1,
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  BoardCardsContainer: {
-    flex: 1,
-    justifyContent: 'center'
   } as ViewStyle,
 
   Label: {
@@ -115,17 +107,22 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyE9E
   } as ViewStyle,
 
+  HeaderContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 8
+  } as ViewStyle,
+
   SplashContainer: {
     paddingHorizontal: 4,
     backgroundColor: colors.palette.yellowED,
     borderRadius: 4,
     borderWidth: 0.5,
     borderColor: colors.palette.brown432,
-    alignSelf: 'flex-start',
-    marginLeft: 16,
-    marginVertical: 8,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    gap: 2
   } as ViewStyle,
 
   SplashAmount: {

@@ -93,7 +93,7 @@ export const PokerModalHandHistory = memo(
 
     const getData = useRef(async () => {
       const table = store.PokerTables.activeTable
-      const gameState = store.PokerTables.activeTable?.c?.gameState
+      const gameState = store.PokerTables.activeTable.c.gameState
       const { gameSmallBlind, gameBigBlind, gameId } = gameState
       const _table = table?.newGameEngine ? table : table?.c
       const data = await _table.getGameHandHistory()
@@ -242,73 +242,77 @@ export const PokerModalHandHistory = memo(
         onModalHide={onModalHide}
         onModalShow={onModalShow}
       >
-        {!data.loaded ? (
-          <Loader />
-        ) : !data.handHistory.length ? (
-          <View style={styles.LoaderContainer}>
-            <GenericErrorLottie
-              detail={translate('emptyStateMessages.noHandHistoryAvailableText')}
-              lottieSource={images.image_no_chats}
-              isLottie={false}
-              isImage={true}
-            />
-          </View>
-        ) : (
-          <View style={styles.SafeAreaContainer}>
-            <View style={styles.HeaderTextContainer}>
-              <View style={styles.CardHistoryContainer}>
-                <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-                <CustomText style={styles.HeaderText}>Hand History</CustomText>
+        {!data.loaded
+          ? (
+            <Loader />
+          )
+          : !data.handHistory.length
+            ? (
+              <View style={styles.LoaderContainer}>
+                <GenericErrorLottie
+                  detail={translate('emptyStateMessages.noHandHistoryAvailableText')}
+                  lottieSource={images.image_no_chats}
+                  isLottie={false}
+                  isImage={true}
+                />
               </View>
-              <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
-            </View>
-            <View style={styles.HeaderContainer}>
-              <View style={styles.StakeContainer}>
-                <CustomText style={styles.StakeText}>Stakes</CustomText>
-                <CustomText style={styles.IdText}>
-                  {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
-                </CustomText>
-              </View>
-              <View style={styles.IdContainer}>
-                <CustomText style={styles.StakeText}>Hand ID</CustomText>
-                <CustomText style={styles.IdText}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomText>
-              </View>
-            </View>
+            )
+            : (
+              <View style={styles.SafeAreaContainer}>
+                <View style={styles.HeaderTextContainer}>
+                  <View style={styles.CardHistoryContainer}>
+                    <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+                    <CustomText style={styles.HeaderText}>Hand History</CustomText>
+                  </View>
+                  <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
+                </View>
+                <View style={styles.HeaderContainer}>
+                  <View style={styles.StakeContainer}>
+                    <CustomText style={styles.StakeText}>Stakes</CustomText>
+                    <CustomText style={styles.IdText}>
+                      {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
+                    </CustomText>
+                  </View>
+                  <View style={styles.IdContainer}>
+                    <CustomText style={styles.StakeText}>Hand ID</CustomText>
+                    <CustomText style={styles.IdText}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomText>
+                  </View>
+                </View>
 
-            <View style={styles.TabContainer}>
-              <View style={styles.FullFex}>
-                {TabContent}
-                {HandHistoryTabs}
-              </View>
-              {showHandPlayer && <HandReplayButton style={styles.HandReplayButton} onPress={handleHandHistoryReplay} />}
-            </View>
+                <View style={styles.TabContainer}>
+                  <View style={styles.FullFex}>
+                    {TabContent}
+                    {HandHistoryTabs}
+                  </View>
+                  {showHandPlayer && <HandReplayButton style={styles.HandReplayButton} onPress={handleHandHistoryReplay} />}
+                </View>
 
-            <View style={styles.FooterContainer}>
-              <CustomTouchableOpacity
-                disabled={!showLeftArrow}
-                onPress={goToPreviousHand}
-                style={!showLeftArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
-                debounceDelay={0}
-              >
-                <CustomImage style={styles.Icon} source={images.image_left_arrow} contentFit={'contain'} />
-              </CustomTouchableOpacity>
-              <View style={styles.totalHistoryWrapper}>
-                <CustomText style={styles.RecordText}>{`${data.handHistory.length - handIndex} / ${data.handHistory.length}`}</CustomText>
-                <View style={styles.RecordHelper}>
-                  <CustomText style={styles.RecordHelperText}>{`Showing last ${data.handHistory.length} hands`}</CustomText>
+                <View style={styles.FooterContainer}>
+                  <CustomTouchableOpacity
+                    disabled={!showLeftArrow}
+                    onPress={goToPreviousHand}
+                    style={!showLeftArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
+                    debounceDelay={0}
+                  >
+                    <CustomImage style={styles.Icon} source={images.image_left_arrow} contentFit={'contain'} />
+                  </CustomTouchableOpacity>
+                  <View style={styles.totalHistoryWrapper}>
+                    <CustomText style={styles.RecordText}>{`${data.handHistory.length - handIndex} / ${data.handHistory.length}`}</CustomText>
+                    <View style={styles.RecordHelper}>
+                      <CustomText style={styles.RecordHelperText}>{`Showing last ${data.handHistory.length} hands`}</CustomText>
+                    </View>
+                  </View>
+                  <CustomTouchableOpacity
+                    disabled={!showRightArrow}
+                    onPress={goToNextHand}
+                    style={!showRightArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
+                    debounceDelay={0}
+                  >
+                    <CustomImage style={styles.Icon} source={images.image_right_arrow} contentFit={'contain'} />
+                  </CustomTouchableOpacity>
                 </View>
               </View>
-              <CustomTouchableOpacity
-                disabled={!showRightArrow}
-                onPress={goToNextHand}
-                style={!showRightArrow && { opacity: ARROW_IN_ACTIVE_OPACITY }}
-                debounceDelay={0}
-              >
-                <CustomImage style={styles.Icon} source={images.image_right_arrow} contentFit={'contain'} />
-              </CustomTouchableOpacity>
-            </View>
-          </View>
-        )}
+            )}
       </SwipeModal>
     )
   })

@@ -3,7 +3,7 @@ import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'r
 import { CustomFastText, CustomImage } from '@components'
 import { animateTiming, Device, images } from '@utils'
 import { styles } from './win-type.styles'
-import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Easing, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { PLAYER_HEIGHT } from '../../block-player.styles'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 
@@ -12,8 +12,7 @@ export interface WinTypeRef {
 }
 
 export interface WinTypeProps {
-  ref: Ref<WinTypeRef>
-  blocksNotInitialized: Animated.SharedValue<boolean>
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 const winTypeBackground = images.image_winner_background
@@ -42,7 +41,7 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
     }
   }, [])
 
-  const handStrength = useRef((types: []) => {
+  const handStrength = useRef((types: string[]) => {
     const value = types.filter((type: string) => type && type.length)
     const textValue = value.join('\n')
     if (winTypeTextRef.current !== textValue) {

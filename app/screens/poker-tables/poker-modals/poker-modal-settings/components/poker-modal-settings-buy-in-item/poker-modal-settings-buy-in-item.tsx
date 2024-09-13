@@ -25,7 +25,7 @@ export const PokerModalSettingsBuyInItem = (props: PokerModalSettingsBuyInItemPr
 
   const sliderRef = useRef(null)
   const isDefaultBuyIn = index === BUY_IN_OPTIONS.defaultBuyIn
-  const infoText = isDefaultBuyIn ? `Configure your buy-in rules for every cash game table` : `Configure your top up requirements to reload your stack based on your needs`
+  const infoText = isDefaultBuyIn ? 'Configure your buy-in rules for every cash game table' : 'Configure your top up requirements to reload your stack based on your needs'
   const [isSelected, setIsSelected] = useState<boolean>(item.isSelected)
 
   if (isDefaultBuyIn && !defaultBuyinEnabled) return null
@@ -33,7 +33,7 @@ export const PokerModalSettingsBuyInItem = (props: PokerModalSettingsBuyInItemPr
 
   const handleInfoTrackEvents = (isDefaultBuyIn: boolean) => {
     trackEventCleverTap(isDefaultBuyIn ? TRACK_EVENTS.DEFAULT_BUYIN_INFO : TRACK_EVENTS.AUTO_TOPUP_INFO, store.AuthStore, {
-      clicked_item_section: 'game_menu',
+      clicked_item_section: 'game_menu'
     })
   }
 
@@ -89,6 +89,8 @@ export const PokerModalSettingsBuyInItem = (props: PokerModalSettingsBuyInItemPr
             rangeValue={isDefaultBuyIn ? item.defaultBuyInPct : null}
             sliderId={isDefaultBuyIn ? 'default-buy-in' : 'auto-top-up'}
             unit={'%'}
+            thumbWidth={70}
+            thumbHeight={35}
             sliderType={SliderType.REANIMATED}
             editable={false}
             showMinValue={true}

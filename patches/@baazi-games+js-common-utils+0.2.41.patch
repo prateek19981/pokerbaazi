@@ -1,0 +1,25 @@
+diff --git a/node_modules/@baazi-games/js-common-utils/src/format.ts b/node_modules/@baazi-games/js-common-utils/src/format.ts
+index 1fe5af4..9c32709 100644
+--- a/node_modules/@baazi-games/js-common-utils/src/format.ts
++++ b/node_modules/@baazi-games/js-common-utils/src/format.ts
+@@ -10,12 +10,19 @@ export const isNumber = (value: any) => {
+ 
+ export const addCommasToNumber = (value: number) => {
+   if (isNumber(value)) {
++    const isNegative = value < 0
++    if (isNegative) {
++      value = value * -1
++    }
++
+     const [result, decimal] = value.toString().split('.')
+     const decimalValue = decimal ? `.${decimal}` : ''
+     const others = result.substring(0, result.length - 3)
+     let lastThree = result.substring(result.length - 3)
+     if (others !== '') lastThree = ',' + lastThree
+-    return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree + decimalValue
++
++    const finalValue = others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree + decimalValue
++    return (isNegative ? '-' : '') + finalValue
+   }
+   return ''
+ }

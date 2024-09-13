@@ -19,6 +19,11 @@ type LeaderboardDataType = {
   bigBlind?: number
   tournamentTypeId?: number
   miniGameTypeId?: number
+  stakesGroup?: string
+  leaderboardDate: string
+  isAfterStartTime?: boolean
+  filterType?: string
+  userCoins?: number
 } | null
 
 type LeaderboardUserType = {

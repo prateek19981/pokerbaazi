@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     height: 16,
     width: 16,
     borderRadius: 8,
-    backgroundColor: colors.palette.blue836,
+    backgroundColor: colors.palette.black252,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MiddleContainer: {
-    backgroundColor: colors.palette.blue836,
+    backgroundColor: colors.palette.black252,
     borderRadius: 12
   } as ViewStyle,
 

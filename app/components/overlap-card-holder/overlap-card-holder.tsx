@@ -15,6 +15,7 @@ interface OverlapCardHolderProps {
   isBoardCard?: boolean
   noCardVisible?: boolean
   cardDeckAlignment?: 'left' | 'right'
+  isDoubleBoard?: boolean
 }
 
 export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
@@ -30,7 +31,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
     style = {},
     isBoardCard = false,
     noCardVisible = true,
-    cardDeckAlignment = 'left'
+    cardDeckAlignment = 'left',
+    isDoubleBoard = false
   } = props
 
   const cardsData = useMemo(() => {
@@ -48,7 +50,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
       cardsIcon.push([])
       maxRowCard = isBoardCard ? 5 : Math.max(maxRowCard, cards[row].length)
 
-      if (isBoardCard && cards[row].length > 0 && cards[0]?.length < 5) {
+      if (isBoardCard && cards[row].length > 0 && (cards[0]?.length < 5 || isDoubleBoard)) {
         while (cards[row].length < 5) {
           cards[row]?.push('folded')
         }
@@ -63,7 +65,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
             key={`key${row}-${i}`}
             cardType={backCardType}
             deckType={'classic'}
-            resizeMode={'stretch'}
+            contentFit={'stretch'}
             style={[
               backCardType === 'CBH' ? styles.BackCardIcon : styles.CardIcon,
               styles.AbsolutePosition,
@@ -126,9 +128,9 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
   }
 
   return (
-    <CustomView style={[styles.CardsContainer, { height: cardComponentHeight, width: totalCardWidth }, style]}>
+    <CustomView style={[styles.CardsContainer, { height: cardsIcon[1]?.length ? 1.5 * cardComponentHeight : cardComponentHeight, marginBottom: cardsIcon[1]?.length && -cardComponentHeight * 0.7, width: totalCardWidth }, style]}>
       {cardsIcon[0]}
-      <CustomView style={[{ width: secondRowWidth}, styles.secondRowCard]}>{cardsIcon[1]}</CustomView>
+      <CustomView style={[{ width: secondRowWidth }, styles.secondRowCard]}>{cardsIcon[1]}</CustomView>
     </CustomView>
   )
 }

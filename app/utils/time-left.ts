@@ -1,4 +1,8 @@
-export const timeLeft = (endDate: string): string => {
+export const timeLeft = (endDate?: string): string => {
+  if (!endDate){
+    return ''
+  }
+
   const txnDate = new Date(endDate)
   const curTime = Date.now()
   let time = ''

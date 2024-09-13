@@ -12,20 +12,26 @@ export interface StatsDataRef {
   loaded: boolean
   userProfitLossList: any[]
   userTotalCount: number
-  gameAntiBankingTime: any
   roomId: any
   gameBigBlind: number
-  isZoom: boolean
-  gameTransferLimit: number
+  isStackBB: boolean
 }
 
 export const InitialStatsData: StatsDataRef = {
   loaded: false,
   userProfitLossList: [],
   userTotalCount: 0,
-  gameAntiBankingTime: 0,
   roomId: null,
-  gameBigBlind: null,
-  isZoom: false,
-  gameTransferLimit: 0
+  gameBigBlind: 1,
+  isStackBB: false
+}
+
+export enum TAB_ITEMS {
+  GAME_RESULTS = 'Game Results',
+  TABLE_SPECIFICATIONS = 'Table Specifications'
+}
+
+export interface HeaderComponentProps {
+  selectedTab: TAB_ITEMS
+  onPress: (item: TAB_ITEMS) => void
 }

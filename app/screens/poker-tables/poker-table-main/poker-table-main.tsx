@@ -260,7 +260,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   useEffect(() => {
-
     if (store.PokerTables?.openTables.length) {
       ((): void => {
         if (store.PokerTables.isReady) {

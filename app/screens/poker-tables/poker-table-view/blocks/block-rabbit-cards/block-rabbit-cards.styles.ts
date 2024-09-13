@@ -5,22 +5,36 @@ import { styles as cardStyles } from '../block-open-cards/block-card.styles'
 import { colors } from '@theme'
 
 export const size = BlockCardSize.Larger
-const initialLeft = 1.65 * cardStyles[size].width
-const RABBIT_ON_CARD_SIZE = 14 * Device.tableScale
+export const doubleBoardSize = BlockCardSize.Medium
+const initialLeft = Device.tableWidth / 2 - 2.5 * cardStyles[size].width - 3 * cardStyles[size].margin
+const initialDoubleBoardLeft = Device.tableWidth / 2 - 2.5 * cardStyles[doubleBoardSize].width - 2 * cardStyles[doubleBoardSize].margin
 
 export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'row',
     position: 'absolute',
-    left: initialLeft,
-    bottom: Device.tableHeight / 2 + cardStyles[BlockCardSize.Larger].height + 18,
     zIndex: 5,
+    left: initialLeft,
+    bottom: Device.tableHeight / 2 + cardStyles[size].height / 2 + cardStyles[size].margin
+  } as ViewStyle,
+
+  DoubleBoardContainer: {
+    left: initialDoubleBoardLeft,
+    bottom: Device.tableHeight / 2 + cardStyles[doubleBoardSize].height / 2 + cardStyles[doubleBoardSize].margin
   } as ViewStyle,
 
   CardSizeStyle: {
     width: cardStyles[size].width,
     height: cardStyles[size].height,
-    borderRadius: cardStyles[size].borderRadius,
+    margin: cardStyles[size].margin,
+    borderRadius: cardStyles[size].borderRadius
+  } as ViewStyle,
+
+  DoubleBoardCardSizeStyle: {
+    width: cardStyles[doubleBoardSize].width,
+    height: cardStyles[doubleBoardSize].height,
+    margin: cardStyles[doubleBoardSize].margin,
+    borderRadius: cardStyles[doubleBoardSize].borderRadius
   } as ViewStyle,
 
   CardContainer: {
@@ -28,14 +42,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
-    marginHorizontal: Device.tableScale,
+    marginHorizontal: Device.tableScale
   } as ViewStyle,
 
   Card: {
     width: '100%',
     height: '100%',
     position: 'absolute',
-    zIndex: -1,
+    zIndex: -1
   } as ImageStyle,
 
   CardBack: {
@@ -44,20 +58,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.purple26F,
     position: 'absolute',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Rabbit: {
     height: cardStyles[size].height * 0.8,
-    width: cardStyles[size].width * 0.8,
+    width: cardStyles[size].width * 0.8
   } as ImageStyle,
 
-  RabbitOnCard: {
-    position: 'absolute',
-    top: 4 * Device.tableScale,
-    right: 4 * Device.tableScale,
-    height: RABBIT_ON_CARD_SIZE,
-    width: RABBIT_ON_CARD_SIZE,
-  } as ImageStyle,
+  DoubleBoardRabbit: {
+    height: cardStyles[doubleBoardSize].height * 0.8,
+    width: cardStyles[doubleBoardSize].width * 0.8
+  } as ImageStyle
 
 })

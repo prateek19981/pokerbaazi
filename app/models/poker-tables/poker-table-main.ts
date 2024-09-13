@@ -13,13 +13,30 @@ import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 
-interface BetOptionValue {numerator: number; denominator: number}
+export interface BetOptionValue {numerator: number; denominator: number}
+export interface SettingsOption {title: string; isSelected?: boolean; desc?: string; values?: string[]; isDisabled?: boolean}
+export interface BetSettingsOptions { label: string; value: number | BetOptionValue; isSelected: boolean }
+export interface BuyInPreferencesOption {
+  title: string
+  info: string
+  isSelected: boolean
+  checkMessage?: string
+  isChecked?: boolean
+  defaultBuyInPct?: number
+  autoTopUpStakeThreshold?: number
+  autoTopUpValue?: number
+  desc?: string
+}
+export interface BuyInPreferences {
+  title: string
+  options: Array<BuyInPreferencesOption>
+}
 
-interface PokerTableSettingOptions {
-  buyInPreferences: { title: string; options: Array<{title: string; info: string; isSelected: boolean; checkMessage?: string; isChecked?: boolean; defaultBuyInPct?: number; autoTopUpStakeThreshold?: number; autoTopUpValue?: number}>}
-  settingOptions: Array<{title: string; isSelected?: boolean; desc?: string; values?: string[]}>
-  preFlop: Array<{ label: string; value: number; isSelected: boolean }>
-  betOptions: Array<{ label: string; value: BetOptionValue; isSelected: boolean }>
+export interface PokerTableSettingOptions {
+  buyInPreferences: BuyInPreferences
+  settingOptions: Array<SettingsOption>
+  preFlop: Array<BetSettingsOptions>
+  betOptions: Array<BetSettingsOptions>
 }
 
 interface PokerTableThemes {

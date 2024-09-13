@@ -1,6 +1,5 @@
-import { getImage } from '@assets'
 import React, { forwardRef, useLayoutEffect, useImperativeHandle, useState, Ref } from 'react'
-import { StyleProp, View, ViewStyle, TextStyle, ImageStyle } from 'react-native'
+import { StyleProp, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
@@ -9,10 +8,11 @@ import Animated, {
   runOnJS
 } from 'react-native-reanimated'
 import { makeStyles } from './range-slider.reanimated.styles'
-import { CustomFastText, CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
+import { CustomFastText, CustomImage, CustomText, CustomTextInput, CustomView } from '../../custom-native-components'
 import { Device, convertNumberToCommasKLC, debounce } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
+import { getImage, ImageType } from '@assets'
 
 export interface RangeSliderReanimatedRef {
   getValues: () => { min: number; max: number; value: number }
@@ -31,8 +31,8 @@ export interface RangeSliderReanimatedProps {
   rangeValue?: number
   single?: boolean
   editable?: boolean
-  minThumb?: string
-  maxThumb?: string
+  minThumb?: ImageType
+  maxThumb?: ImageType
   sliderId?: string | null
   showMinValue?: boolean
   showMaxValue?: boolean
@@ -74,7 +74,7 @@ export const RangeSliderReanimated = forwardRef(
       single = true,
       editable = false,
       minThumb,
-      maxThumb = 'image_thumb_slider_gameplay',
+      maxThumb = 'image_thumb_slider_gameplay' as ImageType,
       sliderId = null,
       showMinValue = false,
       showMaxValue = false,
@@ -131,13 +131,13 @@ export const RangeSliderReanimated = forwardRef(
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
-    const updateSliderValues = (minPosition: number = 0, maxPosition: number = 0) => {
+    const updateSliderValues = (minPosition: number | null, maxPosition: number): void => {
       if (single) {
         const newSliderValue = maxPosition <= 0 ? min : maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
         _onValueChange && _onValueChange(newSliderValue)
         setSliderValue(newSliderValue)
       } else {
-        const sMinValue = minPosition <= 0 ? min : Math.round((min + Math.round(minPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
+        const sMinValue = (minPosition ?? min) <= 0 ? min : Math.round((min + Math.round((minPosition ?? min) / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
         const sMaxValue = maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
         const finalMin = sMinValue > sMaxValue ? sMaxValue : sMinValue > maxValue ? maxValue : sMinValue < min ? min : sMinValue
         const finalMax = sMaxValue < sMinValue ? sMinValue : sMaxValue < minValue ? minValue : sMaxValue > max ? max : sMaxValue
@@ -152,7 +152,7 @@ export const RangeSliderReanimated = forwardRef(
       }
     }
 
-    const updateSliderPositions = (value: number, minPosition = false) => {
+    const updateSliderPositions = (value: number, minPosition = false): void => {
       const numerator = isNoRangeAvailable ? max : value - min
       const denominator = (max - min) * step || 1
       const assumedPosition = Math.round(((numerator * sliderWidth) / denominator) * step)
@@ -188,14 +188,14 @@ export const RangeSliderReanimated = forwardRef(
         if (Math.round(translatedX) > Math.round(secondPosition.value) || firstPosition.value === secondPosition.value - SLIDER_OFFSET) return
         if (translatedX < 0) {
           firstPosition.value = 0
-          runOnJS(updateSliderValues)(0)
+          runOnJS(updateSliderValues)(0, secondPosition.value)
         } else if (translatedX >= secondPosition.value - SLIDER_OFFSET) {
           const newSliderPosition = secondPosition.value - SLIDER_OFFSET < 0 ? secondPosition.value : secondPosition.value - SLIDER_OFFSET
           firstPosition.value = newSliderPosition
-          runOnJS(updateSliderValues)(secondPosition.value)
+          runOnJS(updateSliderValues)(secondPosition.value, secondPosition.value)
         } else {
           firstPosition.value = translatedX
-          runOnJS(updateSliderValues)(translatedX)
+          runOnJS(updateSliderValues)(translatedX, secondPosition.value)
         }
       }
     })
@@ -214,14 +214,14 @@ export const RangeSliderReanimated = forwardRef(
         if (Math.round(translatedX) < Math.round(firstPosition.value) || secondPosition.value === firstPosition.value + SLIDER_OFFSET) return
         if (translatedX > sliderWidth) {
           secondPosition.value = sliderWidth
-          runOnJS(updateSliderValues)(undefined, sliderWidth)
+          runOnJS(updateSliderValues)(null, sliderWidth)
         } else if (translatedX <= firstPosition.value + SLIDER_OFFSET && !single) {
           const newSliderPosition = firstPosition.value + SLIDER_OFFSET > sliderWidth ? firstPosition.value : firstPosition.value + SLIDER_OFFSET
           secondPosition.value = single ? firstPosition.value : newSliderPosition
-          runOnJS(updateSliderValues)(undefined, firstPosition.value)
+          runOnJS(updateSliderValues)(null, firstPosition.value)
         } else {
           secondPosition.value = translatedX
-          runOnJS(updateSliderValues)(undefined, translatedX)
+          runOnJS(updateSliderValues)(null, translatedX)
         }
       }
     })
@@ -234,28 +234,28 @@ export const RangeSliderReanimated = forwardRef(
 
         if (translatedX > sliderWidth || sliderWidth - event.x < event.x - translatedX) {
           secondPosition.value = sliderWidth
-          runOnJS(updateSliderValues)(undefined, sliderWidth)
+          runOnJS(updateSliderValues)(null, sliderWidth)
         } else if (translatedX < 0 && !single) {
           firstPosition.value = 0
-          runOnJS(updateSliderValues)(0)
+          runOnJS(updateSliderValues)(0, secondPosition.value)
         } else if (translatedX < firstPosition.value && single) {
           secondPosition.value = firstPosition.value
-          runOnJS(updateSliderValues)(undefined, firstPosition.value)
+          runOnJS(updateSliderValues)(null, firstPosition.value)
         } else if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
           if (maxMinIntValue && translatedX > maxTranslation) {
             firstPosition.value = maxMinIntValue * positionStep
-            runOnJS(updateSliderValues)(maxMinIntValue * positionStep)
+            runOnJS(updateSliderValues)(maxMinIntValue * positionStep, secondPosition.value)
           } else {
             firstPosition.value = translatedX
-            runOnJS(updateSliderValues)(translatedX)
+            runOnJS(updateSliderValues)(translatedX, secondPosition.value)
           }
         } else {
           if (minMaxIntValue && translatedX < minTranslation) {
             secondPosition.value = minMaxIntValue * positionStep
-            runOnJS(updateSliderValues)(undefined, minMaxIntValue * positionStep)
+            runOnJS(updateSliderValues)(null, minMaxIntValue * positionStep)
           } else {
             secondPosition.value = translatedX
-            runOnJS(updateSliderValues)(undefined, translatedX)
+            runOnJS(updateSliderValues)(null, translatedX)
           }
         }
       },
@@ -268,10 +268,10 @@ export const RangeSliderReanimated = forwardRef(
         if ((translatedX >= 0 && translatedX <= sliderWidth && !single) || (translatedX >= firstPosition.value && translatedX <= sliderWidth && single)) {
           if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
             firstPosition.value = translatedX
-            runOnJS(updateSliderValues)(translatedX)
+            runOnJS(updateSliderValues)(translatedX, secondPosition.value)
           } else {
             secondPosition.value = translatedX
-            runOnJS(updateSliderValues)(undefined, translatedX)
+            runOnJS(updateSliderValues)(null, translatedX)
           }
         }
       }
@@ -354,29 +354,29 @@ export const RangeSliderReanimated = forwardRef(
     }))
 
     return (
-      <View style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
-        {sliderId === 'transfer-winnings' && <View style={styles.StackContainer}>
-          <View style={styles.CurrentStack}>
+      <CustomView style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
+        {sliderId === 'transfer-winnings' && <CustomView style={styles.StackContainer}>
+          <CustomView style={styles.CurrentStack}>
             <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.currentStack')}</CustomFastText>
             <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack)}</CustomFastText>
-          </View>
+          </CustomView>
           <CustomImage style={styles.ImageDoubleArrow} source={getImage('image_double_arrow')} />
-          <View style={styles.CurrentStack}>
+          <CustomView style={styles.CurrentStack}>
             <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
             <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
-          </View>
-        </View>}
+          </CustomView>
+        </CustomView>}
         <TouchableHighlight>
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
             <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
-                <View style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
+                <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }, customSliderStyle]} />
                 <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
               </>
               {(!single || showMinValue) && (
                 <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
                   <Animated.View style={[minPositionStyle, styles.Thumb]}>
-                    {!single && <CustomImage source={getImage(minThumb || maxThumb)} style={styles.ThumbImage} />}
+                    {!single && <CustomImage contentFit={'contain'} source={getImage(minThumb || maxThumb)} style={styles.ThumbImage} />}
                     {showMinValue && <Animated.View style={[styles.MinLabel, minLabelStyle]}>
                       <CustomTextInput
                         style={[styles.MinLabelText, single && styles.SingleText]}
@@ -392,7 +392,7 @@ export const RangeSliderReanimated = forwardRef(
               )}
               <PanGestureHandler onGestureEvent={maxPositionGestureHandler}>
                 <Animated.View style={[maxPositionStyle, styles.Thumb, isVertical && styles.VerticalThumb]}>
-                  <CustomImage source={getImage(maxThumb)} style={[styles.ThumbImage, isVertical && styles.RaiseThumb, customThumbStyle]} />
+                  <CustomImage source={getImage(maxThumb)} contentFit={'contain'} style={[styles.ThumbImage, isVertical && styles.RaiseThumb, customThumbStyle]} />
                   {showMaxValue && <Animated.View style={[styles.MaxLabel, maxLabelStyle, single && showMinValue && styles.SingleMaxLabel]}>
                     <CustomTextInput
                       style={[styles.MaxLabelText, single && styles.NormalText, labelTextStyle]}
@@ -408,14 +408,14 @@ export const RangeSliderReanimated = forwardRef(
             </Animated.View>
           </PanGestureHandler>
         </TouchableHighlight>
-        {sliderId === 'transfer-winnings' && <View style={styles.RangeValues}>
+        {sliderId === 'transfer-winnings' && <CustomView style={styles.RangeValues}>
           <CustomFastText style={styles.StackTextHeader}>₹{convertNumberToCommasKLC(min)}</CustomFastText>
           <CustomFastText style={styles.StackTextHeader}>₹{convertNumberToCommasKLC(max)}</CustomFastText>
-        </View>}
+        </CustomView>}
         {sliderId === 'default-buy-in' && <CustomText style={styles.SliderText}>{`You will be seated with ${sliderValue}${unit} of the table max buy-in`}</CustomText>}
         {sliderId === 'auto-top-up' && <CustomText style={styles.SliderText}>If your stack drops below <CustomText style={styles.MinimumValueText}>{minValue}{unit}</CustomText> of the table max buy-in, your stack will automatically be topped up to <CustomText style={styles.MaximumValueText}>{maxValue}{unit}</CustomText> of the table max buy-in</CustomText>}
         {sliderId === 'transfer-winnings' && <CustomText style={styles.TransferSliderText}>{`₹${convertNumberToCommasKLC(sliderValue)} chips will be removed from your current stack and will be credited to your wallet`}</CustomText>}
-      </View>
+      </CustomView>
     )
   }
 )

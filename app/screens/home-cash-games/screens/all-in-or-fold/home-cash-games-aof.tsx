@@ -1,11 +1,11 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, JSX, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameList, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader } from '@components'
 import { translate } from '@translate'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
 import { AOF_FILTERS, GAME_LIST_TYPE } from '@constants'
@@ -16,13 +16,7 @@ import { config } from '@config'
 import { CARD_HEIGHT } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesAofProps {
-  route: any
-}
-
-export const linearGradientPropsAof = {
-  colors: [colors.palette.redA80, colors.palette.blue04],
-  start: { x: 0, y: 0 },
-  end: { x: 1, y: 1 }
+  route: RouteParamsType
 }
 
 export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observer((props) => {
@@ -51,7 +45,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
 
   const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
-  const onRefresh = async () => {
+  const onRefresh = async (): Promise<void> => {
     setRefreshing(true)
     await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.All_IN_OR_FOLD, true)
     setRefreshing(false)
@@ -65,7 +59,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
     store.HomeCashGamesGroupsStore.setIsFilterModalVisible(false)
   }).current
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
@@ -83,14 +77,14 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       await delay(300)
       await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.All_IN_OR_FOLD, false)
       setFetchingData(false)
     })()
   }, [])
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
@@ -98,7 +92,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
     navigation.navigate('BrowserView', { uri: config.AOF_FAQ, showHeader: false })
   }).current
 
-  const getRightComponent = () => (
+  const getRightComponent = (): JSX.Element => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
       <IconHeader icon="header-question"

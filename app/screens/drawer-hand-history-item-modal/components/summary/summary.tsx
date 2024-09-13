@@ -1,4 +1,4 @@
-import { CustomFastText, CustomText, CustomTouchableOpacity, CustomView, DoubleDeckerCard, Icon, OverlapCardHolder } from '@components'
+import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, CustomView, DoubleDeckerCard, Icon, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
@@ -11,6 +11,7 @@ import { ScrollView } from 'react-native'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 import { makeStyles } from './summary.styles'
+import { getImage } from '@assets'
 
 const actionThemeColor = (action: string) => {
   switch (action) {
@@ -164,7 +165,7 @@ export const Summary = observer((props: SummaryProps) => {
   const store = useStores()
 
   const { sessionData, handData, miniGamesTypeId, tableId, containerStyle, isSummaryScreen = true } = props
-  const { bigBlind, handId, tableCards, tableRitCards, tableRit } = handData
+  const { bigBlind, handId, tableCards, tableRitCards, tableRit, isBombPot, doubleBoardCards, isDoubleBoard } = handData
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
 
@@ -184,43 +185,38 @@ export const Summary = observer((props: SummaryProps) => {
   const userHands = groupBy(summaryData, 'username')
   const ritUsers: Array<ObjectType> = []
 
-  if (tableRit) {
+  if (tableRit || isDoubleBoard) {
     Object.keys(userHands).forEach((userHand) => {
       const winLossRoundOne = parseFloat(userHands[userHand][0]?.winLoss) || 0
       const winLossRoundTwo = parseFloat(userHands[userHand][1]?.winLoss) || 0
 
       const pushed: ObjectType = {
         ...userHands[userHand][0],
-        winType: `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}`,
+        winType: userHands[userHand][0]?.winType ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}` : '',
         winLoss: (winLossRoundOne + winLossRoundTwo).toString()
       }
       ritUsers.push(pushed)
     })
   }
 
-  const summaryDataToRender = tableRit ? ritUsers : summaryData
+  const summaryDataToRender = (tableRit || isDoubleBoard) ? ritUsers : summaryData
 
   const renderItem = useCallback(({ item, index }) => {
     const lastItemIndex = summaryDataToRender.length - 1 === index
-    return tableRit
-      ? (
-        <HandRecord key={index} {...item} rit={true} lastItem={lastItemIndex} bigBlind={bigBlind} />
-      )
-      : (
-        <HandRecord key={index} {...item} bigBlind={bigBlind} lastItem={lastItemIndex} />
-      )
+    return <HandRecord key={index} {...item} bigBlind={bigBlind} lastItem={lastItemIndex} rit={tableRit} />
   }, [])
 
   const TopContainer = () => (
     <CustomView style={styles.SummaryCardHeader}>
-      <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.communityCards') : translate('handHistory.overview')}</CustomText>
+      <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.boardCards') : translate('handHistory.overview')}</CustomText>
       <OverlapCardHolder
-        cards={[tableCards, tableRitCards]}
+        cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
         style={styles.OverviewHeaderCard}
         cardHeight={30}
         cardWidth={20}
         cardOverlapLeftMargin={18}
         isBoardCard={true}
+        isDoubleBoard={doubleBoardCards.length}
       />
     </CustomView>
   )
@@ -229,9 +225,12 @@ export const Summary = observer((props: SummaryProps) => {
     <CustomView>
       <CustomView style={styles.TotalPotContainer}>
         <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
-        <CustomText style={styles.TotalPotValue}>
-          {convertNumberToCommasKLC(totalPotAmount, true, false)} ({PokerGameUtils.getFormattedGameBalance(totalPotAmount, bigBlind, true)})
-        </CustomText>
+        <CustomView style={styles.TotalPotValueContainer}>
+          {isBombPot ? <CustomImage source={getImage('bomb_pot_bomb_icon')} contentFit={'contain'} style={styles.BombPotIcon} /> : null}
+          <CustomText style={styles.TotalPotValue}>
+            {convertNumberToCommasKLC(totalPotAmount, true, false)} ({PokerGameUtils.getFormattedGameBalance(totalPotAmount, bigBlind, true)})
+          </CustomText>
+        </CustomView>
       </CustomView>
       {summaryDataToRender.map((item: any, index: number) => renderItem({ item, index }))}
     </CustomView>

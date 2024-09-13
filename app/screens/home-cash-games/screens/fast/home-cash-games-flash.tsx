@@ -1,11 +1,11 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, JSX, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameList, GenericErrorLottie, HeaderAddCashButton, ScreenHeader } from '@components'
 import { translate } from '@translate'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { delay, GameLobbyUtils, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
@@ -17,13 +17,7 @@ import {
 } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesFlashProps {
-  route: any
-}
-
-export const linearGradientPropsFlash = {
-  colors: [colors.palette.green2D, colors.palette.green2FC],
-  start: { x: 0, y: 0.5 },
-  end: { x: 1, y: 0.5 }
+  route: RouteParamsType
 }
 
 export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = observer((props) => {
@@ -48,19 +42,19 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
 
   const listBanners = store?.AppConfigStore?.cashGamesList
 
-  const onPress = useRef((item: ObjectType) => {
+  const onPress = useRef((item: CashGameGroupType) => {
     GameLobbyUtils.onCashItemPress(item, GAME_LIST_TYPE.ZOOM_GAME, '')
   }).current
 
   const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
-  const onRefresh = async () => {
+  const onRefresh = async (): Promise<void> => {
     setRefreshing(true)
     await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.ZOOM_GAME, true)
     setRefreshing(false)
   }
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
@@ -78,18 +72,18 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       await delay(300)
       await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.ZOOM_GAME, false)
       setFetchingData(false)
     })()
   }, [])
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
-  const getRightComponent = () => (
+  const getRightComponent = (): JSX.Element => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
     </View>

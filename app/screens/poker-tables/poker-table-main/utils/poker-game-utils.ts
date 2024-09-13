@@ -19,9 +19,10 @@ import { SnackbarData } from '../../../../models/toaster'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { GameState } from '../poker-table-main-state'
-import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
+import { BombPotDoubleBoardDescription, TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 import { ScreenBlockerType } from 'app/components/screen-blocker/screen-blocker.props.tsx'
 import { RefObject } from 'react'
+import { getImage } from '@assets'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -68,7 +69,15 @@ export enum InfoType {
   AOF = 'aof',
   TIME_BANK = 'timebank',
   CHIPS_OFFLOADING = 'offloadchips',
-  SPLASH_THE_POT = 'splash-the-pot'
+  SPLASH_THE_POT = 'splash-the-pot',
+  BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard'
+}
+
+interface NavigationParams {
+  disableAnimation: boolean
+  from: string
+  screen?: string
+  gameListType?: string
 }
 
 const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
@@ -120,6 +129,13 @@ const SplashThePotInfoMessages: TableInfoDescritptionInterface[] = [
   {
     image: images.image_splash_the_pot_rule_2,
     text: translate('pokerTable.splashThePotRule2')
+  }
+]
+
+const BombPotInfoMessages: TableInfoDescritptionInterface[] = [
+  {
+    image: getImage('bomb_pot_bomb_icon'),
+    TextComponent: BombPotDoubleBoardDescription
   }
 ]
 
@@ -180,7 +196,7 @@ export const PokerGameUtils = {
   },
 
   goBackFromTable: (gameState: GameState): void => {
-    const navigationParams: any = {
+    const navigationParams: NavigationParams = {
       disableAnimation: true,
       from: 'PokerTable'
     }
@@ -229,7 +245,7 @@ export const PokerGameUtils = {
 
   showMenuRewardsOFC: (gameState: GameState): boolean => (
     Device.isFull &&
-      StoreRef.store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
+      StoreRef.store?.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
       gameState?.coinType === COIN_TYPE.CASH
   ),
 
@@ -417,13 +433,20 @@ export const PokerGameUtils = {
       headerStyle = { backgroundColor: colors.palette.black111 } as ViewStyle
     } else if (infoType === InfoType.SPLASH_THE_POT) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-
       note = translate('pokerTable.splashThePotNote')
       description = SplashThePotInfoMessages
       header = translate('pokerTable.splashThePotHeader')
       imageRatio = 2
       imageWidth = 60
       imageHeight = 71.2
+      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
+    } else if (infoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+      description = BombPotInfoMessages
+      header = translate('pokerTable.bombPotHeader')
+      note = translate('pokerTable.bombPotNote')
+      imageWidth = 40
+      imageHeight = 40
       headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
     }
 

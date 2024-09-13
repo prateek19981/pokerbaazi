@@ -51,78 +51,81 @@ const LobbyFreeTabsNavigator = !Device.isFree
     )
   })
 
-export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) => {
-  const store = useStores()
-  const blockerRef = useRef(null)
+export const LobbyStackNavigatorFree = !Device.isFree
+  ? null
+  : observer((props) => {
+    const store = useStores()
+    const blockerRef = useRef(null)
 
-  const WelcomeTutorial = useMemo(() => {
-    if (store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow) {
-      return (
-        <LobbyFreeStack.Group>
-          <LobbyFreeStack.Screen name="WelcomeUser" getComponent={() => getScreen('WelcomeUser')} options={styles.mainScreenConfig} />
-          <LobbyFreeStack.Screen name="LoadingExperience" getComponent={() => getScreen('LoadingExperience')} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
-        </LobbyFreeStack.Group>
-      )
-    }
-    return null
-  }, [store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial, store.AuthStore.tutorialShow])
+    const WelcomeTutorial = useMemo(() => {
+      if (store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow) {
+        return (
+          <LobbyFreeStack.Group>
+            <LobbyFreeStack.Screen name="WelcomeUser" getComponent={() => getScreen('WelcomeUser')} options={styles.mainScreenConfig} />
+            <LobbyFreeStack.Screen name="LoadingExperience" getComponent={() => getScreen('LoadingExperience')} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </LobbyFreeStack.Group>
+        )
+      }
+      return null
+    }, [store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial, store.AuthStore.tutorialShow])
 
-  useEffect(() => {
-    if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
-      blockerRef.current?.show('Initializing...')
-    } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
-      setTimeout(blockerRef.current?.hide, 200)
-    }
-  }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
+    useEffect(() => {
+      if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+        blockerRef.current?.show('Initializing...')
+      } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
+        setTimeout(blockerRef.current?.hide, 200)
+      }
+    }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
 
-  return (
-    <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
-      <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-        {WelcomeTutorial}
-        <LobbyFreeStack.Screen name="LobbyNavigator" component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
-        <LobbyFreeStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeFreerollGames" getComponent={() => getScreen('HomeFreerollGames')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="DrawerUpdateUserAvatar" component={Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
-        <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />
-        <LobbyFreeStack.Screen name="HomeTourneySatelliteExplanation" component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="AppSettingsTheme" component={Screens.AppSettingsTheme} options={styles.baseModalConfig} />
-        <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
+    return (
+      <>
+        <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+        <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+          {WelcomeTutorial}
+          <LobbyFreeStack.Screen name="LobbyNavigator" component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGamesBombPot" component={Screens.HomeCashGamesBombPot} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
+          <LobbyFreeStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeFreerollGames" getComponent={() => getScreen('HomeFreerollGames')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="DrawerUpdateUserAvatar" component={Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
+          <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />
+          <LobbyFreeStack.Screen name="HomeTourneySatelliteExplanation" component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="AppSettingsTheme" component={Screens.AppSettingsTheme} options={styles.baseModalConfig} />
+          <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
+          <LobbyFreeStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
 
-        { /** Poker TV */ }
-        <LobbyFreeStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="PokerTvVideoDetails" getComponent={() => getScreen('PokerTvVideoDetails')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="PokerTvSeriesDetails" getComponent={() => getScreen('PokerTvSeriesDetails')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
+          { /** Poker TV */ }
+          <LobbyFreeStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvVideoDetails" getComponent={() => getScreen('PokerTvVideoDetails')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvSeriesDetails" getComponent={() => getScreen('PokerTvSeriesDetails')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
 
-      </LobbyFreeStack.Navigator>
-      <ActiveTableBadge />
-      <AppBlockModal />
-      <BannerModal />
-      <UsernameUpdateModal />
-      <UsernameUpdateConfirmationModal />
-      <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
-      <OGEAuthorization />
-      <Screens.PokerSetTables />
-      <VideoHome />
-    </>
-  )
-})
+        </LobbyFreeStack.Navigator>
+        <ActiveTableBadge />
+        <AppBlockModal />
+        <BannerModal />
+        <UsernameUpdateModal />
+        <UsernameUpdateConfirmationModal />
+        <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
+        <OGEAuthorization />
+        <Screens.PokerSetTables />
+        <VideoHome />
+      </>
+    )
+  })

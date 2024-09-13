@@ -4,11 +4,10 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
-import { Icon } from '../../../icon'
 
 import { makeStyles } from './cash-game-table-list-item.styles'
 
@@ -23,9 +22,11 @@ export interface GameTableListItemProps {
   minBuyIn: number
   currentPlayersCount: number
   tableId?: number
+  isBombPot?: boolean
+  isFixedBombPot?: boolean
 }
 
-const GameTag = (props:any) => {
+const GameTag = (props: any) => {
   const { styles, isDark, isTurbo = false, maxPlayersCount = 2 } = props
 
   let showCustomTag = false
@@ -38,18 +39,12 @@ const GameTag = (props:any) => {
     imageTag = isDark ? 'image_heads_up_tag_dark' : 'image_heads_up_tag_light'
   }
 
-  return showCustomTag ? (
-    <View style={styles.TurboContainer}>
-      <CustomImage contentFit={'contain'} source={images[imageTag]} width={77} height={22}/>
-    </View>
-  ) : null
-}
-
-const GameTagBg = (props:any) => {
-  const { styles, isTurbo = false } = props
-
-  return isTurbo
-    ? <CustomImage contentFit={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
+  return showCustomTag
+    ? (
+      <View style={styles.TurboContainer}>
+        <CustomImage contentFit={'contain'} source={images[imageTag]} width={77} height={22}/>
+      </View>
+    )
     : null
 }
 
@@ -71,16 +66,20 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
     isAnonymous = false,
     minBuyIn = 0,
     currentPlayersCount = 0,
-    tableId = 0
+    tableId = 0,
+    isBombPot = false,
+    isFixedBombPot = false
   } = props
 
   return (
     <CustomShadowedView style={styles.CardContainerWrapper}>
       <CustomTouchableOpacity onPress={onPress}>
         <View style={styles.CardContainer}>
-          {tableId && !Device.isRelease && showDebugInfo ? (
-            <CustomFastText style={styles.TestLabel}>{tableId}</CustomFastText>
-          ) : null}
+          {tableId && !Device.isRelease && showDebugInfo
+            ? (
+              <CustomFastText style={styles.TestLabel}>{tableId}</CustomFastText>
+            )
+            : null}
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
           <View style={styles.TableDetailsContainer}>
@@ -89,7 +88,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {runItTwice && (<CustomImage source={images.rit_icon} height={13} width={32}/>)}
+              {runItTwice && (<CustomImage source={getImage('rit_icon')} height={13} width={32}/>)}
             </View>
             <CustomFastText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomFastText>
           </View>
@@ -113,9 +112,14 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
             <CustomFastText style={styles.TableDetailsValues}>Players</CustomFastText>
           </View>
           <View style={styles.BottomTableDetailsContainer}>
-            <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
+            {isBombPot
+              ? <CustomImage resizeMode={'contain'} style={styles.BombPotIcon} source={getImage(isFixedBombPot ? 'bomb_pot_fixed' : 'bomb_pot_random')} />
+              : isTurbo
+                ? <CustomImage contentFit={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
+                : null
+            }
           </View>
-          <GameTagBg styles={styles} isTurbo={isTurbo} />
+
         </View>
       </CustomTouchableOpacity>
     </CustomShadowedView>

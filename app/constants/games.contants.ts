@@ -116,6 +116,7 @@ export enum GAME_LIST_TYPE {
   ZOOM_GAME = 'Zoom',
   All_IN_OR_FOLD = 'Allinfold',
   SUPER_HOLDEM = 'superHoldem',
+  BOMB_POT = 'bombPot',
   RECENTLY_PLAYED = 'recentlyPlayed',
 }
 

@@ -42,6 +42,7 @@ export const sounds = {
   splashMegaLottie: { file: 'splash_sound_mega_lottie.mp3', title: 'Mega Splash L', icon: '', count: 1 },
   splashNormalWinner: { file: 'splash_sound_normal_winner.mp3', title: 'Splash W', icon: '', count: 1 },
   splashMegaWinner: { file: 'splash_sound_mega_winner.mp3', title: 'Mega Splash W', icon: '', count: 1 },
+  bombPot: { file: 'bomb_pot.mp3', title: 'Bomb Pot', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds
@@ -108,11 +109,11 @@ class Sound {
     return this.adapters[0]
   }
 
-  async pause() {
+  pause() {
     return new Promise((resolve: FunctionType) => this.adapters[0].pause(resolve))
   }
 
-  async getProgress() {
+  getProgress() {
     return new Promise((resolve: FunctionType) => this.adapters[0].getCurrentTime(resolve))
   }
 

@@ -6,7 +6,7 @@ export interface PokerModalHandStrengthProps {
 }
 
 export interface PokerModalHandStrengthRef {
-  show: (handStrength: string, seatId: number) => void
+  show: (handStrength: string[]) => void
   hide: () => void
   reset: () => void
 }

@@ -35,6 +35,7 @@ import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/f
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { StatsUsersInterface } from './index'
+import { DeckType } from '@assets'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -1214,8 +1215,8 @@ export type TableLbConfigType = {
 export interface CurrentTheme {
   backgroundType: string
   deskType: string
-  frontCardType: string
-  backCardType: string
+  frontCardType: DeckType
+  backCardType: DeckType
 }
 
 const pokerTableViews = (self) => ({

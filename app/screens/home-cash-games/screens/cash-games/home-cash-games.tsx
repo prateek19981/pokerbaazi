@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, JSX, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -19,7 +19,7 @@ import {
 } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesProps {
-  route: any
+  route: RouteParamsType
 }
 
 const customProps = {
@@ -58,7 +58,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const { isFailed, cashGameList, filterDetails: cashFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
-  const gameListType = route?.params?.gameListType || GAME_LIST_TYPE.CASH_GAME
+  const gameListType = (route?.params?.gameListType || GAME_LIST_TYPE.CASH_GAME) as GAME_LIST_TYPE
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
@@ -73,9 +73,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const { isCashGameFeaturesEnabled } = store.AppStaticConfigStore
   const estimatedItemSize = isCashGameFeaturesEnabled ? CARD_HEIGHT_WITH_FOOTER : CARD_HEIGHT
 
-  const listBanners = isCashGames
-    ? store?.AppConfigStore?.cashGamesList
-    : store?.AppConfigStore?.freeRollList
+  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
 
   const funBanners = store?.AppConfigStore?.homeBanners.homeFunFormats
 
@@ -85,7 +83,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onLongPress = useRef(GameLobbyUtils.onCashItemLongPress).current
 
-  const onRefresh = async () => {
+  const onRefresh = async (): Promise<void> => {
     setRefreshing(true)
     await GameLobbyUtils.fetchCashListing(gameListType, true)
     setRefreshing(false)
@@ -99,7 +97,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     store.HomeCashGamesGroupsStore.setIsFilterModalVisible(false)
   }).current
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }
 
@@ -110,7 +108,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [isFocused, isDark])
 
-  useEffect(() => {
+  useEffect((): void => {
     if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
       navigation.setParams({ from: null } as never)
     }
@@ -118,7 +116,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (isFocused) {
-      (async () => {
+      (async (): Promise<void> => {
         await delay(200)
         await GameLobbyUtils.fetchCashListing(gameListType, false)
         setFetchingData(false)
@@ -132,11 +130,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [route?.params])
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
-  const renderPopover = () => (
+  const renderPopover = (): JSX.Element => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity
@@ -154,7 +152,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  const getRightComponent = () => (
+  const getRightComponent = (): JSX.Element => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
       <Tooltip
@@ -170,7 +168,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         <IconHeader icon="header-more"
           color={colors.palette.white}
           size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}/>
+          style={[styles.TableRoundButton, styles.IconMore]}
+        />
       </Tooltip>
     </View>
   )

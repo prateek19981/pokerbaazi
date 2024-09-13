@@ -486,7 +486,7 @@
     "leaveSeatInfoNoteSwitch": "Your hand will be folded and you will be removed from the table on your turn",
     "straddleInfoHeader": "What is Straddle?",
     "straddleInfoMessage": "Straddle in poker is an extra bet that is placed before the cards are dealt.\n\nThe straddle bet is equal to 2x the big blind (BB)",
-    "exitTableInfoMessage": "Are you sure you want to exit?",
+    "exitTableInfoMessage": "Are you sure you want to exit table?",
     "noTableToShow": "This table is now closed",
     "topUpPending": "Top-up will be done before the next hand starts",
     "topUpMaxBuyIn": "Your stack is already more than the maximum buy-in allowed",
@@ -534,7 +534,7 @@
     "currentChips": "Current chip-stack",
     "postBlinds": "Play Next Game",
     "postBlindsChecked": " ",
-    "postBlindsUnchecked": "Waiting for blinds",
+    "postBlindsUnchecked": "You will be dealt cards at big blind position",
     "antiBankingHeader": "What is Anti-banking?",
     "antiBankingInfo": "If you leave the seat and Buyin again within the anti-banking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
     "unfairPolicyHeader": "Unfair gameplay policies",
@@ -554,7 +554,7 @@
     "aofRule2": "If its less, we will automatically top it up from your cash balance",
     "aofRule3": "If its more, extra chips will be automatically credited to your cash balance",
     "aofRule4": "If you want to manually offload some chips then go to 'Offload Chips' option in the menu",
-    "timeBankHeader": "Experience improved gaming session with faster pre-flop decisions",
+    "timeBankHeader": "Opt Extra Time",
     "timeBankNote": "Post flop extra time will be auto-applied after your turn time",
     "stacksConverted": "Chips have been converted to Big Blinds. Change this by long pressing your avatar",
     "bbcRunMeterHeader": "Run Meter",
@@ -567,7 +567,11 @@
     "splashThePotNote": "Hands to be ‘Splashed’ and the splash rewards are selected using our Random Number Generator (RNG).",
     "splashThePotHeader": "Introducing Splash the Pot",
     "splashThePotRule1": "Splash the Pot is a unique game feature that drops money directly onto your cash game table!",
-    "splashThePotRule2": "Random hands across all Cash Games stakes are selected and the Pots are boosted at the start of the hand with real money, in real-time! Splashes can go up to a whopping 1000BB."
+    "splashThePotRule2": "Random hands across all Cash Games stakes are selected and the Pots are boosted at the start of the hand with real money, in real-time! Splashes can go up to a whopping 1000BB.",
+    "bombPotHeader": "Bomb Pot & Double Board",
+    "bombPotRule1": "In a bomb pot, all players post a mandatory ante to create the initial pot, and action begins at the flop.",
+    "bombPotRule2": "In a bomb pot, two boards are dealt simultaneously, and players must use their hole cards to play on both boards at the same time.",
+    "bombPotNote": "For double boards, run it twice option is not available for players."
   },
 
   "privateTable": {
@@ -1468,7 +1472,7 @@
   "handHistory": {
     "winningsHighToLow": "Winnings (High to Low)",
     "selectInterval": "Select Interval",
-    "communityCards": "Community Cards",
+    "boardCards": "Board Cards",
     "overview": "Overview"
   }
 }

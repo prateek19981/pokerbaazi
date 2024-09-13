@@ -3,55 +3,56 @@ import { flow, types } from 'mobx-state-tree'
 import { Api, CleverTap, Logger } from '@services'
 import { Device, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload } from '@components'
+import { StoreRef } from '@models'
+
 import { withRootStore } from '../extensions'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : 'free'
 
-const getActiveBanners = (banners: DeeplinkNavigationDataType[]) => {
-  return banners.filter((banner) => {
+const getActiveBanners = (banners: DeeplinkNavigationDataType[]): DeeplinkNavigationDataType[] => banners.filter((banner) => {
 
-    try {
-      const bannerStartTime = banner.startTime
-      const bannerEndTime = banner.endTime
-      const bannerUsers = (banner.userIdList || banner.redirectionParams?.extraParams?.userIdList)?.split(',') || []
+  try {
+    const bannerStartTime = banner.startTime
+    const bannerEndTime = banner.endTime
+    const bannerUsers = (banner.userIdList || banner.redirectionParams?.extraParams?.userIdList)?.split(',') || []
 
-      const bannerMinVersion = banner.minVersion || banner.redirectionParams?.extraParams?.minVersion
-      const bannerMaxVersion = banner.maxVersion || banner.redirectionParams?.extraParams?.maxVersion
+    const bannerMinVersion = banner.minVersion || banner.redirectionParams?.extraParams?.minVersion
+    const bannerMaxVersion = banner.maxVersion || banner.redirectionParams?.extraParams?.maxVersion
 
-      if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion && !bannerUsers.length) return true
+    if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion && !bannerUsers.length) return true
 
-      // Checking is banner active using start and end time
-      const startTime = new Date(banner.startTime + " UTC+05:30").getTime()
-      const endTime = new Date(banner.endTime + " UTC+05:30").getTime()
-      const currentTime = Date.now()
+    // Checking is banner active using start and end time
+    const startTime = new Date(banner.startTime + ' UTC+05:30').getTime()
+    const endTime = new Date(banner.endTime + ' UTC+05:30').getTime()
+    const currentTime = Date.now()
 
-      const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
+    const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
 
-      // Checking is banner active using app min and max versions
-      const isBannerActiveForCurrentVersion = (
-        (!bannerMinVersion || isVersionGreaterThanCurrent(bannerMinVersion)) &&
+    // Checking is banner active using app min and max versions
+    const isBannerActiveForCurrentVersion = (
+      (!bannerMinVersion || isVersionGreaterThanCurrent(bannerMinVersion)) &&
         (!bannerMaxVersion || isVersionLessThanCurrent(bannerMaxVersion))
-      )
+    )
 
-      const isBannerActiveForUser = !bannerUsers.length || bannerUsers.includes(String(self.rootStore.AuthStore.userId))
+    const isBannerActiveForUser = !bannerUsers.length || bannerUsers.includes(String(StoreRef.store?.AuthStore.userId))
 
-      return isBannerActive && isBannerActiveForCurrentVersion && isBannerActiveForUser
-    } catch (error) {
-      Logger.error(`AppConfigStore::getActiveBanners - error: ${error}, banner: ${JSON.stringify(banner)}`, error)
-    }
-    return false
-  })
-}
+    return isBannerActive && isBannerActiveForCurrentVersion && isBannerActiveForUser
+  } catch (error) {
+    Logger.error(`AppConfigStore::getActiveBanners - error: ${error}, banner: ${JSON.stringify(banner)}`, error)
+  }
+  return false
+})
+
 const appStaticActions = (self: any) => ({
-  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppConfig(segmentKey)
-      const data: any = response.msg
+      const data: {[key: string]: DeeplinkNavigationDataType[]} = response.msg
 
       if (data) {
 
-        const validBanners = Object.values(data).find((item: any) => item.length)
+        const validBanners = Object.values(data).find((item: DeeplinkNavigationDataType[]) => item.length)
         if (!validBanners) {
           return
         }
@@ -65,6 +66,7 @@ const appStaticActions = (self: any) => ({
         if (data.cashGamesList) self.cashGamesList = getActiveBanners(data.cashGamesList)
         if (data.ofcGamesList) self.ofcGamesList = getActiveBanners(data.ofcGamesList)
         if (data.allinOrFoldList) self.allinOrFoldList = getActiveBanners(data.allinOrFoldList)
+        if (data.bombPotList) self.bombPotList = getActiveBanners(data.bombPotList)
         if (data.leaderboardTournamentList) self.leaderboardTournamentList = getActiveBanners(data.leaderboardTournamentList)
         if (data.leaderboardCashList) self.leaderboardCashList = getActiveBanners(data.leaderboardCashList)
         if (data.tinyCarousel) self.tinyCarousel = getActiveBanners(data.tinyCarousel)
@@ -86,7 +88,7 @@ const appStaticActions = (self: any) => ({
         if (data.appAllGamesFree) self.appAllGamesFree = getActiveBanners(data.appAllGamesFree)
         if (data.npsNativeScreen) self.npsNativeScreen = getActiveBanners(data.npsNativeScreen)
 
-        const homeBanners: any = {}
+        const homeBanners: { [key: string]: DeeplinkNavigationDataType[] } = {}
 
         homeBanners.homeLobbyBanners = getActiveBanners(data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || [])
         homeBanners.homePopularFormats = getActiveBanners(data.homePopularFormats || self.homeBanners.homePopularFormats || [])
@@ -116,7 +118,7 @@ const appStaticActions = (self: any) => ({
 
         Object.keys(homeBanners).forEach(bannerCategory => {
           homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
-          homeBanners[bannerCategory]?.forEach((banner: { imageUri: string }) => {
+          homeBanners[bannerCategory]?.forEach((banner: DeeplinkNavigationDataType) => {
             if (banner.imageUri) bannersToPreload.push(banner.imageUri)
           })
         })
@@ -159,7 +161,7 @@ const appStaticActions = (self: any) => ({
     }
   }),
 
-  fetchAllSegments: flow(function*() {
+  fetchAllSegments: flow(function *() {
     try {
       const response = yield Api.getUserDisplaySegments()
       self.displaySegments = response?.msg?.displaySegments || []
@@ -170,15 +172,15 @@ const appStaticActions = (self: any) => ({
     }
   }),
 
-  updateUserConfigSegment: (userSegment: string) => {
+  updateUserConfigSegment: (userSegment: string): void => {
     const configName = userSegment || DEFAULT_SEGMENT_KEY
     self.userConfigSegment = configName
     CleverTap.profileSet({ configName })
   },
 
-  updateUserBannerSegment: (userSegment: string) => {
+  updateUserBannerSegment: (userSegment: string): void => {
     self.userBannerSegment =  userSegment || DEFAULT_SEGMENT_KEY
-  },
+  }
 
 })
 
@@ -189,6 +191,7 @@ export const AppConfigData = {
   privateTablesList: [],
   cashGamesList: [],
   ofcGamesList: [],
+  bombPotList: [],
   allinOrFoldList: [],
   leaderboardTournamentList: [],
   leaderboardCashList: [],
@@ -222,7 +225,7 @@ export const AppConfigData = {
     homeUpcomingTournaments: [],
     homePrivateTable: [],
     homePokerShots: [],
-    homeHighlightFeature1: [],
+    homeHighlightFeature1: []
   },
   rafTestimonial: [],
   cashierBanners: [],
@@ -242,6 +245,7 @@ export const AppConfigModel = types
     privateTablesList: types.maybe(types.frozen()),
     cashGamesList: types.maybe(types.frozen()),
     ofcGamesList: types.maybe(types.frozen()),
+    bombPotList: types.maybe(types.frozen()),
     allinOrFoldList: types.maybe(types.frozen()),
     leaderboardTournamentList: types.maybe(types.frozen()),
     leaderboardCashList: types.maybe(types.frozen()),
@@ -263,10 +267,10 @@ export const AppConfigModel = types
     npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userConfigSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
-    userBannerSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
+    userBannerSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY)
   })
   .actions(appStaticActions)
   .extend(withRootStore)
   .volatile(() => ({
-    displaySegments: [],
+    displaySegments: []
   }))

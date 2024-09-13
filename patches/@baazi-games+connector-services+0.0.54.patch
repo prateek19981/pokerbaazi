@@ -1,0 +1,1210 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index d533376..c1494ac 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -39,6 +39,7 @@ import userTurn from './methods/game-table/table-user-turn'
+ import dealerCards from './methods/game-table/table-dealer-cards-details'
+ import holeCards from './methods/game-table/table-user-hole-cards-details'
+ import cumulativeWinnerInfo from './methods/game-table/table-game-cumulative-winner-info'
++import winnerInfo from './methods/game-table/table-game-winner-info'
+ import tableInit from './methods/game-table/table-init'
+ import zoomUserAction from './methods/game-table/table-zoom-user-action'
+ import playerInfo from './methods/game-table/table-player-info'
+@@ -68,6 +69,7 @@ import joinGameRequest from './methods/game-table/join-game-request'
+ import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
+ import splashThePot from './methods/game-table/splash-the-pot'
+ import megaSplash from './methods/game-table/mega-splash'
++import bombPot from './methods/game-table/table-bomb-pot'
+ import gameDynamicProperties from './methods/game-table/game-dynamic-properties'
+ import { roomManager } from './room-manager'
+ import { ACTION_ID } from './constants'
+@@ -445,6 +447,15 @@ interface UserList {
+   location: string
+ }
+ 
++interface TourneyStakeDetails {
++  tournamentLevel: number
++  blindLevelIncrementTime: number
++  smallBlind: number
++  bigBlind: number
++  ante: number
++  timeBank: number
++}
++
+ /**
+  * Class that handles a room in SfsConnector
+  * @property `room` any
+@@ -544,6 +555,7 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.RESERVE_SEAT]: reserveSeat,
+       [TABLE_EVENT.TAKE_SEAT]: takeSeat,
+       [TABLE_EVENT.LEAVE_SEAT]: leaveSeat,
++      [TABLE_EVENT.WINNER_INFO]: winnerInfo,
+       [TABLE_EVENT.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
+       [ZOOM_LOBBY_EVENT.TOP_UP_LOAD]: topUpLoad,
+       [TABLE_EVENT.TOP_UP_LOAD]: topUpLoad,
+@@ -563,6 +575,7 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.QUIT_TABLE]: tableQuit,
+       [TABLE_EVENT.THROW_OBJECT]: throwObject,
+       [TABLE_EVENT.POKER_ODDS]: tableGetWinningPercentage,
++      [TABLE_EVENT.POKER_ODDS_DOUBLE_BOARD]: tableGetWinningPercentage,
+       [TABLE_EVENT.DEALER_CHAT]: tableDealerChat,
+       [TABLE_EVENT.USER_BALANCE]: tableGameBalance,
+       [ZOOM_LOBBY_EVENT.PLAYER_STATUS]: zoomLobbyPlayerStatus,
+@@ -576,6 +589,7 @@ export class RoomHandler extends SfSBaseConnector {
+       [TABLE_EVENT.TRANSACTION_WINNINGS]: processTransactionWinnings,
+       [TABLE_EVENT.SPLASH_THE_POT]: splashThePot,
+       [TABLE_EVENT.MEGA_SPLASH]: megaSplash,
++      [TABLE_EVENT.BOMB_POT_INFO]: bombPot,
+       [TABLE_EVENT.GAME_DYNAMIC_PROPERTIES]: gameDynamicProperties,
+       [TOURNEY_LOBBY_EVENT.REGISTER]: registerTourney,
+       [TOURNEY_LOBBY_EVENT.USER_TOURNEY_STATUS]: getUserTourneyStatus,
+@@ -682,7 +696,7 @@ export class RoomHandler extends SfSBaseConnector {
+       } else if (evtParams.cmd === TOURNEY_LOBBY_EVENT.PRIZE_LIST) {
+         const { blindLevelStructureMap, blindLevelIncrementTime } = this.getSFSVariable(evtParams.room, 'TournamentLobbyRoomProperties')
+         // Todo: handle this at other place
+-        const gameTourneyStakeDetails = Object.values(blindLevelStructureMap).map(item => ({
++        const gameTourneyStakeDetails = Object.values(blindLevelStructureMap).map((item: TourneyStakeDetails) => ({
+           level: this.parseInt(item.tournamentLevel),
+           levelPeriod: this.parseInt(blindLevelIncrementTime),
+           smallBlind: this.parseInt(item.smallBlind),
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+index 327d93e..8dbe715 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+@@ -57,3 +57,56 @@ export interface GameMessageInterface {
+   countDown?: number
+   showLoader?: boolean
+ }
++
++export enum RoundName {
++  Ante = 'ANTE'
++}
++
++export enum EBombPotDoubleBoardKeys {
++  GAME_NAME = 'gameName',
++  LOBBY_ID = 'lobbyId',
++  COIN_TYPE_ID = 'coinTypeId',
++  SMALL_BLIND = 'smallBlind',
++  BIG_BLIND = 'bigBlind',
++  ANTE = 'ante',
++  IS_RIT = 'isRit',
++  IS_ANONYMOUD = 'isAnonymous',
++  IS_STRADDLE = 'isStraddle',
++  MINI_GAME_TYPE_ID = 'miniGameTypeId',
++  IS_DOUBLE_BOARD = 'isDoubleBoard',
++  BOMB_POT_INDUCES_DB = 'bombpotInducesDoubleBoard',
++  IS_BOMB_POT = 'isBombpot',
++  IS_FIXED_HAND_BOMB_POT = 'isFixedHandBombpot',
++  HANDS_IN_BOMB_POT = 'handsInBombpot',
++  BOMB_POT_MIN_ANTE = 'bombPotMinAnte',
++  BOMB_POT_MAX_ANTE = 'bombPotMaxAnte',
++  BOMB_POT_FIXED_CURRENT_HAND_COUNT = 'bombPotFixedCurrentHandCount'
++}
++
++// Below keys should be present in EBombPotDoubleBoardKeys
++export interface INGEGameConfig {
++  // Fixed in roomProperties
++  gameName?: string
++  lobbyId?: number
++  coinTypeId?: number
++  isRit?: boolean
++  isAnonymous?: boolean
++  isStraddle?: boolean
++  miniGameTypeId?: number
++  isDoubleBoard?: boolean
++  isBombpot?: boolean
++  isFixedHandBombpot?: boolean
++  bombpotInducesDoubleBoard?: boolean
++  handsInBombpot?: number
++  bombPotMinAnte?: number
++  bombPotMaxAnte?: number
++
++  // Changes in case of tournaments
++  smallBlind?: number
++  bigBlind?: number
++  ante?: number
++
++  // Dynamic - Should be reset after every hand
++  isCurrentHandBombPot?: boolean
++  bombPotFixedCurrentHandCount?: number
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/index.ts b/node_modules/@baazi-games/connector-services/connector-sfs/index.ts
+index 22a63a5..0603757 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/index.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/index.ts
+@@ -2,3 +2,5 @@ export * from './connector'
+ export * from './room-manager'
+ export * from './async-queue'
+ export * from './sfs-login-details'
++export * from './methods'
++export { EBombPotDoubleBoardKeys, INGEGameConfig, RoundName } from './constants'
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/index.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/index.ts
+new file mode 100644
+index 0000000..c988596
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/index.ts
+@@ -0,0 +1 @@
++export * from './table-pot-info'
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-bomb-pot.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-bomb-pot.ts
+new file mode 100644
+index 0000000..96e9744
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-bomb-pot.ts
+@@ -0,0 +1,47 @@
++import { RoomHandler } from '../../connector'
++import { TABLE_EVENT } from '../sfs-connector-methods'
++import { INGEGameConfig } from './../../constants'
++
++interface BombPot {
++  ante: number
++  isBombpotHand: boolean
++  totalHandCount: number
++  currentHandNumber: number
++  bombpotInducesDoubleBoard: boolean
++  timestamp?: number
++}
++
++/**
++ * processes the bomb pot response and fires relevant events to client
++ * @param this RoomHandler
++ * @param response BombPot
++ */
++async function processBombPot(this: RoomHandler, response: BombPot) {
++  if (response) {
++    const bombPotResponse = {
++      amount: this.parseString(response.ante || ''),
++      isBombPot: this.parseBool(response.isBombpotHand),
++      isDoubleBoard: this.parseBool(response.bombpotInducesDoubleBoard),
++      timestamp: response.timestamp
++    }
++
++    this.fireAnimationEvent('table-bomb-pot-show', bombPotResponse)
++
++    // Table Config
++    const ngeGameConfig: INGEGameConfig = {
++      isCurrentHandBombPot: response.isBombpotHand,
++      bombPotFixedCurrentHandCount: this.parseInt(response.currentHandNumber)
++    }
++    this.gameState.updateGameState('table-update-config', ngeGameConfig)
++    this.fireAnimationEvent('table-details-set-config', ngeGameConfig)
++  }
++}
++
++export default {
++  responseHandlers: [
++    {
++      triggerAction: TABLE_EVENT.BOMB_POT_INFO,
++      processMethod: processBombPot,
++    }
++  ]
++}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-dealer-cards-details.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-dealer-cards-details.ts
+index 865c6b6..dc53a10 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-dealer-cards-details.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-dealer-cards-details.ts
+@@ -32,23 +32,35 @@ function getRitCards(this:RoomHandler, cards: object) {
+  * @returns `{ openCards: Array<any>, timestamp: number, handStrength: string | null }`
+  */
+ function getOpenCardsInfo(this: RoomHandler, response: any) {
+-  const result = { openCards: [], timestamp: 0, handStrength: null }
++  const result = { openCards: [], timestamp: 0, handStrength: null, isDoubleBoard: false }
+ 
+   const nonRitCardsArr = Object.values(response?.dealerCards).flat()
++  const doubleBoardCardsArr = Object.values(response?.dealerCardsDoubleBoard ?? {}).flat()
+   const ritCards = getRitCards.call(this, response?.dealerCardsRit)
+   const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
++  const dealerDoubleBoardCards = getFormattedCards.call(this, doubleBoardCardsArr)
+ 
+-  if (nonRitCards) {
+-    result.openCards.push(...nonRitCards)
+-    const cardsString = result.openCards.join(',')
+-    if (nonRitCards.length === 5) {
+-      ritCards.forEach((ritCard) => {
+-        if (cardsString.includes(ritCard)) {
+-          result.openCards.push(null)
+-        } else {
+-          result.openCards.push(ritCard)
+-        }
+-      })
++  if (nonRitCards.length) {
++    if (dealerDoubleBoardCards.length) {
++      for (let i = 0; i < 5; i += 1) {
++        result.openCards.push(nonRitCards[i] ?? '')
++      }
++      for (let i = 0; i < 5; i += 1) {
++        result.openCards.push(dealerDoubleBoardCards[i] ?? '')
++      }
++      result.isDoubleBoard = true
++    } else {
++      result.openCards.push(...nonRitCards)
++      const cardsString = result.openCards.join(',')
++      if (nonRitCards.length === 5) {
++        ritCards.forEach((ritCard) => {
++          if (cardsString.includes(ritCard)) {
++            result.openCards.push(null)
++          } else {
++            result.openCards.push(ritCard)
++          }
++        })
++      }
+     }
+   }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-cumulative-winner-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-cumulative-winner-info.ts
+index 45c48fd..4992619 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-cumulative-winner-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-cumulative-winner-info.ts
+@@ -71,7 +71,8 @@ function getWinTypeInfo(this: SfsConnector, response: any) {
+     result.winTypeInfo.push({
+       seatId,
+       winType: this.parseString(winner.handStrength),
+-      winTypeRIT: this.parseString(winner.handStrengthRit)
++      winTypeRIT: this.parseString(winner.handStrengthRit),
++      winTypeDoubleBoard: this.parseString(winner.handStrengthDoubleBoard || '')
+     })
+   })
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-winner-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-winner-info.ts
+index fbd546d..da66f76 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-winner-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-winner-info.ts
+@@ -1,6 +1,14 @@
+ import ConnectorService from '../../../connector'
+ import { RoomHandler } from '../../connector'
+ import { TABLE_EVENT } from '../sfs-connector-methods'
++import { getFormattedCards } from '../../../utils'
++import { HAND_RANK } from '../../constants'
++
++const HAND_TYPE = {
++  NONE: 'NONE',
++  RIT: 'RIT',
++  DOUBLEBOARD: 'DOUBLEBOARD'
++}
+ 
+ /**
+  * returns the information about a user
+@@ -21,29 +29,43 @@ function getUserInfo(this: RoomHandler, username: string) {
+  * @param response any
+  * @returns `{ winnerInfo: Array<any>, timestamp: number, betChipsInfo: Array<any> }`
+  */
+-function getWinnerInfo(this: RoomHandler, response: any) {
+-  const result = { winnerInfo: [], timestamp: 0, betChipsInfo: [] }
++// function getWinnerInfo(this: RoomHandler, response: any) {
++//   const result = { winnerInfo: [], timestamp: 0, betChipsInfo: [] }
+ 
+-  const winnerUserList = response.winnerDataList[0].winnerDetails.winnerList
++//   const winnerUserList = response.winnerDataList[0].winnerDetails.winnerList
+ 
+-  winnerUserList.forEach(winner => {
+-    const { seatId, balance, userCards } = getUserInfo.call(this, this.parseString(winner.playerName))
++//   winnerUserList.forEach(winner => {
++//     const { seatId, balance, userCards } = getUserInfo.call(this, this.parseString(winner.playerName))
+ 
+-    result.betChipsInfo.push({ seatId, balance })
++//     result.betChipsInfo.push({ seatId, balance })
+ 
+-    result.winnerInfo.push({
+-      seatId,
+-      balance,
+-      userCards,
+-      winnerProfit: this.parseFloat(winner.actualWinAmount) > 0 ? this.parseFloat(winner.actualWinAmount) : 0,
+-      isWinTheButton: false,
+-      isSplashPotWinner: winner.isSplashPotWinner
+-    })
+-  })
++//     result.winnerInfo.push({
++//       seatId,
++//       balance,
++//       userCards,
++//       winnerProfit: this.parseFloat(winner.actualWinAmount) > 0 ? this.parseFloat(winner.actualWinAmount) : 0,
++//       isWinTheButton: false,
++//       isSplashPotWinner: winner.isSplashPotWinner
++//     })
++//   })
+ 
+-  result.timestamp = response.timestamp
+-  return result
++//   result.timestamp = response.timestamp
++//   return result
+ 
++// }
++
++/**
++ * returns the information about the main pot winner in the game
++ * @param response any
++ * @returns `CardType[]`
++ */
++function getUserCards(this: RoomHandler, response: any) {
++  const winnerUser = response.winnerDataList[0].winnerDetails.winnerList[0]
++  if (winnerUser) {
++    const userCards = getFormattedCards.call(this, winnerUser.userBestHand.userCards)
++    return userCards
++  }
++  return []
+ }
+ 
+ /**
+@@ -52,42 +74,59 @@ function getWinnerInfo(this: RoomHandler, response: any) {
+  */
+ async function processWinnerInfo(this: RoomHandler, response: any) {
+   try {
+-    const gameState: any = {}
+-    const collectChips: any = {}
+-    const stopSpinner: any = {}
+-    const hideState: any = {}
++    // const gameState: any = {}
++    // const collectChips: any = {}
++    // const stopSpinner: any = {}
++    // const hideState: any = {}
+ 
+-    const winnerInfo = getWinnerInfo.call(this, response)
+-    // const muckInfo = getMuckInfo.call(this, response)
++    // const winnerInfo = getWinnerInfo.call(this, response)
++    // // const muckInfo = getMuckInfo.call(this, response)
+ 
+-    gameState.currentBetAmount = 0
+-    gameState.timestamp = null
+-    gameState.isHandFinished = true
++    // gameState.currentBetAmount = 0
++    // gameState.timestamp = null
++    // gameState.isHandFinished = true
+ 
+-    hideState.gameHandId = this.parseInt(response.gameHandId)
+-    hideState.timestamp = null
++    // hideState.gameHandId = this.parseInt(response.gameHandId)
++    // hideState.timestamp = null
+ 
+-    collectChips.timestamp = response.timestamp
+-    stopSpinner.timestamp = response.timestamp
++    // collectChips.timestamp = response.timestamp
++    // stopSpinner.timestamp = response.timestamp
+ 
+-    // Data event
+-    this.gameState.setState(gameState)
+-    // Animation events
+-    this.fireAnimationEvent('table-player-action-hide', hideState)
+-    this.fireAnimationEvent('table-player-advance-action-hide', hideState)
++    // // Data event
++    // this.gameState.setState(gameState)
++    // // Animation events
++    // this.fireAnimationEvent('table-player-action-hide', hideState)
++    // this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+ 
+-    this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
+-    this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
++    // this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
++    // this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+ 
+-    this.fireAnimationEvent('table-player-balance', winnerInfo)
+-    this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+-    this.fireAnimationEvent('table-winner-show', winnerInfo)
++    // this.fireAnimationEvent('table-player-balance', winnerInfo)
++    // this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
++    // this.fireAnimationEvent('table-winner-show', winnerInfo)
+     //
+     // muckInfo.forEach(muckData => {
+     //   this.fireAnimationEvent('table-player-status', muckData)
+     // })
+     //
+-    this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
++    // this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
++
++    // not to process anything in any case other than double board
++    if (response.handType !== HAND_TYPE.DOUBLEBOARD) return
++
++    const winnerData = response.winnerDataList.find(winner => winner.potId === 0)
++    if (winnerData?.winnerDetails?.winnerList?.[0]?.userBestHand) {
++      const userBestHand = winnerData?.winnerDetails?.winnerList?.[0]?.userBestHand
++      const userCards = getUserCards.call(this, response)
++      const openCards = getFormattedCards.call(this, userBestHand.tableCards)
++      const result = {
++        userCards,
++        openCards,
++        isSecondBoard: response.doubleBoard,
++        winType: this.parseString(HAND_RANK[userBestHand.handRank])
++      }
++      this.fireAnimationEvent('table-open-cards-best-cards', result)
++    }
+   } catch (err) {
+     ConnectorService.Logger?.log('Error in winner', err)
+   }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-game-hand-history.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-game-hand-history.ts
+index 0eb53a5..461c871 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-game-hand-history.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-game-hand-history.ts
+@@ -289,6 +289,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
+     for (const hand of reverseHands) {
+       const communityCards = getFormattedCards.call(this, hand.communityCards)
+       const communityCardsRIT = (this.parseBool(hand.hasRit) && hand.communityRITCards) && getFormattedCards.call(this, hand.communityRITCards).slice(0, hand.communityRITCards.length)
++      const communityCardsDoubleBoard = (this.parseBool(hand.isDoubleBoard) && hand.communityCardsDoubleBoard) && getFormattedCards.call(this, hand.communityCardsDoubleBoard)
+ 
+       if (communityCardsRIT && communityCardsRIT.length < 5) {
+         communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
+@@ -318,7 +319,11 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
+         bigBlind,
+         smallBlind,
+         totalEVChop: getTotalEVChop.call(this, hand.playerDetailsData),
+-        splashDetails: getHandSplashDetails.call(this, hand.splashDetails || {})
++        splashDetails: getHandSplashDetails.call(this, hand.splashDetails || {}),
++        isBombPot: this.parseBool(hand.isBombpotHand),
++        ante: this.parseInt(hand.ante),
++        communityCardsDoubleBoard,
++        isDoubleBoard: this.parseBool(hand.isDoubleBoard),
+       })
+     }
+   }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-winning-percentage.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-winning-percentage.ts
+index d88bbe9..8fa284c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-winning-percentage.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-get-winning-percentage.ts
+@@ -6,9 +6,9 @@ import { TABLE_EVENT } from '../sfs-connector-methods'
+  * processes the information about the win percentage of the users and throws relevant events with formatted data
+  * @param response any
+  */
+-function processWinPercentage(this: RoomHandler, response: any) {
++function processEquities(this: RoomHandler, response: any) {
+   const equities: IEquites = {}
+-  const result = { equities, gameHandId: null, timestamp: 0 }
++  const result = { equities, isDoubleBoard: false, gameHandId: null, timestamp: 0 }
+ 
+   result.gameHandId = this.parseInt(response.gameHandId)
+   result.timestamp = response.timestamp
+@@ -37,6 +37,21 @@ function processWinPercentage(this: RoomHandler, response: any) {
+   })
+   reAdjustIsAhead(result.equities, maxEquity, isMultipleMaxEquity)
+ 
++  return result
++}
++
++/**
++ * processes the information about the win percentage of the users and throws relevant events with formatted data
++ * @param response any
++ */
++function processWinPercentage(this: RoomHandler, response: any) {
++  const result = processEquities.call(this, response)
++  this.fireAnimationEvent('table-win-percentage', result)
++}
++
++function processWinPercentageDoubleBoard(this: RoomHandler, response: any) {
++  const result = processEquities.call(this, response)
++  result.isDoubleBoard = true
+   this.fireAnimationEvent('table-win-percentage', result)
+ }
+ 
+@@ -46,5 +61,9 @@ export default {
+       triggerAction: TABLE_EVENT.POKER_ODDS,
+       processMethod: processWinPercentage,
+     },
++    {
++      triggerAction: TABLE_EVENT.POKER_ODDS_DOUBLE_BOARD,
++      processMethod: processWinPercentageDoubleBoard,
++    }
+   ],
+ }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-hand-strength.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-hand-strength.ts
+index ac6e184..53f2b11 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-hand-strength.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-hand-strength.ts
+@@ -20,11 +20,18 @@ function getHandRank(this: RoomHandler, handRank: string) {
+  * @returns `{ handStrength: null | string, timestamp: null | number }`
+  */
+ function getHandStrengthInfo(this: RoomHandler, response: any) {
+-  const result = { handStrength: null, timestamp: null }
++  const result = { handStrength: null, handStrengthDoubleBoard: null, timestamp: null }
++
+   if (response.userBestHand?.handRank) {
+     result.handStrength = getHandRank.call(this, response.userBestHand.handRank)
+-    result.timestamp = response.timestamp
+   }
++
++  if (response.userBestHandDoubleBoard?.handRank) {
++    result.handStrengthDoubleBoard = getHandRank.call(this, response.userBestHandDoubleBoard.handRank)
++  }
++
++  result.timestamp = response.timestamp
++
+   return result
+ }
+ 
+@@ -35,10 +42,16 @@ function getHandStrengthInfo(this: RoomHandler, response: any) {
+  * @returns `{ bestHandCards: Array<any>, timestamp: null | number }`
+  */
+ function getUserBestHandInfo(this: RoomHandler, response: any) {
+-  const result = { bestHandCards: [], timestamp: null }
++  const result = { bestHandCards: [], bestHandCardsDoubleBoard: [], timestamp: null }
++
+   if (response.userBestHand?.bestHandCards) {
+     result.bestHandCards = getFormattedCards.call(this, response.userBestHand?.bestHandCards)
+   }
++
++  if (response.userBestHandDoubleBoard?.bestHandCards) {
++    result.bestHandCardsDoubleBoard = getFormattedCards.call(this, response.userBestHandDoubleBoard?.bestHandCards)
++  }
++
+   return result
+ }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 71b0223..061e573 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -4,8 +4,9 @@ import { COIN_TYPE, GAME_ID, FLOP_STATE, GAME_TYPE, NUMBER_OF_CARDS, LOBBY_ID, T
+ import { ACTION_ID, HAND_RANK } from '../../constants'
+ import { sfsLoginDetails } from '../../sfs-login-details'
+ import { joinRoomQueue } from '../../async-queue'
+-import { getFormattedCards } from '../../../utils'
++import { getFormattedCards, getNGEGameConfig } from '../../../utils'
+ import ConnectorService from '../../../connector'
++import { INGEGameConfig } from '../../constants'
+ 
+ /**
+  * sends request to the server to initialize the table
+@@ -45,20 +46,31 @@ function getOpenCardsInfo(this: RoomHandler, params: any) {
+ 
+   if (params.gameInitResponseData) {
+     const nonRitCardsArr = Object.values(params.gameInitResponseData.dealerCards).flat()
++    const doubleBoardCardsArr = Object.values(params.gameInitResponseData.dealerCardsDoubleBoard ?? {}).flat()
+     const ritCards = getRitCards.call(this, params.gameInitResponseData.dealerCardsRit)
+     const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
++    const dealerBoardCards = getFormattedCards.call(this, doubleBoardCardsArr)
+ 
+     if (nonRitCards) {
+-      cards.push(...nonRitCards)
+-      const cardsString = cards.join(',')
+-      if (nonRitCards.length === 5) {
+-        ritCards.forEach((ritCard) => {
+-          if (cardsString.includes(ritCard)) {
+-            cards.push(null)
+-          } else {
+-            cards.push(ritCard)
+-          }
+-        })
++      if (dealerBoardCards.length) {
++        for (let i = 0; i < 5; i += 1) {
++          cards.push(nonRitCards[i] ?? '')
++        }
++        for (let i = 0; i < 5; i += 1) {
++          cards.push(dealerBoardCards[i] ?? '')
++        }
++      } else {
++        cards.push(...nonRitCards)
++        const cardsString = cards.join(',')
++        if (nonRitCards.length === 5) {
++          ritCards.forEach((ritCard) => {
++            if (cardsString.includes(ritCard)) {
++              cards.push(null)
++            } else {
++              cards.push(ritCard)
++            }
++          })
++        }
+       }
+     }
+   }
+@@ -464,6 +476,19 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
+   return result
+ }
+ 
++/**
++ * returns the split pots information of a hand in Double board table
++ * @param params any
++ * @returns `Array<any>`
++ */
++function getSplitPotsDoubleBoardInfo(this: RoomHandler, params: any) {
++  const result = []
++  if (params.potInfoResponseData?.potAmountListDoubleBoard) {
++    result.push(...params.potInfoResponseData.potAmountListDoubleBoard)
++  }
++  return result
++}
++
+ /**
+  * returns the split pots information of a hand in RIT table
+  * @param params any
+@@ -557,6 +582,12 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+   const isPrivateTable = this.roomProperties.lobbyId === LOBBY_ID.PRIVATE_TABLE
+   const isTourney = [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(this.roomProperties.lobbyId)
+   const isFreeRollTourney = this.roomProperties.lobbyId === LOBBY_ID.FREEROLL
++  const isBombPotEnabled = this.roomProperties.isBombpot
++  const isBombPotHandFixed = this.roomProperties.isFixedHandBombpot
++  const isDoubleBoardEnabled = this.roomProperties.isDoubleBoard
++  const bombPotFixedFrequency = this.roomProperties.handsInBombpot
++  const bombPotMinAnte = this.roomProperties.minAnte
++  const bombPotMaxAnte = this.roomProperties.maxAnte
+ 
+   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
+   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
+@@ -602,6 +633,12 @@ function getGameStateInfo(this: RoomHandler, params: any) {
+     gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn),
+     gameType: this.roomProperties.gameType,
+     showLbWinnerAnimation: !this.parseBool(params.potInfoResponseData?.splashPotDropAmount),
++    isBombPotEnabled,
++    isDoubleBoardEnabled,
++    isBombPotHandFixed,
++    bombPotFixedFrequency,
++    bombPotMinAnte,
++    bombPotMaxAnte
+   }
+ }
+ 
+@@ -624,6 +661,26 @@ function getSplashThePotInfo(this: RoomHandler, params: any) {
+   return result
+ }
+ 
++interface BombPot {
++ isCurrentHandBombPot: boolean
++ currentHandNumber: number
++}
++
++
++
++/**
++ *
++ * @param params any
++ * @returns `BombPot`
++ */
++function getBombPotInfo(this: RoomHandler, params: any): BombPot {
++  const result: BombPot = {
++    isCurrentHandBombPot: this.parseBool(params.bombpotResponseData?.isBombpotHand),
++    currentHandNumber: this.parseInt(params?.bombpotResponseData?.currentHandNumber || 0),
++  }
++  return result
++}
++
+ /**
+  * defines the structure of the splash data in the response
+  */
+@@ -666,6 +723,10 @@ function getHandStrengthInfo(this: RoomHandler, params: any) {
+     result.handStrength = this.parseString(HAND_RANK[params.playerInfoResponseData.userBestHand.handRank])
+   }
+ 
++  if (params.bombpotResponseData?.isBombpotHand && params.playerInfoResponseData?.userBestHandDoubleBoard) {
++    result.handStrengthDoubleBoard = this.parseString(HAND_RANK[params.playerInfoResponseData.userBestHandDoubleBoard.handRank])
++  }
++
+   result.timestamp = params.timestamp
+ 
+   return result
+@@ -682,6 +743,11 @@ function getUserBestHandInfo(this: RoomHandler, params: any) {
+   if (params.playerInfoResponseData?.userBestHand) {
+     result.bestHandCards = getFormattedCards.call(this, params.playerInfoResponseData.userBestHand?.bestHandCards)
+   }
++
++  if (params.bombpotResponseData?.isBombpotHand && params.playerInfoResponseData?.userBestHandDoubleBoard) {
++    result.bestHandCardsDoubleBoard = getFormattedCards.call(this, params.playerInfoResponseData.userBestHandDoubleBoard?.bestHandCards)
++  }
++
+   result.timestamp = params.timestamp
+ 
+   return result
+@@ -825,6 +891,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     const gameSpinner = getSpinnerInfo.call(this, params)
+     const gamePots = getSplitPotsInfo.call(this, params)
+     const gamePotsRit = getSplitPotsRitInfo.call(this, params)
++    const gamePotsDoubleBoard = getSplitPotsDoubleBoardInfo.call(this, params)
+     const userSeats = getUserSeatInfo.call(this, params)
+     const allUserNotes = getUserNotes.call(this, params)
+     const openCards = getOpenCardsInfo.call(this, params)
+@@ -846,6 +913,13 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     const splashThePotInfo: SplashThePot = getSplashThePotInfo.call(this, params)
+     const tourneyBreakData = getBreakData.call(this, params)
+ 
++    const ngeGameConfig: INGEGameConfig = getNGEGameConfig.call(this)
++    const bombPotInfo: BombPot = getBombPotInfo.call(this, params)
++    const tableConfig: INGEGameConfig = {
++      ...ngeGameConfig,
++      bombPotFixedCurrentHandCount: bombPotInfo.currentHandNumber,
++      isCurrentHandBombPot: bombPotInfo.isCurrentHandBombPot
++    }
+ 
+     const {
+       userSeated,
+@@ -885,6 +959,12 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       gameMinBuyIn,
+       isTutorial,
+       gameType,
++      isBombPotEnabled,
++      isDoubleBoardEnabled,
++      isBombPotHandFixed,
++      bombPotFixedFrequency,
++      bombPotMinAnte,
++      bombPotMaxAnte
+     } = getGameStateInfo.call(this, params)
+ 
+     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+@@ -909,6 +989,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     extraTime.preflopExtraTimeEnabled = extraTimeInfo?.preflopExtraTimeEnabled
+     extraTime.timestamp = null
+ 
++    gameState.ngeGameConfig = tableConfig
+     gameState.isGameStarted = userSeats.isGameStarted
+     gameState.userSeatId = userSeatId
+     gameState.dealSeatId = dealSeatId
+@@ -932,6 +1013,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     gameState.gameTotalPotAmount = gameTotalPotAmount
+     gameState.gamePots = gamePots
+     gameState.gamePotsRit = gamePotsRit
++    gameState.gamePotsDoubleBoard = gamePotsDoubleBoard
+     gameState.sitOutNextHand = sitOutNextHand
+     gameState.isAutoSitout = isAutoSitout
+     gameState.gameId = gameId
+@@ -954,6 +1036,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+ 
+     gameState.handStrength = handStrengthInfo
+     gameState.userBestHand = userBestHandInfo.bestHandCards
++    gameState.userBestHandDoubleBoard = userBestHandInfo.bestHandCardsDoubleBoard
+     gameState.isInit = isInit
+ 
+     gameState.gameLevel = gameLevel
+@@ -971,6 +1054,12 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+ 
+     gameState.gameSplashPotAmount = gameSplashPotAmount
+     gameState.gameIsMegaSplash = gameIsMegaSplash
++    gameState.gameIsBombPotEnabled = isBombPotEnabled
++    gameState.gameIsBombPotHandFixed = isBombPotHandFixed
++    gameState.gameBombPotFixedFrequency = bombPotFixedFrequency
++    gameState.gameBombPotMinAnte = bombPotMinAnte
++    gameState.gameBombPotMaxAnte = bombPotMaxAnte
++    gameState.gameIsDoubleBoardEnabled = isDoubleBoardEnabled
+     gameState.isSplashThePotEnabled = splashThePotInfo.isSplashThePotEnabled
+     gameState.splashPotMaxBbCount = splashThePotInfo.splashPotMaxBbCount
+ 
+@@ -1027,6 +1116,10 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
+     }
+ 
++    // Table Config
++    this.gameState.updateGameState('table-update-config', tableConfig)
++    this.fireAnimationEvent('table-details-set-config', tableConfig)
++
+     // splash the pot
+     if (gameState.isSplashThePotEnabled) {
+       this.fireAnimationEvent('table-splash-the-pot-show', splashThePotInfo)
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
+index bf7cb81..f9beb55 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
+@@ -1,14 +1,18 @@
+ import { RoomHandler } from '../../connector'
+ import { TABLE_EVENT } from '../sfs-connector-methods'
++import { RoundName } from '../../constants'
+ 
+ interface PotInfoResponse {
+   totalPotAmount: number
+   splashPotDropAmount: number
++  isBombpotHand: boolean
+   potAmountList: number[]
+   potAmountListRit: number[]
++  potAmountListDoubleBoard: number[]
+   isRoundEnd: boolean
+   gameHandId: number
+   timestamp: number
++  roundName: RoundName
+ }
+ 
+ interface RitMessage {
+@@ -16,32 +20,38 @@ interface RitMessage {
+   timestamp: number
+ }
+ 
+-interface GamePots {
++export interface GamePots {
+   gamePots: number[]
+   gamePotsRit: number[]
++  gamePotsDoubleBoard: number[]
+   timestamp: number
++  roundName: RoundName
+ }
+ 
+ /**
+  * returns the details of the different pots in the game
+  * @param this RoomHandler
+  * @param params PotInfoResponse
+- * @returns `{ gamePots: Array<any>, gamePotsRit: Array<any>, timestamp: number }`
++ * @returns `GamePots`
+  */
+-function getSplitPotsInfo(this: RoomHandler, params: PotInfoResponse) {
+-  const result = { gamePots: [], gamePotsRit: [], timestamp: 0 }
++function getSplitPotsInfo(this: RoomHandler, params: PotInfoResponse): GamePots {
++  const result: GamePots = { gamePots: [], gamePotsRit: [], gamePotsDoubleBoard: [], timestamp: 0, roundName: params.roundName }
+ 
+   if (params.potAmountList) {
+     result.gamePots = params.potAmountList
+   }
+ 
+-  if (params.potAmountListRit) {
++  if (params.potAmountListRit || params.potAmountListDoubleBoard) {
+     // result.gamePotsRit = params.potAmountListRit
+     result.gamePots.forEach((pot, index) => {
+       result.gamePots[index] = pot * 2
+     })
+   }
+ 
++  // if (params.potAmountListDoubleBoard) {
++  //   result.gamePotsDoubleBoard = params.potAmountListDoubleBoard
++  // }
++
+   result.timestamp = params.timestamp
+ 
+   return result
+@@ -76,6 +86,7 @@ async function processPotInfo(this: RoomHandler, params: PotInfoResponse) {
+   totalPot.gameSplashPotAmount = this.parseFloat(params.splashPotDropAmount)
+   totalPot.gameHandId = this.parseInt(params.gameHandId)
+   totalPot.isHandFinished = false
++  totalPot.isBombpot =  this.gameState.ngeGameConfig?.isCurrentHandBombPot
+ 
+   totalPot.timestamp = params.timestamp
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rabbit-run-cards.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rabbit-run-cards.ts
+index 42b8c39..7a0c254 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rabbit-run-cards.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rabbit-run-cards.ts
+@@ -3,13 +3,20 @@ import { RoomHandler } from '../../connector'
+ import { getFormattedCards } from '../../../utils'
+ 
+ function getOpenCardsInfo(this: RoomHandler, response: any) {
+-  const result = { openCards: [], timestamp: 0, handStrength: null, rabbitMessage: 'Running Rabbit' }
++  const result = { openCards: [], isDoubleBoard: false, timestamp: 0, handStrength: null, rabbitMessage: 'Running Rabbit' }
+ 
+   const rabbitCardsArr = Object.values(response.rabbitRunCards).flat()
++  const rabbitCardsDoubleBoardArr = Object.values(response.rabbitRunCardsDoubleBoard ?? {}).flat()
+   const rabbitCards = getFormattedCards.call(this, rabbitCardsArr)
++  const rabbitCardsDoubleBoard = getFormattedCards.call(this, rabbitCardsDoubleBoardArr)
+ 
+-  if (rabbitCards) {
+-    result.openCards = rabbitCards
++  if (rabbitCards.length) {
++    result.openCards.push(rabbitCards)
++  }
++
++  if (rabbitCardsDoubleBoard.length) {
++    result.openCards.push(rabbitCardsDoubleBoard)
++    result.isDoubleBoard = true
+   }
+ 
+   if (!this.roomProperties.isAnonymous && response.username) {
+@@ -22,11 +29,14 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
+ }
+ 
+ async function processRabbitRunRequest(this: RoomHandler, response: any) {
++  const isDoubleBoard =
++    this.gameState.ngeGameConfig?.isDoubleBoard ||
++    (this.gameState.ngeGameConfig?.isCurrentHandBombPot && this.gameState.ngeGameConfig?.bombpotInducesDoubleBoard)
+   if (response.rabbitRunCards) {
+     const openCardsInfo = getOpenCardsInfo.call(this, response)
+     this.fireAnimationEvent('table-rabbit-run', openCardsInfo)
+   } else {
+-    this.fireAnimationEvent('table-rabbit-show', {})
++    this.fireAnimationEvent('table-rabbit-show', { isDoubleBoard })
+   }
+ 
+   this.fireAnimationEvent('table-player-advance-action-hide', {})
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
+index abc6ae4..93f1339 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-reset.ts
+@@ -1,5 +1,6 @@
+ import { RoomHandler } from '../../connector'
+ import { TABLE_EVENT } from '../sfs-connector-methods'
++import { INGEGameConfig } from '@baazi-games/connector-services'
+ 
+ /**
+  * process and reset the data of the hand and throws relevant events
+@@ -21,6 +22,9 @@ async function processResetData(this:RoomHandler, params) {
+ 
+   // Data event
+   this.gameState.updateGameState('table-reset', result)
++  this.gameState.updateGameState('table-update-config', {
++    isCurrentHandBombPot: false
++  } as INGEGameConfig)
+ 
+   this.setSeatAnimShown(false)
+   // Animation events
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-action.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-action.ts
+index 91a4a47..5e4d47b 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-action.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-action.ts
+@@ -70,7 +70,7 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
+  * @returns `{ betChipsInfo: Array<any>, timestamp: number }`
+  */
+ function getBetChipsInfo(this: RoomHandler, params: any) {
+-  const result = { betChipsInfo: [], timestamp: 0 }
++  const result = { betChipsInfo: [], timestamp: 0, isAnte: String(params.caption) === 'Ante' }
+ 
+   const seatId = this.parseInt(params.seatId) - 1
+   const amount = this.parseFloat(params.betAmout)
+@@ -296,7 +296,10 @@ function processUserInuseCaption(this: RoomHandler, params: any) {
+ function processUserAnteCaption(this: RoomHandler, params: any) {
+   // To update user return chips
+   const betChips = getBetChipsInfo.call(this, params)
++  // Data events
++  this.gameState.updateGameState('table-bet-chips', betChips)
+   this.fireAnimationEvent('table-player-balance', betChips)
++  this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
+ }
+ 
+ const ACTION_TO_PERFORM = {
+@@ -310,8 +313,7 @@ const ACTION_TO_PERFORM = {
+   Straddle: processUserCallAction,
+   Inuse: processUserInuseCaption,
+   AutoBB: processUserCallAction,
+-  // ToDo: Uncomment below line after ante fixed from game engine
+-  // Ante: processUserAnteCaption
++  Ante: processUserAnteCaption
+ }
+ 
+ /**
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/index.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/index.ts
+new file mode 100644
+index 0000000..30b3caf
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/index.ts
+@@ -0,0 +1 @@
++export * from './game-table'
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+index 11a3856..32cfb7e 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+@@ -22,6 +22,7 @@ export enum TABLE_EVENT {
+   HAND_HISTORY = 'game.hand_history',
+   THROW_OBJECT = 'game.throw_object',
+   POKER_ODDS = 'game.poker_odds',
++  POKER_ODDS_DOUBLE_BOARD = 'game.poker_odds_doubleBoard',
+   DEALER_CHAT = 'game.dealer_chat',
+   USER_BALANCE = 'game.user_balance_info',
+   GAME_INIT = 'game.game_init',
+@@ -55,6 +56,7 @@ export enum TABLE_EVENT {
+   SPLASH_THE_POT = 'game.splash_the_pot',
+   MEGA_SPLASH = 'game.mega_splash',
+   GAME_DYNAMIC_PROPERTIES = 'game.game_dynamic_properties',
++  BOMB_POT_INFO = 'game.bombpot_info'
+ }
+ 
+ export enum ZOOM_LOBBY_EVENT {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts
+index f96d70f..47b97ba 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/blinds-up-message.ts
+@@ -1,6 +1,7 @@
+ import { RoomHandler } from '../../connector'
+ import { TOURNEY_EVENT } from '../sfs-connector-methods'
+ import { TOURNEY_MESSAGES } from '../../../constants'
++import { INGEGameConfig } from '../../constants'
+ 
+ /**
+  * processes the response of the table messages
+@@ -23,14 +24,20 @@ async function processTableMessage(this: RoomHandler, response: any) {
+     }
+   }
+ 
+-    gameMessage.gameTableMessagesDetails.message = `${response.smallBlind}/${response.bigBlind}${this.parseInt(response.ante) > 0 ? `, ${response.ante} (Ante)` : ''}`
+-    gameMessage.gameTableMessagesDetails.headerLabel = 'Blinds up'
+-    gameMessage.tableDetails.gameSmallBlind = response.smallBlind
+-    gameMessage.tableDetails.gameBigBlind = response.bigBlind
+-    gameMessage.tableDetails.anteAmount = response.ante
+-    this.gameState.setState(gameMessage.tableDetails)
+-    this.fireAnimationEvent('table-tourney-message-show', gameMessage)
+-    this.fireAnimationEvent('table-details-set-data', gameMessage.tableDetails)
++  const ngeGameConfig: INGEGameConfig = {
++    smallBlind: this.parseInt(response.smallBlind),
++    bigBlind: this.parseInt(response.bigBlind),
++    ante: this.parseInt(response.ante)
++  }
++
++  gameMessage.gameTableMessagesDetails.message = `${response.smallBlind}/${response.bigBlind}${this.parseInt(response.ante) > 0 ? `, ${response.ante} (Ante)` : ''}`
++  gameMessage.gameTableMessagesDetails.headerLabel = 'Blinds up'
++  gameMessage.tableDetails.gameSmallBlind = response.smallBlind
++  gameMessage.tableDetails.gameBigBlind = response.bigBlind
++  gameMessage.tableDetails.anteAmount = response.ante
++  this.gameState.setState(gameMessage.tableDetails)
++  this.fireAnimationEvent('table-tourney-message-show', gameMessage)
++  this.fireAnimationEvent('table-details-set-data', gameMessage.tableDetails)
+ 
+ }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/connector.ts b/node_modules/@baazi-games/connector-services/connector-ws/connector.ts
+index a378ce9..84ce955 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/connector.ts
+@@ -918,6 +918,7 @@ export class TableConnector extends BaseConnector {
+   setSeatAnimShown = (..._) => {}
+   rabbitRunCardsRequest = (..._) => {}
+   preflopExtraTimeRequest = (..._) => {}
++  gameEvChopAction = (..._) => {}
+ 
+   private readonly _lobbyConnector: LobbyConnector
+   private readonly _gameType: number
+diff --git a/node_modules/@baazi-games/connector-services/utils/gamestate.ts b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+index 29465f9..9cc5276 100644
+--- a/node_modules/@baazi-games/connector-services/utils/gamestate.ts
++++ b/node_modules/@baazi-games/connector-services/utils/gamestate.ts
+@@ -1,4 +1,5 @@
+ import ConnectorService from '../connector'
++import { INGEGameConfig } from '../connector-sfs'
+ 
+ export interface Notes {
+   color: string
+@@ -52,6 +53,18 @@ export class GameState {
+ 
+   gameSplashPotAmount: number = 0
+ 
++  gameIsBombPotEnabled: boolean = false
++
++  gameIsBombPotHandFixed: boolean = false
++
++  gameBombPotFixedFrequency: number = 0
++
++  gameBombPotMinAnte: number = 0
++
++  gameBombPotMaxAnte: number = 0
++
++  gameIsDoubleBoardEnabled: boolean = false
++
+   gameNumberOfSeats: number = 0
+ 
+   isTourney: boolean = false
+@@ -128,6 +141,8 @@ export class GameState {
+ 
+   gameHandId: any = null
+ 
++  coinType: number = null
++
+   /**
+    * Indicates the gameHandId of last hand stored on client.
+    * Only gets updated when client receives `game.reset` event.
+@@ -151,6 +166,10 @@ export class GameState {
+ 
+   isZoomGame: boolean = false
+ 
++  isSuperHoldem: boolean = false
++
++  isOFC: boolean = false
++
+   isJoinSimilarTableAllowed: boolean = false
+ 
+   maxTablesPerUser: number = 0
+@@ -173,6 +192,8 @@ export class GameState {
+ 
+   showLbWinnerAnimation: boolean = false
+ 
++  ngeGameConfig: INGEGameConfig = {}
++
+   get currentUser(): any {
+     return this.userSeats.find(user => this.userSeatId === user.seatId)
+   }
+@@ -294,6 +315,69 @@ export class GameState {
+           }
+         })
+       }
++    } else if (event === 'table-update-config') {
++      if (!params) {
++        return
++      }
++      const ngeGameConfig = params as INGEGameConfig
++
++      if (ngeGameConfig.gameName !== undefined) {
++        this.ngeGameConfig.gameName = ngeGameConfig.gameName
++      }
++      if (ngeGameConfig.lobbyId !== undefined) {
++        this.ngeGameConfig.lobbyId = ngeGameConfig.lobbyId
++      }
++      if (ngeGameConfig.coinTypeId !== undefined) {
++        this.ngeGameConfig.coinTypeId = ngeGameConfig.coinTypeId
++      }
++      if (ngeGameConfig.isRit !== undefined) {
++        this.ngeGameConfig.isRit = ngeGameConfig.isRit
++      }
++      if (ngeGameConfig.isStraddle !== undefined) {
++        this.ngeGameConfig.isStraddle = ngeGameConfig.isStraddle
++      }
++      if (ngeGameConfig.isAnonymous !== undefined) {
++        this.ngeGameConfig.isAnonymous = ngeGameConfig.isAnonymous
++      }
++      if (ngeGameConfig.miniGameTypeId !== undefined) {
++        this.ngeGameConfig.miniGameTypeId = ngeGameConfig.miniGameTypeId
++      }
++      if (ngeGameConfig.smallBlind !== undefined) {
++        this.ngeGameConfig.smallBlind = ngeGameConfig.smallBlind
++      }
++      if (ngeGameConfig.bigBlind !== undefined) {
++        this.ngeGameConfig.bigBlind = ngeGameConfig.bigBlind
++      }
++      if (ngeGameConfig.ante !== undefined) {
++        this.ngeGameConfig.ante = ngeGameConfig.ante
++      }
++      if (ngeGameConfig.isDoubleBoard !== undefined) {
++        this.ngeGameConfig.isDoubleBoard = ngeGameConfig.isDoubleBoard
++      }
++      if (ngeGameConfig.isBombpot !== undefined) {
++        this.ngeGameConfig.isBombpot = ngeGameConfig.isBombpot
++      }
++      if (ngeGameConfig.isCurrentHandBombPot !== undefined) {
++        this.ngeGameConfig.isCurrentHandBombPot = ngeGameConfig.isCurrentHandBombPot
++      }
++      if (ngeGameConfig.isFixedHandBombpot !== undefined) {
++        this.ngeGameConfig.isFixedHandBombpot = ngeGameConfig.isFixedHandBombpot
++      }
++      if (ngeGameConfig.bombpotInducesDoubleBoard !== undefined) {
++        this.ngeGameConfig.bombpotInducesDoubleBoard = ngeGameConfig.bombpotInducesDoubleBoard
++      }
++      if (ngeGameConfig.handsInBombpot !== undefined) {
++        this.ngeGameConfig.handsInBombpot = ngeGameConfig.handsInBombpot
++      }
++      if (ngeGameConfig.bombPotMinAnte !== undefined) {
++        this.ngeGameConfig.bombPotMinAnte = ngeGameConfig.bombPotMinAnte
++      }
++      if (ngeGameConfig.bombPotMaxAnte !== undefined) {
++        this.ngeGameConfig.bombPotMaxAnte = ngeGameConfig.bombPotMaxAnte
++      }
++      if (ngeGameConfig.bombPotFixedCurrentHandCount !== undefined) {
++        this.ngeGameConfig.bombPotFixedCurrentHandCount = ngeGameConfig.bombPotFixedCurrentHandCount
++      }
+     }
+   }
+ }
+diff --git a/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts b/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts
+new file mode 100644
+index 0000000..9831b19
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts
+@@ -0,0 +1,29 @@
++import { RoomHandler } from '../connector-sfs/connector'
++import { INGEGameConfig } from '../connector-sfs'
++
++/**
++ * Gets game config from room properties
++ * @param this RoomHandler
++ * @returns `INGEGameConfig`
++ */
++export function getNGEGameConfig(this: RoomHandler): INGEGameConfig {
++  const result: INGEGameConfig = {
++    gameName: '',
++    smallBlind: this.parseInt(this.roomProperties.smallBlind),
++    bigBlind: this.parseInt(this.roomProperties.bigBlind),
++    ante: this.parseInt(this.roomProperties.ante),
++    isRit: this.parseBool(this.roomProperties.isRit),
++    isAnonymous: this.parseBool(this.roomProperties.isAnonymous),
++    isStraddle: this.parseBool(this.roomProperties.isStraddle),
++    miniGameTypeId: this.parseInt(this.roomProperties.miniGameTypeId),
++    coinTypeId: this.parseInt(this.roomProperties.coinType),
++    isDoubleBoard: this.roomProperties.isDoubleBoard,
++    bombpotInducesDoubleBoard: this.parseBool(this.roomProperties.bombpotInducesDoubleBoard),
++    isBombpot: this.parseBool(this.roomProperties.isBombpot),
++    isFixedHandBombpot: this.parseBool(this.roomProperties.isFixedHandBombpot),
++    handsInBombpot: this.parseInt(this.roomProperties.handsInBombpot),
++    bombPotMinAnte: this.parseInt(this.roomProperties.minAnte),
++    bombPotMaxAnte: this.parseInt(this.roomProperties.maxAnte)
++  }
++  return result
++}
+diff --git a/node_modules/@baazi-games/connector-services/utils/index.ts b/node_modules/@baazi-games/connector-services/utils/index.ts
+index 6bdd2cb..436552e 100644
+--- a/node_modules/@baazi-games/connector-services/utils/index.ts
++++ b/node_modules/@baazi-games/connector-services/utils/index.ts
+@@ -12,5 +12,6 @@ export * from './convert-numbers-to-commas-klc'
+ export * from './gamestate'
+ export * from './gamestate-ofc'
+ export * from './group-by-amount-rank-clubbing'
++export * from './get-nge-game-config'
+ export * from './equity'
+ export * from './responsible-gaming-utils'

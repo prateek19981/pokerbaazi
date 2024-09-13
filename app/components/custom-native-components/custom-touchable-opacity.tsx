@@ -1,16 +1,16 @@
-import React, { ForwardedRef, forwardRef, useRef } from 'react'
-import { GestureResponderEvent, TouchableOpacity, TouchableOpacityProps, TouchableWithoutFeedback } from 'react-native'
+import React, { forwardRef, Ref, useRef } from 'react'
+import { GestureResponderEvent, StyleProp, TouchableOpacity, TouchableOpacityProps, TouchableWithoutFeedback, ViewStyle } from 'react-native'
 
 import { config } from '@config'
 
 export interface CustomTouchableOpacityProps extends TouchableOpacityProps {
   label?: string
   debounceDelay?: number
-  style?:any
+  style?: StyleProp<ViewStyle>
   withoutFeedback?: boolean
 }
 
-export const CustomTouchableOpacity = forwardRef((props:CustomTouchableOpacityProps, ref:ForwardedRef<TouchableOpacity>) => {
+export const CustomTouchableOpacity = forwardRef((props: CustomTouchableOpacityProps, ref: Ref<TouchableOpacity>) => {
 
   const {
     onPress,
@@ -25,7 +25,7 @@ export const CustomTouchableOpacity = forwardRef((props:CustomTouchableOpacityPr
   const onPressDebounce = (event: GestureResponderEvent) => {
     const buttonPressedTimestamp = Date.now()
     if (buttonPressedTimestamp > previousPressedTimestamp.current + debounceDelay) {
-      onPress(event)
+      onPress?.(event)
     }
     previousPressedTimestamp.current = buttonPressedTimestamp
   }

@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   Container: {
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     height: CARD_HEIGHT,
     backfaceVisibility: 'hidden',
     overflow: 'hidden',
-    position: 'absolute',
+    position: 'absolute'
   },
 
   Bezel: {
@@ -56,19 +56,29 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.orange20,
     backgroundColor: colors.transparent,
     borderRadius: 4,
-    borderWidth: 1.5 * Device.tableScale,
+    borderWidth: 1.5 * Device.tableScale
   },
+
+  CardDim: {
+    position: 'absolute',
+    backgroundColor: colors.palette.black50,
+    display: 'none'
+  } as ViewStyle,
+
+  ShowCardDim: {
+    display: 'flex'
+  } as ViewStyle,
 
   BorderStyle: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT + 1,
     backfaceVisibility: 'hidden',
     overflow: 'hidden',
-    position: 'absolute',
+    position: 'absolute'
   },
 
   Blackout: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00
   },
 
   ShowCardIcon: {
@@ -76,7 +86,7 @@ export const styles = StyleSheet.create({
     width: 16,
     alignSelf: 'flex-start',
     position: 'absolute',
-    opacity: 1,
+    opacity: 1
   },
 
   Highlight: {

@@ -1,4 +1,5 @@
 import { fonts } from '@theme'
+import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB_HEIGHT = 22) => StyleSheet.create({
@@ -28,37 +29,40 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
   VerticalThumb: {
     left: -THUMB_HEIGHT + 4
   } as ViewStyle,
+
   ThumbImage: {
     width: THUMB_WIDTH,
     height: THUMB_HEIGHT
   } as ImageStyle,
+
   RaiseThumb: {
     transform: [{ rotate: '90deg' }]
   } as ImageStyle,
   MinLabel: {
-    bottom: 20,
+    bottom: 25 * Device.tableScale,
     position: 'absolute',
     alignItems: 'center',
-    width: 70
+    width: 50 * Device.tableScale,
+    left: 10 * Device.tableScale
   } as ViewStyle,
   MinLabelText: {
     color: colors.palette.redF27,
     fontSize: 13
   } as TextStyle,
   SingleText: {
-    left: 5,
-    top: 48,
+    left: 5 * Device.tableScale,
+    top: 55,
     color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
   MaxLabel: {
-    top: 20,
+    top: 25 * Device.tableScale,
     position: 'absolute',
     alignItems: 'center',
-    width: 75,
-    right: -5
+    width: 55,
+    right: 5 * Device.tableScale
   } as ViewStyle,
   SingleMaxLabel: {
-    top: -17
+    top: -13
   } as ViewStyle,
   MaxLabelText: {
     color: colors.palette.green22,

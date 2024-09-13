@@ -1,0 +1,104 @@
+import { Device } from '@baazi-games/rn-utils-device'
+import { colors, fonts, pokerTableLightColors } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../screens/poker-tables/poker-modals/constants'
+
+export const styles = StyleSheet.create({
+  ParentContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  Container: {
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: Device.insetBottom || 16,
+    borderRadius: 16,
+    flex: 1,
+    backgroundColor: pokerTableLightColors.sideDrawerContentBackgroundColorV2,
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  ContentContainer: {
+    paddingBottom: 16
+  } as ViewStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    marginHorizontal: 16,
+    marginTop: 16
+  } as ViewStyle,
+
+  StatsHeader: {
+    textAlign: 'center',
+    color: pokerTableLightColors.sideDrawerHeaderTextColorV2,
+    fontSize: 18,
+    marginRight: 16,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  InfoContainerSeparator: {
+    borderBottomWidth: 0.8,
+    marginHorizontal: 20,
+    borderBottomColor: pokerTableLightColors.sideDrawerSeparatorColorV2
+  } as ViewStyle,
+
+  InfoContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    borderWidth: 2,
+    borderColor: colors.palette.transparent,
+    borderRadius: 16
+  } as ViewStyle,
+
+  BottomSheetHandleIndicatorStyle: {
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
+  BottomSheetBackgroundStyle: {
+    backgroundColor: pokerTableLightColors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL
+  } as ViewStyle,
+
+  FeatureIconContainer: {
+    borderRadius: 8,
+    backgroundColor: colors.palette.greyE8E7,
+    height: 50,
+    width: 50,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ImageStyle,
+
+  FeatureIcon: {
+    height: 32,
+    width: 32
+  } as ImageStyle,
+
+  FeatureContentContainer: {
+    flex: 1,
+    marginLeft: 12
+  } as ViewStyle,
+
+  FeatureContentMultipleContainer: {
+    marginBottom: 16
+  } as ViewStyle,
+
+  FeatureTitle: {
+    color: pokerTableLightColors.sideDrawerHeaderTextColorV2,
+    fontSize: 14,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  FeatureContent: {
+    color: pokerTableLightColors.sideDrawerSecondaryContentTextColorV2,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    marginTop: 6
+  } as TextStyle
+})

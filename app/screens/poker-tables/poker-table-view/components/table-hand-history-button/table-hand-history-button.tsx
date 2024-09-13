@@ -11,7 +11,7 @@ import { styles } from './table-hand-history-button.styles'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
 
 interface TableHandHistoryButtonProps {
-  sharedComponents : SharedComponentsRef
+  sharedComponents: SharedComponentsRef
   table: PokerTableType
 }
 
@@ -47,7 +47,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
   } else {
     return (
       <CustomTouchableOpacity testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory}>
-        <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+        <Icon name={'table-hand-history'} size={22} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )
   }

@@ -8,7 +8,7 @@ import Reanimated, {
   interpolate,
   SharedValue,
   useAnimatedStyle,
-  useSharedValue
+  useSharedValue,
 } from 'react-native-reanimated'
 
 import { animateTiming, AnimationConfig, Device, images, TOGGLE } from '@utils'
@@ -25,6 +25,7 @@ export { BlockCardStyle }
 export enum BlockCardSize {
   Large = 'ContainerLarge', // 50 x 70
   Larger = 'ContainerLarger', // 45 x 63
+  Medium = 'ContainerMedium', // 40 x 55
   Default = 'ContainerDefault', // 35 x 49
   Smaller = 'ContainerSmaller', // 30 x 42
   Small = 'ContainerSmall', // 25 x 35
@@ -48,6 +49,7 @@ export interface BlockCardRef {
   setFlip: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   setBezel: (value: boolean | typeof TOGGLE) => void
   pauseAnimation: () => void
+  dimCard: (value: boolean) => void
 }
 
 export interface BlockCardProps {
@@ -58,6 +60,12 @@ export interface BlockCardProps {
   style?: StyleProp<ViewStyle>
   isSecondBoard: boolean
   blocksNotInitialized: SharedValue<boolean>
+}
+
+export const getTranslateY = (size: string, isSecondBoard: boolean) => {
+  const height = styles[size].height
+  const openedY = -18 - height / 2
+  return openedY + (isSecondBoard ? height + 5 * Device.tableScale : 0)
 }
 
 export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<BlockCardRef>) => {
@@ -87,12 +95,9 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
   const deckFrontValueRef = useRef<DeckType>(deck as DeckType)
 
   const [showBezel, setShowBezel] = useState<boolean>(false)
+  const [cardDim, setCardDim] = useState<boolean>(false)
 
-  const translateY = useMemo(() => {
-    const height = styles[size].height
-    const openedY = -18 - height / 2
-    return openedY + (isSecondBoard ? height + 5 * Device.tableScale : 0)
-  }, [])
+  const translateY = useMemo(() => getTranslateY(size, isSecondBoard), [])
 
   const cardContainerStyle = useAnimatedStyle(() => {
     const translateX = positionX.value
@@ -197,6 +202,10 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
       setShowBezel(toValue)
     },
 
+    dimCard: (value: boolean) => {
+      setCardDim(value)
+    },
+
     pauseAnimation: () => {
       const sharedValueArray: Array<SharedValue<any> | false> = [positionX, visibilityProgress, flipProgress]
       sharedValueArray.forEach((sharedVal) => {
@@ -211,9 +220,14 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
     <Reanimated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
       <Reanimated.View style={[styles.CardSide, cardFlipStyle]}>
         <BlockCardImage ref={cardImageRef} style={[sizeStyle, styles.Backer]} source={getPokerDeckCardImage('classic', 'CB')} />
+        {cardDim
+          ? (
+            <Reanimated.View entering={FadeIn} style={[sizeStyle, styles.Backer, styles.CardDim]} />
+          )
+          : null}
         {showBezel
           ? (
-            <Reanimated.View entering={FadeIn} exiting={FadeOut} style={[sizeStyle, styles.Bezel]}>
+            <Reanimated.View entering={FadeIn} style={[styles.Bezel, sizeStyle]}>
               <CustomImage style={[sizeStyle, styles.Highlight]} source={images.image_highlight_overlay} contentFit="contain" />
             </Reanimated.View>
           )

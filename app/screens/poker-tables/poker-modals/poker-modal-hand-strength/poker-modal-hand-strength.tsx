@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useStat
 import { View } from 'react-native'
 
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { GameVariants, TOURNEY_TYPE, TOURNEY_TYPE_LABEL } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -20,7 +20,7 @@ export const HAND_STRENGTH = [
   { rank: 'Full House', color: colors.palette.green600 },
   { rank: 'Four of a Kind', color: colors.palette.green337 },
   { rank: 'Straight Flush', color: colors.palette.green2A },
-  { rank: 'Royal Flush', color: colors.palette.green2A },
+  { rank: 'Royal Flush', color: colors.palette.green2A }
 ]
 
 const DEFAULT_HAND_STRENGTH = {
@@ -34,47 +34,50 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
   const { table } = props
 
   const store = useStores()
-  const [isBarVisible, setIsBarVisible] = useState<boolean>(null)
+  const [isBarVisible, setIsBarVisible] = useState<boolean | null>(null)
   const [isRankModalVisible, setIsRankModalVisible] = useState<boolean>(false)
-  const [handStrength, setHandStrength] = useState(DEFAULT_HAND_STRENGTH)
+  const [handStrengths, setHandStrengths] = useState([DEFAULT_HAND_STRENGTH])
 
   const reset = useCallback(() => {
-    setHandStrength(DEFAULT_HAND_STRENGTH)
-  }, [handStrength])
+    setHandStrengths([DEFAULT_HAND_STRENGTH])
+  }, [handStrengths])
 
   const hide = useCallback(() => {
     setIsBarVisible(false)
     setIsRankModalVisible(false)
     reset()
-  }, [handStrength, isBarVisible])
+  }, [handStrengths, isBarVisible])
 
-  const show = useCallback((rank: string) => {
+  const show = useCallback((ranks: string[]) => {
     setIsBarVisible(true)
 
-    const rankIndex = HAND_STRENGTH.findIndex((handStrength) => {
-      return String(handStrength.rank).toLowerCase() === String(rank).toLowerCase()
+    const handStrengthsData: { handStrengthText: string; selectionPosition: number; barColors: { color: string }[] }[] = []
+    ranks.forEach((rank, index) => {
+      const rankIndex = HAND_STRENGTH.findIndex(hand => String(hand.rank).toLowerCase() === String(rank).toLowerCase())
+
+      if (rank && rankIndex >= 0) {
+        const handStrengthText = rankIndex >= 0
+          ? HAND_STRENGTH[rankIndex]?.rank
+          : handStrengths[0].handStrengthText
+        const selectionPosition = rankIndex >= 0
+          ? (9 - rankIndex - index) * 43.7 * Device.tableScale + (8 + (index * 4)) * Device.tableScale
+          : handStrengths[0].selectionPosition
+
+        const barColors: { color: string }[] = []
+        HAND_STRENGTH.forEach((_, index) => {
+          if (index <= rankIndex) {
+            barColors.push({ color: HAND_STRENGTH[index].color })
+          } else {
+            barColors.push({ color: colors.palette.grey557 })
+          }
+        })
+
+        handStrengthsData.push({ handStrengthText, selectionPosition, barColors })
+      }
     })
 
-    if (rank && rankIndex >= 0) {
-      const handStrengthText = rankIndex >= 0
-        ? HAND_STRENGTH[rankIndex]?.rank
-        : handStrength.handStrengthText
-      const selectionPosition = rankIndex >= 0
-        ? (9 - rankIndex) * 43.7 * Device.tableScale + 8 * Device.tableScale
-        : handStrength.selectionPosition
-
-      const barColors = []
-      HAND_STRENGTH.forEach((_, index) => {
-        if (index <= rankIndex) {
-          barColors.push({ color: HAND_STRENGTH[index].color })
-        } else {
-          barColors.push({ color: colors.palette.grey557 })
-        }
-      })
-
-      setHandStrength({ handStrengthText, selectionPosition, barColors })
-    }
-  }, [handStrength, isBarVisible])
+    setHandStrengths(handStrengthsData)
+  }, [handStrengths])
 
   const toggleRankModal = useCallback(() => {
     setIsRankModalVisible(!isRankModalVisible)
@@ -96,26 +99,37 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
   return (
     <>
       {isBarVisible
-        ? <CustomTouchableOpacity style={styles.Container} onPress={toggleRankModal}>
+        ? <CustomTouchableOpacity style={[styles.Container, handStrengths.length > 1 && styles.DoubleContainer]} onPress={toggleRankModal}>
+          {handStrengths.map((handStrength, handIndex) => <CustomView key={`${handStrength}-${handIndex}`} style={[styles.HandStrengthContainer, handStrength.handStrengthText ? styles.InnerContainer : null]}>
+            <CustomView testID="game-table-hand-strength-meter" style={styles.MeterContainer}>
+              {HAND_STRENGTH.map((hand, index) => (
+                <View key={`${hand}-${index}`} style={[styles.Bars, { backgroundColor: handStrength.barColors[index].color }]} />
+              ))}
+            </CustomView>
             {handStrength.handStrengthText
-              ? <View style={styles.HandStrengthTextContainer}>
-                  <CustomFastText style={styles.HandStrengthText}>{handStrength.handStrengthText}</CustomFastText>
-                </View>
+              ? <CustomView style={styles.HandStrengthTextContainer}>
+                <CustomFastText style={styles.HandStrengthText}>{handStrength.handStrengthText}</CustomFastText>
+              </CustomView>
               : null
             }
-            <View testID="game-table-hand-strength-meter" style={styles.MeterContainer}>
-              {HAND_STRENGTH.map((_, index) => (
-                <View key={index} style={[styles.Bars, { backgroundColor: handStrength.barColors[index].color }]} />
-              ))}
-            </View>
-          </CustomTouchableOpacity>
+          </CustomView>)}
+        </CustomTouchableOpacity>
         : null
       }
       {isRankModalVisible
         ? <CustomTouchableOpacity style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}>
-            <CustomImage source={images['image_hand_strength_meter']} style={styles.ModalContainer} />
-            <View style={[styles.Selection, { transform: [{ translateY: handStrength.selectionPosition }] }]} />
-          </CustomTouchableOpacity>
+          <CustomImage source={images.image_hand_strength_meter} style={styles.ModalContainer} />
+          {handStrengths.map((handStrength, index) => {
+            const boardText = handStrengths[0]?.handStrengthText === handStrengths[1]?.handStrengthText ? 'Board 1&2' : `Board ${index + 1}`
+            return <CustomView key={`${handStrength.handStrengthText}-${index}`} style={[styles.Selection, { zIndex: handStrength.selectionPosition, elevation: handStrength.selectionPosition, transform: [{ translateY: handStrength.selectionPosition }] }]}>
+              {handStrengths.length > 1 && <CustomView style={styles.Board}>
+                <CustomView style={styles.BoardLeft} />
+                <CustomFastText style={styles.BoardText}>{boardText}</CustomFastText>
+                <CustomView style={[styles.BoardLeft, styles.BoardRight]} />
+              </CustomView>}
+            </CustomView>
+          })}
+        </CustomTouchableOpacity>
         : null
       }
     </>

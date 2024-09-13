@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { JSX, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import  { FadeInUp, interpolate, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
@@ -13,7 +13,7 @@ import { getImage } from '@assets'
 import { styles } from './cash-game-list-leaderboard-item.styles'
 
 interface CashGameListLeaderboardItemProps {
-  cashGame?: ObjectType
+  cashGame?: CashGameGroupType
 }
 
 interface LeaderboardData {
@@ -32,9 +32,11 @@ interface LeaderboardData {
   leaderboardDate: string
   startDate: string
   endDate: string
+  isAfterStartTime: boolean
+  filterType: string
 }
 
-const LeaderboardMessageComponent = ({ leaderboardData } : { leaderboardData: LeaderboardData }) =>{
+const LeaderboardMessageComponent = ({ leaderboardData }: { leaderboardData: LeaderboardData }): JSX.Element => {
   const { prizePool, paidPlaces, promotionName,  userRank, userWinnings } = leaderboardData
 
   const titleText = useMemo(() => {
@@ -46,33 +48,35 @@ const LeaderboardMessageComponent = ({ leaderboardData } : { leaderboardData: Le
       case !!userRank : return 'Grind & get in the bubble!'
       default: return 'Play, Rank up, Win!'
     }
-  },[promotionName, userRank, paidPlaces])
+  }, [promotionName, userRank, paidPlaces])
 
   return (
     <View style={styles.LeaderboardDetailsContainer}>
       <CustomFastText style={styles.LeaderboardTitle}>{titleText}</CustomFastText>
       <View style={styles.PrizeContainer}>
         {
-          userWinnings ? (
-            <>
-              <CustomFastText style={styles.LeaderboardPrize}>Your Prize </CustomFastText>
-              <CustomFastText style={styles.LeaderboardPrizeHighlight}>{translate('common.rupee')}{userWinnings} </CustomFastText>
-            </>
-          ) : (
-            <>
-              <CustomFastText style={styles.LeaderboardPrize}>Prize Pool </CustomFastText>
-              <CustomFastText style={styles.LeaderboardPrizeHighlight}>{translate('common.rupee')}{prizePool} </CustomFastText>
-              <CustomFastText style={styles.LeaderboardPrize}>  Paid </CustomFastText>
-              <CustomFastText style={styles.LeaderboardPrizeHighlight}>{paidPlaces}</CustomFastText>
-            </>
-          )
+          userWinnings
+            ? (
+              <>
+                <CustomFastText style={styles.LeaderboardPrize}>Your Prize </CustomFastText>
+                <CustomFastText style={styles.LeaderboardPrizeHighlight}>{translate('common.rupee')}{userWinnings} </CustomFastText>
+              </>
+            )
+            : (
+              <>
+                <CustomFastText style={styles.LeaderboardPrize}>Prize Pool </CustomFastText>
+                <CustomFastText style={styles.LeaderboardPrizeHighlight}>{translate('common.rupee')}{prizePool} </CustomFastText>
+                <CustomFastText style={styles.LeaderboardPrize}>  Paid </CustomFastText>
+                <CustomFastText style={styles.LeaderboardPrizeHighlight}>{paidPlaces}</CustomFastText>
+              </>
+            )
         }
       </View>
     </View>
   )
 }
 
-const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: LeaderboardData }) => {
+const LeaderboardTimerComponent = ({ leaderboardData }: { leaderboardData: LeaderboardData }): JSX.Element => {
 
   const { startTime, endTime, intervalInMins } = leaderboardData
 
@@ -81,7 +85,7 @@ const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: Lead
   const animatedValue = useSharedValue(1)
 
   const intervalText = useMemo(() => {
-    const roundOffInterval = Math.ceil(intervalInMins/ 10) * 10
+    const roundOffInterval = Math.ceil(intervalInMins / 10) * 10
     if (roundOffInterval >= 120) {
       const minutes = roundOffInterval % 60
       const hours = Math.floor(roundOffInterval / 60)
@@ -94,23 +98,20 @@ const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: Lead
     ? ` Runs in every ${intervalText}`
     : ` ${transformDateTime(startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)} : ${transformDateTime(endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.HH_mm)}`
 
-
-  const animatedTimingStyle = useAnimatedStyle(() => {
-    return {
-      width: interpolate(animatedValue.value, [0, 1], [0, isIntervalVisible ? 100 + Math.max(intervalText.length - 7, 0) * 5 : 60] ),
-    }
-  },[isIntervalVisible])
+  const animatedTimingStyle = useAnimatedStyle(() => ({
+    width: interpolate(animatedValue.value, [0, 1], [0, isIntervalVisible ? 100 + Math.max(intervalText.length - 7, 0) * 5 : 60] )
+  }), [isIntervalVisible])
 
   const startAnimation = useRef((reverse = true) => {
-    if(!reverse) setIntervalVisible((value) => !value)
-    animatedValue.value = withDelay(reverse ? 2000 : 100, withTiming(reverse ? 0 : 1, { duration: 1000 },(finished) => {
+    if (!reverse) setIntervalVisible((value) => !value)
+    animatedValue.value = withDelay(reverse ? 2000 : 100, withTiming(reverse ? 0 : 1, { duration: 1000 }, (finished) => {
       finished && runOnJS(startAnimation)(!reverse)
     }))
   }).current
 
   useEffect(() => {
     startAnimation()
-    return () => {
+    return (): void => {
       animatedValue.value = 1
     }
   }, [])
@@ -123,18 +124,17 @@ const LeaderboardTimerComponent = ({ leaderboardData } : { leaderboardData: Lead
   )
 }
 
-
-export const CashGameListLeaderboardItem = (props: CashGameListLeaderboardItemProps) => {
+export const CashGameListLeaderboardItem = (props: CashGameListLeaderboardItemProps): JSX.Element | null => {
 
   const store = useStores()
   const navigation = useNavigation()
 
   const { cashGame } = props
-  const [leaderboardData, setLeaderboardData] = useState<any>(null)
+  const [leaderboardData, setLeaderboardData] = useState<LeaderboardData | null>(null)
 
   const onPress = useCallback(() => {
 
-    if(cashGame && leaderboardData) {
+    if (cashGame && leaderboardData) {
 
       const params  = {
         name: leaderboardData.promotionName,
@@ -157,7 +157,7 @@ export const CashGameListLeaderboardItem = (props: CashGameListLeaderboardItemPr
 
       navigation.navigate('LeaderboardInfo', params)
 
-      trackEventCleverTap(TRACK_EVENTS.LB_LOBBY_CLICKED, StoreRef.store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.LB_LOBBY_CLICKED, StoreRef.store?.AuthStore, {
         gameType: cashGame.gameType,
         listType: cashGame.listType,
         bigBlind: cashGame.bigBlind,
@@ -170,8 +170,8 @@ export const CashGameListLeaderboardItem = (props: CashGameListLeaderboardItemPr
   }, [cashGame, leaderboardData])
 
   useEffect(() => {
-    (async () => {
-      if(cashGame) {
+    (async (): Promise<void> => {
+      if (cashGame) {
         const isZoomGame = cashGame.lobbyId === LOBBY_ID.ZOOM_GAME
         const isAllInFold = cashGame.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
         const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
@@ -205,11 +205,13 @@ export const CashGameListLeaderboardItem = (props: CashGameListLeaderboardItemPr
                 : <CustomImage source={getImage( 'leaderboard_round')} style={styles.LeaderboardImage} resizeMode={'contain'} />
             }
             {
-              userRank && userRank !== 1 ? (
-                <CustomImageBackground source={getImage('hexagon_black')} style={styles.LeaderboardRankContainer} resizeMode={'contain'} >
-                  <CustomFastText style={styles.LeaderboardRank}>{userRank}</CustomFastText>
-                </CustomImageBackground>
-              ): null
+              userRank && userRank !== 1
+                ? (
+                  <CustomImageBackground source={getImage('hexagon_black')} style={styles.LeaderboardRankContainer} resizeMode={'contain'} >
+                    <CustomFastText style={styles.LeaderboardRank}>{userRank}</CustomFastText>
+                  </CustomImageBackground>
+                )
+                : null
             }
           </View>
           <LeaderboardMessageComponent leaderboardData={leaderboardData} />

@@ -1,14 +1,17 @@
+import { Alert, ImageStyle, Linking } from 'react-native'
+import { StackActions } from '@react-navigation/native'
+
 import { parseBool } from '@baazi-games/js-common-utils'
 import { Storage } from '@baazi-games/rn-utils-storage'
+
 import { BottomSheetDialogProps } from '@components'
+import { ChatBot, RNBranch } from '@services'
 import { config } from '@config'
 import { StoreRef } from '@models'
-import { StackActions } from '@react-navigation/native'
-import { ChatBot, RNBranch } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { GameLobbyUtils, RootNavigation } from '@utils'
-import { Alert, Linking } from 'react-native'
+
 import { GAME_LIST_TYPE } from '../constants/games.contants'
 
 import {
@@ -36,32 +39,28 @@ export const REDIRECTION_TYPE = {
   GAMELISTING: 'GAMELISTING',
   TOURNAMENT: 'TOURNAMENT',
   HAND_REPLAYER: 'HAND_REPLAYER',
-  EXIT: 'EXIT',
+  EXIT: 'EXIT'
 }
 
 const SCREEN_MAPPING = {
   MyCareerTab: 'PokerShots'
 }
 
-const isCustomAlert = (extraParams?: ExtraParamsType) => {
-  return parseBool(extraParams?.showCustomAlert || false) && extraParams?.header && extraParams?.message
-}
+const isCustomAlert = (extraParams?: ExtraParamsType): string | boolean | undefined => parseBool(extraParams?.showCustomAlert || false) && extraParams?.header && extraParams?.message
 
-const isDefaultAlert = (extraParams?: ExtraParamsType) => {
-  return parseBool(extraParams?.showAlert || false) && extraParams?.alertText
-}
+const isDefaultAlert = (extraParams?: ExtraParamsType): string | boolean | undefined => parseBool(extraParams?.showAlert || false) && extraParams?.alertText
 
-const isAlert = (item: DeeplinkNavigationDataType) => {
+const isAlert = (item: DeeplinkNavigationDataType): boolean => {
   if (item?.redirectionParams?.extraParams && isCustomAlert(item.redirectionParams.extraParams)) {
     const { header, message, imageUri = '', footerText = '', alertImageStyle } = item.redirectionParams.extraParams
     const imageSource = imageUri ? { uri: imageUri } : null
     const  footerButtons = footerText ? [{ text: footerText }] : undefined
-    let customImageStyle: any
+    let customImageStyle: ImageStyle = {}
     if (alertImageStyle && JSON.parse(alertImageStyle)) {
       customImageStyle = JSON.parse(alertImageStyle)
     }
     const data: BottomSheetDialogProps = { header, message, imageSource, footerButtons, imageStyle: customImageStyle, children: null, enableDynamicSizing: true }
-    StoreRef.store.ToasterStore.showBottomSheetDialog(data, { translate: false })
+    StoreRef.store?.ToasterStore.showBottomSheetDialog(data, { translate: false })
     return true
   } else if (isDefaultAlert(item?.redirectionParams?.extraParams)) {
     Alert.alert('', item?.redirectionParams?.extraParams?.alertText)
@@ -70,15 +69,13 @@ const isAlert = (item: DeeplinkNavigationDataType) => {
   return false
 }
 
-const isTutorialScreen = (item: DeeplinkNavigationDataType) => {
-  return item.redirectionParams?.redirectionUrl === 'InteractiveTutorial' || item.redirectionParams?.redirectionUrl === 'TutorialStartScreen'
+const isTutorialScreen = (item: DeeplinkNavigationDataType): boolean => item.redirectionParams?.redirectionUrl === 'InteractiveTutorial' || item.redirectionParams?.redirectionUrl === 'TutorialStartScreen'
+
+const handleCleverTapEvent = (source: string): void => {
+  trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, StoreRef.store?.AuthStore, { source, screenName: StoreRef.store?.NavigationState?.currentRouteName })
 }
 
-const handleCleverTapEvent = (source: string) => {
-  trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, StoreRef.store.AuthStore, { source, screenName: StoreRef.store.NavigationState?.currentRouteName })
-}
-
-const handleLobbyListingNavigation = (route:string, params?: ExtraParamsType, replace = false) => {
+const handleLobbyListingNavigation = (route: string, params?: ExtraParamsType, replace = false): void => {
   if (replace) {
     RootNavigation.dispatch(StackActions.replace(route, params))
   } else {
@@ -86,10 +83,10 @@ const handleLobbyListingNavigation = (route:string, params?: ExtraParamsType, re
   }
 }
 
-export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source = '', customData = {}, launchMessage = "") => {
-  const isLoggedIn = StoreRef.store.AuthStore.isLoggedIn
+export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source = '', customData = {}, launchMessage = ''): Promise<void> => {
+  const isLoggedIn = StoreRef.store?.AuthStore.isLoggedIn
 
-  if (isAlert(item)) {
+  if (isAlert(item) || !StoreRef.store) {
     return
   }
 
@@ -107,16 +104,16 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
         {
           ...customData,
           firstName: String(firstName || 'NA'),
-          lastName: String(lastName || 'NA'),
+          lastName: String(lastName || 'NA')
         },
-        launchMessage,
+        launchMessage
       )
     } else {
       const queryString = StoreRef.store.UserStore.getProfileQueryString()
       RootNavigation.navigate('BrowserView', {
         uri: `${config.CHAT_WITH_US}?${queryString}`,
         title: 'Helpdesk',
-        showHeader: false,
+        showHeader: false
       })
     }
     return
@@ -151,7 +148,7 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     if (isTutorialScreen(item)) {
       handleCleverTapEvent(source)
     }
-    const trimmedRedirectionUrl = item.redirectionParams?.["redirectionUrl"]?.trim()
+    const trimmedRedirectionUrl = item.redirectionParams?.redirectionUrl?.trim()
     const navigationScreen = SCREEN_MAPPING[trimmedRedirectionUrl] || trimmedRedirectionUrl
     RootNavigation.navigate(
       navigationScreen, {
@@ -210,10 +207,10 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
         RootNavigation.navigate('TutorialStartScreen')
       } else {
         Alert.alert(
-          translate(`tutorial.alreadyJoined`),
-          translate(`tutorial.alreadyActiveTable`),
+          translate('tutorial.alreadyJoined'),
+          translate('tutorial.alreadyActiveTable'),
           [
-            { text: translate(`commonMessages.continue`), onPress: () => { } }
+            { text: translate('commonMessages.continue'), onPress: (): null => null }
           ]
         )
       }
@@ -242,8 +239,10 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
         handleLobbyListingNavigation('HomePrivateGames', item.redirectionParams.extraParams, replace)
       } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
         handleLobbyListingNavigation('HomeSitAndGo', item.redirectionParams.extraParams, replace)
-      } else if (item.redirectionParams.gameType === "OFC") {
+      } else if (item.redirectionParams.gameType === 'OFC') {
         RootNavigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, ...item.redirectionParams.extraParams })
+      } else if (item.redirectionParams.gameType === 'BOMB_POT') {
+        RootNavigation.navigate('HomeCashGamesBombPot', { gameListType: GAME_LIST_TYPE.BOMB_POT, ...item.redirectionParams.extraParams })
       }
     }
   } else if (item.redirectionType === REDIRECTION_TYPE.TOURNAMENT && item.redirectionParams) {
@@ -265,7 +264,7 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     RootNavigation.navigate('PokerTableReplayer', {
       isPokerShotsHandHistory: true,
       gameName: 'ring',
-      handData,
+      handData
     })
   }
 }

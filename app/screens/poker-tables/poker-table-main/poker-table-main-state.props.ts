@@ -67,6 +67,7 @@ export interface PokerTableHandHistoryItemModel {
   numberOfHoleCards: number
   communityCards: CardType[]
   communityCardsRIT: CardType[]
+  communityCardsDoubleBoard: CardType[]
   playerDetails: PokerTableHandHistoryPlayerDetails[]
   roundDetails: PokerTableHandHistoryRoundDetails
   totalPot: number
@@ -75,6 +76,9 @@ export interface PokerTableHandHistoryItemModel {
   totalEVChop?: number
   showEvChop?: boolean
   splashDetails?: HandSplashDetails
+  ante: number
+  isBombPot: boolean
+  isDoubleBoard: boolean
 }
 
 export interface PokerTableUserNoteModel {

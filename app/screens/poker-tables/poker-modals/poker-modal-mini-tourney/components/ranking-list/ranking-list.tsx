@@ -28,6 +28,7 @@ const ListHeader = ({ isBounty }) => (
   </View>
 )
 const getIsSelfUser = (userNickname: string, userName: string) => {
+
   const indexOfReentry = userName.indexOf('(')
   return (
     (userName.toLowerCase() === userNickname.toLowerCase()) ||

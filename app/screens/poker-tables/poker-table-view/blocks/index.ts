@@ -14,6 +14,7 @@ export * from './block-deal-cards/block-deal-cards'
 export * from './block-rit/block-rit'
 export * from './block-chat-bubble/block-chat-bubble'
 export * from './block-details/block-details'
+export * from './block-details-new/block-details-new'
 export * from './block-emoji/block-emoji'
 
 export * from './block-splash-the-pot'

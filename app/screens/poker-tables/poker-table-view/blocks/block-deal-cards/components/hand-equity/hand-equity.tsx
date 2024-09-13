@@ -1,11 +1,11 @@
 import { StoreRef } from '@models'
-import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { Portal } from '@gorhom/portal'
 import { getPointCoordinates } from '../../../../import/use-game-points-native'
 import { CARD_WIDTH, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from '../../block-deal-cards.styles'
 import { colors } from '@theme'
-import { CustomFastText, CustomReanimatedFastText, ReanimatedCustomImage } from '@components'
+import { CustomFastText, CustomReanimatedFastText, CustomView, ReanimatedCustomImage } from '@components'
 import { PERCENTAGE_WIDTH, styles } from './hand-equity.styles'
 import Reanimated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { AnimatedPoint } from '../../../../import/use-game-points'
@@ -13,13 +13,13 @@ import { getImage } from '@assets'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export interface HandEquityRef {
-  show: (equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip?: boolean) => void
+  show: (equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip?: boolean, isDoubleBoard?: boolean) => void
   hide: () => void
 }
 
 interface HandEquityProps {
   ref?: Ref<HandEquityRef>
-  point: AnimatedPoint,
+  point: AnimatedPoint
   numberOfCards: number
   isUserCurrent: SharedValue<number>
 }
@@ -32,13 +32,13 @@ interface EquityDataInterface {
   showOutsTooltip: boolean
 }
 
-const InitialEquityData: EquityDataInterface = {
+const getDefaultEquityData = (): EquityDataInterface[] => [{
   equity: '',
   isAhead: false,
   winOuts: 0,
   tieOuts: 0,
   showOutsTooltip: false
-}
+}]
 
 const OutsTooltip = ({ numberOfCards = 2 }) => {
   const style = {
@@ -96,44 +96,55 @@ const OutsComponent = (props: OutsComponentProps) => {
 export const HandEquity = forwardRef((props: HandEquityProps, ref: Ref<HandEquityRef>) => {
   const { point, numberOfCards, isUserCurrent } = props
 
-  const [equityData, setEquityData] = useState<EquityDataInterface>(InitialEquityData)
+  const [equityData, setEquityData] = useState<EquityDataInterface[]>(getDefaultEquityData())
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
 
   const percentageAnimatedStyle = useAnimatedStyle(() => {
-
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
     const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
     const translateX = coords.translateX <= 0
       ? ((numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2)
       : -PERCENTAGE_WIDTH
     return {
-      transform: [{ translateX }],
+      transform: [{ translateX }]
     }
   })
 
-  const hide = useRef(() => {
-    setEquityData(InitialEquityData)
-  }).current
+  const hide = useCallback(() => {
+    setEquityData(getDefaultEquityData())
+  }, [])
 
-  const show = useRef((equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip = false) => {
-    setEquityData({ equity: `${equity}%`, isAhead, winOuts, tieOuts, showOutsTooltip })
-  }).current
+  const show = useCallback((equity: number, isAhead: boolean, winOuts: number, tieOuts: number, showOutsTooltip: boolean = false, isDoubleBoard: boolean = false) => {
+    const equityD = { equity: `${equity}%`, isAhead, winOuts, tieOuts, showOutsTooltip }
+    if (isDoubleBoard) {
+      equityData[0].winOuts = -1
+      equityD.winOuts = -1
+      equityData[1] = equityD
+    } else {
+      equityData[0] = equityD
+    }
+    setEquityData([...equityData])
+  }, [equityData])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (!equityData.equity) {
+  if (!equityData[0]?.equity) {
     return null
   }
 
   return (
-    <Reanimated.View style={[styles.PercentageContainer, percentageAnimatedStyle]}>
-      {equityData.showOutsTooltip && equityData.winOuts >= 0 ? <OutsTooltip numberOfCards={numberOfCards} /> : null}
-      <View style={[styles.PercentageTextContainer, { backgroundColor: equityData.isAhead ? colors.palette.green0F : colors.palette.red515 }]}>
-        <CustomFastText allowFontScaling={false} maxFontSizeMultiplier={1} style={styles.Percentage}>{equityData.equity}</CustomFastText>
-      </View>
-      {equityData.winOuts >= 0 ? <OutsComponent winOuts={equityData.winOuts} tieOuts={equityData.tieOuts} /> : null}
-    </Reanimated.View>
+    <CustomView style={styles.PercentagesContainer}>
+      {equityData.map((equity, index) => (
+        <Reanimated.View key={`${equity.equity}-${index}`} style={[styles.PercentageContainer, percentageAnimatedStyle]}>
+          {equity.showOutsTooltip && equity.winOuts >= 0 ? <OutsTooltip numberOfCards={numberOfCards} /> : null}
+          <View style={[styles.PercentageTextContainer, { backgroundColor: equity.isAhead ? colors.palette.green0F : colors.palette.red515 }]}>
+            <CustomFastText allowFontScaling={false} maxFontSizeMultiplier={1} style={styles.Percentage}>{equity.equity}</CustomFastText>
+          </View>
+          {equity.winOuts >= 0 && equityData.length < 2 ? <OutsComponent winOuts={equity.winOuts} tieOuts={equity.tieOuts} /> : null}
+        </Reanimated.View>
+      ))}
+    </CustomView>
   )
 })

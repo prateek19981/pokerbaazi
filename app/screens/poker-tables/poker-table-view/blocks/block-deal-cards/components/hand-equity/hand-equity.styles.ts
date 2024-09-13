@@ -11,17 +11,21 @@ const TOOLTIP_ARROW_OFFSET_RIGHT = 16 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
-  PercentageContainer: {
+  PercentagesContainer: {
     position: 'absolute',
+    width: PERCENTAGE_WIDTH,
     zIndex: Z_INDEX_BLOCKS.PERCENTAGE,
+    top: 1.5 * Device.tableScale,
+    left: 0,
+    gap: 2 * Device.tableScale
+  } as ViewStyle,
+
+  PercentageContainer: {
     alignItems: 'center',
     justifyContent: 'flex-start',
     borderRadius: 3 * Device.tableScale,
-    backgroundColor: colors.palette.blue113,
-    width: PERCENTAGE_WIDTH,
-    top: 1.5 * Device.tableScale,
-    left: 0
-  } as TextStyle,
+    backgroundColor: colors.palette.blue113
+  } as ViewStyle,
 
   PercentageTextContainer: {
     width: '100%',

@@ -1,17 +1,18 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
 import Animated, { Extrapolation, interpolate, runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
-import { AppHaptics,Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomImage, CustomTouchableOpacity, CustomView, ReanimatedCustomImage } from '@components'
+import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CardType, DeckType, getImage, getPokerDeckCardImage } from '@assets'
 import { PokerTableType, useStores } from '@models'
 
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { getGameListType } from '../../../../../utils/game'
 
-import { styles } from './block-rabbit-cards.styles'
+import { doubleBoardSize, size, styles } from './block-rabbit-cards.styles'
+import { CurrentTheme } from '../../../../../models/poker-tables/poker-table-view-new'
+import { getTranslateY } from '../block-open-cards/block-card'
 
 interface RabbitCardRef {
   flipCard: () => Promise<boolean | undefined>
@@ -19,28 +20,28 @@ interface RabbitCardRef {
 }
 
 interface RabbitCardProps {
-  ref: Ref<RabbitCardRef>
   card: CardType
   deck: DeckType
   translateX: number
   updateFinished: () => void
   scale: SharedValue<number>
   onPress: FunctionType
+  isDoubleBoard: boolean
 }
 
 const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((props: RabbitCardProps, ref: Ref<RabbitCardRef>) => {
 
-  const { card = 'CB', deck = 'classic', translateX, updateFinished, scale, onPress } = props
+  const { card = 'CB', deck = 'classic', translateX, updateFinished, scale, onPress, isDoubleBoard } = props
   const rCardTranslateX = useSharedValue(0, true)
   const flipProgress = useSharedValue(0, true)
 
-  const rabbitAnimatedStyle = useAnimatedStyle(() => {
-    return { transform: [{ scale: scale.value }] }
-  }, [])
+  const rabbitAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }]
+  }), [])
 
-  const rabbitCardContainer = useAnimatedStyle(() => {
-    return { opacity: flipProgress.value < 0.5 ? 1 : 0 }
-  }, [])
+  const rabbitCardContainer = useAnimatedStyle(() => ({
+    opacity: flipProgress.value < 0.5 ? 1 : 0
+  }), [])
 
   const rabbitCardAnimatedStyle = useAnimatedStyle(() => {
     const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0], Extrapolation.CLAMP)
@@ -52,8 +53,8 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
     }
   }, [])
 
-  const flipCard = () => {
-    return new Promise<boolean | undefined>((resolve) => {
+  const flipCard = (): Promise<boolean | undefined> => (
+    new Promise<boolean | undefined>((resolve) => {
       flipProgress.value = withDelay(
         DURATION_BLOCKS.RABBIT_CARDS_FLIP_DELAY,
         withTiming(1, { duration: DURATION_BLOCKS.RABBIT_CARDS_FLIP }, (finished) => {
@@ -61,7 +62,7 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
         })
       )
     })
-  }
+  )
 
   const spreadCard = (animate: boolean = true) => {
     if (animate) {
@@ -81,34 +82,40 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
   useImperativeHandle(ref, () => ({ spreadCard, flipCard }))
 
   return (
-    <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, styles.CardSizeStyle]} onTouchStart={onPress}>
+    <Animated.View style={[styles.CardContainer, rabbitCardAnimatedStyle, isDoubleBoard ? styles.DoubleBoardCardSizeStyle : styles.CardSizeStyle]} onTouchStart={onPress}>
       <CustomImage source={getPokerDeckCardImage(deck, card)} style={styles.Card} contentFit={'contain'} />
       <Animated.View style={[styles.CardBack, rabbitCardContainer]}>
-        <ReanimatedCustomImage source={getImage('rabbit_icon_white_big')} style={[styles.Rabbit, rabbitAnimatedStyle]} contentFit={'contain'} />
+        <ReanimatedCustomImage source={getImage('rabbit_icon_white_big')} style={[styles.Rabbit, isDoubleBoard && styles.DoubleBoardRabbit, rabbitAnimatedStyle]} contentFit={'contain'} />
       </Animated.View>
     </Animated.View>
   )
 }))
 
+export interface RabbitCards {
+  openCards: CardType[][]
+  isDoubleBoard: boolean
+}
+
 export interface BlockRabbitCardsRef {
-  runCards: (params: any, betRoundName: string) => void
-  initCards: (theme: any) => void
+  runCards: (params: RabbitCards, betRoundName: string) => void
+  initCards: (theme: CurrentTheme) => void
   reset: () => void
 }
 
 interface BlockRabbitCardsProps {
-  ref: Ref<BlockRabbitCardsRef>
   table: PokerTableType
 }
 
 interface RabbitData {
-  cards: CardType[]
+  cards: CardType[][]
   translateX: number
+  isDoubleBoard: boolean
 }
 
 const InitialRabbitData: RabbitData = {
-  cards: [],
-  translateX: 0
+  cards: [[]],
+  translateX: 0,
+  isDoubleBoard: false
 }
 
 const RabbitCardsContainer = Device.isIOS ? CustomTouchableOpacity : TouchableWithoutFeedback
@@ -126,7 +133,7 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
   const finishedCount = useRef<number>(0)
   const isCardHidden = useRef<boolean>(true)
   const deck = useRef<DeckType>('classic')
-  const rabbitCardRefs = useRef<Array<RabbitCardRef | null>>([])
+  const rabbitCardRefs = useRef<Array<RabbitCardRef[] | null[]>>([[], []])
   const hideRabbitTimeout = useRef<any>(null)
 
   const animateRabbit = useRef(() => {
@@ -138,26 +145,44 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
     }
   }).current
 
-
   const flipAndSpreadRabbit = useRef(() => {
-    rabbitCardRefs.current.forEach((cardRef) => {
-      cardRef?.flipCard().then(() => cardRef?.spreadCard(true))
+    rabbitCardRefs.current.forEach((cardRefs) => {
+      cardRefs.forEach(cardRef => {
+        cardRef?.flipCard().then(() => cardRef?.spreadCard(true))
+      })
     })
   }).current
 
   const flipAndSpreadRabbitTurn = useRef(() => {
-    rabbitCardRefs.current[0]?.spreadCard(false)
-    rabbitCardRefs.current[1]?.spreadCard(false)
-    rabbitCardRefs.current[0]?.flipCard()
-    rabbitCardRefs.current[1]?.flipCard()
+    rabbitCardRefs.current.forEach((cardRefs) => {
+      cardRefs.forEach(cardRef => {
+        cardRef?.spreadCard(false)
+      })
+      cardRefs.forEach(cardRef => {
+        cardRef?.flipCard()
+      })
+    })
   }).current
 
+  const getOpenCardsLength = useCallback((isDoubleBoard: boolean, openCards?: CardType[][]): number => {
+    let openCardsLength = table?.c?.gameState?.openCards.filter(card => card !== '' && card !== null).length
+    if (openCards) {
+      openCardsLength = openCards?.reduce((total: number, curr: CardType[]): number => total + curr.length, 0)
+    }
+    return isDoubleBoard ? openCardsLength / 2 : openCardsLength
+  }, [table])
 
-  const runCards = useRef((params: any, betRoundName: string) => {
+  const getTranslateX = (isDoubleBoard: boolean): number => {
+    const openCardsCount = getOpenCardsLength(isDoubleBoard)
+    return Number(isDoubleBoard ? (styles.DoubleBoardCardSizeStyle.width + styles.DoubleBoardCardSizeStyle.margin) : (styles.CardSizeStyle.width + styles.CardSizeStyle.margin)) * (openCardsCount || 0)
+  }
+
+  const runCards = useRef((params: RabbitCards, betRoundName: string): void => {
     if (!isCardHidden.current) return
 
-    const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: params?.openCards, translateX })
+    const isDoubleBoard = params.isDoubleBoard
+    const translateX = getTranslateX(isDoubleBoard)
+    setRabbitData({ cards: params?.openCards, translateX, isDoubleBoard })
 
     clearTimeout(hideRabbitTimeout.current)
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -165,12 +190,15 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
     isCardHidden.current = false
     store.PokerTables.hideRabbitTapEmoji()
 
-    if (params?.openCards?.length === 2) {
-      // Rabbit after flop opened
-      flipAndSpreadRabbitTurn()
-    } else {
-      flipAndSpreadRabbit()
-    }
+    const rabbitCardsLength = getOpenCardsLength(isDoubleBoard, params?.openCards)
+    setTimeout(() => {
+      if (rabbitCardsLength === 2) {
+        // Rabbit after flop opened
+        flipAndSpreadRabbitTurn()
+      } else {
+        flipAndSpreadRabbit()
+      }
+    }, 10)
 
     const gameState = table?.c?.gameState
     trackCustomEventFirebase(eventName.current, store.AuthStore, {
@@ -181,7 +209,7 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
       hand_id: gameState.gameHandId,
       tournament_name: gameState.tourneyId,
       tournament_table_id: gameState.isTourney ? table.roomId : null,
-      bet_round: betRoundName,
+      bet_round: betRoundName
     })
   }).current
 
@@ -190,7 +218,7 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
     setRabbitData(InitialRabbitData)
   }).current
 
-  const initCards = useRef((theme: any) => {
+  const initCards = useRef((theme: CurrentTheme, isDoubleBoard: boolean = false): void => {
     scale.value = 1
     finished.current = false
     finishedCount.current = 0
@@ -198,8 +226,8 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
     deck.current = theme.frontCardType
     eventName.current = TRACK_EVENTS.RABBIT_BUTTON_CLICKED
 
-    const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: [''], translateX })
+    const translateX = getTranslateX(isDoubleBoard)
+    setRabbitData({ cards: isDoubleBoard ? [[''], ['']] : [['']], translateX, isDoubleBoard })
     animateRabbit()
     clearTimeout(hideRabbitTimeout.current)
     hideRabbitTimeout.current = setTimeout(() => {
@@ -207,7 +235,7 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
     }, DURATION_BLOCKS.RABBIT_IDLE_TIMEOUT)
   }).current
 
-  useImperativeHandle(ref, () => ({ runCards, initCards, reset, }))
+  useImperativeHandle(ref, () => ({ runCards, initCards, reset }))
 
   const updateFinished = useCallback(() => {
     finishedCount.current += 1
@@ -227,20 +255,35 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
   }
 
   return (
-    <View style={[styles.Container, { transform: [{ translateX: rabbitData.translateX }] }]}>
-      {rabbitData.cards.map((card: CardType, index: number) => (
-        <RabbitCardsContainer activeOpacity={1} onPress={onRabbitCardPress} key={index}>
-          <RabbitCard
-            ref={ref => { rabbitCardRefs.current[index] = ref }}
-            card={card}
-            deck={deck.current}
-            translateX={Number(styles.CardSizeStyle.width) * index * 1.02}
-            updateFinished={updateFinished}
-            scale={scale}
-            onPress={onRabbitCardPress}
-          />
-        </RabbitCardsContainer>
+    <>
+      {rabbitData.cards.map((cardTypes: CardType[], typeIndex: number) => (
+        <CustomView key={typeIndex} style={[
+          styles.Container,
+          rabbitData.isDoubleBoard && styles.DoubleBoardContainer,
+          { transform: [
+            { translateX: rabbitData.translateX },
+            { translateY: getTranslateY(rabbitData.isDoubleBoard ? doubleBoardSize : size, !!typeIndex) }
+          ] }]}>
+          {cardTypes.map((card: CardType, index: number) => (
+            <RabbitCardsContainer activeOpacity={1} onPress={onRabbitCardPress} key={index}>
+              <RabbitCard
+                ref={ref => {
+                  if (rabbitCardRefs.current[typeIndex]) {
+                    rabbitCardRefs.current[typeIndex][index] = ref
+                  }
+                }}
+                card={card}
+                deck={deck.current}
+                translateX={Number(rabbitData.isDoubleBoard ? (styles.DoubleBoardCardSizeStyle.width + styles.DoubleBoardCardSizeStyle.margin) : (styles.CardSizeStyle.width + styles.CardSizeStyle.margin)) * index}
+                updateFinished={updateFinished}
+                scale={scale}
+                isDoubleBoard={rabbitData.isDoubleBoard}
+                onPress={onRabbitCardPress}
+              />
+            </RabbitCardsContainer>
+          ))}
+        </CustomView>
       ))}
-    </View>
+    </>
   )
 }))

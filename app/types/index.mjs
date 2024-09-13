@@ -38,6 +38,10 @@ const CustomTypes = {
   ViewStyleType: 'readonly',
   SectionRedirectionType: 'readonly',
   HomeSectionType: 'readonly',
+  RouteParamsType: 'readonly',
+
+  /* open table types */
+  OpenTableType: 'readonly',
 
   /* ofc types */
   OpenFaceItemType: 'readonly',

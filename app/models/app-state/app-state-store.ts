@@ -8,6 +8,7 @@ import {
   FirestoreGlobalAppConfigType,
   FirestoreTournamentConfigType,
   FirestoreUserDataType,
+  FirestoreUserDataTypeKeys,
   Logger
 } from '@services'
 
@@ -114,6 +115,8 @@ type AppStateViewsType = {
   isM0M3User: boolean
   userSessionType: string | undefined
   showChipsOffloadInfoPopUp: boolean
+  showBombPotDoubleBoardInfoPopUp: boolean
+  bombPotDoubleBoardInfoPopUpCount: number
   showChipsOffloadInfoTooltip: boolean
   isLastNotificationShownToday: boolean
   showOFCTipEnterFantasy: boolean
@@ -134,6 +137,7 @@ type AppStateViewsType = {
   equityOutsTooltipCount: number
   graphQLListingEnabled: boolean
   graphQLNGEListingEnabled: boolean
+  isBombPotEnabled: boolean
 }
 
 type AppStateActionsType = ModelActions & {
@@ -143,6 +147,7 @@ type AppStateActionsType = ModelActions & {
   fetchUserFireStoreData: () => (() => void) | null
   fetchGlobalAppConfigFireStoreData: () => (() => void) | null
   updateUserFireStoreData: (data: FirestoreUserDataType) => Promise<void>
+  deleteUserFireStoreData: (data: FirestoreUserDataTypeKeys[]) => Promise<void>
   incrementNotificationShow: () => void
   resetNotificationValues: () => void
   setLastNotificationShownTimestamp: () => void
@@ -163,6 +168,8 @@ type AppStateActionsType = ModelActions & {
   shouldShowRGModal: () => boolean
   isRgErrorCode: (error: number) => boolean
   setAoFBuyInCount: (value: number) => void
+  updateBombPotDoubleBoardInfoPopUpCount: () => void
+  setBombPotDoubleBoardInfoPopUpCount: (value: number) => void
   updateChipsOffloadInfoPopUpCount: () => void
   setChipsOffloadInfoPopUpCount: (value: number) => void
   updateOFCTipEnterFantasyCount: () => void
@@ -232,23 +239,18 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     await Firestore.updateUserData(data)
   },
 
-  showRGModal: (
-    isDark = true,
-    errorCode?: number,
-    smallBlind?: string,
-    bigBlind?: string,
-    miniGameType?: string,
-    animate = true
-  ): void => {
+  deleteUserFireStoreData: async (data: FirestoreUserDataTypeKeys[]): Promise<void> => {
+    await Firestore.deleteUserData(data)
+  },
+
+  showRGModal: (isDark = true, errorCode?: number, smallBlind?: string, bigBlind?: string, miniGameType?: string, animate = true): void => {
     let modalType: ModalType | undefined
 
-    if (self?.isAccountBlocked) {
+    if (self.isAccountBlocked) {
       modalType = 'BLOCKED_USER'
-    }
-    else if (self?.isPokerBreakEnabled) {
+    } else if (self.isPokerBreakEnabled) {
       modalType = 'POKER_BREAK'
-    }
-    else if (errorCode) {
+    } else if (errorCode) {
       modalType = errorMap[errorCode]
     }
     if (modalType) {
@@ -273,10 +275,9 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       smallBlind: '',
       animate: true
     }
-
   },
   shouldShowRGModal(): boolean {
-    return (self?.isAccountBlocked || self?.isPokerBreakEnabled)
+    return self.isAccountBlocked || self.isPokerBreakEnabled
   },
 
   isRgErrorCode(error: number): boolean {
@@ -377,6 +378,18 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     } catch (error) {
       Logger.error(`AppStateStore::setAoFBuyInCount - error: ${error}`, error)
     }
+  },
+
+  setBombPotDoubleBoardInfoPopUpCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ bombPotDoubleBoardInfoPopUpCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setBombPotDoubleBoardInfoPopUpCount - error: ${error}`, error)
+    }
+  },
+
+  updateBombPotDoubleBoardInfoPopUpCount: (): void => {
+    self.setBombPotDoubleBoardInfoPopUpCount(self.bombPotDoubleBoardInfoPopUpCount + 1)
   },
 
   updateChipsOffloadInfoPopUpCount: (): void => {
@@ -625,7 +638,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   clearLeaderboardWinnings: (): void => {
     try {
-      self.updateUserFireStoreData({ user_lb_winnings_v2: [] })
+      self.deleteUserFireStoreData(['user_lb_winnings_v2'])
     } catch (error) {
       Logger.error(`AppStateStore::clearLeaderboardWinnings - error: ${error}`, error)
     }
@@ -671,7 +684,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       smallBlind: '',
       bigBlind: '',
       miniGameType: ''
-    },
+    }
     self.isDrawerOpen = false
     self.tutorialCompleted = false
     self.showNpsShortVideo = false
@@ -703,8 +716,12 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return DEFAULT_SEGMENT_KEY
   },
 
+  get showBombPotDoubleBoardInfoPopUp(): boolean {
+    return self.bombPotDoubleBoardInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.bombPotConfig?.maxInfoPopUpCount ?? 3)
+  },
+
   get showChipsOffloadInfoPopUp(): boolean {
-    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 3)
+    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 0)
   },
 
   get showChipsOffloadInfoTooltip(): boolean {
@@ -745,22 +762,26 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.user_lb_winnings_v2 || []
   },
 
+  get bombPotDoubleBoardInfoPopUpCount(): number {
+    return self.fsUserData?.bombPotDoubleBoardInfoPopUpCount ?? 0
+  },
+
   get chipsOffloadInfoPopUpCount(): number {
     return self.fsUserData?.chipsOffloadInfoPopUpCount || 0
   },
 
   get isPokerBreakEnabled(): boolean {
-    const isBreakActive = self?.fsUserData?.poker_break?.status?.toLowerCase?.() === 'active'
-    const isDateValid = self?.fsUserData?.poker_break?.end_date ? moment(self?.fsUserData?.poker_break?.end_date).isAfter(moment()) : false
+    const isBreakActive = self.fsUserData?.poker_break?.status?.toLowerCase?.() === 'active'
+    const isDateValid = self.fsUserData?.poker_break?.end_date ? moment(self.fsUserData?.poker_break?.end_date).isAfter(moment()) : false
     return isBreakActive && isDateValid
   },
 
   get pokerBreakDate(): string {
-    return timeLeft(self?.fsUserData?.poker_break?.end_date) || '0'
+    return timeLeft(self.fsUserData?.poker_break?.end_date) || '0'
   },
 
   get isAccountBlocked(): boolean {
-    return self?.fsUserData?.account_status?.toLowerCase() === 'blocked'
+    return self.fsUserData?.account_status?.toLowerCase() === 'blocked'
   },
 
   get ofcTipAutomaticPlacementCount(): number {
@@ -799,6 +820,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return (
       self.fsTournamentConfig?.graphQLNGEListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLNGEListingEnabled
     )
+  },
+
+  get isBombPotEnabled(): boolean {
+    return self.rootStore.AppStaticConfigStore?.bombPotConfig?.isBombPotEnabled || false
   }
 })
 

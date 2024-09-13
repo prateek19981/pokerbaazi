@@ -2,27 +2,27 @@ import { types } from 'mobx-state-tree'
 
 export const defaultFilterValues = {
   headsUp: false,
+  bombPot: false,
   runItTwice: false,
   hideFullTables: false,
-  turbo: false,
+  turbo: false
 }
 
 export const HomeCashGamesTablesFilterModel = types
   .model('HomeCashGamesTablesFilterModel')
   .props({
     headsUp: types.boolean,
+    bombPot: types.boolean,
     runItTwice: types.boolean,
     hideFullTables: types.boolean,
-    turbo: types.boolean,
+    turbo: types.boolean
   })
   .actions(self => ({
     set: (key, value) => {
       self[key] = value
     },
 
-    sortList: (list) => {
-      return list?.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount) || []
-    },
+    sortList: (list) => list?.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount) || [],
 
     setHeadsUp: (value) => {
       self.headsUp = value
@@ -36,19 +36,13 @@ export const HomeCashGamesTablesFilterModel = types
       self.runItTwice = value
     },
 
-    getHeadsUpFilteredResult: (item) => {
-      return item.maxPlayersCount === 2
-    },
+    getHeadsUpFilteredResult: (item) => item.maxPlayersCount === 2,
 
-    getTurboFilteredResult: (item) => {
-      return item.isTurbo
-    },
+    getTurboFilteredResult: (item) => item.isTurbo,
 
-    getRunItTwiceFilteredResult: (item) => {
-      return item.runItTwice || item.isRit
-    },
+    getBombPotTablesFilteredResult: (item) => item.isBombpot,
 
-    getHideFullTablesFilteredResult: (item) => {
-      return item.currentPlayersCount !== item.maxPlayersCount
-    },
+    getRunItTwiceFilteredResult: (item) => item.runItTwice || item.isRit,
+
+    getHideFullTablesFilteredResult: (item) => item.currentPlayersCount !== item.maxPlayersCount
   }))

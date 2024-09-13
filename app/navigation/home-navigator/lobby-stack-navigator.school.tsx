@@ -1,7 +1,7 @@
 import { Device, getTabOptions, schoolTabBarListeners } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { JSX, useEffect, useMemo, useRef } from 'react'
 import {
   ActiveTableBadge,
   AppBlockModal,
@@ -26,7 +26,7 @@ const LobbySchoolTabs = createBottomTabNavigator()
 
 const LobbySchoolTabsNavigator = !Device.isSchool
   ? null
-  : (props: ObjectType) => (
+  : (props: ObjectType): JSX.Element => (
     <>
       <LobbySchoolTabs.Navigator{...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
         <LobbySchoolTabs.Screen name="PokerSchoolHome" getComponent={() => getScreen('PokerSchoolHome')} options={getTabOptions(FooterTabsSchool.Home, null)} listeners={() => schoolTabBarListeners('Home')} />
@@ -111,6 +111,7 @@ export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((pro
         <LobbySchoolStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
         <LobbySchoolStack.Screen name="HomeCashGames" getComponent={() => Screens.HomeCashGames} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="HomeCashGamesSuperHoldem" getComponent={() => Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name="HomeCashGamesBombPot" getComponent={() => Screens.HomeCashGamesBombPot} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="HomeCashGamesAof" getComponent={() => Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="HomeCashGamesFlash" getComponent={() => Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />

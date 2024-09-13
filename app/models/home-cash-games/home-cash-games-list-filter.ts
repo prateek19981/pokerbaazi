@@ -12,6 +12,7 @@ export const defaultFilterValues = {
   sortBy: CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
+  bombPot: false,
   superHoldem: false,
   aof: false,
   flash: false,
@@ -19,7 +20,7 @@ export const defaultFilterValues = {
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
-  totalFilterCount: 0,
+  totalFilterCount: 0
 }
 
 export const HomeCashGamesListFilterModel = types
@@ -27,6 +28,7 @@ export const HomeCashGamesListFilterModel = types
     sortBy: types.enumeration<CASH_SORT_BY_ENUM>(Object.values(CASH_SORT_BY_ENUM)),
     gameTypeTexas: false,
     gameTypePlo: false,
+    bombPot: false,
     superHoldem: false,
     aof: false,
     vip: false,
@@ -34,13 +36,13 @@ export const HomeCashGamesListFilterModel = types
     blindsMid: false,
     flash: false,
     blindsHigh: false,
-    totalFilterCount: types.integer,
+    totalFilterCount: types.integer
   })
-  .views(self => ({
-
-    get gameTypeCounter () {
+  .views((self) => ({
+    get gameTypeCounter(): number {
       let counter = 0
       self.gameTypeTexas && counter++
+      self.bombPot && counter++
       self.gameTypePlo && counter++
       self.flash && counter++
       self.superHoldem && counter++
@@ -48,7 +50,7 @@ export const HomeCashGamesListFilterModel = types
       return counter
     },
 
-    get blindsCounter () {
+    get blindsCounter(): number {
       let counter = 0
       self.blindsLow && counter++
       self.blindsMid && counter++
@@ -57,7 +59,7 @@ export const HomeCashGamesListFilterModel = types
       return counter
     },
 
-    getBlindsFilteredResult(item) {
+    getBlindsFilteredResult(item: CashGameGroupType): boolean {
       if (!self.blindsLow && !self.blindsMid && !self.blindsHigh && !self.vip) {
         return true
       }
@@ -74,54 +76,53 @@ export const HomeCashGamesListFilterModel = types
       )
     },
 
-    sortList(filteredArray) {
+    sortList(filteredArray: CashGameGroupType[]): CashGameGroupType[]  {
       if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW || filteredArray[0]?.coinType === COIN_TYPE.PRACTICE) {
-        return filteredArray.sort((a, b) => (b.playersCount + (b.flashItemPlayersCount || 0)) - (a.playersCount + (a.flashItemPlayersCount || 0)))
+        return filteredArray.sort((a, b) => b.playersCount + (b.flashItemPlayersCount || 0) - (a.playersCount + (a.flashItemPlayersCount || 0)))
       } else if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH) {
-        return filteredArray.sort((a, b) => (a.playersCount + (a.flashItemPlayersCount || 0)) - (b.playersCount + (b.flashItemPlayersCount || 0)))
+        return filteredArray.sort((a, b) => a.playersCount + (a.flashItemPlayersCount || 0) - (b.playersCount + (b.flashItemPlayersCount || 0)))
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => a.bigBlind - b.bigBlind)
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW) {
         return filteredArray.sort((a, b) => b.bigBlind - a.bigBlind)
       }
+      return filteredArray
     },
 
-    getGameTypeFilteredResult(item) {
-      return (
-        (!self.gameTypePlo && !self.gameTypeTexas && !self.superHoldem && !self.aof) ||
+    getGameTypeFilteredResult(item: CashGameGroupType): boolean {
+      return !!(
+        (!self.gameTypePlo && !self.gameTypeTexas && !self.superHoldem && !self.aof && !self.bombPot) ||
         (self.gameTypeTexas && (item.gameId === GAME_ID.HOLD_EM || item.gameId === GAME_ID.TEXAS_SIX_PLUS)) ||
         (self.gameTypePlo && (item.gameId === GAME_ID.PLO_4 || item.gameId === GAME_ID.PLO_5 || item.gameId === GAME_ID.PLO_6)) ||
         (self.superHoldem && item.gameId === GAME_ID.SUPER_HOLD_EM) ||
-        (self.aof && item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD)
-
+        (self.aof && item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) ||
+        (self.bombPot && item.isBombpot)
       )
-    },
-
+    }
   }))
-  .views(self => ({
-    get numberOfFilters() {
+  .views((self) => ({
+    get numberOfFilters(): number {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = [], flashList = [], aofList = []) => {
-      return [...flashList, ...aofList, ...list].filter(item => {
+    filter: (list: CashGameGroupType[] = [], flashList: CashGameGroupType[] = [], aofList: CashGameGroupType[] = []): CashGameGroupType[] =>
+      [...flashList, ...aofList, ...list].filter((item) => {
         // what is use case of isAllowed?
         let isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = !self.flash || item.gameType === GAME_LIST_TYPE.ZOOM_GAME
         return isAllowed || item.coinType === COIN_TYPE.PRACTICE
       })
-    }
   }))
-  .actions(self => ({
-    setSortBy: (key) => {
+  .actions((self) => ({
+    setSortBy: (key: CASH_SORT_BY_ENUM): void => {
       self.sortBy = key
     },
 
-    resetFilter: () => {
+    resetFilter: (): void => {
       Object.assign(self, defaultFilterValues)
     },
 
-    applyFilter: (filter) => {
+    applyFilter: (filter: { [key: string]: boolean }): void => {
       Object.assign(self, filter)
-    },
+    }
   }))

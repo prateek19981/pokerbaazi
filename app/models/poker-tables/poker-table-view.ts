@@ -22,7 +22,8 @@ const pokerTableProps = {
   serverId: types.integer,
   serverUrl: types.string,
   coinTypeId: types.optional(types.number, COIN_TYPE.CASH),
-  numberOfSeats: types.number
+  numberOfSeats: types.number,
+  tournamentId: types.optional(types.maybeNull(types.number), null)
 }
 
 const pokerTableInstances = () => ({

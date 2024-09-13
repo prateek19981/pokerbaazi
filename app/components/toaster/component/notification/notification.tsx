@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, ViewStyle } from 'react-native'
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
 import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
@@ -11,6 +11,7 @@ import { Lotties } from '@assets'
 
 import { makeStyles } from './notification.style'
 import { GameVariants, LOBBY_LIST_TYPE } from '@constants'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 export type NotificationDataType = {
   messageId: string
@@ -20,6 +21,10 @@ export type NotificationDataType = {
   duration?: number
   redirectionData?: any
   numberOfLinesDescription?: number
+  containerStyle?: StyleProp<ViewStyle>
+  actionButtonStyle?: StyleProp<ViewStyle>
+  titleStyle?: StyleProp<TextStyle>
+  actionButton?: string | boolean
 }
 
 export interface NotificationProps {
@@ -64,7 +69,7 @@ export const Notification = (props: NotificationProps) => {
     hide()
 
     if (redirectionData.isMegaSplash) {
-      const table = store.PokerTables.activeTable
+      const table = store.PokerTables.activeTable as PokerTableView
       const gameState = table?.c?.gameState ?? {}
       GameLobbyUtils.onCashGameItemPress(redirectionData, redirectionData.roomName)
       trackEventCleverTap(TRACK_EVENTS.STP_OTHER_TABLE_NUDGE_CLICK, store.AuthStore, {

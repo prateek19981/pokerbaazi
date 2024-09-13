@@ -5,6 +5,7 @@ export const plotlineConfig = {
     freeRollListWidgets: [1, 3],
     practiceGameListWidgets: [1, 3],
     sngListWidgets: [1, 3],
-    tournamentListWidgets: [0, 1]
+    tournamentListWidgets: [0, 1],
+    bombPotListWidgets: [0, 1]
   }
 }

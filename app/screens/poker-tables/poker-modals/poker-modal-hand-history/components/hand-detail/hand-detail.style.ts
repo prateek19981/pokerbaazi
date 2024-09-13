@@ -5,12 +5,12 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const styles = StyleSheet.create({
   ScrollView: {
     flex: 1,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   ScrollViewContentContainer: {
     justifyContent: 'center',
-    paddingBottom: 70,
+    paddingBottom: 70
   } as ViewStyle,
 
   Center: {
@@ -25,12 +25,12 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.white,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   ItemHeader: {
     backgroundColor: colors.modalHeaderBackgroundColor,
-    height: 40,
+    minHeight: 40,
     width: '100%',
     paddingLeft: 8,
     alignItems: 'center',
@@ -76,11 +76,11 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     color: colors.palette.white,
     width: 90,
-    paddingRight: 15,
+    paddingRight: 15
   } as TextStyle,
 
   InfoRowRightBox: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   PlayerEventInfo: {
@@ -96,12 +96,12 @@ export const styles = StyleSheet.create({
     marginLeft: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: 8
   } as ViewStyle,
 
   ItemContainer: {
     borderBottomWidth: 1,
-    borderColor: colors.palette.grey34,
+    borderColor: colors.palette.grey34
   } as ViewStyle,
 
   Item: {
@@ -109,13 +109,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 6,
     justifyContent: 'space-between',
-    minHeight: 70,
+    minHeight: 70
     // backgroundColor: 'rgba(225, 255, 255, 0.3)',
   } as ViewStyle,
 
   PlayerNameContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   PositionText: {
@@ -126,7 +126,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black46,
     textAlign: 'center',
     paddingHorizontal: 6,
-    marginRight: 12,
+    marginRight: 12
   } as TextStyle,
 
   ItemSelfText: {
@@ -138,14 +138,14 @@ export const styles = StyleSheet.create({
 
   ItemRightBox: {
     justifyContent: 'center',
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   EVText: {
     color: colors.palette.redF27,
     fontSize: 10,
     fontFamily: fonts.medium,
-    textAlign: 'right',
+    textAlign: 'right'
   } as TextStyle,
 
   EVBorder: {
@@ -172,12 +172,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     fontSize: 8,
     color: colors.palette.yellowD9,
-    backgroundColor: colors.palette.black1C1,
+    backgroundColor: colors.palette.black1C1
   } as TextStyle,
 
   SplashInfoIcon: {
-    position: 'absolute',
-    right: 10,
     padding: 4,
     backgroundColor: colors.palette.black1C1,
     borderRadius: 4,
@@ -185,17 +183,17 @@ export const styles = StyleSheet.create({
     borderWidth: 0.5,
     minWidth: 65 * Device.tableScale,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashInfoIconText: {
     fontSize: 8 * Device.tableScale,
     color: colors.palette.orangeE9C,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   SplashInfoIconTitle: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   PointText: {
@@ -213,7 +211,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MarginTop: {
-    marginTop: 18,
+    marginTop: 18
   } as TextStyle,
 
   RedText: {
@@ -226,15 +224,15 @@ export const styles = StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    marginTop: 7,
+    marginTop: 7
   } as ViewStyle,
 
   AbsolutePosition: {
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   ItemShowdownHeader: {
-    marginTop: 8,
+    marginTop: 8
   } as ViewStyle,
 
   ItemSelfRoundText: {
@@ -243,7 +241,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     color: colors.palette.yellow85,
     width: 90,
-    paddingRight: 15,
+    paddingRight: 15
   } as TextStyle,
 
   HeaderContainer: {
@@ -265,16 +263,25 @@ export const styles = StyleSheet.create({
     marginTop: 7
   } as ViewStyle,
 
-  CommunityCardRITContainer: {
+  RITCard: {
+    borderColor: colors.palette.grey,
+    borderWidth: StyleSheet.hairlineWidth
+  } as ViewStyle,
+
+  CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
     marginTop: -12,
+  } as ViewStyle,
+
+  CardsContainer: {
+    paddingVertical: 4
   } as ViewStyle,
 
   RightHeaderBox: {
     flex: 1,
     marginTop: 21,
     marginRight: 12,
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   TotalPotText: {
@@ -313,7 +320,7 @@ export const styles = StyleSheet.create({
     marginVertical: 2,
     backgroundColor: colors.palette.black46,
     textAlign: 'center',
-    marginRight: 22,
+    marginRight: 22
   } as TextStyle,
 
   EVStatsContainer: {
@@ -328,7 +335,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    top: -10,
+    top: -10
   },
 
   EVValue: {
@@ -352,7 +359,7 @@ export const styles = StyleSheet.create({
     // backgroundColor: colors.palette.red,
     // borderBottomWidth: 5,
     // borderColor: colors.black
-    paddingBottom: 4,
+    paddingBottom: 4
   } as ImageStyle,
 
   EVUserRow: {
@@ -391,7 +398,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 8,
     paddingTop: 4,
     borderBottomStartRadius: 8,
-    borderBottomEndRadius: 8,
+    borderBottomEndRadius: 8
   } as ViewStyle,
 
   LoseTypeText: {
@@ -405,7 +412,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 10,
     paddingHorizontal: 16,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   SplashItem: {
@@ -421,26 +428,26 @@ export const styles = StyleSheet.create({
   SplashText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.yellowD9,
+    color: colors.palette.yellowD9
   } as TextStyle,
 
   OperatorText: {
     fontSize: 14,
     fontFamily: fonts.bold,
     marginHorizontal: 4,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   PotAmount: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   PotText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.grey050,
+    color: colors.palette.grey050
   } as TextStyle,
 
   WinAmount: {
@@ -454,7 +461,46 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 18,
     fontFamily: fonts.regular,
-    color: colors.palette.yellow85,
+    color: colors.palette.yellow85
   } as TextStyle,
+
+  HandTypeContainer: {
+    flexDirection: 'row',
+    position: 'absolute',
+    right: 10 * Device.tableScale,
+    gap: 5 * Device.tableScale
+  } as ViewStyle,
+
+  BombPotInfoContainer: {
+    flexDirection: 'row',
+    padding: 4 * Device.tableScale,
+    borderRadius: 4 * Device.tableScale,
+    backgroundColor: colors.palette.black2A30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4 * Device.tableScale
+  } as ViewStyle,
+
+  BombPotIcon: {
+    width: 24 * Device.tableScale,
+    height: 24 * Device.tableScale
+  } as ImageStyle,
+
+  BombPotTextContainer: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  BombPotText: {
+    color: colors.palette.orange,
+    fontSize: 8 * Device.tableScale,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  BombPotAmount: {
+    fontSize: 8 * Device.tableScale,
+    fontFamily: fonts.bold,
+    color: colors.palette.orange
+  } as TextStyle
 
 })

@@ -1,5 +1,5 @@
-import React, { forwardRef, memo } from 'react'
-import { RangeSliderReanimated, RangeSliderReanimatedProps } from './range-slider.reanimated/range-slider.reanimated'
+import React, { ForwardedRef, forwardRef, memo } from 'react'
+import { RangeSliderReanimated, RangeSliderReanimatedProps, RangeSliderReanimatedRef } from './range-slider.reanimated/range-slider.reanimated'
 import { RangeSliderAnimated } from './range-slider'
 import { RangeSliderAnimatedProps } from './range-slider.props'
 
@@ -9,7 +9,7 @@ export enum SliderType {
 }
 
 export const RangeSlider = memo(
-  forwardRef((props: RangeSliderReanimatedProps | RangeSliderAnimatedProps, ref) => {
+  forwardRef((props: RangeSliderReanimatedProps | RangeSliderAnimatedProps, ref: ForwardedRef<RangeSliderReanimatedRef>) => {
     const { sliderType = SliderType.ANIMATED } = props
 
     if (sliderType === SliderType.ANIMATED) {
@@ -17,5 +17,5 @@ export const RangeSlider = memo(
     } else {
       return <RangeSliderReanimated {...props} ref={ref} />
     }
-  }),
+  })
 )

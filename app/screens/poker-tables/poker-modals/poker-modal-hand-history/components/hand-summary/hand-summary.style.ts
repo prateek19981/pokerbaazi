@@ -1,6 +1,6 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   ScrollView: {
@@ -57,9 +57,8 @@ export const styles = StyleSheet.create({
 
   RightHeaderBox: {
     flex: 1,
-    marginTop: 21,
     marginRight: 12,
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   ItemRightBox: {
@@ -73,10 +72,24 @@ export const styles = StyleSheet.create({
     marginTop: 7
   } as ViewStyle,
 
-  CommunityCardRITContainer: {
+  CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
     marginTop: -12,
   } as ViewStyle,
+
+  BombPotContainer: {
+    paddingHorizontal: 4 * Device.tableScale,
+    paddingVertical: 2 * Device.tableScale,
+    borderRadius: 4 * Device.tableScale,
+    marginBottom: 2 * Device.tableScale,
+    backgroundColor: colors.palette.yellow2505
+  } as ViewStyle,
+
+  BombPotText: {
+    color: colors.palette.orange,
+    fontSize: 8 * Device.tableScale,
+    fontFamily: fonts.regular
+  } as TextStyle,
 
   RITCard: {
     borderColor: colors.palette.grey,
@@ -153,7 +166,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 3,
     paddingHorizontal: 5,
     marginBottom: 4
-  } as ViewStyle,
+  } as ImageStyle,
 
   SplashTypeText: {
     borderColor: colors.palette.orangeE9C,

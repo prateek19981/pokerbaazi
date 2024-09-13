@@ -1,14 +1,13 @@
 import { PokerTableType } from '@models'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
 
-import { CheckboxButtonGlow, CustomText } from '@components'
+import { CheckboxButtonGlow, CustomText, CustomView } from '@components'
 import { translate } from '@translate'
 
 import { styles } from './poker-modal-player-post-blinds.styles'
 
 export interface PokerModalPlayerPostBlindsProps {
-  ref?: Ref<{ show: any, hide: any }>
+  ref?: Ref<{ show: any; hide: any }>
   table: PokerTableType
   onCloseModal?: () => void
   onStateChange?: (state: boolean) => void
@@ -20,7 +19,7 @@ const hideStyle = { display: 'none', pointerEvents: 'none' }
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
   const { table } = props
 
-  const containerRef = useRef<View>(null)
+  const containerRef = useRef<CustomView>(null)
   const isVisible = useRef<boolean>(false)
   const [isChecked, setChecked] = useState<boolean>(false)
 
@@ -54,8 +53,8 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   }, [isChecked, gameState])
 
   return (
-    <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
-      <View style={styles.ButtonContainer}>
+    <CustomView ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+      <CustomView style={styles.ButtonContainer}>
         <CheckboxButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
@@ -63,8 +62,8 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
           onPress={onPostBlindPress}
         />
         <CustomText style={styles.PostBlindText}>{isChecked ? translate('pokerTable.postBlindsChecked') : translate('pokerTable.postBlindsUnchecked')}</CustomText>
-      </View>
-    </View>
+      </CustomView>
+    </CustomView>
   )
 }),
 () => true)

@@ -95,6 +95,28 @@ export const AllImages = [
   'mega_splash_pot',
   'splash_winner_popup',
 
+  'winner_info_win_type_bg',
+
+  // Bomb Pot
+  'bomb_pot_table_icon',
+  'bomb_pot_icon',
+  'bomb_pot_bomb',
+  'bomb_pot_bomb_icon',
+  'bomb_pot_fixed',
+  'bomb_pot_random',
+  'bomb_pot_bb',
+  'bomb_pot_text',
+  'bomb_pot_0',
+  'bomb_pot_1',
+  'bomb_pot_2',
+  'bomb_pot_3',
+  'bomb_pot_4',
+  'bomb_pot_5',
+  'bomb_pot_6',
+  'bomb_pot_7',
+  'bomb_pot_8',
+  'bomb_pot_9',
+
   // Poker Table
   'table_switch_active',
   'table_switch_active_ofc',
@@ -276,6 +298,11 @@ export const AllImages = [
   'image_kyc_documents_icon',
   'image_bonus_kyc',
   'image_bonus_cash',
+  'image_first_rank',
+  'image_second_rank',
+  'image_third_rank',
+  'instant_withdraw_rounded_background',
+  'pineapple_blue',
 
   //RAF
   'image_raf_info_banner',
@@ -325,6 +352,20 @@ export const AllImages = [
   'money_coins_green_yellow_icon_24px',
   'table_green_icon_24px',
   'trophy_yellow_icon_24px',
+  'rit_icon',
+  'edit_pen_icon',
+  'range_slider_thumb',
+  'error_try_again',
+  'error_add_cash',
+
+  // Table Specifications Icons
+  'game_feature_icon_straddle',
+  'game_feature_icon_splash',
+  'game_feature_icon_rit',
+  'game_feature_icon_offload',
+  'game_feature_icon_anti_banking',
+  'game_feature_icon_bomb_pot',
+  'game_feature_icon_anonymous',
 
   // avatars
   'avatar_ring',
@@ -366,7 +407,9 @@ export const AllImages = [
   'image_birthday_cake',
   'image_balloons',
   'image_party_cap',
-  'image_eclipse'
+  'image_eclipse',
+
+  'image_reanimated_thumb_slider'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -413,6 +456,43 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'table_switch_normal_ofc':return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
     case 'table_switch_normal_splash':return getSource(require('./poker-table/table-switch-splash.webp'))
     case 'table_switch_active_splash':return getSource(require('./poker-table/table-switch-active-splash.webp'))
+    case 'game_feature_icon_straddle': return getSource(require('./poker-table/table-specifications/game-feature-icon-straddle.webp'))
+    case 'game_feature_icon_offload': return getSource(require('./poker-table/table-specifications/game-feature-icon-offload.webp'))
+    case 'game_feature_icon_anti_banking': return getSource(require('./poker-table/table-specifications/game-feature-icon-anti-banking.webp'))
+    case 'game_feature_icon_splash': return getSource(require('./poker-table/table-specifications/game-feature-icon-splash.webp'))
+    case 'game_feature_icon_rit': return getSource(require('./poker-table/table-specifications/game-feature-icon-rit.webp'))
+    case 'game_feature_icon_anonymous': return getSource(require('./poker-table/table-specifications/game-feature-icon-anonymous.webp'))
+    case 'game_feature_icon_bomb_pot': return getSource(require('./poker-table/table-specifications/game-feature-icon-bomb-pot.webp'))
+    case 'rit_icon': return getSource(require('./poker-table/rit-icon.webp'))
+    case 'edit_pen_icon': return getSource(require('./poker-table/edit-pen-icon.webp'))
+    case 'range_slider_thumb': return getSource(require('./poker-table/range-slider-thumb.webp'))
+    case 'error_try_again': return getSource(require('./poker-table/error-try-again.webp'))
+    case 'error_add_cash': return getSource(require('./poker-table/error-add-cash.webp'))
+
+    case 'image_thumb_slider_gameplay': return getSource(require('./common/thumb-slilder-gameplay.png'))
+    case 'image_reanimated_thumb_slider': return getSource(require('./common/image-reanimated-thumb-slider.webp'))
+
+    case 'winner_info_win_type_bg': return getSource(require('./poker-table/winner-info-win-type-bg.webp'))
+
+    // Bomb Pot
+    case 'bomb_pot_table_icon': return getSource(require('./bomb-pot/bomb-pot-table-icon.webp'))
+    case 'bomb_pot_icon': return getSource(require('./bomb-pot/bomb-pot-icon.webp'))
+    case 'bomb_pot_bomb': return getSource(require('./bomb-pot/bomb-pot-bomb.webp'))
+    case 'bomb_pot_bomb_icon': return getSource(require('./bomb-pot/bomb-pot-bomb-icon.webp'))
+    case 'bomb_pot_fixed': return getSource(require('./bomb-pot/bomb-pot-fixed.webp'))
+    case 'bomb_pot_random': return getSource(require('./bomb-pot/bomb-pot-random.webp'))
+    case 'bomb_pot_bb': return getSource(require('./bomb-pot/bomb-pot-bb.webp'))
+    case 'bomb_pot_text': return getSource(require('./bomb-pot/bomb-pot.webp'))
+    case 'bomb_pot_0': return getSource(require('./bomb-pot/bomb-pot-0.webp'))
+    case 'bomb_pot_1': return getSource(require('./bomb-pot/bomb-pot-1.webp'))
+    case 'bomb_pot_2': return getSource(require('./bomb-pot/bomb-pot-2.webp'))
+    case 'bomb_pot_3': return getSource(require('./bomb-pot/bomb-pot-3.webp'))
+    case 'bomb_pot_4': return getSource(require('./bomb-pot/bomb-pot-4.webp'))
+    case 'bomb_pot_5': return getSource(require('./bomb-pot/bomb-pot-5.webp'))
+    case 'bomb_pot_6': return getSource(require('./bomb-pot/bomb-pot-6.webp'))
+    case 'bomb_pot_7': return getSource(require('./bomb-pot/bomb-pot-7.webp'))
+    case 'bomb_pot_8': return getSource(require('./bomb-pot/bomb-pot-8.webp'))
+    case 'bomb_pot_9': return getSource(require('./bomb-pot/bomb-pot-9.webp'))
 
     case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
     case 'splashed_icon': return getSource(require('./splash-the-pot/splashed-icon.webp'))
@@ -691,7 +771,6 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'deposit_limit_info_icon': return getSource(require('./responsible-gaming/deposit-limit-info.webp'))
 
     case 'image_double_arrow': return getSource(require('./poker-table/double-arrow.webp'))
-    case 'image_thumb_slider_gameplay': return getSource(require('./poker-table/thumb-slilder-gameplay.webp'))
     case 'image_lock_icon': return getSource(require('./responsible-gaming/lock-icon.webp'))
     case 'image_rg_right_tick_icon': return getSource(require('./responsible-gaming/right-tick-icon.webp'))
     case 'clock': return getSource(require('./responsible-gaming/clock.webp'))

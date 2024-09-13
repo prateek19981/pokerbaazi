@@ -76,6 +76,11 @@ export const SplashLotties = {
   SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' }
 }
 
+export const BombPotLotties = {
+  BombPot: { uri: 'bomb_pot_bomb.lottie' },
+  BombPotSmoke: { uri: 'bomb_pot_smoke.lottie' }
+}
+
 export const LeaderboardLotties = {
   LeaderboardPrizePool: { uri: 'prize_pool.lottie' }
 }
@@ -85,6 +90,7 @@ export const Lotties = {
   ...Throwables,
   ...SplashLotties,
   ...LeaderboardLotties,
+  ...BombPotLotties,
 
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },

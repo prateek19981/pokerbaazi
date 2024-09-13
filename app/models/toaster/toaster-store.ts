@@ -6,6 +6,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device } from '@utils'
 import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
 import { SnackbarProps } from '../../components/toaster/component/snackbar/snackbar'
+import { StyleProp, TextStyle, ViewStyle } from 'react-native'
 
 const generateID = (customKey = 'toaster-key') => {
   let first: any = (Math.random() * 46656) | 0
@@ -15,7 +16,7 @@ const generateID = (customKey = 'toaster-key') => {
   return `${customKey}-${first + second}`
 }
 
-function updateDynamicValues(text, dynamicValues) {
+const updateDynamicValues = (text, dynamicValues) => {
   const values = Object.keys(dynamicValues || {})
   if (values.length > 0) {
     const regex = new RegExp(values.join('|'), 'g')
@@ -25,9 +26,7 @@ function updateDynamicValues(text, dynamicValues) {
   }
 }
 
-const getTranslation = (key = '') => {
-  return translate(key) || key
-}
+const getTranslation = (key = '') => translate(key) || key
 
 export interface SnackbarData extends Omit<SnackbarProps, 'remove'|'autoHide'|'duration'|'message'> {
   error: string
@@ -35,54 +34,61 @@ export interface SnackbarData extends Omit<SnackbarProps, 'remove'|'autoHide'|'d
 }
 
 interface DialogMessageItem {
-  label: string,
-  description: string,
-  labelStyle?: any,
+  label: string
+  description: string
+  labelStyle?: any
   descriptionStyle?: any
 }
 
 interface DialogData {
-  id?: string,
-  status: string,
-  header?: string,
-  message?: string,
-  messageList?: DialogMessageItem[],
-  note?: string,
-  buttons?: any,
-  style?: any,
+  id?: string
+  status: string
+  header?: string
+  message?: string
+  messageList?: DialogMessageItem[]
+  note?: string
+  buttons?: any
+  style?: any
   dynamicValues?: any
   backdropPressDisabled?: boolean
   disableDark?: boolean
 }
 
 export interface DialogOptions {
-  translate?: boolean,
+  translate?: boolean
   priority?: string
 }
 
 interface DialogWithViewData {
-  status: string,
-  header?: string,
-  note?: string,
-  buttons?: any,
-  style?: any,
-  dynamicValues?: any,
+  status: string
+  header?: string
+  note?: string
+  buttons?: any
+  style?: any
+  dynamicValues?: any
   renderCustomView?: any
 }
 
 interface DialogWithViewOptions {
-  translate?: boolean,
+  translate?: boolean
   priority?: string
 }
 
 interface NotificationData {
-  title: string,
-  body: string,
-  data: any,
-  messageId: string,
-  sentTime: number,
-  duration?: number,
+  title: string
+  body?: string
+  data: any
+  messageId: string
+  sentTime: number
+  duration?: number
   navigation?: any
+  description?: string
+  imageUrl?: string
+  redirectionData?: any
+  containerStyle?: StyleProp<ViewStyle>
+  actionButtonStyle?: StyleProp<ViewStyle>
+  titleStyle?: StyleProp<TextStyle>
+  actionButton?: string | boolean
 }
 
 interface BottomSheetOptions {
@@ -103,7 +109,7 @@ const toasterActions = (self) => ({
     buttons,
     style,
     backdropPressDisabled,
-    disableDark,
+    disableDark
   ) => {
     const alreadyExistIndex = self.dialogs.findIndex((d) => d.message === message && d.header === header)
     if (alreadyExistIndex === -1) {
@@ -132,8 +138,8 @@ const toasterActions = (self) => ({
           note,
           buttons,
           style,
-          renderCustomView,
-        },
+          renderCustomView
+        }
       ]
       return id
     } else {
@@ -171,7 +177,8 @@ const toasterActions = (self) => ({
   },
 
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
-    let { header, status, note, buttons, style = {}, dynamicValues = {}, renderCustomView = null } = data || {}
+    let { header, note } = data || {}
+    const { status, buttons, style = {}, dynamicValues = {}, renderCustomView = null } = data || {}
     const { translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -181,13 +188,14 @@ const toasterActions = (self) => ({
       header = getTranslation(header)
       note = getTranslation(note)
     }
-    const headerText = updateDynamicValues(header, dynamicValues['header'])
-    const noteText = updateDynamicValues(note, dynamicValues['note'])
+    const headerText = updateDynamicValues(header, dynamicValues.header)
+    const noteText = updateDynamicValues(note, dynamicValues.note)
     self.addDialogWithView(headerText, status, noteText, buttons, style, renderCustomView)
   },
 
   showSnackbar: (data: SnackbarData, option: SnackbarOptions = {}) => {
-    let { error, dynamicValues = {} } = data
+    let { error } = data
+    const { dynamicValues = {} } = data
     const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && (stack?.[0] === 'GuestStack' || self.rootStore.isTableFocused) && priority !== ToasterPriority.HIGH) {
@@ -202,7 +210,7 @@ const toasterActions = (self) => ({
       const alreadyExistIndex = self.snackbars.findIndex(s => (s.message === error || s.id === id))
 
       if (alreadyExistIndex === -1) {
-        self.snackbars = [...self.snackbars, { ...data, message: updatedMessage, autoHide, duration, id } || {} as SnackbarProps]
+        self.snackbars = [...self.snackbars, { ...data, message: updatedMessage, autoHide, duration, id } as SnackbarProps]
         return id
       }
     }
@@ -210,7 +218,8 @@ const toasterActions = (self) => ({
   },
 
   showDialog: (data: DialogData, option: DialogOptions = {}) => {
-    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList, backdropPressDisabled, disableDark } = data || {}
+    let { header, message, note } = data || {}
+    const { status, buttons, style = {}, dynamicValues = {}, messageList, backdropPressDisabled, disableDark } = data || {}
     const { translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -222,9 +231,9 @@ const toasterActions = (self) => ({
         message = getTranslation(message)
         note = getTranslation(note)
       }
-      const headerText = updateDynamicValues(header, dynamicValues['header'])
-      const messageText = updateDynamicValues(message, dynamicValues['message'])
-      const noteText = updateDynamicValues(note, dynamicValues['note'])
+      const headerText = updateDynamicValues(header, dynamicValues.header)
+      const messageText = updateDynamicValues(message, dynamicValues.message)
+      const noteText = updateDynamicValues(note, dynamicValues.note)
       self.addDialog(headerText, messageText, status, noteText, buttons, style, backdropPressDisabled, disableDark)
     } else if (messageList) {
       self.addDialog(header, messageList, status, note, buttons, style, backdropPressDisabled, disableDark)
@@ -241,8 +250,8 @@ const toasterActions = (self) => ({
     }
 
     if (translate) {
-      data.header = updateDynamicValues(getTranslation(header), dynamicValues['header'])
-      data.message = updateDynamicValues(getTranslation(message), dynamicValues['message'])
+      data.header = updateDynamicValues(getTranslation(header), dynamicValues.header)
+      data.message = updateDynamicValues(getTranslation(message), dynamicValues.message)
     }
 
     const indexOfBottomSheet = self.bottomSheetDialogs.findIndex(bottomSheetDialog => bottomSheetDialog.header === data?.header)
@@ -255,7 +264,7 @@ const toasterActions = (self) => ({
     } else {
       return ''
     }
-  },
+  }
 })
 
 export const ToasterModel = types.model('ToasterStore')
@@ -266,5 +275,5 @@ export const ToasterModel = types.model('ToasterStore')
     dialogs: [],
     dialogsWithView: [],
     notifications: [],
-    bottomSheetDialogs: [],
+    bottomSheetDialogs: []
   }))

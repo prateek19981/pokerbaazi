@@ -68,7 +68,7 @@ export const CASH_LEADERBOARD_TABS = {
   }
 }
 
-export const CASH_LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomeCashGamesItemModal', 'HomePrivateGames']
+export const CASH_LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomeCashGamesItemModal', 'HomePrivateGames', 'HomeCashGamesBombPot']
 export const TOURNEY_LISTING_SCREENS = ['HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', 'HomeSitAndGo', 'ALL', 'SATELLITES']
 export const OFC_LISTING_SCREENS = ['HomeOpenFace', 'HomeOpenFaceItemModal']
 export const PRACTICE_LOBBY_LISTING_SCREENS = ['HomePracticeGames', FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name]
@@ -84,8 +84,8 @@ export interface TabItem {
   key: string
   isDark?: boolean
   isLottie?: boolean
-  lottieLight?: any
-  lottieDark?: any
+  lottieLight?: { uri: string }
+  lottieDark?: { uri: string }
   lottieSpeed?: number
   lottieStyle?: ViewStyle
 }

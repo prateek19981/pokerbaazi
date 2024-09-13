@@ -5,11 +5,11 @@ import { Easing, SharedValue, runOnJS, runOnUI, useDerivedValue, useSharedValue,
 import { Layout, LayoutType } from './use-game-points-layout'
 import { destroyTable, initializePoint, initializeTable } from './use-game-points-native'
 export interface PointParams {
-  tableId: string,
+  tableId: string
   seatId: SharedValue<number> | number
-  type: LayoutType,
-  min: number,
-  len: number,
+  type: LayoutType
+  min: number
+  len: number
 }
 
 export interface StaticPoint {
@@ -21,7 +21,7 @@ abstract class BasePoint {
 
   private _seatShiftTimeline: SharedValue<number>
 
-  protected readonly _points: PlayerPoints
+  protected readonly _points: PlayerPoints = new PlayerPoints()
   protected readonly _params: SharedValue<PointParams>
 
   public get seatShiftTimeline(): SharedValue<number> { return this._seatShiftTimeline }
@@ -31,7 +31,7 @@ abstract class BasePoint {
   protected constructor
   (
     points: PlayerPoints,
-    params: SharedValue<PointParams>,
+    params: SharedValue<PointParams>
   ) {
     // We duplicate references to all table-shift animations,
     // since using points was causing circular reference problem
@@ -50,7 +50,7 @@ export class AnimatedPoint extends BasePoint {
   (
     points: PlayerPoints,
     params: SharedValue<PointParams>,
-    seatId: number,
+    seatId: number
   ) {
     super(points, params)
     this._seatId = seatId
@@ -64,7 +64,7 @@ export class AnimatedPoint extends BasePoint {
     // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
     const seatShiftActual = points.seatShiftActual
     const seatShiftTarget = points.seatShiftTarget
-    return config.layout.map(function(seatValue, seatId) {
+    return config.layout.map((seatValue, seatId) => {
       const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId, seatShiftActual, seatShiftTarget))
       return new AnimatedPoint(points, params, seatId)
     })
@@ -80,7 +80,7 @@ export class FloatingPoint extends BasePoint {
   (
     points: PlayerPoints,
     params: SharedValue<PointParams>,
-    seatId: SharedValue<number>,
+    seatId: SharedValue<number>
   ) {
     super(points, params)
     this._seatId = seatId
@@ -90,7 +90,7 @@ export class FloatingPoint extends BasePoint {
   public set seatId(seatId: number) { this._seatId.value = seatId }
 
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType, numberOfPoints: number): FloatingPoint[] {
-    return Array(numberOfPoints).fill(0).map(function() {
+    return Array(numberOfPoints).fill(0).map(() => {
       // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
       // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
       const seatShiftActual = points.seatShiftActual
@@ -117,17 +117,17 @@ export class PlayerPoints {
 
   private _initialized = false
 
-  private _numberOfSeats: number = null
-  private _numberOfCards: number = null
-  private _numberOfPoints: number = null
+  private _numberOfSeats: number = 0
+  private _numberOfCards: number = 0
+  private _numberOfPoints: number = 0
 
   private _tableConfig: any = null
 
-  private _seatShiftTimeline: SharedValue<number>
-  private _seatShiftActual: SharedValue<number>
-  private _seatShiftTarget: SharedValue<number>
+  private _seatShiftTimeline: SharedValue<number> = useSharedValue<number>(0)
+  private _seatShiftActual: SharedValue<number> = useSharedValue<number>(0)
+  private _seatShiftTarget: SharedValue<number> = useSharedValue<number>(0)
 
-  private _bank: StaticPoint = null
+  private _bank: StaticPoint = { x: 0, y: 0 }
   private _seats: ReadonlyArray<AnimatedPoint> = []
   private _chips: ReadonlyArray<AnimatedPoint> = []
   private _cards: ReadonlyArray<AnimatedPoint> = []
@@ -192,7 +192,7 @@ export class PlayerPoints {
     runOnUI(destroyTable)(tableId)
   }
 
-  public async shiftSeats(seatId: number, animationType: SeatShiftAnimationType = null) {
+  public async shiftSeats(seatId: number, animationType?: SeatShiftAnimationType) {
 
     const seatShiftTimeline = this.seatShiftTimeline
     const seatShiftActual = this.seatShiftActual
@@ -201,12 +201,13 @@ export class PlayerPoints {
     // Clockwise for the right-side seats and the top seat.
     // Counterclockwise for the left-side seats.
     const seatShiftTargetValue = seatId >= this.numberOfSeats / 2
-      ? this.numberOfSeats - seatId : -seatId
+      ? this.numberOfSeats - seatId
+      : -seatId
 
     if (seatShiftTargetValue !== seatShiftActual.value) {
 
       // No animation at all - immediate jump
-      if (animationType === null) {
+      if (animationType === undefined) {
 
         seatShiftTimeline.value = 0
         seatShiftActual.value = seatShiftTargetValue
@@ -220,7 +221,7 @@ export class PlayerPoints {
           seatShiftTimeline.value = withTiming(1, {
             duration: SeatShiftAnimationTypeDuration.Orbiting,
             easing: Easing.inOut(Easing.cubic)
-          }, function(finished) {
+          }, (finished) => {
             if (finished) {
               seatShiftTimeline.value = 0
               seatShiftActual.value = seatShiftTarget.value
@@ -238,14 +239,14 @@ export class PlayerPoints {
             seatShiftTimeline.value = withTiming(1, {
               duration: 750,
               easing: Easing.in(Easing.cubic)
-            }, function(finished) {
+            }, (finished) => {
               if (finished) {
                 seatShiftTimeline.value = 0
                 seatShiftActual.value = seatShiftTarget.value
                 runOnJS(resolve)(finished)
               }
             })
-          }),
+          })
         ])
       }
     }
@@ -254,8 +255,8 @@ export class PlayerPoints {
 }
 
 export const useGamePoints = (tableId: string, numberOfSeats: number, numberOfCards: number, numberOfPoints: number): PlayerPoints => {
-  const points = useRef(null)
-  if (!points.current) points.current = new PlayerPoints()
+  const points = useRef(new PlayerPoints())
+  // if (!points.current) points.current = new PlayerPoints()
   points.current.initialize(tableId, numberOfSeats, numberOfCards, numberOfPoints)
   return points.current
 }

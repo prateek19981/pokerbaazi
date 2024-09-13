@@ -9,6 +9,7 @@ export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
   chipsOffloadInfoPopUpCount?: number
+  bombPotDoubleBoardInfoPopUpCount?: number
   ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number
   ofcTipReFantasyCount?: number
@@ -22,9 +23,14 @@ export type FirestoreUserDataType = {
     requestedCount: number
     lastReviewAction: string
   }
-  poker_break?: ObjectType
+  poker_break?: {
+    status: string
+    end_date: string
+  }
   account_status?: string
 }
+
+export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
 
 export type FirestoreGlobalGameType = {
   total_players: number
@@ -75,7 +81,7 @@ export const Firestore = {
         if (userData) {
           ErrorHandler.addBreadcrumb(`Firestore::getUserData - ${JSON.stringify(userData)}`)
           if (userData.user_lb_winnings) {
-            userDoc.update({ user_lb_winnings: firestore.FieldValue.delete()})
+            userDoc.set({ user_lb_winnings: firestore.FieldValue.delete()}, { merge: true })
           }
           onResult(userData as FirestoreUserDataType)
         } else {
@@ -117,18 +123,37 @@ export const Firestore = {
     return null
   },
 
-  updateUserData: async (userData: FirestoreUserDataType, merge = true): Promise<void> => {
+  updateUserData: async (userData: FirestoreUserDataType): Promise<void> => {
     try {
       if (StoreRef.store?.AuthStore.userId) {
         const userDoc = firestore().collection('user').doc(String(StoreRef.store.AuthStore.userId))
         if (userDoc) {
-          await userDoc.set(userData, { merge })
+          await userDoc.set(userData, { merge: true })
         } else {
           ErrorHandler.addBreadcrumb('Firestore::updateUserData - userData not available')
         }
       }
     } catch (error) {
       Logger.error(`Firestore::updateUserData - error: ${error}`, error)
+    }
+  },
+
+  deleteUserData: async (userDataKeys: FirestoreUserDataTypeKeys[]): Promise<void> => {
+    try {
+      if (StoreRef.store?.AuthStore.userId) {
+        const userDoc = firestore().collection('user').doc(String(StoreRef.store.AuthStore.userId))
+        if (userDoc) {
+          const keyMap = {}
+          userDataKeys.forEach((key) => {
+            keyMap[key] = firestore.FieldValue.delete()
+          })
+          await userDoc.set(keyMap, { merge: true })
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::deleteUserData - userData not available')
+        }
+      }
+    } catch (error) {
+      Logger.error(`Firestore::deleteUserData - error: ${error}`, error)
     }
   },
 

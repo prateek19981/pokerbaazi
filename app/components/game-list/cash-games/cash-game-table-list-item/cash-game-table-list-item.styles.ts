@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 8,
     marginVertical: 6,
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 12,
+    borderRadius: 12
   } as ViewStyle,
 
   CardContainer: {
@@ -14,18 +14,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    height: 65,
+    height: 65
   } as ViewStyle,
 
   TableContentIcon: {
     alignSelf: 'center',
-    marginTop: 7,
+    marginTop: 7
   } as ImageStyle,
 
   TableDetailsContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: '19%',
+    width: '19%'
   } as ViewStyle,
 
   TableDetails: {
@@ -34,13 +34,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 5,
     marginBottom: 4,
     fontFamily: fonts.regular,
-    color: colors.cardViewSectionHeaderValueColor,
+    color: colors.cardViewSectionHeaderValueColor
   } as TextStyle,
 
   TableDetailsValues: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey9D,
+    color: colors.palette.grey9D
   } as TextStyle,
 
   TableDetailsValuesRit: {
@@ -49,56 +49,59 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey9D,
     marginTop: 2,
     width: 60,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   TableDetailsValuesMiddle: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey9D,
-    marginTop: -2,
+    marginTop: -2
   } as TextStyle,
 
   MinBuyinContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ContentIconSvgRow: {
     right: 5,
     top: 1,
     width: 16,
-    height: 16,
+    height: 16
   } as ImageStyle,
 
   BottomTableDetailsContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 99,
-    elevation: 99,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center'
   } as ViewStyle,
 
+  BombPotIcon: {
+    width: 36,
+    height: 47
+  } as ImageStyle,
+
   TurboBackgroundImg: {
-    position: 'absolute',
-    top: 15,
-    right: 0,
     width: 24,
     height: 36,
-    opacity: 0.2,
+    opacity: 0.2
   } as ImageStyle,
 
   TurboContainer: {
     position: 'absolute',
     top: -6,
-    left: 2,
+    left: 2
   } as ViewStyle,
 
   AnonymousIcon: {
     width: 26,
     height: 26,
-    marginTop: -4,
+    marginTop: -4
   },
 
   TestLabel: {
@@ -107,6 +110,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 4,
     right: 6,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
-  } as TextStyle,
+    fontFamily: fonts.regular
+  } as TextStyle
 })

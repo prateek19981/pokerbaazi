@@ -414,17 +414,30 @@ export const styles = StyleSheet.create({
     right: 0
   } as ViewStyle,
 
-  ErrorMessageContainer: {
-    display: 'none',
-    flex: 1,
-    justifyContent: 'space-evenly',
-    paddingHorizontal: 20,
-    alignItems: 'center'
-  } as ViewStyle,
-
   Slider: {
     height: 60,
     width: Device.screenWidth
+  } as ViewStyle,
+
+  SliderContainerStyle: {
+    height: 6 * Device.tableScale
+  } as ViewStyle,
+
+  ShortCutBuyInContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  ShortCutBuyInLabelContainer: {
+    borderRadius: 8 * Device.tableScale,
+    paddingHorizontal: 4 * Device.tableScale,
+    paddingVertical: 6 * Device.tableScale,
+    minWidth: 100 * Device.tableScale,
+    textAlign: 'center',
+    backgroundColor: colors.modalBackgroundColor,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle
 
 })

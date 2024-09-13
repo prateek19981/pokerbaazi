@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { RefObject, useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -6,15 +6,19 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import {
   PokerModalAddon,
   PokerModalAddOnAction,
+  PokerModalBombPot,
+  PokerModalBombPotRef,
   PokerModalBuyIn,
   PokerModalCommon,
   PokerModalDeal,
   PokerModalDealAction,
   PokerModalDealMessage,
   PokerModalEVChopAction,
+  PokerModalEVChopActionRef,
   PokerModalFindingOpponents,
   PokerModalFindingOpponentsRef,
   PokerModalGameInfo,
+  PokerModalGameInfoRef,
   PokerModalGameMessage,
   PokerModalGameMessageRef,
   PokerModalHandStrength,
@@ -33,11 +37,15 @@ import {
   PokerModalTourneyBreak,
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
-  PokerModalWinnerPopup,
+  PokerModalWinnerPopup
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { GameVariants } from '@constants'
+import { PokerModalStraddleRef } from '../../poker-modals/poker-modal-straddle/poker-modal-straddle.props'
+import { ModalHandStrengthMeterRef } from '../../poker-modals/poker-modal-hand-strength-meter/poker-modal-hand-strength-meter.props'
+import { PokerModalRabbitRef } from '../../poker-modals/poker-modal-rabbit/poker-modal-rabbit.props'
+import { PokerModalWinnerPopupRef } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 interface Blocks {
   show: (...args) => void
@@ -45,12 +53,41 @@ interface Blocks {
   setData: (...args) => void
 }
 
+export interface Modals {
+  playerAction: RefObject<Blocks>
+  raiseAction: RefObject<Blocks>
+  advanceAction: RefObject<Blocks>
+  addOnAction: RefObject<Blocks>
+  addOn: RefObject<Blocks>
+  rebuy: RefObject<Blocks>
+  reJoin: RefObject<Blocks>
+  joinWaitingList: RefObject<Blocks>
+  postBlinds: RefObject<Blocks>
+  tourneyBreak: RefObject<Blocks>
+  commonMessage: RefObject<Blocks>
+  buyIn: RefObject<Blocks>
+  dealAction: RefObject<Blocks>
+  deal: RefObject<Blocks>
+  dealMessage: RefObject<Blocks>
+  handStrengthMeter: RefObject<ModalHandStrengthMeterRef>
+  gameInfo: RefObject<PokerModalGameInfoRef>
+  straddle: RefObject<PokerModalStraddleRef>
+  rabbit: RefObject<PokerModalRabbitRef>
+  evChopAction: RefObject<PokerModalEVChopActionRef>
+  winnerPopup: RefObject<PokerModalWinnerPopupRef>
+  removeChips: RefObject<PokerModalRemoveChipsRef>
+  gameMessage: RefObject<PokerModalGameMessageRef>
+  tourneyMessage: RefObject<PokerModalTourneyMessageRef>
+  findingOpponents: RefObject<PokerModalFindingOpponentsRef>
+  bombPot: RefObject<PokerModalBombPotRef>
+}
+
 export const useGameModals = function(table: PokerTableType, sharedComponents?: SharedComponentsRef, handleJoinSimilarTable?: FunctionType) {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
   const { showDebugInfo } = store.DebuggerStore
 
-  const modals = {
+  const modals: Modals = {
     playerAction: useRef<Blocks>(null),
     raiseAction: useRef<Blocks>(null),
     advanceAction: useRef<Blocks>(null),
@@ -66,21 +103,17 @@ export const useGameModals = function(table: PokerTableType, sharedComponents?: 
     dealAction: useRef<Blocks>(null),
     deal: useRef<Blocks>(null),
     dealMessage: useRef<Blocks>(null),
-    handStrengthMeter: useRef(null),
-    zoomBuyIn: useRef(null),
-    gameInfo: useRef(null),
-    straddle: useRef(null),
-    rabbit: useRef(null),
-    narratorText: useRef(null),
-    reviewHandRanking: useRef(null),
-    tooltip: useRef(null),
-    tableInfo: useRef<Blocks>(null),
-    evChopAction: useRef<Blocks>(null),
-    winnerPopup: useRef<Blocks>(null),
+    handStrengthMeter: useRef<ModalHandStrengthMeterRef>(null),
+    gameInfo: useRef<PokerModalGameInfoRef>(null),
+    straddle: useRef<PokerModalStraddleRef>(null),
+    rabbit: useRef<PokerModalRabbitRef>(null),
+    evChopAction: useRef<PokerModalEVChopActionRef>(null),
+    winnerPopup: useRef<PokerModalWinnerPopupRef>(null),
     removeChips: useRef<PokerModalRemoveChipsRef>(null),
     gameMessage: useRef<PokerModalGameMessageRef>(null),
     tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
     findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
+    bombPot: useRef<PokerModalBombPotRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -134,6 +167,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalBlocksGameMessage) && <PokerModalGameMessage ref={modals.gameMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot}/>}
 
       {/** Buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}

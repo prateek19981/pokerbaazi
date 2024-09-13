@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 import { HAND_HISTORY_LIST_PADDING_BOTTOM } from '@constants'
@@ -207,6 +207,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       letterSpacing: 0.017,
       textAlign: 'left'
     } as TextStyle,
+
+    TotalPotValueContainer: {
+      flexDirection: 'row',
+      gap: 5
+    } as ViewStyle,
+
+    BombPotIcon: {
+      height: 18,
+      width: 18
+    } as ImageStyle,
 
     TotalPotValue: {
       fontSize: 12,

@@ -130,6 +130,7 @@ export const GamingHistoryModel = types
         }
 
         const data = yield Api.getHandHistory(payload)
+
         if (increaseOffset) {
           self.sessionData[internalRef] = {
             gameName: gameType,

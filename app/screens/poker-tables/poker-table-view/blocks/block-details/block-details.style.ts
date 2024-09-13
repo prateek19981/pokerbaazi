@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 110 * Device.tableScale,
     height: PLAYER_WIDTH * 2.9,
-    width: PLAYER_WIDTH * 2.9,
+    width: PLAYER_WIDTH * 2.9
   },
 
   TableName: {
@@ -32,7 +32,16 @@ export const styles = StyleSheet.create({
     fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
     opacity: DETAILS_OPACITY,
-    marginVertical: 2 * Device.tableScale,
+    marginVertical: 2 * Device.tableScale
   } as TextStyle,
+
+  BombPotText: {
+    color: colors.palette.whiteFF,
+    marginRight: 8 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.regular,
+    marginVertical: 2 * Device.tableScale,
+    opacity: DETAILS_OPACITY,
+  } as TextStyle
 
 })

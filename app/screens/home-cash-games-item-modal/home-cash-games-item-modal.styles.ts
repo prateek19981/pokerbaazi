@@ -4,12 +4,12 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AlignSelf: {
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-end'
   },
 
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green22
   } as ViewStyle,
 
   Container: {
@@ -18,7 +18,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '100%',
     margin: 0,
     backgroundColor: colors.screenBackgroundColorHigh,
-    zIndex: 3,
+    zIndex: 3
   } as ViewStyle,
 
   HeaderCenter: {
@@ -26,24 +26,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.headerColor,
+    backgroundColor: colors.headerColor
   } as ViewStyle,
 
   ContentContainer: {
     flex: 1,
     height: '100%',
-    backgroundColor: isDark ? colors.palette.black42 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black42 : colors.palette.white
   } as ViewStyle,
 
   ModalCustom: {
     backgroundColor: colors.palette.transparent,
-    zIndex: 3,
+    zIndex: 3
   } as ViewStyle,
 
   TablesTextContainer: {
     height: 30,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Gradient: {
@@ -53,25 +53,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     right: 0,
     bottom: 0,
-    left: 0,
+    left: 0
   } as ViewStyle,
 
   FooterContainer: {
-    height: Device.isIphoneX ? 100 : 80,
+    height: Device.isIphoneX ? 100 : 80
   } as ViewStyle,
 
   FlatListContainer: {
-    paddingTop: 3,
+    paddingTop: 3
   } as ViewStyle,
 
   FlatListContainerHeight: {
-    height: '100%',
+    height: '100%'
   } as ViewStyle,
 
   EmptyList: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   TextCaption: {
@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
     marginHorizontal: 15,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   CloseHandleContainer: {
@@ -87,7 +87,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 4,
     width: 32,
     borderRadius: 5,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   // ------- Header Styles --------- //
@@ -98,11 +98,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 30,
     top: -8,
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: 'hidden'
   } as ViewStyle,
 
   ModalHeader: {
-    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK
   } as ViewStyle,
 
   ModalHeaderContainer: {
@@ -110,12 +110,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 23,
     marginHorizontal: 35,
-    height: 55,
+    height: 55
   } as ViewStyle,
 
   ModalHeaderContainerNewGame: {
     marginTop: 10,
-    marginBottom: 10,
+    marginBottom: 10
   } as ViewStyle,
 
   GameVariantGradient: {
@@ -125,17 +125,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     right: 0,
     bottom: 0,
-    left: 0,
+    left: 0
   } as ViewStyle,
 
   ModalHeaderContent: {
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ModalHeaderContentValues: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 5,
+    marginBottom: 5
   } as ViewStyle,
 
   GameVariantContent: {
@@ -143,78 +143,86 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.medium,
     lineHeight: 19,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   Content1: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Content2: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Content3: {
     flex: 1,
     justifyContent: 'center',
-    marginLeft: 16,
+    marginLeft: 16
   } as ViewStyle,
 
   ContentIcon: {
     width: 14,
-    height: 14,
+    height: 14
   } as ImageStyle,
 
   ContentIconSvg: {
     right: 2,
     width: 14,
-    height: 14,
+    height: 14
   } as ImageStyle,
 
   ContentValue: {
     fontSize: 16,
     fontFamily: fonts.medium,
     marginLeft: 4,
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black27,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black27
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey9E,
-    marginLeft: 3,
+    marginLeft: 3
   } as TextStyle,
+
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    paddingLeft: 4,
+    paddingLeft: 4
   } as TextStyle,
+
   ItemLeftHeaderContainer: {
-    height: 55,
+    height: 55
   } as ViewStyle,
 
-  RightComponent: {
+  RightContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TableCount: {
     fontSize: 14,
     color: colors.palette.white,
     fontFamily: fonts.regular,
-  },
+    marginRight: 3
+  } as TextStyle,
 
   CenterComponent: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    alignContent: 'center',
+    alignContent: 'center'
   } as ViewStyle,
 
   CenterComponentText: {
     fontSize: 16,
     lineHeight: 20,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   RITBadge: {
@@ -227,34 +235,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA
   } as ViewStyle,
 
   ItemCenterHeaderContainer: {
-    height: 45,
+    height: 45
   } as ViewStyle,
 
   // -------- Filter buttons Styles ----------//
 
   FilterButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
     height: 65,
+    paddingHorizontal: 8
   } as ViewStyle,
 
   ButtonContainer: {
     justifyContent: 'center',
-    marginHorizontal: 4,
+    marginHorizontal: 4
   } as ViewStyle,
 
   ButtonBackground: {
     borderRadius: 7,
     overflow: 'hidden',
-    backgroundColor: colors.filtersButtonBackgroundColor,
+    backgroundColor: colors.filtersButtonBackgroundColor
   } as ViewStyle,
 
   ButtonBackgroundChecked: {
-    backgroundColor: colors.filterActiveBorderColor,
+    backgroundColor: colors.filterActiveBorderColor
   } as ViewStyle,
 
   ButtonBorder: {
@@ -263,11 +270,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 7,
+    paddingHorizontal: 7
   } as ViewStyle,
 
   ButtonBorderChecked: {
-    borderColor: colors.filterActiveBorderColor,
+    borderColor: colors.filterActiveBorderColor
   } as ViewStyle,
 
   TableButtonTitle: {
@@ -275,25 +282,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.filterInactiveTextColor,
     lineHeight: 22,
     fontSize: 12,
-    marginVertical: 2,
+    marginVertical: 2
   } as TextStyle,
 
   ButtonTitleChecked: {
-    color: colors.filterActiveTextColor,
+    color: colors.filterActiveTextColor
   } as TextStyle,
 
   IconContainer: {
-    width: 16,
+    width: 16
   } as ViewStyle,
 
   TableRoundButton: {
-    marginLeft: 3,
+    marginLeft: 3
   },
 
   // ---------- FlatList Styles ---------//
 
   ListHeaderComponent: {
-    height: 5,
+    height: 5
     // borderBottomWidth: 3,
     // borderColor: colors.palette.greyA2,
   } as ViewStyle,
@@ -301,19 +308,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // ---------- FlatListCard Styles -------- //
 
   MinBuyinIcon: {
-    marginRight: 4,
+    marginRight: 4
   } as ImageStyle,
 
   HitSlop: {
     top: 20,
     bottom: 20,
     left: 50,
-    right: 50,
+    right: 50
   } as ViewStyle,
 
   StraddleText: {
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
 
   LowerStrip: {
@@ -323,12 +330,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     bottom: -1,
     left: 0.25,
-    transform: [{ rotate: '13deg' }],
+    transform: [{ rotate: '13deg' }]
   } as ViewStyle,
 
   ShimmerPlaceholderContainer: {
     marginHorizontal: 16,
-    marginTop: 10,
+    marginTop: 10
   } as ViewStyle,
 
   ShimmerPlaceholder: {
@@ -336,7 +343,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
     width: '100%',
-    height: 70,
-  } as ViewStyle,
+    height: 70
+  } as ViewStyle
 
 })

@@ -26,13 +26,13 @@ const BustedContainer = (props: any) => {
 }
 
 const PrizeContainer = (props: any) => {
+
   const { userPrize, isHighlight } = props
 
   if (userPrize?.isPrizeTicket) {
     return (
       <View style={styles.PrizeLabelContainer}>
-        <Icon
-          name={'my-tickets'}
+        <Icon name={'my-tickets'}
           size={16}
           color={isHighlight ? colors.palette.yellow85 : colors.palette.white}
           style={styles.MoneyIconStyle}
@@ -48,7 +48,7 @@ const PrizeContainer = (props: any) => {
           +userPrize.amount,
           true,
           false,
-          true
+          true,
         )}`}</CustomFastText>
       </View>
     )
@@ -70,7 +70,16 @@ const ThirdRowContent = (props: any) => {
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
-  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, onTablePress } = props
+  const {
+    item,
+    isHighlight,
+    isBounty,
+    walletAmount,
+    showTableIcon = false,
+    userPrize,
+    isBusted,
+    onTablePress,
+  } = props
 
   const isFadeOut = !userPrize && isBusted
 

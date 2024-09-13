@@ -43,6 +43,7 @@ enum ResetCountType {
   OFP_TIP_GT = 'ofp-tip-game-type-count',
   OFP_TIP_RF = 'ofp-tip-re-fantasy-count',
   OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
+  BOMB_INFO = 'bomb-info-popup-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
@@ -65,6 +66,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_GT,
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
+  ResetCountType.BOMB_INFO,
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
@@ -373,6 +375,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.PF_ET_SHEET,
       type: DebugMenuItem.TOGGLE,
       title: 'Preflop Extra Timer Sheet',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.BOMB_INFO,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Bomb Pot Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -755,6 +764,10 @@ export const AppDebug = observer(() => {
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
   }
 
+  const resetBombPopUpCount = (): void => {
+    store.AppStateStore.setBombPotDoubleBoardInfoPopUpCount(0)
+  }
+
   const resetChipsOffloadPopUpCount = (): void => {
     store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
   }
@@ -810,6 +823,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.PF_ET_SHEET:
         onPress = resetPreflopExtraTimerSheet
+        break
+      case ResetCountType.BOMB_INFO:
+        onPress = resetBombPopUpCount
         break
       case ResetCountType.CHIPS_INFO:
         onPress = resetChipsOffloadPopUpCount

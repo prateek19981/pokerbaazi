@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } f
 import { StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomTouchableOpacity, CustomView, ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@components'
 import { delay, Device, EVENT_INITIATIONS, GameLobbyUtils, parseBool } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
@@ -15,6 +15,41 @@ interface PokerModalCommonComponentProps {
   state?: PokerTableState
   tableIndex?: number
   table?: PokerTableType
+}
+
+interface ButtonData {
+  label?: string
+  handler?: () => void
+  debounceDelay?: number
+  customStyle?: any
+  customTextStyle?: any
+}
+
+export enum TEXT_ALIGNMENT {
+  LEFT = 'left',
+  CENTER = 'center'
+}
+
+export interface CommonModalParamsData {
+  header?: string
+  description?: string
+  note?: string
+  buttons?: ButtonData[]
+  descriptionAlignment: TEXT_ALIGNMENT
+  hideOnBackdropPress?: boolean
+  leaveSeatAction?: () => void
+  message: string
+  id?: number
+  leftAlign?: boolean
+  secondHeader?: string
+  secondDescription?: string
+  footerText?: string
+  messageStyle?: StyleProp<TextStyle>
+  messageComponent?: JSX.Element
+  textIcon?: JSX.Element
+  isAllInFold?: boolean
+  topUpAction?: () => void
+  buyInAction?: () => void
 }
 
 export interface PokerModalCommonRef {
@@ -41,11 +76,6 @@ interface SecondHeaderData {
   secondDescription?: string
   footerText?: string
   isVisible?: boolean
-}
-
-enum TEXT_ALIGNMENT {
-  LEFT = 'left',
-  CENTER = 'center'
 }
 
 export interface ModalData {
@@ -120,8 +150,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     }
   }).current
 
-  const show = useRef((data) => {
-
+  const show = useRef((data: CommonModalParamsData) => {
     if (data.id === 299 && store.AppStateStore.shouldShowRGModal()) {
       GameLobbyUtils.showRGModal({ animate: true })
       return

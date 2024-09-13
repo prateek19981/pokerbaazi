@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react'
+import React, { JSX, memo, useCallback, useMemo } from 'react'
 import { FadeInDown } from 'react-native-reanimated'
 
 import { CustomPlotlineWidget, OpenFacePracticeList, ReanimatedFlatList } from '@components'
@@ -25,55 +25,55 @@ import { styles } from './cash-game-list.styles'
 export interface GameListProps {
   isLoading: boolean
   isRefreshing: boolean
-  list: any
-  onRefresh: any
-  onItemPress: any
-  onLongPress: any
+  list: CashGameGroupType[]
+  onRefresh: FunctionType
+  onItemPress: FunctionType
+  onLongPress: FunctionType
   showEmptyFooter: boolean
   gameListType: GAME_LIST_TYPE
-  keyExtractor?: any
-  openTablesConfigIds?: any
-  banners?: any
-  funBanners?: any
+  keyExtractor?: FunctionType
+  openTablesConfigIds: string[]
+  banners?: DeeplinkNavigationDataType[]
+  funBanners?: DeeplinkNavigationDataType[]
   estimatedItemSize?: number
 }
 
-const EmptyComponent = () => (
+const EmptyComponent = (): JSX.Element => (
   <GenericErrorLottie
-    detail={translate(`emptyStateMessages.noGamesAvailable`)}
-    lottieSource={images['image_no_results']}
+    detail={translate('emptyStateMessages.noGamesAvailable')}
+    lottieSource={images.image_no_results}
     isLottie={false}
     isImage={true}
   />
 )
 
-const keyExtractor = (item: { itemType: string; gameId: any; bigBlind: any; lobbyId: any; coinTypeId: any; newGameEngine: any }, index: number) =>
+const keyExtractor = (item: { itemType: string; gameId: number; bigBlind: number; lobbyId: LOBBY_ID; coinTypeId: COIN_TYPE; newGameEngine: boolean }, index: number): string =>
   item.itemType === 'FUN_FORMATS'
-    ? `FUN_FORMATS`
+    ? 'FUN_FORMATS'
     : `cash-item-${item.gameId}-${item.bigBlind}-${item.lobbyId}-${item.coinTypeId}-${item.newGameEngine ? 'NGE' : 'OGE'}-${index}`
 
-const Loader = () => (
+const Loader = (): JSX.Element => (
   config.ENABLE_SHIMMER_PLACEHOLDER
     ? <CustomShimmerPlaceholder
-        count={7}
-        style={styles.ShimmerPlaceholder}
-        containerStyle={styles.ShimmerPlaceholderContainer}
-        incrementalDelay={0}
-        duration={1500}
-      />
+      count={7}
+      style={styles.ShimmerPlaceholder}
+      containerStyle={styles.ShimmerPlaceholderContainer}
+      incrementalDelay={0}
+      duration={1500}
+    />
     : <LoadProgress visible={true} />
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners = CARD_HEIGHT_WITH_FOOTER } = props
   const store = useStores()
-  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
-  const { cashGameListWidgets = [], practiceGameListWidgets = [], aofListWidgets = [] } = plotlineWidgetConfig
+  const { plotlineWidgetConfig } = store.AppStaticConfigStore.plotlineConfig
+  const { cashGameListWidgets = [], practiceGameListWidgets = [], aofListWidgets = [], bombPotListWidgets = [] } = plotlineWidgetConfig || {}
 
   const data = useMemo(() => {
-    const mergedData = [...list]
+    const mergedData: CashGameGroupType[] = [...list]
 
-    let plotlineCashListWidgets: any[]
+    let plotlineCashListWidgets: number[]
     switch (gameListType) {
       case GAME_LIST_TYPE.CASH_GAME:
         plotlineCashListWidgets = cashGameListWidgets
@@ -83,6 +83,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         break
       case GAME_LIST_TYPE.All_IN_OR_FOLD:
         plotlineCashListWidgets = aofListWidgets
+        break
+      case GAME_LIST_TYPE.BOMB_POT:
+        plotlineCashListWidgets = bombPotListWidgets
         break
       default:
         plotlineCashListWidgets = []
@@ -108,44 +111,40 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     } else {
       return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
-  }, [openTablesConfigIds.length])
+  }, [openTablesConfigIds?.length])
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <>
-        {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
-        <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
-      </>
-    )
-  }, [banners])
+  const HeaderComponent = useMemo(() => (
+    <>
+      {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+      <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
+    </>
+  ), [banners])
 
-  const FooterComponent = useMemo(() => {
-    return (
-      <>
-        <OpenFacePracticeList listType={gameListType}/>
-      </>
-    )
-  }, [])
+  const FooterComponent = useMemo(() => (
+    <OpenFacePracticeList listType={gameListType}/>
+  ), [])
 
   return (
     <>
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <ReanimatedFlatList
+          : (
+            <ReanimatedFlatList
               data={data}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}
               keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}
-              ListHeaderComponent={HeaderComponent as any}
-              ListFooterComponent={Device.isFull ? FooterComponent : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/> as any}
+              ListHeaderComponent={HeaderComponent as JSX.Element}
+              ListFooterComponent={Device.isFull ? FooterComponent : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/> as JSX.Element}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
               entering={FadeInDown}
             />
+          )
       }
     </>
   )

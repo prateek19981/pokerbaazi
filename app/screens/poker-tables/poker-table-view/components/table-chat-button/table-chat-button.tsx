@@ -45,7 +45,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
   } else {
     return (
       <CustomTouchableOpacity testID='game-table-chat-button' style={styles.ButtonChat} onPress={handleChatSidebar}>
-        <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
+        <Icon name={'table-chat-icon'} size={22} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )
   }

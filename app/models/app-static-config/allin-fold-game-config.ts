@@ -1,5 +1,5 @@
 export const allinOrFoldGameConfig = {
-  maxInfoPopUpCount: 3,
+  maxInfoPopUpCount: 0,
   allinOrFoldGameEnabled: true,
   tagsEnabled: false,
   tagInfo: [

@@ -31,19 +31,17 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const cardTypeRef = useRef<CardType>(cardType)
   const deckTypeRef = useRef<DeckType>(deckType)
 
-  const metadata = useMemo(() => {
-    return {
-      dim: {
-        opacity: dim.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 0.75],
-        }),
-      },
-      highlight: {
-        opacity: highlight,
-      },
+  const metadata = useMemo(() => ({
+    dim: {
+      opacity: dim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 0.75]
+      })
+    },
+    highlight: {
+      opacity: highlight
     }
-  }, [])
+  }), [])
 
   const setDim = useCallback((toggle = true, duration = 75, time = 0) => {
     const toValue = toggle ? 1 : 0
@@ -53,7 +51,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
         toValue,
         duration,
         useNativeDriver: true,
-        easing: Easing.linear,
+        easing: Easing.linear
       }).start()
     } else {
       dim.setValue(toValue)
@@ -68,7 +66,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
         toValue,
         duration,
         useNativeDriver: true,
-        easing: Easing.linear,
+        easing: Easing.linear
       }).start()
     } else {
       highlight.setValue(toValue)

@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { PotChips, PotChipsRef, TotalPot, TotalPotRef, WinChips, WinChipsRef } from './components'
+import { PotChips, PotChipsRef, TotalPot, TotalPotRef, WIN_CHIPS_ANIMATION_TYPE, WinChips, WinChipsRef } from './components'
 import { BlockBankChipsProps, BlockBankChipsRef } from './block-bank-chips.props'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
@@ -10,21 +10,28 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
   const winChipsRef = useRef<WinChipsRef>(null)
   const potChipsRef = useRef<PotChipsRef>(null)
 
-  const winChips = useRef(async (animate = true, winnerSeatIds: number[] = [], play: FunctionType = (sound: string) => {}, soundName = 'chipDistributionOpponent') => {
-    // const finished = await potChipsRef.current?.collectChips(animate)
+  const winChips = useRef((animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: string) => {
     potChipsRef.current?.collectChips()
     if (animate && winnerSeatIds?.length) {
-      setTimeout(() => { play(soundName) }, DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE)
-      winChipsRef.current?.winChips(winnerSeatIds)
+      if (play) {
+        setTimeout(() => { play(soundName) }, DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE)
+      }
+      winChipsRef.current?.winChips(winnerSeatIds, WIN_CHIPS_ANIMATION_TYPE.WIN)
     }
   }).current
+
+  const collectAnteChips = async (seatIds: number[], animate: boolean = true): Promise<void> => {
+    if (animate) {
+      await winChipsRef.current?.winChips(seatIds, WIN_CHIPS_ANIMATION_TYPE.CHIP_COLLECT)
+    }
+  }
 
   const updatePotsAmounts = useRef((pots: string[]) => {
     potChipsRef.current?.updatePotChips(pots)
   }).current
 
-  const updateTotalPotAmount = useRef((amount: string, splashAmount: string = '') => {
-    totalPotComponentRef.current?.updateTotalPotAmount(amount, splashAmount)
+  const updateTotalPotAmount = useRef((amount: string, splashAmount: string = '', isBombPot: boolean = false): void => {
+    totalPotComponentRef.current?.updateTotalPotAmount(amount, splashAmount, isBombPot)
   }).current
 
   const animateSplashPot = useRef((duration?: number) => {
@@ -37,7 +44,7 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
     winChipsRef.current?.reset()
   }).current
 
-  useImperativeHandle(ref, () => ({ animateSplashPot, winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
+  useImperativeHandle(ref, () => ({ animateSplashPot, winChips, updatePotsAmounts, updateTotalPotAmount, reset, collectAnteChips }))
 
   return (
     <>

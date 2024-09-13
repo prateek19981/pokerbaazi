@@ -4,6 +4,15 @@ type TabItemType = {
   options?: ObjectType
 }
 
+type RouteParamsType = {
+  params?: {
+    from: string
+    goBackRoute: string
+    goBackRouteParams: ObjectType
+    gameListType: string
+  }
+}
+
 type ExtraParamsType = {
   plotlineLayoutId?: string
   lang?: string
@@ -31,7 +40,7 @@ type ExtraParamsType = {
   header?: string
   message?: string
   imageUri?: string
-  alertImageStyle?: ObjectType
+  alertImageStyle?: string
   footerText?: string
   fullBrowser?: string
   userIdList?: string

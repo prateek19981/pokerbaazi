@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { TouchableOpacity, View } from 'react-native'
 
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -12,7 +12,11 @@ import { CustomTouchableOpacity } from '../custom-native-components'
 import { SwitchProps } from '../switch/switch.props'
 import { styles } from './switch.styles'
 
-const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
+export interface SwitchRef {
+  setValue: (value: boolean, shouldVibrate?: boolean) => void
+}
+
+const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo((props) => {
   const {
     value = false,
     onValueChange,
@@ -30,37 +34,31 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
 
   const animatedValue = useSharedValue(value ? 1 : 0, true)
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {
-          translateX: interpolate(
-            animatedValue.value,
-            [0, 1],
-            [0, 20],
-            Extrapolation.CLAMP
-          )
-        }
-      ]
-    }
-  })
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateX: interpolate(animatedValue.value, [0, 1], [0, 20], Extrapolation.CLAMP)
+      }
+    ]
+  }))
+
+  const setValue = useCallback(
+    (val: boolean, shouldVibrate = true) => {
+      store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+      animatedValue.value = withTiming(val ? 1 : 0, {
+        duration: 150
+      })
+      onValueChange && onValueChange(val)
+    },
+    [animatedValue, onValueChange, store.PokerTables.isVibrationSelected]
+  )
 
   useEffect(() => {
     setValue(value)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
 
-  const setValue = useCallback(
-    (value: boolean, shouldVibrate = true) => {
-      store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
-      animatedValue.value = withTiming(value ? 1 : 0, {
-        duration: 150
-      })
-      onValueChange && onValueChange(value)
-    },
-    [onValueChange],
-  )
-
-  const onPress = () => {
+  const onPress = (): void => {
     if (onToggle) onToggle()
     setValue(!value)
   }
@@ -68,11 +66,7 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
   return (
     <CustomTouchableOpacity
       {...props}
-      style={[
-        styles.Container,
-        { backgroundColor: value ? activeTrackColor : inActiveTrackColor },
-        style,
-      ]}
+      style={[styles.Container, { backgroundColor: value ? activeTrackColor : inActiveTrackColor }, style]}
       onPress={onPress}
       activeOpacity={1}
       disabled={disabled}
@@ -83,7 +77,7 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
   )
 })
 
-const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
+const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchRef>) => {
   const {
     value = false,
     onValueChange,
@@ -97,33 +91,38 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     onToggle
   } = props
 
-  const switchRef = useRef<any>(null)
+  const switchRef = useRef<TouchableOpacity>(null)
   const currentStateRef = useRef<boolean>(value)
   const store = useStores()
 
   const setColor = useRef(() => {
-    switchRef.current.setNativeProps({
+    switchRef.current?.setNativeProps({
       style: !currentStateRef.current
         ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
-        : { alignItems: 'flex-end', backgroundColor: activeTrackColor },
+        : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
     })
   }).current
 
   useEffect(() => {
     setColor()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const setValue = useCallback((value: boolean, shouldVibrate = true) => {
-    currentStateRef.current = value
-    store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
-    setColor()
-    onValueChange && onValueChange(currentStateRef.current)
-  }, [onValueChange],)
+  const setValue = useCallback(
+    (val: boolean, shouldVibrate = true) => {
+      currentStateRef.current = val
+      store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+      setColor()
+      onValueChange && onValueChange(currentStateRef.current)
+    },
+    [onValueChange, setColor, store.PokerTables.isVibrationSelected]
+  )
 
   useImperativeHandle(ref, () => ({ setValue }))
 
   useEffect(() => {
     currentStateRef.current !== value && setValue(value)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
 
   const onPress = useRef(() => {
@@ -135,11 +134,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     <CustomTouchableOpacity
       ref={switchRef}
       {...props}
-      style={[
-        styles.Container,
-        { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor },
-        style,
-      ]}
+      style={[styles.Container, { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor }, style]}
       onPress={onPress}
       activeOpacity={1}
       disabled={disabled}
@@ -150,17 +145,14 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   )
 })
 
-const SwitchComponent = forwardRef((props: SwitchProps, ref) => {
-
+const SwitchComponent = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchRef>) => {
   const { isShowAnimation = false, ...rest } = props
 
   switch (true) {
-
     case isShowAnimation:
-      return (<AnimatedSwitch {...rest} />)
+      return <AnimatedSwitch {...rest} />
     default:
-      return (<SwitchInternal {...rest} ref={ref} />)
-
+      return <SwitchInternal {...rest} ref={ref} />
   }
 })
 

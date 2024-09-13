@@ -11,33 +11,30 @@ import { makeStyles } from './cash-game-table-list-flash-item.styles'
 import { useStores } from '@models'
 import { COIN_TYPE } from '@constants'
 import { CustomLinearGradient } from '../../../custom-linear-gradient'
+import { getImage } from '@assets'
 
-const DebugTag = ({ styles, roomName, configId, coinType }) => {
-  return (
-    <CustomFastText style={styles.TestLabel}>
-      {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
-    </CustomFastText>
-  )
-}
+const DebugTag = ({ styles, roomName, configId, coinType }) => (
+  <CustomFastText style={styles.TestLabel}>
+    {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
+  </CustomFastText>
+)
 
-const FlashFooter = ({ styles, linearGradientColors }) => {
-  return (
-    <CustomLinearGradient
-      style={styles.CardBottomContainer}
-      colors={linearGradientColors}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 0 }}
-    >
-      <CustomFastText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomFastText>
-    </CustomLinearGradient>
-  )
-}
+const FlashFooter = ({ styles, linearGradientColors }) => (
+  <CustomLinearGradient
+    style={styles.CardBottomContainer}
+    colors={linearGradientColors}
+    start={{ x: 0, y: 0 }}
+    end={{ x: 1, y: 0 }}
+  >
+    <CustomFastText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomFastText>
+  </CustomLinearGradient>
+)
 
-const RITBadge = (props:any) => {
+const RITBadge = (props: any) => {
   const { styles } = props
   return (
     <View style={styles.RITBadge}>
-      <CustomImage source={images.rit_icon} height={10} width={27}/>
+      <CustomImage source={getImage('rit_icon')} height={10} width={27}/>
     </View>
   )
 }
@@ -69,7 +66,7 @@ const CashGameTableListFlashItemComponent: React.FunctionComponent<GameTableList
       <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
         <View style={styles.CardContainer}>
           {!Device.isRelease && showDebugInfo ? <DebugTag styles={styles} roomName={roomName} configId={configId} coinType={coinType} /> : null}
-          <CustomImage contentFit={'contain'} style={styles.SwitchBackgroundImg} source={images['image_zoom_list']} />
+          <CustomImage contentFit={'contain'} style={styles.SwitchBackgroundImg} source={images.image_zoom_list} />
           {isRit ? <RITBadge styles={styles} /> : null}
           <View style={styles.SwitchImageContainer}>
             <CustomImage style={styles.SwitchImage} source={images.image_switch_logo_yellow} />

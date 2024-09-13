@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { HAND_HISTORY_LIST_PADDING_BOTTOM } from '@constants'
 
@@ -49,12 +49,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 4,
     backgroundColor: colors.palette.black3F4,
-    width: 34
+    width: 34,
+    height: 16
   } as ViewStyle,
 
   ActionText: {
     fontSize: 10,
-    lineHeight: 15,
     color: colors.palette.white,
     fontFamily: fonts.regular,
     textAlign: 'center'
@@ -106,14 +106,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UsernameText: {
     fontSize: 12,
-    marginTop: 2,
+    marginTop: 4,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium
   } as TextStyle,
 
   ChipText: {
     fontSize: 12,
-    marginTop: 2,
+    marginTop: 4,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     alignSelf: 'flex-end'
@@ -159,7 +159,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   EVContainer: {
     paddingBottom: 4,
     marginHorizontal: 8
-  } as ViewStyle,
+  } as ImageStyle,
 
   EVUserRow: {
     flexDirection: 'row',
@@ -239,8 +239,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OverLapCardContainer: {
     zIndex: -1,
     left: 0,
-    alignItems: 'center',
-    justifyContent: 'flex-end'
+    alignItems: 'center'
   } as ViewStyle,
 
   DetailCard: {
@@ -251,14 +250,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     padding: 0
   } as ViewStyle,
 
+  PreflopHeaderContainer: {
+    flexDirection: 'row',
+    gap: 8
+  } as ViewStyle,
+
   SplashDetailHeaderContainer: {
     borderColor: colors.palette.brown432,
     borderWidth: 0.5,
     backgroundColor: colors.palette.yellowED,
     borderRadius: 4,
-    marginLeft: 8,
     alignItems: 'center',
-    height: 28
   } as ViewStyle,
 
   SplashType: {

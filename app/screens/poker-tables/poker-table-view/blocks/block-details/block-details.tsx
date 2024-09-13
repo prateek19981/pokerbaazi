@@ -9,15 +9,16 @@ import { PokerTableType } from '@models'
 import { TableRankAndPrize, TableRankAndPrizeRef } from '../../components/table-rank-and-prize/table-rank-and-prize'
 
 import { styles } from './block-details.style'
+import { IBombPot, InitialBombPotData } from '../../../poker-modals'
 
 export interface BlockDetailsRef {
+  setBombPotData: (data: IBombPot) => void
   setData: (data: ObjectType, animate?: boolean) => void
   showLeaderboardData: (params: ObjectType) => void
   resetLeaderboardData: () => void
 }
 
 export interface BlockDetailsProps {
-  ref: Ref<BlockDetailsRef>
   table: PokerTableType
 }
 
@@ -27,6 +28,7 @@ export const BlockDetails = forwardRef((props: BlockDetailsProps, ref: Ref<Block
   const [gameName, setGameName] = useState('')
   const [gameInfo, setGameInfo] = useState('')
   const [timerInfo, setTimerInfo] = useState('')
+  const [bombPotData, setBombPotData] = useState<IBombPot>(InitialBombPotData)
 
   const rankAndPaidPrizeRef = useRef<TableRankAndPrizeRef>(null)
   const details = useRef({
@@ -39,7 +41,7 @@ export const BlockDetails = forwardRef((props: BlockDetailsProps, ref: Ref<Block
     timerTournament: false,
     timerTournamentRemainingMinutes: 0,
     timerTournamentRemainingLevel: 0,
-    gameId: 1,
+    gameId: 1
   })
 
   useImperativeHandle(ref, () => ({
@@ -55,7 +57,7 @@ export const BlockDetails = forwardRef((props: BlockDetailsProps, ref: Ref<Block
         gameId,
         timerTournamentRemainingMinutes,
         timerTournamentRemainingLevel,
-        timerTournament,
+        timerTournament
       } = details.current
       const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
       const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
@@ -73,16 +75,19 @@ export const BlockDetails = forwardRef((props: BlockDetailsProps, ref: Ref<Block
     },
 
     showLeaderboardData: (data) => rankAndPaidPrizeRef.current?.showLeaderboardData(data),
-    resetLeaderboardData: () => rankAndPaidPrizeRef.current?.resetLeaderboardData()
+    resetLeaderboardData: () => rankAndPaidPrizeRef.current?.resetLeaderboardData(),
+
+    setBombPotData
 
   }))
 
   return (
     <View style={styles.Container}>
       <>
+        {bombPotData.currentHandNumber ? <CustomFastText style={styles.BombPotText}>{`Bomb Hand: ${bombPotData.currentHandNumber} of ${bombPotData.totalHandCount}`}</CustomFastText> : null}
         {gameName ? <CustomFastText style={styles.TableName}>{gameName}</CustomFastText> : null}
         {gameInfo ? <CustomFastText style={styles.TableName}>{gameInfo}</CustomFastText> : null}
-        {table?.lobbyId !== LOBBY_ID.PRIVATE_TABLE? <TableRankAndPrize ref={rankAndPaidPrizeRef} table={table} /> : null}
+        {table?.lobbyId !== LOBBY_ID.PRIVATE_TABLE ? <TableRankAndPrize ref={rankAndPaidPrizeRef} table={table} /> : null}
         {timerInfo ? <CustomFastText style={styles.TableName}>{timerInfo}</CustomFastText> : null}
       </>
     </View>
