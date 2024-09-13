@@ -6,8 +6,12 @@ const CustomTypes = {
   OFPGameTableType: 'readonly',
 
   /* common types */
+  AnyType: 'readonly',
+  AnyTypeOptional: 'readonly',
   ObjectType: 'readonly',
   ObjectTypeNumber: 'readonly',
+  ObjectTypeString: 'readonly',
+  ObjectTypeBoolean: 'readonly',
   FunctionType: 'readonly',
   FunctionTypeNumber: 'readonly',
   FunctionTypeString: 'readonly',
@@ -36,6 +40,9 @@ const CustomTypes = {
   OpenFaceItemType: 'readonly',
   OFCGameGroupType: 'readonly',
 
+  /* tourney types */
+  TourneyType: 'readonly',
+
   /* personalised-targets types */
   PRIZE_TYPES: 'readonly',
   MilestonePrizesType: 'readonly',
@@ -49,13 +56,14 @@ const CustomTypes = {
   /* toaster types */
   SnackbarOptions: 'readonly',
 
-  /* node types */
-  BufferEncoding: 'readonly'
-
 }
 
 const GlobalTypes = {
-  requestAnimationFrame: 'readonly'
+  requestAnimationFrame: 'readonly',
+
+  /* node types */
+  BufferEncoding: 'readonly',
+  Timeout: 'readonly'
 }
 
 export const Types = {

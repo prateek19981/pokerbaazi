@@ -1,0 +1,201 @@
+import { CustomFastText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CAREER_TAB_ITEMS } from '@constants'
+import { DefaultCareerData, useStores } from '@models'
+import { CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
+
+import { useTheme } from '@theme'
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ScrollView, View } from 'react-native'
+import { PokerModalUserInfoUtils } from '../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { Career } from './components/career/career'
+import { GameStats } from './components/game-stats/game-stats'
+
+import { Header } from './components/header/header'
+import { PoweredBy } from './components/powered-by/powered-by'
+import { TopScoresCash } from './components/top-scores-cash/top-scores-cash'
+
+import { makeStyles, TAB_WIDTH } from './game-career.styles'
+
+interface LobbyGameProfilePropsProps {
+  route: {
+    params: {
+      userId: number
+      userName: string
+      initialTab: CAREER_TAB_ITEMS
+    }
+  }
+}
+
+const CAREER_TABS: CAREER_TAB_ITEMS[] = [
+  CAREER_TAB_ITEMS.TourCareer,
+  CAREER_TAB_ITEMS.Tour,
+  CAREER_TAB_ITEMS.Cash,
+  CAREER_TAB_ITEMS.Aof,
+  CAREER_TAB_ITEMS.OFP
+]
+
+export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const { route } = props
+  const userId = route?.params?.userId || store.AuthStore.userId
+  const isSelf = store.AuthStore.userId === userId
+  const userName = route?.params?.userName || store.AuthStore.userNickname
+  const initialTab: CAREER_TAB_ITEMS = CAREER_TABS.includes(route?.params?.initialTab)
+    ? route?.params?.initialTab
+    : CAREER_TAB_ITEMS.TourCareer
+
+  const [activeTab, setActiveTab] = useState<CAREER_TAB_ITEMS>(initialTab)
+  const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
+  const [selfCareerData, setSelfCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
+  const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
+
+  const tabScrollRef = useRef<ScrollView>(null)
+  const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)
+  const loadedCareerTabs = useRef<Array<CAREER_TAB_ITEMS>>([]).current
+
+  const getCashCareerStats = useRef(async (): Promise<UserCareerStatsData> => {
+    if (!cashCareerDataRef.current) {
+      const result = await PokerModalUserInfoUtils.getCareerStats([userId], [CareerStatsType.TOP_SCORES_CASH])
+      const data = result?.[userId] || ({} as UserCareerStatsData)
+      cashCareerDataRef.current = data
+      return data
+    }
+    return cashCareerDataRef.current
+  }).current
+
+  const onTabPress = useCallback(
+    (item: CAREER_TAB_ITEMS) => {
+      const currentTab = activeTab
+      const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
+      const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
+      if (newIndex === oldIndex) {
+        return
+      }
+      setActiveTab(item)
+      if ([0, 1].includes(newIndex)) {
+        tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
+      } else if ([CAREER_TABS.length - 1, CAREER_TABS.length - 2].includes(newIndex)) {
+        tabScrollRef.current?.scrollToEnd({ animated: true })
+      } else {
+        tabScrollRef.current?.scrollTo({ x: (newIndex - 1) * TAB_WIDTH, y: 0, animated: true })
+      }
+    },
+    [activeTab]
+  )
+
+  const CareerTabs = useMemo(
+    () => (
+      <ScrollView
+        ref={tabScrollRef}
+        style={styles.TabsContainer}
+        contentContainerStyle={styles.TabsContentContainer}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      >
+        {CAREER_TABS.map((item) => (
+          <CustomTouchableOpacity
+            key={`theme-tab-${item}`}
+            disabled={activeTab === item}
+            style={styles.Tab}
+            onPress={() => onTabPress(item)}
+          >
+            <CustomFastText style={[styles.TabTitle, item === activeTab && styles.TabTitleActive]}>{item}</CustomFastText>
+            {item === activeTab ? <View style={styles.ActiveTabIndicator} /> : null}
+          </CustomTouchableOpacity>
+        ))}
+      </ScrollView>
+    ),
+    [activeTab]
+  )
+
+  const TabContent = useMemo(() => {
+    switch (activeTab) {
+      case CAREER_TAB_ITEMS.Cash:
+        return (
+          <>
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.CASH} userId={userId} />
+            <TopScoresCash getCashCareerStats={getCashCareerStats} />
+            <PoweredBy />
+          </>
+        )
+      case CAREER_TAB_ITEMS.Tour:
+        return (
+          <>
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT} userId={userId} />
+            <PoweredBy />
+          </>
+        )
+      case CAREER_TAB_ITEMS.Aof:
+        return (
+          <>
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD} userId={userId} />
+            <PoweredBy />
+          </>
+        )
+      case CAREER_TAB_ITEMS.TourCareer:
+        return (
+          <>
+            <Career
+              loadedCareerTabs={loadedCareerTabs}
+              careerData={careerData}
+              selfCareerData={selfCareerData}
+              isSelf={isSelf}
+              isCareerDataLoading={isCareerDataLoading}
+            />
+            <PoweredBy />
+          </>
+        )
+      case CAREER_TAB_ITEMS.OFP:
+        return (
+          <>
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.OFP} userId={userId} />
+            <PoweredBy />
+          </>
+        )
+      default:
+        return null
+    }
+  }, [activeTab, careerData, isCareerDataLoading])
+
+  const HeaderComponent = useMemo(
+    () => <Header userName={userName} userId={userId} careerData={careerData} isCareerDataLoading={isCareerDataLoading} />,
+    [userName, userId, careerData, isCareerDataLoading]
+  )
+
+  const fetchCareerData = useCallback(async () => {
+    const userIds: number[] = [userId]
+    if (Number(store.AuthStore.userId) !== Number(userId)) {
+      userIds.push(Number(store.AuthStore.userId))
+    }
+    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds)
+    setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
+    setSelfCareerData(careerStatsData?.[store.AuthStore.userId] || ({} as UserCareerStatsData))
+    setIsCareerDataLoading(false)
+  }, [userId])
+
+  useEffect(() => {
+    fetchCareerData()
+  }, [fetchCareerData])
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader title={'Game Career'} containerStyle={styles.HeaderContainerStyle} />
+      <View>
+        {HeaderComponent}
+        {CareerTabs}
+      </View>
+      <ScrollView
+        horizontal={false}
+        style={styles.ScrollContainer}
+        contentContainerStyle={styles.ParentScrollContainer}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.TabsComponent}>{TabContent}</View>
+      </ScrollView>
+    </View>
+  )
+}

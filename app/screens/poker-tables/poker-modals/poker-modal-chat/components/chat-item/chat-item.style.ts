@@ -21,16 +21,16 @@ export const styles = StyleSheet.create({
     top: 20,
     borderRadius: 20,
     padding: 6,
-    marginTop: 8,
+    marginTop: 8
   } as ViewStyle,
 
   ReplyChatImg: {
     height: 20,
-    width: 20,
+    width: 20
   },
 
   FlexReverse: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row-reverse'
   } as ViewStyle,
 
   AvatarStyle: {
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: 30,
     height: 30,
-    borderRadius: 30,
+    borderRadius: 30
   } as ImageStyle,
 
   BalloonOpponent: {
@@ -51,8 +51,8 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: BALLOON_BORDER_RADIUS,
     borderTopLeftRadius: 0,
     borderTopRightRadius: BALLOON_BORDER_RADIUS,
-    backgroundColor: colors.palette.black1A1,
-    justifyContent: 'center',
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    justifyContent: 'center'
   } as ViewStyle,
 
   BalloonSelf: {
@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     alignItems: 'flex-start',
     paddingTop: 0,
-    paddingHorizontal: 0,
+    paddingHorizontal: 0
   } as ViewStyle,
 
   BalloonSelfEmoji: {
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     height: 60,
     width: 60,
     // backgroundColor: 'green',
-    marginVertical: 8,
+    marginVertical: 8
   },
 
   UsernameText: {
@@ -88,26 +88,26 @@ export const styles = StyleSheet.create({
 
   RowCentred: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   ChatText: {
     marginVertical: 2,
     fontSize: 14,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   TagText: {
     color: colors.palette.orange05,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   AudioText: {
-    paddingTop: 0,
+    paddingTop: 0
   },
 
   TimestampContainer: {
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   TimeStamp: {

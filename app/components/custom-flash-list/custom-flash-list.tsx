@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo } from 'react'
+import React, { JSX, memo } from 'react'
 import { View } from 'react-native'
 import { images, Device } from '@utils'
 import { GenericErrorLottie } from '../generic-error-lottie'
@@ -9,7 +9,7 @@ import { FlashList } from '@shopify/flash-list'
 
 const width = Device.screenWidth
 
-export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((props: CustomFlashListProps) => {
+export const CustomFlashList = memo((props: CustomFlashListProps) => {
   const {
     data,
     isLoading = false,
@@ -19,7 +19,6 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     refreshControl,
     onRefresh,
     renderItem,
-    forwardedRef = null,
     estimatedItemSize = 50,
     keyExtractor,
     ItemSeparatorComponent,
@@ -34,6 +33,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     onEndReachedThreshold,
     emptyListTitle,
     emptyListMessage,
+    emptyListImage,
     showsVerticalScrollIndicator = false,
     showsHorizontalScrollIndicator = false,
     scrollEventThrottle = 16,
@@ -43,18 +43,23 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     keyboardShouldPersistTaps = 'never',
     onViewableItemsChanged,
     extraData,
+    horizontal = false
   } = props
 
-  const renderEmptyComponent = () => {
+  const renderEmptyComponent = (): JSX.Element => {
     if (ListEmptyComponent) {
-      return <ListEmptyComponent />
+      if (typeof ListEmptyComponent === 'function'){
+        return <ListEmptyComponent />
+      } else {
+        return ListEmptyComponent
+      }
     } else {
       return (
         <View style={styles.FlashListEmptyView}>
           <GenericErrorLottie
             title={emptyListTitle}
             detail={emptyListMessage}
-            lottieSource={images['image_no_results']}
+            lottieSource={emptyListImage || images.image_no_results}
             isLottie={false}
             isImage
           />
@@ -63,15 +68,14 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   }
 
-  const DefaultFooterComponent = () => <View style={styles.FlashListFooterView} />
+  const DefaultFooterComponent = (): JSX.Element  =>  <View style={styles.FlashListFooterView} />
 
-  const LoaderComponent = () => loaderComponent || <LoadProgress absoluteCenter={true} visible />
+  const LoaderComponent = (): JSX.Element => loaderComponent || <LoadProgress absoluteCenter={true} visible />
 
   return (
     <>
       <View onLayout={onLayout} style={[{ height: listHeight, width: listWidth }, containerStyle]}>
         <FlashList
-          ref={forwardedRef}
           refreshing={isRefreshing}
           data={data}
           renderItem={renderItem}
@@ -86,6 +90,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           contentContainerStyle={contentContainerStyle}
           onEndReached={onEndReached}
           onScroll={onScroll}
+          horizontal={horizontal}
           scrollEventThrottle={scrollEventThrottle}
           onEndReachedThreshold={onEndReachedThreshold}
           showsVerticalScrollIndicator={showsVerticalScrollIndicator}

@@ -1,16 +1,41 @@
-import React, { forwardRef, FunctionComponent, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { StatusBar, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { useNavigation } from '@react-navigation/native'
-
-import { AppLogo, AppUpdater, CustomFastText, CustomImage, CustomLottieView, CustomVideo, IAppUpdaterRef, initIcons, ProgressBar, ResizeMode } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, hideSplash, images, initSounds, PACK_VERSION, pushNotificationPermission, Storage, TraceUtils } from '@utils'
-import { colors } from '@theme'
-import { useStores } from '@models'
-import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
-import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 import { Lotties } from '@assets'
 import { Logger } from '@baazi-games/rn-services-logger'
+
+import {
+  AppLogo,
+  AppUpdater,
+  CustomFastText,
+  CustomImage,
+  CustomLottieView,
+  CustomVideo,
+  IAppUpdaterRef,
+  initIcons,
+  ProgressBar
+} from '@components'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
+import { colors, darkColors } from '@theme'
+import {
+  AndroidUtils,
+  animateTiming,
+  appTrackingTransparency,
+  delay,
+  Device,
+  getCommonParams,
+  hideSplash,
+  images,
+  initSounds,
+  PACK_VERSION,
+  pushNotificationPermission,
+  Storage,
+  TraceUtils
+} from '@utils'
+import { ResizeMode } from 'expo-av'
+import React, { FC, forwardRef, MutableRefObject, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { StatusBar, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 
 enum SplashTypeEnum {
   VIDEO = 0,
@@ -19,7 +44,7 @@ enum SplashTypeEnum {
 }
 
 const APP_VERSION_KEY = 'APP_VERSION'
-const SPLASH_TYPE: SplashTypeEnum = SplashTypeEnum.IMAGE
+const SPLASH_TYPE = SplashTypeEnum.IMAGE as SplashTypeEnum
 const IS_VIDEO_SPLASH = SPLASH_TYPE === SplashTypeEnum.VIDEO
 const IS_DARK_THEME = true
 const VIDEO_SPLASH_DURATION = 4 * 1000 // for the splash video of duration of 7.106 sec running on 2x
@@ -34,37 +59,45 @@ const APP_LAUNCH_PROGRESS = {
   VIDEO: { START: 0, END: 100, TEXT: 'Logging you in...' }
 }
 
-const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOGO_HEIGHT / 2)
+const LOGO_POSITION = -Device.screenHeight / 2 + (Device.insetTop + 30) + LOGO_HEIGHT / 2
 
-interface AppLaunchMainProps {}
+interface ICustomAnimationSplashRef {
+  animateLogo: () => Promise<void>
+}
 
-const CustomAnimationSplash = forwardRef(({ isLock, queueRef, styles, isDark }: any, ref) => {
+interface ICustomAnimationSplashProps {
+  ref?: ICustomAnimationSplashRef
+  isLock: MutableRefObject<boolean>
+  queueRef: MutableRefObject<((value: unknown) => void)[]>
+  isDark: boolean
+}
+
+const CustomAnimationSplash = forwardRef((props: ICustomAnimationSplashProps, ref: Ref<ICustomAnimationSplashRef>) => {
+
+  const { isLock, queueRef, isDark } = props
+  const styles = makeStyles(isDark ? darkColors : colors, isDark)
 
   const animatedLogoValue = useSharedValue(0, true)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
     const translateY = animatedLogoValue.value * LOGO_POSITION
     return {
-      transform: [
-        { translateY }
-      ]
+      transform: [{ translateY }]
     }
   }, [])
 
   const animatedLottieStyle = useAnimatedStyle(() => {
     const scale = animatedLogoValue.value
     return {
-      transform: [
-        { scale }
-      ]
+      transform: [{ scale }]
     }
   }, [])
 
-  const animateLogo = async () => {
+  const animateLogo = async (): Promise<void> => {
     isLock.current = true
     await animateTiming(animatedLogoValue, 1, { duration: 750, delay: 400 })
     isLock.current = false
-    queueRef.current.forEach(resolve => resolve(true))
+    queueRef.current.forEach((resolve: (arg0: boolean) => any) => resolve(true))
     queueRef.current = []
   }
 
@@ -82,17 +115,33 @@ const CustomAnimationSplash = forwardRef(({ isLock, queueRef, styles, isDark }: 
   )
 })
 
-const VideoSplash = ({ onVideoCompleted, styles }) => {
-  const timeout = useRef<any>(null)
+interface IVideoSplashProps {
+  onVideoCompleted: () => void
+  isDark: boolean
+}
+
+const VideoSplash: FC<IVideoSplashProps> = (props) => {
+
+  const { onVideoCompleted, isDark } = props
+  const styles = makeStyles(isDark ? darkColors : colors, isDark)
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Splash Video doesn't work during a phone call (on Android only)
   // this marks the video as complete in such a case after the duration of current video
   useEffect(() => {
     timeout.current = setTimeout(() => onVideoCompleted(), VIDEO_SPLASH_DURATION)
-    return () => clearTimeout(timeout.current)
+    return (): void => {
+      if (timeout.current) {
+        clearTimeout(timeout.current)
+      }
+    }
   }, [])
 
-  const onPlaybackStatusUpdate = event => event.didJustFinish && onVideoCompleted()
+  const onPlaybackStatusUpdate = (event: { didJustFinish?: boolean }): void => {
+    if (event.didJustFinish) {
+      onVideoCompleted()
+    }
+  }
 
   return (
     <CustomVideo
@@ -110,21 +159,21 @@ const VideoSplash = ({ onVideoCompleted, styles }) => {
     />
   )
 }
-export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
+export const AppLaunchMain: FC = () => {
   const store = useStores()
   const navigation = useNavigation()
   const isDark = IS_DARK_THEME
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(isDark ? darkColors : colors, isDark)
 
   const isAppLaunched = useRef<boolean>(false)
-  const appLaunchTimerRef = useRef<any>(undefined)
+  const appLaunchTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const appUpdaterRef = useRef<IAppUpdaterRef>(null)
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
-  const imageSplashRef = useRef<any>(null)
+  const imageSplashRef = useRef<ICustomAnimationSplashRef>(null)
   const isVideoCompleted = useRef(false)
   const isAppLaunchChecksCompleted = useRef(false)
-  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+  const isWait = (): Promise<unknown> => (isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve())
 
   const [progress, setProgress] = useState(0)
   const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
@@ -132,13 +181,14 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   const progressContainerValue = useSharedValue(SPLASH_TYPE === SplashTypeEnum.VIDEO ? 0 : 1, true)
 
-  const progressContainerStyle = useAnimatedStyle(() => {
-    return {
+  const progressContainerStyle = useAnimatedStyle(
+    () => ({
       opacity: progressContainerValue.value
-    }
-  }, [])
+    }),
+    []
+  )
 
-  const checkVersionAssets = async () => {
+  const checkVersionAssets = async (): Promise<void> => {
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
       if (PACK_VERSION !== previousAppVersion) {
@@ -149,14 +199,14 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     store.AppAssetsConfigStore.fetchAppAssetsConfig()
   }
 
-  const networkError = useRef(async (from = '') => {
+  const networkError = useRef(async (from = ''): Promise<void> => {
     Logger.info(`Redirecting to Network Error Screen due to ${from}`)
     await isWait()
     await delay(250)
     navigation.navigate('AppLaunchNetworkError')
   }).current
 
-  const startApp = useRef(() => {
+  const startApp = useRef((): void => {
     if (isAppLaunchChecksCompleted.current && (!IS_VIDEO_SPLASH || isVideoCompleted.current)) {
       setProgress(APP_LAUNCH_PROGRESS.VIDEO.END)
 
@@ -176,8 +226,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }).current
 
-  const appCheckSession = async () => {
-
+  const appCheckSession = async (): Promise<void> => {
     setLoadingText(APP_LAUNCH_PROGRESS.SESSION.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.SESSION.START)
 
@@ -190,7 +239,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
 
     if (!checkSession?.networkError && !checkSession?.success) {
-      await store.appResetSession()
+      store.appResetSession()
     }
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
@@ -203,7 +252,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const hideNativeSplash = () => {
+  const hideNativeSplash = (): void => {
     setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
     StatusBar.setBarStyle('light-content', true)
@@ -212,8 +261,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
   }
 
-  const appInitialize = async () => {
-
+  const appInitialize = async (): Promise<void> => {
     setLoadingText(APP_LAUNCH_PROGRESS.INITIALIZE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
 
@@ -232,8 +280,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
   }
 
-  const checkForMaintenance = async () => {
-
+  const checkForMaintenance = async (): Promise<boolean> => {
     setLoadingText(APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.START)
 
@@ -252,14 +299,12 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
 
     return false
-
   }
 
-  const checkForUpdates = async () => {
-
+  const checkForUpdates = async (): Promise<boolean> => {
     setLoadingText(APP_LAUNCH_PROGRESS.UPDATES.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.START)
-    const appUpdate = await appUpdaterRef.current?.checkForUpdate() || {}
+    const appUpdate = (await appUpdaterRef.current?.checkForUpdate()) || {}
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.END)
     if (appUpdate.networkError) {
       networkError('App Update')
@@ -273,13 +318,13 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     return false
   }
 
-  const onUpdateLaterPress = async () => {
+  const onUpdateLaterPress = async (): Promise<void> => {
     setShowUpdateModal(false)
     await appCheckSession()
   }
 
-  const appLaunchTasks = async () => {
-    Logger.log(`appLaunchTasks called`)
+  const appLaunchTasks = async (): Promise<void> => {
+    Logger.log('appLaunchTasks called')
     clearTimeout(appLaunchTimerRef.current)
     isAppLaunched.current = true
 
@@ -294,7 +339,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const onVideoCompleted = useRef(() => {
+  const onVideoCompleted = useRef((): void => {
     animateTiming(progressContainerValue, 1, { duration: 500 })
     isVideoCompleted.current = true
     startApp()
@@ -305,12 +350,12 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     TraceUtils.stopSplashTrace()
     appLaunchTimerRef.current = setTimeout(() => {
       if (!isAppLaunched.current) {
-        Logger.log(`Calling appLaunchTasks from setTimeout`)
+        Logger.log('Calling appLaunchTasks from setTimeout')
         appLaunchTasks()
       }
     }, 500)
 
-    return () => {
+    return (): void => {
       clearTimeout(appLaunchTimerRef.current)
     }
   }, [])
@@ -318,26 +363,29 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   return (
     <>
       <View style={styles.Container}>
-        <CustomImage source={images.image_app_launch_splash_placeholder} style={styles.ImageSplash} contentFit={'cover'} onLoad={appLaunchTasks}/>
-        {
-          SPLASH_TYPE === SplashTypeEnum.VIDEO
-            ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
-            : SPLASH_TYPE === SplashTypeEnum.CUSTOM_ANIMATION
-              ? <CustomAnimationSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
-              : <CustomImage source={images.image_app_launch_splash} style={styles.ImageSplash} contentFit={'cover'}/>
-        }
+        <CustomImage
+          source={images.image_app_launch_splash_placeholder}
+          style={styles.ImageSplash}
+          contentFit={'cover'}
+          onLoad={appLaunchTasks}
+        />
+        {SPLASH_TYPE === SplashTypeEnum.VIDEO
+          ? (
+            <VideoSplash onVideoCompleted={onVideoCompleted} isDark={IS_DARK_THEME} />
+          )
+          : SPLASH_TYPE === SplashTypeEnum.CUSTOM_ANIMATION
+            ? (
+              <CustomAnimationSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} isDark={IS_DARK_THEME} />
+            )
+            : (
+              <CustomImage source={images.image_app_launch_splash} style={styles.ImageSplash} contentFit={'cover'} />
+            )}
         <Animated.View style={[styles.ProgressContainer, progressContainerStyle]}>
           <CustomFastText style={styles.ProgressText}>{loadingText}</CustomFastText>
-          <ProgressBar
-            progress={progress}
-            width={200}
-            style={styles.ContainerProgress}
-            progressStyle={styles.Progress}
-            duration={500}
-          />
+          <ProgressBar progress={progress} width={200} style={styles.ContainerProgress} progressStyle={styles.Progress} duration={500} />
         </Animated.View>
       </View>
-      <AppUpdater type={'modal'} onUpdateLaterPress={onUpdateLaterPress} ref={appUpdaterRef} enabled={showUpdateModal}/>
+      <AppUpdater type={'modal'} onUpdateLaterPress={onUpdateLaterPress} ref={appUpdaterRef} enabled={showUpdateModal} />
     </>
   )
 }

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
+import { ImageStyle, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 import { CustomImage, CustomText } from '@components'
@@ -8,12 +8,12 @@ import { images } from '@utils'
 import { styles } from './app-logo.styles'
 
 interface AppLogoProps {
-  pbIcon? : 'normal' | 'white' | 'black'
-  animated? : boolean
-  showSubTitle? : boolean
-  logoStyle? : ImageStyle
-  subTitleStyle? : TextStyle
-  containerStyle? : ViewStyle | ViewStyle[]
+  pbIcon?: 'normal' | 'white' | 'black'
+  animated?: boolean
+  showSubTitle?: boolean
+  logoStyle?: ImageStyle
+  subTitleStyle?: StyleProp<TextStyle>
+  containerStyle?: StyleProp<ViewStyle>
 }
 
 const icon = {
@@ -22,7 +22,7 @@ const icon = {
   black: images.logo_pb_blue_black
 }
 
-export const AppLogo = (props:AppLogoProps) => {
+export const AppLogo = (props: AppLogoProps) => {
 
   const {
     pbIcon = 'normal',
@@ -38,7 +38,7 @@ export const AppLogo = (props:AppLogoProps) => {
       <View style={styles.MainLogo}>
         <CustomImage source={icon[pbIcon]} style={[styles.LogoImage, logoStyle]} />
       </View>
-      {showSubTitle ? <CustomText style={[styles.SubLogoText, subTitleStyle]}>India's Biggest Poker Platform</CustomText> : null}
+      {showSubTitle ? <CustomText style={[styles.SubLogoText, subTitleStyle]}>{'India\'s Biggest Poker Platform'}</CustomText> : null}
     </>
   ), [pbIcon, logoStyle, showSubTitle, subTitleStyle])
 

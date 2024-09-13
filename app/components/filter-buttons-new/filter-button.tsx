@@ -1,28 +1,16 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
-
-import { AnimationType, CustomAnimatedText, CustomImage, CustomPressable, CustomText, Icon } from '@components'
 import { darkColors, useTheme } from '@theme'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef } from 'react'
+import { Animated, View } from 'react-native'
+import { AnimationType, CustomAnimatedText, CustomImage, CustomPressable, CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
+import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+import { IFilterButtonProps, IFilterButtonRef } from './filter-button.props'
 
 import { makeStyles } from './filter-buttons-new.styles'
-import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
-import { Animated, View, ViewStyle } from 'react-native'
-
-export interface ButtonChildProps {
-  onPress: any
-  title: any
-  totalFilterCount?: number
-  iconPosition: 'left' | 'right'
-  icon?: any
-  iconStyle?: ViewStyle
-  filterKey?: string
-  isForceDark?: boolean
-  isInitialSelected?: boolean
-  rightIconName?: string
-}
 
 const ANIMATION_DURATION = 200
 
-const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
+const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IFilterButtonRef>) => {
   const {
     onPress,
     title,
@@ -41,7 +29,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
   const styles = makeStyles(colors, isDark)
 
   const animatedValue = useRef(new Animated.Value(isInitialSelected ? 1 : 0)).current
-  const animatedValueRef = useRef(0)
+  const animatedValueRef = useRef<number>(0)
 
   const titleColorStyle = {
     color: animatedValue.interpolate({
@@ -77,7 +65,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
     transform: [{ scale: Animated.subtract(1, animatedValue) }]
   }
 
-  const toggleFilter = async (value) => {
+  const toggleFilter = async (value: number) => {
     animatedValueRef.current = value
     return new Promise((resolve) => {
       Animated.timing(animatedValue, {

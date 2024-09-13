@@ -81,7 +81,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }, [table])
 
-  const shiftSeats = async (seatId: number, animate = true) => {
+  const shiftSeats = async (seatId: number, animate: boolean): Promise<void> => {
 
     if (seatId === null || seatId === undefined || seatId < 0) {
       return
@@ -506,7 +506,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
       const theme = store.PokerTables.pokerTableSettings.currentTheme
 
-      const shouldAnimate = table.isActive
+      const shouldAnimate: boolean = table.isActive
 
       let syncTable = false
       const prvHandId = gameState?.gameHandId
@@ -1498,12 +1498,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           sharedComponents.topUp.current?.show(gameState)
         }
 
-        const zoomBuyIn = () => {
+        const zoomBuyIn = (): void => {
           modals.commonMessage.current?.hide()
           store.BuyinModalStore.setBuyInModalData(params.zoomBuyIn)
         }
         const roomId = table.roomId
-        const leaveSeatAction = () => {
+        const leaveSeatAction = (): void => {
           try {
             const table = store.PokerTables.openTables?.find((table) => table.roomId === roomId)
             table.quitLobby(gameState?.userSeatId)
@@ -1686,7 +1686,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.straddle?.current.hide()
       } else if (event === 'table-get-latest-vpip') {
         if (params.seats?.length) {
-          table.getGamePlayerStats(params.seats.map(user => ({ userId: user.userId, seatId: user.seatId })))
+          table.getGamePlayerStats(params.seats.map((user: { userId: number; seatId: number }) => ({ userId: user.userId, seatId: user.seatId })))
         }
       } else if (event === 'table-update-vpip') {
         if (params.seatId === 0 || params.seatId) {

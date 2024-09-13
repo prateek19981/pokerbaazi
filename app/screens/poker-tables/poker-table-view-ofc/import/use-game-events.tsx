@@ -9,7 +9,7 @@ import {
   OpenFaceEvents,
   Player,
   PlayerStatusType,
-  TIMER_STATE,
+  TIMER_STATE
 } from '@services'
 import { UseGamePoints } from './use-game-points'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
@@ -114,7 +114,7 @@ export const useGameEvents = (
     }
   }
 
-  const handleExitTable = async (seatId: number) => {
+  const handleExitTable = (seatId: number): void => {
     try {
       const { userSeated, userSeatId } = table.connector.gameState
       handleLeaveSeat(seatId, false)
@@ -122,7 +122,7 @@ export const useGameEvents = (
       // exiting the table
       if (userSeated && seatId === userSeatId) {
         table?.setTableExiting(true)
-        await store.PokerTables.exitTable(table, true)
+        store.PokerTables.exitTable(table, true)
         const { currentRouteName } = store.NavigationState
         if (currentRouteName.includes('PokerTableMain') && !store.PokerTables.openTables?.length) {
           PokerGameUtils.goBackFromTable(RootNavigation, gameState)
@@ -574,7 +574,7 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ThrowObjectMessage) {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
-          error: `${params.message}`,
+          error: `${params.message}`
         }, { translate: false, priority: ToasterPriority.HIGH })
       }
 
@@ -613,7 +613,7 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ShowSnackBar) {
         store.ToasterStore.showSnackbar({
           status: params.status,
-          error: params.message,
+          error: params.message
         }, { translate: true, priority: ToasterPriority.HIGH })
       }
 
@@ -675,7 +675,7 @@ export const useGameEvents = (
             { label: 'Confirm', handler: confirmPress },
             { label: 'Cancel', handler: cancelPress }
           ],
-          message: 'You have a foul hand. Are you sure, you want to continue?',
+          message: 'You have a foul hand. Are you sure, you want to continue?'
         }
 
         modals.commonMessage.current?.show(data)
@@ -708,7 +708,7 @@ export const useGameEvents = (
       }
 
     },
-  [table],
+  [table]
   )
 
   return { handleMain }

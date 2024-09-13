@@ -6,8 +6,8 @@ import { styles } from './throwing-objects.styles'
 import { View } from 'react-native'
 import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
 
-interface ThrowingObjectsProps {
-  onThrowingObjectPress: any
+export interface ThrowingObjectsProps {
+  onThrowingObjectPress: (objectId: number) => void
 }
 
 export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {

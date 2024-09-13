@@ -1,7 +1,7 @@
 export const GRAPH_REQUEST_PARAMS = {
   height: 212,
   width: 212,
-  type: 'small',
+  type: 'small'
 }
 
 export const FETCH_PROFILE_IMAGE = `/me?fields=picture.height(${GRAPH_REQUEST_PARAMS.height}).width(${GRAPH_REQUEST_PARAMS.width})&type=${GRAPH_REQUEST_PARAMS.type}`
@@ -13,7 +13,7 @@ export const FETCH_PROFILE_IMAGE = `/me?fields=picture.height(${GRAPH_REQUEST_PA
  */
 export const LOGIN_BEHAVIOUR = {
   android: 'web_only',
-  ios: 'browser',
+  ios: 'browser'
 }
 
 export enum ACTIVE_AVATAR {

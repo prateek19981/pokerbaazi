@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
 import { colors, fonts } from '@theme'
 import { POPUP_WIDTH } from '../../../constants'
@@ -15,6 +15,12 @@ export const RunMeterImageSize = 20
 
 export const RunMeterProgressBarHeight = 4
 
+const SHOWDOWN_BG_WIDTH = 110
+const SHOWDOWN_BG_HEIGHT = SHOWDOWN_BG_WIDTH / (318 / 154)
+
+const BB_BG_WIDTH = 100
+const BB_BG_HEIGHT = BB_BG_WIDTH / (376 / 356)
+
 export const RunMeterColors = [
   colors.palette.blue4D,
   colors.palette.blue59,
@@ -27,60 +33,68 @@ export const styles = StyleSheet.create({
   StatisticContainer: {
     height: STATS_CONTAINER_HEIGHT,
     alignItems: 'center',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   ShowdownContainer: {
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   CounterShowdownNumber: {
-    fontFamily: fonts.bold,
-    fontSize: 20,
+    fontFamily: fonts.semibold,
+    fontSize: 18,
     color: colors.palette.white,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   BBImageContainer: {
     flexDirection: 'row',
     width: POPUP_WIDTH,
     flex: 1,
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 90,
+    marginBottom: 110,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   BBImage: {
-    height: 80,
-    width: 108,
+    height: BB_BG_HEIGHT,
+    width: BB_BG_WIDTH,
     justifyContent: 'center',
-    alignItems: 'center',
-  },
+    alignItems: 'center'
+  } as ImageStyle,
+
+  BBShowdownImage: {
+    height: SHOWDOWN_BG_HEIGHT,
+    width: SHOWDOWN_BG_WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ImageStyle,
 
   BBText: {
     fontFamily: fonts.semibold,
     color: colors.palette.white,
-    fontSize: 24,
+    fontSize: 24
   } as TextStyle,
 
   BBTextGiven: {
-    color: colors.palette.redFFF,
+    color: colors.palette.redFFF
   } as TextStyle,
 
   BBTextReceived: {
-    color: colors.palette.blueDCF,
+    color: colors.palette.blueDCF
   } as TextStyle,
 
   RunMeterNeedleContainer: {
     position: 'absolute',
     bottom: -(RunMeterNeedleBarHeight - RunMeterImageSize) / 2,
-    width: RunMeterInnerProgressWidth,
+    width: RunMeterInnerProgressWidth
   } as ViewStyle,
 
   RunMeterNeedle: {
     width: RunMeterNeedleWidth,
-    height: RunMeterNeedleHeight,
+    height: RunMeterNeedleHeight
   },
 
   RunMeterBar: {
@@ -88,7 +102,7 @@ export const styles = StyleSheet.create({
     height: RunMeterNeedleBarHeight,
     width: RunMeterNeedleBarWidth,
     left: (RunMeterNeedleWidth / 2) - (RunMeterNeedleBarWidth / 2),
-    borderRadius: 16,
+    borderRadius: 16
   } as ViewStyle,
 
   RunMeterProgressContainer: {
@@ -98,8 +112,8 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     height: RunMeterImageSize,
     position: 'absolute',
-    bottom: 12,
-    marginBottom: 6,
+    bottom: 22,
+    marginBottom: 6
   } as ViewStyle,
 
   RunMeterProgressInnerContainer: {
@@ -107,20 +121,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    height: '100%',
+    height: '100%'
   } as ViewStyle,
 
   RunMeterInfoContainer: {
     position: 'absolute',
-    top: -50,
+    top: -54,
     width: '100%',
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   RunMeterInfoLabelContainer: {
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginRight: 8
   } as ViewStyle,
 
   RunMeterProgress: {
@@ -130,14 +145,14 @@ export const styles = StyleSheet.create({
     flex: 1,
     width: RunMeterInnerProgressWidth,
     height: RunMeterProgressBarHeight,
-    borderRadius: 200,
+    borderRadius: 200
   } as ViewStyle,
 
   RunMeterImagesContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: RunMeterInnerProgressWidth,
+    width: RunMeterInnerProgressWidth
   } as ViewStyle,
 
   RunMeterLabelContainer: {
@@ -156,11 +171,11 @@ export const styles = StyleSheet.create({
     width: RunMeterLabelWidth,
     textAlign: 'center',
     top: RunMeterImageSize + 2,
-    left: -RunMeterLabelWidth / 2 + (RunMeterImageSize / 2),
+    left: -RunMeterLabelWidth / 2 + (RunMeterImageSize / 2)
   } as TextStyle,
 
   RunMeterNeedleImage: {
     width: RunMeterImageSize,
-    height: RunMeterImageSize,
-  },
+    height: RunMeterImageSize
+  }
 })

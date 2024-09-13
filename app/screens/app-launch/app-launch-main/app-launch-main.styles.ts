@@ -20,12 +20,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     alignSelf: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.black09,
+    backgroundColor: colors.palette.black09
   },
 
   SplashImage: {
     width: SPLASH_IMAGE_WIDTH,
-    height: SPLASH_IMAGE_HEIGHT,
+    height: SPLASH_IMAGE_HEIGHT
   },
 
   VideoStyle: {
@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth,
     position: 'absolute',
     top: 0,
-    left: 0,
+    left: 0
   },
 
   ProgressContainer: {
@@ -46,25 +46,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black00,
     marginBottom: 10,
     fontSize: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   ContainerProgress: {
     borderRadius: 7,
     borderColor: colors.palette.orange505,
     backgroundColor: isDark ? colors.palette.black38 : colors.palette.whiteD3,
-    height: 4,
+    height: 4
   },
 
   Progress: {
     height: 4,
     borderRadius: 7,
-    backgroundColor: colors.palette.orange505,
+    backgroundColor: colors.palette.orange505
   },
 
   LoadingLottie: {
     height: 200,
-    width: 200,
+    width: 200
   },
 
   LogoContainer: {
@@ -76,12 +76,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LogoStyle: {
     width: LOGO_WIDTH,
-    height: LOGO_HEIGHT,
+    height: LOGO_HEIGHT
   },
 
   SubLogoText: {
     fontSize: 16,
-    color: isDark ? colors.palette.white : colors.palette.black00,
+    color: isDark ? colors.palette.white : colors.palette.black00
   } as TextStyle,
 
   ImageSplash: {

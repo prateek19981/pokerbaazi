@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, MutableRefObject, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, JSX, MutableRefObject, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, EasingFunction, View, ViewStyle } from 'react-native'
 import { G, Path, Svg } from 'react-native-svg'
 
@@ -62,7 +62,7 @@ class CircularProgressComponent extends React.PureComponent<CircularProgressComp
       padding = 0,
       renderCap,
       dashedBackground = { width: 0, gap: 0 },
-      dashedTint = { width: 0, gap: 0 },
+      dashedTint = { width: 0, gap: 0 }
     } = this.props
 
     const maxWidthCircle = backgroundWidth ? Math.max(width, backgroundWidth) : width
@@ -70,7 +70,7 @@ class CircularProgressComponent extends React.PureComponent<CircularProgressComp
     const radius = size / 2 - maxWidthCircle / 2 - padding / 2
 
     const currentFillAngle = (arcSweepAngle * clampFill(fill)) / 100
-    const backgroundPath = calculateCirclePath(sizeWithPadding, sizeWithPadding, radius, tintTransparency ? 0 : currentFillAngle, arcSweepAngle,)
+    const backgroundPath = calculateCirclePath(sizeWithPadding, sizeWithPadding, radius, tintTransparency ? 0 : currentFillAngle, arcSweepAngle)
     const circlePath = calculateCirclePath(sizeWithPadding, sizeWithPadding, radius, 0, currentFillAngle)
     const coordinate = polarToCartesian(sizeWithPadding, sizeWithPadding, radius, currentFillAngle)
 
@@ -127,7 +127,7 @@ interface CircularProgressProps {
   backgroundColor?: string
   onAnimationComplete?: FunctionType
   style?: ViewStyle
-  renderCap?: () => Element
+  renderCap?: () => JSX.Element
   initialValue?: number
   arcSweepAngle?: number
 }
@@ -137,8 +137,8 @@ const AnimatedCircularProgress = Animated.createAnimatedComponent(CircularProgre
 export const CircularProgress = forwardRef((props: CircularProgressProps, ref: ForwardedRef<CircularProgressRef>) => {
   const {
     size,
-    value,
-    tintColor=  colors.palette.transparent,
+    value = 0,
+    tintColor =  colors.palette.transparent,
     tintColorSecondary,
     defaultDuration = 1000,
     defaultEasing = Easing.linear,
@@ -150,7 +150,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
 
   const animatedProgress = useRef(new Animated.Value(initialValue)).current
 
-  const animate = useRef((toValue: number, duration = defaultDuration, easing = defaultEasing) => {
+  const animate = useRef((toValue: number | undefined, duration = defaultDuration, easing = defaultEasing) => {
     if (!toValue || !isNumber(toValue) || isNaN(toValue) || toValue < 0 || toValue > 100) toValue = value
 
     const useNativeDriver = false
@@ -160,7 +160,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
         toValue,
         easing,
         duration,
-        useNativeDriver,
+        useNativeDriver
       }).start(onAnimationComplete)
     } else {
       animatedProgress.setValue(toValue)
@@ -176,7 +176,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
 
     return animatedProgress.interpolate({
       inputRange: [0, 100],
-      outputRange: [tintColor, tintColorSecondary],
+      outputRange: [tintColor, tintColorSecondary]
     })
   }, [tintColor])
 

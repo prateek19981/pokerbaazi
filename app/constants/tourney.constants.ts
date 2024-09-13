@@ -97,44 +97,11 @@ export const TourneyDetailsPresets = {
   9: { label: translate('tourney.buyChips'), backgroundColor: colors.palette.green0F },
   10: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5 },
   11: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F },
-  12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 },
+  12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 }
 }
 
-export interface TourneyType {
-  tourneyId: string
-  gameId: number
-  tourneyName: string
-  status: number
-  featured: boolean
-  winAmount: number
-  playerCount: number
-  buyIn: number
-  startTime: string
-  showNps: boolean
-  isMultiDay: boolean
-  multiDayType: number
-  bountyTournament: boolean
-  timerTournament: boolean
-  parentTournamentId: number
-  isEntryTicket: boolean
-  isPrizeTicket: boolean
-  prizeTicketsCount: boolean
-  isSatellite: boolean
-  winTheButtons: boolean
-  maxPlayers: number
-  tourneyMaxPlayers: number
-  remainingPlayersCount: number
-  blindIncrementInterval: number
-  firstRankPrize: number
-  tournamentMinPlayers?: number
-  timerTournamentEndLevel?: number
-  gameType?: string
-  serverId?: number
-  serverUrl?: string
-  completionTime?: number
-  lateRegEndTime?: number
-  remainingPlayers?: number
-  tourneyShortName?: string
-  lobbyId?: number
-  listType?: string
+export enum ESkillScorePlayerType {
+  SELF = 0,
+  OPPONENT = 1,
+  GENERIC = 2
 }

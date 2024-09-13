@@ -144,7 +144,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeaderboardTileContainer: {
-    backgroundColor: colors.palette.blueE2C,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     borderRadius: 12,
     marginTop: 12
   } as ViewStyle,
@@ -289,14 +289,14 @@ export const styles = StyleSheet.create({
     flex: 1,
     paddingBottom: 20,
     overflow: 'hidden',
-    backgroundColor: colors.palette.blueE2C
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   UserListScrollView: {
     borderRadius: 8,
     overflow: 'hidden',
     marginBottom: 2,
-    backgroundColor: colors.palette.blueE2C
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   UserListScrollContainer: {
@@ -308,7 +308,7 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 20,
-    backgroundColor: colors.palette.blueE2C
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   RankColumn: {

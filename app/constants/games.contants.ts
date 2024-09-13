@@ -26,13 +26,13 @@ export const GameVariantsShort = {
 export const OFPGameVariants = {
   '1': 'Regular',
   '2': 'Progressive',
-  '17': 'Ultimate',
+  '17': 'Ultimate'
 }
 
 export const OFPGameType = {
   'regular': '1',
   'progressive': '2',
-  'ultimate': '17',
+  'ultimate': '17'
 }
 
 export const GameVariantsCards = {
@@ -49,53 +49,53 @@ export const GameVariantsImages = {
   '2': 'image_game_type_logo_2',
   '17': 'image_game_type_logo_17',
   '18': 'image_game_type_logo_18',
-  '20': 'image_game_type_logo_20',
+  '20': 'image_game_type_logo_20'
 }
 
 export const GameVariantColorPresets = {
   // 1 - Hold'em
   '1': {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blue04
   },
   // 2 - PLO 4
   '2': {
-    backgroundColor: colors.palette.redA80,
+    backgroundColor: colors.palette.redA80
   },
   '16': {
-    backgroundColor: colors.palette.green35,
+    backgroundColor: colors.palette.green35
   },
   // 17 - PLO 5
   '17': {
-    backgroundColor: colors.palette.redC2,
+    backgroundColor: colors.palette.redC2
   },
   // 18 - Texas 6+
   '18': {
-    backgroundColor: colors.palette.green35,
+    backgroundColor: colors.palette.green35
   },
 
   // 20 - 6 PLO
   '20': {
-    backgroundColor: colors.palette.green35,
+    backgroundColor: colors.palette.green35
   },
 
   // 21 - Super Hold'em
   '21': {
-    backgroundColor: colors.palette.orange15,
-  },
+    backgroundColor: colors.palette.orange15
+  }
 }
 
 export const OFCGameVariantColorPresets = {
   // 1 - Regular
   '1': {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blue04
   },
   // 2 - Progressive
   '2': {
-    backgroundColor: colors.palette.redA80,
+    backgroundColor: colors.palette.redA80
   },
   // 17 - Ultimate
   '17': {
-    backgroundColor: colors.palette.green35,
+    backgroundColor: colors.palette.green35
   }
 }
 
@@ -128,7 +128,7 @@ export const LOBBY_LIST_TYPE = {
   '9': 'Practice Game',
   '10': 'Open Face',
   '11': 'Zoom',
-  '12': 'All-In or Fold',
+  '12': 'All-In or Fold'
 }
 
 export enum GAME_TYPE {
@@ -206,14 +206,14 @@ export enum SEAT_SHIFT_PROGRESS {
 export const TOURNEY_TYPE_LABEL = {
   [TOURNEY_TYPE.CASH]: 'NORMAL CASH GAMES',
   [TOURNEY_TYPE.ZOOM]: 'FLASH',
-  [TOURNEY_TYPE.ALL_IN]: 'ALL IN FOLD',
+  [TOURNEY_TYPE.ALL_IN]: 'ALL IN FOLD'
 }
 
 export const GAME_TYPES = {
   CASH: 'cash',
   TOURNAMENT: 'tournament',
   ZOOM: 'Zoom',
-  ALL_IN: 'Allinfold',
+  ALL_IN: 'Allinfold'
 }
 
 export const API_GAME_TYPES = {
@@ -221,7 +221,7 @@ export const API_GAME_TYPES = {
   TOURNAMENT: 'tournament',
   OFP: 'ofp',
   ZOOM: 'zoompoker',
-  ALL_IN: 'zoompoker',
+  ALL_IN: 'zoompoker'
 }
 
 export const API_GAME_NAME_TYPES = {
@@ -250,7 +250,7 @@ export const MINI_GAME_TYPE = {
   2: 'PLO4',
   17: 'PLO5',
   20: 'PLO6',
-  21: 'SUPER_HOLDEM',
+  21: 'SUPER_HOLDEM'
 }
 
 export const getOFCGameTypeShadow = (fantasyGroupId: number) => {
@@ -279,6 +279,4 @@ export const getOFCGameTypeImage = (fantasyGroupId: number) => {
   }
 }
 
-export const getPointsText = (pointValue: number) => {
-  return `${convertNumberToCommasKLC(pointValue || 1, true, false, false, false)}`
-}
+export const getPointsText = (pointValue: number): string => `${convertNumberToCommasKLC(pointValue || 1, true, false, false, false)}`

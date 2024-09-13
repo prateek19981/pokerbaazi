@@ -493,6 +493,16 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.equityOutsTooltipCount = (self.equityOutsTooltipCount || 0) + 1
   },
 
+  updateUserInfoPopupTournamentCareerTip: (status: boolean): void => {
+    if (self.showUserInfoPopupTournamentCareerTip !== status) {
+      self.showUserInfoPopupTournamentCareerTip = status
+    }
+  },
+
+  resetUserInfoPopupTournamentCareerTip: (): void => {
+    self.showUserInfoPopupTournamentCareerTip = true
+  },
+
   resetEquityOutsTooltipCount: (): void => {
     if (self.equityOutsTooltipCount !== 0) {
       self.equityOutsTooltipCount = 0
@@ -650,6 +660,7 @@ export const AppStateModel = types
     muteTutorialAudio: false,
     isProPlayer: false,
     equityOutsTooltipCount: 0,
+    showUserInfoPopupTournamentCareerTip: true,
     aofBuyInCount: 0,
     aofStackInfoPopUpCount: 0,
     // ofc tips count

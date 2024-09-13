@@ -1,11 +1,11 @@
+import { getEmojiSource } from '@assets'
+import LottieView, { LottieViewProps } from 'lottie-react-native'
+import { AnimationObject } from 'lottie-react-native/src/types'
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated } from 'react-native'
 import Reanimated from 'react-native-reanimated'
-import LottieView, { LottieViewProps } from 'lottie-react-native'
-import { AnimationObject } from 'lottie-react-native/src/types'
-import { getEmojiSource } from '@assets'
 
-export interface CustomLottieViewProps extends LottieViewProps { }
+export type CustomLottieViewProps = LottieViewProps
 
 export interface CustomLottieViewRef {
   setEmoji: (customEmojiId: number) => void
@@ -16,14 +16,17 @@ export interface CustomLottieViewRef {
   resume: () => void
 }
 
-export type SourceType = string | AnimationObject | { uri: string }
-export const CustomLottieViewComponent = forwardRef((props: CustomLottieViewProps, ref: Ref<CustomLottieViewRef>) => {
+type CustomLottieUriSource = {
+  uri: string
+}
 
+export type CustomLottieSource = number | string | AnimationObject | CustomLottieUriSource
+export const CustomLottieViewComponent = forwardRef((props: CustomLottieViewProps, ref: Ref<CustomLottieViewRef>) => {
   const { source, ...rest } = props
 
   const lottieViewRef = useRef<LottieView>(null)
 
-  const setSource = useRef((customSource: SourceType) => {
+  const setSource = useRef((customSource: CustomLottieSource) => {
     if (typeof customSource === 'number' || customSource.uri) {
       lottieViewRef.current?.setSourceDotLottie(customSource)
     } else if (typeof customSource === 'object') {

@@ -1,24 +1,22 @@
 import { FlatList } from '@utils'
 import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
+import { IEmojiPreset } from '../../../../../../assets/images/images-emojis.ts'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
-import { POPUP_WIDTH } from '../../../constants'
 import { View } from 'react-native'
 import { colors } from '@theme'
 
-interface EmojisProps {
-  onEmojiPress: FunctionType
+export interface EmojisProps {
+  onEmojiPress: (emojiId: number) => void
 }
 
-const EmojiListEmptyComponent = () => {
-  return (
-    <View style={styles.EmojiListEmptyTextContainer}>
-      <CustomFastText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomFastText>
-    </View>
-  )
-}
+const EmojiListEmptyComponent: FC = () => (
+  <View style={styles.EmojiListEmptyTextContainer}>
+    <CustomFastText style={styles.ComingSoon}>{'New Emoji\'s Coming Soon'}</CustomFastText>
+  </View>
+)
 
 const RECENT_EMOJI_SECTION_KEY = 'recent'
 
@@ -33,12 +31,14 @@ export const Emojis = memo((props: EmojisProps) => {
   const newTagList = store.AppStaticConfigStore.emojiConfig?.newTag
 
   const recentlyUsedEmojis = useMemo(() => {
-    let recentEmojis = []
+    let recentEmojis: IEmojiPreset[] = []
     UserInfoEmojiPreset.emojis
       .filter(emoji => emojiConfig?.sections[0]?.emojis?.includes(emoji.id))
       .forEach(emoji => {
         if (emojisUsed[`emojiId-${emoji.id}`] > 0) {
-          recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] || 0 })
+          if (emoji) {
+            recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] || 0 })
+          }
         }
       })
     if (recentEmojis.length) {
@@ -59,33 +59,33 @@ export const Emojis = memo((props: EmojisProps) => {
   const isRecentSectionIdValid = store.PokerTables.selectedEmojiSectionId === RECENT_EMOJI_SECTION_KEY && recentlyUsedEmojis.length
 
   const isStoreEmojiSectionIdValid = isRecentSectionIdValid || Object.keys(emojiConfig?.sections)?.find(sectionKey => emojiConfig?.sections[sectionKey]?.enabled && sectionKey === store.PokerTables.selectedEmojiSectionId)
-  const defaultEmojiSectionId = recentlyUsedEmojis.length ? RECENT_EMOJI_SECTION_KEY : Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey]?.enabled)[0] || store.PokerTables.selectedEmojiSectionId
+  const defaultEmojiSectionId = recentlyUsedEmojis.length ? RECENT_EMOJI_SECTION_KEY : Object.keys(emojiConfig?.sections)?.find(sectionKey => emojiConfig?.sections[sectionKey]?.enabled) || store.PokerTables.selectedEmojiSectionId
   const [selectedSectionId, setSelectedSectionId] = useState(isStoreEmojiSectionIdValid ? store.PokerTables.selectedEmojiSectionId : defaultEmojiSectionId)
 
-  const emojis = selectedSectionId === RECENT_EMOJI_SECTION_KEY ? recentlyUsedEmojis : UserInfoEmojiPreset.emojis
-    .filter(emoji => emojiConfig?.sections[selectedSectionId]?.emojis?.includes(emoji.id))
-    .sort((emoji1, emoji2) => {
-      if (newTagList?.includes(emoji1.id) && emojisUsed[`emojiId-${emoji1.id}`] < emojiConfig?.newTagCount) {
-        return -1
-      } else if (newTagList?.includes(emoji2.id) && emojisUsed[`emojiId-${emoji2.id}`] < emojiConfig?.newTagCount) {
-        return 1
-      }
-      const diff = emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
-      if (diff === 0) {
-        const newTagThrowable1 = newTagList?.includes(emoji1.id)
-        const newTagThrowable2 = newTagList?.includes(emoji2.id)
-        if (newTagThrowable1 && !newTagThrowable2) {
+  const emojis = selectedSectionId === RECENT_EMOJI_SECTION_KEY
+    ? recentlyUsedEmojis
+    : UserInfoEmojiPreset.emojis
+      .filter(emoji => emojiConfig?.sections[selectedSectionId]?.emojis?.includes(emoji.id))
+      .sort((emoji1, emoji2) => {
+        if (newTagList?.includes(emoji1.id) && emojisUsed[`emojiId-${emoji1.id}`] < emojiConfig?.newTagCount) {
           return -1
-        } else if (newTagThrowable2 && !newTagThrowable1) {
+        } else if (newTagList?.includes(emoji2.id) && emojisUsed[`emojiId-${emoji2.id}`] < emojiConfig?.newTagCount) {
           return 1
         }
-      }
-      return diff
-    })
+        const diff = emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
+        if (diff === 0) {
+          const newTagThrowable1 = newTagList?.includes(emoji1.id)
+          const newTagThrowable2 = newTagList?.includes(emoji2.id)
+          if (newTagThrowable1 && !newTagThrowable2) {
+            return -1
+          } else if (newTagThrowable2 && !newTagThrowable1) {
+            return 1
+          }
+        }
+        return diff
+      })
 
   const emptyEmojiList = !emojis?.length ? UserInfoEmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
-
-  const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
 
   useEffect(() => {
     store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
@@ -101,58 +101,54 @@ export const Emojis = memo((props: EmojisProps) => {
     )
   }).current
 
-  const LottieHeader = () => {
-    return (
-      <View style={styles.LottieHeaderContainer}>
-        {
-          recentlyUsedEmojis.length
-            ? (
-              <CustomTouchableOpacity
-                style={[
-                  styles.LottieHeaderButton,
-                  RECENT_EMOJI_SECTION_KEY === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
-                  { width },
-                ]}
-                key={RECENT_EMOJI_SECTION_KEY}
-                onPress={() => setSelectedSectionId(RECENT_EMOJI_SECTION_KEY)}
-              >
-                <Icon size={20} name={'watch'} color={colors.palette.greyA2} />
-              </CustomTouchableOpacity>
-              )
-            : null
-        }
-        {
-          Object.keys(emojiConfig?.sections).map(sectionKey => {
-            if (!emojiConfig?.sections[sectionKey]?.enabled) {
-              return null
-            }
-            let imageUrl = emojiConfig?.sections[sectionKey]?.imageUrl
-            if (!imageUrl) {
-              const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey]?.imageId))
-              imageUrl = getEmojiImage(sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image)
-            } else {
-              imageUrl = { uri: imageUrl }
-            }
-            return (
-              <CustomTouchableOpacity
-                style={[
-                  styles.LottieHeaderButton,
-                  sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
-                  { width },
-                ]}
-                key={sectionKey}
-                onPress={() => setSelectedSectionId(sectionKey)}
-              >
-                <CustomImage contentFit={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
-              </CustomTouchableOpacity>
-            )
-          })
-        }
-      </View>
-    )
-  }
+  const LottieHeader: FC = () => (
+    <View style={styles.LottieHeaderContainer}>
+      {
+        recentlyUsedEmojis.length
+          ? (
+            <CustomTouchableOpacity
+              style={[
+                styles.LottieHeaderButton,
+                RECENT_EMOJI_SECTION_KEY === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : {}
+              ]}
+              key={RECENT_EMOJI_SECTION_KEY}
+              onPress={() => setSelectedSectionId(RECENT_EMOJI_SECTION_KEY)}
+            >
+              <Icon size={20} name={'watch'} color={colors.palette.greyA2} />
+            </CustomTouchableOpacity>
+          )
+          : null
+      }
+      {
+        Object.keys(emojiConfig?.sections).map(sectionKey => {
+          if (!emojiConfig?.sections[sectionKey]?.enabled) {
+            return null
+          }
+          let imageUrl = emojiConfig?.sections[sectionKey]?.imageUrl
+          if (!imageUrl) {
+            const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey]?.imageId))
+            imageUrl = getEmojiImage(sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image)
+          } else {
+            imageUrl = { uri: imageUrl }
+          }
+          return (
+            <CustomTouchableOpacity
+              style={[
+                styles.LottieHeaderButton,
+                sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : {}
+              ]}
+              key={sectionKey}
+              onPress={() => setSelectedSectionId(sectionKey)}
+            >
+              <CustomImage contentFit={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
+            </CustomTouchableOpacity>
+          )
+        })
+      }
+    </View>
+  )
 
-  const LottieBody = () => {
+  const LottieBody: FC = () => {
     if (emojis?.length) {
       return (
         <FlatList

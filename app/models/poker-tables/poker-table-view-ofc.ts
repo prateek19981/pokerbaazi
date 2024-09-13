@@ -1,7 +1,9 @@
+import { Reserved } from '@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts'
+import { delay } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
-import { ErrorHandler, OFCConnector, OpenFaceEvents, PlayerStatusType } from '@services'
-import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS, TOURNEY_TYPE } from '@constants'
+import { ErrorHandler, OFCConnector, OpenFaceEvents } from '@services'
+import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -20,8 +22,8 @@ const pokerTableProps = {
   numberOfSeats: types.number
 }
 
-const pokerTableInstances = (): { connector: OFCConnector } => ({
-  connector: null,
+const pokerTableInstances = (): { connector: OFCConnector | null } => ({
+  connector: null
 })
 
 const pokerTableInitState = () => ({
@@ -40,7 +42,7 @@ const pokerTableInitState = () => ({
   shouldShiftSeats: true,
   isFantasyHand: false,
   isTableClosed: false,
-  pingDisconnect: false,
+  pingDisconnect: false
 
 })
 
@@ -73,17 +75,17 @@ const pokerTableGameState = (self) => ({
 })
 
 const pokerTableLeaderboardState = () => ({
-  lbCurrentRank : 0,
-  lbWinnerData : null,
-  leaderboardData : null
+  lbCurrentRank: 0,
+  lbWinnerData: null,
+  leaderboardData: null
 })
 
 const pokerTableModelHooks = (self) => ({
-  afterAttach: flow(function* () {
+  afterAttach: (): void => {
     self.initializeConnector()
-  }),
+  },
 
-  beforeDetach: flow(function* () {
+  beforeDetach: (): void => {
     try {
       ErrorHandler.addBreadcrumb(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
@@ -99,9 +101,9 @@ const pokerTableModelHooks = (self) => ({
     } catch (error) {
       ErrorHandler.log(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
     }
-  }),
+  },
 
-  initializeConnector: flow(function* () {
+  initializeConnector: (): void => {
     ErrorHandler.addBreadcrumb(`OFCTableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
     self.connector = self.env.getOFCConnector(
       self.gameType,
@@ -110,7 +112,7 @@ const pokerTableModelHooks = (self) => ({
       self.tourneyId,
       self.lobbyId,
       self.serverId,
-      self.serverUrl,
+      self.serverUrl
     )
 
     if (self.connector) {
@@ -175,9 +177,9 @@ const pokerTableModelHooks = (self) => ({
       })
 
     }
-  }),
+  },
 
-  connect: flow(function* () {
+  connect: flow(function *() {
     ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       yield self.connector?.connect()
@@ -189,24 +191,25 @@ const pokerTableModelHooks = (self) => ({
     // See error, connected, disconnect.
   }),
 
-  initialize: flow(function* () {
+  initialize: flow(function *() {
     yield self.connector?.init(self.isReplacingTable, self.shouldShiftSeats)
     self.setReplacingTable(false)
     self.setShouldShiftSeats(true)
   }),
 
-  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
+    yield delay(10)
     ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     // Not Handled
   }),
 
-  replaceTable: flow(function* (roomId: number) {
+  replaceTable: flow(function *(roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-        yield self.rootStore.PokerTables.exitTable(exitTable, false)
+        self.rootStore.PokerTables.exitTable(exitTable, false)
       }
       self.destroyConnector()
       self.roomId = roomId
@@ -215,7 +218,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  reconnectTable: flow(function*() {
+  reconnectTable: flow(function *() {
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
@@ -223,37 +226,37 @@ const pokerTableModelHooks = (self) => ({
     yield self.connect()
   }),
 
-  exit: flow(function*() {
+  exit: (): void => {
 
     // Tell server player is leaving, but only
     // if player is sitting at the game table.
-    // if (self.userSeated || self.userInGame) {
+    // if (self.userSeated || self.userInGame)
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
     // reported to the backend team.
     ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
-      yield self.c.quit()
+      self.c.quit()
     } catch (error) {
       ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
     }
     // }
 
-  }),
+  },
 
-  destroy: flow(function* () {
+  destroy: (): void => {
     delete self.connector
     destroy(self)
-  }),
+  },
 
-  destroyConnector: flow(function* () {
+  destroyConnector: (): void => {
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
     self.c.removeAllListeners('disconnect')
     self.c.removeAllListeners('reconnecting')
     self.c.removeAllListeners('connected')
     self.c.destroy()
-  }),
+  },
 
   quit(isExit = true, isExitNextHand = false) {
     self.connector?.quit(isExit, isExitNextHand)
@@ -296,9 +299,9 @@ const pokerTableModelHooks = (self) => ({
     self.connector?.cardArrangeConfirm(options.backhand, options.middlehand, options.fronthand, options.discard)
   },
 
-  serverPingListener: ({ pingDropped } : {pingDropped: boolean}) => {
+  serverPingListener: ({ pingDropped }: {pingDropped: boolean}) => {
     self.setPingDisconnect(pingDropped)
-  },
+  }
 })
 
 const pokerTableSetActions = (self) => ({
@@ -356,7 +359,7 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
-  setTableExiting(value:boolean) {
+  setTableExiting(value: boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
@@ -364,11 +367,11 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isFantasyHand) self.isFantasyHand = value
   },
 
-  setTableClosed(value:boolean) {
+  setTableClosed(value: boolean) {
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setPingDisconnect(value:boolean) {
+  setPingDisconnect(value: boolean) {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
   }
 
@@ -390,12 +393,11 @@ const pokerTableEventActions = (self) => ({
   },
 
   unReserveSeat(seatId: number) {
-    const unReserveSeatState = [{
+    const unReserveSeatState: Reserved = {
       seatId: Number(seatId),
-      status: PlayerStatusType.None,
-      show: false
-    }]
-    self.eventQueueManager.emit('model', OpenFaceEvents.PlayerStatus, unReserveSeatState)
+      reserve: false
+    }
+    self.eventQueueManager.emit('model', OpenFaceEvents.Reserve, unReserveSeatState)
   },
 
   setFantasyGroupId(fantasyGroupId: number) {
@@ -414,7 +416,7 @@ const pokerTableEventActions = (self) => ({
     if (self.coinType !== coinType) {
       self.coinType = coinType
     }
-  },
+  }
 })
 
 const pokerTableViews = (self) => ({
@@ -498,29 +500,29 @@ const pokerTableViews = (self) => ({
   get tableLbConfig() {
     return {
       lbRankDelta: 3,
-      tableMessageEnabled : false,
-      tableMessageInterval : 60000,
-      tableNudgeEnabled : false,
-      tableNudgeInterval : 60000,
+      tableMessageEnabled: false,
+      tableMessageInterval: 60000,
+      tableNudgeEnabled: false,
+      tableNudgeInterval: 60000,
       ceilCoins: false
     }
-  },
+  }
 
 })
 
 const pokerTableLeaderboardActions = (self) => ({
 
-  setLbCurrentRank : (value: number) => {
+  setLbCurrentRank: (value: number) => {
     self.lbCurrentRank = value
   },
 
-  setLbWinnerData : (value: ObjectType | null) => {
+  setLbWinnerData: (value: ObjectType | null) => {
     self.lbWinnerData = value
   },
 
-  setLeaderboardData : (value: ObjectType | null) => {
+  setLeaderboardData: (value: ObjectType | null) => {
     self.leaderboardData = value
-  },
+  }
 
 })
 
@@ -539,4 +541,4 @@ export const PokerTableModelOFC = types
   .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
 
-export interface PokerTableViewOFC extends Instance<typeof PokerTableModelOFC> {}
+export type PokerTableViewOFC = Instance<typeof PokerTableModelOFC>

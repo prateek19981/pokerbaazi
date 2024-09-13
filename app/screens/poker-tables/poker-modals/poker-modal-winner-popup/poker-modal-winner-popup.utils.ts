@@ -1,89 +1,104 @@
-import { screenId } from './poker-modal-winner-popup.types'
 import { SNACKBAR_STATUS, SnackbarStatus, ToasterPriority } from '@constants'
-import { AndroidUtils, Camera, Device, trackEventCleverTap } from '@utils'
-import { captureRef } from 'react-native-view-shot'
-import RNShare from 'react-native-share'
 import { StoreRef } from '@models'
+import { Logger } from '@services'
+import { AndroidUtils, Camera, Device, trackEventCleverTap } from '@utils'
+import { RefObject } from 'react'
+import RNShare from 'react-native-share'
+import ViewShot, { captureRef } from 'react-native-view-shot'
+import { screenId } from './poker-modal-winner-popup.types'
 
 export const PokerModalWinnerPopupUtils = {
-  showDownloadSuccess: (toasterStore) => {
+  showDownloadSuccess: (): void => {
     const snackbarData = { id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'winnerImage.downloadSuccess' }
-    toasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
+    StoreRef.store.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
   },
 
-  showDownloadFailed: (toasterStore) => {
+  showDownloadFailed: (): void => {
     const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'winnerImage.downloadFailed' }
-    toasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
+    StoreRef.store.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
   },
 
-  checkPermission: async (toasterStore) => {
+  checkPermission: async (): Promise<boolean> => {
     if (Device.isAndroid) {
+
+      // if (Platform.Version >= 33) {
+      //   return Promise.all([
+      //     PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES),
+      //     PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_MEDIA_VIDEO),
+      //   ]).then(
+      //     ([hasReadMediaImagesPermission, hasReadMediaVideoPermission]) =>
+      //       hasReadMediaImagesPermission && hasReadMediaVideoPermission,
+      //   );
+      // } else {
+      //   return PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+      // }
+
       const hasPermission = await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE)
       if (!hasPermission) {
-        toasterStore.showSnackbar({
-          status: SnackbarStatus.FAILURE,
-          error: 'commonMessages.storagePermissionDenied'
-        }, { priority: ToasterPriority.HIGH })
+        StoreRef.store.ToasterStore.showSnackbar(
+          {
+            status: SnackbarStatus.FAILURE,
+            error: 'commonMessages.storagePermissionDenied'
+          },
+          { priority: ToasterPriority.HIGH }
+        )
         return false
       }
     }
     return true
   },
 
-  captureViewShot: async (viewShotRef) => {
-    const uri = await captureRef(viewShotRef, {
-      format: 'png',
-      quality: 0.8,
-      fileName: 'PokerBaazi-Winner'
-    })
-    return uri
-  },
+  captureViewShot: async (viewShotRef: RefObject<ViewShot>, fileName: string = 'PokerBaazi-Winner'): Promise<string> => await captureRef(viewShotRef, {
+    format: 'png',
+    quality: 0.8,
+    fileName
+  }),
 
-  download: async (store, viewShotRef, event, eventData = {}) => {
+  download: async (viewShotRef: RefObject<ViewShot>, fileName: string = 'PokerBaazi-Winner', event: string = '', eventData = {}): Promise<void> => {
     try {
-      trackEventCleverTap(event,
-        store.AuthStore, {
+      if (event) {
+        trackEventCleverTap(event, StoreRef.store.AuthStore, {
           action: 'saved',
-          ...eventData,
-        }
-      )
+          ...eventData
+        })
+      }
 
-      const hasPermission = await PokerModalWinnerPopupUtils.checkPermission(store.ToasterStore)
+      const hasPermission = await PokerModalWinnerPopupUtils.checkPermission()
       if (!hasPermission) {
         return
       }
 
-      const uri = await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef)
+      const uri = await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef, fileName)
       if (uri) {
         const image = await Camera.save(uri, { type: 'photo' })
         if (image) {
-          PokerModalWinnerPopupUtils.showDownloadSuccess(store.ToasterStore)
+          PokerModalWinnerPopupUtils.showDownloadSuccess()
         } else {
-          PokerModalWinnerPopupUtils.showDownloadFailed(store.ToasterStore)
+          PokerModalWinnerPopupUtils.showDownloadFailed()
         }
       } else {
-        PokerModalWinnerPopupUtils.showDownloadFailed(store.ToasterStore)
+        PokerModalWinnerPopupUtils.showDownloadFailed()
       }
-
-    } catch (e) {
-      PokerModalWinnerPopupUtils.showDownloadFailed(store.ToasterStore)
+    } catch (error) {
+      Logger.log(`PokerModalWinnerPopupUtils - download - Error: ${error}`)
+      PokerModalWinnerPopupUtils.showDownloadFailed()
     }
   },
 
-  share: async (message, viewShotRef, event, eventData = {}) => {
+  share: async (message: string, viewShotRef: RefObject<ViewShot> | null, fileName: string = 'PokerBaazi-Winner', event: string = '', eventData = {}): Promise<void> => {
     try {
-      if(event) {
+      if (event) {
         trackEventCleverTap(event, StoreRef.store.AuthStore, { action: 'shared', ...eventData })
       }
 
-      const uri = viewShotRef ? await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef) : undefined
+      const uri = viewShotRef ? await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef, fileName) : undefined
       if (uri || message) {
         const shareData = {
           url: uri,
-          message: (Device.isIOS && uri) ? null : message,
+          message: Device.isIOS && uri ? undefined : message,
           title: 'PokerBaazi.com',
-          subject: 'PokerBaazi Winner',
-          type: uri ? 'image/jpeg' : undefined,
+          subject: fileName,
+          type: uri ? 'image/jpeg' : undefined
         }
         await RNShare.open(shareData)
       }

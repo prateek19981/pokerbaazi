@@ -1,4 +1,4 @@
-import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
 import {
   ApiService,
   connectorConfig,
@@ -10,7 +10,7 @@ import {
   roomManager,
   SfsConnector,
   sfsLoginDetails,
-  shouldRefreshToken,
+  shouldRefreshToken
 } from '@services'
 import {
   ACTIVE_AVATAR,
@@ -22,10 +22,9 @@ import {
   LOBBY_QUIT_REASON,
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
-  TABLE_QUIT_REASON,
-  TOURNEY_TYPE
+  TABLE_QUIT_REASON
 } from '@constants'
-import { Device, transformStatsEventResponse } from '@utils'
+import { delay, Device } from '@utils'
 import { Environment } from '../environment.ts'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -53,7 +52,7 @@ const pokerTableProps = {
 
 const pokerTableInstances = () => ({
   connector: SfsConnector,
-  room: RoomHandler,
+  room: RoomHandler
 })
 
 const pokerTableInitState = () => ({
@@ -82,7 +81,7 @@ const pokerTableInitState = () => ({
 
   isTableExiting: false,
   isDetached: false,
-  pingDisconnect: false,
+  pingDisconnect: false
 })
 
 const pokerTableGameState = (self: any) => ({
@@ -101,17 +100,17 @@ const pokerTableGameState = (self: any) => ({
   /** @param isJoiningSimilarTable: {types.boolean} */
   isJoiningSimilarTable: false,
 
-  replacingTableData: null,
+  replacingTableData: null
 })
 
 const pokerTableLeaderboardState = () => ({
-  lbCurrentRank : 0,
-  lbWinnerData : null as LeaderboardEventDataType,
-  leaderboardData : null as LeaderboardDataType
+  lbCurrentRank: 0,
+  lbWinnerData: null as LeaderboardEventDataType,
+  leaderboardData: null as LeaderboardDataType
 })
 
-const pokerTableModelHooks = (self: any) => ({
-  afterAttach: () => {
+const pokerTableModelHooks = (self): ModelActions => ({
+  afterAttach: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::afterAttach - roomId: ${self.serverAddress}|${self.roomId}, isDummy: ${self.isDummy}`)
     if (self.isDummy) {
       self.initializeDummyConnector()
@@ -120,7 +119,7 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  beforeDetach: () => {
+  beforeDetach: (): void => {
     try {
       ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}}`)
       roomManager.deleteRoom(self.uniquePlayerId)
@@ -137,7 +136,7 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  initializeConnector: () => {
+  initializeConnector: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverAddress}|${self.roomId}`)
     const { serverAddress, initializeRoom } = self
     const isSfsAddressSame = connectorConfig.SFS_SERVER.address === serverAddress
@@ -162,7 +161,7 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  initializeDummyConnector: () => {
+  initializeDummyConnector: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeDummyConnector - roomId: ${self.serverAddress}|${self.roomId}`)
     self.initializeRoom()
     self.room.on('zoom-lobby-player-status', self.sitOutListener)
@@ -170,18 +169,18 @@ const pokerTableModelHooks = (self: any) => ({
     self.dummyTableInit()
   },
 
-  initializeRoom: () => {
+  initializeRoom: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeRoom - roomId: ${self.serverAddress}|${self.roomId}`)
     self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId, new RoomHandler()).roomHandler
   },
 
-  dummyTableInit: () => {
+  dummyTableInit: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::dummyTableInit - roomId: ${self.serverAddress}|${self.roomId}`)
-    const gameState:any = {}
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     if (!zoomLobbyProperties) {
       return
     }
+
     const seatId = self.room.previousUserSeatId ?? 0
     const userSeats = [
       {
@@ -196,9 +195,9 @@ const pokerTableModelHooks = (self: any) => ({
         device: '',
         location: '',
         state: self.isSitOutDummyTable ? 'sitOut' : 'none',
-        cards: [],
-
-      }]
+        cards: []
+      }
+    ]
 
     let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
     if (self.gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
@@ -206,17 +205,19 @@ const pokerTableModelHooks = (self: any) => ({
     if (self.gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
     if (self.gameId === GAME_ID.SUPER_HOLD_EM) gameNumberOfCards = NUMBER_OF_CARDS.SUPER_HOLD_EM
 
-    gameState.gameNumberOfSeats = zoomLobbyProperties.gameNumberOfSeats
-    gameState.gameNumberOfCards = gameNumberOfCards
-    gameState.userSeated = true
-    gameState.userInGame = false
-    gameState.userSeatId = seatId
-    gameState.userSeats = userSeats
-    gameState.gameBigBlind = zoomLobbyProperties.bigBlind
-    gameState.gameSmallBlind = zoomLobbyProperties.smallBlind
-    gameState.isZoomGame = true
-    gameState.isDummyTable = true
-    gameState.isTutorial = false
+    const gameState = {
+      gameNumberOfSeats: zoomLobbyProperties.gameNumberOfSeats,
+      gameNumberOfCards: gameNumberOfCards,
+      userSeated: true,
+      userInGame: false,
+      userSeatId: seatId,
+      userSeats: userSeats,
+      gameBigBlind: zoomLobbyProperties.bigBlind,
+      gameSmallBlind: zoomLobbyProperties.smallBlind,
+      isZoomGame: true,
+      isDummyTable: true,
+      isTutorial: false
+    }
 
     self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
@@ -227,29 +228,29 @@ const pokerTableModelHooks = (self: any) => ({
       if (self.startingPlayerChips === 0) {
         reJoin.isAutoSitout = true
         self.room.gameState.updateGameState('table-update-auto-sitout-status', reJoin)
-        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        const newLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
         const zoomBuyIn = {
-          smallBlind: zoomLobbyProperties.smallBlind,
-          bigBlind: zoomLobbyProperties.bigBlind,
+          smallBlind: newLobbyProperties.smallBlind,
+          bigBlind: newLobbyProperties.bigBlind,
           tableId: self.id,
-          maxBuyIn: zoomLobbyProperties.maxBuyIn,
-          minBuyIn: zoomLobbyProperties.minBuyIn,
-          roomName: zoomLobbyProperties.lobbyName,
-          serverAddress: zoomLobbyProperties.lobbyAddress,
+          maxBuyIn: newLobbyProperties.maxBuyIn,
+          minBuyIn: newLobbyProperties.minBuyIn,
+          roomName: newLobbyProperties.lobbyName,
+          serverAddress: newLobbyProperties.lobbyAddress,
           sitOutRefId: self.sitOutRefId
         }
-        const gameState: any = {}
 
-        gameState.gameTableMessagesDetails = {
-          id: 299,
-          message: 'You need to add more chips to the table in order to continue.',
-          timestamp: null,
+        const commonMessageParams = {
+          gameTableMessagesDetails: {
+            id: 299,
+            message: 'You need to add more chips to the table in order to continue.',
+            timestamp: null
+          },
+          zoomBuyIn: zoomBuyIn
         }
-        gameState.zoomBuyIn = zoomBuyIn
-        // gameState.gameHandId = this.parseInt(this.gameHandId)
 
         // Show no balance message
-        self.room.fireAnimationEvent('table-common-message-show', gameState)
+        self.room.fireAnimationEvent('table-common-message-show', commonMessageParams)
       }
       self.room.fireAnimationEvent('table-rejoin-show', reJoin)
     } else {
@@ -257,7 +258,7 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  connectedListener: () => {
+  connectedListener: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::connectedListener - roomId: ${self.serverAddress}|${self.roomId}`)
     if (isAlive(self)) {
       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
@@ -267,7 +268,7 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  disconnectedListener: flow(function* (reason: string) {
+  disconnectedListener: flow(function *(reason: string) {
     ErrorHandler.log(`TableStore::disconnectedListener - roomId: ${self.serverAddress}|${self.roomId}, reason:${reason}`)
     if (isAlive(self)) {
       try {
@@ -280,14 +281,18 @@ const pokerTableModelHooks = (self: any) => ({
             self.connector.connected = false
             !self.isZoom && self.connector.onReconnect()
           } else {
-            const refreshToken = yield shouldRefreshToken()
-            ErrorHandler.addBreadcrumb(`TableStore::disconnectedListener - Going to refresh token, roomId: ${self.serverAddress}|${self.roomId}, refreshToken: ${refreshToken}`)
-            const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+            const refreshToken: boolean = yield shouldRefreshToken()
+            ErrorHandler.addBreadcrumb(
+              `TableStore::disconnectedListener - Going to refresh token, roomId: ${self.serverAddress}|${self.roomId}, refreshToken: ${refreshToken}`
+            )
+            const firebaseIdToken: string = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
             if (refreshToken) {
               ApiService.getInstance().setAuthToken(firebaseIdToken, 'PokerTableViewNew_disconnectedListener')
             }
             if (firebaseIdToken) {
-              ErrorHandler.addBreadcrumb(`TableStore::disconnectedListener - Connecting with new firebaseIdToken, roomId: ${self.serverAddress}|${self.roomId}, connector: ${!!self.connector}`)
+              ErrorHandler.addBreadcrumb(
+                `TableStore::disconnectedListener - Connecting with new firebaseIdToken, roomId: ${self.serverAddress}|${self.roomId}, connector: ${!!self.connector}`
+              )
               self.connector.initSFS(self.rootStore.AuthStore.userNickname, firebaseIdToken, true)
             }
           }
@@ -298,8 +303,10 @@ const pokerTableModelHooks = (self: any) => ({
     }
   }),
 
-  roomJoinFailureListener: (data: {errorCode: ROOM_JOIN_ERROR, roomName: string}) => {
-    ErrorHandler.log(`TableStore::roomJoinFailureListener - roomId: ${self.serverAddress}|${self.roomId}, initialized: ${self.initialized}, errorCode: ${data.errorCode}, roomName: ${data.roomName}`)
+  roomJoinFailureListener: (data: { errorCode: ROOM_JOIN_ERROR; roomName: string }): void => {
+    ErrorHandler.log(
+      `TableStore::roomJoinFailureListener - roomId: ${self.serverAddress}|${self.roomId}, initialized: ${self.initialized}, errorCode: ${data.errorCode}, roomName: ${data.roomName}`
+    )
     if (isAlive(self) && data.roomName === self.roomId) {
       joinRoomQueue.roomJoinAcknowledgement(self.roomId)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
@@ -325,11 +332,11 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  closeTable: () => {
+  closeTable: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::closeTable - roomId: ${self.serverAddress}|${self.roomId}`)
     const playerHide = { timestamp: null, seatId: 0 }
     const hideState = { timestamp: null }
-    const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+    const seatId = self.room.userList.find((user: { username: string }) => user.username === sfsLoginDetails.username)?.seatId
     if (seatId) {
       playerHide.seatId = seatId
     }
@@ -343,12 +350,12 @@ const pokerTableModelHooks = (self: any) => ({
     self.room.setUserList([])
   },
 
-  serverPingListener: ({ pingDropped } : { pingDropped: boolean }) => {
+  serverPingListener: ({ pingDropped }: { pingDropped: boolean }): void => {
     ErrorHandler.log(`TableStore::serverPingListener - roomId: ${self.serverAddress}|${self.roomId}, pingDropped: ${pingDropped}`)
     self.setPingDisconnect(pingDropped)
   },
 
-  quitTableListener: (data) => {
+  quitTableListener: (data: { isSuccess: boolean; code: TABLE_QUIT_REASON }): void => {
     ErrorHandler.addBreadcrumb(`TableStore::quitTableListener - roomId: ${self.serverAddress}|${self.roomId}, data: ${data}`)
     if (isAlive(self)) {
       // Player removal handled in sitOutListener for TABLE_QUIT_REASON.DUE_TO_BUST_OUT  and TABLE_QUIT_REASON.DUE_TO_SITOUT
@@ -363,27 +370,25 @@ const pokerTableModelHooks = (self: any) => ({
             const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
-                .filter((users) => users.username !== currentUserName)
-                .map((users) => users.seatId),
+                .filter((users: { username: string }) => users.username !== currentUserName)
+                .map((users: { seatId: number }) => users.seatId),
               userWasSeated: false,
-              timestamp: Date.now(),
+              timestamp: Date.now()
             })
-            self.room.setUserList(self.room.userList
-              .filter((users) => users.username === currentUserName))
+            self.room.setUserList(self.room.userList.filter((users: { username: string }) => users.username === currentUserName))
             self.room.fireAnimationEvent('table-reset', {
-              timestamp: null,
+              timestamp: null
             })
           } else if (data.code === TABLE_QUIT_REASON.DUE_TO_SHUFFLING) {
             const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
-                .filter((users) => users.username !== currentUserName)
-                .map((users) => users.seatId),
+                .filter((users: { username: string }) => users.username !== currentUserName)
+                .map((users: { seatId: number }) => users.seatId),
               userWasSeated: false,
-              timestamp: Date.now(),
+              timestamp: Date.now()
             })
-            self.room.setUserList(self.room.userList
-              .filter((users) => users.username === currentUserName))
+            self.room.setUserList(self.room.userList.filter((users: { username: string }) => users.username === currentUserName))
           } else if (data.code === TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST) {
             self.room.setUserList([])
           } else if ([TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID].includes(data.code)) {
@@ -395,7 +400,14 @@ const pokerTableModelHooks = (self: any) => ({
           if (self.rootStore.PokerTables?.openTables?.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
-          if (![TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT_REASON.DUE_TO_SITOUT].includes(data.code)) {
+          if (
+            ![
+              TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION,
+              TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST,
+              TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID,
+              TABLE_QUIT_REASON.DUE_TO_SITOUT
+            ].includes(data.code)
+          ) {
             self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
           }
         }
@@ -405,14 +417,14 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  sitOutListener: (data) => {
+  sitOutListener: (data: { respList: Array<ObjectType> }): void => {
     ErrorHandler.addBreadcrumb(`TableStore::sitOutListener - roomId: ${self.serverAddress}|${self.roomId}, data: ${data}`)
     if (isAlive(self)) {
-      const currentUserName = sfsLoginDetails.username
-      const currentUser = data.respList.find(user => user.playerName === currentUserName)
+      const currentUserName: string = sfsLoginDetails.username
+      const currentUser = data.respList.find((user) => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const currentUserFromList = self.room.userList.find(user => user.username === currentUserName)
+        const currentUserFromList = self.room.userList.find((user: { username: string }) => user.username === currentUserName)
         const seatId = currentUserFromList?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           self.room.setSeatAnimShown(false)
@@ -425,31 +437,35 @@ const pokerTableModelHooks = (self: any) => ({
           self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
           self.room.fireAnimationEvent('table-zoom-players-hide', {
             seatIds: self.room.userList
-              .filter((users) => users.username !== currentUserName)
-              .map((users) => users.seatId),
+              .filter((users: { username: string }) => users.username !== currentUserName)
+              .map((users: { seatId: number }) => users.seatId),
             userWasSeated: false,
-            timestamp: Date.now(),
+            timestamp: Date.now()
           })
-          self.room.setUserList(self.room.userList.filter((users) => users.username === currentUserName))
+          self.room.setUserList(self.room.userList.filter((users: { username: string }) => users.username === currentUserName))
           const tableGameState = self.room.gameState
           tableGameState.replaceZoomGameState()
           self.roomId = String(self.uniquePlayerId)
           roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
           const reJoin = { isAutoSitout: false }
-          const result: any = {
+
+          self.room.fireAnimationEvent('table-player-status', {
             status: 'sitOut',
             seatId,
-            timestamp: null,
-          }
-          self.room.fireAnimationEvent('table-player-status', result)
+            timestamp: null
+          })
 
           // In Case of topUp
           if (currentUserFromList && currentUser.playerChips > currentUserFromList.stake) {
-            const userBalanceDetails = { betChipsInfo: [], timestamp: null }
-            userBalanceDetails.betChipsInfo = [{
-              balance: currentUser.playerChips,
-              seatId,
-            }]
+            const userBalanceDetails = {
+              betChipsInfo: [
+                {
+                  balance: currentUser.playerChips,
+                  seatId
+                }
+              ],
+              timestamp: null
+            }
             self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
             // self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
             self.room.setUserList([{ ...currentUserFromList, stake: currentUser.playerChips }])
@@ -472,55 +488,59 @@ const pokerTableModelHooks = (self: any) => ({
               prevUniquePlayerId: self.uniquePlayerId,
               lobbyId: self.lobbyId
             }
-            const gameState: any = {}
-
-            gameState.gameTableMessagesDetails = {
-              id: 299,
-              message: 'You need to add more chips to the table in order to continue.',
-              timestamp: null,
+            const commonMessageParams = {
+              gameTableMessagesDetails: {
+                id: 299,
+                message: 'You need to add more chips to the table in order to continue.',
+                timestamp: null
+              },
+              zoomBuyIn
             }
-            gameState.zoomBuyIn = zoomBuyIn
             // gameState.gameHandId = this.parseInt(this.gameHandId)
 
             // Show no balance message
-            self.room.fireAnimationEvent('table-common-message-show', gameState)
+            self.room.fireAnimationEvent('table-common-message-show', commonMessageParams)
           }
           self.room.fireAnimationEvent('table-rejoin-show', reJoin)
-
-        } else if (currentUser.caption === "Active") {
-          const playerStatus: any = {
+        } else if (currentUser.caption === 'Active') {
+          const playerStatus = {
             status: 'none',
             seatId,
-            timestamp: null,
+            timestamp: null
           }
           const gameState = { timestamp: null }
           const sitOutState = { isAutoSitout: false }
-          const userBalanceDetails = { betChipsInfo: [], timestamp: null }
+          const userBalanceDetails = {
+            betChipsInfo: [
+              {
+                balance: currentUser.playerChips,
+                seatId
+              }
+            ],
+            timestamp: null
+          }
 
-          userBalanceDetails.betChipsInfo = [{
-            balance: currentUser.playerChips,
-            seatId,
-          }]
           self.room.fireAnimationEvent('table-player-status', playerStatus)
           self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
           self.room.gameState.updateGameState('table-update-auto-sitout-status', sitOutState)
           self.room.fireAnimationEvent('table-rejoin-hide', gameState)
           self.room.fireAnimationEvent('table-show-finding-opponents', gameState)
-
         }
       }
     }
   },
 
-  handleZoomLobbyQuit: ({ reasonCode }) => {
-    ErrorHandler.addBreadcrumb(`TableStore::handleZoomLobbyQuit - roomId: ${self.serverAddress}|${self.roomId}, reasonCode: ${self.reasonCode}`)
+  handleZoomLobbyQuit: ({ reasonCode }): void => {
+    ErrorHandler.addBreadcrumb(
+      `TableStore::handleZoomLobbyQuit - roomId: ${self.serverAddress}|${self.roomId}, reasonCode: ${self.reasonCode}`
+    )
     if (reasonCode === LOBBY_QUIT_REASON.SITOUT_TIME_EXPIRED) {
       self.setUserKickedOut(true)
       self.sitOutRefId = null
-      const currentIndex = self.rootStore.PokerTables?.openTables?.findIndex(table => table.roomId === self.roomId)
+      const currentIndex = self.rootStore.PokerTables?.openTables?.findIndex((table: { roomId: string }) => table.roomId === self.roomId)
       const roomId = `Zoom-buy-in-${currentIndex}`
       const playerHide = { timestamp: null, seatId: 0 }
-      const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+      const seatId = self.room.userList.find((user: { username: string }) => user.username === sfsLoginDetails.username)?.seatId
       if (seatId) {
         playerHide.seatId = seatId
       }
@@ -543,13 +563,14 @@ const pokerTableModelHooks = (self: any) => ({
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       self.closeTable()
     }
-
   },
 
-  sitOutState: (data) => {
-    ErrorHandler.addBreadcrumb(`TableStore::afterAttach - roomId: ${self.serverAddress}|${self.roomId}, data: ${data && JSON.stringify(data)}`)
+  sitOutState: (data: { startingPlayerChips: number }): void => {
+    ErrorHandler.addBreadcrumb(
+      `TableStore::afterAttach - roomId: ${self.serverAddress}|${self.roomId}, data: ${data && JSON.stringify(data)}`
+    )
     const reJoin = { isAutoSitout: false }
-    const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId ?? 0
+    const seatId = self.room.userList.find((user: { username: string }) => user.username === sfsLoginDetails.username)?.seatId ?? 0
 
     self.sitOutRefId = self.uniquePlayerId
     self.setConnected(CONNECT_STATUS.CONNECTED)
@@ -562,13 +583,12 @@ const pokerTableModelHooks = (self: any) => ({
     self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
     self.room.fireAnimationEvent('table-zoom-players-hide', {
       seatIds: self.room.userList
-        .filter((users) => users.username !== sfsLoginDetails.username)
-        .map((users) => users.seatId),
+        .filter((users: { username: string }) => users.username !== sfsLoginDetails.username)
+        .map((users: { seatId: number }) => users.seatId),
       userWasSeated: false,
-      timestamp: Date.now(),
+      timestamp: Date.now()
     })
-    self.room.setUserList(self.room.userList
-      .filter((users) => users.username === sfsLoginDetails.username))
+    self.room.setUserList(self.room.userList.filter((users: { username: string }) => users.username === sfsLoginDetails.username))
     self.room.fireAnimationEvent('table-player-action-hide', resetState)
     self.room.fireAnimationEvent('table-player-advance-action-hide', resetState)
     self.room.fireAnimationEvent('table-player-tab-timer-hide', resetState)
@@ -577,24 +597,27 @@ const pokerTableModelHooks = (self: any) => ({
     tableGameState.replaceZoomGameState()
     self.roomId = String(self.uniquePlayerId)
     roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
-    const result: any = {
+    const result = {
       status: 'sitOut',
       seatId,
-      timestamp: null,
+      timestamp: null
     }
     const userBalanceDetails = {
-      betChipsInfo: [{
-        balance: data.startingPlayerChips,
-        seatId,
-      }]
+      betChipsInfo: [
+        {
+          balance: data.startingPlayerChips,
+          seatId
+        }
+      ]
     }
     self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
     self.room.fireAnimationEvent('table-player-status', result)
-
   },
 
-  replaceDummyBuyInTable: (data) => {
-    ErrorHandler.addBreadcrumb(`TableStore::replaceDummyBuyInTable - roomId: ${self.serverAddress}|${self.roomId}, data: ${data && JSON.stringify(data)}`)
+  replaceDummyBuyInTable: (data: { uniquePlayerId: string; startingPlayerChips: number }): void => {
+    ErrorHandler.addBreadcrumb(
+      `TableStore::replaceDummyBuyInTable - roomId: ${self.serverAddress}|${self.roomId}, data: ${data && JSON.stringify(data)}`
+    )
     // Resetting state
     const gameState = self.room.gameState
     const roomId = `${data.uniquePlayerId}`
@@ -616,9 +639,11 @@ const pokerTableModelHooks = (self: any) => ({
     self.dummyTableInit()
   },
 
-  changeToNewTable: flow(function* (data) {
+  changeToNewTable: (data: { roomId: string; serverAddress: string }): void => {
     try {
-      ErrorHandler.addBreadcrumb(`TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, blocksReady: ${self.blocksReady}, data:${data && JSON.stringify(data)}`)
+      ErrorHandler.addBreadcrumb(
+        `TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, blocksReady: ${self.blocksReady}, data:${data && JSON.stringify(data)}`
+      )
       if (!self.blocksReady) {
         self.replacingTableData = data
         return
@@ -646,7 +671,9 @@ const pokerTableModelHooks = (self: any) => ({
       const serverAddress = data.serverAddress.split(';')[0]
 
       if (serverAddress !== self.serverAddress) {
-        ErrorHandler.addBreadcrumb(`TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, Changing server from ${self.serverAddress} to ${data.serverAddress}`)
+        ErrorHandler.addBreadcrumb(
+          `TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, Changing server from ${self.serverAddress} to ${data.serverAddress}`
+        )
         const prevSeatId = self.room.previousUserSeatId ?? 0
         self.serverAddress && self.destroyConnector()
 
@@ -656,7 +683,6 @@ const pokerTableModelHooks = (self: any) => ({
 
         self.initializeConnector()
         self.setConnectStatus(CONNECT_STATUS.NONE)
-
       }
       self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.lobbyId === LOBBY_ID.ZOOM_GAME && self.setShiftingTable(true)
@@ -666,13 +692,12 @@ const pokerTableModelHooks = (self: any) => ({
       if (self.replacingTableData) {
         self.replacingTableData = null
       }
-
     } catch (e) {
       ErrorHandler.log(`TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)
     }
-  }),
+  },
 
-  connect: flow(function* (joinRoom = false) {
+  connect: flow(function *(joinRoom = false) {
     try {
       ErrorHandler.addBreadcrumb(`TableStore::connect - roomId: ${self.serverAddress}|${self.roomId}, joinRoom: ${joinRoom}`)
       if (self.connector.connected && self.connector.sfs?.isConnected) {
@@ -685,14 +710,18 @@ const pokerTableModelHooks = (self: any) => ({
     }
   }),
 
-  initialize: flow(function* () {
-    ErrorHandler.addBreadcrumb(`TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isDummy: ${self.isDummy}, isLoginInProgress: ${self.connector.isLoginInProgress}`)
+  initialize: flow(function *() {
+    ErrorHandler.addBreadcrumb(
+      `TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isDummy: ${self.isDummy}, isLoginInProgress: ${self.connector.isLoginInProgress}`
+    )
     if (self.isDummy) {
       self.dummyTableInit()
     } else {
       if (!self.connector.isLoginInProgress) {
         // Checking table availability after reconnection
-        ErrorHandler.addBreadcrumb(`TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isReconnectedAfterJoiningTable: ${self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable}`)
+        ErrorHandler.addBreadcrumb(
+          `TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isReconnectedAfterJoiningTable: ${self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable}`
+        )
         // Case - Reconnection for Fast Tables
         // For fast tables reconnection we are relying on
         // main lobby connection(check `handleUserJoinedRooms` in connector.ts)
@@ -711,28 +740,38 @@ const pokerTableModelHooks = (self: any) => ({
         }
 
         if (self.initialized && !self.replacingTableInitialized) {
-          ErrorHandler.addBreadcrumb(`TableStore::initialize - Setting replacing table flag true, roomId: ${self.serverAddress}|${self.roomId}`)
+          ErrorHandler.addBreadcrumb(
+            `TableStore::initialize - Setting replacing table flag true, roomId: ${self.serverAddress}|${self.roomId}`
+          )
           self.setReplacingTableInitialized(true)
         }
       }
     }
-
   }),
 
-  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     try {
       ErrorHandler.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
-      const userIds = users.map(user => Number(user.userId))
+      const userIds = users.map((user) => Number(user.userId))
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
 
-      const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, self.isZoom, self.isTableAllInFold)
-      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(gameType, userIds, [Number(self.room.roomProperties.miniGameTypeId)], statsPeriod)
+      const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(
+        self.isTourney,
+        self.isZoom,
+        self.isTableAllInFold
+      )
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(
+        gameType,
+        userIds,
+        [Number(self.room.roomProperties.miniGameTypeId)],
+        statsPeriod
+      )
 
-      users.forEach(user => {
+      users.forEach((user) => {
         if (user.userId !== self.rootStore.AuthStore.userId) {
           const pokerStatsKey = getPokerStatsKey(gameType, user.userId, self.room.roomProperties.miniGameTypeId, statsPeriod)
-          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
-          const vpip = self.isTableAllInFold ? (data?.allin || '') : (data?.vpip || '')
+          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || ({} as ShotsGameStatsInterface)
+          const vpip = self.isTableAllInFold ? data?.allin || '' : data?.vpip || ''
           self.room?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
         }
       })
@@ -741,25 +780,27 @@ const pokerTableModelHooks = (self: any) => ({
     }
   }),
 
-  getUserBalanceInfo: flow(function* () {
+  getUserBalanceInfo: flow(function *() {
     ErrorHandler.log(`TableStore::getUserBalanceInfo - roomId: ${self.serverAddress}|${self.roomId}`)
     return yield self.room.getUserBalanceInfo()
   }),
 
-  replaceTable: flow(function* (roomId: number) {
-    // Not applicable for zoom
+  replaceTable: flow(function *(roomId: number) {
+    // Not applicable for NGE
+    yield delay(10)
+    ErrorHandler.addBreadcrumb(`TableStore::replaceTable - Not Handled for NGE roomId: ${roomId}`)
   }),
 
-  autoExitTable: flow(function* () {
+  autoExitTable: (): void => {
     ErrorHandler.log(`TableStore::autoExitTable - roomId: ${self.serverAddress}|${self.roomId}`)
-    yield self.rootStore.PokerTables.exitTable(self, false)
-  }),
+    self.rootStore.PokerTables.exitTable(self, false)
+  },
 
-  reconnectTable: flow(function* () {
+  reconnectTable: flow(function *() {
     // Not applicable for zoom
   }),
 
-  exit: flow(function*() {
+  exit: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::exit - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     try {
       if (self.isZoom) {
@@ -770,15 +811,15 @@ const pokerTableModelHooks = (self: any) => ({
     } catch (error) {
       ErrorHandler.log(`TableStore::exit - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`)
     }
-  }),
+  },
 
-  leaveLobby: () => {
+  leaveLobby: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::leaveLobby - roomId: ${self.serverAddress}|${self.roomId}`)
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].leaveLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
   },
 
-  quitLobby: () => {
+  quitLobby: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::quitLobby - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
@@ -788,12 +829,12 @@ const pokerTableModelHooks = (self: any) => ({
     }
   },
 
-  destroy: () => {
+  destroy: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::destroy - roomId: ${self.serverAddress}|${self.roomId}`)
     destroy(self)
   },
 
-  destroyConnector: () => {
+  destroyConnector: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::destroyConnector - roomId: ${self.serverAddress}|${self.roomId}, isDummy: ${self.isDummy}`)
     if (!self.isDummy) {
       // self.connector.removeListener('connected', self.connectedListener)
@@ -804,28 +845,28 @@ const pokerTableModelHooks = (self: any) => ({
       self.room.removeListener('auto_quit_table', self.quitTableListener)
       self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
     }
-  },
+  }
 })
 
 const pokerTableSetActions = (self) => ({
-  setConnectStatus: (value: number) => {
+  setConnectStatus: (value: number): void => {
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
-  setInitialized: (value: boolean) => {
+  setInitialized: (value: boolean): void => {
     if (self.initialized !== value) self.initialized = value
   },
 
-  setReplacingTableInitialized: (value:boolean) => {
+  setReplacingTableInitialized: (value: boolean): void => {
     if (self.replacingTableInitialized !== value) self.replacingTableInitialized = value
   },
 
-  setPointsReady: (value: boolean) => {
+  setPointsReady: (value: boolean): void => {
     if (self.pointsReady !== value) self.pointsReady = value
   },
 
-  setBlocksReady: (value: boolean) => {
+  setBlocksReady: (value: boolean): void => {
     ErrorHandler.addBreadcrumb(`TableStore::setBlocksReady - roomId: ${self.serverAddress}|${self.roomId}`)
     if (self.blocksReady !== value) self.blocksReady = value
     if (self.blocksReady && self.replacingTableData) {
@@ -833,96 +874,95 @@ const pokerTableSetActions = (self) => ({
     }
   },
 
-  setBlocksVisible: (value: boolean) => {
+  setBlocksVisible: (value: boolean): void => {
     if (self.blocksVisible !== value) self.blocksVisible = value
   },
 
-  setHideBlocker: (value: boolean) => {
+  setHideBlocker: (value: boolean): void => {
     if (self.hideBlocker !== value) self.hideBlocker = value
   },
 
-  setWillDestroy: (value: boolean) => {
+  setWillDestroy: (value: boolean): void => {
     if (value !== self.willDestroy) self.willDestroy = value
   },
 
-  setForceActive: (value: boolean) => {
+  setForceActive: (value: boolean): void => {
     if (value !== self.forceActive) self.forceActive = value
   },
 
-  setReplacingTable: (value: boolean) => {
+  setReplacingTable: (value: boolean): void => {
     if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
-  setUserSeated(value: boolean) {
+  setUserSeated: (value: boolean): void => {
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
+  setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string): void => {
     self.eventQueueManager.emit('model', 'table-set-user-avatar', { avatarId, activeAvatar, avatarExternalImage })
   },
 
-  setConnected(value: boolean) {
+  setConnected: (value: boolean): void => {
     if (value !== self.connected) self.connected = value
   },
 
-  setTableTabTimer(value: boolean) {
+  setTableTabTimer: (value: boolean): void => {
     self.userTabTimer = value
   },
 
-  setGameId(gameId: number) {
+  setGameId: (gameId: number): void => {
     self.gameId = gameId
   },
 
-  setRoom: function (room) {
+  setRoom: (room): void => {
     self.room = room
   },
 
-  setIsJoiningSimilarTable(value: boolean) {
+  setIsJoiningSimilarTable: (value: boolean): void => {
     if (value !== self.isJoiningSimilarTable) self.isJoiningSimilarTable = value
   },
 
-  setUserKickedOut(kickedOut:boolean) {
+  setUserKickedOut: (kickedOut: boolean): void => {
     if (kickedOut !== self.userKickedOut) self.userKickedOut = kickedOut
   },
 
-  setShiftingTable(isShiftingTable:boolean) {
+  setShiftingTable: (isShiftingTable: boolean): void => {
     if (isShiftingTable !== self.isShiftingTable) self.isShiftingTable = isShiftingTable
   },
 
-  setTableClosed(value:boolean) {
+  setTableClosed: (value: boolean): void => {
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setTableExiting(value:boolean) {
+  setTableExiting: (value: boolean): void => {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setPingDisconnect(value:boolean) {
+  setPingDisconnect: (value: boolean): void => {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
-  },
-
+  }
 })
 
 const pokerTableEventActions = (self) => ({
-  setShiftSeats: (value: number) => {
+  setShiftSeats: (value: number): void => {
     self.shiftSeatsProgress = value
   },
 
-  closeTableBuyIn() {
+  closeTableBuyIn: (): void => {
     const timestamp = null
     self.eventQueueManager.emit('model', 'table-buy-in-hide', { timestamp })
   },
 
-  unReserveSeat(seatId: number) {
+  unReserveSeat: (seatId: number): void => {
     const unReserveSeatState = {
       seatId: Number(seatId),
       status: 'none',
-      timestamp: Date.now(),
+      timestamp: Date.now()
     }
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
 
-  async reJoinTable() {
+  async reJoinTable(): Promise<void> {
     ErrorHandler.addBreadcrumb(`TableStore::reJoinTable - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
@@ -946,29 +986,30 @@ const pokerTableEventActions = (self) => ({
           buyInAmount: self.sitOutAmount,
           roomName: zoomLobbyProperties.lobbyName,
           reJoin: true,
-          uniquePlayerId: self.sitOutRefId,
+          uniquePlayerId: self.sitOutRefId
         })
       }
     } else {
-      const currentUser = self.room.userList.find(user => user.username === sfsLoginDetails.username)
+      const currentUser = self.room.userList.find((user) => user.username === sfsLoginDetails.username)
       if (currentUser?.stake === 0 || (self.isTableAllInFold && currentUser?.stake < self.room?.roomProperties?.minbuyin)) {
-        const gameState: any = { }
-        gameState.gameTableMessagesDetails = {
-          id: 299,
-          message: 'You need to add more chips to the table in order to continue.',
-          timestamp: null,
-          isAllInFold: self.isTableAllInFold
+        const commonMessageParams = {
+          gameTableMessagesDetails: {
+            id: 299,
+            message: 'You need to add more chips to the table in order to continue.',
+            timestamp: null,
+            isAllInFold: self.isTableAllInFold
+          },
+          gameHandId: self.room.gameState.gameHandId
         }
-        gameState.gameHandId = self.room.gameState.gameHandId
 
-        self.room.fireAnimationEvent('table-common-message-show', gameState)
+        self.room.fireAnimationEvent('table-common-message-show', commonMessageParams)
       } else {
         return await self.c.userSitOut(false, 2, null, self.roomId)
       }
     }
   },
 
-  async joinSimilarTable () {
+  async joinSimilarTable() {
     ErrorHandler.addBreadcrumb(`TableStore::joinSimilarTable - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       if (self.userKickedOut) {
@@ -976,11 +1017,13 @@ const pokerTableEventActions = (self) => ({
       } else {
         await self.rootStore.AuthStore.joinMainLobby()
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-        const defaultBuyInPreference = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
+        const defaultBuyInPreference =
+          self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
         const isDefaultBuyInEnabled = self.rootStore.AppStaticConfigStore.gameSettingsConfig.defaultBuyinEnabled
 
         let buyInAmount = zoomLobbyProperties.minBuyIn
-        if (defaultBuyInPreference?.isSelected && isDefaultBuyInEnabled) buyInAmount = zoomLobbyProperties.maxBuyIn * (defaultBuyInPreference?.defaultBuyInPct / 100)
+        if (defaultBuyInPreference?.isSelected && isDefaultBuyInEnabled)
+          buyInAmount = zoomLobbyProperties.maxBuyIn * (defaultBuyInPreference?.defaultBuyInPct / 100)
         if (buyInAmount < zoomLobbyProperties.minBuyIn) buyInAmount = zoomLobbyProperties.minBuyIn
         if (buyInAmount > zoomLobbyProperties.maxBuyIn) buyInAmount = zoomLobbyProperties.maxBuyIn
 
@@ -1010,7 +1053,10 @@ const pokerTableEventActions = (self) => ({
     ErrorHandler.addBreadcrumb(`TableStore::getProfitLossDetails - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.getProfitLossDetails()
     }
@@ -1020,7 +1066,10 @@ const pokerTableEventActions = (self) => ({
     ErrorHandler.addBreadcrumb(`TableStore::getUserStatistics - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.getUserStatistics()
     }
@@ -1030,56 +1079,85 @@ const pokerTableEventActions = (self) => ({
     ErrorHandler.addBreadcrumb(`TableStore::getGameHandHistory - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.getGameHandHistory()
     }
   },
 
   async userSitOut(doSitOut: boolean, sitOutType: string) {
-    ErrorHandler.addBreadcrumb(`TableStore::userSitOut - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, doSitOut: ${doSitOut}, sitOutType: ${sitOutType}`)
+    ErrorHandler.addBreadcrumb(
+      `TableStore::userSitOut - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, doSitOut: ${doSitOut}, sitOutType: ${sitOutType}`
+    )
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(
+        doSitOut,
+        sitOutType,
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.userSitOut(doSitOut, sitOutType, null, self.roomId)
     }
   },
 
   async getUserTopUpAvailability(seatId: number, isOverride: boolean) {
-    ErrorHandler.addBreadcrumb(`TableStore::getUserTopUpAvailability - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, seatId: ${seatId}, isOverride: ${isOverride}`)
+    ErrorHandler.addBreadcrumb(
+      `TableStore::getUserTopUpAvailability - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, seatId: ${seatId}, isOverride: ${isOverride}`
+    )
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
-
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(
+        seatId,
+        isOverride,
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.getUserTopUpAvailability(seatId, isOverride, null, self.roomId)
     }
   },
 
   async topUpUserChips(topupAmount: number) {
-    ErrorHandler.addBreadcrumb(`TableStore::topUpUserChips - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, topupAmount: ${topupAmount}`)
+    ErrorHandler.addBreadcrumb(
+      `TableStore::topUpUserChips - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}, topupAmount: ${topupAmount}`
+    )
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(
+        topupAmount,
+        self.uniquePlayerId,
+        self.lobbyRoomName
+      )
     } else {
       return await self.c.topUpUserChips(topupAmount, null, self.roomId)
     }
-  },
-
+  }
 })
 
-const pokerTableViews = (self) => ({
+export type TableLbConfigType = {
+  lbRankDelta: number
+  tableMessageEnabled: boolean
+  tableMessageInterval: number
+  tableNudgeEnabled: boolean
+  tableNudgeInterval: number
+  ceilCoins: boolean
+}
 
-  get tableIndex () {
-    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
+const pokerTableViews = (self) => ({
+  get tableIndex(): number {
+    return self.rootStore.PokerTables?.openTables?.findIndex((table: { roomId: string }) => table.roomId === self.roomId)
   },
 
-  get isAnimationShiftSeats() {
+  get isAnimationShiftSeats(): boolean {
     return self.shiftSeatsProgress === 1
   },
 
-  get isAnimationShiftSeatsFinished() {
+  get isAnimationShiftSeatsFinished(): boolean {
     return self.shiftSeatsProgress === 2
   },
 
@@ -1087,116 +1165,128 @@ const pokerTableViews = (self) => ({
     return self.room
   },
 
-  get isReconnecting() {
+  get isReconnecting(): boolean {
     return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
-  get isCannotConnect() {
+  get isCannotConnect(): boolean {
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
-  get isAlive() {
+  get isAlive(): boolean {
     return isAlive(self) && !self.isDetached
   },
 
-  get isReady() {
-    return self.isTableClosed || (isAlive(self) && ((self.connected && self.initialized) || self.isShiftingTable) && self.pointsReady && self.hideBlocker)
+  get isReady(): boolean {
+    return (
+      self.isTableClosed ||
+      (isAlive(self) && ((self.connected && self.initialized) || self.isShiftingTable) && self.pointsReady && self.hideBlocker)
+    )
   },
 
-  get isActive() {
-    return isAlive(self) &&
+  get isActive(): boolean {
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-      (
-        self.forceActive ||
+      (self.forceActive ||
         // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-        self.rootStore.PokerTables.activeTable === self
-      )
+        self.rootStore.PokerTables.activeTable === self)
+    )
   },
 
-  get isAudible() {
-    return isAlive(self) &&
+  get isAudible(): boolean {
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
-      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
+      self.rootStore.PokerTables.isSoundSelected
+    ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
-  get canVibrate() {
-    return isAlive(self) &&
+  get canVibrate(): boolean {
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
-      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
+      self.rootStore.PokerTables.isVibrationSelected
+    ) // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get lobbyRoomName() {
+  get lobbyRoomName(): string {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
   },
 
-  get numberOfCards() {
+  get numberOfCards(): number {
     return GameVariantsCards[self.gameId]
   },
 
-  get isPracticeTable() {
+  get isPracticeTable(): boolean {
     return self.coinTypeId === COIN_TYPE.PRACTICE
   },
 
-  get isPrivateTable() {
+  get isPrivateTable(): boolean {
     return self.lobbyId === LOBBY_ID.PRIVATE_TABLE
   },
 
-  get isTableAllInFold() {
+  get isTableAllInFold(): boolean {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },
 
-  get isTourney() {
+  get isTourney(): boolean {
     return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.PRIVATE_TABLE].includes(self.lobbyId)
   },
 
-  get isZoom() {
+  get isZoom(): boolean {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
   },
 
-  get isOFC() {
+  get isOFC(): boolean {
     return self.lobbyId === LOBBY_ID.OPEN_FACE
   },
 
-  get configId() {
+  get configId(): number {
     return self.room?.roomProperties?.configId
   },
 
-  get isTutorial() {
+  get isTutorial(): boolean {
     return LOBBY_ID.TUTORIAL === self.lobbyId
   },
 
-  get isSuperHoldem() {
+  get isSuperHoldem(): boolean {
     return self.gameId === GAME_ID.SUPER_HOLD_EM
   },
 
-  get isPLO() {
+  get isPLO(): boolean {
     return [GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(self.gameId)
   },
 
-  get isStackBB() {
-    return (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) || (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
+  get isStackBB(): boolean {
+    return (
+      (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) ||
+      (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
+    )
   },
 
-  get isLeaderboardEnabled() {
+  get isLeaderboardEnabled(): boolean {
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
-  get tableLbConfig() {
-    const config = {
+  get tableLbConfig(): TableLbConfigType {
+    const config: TableLbConfigType = {
       lbRankDelta: 3,
-      tableMessageEnabled : false,
-      tableMessageInterval : 60000,
-      tableNudgeEnabled : false,
-      tableNudgeInterval : 60000,
+      tableMessageEnabled: false,
+      tableMessageInterval: 60000,
+      tableNudgeEnabled: false,
+      tableNudgeInterval: 60000,
       ceilCoins: false
     }
     if (self.rootStore.AppStaticConfigStore.leaderboardConfig?.tableMessageConfig && self.c.gameState?.gameBigBlind) {
-      const blindsKey = Object.keys(self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig).find(key => key.includes(`_${self.c.gameState?.gameBigBlind}_`))
-      if(blindsKey) {
+      const blindsKey = Object.keys(self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig).find((key) =>
+        key.includes(`_${self.c.gameState?.gameBigBlind}_`)
+      )
+      if (blindsKey) {
         const lbConfig = self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig[blindsKey]
         config.lbRankDelta = lbConfig.lbRankDelta ?? config.lbRankDelta
         config.tableMessageEnabled = lbConfig.tableMessageEnabled ?? config.tableMessageEnabled
@@ -1207,26 +1297,22 @@ const pokerTableViews = (self) => ({
       }
     }
     return config
-  },
-
+  }
 })
 
 const pokerTableLeaderboardActions = (self) => ({
-  setLbCurrentRank : (value: number) => {
+  setLbCurrentRank: (value: number): void => {
     self.lbCurrentRank = value
   },
 
-  setLbWinnerData : (value: LeaderboardEventDataType | null) => {
+  setLbWinnerData: (value: LeaderboardEventDataType | null): void => {
     self.lbWinnerData = value
   },
 
-  setLeaderboardData : (value: LeaderboardDataType | null) => {
+  setLeaderboardData: (value: LeaderboardDataType | null): void => {
     self.leaderboardData = value
-  },
-
+  }
 })
-
-export interface PokerTableViewNew extends Instance<typeof PokerTableViewNewModel> {}
 
 export const PokerTableViewNewModel = types
   .model('PokerTableViewNew')
@@ -1242,3 +1328,5 @@ export const PokerTableViewNewModel = types
   .actions(pokerTableEventActions)
   .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
+
+export type PokerTableViewNew = Instance<typeof PokerTableViewNewModel>

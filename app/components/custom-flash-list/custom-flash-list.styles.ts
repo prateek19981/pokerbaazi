@@ -8,10 +8,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlashListEmptyView: {
-    marginTop: 50,
+    marginTop: 50
   } as ViewStyle,
 
   FlashListFooterView: {
-    height: 50,
-  } as ViewStyle,
+    height: 50
+  } as ViewStyle
 })

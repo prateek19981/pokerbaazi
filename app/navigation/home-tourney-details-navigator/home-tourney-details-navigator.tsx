@@ -1,44 +1,54 @@
-import React, { useState } from 'react'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Details, Entries, Prize, Sattelites, Tables } from '../../screens/home-tourney-details/components'
-import { makeStyles } from './home-tourney-details-navigator.styles'
-import { useTheme } from '@theme'
-import { CustomImage } from '@components'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomImage, CustomImageSource } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { useTheme } from '@theme'
+import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import React, { FC, useState } from 'react'
+import { TourneyDetailsType } from '../../models/home-tourney/tourney-details'
+import {
+  Details,
+  DetailsScreenProps,
+  Entries,
+  EntriesScreenProps,
+  Prize,
+  PrizeScreenProps,
+  Sattelites,
+  SattelitesProps,
+  Tables,
+  TablesScreenProps
+} from '../../screens/home-tourney-details/components'
+import { makeStyles } from './home-tourney-details-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
 interface ITourneyDetailsTabs {
   name: string
-  icon: string | number
-  component: any
+  icon: CustomImageSource
+  component: FC<EntriesScreenProps | DetailsScreenProps | PrizeScreenProps | TablesScreenProps | SattelitesProps>
 }
 
 const TourneyDetailsTabs: ITourneyDetailsTabs[] = [
   { name: 'Details', icon: images.image_game_cards, component: Details },
   { name: 'Entries', icon: images.image_games_tournament_players, component: Entries },
-  { name: 'Prize', icon: images.image_games_tournament_prize, component: Prize },
+  { name: 'Prize', icon: images.image_games_tournament_prize, component: Prize }
 ]
 
 const SatelliteTab: ITourneyDetailsTabs = {
-  name: 'Satellites', icon: images.image_satellite_icon, component: Sattelites
+  name: 'Satellites',
+  icon: images.image_satellite_icon,
+  component: Sattelites
 }
 
 const TablesTab: ITourneyDetailsTabs = {
-  name: 'Tables', icon: images.image_table_link, component: Tables
+  name: 'Tables',
+  icon: images.image_table_link,
+  component: Tables
 }
 
-const ShowTablesTabArray = [
-  TOURNEY_LIST_STATUS.LATE_REG,
-  TOURNEY_LIST_STATUS.STARTED
-]
+const ShowTablesTabArray = [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED]
 
-const NotStartedArray = [
-  TOURNEY_LIST_STATUS.REGISTERING,
-  TOURNEY_LIST_STATUS.ANNOUNCED,
-]
+const NotStartedArray = [TOURNEY_LIST_STATUS.REGISTERING, TOURNEY_LIST_STATUS.ANNOUNCED]
 
 export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
@@ -47,8 +57,13 @@ export interface HomeTourneyDetailsTopNavigatorProps {
     }
   }
   openTable: FunctionType
-  tourneyDetails: any
+  tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
+}
+
+interface ITabIconProps {
+  source: CustomImageSource
+  name: string
 }
 
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
@@ -84,9 +99,13 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark, tourneyTabs?.length || 4)
   const store = useStores()
-  const TabIcon = ({ source, name }) => {
-    return <CustomImage source={source} style={[styles.LargeIcon, name && name === 'Tables' && styles.LargeIconTables]} contentFit={'contain'}/>
-  }
+  const TabIcon: FC<ITabIconProps> = ({ source, name }) => (
+    <CustomImage
+      source={source}
+      style={[styles.LargeIcon, name && name === 'Tables' ? styles.LargeIconTables : {}]}
+      contentFit={'contain'}
+    />
+  )
 
   return (
     <Tab.Navigator
@@ -116,12 +135,20 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             tabPress: () => {
               trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
                 screenName: store.NavigationState.currentRouteName || '',
-                tabName: name,
+                tabName: name
               })
-            },
+            }
           }}
         >
-          {(props) => <Screen {...props} showMainSatelliteNudge={showMainSatelliteNudge} tourneyDetails={tourneyDetails} tourney={tourney} openTable={openTable} />}
+          {(props) => (
+            <Screen
+              {...props}
+              showMainSatelliteNudge={showMainSatelliteNudge}
+              tourneyDetails={tourneyDetails}
+              tourney={tourney}
+              openTable={openTable}
+            />
+          )}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

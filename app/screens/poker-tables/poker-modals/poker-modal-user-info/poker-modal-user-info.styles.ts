@@ -1,8 +1,8 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { POPUP_WIDTH } from '../constants'
-import { Device } from '@utils'
 import { colors } from '@theme'
+import { Device } from '@utils'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { POPUP_WIDTH } from '../constants'
 
 export const STATS_CONTAINER_HEIGHT = 226
 
@@ -14,10 +14,10 @@ export const styles = StyleSheet.create({
   Container: {
     width: POPUP_WIDTH,
     marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   ContainerHidden: {
-    opacity: 0,
-  } as ViewStyle,
+    opacity: 0
+  } as ViewStyle
 })

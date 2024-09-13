@@ -1,9 +1,21 @@
+type AnyType = boolean | string | number | object
+
+type AnyTypeOptional = boolean | string | number | object | undefined | null
+
 type ObjectType = {
   [key: string]: boolean | string | number | ObjectType
 }
 
 type ObjectTypeNumber = {
   [key: string]: number
+}
+
+type ObjectTypeString = {
+  [key: string]: string
+}
+
+type ObjectTypeBoolean = {
+  [key: string]: boolean
 }
 
 type FunctionType = (...args) => void
@@ -22,6 +34,8 @@ type CustomImageSourceType = {
   uri: string
   isLocal?: boolean
 }
+
+type Timeout = ReturnType<typeof setTimeout> | null | undefined;
 
 type CommonDeviceParamsInterface = {
   device_fingerprint: string

@@ -27,7 +27,7 @@ const getBottomTabItemFree = (tabItem: TabItemType, store: RootStore) => {
     case 'Cashier':
       return <LobbyFreeTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={getTabOptions(FooterTabsFree.Cashier, null)} listeners={mainTabBarListeners} />
     case 'Winners':
-      return !store.AppStaticConfigStore.playStoreHideDetails ? (<LobbyFreeTabs.Screen key={tabItem.name} name="Winners" component={Screens.LobbyWinners} options={getTabOptions(FooterTabsFree.Winners, null)} listeners={mainTabBarListeners} />) : null
+      return !store.AppStaticConfigStore.playStoreHideDetails ? (<LobbyFreeTabs.Screen key={tabItem.name} name="Winners" getComponent={() => getScreen('LobbyWinners')} options={getTabOptions(FooterTabsFree.Winners, null)} listeners={mainTabBarListeners} />) : null
     case 'More':
       return <LobbyFreeTabs.Screen key={tabItem.name} name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsFree.More, null)} listeners={mainTabBarListeners} />
     default:

@@ -22,7 +22,7 @@ export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
 
 export interface CustomImageProps extends ViewProps {
   ref?: React.Ref<any>
-  source: CustomImageSource
+  source: CustomImageSource | null
   contentFit?: ResizeMode | 'fill'
   resizeMode?: ResizeMode
   tintColor?: number | string
@@ -64,6 +64,8 @@ const FastImage = forwardRef((props: CustomImageProps, ref: React.Ref<any>) => {
     resizeMode,
     ...rest
   } = props
+
+  if (!source) return null
 
   const resolvedSource = Image.resolveAssetSource(source)
   return (

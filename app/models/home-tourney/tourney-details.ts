@@ -59,7 +59,7 @@ const initialState = {
   dealMakingContinue: false,
   dealDone: false,
   isFinalDay: false,
-  isTourneyOnBreak: false,
+  isTourneyOnBreak: false
 }
 
 export const TourneyDetailsModel = types
@@ -77,11 +77,11 @@ export const TourneyDetailsModel = types
   .views(self => ({
     get isVisible() {
       return !!self.regMessage
-    },
+    }
   }))
   .actions(self => ({
 
-    setData: (data:ObjectType) => {
+    setData: (data: ObjectType) => {
       data && Object.keys(data).forEach(key => (self[key] = data[key]))
     },
 
@@ -102,112 +102,111 @@ export const TourneyDetailsModel = types
     }
 
   }))
-  .actions(self => {
+  .actions(self => ({
+    afterAttach: () => {
+      self.tourneyConnector = self.env.getTourneyConnector(self.tourneyId, self.serverId, self.serverUrl)
+    },
 
-    return {
-      afterAttach: () => {
-        self.tourneyConnector = self.env.getTourneyConnector(self.tourneyId, self.serverId, self.serverUrl)
-      },
+    beforeDetach: () => {
+      if (self.tourneyConnector) {
+        self.tourneyConnector.removeAllListeners()
+        self.tourneyConnector.disconnect()
+        self.tourneyConnector = null
+      }
+    },
 
-      beforeDetach: () => {
-        if (self.tourneyConnector) {
-          self.tourneyConnector.removeAllListeners()
-          self.tourneyConnector.disconnect()
-          self.tourneyConnector = null
-        }
-      },
+    getTourneyDetails: flow(function *() {
 
-      getTourneyDetails: flow(function*() {
+      if (self.success) {
+        return
+      }
 
-        if (self.success) {
-          return
-        }
-
-        self.isLoading = true
-        const mainTourneyDetailsListener = async (_: string, event: string, data: ObjectType) => {
-          if (event === 'tourney-main-tourney-details') {
-            if (data.isOffline && data.tourneyStatus === 4) {
-              const params = [
-                { key: 'tournament_id', value: self.tourneyId },
-              ]
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-ignore
-              const { msg } = await Api.getOfflineTournamentRegStatus(params)
-              const showLateRegButton = msg?.rebuyAllowed || false
-              if (!showLateRegButton) {
-                data.tourneyStatus = 7
-              }
-            }
-            self.setData(data)
-            self.setLoading(false)
-          } else if (event === 'tourney-stake-details') {
-            self.setData(data)
-          }
-          self.setSuccess(true)
-        }
-
-        self.tourneyConnector?.on('connector', mainTourneyDetailsListener)
-
-        try {
-          yield self.tourneyConnector?.connect(self.rootStore.lobbyConnector)
-          yield self.tourneyConnector?.getTourneyDetails(self.tourneyId)
-
-        } catch (error) {
-          ErrorHandler.log(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`)
-          self.isLoading = false
-          self.success = false
-        }
-
-      }),
-
-      setTourneyRegistration: flow(function*(action, gameType, userName) {
-
-        const response = yield self.tourneyConnector?.setUserRegistrationStatus(action, self.tourneyId, gameType, userName)
-        if (response?.success) {
-          self.setRegStatus(response.data)
-        }
-        return response
-
-      }),
-
-      observeTable: flow(function*(tableId?: string, userName?: string) {
-        const tables = self.tableList
-          .filter(table => tableId ? (table.tableId === tableId) : (table.playerCount > 0))
-          .filter(table => table !== null)
-
-        if (tables.length) {
-          const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
-          const tableInfo = yield self.tourneyConnector?.spectateTable(table.tableId, 2, userName)
-          if (tableInfo?.success) {
-            const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
-
-            if (!maxPlayers) {
-              ErrorHandler.log(`TourneyDetails::observeTable - Cannot Open Empty Table, maxPlayers:${maxPlayers} `)
-            } else if (maxPlayers <= 8) {
-              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
-            } else {
-              ErrorHandler.log(`TourneyDetails::observeTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
+      self.isLoading = true
+      const mainTourneyDetailsListener = async (_: string, event: string, data: ObjectType) => {
+        if (event === 'tourney-main-tourney-details') {
+          if (data.isOffline && data.tourneyStatus === 4) {
+            const params = [
+              { key: 'tournament_id', value: self.tourneyId }
+            ]
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            const { msg } = await Api.getOfflineTournamentRegStatus(params)
+            const showLateRegButton = msg?.rebuyAllowed || false
+            if (!showLateRegButton) {
+              data.tourneyStatus = 7
             }
           }
-        } else {
-          ErrorHandler.log(`TourneyDetails:: Table not found - not supported`)
+          self.setData(data)
+          self.setLoading(false)
+        } else if (event === 'tourney-stake-details') {
+          self.setData(data)
         }
+        self.setSuccess(true)
+      }
 
-        return null
-      }),
+      self.tourneyConnector?.on('connector', mainTourneyDetailsListener)
 
-      joinMyTable: flow(function*(gameType: number|string, userName: string) {
-        const tableInfo = yield self.tourneyConnector?.reJoinTable(self.tourneyId, gameType, userName)
+      try {
+        yield self.tourneyConnector?.connect(self.rootStore.lobbyConnector)
+        yield self.tourneyConnector?.getTourneyDetails(self.tourneyId)
+
+      } catch (error) {
+        ErrorHandler.log(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`)
+        self.isLoading = false
+        self.success = false
+      }
+
+    }),
+
+    setTourneyRegistration: flow(function *(action, gameType, userName) {
+
+      const response = yield self.tourneyConnector?.setUserRegistrationStatus(action, self.tourneyId, gameType, userName)
+      if (response?.success) {
+        self.setRegStatus(response.data)
+      }
+      return response
+
+    }),
+
+    observeTable: flow(function *(tableId?: string, userName?: string) {
+      const tables = self.tableList
+        .filter(table => tableId ? (table.tableId === tableId) : (table.playerCount > 0))
+        .filter(table => table !== null)
+
+      if (tables.length) {
+        const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
+        const tableInfo = yield self.tourneyConnector?.spectateTable(table.tableId, 2, userName)
         if (tableInfo?.success) {
-          const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
-          if (maxPlayers && maxPlayers <= 8) {
-            return { id, roomId, serverId, tourneyId: self.tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers, }
+          const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
+
+          if (!maxPlayers) {
+            ErrorHandler.log(`TourneyDetails::observeTable - Cannot Open Empty Table, maxPlayers:${maxPlayers} `)
+          } else if (maxPlayers <= 8) {
+            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
           } else {
-            ErrorHandler.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
+            ErrorHandler.log(`TourneyDetails::observeTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
           }
         }
-        return null
-      }),
+      } else {
+        ErrorHandler.log('TourneyDetails:: Table not found - not supported')
+      }
 
-    }
-  })
+      return null
+    }),
+
+    joinMyTable: flow(function *(gameType: number|string, userName: string) {
+      const tableInfo = yield self.tourneyConnector?.reJoinTable(self.tourneyId, gameType, userName)
+      if (tableInfo?.success) {
+        const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
+        if (maxPlayers && maxPlayers <= 8) {
+          return { id, roomId, serverId, tourneyId: self.tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
+        } else {
+          ErrorHandler.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
+        }
+      }
+      return null
+    })
+
+  }))
+
+export type TourneyDetailsType = typeof TourneyDetailsModel

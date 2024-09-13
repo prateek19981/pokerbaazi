@@ -1,4 +1,5 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, Icon, SwipeModal } from '@components'
@@ -7,8 +8,14 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE } from '@constants'
+import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
 
 import { makeStyles } from './modal-screen.styles'
+
+export interface ModalScreenRef {
+  show: () => void
+  hide: () => void
+}
 
 export interface ModalScreenProps {
   tourney: TourneyType
@@ -17,13 +24,13 @@ export interface ModalScreenProps {
   ticketAvailable: boolean
   tourneyCoinType: number
   showPromoBalanceText: boolean
-  tourneyDetails: any
+  tourneyDetails: TourneyDetailsType
 }
 
-export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
+export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref: Ref<ModalScreenRef>) => {
   const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails } = props
   const store = useStores()
-  const modalRef = useRef<any>(null)
+  const modalRef = useRef<SwipeModalRef>(null)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -65,16 +72,16 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     }
   }
 
-  const hide = () => {
+  const hide = (): void => {
     modalRef.current?.hide()
   }
 
-  const show = () => {
+  const show = (): void => {
     setButtonDisabled(false)
     modalRef.current?.show()
   }
 
-  const register = async () => {
+  const register = async (): Promise<void> => {
     setButtonDisabled(true)
     const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
@@ -87,9 +94,9 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         buyIn,
         gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
         listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
-        screenName: store.NavigationState.currentRouteName || "",
+        screenName: store.NavigationState.currentRouteName || '',
         is_late_reg: tourney.status === 4
-      },
+      }
     )
     const result = await tourneyDetails?.setTourneyRegistration(action, tourney.gameType, authDetails.userNickname)
     if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
@@ -128,13 +135,13 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                       <CustomImage style={styles.TableRoundButton} source={images.image_games_tournament_entry} />
                       <CustomText style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</CustomText>
                     </View>
-                    )
+                  )
                   : (
                     <View style={styles.BuyInRow}>
                       <Icon name={'my-tickets'} size={18} />
                       <CustomText style={styles.AmountText}>Ticket</CustomText>
                     </View>
-                    )}
+                  )}
                 <CustomText style={styles.StaticTextLeft}>Buy-in</CustomText>
               </View>
 

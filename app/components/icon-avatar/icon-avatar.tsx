@@ -1,23 +1,22 @@
-import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, View, ActivityIndicator } from 'react-native'
-import { Logger, images } from '@utils'
-import { CustomImage } from '../custom-native-components'
-import { styles } from './icon-avatar.styles'
 import { AvatarImageType, getAvatarImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
-import { colors } from '@theme'
+import { images, Logger } from '@utils'
 import { observer } from 'mobx-react-lite'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, StyleProp, View, ViewStyle } from 'react-native'
+import { CustomImage, CustomImageSource } from '../custom-native-components'
+import { styles } from './icon-avatar.styles'
 
 interface IIconAvatarProps {
   icon: AvatarImageType
-  style?: StyleProp<any>
+  style?: StyleProp<ViewStyle>
   showRing?: boolean
   activeAvatar?: ACTIVE_AVATAR
-  avatarExternalImage?: string
+  avatarExternalImage?: string | null
 }
 
 export interface IIconAvatarRef {
-  setIcon: (icon: AvatarImageType, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
+  setIcon: (icon: AvatarImageType, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImage: string) => void
 }
 
 const hideProps = { display: 'none' }
@@ -28,31 +27,31 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
 
   const [avatarIconSource, setAvatarIconSource] = useState(getAvatarImage(icon))
   const avatarIconRef = useRef<AvatarImageType>(icon)
-  const loadingAvatarRef = useRef(null)
+  const loadingAvatarRef = useRef<ActivityIndicator>(null)
 
   const isActiveAvatarExternal = activeAvatar === ACTIVE_AVATAR.EXTERNAL
 
-  const onLoad = () => {
-    loadingAvatarRef?.current?.setNativeProps(hideProps)
+  const onLoad = (): void => {
+    loadingAvatarRef.current?.setNativeProps(hideProps)
   }
 
-  const onProgress = () => {
-    isActiveAvatarExternal && loadingAvatarRef?.current?.setNativeProps(showProps)
+  const onProgress = (): void => {
+    isActiveAvatarExternal && loadingAvatarRef.current?.setNativeProps(showProps)
   }
 
-  const onError = () => {
+  const onError = (): void => {
     setAvatarIconSource(getAvatarImage('image_avatar_1'))
     Logger.log(`Error in loading FB Picture: could not load image uri: ${avatarExternalImage}`)
-    loadingAvatarRef?.current?.setNativeProps(hideProps)
+    loadingAvatarRef.current?.setNativeProps(hideProps)
   }
 
-  const setIcon = useRef((icon: AvatarImageType, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
-    let iconSource : CustomImageSourceType
-    if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage !== '') {
-      iconSource = { uri: avatarExternalImage }
+  const setIcon = useRef((iconType: AvatarImageType, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImageSource: string) => {
+    let iconSource: CustomImageSource
+    if (activeAvatarIcon === ACTIVE_AVATAR.EXTERNAL && avatarExternalImageSource !== '') {
+      iconSource = { uri: avatarExternalImageSource }
     } else {
-      iconSource = getAvatarImage(icon)
-      avatarIconRef.current = icon
+      iconSource = getAvatarImage(iconType)
+      avatarIconRef.current = iconType
     }
     setAvatarIconSource(iconSource)
   }).current
@@ -60,7 +59,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
   useImperativeHandle(ref, () => ({ setIcon }))
 
   useEffect(() => {
-    let iconSource : CustomImageSourceType
+    let iconSource: CustomImageSource
     if (isActiveAvatarExternal && avatarExternalImage !== '') {
       iconSource = { uri: avatarExternalImage }
     } else {
@@ -68,13 +67,22 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
       avatarIconRef.current = icon
     }
     setAvatarIconSource(iconSource)
-  }, [icon, activeAvatar, avatarExternalImage])
+  }, [icon, activeAvatar, avatarExternalImage, isActiveAvatarExternal])
 
   return (
     <View style={[styles.Container, style]}>
-      {avatarIconSource ? <CustomImage style={showRing ? styles.AvatarWithRing : styles.Avatar} source={avatarIconSource} onLoad={onLoad} onError={onError} onProgress={onProgress}/> : null}
-      {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} /> : null}
-      {/*<ActivityIndicator color={colors.palette.white} ref={loadingAvatarRef} style={styles.AbsoluteLoading} />*/}
+      {avatarIconSource
+        ? (
+          <CustomImage
+            style={showRing ? styles.AvatarWithRing : styles.Avatar}
+            source={avatarIconSource}
+            onLoad={onLoad}
+            onError={onError}
+            onProgress={onProgress}
+          />
+        )
+        : null}
+      {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} resizeMode={'contain'} /> : null}
     </View>
   )
 })

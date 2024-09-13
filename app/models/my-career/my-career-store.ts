@@ -1,75 +1,28 @@
-import { flow, types } from 'mobx-state-tree'
-
-import { DIALOG_STATE } from '@constants'
 import {
   Api,
   API_OK,
+  CareerStatsInterface,
+  CareerStatsType,
+  CashScoreInterface,
   ErrorHandler,
   getOFPStatsKey,
   getPokerStatsKey,
+  ICareerStatsLastUpdated,
   SHOTS_GAME_STATS_GAME_TYPE,
   ShotsGameStatsRequest,
   ShotsGameStatsUserData,
   ShotsOFPGameStatsRequest,
   ShotsOFPGameStatsUserData,
+  TournamentScoreInterface,
+  UserCareerStatsData,
+  WinnersDataRequest
 } from '@services'
+import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const CACHE_MAX_AGE = 20 * 60 * 1000
 const CACHE_MAX_AGE_STATS_OFP = 5 * 60 * 1000
 const CACHE_MAX_AGE_STATS_POKER = 5 * 60 * 1000
-
-export enum CareerStatsType {
-  TOP_SCORES_TOURNAMENT = 'top_scores',
-  RECENT_SCORES_TOURNAMENT = 'recent_activities',
-  TOURNAMENT_CAREER_STATS = 'tournament_lifetime_details',
-  TOP_SCORES_CASH = 'top_scores_cash',
-}
-
-export interface WinnersPayload {
-  winner_id: number[]
-  info_params: CareerStatsType[]
-}
-
-export interface CashScoreInterface {
-  bigBlind: number
-  win: number
-  tableCards: string[]
-  tableCardsRIT: string[]
-  isRIT: boolean
-  playerCards: string[]
-  winType: string[]
-  winResultType: string[]
-  date: string
-}
-
-export interface TournamentScoreInterface {
-  date: string
-  prize: number
-  rank: number
-  tournamentName: string
-  prizeCoinTypeId: number
-}
-
-export interface UserCareerStatsData {
-  userName: string
-  fullName: string
-  image: number
-  mobile: string
-  location: string
-  regDate: string
-  totalWinnings: number
-  tournamentsWon: number
-  tournamentsCashed: number
-  tournamentsPlayed: number
-  topScores: TournamentScoreInterface[]
-  recentActivities: TournamentScoreInterface[]
-  topScoresCash: CashScoreInterface[]
-}
-
-export interface CareerStatsInterface {
-  [user_id: string]: UserCareerStatsData
-}
 
 export const DefaultCareerData: UserCareerStatsData = {
   userName: '',
@@ -82,96 +35,38 @@ export const DefaultCareerData: UserCareerStatsData = {
   tournamentsWon: 0,
   tournamentsCashed: 0,
   tournamentsPlayed: 0,
+  skillScore: 0,
+  finalTables: 0,
+  biggestScore: 0,
   recentActivities: [],
   topScoresCash: [],
-  topScores: [],
+  topScores: []
 }
 
 export const MyCareerModel = types
   .model('MyCareer')
   .extend(withRootStore)
   .volatile(() => ({
-    isStatsLoading: {
-      cash: true,
-      tournament: true,
-    },
-    data: {
-      cash: {},
-      tournament: {},
-    },
-    filter: {},
-    noStatisticFound: false,
-    statsLoadingUsers: {},
     winnersData: {},
     ofpUserStats: {},
-    pokerUserStats: {},
+    pokerUserStats: {}
   }))
+  .props({
+    showGameTournamentCareerTip: types.optional(types.boolean, true)
+  })
   .actions((self) => ({
-    setStatsLoading: (gameType: string, value: boolean) => {
-      self.isStatsLoading = { ...self.isStatsLoading, [gameType]: value }
-    },
-    pushLoadingUsers: (userIds: any, gameType: string) => {
-      userIds.forEach(userId => {
-        if (!self.statsLoadingUsers[userId]) {
-          self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { [gameType]: true } }
-        } else {
-          self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { ...self.statsLoadingUsers[userId], [gameType]: true } }
-        }
-      })
-    }
-  }))
-  .actions((self) => ({
-    setFilter: (gameType: string, miniGameType: number) => {
-      self.filter = { ...self.filter, [gameType]: miniGameType }
-    },
-
-    getMyCareerStats: flow(function* (gameType: string, userIds: any, miniGameType = [], noToaster = false) {
-      try {
-        userIds = userIds.filter(userId => userId)
-        if (userIds?.length) {
-          const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
-
-          self.setStatsLoading(gameType, true)
-          const { msg } = yield Api.getMyCareerStats(payload)
-          const { userData } = msg
-          self.data[gameType] = userData || {}
-          self.noStatisticFound = false
-          self.setStatsLoading(gameType, false)
-          self.pushLoadingUsers(userIds, gameType)
-        }
-        return self.data
-      } catch (error) {
-        self.data[gameType] = {}
-        self.noStatisticFound = [121, 103].includes(error.code)
-        if (!noToaster) {
-          if (error.code === 121) {
-            self.rootStore.ToasterStore.showDialog({
-              status: DIALOG_STATE.NONE,
-              header: 'accountApi.noCareerStatisticsFoundHeader',
-              message: 'accountApi.noCareerStatisticsFoundMessage',
-            })
-          } else {
-            self.rootStore.onApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getMyCareerStats' })
-          }
-        }
-        self.setStatsLoading(gameType, false)
-        return self.data
-      }
-    }),
-
-    getShotsOFPGameStats: flow(function* (userIds: Array<number>, fantasyGroupIds: Array<number> = [], period = 7) {
+    getShotsOFPGameStats: flow(function *(userIds: Array<number>, fantasyGroupIds: Array<number> = [], period = 7) {
       try {
         if (userIds?.length && fantasyGroupIds?.length) {
-          const nonCacheUsers: Array<number> = userIds.filter(userId => {
+          const nonCacheUsers: Array<number> = userIds.filter((userId) => {
             if (userId) {
-              return fantasyGroupIds.find(fantasyGroupId => {
+              return fantasyGroupIds.find((fantasyGroupId) => {
                 const ofpStatsKey = getOFPStatsKey(userId, fantasyGroupId, period)
                 if (!self.ofpUserStats[ofpStatsKey]) {
                   return true
                 } else {
                   if (Date.now() > self.ofpUserStats[ofpStatsKey].timestamp + CACHE_MAX_AGE_STATS_OFP) {
                     return true
-                  } else {
                   }
                 }
                 return false
@@ -184,7 +79,7 @@ export const MyCareerModel = types
             const payload: ShotsOFPGameStatsRequest = { userIds: nonCacheUsers, fantasyGroupIds, period }
             const { kind, msg } = yield Api.getShotsOFPGameStats(payload)
             if (kind === API_OK) {
-              const userData: ShotsOFPGameStatsUserData = (msg?.userData) || {}
+              const userData: ShotsOFPGameStatsUserData = msg?.userData || {}
               if (userData) {
                 self.ofpUserStats = { ...self.ofpUserStats, ...userData }
               }
@@ -197,19 +92,23 @@ export const MyCareerModel = types
       return self.ofpUserStats as ShotsOFPGameStatsUserData
     }),
 
-    getShotsPokerGameStats: flow(function* (gameType: SHOTS_GAME_STATS_GAME_TYPE, userIds: Array<number>, miniGameTypeIds: Array<number> = [], period = 7) {
+    getShotsPokerGameStats: flow(function *(
+      gameType: SHOTS_GAME_STATS_GAME_TYPE,
+      userIds: Array<number>,
+      miniGameTypeIds: Array<number> = [],
+      period = 7
+    ) {
       try {
         if (userIds?.length && miniGameTypeIds?.length) {
-          const nonCacheUsers: Array<number> = userIds.filter(userId => {
+          const nonCacheUsers: Array<number> = userIds.filter((userId) => {
             if (userId) {
-              return miniGameTypeIds.find(miniGameTypeId => {
+              return miniGameTypeIds.find((miniGameTypeId) => {
                 const pokerStatsKey = getPokerStatsKey(gameType, userId, miniGameTypeId, period)
                 if (!self.pokerUserStats[pokerStatsKey]) {
                   return true
                 } else {
                   if (Date.now() > self.pokerUserStats[pokerStatsKey].timestamp + CACHE_MAX_AGE_STATS_POKER) {
                     return true
-                  } else {
                   }
                 }
                 return false
@@ -222,7 +121,7 @@ export const MyCareerModel = types
             const payload: ShotsGameStatsRequest = { gameType, userIds: nonCacheUsers, miniGameTypeIds, period }
             const { kind, msg } = yield Api.getShotsGameStats(payload)
             if (kind === API_OK) {
-              const userData: ShotsGameStatsUserData = (msg?.userData) || {}
+              const userData: ShotsGameStatsUserData = msg?.userData || {}
               if (userData) {
                 self.pokerUserStats = { ...self.pokerUserStats, ...userData }
               }
@@ -235,12 +134,12 @@ export const MyCareerModel = types
       return self.pokerUserStats as ShotsGameStatsUserData
     }),
 
-    getCareerStats: flow(function* (userIds: number[], careerStatsTypes: CareerStatsType[]) {
+    getCareerStats: flow(function *(userIds: number[], careerStatsTypes: CareerStatsType[]) {
       const finalData: CareerStatsInterface = {}
 
-      const userIdsToFetch: number[] = userIds.filter(userId => {
+      const userIdsToFetch: number[] = userIds.filter((userId) => {
         let shouldFetch = false
-        careerStatsTypes.forEach(infoParam => {
+        careerStatsTypes.forEach((infoParam) => {
           const lastUpdated = self.winnersData?.[userId]?.lastUpdated?.[infoParam] || 0
           shouldFetch = shouldFetch || Date.now() - lastUpdated > CACHE_MAX_AGE
         })
@@ -250,45 +149,61 @@ export const MyCareerModel = types
         return shouldFetch
       })
 
-      if (userIdsToFetch?.length) {
-        const payload: WinnersPayload = { winner_id: userIdsToFetch, info_params: [] }
-        if (careerStatsTypes?.length) payload.info_params = careerStatsTypes
+      if (userIdsToFetch?.length && careerStatsTypes?.length) {
+        const payload: WinnersDataRequest = { userIds: userIdsToFetch, careerStatsTypes: careerStatsTypes }
         try {
           const { msg } = yield Api.getWinnersData(payload)
-          const winnerUsersData = msg?.winnerUsersData
+          const winnerUsersData: CareerStatsInterface = msg?.winnerUsersData as CareerStatsInterface
           if (winnerUsersData) {
-            Object.keys(winnerUsersData).forEach(userId => {
-              const recentActivities: TournamentScoreInterface[] = winnerUsersData[userId]?.recentActivities?.map(tournament => {
-                return {
-                  date: tournament.date || '',
-                  prize: tournament.prize || 0,
-                  rank: tournament.rank || 0,
-                  tournamentName: tournament.tournamentName || '',
-                  prizeCoinTypeId: tournament.prizeCoinTypeId || 1,
-                } as TournamentScoreInterface
-              })
-              const topScores: TournamentScoreInterface[] = winnerUsersData[userId]?.topScores?.map(tournament => {
-                return {
-                  date: tournament.date || '',
-                  prize: tournament.prize || 0,
-                  rank: tournament.rank || 0,
-                  tournamentName: tournament.tournamentName || '',
-                  prizeCoinTypeId: tournament.prizeCoinTypeId || 1,
-                } as TournamentScoreInterface
-              })
-              const topScoresCash: CashScoreInterface[] = winnerUsersData[userId]?.topScoresCash?.map(cash => {
-                return {
-                  bigBlind: cash.bigBlind || 1,
-                  win: cash.win || 0,
-                  tableCards: cash.tableCards || [],
-                  tableCardsRIT: cash.tableCardsRIT || [],
-                  isRIT: cash.isRIT || false,
-                  playerCards: cash.playerCards || [],
-                  winType: cash.winType || [],
-                  winResultType: cash.winResultType || [],
-                  date: cash.date || '',
-                } as CashScoreInterface
-              })
+            Object.keys(winnerUsersData).forEach((userId) => {
+              const recentActivities: TournamentScoreInterface[] = winnerUsersData[userId]?.recentActivities?.map(
+                (tournament) =>
+                  ({
+                    date: tournament.date || '',
+                    prize: tournament.prize || 0,
+                    rank: tournament.rank || 0,
+                    tournamentName: tournament.tournamentName || '',
+                    prizeCoinTypeId: tournament.prizeCoinTypeId || 1
+                  }) as TournamentScoreInterface
+              )
+              const topScores: TournamentScoreInterface[] = winnerUsersData[userId]?.topScores?.map(
+                (tournament) =>
+                  ({
+                    date: tournament.date || '',
+                    prize: tournament.prize || 0,
+                    rank: tournament.rank || 0,
+                    tournamentName: tournament.tournamentName || '',
+                    prizeCoinTypeId: tournament.prizeCoinTypeId || 1
+                  }) as TournamentScoreInterface
+              )
+              const topScoresCash: CashScoreInterface[] = winnerUsersData[userId]?.topScoresCash?.map(
+                (cash) =>
+                  ({
+                    bigBlind: cash.bigBlind || 1,
+                    win: cash.win || 0,
+                    tableCards: cash.tableCards || [],
+                    tableCardsRIT: cash.tableCardsRIT || [],
+                    isRIT: cash.isRIT || false,
+                    playerCards: cash.playerCards || [],
+                    winType: cash.winType || [],
+                    winResultType: cash.winResultType || [],
+                    date: cash.date || ''
+                  }) as CashScoreInterface
+              )
+
+              const lastUpdated: ICareerStatsLastUpdated = {}
+              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
+                lastUpdated.tournament_lifetime_details = winnerUsersData[userId].lastUpdated?.tournament_lifetime_details
+              }
+              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
+                lastUpdated.recent_activities = winnerUsersData[userId].lastUpdated?.recent_activities
+              }
+              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
+                lastUpdated.top_scores = winnerUsersData[userId].lastUpdated?.top_scores
+              }
+              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
+                lastUpdated.top_scores_cash = winnerUsersData[userId].lastUpdated?.top_scores_cash
+              }
 
               finalData[userId] = {
                 userName: winnerUsersData[userId].userName || '',
@@ -301,10 +216,14 @@ export const MyCareerModel = types
                 tournamentsWon: winnerUsersData[userId].tournamentsWon || 0,
                 tournamentsCashed: winnerUsersData[userId].tournamentsCashed || 0,
                 tournamentsPlayed: winnerUsersData[userId].tournamentsPlayed || 0,
+                skillScore: winnerUsersData[userId].skillScore || 0,
+                finalTables: winnerUsersData[userId].finalTables || 0,
+                biggestScore: winnerUsersData[userId].biggestScore || 0,
                 topScores,
                 recentActivities,
                 topScoresCash,
-              }
+                lastUpdated
+              } as UserCareerStatsData
               if (self.winnersData[userId]) {
                 self.winnersData = { ...self.winnersData, [userId]: { ...self.winnersData[userId], ...finalData[userId] } }
               } else {
@@ -317,5 +236,5 @@ export const MyCareerModel = types
         }
       }
       return finalData
-    }),
+    })
   }))

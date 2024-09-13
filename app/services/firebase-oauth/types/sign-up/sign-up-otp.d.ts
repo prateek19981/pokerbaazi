@@ -8,101 +8,101 @@ export type SignUpOtp = {
   'custom_mfa'?: {
     'mfa_channels'?: {
       'phno': {
-        'number': number;
-        'country_code': string;
-        [k: string]: unknown;
-      };
-      'email'?: string;
-      [k: string]: unknown;
-    };
+        'number': number
+        'country_code': string
+        [k: string]: unknown
+      }
+      'email'?: string
+      [k: string]: unknown
+    }
     /**
      * Otp send to user's email / phno
      */
-    'mfa_code'?: string;
-    [k: string]: unknown;
-  };
+    'mfa_code'?: string
+    [k: string]: unknown
+  }
   /**
    * Access Token when user to logs in via there Phone device
    */
-  'firebase_token'?: string;
+  'firebase_token'?: string
   'extras'?: {
     /**
      * Device ID's unique fingerprint, form which user is communicating through
      */
-    'device_fingerprint'?: string;
+    'device_fingerprint'?: string
     /**
      * 7 default value
      */
-    'app_type': number;
+    'app_type': number
     /**
      * Brower agent, from which the user is accessing the site
      */
-    'browser_name'?: string;
+    'browser_name'?: string
     /**
      * Size of a device screen
      */
-    'screen_size'?: string;
+    'screen_size'?: string
     /**
      * OS of the user's device
      */
-    'operating_system'?: string;
+    'operating_system'?: string
     /**
      * The device user is using to access site, 1 default.
      */
-    'device_type': string;
+    'device_type': string
     /**
      * branch finger print id from branch.io
      */
-    'branch_fingerprint_id'?: string;
+    'branch_fingerprint_id'?: string
     /**
      * promo code during sign up
      */
-    'sign_up_code'?: string;
+    'sign_up_code'?: string
     /**
      * partner id from promo
      */
-    'partner_id'?: number;
+    'partner_id'?: number
     /**
      * promo campaign id from promo code
      */
-    'promocampId'?: number;
+    'promocampId'?: number
     /**
      * 0 for default
      */
-    'reg_type_id'?: number;
+    'reg_type_id'?: number
     /**
      * User device model
      */
-    'device_model'?: string;
+    'device_model'?: string
     /**
      * Package version
      */
-    'pack_version'?: string;
+    'pack_version'?: string
     /**
      * Build version
      */
-    'build_version'?: string;
+    'build_version'?: string
     /**
      * bypass refer check, TRUE - not apply referer check
      * */
-    'bypass_refer_check': boolean;
-    [k: string]: unknown;
-  };
-  [k: string]: unknown;
+    'bypass_refer_check': boolean
+    [k: string]: unknown
+  }
+  [k: string]: unknown
 } & {
   /**
    * Phno of the user registering
    */
   'phno': {
-    'number': number;
-    'country_code': string;
-    [k: string]: unknown;
-  };
+    'number': number
+    'country_code': string
+    [k: string]: unknown
+  }
   /**
    * Email of the user
    */
-  'email'?: string;
-  'name'?: string;
-  'username': string;
-  [k: string]: unknown;
+  'email'?: string
+  'name'?: string
+  'username'?: string
+  [k: string]: unknown
 };

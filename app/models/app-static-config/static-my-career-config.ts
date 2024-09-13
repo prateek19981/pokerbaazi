@@ -9,7 +9,7 @@ export const myCareerConfig = {
   shotsLogoUri: 'https://mobile.pokerbaazi.com/config/assets/game-profile/shots-logo.webp',
   videoAspectRatio: 1.25,
   videoWidthDeviceRatio: 0.95,
-  shotsLogoAspectRatio: 4.57,
+  shotsLogoAspectRatio: 4,
   gameStatsConfig: {
     defaultPeriod: 7,
     gameStatsFilters: [

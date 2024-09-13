@@ -10,42 +10,42 @@ import { CHAT_PHRASES_EXPAND_BUTTON_HEIGHT, CHAT_PHRASES_MIN_HEIGHT } from './co
 
 export const styles = StyleSheet.create({
   ChatContentContainer: {
-    paddingBottom: CHAT_ACTION_HEIGHT,
+    paddingBottom: CHAT_ACTION_HEIGHT
   } as ViewStyle,
 
   ChatContentContainerChatPhrases: {
-    paddingTop: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT,
+    paddingTop: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT
   } as ViewStyle,
 
   FlexOne: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   MainContainer: {
     width: MODAL_WIDTH,
     backgroundColor: colors.sideDrawerBackgroundColorV2,
-    height: Device.screenHeight,
+    height: Device.screenHeight
   } as ViewStyle,
 
   Modal: {
-    zIndex: Z_INDEX_MODALS.CHAT,
+    zIndex: Z_INDEX_MODALS.CHAT
   } as ViewStyle,
 
   FlatListContainerStyle: {
     justifyContent: 'flex-end',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   ModalContainer: {
     height: Device.screenHeight,
     width: MODAL_WIDTH,
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-end'
   } as ViewStyle,
 
   SelfBalloon: {
     backgroundColor: colors.palette.blue,
     borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 0,
+    borderBottomRightRadius: 0
   } as ViewStyle,
 
   ReplySection: {
@@ -56,12 +56,12 @@ export const styles = StyleSheet.create({
 
   AnimatedProgress: {
     backgroundColor: colors.palette.white,
-    borderRadius: 20,
+    borderRadius: 20
   },
 
   RowCentred: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   LoaderContainer: {
@@ -75,11 +75,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.red9B2,
     paddingVertical: 10,
-    paddingHorizontal: 10,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   MutedContainerChatPhrases: {
-    paddingBottom: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT + 4,
+    paddingBottom: CHAT_PHRASES_MIN_HEIGHT + CHAT_PHRASES_EXPAND_BUTTON_HEIGHT + 4
   } as ViewStyle,
 
   MutedIconContainer: {
@@ -91,19 +91,19 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.white,
     backgroundColor: colors.palette.redC5T80,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   MutedIconTextStyle: {
     color: colors.palette.white,
     fontSize: 18,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   } as TextStyle,
 
   MutedTextStyle: {
     flex: 1,
     color: colors.palette.white,
     fontSize: 12,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle
 })

@@ -6,7 +6,8 @@ import { useTheme } from '@theme'
 import { Device } from '@utils'
 
 import { HEADER_HEIGHT, ScreenHeader, ScreenHeaderProps } from '../screen-header'
-import { CustomImage, ImageContentFit } from '../custom-native-components'
+import { CustomFastText, CustomImage } from '../custom-native-components'
+import { ResizeMode } from '../custom-native-components/custom-image'
 
 import { makeStyles } from './screen-header-scrollable-image.styles'
 
@@ -16,6 +17,7 @@ export interface ScreenHeaderScrollableProps extends ScreenHeaderProps {
   scrollableHeaderContainerStyle?: StyleProp<ViewStyle>
   scrollableHeaderOverflowStyle?: StyleProp<ViewStyle>
   dividerOffset?: number
+  fadeTitleOnScroll?: boolean
 }
 
 const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => {
@@ -23,7 +25,7 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { scrollY, scrollableHeaderContainerStyle, scrollableHeaderBackgroundStyle, dividerOffset = 162 } = props
+  const { scrollY, scrollableHeaderContainerStyle, scrollableHeaderBackgroundStyle, dividerOffset = 162, fadeTitleOnScroll = false } = props
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
     const divider = dividerOffset + HEADER_HEIGHT
@@ -32,17 +34,32 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
     }
   })
 
-  const containerStyle = useMemo(() => {
+  const titleContainerStyle = useAnimatedStyle(() => {
+    const divider = dividerOffset + HEADER_HEIGHT
     return {
-      ...styles.HeaderContainer,
-      containerStyle,
-    } as StyleProp<ViewStyle>
+      opacity: scrollY.value >= 0 ? scrollY.value / divider : 0
+    }
   }, [])
+
+  const containerStyle = useMemo(() => ({
+    ...styles.HeaderContainer,
+    containerStyle
+  } as StyleProp<ViewStyle>), [])
+
+  const TitleComponent = useMemo(() => (
+    (fadeTitleOnScroll && props?.title?.length !== undefined && props?.title?.length > 0)
+      ? (
+        <Reanimated.View style={[styles.CenterComponent, titleContainerStyle]}>
+          <CustomFastText style={styles.CenterComponentText}>{props.title}</CustomFastText>
+        </Reanimated.View>
+      )
+      : props?.centerComponent
+  ), [fadeTitleOnScroll, props?.title])
 
   return (
     <View style={[styles.HeaderBackgroundContainer, scrollableHeaderContainerStyle]}>
       <Reanimated.View style={[styles.HeaderBackground, scrollableHeaderBackgroundStyle, headerAnimatedStyle]} />
-      <ScreenHeader containerStyle={containerStyle} {...props} />
+      <ScreenHeader containerStyle={containerStyle} {...props} centerComponent={TitleComponent} />
     </View>
   )
 }
@@ -55,13 +72,11 @@ export const ScreenHeaderScrollableOverflow = (props: ScreenHeaderScrollableProp
 
   const { scrollY, scrollableHeaderOverflowStyle } = props
 
-  const overflowHeaderAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      height: scrollY.value >= 0
-        ? HEADER_HEIGHT
-        : HEADER_HEIGHT + (-scrollY.value)
-    }
-  })
+  const overflowHeaderAnimatedStyle = useAnimatedStyle(() => ({
+    height: scrollY.value >= 0
+      ? HEADER_HEIGHT
+      : HEADER_HEIGHT + (-scrollY.value)
+  }))
 
   return <Reanimated.View style={[styles.HeaderOverflow, scrollableHeaderOverflowStyle, overflowHeaderAnimatedStyle]} />
 }
@@ -70,9 +85,9 @@ export interface ScreenHeaderScrollableImageProps {
   scrollY: SharedValue<number>
   imageRatio: number
   imageSource: any
-  imageStyle?: StyleProp<ViewStyle>
+  imageStyle?: StyleProp<any>
   imageContainerStyle?: StyleProp<ViewStyle>
-  contentFit?: ImageContentFit
+  contentFit?: ResizeMode
 }
 
 const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImageProps) => {
@@ -85,18 +100,18 @@ const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImage
   const imageWidth = Device.screenWidth
   const imageHeight = imageWidth * imageRatio
 
-  const imageSizeStyle = useMemo(() => {
-    return {
-      width: imageWidth,
-      height: imageHeight
-    }
-  }, [imageWidth, imageHeight])
+  const imageSizeStyle = useMemo(() => ({
+    width: imageWidth,
+    height: imageHeight
+  }), [imageWidth, imageHeight])
 
-  const animatedStyle = scrollY ? useAnimatedStyle(() => {
-    const translateY = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [-imageHeight / 2, 0, imageHeight * 0.75], Extrapolation.CLAMP)
-    const scale = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [2, 1, 1], Extrapolation.CLAMP)
-    return { transform: [{ translateY }, { scale }], height: imageHeight }
-  }, [imageHeight]) : { height: imageHeight }
+  const animatedStyle = scrollY
+    ? useAnimatedStyle(() => {
+      const translateY = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [-imageHeight / 2, 0, imageHeight * 0.75], Extrapolation.CLAMP)
+      const scale = interpolate(scrollY.value, [-imageHeight, 0, imageHeight], [2, 1, 1], Extrapolation.CLAMP)
+      return { transform: [{ translateY }, { scale }], height: imageHeight }
+    }, [imageHeight])
+    : { height: imageHeight }
 
   return (
     <Reanimated.View style={[styles.ImageContainer, imageSizeStyle, imageContainerStyle, animatedStyle]}>

@@ -1,6 +1,6 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Video as ExpoVideo } from 'expo-av'
-import RNVideo from 'react-native-video'
+import RNVideo, { VideoRef } from 'react-native-video'
 
 import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
@@ -21,12 +21,16 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
     sendVideoProgressEvent = true,
     ...rest
   } = props
-  const videoRef = useRef<RNVideo>(null)
+  const videoRef = useRef<VideoRef>(null)
   const lastVideoProgress = useRef(-1)
   const store = useStores()
 
+  const [muted, setMuted] = useState<boolean>(!shouldPlay || isMuted)
+
   const onVideoPlaybackStateChanged = ({ nativeEvent }) => {
-    nativeEvent.isPlaying && videoRef.current?.setNativeProps({ muted: false })
+    if (nativeEvent.isPlaying) {
+      setMuted(false)
+    }
     props.onVideoPlaybackStateChanged?.()
   }
 
@@ -39,13 +43,9 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
       videoRef.current?.pause()
     },
 
-    setIsMutedAsync: (muted = true) => {
-      videoRef.current?.setNativeProps({ muted })
-    },
-
     presentFullscreenPlayer: () => {
       videoRef.current?.presentFullscreenPlayer()
-    },
+    }
     // TO BE ADDED
     // seekTo: (seconds: number) => {
     //   videoRef.current?.seek(seconds)
@@ -69,12 +69,16 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
         trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
           VIDEO_COMPLETED: `${trackProgress}%`,
           VIDEO_NAME: name,
-          VIDEO_URL: source?.uri,
+          VIDEO_URL: source?.uri
         })
       }
       onPlaybackStatusUpdate?.(event)
     }
   }
+
+  useEffect(() => {
+    setMuted(!shouldPlay || isMuted)
+  }, [shouldPlay, isMuted])
 
   return (
     <RNVideo
@@ -83,7 +87,7 @@ const CustomVideoAndroid = forwardRef((props: any, ref) => {
       style={style}
       controls={useNativeControls}
       paused={!shouldPlay}
-      muted={!shouldPlay || isMuted}
+      muted={muted}
       repeat={isLooping}
       onProgress={onProgress}
       onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
@@ -111,7 +115,7 @@ const CustomVideoIOS = forwardRef((props: any, ref) => {
         trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
           VIDEO_COMPLETED: `${trackProgress}%`,
           VIDEO_NAME: name,
-          VIDEO_URL: source?.uri,
+          VIDEO_URL: source?.uri
         })
       }
 

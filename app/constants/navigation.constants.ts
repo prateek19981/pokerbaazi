@@ -127,8 +127,9 @@ export const FooterTabsMain: TabItemsData = {
     lottieDark: Lotties.FooterRefer,
     lottieSpeed: 2,
     lottieStyle: {
-      width: 28,
-      height: 28
+      width: 27,
+      height: 27,
+      top: -0.5
     }
   },
   NpsHomeScreen: {

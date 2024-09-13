@@ -19,7 +19,7 @@ type LeaderboardDataType = {
   bigBlind?: number
   tournamentTypeId?: number
   miniGameTypeId?: number
-}
+} | null
 
 type LeaderboardUserType = {
   userId: number
@@ -31,8 +31,8 @@ type LeaderboardUserType = {
   rankDown?: boolean
   index?: number
   avatarDetails?: {
-    avatarImg : string,
-    activeAvatar: string,
+    avatarImg: string
+    activeAvatar: string
     avatarExternalImage: string
   }
 }
@@ -54,4 +54,4 @@ type LeaderboardEventDataType = {
   timestamp: number
   start_date: number
   end_date: number
-}
+} | null

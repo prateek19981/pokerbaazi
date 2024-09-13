@@ -1,5 +1,5 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
-import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
+import { Animated, GestureResponderEvent, Pressable, PressableProps, StyleProp, ViewStyle } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { commonStyles, useTheme } from '@theme'
 import { makeStyles } from './custom-pressable.styles'
@@ -18,7 +18,7 @@ export enum AnimationType {
 
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
-  style?:any
+  style?: StyleProp<ViewStyle>
   animated?: boolean
   animationType?: AnimationType
   activeOpacity?: number
@@ -37,7 +37,7 @@ export interface CustomPressableProps extends PressableProps {
 const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 
-const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
+const ReanimatedCustomPressable = forwardRef((props: CustomPressableProps, ref: ForwardedRef<any>) => {
 
   const {
     style,
@@ -96,7 +96,7 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
   )
 })
 
-const RNAnimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
+const RNAnimatedCustomPressable = forwardRef((props: CustomPressableProps, ref: ForwardedRef<any>) => {
 
   const {
     style,
@@ -129,7 +129,7 @@ const RNAnimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
       Animated.timing(animatedButtonScale, {
         duration: TimingInConfig.duration,
         toValue: pressInScale,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
     }
   }).current
@@ -140,7 +140,7 @@ const RNAnimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
       Animated.timing(animatedButtonScale, {
         duration: TimingOutConfig.duration,
         toValue: pressOutScale,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
     }
   }).current
@@ -163,7 +163,7 @@ const RNAnimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
   )
 })
 
-export const CustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
+export const CustomPressable = forwardRef((props: CustomPressableProps, ref: ForwardedRef<any>) => {
 
   const {
     onPress,
@@ -187,7 +187,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
 
   const previousPressedTimestamp = useRef(0)
 
-  const onPressDebounce = (event: GestureResponderEvent) => {
+  const onPressDebounce = (event: GestureResponderEvent): void => {
     const buttonPressedTimestamp = Date.now()
     if (buttonPressedTimestamp > previousPressedTimestamp.current + debounceDelay) {
       onPress?.(event)
@@ -213,6 +213,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
         onPress={onPress && onPressDebounce}
         buttonType={buttonType}
         animationType={animationType}
+        activeOpacity={activeOpacity}
         {...rest}
       />
     )
@@ -231,6 +232,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
         onPress={onPress && onPressDebounce}
         buttonType={buttonType}
         animationType={animationType}
+        activeOpacity={activeOpacity}
         {...rest}
       />
     )
@@ -245,5 +247,3 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     )
   }
 })
-
-export const AnimatedCustomPressable = Animated.createAnimatedComponent(CustomPressable)

@@ -1,17 +1,19 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
+export const APP_LOGO_RATIO = 194 / 54
+
 export const styles = StyleSheet.create({
 
   MainLogo: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   LogoImage: {
     width: 194,
-    height: 54,
+    height: 194 / APP_LOGO_RATIO,
     marginRight: 10,
   } as ImageStyle,
 

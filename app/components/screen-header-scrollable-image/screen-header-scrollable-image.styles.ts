@@ -90,4 +90,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
   } as ViewStyle,
 
+  CenterComponent: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  CenterComponentText: {
+    fontSize: 16,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
 })

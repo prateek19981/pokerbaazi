@@ -1,4 +1,4 @@
-import { NativeModules, Permission, PermissionsAndroid } from 'react-native'
+import { NativeModules, Permission, PermissionsAndroid, Platform } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { ErrorHandler } from '@services'
 
@@ -9,6 +9,11 @@ export const AndroidUtils = {
   FINE_LOCATION: PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
 
   checkPermission: async (permission: Permission) => {
+
+    if (permission === AndroidUtils.WRITE_EXTERNAL_STORAGE && Number(Platform.Version) >= 30) {
+      return true
+    }
+
     if (await PermissionsAndroid.check(permission)) {
       return true
     } else {
@@ -27,14 +32,12 @@ export const AndroidUtils = {
     return permissionGranted
   },
 
-  clearCache: async () => {
-    return await NativeModules.AndroidUtils.clearAndroidCache()
-  },
+  clearCache: async () => await NativeModules.AndroidUtils.clearAndroidCache(),
 
   getApps: async () => {
     const getAppsResponse = {
       success: false,
-      installedApps: '',
+      installedApps: ''
     }
     try {
       if (Device.isAndroid) {
@@ -52,11 +55,7 @@ export const AndroidUtils = {
     return getAppsResponse
   },
 
-  getDeviceDefaultLanguage: () => {
-    return NativeModules.I18nManager.localeIdentifier
-  },
+  getDeviceDefaultLanguage: () => NativeModules.I18nManager.localeIdentifier,
 
-  isDeprecatedAndroid: () => {
-    return Device.isAndroid && Device.getAndroidVersion() <= 28
-  },
+  isDeprecatedAndroid: () => Device.isAndroid && Device.getAndroidVersion() <= 28
 }

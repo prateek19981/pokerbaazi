@@ -1,27 +1,19 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
-
-import { AnimationType, CustomImage, CustomPressable, CustomReanimatedText, CustomText, Icon } from '@components'
 import { useTheme } from '@theme'
 import { animateTiming } from '@utils'
-
-import { makeStyles } from './filter-buttons-new.styles'
-import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
-import { View, ViewStyle } from 'react-native'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef } from 'react'
+import { View } from 'react-native'
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-export interface ButtonChildProps {
-  onPress: any
-  title: any
-  totalFilterCount?: number
-  iconPosition: 'left' | 'right'
-  icon?: any
-  iconStyle?: ViewStyle
-  filterKey?: string
-}
+import { AnimationType, CustomImage, CustomPressable, CustomReanimatedText, CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
+import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+import { IFilterButtonProps, IFilterButtonRef } from './filter-button.props'
+
+import { makeStyles } from './filter-buttons-new.styles'
 
 const ANIMATION_DURATION = 150
 
-const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
+const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IFilterButtonRef>) => {
   const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -43,29 +35,23 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
     }
   })
 
-  const iconContainerStyle = useAnimatedStyle(() => {
-    return {
-      width: animatedValue.value * 16,
-      opacity: animatedValue.value,
-      transform: [{ scale: animatedValue.value }],
-    }
-  })
+  const iconContainerStyle = useAnimatedStyle(() => ({
+    width: animatedValue.value * 16,
+    opacity: animatedValue.value,
+    transform: [{ scale: animatedValue.value }]
+  }))
 
-  const filtersContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedValue.value,
-      transform: [{ scale: animatedValue.value }]
-    }
-  })
+  const filtersContainerStyle = useAnimatedStyle(() => ({
+    opacity: animatedValue.value,
+    transform: [{ scale: animatedValue.value }]
+  }))
 
-  const filtersIconStyle = useAnimatedStyle(() => {
-    return {
-      opacity: 1 - animatedValue.value,
-      transform: [{ scale: 1 - animatedValue.value }]
-    }
-  })
+  const filtersIconStyle = useAnimatedStyle(() => ({
+    opacity: 1 - animatedValue.value,
+    transform: [{ scale: 1 - animatedValue.value }]
+  }))
 
-  const toggleFilter = async (value) => {
+  const toggleFilter = async (value: number) => {
     animatedValueRef.current = value
     await animateTiming(animatedValue, value, { duration: ANIMATION_DURATION })
   }

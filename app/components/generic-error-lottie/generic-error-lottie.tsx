@@ -1,16 +1,16 @@
-import React, { useEffect } from 'react'
-import { ImageBackground, View } from 'react-native'
+import { Logger } from '@services'
 
 import { useTheme } from '@theme'
+import React, { FC, useEffect } from 'react'
+import { View } from 'react-native'
+import { CustomLottieSource, CustomLottieView } from '../custom-lottie-view'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { CustomLottieView } from '../custom-lottie-view/custom-lottie-view'
+import { CustomImage, CustomImageBackground, CustomImageSource, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 import { makeStyles } from './generic-error-lottie.styles'
-import { Logger } from '@services'
 
-export const GenericErrorLottie = (props:GenericErrorLottieStateProps) => {
+export const GenericErrorLottie: FC<GenericErrorLottieStateProps> = (props) => {
   const {
     title,
     detail,
@@ -37,24 +37,33 @@ export const GenericErrorLottie = (props:GenericErrorLottieStateProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const ContainerView = backgroundImage ? ImageBackground : View
+  const ContainerView: typeof CustomImageBackground | typeof View = backgroundImage ? CustomImageBackground : View
 
-  useEffect(()=>{
-    try{
+  useEffect(() => {
+    try {
       onMount && onMount?.()
-    }catch(e) {
-      Logger.log('GenericErrorLottie Mount callback error:' ,JSON.stringify(e))
+    } catch (e) {
+      Logger.log('GenericErrorLottie Mount callback error:', JSON.stringify(e))
     }
   }, [])
 
   return (
     <ContainerView source={backgroundImage} style={[styles.Container, containerStyle]}>
+      {title && <CustomText style={[styles.ErrorTitle, titleStyle]}>{title}</CustomText>}
 
-      {title && <CustomText style={{ ...styles.ErrorTitle, ...titleStyle }}>{title}</CustomText>}
+      {isLottie && <CustomLottieView ref={lottieRef} style={[styles.CustomLottieView, lottieStyle]} source={lottieSource as CustomLottieSource} autoPlay loop />}
 
-      {isLottie && <CustomLottieView ref={lottieRef} style={[styles.CustomLottieView, lottieStyle]} source={lottieSource} autoPlay loop />}
-
-      {isImage && lottieSource ? (<CustomImage ref={imageRef} contentFit={'contain'} style={[styles.CustomLottieView, style]} source={lottieSource as any} {...props} />) : null}
+      {isImage && lottieSource
+        ? (
+          <CustomImage
+            ref={imageRef}
+            contentFit={'contain'}
+            style={[styles.CustomLottieView, style]}
+            source={lottieSource as CustomImageSource}
+            {...props}
+          />
+        )
+        : null}
 
       {detail && <CustomText style={[styles.ErrorDetail, errorDetailStyle]}>{`${detail}`}</CustomText>}
 
@@ -65,7 +74,6 @@ export const GenericErrorLottie = (props:GenericErrorLottieStateProps) => {
           <CustomText style={[styles.ButtonText, actionTextStyle]}>{actionText}</CustomText>
         </CustomTouchableOpacity>
       )}
-
     </ContainerView>
   )
 }

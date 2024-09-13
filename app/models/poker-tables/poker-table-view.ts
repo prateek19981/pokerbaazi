@@ -1,7 +1,7 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
-import { ErrorHandler, getPokerStatsKey, TableConnector } from '@services'
+import { ErrorHandler, getPokerStatsKey, Logger, TableConnector } from '@services'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 import { Device } from '@utils'
 
@@ -25,7 +25,7 @@ const pokerTableProps = {
 }
 
 const pokerTableInstances = () => ({
-  connector: TableConnector,
+  connector: TableConnector
 })
 
 const pokerTableInitState = () => ({
@@ -52,7 +52,7 @@ const pokerTableInitState = () => ({
   shiftSeatsProgress: 0,
   isTableExiting: false,
   isDetached: false,
-  pingDisconnect: false,
+  pingDisconnect: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -67,23 +67,23 @@ const pokerTableGameState = (self) => ({
   userSeated: false,
 
   /** @param userTabTimer: {types.boolean} */
-  userTabTimer: false,
+  userTabTimer: false
 
 })
 
 const pokerTableLeaderboardState = () => ({
-  lbCurrentRank : 0,
-  lbWinnerData : null as LeaderboardEventDataType,
-  leaderboardData : null as LeaderboardDataType
+  lbCurrentRank: 0,
+  lbWinnerData: null as LeaderboardEventDataType,
+  leaderboardData: null as LeaderboardDataType
 })
 
 const pokerTableModelHooks = (self) => ({
 
-  afterAttach: flow(function*() {
+  afterAttach: () => {
     self.initializeConnector()
-  }),
+  },
 
-  beforeDetach: flow(function*() {
+  beforeDetach: () => {
 
     ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
@@ -95,9 +95,9 @@ const pokerTableModelHooks = (self) => ({
     self.c.disconnect()
 
     self.isDetached = true
-  }),
+  },
 
-  initializeConnector: flow(function*() {
+  initializeConnector: () => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
 
     self.connector = self.env.getTableConnector(
@@ -107,7 +107,7 @@ const pokerTableModelHooks = (self) => ({
       self.tourneyId,
       self.lobbyId,
       self.serverId,
-      self.serverUrl,
+      self.serverUrl
     )
 
     self.connector.on('connected', () => {
@@ -168,23 +168,25 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-  }),
+  },
 
-  connect: flow(function*() {
+  connect: flow(function *() {
     try {
       yield self.connector.connect()
-    } catch {}
+    } catch {
+
+    }
 
     // Flags are set in socket handlers.
     // See error, connected, disconnect.
   }),
 
-  initialize: flow(function*() {
+  initialize: flow(function *() {
     yield self.connector.init(self.isReplacingTable)
     self.setReplacingTable(false)
   }),
 
-  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     ErrorHandler.addBreadcrumb(`TableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     try {
       const userIds = users.map(user => user.userId)
@@ -205,13 +207,13 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  replaceTable: flow(function*(roomId: number) {
+  replaceTable: flow(function *(roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-        yield self.rootStore.PokerTables.exitTable(exitTable, false)
+        self.rootStore.PokerTables.exitTable(exitTable, false)
       }
       self.destroyConnector()
       self.roomId = roomId
@@ -220,7 +222,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  reconnectTable: flow(function*() {
+  reconnectTable: flow(function *() {
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
@@ -228,7 +230,7 @@ const pokerTableModelHooks = (self) => ({
     yield self.connect()
   }),
 
-  exit: flow(function*() {
+  exit: (): void => {
 
     // Tell server player is leaving, but only
     // if player is sitting at the game table.
@@ -236,24 +238,27 @@ const pokerTableModelHooks = (self) => ({
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
     // reported to the backend team.
-    try { yield self.c.quit() } catch (err) { }
-    // }
+    try {
+      self.c.quit()
+    } catch (err) {
+      Logger.log(`PokerTableView - exit - Error: ${err}`)
+    }
 
-  }),
+  },
 
-  destroy: flow(function* () {
+  destroy: (): void => {
     delete self.connector
     destroy(self)
-  }),
+  },
 
-  destroyConnector: flow(function* () {
+  destroyConnector: (): void => {
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
     self.c.removeAllListeners('disconnect')
     self.c.removeAllListeners('reconnecting')
     self.c.removeAllListeners('connected')
     self.c.destroy()
-  }),
+  }
 })
 
 const pokerTableSetActions = (self) => ({
@@ -311,17 +316,17 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
-  setTableClosed(value:boolean) {
+  setTableClosed(value: boolean) {
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setTableExiting(value:boolean) {
+  setTableExiting(value: boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
   setPingDisconnect(value: boolean) {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
-  },
+  }
 
 })
 
@@ -350,7 +355,7 @@ const pokerTableEventActions = (self) => ({
 
   quitLobby(seatId) {
     self.c.leaveSeat(seatId)
-  },
+  }
 
 })
 
@@ -360,11 +365,11 @@ const pokerTableViews = (self) => ({
     return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
-  get isAnimationShiftSeats() {
+  get isAnimationShiftSeats(): boolean {
     return self.shiftSeatsProgress === 1
   },
 
-  get isAnimationShiftSeatsFinished() {
+  get isAnimationShiftSeatsFinished(): boolean {
     return self.shiftSeatsProgress === 2
   },
 
@@ -372,15 +377,15 @@ const pokerTableViews = (self) => ({
     return self.connector
   },
 
-  get isReconnecting() {
+  get isReconnecting(): boolean {
     return [CONNECT_STATUS.RECONNECTING, CONNECT_STATUS.DISCONNECT, CONNECT_STATUS.ERROR].includes(self.connectStatus)
   },
 
-  get isCannotConnect() {
+  get isCannotConnect(): boolean {
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
-  get isAlive() {
+  get isAlive(): boolean {
     return isAlive(self) && !self.isDetached
   },
 
@@ -388,7 +393,7 @@ const pokerTableViews = (self) => ({
   //   return self.connectStatus === CONNECT_STATUS.CONNECTED
   // },
 
-  get isReady() {
+  get isReady(): boolean {
     return isAlive(self) &&
       self.connected &&
       self.initialized &&
@@ -396,7 +401,7 @@ const pokerTableViews = (self) => ({
       self.hideBlocker
   },
 
-  get isActive() {
+  get isActive(): boolean {
     return isAlive(self) &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
     (
@@ -406,7 +411,7 @@ const pokerTableViews = (self) => ({
     )
   },
 
-  get isAudible() {
+  get isAudible(): boolean {
     return isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
@@ -414,7 +419,7 @@ const pokerTableViews = (self) => ({
       self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
   },
 
-  get canVibrate() {
+  get canVibrate(): boolean {
     return isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
@@ -473,10 +478,10 @@ const pokerTableViews = (self) => ({
   get tableLbConfig() {
     const config = {
       lbRankDelta: 3,
-      tableMessageEnabled : false,
-      tableMessageInterval : 60000,
-      tableNudgeEnabled : false,
-      tableNudgeInterval : 60000,
+      tableMessageEnabled: false,
+      tableMessageInterval: 60000,
+      tableNudgeEnabled: false,
+      tableNudgeInterval: 60000,
       ceilCoins: false
     }
     if (self.rootStore.AppStaticConfigStore.leaderboardConfig?.tableMessageConfig && self.c.gameState?.gameBigBlind) {
@@ -492,23 +497,23 @@ const pokerTableViews = (self) => ({
       }
     }
     return config
-  },
+  }
 
 })
 
 const pokerTableLeaderboardActions = (self) => ({
 
-  setLbCurrentRank : (value: number) => {
+  setLbCurrentRank: (value: number) => {
     self.lbCurrentRank = value
   },
 
-  setLbWinnerData : (value: LeaderboardEventDataType) => {
+  setLbWinnerData: (value: LeaderboardEventDataType) => {
     self.lbWinnerData = value
   },
 
-  setLeaderboardData : (value: LeaderboardDataType) => {
+  setLeaderboardData: (value: LeaderboardDataType) => {
     self.leaderboardData = value
-  },
+  }
 
 })
 
@@ -527,4 +532,4 @@ export const PokerTableViewModel = types
   .actions(pokerTableLeaderboardActions)
   .views(pokerTableViews)
 
-export interface PokerTableView extends Instance<typeof PokerTableViewModel> { }
+export type PokerTableView = Instance<typeof PokerTableViewModel>

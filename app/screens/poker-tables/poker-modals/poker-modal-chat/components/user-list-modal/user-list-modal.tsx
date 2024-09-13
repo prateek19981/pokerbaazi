@@ -1,8 +1,6 @@
 import { getAvatarIcon } from '@assets'
 import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { CustomFastText, CustomTouchableOpacity, IconAvatar, SwipeModal } from '@components'
-
-import { useStores } from '@models'
 import { colors } from '@theme'
 import { FlatList } from '@utils'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
@@ -25,7 +23,6 @@ export interface IUserListModalRef {
 const UserListModalComponent = forwardRef((props: IUserListModalProps, ref: Ref<IUserListModalRef>) => {
   const { onClickUserPress } = props
 
-  const store = useStores()
   const actionSheetRef = useRef<SwipeModalRef>(null)
 
   const [isVisible, setIsVisible] = useState(false)
@@ -56,24 +53,32 @@ const UserListModalComponent = forwardRef((props: IUserListModalProps, ref: Ref<
     }
   }, [isVisible, show, hide])
 
-  const renderUsers = useCallback(({ item, index }) => (
-    <CustomTouchableOpacity
-      activeOpacity={0.9}
-      style={[
-        styles.ChatPhrasesContainer,
-        styles.UserListContainer,
-        userList?.length === index + 1 && styles.ChatOptionsBottomRadius,
-        index === 0 && styles.ChatOptionsTopRadius,
-      ]}
-      onPress={() => {
-        onClickUserPress(item.username)
-        hide()
-      }}
-    >
-      <IconAvatar icon={getAvatarIcon(item.avatarId, store)} avatarExternalImage={item?.avatarExternalImage} activeAvatar={item?.activeAvatar} style={styles.UserListAvatarStyle} />
-      <CustomFastText style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</CustomFastText>
-    </CustomTouchableOpacity>
-  ), [userList])
+  const renderUsers = useCallback(
+    ({ item, index }) => (
+      <CustomTouchableOpacity
+        activeOpacity={0.9}
+        style={[
+          styles.ChatPhrasesContainer,
+          styles.UserListContainer,
+          userList?.length === index + 1 && styles.ChatOptionsBottomRadius,
+          index === 0 && styles.ChatOptionsTopRadius
+        ]}
+        onPress={() => {
+          onClickUserPress(item.username)
+          hide()
+        }}
+      >
+        <IconAvatar
+          icon={getAvatarIcon(item.avatarId)}
+          avatarExternalImage={item?.avatarExternalImage}
+          activeAvatar={item?.activeAvatar}
+          style={styles.UserListAvatarStyle}
+        />
+        <CustomFastText style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</CustomFastText>
+      </CustomTouchableOpacity>
+    ),
+    [userList]
+  )
 
   useImperativeHandle(ref, () => ({ show, hide, toggle, setUserList }))
 

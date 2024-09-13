@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { FC, useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -17,18 +17,11 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
+import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details.ts'
 
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { ListLoader } from '../loader/loader'
 import { ContentObject, ListHeader } from '../list-header/list-header'
-
-export interface TablesScreenProps {
-  tourney: TourneyType
-  navigation: any
-  openTable: FunctionType
-  tourneyDetails: any
-  showMainSatelliteNudge?: boolean
-}
 
 interface IMinMaxComponentProps {
   bigBlind: number
@@ -37,26 +30,27 @@ interface IMinMaxComponentProps {
   showInBB: boolean
 }
 
-const MinMaxComponent = (props: IMinMaxComponentProps) => {
+const MinMaxComponent: FC<IMinMaxComponentProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { bigBlind = 0, min = 0, max = 0, showInBB = false } = props
-
 
   if (showInBB) {
     const minStackBB = bigBlind && min >= 0 ? Math.round(Number(min) / Number(bigBlind)) || 0 : -1
     const maxStackBB = bigBlind && max >= 0 ? Math.round(Number(max) / Number(bigBlind)) || 0 : -1
 
-    return minStackBB >= 0 && maxStackBB >= 0 ? (
-      <CustomFastText style={styles.ThirdItemOfRowText}>
-        {`${minStackBB}`}
-        <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{`BB`}</CustomFastText>
-        {`/${maxStackBB}`}
-        <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{`BB`}</CustomFastText>
-      </CustomFastText>
-    ) : (
-      <CustomFastText style={styles.ThirdItemOfRowText}>-</CustomFastText>
-    )
+    return minStackBB >= 0 && maxStackBB >= 0
+      ? (
+        <CustomFastText style={styles.ThirdItemOfRowText}>
+          {`${minStackBB}`}
+          <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{'BB'}</CustomFastText>
+          {`/${maxStackBB}`}
+          <CustomFastText style={[styles.ThirdItemOfRowText, styles.ChipStackBBLabel]}>{'BB'}</CustomFastText>
+        </CustomFastText>
+      )
+      : (
+        <CustomFastText style={styles.ThirdItemOfRowText}>-</CustomFastText>
+      )
   } else {
     const minStake = convertNumberToCommasKLC(min, true, false, true)
     const maxStake = convertNumberToCommasKLC(max, true, false, true)
@@ -69,7 +63,14 @@ const MinMaxComponent = (props: IMinMaxComponentProps) => {
   }
 }
 
-export const Tables = observer((props: TablesScreenProps) => {
+export interface TablesScreenProps {
+  tourney: TourneyType
+  openTable: FunctionType
+  tourneyDetails: TourneyDetailsType
+  showMainSatelliteNudge?: boolean
+}
+
+export const Tables: FC<TablesScreenProps> = observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -118,62 +119,62 @@ export const Tables = observer((props: TablesScreenProps) => {
             <CustomFastText style={styles.TextPrimary}>{item.playerCount}</CustomFastText>
           </View>
           <View style={styles.ThirdItemOfRow}>
-            <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} contentFit={'contain'} />
+            <CustomImage source={images.image_games_chip} style={styles.ThirdItemOfRowIcon} contentFit={'contain'} />
             <MinMaxComponent max={item.maxStake} min={item.minStake} bigBlind={bigBlind} showInBB={store.PokerTables.isStackInBBTourney} />
           </View>
         </CustomShadowedView>
       </CustomTouchableOpacity>
     )
-  },[isDark, bigBlind, store.PokerTables.isStackInBBTourney])
+  }, [isDark, bigBlind, store.PokerTables.isStackInBBTourney])
 
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
   }).current
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <View>
-        <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />
-        <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderFirstItemOfRow}>
-            <CustomFastText style={styles.TextCaption}>Table No.</CustomFastText>
-          </View>
-
-          <View style={styles.HeaderSecondItemOfRow}>
-            <CustomFastText style={styles.TextCaption}>Players</CustomFastText>
-          </View>
-
-          <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
-            <CustomFastText style={styles.TextCaption}>Min/Max (Stack in BB)</CustomFastText>
-            <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
-          </CustomTouchableOpacity>
+  const HeaderComponent = useMemo(() => (
+    <View>
+      <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />
+      <View style={styles.HeaderContainer}>
+        <View style={styles.HeaderFirstItemOfRow}>
+          <CustomFastText style={styles.TextCaption}>Table No.</CustomFastText>
         </View>
+
+        <View style={styles.HeaderSecondItemOfRow}>
+          <CustomFastText style={styles.TextCaption}>Players</CustomFastText>
+        </View>
+
+        <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
+          <CustomFastText style={styles.TextCaption}>Min/Max (Stack in BB)</CustomFastText>
+          <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+        </CustomTouchableOpacity>
       </View>
-    )
-  }, [contents, store.PokerTables.isStackInBBTourney])
+    </View>
+  ), [contents, store.PokerTables.isStackInBBTourney])
 
   return (
     <View style={styles.Container}>
-      {isLoading ? (
-        <ListLoader />
-      ) : (
-        <CustomFlashList
-          data={tableList?.slice() || []}
-          ListHeaderComponent={HeaderComponent as any}
-          renderItem={renderItem}
-          estimatedItemSize={ITEM_HEIGHT}
-          contentContainerStyle={styles.FlatListContentContainer}
-          ListEmptyComponent={() => (
-            <GenericErrorLottie
-              detail={'There are no tables available yet'}
-              lottieSource={images['image_no_results']}
-              actionText={''}
-              isLottie={false}
-              isImage={true}
-            />
-          )}
-        />
-      )}
+      {isLoading
+        ? (
+          <ListLoader />
+        )
+        : (
+          <CustomFlashList
+            data={tableList?.slice() || []}
+            ListHeaderComponent={HeaderComponent}
+            renderItem={renderItem}
+            estimatedItemSize={ITEM_HEIGHT}
+            contentContainerStyle={styles.FlatListContentContainer}
+            ListEmptyComponent={() => (
+              <GenericErrorLottie
+                detail={'There are no tables available yet'}
+                lottieSource={images.image_no_results}
+                actionText={''}
+                isLottie={false}
+                isImage={true}
+              />
+            )}
+          />
+        )}
     </View>
   )
 })

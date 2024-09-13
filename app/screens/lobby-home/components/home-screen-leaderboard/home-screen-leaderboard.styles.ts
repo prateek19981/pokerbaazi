@@ -10,16 +10,16 @@ export const styles = StyleSheet.create({
     marginTop: 24,
     borderRadius: 22,
     marginHorizontal: 16,
-    backgroundColor: colors.palette.blue221,
-    paddingLeft: 12,
+    backgroundColor: colors.palette.black0E1,
+    paddingLeft: 12
   },
-  
+
   BannerContainerContent: {
-    paddingVertical: 20,    
+    paddingVertical: 20,
     overflow: 'hidden'
   } as ViewStyle,
 
   PaginationContainer: {
-    marginBottom: 10,
-  } as ViewStyle,
+    marginBottom: 10
+  } as ViewStyle
 })

@@ -1,9 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
+export const styles = StyleSheet.create({
   Container: {
     zIndex: 1
-  } as ViewStyle,
-
+  } as ViewStyle
 })

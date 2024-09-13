@@ -1,23 +1,21 @@
 import { Buffer } from 'buffer'
 import { ErrorHandler } from '@services'
-import { Device } from '@utils'
 import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
-export const camelize = (str: string) => {
-  return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
-}
-export const getDeepClone = (collectionObj: { [key: string]: any }) => {
+export const camelize = (str: string): string => str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
+
+export const getDeepClone = (collectionObj:  ObjectType ): ObjectType => {
   if (collectionObj && Object.keys(collectionObj).length) {
     const keys = Object.keys(collectionObj)
     const filterObject = {}
     if (keys.length) {
-      for (let i = 0; i < keys.length; i++) {
-        filterObject[camelize(keys[i])] =
-          typeof collectionObj[keys[i]] === 'object' && !Array.isArray(collectionObj[keys[i]])
-            ? getDeepClone(collectionObj[keys[i]])
-            : Array.isArray(collectionObj[keys[i]]) && collectionObj[keys[i]].length
-              ? collectionObj[keys[i]].map((item: { [key: string]: any }) => getDeepClone(item))
-              : collectionObj[keys[i]]
+      for (const key of keys) {
+        filterObject[camelize(key)] =
+          typeof collectionObj[key] === 'object' && !Array.isArray(collectionObj[key])
+            ? getDeepClone(collectionObj[key])
+            : Array.isArray(collectionObj[key]) && collectionObj[key].length
+              ? collectionObj[key].map((item: { [key: string]: ObjectType }) => getDeepClone(item))
+              : collectionObj[key]
       }
     }
     return filterObject
@@ -25,31 +23,19 @@ export const getDeepClone = (collectionObj: { [key: string]: any }) => {
   return collectionObj
 }
 
-export const stringifyArray = (arrText = []) => {
-  const arr = [...arrText]
-  const length = arr.length || 0
-  if (arr.length > 1) {
-    arr[length - 2] = arr[length - 2] + ' and ' + arr[length - 1]
-    arr.pop()
-  }
-  return arr.join(', ')
-}
-
-export const parseJwt = (token: string) => {
+export const parseJwt = (token: string): AnyTypeOptional => {
   try {
     return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
-  } catch (error) {
-    ErrorHandler.log('Token Parsing error', error)
+  } catch (error: unknown) {
+    ErrorHandler.log(`Helper::parseJwt - error: ${error}`)
   }
   return null
 }
 
-export const parseString = (value: any) => {
-  return String(value ?? '')
-}
+export const parseString = (value: string | number | boolean): string => String(value ?? '')
 
-export const convertValuesToString = (inputObj: CommonDeviceParamsInterface) => {
-  const outputObj = {}
+export const convertValuesToString = (inputObj: CommonDeviceParamsInterface): ObjectTypeString => {
+  const outputObj: ObjectTypeString = {}
   if (inputObj) {
     Object.keys(inputObj).forEach((key) => {
       outputObj[key] = String(inputObj[key])
@@ -59,29 +45,10 @@ export const convertValuesToString = (inputObj: CommonDeviceParamsInterface) => 
 }
 
 export const debounce = (func: FunctionType, delay = 100) => {
-  let timeout: NodeJS.Timeout
-  return function (...args: any) {
-    clearTimeout(timeout)
+  let timeout: Timeout
+  return (...args: AnyType[]): void => {
+    clearTimeout(timeout!)
     timeout = setTimeout(() => func(...args), delay)
-  }
-}
-
-/*
-* This method calculates the approximate height based upon given parameters
-* Considering Font Styles are fixed and no of chars is already calculated
-*
-* */
-export const getTextHeight = (text : string, charsPerLine: number, lineHeight: number) => {
-  try {
-    const sentences = text.split('\n')
-    const lineCount = sentences.reduce((prev, current) => {
-      const linesCount = Math.ceil((current.length) / charsPerLine)
-      return prev + (linesCount || 1)
-    }, 0)
-    return lineCount * lineHeight
-  } catch (error) {
-    console.log('Error: Unable to calculate text height')
-    return Device.screenHeight * 0.2
   }
 }
 
@@ -89,7 +56,7 @@ export const getTextHeight = (text : string, charsPerLine: number, lineHeight: n
  * This method takes the lobby listing and plotline widget indexes and inserts the widgets on the given indexes
  */
 
-export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listType: string, itemType = PLOTLINE_WIDGET_TYPE) => {
+export const insertPlotlineWidgets = (list: AnyType[], indexes: Array<number>, listType: string, itemType = PLOTLINE_WIDGET_TYPE): AnyType[] => {
   indexes.forEach((item, index) => {
     list.splice(item, 0, { itemType, tourneyId: index, testID: `${PLOTLINE_WIDGET_KEY_PREFIX[listType]}_${index + 1}` })
   })
@@ -99,15 +66,16 @@ export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listTyp
 /**
  * This method takes the sting parameters and returns testId
  */
-export const getTestId = (...args:string[]) => {
-  return args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
-}
-
+export const getTestId = (...args: string[]): string => args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
 
 /**
- * This method replace the number emojies are returns the cleaned string
+ * This method replace the number emojis are returns the cleaned string
  */
-export const removeNumberEmojis = (text: string) => {
-  // eslint-disable-next-line no-misleading-character-class
-  return text?.replace(/0️⃣|1️⃣|2️⃣|3️⃣|4️⃣|5️⃣|6️⃣|7️⃣|8️⃣|9️⃣|🔟/g, "")
+export const removeNumberEmojis = (text: string): string => text?.replace(/0️⃣|1️⃣|2️⃣|3️⃣|4️⃣|5️⃣|6️⃣|7️⃣|8️⃣|9️⃣|🔟/g, '')
+
+export const ellipsizeString = (text: string, maxLength = 10, suffix = '...'): string => {
+  if (text && text.length > maxLength) {
+    return text.substring(0, maxLength) + suffix
+  }
+  return text
 }

@@ -17,12 +17,12 @@ export const styles = StyleSheet.create({
 
   Avatar: {
     width: '100%',
-    height: '100%',
+    height: '100%'
   } as ImageStyle,
 
   AvatarWithRing: {
     width: '90%',
-    height: '90%',
+    height: '90%'
   } as ImageStyle,
 
   AvatarFrame: {
@@ -40,6 +40,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: 27,
     bottom: 25,
-    zIndex: 1,
+    zIndex: 1
   } as ViewStyle
 })

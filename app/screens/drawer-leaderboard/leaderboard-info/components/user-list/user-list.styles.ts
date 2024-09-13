@@ -2,15 +2,14 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean, stake: string) => StyleSheet.create({
-
+export const makeStyles = (colors: any, isDark: boolean, stakesGroup: string) => StyleSheet.create({
   CashEmptyComponent: {
     justifyContent: 'flex-start'
   } as ViewStyle,
 
   UserContainer: {
     flex: 1,
-    borderRadius: 6,
+    borderRadius: 6
   } as ViewStyle,
 
   TournamentEmptyComponent: {
@@ -20,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
   TextPrimaryBlack: {
     fontSize: 13,
     color: colors.text,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   FistItemRowContent: {
@@ -28,9 +27,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     height: '50%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stake]?.userListRankContainer,
+    backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stakesGroup]?.userListRankContainer,
     borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
+    borderBottomRightRadius: 15
   } as ViewStyle,
 
   SecondItemRowContent: {
@@ -38,14 +37,14 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     alignItems: 'flex-start',
     marginRight: 30,
     marginLeft: 10,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
     flex: 0.5,
     marginRight: 30,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   FourthItemRowContent: {
@@ -54,31 +53,31 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     paddingEnd: 2,
     justifyContent: 'flex-start',
     flexDirection: 'row',
-    overflow: 'hidden',
+    overflow: 'hidden'
   } as ViewStyle,
 
   TextParagraph: {
     fontSize: 14,
     color: colors.text,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   VipText: {
     fontSize: 14,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TextPrimary: {
     fontSize: 14,
     color: colors.text,
     fontFamily: fonts.medium,
-    textAlign: 'left',
+    textAlign: 'left'
   } as TextStyle,
 
   TextPrimaryLevel: {
     fontSize: 14,
     color: colors.text,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   CardContainer: {
@@ -86,7 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     flexDirection: 'row',
     borderRadius: 6,
     marginHorizontal: 18,
-    marginVertical: 5,
+    marginVertical: 5
   } as ViewStyle,
 
   UserInnerContainer: {
@@ -94,37 +93,37 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     flexDirection: 'row',
     borderRadius: 6,
     margin: 0.2,
-    backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stake]?.userContainer || colors.transparent,
+    backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stakesGroup]?.userContainer || colors.transparent,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   PrizeContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   PrizeCardContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   PrizeRankText: {
-    marginLeft: 8,
+    marginLeft: 8
   } as TextStyle,
 
   LeaderboardBadgeIcon: {
     width: 30,
     height: 30,
-    resizeMode: 'contain',
+    resizeMode: 'contain'
   } as ImageStyle,
 
   PrizeIcon: {
     width: 16,
     height: 16,
-    marginRight: 5,
+    marginRight: 5
   } as ViewStyle,
 
   PrizeStructureView: {
@@ -133,13 +132,13 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     justifyContent: 'center',
     borderTopWidth: 0.5,
     borderColor: isDark ? colors.palette.black27 : colors.palette.grey,
-    paddingVertical: 14,
+    paddingVertical: 14
   } as ViewStyle,
 
   PrizeStructureText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   // from leaderboard
@@ -148,30 +147,30 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     borderColor: colors.screenBackgroundColorLow,
     backgroundColor: colors.palette.gray22,
     flexDirection: 'row',
-    paddingVertical: 8,
+    paddingVertical: 8
   } as ViewStyle,
 
   PrizeListHeader: {
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 38,
-    paddingVertical: 5,
+    paddingVertical: 5
   } as ViewStyle,
 
   PrizeListTitle: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.grey9A,
+    color: colors.palette.grey9A
   } as ViewStyle,
 
   RankContainer: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   PlayerHeader: {
     alignItems: 'flex-start',
-    marginLeft: 15,
+    marginLeft: 15
   } as ViewStyle,
 
   TextCaption: {
@@ -179,7 +178,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.grey9D,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   LicTextCaption: {
@@ -187,21 +186,21 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     lineHeight: 17,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
-    marginRight: 2,
+    marginRight: 2
   } as TextStyle,
 
   Points: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 16,
-    lineHeight: 23,
+    lineHeight: 23
   } as TextStyle,
 
   PointsText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15,
+    lineHeight: 15
   } as TextStyle,
 
   PrizeText: {
@@ -211,20 +210,20 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     color: colors.palette.white,
     fontSize: 14,
     textAlign: 'right',
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
 
   TopWinnerView: {
     flexDirection: 'row',
     paddingBottom: 20,
-    marginHorizontal: 5,
+    marginHorizontal: 5
   } as ViewStyle,
 
   LicTopWinnerView: {
     flexDirection: 'row',
     paddingBottom: 20,
     marginHorizontal: 5,
-    justifyContent: 'space-around',
+    justifyContent: 'space-around'
   } as ViewStyle,
 
   WinnerName: {
@@ -235,69 +234,71 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     color: colors.inverseBlackWhiteColor,
     paddingVertical: 2,
     paddingHorizontal: 10,
-    backgroundColor: isDark ? colors.palette.black41 : colors.palette.transparent,
+    backgroundColor: isDark ? colors.palette.black41 : colors.palette.transparent
   } as TextStyle,
 
   TopWinnerPoints: {
     position: 'absolute',
     top: 110,
     alignSelf: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   BadgeView: {
-    marginTop: 6,
+    marginTop: 6
   } as ViewStyle,
 
   LicBadgeView: {
     marginTop: 6,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Badge: {
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   BadgeInnerView: {
     flex: 1,
-    top: 40,
+    top: 40
   } as ViewStyle,
 
   BadgeTopWinner: {
     flex: 1,
     alignSelf: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   WinnerTopContainer: {
     marginTop: 9,
     justifyContent: 'center',
-    marginBottom: 52,
+    marginBottom: 52
   } as ViewStyle,
 
   MR10: {
-    marginRight: 10,
+    marginRight: 10
   },
 
   ML20: {
-    marginLeft: -20,
+    marginLeft: -20
   },
 
   ErrorMessageImageSize: {
     height: 72,
-    width: 72,
-  } as ViewStyle,
+    width: 72
+  } as ImageStyle,
+
   ErrorDetailText: {
     fontFamily: fonts.medium,
     fontSize: 18,
     color: colors.text
   } as TextStyle,
+
   ErrorButton: {
     marginTop: 20,
     paddingVertical: 10,
     paddingHorizontal: 20,
     backgroundColor: colors.palette.green04,
-    borderRadius: 4,
+    borderRadius: 4
   } as TextStyle,
   ErrorInfoText: {
     fontFamily: fonts.regular,
@@ -309,14 +310,14 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     justifyContent: 'center',
     paddingBottom: 34,
     marginBottom: 10,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white
   } as ViewStyle,
 
   PodiumContainer: {
     marginTop: 10,
     flexDirection: 'row',
     paddingBottom: 20,
-    marginHorizontal: 5,
+    marginHorizontal: 5
   } as ViewStyle,
 
   PodiumPoint: {
@@ -329,14 +330,14 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 20,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.inverseWhiteBlackColor
   } as TextStyle,
 
   PodiumMedal: {
     height: 127,
     width: 77,
     alignSelf: 'center',
-    marginBottom: 3,
+    marginBottom: 3
   } as TextStyle,
 
   PodiumPrize: {
@@ -344,11 +345,11 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center',
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
   Flex: { flex: 1 },
   ErrorContainer: {
-    paddingTop: 20,
+    paddingTop: 20
   },
   LICContainer: {
     flexDirection: 'row',
@@ -358,68 +359,68 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
     top: 0,
     width: '100%',
     height: 35,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   },
   LICImage96: {
     width: 96,
-    height: 96,
+    height: 96
   },
   LICImage112: {
     width: 112,
-    height: 112,
+    height: 112
   },
   InsuranceImage: {
     width: 24,
     height: 24,
-    marginRight: 6,
+    marginRight: 6
   },
   QuestionImage: {
     width: 12,
-    height: 12,
+    height: 12
   },
 
   LICText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.text,
+    color: colors.text
   },
   LICSubText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: isDark ? colors.palette.greyCC : colors.palette.grey777,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey777
   },
   LICWinnerSide: {
-    top: 50,
+    top: 50
   } as ViewStyle,
 
   LICPrizeText: {
     fontSize: 14,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   LICFirstPlacePrizeText: {
-    color: colors.palette.yellowA6,
+    color: colors.palette.yellowA6
   } as TextStyle,
 
   LICSecondPlacePrizeText: {
     marginTop: 9,
-    color: colors.palette.grey58,
+    color: colors.palette.grey58
   } as TextStyle,
 
   LICThirdPlacePrizeText: {
     marginTop: 9,
-    color: colors.palette.brown99,
+    color: colors.palette.brown99
   } as TextStyle,
 
   LICScoreText: {
     fontSize: 10,
-    color: colors.palette.grey57,
+    color: colors.palette.grey57
   } as TextStyle,
 
   ScoreBlock: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 8,
+    marginRight: 8
   } as ViewStyle,
 
   LiveLottieStyle: {
@@ -433,7 +434,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
   } as ViewStyle,
 
   TooltipContainer: {
-    width: 250,
+    width: 250
   } as ViewStyle,
 
   TooltipText: {
@@ -444,8 +445,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) => Style
   VipRankBackdrop: {
     position: 'absolute',
     zIndex: -1,
-    height:60,
-    width:'101%'
+    height: 60,
+    width: '101%'
   } as ViewStyle
-
 })

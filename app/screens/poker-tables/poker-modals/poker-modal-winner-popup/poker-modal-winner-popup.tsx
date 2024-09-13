@@ -1,11 +1,21 @@
-import React, { ForwardedRef, forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { getImage, Lotties } from '@assets'
+import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
-import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
-import { colors } from '@theme'
-
-import { styles } from './poker-modal-winner-popup.styles'
+import {
+  CustomImage,
+  CustomLottieView,
+  CustomLottieViewRef,
+  CustomTouchableOpacity,
+  ModalAnimation,
+  ModalType,
+  SwipeModal
+} from '@components'
+import { config } from '@config'
+import { GameVariants } from '@constants'
 import { useStores } from '@models'
+import { convertNumberToCommasKLC } from '@services'
+import { colors } from '@theme'
+import { translate } from '@translate'
 import {
   APP_REVIEW_MODULES,
   AppReview,
@@ -17,24 +27,23 @@ import {
   REDIRECTION_TYPE,
   SoundType,
   TRACK_EVENTS,
-  trackEventCleverTap,
+  trackEventCleverTap
 } from '@utils'
+import React, { ForwardedRef, forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
 import ViewShot from 'react-native-view-shot'
-import { config } from '@config'
+import { PokerGameUtils } from '../../poker-table-main/utils'
+import { FooterButton, HandStrengthWinner, MegaSplash, PotWinner, TourneyBounty, TourneyBustOut, TourneyRankWinner } from './components'
+
+import { styles } from './poker-modal-winner-popup.styles'
 import {
   InitialWinnerData,
   PokerModalWinnerPopupProps,
   PokerModalWinnerPopupRef,
   WinnerDataInterface,
-  WinnerPopupType,
+  WinnerPopupType
 } from './poker-modal-winner-popup.types'
 import { PokerModalWinnerPopupUtils } from './poker-modal-winner-popup.utils'
-import { FooterButton, HandStrengthWinner, PotWinner, MegaSplash, TourneyRankWinner, TourneyBustOut, TourneyBounty } from './components'
-import { getImage, Lotties } from '@assets'
-import { translate } from '@translate'
-import { convertNumberToCommasKLC } from '@services'
-import { PokerGameUtils } from '../../poker-table-main/utils'
-import { GameVariants } from '@constants'
 
 export const topRanks = [1, 2, 3]
 
@@ -42,7 +51,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const { table } = props
   const store = useStores()
 
-  const winnerModalRef = useRef<any>(null)
+  const winnerModalRef = useRef<SwipeModalRef>(null)
 
   // references for lottie components
   const viewShotRef = useRef(null)
@@ -130,7 +139,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     const isMegaSplash = winnerPopupType === WinnerPopupType.MEGA_SPLASH
 
     if (popupExists) {
-      winnerModalRef?.current && winnerModalRef.current.show()
+      winnerModalRef?.current?.show()
 
       if (isHandStrengthWinner) trophyRef?.current?.play()
       if (isBigPotWinner) chipRef?.current?.play()
@@ -144,22 +153,22 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   }, [winnerData])
 
   const getDownloadUrl = useRef(async (referralCode = '') => {
-    const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
-    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
+    const referLinkTitle = translate('inviteAndEarn.referLinkTitle')
+    const referLinkDescription = translate('inviteAndEarn.referLinkDescription')
     const referShareCustomMetadata = {
       'redirection_type': REDIRECTION_TYPE.SCREEN,
       'redirection_url': 'GuestLoginMobileNumber',
-      'sign_up_code': referralCode,
+      'sign_up_code': referralCode
     }
 
     const downloadData = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
       referShareCustomMetadata,
-      translate(`inviteAndEarn.branchShareReferFeature`),
-      translate(`inviteAndEarn.branchShareReferGenericChannel`),
-      translate(`inviteAndEarn.branchShareReferCampaign`),
-      translate(`inviteAndEarn.branchShareReferDesktopUrl`),
+      translate('inviteAndEarn.branchShareReferFeature'),
+      translate('inviteAndEarn.branchShareReferGenericChannel'),
+      translate('inviteAndEarn.branchShareReferCampaign'),
+      translate('inviteAndEarn.branchShareReferDesktopUrl')
     )
 
     return downloadData.url
@@ -185,13 +194,13 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       eventData = {
         list_type: getGameListType(gameState),
         game_type: GameVariants[table?.gameId] || null,
-        big_blind: gameState?.gameBigBlind,
+        big_blind: gameState?.gameBigBlind
       }
       message = winnerPopupSharingMessages?.mega_splash?.replace?.('__DOWNLOAD_LINK__', downloadUrl)
     } else if (gameState?.isSng) {
       if (winAmount) message = translate('tourneyWinnerMessages.sngInTheMoney').replace('__AMOUNT__', `${convertNumberToCommasKLC(winAmount)}`).replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.sngOutOfMoney').replace('__DOWNLOAD_LINK__', downloadUrl)
-    } else if (isChildTournament) { // Sattelite or Qualifier tournament
+    } else if (isChildTournament) { // Satellite or Qualifier tournament
       if (ticket) message = translate('tourneyWinnerMessages.satelliteWinner').replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.satellitePlayer').replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
     } else if (gameState?.isFreeRollTourney) {
@@ -202,7 +211,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       else message = translate('tourneyWinnerMessages.tourneyPlayer').replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
     }
 
-    await PokerModalWinnerPopupUtils.share(message, viewShotRef, eventName, eventData)
+    await PokerModalWinnerPopupUtils.share(message, viewShotRef, 'PokerBaazi-Winner', eventName, eventData)
     setIsSharing(false)
   }, [winnerData, table, winnerPopupSharingMessages, tournamentPrizePools])
 
@@ -215,11 +224,11 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       eventData = {
         list_type: getGameListType(gameState),
         game_type: GameVariants[table?.gameId] || null,
-        big_blind: gameState?.gameBigBlind,
+        big_blind: gameState?.gameBigBlind
       }
     }
 
-    await PokerModalWinnerPopupUtils.download(store, viewShotRef, eventName, eventData)
+    await PokerModalWinnerPopupUtils.download(viewShotRef, 'PokerBaazi-Winner', eventName, eventData)
   }, [winnerData])
 
   const WinnerPopup = useCallback(() => {
@@ -265,7 +274,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       return {
         borderColor: colors.palette.yellowA1,
         backgroundColor: colors.palette.black1C1,
-        textColor: colors.palette.orangeFFC,
+        textColor: colors.palette.orangeFFC
       }
     } else if (winnerData.winAmount && topRanks.includes(winnerData.rank || 0)) {
       switch (winnerData.rank) {
@@ -273,42 +282,40 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
           return {
             borderColor: colors.palette.yellowA1,
             backgroundColor: colors.palette.black1C1,
-            textColor: colors.palette.orangeFFC,
+            textColor: colors.palette.orangeFFC
           }
         case 2:
           return {
             borderColor: colors.palette.grey767,
             backgroundColor: colors.palette.black2A2,
-            textColor: colors.palette.greyC7,
+            textColor: colors.palette.greyC7
           }
         default:
           return {
             borderColor: colors.palette.brownB14,
             backgroundColor: colors.palette.grey361,
-            textColor: colors.palette.redFFB0,
+            textColor: colors.palette.redFFB0
           }
       }
     } else if (!isBigPotWinner && !isHandStrengthWinner) {
       return {
         borderColor: colors.palette.grey888,
         backgroundColor: colors.palette.black2D2,
-        textColor: colors.palette.greyB8,
+        textColor: colors.palette.greyB8
       }
     }
 
     return {}
   }, [winnerData])
 
-  const primaryButton = useMemo(() => {
-    return {
-      onPress: onDownload,
-      text: 'Save',
-      icon: images.image_winner_save_to_gallery,
-      image: null,
-      buttonStyle,
-      textColor: buttonStyle?.textColor,
-    }
-  }, [winnerData])
+  const primaryButton = useMemo(() => ({
+    onPress: onDownload,
+    text: 'Save',
+    icon: images.image_winner_save_to_gallery,
+    image: null,
+    buttonStyle,
+    textColor: buttonStyle?.textColor
+  }), [winnerData])
 
   const secondaryButton = useMemo(() => {
     const isBountyPopup = winnerData.winnerPopupType === WinnerPopupType.BOUNTY_WIN
@@ -320,16 +327,16 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
         icon: images.image_close_popup,
         image: null,
         buttonStyle,
-        textColor: buttonStyle?.textColor,
+        textColor: buttonStyle?.textColor
       }
     } else {
       return {
-        onPress: isSharing ? () => {} : onShare,
+        onPress: isSharing ? (): void => {} : onShare,
         text: isSharing ? 'Sharing...' : 'Share',
         icon: images.image_winner_share,
         image: null,
         buttonStyle,
-        textColor: buttonStyle?.textColor,
+        textColor: buttonStyle?.textColor
       }
     }
   }, [winnerData, buttonStyle, isSharing])

@@ -1,75 +1,74 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { colors } from '@theme'
+import React, { FC, memo, useEffect, useMemo, useRef } from 'react'
+import { StyleProp, View, ViewStyle } from 'react-native'
+import Reanimated, {
+  cancelAnimation,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming
+} from 'react-native-reanimated'
 
-import { useTheme } from '@theme'
-
-import { makeStyles } from './pulsating-dot.styles'
+import { styles } from './pulsating-dot.styles'
 
 export interface PulsatingDotProps {
-  dotSize?: number,
+  dotSize?: number
   dotColor?: string
   pulseSize?: number
   pulseColor?: string
-  containerStyle?: any
+  containerStyle?: StyleProp<ViewStyle>
 }
 
-export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
+export const PulsatingDotComponent: FC<PulsatingDotProps> = (props) => {
+  const {
+    dotSize = 6,
+    dotColor = colors.palette.white,
+    pulseSize = 12,
+    pulseColor = colors.palette.white03,
+    containerStyle
+  } = props
 
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const activeScale = useSharedValue<number>(1, true)
 
-  const { dotSize = 6, dotColor = colors.palette.white, pulseSize = 12, pulseColor = colors.palette.white03, containerStyle } = props
-
-  const activeScaleValue = useRef(new Animated.Value(1)).current
-
-  useEffect(() => {
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(activeScaleValue, {
-          duration: 650,
-          toValue: pulseSize / dotSize,
-          useNativeDriver: true,
-        }),
-        Animated.timing(activeScaleValue, {
-          duration: 650,
-          toValue: 1,
-          useNativeDriver: true,
-        }),
-      ]),
-    )
-    animation.start()
-
-    return () => {
-      animation.stop()
-    }
-
-  }, [])
-
-  const animatedStyle = useMemo(() => {
+  const pulseStyle = useAnimatedStyle(() => {
+    const scale = activeScale.value
     return {
-      dot: {
-        height: dotSize,
-        width: dotSize,
-        backgroundColor: dotColor,
-        borderRadius: dotSize
-      },
-      pulse: {
-        position: 'absolute',
-        height: dotSize,
-        width: dotSize,
-        backgroundColor: pulseColor,
-        borderRadius: dotSize,
-        transform: [{ scale: activeScaleValue }]
-      }
+      position: 'absolute',
+      height: dotSize,
+      width: dotSize,
+      backgroundColor: pulseColor,
+      borderRadius: dotSize,
+      transform: [{ scale }]
     }
   }, [dotSize, dotColor])
 
+  const startAnimation = useRef((): void => {
+    const first = withTiming(pulseSize / dotSize, { duration: 650 })
+    const second = withTiming(1, { duration: 650 })
+    activeScale.value = withRepeat(withSequence(first, second), -1)
+  }).current
+
+  useEffect(() => {
+    startAnimation()
+    return (): void => {
+      cancelAnimation(activeScale)
+    }
+  }, [])
+
+  const dotStyle = useMemo((): ViewStyle => ({
+    height: dotSize,
+    width: dotSize,
+    backgroundColor: dotColor,
+    borderRadius: dotSize
+  }), [dotColor, dotSize])
+
   return (
     <View style={[styles.Container, containerStyle]}>
-      <View style={animatedStyle.dot} />
-      <Animated.View style={animatedStyle.pulse as any} />
+      <View style={dotStyle} />
+      <Reanimated.View style={pulseStyle} />
     </View>
   )
 }
 
-export const PulsatingDot = React.memo(Dot)
+export const PulsatingDot = memo(PulsatingDotComponent)

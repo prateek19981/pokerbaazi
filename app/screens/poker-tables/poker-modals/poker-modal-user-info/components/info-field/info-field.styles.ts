@@ -4,13 +4,13 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   RowAlignedText: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   CategoryText: {
-    color: colors.palette.grey9A,
+    color: colors.sideDrawerLabelColorV2,
     fontSize: 10,
     fontFamily: fonts.medium,
-    marginRight: 2,
-  } as TextStyle,
+    marginRight: 2
+  } as TextStyle
 })

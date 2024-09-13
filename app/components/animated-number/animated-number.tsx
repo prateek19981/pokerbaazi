@@ -1,53 +1,77 @@
-import React, { memo, useEffect, useRef } from 'react'
-import { View, Animated, TextStyle, ViewStyle } from 'react-native'
-
 import { useTheme } from '@theme'
+import React, { FC, memo, useCallback, useEffect, useRef } from 'react'
+import { Animated, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
+import Reanimated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { CustomText } from '../custom-native-components'
+import { CustomFastText } from '../custom-native-components'
 
 import { makeStyles } from './animated-number.styles'
+import AnimatedNode = Animated.AnimatedNode
 
 interface AnimatedNumberProps {
   value: number | string
   height?: number
   duration?: number
   animateOnLoad?: boolean
-  numberStyle?: TextStyle
-  decimalStyle?: TextStyle
+  numberStyle?: StyleProp<TextStyle>
+  decimalStyle?: StyleProp<TextStyle>
   containerStyle?: ViewStyle
   onAnimationFinished?: () => void
 }
 
-const numbers = Array(10).fill(0).map((_, i) => i)
+const numbers = Array(10)
+  .fill(0)
+  .map((_, i) => i)
 
-const NumberElement = ({ value, height, numberStyle, duration = 500, animateOnLoad = true, onAnimationFinished }) => {
+interface INumberElementProps {
+  value: number | string
+  height: number | 'auto' | `${number}%` | AnimatedNode
+  numberStyle: StyleProp<TextStyle>
+  duration?: number
+  animateOnLoad?: boolean
+  onAnimationFinished: (() => void) | null
+}
+
+const NumberElement: FC<INumberElementProps> = (props) => {
+  const { value, height, numberStyle, duration = 500, animateOnLoad = true, onAnimationFinished } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedValue = useRef(new Animated.Value(animateOnLoad ? 0 : +value)).current
+  const animatedValue = useSharedValue<number>(animateOnLoad ? 0 : +value, true)
 
-  const animatedStyle = useRef({
-    height,
-    transform: [{ translateY: Animated.multiply(animatedValue, -height) }]
-  }).current
+  const animatedStyle = useAnimatedStyle(() => {
+    const translateY = animatedValue.value * -height
+    return {
+      height,
+      transform: [{ translateY }]
+    }
+  }, [])
 
-  useEffect(() => {
-    Animated.timing(animatedValue, {
-      toValue: +value,
-      duration,
-      useNativeDriver: true
-    }).start(({ finished }) => finished && onAnimationFinished?.())
+  const startAnimation = useCallback((): void => {
+    animatedValue.value = withTiming(+value, { duration }, (finished) => {
+      if (finished && onAnimationFinished) {
+        runOnJS(onAnimationFinished)()
+      }
+    })
   }, [value])
 
+  useEffect(() => {
+    startAnimation()
+  }, [startAnimation])
+
   return (
-    <Animated.View style={animatedStyle}>
-      {numbers.map(number => <CustomText key={`${number}`} style={[styles.NumberText, numberStyle, { height }]}>{number}</CustomText>)}
-    </Animated.View>
+    <Reanimated.View style={animatedStyle}>
+      {numbers.map((number) => (
+        <CustomFastText key={`${number}`} style={[styles.NumberText, numberStyle, { height }]}>
+          {number}
+        </CustomFastText>
+      ))}
+    </Reanimated.View>
   )
 }
 
-const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
+const AnimatedNumberComponent: FC<AnimatedNumberProps> = (props) => {
   const { value, height, duration, animateOnLoad, containerStyle, numberStyle, decimalStyle, onAnimationFinished } = props
 
   const { colors, isDark } = useTheme()
@@ -59,12 +83,14 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
 
   const finalHeight = height || containerStyle?.height || 50
 
-  const onNumberUpdated = onAnimationFinished ? () => {
-    if (!animationEventSent.current) {
-      animationEventSent.current = true
-      onAnimationFinished?.()
+  const onNumberUpdated = onAnimationFinished
+    ? (): void => {
+      if (!animationEventSent.current) {
+        animationEventSent.current = true
+        onAnimationFinished?.()
+      }
     }
-  } : null
+    : null
 
   useEffect(() => {
     animationEventSent.current = false
@@ -72,16 +98,31 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
 
   return (
     <View style={[styles.Container, containerStyle, { height: finalHeight }]}>
-      {
-        valuesArray.map((item, index) => {
-          if ((/[0-9]/).test(item)) {
-            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} animateOnLoad={animateOnLoad} onAnimationFinished={onNumberUpdated}/>)
-          } else {
-            const isCommaOrDecimal = [',', '.'].includes(item)
-            return <CustomText key={`${index}`} style={[isCommaOrDecimal ? decimalStyle || styles.DecimalCommaText : styles.NumberText, numberStyle]}>{item}</CustomText>
-          }
-        })
-      }
+      {valuesArray.map((item, index) => {
+        if (/[0-9]/.test(item)) {
+          return (
+            <NumberElement
+              key={`${index}`}
+              value={item}
+              height={finalHeight}
+              numberStyle={numberStyle}
+              duration={duration}
+              animateOnLoad={animateOnLoad}
+              onAnimationFinished={onNumberUpdated}
+            />
+          )
+        } else {
+          const isCommaOrDecimal = [',', '.'].includes(item)
+          return (
+            <CustomFastText
+              key={`${index}`}
+              style={[isCommaOrDecimal ? decimalStyle || styles.DecimalCommaText : styles.NumberText, numberStyle]}
+            >
+              {item}
+            </CustomFastText>
+          )
+        }
+      })}
     </View>
   )
 }

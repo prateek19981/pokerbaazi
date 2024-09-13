@@ -42,7 +42,7 @@ export const Emojis = {
   Emoji44: { uri: 'emoji_lottie_44.lottie' },
   Emoji45: { uri: 'emoji_lottie_45.lottie' },
   Emoji46: { uri: 'emoji_lottie_46.lottie' },
-  Emoji47: { uri: 'emoji_lottie_47.lottie' },
+  Emoji47: { uri: 'emoji_lottie_47.lottie' }
 }
 
 export const Throwables = {
@@ -65,7 +65,7 @@ export const Throwables = {
   Emoji116: { uri: 'emoji_lottie_116.lottie' },
 
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
-  Emoji201: { uri: 'emoji_lottie_201.lottie' },
+  Emoji201: { uri: 'emoji_lottie_201.lottie' }
 
 }
 
@@ -79,7 +79,7 @@ export const SplashLotties = {
 }
 
 export const LeaderboardLotties = {
-  LeaderboardPrizePool: { uri: 'prize_pool.lottie' },
+  LeaderboardPrizePool: { uri: 'prize_pool.lottie' }
 }
 
 export const Lotties = {
@@ -194,8 +194,8 @@ export const Lotties = {
 
   /** IPM */
   IPMBottomSheet: { uri: 'ipm_bottom_sheet.lottie' },
+
+  LoaderV2Blue: require('./json/loader-v2-blue.json')
 }
 
-export const getEmojiSource = (lottieId: number, required = false) => (
-  Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
-)
+export const getEmojiSource = (lottieId: number, required = false) => Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)

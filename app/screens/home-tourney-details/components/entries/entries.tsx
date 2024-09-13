@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { observer } from 'mobx-react-lite'
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
@@ -8,6 +8,7 @@ import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchIn
 import { useStores } from '@models'
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
+import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
 import { makeStyles } from './entries.styles'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
@@ -20,21 +21,21 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 export interface EntriesScreenProps {
   tourney: TourneyType
   openTable: FunctionType
-  tourneyDetails: any
+  tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
 }
 
 export interface PlayerEntries{
-  bountyAmount: number,
-  rank: number,
-  status: number,
-  userId: number,
-  userName: string,
+  bountyAmount: number
+  rank: number
+  status: number
+  userId: number
+  userName: string
   walletAmount: number
 }
 type PlayerEntriesList = PlayerEntries[] | []
 
-export const Entries = observer((props:EntriesScreenProps) => {
+export const Entries: FC<EntriesScreenProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -89,12 +90,12 @@ export const Entries = observer((props:EntriesScreenProps) => {
   const currentUser = playerEntriesList?.find((item: { userId: string }) => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
 
-  const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList?.filter((item:PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase())) || []
+  const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList?.filter((item: PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase())) || []
   const isPlayerEntriesListEmpty = playerEntriesList.length === 0
   const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
   const isSearchTappedOnce = useRef(false)
 
-  const onSearchFilter = (text:string) => {
+  const onSearchFilter = (text: string) => {
     const trimmedText = text.trim()
     setSearchInput(trimmedText)
   }
@@ -104,7 +105,7 @@ export const Entries = observer((props:EntriesScreenProps) => {
       isSearchTappedOnce.current = true
       trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH, store.AuthStore, {
         tournamentId: tourney?.tourneyId || '',
-        tournamentName: tourney?.tourneyName || '',
+        tournamentName: tourney?.tourneyName || ''
       })
     }
     return false
@@ -114,12 +115,12 @@ export const Entries = observer((props:EntriesScreenProps) => {
     if (tourney?.lobbyId === LOBBY_TYPE.SNG || isPlayerEntriesListEmpty) return null
     return (
       <View testID={'tournament-player-search'} >
-        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate(`tourney.searchPlaceholderEntries`)} eventOnSearchTap={onSearchTapped} />
+        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate('tourney.searchPlaceholderEntries')} eventOnSearchTap={onSearchTapped} />
       </View>
     )
   }, [isDark, isPlayerEntriesListEmpty])
 
-  const openCareerProfile = (userId: string | number, userName: string) => {
+  const openCareerProfile = (userId: string | number, userName: string): void => {
     navigation.navigate('DrawerMyCareer', { userId, userName })
   }
 
@@ -156,52 +157,50 @@ export const Entries = observer((props:EntriesScreenProps) => {
     )
   }, [currentUser, showPrize, status, prizeList, bigBlind, store.PokerTables.isStackInBBTourney])
 
-  const RenderFooter = useCallback(() => {
-    return renderItem({ item: { ...currentUser, isFooter: true } })
-  }, [currentUser])
+  const RenderFooter = useCallback(() => renderItem({ item: { ...currentUser, isFooter: true } }), [currentUser])
 
   const emptyFilteredListProps = {
     detail: 'No player found',
-    lottieSource: images['image_no_user'],
+    lottieSource: images.image_no_user,
     style: styles.NoPlayerImageStyle
   }
 
   const emptyPlayerListProps = {
     detail: 'No participants yet',
-    lottieSource: images['image_no_results'],
+    lottieSource: images.image_no_results
   }
 
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
   }).current
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <>
-        <ListHeader contents={contents} />
-        <View style={styles.HeaderContainer}>
-          <View style={styles.HeaderFirstItemOfRow}>
-            <CustomFastText style={styles.TextCaption}>Rank</CustomFastText>
-          </View>
+  const HeaderComponent = useMemo(() => (
+    <>
+      <ListHeader contents={contents} />
+      <View style={styles.HeaderContainer}>
+        <View style={styles.HeaderFirstItemOfRow}>
+          <CustomFastText style={styles.TextCaption}>Rank</CustomFastText>
+        </View>
 
-          <View style={styles.HeaderSecondItemOfRow}>
-            <CustomFastText style={styles.TextCaption}>Username</CustomFastText>
-          </View>
+        <View style={styles.HeaderSecondItemOfRow}>
+          <CustomFastText style={styles.TextCaption}>Username</CustomFastText>
+        </View>
 
-          {status === TOURNEY_LIST_STATUS.FINISHED ? (
+        {status === TOURNEY_LIST_STATUS.FINISHED
+          ? (
             <View style={styles.HeaderThirdItemOfRowFinished}>
               <CustomFastText style={styles.TextCaption}>Prize</CustomFastText>
             </View>
-            ) : (
+          )
+          : (
             <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
               <CustomFastText style={styles.TextCaption}>Stack in BB</CustomFastText>
               <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
             </CustomTouchableOpacity>
           )}
-        </View>
-      </>
-    )
-  }, [contents, store.PokerTables.isStackInBBTourney, status])
+      </View>
+    </>
+  ), [contents, store.PokerTables.isStackInBBTourney, status])
 
   return (
     <View style={styles.Container}>
@@ -223,8 +222,8 @@ export const Entries = observer((props:EntriesScreenProps) => {
                     actionText={''}
                     isLottie={false}
                     isImage={true}
-                    />
-                  </View>
+                  />
+                </View>
               )}
               contentContainerStyle={styles.FlatListContentContainer}
             />

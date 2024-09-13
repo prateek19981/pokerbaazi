@@ -1,4 +1,5 @@
 import { getSource } from '@baazi-games/rn-utils-images'
+import { CustomImageSource } from '@components'
 
 export const AllImages = [
   'image_cash_games_buyIn_icon',
@@ -58,6 +59,7 @@ export const AllImages = [
   'bbc_given_bg',
   'bbc_received_bg',
   'bbc_circular_bg',
+  'bbc_showdown_bg',
 
   'speedometer_needle',
   'down_triangle_filled',
@@ -70,12 +72,18 @@ export const AllImages = [
   'fox_calm_greyscale',
   'fox_crying_greyscale',
   'shark_angry_greyscale',
+  'stats_graph_filled_green',
+  'top_score_yellow',
+  'history_yellow',
   'play_white_outline',
   'info_white_outline',
   'gift_white_outline',
   'hand_history_white_outline',
   'cancel_blue_solid',
   'verified_green',
+  'lb_rank_1',
+  'lb_rank_2',
+  'lb_rank_3',
 
   // Splash the pot
   'splash_icon',
@@ -159,6 +167,20 @@ export const AllImages = [
   'login_infographic_right',
   'mobile_otp_infographic',
 
+  // Game Career
+  'game_career_winners_banner',
+  'game_career_banner',
+  'skill_score_versus_icon',
+  'skill_card_bg',
+  'skill_card_stats_bg',
+  'you_tag_blue',
+  'skill_card_stats_item_bg_single',
+  'skill_card_stats_item_bg_multi',
+  'skill_card_user_bg',
+  'skill_card_versus_icon',
+  'skill_score_label_multi_bg',
+  'skill_score_label_single_bg',
+
   'pineapple',
   'ofp_reward_block',
   'arrow_send',
@@ -211,6 +233,11 @@ export const AllImages = [
   'heart_empty_dark',
   'heart_selected',
   'heart_empty',
+  'image_first_rank',
+  'image_second_rank',
+  'image_third_rank',
+  'instant_withdraw_rounded_background',
+  'pineapple_blue',
 
   'image_kyc_shield',
   'image_kyc_flash',
@@ -276,12 +303,20 @@ export const AllImages = [
   'coins_two_background',
   'coins_two_without_background',
   'trophy_star_background',
-  'podium_star'
+  'podium_star',
+  'share_blue',
+  'download_blue',
+
+  //icons
+  'money_bag_green_icon_24px',
+  'money_coins_green_yellow_icon_24px',
+  'table_green_icon_24px',
+  'trophy_yellow_icon_24px'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
-const getImageResource = (key: ImageType) => {
+const getImageResource = (key: ImageType): { uri: string } | null  => {
   switch (key) {
     case 'bbc_very_cold': return getSource(require('./bbc/run-meter-very-cold.webp'))
     case 'bbc_cold': return getSource(require('./bbc/run-meter-cold.webp'))
@@ -291,6 +326,7 @@ const getImageResource = (key: ImageType) => {
     case 'bbc_given_bg': return getSource(require('./bbc/bbc-given-bg.webp'))
     case 'bbc_received_bg': return getSource(require('./bbc/bbc-received-bg.webp'))
     case 'bbc_circular_bg': return getSource(require('./bbc/bbc-circular-bg.webp'))
+    case 'bbc_showdown_bg': return getSource(require('./bbc/bbc-showdown-bg.webp'))
     case 'down_triangle_filled': return getSource(require('./others/down-triangle-filled.webp'))
     case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
     case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
@@ -303,6 +339,12 @@ const getImageResource = (key: ImageType) => {
     case 'fox_calm_greyscale': return getSource(require('./others/fox-calm-greyscale.webp'))
     case 'fox_crying_greyscale': return getSource(require('./others/fox-crying-greyscale.webp'))
     case 'shark_angry_greyscale': return getSource(require('./others/shark-angry-greyscale.webp'))
+    case 'stats_graph_filled_green': return getSource(require('./others/stats-graph-green-filled.webp'))
+    case 'top_score_yellow': return getSource(require('./others/top-score-yellow.webp'))
+    case 'history_yellow': return getSource(require('./others/history-yellow.webp'))
+    case 'lb_rank_1': return getSource(require('./others/lb-rank-1.webp'))
+    case 'lb_rank_2': return getSource(require('./others/lb-rank-2.webp'))
+    case 'lb_rank_3': return getSource(require('./others/lb-rank-3.webp'))
     case 'play_white_outline': return getSource(require('./others/play-white-outline.webp'))
     case 'info_white_outline': return getSource(require('./others/info-white-outline.webp'))
     case 'gift_white_outline': return getSource(require('./others/gift-white-outline.webp'))
@@ -435,6 +477,19 @@ const getImageResource = (key: ImageType) => {
     case 'casino_chip': return getSource(require('./ftd-bonus-details/casino-chip.webp'))
     case 'image_gift_card': return getSource(require('./wallet/gift-card.webp'))
 
+    case 'game_career_banner': return getSource(require('./game-career/game-career-banner.webp'))
+    case 'game_career_winners_banner': return getSource(require('./game-career/game-career-winners-banner.webp'))
+    case 'skill_score_versus_icon': return getSource(require('./game-career/skill-score-versus-icon.webp'))
+    case 'skill_card_bg':  return getSource(require('./game-career/skill-card-bg.webp'))
+    case 'skill_card_stats_bg':  return getSource(require('./game-career/skill-card-stats-bg.webp'))
+    case 'you_tag_blue':  return getSource(require('./common/you-tag-blue.webp'))
+    case 'skill_card_stats_item_bg_single':  return getSource(require('./game-career/skill-card-stats-item-bg-single.webp'))
+    case 'skill_card_stats_item_bg_multi':  return getSource(require('./game-career/skill-card-stats-item-bg-multi.webp'))
+    case 'skill_card_user_bg':  return getSource(require('./game-career/skill-card-user-bg.webp'))
+    case 'skill_card_versus_icon':  return getSource(require('./game-career/skill-card-versus-icon.webp'))
+    case 'skill_score_label_multi_bg':  return getSource(require('./game-career/skill-score-label-multi-bg.webp'))
+    case 'skill_score_label_single_bg':  return getSource(require('./game-career/skill-score-label-single-bg.webp'))
+
     case 'instant_withdraw_background': return getSource(require('./others/instant-withdraw-background.webp'))
     case 'deposit_code_background': return getSource(require('./others/deposit-code-background.webp'))
     case 'deposit_timer_background': return getSource(require('./others/deposit-timer-background.webp'))
@@ -540,7 +595,7 @@ const getImageResource = (key: ImageType) => {
     case 'text_congratulations': return getSource(require('./leaderboard/text-congratulations.webp'))
     case 'avatar_ring_rank_1': return getSource(require('./common/avatar-ring-rank-1.webp'))
 
-    case 'rupee_coin_round_gradient': return getSource(require('./common/rupee-coin-round_gradient.webp'))
+    case 'rupee_coin_round_gradient': return getSource(require('./common/rupee-coin-round-gradient.webp'))
     case 'notes_three': return getSource(require('./common/notes-three.webp'))
     case 'left_quotes': return getSource(require('./common/left-quotes.webp'))
     case 'cross_white_grey': return getSource(require('./common/cross-white-grey.webp'))
@@ -548,8 +603,16 @@ const getImageResource = (key: ImageType) => {
     case 'coins_two_without_background': return getSource(require('./common/coins-two-without-background.webp'))
     case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
     case 'podium_star': return getSource(require('./common/podium-star.webp'))
+    case 'share_blue': return getSource(require('./common/share-blue.webp'))
+    case 'download_blue': return getSource(require('./common/download-blue.webp'))
     case 'image_bonus_kyc': return getSource(require('./kyc/bonus-kyc.webp'))
     case 'image_bonus_cash': return getSource(require('./kyc/bonus-cash.webp'))
+
+    // icons
+    case 'money_bag_green_icon_24px': return getSource(require('./icons/money-bag-green-icon-24px.webp'))
+    case 'money_coins_green_yellow_icon_24px': return getSource(require('./icons/money-coins-green-yellow-icon-24px.webp'))
+    case 'table_green_icon_24px': return getSource(require('./icons/table-green-icon-24px.webp'))
+    case 'trophy_yellow_icon_24px': return getSource(require('./icons/trophy-yellow-icon-24px.webp'))
 
     default: return null
   }
@@ -557,7 +620,7 @@ const getImageResource = (key: ImageType) => {
 
 const ImageMap = {}
 
-export const getImage = (key: ImageType) => {
+export const getImage = (key: ImageType): CustomImageSource => {
   if (!ImageMap[key]) {
     ImageMap[key] = getImageResource(key)
   }

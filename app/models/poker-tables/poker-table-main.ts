@@ -265,16 +265,16 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return null
   }),
 
-  exitTable: flow(function *(openTable: any = null, quitTable = true) {
+  exitTable: (openTable: any = null, quitTable = true) => {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
     if (openTable) {
-      if (quitTable) yield openTable.exit()
+      if (quitTable) openTable.exit()
       openTable.setWillDestroy(true)
       detach(openTable)
     }
     return null
-  }),
+  },
 
   removeTable: function (openTable: PokerTableType | null): void {
     if (openTable) {
@@ -290,17 +290,17 @@ const pokerTableMainActions = (self: ObjectType) => ({
     })
   },
 
-  exitAllTables: flow(function *(quitTable = false) {
+  exitAllTables: (quitTable = false) => {
     if (self.openTables.length) {
       self.setActiveTable(null)
       if (quitTable) {
-        yield Promise.all(self.openTables.map((table: PokerTableType) => table.exit()))
+        self.openTables.map((table: PokerTableType) => table.exit())
       }
       self.openTables.forEach((table: PokerTableType) => detach(table))
       self.openTables.forEach((table: PokerTableType) => table.setWillDestroy(true))
     }
     return null
-  }),
+  },
 
   getNextActiveTable: (currentlyActiveTable: PokerTableType) => {
     if (self.openTables.length === 1) {
@@ -504,7 +504,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
     }
 
     return { deskType, backgroundType }
-  },
+  }
 })
 
 const pokerTableMainProps = {
@@ -712,7 +712,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
     self.recentlyPlayedCashGames.unshift({ gameType: fantasyGroupId, smallBlind: pointValue, bigBlind: pointValue, lobbyId })
   },
-  setSelectedEmojiSectionId: (selectedId: number) => {
+  setSelectedEmojiSectionId: (selectedId: string) => {
     if (self.selectedEmojiSectionId !== selectedId) {
       self.selectedEmojiSectionId = selectedId
     }
@@ -943,4 +943,4 @@ export const PokerTableMainModel = types
   .actions(pokerTableSettingsActions)
   .actions(newServerTableMainActions)
 
-export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}
+export type PokerTableMain = Instance<typeof PokerTableMainModel>

@@ -32,19 +32,14 @@ export const pokerTableColors = {
   noteSeparatorColor: palette.grey08,
 
   // New Modal Colors
-  modalBackgroundColorV2: palette.black181F,
-  modalBorderColorV2: palette.transparent,
-  modalHeaderBackgroundColorV2: palette.black181F,
-  modalHeaderTextColorV2: palette.greyF2,
-  modalContentBackgroundColorV2: palette.black212A,
-  modalListHeaderBackgroundColorV2: palette.black181C,
-  modalListSeparatorColorV2: palette.white008,
-  modalListBorderColorV2: palette.white004,
-  modalContentTextColorV2: palette.greyBDB,
-  modalContentAlternateTextColorV2: palette.greyF2,
-  modalSeparatorColorV2: palette.whiteT08,
-  modalContentHighlightBackgroundColorV2: palette.black1B,
-  modalContentHighlightBorderColorV2: palette.blue100,
+  sideDrawerHeaderTextColorV2: palette.greyF2,
   sideDrawerHeaderBackgroundColorV2: palette.black252,
+  sideDrawerHeaderDarkBackgroundColorV2: palette.black61B,
   sideDrawerBackgroundColorV2: palette.black0E1,
+  sideDrawerContentBackgroundColorV2: palette.blueE2C,
+  sideDrawerSeparatorColorV2: palette.grey384,
+  sideDrawerLabelColorV2: palette.greyA6A,
+  sideDrawerSecondaryContentTextColorV2: palette.greyBDB,
+  sideDrawerContentHighlightBackgroundColorV2: palette.black1B,
+  sideDrawerContentHighlightBorderColorV2: palette.blue100
 }

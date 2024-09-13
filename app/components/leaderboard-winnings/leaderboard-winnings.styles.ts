@@ -4,18 +4,18 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const styles = StyleSheet.create({
   Container: {
     overflow: 'hidden',
-    marginLeft: 8,
+    marginLeft: 8
   } as ViewStyle,
 
   TitleContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   Title: {
     fontSize: 12,
     fontWeight: '500',
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   ArrowContainer: {
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: colors.palette.blue836,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   InnerContainer: {
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 0.5,
     borderColor: colors.palette.blue02F,
-    backgroundColor: colors.palette.blueE2C,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   TopContainer: {
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   StakesText: {
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginLeft: 4,
     flex: 1,
-    textTransform: 'uppercase',
+    textTransform: 'uppercase'
   } as TextStyle,
 
   FlexRow: {
@@ -65,25 +65,25 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.red4C33,
     padding: 4,
-    borderRadius: 4,
+    borderRadius: 4
   } as ViewStyle,
 
   EndsInText: {
     fontSize: 9,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    marginLeft: 5,
+    marginLeft: 5
   } as TextStyle,
 
   EndInTimeText: {
     fontSize: 9,
     fontFamily: fonts.bold,
-    color: colors.palette.red4C,
+    color: colors.palette.red4C
   } as TextStyle,
 
   MiddleContainer: {
     backgroundColor: colors.palette.blue836,
-    borderRadius: 12,
+    borderRadius: 12
   } as ViewStyle,
 
   PrizeContainer1: {
@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingTop: 12,
-    paddingBottom: 19,
+    paddingBottom: 19
   } as ViewStyle,
 
   IconContainer: {
@@ -106,19 +106,19 @@ export const styles = StyleSheet.create({
 
   Icon: {
     width: '100%',
-    height: '100%',
+    height: '100%'
   } as ImageStyle,
 
   PrizeText: {
     fontSize: 10,
     fontFamily: fonts.semibold,
-    color: colors.palette.greyBA1,
+    color: colors.palette.greyBA1
   } as TextStyle,
 
   PrizeValue: {
     fontSize: 14,
     fontFamily: fonts.semibold,
-    color: colors.palette.yellow366,
+    color: colors.palette.yellow366
   } as TextStyle,
 
   PrizeContainer: {
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
   PaidContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   RankContainer: {
@@ -146,30 +146,30 @@ export const styles = StyleSheet.create({
 
   RankTextContainer: {
     width: 30,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   UsernameContainer: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   CoinContainer: {
     width: 70,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   RankText: {
     fontSize: 12,
     fontWeight: '400',
     color: colors.palette.greyF2,
-    flex: 1,
+    flex: 1
   } as TextStyle,
 
   WinText: {
     fontSize: 12,
     fontWeight: '400',
     color: colors.palette.green2CB
-  } as TextStyle,
+  } as TextStyle
 
 })

@@ -1,7 +1,7 @@
 import { GAME_LIST_TYPE, STAKE_GROUPS } from '@constants'
 import { GameState } from '@services'
 
-export const getGameListType = (gameState: GameState) => {
+export const getGameListType = (gameState?: GameState): GAME_LIST_TYPE => {
   if (gameState) {
     if (gameState?.isAllInFold) return GAME_LIST_TYPE.All_IN_OR_FOLD
     else if (gameState?.isPracticeGame) return GAME_LIST_TYPE.PRACTICE_GAME

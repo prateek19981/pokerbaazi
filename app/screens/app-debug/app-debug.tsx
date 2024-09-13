@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { JSX, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
@@ -15,6 +15,22 @@ import { translate } from '@translate'
 
 import { AppTheme } from '../../models/app-static-config'
 import { makeStyles } from './app-debug.styles'
+
+enum DebugMenuItem {
+  TOGGLE = 'TOGGLE',
+  TEXT = 'TEXT',
+  CUSTOM = 'CUSTOM',
+  NAVIGATION = 'NAVIGATION',
+}
+
+enum DebugTabsType {
+  TOGGLE = 'TOGGLE',
+  SEGMENT = 'SEGMENT',
+  NAVIGATION = 'NAVIGATION',
+  CUSTOM = 'CUSTOM',
+  GAME_TABLE = 'GAME_TABLE',
+  QA_ENV = 'QA_ENV'
+}
 
 enum ResetCountType {
   SESSION = 'app-session-count',
@@ -32,7 +48,7 @@ enum ResetCountType {
   OFP_REWARD_VIEW = 'ofp-reward-count',
   WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
   STP_INFO_SHEET = 'splash-popup-count',
-  EQUITY_OUTS = 'equity-outs-tooltip-count',
+  USER_INFO_TOUR_CAREER_CT = 'user-info-tour-career-count',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -50,7 +66,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
   ResetCountType.WITHDRAW_NOTE_VIEW,
-  ResetCountType.EQUITY_OUTS
+  ResetCountType.USER_INFO_TOUR_CAREER_CT
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -62,6 +78,10 @@ interface MenuItem extends DeeplinkNavigationDataType {
   value?: boolean
 }
 
+interface IResetContentProps {
+  type?: ResetCountType | string
+}
+
 export const AppDebug = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -70,7 +90,7 @@ export const AppDebug = observer(() => {
 
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
-  const [activeTab, setActiveTab] = useState('toggle')
+  const [activeTab, setActiveTab] = useState(DebugTabsType.TOGGLE)
   const [nativeData, setNativeData] = useState<ObjectType | null>(null)
 
   const appSessionCountRef = useRef(null)
@@ -106,7 +126,7 @@ export const AppDebug = observer(() => {
     store.AuthStore.setTutorialShow(!store.AuthStore.tutorialShow)
   }
 
-  const handleResetAsyncStorage = useRef(async () => {
+  const handleResetAsyncStorage = useRef(async (): Promise<void> => {
     try {
       await Storage.clear()
     } catch (err) {
@@ -114,7 +134,7 @@ export const AppDebug = observer(() => {
     }
   }).current
 
-  const openTutorial = useRef(() => {
+  const openTutorial = useRef((): void => {
     if (store.PokerTables.openTables.length < 1) {
       store.DebuggerStore.setShowDebugModal(false)
       navigation.navigate('TutorialStartScreen')
@@ -186,205 +206,212 @@ export const AppDebug = observer(() => {
 
   const toggleItems = [
     {
+      key: 'userId',
+      type: DebugMenuItem.TEXT,
+      title: 'User Info',
+      onPress: store.DebuggerStore.toggleStorybookEnabled,
+      value: `${store.AuthStore.userId} - ${store.AuthStore.userNickname}`
+    },
+    {
       key: 'storybook',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Storybooks',
       onPress: store.DebuggerStore.toggleStorybookEnabled,
       value: storyBookEnabled
     },
     {
       key: 'game-table-debug',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Debug Game Table',
       onPress: store.DebuggerStore.toggleGameTableDebugEnabled,
       value: gameTableDebugEnabled
     },
     {
       key: 'resource-usage',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Resource Usage',
       onPress: store.DebuggerStore.toggleShowResourceUsageModal,
       value: showResourceUsageModal
     },
     {
       key: 'debug-button',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Debug Button',
       onPress: store.DebuggerStore.toggleDebugButton,
       value: showDebugButton
     },
     {
       key: 'debug-info',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Show Debug Info',
       onPress: store.DebuggerStore.toggleDebugInfo,
       value: showDebugInfo
     },
     {
       key: 'app-logs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'App Logs',
       onPress: store.DebuggerStore.toggleLogsEnabled,
       value: logsEnabled
     },
     {
       key: 'network-logs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Network Logs',
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
     },
     {
       key: ResetCountType.SESSION,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'App Session Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.STP_INFO_SHEET,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Splash The Pot Sheet',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.RABBIT_TAP,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Rabbit Tap Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.PF_ET,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Preflop Extra Timer Tooltip',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.PF_ET_SHEET,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Preflop Extra Timer Sheet',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.CHIPS_INFO,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset Chips Offload Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_GT,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP GameType Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_EF,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP EnterFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_RF,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP ReFantasy Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_AP,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP AutoPlace Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_TIP_CT,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP Card Tracker',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: ResetCountType.OFP_REWARD_VIEW,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset OFPReward count',
       onPress: resetOFPViewCount,
       value: false
     },
     {
       key: ResetCountType.WITHDRAW_NOTE_VIEW,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Reset Withdraw Note Count',
       onPress: resetWithdrawViewCount,
       value: isM0M3User
     },
 
     {
-      key: ResetCountType.EQUITY_OUTS,
-      type: 'toggle',
-      title: 'Reset Outs Tooltip Count',
+      key: ResetCountType.USER_INFO_TOUR_CAREER_CT,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Career Tip Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
     {
       key: 'enable-biometrics-on-login',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleBiometrics,
       value: biometricsConfig.enabled
     },
     {
       key: 'force-biometrics-on-login',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Force Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleForceBiometrics,
       value: biometricsConfig.force
     },
     {
       key: 'show-interactive-tutorial',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Show Tutorial Welcome Screen',
       onPress: onPressWelcomeScreenShow,
       value: store.AuthStore.tutorialShow
     },
     {
       key: 'enable-interactive-tutorial',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tutorial',
       onPress: store.AppStaticConfigStore.toggleEnableTutorial,
       value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
     },
     {
       key: 'enable-private-games-v2',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable NGE Private Tables',
       onPress: store.AppStaticConfigStore.togglePrivateGames,
       value: store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled
     },
     {
       key: 'enable-light-theme',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Light Theme',
       onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.LIGHT),
       value: store.AppStaticConfigStore.appTheme === AppTheme.LIGHT
     },
     {
       key: 'enable-dark-theme',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Dark Theme',
       onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.DARK),
       value: store.AppStaticConfigStore.appTheme === AppTheme.DARK
     },
     {
       key: 'enable-system-theme',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable System Theme',
       onPress: (): void => store.AppStaticConfigStore.setAppTheme(AppTheme.DEFAULT),
       value: store.AppStaticConfigStore.appTheme === AppTheme.DEFAULT
@@ -394,81 +421,81 @@ export const AppDebug = observer(() => {
   const navigationItems = [
     {
       key: 'raise-a-bug',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Raise a Bug Feature',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'RaiseABug' }
     },
     {
       key: 'storybooks',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Storybooks',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'Storybook' }
     },
     {
       key: 'ofc',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'OFP',
       redirectionType: REDIRECTION_TYPE.GAMELISTING,
       redirectionParams: { gameType: 'OFC' }
     },
     {
       key: 'poker-rush',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Poker Rush',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerPuzzle' }
     },
     {
       key: 'network-logs',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Network Logs',
       onPress: handleOpenNetworkLogs
     },
     {
       key: 'fantasy-cricket',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Fantasy Cricket',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'FantasyGameView' }
     },
     {
       key: 'poker-school-introduction',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Poker School Introduction',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
     },
     {
       key: 'interactive-tutorial',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Interactive Tutorial',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       onPress: openTutorial
     },
     {
       key: 'open-floating-player',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Open Floating Player',
       onPress: onOpenVideoPlayerPress
     },
     {
       key: 'dial-pad',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Dial Pad',
       redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
     },
     {
       key: 'share-logs',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Share Logs',
       onPress: onShareLogsPress
     },
     {
       key: 'delete-logs',
-      type: 'navigation',
+      type: DebugMenuItem.NAVIGATION,
       title: 'Delete Logs',
       onPress: onDeleteLogsPress
     }
@@ -477,14 +504,14 @@ export const AppDebug = observer(() => {
   const segmentItems = useMemo(() => {
     const segmentsItemsData = [{
       key: `${userConfigSegment}`,
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: `User Segment Key - ${userConfigSegment}`,
       subTitle: '',
       onPress: store.AppConfigStore.fetchAllSegments
     },
     {
       key: `native-data-${nativeData?.segmentKey}`,
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: `Native Segment: ${nativeData ? JSON.stringify(nativeData) : 'NOT FOUND'} `,
       subTitle: '',
       onPress: getNativeDisplayData
@@ -495,7 +522,7 @@ export const AppDebug = observer(() => {
       const updatedSegmentKey = segmentKey.includes('v3/') ? segmentKey.replace('v3/', '') : segmentKey
       segmentsItemsData.push({
         key: `${segment.segmentKey}-${index}`,
-        type: 'custom',
+        type: DebugMenuItem.CUSTOM,
         title: segment.segmentName,
         subTitle: segment.segmentKey,
         onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey)
@@ -514,25 +541,25 @@ export const AppDebug = observer(() => {
   const customItems = [
     {
       key: 'change-app-icon',
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: 'Change App Icon',
       onPress: onChangeIconPress
     },
     {
       key: 'clear-async-storage',
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
     },
     {
       key: 'notification permission',
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: 'Check Notification Permission',
       onPress: handleNotificationPermission
     },
     {
       key: 'reset notification subs',
-      type: 'custom',
+      type: DebugMenuItem.CUSTOM,
       title: 'reset notification subs',
       onPress: handleResetNotificationSubs
     }
@@ -541,7 +568,7 @@ export const AppDebug = observer(() => {
   const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item: { key: string }) => ({
     ...item,
     onPress: changeNgeEnv,
-    type: 'toggle',
+    type: DebugMenuItem.TOGGLE,
     value: item.key === ngeSelectedEnvConfig.env
   }))
 
@@ -549,49 +576,49 @@ export const AppDebug = observer(() => {
     if (!gameTableDebugEnabled) return []
     const items = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
       key,
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, ' $1').slice(1),
       value: store.AppStaticConfigStore.gameTableComponentsConfig[key],
       onPress: (): void => store.AppStaticConfigStore.toggleGameTableComponents(key)
     }))
     items.push({
       key: 'enable-animated-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Animated',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
+      onPress: (): void => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
       value: selectedTabsType === TABS_TYPE.ANIMATED
     },
     {
       key: 'enable-animated-ref-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Animated Ref',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
       value: selectedTabsType === TABS_TYPE.ANIMATED_REF
     },
     {
       key: 'enable-reanimated-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Reanimated',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
       value: selectedTabsType === TABS_TYPE.REANIMATED
     },
     {
       key: 'enable-reanimated-gesture-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Reanimated Gesture',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
     {
       key: 'enable-default-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Default Tab View',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.DEFAULT),
       value: selectedTabsType === TABS_TYPE.DEFAULT
     },
     {
       key: 'enable-material-tabs',
-      type: 'toggle',
+      type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Material Tab View',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.MATERIAL),
       value: selectedTabsType === TABS_TYPE.MATERIAL
@@ -601,22 +628,22 @@ export const AppDebug = observer(() => {
   }, [gameTableComponentsConfig, gameTableDebugEnabled, selectedTabsType])
 
   const tabs = [
-    { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
-    { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
-    { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
-    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' }
+    { key: DebugTabsType.TOGGLE, title: 'Toggle', selected: activeTab === DebugTabsType.TOGGLE },
+    { key: DebugTabsType.NAVIGATION, title: 'Navigation', selected: activeTab === DebugTabsType.NAVIGATION },
+    { key: DebugTabsType.SEGMENT, title: 'Segments', selected: activeTab === DebugTabsType.SEGMENT },
+    { key: DebugTabsType.CUSTOM, title: 'Custom', selected: activeTab === DebugTabsType.CUSTOM }
   ]
 
-  gameTableDebugEnabled && tabs.push({ key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' })
-  Device.isTest && tabs.push({ key: 'qaEnv', title: 'QA Env', selected: activeTab === 'qaEnv' })
+  gameTableDebugEnabled && tabs.push({ key: DebugTabsType.GAME_TABLE, title: 'Game Table', selected: activeTab === DebugTabsType.GAME_TABLE })
+  Device.isTest && tabs.push({ key: DebugTabsType.QA_ENV, title: 'QA Env', selected: activeTab === DebugTabsType.QA_ENV })
 
   const menuItems = {
-    toggle: toggleItems,
-    navigation: navigationItems,
-    gameTable: gameTableComponents,
-    segment: segmentItems,
-    custom: customItems,
-    ...(Device.isTest && { qaEnv: ngeEnvItems })
+    [DebugTabsType.TOGGLE]: toggleItems,
+    [DebugTabsType.NAVIGATION]: navigationItems,
+    [DebugTabsType.SEGMENT]: segmentItems,
+    [DebugTabsType.CUSTOM]: customItems,
+    [DebugTabsType.GAME_TABLE]: gameTableComponents,
+    [DebugTabsType.QA_ENV]: ngeEnvItems
   }
 
   const handleValueChange = (text: string): void => {
@@ -653,7 +680,7 @@ export const AppDebug = observer(() => {
   }
 
   useEffect((): void => {
-    if (activeTab === 'segment') {
+    if (activeTab === DebugTabsType.SEGMENT) {
       getNativeDisplayData()
       store.AppConfigStore.fetchAllSegments()
     }
@@ -675,9 +702,9 @@ export const AppDebug = observer(() => {
     store?.PokerTables?.resetSplashThePotInfoSheetCount()
   }
 
-  const ResetContent = ({ type }): JSX.Element => {
+  const ResetContent: FC<IResetContentProps> = (props) => {
     let onPress: FunctionType | null = null
-    switch (type) {
+    switch (props.type) {
       case ResetCountType.PF_ET:
         onPress = resetPreflopExtraTimerInfo
         break
@@ -714,13 +741,13 @@ export const AppDebug = observer(() => {
       case ResetCountType.WITHDRAW_NOTE_VIEW:
         onPress = resetWithdrawViewCount
         break
-      case ResetCountType.EQUITY_OUTS:
-        onPress = store.AppStateStore.resetEquityOutsTooltipCount
+      case ResetCountType.USER_INFO_TOUR_CAREER_CT:
+        onPress = store.AppStateStore.resetUserInfoPopupTournamentCareerTip
         break
       default:
         break
     }
-    if (ResetCountItems.includes(type) && onPress) {
+    if (props.type && ResetCountItems.includes(props.type as ResetCountType) && onPress) {
       return (
         <View style={styles.AppSessionContainer}>
           <CustomTouchableOpacity onPress={onPress} style={styles.AppSessionSave}>
@@ -765,37 +792,39 @@ export const AppDebug = observer(() => {
         })}
       </View>
       <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
-        {menuItems[activeTab]?.map(
-          (menuItem: MenuItem) => {
-            if (menuItem.disabled) return null
-            const isToggle = menuItem.type === 'toggle'
-            const isNavigation = menuItem.type === 'navigation'
-            return (
-              <CustomTouchableOpacity
-                key={menuItem.key}
-                style={styles.MenuItem}
-                onPress={() => {
-                  if (menuItem.onPress) {
-                    menuItem.onPress(menuItem)
-                  } else if (isNavigation) {
-                    navigateTo(menuItem)
-                  }
-                }}
-              >
-                <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'}/>
-                <View style={styles.TitleContainer}>
-                  {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
-                  {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
-                </View>
-                {ResetCountItems.includes(menuItem.key as ResetCountType)
-                  ? <ResetContent type={menuItem.key} />
-                  : isToggle
-                    ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+        {menuItems[activeTab]?.map((menuItem: MenuItem) => {
+          if (menuItem.disabled) return null
+          const isToggle = menuItem.type === DebugMenuItem.TOGGLE
+          const isNavigation = menuItem.type === DebugMenuItem.NAVIGATION
+          const isValue = menuItem.type === DebugMenuItem.TEXT
+          return (
+            <CustomTouchableOpacity
+              key={menuItem.key}
+              style={styles.MenuItem}
+              onPress={() => {
+                if (menuItem.onPress) {
+                  menuItem.onPress(menuItem)
+                } else if (isNavigation) {
+                  navigateTo(menuItem)
                 }
-              </CustomTouchableOpacity>
-            )
-          }
+              }}
+            >
+              <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'}/>
+              <View style={styles.TitleContainer}>
+                {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
+                {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
+              </View>
+              {ResetCountItems.includes(menuItem.key as ResetCountType)
+                ? <ResetContent type={menuItem.key} />
+                : isToggle
+                  ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                  : isValue
+                    ? <CustomFastText>{menuItem.value}</CustomFastText>
+                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+              }
+            </CustomTouchableOpacity>
+          )
+        }
         )}
       </ScrollView>
     </View>

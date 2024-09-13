@@ -9,7 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: 20,
     marginTop: 16,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as TextStyle,
 
   ErrorTitle: {
@@ -19,12 +19,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 20,
     lineHeight: 20,
     marginTop: 6,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   ButtonText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   ButtonContainer: {
@@ -32,14 +32,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 20,
     backgroundColor: colors.palette.green4E,
-    borderRadius: 5,
+    borderRadius: 5
   } as ViewStyle,
 
   Container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingBottom: 100,
+    paddingBottom: 100
   } as ViewStyle,
 
   CustomLottieView: {
@@ -47,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 180,
     alignItems: 'center',
     alignSelf: 'center',
-    marginVertical: 6,
+    marginVertical: 6
   },
 
   ErrorInfo: {
@@ -57,6 +57,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: 20,
     marginTop: 6,
-    justifyContent: 'center',
+    justifyContent: 'center'
   }
 })

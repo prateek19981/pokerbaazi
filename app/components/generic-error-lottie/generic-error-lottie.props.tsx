@@ -1,7 +1,10 @@
-import { ImageSourcePropType, TextStyle, ViewStyle } from 'react-native'
+import { RefObject } from 'react'
+import { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { CustomLottieSource, CustomLottieViewRef } from '../custom-lottie-view'
+import { CustomImageSource } from '../custom-native-components'
 
 export interface GenericErrorLottieStateProps {
-  lottieSource?: any
+  lottieSource?: CustomImageSource | CustomLottieSource
   onPress?: (...arg: any[]) => void
   title?: string
   detail?: string
@@ -9,16 +12,16 @@ export interface GenericErrorLottieStateProps {
   isImage?: boolean
   isLottie?: boolean
   containerStyle?: ViewStyle
-  lottieRef?: any
+  lottieRef?: RefObject<CustomLottieViewRef>
   imageRef?: any
   info?: string
-  style?: ViewStyle
-  backgroundImage?: ImageSourcePropType
-  errorDetailStyle?: TextStyle
-  errorInfoStyle?: TextStyle
-  buttonStyle?: ViewStyle
-  lottieStyle?: ViewStyle
-  actionTextStyle?: TextStyle
-  titleStyle?: TextStyle
+  style?: ImageStyle
+  backgroundImage?: CustomImageSource
+  errorDetailStyle?: StyleProp<TextStyle>
+  errorInfoStyle?: StyleProp<TextStyle>
+  buttonStyle?: StyleProp<ViewStyle>
+  lottieStyle?: StyleProp<ViewStyle>
+  actionTextStyle?: StyleProp<TextStyle>
+  titleStyle?: StyleProp<TextStyle>
   onMount?: () => void
 }

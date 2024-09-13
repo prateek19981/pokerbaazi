@@ -1,3 +1,4 @@
+import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
@@ -37,7 +38,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const drawerRef = useRef<any>(null)
+  const drawerRef = useRef<SwipeModalRef>(null)
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
@@ -190,6 +191,16 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('TournamentWinners')}>
               <Icon name={'ipm-winners'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>IPM Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('DrawerMyCareer')}
+            >
+              <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>My Career</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
@@ -386,22 +397,22 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             <CustomText style={styles.AppVersionText}>App Version: {PACK_VERSION}</CustomText>
             {Device.isIOS && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images?.image_ios_logo} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images.image_ios_logo} contentFit={'contain'} />
               </View>
             )}
             {Device.isAndroid && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images?.image_android_logo} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images.image_android_logo} contentFit={'contain'} />
               </View>
             )}
             {!Device.isRelease && IS_HERMES && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images?.image_hermes_logo} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images.image_hermes_logo} contentFit={'contain'} />
               </View>
             )}
             {!Device.isRelease && (
               <View style={styles.AppVersionLogoContainer}>
-                <CustomImage style={styles.AppVersionLogo} source={images?.image_bug} contentFit={'contain'} />
+                <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'} />
               </View>
             )}
           </CustomTouchableOpacity>

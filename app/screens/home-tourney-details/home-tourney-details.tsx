@@ -1,26 +1,25 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, InteractionManager, View } from 'react-native'
-import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
-
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
-import { useStores } from '@models'
-import { useTheme } from '@theme'
-import { GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets } from '@constants'
+import { useStores } from '@models'
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useTheme } from '@theme'
+import { translate } from '@translate'
+import { GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { InteractionManager, View } from 'react-native'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
-import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
-import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
-
-import { makeStyles } from './home-tourney-details.styles'
+import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer } from './components/footer/footer'
 import { Loader } from './components/loader/loader'
+import { HomeTourneyDetailsModal, ModalScreenRef } from './components/modal-screen/modal-screen'
+
+import { makeStyles } from './home-tourney-details.styles'
 
 const customProps = {
   dropDownHeight: 112,
-  dropDownWidth: 226,
+  dropDownWidth: 226
 }
 
 export interface HomeTourneyDetailsProps {
@@ -28,7 +27,7 @@ export interface HomeTourneyDetailsProps {
     params: {
       tourney: TourneyType
       goBackRoute: string
-      goBackRouteParams: any
+      goBackRouteParams: ObjectType
     }
   }
 }
@@ -45,10 +44,7 @@ const HeaderCenterComponent: React.FunctionComponent<HeaderCenterComponentProps>
 
   return (
     <View style={styles.CenterComponent}>
-      <CustomText
-        numberOfLines={1}
-        style={[styles.HeaderTitleText, tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}
-      >
+      <CustomText numberOfLines={1} style={[styles.HeaderTitleText, tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}>
         {tourneyShortName || tourneyName}
       </CustomText>
     </View>
@@ -64,47 +60,43 @@ const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> =
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const renderPopover = useCallback(() => (
-    <View style={styles.DropDownContentContainer}>
-      <CustomText style={styles.TourneyDetailText}>{description}</CustomText>
-    </View>
-  ), [description])
+  const renderPopover = useCallback(
+    () => (
+      <View style={styles.DropDownContentContainer}>
+        <CustomText style={styles.TourneyDetailText}>{description}</CustomText>
+      </View>
+    ),
+    [description]
+  )
 
   return (
-      <Tooltip
-        skipAndroidStatusBar={true}
-        containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.screenBackgroundColorHigh}
-        overlayColor={colors.palette.transparent}
-        popover={renderPopover()}
-        height={customProps.dropDownHeight}
-        width={customProps.dropDownWidth}
-      >
-        <IconHeader
-          icon="header-question"
-          color={colors.palette.white}
-          size={24}
-          style={[styles.TableRoundButton, styles.IconQuestion]}
-        />
-      </Tooltip>
+    <Tooltip
+      skipAndroidStatusBar={true}
+      containerStyle={styles.DropDownContainer}
+      backgroundColor={colors.screenBackgroundColorHigh}
+      overlayColor={colors.palette.transparent}
+      popover={renderPopover()}
+      height={customProps.dropDownHeight}
+      width={customProps.dropDownWidth}
+    >
+      <IconHeader icon="header-question" color={colors.palette.white} size={24} style={[styles.TableRoundButton, styles.IconQuestion]} />
+    </Tooltip>
   )
 }
 
-export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps> = observer(props => {
+export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { tourney, goBackRoute, goBackRouteParams } = props.route.params
   const navigation = useNavigation()
   const store = useStores()
 
-  const commonModal = useRef<any>(null)
-  const tourneyDetailsModalRef = useRef<any>(null)
+  const commonModal = useRef<PokerModalCommonRef>(null)
+  const tourneyDetailsModalRef = useRef<ModalScreenRef>(null)
 
-  const unsubscribeBalance = useRef<any>(null)
+  const unsubscribeBalance = useRef<FunctionType | null>(null)
 
-  const screenId = useMemo(() => {
-    return `tourney-details-screen-${Date.now()}`
-  }, [])
+  const screenId = useMemo(() => `tourney-details-screen-${Date.now()}`, [])
 
   const tourneyDetails = store.HomeTourneysDetails.createTourney(screenId, tourney)
 
@@ -119,15 +111,16 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     isBonusChipsAllowed,
     isSng,
     isTourneyOnBreak = false,
-    parentTourneyDetails = [],
+    parentTourneyDetails = []
   } = tourneyDetails || {}
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const shouldShowTicketAvailability = ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
+  const shouldShowTicketAvailability =
+    ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
 
   const { showSatelliteNudge } = store.HomeTourneysDetails
-  const showMainSatelliteNudge = parentTourneyDetails && parentTourneyDetails[0] && showSatelliteNudge
+  const showMainSatelliteNudge = parentTourneyDetails?.[0] && showSatelliteNudge
 
   const buttonDisabled = [
     TOURNEY_DETAILS_STATUS.ANNOUNCED,
@@ -138,27 +131,27 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     TOURNEY_DETAILS_STATUS.REGISTERED,
     TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
   ].includes(tourneyStatus)
-  const canUserRegister = [
-    TOURNEY_DETAILS_STATUS.REGISTER,
-    TOURNEY_DETAILS_STATUS.LATE_REG,
-    TOURNEY_DETAILS_STATUS.BUY_CHIPS
-  ].includes(tourneyStatus)
+  const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
+    tourneyStatus
+  )
 
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
-  useFocusEffect(useCallback(() => {
-    const userBalanceHandler = async() => {
-      if (!unsubscribeBalance.current) {
-        unsubscribeBalance.current = await store.AuthStore.getUserBalance()
+  useFocusEffect(
+    useCallback(() => {
+      const userBalanceHandler = async (): Promise<void> => {
+        if (!unsubscribeBalance.current) {
+          unsubscribeBalance.current = await store.AuthStore.getUserBalance()
+        }
       }
-    }
-    userBalanceHandler().then()
-    return () => {
-      unsubscribeBalance.current?.()
-    }
-  }, []))
+      userBalanceHandler().then()
+      return (): void => {
+        unsubscribeBalance.current?.()
+      }
+    }, [])
+  )
 
-  const closeCommonModal = () => {
+  const closeCommonModal = (): void => {
     tourneyDetails.setRegMessage()
     commonModal.current?.hide()
   }
@@ -166,41 +159,66 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   const [regFeedback, setRegFeedback] = useState({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
     message: tourneyDetails.regMessage,
-    header: 'Info',
+    header: 'Info'
   })
 
   useEffect(() => {
     if (tourneyDetails.regMessage) {
-      commonModal.current && commonModal.current.show({ ...regFeedback, message: tourneyDetails.regMessage })
+      commonModal.current?.show({ ...regFeedback, message: tourneyDetails.regMessage })
       setRegFeedback({ ...regFeedback, message: tourneyDetails.regMessage })
     }
   }, [tourneyDetails.regMessage])
 
-  const navigateToTableNavigator = (table: any = null) => {
-    const openTableIds = [table && {
-      id: table.id,
-      roomId: table.roomId,
-      serverId: table.serverId,
-      tourneyId: table.tourneyId,
-      gameType: table.gameId,
-      lobbyId: table.lobbyId,
-      serverUrl: table.serverUrl,
-      gameId: table.gameId,
-      gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
-      numberOfSeats: table.numberOfSeats
-    }]
+  const navigateToTableNavigator = (table: any = null): void => {
+    const openTableIds = [
+      table && {
+        id: table.id,
+        roomId: table.roomId,
+        serverId: table.serverId,
+        tourneyId: table.tourneyId,
+        gameType: table.gameId,
+        lobbyId: table.lobbyId,
+        serverUrl: table.serverUrl,
+        gameId: table.gameId,
+        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
+        numberOfSeats: table.numberOfSeats
+      }
+    ]
     GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
   }
 
-  const sendFirebaseEvent = (eventName: string) => {
+  const sendFirebaseEvent = (eventName: string): void => {
     trackCustomEventFirebase(eventName, store.AuthStore, {
-      screenName: store.NavigationState.currentRouteName || "",
+      screenName: store.NavigationState.currentRouteName || '',
       gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
       listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
       isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
     })
-    tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
+    tourneyDetailsModalRef.current?.show()
   }
+
+  const openTable = useRef(async (tableId?: string): Promise<void> => {
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const tableInfo = await tourneyDetails.observeTable(tableId, store.AuthStore.userNickname)
+    const isOpenTable = openTablesRoomIds?.includes(tableInfo?.roomId)
+
+    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+      navigateToTableNavigator(tableInfo)
+    } else {
+      GameLobbyUtils.showAlert()
+    }
+  }).current
+
+  const onBackButtonPress = useRef(() => {
+    if (goBackRoute) {
+      navigation.dispatch(StackActions.popToTop())
+      InteractionManager.runAfterInteractions(() => {
+        navigation.navigate(goBackRoute, goBackRouteParams)
+      })
+    } else {
+      navigation.goBack()
+    }
+  }).current
 
   const onButtonPress = useCallback(async () => {
     switch (tourneyStatus) {
@@ -232,34 +250,14 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeTourneyDetails', goBackRouteParams: { tourney: { ...tourney }, goBackRoute: isSng ? 'HomeSitAndGo' : 'HomeTourney' } })
+        navigation.navigate('CashierAddCash', {
+          goBackRoute: 'HomeTourneyDetails',
+          goBackRouteParams: { tourney: { ...tourney }, goBackRoute: isSng ? 'HomeSitAndGo' : 'HomeTourney' }
+        })
         break
       }
     }
   }, [tourneyStatus])
-
-  const openTable = useRef(async (tableId?: string) => {
-    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-    const tableInfo = await tourneyDetails.observeTable(tableId, store.AuthStore.userNickname)
-    const isOpenTable = openTablesRoomIds?.includes(tableInfo?.roomId)
-
-    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-      navigateToTableNavigator(tableInfo)
-    } else {
-      GameLobbyUtils.showAlert()
-    }
-  }).current
-
-  const onBackButtonPress = useRef(() => {
-    if (goBackRoute) {
-      navigation.dispatch(StackActions.popToTop())
-      InteractionManager.runAfterInteractions(() => {
-        navigation.navigate(goBackRoute, goBackRouteParams)
-      })
-    } else {
-      navigation.goBack()
-    }
-  }).current
 
   const getTourneyDetails = useRef(async () => {
     setFetchingData(true)
@@ -273,11 +271,12 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourney, store.isLobbyConnected])
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => (): void => {
       store.HomeTourneysDetails.removeTourney(tourney?.tourneyId, screenId)
-    }
-  }, [])
+    },
+    []
+  )
 
   return (
     <>
@@ -298,35 +297,42 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
           centerComponent={<HeaderCenterComponent tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
           onBackButtonPress={onBackButtonPress}
         />
-        {isFetchingData ? <Loader />
+        {isFetchingData
+          ? (
+            <Loader />
+          )
           : success
             ? (
-                <>
-                  <HomeTourneyDetailsTopNavigator showMainSatelliteNudge={showMainSatelliteNudge} tourneyDetails={tourneyDetails} openTable={openTable} {...props}/>
-                  <Footer
-                    shouldShowTicketAvailability={shouldShowTicketAvailability}
-                    buttonDetails={buttonDetails}
-                    onButtonPress={onButtonPress}
-                    buttonDisabled={buttonDisabled}
-                    canUserRegister={canUserRegister}
-                    isBonusChipsAllowed={isBonusChipsAllowed}
-                    isBreak={isTourneyOnBreak}
-                    buyIn={buyIn}
-                    showMainSatelliteNudge={showMainSatelliteNudge}
-                  />
-                </>
-              )
+              <>
+                <HomeTourneyDetailsTopNavigator
+                  showMainSatelliteNudge={showMainSatelliteNudge}
+                  tourneyDetails={tourneyDetails}
+                  openTable={openTable}
+                  {...props}
+                />
+                <Footer
+                  shouldShowTicketAvailability={shouldShowTicketAvailability}
+                  buttonDetails={buttonDetails}
+                  onButtonPress={onButtonPress}
+                  buttonDisabled={buttonDisabled}
+                  canUserRegister={canUserRegister}
+                  isBonusChipsAllowed={isBonusChipsAllowed}
+                  isBreak={isTourneyOnBreak}
+                  buyIn={buyIn}
+                  showMainSatelliteNudge={showMainSatelliteNudge}
+                />
+              </>
+            )
             : (
               <GenericErrorLottie
-                title={translate(`pokerTable.miniTourneyFailed`)}
-                lottieSource={images['image_no_results']}
+                title={translate('pokerTable.miniTourneyFailed')}
+                lottieSource={images.image_no_results}
                 actionText={'Retry'}
                 onPress={getTourneyDetails}
                 isLottie={false}
                 isImage={true}
               />
-              )
-        }
+            )}
         <PokerModalCommon ref={commonModal} />
       </View>
     </>

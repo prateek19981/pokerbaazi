@@ -232,7 +232,7 @@ const rootAppStateActions = (self: any) => ({
           )
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
-            const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+            const firebaseIdToken: string | undefined = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
             if (refreshToken) {
               ApiService.getInstance().setAuthToken(firebaseIdToken, 'ngeMainLobbyConnector_disconnected')
             }
@@ -247,7 +247,7 @@ const rootAppStateActions = (self: any) => ({
           } else if (reason === SFS_IDLE_DISCONNECTION) {
             self.ngeMainLobbyConnector.removeAllListeners()
             self.ngeMainLobbyConnector.removeAllSfsListeners()
-            Object.values(self.ngeLobbyConnector).forEach((address: string) => {
+            Object.values<string>(self.ngeLobbyConnector).forEach((address: string) => {
               self.ngeLobbyConnector[address]?.removeAllListeners()
               self.ngeLobbyConnector[address]?.removeAllSfsListeners()
               self.setNgeLobbyConnector(null, address)
@@ -352,11 +352,11 @@ const rootAppStateActions = (self: any) => ({
 })
 
 const rootNavStateActions = (self: any) => {
-  const routeName = { current: null }
+  const routeName: { current: string | null } = { current: null }
   return {
     onNavStateChange: (navState: any) => {
       const previousRouteName = routeName.current
-      let currentRouteName = getActiveRouteName(navState)
+      let currentRouteName: string = getActiveRouteName(navState)
       if (currentRouteName && previousRouteName !== currentRouteName) {
         if (currentRouteName.includes('PokerTableMain')) {
           // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
@@ -386,9 +386,9 @@ const rootNavStateActions = (self: any) => {
     resetNavState: (): void => {
       self.NavigationState = { state: null }
     },
-    appResetSession: flow(function *() {
+    appResetSession: (): void => {
       // Clearing all open tables
-      yield self.PokerTables.exitAllTables(false)
+      self.PokerTables.exitAllTables(false)
 
       // Clearing navigation state
       self.resetNavState()
@@ -397,7 +397,7 @@ const rootNavStateActions = (self: any) => {
       if (!self.AuthStore.isLoggedIn) {
         self.AuthStore.reset(true, self.AuthStore.autoLogout)
       }
-    }),
+    },
 
     logout: flow(function *() {
       yield self.AuthStore.logout()

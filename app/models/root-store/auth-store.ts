@@ -68,7 +68,7 @@ const OGE_OFC_LOBBY_RETRY_CONFIG = {
 
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
-  activeAvatar: types.optional(types.maybeNull(types.string), ACTIVE_AVATAR.INTERNAL),
+  activeAvatar: types.optional(types.enumeration<ACTIVE_AVATAR>(Object.values(ACTIVE_AVATAR)), ACTIVE_AVATAR.INTERNAL),
   avatarExternalImage: types.optional(types.maybeNull(types.string), ''),
   userNickname: types.optional(types.string, ''),
   /** tutorialShow is added - To show Welcome screen to new user specific to tutorial */
@@ -77,7 +77,7 @@ const authProps = {
 
 const authInstance = () => ({
   sessionId: null,
-  userId: null,
+  userId: 0,
   isLoggedIn: false,
   isGameLoggedInOGE: false,
   isGameLoggedInOGEOFC: false,
@@ -103,7 +103,7 @@ const authInstance = () => ({
 
 const authViews = (self: any) => ({
   get avatarImage() {
-    return getAvatarIcon(self.avatarId, self.rootStore)
+    return getAvatarIcon(self.avatarId)
   },
 
   get user() {
@@ -308,7 +308,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.setLobbyConnector(lobbyConnector)
     }
 
-    const lobbyErrorListener = (errorType: string, data: any) => {
+    const lobbyErrorListener = (errorType: string, data: any): void => {
       ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - '${errorType}' Error in connecting ${LOG_TAG}, USER_ID: ${USER_ID}, data: ${JSON.stringify(data)}`)
       if (data?.type === 'TransportError') {
         lobbyConnector.connect()
@@ -536,11 +536,11 @@ const authSessionActions = (self: any) => ({
 
     self.clearUserSessionData()
 
-    yield self.rootStore.appResetSession()
+    self.rootStore.appResetSession()
     self.reset(true, false)
 
     if (Device.isSchool) {
-      yield self.clearUserSchoolSessionData()
+      self.clearUserSchoolSessionData()
     }
     ApiService.getInstance().setAuthToken('', 'logout')
     yield Api.gameLogout()
@@ -549,14 +549,14 @@ const authSessionActions = (self: any) => ({
     self.env.lobbyConnector?.logout()
     self.env.lobbyConnectorOFC?.logout()
     self.env.ngeMainLobbyConnector?.logout()
-    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
+    Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.logout()
     })
 
     self.env.lobbyConnector?.disconnect()
     self.env.lobbyConnectorOFC?.disconnect()
     self.env.ngeMainLobbyConnector?.disconnect()
-    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
+    Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })
 
@@ -573,13 +573,13 @@ const authSessionActions = (self: any) => ({
   eject: flow(function *() {
     self.clearUserSessionData()
 
-    yield self.rootStore.appResetSession()
+    self.rootStore.appResetSession()
     self.reset(true, true)
     yield signOutFirebase()
     ApiService.getInstance().setAuthToken('', 'eject')
     self.env.lobbyConnector?.disconnect()
     self.env.lobbyConnectorOFC?.disconnect()
-    Object.values(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
+    Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector?.disconnect()
     })
     self.env.ngeMainLobbyConnector?.disconnect()
@@ -599,7 +599,7 @@ const authSessionActions = (self: any) => ({
     self.referralCode = ''
     if (force) {
       self.sessionId = null
-      self.userId = null
+      self.userId = 0
       self.isLoggedIn = false
       self.isGameLoggedInOGE = false
       self.isGameLoggedInOGEOFC = false
@@ -1007,7 +1007,7 @@ const authSignUpInOTP = (self: any) => ({
           }
           case 122: {
             if (apiError.data && apiError.data.length !== 0) {
-              const error = {}
+              const error: ObjectType = {}
               apiError.data.forEach((field: string) => {
                 if (field === 'username') {
                   error.username = 'This username is already taken. Try a different one'
@@ -1031,7 +1031,7 @@ const authSignUpInOTP = (self: any) => ({
               },
               { translate: false, priority: ToasterPriority.HIGH }
             )
-            const extras = signUpOtp.extras || {}
+            const extras: ObjectType = signUpOtp.extras || {}
             extras.bypass_refer_check = true
             return self.signUpOtp({ ...signUpOtp, extras: { ...extras } })
           }

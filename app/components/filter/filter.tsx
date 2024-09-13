@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 
 import { useTheme } from '@theme'
 
@@ -14,17 +14,19 @@ interface FilterProps {
   filterList: any[]
   filterKey?: string
   labelKey?: string
-  icon?: string,
-  filterButtonStyle?: any
+  icon?: string
+  filterButtonStyle?: StyleProp<ViewStyle>
+  filterButtonSelectedStyle?: StyleProp<ViewStyle>
+  filterContainerStyle?: StyleProp<ViewStyle>
 }
 
 export const Filter = (props: FilterProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onChange, selectedFilter, filterList, filterKey = 'key', labelKey = 'label' } = props
+  const { onChange, selectedFilter, filterList, filterKey = 'key', labelKey = 'label', filterContainerStyle } = props
   return (
-    <View style={styles.FilterContainer}>
+    <View style={[styles.FilterContainer, filterContainerStyle]}>
       {filterList.map((filter, index) => {
         const isSelected = String(selectedFilter) === String(filter[filterKey])
         return (
@@ -34,7 +36,9 @@ export const Filter = (props: FilterProps) => {
             style={[
               styles.FilterButton,
               props.filterButtonStyle ? props.filterButtonStyle : {},
-              index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter
+              index !== 0 && styles.FilterBetweenSpace,
+              isSelected && styles.SelectedFilter,
+              isSelected && props.filterButtonSelectedStyle
             ]}
           >
             <CustomText style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter[labelKey]}</CustomText>

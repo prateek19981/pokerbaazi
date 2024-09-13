@@ -1,46 +1,46 @@
-import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { DefaultCareerData, UserCareerStatsData, useStores } from '@models'
-import { translate } from '@translate'
-import { convertNumberToCommasKLC, getGameListType, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { CareerStatsInterface } from '@baazi-games/js-api-services'
+import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { ModalType, SwipeModal } from '@components'
+import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
+import { DefaultCareerData, PokerTableType, useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
+import { convertNumberToCommasKLC, getGameListType, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import React, { FC, ForwardedRef, forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
+import { PokerGameUtils } from '../../poker-table-main/utils'
+import { ICareerSkillCardProps } from './components/career-skill-card/career-skill-card'
+import { EmojisProps } from './components/emojis/emojis'
+import { PlayerNotesEditProps } from './components/player-notes-edit/player-notes-edit'
+import { PlayerNotesProps } from './components/player-notes/player-notes'
+import { PlayerStatsProps, PlayerStatsRef } from './components/player-stats/player-stats'
+import { ThrowingObjectsProps } from './components/throwing-objects/throwing-objects'
+import { UserInfoProps } from './components/user-info/user-info'
 import {
   BadBeatSummaryData,
   GameStatsFiltersDataInterface,
-  InfoIconCustomData,
-  InfoModalContentKeys,
   InitialBadBeatSummaryData,
   InitialNoteData,
   InitialOFPStatsData,
   InitialPlayerInfoData,
   InitialStatsData,
   NoteColorTags,
-  NoteData,
   PlayerInfoData,
-  PokerModalUserInfoProps,
   PokerModalUserInfoRef,
   RunMeterFiltersDataInterface
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
-import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
-import { PokerGameUtils } from '../../poker-table-main/utils'
-import { GameVariants } from '@constants'
-import { PLAYER_STATS_TAB_ITEMS, PlayerStatsRef } from './components/player-stats/player-stats'
-import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
-import { parseBool } from '@baazi-games/js-common-utils'
+import { IGetPlayerNotes, IPlayerNote, PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 
-let UserInfo = null
-let PlayerStats = null
-let ThrowingObjects = null
-let Emojis = null
-let PlayerNotes = null
-let PlayerNotesEdit = null
+let UserInfo: FC<UserInfoProps> | null = null
+let PlayerStats: FC<PlayerStatsProps> | null = null
+let ThrowingObjects: FC<ThrowingObjectsProps> | null = null
+let Emojis: FC<EmojisProps> | null = null
+let PlayerNotes: FC<PlayerNotesProps> | null = null
+let PlayerNotesEdit: FC<PlayerNotesEditProps> | null = null
+let CareerSkillCard: FC<ICareerSkillCardProps> | null = null
 
-export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, ref: ForwardedRef<PokerModalUserInfoRef>) => {
-
-  const { componentsRef } = props
-
+export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUserInfoRef>) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -56,24 +56,25 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     period: store.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.gameStatsFilters[0]?.value || 7
   }), [])
 
-  const userInfoModalRef = useRef(null)
+  const userInfoModalRef = useRef<SwipeModalRef>(null)
   const playerStatsRef = useRef<PlayerStatsRef>(null)
-  const currentTable = useRef(null)
+
+  const currentTable = useRef<PokerTableType | null>(null)
   const [playerInfoModalData, setPlayerInfoModalData] = useState<PlayerInfoData>(InitialPlayerInfoData)
-  const playerInfoModalDataRef = useRef<PlayerInfoData>(null)
-  const [noteData, setNoteData] = useState<NoteData>(InitialNoteData)
-  const noteDataRef = useRef<NoteData>(null)
+  const playerInfoModalDataRef = useRef<PlayerInfoData | null>(null)
+  const [noteData, setNoteData] = useState<IPlayerNote>(InitialNoteData)
+  const noteDataRef = useRef<IPlayerNote | null>(null)
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [statsData, setStatsData] = useState<ShotsGameStatsInterface>(InitialStatsData)
   const [ofpStatsData, setOFPStatsData] = useState<ShotsOFPGameStatsInterface>(InitialOFPStatsData)
   const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
-  const [editMode, setEditMode] = useState<boolean>(false)
+  const [editMode, setEditMode] = useState<number>(0)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
 
   const getPlayerNote = useRef(async () => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
-      const userId = playerInfoModalDataRef.current?.userId
-      const userNotes = await PokerModalUserInfoUtils.getPlayerNotes([userId])
+      const userId: number = playerInfoModalDataRef.current?.userId
+      const userNotes: IGetPlayerNotes = await PokerModalUserInfoUtils.getPlayerNotes([userId])
       if (userNotes[userId]) {
         setNoteData(userNotes[userId])
         noteDataRef.current = userNotes[userId]
@@ -82,32 +83,61 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getGameStats = useRef(async (period = gameStatsFilterData.period) => {
-    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous)) {
+    if (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
       if (playerInfoModalDataRef.current?.isOFC) {
-        const userOFPStatsData = await PokerModalUserInfoUtils.getShotsOFPGameStats([userId], [playerInfoModalDataRef.current?.fantasyGroupId], period)
+        const userOFPStatsData = await PokerModalUserInfoUtils.getShotsOFPGameStats(
+          [userId],
+          [playerInfoModalDataRef.current?.fantasyGroupId],
+          period
+        )
         setOFPStatsData(userOFPStatsData)
       } else {
-        const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, period)
+        const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats(
+          [userId],
+          [playerInfoModalDataRef.current?.gameId || 1],
+          playerInfoModalDataRef.current?.isTourney,
+          playerInfoModalDataRef.current?.isZoom,
+          playerInfoModalDataRef.current?.isAllInFold,
+          period
+        )
         setStatsData(userStatsData)
       }
     }
   }).current
 
   const getCareerStats = useRef(async () => {
-    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && playerInfoModalDataRef.current?.isTourney && !playerInfoModalDataRef.current?.isOFC) {
+    if (
+      (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) &&
+      playerInfoModalDataRef.current?.isTourney &&
+      !playerInfoModalDataRef.current?.isOFC
+    ) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
-      const careerStatsData = await PokerModalUserInfoUtils.getCareerStats([userId], store.MyCareerStore)
-      setCareerData(careerStatsData)
+      const careerStatsData: CareerStatsInterface = await PokerModalUserInfoUtils.getCareerStats([userId])
+      setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
+      if (careerStatsData?.[userId]) {
+        const skillScore = careerStatsData[userId].skillScore ?? -1
+        playerInfoModalDataRef.current = { ...playerInfoModalDataRef.current, skillScore }
+        setPlayerInfoModalData(playerInfoModalDataRef.current)
+      }
     }
   }).current
 
   const getGameBBCData = useRef(async (gameHandsForRunScore = runMeterFilterData.gameHandsForRunScore) => {
-    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && !playerInfoModalDataRef.current?.isOFC) {
+    if (
+      (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) &&
+      !playerInfoModalDataRef.current?.isOFC
+    ) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
-      const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([userId], store.BadBeatCounterStore, gameHandsForRunScore)
+      const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([userId], gameHandsForRunScore)
       setBadBeatSummaryData(badBeatSummary)
-      setPlayerInfoModalData({ ...playerInfoModalDataRef.current, runMeterValue: badBeatSummary.runMeterValue })
+      if (badBeatSummary) {
+        const runMeterValue = badBeatSummary.runMeterValue
+        if (playerInfoModalDataRef.current) {
+          playerInfoModalDataRef.current = { ...playerInfoModalDataRef.current, runMeterValue }
+          setPlayerInfoModalData(playerInfoModalDataRef.current)
+        }
+      }
     }
   }).current
 
@@ -118,7 +148,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     setBadBeatSummaryData(InitialBadBeatSummaryData)
     setStatsData(InitialStatsData)
     setOFPStatsData(InitialOFPStatsData)
-    setEditMode(false)
+    setEditMode(0)
     setIsAnimShown(false)
     noteDataRef.current = null
     currentTable.current = null
@@ -133,7 +163,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     currentTable.current = table
     const gameState = table?.c?.gameState
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame, isAllInFold } = gameState
-    const userInfo = userSeats?.find(user => user.seatId === seatId)
+    const userInfo = userSeats?.find((user: { seatId: number }) => user.seatId === seatId)
     const { userId, username, avatarId, activeAvatar, avatarExternalImage, location, isKycComplete = 0, device, stake } = userInfo || {}
     const isOpponent = userSeatId !== seatId
 
@@ -166,22 +196,26 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       fantasyGroupId,
       isZoom: isZoomGame,
       runMeterValue: -1,
-      lbRank
+      lbRank,
+      skillScore: -1
     }
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
+
     getPlayerNote()
     getGameStats()
     getCareerStats()
     getGameBBCData()
-
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const onEditAvatar = useRef(() => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'DrawerUpdateUserAvatar', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+    navigation.navigate('HomeNavigator', {
+      screen: 'DrawerUpdateUserAvatar',
+      params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+    })
   }).current
 
   const onPressShotsLogo = useRef(() => {
@@ -189,64 +223,49 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     navigation.navigate('LobbyNavigator', { screen: 'PokerShots' })
 
     const gameState = currentTable.current?.c?.gameState
-    trackEventCleverTap(TRACK_EVENTS.TABLE_POKERSHOTS_CLICKED, store.AuthStore, {
-      screen_name: 'game_table',
-      listType: getGameListType(gameState),
-      gameType: GameVariants[gameState?.gameId]
-    })
-  }).current
-
-  const onInfoIconPress = useRef((field, isCustomText = false, customData: InfoIconCustomData = null) => {
-    if (isCustomText && customData && customData.message) {
-      componentsRef.commonModal?.current?.show({
-        message: customData.message,
-        header: customData.header || ''
+    if (gameState) {
+      trackEventCleverTap(TRACK_EVENTS.TABLE_POKERSHOTS_CLICKED, store.AuthStore, {
+        screen_name: 'game_table',
+        listType: getGameListType(gameState),
+        gameType: GameVariants[gameState?.gameId]
       })
-    } else {
-      field = field.toUpperCase()
-      const { header = '', description = '' } = InfoModalContentKeys[field] || {}
-      if (header && description) {
-        componentsRef.commonModal?.current?.show({
-          message: translate(description).replaceAll('**', ''),
-          header: translate(header)
-        })
-      }
     }
   }).current
 
-  const updatePlayerNotes = useRef(async (note: string, color: string): Promise<boolean> => {
-    const playerInfoModalCurrentData = playerInfoModalDataRef.current
-    const noteCurrentData = noteDataRef.current
-    return await PokerModalUserInfoUtils.savePlayerNotes(noteCurrentData?.note, noteCurrentData?.activeColorIndex, note, color, store.ToasterStore, playerInfoModalCurrentData?.userId)
-
+  const updatePlayerNotes = useRef(async (note: string | null, color: string | null): Promise<boolean> => {
+    const playerInfoModalCurrentData: PlayerInfoData | null = playerInfoModalDataRef.current
+    const noteCurrentData: IPlayerNote | null = noteDataRef.current
+    return await PokerModalUserInfoUtils.savePlayerNotes(noteCurrentData?.note, noteCurrentData?.activeColorIndex, note, color, playerInfoModalCurrentData?.userId)
   }).current
 
-  const onColorTagPress = useRef(async (index) => {
+  const onColorTagPress = useRef(async (index: number) => {
     const table = currentTable.current
     const gameState = table?.c?.gameState
     const noteCurrentData = noteDataRef.current
 
     if (index !== noteCurrentData?.activeColorIndex) {
       if (index >= 0) {
-        noteDataRef.current = { ...noteCurrentData, activeColorIndex: index }
-        setNoteData({ ...noteCurrentData, activeColorIndex: index })
+        noteDataRef.current = { ...(noteCurrentData || {}), activeColorIndex: index }
+        setNoteData({ ...(noteCurrentData || {}), activeColorIndex: index })
       }
       const updatedNoteCurrentData = noteDataRef.current
       const color = updatedNoteCurrentData?.activeColorIndex ? NoteColorTags[index] : ''
       const isSuccess = await updatePlayerNotes(null, color)
-      trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore, {
-        color_code: color,
-        clicked_item_text: color ? 'select' : 'unselect',
-        table_id: store.PokerTables.activeTable?.roomId,
-        listType: getGameListType(gameState),
-        gameType: GameVariants[gameState?.gameId],
-        isSuccess
-      })
+      if (gameState) {
+        trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore, {
+          color_code: color,
+          clicked_item_text: color ? 'select' : 'unselect',
+          table_id: store.PokerTables.activeTable?.roomId,
+          listType: getGameListType(gameState),
+          gameType: GameVariants[gameState?.gameId],
+          isSuccess
+        })
+      }
     }
   }).current
 
   const editPlayerNotes = useRef(() => {
-    setEditMode(true)
+    setEditMode(1)
   }).current
 
   const onThrowingObjectPress = useRef((objectId: number) => {
@@ -260,7 +279,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     })
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
-    const userSeatId = gameState.userSeatId
+    const userSeatId = gameState?.userSeatId
     store.PokerTables.activeTable.c.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
   }).current
 
@@ -269,48 +288,62 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore, { emojiId })
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
-    table.c.sendEmoji(emojiId)
+    table?.c.sendEmoji(emojiId)
   }).current
 
   const onSavePress = useCallback(async (newNote: string) => {
     const currentNoteData = noteDataRef.current
-    setEditMode(false)
+    setEditMode(0)
     if (newNote !== currentNoteData?.note) {
-      noteDataRef.current = { ...currentNoteData, note: newNote }
-      setNoteData({ ...currentNoteData, note: newNote })
+      noteDataRef.current = { ...(currentNoteData || {}), note: newNote }
+      setNoteData({ ...(currentNoteData || {}), note: newNote })
       const table = currentTable.current
       const gameState = table?.c?.gameState
       const isSuccess = await updatePlayerNotes(newNote, null)
-      trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
-        note: newNote,
-        clicked_item_text: 'SAVE',
-        table_id: table?.roomId,
-        listType: getGameListType(gameState),
-        gameType: GameVariants[gameState?.gameId],
-        isSuccess
-      })
+      if (gameState) {
+        trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
+          note: newNote,
+          clicked_item_text: 'SAVE',
+          table_id: table?.roomId,
+          listType: getGameListType(gameState),
+          gameType: GameVariants[gameState?.gameId],
+          isSuccess
+        })
+      }
     }
   }, [])
 
   const onCancelPress = useRef(() => {
-    setEditMode(false)
+    setEditMode(0)
   }).current
 
   const onRunMeterPress = useRef(() => {
-    playerStatsRef.current?.setSelectedTab(PLAYER_STATS_TAB_ITEMS.BBC)
+    playerStatsRef.current?.setSelectedTab(TABLE_PLAYER_STATS_TAB_ITEMS.BBC)
+  }).current
+
+  const onSkillScorePress = useRef(() => {
+    playerStatsRef.current?.setSelectedTab(TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS)
+  }).current
+
+  const onViewSkillCard = useRef(() => {
+    setEditMode(2)
   }).current
 
   const UserInfoComponent = useMemo(() => {
     if (UserInfo === null) {
       UserInfo = require('./components/user-info/user-info').UserInfo
     }
-    return (
-      <UserInfo
-        onEditAvatar={onEditAvatar}
-        onRunMeterPress={onRunMeterPress}
-        playerInfoModalData={playerInfoModalData}
-      />
-    )
+    if (UserInfo) {
+      return (
+        <UserInfo
+          onEditAvatar={onEditAvatar}
+          onSkillScorePress={onSkillScorePress}
+          onRunMeterPress={onRunMeterPress}
+          playerInfoModalData={playerInfoModalData}
+        />
+      )
+    }
+    return null
   }, [playerInfoModalData])
 
   const PlayerStatsComponent = useMemo(() => {
@@ -322,27 +355,29 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       if (PlayerStats === null) {
         PlayerStats = require('./components/player-stats/player-stats').PlayerStats
       }
-      return (
-        <PlayerStats
-          ref={playerStatsRef}
-          isAllInFold={playerInfoModalData.isAllInFold}
-          isTourney={playerInfoModalData.isTourney}
-          isOFC={playerInfoModalData.isOFC}
-          onInfoIconPress={onInfoIconPress}
-          onPressShotsLogo={onPressShotsLogo}
-          getGameBBCData={getGameBBCData}
-          getGameStats={getGameStats}
-          runMeterFilters={runMeterFilterData.filters}
-          gameStatsFilters={gameStatsFilterData.filters}
-          careerData={careerData}
-          statsData={statsData}
-          ofpStatsData={ofpStatsData}
-          badBeatSummaryData={badBeatSummaryData}
-          setIsAnimShown={setIsAnimShown}
-          isAnimShown={isAnimShown}
-        />
-      )
+
+      if (PlayerStats) {
+        return (
+          <PlayerStats
+            ref={playerStatsRef}
+            playerInfoModalData={playerInfoModalData}
+            onPressShotsLogo={onPressShotsLogo}
+            getGameBBCData={getGameBBCData}
+            getGameStats={getGameStats}
+            runMeterFilters={runMeterFilterData.filters}
+            gameStatsFilters={gameStatsFilterData.filters}
+            careerData={careerData}
+            statsData={statsData}
+            ofpStatsData={ofpStatsData}
+            badBeatSummaryData={badBeatSummaryData}
+            setIsAnimShown={setIsAnimShown}
+            isAnimShown={isAnimShown}
+            onViewSkillCard={onViewSkillCard}
+          />
+        )
+      }
     }
+    return null
   }, [playerInfoModalData, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown])
 
   const PlayerNotesComponent = useMemo(() => {
@@ -352,13 +387,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       if (PlayerNotes === null) {
         PlayerNotes = require('./components/player-notes/player-notes').PlayerNotes
       }
-      return (
-        <PlayerNotes
-          noteData={noteData}
-          editPlayerNotes={editPlayerNotes}
-          onColorTagPress={onColorTagPress}
-        />
-      )
+
+      if (PlayerNotes) {
+        return <PlayerNotes noteData={noteData} editPlayerNotes={editPlayerNotes} onColorTagPress={onColorTagPress} />
+      }
     }
     return null
   }, [noteData, playerInfoModalData])
@@ -368,9 +400,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       if (ThrowingObjects === null) {
         ThrowingObjects = require('./components/throwing-objects/throwing-objects').ThrowingObjects
       }
-      return (
-        <ThrowingObjects onThrowingObjectPress={onThrowingObjectPress} />
-      )
+
+      if (ThrowingObjects) {
+        return <ThrowingObjects onThrowingObjectPress={onThrowingObjectPress} />
+      }
     }
     return null
   }, [playerInfoModalData])
@@ -380,7 +413,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       if (Emojis === null) {
         Emojis = require('./components/emojis/emojis').Emojis
       }
-      return <Emojis onEmojiPress={onEmojiPress} />
+      if (Emojis) {
+        return <Emojis onEmojiPress={onEmojiPress} />
+      }
     }
     return null
   }, [playerInfoModalData])
@@ -388,14 +423,37 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const PlayerNotesEditComponent = useMemo(() => {
     if (playerInfoModalData.isOFC) return null
 
-    if (editMode) {
+    if (editMode === 1) {
       if (PlayerNotesEdit === null) {
         PlayerNotesEdit = require('./components/player-notes-edit/player-notes-edit').PlayerNotesEdit
       }
-      return <PlayerNotesEdit noteData={noteData} username={playerInfoModalData.username} onCancelPress={onCancelPress} onSavePress={onSavePress} />
+      if (PlayerNotesEdit) {
+        return (
+          <PlayerNotesEdit
+            noteData={noteData}
+            username={playerInfoModalData.username}
+            onCancelPress={onCancelPress}
+            onSavePress={onSavePress}
+          />
+        )
+      }
     }
     return null
   }, [editMode, playerInfoModalData, noteData])
+
+  const SkillCardComponent = useMemo(() => {
+    if (playerInfoModalData.isOFC || !playerInfoModalData.isTourney) return null
+
+    if (editMode === 2) {
+      if (CareerSkillCard === null) {
+        CareerSkillCard = require('./components/career-skill-card/career-skill-card').CareerSkillCard
+      }
+      if (CareerSkillCard) {
+        return <CareerSkillCard userId={playerInfoModalData.userId} onCancelPress={onCancelPress} />
+      }
+    }
+    return null
+  }, [editMode, playerInfoModalData])
 
   if (!playerInfoModalData.isVisible) {
     return null
@@ -413,7 +471,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         onModalHide={onModalHide}
         modalStyle={styles.ModalStyle}
       >
-        <View style={[styles.Container, editMode && styles.ContainerHidden]}>
+        <View style={[styles.Container, editMode ? styles.ContainerHidden : {}]}>
           {UserInfoComponent}
           {PlayerStatsComponent}
           {PlayerNotesComponent}
@@ -422,6 +480,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         </View>
       </SwipeModal>
       {PlayerNotesEditComponent}
+      {SkillCardComponent}
     </>
   )
 })

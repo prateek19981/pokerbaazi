@@ -211,9 +211,6 @@ export const images = {
   'image_edit_avatar': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/edit-avatar.png')),
   'image_no_color': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/notes-no-color.png')),
   'image_blue_tick_verified': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/blue-tick.webp')),
-  'image_info_lb_rank_1': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-1.webp')),
-  'image_info_lb_rank_2': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-2.webp')),
-  'image_info_lb_rank_3': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-3.webp')),
   'image_thumb_slider_gameplay': getSource(
     require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png')
   ),
@@ -286,8 +283,6 @@ export const images = {
   'image_leaderboard_background_purple': getSource(
     require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-purple.webp')
   ),
-
-  'image_tourney_cup': getSource(require('../../screens/lobby-winners/assets/tourney-icon/tourney-icon.png')),
 
   'image_audio_note': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/audio-note.png')),
   'image_block_sign': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/block-sign.png')),
@@ -490,8 +485,6 @@ export const images = {
 
   'ftd_home_bg': getSource(require('../../components/ftd-bonus-tile-view/assets/ftd-bg.png')),
   'image_ftd_release': getSource(require('../../components/how-to-card/assets/image-ftd-release.png')),
-  'my_career_score': getSource(require('../../screens/lobby-game-profile/assets/score.png')),
-  'my_career_clock': getSource(require('../../screens/lobby-game-profile/assets/clock.png')),
   'image_turbo_tag_light': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-light.webp')),
   'image_turbo_tag_dark': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-dark.webp')),
   'image_turbo_tag_bg': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-bg.webp')),

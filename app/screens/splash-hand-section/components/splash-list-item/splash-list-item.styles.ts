@@ -10,13 +10,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     Container: {
       flex: 1,
       width: Device.screenWidth,
-      marginVertical: 3,
+      marginVertical: 3
     } as ViewStyle,
 
     BiggestSplashContainer: {
       paddingTop: 16,
       paddingBottom: 10,
-      backgroundColor: colors.palette.brownFFF,
+      backgroundColor: colors.palette.brownFFF
     } as ViewStyle,
 
     SplashItemContainer: {
@@ -26,12 +26,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
       borderRadius: 16,
       borderCurve: 'continuous',
-      marginHorizontal: 16,
+      marginHorizontal: 16
     } as ViewStyle,
 
     BiggestSplashItemContainer: {
       marginTop: 14,
-      backgroundColor: colors.palette.brownC01,
+      backgroundColor: colors.palette.brownC01
     } as ViewStyle,
 
     BiggestSplashHeadingContainer: {
@@ -42,23 +42,23 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.black212,
       ...Platform.select({
         ios: {
-          fontWeight: '600',
+          fontWeight: '600'
         },
         android: {
-          fontWeight: '700',
+          fontWeight: '700'
         },
         default: {
-          fontWeight: '600',
+          fontWeight: '600'
         }
       }),
-      fontSize: 14,
+      fontSize: 14
     } as TextStyle,
 
     GameTagAndStakeContainer: {
       marginTop: 12,
       marginHorizontal: 16,
-      flexDirection: "row",
-      justifyContent: "space-between",
+      flexDirection: 'row',
+      justifyContent: 'space-between'
     } as ViewStyle,
 
     GameTypeBadge: {
@@ -66,34 +66,34 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       minWidth: 40,
       paddingHorizontal: 8,
       justifyContent: 'center',
-      borderRadius: 2,
+      borderRadius: 2
     } as ViewStyle,
 
     GameTypeBadgeText: {
       textAlign: 'center',
       color: colors.palette.white,
       fontSize: 10,
-      fontFamily: fonts.medium,
+      fontFamily: fonts.medium
     } as TextStyle,
 
     StakesContainer: {
-      justifyContent: "center",
-      alignItems: "center",
-      flexDirection: "row",
+      justifyContent: 'center',
+      alignItems: 'center',
+      flexDirection: 'row',
       padding: 2,
-      alignSelf: 'flex-start',
+      alignSelf: 'flex-start'
     } as ViewStyle,
 
     RupeeCoinImage: {
       height: 14,
       width: 14,
-      marginRight: 4,
+      marginRight: 4
     } as ImageStyle,
 
     StakesTextContainer: {
       justifyContent: 'center',
       alignItems: 'center',
-      paddingTop: 2,
+      paddingTop: 2
     } as ViewStyle,
 
     StakesText: {
@@ -102,7 +102,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontWeight: '400',
       lineHeight: 12,
       textAlign: 'right',
-      letterSpacing: 0.005,
+      letterSpacing: 0.005
     } as TextStyle,
 
     BiggestSplashStakesText: {
@@ -111,7 +111,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     DashedLineContainer: {
       alignItems: 'center',
-      flexDirection: "row",
+      flexDirection: 'row',
       marginHorizontal: 16,
       overflow: 'hidden'
     } as ViewStyle,
@@ -119,7 +119,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     DashedText: {
       color: colors.palette.greyD0,
       marginHorizontal: 16,
-      marginTop: 4,
+      marginTop: 4
     } as TextStyle,
 
     VerticalDash: {
@@ -128,16 +128,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.greyE9E,
       ...Platform.select({
         ios: {
-          width: 0.8,
+          width: 0.8
         },
         android: {
-          width: 1,
+          width: 1
         },
         default: {
           width: 0.8
         }
       }),
-      height: 24,
+      height: 24
     },
 
     BiggestSplashDashText: {
@@ -150,16 +150,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     SplashInfoContainer: {
       flex: 1,
-      flexDirection: "row",
+      flexDirection: 'row',
       marginTop: 6,
       marginBottom: 13,
       marginHorizontal: 16,
-      justifyContent: 'space-between',
+      justifyContent: 'space-between'
     } as ViewStyle,
 
     UserIconAndInfoContainer: {
       width: '55%',
-      flexDirection: "row",
+      flexDirection: 'row'
     } as ViewStyle,
 
     UserIconContainer: {
@@ -168,22 +168,22 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     AvatarIcon: {
       height: 40,
-      width: 40,
+      width: 40
     },
 
     UserInfoContainer: {
       flex: 1,
-      marginVertical: 4,
+      marginVertical: 4
     } as ViewStyle,
 
     UserNameAndMoreContainer: {
       flex: 1,
-      flexDirection: "row",
+      flexDirection: 'row'
     } as ViewStyle,
 
     UserNameContainer: {
       flexShrink: 1,
-      alignSelf: "flex-start",
+      alignSelf: 'flex-start'
     } as ViewStyle,
 
     UserNameText: {
@@ -191,7 +191,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 12,
       fontWeight: '400',
       lineHeight: 14.52,
-      flexShrink: 1,
+      flexShrink: 1
     } as TextStyle,
 
     BiggestSplashUserNameText: {
@@ -205,10 +205,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexShrink: 0,
       backgroundColor: colors.palette.blueF4,
       borderColor: colors.palette.blue67,
-      alignItems: "center",
-      justifyContent: "center",
+      alignItems: 'center',
+      justifyContent: 'center',
       marginLeft: 5,
-      paddingHorizontal: 3,
+      paddingHorizontal: 3
     } as ViewStyle,
 
     MorePlayerText: {
@@ -218,27 +218,27 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     HandTimeContainer: {
-      justifyContent: "center",
+      justifyContent: 'center'
     } as ViewStyle,
 
     HandTimeText: {
       color: colors.palette.grey909,
       fontSize: 10,
       fontWeight: '400',
-      lineHeight: 12,
+      lineHeight: 12
     } as TextStyle,
 
     BiggestSplashHandTimeText: {
-      color: colors.palette.grayBE,
+      color: colors.palette.grayBE
     } as TextStyle,
 
     SplashAmtContainer: {
-      justifyContent: "center",
+      justifyContent: 'center'
     } as ViewStyle,
 
     AmtContainer: {
       flexDirection: 'row',
-      justifyContent: "flex-end",
+      justifyContent: 'flex-end'
     } as ViewStyle,
 
     SplashAmountText: {
@@ -246,7 +246,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 18,
       fontWeight: '700',
       lineHeight: 18,
-      textAlign: 'right',
+      textAlign: 'right'
     } as TextStyle,
 
     MegaSplashAmountText: {
@@ -254,7 +254,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 18,
       fontWeight: '700',
       lineHeight: 18,
-      textAlign: 'right',
+      textAlign: 'right'
     } as TextStyle,
 
     BiggestSplashAmountText: {
@@ -266,25 +266,25 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 12,
       fontWeight: '500',
       lineHeight: 12,
-      textAlign: 'right',
+      textAlign: 'right'
     } as TextStyle,
 
     MegaSplashText: {
-      color: colors.palette.brown04,
+      color: colors.palette.brown04
     } as TextStyle,
 
     BiggestSplashText: {
-      color: colors.palette.yellow54,
+      color: colors.palette.yellow54
     } as TextStyle,
 
     SplashOrMegaSplashContainer: {
-      justifyContent: "center",
-      alignItems: "flex-end",
+      justifyContent: 'center',
+      alignItems: 'flex-end'
     } as ViewStyle,
 
     ActionsContainer: {
-      flexDirection: "row",
-      alignItems:'center',
+      flexDirection: 'row',
+      alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.palette.grayF9,
       borderTopLeftRadius: 0,
@@ -292,57 +292,57 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderBottomLeftRadius: 16,
       borderBottomRightRadius: 16,
       borderCurve: 'continuous',
-      paddingVertical: 5,
+      paddingVertical: 5
     } as ViewStyle,
 
     BiggestSplashActionContainer: {
-      backgroundColor: colors.palette.yellow09,
+      backgroundColor: colors.palette.yellow09
     } as ViewStyle,
 
     ShareContainer: {
-      width: "50%",
-      alignItems: "center",
-      justifyContent: "center",
+      width: '50%',
+      alignItems: 'center',
+      justifyContent: 'center'
     } as ViewStyle,
 
     ShareIconTextContainer: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center'
     } as ViewStyle,
 
     ShareIconContainer: {
-      justifyContent: "center",
-      alignItems: "center",
+      justifyContent: 'center',
+      alignItems: 'center'
     } as ViewStyle,
 
     ShareTextContainer: {
-      justifyContent: "center",
-      alignItems: "center",
+      justifyContent: 'center',
+      alignItems: 'center',
       paddingTop: 2,
-      marginLeft: 5,
+      marginLeft: 5
     } as ViewStyle,
 
     HandReplayContainer: {
-      width: "50%",
-      justifyContent: "center",
+      width: '50%',
+      justifyContent: 'center',
       height: 24
     } as ViewStyle,
 
     HandReplayIconTextContainer: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center'
     } as ViewStyle,
 
     HandReplayIconContainer: {
-      justifyContent: "center",
-      alignItems: "center"
+      justifyContent: 'center',
+      alignItems: 'center'
     } as ViewStyle,
 
     HandReplayTextContainer: {
-      justifyContent: "center",
-      alignItems: "center",
+      justifyContent: 'center',
+      alignItems: 'center',
       paddingTop: 2,
       marginLeft: 5
     } as ViewStyle,
@@ -354,17 +354,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: colors.palette.blueFD5,
-      paddingLeft: 2,
+      paddingLeft: 2
     },
 
     ActionItemText: {
       color: colors.palette.blue04,
       fontSize: 13,
       fontWeight: '500',
-      lineHeight: 13,
+      lineHeight: 13
     } as TextStyle,
 
     BiggestSplashActionItemText: {
       color: colors.palette.greyF2
-    } as TextStyle,
+    } as TextStyle
   })

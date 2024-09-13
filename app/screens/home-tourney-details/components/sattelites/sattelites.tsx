@@ -1,10 +1,11 @@
-import React, { useRef } from 'react'
+import React, { FC, JSX, useRef } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { TourneyListItem } from '@components'
 import { useStores } from '@models'
+import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
 
 import { makeStyles } from './sattelites.styles'
 import { useTheme } from '@theme'
@@ -13,13 +14,13 @@ import { SatelliteNudge } from '../sattelite-nudge/sattelite-nudge'
 export interface SattelitesProps {
   tourney: TourneyType
   openTable: FunctionType
-  tourneyDetails: any
+  tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
 }
 
 const ITEM_HEIGHT = 102
 
-export const Sattelites: React.FunctionComponent<SattelitesProps> = observer((props) => {
+export const Sattelites: FC<SattelitesProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -42,21 +43,21 @@ export const Sattelites: React.FunctionComponent<SattelitesProps> = observer((pr
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
-        tourneyShortName: tourney.tourneyShortName,
-      },
+        tourneyShortName: tourney.tourneyShortName
+      }
     })
     navigation.dispatch(pushAction)
   }).current
 
-  const renderListItem = ({ item }) => {
-    return (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
-  }
+  const renderListItem = ({ item }): JSX.Element => (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
+  const getItemLayout = (_: any, index: number): { length: number; offset: number; index: number } => ({
+    length: ITEM_HEIGHT,
+    offset: ITEM_HEIGHT * index,
+    index
+  })
 
-  const keyExtractor = tourney => tourney.tourneyId
+  const keyExtractor = (tourney: { tourneyId: number }): string => String(tourney.tourneyId)
 
   return (
     <View style={styles.Container}>

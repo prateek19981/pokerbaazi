@@ -42,6 +42,7 @@ import { socialMediaConfig } from './social-media-config'
 import { specialSeriesConfig } from './special-series-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { splashThePotConfig } from './splash-the-pot-config'
+import { statesConfig } from './states-config'
 import { apiErrorConfig } from './static-api-error-config'
 import { registerScreenConfig } from './static-auth-config'
 import { biometricsConfig } from './static-biometrics-config'
@@ -156,7 +157,8 @@ export const AppStaticConfigData = {
   rafConfig,
   userSegmentConfig,
   tournamentWinnersConfig,
-  pubSubEventsConfig
+  pubSubEventsConfig,
+  statesConfig
 }
 
 export enum AppTheme {
@@ -384,7 +386,8 @@ export const AppStaticConfigModel = types
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
-    pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig)
+    pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
+    statesConfig: types.frozen(AppStaticConfigData.statesConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

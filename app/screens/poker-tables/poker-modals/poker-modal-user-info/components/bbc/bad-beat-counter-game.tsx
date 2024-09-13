@@ -1,6 +1,5 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
-import { View } from 'react-native'
-import { RunMeterColors, RunMeterInnerProgressWidth, RunMeterNeedleWidth, styles } from './bad-beat-counter-game.styles'
+import { getImage, ImageType } from '@assets'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import {
   AnimatedNumber,
   CustomFastText,
@@ -8,8 +7,17 @@ import {
   CustomImageBackground,
   CustomLinearGradient,
   CustomTouchableOpacity,
+  IStatsItem,
+  onPressStatsInfo,
   ReanimatedCustomImage,
+  StatKeysType
 } from '@components'
+import { useStores } from '@models'
+import { SHOTS_GAME_STATS_GAME_TYPE } from '@services'
+import { translate } from '@translate'
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
+import { View } from 'react-native'
+import { ContextMenuAction } from 'react-native-context-menu-view'
 import Animated, {
   Extrapolation,
   interpolate,
@@ -17,23 +25,18 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { InfoField } from '../info-field/info-field'
-import { useStores } from '@models'
-import { translate } from '@translate'
-import { ContextMenuAction } from 'react-native-context-menu-view'
-import { BadBeatSummaryData, InfoIconCustomData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { BadBeatSummaryData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
-import { getImage, ImageType } from '@assets'
+import { InfoField } from '../info-field/info-field'
+import { RunMeterColors, RunMeterInnerProgressWidth, RunMeterNeedleWidth, styles } from './bad-beat-counter-game.styles'
 
-interface BadBeatCounterGameProps {
+export interface BadBeatCounterGameProps {
   badBeatSummaryData: BadBeatSummaryData
-  setIsAnimShown: FunctionType
+  setIsAnimShown: (value: boolean) => void
   isAnimShown: boolean
-  onInfoIconPress: (field: string, isCustomText?: boolean, customData?: InfoIconCustomData) => void
-  getGameBBCData: FunctionType
+  getGameBBCData: (gameHandsForRunScore?: number) => Promise<void>
   runMeterFilters: StatsFilterInterface[]
   selectedFilter: StatsFilterInterface
   setSelectedFilter: (filter: StatsFilterInterface) => void
@@ -49,11 +52,11 @@ interface IRunMeterConfig {
 }
 
 const RunMeterConfig: IRunMeterConfig[] = [
-  { image: "bbc_very_cold", label: "Ice Cold", key: "iceCold", color: RunMeterColors[0] },
-  { image: "bbc_cold", label: "Cold", key: "cold", color: RunMeterColors[1] },
-  { image: "bbc_neutral", label: "Neutral", key: "neutral", color: RunMeterColors[2] },
-  { image: "bbc_hot", label: "Hot", key: "hot", color: RunMeterColors[3] },
-  { image: "bbc_very_hot", label: "Fiery Hot", key: "fieryHot", color: RunMeterColors[4] }
+  { image: 'bbc_very_cold', label: 'Ice Cold', key: 'iceCold', color: RunMeterColors[0] },
+  { image: 'bbc_cold', label: 'Cold', key: 'cold', color: RunMeterColors[1] },
+  { image: 'bbc_neutral', label: 'Neutral', key: 'neutral', color: RunMeterColors[2] },
+  { image: 'bbc_hot', label: 'Hot', key: 'hot', color: RunMeterColors[3] },
+  { image: 'bbc_very_hot', label: 'Fiery Hot', key: 'fieryHot', color: RunMeterColors[4] }
 ]
 
 const InitialRunMeterPosition = RunMeterInnerProgressWidth - RunMeterNeedleWidth
@@ -62,7 +65,7 @@ const RunMeterOutputRange = [0, InitialRunMeterPosition]
 
 export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
 
-  const { badBeatSummaryData, onInfoIconPress, isAnimShown, setIsAnimShown, getGameBBCData, runMeterFilters = [], selectedFilter, setSelectedFilter } = props
+  const { badBeatSummaryData, isAnimShown, setIsAnimShown, getGameBBCData, runMeterFilters = [], selectedFilter, setSelectedFilter } = props
   const store = useStores()
 
   const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => {
@@ -76,10 +79,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
   }, [runMeterFilters, selectedFilter])
 
   const { badBeatGuide, runMeterGuide } = store.AppStaticConfigStore.badBeatCounterConfig
-  const runMeterMessage = useMemo(() => {
-    return runMeterGuide?.runMeterSubtitle ? String(runMeterGuide.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", String(selectedFilter.value)) : ''
-  }, [selectedFilter])
-
+  const runMeterMessage = useMemo(() => runMeterGuide?.runMeterSubtitle ? String(runMeterGuide.runMeterSubtitle).replace('__HANDS_FOR_RUN_SCORE__', String(selectedFilter.value)) : '', [selectedFilter])
   const runMeterHeader = translate('pokerTable.bbcRunMeterHeader')
 
   const bbGivenMessage = badBeatGuide?.bbGivenDescription || ''
@@ -90,6 +90,29 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
 
   const bbShowdownMessage = badBeatGuide?.bbShowdownsDescription || ''
   const bbShowdownHeader = translate('pokerTable.bbcShowdownHandsHeader')
+
+  const bbcStatsData: IStatsItem[] = useMemo(() => [
+    {
+      infoHeader: bbGivenHeader,
+      infoMessage: bbGivenMessage,
+      statKey: StatKeysType.BBC_GIVEN
+    },
+    {
+      infoHeader: bbReceivedHeader,
+      infoMessage: bbReceivedMessage,
+      statKey: StatKeysType.BBC_RECEIVED
+    },
+    {
+      infoHeader: bbShowdownHeader,
+      infoMessage: bbShowdownMessage,
+      statKey: StatKeysType.BBC_SHOWDOWN
+    },
+    {
+      infoHeader: runMeterHeader,
+      infoMessage: runMeterMessage,
+      statKey: StatKeysType.BBC_RUN_METER
+    }
+  ], [runMeterMessage, runMeterHeader, bbShowdownMessage, bbShowdownHeader, bbReceivedHeader, bbReceivedMessage, bbGivenMessage, bbGivenHeader])
 
   const runMeterValue = useSharedValue(1, true)
   const runMeterScale = useSharedValue(0, true)
@@ -110,7 +133,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     return {
       transform: [
         { translateY: runMeterScale.value },
-        { translateX },
+        { translateX }
       ]
     }
   })
@@ -126,7 +149,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     runMeterScale.value = withRepeat(withTiming(-4, { duration: TIMING_DURATION }), -1, true)
   }).current
 
-  const animateNeedlePosition = useRef((runMeterToValue, animate) => {
+  const animateNeedlePosition = useRef((runMeterToValue: number, animate: boolean) => {
     if (animate) {
       runMeterValue.value = withTiming(runMeterToValue, { duration: TIMING_DURATION }, () => {
         runOnJS(setIsAnimShown)(true)
@@ -136,9 +159,13 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     }
   }).current
 
+  const onPressBBCStats = useCallback((itemKey: StatKeysType) => {
+    onPressStatsInfo(itemKey, SHOTS_GAME_STATS_GAME_TYPE.BBC, bbcStatsData, false)
+  }, [bbcStatsData])
+
   const onRunMeterPress = useCallback(() => {
-    onInfoIconPress('BBCRunMeter', true, { message: runMeterMessage, header: runMeterHeader })
-  }, [runMeterMessage])
+    onPressBBCStats(StatKeysType.BBC_RUN_METER)
+  }, [onPressBBCStats])
 
   useEffect(() => {
     animateNeedlePosition(badBeatSummaryData.runMeterValue, runMeterValueRef.current !== badBeatSummaryData.runMeterValue)
@@ -152,8 +179,8 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
   return (
     <View style={styles.StatisticContainer}>
       <View style={styles.BBImageContainer}>
-        <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCGiven', true, { message: bbGivenMessage, header: bbGivenHeader }) }}>
-          <CustomImageBackground source={getImage('bbc_given_bg')} style={styles.BBImage}>
+        <CustomTouchableOpacity onPress={() => onPressBBCStats(StatKeysType.BBC_GIVEN)}>
+          <CustomImageBackground source={getImage('bbc_given_bg')} style={styles.BBImage} resizeMode={'contain'}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsGiven}
               numberStyle={{ ...styles.BBText, ...styles.BBTextGiven }}
@@ -162,17 +189,19 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
             />
           </CustomImageBackground>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.ShowdownContainer} onPress={() => { onInfoIconPress('BBCShowdownHands', true, { message: bbShowdownMessage, header: bbShowdownHeader }) }}>
-          <AnimatedNumber
-            value={convertNumberToCommasKLC(badBeatSummaryData.showdownHands, true, false, true, false)}
-            numberStyle={styles.CounterShowdownNumber}
-            height={28}
-            animateOnLoad={!isAnimShown}
-          />
-          <InfoField fieldName={'Showdowns'} />
+        <CustomTouchableOpacity style={styles.ShowdownContainer} onPress={() => onPressBBCStats(StatKeysType.BBC_SHOWDOWN)}>
+          <CustomImageBackground source={getImage('bbc_showdown_bg')} style={styles.BBShowdownImage}>
+            <AnimatedNumber
+              value={convertNumberToCommasKLC(badBeatSummaryData.showdownHands, true, false, true, false)}
+              numberStyle={styles.CounterShowdownNumber}
+              height={24}
+              animateOnLoad={!isAnimShown}
+            />
+            <InfoField fieldName={'Showdowns'} />
+          </CustomImageBackground>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity onPress={() => { onInfoIconPress('BBCReceived', true, { message: bbReceivedMessage, header: bbReceivedHeader }) }}>
-          <CustomImageBackground source={getImage('bbc_received_bg')} style={styles.BBImage}>
+        <CustomTouchableOpacity onPress={() => onPressBBCStats(StatKeysType.BBC_RECEIVED) }>
+          <CustomImageBackground source={getImage('bbc_received_bg')} style={styles.BBImage} resizeMode={'contain'}>
             <AnimatedNumber
               value={badBeatSummaryData.badBeatsReceived}
               numberStyle={{ ...styles.BBText, ...styles.BBTextReceived }}
@@ -192,15 +221,15 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           <View style={styles.RunMeterNeedleContainer}>
             <ReanimatedCustomImage source={getImage('down_triangle_filled')} style={[styles.RunMeterNeedle, needleStyle]} />
             <Animated.View style={[styles.RunMeterBar, needlePositionStyle]}/>
-           </View>
+          </View>
           <View style={styles.RunMeterImagesContainer}>
-          {RunMeterConfig.map(item => (
-            <View key={item.key}>
-              <CustomImage source={getImage(item.image)} style={styles.RunMeterNeedleImage} />
-              <CustomFastText style={[styles.RunMeterLabel, { color: item.color }]}>{item.label}</CustomFastText>
-            </View>
-          ))}
-        </View>
+            {RunMeterConfig.map(item => (
+              <View key={item.key}>
+                <CustomImage source={getImage(item.image)} style={styles.RunMeterNeedleImage} />
+                <CustomFastText style={[styles.RunMeterLabel, { color: item.color }]}>{item.label}</CustomFastText>
+              </View>
+            ))}
+          </View>
         </CustomTouchableOpacity>
       </View>
     </View>
