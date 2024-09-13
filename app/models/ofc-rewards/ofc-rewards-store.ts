@@ -10,7 +10,7 @@ export const OfcRewardsModel = types
   .props({
     rewardInfoCount: 2,
     infoToolTipCount: 0,
-    autoClaimDate: types.optional(types.map(types.string), {}),
+    autoClaimDate: types.optional(types.map(types.string), {})
   })
   .volatile(() => ({
     showInfoVideoModal: false,
@@ -32,12 +32,12 @@ export const OfcRewardsModel = types
           cashbackPercent: 0,
           status: '',
           hProgressPercentage: 0,
-          vProgressPercentage: 0,
-        },
+          vProgressPercentage: 0
+        }
       ],
       vInitialProgress: 0,
       categoriesList: [],
-      eligibleBlindsList: [],
+      eligibleBlindsList: []
     },
     autoClaimOfc: [],
     firstMount: true,
@@ -87,7 +87,7 @@ export const OfcRewardsModel = types
     }
   }))
   .actions((self) => ({
-    fetchAllPromotions: flow(function* () {
+    fetchAllPromotions: flow(function *() {
       try {
         return yield Api.getOfcRewardsPromotions()
       } catch (error) {
@@ -95,7 +95,7 @@ export const OfcRewardsModel = types
         return { error: true }
       }
     }),
-    fetchPromotionsDetail: flow(function* (category: string) {
+    fetchPromotionsDetail: flow(function *(category: string) {
       try {
         const curTime = Date.now()
         self.latestApiCallTime = curTime
@@ -111,7 +111,7 @@ export const OfcRewardsModel = types
         return { error: true }
       }
     }),
-    fetchActiveCategories: flow(function* (category: string) {
+    fetchActiveCategories: flow(function *(category: string) {
       try {
 
         const result = yield Api.getOfcRewardsPromotionsDetail({ category })
@@ -123,14 +123,14 @@ export const OfcRewardsModel = types
         return { error: true }
       }
     }),
-    resetInfoToolTipCount: flow(function* () {
+    resetInfoToolTipCount: flow(function *() {
       self.infoToolTipCount = 0
-      yield self.rootStore.AppStateStore.updateUserData({ ofcRewardViewCount: 0 })
+      yield self.rootStore.AppStateStore.updateUserFireStoreData({ ofcRewardViewCount: 0 })
     }),
     /**
      *  Claim OFC rewards
      */
-    claimOfcRewards: flow(function* (claimCategory: string) {
+    claimOfcRewards: flow(function *(claimCategory: string) {
       try {
         yield Api.postClaimOfcRewards({ category: claimCategory })
         return true
@@ -139,7 +139,7 @@ export const OfcRewardsModel = types
         return false
       }
     }),
-    getOfcRewardCoinsGenerated: flow(function* (category, offset = 0) {
+    getOfcRewardCoinsGenerated: flow(function *(category, offset = 0) {
       try {
         if (offset) {
           self.offset = self.offset + offset
@@ -155,7 +155,7 @@ export const OfcRewardsModel = types
       }
     }),
 
-    getOfcRewardCashback: flow(function* (offset = 0) {
+    getOfcRewardCashback: flow(function *(offset = 0) {
       try {
         if (offset) {
           self.offset = self.offset + offset
@@ -171,7 +171,7 @@ export const OfcRewardsModel = types
       }
     }),
 
-    getOfcPromotionNudges: flow(function* () {
+    getOfcPromotionNudges: flow(function *() {
 
       try {
         const { fullHomeConfig } = self.rootStore.AppStaticConfigStore
@@ -201,5 +201,5 @@ export const OfcRewardsModel = types
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getOfcRewardPromotionNudgesFailed', sentryLogText: 'getOfcRewardCashback' })
       }
-    }),
+    })
   }))

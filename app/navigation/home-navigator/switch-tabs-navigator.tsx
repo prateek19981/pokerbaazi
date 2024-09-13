@@ -41,9 +41,7 @@ export const SwitchTabsNavigator = observer((props) => {
     }
   }, [Device])
 
-  const PublicNavigatorComponent = useMemo(() => {
-    return require('../home-navigator/guest-stack-navigator').GuestStackNavigator
-  }, [])
+  const PublicNavigatorComponent = useMemo(() => require('../home-navigator/guest-stack-navigator').GuestStackNavigator, [])
 
   const DebugModals = useMemo(() => {
     if (!Device.isRelease) {
@@ -65,7 +63,7 @@ export const SwitchTabsNavigator = observer((props) => {
 
   useEffect(() => {
     trackCustomEventFirebase(TRACK_EVENTS.APP_OPEN, store.AuthStore)
-    appOpenScript(store.AuthStore)
+    appOpenScript()
     hideSplash()
   }, [])
 
@@ -86,15 +84,17 @@ export const SwitchTabsNavigator = observer((props) => {
         initialLayout={InitialLayout}
         {...props}
       >
-        {store.AuthStore.isLoggedIn ? (
-          <>
-            <MainTabs.Screen name="HomeNavigator" getComponent={() => PrivateNavigatorComponent} />
-            <MainTabs.Screen name="PokerTableReplayer" getComponent={() => getScreen('PokerTableReplayer')} />
-            <MainTabs.Screen name="PokerTableMain" getComponent={() => getScreen('PokerTableMain')} />
-          </>
-        ) : (
-          <MainTabs.Screen name="HomeNavigator" getComponent={() => PublicNavigatorComponent} />
-        )}
+        {store.AuthStore.isLoggedIn
+          ? (
+            <>
+              <MainTabs.Screen name="HomeNavigator" getComponent={() => PrivateNavigatorComponent} />
+              <MainTabs.Screen name="PokerTableReplayer" getComponent={() => getScreen('PokerTableReplayer')} />
+              <MainTabs.Screen name="PokerTableMain" getComponent={() => getScreen('PokerTableMain')} />
+            </>
+          )
+          : (
+            <MainTabs.Screen name="HomeNavigator" getComponent={() => PublicNavigatorComponent} />
+          )}
       </MainTabs.Navigator>
       {DebugModals}
       <LobbyBuyInModal />

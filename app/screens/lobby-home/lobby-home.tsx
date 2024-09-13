@@ -48,19 +48,18 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-  const { homeMusicConfig, fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
-  const { missionsEnabled = false } = missionsConfig
+  const { homeMusicConfig, fullHomeConfig, missionsConfig } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
 
-  const branchUnsubscribe = useRef<any>(null)
-  const fireStoreUnsubscribe = useRef<any>(null)
+  const branchUnsubscribe = useRef<FunctionType | null>(null)
+  const fireStoreUnsubscribe = useRef<FunctionType | null>(null)
 
-  const getRequiredDetails = async (isInitialDataFetched: boolean) => {
+  const getRequiredDetails = async (initialDataFetched: boolean): Promise<void> => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
     store.CashierStore.getCashierData(false, false)
     const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats_v2', 'ftd_details', 'account_detail']
-    if (!isInitialDataFetched) {
+    if (!initialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
@@ -71,12 +70,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     /**
      * Make the API call only in case Missions are enabled in Config
      */
-    if (missionsEnabled) {
+    if (missionsConfig?.missionsEnabled) {
       await store.MissionsStore.fetchActiveMissions()
     }
     // Check to send app instance id
     const appInstanceId = await getAppInstanceId()
-    if (store.UserStore.personalInformation?.appInstanceId !== appInstanceId) {
+    if (appInstanceId && store.UserStore.personalInformation?.appInstanceId !== appInstanceId) {
       await store.UserStore.updateAppInstanceId({ app_instance_id: appInstanceId })
     }
 
@@ -89,21 +88,21 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }
 
-  const getAppConfig = useRef(async () => {
+  const getAppConfig = useRef(async (): Promise<void> => {
     setRefreshing(true)
     await store.AppStaticConfigStore.fetchAppStaticConfig(true)
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
 
-  const handleDeviceLanguage = () => {
+  const handleDeviceLanguage = (): void => {
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
     if (HINDI_LANGUAGE.includes(deviceLanguage) && store.AppStateStore.appLanguage !== AppLanguage.HINDI) {
       store.AppStateStore.toggleAppLanguage()
     }
   }
 
-  const playHomeMusic = useCallback(() => {
+  const playHomeMusic = useCallback((): void => {
     if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch) {
       ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, true)
     }
@@ -116,10 +115,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
 
     Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-      { text: 'Cancel', onPress: () => null, style: 'cancel' },
+      { text: 'Cancel', onPress: (): null => null, style: 'cancel' },
       {
         text: 'YES',
-        onPress: () => {
+        onPress: (): void => {
           isExitingApp.current = true
           BackHandler.exitApp()
         }
@@ -129,7 +128,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }).current
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       if (isBiometricVerified) {
         playHomeMusic()
         trackScreenView('Home')
@@ -138,7 +137,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
         // Get permission for notifications on Android 13 or higher
-        pushNotificationPermission(store.AuthStore)
+        pushNotificationPermission()
 
         if (pendingDeeplink.navigationData) {
           deeplinkNavigate(pendingDeeplink.navigationData)
@@ -173,17 +172,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     } else {
       hardwareBackListener?.remove()
     }
-    return () => {
+    return (): void => {
       hardwareBackListener?.remove()
     }
   }, [isFocused])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       try {
         appTrackingTransparency()
         fireStoreUnsubscribe.current = store.AppStateStore.fetchUserFireStoreData()
-        const homePageTrace = RequestTrace.startTrace('HOME_PAGE_LOAD_TIME')
+        const homePageTrace = await RequestTrace.startTrace('HOME_PAGE_LOAD_TIME', {})
         store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
@@ -193,12 +192,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
 
         handleDeviceLanguage()
-        RequestTrace.endTrace(homePageTrace)
-      } catch (err) {
-        ErrorHandler.log('ERROR', err)
+        homePageTrace && RequestTrace.endTrace(homePageTrace, {})
+      } catch (error) {
+        ErrorHandler.log(`LobbyHome::Mount - error: ${error}`)
       }
     })()
-    return () => {
+    return (): void => {
       fireStoreUnsubscribe.current?.()
       branchUnsubscribe.current?.()
       logoutPlotline()

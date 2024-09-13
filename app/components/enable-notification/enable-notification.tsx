@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import BellNotification from './assets/bell-notification.json'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { TRACK_EVENTS, checkNotificationPermission, Device, trackEventCleverTapWithJustExtraParams, } from '@utils'
+import { TRACK_EVENTS, checkNotificationPermission, Device, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { openSettings } from 'react-native-permissions'
 import { translate } from '@translate'
 
@@ -50,15 +50,15 @@ export const EnableNotification = observer(() => {
   }
 
   return <SwipeModal
-            isVisible={true}
-            inOutAnimation={ModalAnimation.SLIDE}
-            enableSwipe={false}
-            showHeader={false}
-            tag={'EnableNotification'}
-            animationOffset={-350}
-        >
-  <NotificationPopup/>
-</SwipeModal>
+    isVisible={true}
+    inOutAnimation={ModalAnimation.SLIDE}
+    enableSwipe={false}
+    showHeader={false}
+    tag={'EnableNotification'}
+    animationOffset={-350}
+  >
+    <NotificationPopup/>
+  </SwipeModal>
 
 })
 
@@ -94,7 +94,7 @@ const NotificationPopup = () => {
     if (e.nativeEvent.layout.height > 0) {
       trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.HOME_NOTIFICATION_POPUP, store.AuthStore, {
         ...commonEventData,
-        viewed: true,
+        viewed: true
       })
       incrementNotificationShow()
     }
@@ -103,7 +103,7 @@ const NotificationPopup = () => {
     setLastNotificationShownTimestamp()
     trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.HOME_NOTIFICATION_POPUP, store.AuthStore, {
       ...commonEventData,
-      clicked: false,
+      clicked: false
     })
   }
 
@@ -111,7 +111,7 @@ const NotificationPopup = () => {
     setLastNotificationShownTimestamp()
     trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.HOME_NOTIFICATION_POPUP, store.AuthStore, {
       ...commonEventData,
-      clicked: true,
+      clicked: true
     })
     openSettings()
   }
@@ -123,10 +123,10 @@ const NotificationPopup = () => {
           <CustomLottieView source={BellNotification} style={styles.LottieStyle} loop={true} autoPlay={true} />
         </View>
         <View style={styles.TitleContainer}>{/* title */}
-          <CustomText style={styles.TitleTextStyle}>{translate(`notifSubscription.enableNotif`)}</CustomText>
+          <CustomText style={styles.TitleTextStyle}>{translate('notifSubscription.enableNotif')}</CustomText>
         </View>
         <View style={styles.SubTitleContainer}>{/* subtitle */}
-          <CustomText style={styles.SubTitleTextStyle}>{translate(`notifSubscription.notifSubtitle`)}</CustomText>
+          <CustomText style={styles.SubTitleTextStyle}>{translate('notifSubscription.notifSubtitle')}</CustomText>
         </View>
         <View style={styles.ButtonContainer}>{/* button container */}
           <CustomTouchableOpacity style={styles.CancelContainer} onPress={onCancelPress}>

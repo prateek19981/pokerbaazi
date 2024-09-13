@@ -1,3 +1,4 @@
+import { StoreRef } from '@models'
 import React, { useEffect, useRef } from 'react'
 import { BackHandler } from 'react-native'
 import RNBootSplash from 'react-native-bootsplash'
@@ -5,18 +6,19 @@ import { createNavigationContainerRef, NavigationContainerRef, NavigationState, 
 
 import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
 import { TabItem } from '@constants'
+import { fonts } from '@theme'
 
 import { getBranchInstallParams, TRACK_EVENTS, trackCustomEventFirebase } from './track-events'
 import { trackPokerSchoolEvent } from './poker-school-event'
 import { ErrorHandler } from '../services/error-handler'
 import { AppHaptics } from './index'
 
-export const RootNavigation = createNavigationContainerRef();
+export const RootNavigation = createNavigationContainerRef()
 
 /**
  * Gets the current screen from any navigation state.
  */
-export function getActiveRouteName(state: NavigationState | PartialState<NavigationState> | undefined): string {
+export const getActiveRouteName = (state: NavigationState | PartialState<NavigationState> | undefined): string => {
   if (!state || typeof state.index !== 'number') {
     return 'Unknown'
   }
@@ -34,10 +36,7 @@ export function getActiveRouteName(state: NavigationState | PartialState<Navigat
  * Hook that handles Android back button presses and forwards those on to
  * the navigation or allows exiting the app.
  */
-export function useBackButtonHandler(
-  ref: React.RefObject<NavigationContainerRef<any>>,
-  canExit: (routeName: string) => boolean,
-) {
+export const useBackButtonHandler = (ref: React.RefObject<NavigationContainerRef<any>>, canExit: (routeName: string) => boolean): void => {
   const canExitRef = useRef(canExit)
 
   useEffect(() => {
@@ -46,7 +45,7 @@ export function useBackButtonHandler(
 
   useEffect(() => {
     // We'll fire this when the back button is pressed on Android.
-    const onBackPress = () => {
+    const onBackPress = (): boolean => {
       const navigation = ref.current
 
       if (navigation === null) {
@@ -76,7 +75,7 @@ export function useBackButtonHandler(
     BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
     // Unsubscribe when we're done
-    return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    return (): void => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
   }, [ref])
 }
 
@@ -92,11 +91,12 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = 
     tabBarLabelPosition: 'below-icon',
     tabBarShowLabel: true,
     tabBarBadge: tabBarBadgeValue,
-    tabBarBackground: () => <TabBarBackground tabItem={tabItem} />,
+    tabBarBadgeStyle: { fontSize: 12, fontFamily: fonts.regular },
+    tabBarBackground: () => <TabBarBackground tabItem={tabItem} />
   } as any
 }
 
-export const hideSplash = () => {
+export const hideSplash = (): void => {
   try {
     RNBootSplash.hide({ fade: true })
   } catch (error) {
@@ -104,31 +104,31 @@ export const hideSplash = () => {
   }
 }
 
-export const appOpenScript = async (authStore) => {
+export const appOpenScript = async (): Promise<void> => {
   const installParams = await getBranchInstallParams()
   if (installParams['~channel']) {
-    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, authStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, StoreRef.store.AuthStore, {
       utm_source: installParams['~channel'] || '',
       utm_medium: installParams['~feature'] || '',
-      utm_campaign: installParams['~campaign'] || '',
+      utm_campaign: installParams['~campaign'] || ''
     })
-    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, authStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, StoreRef.store.AuthStore, {
       source: installParams['~channel'] || '',
       medium: installParams['~feature'] || '',
-      campaign: installParams['~campaign'] || '',
+      campaign: installParams['~campaign'] || ''
     })
   }
 }
 
-export const schoolTabBarListeners = (screenName: string, authStore: any) => ({
-  tabPress: () => {
+export const schoolTabBarListeners = (screenName: string): {tabPress: () => void} => ({
+  tabPress: (): void => {
     const eventData = { footerValue: screenName + '_clicked' }
-    trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, authStore, eventData)
-  },
+    trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, StoreRef.store.AuthStore, eventData)
+  }
 })
 
-export const mainTabBarListeners = () => ({
-  tabPress: () => {
+export const mainTabBarListeners = (): {tabPress: () => void} => ({
+  tabPress: (): void => {
     AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
   }
 })

@@ -98,6 +98,7 @@ export default [
       'react/no-unescaped-entities': 'error',
       'react/prop-types': 'off',
       'react/self-closing-comp': 'error',
+      'require-await': 'error',
       'require-yield': 'error',
       'semi': ['error', 'never'],
       'space-before-function-paren': 'off',

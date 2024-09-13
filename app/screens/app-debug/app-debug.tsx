@@ -742,7 +742,7 @@ export const AppDebug = observer(() => {
         onPress = resetWithdrawViewCount
         break
       case ResetCountType.USER_INFO_TOUR_CAREER_CT:
-        onPress = store.AppStateStore.resetUserInfoPopupTournamentCareerTip
+        onPress = () => store.AppStateStore.updateUserInfoPopupTournamentCareerTip(true)
         break
       default:
         break

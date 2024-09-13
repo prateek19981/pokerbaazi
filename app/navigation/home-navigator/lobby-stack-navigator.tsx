@@ -130,7 +130,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
           key={tabItem.name}
           name="More"
           component={Screens.AppSettingsMain}
-          options={getTabOptions(FooterTabsMain.More, updateCount || null)}
+          options={{ ...getTabOptions(FooterTabsMain.More, updateCount), ...(tabItem.options || {}) }}
           listeners={mainTabBarListeners}
         />
       )

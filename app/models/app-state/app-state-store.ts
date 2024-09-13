@@ -25,18 +25,11 @@ type AppStatePropsType = ModelProperties & {
   muteTutorialAudio: boolean
   isProPlayer: boolean
   equityOutsTooltipCount: number
-  aofBuyInCount: number
-  aofStackInfoPopUpCount: number
-  ofcTipGameTypeCount: number
-  ofcTipEnterFantasyCount: number
-  ofcTipReFantasyCount: number
-  ofcTipAutomaticPlacementCount: number
+  showUserInfoPopupTournamentCareerTip: boolean
   firstHandPlayed: boolean
   animatedHandHistoryIconShown: boolean
   lastSessionDate: string
   isHowItWorksCardSeen: boolean
-  chipsOffloadInfoPopUpCount: number
-  chipsOffloadInfoTooltipCount: number
   lastNotificationShownTimestamp: string
   notificationShowAttempts: number
   isBadBeatsUnlocked: boolean
@@ -90,12 +83,19 @@ type AppStateViewsType = {
   showOFCTipGameType: boolean
   showOFCTipAutomaticPlacement: boolean
   leaderboardWinnings: ObjectType[]
+  chipsOffloadInfoPopUpCount: number
+  ofcTipAutomaticPlacementCount: number
+  aofBuyInCount: number
+  ofcTipEnterFantasyCount: number
+  ofcTipReFantasyCount: number
+  ofcTipGameTypeCount: number
+  chipsOffloadInfoTooltipCount: number
 }
 
 type AppStateActionsType = ModelActions & {
   // Actions
   setUserFireStoreData: (data: FirestoreUserDataType) => void
-  fetchUserFireStoreData: () => void
+  fetchUserFireStoreData: () => (() => void) | null
   updateUserFireStoreData: (data: FirestoreUserDataType) => Promise<void>
   incrementNotificationShow: () => void
   resetNotificationValues: () => void
@@ -133,7 +133,6 @@ type AppStateActionsType = ModelActions & {
   setMuteTutorialAudio: (status: boolean) => void
   setProPlayerStatus: (status: boolean) => void
   updateEquityOutsTooltipCount: () => void
-  resetEquityOutsTooltipCount: () => void
   setTutorialCompleted: (status: boolean) => void
   setAppLaunchChecksComplete: (value: boolean) => void
   clearAchievedMilestone: () => void
@@ -160,9 +159,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.userFirestoreData = data
   },
 
-  fetchUserFireStoreData: (): void => {
-    Firestore.getUserData(self.setUserFireStoreData)
-  },
+  fetchUserFireStoreData: (): (() => void) | null => Firestore.getUserData(self.setUserFireStoreData),
 
   updateUserFireStoreData: async (data: FirestoreUserDataType): Promise<void> => {
     await Firestore.updateUserData(data)
@@ -242,23 +239,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateAoFBuyInCount: (): void => {
-    try {
-      if (self.userFirestoreData?.aofBuyInCount) {
-        self.aofBuyInCount = self.userFirestoreData.aofBuyInCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateAoFBuyInCount - error: ${error}`)
-    }
-    self.aofBuyInCount += 1
-    self.updateUserFireStoreData({ aofBuyInCount: self.aofBuyInCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateAoFBuyInCount - aofBuyInCount: ${self.aofBuyInCount}`)
+    self.setAoFBuyInCount(self.aofBuyInCount + 1)
   },
 
   setAoFBuyInCount: (value: number): void => {
     try {
-      if (self.aofBuyInCount !== value) {
-        self.aofBuyInCount = value
-      }
       self.updateUserFireStoreData({ aofBuyInCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setAoFBuyInCount - error: ${error}`)
@@ -266,25 +251,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateChipsOffloadInfoPopUpCount: (): void => {
-    try {
-      if (self.userFirestoreData?.chipsOffloadInfoPopUpCount) {
-        self.chipsOffloadInfoPopUpCount = self.userFirestoreData.chipsOffloadInfoPopUpCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoPopUpCount - error: ${error}`)
-    }
-    self.chipsOffloadInfoPopUpCount += 1
-    self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: self.chipsOffloadInfoPopUpCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateChipsOffloadInfoPopUpCount - chipsOffloadInfoPopUpCount: ${self.chipsOffloadInfoPopUpCount}`
-    )
+    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
   },
 
   setChipsOffloadInfoPopUpCount: (value: number): void => {
     try {
-      if (self.chipsOffloadInfoPopUpCount !== value) {
-        self.chipsOffloadInfoPopUpCount = value
-      }
       self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`)
@@ -292,23 +263,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateOFCTipEnterFantasyCount: (): void => {
-    try {
-      if (self.userFirestoreData?.ofcTipEnterFantasyCount) {
-        self.ofcTipEnterFantasyCount = self.userFirestoreData.ofcTipEnterFantasyCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
-    }
-    self.ofcTipEnterFantasyCount = (self.ofcTipEnterFantasyCount || 0) + 1
-    self.updateUserFireStoreData({ ofcTipEnterFantasyCount: self.ofcTipEnterFantasyCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipEnterFantasyCount - ofcTipEnterFantasyCount: ${self.ofcTipEnterFantasyCount}`)
+    self.setOFCTipEnterFantasyCount(self.ofcTipEnterFantasyCount + 1)
   },
 
   setOFCTipEnterFantasyCount: (value: number): void => {
     try {
-      if (self.ofcTipEnterFantasyCount !== value) {
-        self.ofcTipEnterFantasyCount = value
-      }
       self.updateUserFireStoreData({ ofcTipEnterFantasyCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setOFCTipEnterFantasyCount - error: ${error}`)
@@ -316,23 +275,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateOFCTipReFantasyCount: (): void => {
-    try {
-      if (self.userFirestoreData?.ofcTipReFantasyCount) {
-        self.ofcTipReFantasyCount = self.userFirestoreData.ofcTipReFantasyCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateOFCTipEnterFantasyCount - error: ${error}`)
-    }
-    self.ofcTipReFantasyCount = (self.ofcTipReFantasyCount || 0) + 1
-    self.updateUserFireStoreData({ ofcTipReFantasyCount: self.ofcTipReFantasyCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipReFantasyCount - ofcTipReFantasyCount: ${self.ofcTipReFantasyCount}`)
+    self.setOFCTipReFantasyCount(self.ofcTipReFantasyCount + 1)
   },
 
   setOFCTipReFantasyCount: (value: number): void => {
     try {
-      if (self.ofcTipReFantasyCount !== value) {
-        self.ofcTipReFantasyCount = value
-      }
       self.updateUserFireStoreData({ ofcTipReFantasyCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setOFCTipReFantasyCount - error: ${error}`)
@@ -340,23 +287,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateOFCTipGameTypeCount: (): void => {
-    try {
-      if (self.userFirestoreData?.ofcTipGameTypeCount) {
-        self.ofcTipGameTypeCount = self.userFirestoreData.ofcTipGameTypeCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateOFCTipGameTypeCount - error: ${error}`)
-    }
-    self.ofcTipGameTypeCount = (self.ofcTipGameTypeCount || 0) + 1
-    self.updateUserFireStoreData({ ofcTipGameTypeCount: self.ofcTipGameTypeCount })
-    ErrorHandler.addBreadcrumb(`AppStateStore::updateOFCTipGameTypeCount - ofcTipGameTypeCount: ${self.ofcTipGameTypeCount}`)
+    self.setOFCTipGameTypeCount(self.ofcTipGameTypeCount + 1)
   },
 
   setOFCTipGameTypeCount: (value: number): void => {
     try {
-      if (self.ofcTipGameTypeCount !== value) {
-        self.ofcTipGameTypeCount = value
-      }
       self.updateUserFireStoreData({ ofcTipGameTypeCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setOFCTipGameTypeCount - error: ${error}`)
@@ -364,51 +299,23 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateChipsOffloadInfoTooltipCount: (): void => {
-    try {
-      if (self.userFirestoreData?.chipsOffloadInfoTooltipCount) {
-        self.chipsOffloadInfoTooltipCount = self.userFirestoreData.chipsOffloadInfoTooltipCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateChipsOffloadInfoTooltipCount - error: ${error}`)
-    }
-    self.chipsOffloadInfoTooltipCount += 1
-    self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: self.chipsOffloadInfoTooltipCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateChipsOffloadInfoTooltipCount - chipsOffloadInfoTooltipCount: ${self.chipsOffloadInfoTooltipCount}`
-    )
+    self.setChipsOffloadInfoTooltipCount(self.chipsOffloadInfoTooltipCount + 1)
   },
 
   setChipsOffloadInfoTooltipCount: (value: number): void => {
     try {
-      if (self.chipsOffloadInfoTooltipCount !== value) {
-        self.chipsOffloadInfoTooltipCount = value
-      }
       self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setChipsOffloadInfoTooltipCount - error: ${error}`)
     }
   },
 
-  updateOFCTipAutomaticPlacementCount: flow(function *() {
-    try {
-      if (self.userFirestoreData?.ofcTipAutomaticPlacementCount) {
-        self.ofcTipAutomaticPlacementCount = self.userFirestoreData.ofcTipAutomaticPlacementCount
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateOFCTipAutomaticPlacementCount - error: ${error}`)
-    }
-    self.ofcTipAutomaticPlacementCount = (self.ofcTipAutomaticPlacementCount || 0) + 1
-    yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: self.ofcTipAutomaticPlacementCount })
-    ErrorHandler.addBreadcrumb(
-      `AppStateStore::updateOFCTipAutomaticPlacementCount - ofcTipAutomaticPlacementCount: ${self.ofcTipAutomaticPlacementCount}`
-    )
-  }),
+  updateOFCTipAutomaticPlacementCount: (): void => {
+    self.setOFCTipAutomaticPlacementCount(self.ofcTipAutomaticPlacementCount + 1)
+  },
 
   setOFCTipAutomaticPlacementCount: flow(function *(value: number) {
     try {
-      if (self.ofcTipAutomaticPlacementCount !== value) {
-        self.ofcTipAutomaticPlacementCount = value
-      }
       yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setOFCTipAutomaticPlacementCount - error: ${error}`)
@@ -499,16 +406,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
-  resetUserInfoPopupTournamentCareerTip: (): void => {
-    self.showUserInfoPopupTournamentCareerTip = true
-  },
-
-  resetEquityOutsTooltipCount: (): void => {
-    if (self.equityOutsTooltipCount !== 0) {
-      self.equityOutsTooltipCount = 0
-    }
-  },
-
   setTutorialCompleted: (status: boolean): void => {
     self.tutorialCompleted = status
   },
@@ -593,22 +490,22 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   },
 
   get isM0M3User(): boolean {
-    return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
+    return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count ?? 10)
   },
 
   get userSessionType(): string | undefined {
-    if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
+    if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count ?? 10)) {
       return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
     }
     return DEFAULT_SEGMENT_KEY
   },
 
   get showChipsOffloadInfoPopUp(): boolean {
-    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount || 3)
+    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 3)
   },
 
   get showChipsOffloadInfoTooltip(): boolean {
-    return self.chipsOffloadInfoTooltipCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoTooltipCount || 3)
+    return self.chipsOffloadInfoTooltipCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoTooltipCount ?? 3)
   },
 
   get isLastNotificationShownToday(): boolean {
@@ -619,30 +516,60 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   get showOFCTipEnterFantasy(): boolean {
     const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
     if (!ofcTipConfig.enabled) return false
-    return (self.ofcTipEnterFantasyCount || 0) < (ofcTipConfig?.ofcTipEnterFantasyMaxCount || 2)
+    return (self.ofcTipEnterFantasyCount || 0) < (ofcTipConfig?.ofcTipEnterFantasyMaxCount ?? 2)
   },
 
   get showOFCTipReFantasy(): boolean {
     const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
     if (!ofcTipConfig.enabled) return false
-    return (self.ofcTipReFantasyCount || 0) < (ofcTipConfig?.ofcTipReFantasyMaxCount || 2)
+    return (self.ofcTipReFantasyCount || 0) < (ofcTipConfig?.ofcTipReFantasyMaxCount ?? 2)
   },
 
   get showOFCTipGameType(): boolean {
     const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
     if (!ofcTipConfig.enabled) return false
-    return (self.ofcTipGameTypeCount || 0) < (ofcTipConfig?.ofcTipGameTypeMaxCount || 2)
+    return (self.ofcTipGameTypeCount || 0) < (ofcTipConfig?.ofcTipGameTypeMaxCount ?? 2)
   },
 
   get showOFCTipAutomaticPlacement(): boolean {
     const ofcTipConfig = self.rootStore.AppStaticConfigStore.ofcGameConfig?.ofcTipConfig
     if (!ofcTipConfig.enabled) return false
-    return (self.ofcTipAutomaticPlacementCount || 0) < (ofcTipConfig?.ofcTipAutomaticPlacementMaxCount || 2)
+
+    return self.ofcTipAutomaticPlacementCount < (ofcTipConfig?.ofcTipAutomaticPlacementMaxCount ?? 2)
   },
 
   get leaderboardWinnings(): ObjectType[] {
     return self.rootStore.AppStateStore.userFirestoreData?.user_lb_winnings_v2
+  },
+
+  get chipsOffloadInfoPopUpCount(): number {
+    return self.userFirestoreData?.chipsOffloadInfoPopUpCount || 0
+  },
+
+  get ofcTipAutomaticPlacementCount(): number {
+    return self.userFirestoreData?.ofcTipAutomaticPlacementCount || 0
+  },
+
+  get aofBuyInCount(): number {
+    return self.userFirestoreData?.aofBuyInCount || 0
+  },
+
+  get ofcTipEnterFantasyCount(): number {
+    return self.userFirestoreData?.ofcTipEnterFantasyCount || 0
+  },
+
+  get ofcTipReFantasyCount(): number {
+    return self.userFirestoreData?.ofcTipReFantasyCount || 0
+  },
+
+  get ofcTipGameTypeCount(): number {
+    return self.userFirestoreData?.ofcTipGameTypeCount || 0
+  },
+
+  get chipsOffloadInfoTooltipCount(): number {
+    return self.userFirestoreData?.chipsOffloadInfoTooltipCount || 0
   }
+
 })
 
 export const AppStateModel = types
@@ -661,20 +588,11 @@ export const AppStateModel = types
     isProPlayer: false,
     equityOutsTooltipCount: 0,
     showUserInfoPopupTournamentCareerTip: true,
-    aofBuyInCount: 0,
-    aofStackInfoPopUpCount: 0,
-    // ofc tips count
-    ofcTipGameTypeCount: 0,
-    ofcTipEnterFantasyCount: 0,
-    ofcTipReFantasyCount: 0,
-    ofcTipAutomaticPlacementCount: 0,
     // states used for hand replayer
     firstHandPlayed: false,
     animatedHandHistoryIconShown: false,
     lastSessionDate: '',
     isHowItWorksCardSeen: false,
-    chipsOffloadInfoPopUpCount: 0,
-    chipsOffloadInfoTooltipCount: 0,
     lastNotificationShownTimestamp: '',
     notificationShowAttempts: 0,
     isBadBeatsUnlocked: false,

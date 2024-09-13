@@ -11,7 +11,7 @@ import {
   ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
-  VideoHome,
+  VideoHome
 } from '@components'
 import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
@@ -26,21 +26,18 @@ const LobbySchoolTabs = createBottomTabNavigator()
 
 const LobbySchoolTabsNavigator = !Device.isSchool
   ? null
-  : (props: ObjectType) => {
-      const store = useStores()
-      return (
-      <>
-        <LobbySchoolTabs.Navigator{...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-          <LobbySchoolTabs.Screen name="PokerSchoolHome" getComponent={() => getScreen('PokerSchoolHome')} options={getTabOptions(FooterTabsSchool.Home, null)} listeners={() => schoolTabBarListeners('Home', store.AuthStore)} />
-          <LobbySchoolTabs.Screen name="PokerSchoolCourses" getComponent={() => getScreen('PokerSchoolCourses')} options={getTabOptions(FooterTabsSchool.Courses, null)} listeners={() => schoolTabBarListeners('Courses', store.AuthStore)} />
-          <LobbySchoolTabs.Screen name="HomePracticeGames" initialParams={{ from: 'Tab Navigator' }} getComponent={() => Screens.HomePracticeGames} options={getTabOptions(FooterTabsSchool.PracticeGames, null)} listeners={() => schoolTabBarListeners('Free Games', store.AuthStore)} />
-          <LobbySchoolTabs.Screen name="PokerSchoolLearning" getComponent={() => getScreen('PokerSchoolLearning')} options={getTabOptions(FooterTabsSchool.Learning, null)} listeners={() => schoolTabBarListeners('MyLearning', store.AuthStore)} />
-          <LobbySchoolTabs.Screen name="PokerSchoolFeeds" getComponent={() => getScreen('PokerSchoolFeeds')} options={getTabOptions(FooterTabsSchool.Feeds, null)} listeners={() => schoolTabBarListeners('Feeds', store.AuthStore)} />
-        </LobbySchoolTabs.Navigator>
-        <Screens.LobbyDrawer />
-      </>
-      )
-    }
+  : (props: ObjectType) => (
+    <>
+      <LobbySchoolTabs.Navigator{...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
+        <LobbySchoolTabs.Screen name="PokerSchoolHome" getComponent={() => getScreen('PokerSchoolHome')} options={getTabOptions(FooterTabsSchool.Home, null)} listeners={() => schoolTabBarListeners('Home')} />
+        <LobbySchoolTabs.Screen name="PokerSchoolCourses" getComponent={() => getScreen('PokerSchoolCourses')} options={getTabOptions(FooterTabsSchool.Courses, null)} listeners={() => schoolTabBarListeners('Courses')} />
+        <LobbySchoolTabs.Screen name="HomePracticeGames" initialParams={{ from: 'Tab Navigator' }} getComponent={() => Screens.HomePracticeGames} options={getTabOptions(FooterTabsSchool.PracticeGames, null)} listeners={() => schoolTabBarListeners('Free Games')} />
+        <LobbySchoolTabs.Screen name="PokerSchoolLearning" getComponent={() => getScreen('PokerSchoolLearning')} options={getTabOptions(FooterTabsSchool.Learning, null)} listeners={() => schoolTabBarListeners('MyLearning')} />
+        <LobbySchoolTabs.Screen name="PokerSchoolFeeds" getComponent={() => getScreen('PokerSchoolFeeds')} options={getTabOptions(FooterTabsSchool.Feeds, null)} listeners={() => schoolTabBarListeners('Feeds')} />
+      </LobbySchoolTabs.Navigator>
+      <Screens.LobbyDrawer />
+    </>
+  )
 
 export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((props) => {
   const store = useStores()
