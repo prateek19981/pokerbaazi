@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 /* eslint-disable func-style */
 import * as inquirer from '@inquirer/prompts'
@@ -12,6 +11,40 @@ import fetch from 'node-fetch'
 
 const execAsync = promisify(exec)
 const TEMP_DIR = 'tmp'
+
+// Function to bundle the app and generate source maps
+async function generateSourceMap(platform, version, mode) {
+  const bundleDir = path.join(process.cwd(), TEMP_DIR, platform, mode)
+  const bundleOutput = path.join(bundleDir, `PokerBaazi-${mode}-${version}.bundle`)
+  const assetDir = path.join(bundleDir, 'assets')
+  const sourceMapOutput = path.join(bundleDir, `PokerBaazi-${mode}-${version}.map`)
+
+  try {
+    if (!fs.existsSync(bundleDir)) {
+      fs.mkdirSync(bundleDir, { recursive: true })
+    }
+
+    console.log(chalk.blue(`Generating source map for ${platform} ${version} in ${mode} mode...`))
+    // Command to bundle the app with source maps
+    // --bundle-output ${bundleOutput} \
+    const command = `npx react-native bundle --platform ${platform} --dev false --entry-file index.js --bundle-output ${bundleOutput} --sourcemap-output ${sourceMapOutput} --assets-dest ${assetDir}`
+
+    const { stderr } = await execAsync(command)
+
+    fs.unlinkSync(bundleOutput)
+    await execAsync(`rm -rf ${assetDir}`)
+
+    if (stderr) {
+      throw new Error(chalk.red(`Error generating source map: ${stderr}`))
+    }
+
+    console.log(chalk.green(`Bundle and source map generated at ${bundleDir}`))
+    return sourceMapOutput
+  } catch (error) {
+    console.error(chalk.red(`Failed to generate bundle and source map: ${error.message}`))
+    process.exit(1)
+  }
+}
 
 // Function to download the source map
 async function downloadFile(url, outputPath) {
@@ -105,7 +138,10 @@ async function symbolicateStackTrace({ platform, mode, version, minifiedStackTra
 
     let finalSourceMapPath
     if (!sourceMapPath) {
-      const baseUrl = `https://mobile.alphabetabox.com/sources/${mode}/sourcemaps/${platform}`
+      const isRelease = mode.includes('release')
+      const baseUrl =
+        (isRelease ? 'https://mobile.pokerbaazi.com' : 'https://mobile.alphabetabox.com') + `/sources/${mode}/sourcemaps/${platform}`
+
       const sourceMapFileName = `PokerBaazi-${mode}-${version}.map`
       const sourceMapUrl = `${baseUrl}/${sourceMapFileName}`
 
@@ -159,7 +195,10 @@ async function promptForExistingSourceMap(existingSourceMaps) {
       fullPath: map.fullPath
     }
   }))
-  choices.push({ name: 'No, I want to download a new source map', value: 'new' })
+  const { stdout } = await execAsync('git branch --show-current')
+
+  choices.unshift({ name: `I want to generate a new source map locally from current branch: ${stdout.trim()}`, value: 'generate' })
+  choices.unshift({ name: 'I want to download a new source map', value: 'new' })
 
   const existingSourceMapResponse = await inquirer.select({
     message: 'Existing source maps found. Would you like to use one?',
@@ -206,6 +245,26 @@ async function getNewInputs() {
   }
 }
 
+async function getGenerateSMInputs() {
+  const versionResponse = await inquirer.input({
+    message: 'Enter the app version (e.g., 4.65.21):',
+    validate: (input) => (semver.valid(input) ? true : 'Please enter a valid version')
+  })
+  const platformResponse = await inquirer.select({
+    message: 'Select the platform:',
+    choices: [
+      { name: 'iOS', value: 'ios' },
+      { name: 'Android', value: 'android' }
+    ]
+  })
+  const sourceMapPath = `${TEMP_DIR}/${platformResponse}/release/PokerBaazi-release-${versionResponse}.map`
+  return {
+    version: versionResponse,
+    platform: platformResponse,
+    sourceMapPath: sourceMapPath
+  }
+}
+
 // Run the script with user inputs and a loop for multiple stack traces
 ;(async () => {
   let continueDeminifying = true
@@ -215,29 +274,44 @@ async function getNewInputs() {
     const existingSourceMaps = getAllExistingSourceMaps()
 
     let inputs
-    if (existingSourceMaps.length > 0) {
-      const selectedSourceMap = await promptForExistingSourceMap(existingSourceMaps)
-
-      if (selectedSourceMap === 'new') {
-        inputs = await getNewInputs()
-      } else {
-        // Use existing source map, no need to ask for platform, mode, and version
-        const stacktraceResponse = await inquirer.editor({
-          message: 'Paste the minified stack trace:',
-          validate: (input) => (input.length > 0 ? true : 'Stack trace cannot be empty'),
-          default: ''
-        })
-        inputs = {
-          platform: selectedSourceMap.platform,
-          mode: selectedSourceMap.mode,
-          version: selectedSourceMap.file.match(/-(\d+\.\d+\.\d+)\.map$/)[1],
-          minifiedStackTrace: stacktraceResponse
-        }
-        await symbolicateStackTrace({ ...inputs, sourceMapPath: selectedSourceMap.fullPath })
-        continue
-      }
-    } else {
+    const selectedSourceMap = await promptForExistingSourceMap(existingSourceMaps)
+    if (selectedSourceMap === 'new') {
       inputs = await getNewInputs()
+    } else if (selectedSourceMap == 'generate') {
+      const { version, platform, sourceMapPath } = await getGenerateSMInputs()
+
+      await generateSourceMap(platform, version, 'release')
+
+      // Use existing source map, no need to ask for platform, mode, and version
+      const stacktraceResponse = await inquirer.editor({
+        message: 'Paste the minified stack trace:',
+        validate: (input) => (input.length > 0 ? true : 'Stack trace cannot be empty'),
+        default: ''
+      })
+      inputs = {
+        platform,
+        mode: 'release',
+        version,
+        minifiedStackTrace: stacktraceResponse,
+        sourceMapPath
+      }
+      await symbolicateStackTrace({ ...inputs })
+      continue
+    } else {
+      // Use existing source map, no need to ask for platform, mode, and version
+      const stacktraceResponse = await inquirer.editor({
+        message: 'Paste the minified stack trace:',
+        validate: (input) => (input.length > 0 ? true : 'Stack trace cannot be empty'),
+        default: ''
+      })
+      inputs = {
+        platform: selectedSourceMap.platform,
+        mode: selectedSourceMap.mode,
+        version: selectedSourceMap.file.match(/-(\d+\.\d+\.\d+)\.map$/)[1],
+        minifiedStackTrace: stacktraceResponse
+      }
+      await symbolicateStackTrace({ ...inputs, sourceMapPath: selectedSourceMap.fullPath })
+      continue
     }
 
     // Symbolicate the stack trace
