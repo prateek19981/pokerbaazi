@@ -1,2 +1,1 @@
-export * from './icon'
-export * from './icon.props'
+export * from '@baazi-games/rn-icomoon'

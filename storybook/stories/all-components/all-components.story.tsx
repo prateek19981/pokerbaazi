@@ -7,7 +7,7 @@ import { images } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
-import IconObject from '../../../app/components/icon/IcoMoon-Config.json'
+import { IconObject } from '../../../app/components/icon'
 import { Story, UseCase } from '../../views'
 import { styles } from './all-components.story.styles'
 
