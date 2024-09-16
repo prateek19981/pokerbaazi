@@ -18,6 +18,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContainerHidden: {
-    opacity: 0
+    display: 'none'
   } as ViewStyle
 })
