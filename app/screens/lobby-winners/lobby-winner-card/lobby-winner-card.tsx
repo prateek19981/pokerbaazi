@@ -81,6 +81,7 @@ const LobbyWinnerCardComponent: FC<ILobbyWinnerCardProps> = (props) => {
         <ScrollView
           horizontal={true}
           style={styles.InnerCardContainer}
+          contentContainerStyle={styles.InnerCardContentContainer}
           showsHorizontalScrollIndicator={false}
         >
           {item.winners.map((winner: Winner, i: number) => (

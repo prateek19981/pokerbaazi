@@ -40,7 +40,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardViewParentContainer: {
-    height: ITEM_HEIGHT + 32,
+    paddingTop: 12,
     backgroundColor: colors.cardViewBackgroundColor,
     justifyContent: 'center',
     alignItems: 'center'
@@ -48,7 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewContainer: {
     width: Math.min(Device.screenWidth - 32, 450),
-    height: ITEM_HEIGHT,
     borderRadius: 16,
     backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
     borderWidth: 1,
@@ -106,6 +105,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InnerCardContainer: {
     marginBottom: 6,
     paddingHorizontal: 6
+  } as ViewStyle,
+
+  InnerCardContentContainer: {
+    paddingRight: 12
   } as ViewStyle,
 
   InnerCard: {
@@ -168,10 +171,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   InnerCardBottom: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    width: '100%',
     backgroundColor: colors.palette.blueB3,
     alignContent: 'center'
   } as ViewStyle,
@@ -265,7 +264,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MiddleCard: {
     backgroundColor: colors.cardViewBackgroundColor,
-    height: ITEM_HEIGHT - TOURNEY_DETAIL_HEIGHT - 2,
     marginBottom: 1,
     borderRadius: 16
   } as ViewStyle
