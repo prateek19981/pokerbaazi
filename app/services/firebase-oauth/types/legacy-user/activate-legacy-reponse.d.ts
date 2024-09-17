@@ -8,24 +8,24 @@ export interface ActivateLegacyReponse {
   /**
    * user email
    */
-  'email'?: string;
+  'email'?: string
   /**
    * user phone number
    */
   'phno'?: {
-    'number'?: number;
-    'country_code'?: string;
-    [k: string]: unknown;
-  };
-  'username'?: string;
-  'user_id'?: string;
+    'number'?: number
+    'country_code'?: string
+    [k: string]: unknown
+  }
+  'username'?: string
+  'user_id'?: string
   /**
    * transaction_hash used by further set of API's API
    */
-  'transaction_key': string;
+  'transaction_key': string
   /**
    * temp value to be used further transaction
    */
-  'nonce': string;
-  [k: string]: unknown;
+  'nonce': string
+  [k: string]: unknown
 }

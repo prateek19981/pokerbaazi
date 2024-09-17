@@ -1,26 +1,32 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-const PADDING_TOP = 10
 const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
 const PADDING_HORIZONTAL = 20
-const BORDER_RADIUS = 12
 const BUTTON_HEIGHT = 54
 const BUTTON_WIDTH = Math.min(Device.screenWidth, 450) - (PADDING_HORIZONTAL * 2)
-const CC_WIDTH = 50
-const SPACING = 20
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: Record<string, Record<string, string>>): {
+  Container: ViewStyle
+  ChangeButtonText: TextStyle
+  ChangeButton: ViewStyle
+  HeaderContainer: ViewStyle
+  icon: ImageStyle
+  ContentContainer: ViewStyle
+  ProceedButton: ViewStyle
+  ButtonRadius: ViewStyle
+  label: TextStyle
+} => StyleSheet.create({
 
   Container: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: colors.screenBackgroundColorGuest,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.headerColorGuest,
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   ContentContainer: {
@@ -28,7 +34,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: BUTTON_WIDTH,
     alignItems: 'center',
     paddingBottom: PADDING_BOTTOM,
-    paddingTop: 16,
+    paddingTop: 16
   } as ViewStyle,
 
   ChangeButton: {
@@ -58,15 +64,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 18,
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.grey646,
+    color: colors.palette.grey646
   } as TextStyle,
 
   icon: {
     width: 40,
     height: 37,
     alignSelf: 'center'
-  },
+  } as ImageStyle,
 
-  ProceedButton: { width: '100%' },
+  ProceedButton: { width: '100%' } as ViewStyle
 
 })

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey97,
     textAlign: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 20
   } as TextStyle,
 
   ErrorDetailSupport: {
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey97,
     textAlign: 'center',
     justifyContent: 'center',
-    marginHorizontal: 20,
+    marginHorizontal: 20
   } as TextStyle,
 
   ErrorTitle: {
@@ -26,24 +26,24 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF,
     lineHeight: 80,
     textAlign: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as TextStyle,
 
   TryAgain: {
     color: colors.palette.whiteFF,
-    textDecorationLine: 'underline',
+    textDecorationLine: 'underline'
   } as TextStyle,
 
   LogoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   PokerBaaziImage: {
     height: 70,
     width: 70,
-    marginHorizontal: 10,
+    marginHorizontal: 10
   } as ImageStyle,
 
   Wrapper: {
@@ -59,19 +59,19 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: 40,
-    paddingVertical: 40,
+    paddingVertical: 40
   } as ViewStyle,
 
   Button: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green4E
   },
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 16,
-    fontFamily: fonts.regular,
-  } as TextStyle,
+    fontFamily: fonts.regular
+  } as TextStyle
 })

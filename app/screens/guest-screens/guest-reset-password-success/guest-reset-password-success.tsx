@@ -3,17 +3,16 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomLinearGradient, CustomImage, CustomText, ScreenHeader, CustomFastText, CustomTouchableOpacity } from '@components'
+import { CustomImage, ScreenHeader, CustomFastText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
-import { images } from '@utils'
 
 import { makeStyles } from './guest-reset-password-success.styles'
 import { getImage } from '@assets'
 
 export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   return (
     <View style={styles.Container}>

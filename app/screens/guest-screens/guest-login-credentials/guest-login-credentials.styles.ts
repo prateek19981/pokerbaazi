@@ -10,16 +10,40 @@ const SPACING = 20
 const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
 const ERROR_HEIGHT = 20
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: Record<string, Record<string, string>>, isDark: boolean): {
+  NextText: TextStyle
+  LoginText: TextStyle
+  ContactTextOne: TextStyle
+  NextButtonContainerDisabled: ViewStyle
+  ContactTextTwo: TextStyle
+  StartButtonContainer: ViewStyle
+  ScrollContainer: ViewStyle
+  PasswordIcon: ViewStyle
+  ScreenHeaderContainer: ViewStyle
+  RegisterContainer: ViewStyle
+  KeyboardView: ViewStyle
+  NotMemberText: TextStyle
+  ContactTextContainer: ViewStyle
+  LoginWithPhoneNumber: ViewStyle
+  RegisterText: TextStyle
+  Container: ViewStyle
+  RegisterBtnHitSlop: { top: number; left: number; bottom: number; right: number }
+  InputContainer: ViewStyle
+  NextButtonContainer: ViewStyle
+  ErrorTextStyle: TextStyle
+  ErrorTextContainer: ViewStyle
+  KeyboardAvoidingViewStyle: ViewStyle
+  InputTextStyle: TextStyle
+} => StyleSheet.create({
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorGuest,
+    backgroundColor: colors.palette.white,
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ScreenHeaderContainer: {
-    backgroundColor: colors.headerColorGuest
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   ContactTextContainer: {
@@ -27,13 +51,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     marginTop: 10,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   LoginWithPhoneNumber: {
     alignSelf: 'center',
     paddingHorizontal: 20,
-    marginTop: SPACING,
+    marginTop: SPACING
   } as ViewStyle,
 
   LoginText: {
@@ -45,18 +69,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContactTextOne: {
     color: colors.palette.grey646,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   ContactTextTwo: {
     fontSize: 12,
     marginLeft: 4,
     color: colors.palette.blue04,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   KeyboardAvoidingViewStyle: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   NextButtonContainer: {
@@ -67,7 +91,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   NextButtonContainerDisabled: {
@@ -76,47 +100,47 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     opacity: 0.7,
-    backgroundColor: colors.palette.greyA7,
+    backgroundColor: colors.palette.greyA7
   } as ViewStyle,
 
   NextText: {
     color: colors.palette.white,
     fontFamily: fonts.semibold,
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
 
   RegisterContainer: {
     flex: 1,
     alignItems: 'center',
     flexDirection: 'column-reverse',
-    paddingBottom: PADDING_BOTTOM,
+    paddingBottom: PADDING_BOTTOM
   } as ViewStyle,
 
   NotMemberText: {
     color: colors.palette.grey646,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   RegisterText: {
     marginLeft: 4,
     fontFamily: fonts.semibold,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   } as TextStyle,
 
   KeyboardView: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   RegisterBtnHitSlop: {
     bottom: 5,
     left: 5,
     right: 5,
-    top: 5,
+    top: 5
   },
 
   ScrollContainer: {
-    flexGrow: 1,
+    flexGrow: 1
   } as ViewStyle,
 
   StartButtonContainer: {
@@ -125,11 +149,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   InputContainer: {
-    marginTop: 8,
+    marginTop: 8
   } as ViewStyle,
 
   InputTextStyle: {
@@ -144,7 +168,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue04,
     backgroundColor: colors.palette.greyFA,
     borderWidth: 1,
-    borderColor: colors.palette.greyE6,
+    borderColor: colors.palette.greyE6
   } as TextStyle,
 
   PasswordIcon: {
@@ -154,7 +178,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: ERROR_HEIGHT,
     right: 0,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ErrorTextContainer: {
@@ -162,13 +186,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 4,
     alignSelf: 'flex-start',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ErrorTextStyle: {
     textAlign: 'left',
     color: colors.palette.red4E,
     fontSize: 12,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

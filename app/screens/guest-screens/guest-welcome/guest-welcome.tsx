@@ -1,10 +1,11 @@
+import { ResizeMode } from 'expo-av'
 import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
-import { AppLogo, CustomText, CustomTouchableOpacity, CustomVideo, ResizeMode } from '@components'
+import { AppLogo, CustomText, CustomTouchableOpacity, CustomVideo } from '@components'
 import { Device, initBranch, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -13,13 +14,15 @@ import { styles } from './guest-welcome.styles'
 import { useLinking } from '../../../utils/custom-hooks/useLinking'
 import { observer } from 'mobx-react-lite'
 
-export const GuestWelcome: React.FunctionComponent = observer(() => {
+export type GuestWelcomeProps = object
+
+export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = observer(() => {
   const store = useStores()
 
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const videoRef = useRef(null)
-  const branchUnsubscribe = useRef(null)
+  const branchUnsubscribe = useRef<(() => void) | null>(null)
 
   const CustomBlurView = Device.isIOS ? BlurView : View
 
@@ -41,11 +44,11 @@ export const GuestWelcome: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
 
-    (async () => {
+    (async (): Promise<void> => {
       branchUnsubscribe.current = await initBranch()
     })()
 
-    return () => {
+    return (): void => {
       branchUnsubscribe.current?.()
     }
   }, [])
@@ -84,5 +87,4 @@ export const GuestWelcome: React.FunctionComponent = observer(() => {
       </CustomBlurView>
     </View>
   )
-}
-)
+})

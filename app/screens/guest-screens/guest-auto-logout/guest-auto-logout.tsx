@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { View, BackHandler } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
@@ -8,13 +8,13 @@ import { Device } from '@utils'
 
 import { styles } from './guest-auto-logout.styles'
 
-export interface GuestAutoLogoutProps {}
+export type GuestAutoLogoutProps = object
 
 export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = () => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  const goToContactUs = () => {
+  const goToContactUs = (): void => {
     navigation.navigate('GuestBrowserView', {
       uri: config.SUPPORT,
       title: 'Contact Us',
@@ -22,17 +22,17 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
     })
   }
 
-  const handleBackPress = () => {
+  const handleBackPress = useCallback((): boolean => {
     navigation.navigate('GuestLoginMobileNumber')
     return true
-  }
+  }, [navigation])
 
   useEffect(() => {
     BackHandler.addEventListener('hardwareBackPress', handleBackPress)
-    return () => {
+    return (): void => {
       BackHandler.removeEventListener('hardwareBackPress', handleBackPress)
     }
-  }, [])
+  }, [handleBackPress])
 
   return (
     <View style={styles.Wrapper}>

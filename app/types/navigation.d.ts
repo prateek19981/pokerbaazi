@@ -51,6 +51,7 @@ type ExtraParamsType = {
   marginRight?: string
   gameListType?: string
   screen?: string
+  triggerEvent?: string | ObjectType
 }
 
 type RedirectionParamsType = {

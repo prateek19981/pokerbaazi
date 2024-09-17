@@ -1,13 +1,23 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: Record<string, Record<string, string>>, isDark: boolean): {
+  TextOutput: TextStyle
+  OutputView: ViewStyle
+  ErrorText: TextStyle
+  BoxView: ViewStyle
+  HiddenTextInputContainer: ViewStyle
+  OutputText: TextStyle
+  ContainerView: ViewStyle
+  NumberView: ViewStyle
+  TextInput: TextStyle
+} => StyleSheet.create({
   // OTP Component Styling
   NumberView: {
     flexDirection: 'column',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 20
   } as ViewStyle,
 
   HiddenTextInputContainer: {
@@ -21,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.green00,
     lineHeight: 1,
     fontSize: 1,
-    zIndex: 100,
+    zIndex: 100
   } as ViewStyle,
 
   TextInput: {
@@ -30,17 +40,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 1,
     lineHeight: 0,
     backgroundColor: colors.palette.transparent,
-    color: colors.palette.transparent,
+    color: colors.palette.transparent
   } as TextStyle,
 
   ContainerView: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   TextOutput: {
     flex: 1,
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-evenly'
   } as TextStyle,
 
   OutputView: {
@@ -49,7 +59,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     borderColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
     borderBottomWidth: 1,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BoxView: {
@@ -58,13 +68,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     borderColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
     borderWidth: 1,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   OutputText: {
     color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontSize: 20,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   ErrorText: {
@@ -73,6 +83,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     alignSelf: 'center',
     textAlign: 'center',
-    marginTop: 8,
-  } as TextStyle,
+    marginTop: 8
+  } as TextStyle
 })

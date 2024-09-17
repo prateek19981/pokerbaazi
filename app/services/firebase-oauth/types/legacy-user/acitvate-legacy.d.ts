@@ -6,23 +6,23 @@
 
 export type ActivateLegacy =
   | {
-      /**
+    /**
        * Key to Login with
        */
-      'userKey': string;
-      /**
+    'userKey': string
+    /**
        * Key Type
        */
-      'key_type': "username" | "email" | "user_id";
-      /**
+    'key_type': 'username' | 'email' | 'user_id'
+    /**
        * Password
        */
-      'pass': string;
-    }
+    'pass': string
+  }
   | {
-      /**
+    /**
        * Should have Facebook / google as providers with Phno as MFA depending on server configuration
        */
-      'firebase_token': string;
-      'provider': "facebook" | "google" | "apple";
-    };
+    'firebase_token': string
+    'provider': 'facebook' | 'google' | 'apple'
+  };

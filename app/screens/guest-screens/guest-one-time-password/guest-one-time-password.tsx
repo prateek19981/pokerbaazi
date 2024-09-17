@@ -45,8 +45,8 @@ interface OtpProps {
 }
 
 export const Otp = (props: OtpProps): React.ReactElement => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const { shouldAutoFocus = true } = props
   const autoFocus = React.useRef<TextInput>(null)
   const [flag, setFlag] = useState(false)
@@ -166,8 +166,8 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   const store = useStores()
   const navigation = useNavigation()
 
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '', emailSent = false } = route.params
   const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
@@ -220,6 +220,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   const onResendOtpPress = (): void => {
     setTimerValue(25)
+    store.OtpStore.startListeningForOTP()
     resendOtp()
   }
 

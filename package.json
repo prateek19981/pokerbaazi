@@ -46,7 +46,7 @@
   "dependencies": {
     "@apollo/client": "3.10.6",
     "@baazi-games/connector-services": "0.0.58",
-    "@baazi-games/js-api-services": "0.1.138",
+    "@baazi-games/js-api-services": "0.1.139",
     "@baazi-games/js-common-utils": "0.2.42",
     "@baazi-games/pb-hand-replayer": "2.1.51",
     "@baazi-games/poker-rush": "0.0.10",
@@ -206,6 +206,7 @@
     "@types/react": "18.3.7",
     "@types/react-test-renderer": "18.3.0",
     "@types/semver": "7.5.8",
+    "@types/zxcvbn": "^4.4.5",
     "babel-jest": "29.7.0",
     "babel-loader": "9.2.1",
     "babel-plugin-module-resolver": "5.0.2",

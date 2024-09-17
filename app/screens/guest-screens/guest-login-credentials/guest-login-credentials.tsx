@@ -11,7 +11,7 @@ import {
   CustomTextInput,
   CustomTouchableOpacity,
   Icon,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import {
   addLoginEvent,
@@ -22,7 +22,7 @@ import {
   SignInMethods,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  validate,
+  validate
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -39,29 +39,27 @@ const usernamePasswordConstraints = {
     length: {
       minimum: 2,
       maximum: 60,
-      message: '^Invalid email/username characters',
-    },
+      message: '^Invalid email/username characters'
+    }
   },
   password: {
     presence: true,
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: `^Your password must have ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
-    },
-  },
+      message: `^Your password must have ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`
+    }
+  }
 }
 
-interface LoginCredentialsProps {
-
-}
+type LoginCredentialsProps = object
 
 const screenId = 'LoginCredentialsScreen'
 
 interface IErrorMessageProps {
   errorMessage: string
 }
-export const ErrorMessage = (props: IErrorMessageProps) => {
+export const ErrorMessage = (props: IErrorMessageProps): React.ReactElement => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { errorMessage } = props
@@ -92,10 +90,10 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
   const disabled = !emailUsername || !password || isLoading
 
-  const submitLoginDetails = async (emailUsername: string, password: string) => {
+  const submitLoginDetails = async (userDetails: string, userCred: string): Promise<void> => {
     setLoading(true)
     let keyType: 'email' | 'username'
-    if (isEmail(emailUsername)) {
+    if (isEmail(userDetails)) {
       keyType = 'email'
     } else {
       keyType = 'username'
@@ -103,8 +101,8 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
     const signInParams = await getSignInParams()
     const creds = {
-      userKey: emailUsername,
-      pass: password,
+      userKey: userDetails,
+      pass: userCred,
       key_type: keyType,
       extras: { ...signInParams }
     }
@@ -137,60 +135,60 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               apiStatus,
               phoneNo: apiStatus.userInfo?.phno?.number,
               flowType: FlowType.SignInCredential,
-              mfaType: MfaType.CustomMfa,
+              mfaType: MfaType.CustomMfa
             })
           } else if ('errCode' in apiStatus) {
             if (apiStatus.errCode === ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED) {
               const activateCreds = {
                 key_type: creds.key_type,
                 userKey: creds.userKey,
-                pass: creds.pass,
+                pass: creds.pass
               }
               navigation.navigate('GuestActivateLegacyUser', { activateCreds })
             } else if (apiStatus.errCode === ERROR_CODES.PASSWORD_EXPIRED) {
-              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
+              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds.key_type })
             }
           }
         }
         setLoading(false)
       }
-    } catch (apiError) {
+    } catch {
       setLoading(false)
     }
   }
 
-  const onForgotPassword = () => {
+  const onForgotPassword = (): void => {
     trackCustomEventFirebase(TRACK_EVENTS.FORGOT_PASSWORD_CLICKED, store.AuthStore)
     navigation.navigate('GuestForgotPassword')
   }
 
-  const onSubmit = async () => {
+  const onSubmit = (): void => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })
     if (Object.keys(error).length) {
       if (error.emailUsername) {
-        setErrorMsgForEmailUsername(error.emailUsername[0])
+        setErrorMsgForEmailUsername(String(error.emailUsername[0]))
       }
       if (error.password) {
-        setErrorMsgForPassword(error.password[0])
+        setErrorMsgForPassword(String(error.password[0]))
       }
     } else {
       submitLoginDetails(emailUsername, password)
       trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'Login securely',
-          clicked_item_section: screenId,
+          clicked_item_section: screenId
         }
       )
     }
   }
 
-  const handleEmailUsernameChange = (text: string) => {
+  const handleEmailUsernameChange = (text: string): void => {
     setEmailUsername(text)
     setErrorMsgForEmailUsername('')
   }
 
-  const handlePasswordChange = (text: string) => {
+  const handlePasswordChange = (text: string): void => {
     setPassword(text)
     setErrorMsgForPassword('')
   }
@@ -199,20 +197,18 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     setSecureTextEntry(prevState => !prevState)
   }).current
 
-  const PasswordIcon = useMemo(() => {
-    return (
-      <CustomTouchableOpacity style={styles.PasswordIcon} onPress={toggleSecureTextEntry}>
-        <Icon name={secureTextEntry ? 'password-invisible-icon' : 'password-visible-icon'} size={18} color={colors.palette.blue04} />
-      </CustomTouchableOpacity>
-    )
-  }, [secureTextEntry])
+  const PasswordIcon = useMemo(() => (
+    <CustomTouchableOpacity style={styles.PasswordIcon} onPress={toggleSecureTextEntry}>
+      <Icon name={secureTextEntry ? 'password-invisible-icon' : 'password-visible-icon'} size={18} color={colors.palette.blue04} />
+    </CustomTouchableOpacity>
+  ), [colors.palette.blue04, secureTextEntry, styles.PasswordIcon, toggleSecureTextEntry])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       const username = await authDetails.getLastUsername()
-      const password = await authDetails.getLastPassword(username)
+      const userCred = await authDetails.getLastPassword(username)
       setEmailUsername(username || '')
-      setPassword(password || '')
+      setPassword(userCred || '')
     })()
   }, [authDetails])
 

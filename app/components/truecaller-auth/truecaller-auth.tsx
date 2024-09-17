@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -15,7 +15,7 @@ import TrueCallerLogo from './assets/true-caller-logo.svg'
 import { styles } from './truecaller-auth.styles'
 
 interface TruecallerAuthProps {
-  onSubmit: (userData: Record<string, string | null | number | undefined>) => void
+  onSubmit: (userData: Record<string, string | null | number | undefined>) => Promise<void>
   showProfile?: boolean
   errorStatus?: boolean
 }
@@ -37,7 +37,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const { isSplashVisible } = store.AppStateStore
   const isAppMinimized = store.isAppMinimized
 
-  const handleAuthenticate = async (buttonClicked = false): Promise<void> => {
+  const handleAuthenticate = useCallback(async (buttonClicked = false): Promise<void> => {
     isAuthenticationInProgress.current = true
 
     if (buttonClicked) {
@@ -63,14 +63,14 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
         // buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
       }
     }
-  }
+  }, [onSubmit, store.AuthStore, store.ToasterStore])
 
   useEffect(() => {
     if (Device.isAndroid && !isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
       store.AuthStore.setAutoOpenTrueCallerModal(false)
       handleAuthenticate()
     }
-  }, [isSplashVisible])
+  }, [handleAuthenticate, isSplashVisible, store.AuthStore])
 
   useEffect(() => {
     (async (): Promise<void> => {
@@ -84,7 +84,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     if (isTrueCallerUsable) {
       trackEventCleverTap(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
     }
-  }, [isTrueCallerUsable])
+  }, [isTrueCallerUsable, store.AuthStore])
 
   return (
     <>

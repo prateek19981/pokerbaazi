@@ -18,6 +18,7 @@ import {
   Icon,
   CustomView
 } from '@components'
+
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, REDIRECTION_TYPE, validate } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -75,7 +76,7 @@ const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.g
 interface FieldProps {
   label: string
   value: string
-  onPress?: any
+  onPress?: (text: string) => void
   actionText?: string
   actionCompleted?: boolean
   lowSpace?: boolean
@@ -85,7 +86,7 @@ interface FieldProps {
   showInputField?: boolean
   showResendButton?: boolean
   isEditable?: boolean
-  onUserNameChange?: (username) => void
+  onUserNameChange?: (username: string) => void
   actionTextStyle?: TextStyle
 }
 
@@ -105,7 +106,7 @@ const Field = memo((props: FieldProps) => {
   } = props
 
   const [newMobile, setNewMobile] = useState(value)
-  const onChangeMobile = useRef((mobile) => {
+  const onChangeMobile = useRef((mobile: string) => {
     if (/^\d*$/.test(mobile)) {
       setNewMobile(mobile)
     }
@@ -230,7 +231,7 @@ const UsernameField = memo((props: FieldProps) => {
 
 export interface ComponentOtpProps {
   enabled: boolean
-  onOTPSubmit: (value: any, value2: any) => any
+  onOTPSubmit: (value: string, value2: string) => void
   isIncorrectOtp?: boolean
   isLoading?: boolean
   resetTimer?: boolean
@@ -238,7 +239,7 @@ export interface ComponentOtpProps {
   showResendButton?: () => void
 }
 
-export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo((props) => {
+export const OtpComponent: FunctionComponent<ComponentOtpProps> = observer(props => {
   const {
     enabled,
     onOTPSubmit,
@@ -246,10 +247,12 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo((props) =
     isLoading = false,
     resetTimer = false,
     showEmailOTPOption = false,
-    showResendButton = () => {}
+    showResendButton
   } = props
+
+  const store = useStores()
   const [timerValue, setTimerValue] = useState(25)
-  const [visible, setVisible] = useState(!!enabled)
+  const [visible, setVisible] = useState(enabled)
   const [otp, setOTP] = useState('')
   const [emailOtp, setEmailOTP] = useState('')
   const [message, setMessage] = useState('')
@@ -257,30 +260,55 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo((props) =
   const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const savedTimeOnAppMinimize = useRef(0)
+  const timerIntervalRef = useRef<number | null>(null) // Use useRef to store timerInterval
+
   useEffect(() => {
     if (resetTimer) setTimerValue(25)
   }, [resetTimer])
-  let timerInterval
+
   useEffect(() => {
-    if (timerValue > 0 && visible) {
-      timerInterval = setTimeout(() => {
-        setTimerValue(timerValue - 1)
-      }, 1000)
+    if (store.isAppMinimized) {
+      savedTimeOnAppMinimize.current = Date.now()
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
+    } else {
+      if (savedTimeOnAppMinimize.current) {
+        const elapsedTime = Date.now() - savedTimeOnAppMinimize.current
+        const updatedTimerValue = Math.max(0, timerValue - Math.floor(elapsedTime / 1000))
+        setTimerValue(updatedTimerValue) // Updating timerValue with remaining time
+        savedTimeOnAppMinimize.current = 0 // Reset the value
+      }
     }
-    if (timerValue <= 0) {
-      showResendButton()
+  }, [store.isAppMinimized, timerValue])
+
+  useEffect(() => {
+    if (timerValue > 0 && !store.isAppMinimized && visible) {
+      timerIntervalRef.current = setInterval(() => {
+        setTimerValue(prevState => Math.max(prevState - 1, 0))
+      }, 1000) as unknown as number
+    } else {
+      console.log('timerValue', timerValue)
+      if (timerValue <= 0) { showResendButton?.() }
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
     }
-    return () => {
-      clearTimeout(timerInterval)
+
+    return (): void => {
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
     }
-  }, [timerValue, visible])
+  }, [timerValue, store.isAppMinimized, showResendButton, visible])
 
   useEffect(() => {
     if (enabled) {
       setOTP('')
       setEmailOTP('')
     }
-    setVisible(!!enabled)
+    setVisible(enabled)
   }, [enabled])
 
   useEffect(() => {
@@ -289,22 +317,22 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo((props) =
     }
   }, [isIncorrectOtp])
 
-  const onSubmit = () => {
+  const onSubmit = (): void => {
     if (otp.length !== 6 || (showEmailOTPOption && emailOtp.length !== 6)) {
       setMessage('Please enter correct otp value')
       return
     }
-    // timerInterval && clearTimeout(timerInterval)
     onOTPSubmit(otp, emailOtp)
     setMessage('')
   }
 
-  const otpReceived = (otp): void => {
-    setOTP(otp)
+  const otpReceived = (value: string): void => {
+    setOTP(value)
     setMessage('')
   }
-  const emailOtpReceived = (otp): void => {
-    setEmailOTP(otp)
+
+  const emailOtpReceived = (value: string): void => {
+    setEmailOTP(value)
     setMessage('')
   }
 
@@ -359,7 +387,12 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo((props) =
 })
 
 export interface DrawerMyInfoProps {
-  route?: any
+  route?: {
+    params: {
+      goBackRoute: string
+      goBackRouteParams: never
+    }
+  }
 }
 
 enum USERNAME_CHANGE_STATUS {
@@ -382,8 +415,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
   const [isUpdatingPhoneNumber, setIsUpdatingPhoneNumber] = useState(false)
-  const goBackRoute = route.params?.goBackRoute
-  const goBackRouteParams = route.params?.goBackRouteParams
+  const goBackRoute = route?.params?.goBackRoute
+  const goBackRouteParams = route?.params?.goBackRouteParams
 
   const { avatarImage, userNickname, avatarExternalImage, activeAvatar } = store.AuthStore
   const { isKycDone, personalInformation, isUsernameChangeAllowed, reKycStatus } = store.UserStore
@@ -400,12 +433,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
-  useEffect(
-    () => (): void => {
-      store.OtpStore.toggleOTPDialog(screenId, false)
-    },
-    []
-  )
+  useEffect(() => (): void => {
+    store.OtpStore.toggleOTPDialog(screenId, false)
+  }, [store.OtpStore])
 
   useEffect(() => {
     if (userNickname) {
@@ -418,7 +448,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }, [isUsernameChangeAllowed])
 
   useEffect(() => {
-    ;(async () => {
+    ;(async (): Promise<void> => {
       setIsLoadingProfileDetails(true)
       await store.ChangePasswordStore.getPasswordStatus()
       await store.UserStore.getProfileDetails(screenId, ['personal_info'])
@@ -427,9 +457,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     return (): void => {
       store.ChangePasswordStore.resetData()
     }
-  }, [])
+  }, [store.ChangePasswordStore, store.UserStore])
 
-  const updateGender = async (value): Promise<void> => {
+  const updateGender = async (value: string): Promise<void> => {
     setIsUpdatingProfileDetails(true)
     await store.UserStore.updateProfileDetails({ gender: value })
     setIsUpdatingProfileDetails(false)
@@ -473,7 +503,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     )
   }
 
-  const isUsernameValidated = async (username: string): boolean => {
+  const isUsernameValidated = async (username: string): Promise<boolean> => {
     if (username !== userNickname) {
       const resp = await store.UserStore.isUsernameAvailable(username)
       if (resp?.error) {
@@ -491,7 +521,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     }
   }
 
-  const handleUsernameChange = async (editedUserName): Promise<void> => {
+  const handleUsernameChange = async (editedUserName: string): Promise<void> => {
     setNewUsername(editedUserName)
     if (isUsernameChangeAllowed && !usernameErrorMsg) {
       switch (userNameEditStatus) {
@@ -547,10 +577,10 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setUsernameAvailableStatus(false)
   }
 
-  const onUserNameChange = (username): void => {
+  const onUserNameChange = (username: string): void => {
     setNewUsername(username)
     const errors = validate(usernameConstraints, { username })
-    setUsernameErrorMsg(errors?.username ? errors.username[0] : '')
+    setUsernameErrorMsg(errors?.username ? errors.username[0] as never : '')
     setUsernameAvailableStatus(false)
     setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
     setIsUpdatingUsername(true)

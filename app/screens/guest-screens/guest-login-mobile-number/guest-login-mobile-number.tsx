@@ -1,3 +1,4 @@
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, EmitterSubscription, Keyboard, View } from 'react-native'
 import Reanimated, { FadeInLeft, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -14,9 +15,13 @@ import { getImage } from '@assets'
 
 import { styles } from './guest-login-mobile-number.styles'
 
-interface Props {
-  navigation: any
-  route: any
+interface GuestLoginMobileNumberProps {
+  navigation: NativeStackNavigationProp<never>
+  route: {
+    params: {
+      signUpCode: string
+    }
+  }
 }
 
 type KeyboardListeners = {
@@ -38,7 +43,7 @@ const signInConstraints = {
   }
 }
 
-export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((props) => {
+export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNumberProps> = observer((props) => {
   const { navigation, route } = props
 
   const store = useStores()
@@ -70,15 +75,15 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     animateTiming(keyboardStatus, keyboardOpening ? 1 : 0, { duration: event.duration })
   }).current
 
-  const submitLoginDetails = async (phone: string) => {
+  const submitLoginDetails = useCallback(async (phone: string): Promise<void> => {
     setLoading(true)
     try {
-      const apiStatus = await store.AuthStore.signInSendOtp(phone, countryCode)
+      const apiStatus = await store.AuthStore.signInSendOtp(Number(phone), countryCode)
       setLoading(false)
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           if (apiStatus.flowType && apiStatus.flowType === FlowType.SignUpOTP) {
-            const sendOtpStatus = store.AuthStore.signInSendOtp(phone, countryCode, false)
+            const sendOtpStatus: { emailSent: string } = await store.AuthStore.signInSendOtp(Number(phone), countryCode, false)
             navigation.navigate('GuestOneTimePassword', {
               flowType: FlowType.SignUpOTP,
               mfaType: MfaType.CustomMfa,
@@ -103,20 +108,21 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         }
       } else if (apiStatus && 'errCode' in apiStatus) {
         if (apiStatus.errCode === 124) {
+          store.OtpStore.stopListeningForOTP()
           navigation.navigate('GuestLoginCredentials')
         }
       } else {
         setLoading(false)
       }
-    } catch (error) {
+    } catch {
       setLoading(false)
     }
-  }
+  }, [navigation, referralCode, store.AuthStore, store.OtpStore])
 
   const onSubmit = useCallback(() => {
     const error = validate(signInConstraints, { mobile })
     if (error?.mobile) {
-      setErrorMsgForMobile(error.mobile[0])
+      setErrorMsgForMobile(String(error.mobile[0]))
     } else {
       Keyboard.dismiss()
       trackCustomEventFirebase(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore, {
@@ -126,7 +132,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       store.OtpStore.startListeningForOTP()
       submitLoginDetails(mobile)
     }
-  }, [mobile, signInConstraints])
+  }, [mobile, store.AuthStore, store.OtpStore, submitLoginDetails])
 
   const onPressTermsAndConditions = useRef(() => {
     navigation.navigate('GuestBrowserView', {
@@ -152,7 +158,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     }
   }).current
 
-  const handleTrueCallerLogin = async (userData: ObjectType) => {
+  const handleTrueCallerLogin = async (userData: Record<string, string | null | number | undefined>): Promise<void> => {
     setTrueCallerLoading(true)
     trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
 
@@ -170,26 +176,26 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     setTrueCallerLoading(false)
   }
 
-  const cancelInviteCode = () => {
+  const cancelInviteCode = useCallback(() => {
     Alert.alert(translate('auth.cancelInviteCodeHeader'), translate('auth.cancelInviteCodeMessage'), [
       {
         text: 'Cancel',
         style: 'default',
-        onPress: () => null
+        onPress: (): null => null
       },
       {
         text: 'Remove',
         style: 'destructive',
-        onPress: () => {
+        onPress: (): void => {
           setInviteCode('')
           store.AuthStore.setReferralCode('')
         }
       }
     ])
-  }
+  }, [store.AuthStore])
 
   useEffect(() => {
-    (async () => {
+    ((): void => {
       if (isFocused) {
         Keyboard.dismiss()
 
@@ -205,7 +211,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         listeners.keyboardHideListener?.remove()
       }
     })()
-  }, [isFocused])
+  }, [animateViews, isFocused, listeners])
 
   const TermsComponent = useMemo(() => (
     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
@@ -214,7 +220,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <CustomFastText style={[styles.NotMemberText, styles.RegisterText]}>{' T&Cs'}</CustomFastText>
       </CustomFastText>
     </CustomTouchableOpacity>
-  ), [])
+  ), [onPressTermsAndConditions])
 
   const FooterComponent = useMemo(() => (
     <View style={styles.BottomActionContainer} pointerEvents={'box-none'}>
@@ -227,7 +233,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <CustomFastText style={[styles.ContactTextTwo, styles.RightAlign]}>{translate('auth.password')}</CustomFastText>
       </CustomTouchableOpacity>
     </View>
-  ), [])
+  ), [goToContactUs, navigation])
 
   const PhoneComponent = useMemo(() => (
     <View style={styles.NumberInputContainer}>
@@ -246,7 +252,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <CustomFastText style={styles.CountryCode}>{countryCode}</CustomFastText>
       </View>
     </View>
-  ), [mobile])
+  ), [handleTextChange, mobile])
 
   const InviteComponent = useMemo(() => (
     <View style={styles.InviteCodeContainer}>
@@ -267,7 +273,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         )
         : null}
     </View>
-  ), [inviteCode])
+  ), [cancelInviteCode, inviteCode])
 
   const SubmitComponent = useMemo(() => (
     <CustomPressable style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
@@ -298,7 +304,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <CustomFastText style={styles.SubLogoText}>{'India\'s Biggest Poker Platform'}</CustomFastText>
       </Reanimated.View>
     </CustomTouchableOpacity>
-  ), [trueCallerLoading])
+  ), [imageLogoStyle, imageStyle, trueCallerLoading])
 
   const TrueCallerLoadingComponent = useMemo(() => (
     <View style={styles.ActivityIndicator}>
@@ -314,19 +320,19 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         invite_code: signUpCode || ''
       })
     }
-  }, [signUpCode, route?.params])
+  }, [signUpCode, route.params, store.AuthStore])
 
   useEffect(() => {
-    (async () => {
-      const mobile = await store.AuthStore.getLastMobile()
-      setMobile(mobile || '')
+    (async (): Promise<void> => {
+      const lastMobile = await store.AuthStore.getLastMobile()
+      setMobile(lastMobile || '')
     })()
 
-    return () => {
+    return (): void => {
       listeners.keyboardShowListener?.remove()
       listeners.keyboardHideListener?.remove()
     }
-  }, [])
+  }, [setMobile, listeners, store.AuthStore])
 
   return (
     <View style={styles.BackgroundImageContainer}>

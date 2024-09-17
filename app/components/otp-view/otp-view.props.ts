@@ -1,5 +1,5 @@
 
-interface OtpViewProps {
+export interface OtpViewProps {
   viewType?: 'box' | 'underline'
   isFocused?: boolean
   username?: string

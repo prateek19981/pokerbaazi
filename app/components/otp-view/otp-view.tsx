@@ -1,11 +1,12 @@
 import React, { FunctionComponent, memo, useEffect, useState, useRef } from 'react'
-import { Keyboard, View, ViewStyle } from 'react-native'
+import { Keyboard, TextInput, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { CustomPressable, CustomText, CustomTextInput } from '../custom-native-components'
+import { OtpViewProps } from './otp-view.props.ts'
 
 import { makeStyles } from './otp-view.styles'
 
@@ -20,7 +21,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     message = '',
     autoFocussed = true,
     isForcedDark = false,
-    isEmailOtp,
+    isEmailOtp
   } = props
   const { colors, isDark } = useTheme()
   const styles = isForcedDark ? makeStyles(colors, isForcedDark) : makeStyles(colors, isDark)
@@ -31,16 +32,16 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
 
   const otp = isEmailOtp ? store.OtpStore.emailOtp : store.OtpStore.otp
 
-  const otpInputRef = useRef(null)
+  const otpInputRef = useRef<TextInput>(null)
   const [hasFocus, setHasFocus] = useState(false)
   const [errorMsg, setErrorMsg] = useState(message)
 
-  const handleFocusInput = () => {
+  const handleFocusInput = (): void => {
     otpInputRef.current?.blur()
     otpInputRef.current?.focus()
   }
 
-  const onTextChange = (text) => {
+  const onTextChange = (text: string): void => {
     if (/^\d*$/.test(text)) {
       if (isEmailOtp) {
         store.OtpStore.setEmailOTP(text)
@@ -50,21 +51,21 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     }
   }
 
-  const onFocus = () => {
+  const onFocus = (): void => {
     setHasFocus(true)
   }
 
-  const onBlur = () => {
+  const onBlur = (): void => {
     setHasFocus(false)
   }
 
-  const onLayout = () => {
+  const onLayout = (): void => {
     if (isFocused && autoFocussed) {
       handleFocusInput()
     }
   }
 
-  const isFocus = (index) => {
+  const isFocus = (index: number): ViewStyle => {
     const focusedStyle: ViewStyle = { borderColor: isDark ? colors.palette.black : colors.palette.greyBF }
     if (hasFocus && index === otp.length) {
       focusedStyle.borderColor = isDark ? colors.palette.white : colors.palette.blue04
@@ -84,8 +85,8 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   }, [otp, isFocused])
 
   useEffect(() => {
-    onOTPFilled(otp)
-  }, [otp])
+    onOTPFilled?.(otp)
+  }, [onOTPFilled, otp])
 
   useEffect(() => {
     setErrorMsg(message)
@@ -95,17 +96,15 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     if (autoFocussed && isFocused && otpInputRef.current) {
       handleFocusInput()
     }
-  }, [isFocused, isAppMinimized])
+  }, [isFocused, isAppMinimized, autoFocussed])
 
-  useEffect(() => {
-    return () => {
-      if (isEmailOtp) {
-        store.OtpStore.setEmailOTP('')
-      } else {
-        store.OtpStore.setOTP('')
-      }
+  useEffect(() => (): void => {
+    if (isEmailOtp) {
+      store.OtpStore.setEmailOTP('')
+    } else {
+      store.OtpStore.setOTP('')
     }
-  }, [])
+  }, [isEmailOtp, store.OtpStore])
 
   return (
     <View style={styles.NumberView}>
@@ -134,13 +133,11 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
       </View>
       <View style={styles.ContainerView}>
         <CustomPressable animated={false} onPress={handleFocusInput} style={styles.TextOutput}>
-          {OtpPlaceholder.map((elem, index) => {
-            return (
-              <View key={index} style={[viewType === 'underline' ? styles.OutputView : styles.BoxView, isFocus(index)]}>
-                <CustomText style={styles.OutputText}>{otp[index]}</CustomText>
-              </View>
-            )
-          })}
+          {OtpPlaceholder.map((_, index) => (
+            <View key={index} style={[viewType === 'underline' ? styles.OutputView : styles.BoxView, isFocus(index)]}>
+              <CustomText style={styles.OutputText}>{otp[index]}</CustomText>
+            </View>
+          ))}
         </CustomPressable>
       </View>
       {errorMsg ? <CustomText style={styles.ErrorText}>{errorMsg}</CustomText> : null}

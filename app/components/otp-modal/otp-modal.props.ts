@@ -22,23 +22,24 @@ export interface ModalOtpProps {
   /**
    * Callback
    */
-  onOTPSubmit: (value: any) => any
+  onOTPSubmit: (value: string) => void
 
   /**
    * Callback to fire on resend
    */
-  onResend: () => any
+  onResend: () => void
 
   /**
    * Callback to fire on swipe
    */
-  onClose?: () => any
+  onClose?: () => void
 
   /**
    * to check if OTP is incorrect
    */
   isIncorrectOtp?: boolean
-/**
+
+  /**
  * to show loader on submit otp button
  */
   isLoading?: boolean

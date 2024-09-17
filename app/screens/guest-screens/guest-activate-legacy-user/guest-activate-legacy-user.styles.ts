@@ -8,7 +8,7 @@ import {
   CC_WIDTH,
   PADDING_BOTTOM,
   PADDING_TOP,
-  SPACING,
+  SPACING
 } from '../guest-login-mobile-number/guest-login-mobile-number.styles'
 
 export const styles = StyleSheet.create({
@@ -17,13 +17,13 @@ export const styles = StyleSheet.create({
     top: 0,
     left: 0,
     zIndex: 9999,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
   BackgroundImageContainer: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   LoginContainer: {
@@ -32,20 +32,20 @@ export const styles = StyleSheet.create({
     paddingBottom: PADDING_BOTTOM,
     zIndex: 90,
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   KeyboardContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   BgImageContainer: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   BrandLogoContainer: {
@@ -53,30 +53,30 @@ export const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 28,
+    marginTop: 28
   } as ViewStyle,
 
   TitleContainer: {
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TitleImage: {
     height: '38%',
-    width: '48%',
+    width: '48%'
   } as ImageStyle,
 
   Infographic: {
     height: Device.windowWidth * 0.82,
     width: Device.windowWidth * 0.82,
     position: 'absolute',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ImageStyle,
 
   InfographicLeft: {
     height: 100,
     width: 50,
     position: 'absolute',
-    marginTop: Device.windowWidth * 0.41,
+    marginTop: Device.windowWidth * 0.41
   } as ImageStyle,
 
   InfographicRight: {
@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
     width: 50,
     position: 'absolute',
     right: 0,
-    marginTop: Device.windowWidth * 0.86,
+    marginTop: Device.windowWidth * 0.86
   } as ImageStyle,
 
   TitleText: {
@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: 18,
     lineHeight: 24,
-    marginTop: 24,
+    marginTop: 24
   } as TextStyle,
 
   SubTitleText: {
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     width: BUTTON_WIDTH,
     textAlign: 'center',
-    marginTop: 12,
+    marginTop: 12
   } as TextStyle,
 
   CountryCodeContainer: {
@@ -120,12 +120,12 @@ export const styles = StyleSheet.create({
   CountryCode: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
+    color: colors.palette.blue04
   } as TextStyle,
 
   NumberInputContainer: {
     width: BUTTON_WIDTH,
-    marginTop: 6,
+    marginTop: 6
   } as ViewStyle,
 
   NumberInput: {
@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue04,
     backgroundColor: colors.palette.greyFA,
     borderWidth: 1,
-    borderColor: colors.palette.greyE6,
+    borderColor: colors.palette.greyE6
   } as TextStyle,
 
   ReceiveOTPContainer: {
@@ -146,22 +146,22 @@ export const styles = StyleSheet.create({
     width: BUTTON_WIDTH,
     height: 20,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HelperText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   DescriptiveText: {
     textAlign: 'left',
-    color: colors.palette.grey646,
+    color: colors.palette.grey646
   } as TextStyle,
 
   ErrorText: {
     textAlign: 'right',
-    color: colors.palette.red4E,
+    color: colors.palette.red4E
   } as TextStyle,
 
   StartButtonContainer: {
@@ -172,18 +172,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   DisabledButton: {
     opacity: 0.7,
-    backgroundColor: colors.palette.greyA7,
+    backgroundColor: colors.palette.greyA7
   } as ViewStyle,
 
   NextText: {
     color: colors.palette.white,
     fontSize: 16,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   AbsoluteCenter: {
@@ -194,6 +194,6 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    bottom: 0,
-  } as ViewStyle,
+    bottom: 0
+  } as ViewStyle
 })

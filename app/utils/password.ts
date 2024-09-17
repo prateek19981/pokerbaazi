@@ -23,11 +23,11 @@ export enum PasswordStrengthType {
  * 3: safely unguessable: moderate protection from offline slow-hash scenario.(guesses < 10^10)
  * 4: very unguessable: strong protection from offline slow-hash scenario.(guesses >= 10^10)
  */
-export const getPasswordStrength = (password: string) => {
+export const getPasswordStrength = (password: string): { progressValue: number; status: PasswordStrengthType } => {
   const score = zxcvbn(password).score
   const result = {
     status: PasswordStrengthType.WEAK,
-    progressValue: 0,
+    progressValue: 0
   }
   if (password && score <= 1) {
     result.status = PasswordStrengthType.WEAK
@@ -44,7 +44,7 @@ export const getPasswordStrength = (password: string) => {
 
 /**
  * regex expression for checking the password:
- * Minimum eight in length .{8,}
+ * Minimum eight .{8,}
  */
 const MAX_CHAR_LENGTH_REGEX = /.{8,}/
 
@@ -80,30 +80,30 @@ export const PasswordValidationRules = [
     symbol: '8-16',
     header: 'Characters',
     regexType: MAX_CHAR_LENGTH_REGEX,
-    flag: false,
+    flag: false
   },
   {
     symbol: 'A',
     header: 'Uppercase',
     regexType: AT_LEAST_ONE_UPPERCASE_REGEX,
-    flag: false,
+    flag: false
   },
   {
     symbol: 'a',
     header: 'Lowercase',
     regexType: AT_LEAST_ONE_LOWERCASE_REGEX,
-    flag: false,
+    flag: false
   },
   {
     symbol: '0-9',
     header: 'Numbers',
     regexType: AT_LEAST_ONE_NUMBER_REGEX,
-    flag: false,
+    flag: false
   },
   {
     symbol: '!*#',
     header: 'Special',
     regexType: AT_LEAST_ONE_SYMBOL_REGEX,
-    flag: false,
-  },
+    flag: false
+  }
 ]

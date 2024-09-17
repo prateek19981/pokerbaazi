@@ -7,9 +7,15 @@ const OTP_REGEX = /(\d{6})/g
 export const OTPReader = {
   ...RNOtpVerify,
 
-  startListeningForOtp: (otpHandler: (otp: string, message: string) => void) => {
+  currentListener: null as ((message: string) => void) | null,
+
+  startListeningForOtp: (otpHandler: (otp: string, message: string) => void): void => {
     if (Device.isAndroid) {
-      RNOtpVerify.getOtp().then(() => RNOtpVerify.addListener((message: string) => {
+      if (OTPReader.currentListener) {
+        RNOtpVerify.removeListener()
+      }
+
+      const listener = (message: string): void => {
         try {
           if (message) {
             OTP_REGEX.lastIndex = 0
@@ -21,7 +27,19 @@ export const OTPReader = {
         } catch (e) {
           Logger.error(`OTP listening error: ${e}`, e)
         }
-      }))
+      }
+
+      RNOtpVerify.getOtp().then(() => {
+        RNOtpVerify.addListener(listener)
+        OTPReader.currentListener = listener
+      })
+    }
+  },
+
+  removeListener: (): void => {
+    if (Device.isAndroid && OTPReader.currentListener) {
+      RNOtpVerify.removeListener()
+      OTPReader.currentListener = null
     }
   }
 }

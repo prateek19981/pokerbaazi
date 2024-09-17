@@ -24,13 +24,11 @@ const otpActions = (self) => ({
   },
 
   startListeningForOTP: () => {
-    !self.isListenForOtp && OTPReader.startListeningForOtp(self.setOTP)
-    self.isListenForOtp = true
+    OTPReader.startListeningForOtp(self.setOTP)
   },
 
   stopListeningForOTP: () => {
     OTPReader.removeListener()
-    self.isListenForOtp = false
     self.otp = ''
   },
 
@@ -49,8 +47,7 @@ const otpActions = (self) => ({
   /**
    * to request otp on mobile & email
    */
-  requestOtp: flow(function* (screenId: string, payload = {}) {
-    // withdraw/change-pwd/reset-pwd/2fa/app-download/register/login
+  requestOtp: flow(function *(screenId: string, payload = {}) {
     payload = { send_to: 'both', ...payload }
 
     try {
@@ -69,10 +66,35 @@ const otpActions = (self) => ({
       self.rootStore.ToasterStore.showSnackbar(
         {
           status: SNACKBAR_STATUS.ERROR,
-          error: error.message || '',
+          error: error.message || ''
         },
-        { translate: false, priority: ToasterPriority.HIGH },
+        { translate: false, priority: ToasterPriority.HIGH }
       )
+      self.toggleOTPDialog(screenId, false)
+      self.sendingOTP = false
+      self.setListenForOtp(false)
+      return false
+    }
+  }),
+
+  /**
+   * to request delete account otp on mobile
+   */
+  deleteAccountOtp: flow(function *(screenId: string) {
+    const payload = { 'otp_context': 'account_delete' }
+
+    try {
+      self.startListeningForOTP()
+      self.sendingOTP = true
+      self.setListenForOtp(true)
+      self.otpRequestStatus(screenId, false)
+      const response = yield Api.sendDeleteAccountOtp({ ...payload })
+      self.toggleOTPDialog(screenId, true)
+      self.sendingOTP = false
+      const { kind } = response
+      return kind === API_OK
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: '', sentryLogText: 'deleteAccountSendOTP' })
       self.toggleOTPDialog(screenId, false)
       self.sendingOTP = false
       self.setListenForOtp(false)
@@ -89,7 +111,6 @@ const otpActions = (self) => ({
     self.listenForOtp = false
     self.otp = ''
     self.emailOtp = ''
-    self.isListenForOtp = false
   },
 })
 
@@ -105,6 +126,5 @@ export const OtpModel = types
     showEmailOTPOption: false,
     listenForOtp: false,
     otp: '',
-    emailOtp: '',
-    isListenForOtp: false,
+    emailOtp: ''
   }))

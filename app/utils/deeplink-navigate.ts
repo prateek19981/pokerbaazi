@@ -86,6 +86,11 @@ const handleLobbyListingNavigation = (route: string, params?: ExtraParamsType, r
 export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source = '', customData = {}, launchMessage = ''): Promise<void> => {
   const isLoggedIn = StoreRef.store?.AuthStore.isLoggedIn
 
+  if (Object.keys(item.redirectionParams?.extraParams?.triggerEvent || {}).length > 0) {
+    const { eventName = '', firebase = false, facebook = false, plotline = false, eventParams = {} }: { eventName: string; clevertap: boolean; firebase: boolean; facebook: boolean; plotline: boolean; eventParams: ObjectType } = item.redirectionParams?.extraParams?.triggerEvent as unknown as { eventName: string; clevertap: boolean; firebase: boolean; facebook: boolean; plotline: boolean; eventParams: ObjectType } || {}
+    trackEventCleverTap(eventName, StoreRef.store?.AuthStore, eventParams, firebase, plotline, facebook)
+  }
+
   if (isAlert(item) || !StoreRef.store) {
     return
   }

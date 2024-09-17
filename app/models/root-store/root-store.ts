@@ -83,6 +83,8 @@ import { SplashHandLeaderboardModel } from '../splash-hand-leaderboard'
 import { TournamentWinnersModel } from '../tournament-winners'
 import { HomeTourneyDetailsV2Model } from '../home-tourney-v2'
 
+import { DeleteAccountUserModel } from '../delete-account'
+
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
 
@@ -123,6 +125,7 @@ const rootStoreProps = {
   UserNotificationsStore: types.optional(UserNotificationsModel, {}),
   UserTicketsStore: types.optional(UserTicketsModel, {}),
   TwoFactorVerificationStore: types.optional(TwoFactorVerificationModel, {}),
+  DeleteAccountStore: types.optional(DeleteAccountUserModel, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
   OtpStore: types.optional(OtpModel, {}),
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),

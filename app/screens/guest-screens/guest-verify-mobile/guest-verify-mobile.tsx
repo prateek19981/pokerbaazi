@@ -6,7 +6,7 @@ import { countryCode } from '@utils'
 
 import { styles } from './guest-verify-mobile.styles'
 
-export interface LoginVerifyMobileScreenProps {}
+export type LoginVerifyMobileScreenProps = object
 
 const MAX_LENGTH = 10
 
@@ -14,12 +14,12 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [mobile, setMobile] = useState('')
 
-  const onSubmit = async () => {
+  const onSubmit = (): void => {
     Keyboard.dismiss()
     setErrorMsgForMobile('')
   }
 
-  const handleTextChange = (text) => {
+  const handleTextChange = (text: string): void => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
@@ -53,8 +53,6 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
                   errorText={errorMsgForMobile}
                   value={mobile}
                   onChangeText={handleTextChange}
-                  onSubmitEditing={() => {
-                  }}
                 />
               </View>
               <CustomTouchableOpacity style={styles.NextButtonContainer} onPress={onSubmit}>

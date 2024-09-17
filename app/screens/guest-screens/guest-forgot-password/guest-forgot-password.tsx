@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,7 +9,7 @@ import {
   CustomPressable,
   CustomTextInput,
   CustomTouchableOpacity,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import { validate } from '@utils'
 import { useStores } from '@models'
@@ -23,41 +24,41 @@ const usernamePasswordConstraints = {
     length: {
       minimum: 2,
       maximum: 50,
-      message: '^Invalid email/username length',
-    },
-  },
+      message: '^Invalid email/username length'
+    }
+  }
 }
 
 interface GuestForgotPasswordProps {
-  navigation: any
+  navigation: NativeStackNavigationProp<never>
 }
 
 const SCREEN_ID = 'GuestForgotPassword'
 const NO_SPACES_REGEX = /^\S*$/
 
 export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const store = useStores()
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
 
-  const onSubmit = async () => {
+  const onSubmit = async (): Promise<void> => {
     Keyboard.dismiss()
     setIsLoading(true)
     const error = validate(usernamePasswordConstraints, { emailUsername })
     if (error?.emailUsername) {
-      setErrorMsgForEmailUsername(error.emailUsername[0])
+      setErrorMsgForEmailUsername(String(error.emailUsername[0]))
     } else {
-      const otpSent = await store.OtpStore.requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase(), 'send_for': 'reset-pwd' })
+      const otpSent = await store.OtpStore.requestOtp(SCREEN_ID, { 'uuid': emailUsername.toLowerCase(), 'send_for': 'reset-pwd' })
       setIsLoading(false)
       if (otpSent) navigation.navigate('GuestResetPassword', { userId: emailUsername.toLowerCase() })
     }
   }
 
-  const handleEmailUsernameChange = (text = '') => {
+  const handleEmailUsernameChange = (text = ''): void => {
     if (text.match(NO_SPACES_REGEX)) {
       setEmailUsername(text.trim())
       setErrorMsgForEmailUsername('')

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -6,10 +6,10 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CustomButton, CustomText, CustomTouchableOpacity, CustomView, CustomImage } from '@components'
 import { OtpView } from './otp-view'
-
 import { makeStyles } from './email-step-2.styles'
 import { Device } from '@baazi-games/rn-utils-device'
 import { getImage } from '@assets'
+import { observer } from 'mobx-react-lite'
 
 export interface ModalOtpProps {
   /**
@@ -41,7 +41,7 @@ export interface ModalOtpProps {
 
 const screenId = 'email-verify-step-2'
 
-export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
+export const EmailStep2: FunctionComponent<ModalOtpProps> = observer( props => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
@@ -55,26 +55,51 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
 
   const [otpError, setOtpError] = useState<string>('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  let timerInterval
+
+  const savedTimeOnAppMinimize = useRef(0)
+  const timerIntervalRef = useRef<number | null>(null)
+
   useEffect(() => (): void => {
     store.OtpStore.stopListeningForOTP()
     store.OtpStore.setOTP('')
-    timerInterval && clearTimeout(timerInterval)
-
+    timerIntervalRef.current && clearTimeout(timerIntervalRef.current)
     setOTP('')
     setOtpError('')
-  }, [])
+  }, [store.OtpStore])
 
   useEffect(() => {
-    if (timerValue > 0 && visible) {
-      timerInterval = setTimeout(() => {
-        setTimerValue(timerValue - 1)
-      }, 1000)
+    if (store.isAppMinimized) {
+      savedTimeOnAppMinimize.current = Date.now()
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
+    } else {
+      if (savedTimeOnAppMinimize.current) {
+        const elapsedTime = Date.now() - savedTimeOnAppMinimize.current
+        const updatedTimerValue = Math.max(0, timerValue - Math.floor(elapsedTime / 1000))
+        setTimerValue(updatedTimerValue)
+        savedTimeOnAppMinimize.current = 0
+      }
     }
+  }, [store.isAppMinimized, timerValue])
+
+  useEffect(() => {
+    if (timerValue > 0 && !store.isAppMinimized && visible) {
+      timerIntervalRef.current = setInterval(() => {
+        setTimerValue(prevState => Math.max(prevState - 1, 0))
+      }, 1000) as unknown as number
+    } else {
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
+    }
+
     return (): void => {
-      clearTimeout(timerInterval)
+      if (timerIntervalRef.current !== null) {
+        clearInterval(timerIntervalRef.current)
+      }
     }
-  }, [timerValue, visible])
+  }, [timerValue, store.isAppMinimized, visible])
 
   useEffect(() => {
     if (enabled) {
@@ -181,4 +206,4 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
       />
     </View>
   )
-}
+})

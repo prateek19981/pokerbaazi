@@ -7,10 +7,11 @@ import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { trackPlotlineEvent } from './plotline-events'
+import { trackCustomEventFB } from './facebook-events'
 import { PACK_VERSION } from '../version'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, deviceParams?: ObjectType) => {
-  const onBoardData: any = {
+  const onBoardData: ObjectType = {
     Identity: userId,
     Name: username,
     Email: user?.email || '',
@@ -31,7 +32,7 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   })
 }
 
-export const trackEventCleverTap = async(eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false) => {
+export const trackEventCleverTap = async (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false, facebookEvent = false) => {
   const deviceParams = await getCommonParams()
 
   CleverTap.recordEvent(eventName,
@@ -46,16 +47,17 @@ export const trackEventCleverTap = async(eventName: string, authDetails: any, ex
 
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
   plotlineEvent && trackPlotlineEvent(eventName, extraParams)
+  facebookEvent && trackCustomEventFB(eventName, authDetails, extraParams)
 }
 
-export const trackEventCleverTapWithJustExtraParams = async(eventName: string, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
+export const trackEventCleverTapWithJustExtraParams = async (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false) => {
 
   CleverTap.recordEvent(eventName, extraParams)
   firebaseEvent && trackCustomEventFirebaseWithJustEventData(eventName, authDetails, extraParams)
   plotlineEvent && trackPlotlineEvent(eventName, extraParams)
 }
 
-export const trackClevertapScreenViewedEvent = async(eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {
+export const trackClevertapScreenViewedEvent = async (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {
   CleverTap.recordEvent(eventName,
     {
       userId: parseString(authDetails?.userId),
@@ -80,7 +82,7 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
 
   CleverTap.onUserLogin(onBoardData)
 
-  const eventProps: any = {
+  const eventProps: ObjectType = {
     USER_ID: onBoardData.Identity,
     USERNAME: onBoardData.Name,
     EMAIL: onBoardData.Email,
@@ -90,7 +92,7 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     MODE: '',
     CHANNEL: '',
     SOURCE: onBoardData.source,
-    LANDING_PAGE_URL: '',
+    LANDING_PAGE_URL: ''
   }
   trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId }, eventProps, false)
 

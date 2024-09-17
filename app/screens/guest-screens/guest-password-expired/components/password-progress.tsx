@@ -10,7 +10,7 @@ import { styles } from './password-progress.styles'
 
 export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = memo(props => {
 
-  const getPasswordStatusStyle = (status) => {
+  const getPasswordStatusStyle = (status: PasswordStrengthType): string => {
     switch (status) {
       case PasswordStrengthType.WEAK:
         return colors.palette.red
@@ -24,20 +24,23 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
   }
 
   let qualifiedConditions = 0
-  const getPasswordStrengthChar = (text) => {
-    const copyList = [...PasswordValidationRules]
-    for (let index = 0; index < copyList.length; index++) {
-      copyList[index].flag = !!text.match(copyList[index].regexType)
-      if (copyList[index].flag) {
-        qualifiedConditions = qualifiedConditions + 1
-      }
-    }
-    return copyList
+  const getPasswordStrengthChar = (text: string): Array<{
+    symbol: string
+    header: string
+    regexType: RegExp
+    flag: boolean
+  }> => {
+    const updatedRules = PasswordValidationRules.map(item => ({
+      ...item,
+      flag: !!text.match(item.regexType)
+    }))
+    qualifiedConditions = updatedRules.filter(item => item.flag).map(item => item.flag).length
+    return updatedRules
   }
 
   useEffect(() => {
     props.qualifiedConditions && props.qualifiedConditions(qualifiedConditions)
-  }, [props.text])
+  }, [props, props.text, qualifiedConditions])
 
   const passwordStrength = getPasswordStrength(props.text)
   const passwordStrengthChar = getPasswordStrengthChar(props.text)
@@ -54,18 +57,16 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
           progress={passwordStrength.progressValue} />
       </View>
       <View style={styles.PasswordStrengthCharactersMeter}>
-        {passwordStrengthChar.map(item => {
-          return (
-            <View key={item.header}>
-              <CustomText style={[styles.ContentPasswordHeader, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
-                {item.symbol}
-              </CustomText>
-              <CustomText style={[styles.ContentPasswordSymbol, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
-                {item.header}
-              </CustomText>
-            </View>
-          )
-        })}
+        {passwordStrengthChar.map(item => (
+          <View key={item.header}>
+            <CustomText style={[styles.ContentPasswordHeader, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
+              {item.symbol}
+            </CustomText>
+            <CustomText style={[styles.ContentPasswordSymbol, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
+              {item.header}
+            </CustomText>
+          </View>
+        ))}
       </View>
     </View>
   )

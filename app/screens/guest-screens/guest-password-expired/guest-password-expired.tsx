@@ -14,30 +14,57 @@ const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
 const PASSWORD_DO_NOT_MATCH = 'Password do not match'
 
+const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
+
+// Action Interface
+interface FormInputUpdateAction {
+  type: typeof FORM_INPUT_UPDATE
+  value: string
+  errorMsg: string | number | boolean | ObjectType
+  input: 'currentPassword' | 'newPassword' | 'confirmPassword' // Keys of inputValues
+}
+
+// Action Type Union
+type FormAction = FormInputUpdateAction;
+
+// State Interface
+interface FormState {
+  inputValues: {
+    currentPassword: string
+    newPassword: string
+    confirmPassword: string
+  }
+  inputValidities: {
+    currentPassword: string
+    newPassword: string
+    confirmPassword: string
+  }
+}
+
 const passwordConstraints = {
   currentPassword: {
     presence: {
       allowEmpty: false,
-      message: REQUIRED_MESSAGE,
+      message: REQUIRED_MESSAGE
     },
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid current password',
-    },
+      message: '^Invalid current password'
+    }
   },
   newPassword: {
     presence: {
       allowEmpty: false,
-      message: REQUIRED_MESSAGE,
-    },
+      message: REQUIRED_MESSAGE
+    }
   },
   confirmPassword: {
     presence: {
       allowEmpty: false,
-      message: REQUIRED_MESSAGE,
-    },
-  },
+      message: REQUIRED_MESSAGE
+    }
+  }
 }
 
 const passwordEqualityConstraints = {
@@ -45,38 +72,36 @@ const passwordEqualityConstraints = {
     equality: {
       attribute: 'password',
       message: PASSWORD_DO_NOT_MATCH,
-      comparator: function(v1, v2) {
+      comparator: function(v1: string, v2: string): boolean {
         return v1 === v2
-      },
-    },
-  },
+      }
+    }
+  }
 }
 
-const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
-
-const formReducer = (state, action) => {
-  if (action.type === FORM_INPUT_UPDATE) {
-    const updatedValues = {
-      ...state.inputValues,
-      [action.input]: action.value,
-    }
-    const updatedValidities = {
-      ...state.inputValidities,
-      [action.input]: action.errorMsg,
-    }
-    return {
-      ...state,
-      inputValues: updatedValues,
-      inputValidities: updatedValidities,
-    }
+const formReducer = (state: FormState, action: FormAction): FormState => {
+  switch (action.type) {
+    case FORM_INPUT_UPDATE:
+      return {
+        inputValues: {
+          ...state.inputValues,
+          [action.input]: action.value
+        },
+        inputValidities: {
+          ...state.inputValidities,
+          [action.input]: action.errorMsg
+        }
+      }
+    default:
+      return state
   }
 }
 
 export interface GuestPasswordExpiredProps {
   route: {
     params?: {
-      userKey: string;
-      keyType: string;
+      userKey: string
+      keyType: string
     }
   }
 }
@@ -84,31 +109,31 @@ export interface GuestPasswordExpiredProps {
 export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredProps> = ({ route }) => {
 
   const { submitDetails, isLoading } = useUpdateExpiredPassword()
-  const { userKey, keyType } = route.params
+  const { userKey, keyType } = route.params || {}
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
       currentPassword: '',
       newPassword: '',
-      confirmPassword: '',
+      confirmPassword: ''
     },
     inputValidities: {
       currentPassword: '',
       newPassword: '',
-      confirmPassword: '',
-    },
+      confirmPassword: ''
+    }
   })
 
   const [passwordStrength, setPasswordStrength] = useState(0)
   const [showPasswordStrength, setShowPasswordStrength] = useState('')
 
-  const onSubmit = async () => {
+  const onSubmit = (): void => {
     Keyboard.dismiss()
     let errors = validate(passwordConstraints, { currentPassword: formState.inputValues.currentPassword, newPassword: formState.inputValues.newPassword, confirmPassword: formState.inputValues.confirmPassword })
 
     if (errors && (errors.currentPassword || errors.newPassword || errors.confirmPassword)) {
       for (const error in errors) {
-        dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
+        dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues[error], errorMsg: errors[error][0], input: error as never })
       }
       return
     }
@@ -116,9 +141,9 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
     if (passwordStrength !== 5) {
       dispatch({
         type: FORM_INPUT_UPDATE,
-        value: formState.inputValues['newPassword'],
+        value: formState.inputValues.newPassword,
         errorMsg: `${5 - passwordStrength} condition(s) do not match`,
-        input: 'newPassword',
+        input: 'newPassword'
       })
       return
     }
@@ -128,9 +153,9 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
       return
     }
 
-    errors = validate(passwordEqualityConstraints, {
+    errors = validate(passwordEqualityConstraints as never, {
       password: formState.inputValues.newPassword,
-      confirmPassword: formState.inputValues.confirmPassword,
+      confirmPassword: formState.inputValues.confirmPassword
     })
 
     if (errors?.confirmPassword) {
@@ -138,15 +163,15 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
       return
     }
 
-    submitDetails(userKey, keyType, formState.inputValues.currentPassword, formState.inputValues.newPassword)
+    submitDetails(userKey as never, keyType as never, formState.inputValues.currentPassword, formState.inputValues.newPassword)
   }
 
-  const textChangeHandler = (inputIdentifier, text) => {
+  const textChangeHandler = (inputIdentifier: 'currentPassword' | 'newPassword' | 'confirmPassword', text: string): void => {
     if (inputIdentifier === 'confirmPassword') {
       if (formState.inputValues.newPassword !== text) {
-        const errors = validate(passwordEqualityConstraints, {
+        const errors = validate(passwordEqualityConstraints as never, {
           password: formState.inputValues.newPassword,
-          confirmPassword: text,
+          confirmPassword: text
         })
         if (errors?.confirmPassword) {
           dispatch({
@@ -161,9 +186,9 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
     }
     if (inputIdentifier === 'newPassword') {
       if (text !== formState.inputValues.confirmPassword && formState.inputValues.confirmPassword.length > 0) {
-        const errors = validate(passwordEqualityConstraints, {
+        const errors = validate(passwordEqualityConstraints as never, {
           password: formState.inputValues.newPassword,
-          confirmPassword: text,
+          confirmPassword: text
         })
         if (errors?.confirmPassword) {
           dispatch({
@@ -182,23 +207,21 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
         })
       }
     }
-    dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier })
+    dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
   }
 
-  const onFocusHandler = (inputIdentifier) => {
+  const onFocusHandler = (inputIdentifier: string): void => {
     setShowPasswordStrength(inputIdentifier)
   }
 
-  const onBlurHandler = () => {
+  const onBlurHandler = (): void => {
     setShowPasswordStrength('')
   }
 
-  function isFormValid() {
-    return passwordStrength !== 5 || !(formState.inputValues.currentPassword.length >= 1) ||
-      !formState.inputValues.newPassword || !formState.inputValues.confirmPassword || formState.inputValidities.confirmPassword
-  }
+  const isFormValid = (): boolean => passwordStrength !== 5 || !(formState.inputValues.currentPassword.length >= 1) ||
+      !formState.inputValues.newPassword || !formState.inputValues.confirmPassword
 
-  const getQualifiedConditions = (value) => {
+  const getQualifiedConditions = (value: number): void => {
     setPasswordStrength(value)
   }
 
@@ -220,7 +243,6 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
               isError={formState.inputValidities.currentPassword}
               errorText={formState.inputValidities.currentPassword}
               onChangeText={textChangeHandler.bind(null, 'currentPassword')}
-              onSubmitEditing={() => {}}
               rightIcon={false}
               editable={!isLoading}
             />
@@ -234,7 +256,6 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
               isError={formState.inputValidities.newPassword}
               errorText={formState.inputValidities.newPassword}
               onChangeText={textChangeHandler.bind(null, 'newPassword')}
-              onSubmitEditing={() => {}}
               rightIcon={false}
               editable={!isLoading}
               onFocus={onFocusHandler.bind(null, 'newPassword')}
@@ -251,7 +272,6 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
               isError={formState.inputValidities.confirmPassword}
               errorText={formState.inputValidities.confirmPassword}
               onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
-              onSubmitEditing={() => {}}
               rightIcon={false}
               editable={!isLoading}
               onFocus={onFocusHandler.bind(null, 'confirmPassword')}
