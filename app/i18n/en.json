@@ -434,7 +434,8 @@
     "searchPlaceholderEntries": "Search Player",
     "viewFinishedTour": "VIEW ALL FINISHED TOURNAMENTS",
     "viewFinishedSNG": "VIEW ALL FINISHED SIT & GO'S",
-    "freeroll": "Free Entry Tournaments"
+    "freeroll": "Free Entry Tournaments",
+    "somethingWentWrong": "Something went wrong. Please try again later."
   },
 
   "tourneyWinnerMessages": {

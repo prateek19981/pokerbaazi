@@ -1,5 +1,5 @@
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
-import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
+import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -258,11 +258,16 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
         if (!isNGE) {
           const openTablesRoomIds = store.PokerTables.openTablesRoomIds
           const tableInfo = await tourneyDetails.joinMyTable(tourney.gameType, store.AuthStore.userNickname)
-          const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
-          if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-            navigateToTableNavigator(tableInfo)
+          if (tableInfo) {
+            const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
+            if (store.PokerTables.canJoinTables || isOpenTable) {
+              navigateToTableNavigator(tableInfo)
+            } else {
+              GameLobbyUtils.showAlert()
+            }
           } else {
-            GameLobbyUtils.showAlert()
+
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'tourney.somethingWentWrong' })
           }
         } else {
           tourneyDetails.joinMyTable()
