@@ -19,13 +19,15 @@ export interface BlockEmojiRef {
   reset: () => void
   showEmoji: (emojiId: number, selfEmoji?: boolean) => void
   throwEmoji: (toSeatId: number, emojiId: number) => void
+  activeEmoji: DefaultEmojiInterface
+  throwableFromSeatId: number |null
 }
 
 export interface BlockEmojiProps {
   ref?: Ref<BlockEmojiRef>
   points: PlayerPoints
   point: AnimatedPoint
-  blocksNotInitialized: SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 enum EMOJI_SCALE {
@@ -57,7 +59,7 @@ const TimelineConstants = {
   EmojiStart: 0,
   EmojiShow: DURATION_BLOCKS.EMOJI_SHOW,
   EmojiPlay: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION,
-  EmojiHide: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION + DURATION_BLOCKS.EMOJI_HIDE,
+  EmojiHide: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION + DURATION_BLOCKS.EMOJI_HIDE
 }
 
 const EmojiRange = [
@@ -91,6 +93,8 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
   const emojiLottieRef = useRef<CustomLottieViewRef>(null)
   const [emojiData, setEmojiData] = useState<DefaultEmojiInterface>(DefaultEmojiData)
+
+  const throwableToSeatId = useRef<number | null>(null)
 
   const visibility = useSharedValue(0, true)
   const large = useSharedValue(EMOJI_SCALE.SELF_EMOJI, true)
@@ -128,20 +132,22 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     const emojiScale = getEmojiScale(large.value)
     const scale = opacity * emojiScale
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX },
-        { translateY },
-        { scale }
-      ],
-    } : {
-      opacity,
-      translateX,
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        opacity,
+        transform: [
+          { translateX },
+          { translateY },
+          { scale }
+        ]
+      }
+      : {
+        opacity,
+        translateX,
+        translateY,
+        scaleX: scale,
+        scaleY: scale
+      }
   })
 
   const playLottie = useRef(() => {
@@ -151,6 +157,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
   const reset = useRef(() => {
     setEmojiData(DefaultEmojiData)
     visibility.value = 0
+    throwableToSeatId.current = null
   }).current
 
   const showEmoji = useRef((emojiId: number, selfEmoji = false) => {
@@ -164,7 +171,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     coordinates.value = {
       type: 'static',
       pointX1: coords.translateX * OFFSET_X_EMOJI,
-      pointY1: coords.translateY,
+      pointY1: coords.translateY
     }
 
     setEmojiData({
@@ -188,9 +195,10 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       pointX1: coords.translateX,
       pointX2: coordsTarget.translateX * OFFSET_X_THROWABLE,
       pointY1: coords.translateY,
-      pointY2: coordsTarget.translateY,
+      pointY2: coordsTarget.translateY
     }
 
+    throwableToSeatId.current = toSeatId
     setEmojiData({
       emojiId,
       type: EMOJI_SCALE.THROWABLE,
@@ -246,7 +254,11 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     }
   }, [emojiData.loop])
 
-  useImperativeHandle(ref, () => ({ reset, showEmoji, throwEmoji }))
+  useImperativeHandle(ref, () => ({
+    reset, showEmoji, throwEmoji,
+    activeEmoji: emojiData,
+    throwableFromSeatId: throwableToSeatId.current
+  }))
 
   if (emojiData.emojiId === null) {
     return null
@@ -277,7 +289,7 @@ export interface BlockEmojisRef {
 export interface BlockEmojisProps {
   ref?: Ref<BlockEmojisRef>
   points: PlayerPoints
-  blocksNotInitialized: SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
 }
 
 export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef((props, ref: Ref<BlockEmojisRef>) => {
@@ -290,7 +302,7 @@ export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef
 
     getByIndex: (index: number) => emojisRefs.current[index],
 
-    getAll: () => [...emojisRefs.current],
+    getAll: () => [...emojisRefs.current]
 
   }))
 

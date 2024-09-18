@@ -1020,6 +1020,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             }
 
             if (shouldAnimate) {
+              // To reset the emoji throw by other player
+              blocks.emoji?.current?.getAll()?.forEach(user => {
+                if (user?.throwableFromSeatId === params?.emojiSeatId) {
+                  user?.reset()
+                }
+              })
               blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.showEmoji(Number(params.emojiId), isSelf)
             }
           }
@@ -1650,7 +1656,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.background.current?.[table.roomId]?.setSource(tableBackgrounds[backgroundTheme], duration)
       } else if (event === 'table-throw-objects-show') {
         if (!shouldAnimate) return null
-        blocks.emoji?.current?.getByIndex(params.fromSeatId)?.throwEmoji(params.toSeatId, Number(params.objectId))
+        // Remove emoji first to show throwables
+        blocks.emoji?.current?.getByIndex(params.toSeatId)?.reset()
+        blocks.emoji?.current?.getByIndex(params.fromSeatId)?.throwEmoji(params.toSeatId, Number(params.objectId), params.fromSeatId)
       } else if (event === 'table-throw-objects-hide') {
         blocks.emoji?.current?.getByIndex(params.seatId)?.reset()
       } else if (event === 'table-throw-objects-message') {
