@@ -1169,6 +1169,25 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
+  get currentTheme(): { backgroundType: string; deskType: string } {
+    if (self.isZoom) {
+      return {
+        backgroundType: 'tourneyBackgroundZoom',
+        deskType: 'tourneyDeskZoom'
+      }
+    } else if (self.isTableAllInFold) {
+      return {
+        backgroundType: 'tourneyBackgroundAof',
+        deskType: 'tourneyDeskAof'
+      }
+    } else {
+      const currentTheme = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+      const { backgroundType } = currentTheme
+      const deskType = backgroundType
+      return { deskType, backgroundType }
+    }
+  },
+
   get isCannotConnect(): boolean {
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },

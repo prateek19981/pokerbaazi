@@ -8,7 +8,7 @@ import { PortalHost } from '@gorhom/portal'
 import { CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
 import { GameVariants } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
@@ -60,7 +60,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
   const { roomId, sharedComponents, handleJoinSimilarTable, hideAllModals } = props
   const store = useStores()
-  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId) as PokerTableType
   const blockerRef = useRef<ScreenBlockerType>(null)
   const navigation = useNavigation()
 
@@ -75,7 +75,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const appMaximizeTime = useRef<number>(0)
   const isEventSent = useRef(false)
 
-  const { backgroundType, deskType } = store.PokerTables.currentTheme
+  const { backgroundType, deskType } = table?.currentTheme || {}
 
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
@@ -308,7 +308,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
     const disposer2 = autorun(() => {
 
-      (async (_) => {
+      ((_) => {
 
         ErrorHandler.addBreadcrumb(`TableView::disposer2 - roomId: ${table.serverAddress}|${table.roomId}`)
         if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
@@ -339,7 +339,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
     const disposer3 = autorun(() => {
 
-      (async (_) => {
+      ((_) => {
 
         if (table.c) {
 
@@ -427,7 +427,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
   useEffect(() => {
     const disposer = autorun(() => {
-      (async (_) => {
+      ((_) => {
         if (!table.isTableClosed && (table.pingDisconnect || table.isReconnecting)) {
           blockerRef.current?.show('Reconnecting....')
         } else {

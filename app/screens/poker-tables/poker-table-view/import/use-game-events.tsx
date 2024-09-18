@@ -234,7 +234,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const gameState = table?.c?.gameState
 
-    const theme = store.PokerTables.pokerTableSettings.currentTheme
+    const theme = table.currentTheme
     const sittingUserIds: number[] = []
 
     // Formatting users balances
@@ -390,7 +390,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           if (currentTheme) {
 
             const { frontCardType, backCardType } = currentTheme
-            const { backgroundType, deskType } = store.PokerTables.currentTheme
+            const { backgroundType, deskType } = table.currentTheme
 
             if (!isFinalGame && !tableThemeId) {
               table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
@@ -504,7 +504,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     try {
       const gameState = table?.c?.gameState
 
-      const theme = store.PokerTables.pokerTableSettings.currentTheme
+      const theme = table.currentTheme
 
       const shouldAnimate: boolean = table.isActive
 
@@ -586,7 +586,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         // reset table theme in case of splash only
         if (gameState.gameSplashPotAmount) {
-          const { deskType, backgroundType } = store.PokerTables.currentTheme
+          const { deskType, backgroundType } = table.currentTheme
           table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
         }
 

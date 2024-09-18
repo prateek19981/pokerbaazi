@@ -475,6 +475,13 @@ const pokerTableViews = (self) => ({
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
+  get currentTheme() {
+    const currentTheme = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+    const { backgroundType } = currentTheme
+    const deskType = backgroundType
+    return { deskType, backgroundType }
+  },
+
   get tableLbConfig() {
     const config = {
       lbRankDelta: 3,
