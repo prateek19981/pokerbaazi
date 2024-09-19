@@ -518,9 +518,7 @@ const authSessionActions = (self: any) => ({
 
   clearUserSessionData: (): void => {
     try {
-      self.rootStore.AppStateStore.setOutageDismissedScreens([])
-      self.rootStore.AppStateStore.setNudgeModalData([])
-      self.rootStore.AppStateStore.setCompletedTxnNudgeModalData([])
+      self.rootStore.AppStateStore.clearAppStateData([])
       self.rootStore.PaymentStore.clearPaymentData()
       self.rootStore.CashierStore.clearCashierData()
       self.rootStore.UserStore.clearUserData()
@@ -534,7 +532,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.HomeCashGamesGroupsStore.clearSelectedCashGameFilters()
       self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
-      self.rootStore.BadBeatCounterStore.resetBadBeatCounterData(true)
+      self.rootStore.BadBeatCounterStore.resetBadBeatCounterData()
       self.rootStore.MissionsStore.clearMissionsData()
       self.rootStore.AppInboxStore.resetStore()
       self.rootStore.RaiseABugStore.resetStore()

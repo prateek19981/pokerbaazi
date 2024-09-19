@@ -7,7 +7,7 @@ import { Logger } from '@utils'
 const CACHE_MAX_AGE = 0
 
 const badBeatCounterActions = (self) => ({
-  fetchBadBeatData: flow(function* ({ handsForRunScore }: { handsForRunScore: string }) {
+  fetchBadBeatData: flow(function *({ handsForRunScore }: { handsForRunScore: string }) {
     try {
       const payload = [{ key: 'hands_count_for_run_score', value: handsForRunScore }]
       const response = yield Api.getBadBeatInfo(payload)
@@ -26,7 +26,7 @@ const badBeatCounterActions = (self) => ({
     }
   }),
 
-  getBadBeatSummaryData: flow(function* (userIds: number[], handsForRunScore = 10) {
+  getBadBeatSummaryData: flow(function *(userIds: number[], handsForRunScore = 10) {
     try {
       const userIdsParam = userIds.filter((userId) => {
         let dataRequired = false
@@ -47,7 +47,7 @@ const badBeatCounterActions = (self) => ({
               runMeterValue: badBeatSummaryUsersData[userId].runMeterScore,
               badBeatsGiven: badBeatSummaryUsersData[userId].totalBadBeatsGiven,
               badBeatsReceived: badBeatSummaryUsersData[userId].totalBadBeatsReceived,
-              showdownHands: badBeatSummaryUsersData[userId].totalShowdownHands,
+              showdownHands: badBeatSummaryUsersData[userId].totalShowdownHands
             }
             if (self.badBeatSummaryData[userId]) {
               self.badBeatSummaryData = { ...self.badBeatSummaryData, [userId]: { ...self.badBeatSummaryData[userId], ...updatedData } }
@@ -93,7 +93,7 @@ const badBeatCounterActions = (self) => ({
     self.badBeatCommonModalVisibility = { visible, data }
   },
 
-  resetBadBeatCounterData: (isLogout = false) => {
+  resetBadBeatCounterData: () => {
     self.runMeterScore = 1
     self.totalShowdownHands = 0
     self.recentBadBeatsGiven = []
@@ -103,12 +103,7 @@ const badBeatCounterActions = (self) => ({
     self.totalBadBeatsGiven = 0
     self.totalBadBeatsReceived = 0
     self.isUserBadBeatAvailable = false
-
-    if (isLogout) {
-      self.rootStore.AppStateStore.setBadBeatPageVisitCount(0)
-      self.rootStore.AppStateStore.setIsBadBeatsUnlocked(false)
-    }
-  },
+  }
 })
 export const BadBeatCounterModel = types
   .model('BadBeatCounterStore')
@@ -122,12 +117,12 @@ export const BadBeatCounterModel = types
     totalBadBeatsReceived: 0,
     badBeatCommonModalVisibility: {
       visible: false,
-      data: {},
+      data: {}
     },
     isUserBadBeatAvailable: false,
     selectedBadBeatType: 'given',
     selectedBadBeatList: [],
-    badBeatSummaryData: {},
+    badBeatSummaryData: {}
   }))
   .extend(withRootStore)
   .actions(badBeatCounterActions)

@@ -14,6 +14,7 @@ export type FirestoreUserDataType = {
   ofcTipGameTypeCount?: number
   chipsOffloadInfoTooltipCount?: number
   ofcTipAutomaticPlacementCount?: number
+  equityOutsTooltipCount?: number
   user_lb_winnings_v2?: ObjectType[]
 }
 

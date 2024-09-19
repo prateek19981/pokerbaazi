@@ -24,7 +24,6 @@ type AppStatePropsType = ModelProperties & {
   showHowToUnlockFtd: boolean
   muteTutorialAudio: boolean
   isProPlayer: boolean
-  equityOutsTooltipCount: number
   showUserInfoPopupTournamentCareerTip: boolean
   firstHandPlayed: boolean
   animatedHandHistoryIconShown: boolean
@@ -65,7 +64,7 @@ type AppStateVolatileType = {
   homeScreenFocused: boolean
   currentlyActiveListenerTutorial: string
   tutorialMiniJourneyEvent: string
-  nudgeModalData: ObjectType | null
+  nudgeModalData: ObjectType[] | null
   outageDismissedScreens: string[]
   completedTxnNudgeModalData: ObjectType[]
 }
@@ -90,6 +89,7 @@ type AppStateViewsType = {
   ofcTipReFantasyCount: number
   ofcTipGameTypeCount: number
   chipsOffloadInfoTooltipCount: number
+  equityOutsTooltipCount: number
 }
 
 type AppStateActionsType = ModelActions & {
@@ -143,12 +143,13 @@ type AppStateActionsType = ModelActions & {
   incrementBadBeatPageVisitCount: () => void
   setBadBeatPageVisitCount: (value: number) => void
   setShowAllGamesModal: (value: boolean) => void
-  setNudgeModalData: (value: ObjectType) => void
+  setNudgeModalData: (value: ObjectType[]) => void
   setOutageDismissedScreens: (screens: string[]) => void
   setCompletedTxnNudgeModalData: (value: ObjectType[]) => void
   setWinnerModalSeenCount: (value: number) => void
   setWinnerModalSeenDate: (value: string) => void
   clearLeaderboardWinnings: () => void
+  clearAppStateData: () => void
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
@@ -156,6 +157,10 @@ export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVola
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   setUserFireStoreData: (data: FirestoreUserDataType): void => {
+    if (!self.userFirestoreData) {
+      self.appSessionCount = data.appSessionCount || 0
+      self.updateAppSessionCount()
+    }
     self.userFirestoreData = data
   },
 
@@ -194,45 +199,35 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.showPendingTransactionModal = value
     }
   },
+
   setIsBadBeatsUnlocked: (value: boolean): void => {
     if (self.isBadBeatsUnlocked !== value) {
       self.isBadBeatsUnlocked = value
     }
   },
+
   setIsOFPCardTrackerTipVisible: (value: boolean): void => {
     if (self.isOFPCardTrackerTipVisible !== value) {
       self.isOFPCardTrackerTipVisible = value
     }
   },
+
   updateAppSessionCount: (): void => {
     const date = Date.now()
-    try {
-      if (self.userFirestoreData?.appSessionCount) {
-        self.appSessionCount = self.userFirestoreData.appSessionCount
-        CleverTap.profileSet({ sessionCount: self.userFirestoreData.appSessionCount })
-      }
-    } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateAppSessionCount - error: ${error}`)
-    }
-    const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
-    if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+    if (self.lastSessionTimeStamp + APP_SESSION_DURATION < date) {
       self.lastSessionTimeStamp = date
       self.appSessionCount += 1
       self.updateUserFireStoreData({ appSessionCount: self.appSessionCount })
       CleverTap.profileSet({ sessionCount: self.appSessionCount })
+      self.rootStore.AppStaticConfigStore.fetchAppStaticConfig()
     }
     ErrorHandler.addBreadcrumb(`AppStateStore::updateAppSessionCount - appSessionCount: ${self.appSessionCount}`)
   },
 
-  setAppSessionCount: (value: number, force?: boolean): void => {
+  setAppSessionCount: (value: number): void => {
     try {
-      if (self.appSessionCount !== value) {
-        self.appSessionCount = value
-      }
-      if (force) {
-        self.updateUserFireStoreData({ appSessionCount: value })
-        CleverTap.profileSet({ sessionCount: value })
-      }
+      self.appSessionCount = value
+      self.updateUserFireStoreData({ appSessionCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setAppSessionCount - error: ${error}`)
     }
@@ -314,13 +309,13 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.setOFCTipAutomaticPlacementCount(self.ofcTipAutomaticPlacementCount + 1)
   },
 
-  setOFCTipAutomaticPlacementCount: flow(function *(value: number) {
+  setOFCTipAutomaticPlacementCount: (value: number): void => {
     try {
-      yield self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: value })
+      self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: value })
     } catch (error) {
       ErrorHandler.log(`AppStateStore::setOFCTipAutomaticPlacementCount - error: ${error}`)
     }
-  }),
+  },
 
   setShowVideoPlayer: (value: boolean, videoUrl: string): void => {
     if (self.showVideoPlayer !== value) {
@@ -397,7 +392,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   updateEquityOutsTooltipCount: (): void => {
-    self.equityOutsTooltipCount = (self.equityOutsTooltipCount || 0) + 1
+    try {
+      self.updateUserFireStoreData({ equityOutsTooltipCount: (self.equityOutsTooltipCount || 0) + 1 })
+    } catch (error) {
+      ErrorHandler.log(`AppStateStore::updateEquityOutsTooltipCount - error: ${error}`)
+    }
   },
 
   updateUserInfoPopupTournamentCareerTip: (status: boolean): void => {
@@ -450,7 +449,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
-  setNudgeModalData: (value: ObjectType): void => {
+  setNudgeModalData: (value: ObjectType[]): void => {
     if (self.nudgeModalData !== value) {
       self.nudgeModalData = value
     }
@@ -480,7 +479,54 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     } catch (error) {
       ErrorHandler.log(`AppStateStore::clearLeaderboardWinnings - error: ${error}`)
     }
+  },
+
+  clearAppStateData: (): void => {
+
+    self.appSessionCount = 0
+    self.lastSessionTimeStamp = 0
+    self.lastPlayedVideoUrl = ''
+    self.videoPlayedCount = 0
+    self.appLanguage = AppLanguage.ENGLISH
+    self.showHowToUnlockFtd = true
+    self.muteTutorialAudio = false
+    self.isProPlayer = false
+    self.showUserInfoPopupTournamentCareerTip = true
+    // states used for hand replayer
+    self.firstHandPlayed = false
+    self.animatedHandHistoryIconShown = false
+    self.lastSessionDate = ''
+    self.isHowItWorksCardSeen = false
+    self.lastNotificationShownTimestamp = ''
+    self.notificationShowAttempts = 0
+    self.isBadBeatsUnlocked = false
+    self.badBeatPageVisitCount = 0
+    self.isOFPCardTrackerTipVisible = true
+    // States for Tournament Winners Modal
+    self.winnerModalSeenDate = ''
+    self.winnerModalSeenCount = 0
+
+    self.userFirestoreData = null
+    self.isGameAuthNetworkError = false
+    self.showHowToPlayPokerModal = false
+    self.showPendingTransactionModal = false
+    self.showVideoPlayer = false
+    self.floatingVideoPlayerDetails = { isVisible: false, videoUrl: '', videoWidth: 200, videoHeight: 300 }
+    self.achievedMilestone = null
+    self.isDrawerOpen = false
+    self.tutorialCompleted = false
+    self.showNpsShortVideo = false
+    self.showAllGamesModal = false
+    self.homeScreenNpsVideoSliderPlaying = false
+    self.homeScreenNpsVideoSliderLayout = {}
+    self.homeScreenFocused = false
+    self.currentlyActiveListenerTutorial = ''
+    self.tutorialMiniJourneyEvent = ''
+    self.nudgeModalData = []
+    self.outageDismissedScreens = []
+    self.completedTxnNudgeModalData = []
   }
+
 })
 
 const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
@@ -568,6 +614,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get chipsOffloadInfoTooltipCount(): number {
     return self.userFirestoreData?.chipsOffloadInfoTooltipCount || 0
+  },
+
+  get equityOutsTooltipCount(): number {
+    return self.userFirestoreData?.equityOutsTooltipCount || 0
   }
 
 })
@@ -586,7 +636,6 @@ export const AppStateModel = types
     showHowToUnlockFtd: true,
     muteTutorialAudio: false,
     isProPlayer: false,
-    equityOutsTooltipCount: 0,
     showUserInfoPopupTournamentCareerTip: true,
     // states used for hand replayer
     firstHandPlayed: false,
@@ -598,14 +647,12 @@ export const AppStateModel = types
     isBadBeatsUnlocked: false,
     badBeatPageVisitCount: 0,
     isOFPCardTrackerTipVisible: true,
-    userFirestoreData: types.frozen(null),
-
     // States for Tournament Winners Modal
     winnerModalSeenDate: '',
     winnerModalSeenCount: 0
-
   })
   .volatile(() => ({
+    userFirestoreData: null,
     isGameAuthNetworkError: false,
     isSplashVisible: true,
     showHowToPlayPokerModal: false,

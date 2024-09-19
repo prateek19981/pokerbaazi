@@ -149,9 +149,9 @@ export const AppDebug = observer(() => {
 
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
-      ? store?.AppStateStore?.setAppSessionCount(1000, true)
-      : store?.AppStateStore?.setAppSessionCount(0, true)
-    store?.AppStaticConfigStore?.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
+      ? store?.AppStateStore?.setAppSessionCount(1000)
+      : store?.AppStateStore?.setAppSessionCount(0)
+    store?.AppStaticConfigStore?.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
   }).current
 
   const onPressWelcomeScreenShow = (): void => {
@@ -224,9 +224,9 @@ export const AppDebug = observer(() => {
   }
 
   const getNativeDisplayData = async (): Promise<void> => {
-    const response = await CleverTap.getCTUserSegment() as ObjectType
-    store.AppStaticConfigStore.fetchAppStaticConfig(false, response)
-    setNativeData(response)
+    const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = await CleverTap.getCTUserSegment() as ObjectType
+    store.AppStaticConfigStore.fetchAppStaticConfig(false, cleverTapUserConfigSegment, cleverTapUserBannerSegment)
+    setNativeData({ cleverTapUserConfigSegment, cleverTapUserBannerSegment })
   }
 
   const changeNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }): void => {
@@ -564,7 +564,7 @@ export const AppDebug = observer(() => {
         type: DebugMenuItem.CUSTOM,
         title: segment.segmentName,
         subTitle: segment.segmentKey,
-        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey)
+        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey, updatedSegmentKey)
       })
     })
     return segmentsItemsData
@@ -718,8 +718,8 @@ export const AppDebug = observer(() => {
   }
 
   const onPressAppSessionCountSave = (): void => {
-    store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current), true)
-    store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
+    store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
+    store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
   }
 
   const resetChipsOffloadPopUpCount = (): void => {

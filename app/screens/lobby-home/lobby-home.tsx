@@ -162,7 +162,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified])
 
   useEffect(() => {
-    let hardwareBackListener: NativeEventSubscription
+    let hardwareBackListener: NativeEventSubscription | null = null
     if (isFocused) {
       store.AppInboxStore.clearStore()
       store.OfcRewardsStore.getOfcPromotionNudges()
@@ -183,8 +183,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         appTrackingTransparency()
         fireStoreUnsubscribe.current = store.AppStateStore.fetchUserFireStoreData()
         const homePageTrace = await RequestTrace.startTrace('HOME_PAGE_LOAD_TIME', {})
-        store.AppStateStore.updateAppSessionCount()
-        await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
         store.AuthStore.setAutoOpenTrueCallerModal(false)

@@ -222,26 +222,18 @@ const staticConfigActions = (self): ModelActions => ({
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function *(force = false, forceFetchSegmentKey = '') {
+  fetchAppStaticConfig: flow(function *(force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
       }
 
-      if (Device.isFull) {
+      if (Device.isFull && self.rootStore.AuthStore.isLoggedIn) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
         const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = yield CleverTap.getCTUserSegment() || {}
-        const finalUserConfigSegment =
-          forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userConfigSegment
-        const finalUserBannerSegment =
-          forceFetchSegmentKey || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userBannerSegment
-        Logger.info(
-          JSON.stringify(
-            { localUserSegment, cleverTapUserConfigSegment, cleverTapUserBannerSegment, finalUserConfigSegment, finalUserBannerSegment },
-            null,
-            2
-          )
-        )
+        const finalUserConfigSegment = forceUserConfigSegment || cleverTapUserConfigSegment || localUserSegment || self.rootStore.AppConfigStore.userConfigSegment
+        const finalUserBannerSegment = forceUserBannerSegment || cleverTapUserBannerSegment || localUserSegment || self.rootStore.AppConfigStore.userBannerSegment
+        Logger.log(JSON.stringify({ localUserSegment, cleverTapUserConfigSegment, cleverTapUserBannerSegment, finalUserConfigSegment, finalUserBannerSegment }))
 
         self.rootStore.AppConfigStore.updateUserConfigSegment(finalUserConfigSegment)
         self.rootStore.AppConfigStore.updateUserBannerSegment(finalUserBannerSegment)
