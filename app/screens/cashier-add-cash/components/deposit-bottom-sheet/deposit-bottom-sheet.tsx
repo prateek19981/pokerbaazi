@@ -18,6 +18,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
 
   const [enabledKeyboardAvoiding, setEnabledKeyboardAvoiding] = useState(true)
 
@@ -55,34 +56,37 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
 
   return (
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
-      {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
-        <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
-          {!!gstBonus && <CustomLinearGradient
-            colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
-            angle={180}
-            style={styles.GstPaidContainer}
-          >
-            <CustomView>
-              <SVGS.CelebrationIcon />
-              <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
-            </CustomView>
-            <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
-          </CustomLinearGradient>}
-          <CustomView style={styles.AmountAndMethodContainer}>
-            <CustomView style={styles.TotalAmountContainer}>
-              <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
-                <CustomView style={styles.RowCenter}>
-                  <CustomText numberOfLines={1} style={styles.TotalHeading}>
-                    Pay Using
-                  </CustomText>
-                  <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
+      {show
+        ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
+          <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
+            {!!gstBonus && <CustomLinearGradient
+              colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
+              angle={180}
+              style={styles.GstPaidContainer}
+            >
+              <CustomView>
+                <SVGS.CelebrationIcon />
+                <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
+              </CustomView>
+              <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
+            </CustomLinearGradient>}
+            <CustomView style={styles.AmountAndMethodContainer}>
+              <CustomView style={styles.TotalAmountContainer}>
+                <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
+                  <CustomView style={styles.RowCenter}>
+                    <CustomText numberOfLines={1} style={styles.TotalHeading}>
+                      Pay Using
+                    </CustomText>
+                    <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
                   </CustomView>
                   <CustomView style={styles.RowCenter}>
-                    {CardImage ? (
-                      <CardImage style={styles.CardImage} />
-                    ) : (
-                      <CustomImage height={20} width={20} source={imageSource} contentFit={'contain'} />
-                    )}
+                    {CardImage
+                      ? (
+                        <CardImage style={styles.CardImage} />
+                      )
+                      : (
+                        <CustomImage height={20} width={20} source={imageSource} contentFit={'contain'} />
+                      )}
                     <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
                       {paymentMode?.cardNo ? `**${paymentMode?.cardNo.substr(-4)}` : paymentMode?.name}
                     </CustomText>
@@ -113,14 +117,16 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
                   disabledContainerStyle={styles.ButtonStyleDisabled}
                   disabledTitleStyle={styles.DisabledButtonTextStyle}
                   isLoading={isDepositLoading}
+                  debounceDelay={paymentButtonsDebounce}
                 />
               </View>
             </CustomView>
           </CustomTouchableOpacity>
         </Animated.View>
-      ) : (
-        <CustomView />
-      )}
+        )
+        : (
+          <CustomView />
+        )}
     </CustomKeyboardAvoidingView>
   )
 }

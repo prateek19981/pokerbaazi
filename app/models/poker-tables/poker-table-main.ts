@@ -863,6 +863,8 @@ const newServerTableMainActions = (self: ObjectType) => ({
     const result = yield sfsConnector.joinGameRequest({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
     if (result.isSuccess && gameType === GAME_TYPE.All_IN_OR_FOLD) {
       self.rootStore.AppStateStore.updateAoFBuyInCount()
+    } else {
+      return result
     }
   }),
 

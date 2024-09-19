@@ -3,7 +3,7 @@ import { StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
-import { delay, Device, EVENT_INITIATIONS, parseBool } from '@utils'
+import { delay, Device, EVENT_INITIATIONS, GameLobbyUtils, parseBool } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -121,6 +121,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
+
+    if (data.id === 299 && store.AppStateStore.shouldShowRGModal()) {
+      GameLobbyUtils.showRGModal({ animate: true })
+      return
+    }
+
     setData(data)
   }).current
 

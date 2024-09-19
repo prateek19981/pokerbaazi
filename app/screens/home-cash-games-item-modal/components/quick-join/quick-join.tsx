@@ -9,6 +9,7 @@ import { useTheme } from '@theme'
 import { GameVariants, LOBBY_ID } from '@constants'
 
 import { makeStyles } from './quick-join.styles'
+import { COIN_TYPE } from '@services'
 
 interface QuickJoinProps {
   item: CashGameGroupType
@@ -21,12 +22,16 @@ export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const onQuickJoin = () => {
+  const onQuickJoin = (): void => {
     trackEventCleverTap(TRACK_EVENTS.QUICK_JOIN_EVENT, store.AuthStore, {
       list_type: item.listType,
       game_type: GameVariants[item.gameId],
-      big_blind: item.bigBlind,
+      big_blind: item.bigBlind
     })
+    if (item.coinType !== COIN_TYPE.PRACTICE && store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(false, undefined, item.smallBlind, item.bigBlind, item.gameId)
+      return
+    }
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       store.BuyinModalStore.setAofModalData(item)
     } else {

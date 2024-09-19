@@ -7,6 +7,7 @@ import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/co
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
+import { ModalResponsibleGaming } from '../../screens/modal-responsible-gaming'
 
 const MainTabsScreenOptions = {
   lazy: false,
@@ -98,6 +99,7 @@ export const SwitchTabsNavigator = observer((props) => {
       </MainTabs.Navigator>
       {DebugModals}
       <LobbyBuyInModal />
+      <ModalResponsibleGaming />
       <AOFModalBuyIn />
     </>
   )

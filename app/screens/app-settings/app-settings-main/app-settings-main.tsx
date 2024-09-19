@@ -5,7 +5,7 @@ import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'r
 import { observer } from 'mobx-react-lite'
 
 import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, CustomPressable } from '@components'
-import { Device, images, parseBool } from '@utils'
+import { Device, images, parseBool, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -44,7 +44,7 @@ const RightComponent = observer(({ item }: MenuComponentType) => {
 
   const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
 
-  const onToggleSwitchHandler = async (value: boolean, item: { key: string }) => {
+  const onToggleSwitchHandler = (value: boolean, item: { key: string }): void => {
     if (item.key === 'play-app-music') {
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
@@ -192,13 +192,13 @@ export const AppSettingsMain = observer(() => {
   const { supportConfig, moreConfig } = store.AppStaticConfigStore
   const { showSupportButtonMore = false, supportCallEnabled = false } = supportConfig || {}
 
-  const handleNavigate = useRef(async (item: MenuItemType) => {
+  const handleNavigate = useRef((item: MenuItemType) => {
     if (item.key === 'helpdesk') {
       const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
     } else if (item.key === 'logout') {
-      Alert.alert("Logout", "Are you sure you want to logout?", [
+      Alert.alert('Logout', 'Are you sure you want to logout?', [
         {
           text: 'Cancel',
           style: 'default',
@@ -213,6 +213,9 @@ export const AppSettingsMain = observer(() => {
     } else if (item.key === 'poker-school' && Device.isAndroid) {
       Linking.openURL(item.navigationParams.uri).then(() => {})
     } else if (item.navigateTo) {
+      if (item.key === 'responsible-gaming') {
+        trackEventCleverTap(TRACK_EVENTS.RG_SECTION_CLICKED, store.AuthStore, { source: 'more-settings' })
+      }
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
   }).current

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
-import { LimitToOriginalStoreType, PaymentStatus, UserActions } from '@constants'
+import { PaymentStatus, UserActions } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -12,8 +12,8 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
 
-import { Logger, PaymentService } from '@services'
 import { SVGS } from '@assets'
+import { Logger, PaymentService } from '@services'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { AddCashView } from './components/add-cash-view'
 import { UserNameInput } from './components/user-name-input'
@@ -37,9 +37,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData } = store.UserStore
-  const { originalStore } = store.ResponsibleGamingStore.DepositLimitStore
+  const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
+  const { limitPerDay, limitPerWeek, limitPerMonth } = store.ResponsibleGamingStore.DepositLimitStore
   const {getPromoCodes } = store.PromoCardStore
   const {getCashierData} = store.CashierStore
+  const { isAccountBlocked } =  store.AppStateStore
+  const userFirestoreData = store.AppStateStore.fsUserData
+
+  const isDepositBlocked = isAccountBlocked || pokerBreakStatus
 
   const { available, availableCount, typeAmount, typeCount } = depositLimits
 
@@ -47,7 +52,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
   const headerTitle = userFirstNameAvailable ? 'Deposit' : 'Enter Name'
-
   const {
     couponApplied = isLastDepositFailed ? paymentStatusInfo.depositCode : '',
     couponMinDeposit = isLastDepositFailed ? paymentStatusInfo.minDepositForAppliedCode : '',
@@ -58,9 +62,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const { depositInProcess, onDeposit } = useDeposit()
 
-  const amount = parseInt(route.params?.amount) || ''
+  const amount = isDepositBlocked ? '' : parseInt(route.params?.amount) || ''
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     if (goBackRoute) {
       if (goBackRoute === 'Cashier') {
         store.PaymentStore.updateAppliedDepositCode(null)
@@ -74,7 +78,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   useEffect(() => {
-    (async () => {
+    store.ResponsibleGamingStore.PokerBreakStore.getFireStoreData()
+  }, [userFirestoreData])
+
+  useEffect(() => {
+    (async (): void => {
       setLoadingStatus(true)
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
@@ -84,6 +92,31 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       setLoadingStatus(false)
     })()
   }, [])
+
+  const fetchLatestDepositLimits = async (): Promise<void> => {
+    setFetchingDepositLimits(true)
+    await store.PaymentStore.getAddCashAmountSuggestions()
+    setFetchingDepositLimits(false)
+  }
+
+  const validateDepositLimitsWithOriginalStore = (): boolean => {
+    if (!limitPerDay.depositLimitAmount) {
+      return true
+    }
+    const limitStoreType = {
+      monthly: limitPerMonth,
+      daily: limitPerDay,
+      weekly: limitPerWeek,
+      perTxnLimit: limitPerDay
+    }
+
+    const { depositLimitAmount } = limitStoreType[typeAmount]
+    const { numberOfTransactions } = limitStoreType[typeCount]
+    if ((depositLimitAmount && parseInt(available) !== parseInt(depositLimitAmount)) || (numberOfTransactions && parseInt(availableCount) !== parseInt(numberOfTransactions))) {
+      return false
+    }
+    return true
+  }
 
   useEffect(() => {
     if (available && (isKycDone && !kycStatus)) {
@@ -95,35 +128,17 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     if (available && !validateDepositLimitsWithOriginalStore()) {
       fetchLatestDepositLimits()
     }
-  }, [originalStore])
+  }, [limitPerDay, limitPerWeek, limitPerMonth])
 
   useEffect(() => {
-    if (couponApplied) {
+    if (couponApplied && !isDepositBlocked) {
       store.PaymentStore.updateAppliedDepositCode(couponApplied, couponMinDeposit)
     } else {
       store.PaymentStore.updateAppliedDepositCode(null)
     }
   }, [couponApplied])
 
-  const fetchLatestDepositLimits = async () => {
-    setFetchingDepositLimits(true)
-    await store.PaymentStore.getAddCashAmountSuggestions()
-    setFetchingDepositLimits(false)
-  }
-
-  const validateDepositLimitsWithOriginalStore = () => {
-    if (!originalStore.limitPerTransaction.depositLimitAmount) {
-      return true
-    }
-    const { depositLimitAmount } = originalStore[LimitToOriginalStoreType[typeAmount]]
-    const { numberOfTransactions } = originalStore[LimitToOriginalStoreType[typeCount]]
-    if ((depositLimitAmount && parseInt(available) !== parseInt(depositLimitAmount)) || (numberOfTransactions && parseInt(availableCount) !== parseInt(numberOfTransactions))) {
-      return false
-    }
-    return true
-  }
-
-  const onPaymentGatewayResponse = async (juspayResponse?: any) => {
+  const onPaymentGatewayResponse = async (juspayResponse?: any): Promise<void> => {
     const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
     if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
       navigation.dispatch(StackActions.pop())
@@ -152,7 +167,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }, [])
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       try {
         const { paymentMode, customerId } = await store.PaymentStore.getPaymentStoreData()
         PaymentService.init(paymentMode, errorListener, successListener)
@@ -166,11 +181,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     return PaymentService.terminate()
   }, [])
 
-  const onModalHide = () => {
+  const onModalHide = (): void => {
     setVisible(false)
   }
 
-  const RenderShieldInfo = () => (
+  const RenderShieldInfo: React.FC = () => (
     <SwipeModal
       tag={'ShieldInfoDialogue'}
       isVisible={isVisible}
@@ -232,7 +247,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         isLoading
           ? <Loader />
           : userFirstNameAvailable
-            ? <AddCashView onDeposit={onDeposit} isDepositLoading={isDepositLoading || depositInProcess} setIsDepositLoading={setIsDepositLoading} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} transactionPaymentModeDetails={transactionPaymentModeDetails} />
+            ? <AddCashView onDeposit={onDeposit} isDepositLoading={isDepositLoading || depositInProcess} setIsDepositLoading={setIsDepositLoading} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} transactionPaymentModeDetails={transactionPaymentModeDetails} isPokerBreakActive={pokerBreakStatus} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked}/>
             : <UserNameInput />
       }
       { isUpdatingProfileDetails || fetchingDepositLimits ? <LoadProgress absoluteCenter={true}/> : null}

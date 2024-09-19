@@ -134,11 +134,37 @@ const GAME_CAREER_EVENTS = {
   SKILL_SCORE_INFO_CLICKED: 'skill_score_info_button_clicked'
 }
 
+const RESPONSIBLE_GAMING_EVENTS = {
+  RG_SECTION_CLICKED: 'rg_section_clicked',
+  RG_DEPOSIT_LIMIT_CLICKED: 'rg_deposit_limit_clicked',
+  RG_KYC_COMPLETE_CLICKED: 'rg_kyc_complete_clicked',
+  RG_CASH_TABLE_LIMIT_CLICKED: 'rg_cash_table_limit_clicked',
+  RG_POKER_BREAK_CLICKED: 'rg_poker_break_clicked',
+  RG_GET_HELP_CLICKED: 'rg_get_help_clicked',
+  RG_LEARN_CLICKED: 'rg_learn_clicked',
+  RG_DEPOSIT_LIMIT_PROCEED_CLICKED: 'rg_deposit_limit_proceed_clicked',
+  RG_CASH_GAME_LIMIT_PROCEED_CLICKED: 'rg_cash_game_limit_proceed_clicked',
+  RG_DEPOSIT_LIMIT_DECLARATION_SUBMITED: 'rg_deposit_limit_declaration_submited',
+  RG_OFC_GAME_LIMIT_PROCEED_CLICKED: 'rg_ofc_game_limit_proceed_clicked',
+  RG_GET_HELP_REQUEST_RAISED: 'rg_get_help_request_raised',
+  RG_TERMS_CONDITION_CLICKED: 'rg_terms_condition_clicked',
+  RG_OTP_INITIATED: 'rg_otp_initiated',
+  RG_OTP_SUBMITTED: 'rg_otp_submitted',
+  RG_OTP_CANCELLED: 'rg_otp_cancelled',
+  RG_HEADER_INFO_ICON_CLICKED: 'rg_header_info_icon_clicked',
+  RG_DEPOSIT_LIMIT_TAB_CLICKED: 'rg_deposit_limit_tab_clicked',
+  RG_DEPOSIT_LIMIT_EDIT_CLICKED: 'rg_deposit_limit_edit_clicked',
+  RG_DAILY_DEPOSIT_LIMIT_INFO_CLICKED: 'rg_daily_deposit_limit_info_clicked',
+  BLOCKED_USERS_HELP_CLICKED: 'blocked_users_help_clicked',
+  RG_FAQ_CLICKED: 'rg_faq_clicked'
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
   RAF_WHATSAPP: 'raf_whatsapp',
   RAF_CODE_COPY: 'raf_code_copy',
+  RG_CASH_GAME_ADJUST_LIMITS_CLICKED: 'rg_cash_game_adjust_limits_clicked',
   FANTASY_CLICK: 'fantasy_click',
   CLAIM_PRACTICE_CHIPS: 'claim_practice_chips',
   FREE_GAMES_CLICK: 'free_games_click',
@@ -573,7 +599,8 @@ export const TRACK_EVENTS = {
   ...CASHIER_MAIN_EVENTS,
   ...BAD_BEAT_COUNTER_EVENTS,
   ...SPLASH_THE_POT_EVENTS,
-  ...GAME_CAREER_EVENTS
+  ...GAME_CAREER_EVENTS,
+  ...RESPONSIBLE_GAMING_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

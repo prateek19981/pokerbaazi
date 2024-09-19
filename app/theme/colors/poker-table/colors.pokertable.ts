@@ -10,9 +10,9 @@ import { palette } from '../../palette'
  * put that in the <Spinner /> assets.
  */
 export const pokerTableColors = {
-
   modalBackgroundColor: palette.black22,
   modalBorderColor: palette.black1A,
+  modalRevampBackgroundColor: palette.backgroundBlue,
 
   modalHeaderBackgroundColor: palette.black101,
   modalHeaderTextColor: palette.white,
@@ -42,5 +42,6 @@ export const pokerTableColors = {
   sideDrawerContentTextColorV2: palette.white,
   sideDrawerSecondaryContentTextColorV2: palette.greyBDB,
   sideDrawerContentHighlightBackgroundColorV2: palette.black1B,
-  sideDrawerContentHighlightBorderColorV2: palette.blue100
+  sideDrawerContentHighlightBorderColorV2: palette.blue100,
+  textBackgroundColor: palette.lightBlue200
 }

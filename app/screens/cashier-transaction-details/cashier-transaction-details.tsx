@@ -14,17 +14,17 @@ import { Linking } from 'react-native'
 export interface CashierTransactionDetailsProps {
   route: {
     params: {
-      transaction,
-      transactionType,
-      statusConfig,
-      status,
-      amount,
+      transaction
+      transactionType
+      statusConfig
+      status
+      amount
       onRevert
     }
   }
 }
 
-export const CashierTransactionDetails : React.FunctionComponent<CashierTransactionDetailsProps> = (props) => {
+export const CashierTransactionDetails: React.FunctionComponent<CashierTransactionDetailsProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
@@ -49,6 +49,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
   const lottieRef = useRef(null)
 
   const isAppMinimized = store.isAppMinimized
+  const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
 
   useEffect(() => {
     if (!isAppMinimized) {
@@ -91,7 +92,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
 
   const downloadInvoice = () => {
     (async() => {
-      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || '' }, true, true)
       setDownloadingInvoice(true)
       const url = await store.PaymentStore.getGstInvoiceUrl(transactionDetails.txnId)
       if (!url) {
@@ -108,7 +109,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
 
   const onReportIssues = () => {
     trackEventCleverTap(TRACK_EVENTS.REPORT_ISSUE, rootStore?.AuthStore, {
-      source: transaction?.txnType,
+      source: transaction?.txnType
     })
     // let extraData = {}
     if (transactionType === TransactionType.DEPOSIT) {
@@ -150,7 +151,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     //   ...extraData
 
     // }
-    let launchMessage = ""
+    let launchMessage = ''
     if (transactionType === TransactionType.DEPOSIT) {
       launchMessage = `Report_issue_deposit{api_name:report_issue, status:“${String(transaction.status)}"}`
     } else if (transactionType === TransactionType.WITHDRAWALS) {
@@ -172,9 +173,9 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       intervals: [
         {
           startTime: formatDate(leaderboardStartTime, DATE_FORMAT.HH_mm_ss),
-          endTime: formatDate(leaderboardEndTime, DATE_FORMAT.HH_mm_ss),
-        },
-      ],
+          endTime: formatDate(leaderboardEndTime, DATE_FORMAT.HH_mm_ss)
+        }
+      ]
     })
     await store.LeaderboardStore.fetchLeaderboardDetails(transactionDetails.leaderboardId, filter)
     navigation.navigate('LeaderboardInfo', {
@@ -207,7 +208,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_TICKET_CLICKED, rootStore?.AuthStore, {
       tournament_name: params?.tourney?.tourneyName || '',
       source: transaction?.txnType || '',
-      amount: transaction?.amount || 0,
+      amount: transaction?.amount || 0
     })
     const { endDate } = params
     if (!endDate) {
@@ -225,8 +226,8 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
         tourneyId,
         serverId,
         serverUrl,
-        tourneyName,
-      },
+        tourneyName
+      }
     })
   }
 
@@ -234,7 +235,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     trackEventCleverTap(TRACK_EVENTS.VIEW_TARGET_CLICKED, rootStore?.AuthStore, {
       mission_name: transaction?.subType || '',
       list_type: transaction?.txnType || '',
-      reward: transaction?.amount || '',
+      reward: transaction?.amount || ''
     })
     const { targetId } = transactionDetails
     navigation.navigate('PersonalisedTargetDetails', { targetId })
@@ -246,7 +247,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
       list_type: transaction?.txnType || '',
       big_blind: transaction?.stakes || '',
       buyin: transaction?.buyIn?.amount || 0,
-      buyout: transaction?.buyOut?.amount || 0,
+      buyout: transaction?.buyOut?.amount || 0
     })
     if (transaction.subTypeKey === TransactionSubType.OFC) {
       navigation.navigate('OFPDrawerHandHistorySession', { item: { internalRefNo: transaction.transId, gameType: transaction.fantasyGroup } })
@@ -261,7 +262,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
 
   const onRepeatDeposit = async () => {
     trackEventCleverTap(TRACK_EVENTS.TRANSACTION_REPEAT_CLICKED, rootStore?.AuthStore, {
-      amount: transaction?.amount || 0,
+      amount: transaction?.amount || 0
     })
     setRepeatDepositLoading(true)
     if (transaction.depositCode) {
@@ -291,32 +292,32 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
     </CustomView>
   )
 
-  const renderBottomCTASwipeModal = () => {
-    return (
-      <TransactionCtaModal
-        tag={'CashierTransactionDetailsDialogue'}
-        isVisible={isVisible}
-        closeModal={closeModal}
-        message={'Previously applied offer on this transaction is no longer applicable'}
-        onCancel={closeModal}
-        cancelText={'Cancel'}
-        onProceed={() => {
-          trackEventCleverTap(TRACK_EVENTS.TRANSACTION_REPEAT_POPUP_CLICKED, rootStore?.AuthStore, {
-            cta: 'Continue',
-          })
-          navigateToAddCash()
-        }}
-        proceedText={'Continue'}
-      />
-    )
-  }
+  const renderBottomCTASwipeModal = () => (
+    <TransactionCtaModal
+      tag={'CashierTransactionDetailsDialogue'}
+      isVisible={isVisible}
+      closeModal={closeModal}
+      message={'Previously applied offer on this transaction is no longer applicable'}
+      onCancel={closeModal}
+      cancelText={'Cancel'}
+      onProceed={() => {
+        trackEventCleverTap(TRACK_EVENTS.TRANSACTION_REPEAT_POPUP_CLICKED, rootStore?.AuthStore, {
+          cta: 'Continue'
+        })
+        navigateToAddCash()
+      }}
+      proceedText={'Continue'}
+    />
+  )
 
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={'Transaction Details'} />
-      {isLoading ? <LoadProgress visible={true} />
-        : (detailApiError ? <>{ListErrorComponent()}</>
-            : <>
+      {isLoading
+        ? <LoadProgress visible={true} />
+        : (detailApiError
+          ? <>{ListErrorComponent()}</>
+          : <>
             <TransactionDetails
               transaction={transaction}
               transactionType={transactionType}
@@ -353,6 +354,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
                 cancelText={'No'}
                 onProceed={onClickRevert}
                 proceedText={'Yes'}
+                debounceDelay={paymentButtonsDebounce}
               />
             )}
 
@@ -367,7 +369,7 @@ export const CashierTransactionDetails : React.FunctionComponent<CashierTransact
               />
             )}
           </>)
-        }
+      }
     </CustomView>
   )
 }

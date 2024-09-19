@@ -1,94 +1,72 @@
-import { flow, types } from 'mobx-state-tree'
+import { flow, ModelActions, types } from 'mobx-state-tree'
 
-import { Api, Logger, ERROR_CODES } from '@services'
-import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { otpErrorMappingRg } from '@constants'
+import { Api, Logger } from '@services'
 
-import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
+import { withRootStore } from '../../extensions/with-root-store'
 
-const cashLimitActions = (self) => ({
-  onCancelClick: () => {
+const cashLimitActions = (self): ModelActions => ({
+  onCancelClick: (): void => {
     const { value = '', label = '' } = self.defaultOption
     self.selectedOption = { label, value }
   },
 
-  updateCashLimitData: (pokerStoreData) => {
-    const { defaultOption, options, updatedDate } = pokerStoreData
-    const selectedOption = defaultOption && +defaultOption > 0 && options.find((item) => +item.value === +defaultOption)
-    self.defaultOption = selectedOption || { value: '', label: '' }
-    self.selectedOption = selectedOption || { value: '', label: '' }
-    self.cashLimitOptionList = options
-    self.updatedDate = updatedDate
-  },
-
-  getFilteredOptionsList: (isKYCApproved: boolean) => {
-    const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
-    return self.cashLimitOptionList.filter(({ label, value }, index) => isKYCApproved || (!isKYCApproved && index <= defaultIndex)
-    )
-  },
-
-  updateSelectedOption: (screenId: string, value) => {
-    self.isCoolDown = false
-    const selectedOptionIndex = self.cashLimitOptionList.findIndex((element) => element.value === value.value)
-    const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
-    self.isIncreasedLimit = selectedOptionIndex > defaultIndex
-    const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-    if (defaultIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreasedLimit && isUserInCooldown) {
-      self.isCoolDown = true
+  updateCashLimitData: (pokerStoreData): void => {
+    if (pokerStoreData) {
+      const { defaultOption, options, updatedDate, cooldownDate, playerCategory } = pokerStoreData
+      const selectedOption = defaultOption && +defaultOption > 0 && options.find((item) => +item.value === +defaultOption)
+      self.defaultOption = selectedOption || { value: '', label: '' }
+      self.selectedOption = selectedOption || { value: '', label: '' }
+      self.cashLimitOptionList = options
+      self.updatedDate = updatedDate
+      self.cooldownDate = cooldownDate
+      self.playerCategory = playerCategory
     }
+  },
+
+  resetCashLimitData: (): void => {
+    self.defaultOption = { value: '', label: '' }
+    self.selectedOption = { value: '', label: '' }
+    self.cashLimitOptionList = []
+    self.updatedDate = ''
+    self.cooldownDate = ''
+    self.playerCategory = ''
+  },
+
+  updateCooldownDate: (cooldownDate: string): void => {
+    self.cooldownDate = cooldownDate
+  },
+
+  updateSelectedOption: (screenId: string, value): void => {
     self.selectedOption = value
   },
-  updateDaysForCooldown: (daysForCooldown: number) => {
-    self.daysForCooldown = daysForCooldown
-  },
 
-  postCashLimitData: flow(function* (screenId: string, depositLevel: string) {
-    if (self.isCoolDown) {
-      const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
-      self.onCancelClick()
-      self.rootStore.ToasterStore.showDialog({
-        id: screenId,
-        status: DIALOG_STATE.FAILURE,
-        header: 'accountApi.coolDownPeriodHeader',
-        message: 'accountApi.coolDownPeriodMessage',
-        dynamicValues: { message: { COOLDOWN_TIME: `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
-      })
-      return
-    }
-    const updatedSelectedValue = {
-      cash_table_limit: self.selectedOption.value,
-    }
-    self.isLoading = true
+  postCashLimitData: flow(function* (screenId: string, otp: string) {
     try {
-      yield Api.putResponsibleGamingData(updatedSelectedValue)
-      self.env.lobbyConnector.updateResponsibleGamingData()
-      self.env.lobbyConnectorOFC.updateResponsibleGamingData()
+      const payload = {
+        cash_table_limit: self.selectedOption.value,
+        otp
+      }
+      self.isLoading = true
+      yield Api.postResponsibleGamingData(payload)
+      self.env.lobbyConnector?.updateResponsibleGamingData?.()
+      const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+      sfsConnector?.userDataRefresh?.()
       self.isLoading = false
       Logger.log('self.selectedOption', self.selectedOption)
-      self.defaultOption = { ...self.selectedOption }
-      if (self.isIncreasedLimit) {
-        self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
-      }
-      const snackbarMessage = self.isIncreasedLimit
-        ? 'accountApi.postCashLimitIncreasedSuccess'
-        : 'accountApi.postCashLimitDecreasedSuccess'
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
+      self.rootStore.ResponsibleGamingStore.TableLimitStore.getCashGameLimitData()
+      return { error: false }
     } catch (error) {
-      if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
-        self.rootStore.ToasterStore.showDialog({
-          id: screenId,
-          status: DIALOG_STATE.FAILURE,
-          header: 'accountApi.coolDownPeriodHeader',
-          message: 'accountApi.pendingRequestToIncreaseDepositLimit',
-        })
+      self.isLoading = false
+      if (error?.code && Object.keys(otpErrorMappingRg).includes(error.code)) {
+        return { error: true, errorMessage: otpErrorMappingRg[error.code] }
       } else {
         self.rootStore.onApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
+        return { error: true }
       }
-      self.isLoading = false
-      yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()
     }
-  }),
+  })
 })
 export const CashLimitModel = types
   .model('CashLimitStore')
@@ -100,8 +78,18 @@ export const CashLimitModel = types
     selectedOption: { value: '', label: '' },
     updatedDate: '',
     isIncreasedLimit: false,
-    daysForCooldown: 7,
     isCoolDown: false,
     isLoading: false,
+    cooldownDate: '',
+    playerCategory: ''
   }))
   .actions(cashLimitActions)
+  .views((self) => ({
+    get isUserInCooldown(): boolean {
+      if (self.cooldownDate && self.updatedDate) {
+        const cooldownTimeRemaining = new Date(self.cooldownDate).getTime() - new Date().getTime()
+        return cooldownTimeRemaining > 0
+      }
+      return false
+    }
+  }))

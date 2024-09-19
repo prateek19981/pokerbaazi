@@ -1097,9 +1097,6 @@ export const images = {
   'image_no_notifications': getSource(require('../../screens/app-inbox/assets/no-notifications.webp')),
 
   'image_transfer_winnings': getSource(require('../../screens/poker-tables/poker-table-view/assets/transfer-winnings.webp')),
-  'image_double_arrow': getSource(
-    require('../../screens/poker-tables/poker-modals/poker-modal-transfer-winnings/assets/double-arrow.webp')
-  ),
 
   // Missions
   'image_missions_money_bag': getSource(require('../../components/missions/assets/money-bag.webp')),

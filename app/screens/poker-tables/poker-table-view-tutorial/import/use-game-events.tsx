@@ -166,7 +166,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }
 
-  const statusClean = async (animate, roundResp = false, flipResp = false) => {
+  const statusClean = (animate, roundResp = false, flipResp = false) => {
     const player = blocks.player?.current?.getAll()
     if (!player || !player.length) return Promise.resolve()
     const promises = player?.map(async (player) => {
@@ -195,7 +195,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     })
   }
 
-  const tableInit = async (params, onCatch) => {
+  const tableInit = (params, onCatch) => {
 
     const gameState = table?.c?.gameState
 
@@ -325,7 +325,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   useEffect(() => {
     const disposer1 = autorun(() => {
-      (async (_) => {
+      ((_) => {
         try {
           const gameState = table?.c?.gameState
 
@@ -426,7 +426,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   let flipCardResp = []
 
-  const handleMain = useCallback(async (event: string, params: any) => {
+  const handleMain = useCallback((event: string, params: any) => {
     const roomId = table.roomId
 
     if (!table.isAlive) return
@@ -534,7 +534,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           setPlayerSeatEmpty(true)
 
           Promise.all(
-            points.seats.map(async (_, seatId) => {
+            points.seats.map((_, seatId) => {
               const player = blocks.player?.current?.getByIndex(seatId)
               if (!player) return Promise.resolve()
               return Promise.all([
@@ -701,7 +701,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         setPlayerSeatEmpty(currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame)
 
         Promise.all(
-          points.seats.map(async (_, seatId) => {
+          points.seats.map((_, seatId) => {
             if (!seats.find(user => user.seatId === seatId)) {
               const player = blocks.player?.current?.getByIndex(seatId)
               if (!player) return Promise.resolve()
@@ -716,7 +716,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         )?.catch(onCatch)
 
         Promise.all(
-          seats.map(async user => {
+          seats.map(user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             if (!player) return Promise.resolve()
             player.setUsername(user.username)
@@ -801,7 +801,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         setPlayerSeatEmpty(currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame)
 
         Promise.all(
-          params.seatIds.map(async seatId => {
+          params.seatIds.map(seatId => {
             const player = blocks.player?.current?.getByIndex(seatId)
             if (!player) return Promise.resolve()
             return Promise.all([
@@ -945,7 +945,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }))?.catch(onCatch)
 
       } else if (event === 'table-win-type-show') {
-        Promise.all(params.winTypeInfo.map(async (user) => {
+        Promise.all(params.winTypeInfo.map((user) => {
           const player = blocks.player?.current?.getByIndex(user.seatId)
           if (!player) return null
           if (!player?.getVisibility()) {
@@ -1258,7 +1258,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-details-set-server-name') {
         modals.gameInfo?.current?.setServerName(params.serverAddress)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn.current.show(gameState, null, true, table.tableIndex)
+        modals.buyIn.current.show(gameState, null, table.tableIndex, true)
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current.hide()
       } else if (event === 'table-zoom-buy-in-open') {

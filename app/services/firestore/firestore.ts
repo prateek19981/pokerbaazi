@@ -22,6 +22,8 @@ export type FirestoreUserDataType = {
     requestedCount: number
     lastReviewAction: string
   }
+  poker_break?: ObjectType
+  account_status?: string
 }
 
 export type FirestoreGlobalGameType = {

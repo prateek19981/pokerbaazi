@@ -1,5 +1,6 @@
+import { getImage } from '@assets'
 import React, { forwardRef, useLayoutEffect, useImperativeHandle, useState, Ref } from 'react'
-import { StyleProp, View, ViewStyle, TextStyle } from 'react-native'
+import { StyleProp, View, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
@@ -9,7 +10,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { makeStyles } from './range-slider.reanimated.styles'
 import { CustomFastText, CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
-import { Device, convertNumberToCommasKLC, debounce, images } from '@utils'
+import { Device, convertNumberToCommasKLC, debounce } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -50,7 +51,9 @@ export interface RangeSliderReanimatedProps {
   maxLabelStyle?: StyleProp<ViewStyle>
   containerStyle?: StyleProp<ViewStyle>
   labelTextStyle?: StyleProp<TextStyle>
+  customThumbStyle?: StyleProp<ImageStyle>
   currentStack?: number
+  barHeight?: number
 }
 
 const SLIDER_OFFSET = 26
@@ -59,6 +62,7 @@ const SLIDER_WIDTH_OFFSET = 32
 export const RangeSliderReanimated = forwardRef(
   (
     {
+      barHeight = 10,
       sliderWidth = Device.screenWidth - SLIDER_WIDTH_OFFSET,
       max,
       min,
@@ -81,6 +85,7 @@ export const RangeSliderReanimated = forwardRef(
       thumbWidth = 44,
       thumbHeight = 22,
       customSliderStyle,
+      customThumbStyle = {},
       maxMinIntValue = 0,
       minMaxIntValue = 0,
       getPointerTextValue,
@@ -92,7 +97,7 @@ export const RangeSliderReanimated = forwardRef(
     }: RangeSliderReanimatedProps,
     ref: Ref<RangeSliderReanimatedRef>
   ) => {
-    const POSITION_OFFSET = isVertical ? 6 : 10
+    const POSITION_OFFSET = barHeight || (isVertical ? 6 : 10)
     const isNoRangeAvailable = min === max
     const rangeDiff = max - min || max
     const validatedRange = rangeValue > max ? max : rangeValue < min ? min : rangeValue < minIntValue ? minIntValue : rangeValue - min
@@ -355,7 +360,7 @@ export const RangeSliderReanimated = forwardRef(
             <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.currentStack')}</CustomFastText>
             <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack)}</CustomFastText>
           </View>
-          <CustomImage style={styles.ImageDoubleArrow} source={images.image_double_arrow} />
+          <CustomImage style={styles.ImageDoubleArrow} source={getImage('image_double_arrow')} />
           <View style={styles.CurrentStack}>
             <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
             <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
@@ -371,7 +376,7 @@ export const RangeSliderReanimated = forwardRef(
               {(!single || showMinValue) && (
                 <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
                   <Animated.View style={[minPositionStyle, styles.Thumb]}>
-                    {!single && <CustomImage source={images[minThumb || maxThumb]} style={styles.ThumbImage} />}
+                    {!single && <CustomImage source={getImage(minThumb || maxThumb)} style={styles.ThumbImage} />}
                     {showMinValue && <Animated.View style={[styles.MinLabel, minLabelStyle]}>
                       <CustomTextInput
                         style={[styles.MinLabelText, single && styles.SingleText]}
@@ -387,7 +392,7 @@ export const RangeSliderReanimated = forwardRef(
               )}
               <PanGestureHandler onGestureEvent={maxPositionGestureHandler}>
                 <Animated.View style={[maxPositionStyle, styles.Thumb, isVertical && styles.VerticalThumb]}>
-                  <CustomImage source={images[maxThumb]} style={[styles.ThumbImage, isVertical && styles.RaiseThumb]} />
+                  <CustomImage source={getImage(maxThumb)} style={[styles.ThumbImage, isVertical && styles.RaiseThumb, customThumbStyle]} />
                   {showMaxValue && <Animated.View style={[styles.MaxLabel, maxLabelStyle, single && showMinValue && styles.SingleMaxLabel]}>
                     <CustomTextInput
                       style={[styles.MaxLabelText, single && styles.NormalText, labelTextStyle]}

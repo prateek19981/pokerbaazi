@@ -41,11 +41,11 @@ export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
           minimumDate={minDate}
           value={date}
           onChange={(event, date) => {
-            if (date) {
+            if (event.type === 'dismissed' || !date) {
+              onBackDropOrCancel()
+            } else {
               onDone()
               onDateChange(date)
-            } else {
-              onBackDropOrCancel()
             }
           }}
           mode={androidMode}

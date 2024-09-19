@@ -4,10 +4,10 @@ import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, GameLobbyUtils, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
+import { InteractionManager, Pressable, View } from 'react-native'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
@@ -16,6 +16,7 @@ import { Loader } from './components/loader/loader'
 import { HomeTourneyDetailsModal, ModalScreenRef } from './components/modal-screen/modal-screen'
 
 import { makeStyles } from './home-tourney-details.styles'
+import { SVGS } from '@assets'
 
 const customProps = {
   dropDownHeight: 112,
@@ -312,6 +313,17 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     tourneyDetails.getTourneyDetails()
   }).current
 
+  const onRevertPokerBreak = React.useCallback(() => {
+    navigation.navigate('PokerBreak', {
+      tabName: 'Self Exclusion'
+    })
+
+  }, [navigation])
+
+  const onChatPress = useCallback(() => {
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
+  }, [])
+
   return (
     <>
       <HomeTourneyDetailsModal
@@ -345,12 +357,48 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
                   onTabPress={onTabPress}
                   {...props}
                 />
+                {store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked
+                  ? (
+
+                    <>
+                      {
+                        store?.AppStateStore?.isAccountBlocked
+                          ? (
+                            <Pressable style={styles.PokerBreakContainer} onPress={onChatPress}>
+                              <View style={styles.FlexRow}>
+                                <SVGS.AccountBlockSmall />
+                                <CustomText style={styles.PokerBreakTagline}>Your Account is blocked. </CustomText>
+                              </View>
+                              <View style={styles.FlexRow}>
+                                <CustomText style={styles.PokerBreakTime}>Get Help</CustomText>
+                                <SVGS.RightIcon />
+                              </View>
+                            </Pressable>
+                          )
+                          : (
+                            <Pressable style={styles.PokerBreakContainer} onPress={onRevertPokerBreak}>
+                              <View style={styles.FlexRow}>
+                                <SVGS.PokerBreakSmall />
+                                <CustomText style={styles.PokerBreakTagline}>Poker Break ends in</CustomText>
+                              </View>
+                              <View style={styles.FlexRow}>
+                                <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
+                                <SVGS.RightIcon />
+                              </View>
+                            </Pressable>
+                          )
+                      }
+
+                    </>
+                  )
+                  : null}
                 <Footer
                   shouldShowTicketAvailability={shouldShowTicketAvailability}
                   buttonDetails={buttonDetails}
                   onButtonPress={onButtonPress}
                   buttonDisabled={buttonDisabled}
                   canUserRegister={canUserRegister}
+                  isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
                   isBonusChipsAllowed={isBonusChipsAllowed}
                   isBreak={isTourneyOnBreak}
                   buyIn={buyIn}

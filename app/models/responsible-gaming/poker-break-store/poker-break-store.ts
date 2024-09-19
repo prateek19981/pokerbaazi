@@ -1,110 +1,87 @@
-import { types, flow } from 'mobx-state-tree'
-import { Alert } from 'react-native'
+import { flow, ModelActions, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE } from '@constants'
-import { DATE_FORMAT, Device, formatDate, getAppInstanceId } from '@utils'
-import { Api, ERROR_CODES } from '@services'
+import { Api } from '@services'
 
-import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
+import { withRootStore } from '../../extensions/with-root-store'
+import { otpErrorMappingRg } from '@constants'
+import { POKER_BREAK_DEFAULT_OPTION } from '@constants'
+import { Device } from '@utils'
 
-const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
-
-const pokerBreakActions = (self) => ({
-  updatePokerBreakData: (pokerStoreData) => {
-    self.pokerBreakOptionList = pokerStoreData.options
+const pokerBreakActions = (self): ModelActions => ({
+  updatePokerBreakData: (pokerStoreData): void => {
+    if (Device.isIOS && pokerStoreData) {
+      self.pokerBreakOptionList = [POKER_BREAK_DEFAULT_OPTION, ...pokerStoreData]
+    } else {
+      self.pokerBreakOptionList = pokerStoreData
+    }
+  },
+  updateIsLoading: (value): void => {
+    self.isLoading = value
   },
 
-  updateSelectedOption: (value) => {
+  updateSelectedOption: (value): void => {
     self.selectedOption = value
   },
 
-  updateSelfExclusionDate: (date) => {
+  updateSelfExclusionDate: (date): void => {
     self.selfExclusionDate = date
   },
 
-  updateDeleteAccountState: (status: boolean) => {
-    self.deleteAccount = status
+  updateShowInfoModal: (state: boolean): void => {
+    self.showInfoModal = state
   },
 
-  getPokerBreakData: flow(function* () {
-    self.isPokerBreakDataLoading = true
+  setRgStatus: (state: boolean, expiringOn: string): void => {
+    self.isPokerBreakActive = state
+    self.pokerBreakEndTime = expiringOn
+  },
+  getFireStoreData: (): void => {
+    const userFirestoreData = self.rootStore.AppStateStore.fsUserData
+    const rgData = userFirestoreData?.poker_break
+    if (rgData) self.setRgStatus(rgData.status.toLowerCase() === 'active', rgData.end_date)
+    else self.setRgStatus(false, '')
+  },
+  getPokerBreakData: flow(function *() {
     try {
-      const data = yield Api.getPokerBreakData()
-      const { msg = {} } = data
-      const { pokerBreakOptionList } = msg
-      self.isPokerBreakDataLoading = false
-      self.updatePokerBreakData(pokerBreakOptionList)
+      const response = yield Api.getResponsibleGamingData({ info_of: 'poker_break' })
+      const { msg } = response
+      const { options, revertAllowedAfter, status, updatedDate, expiringOn } = msg.pokerBreak
+      self.updatePokerBreakData(options)
+      self.revertAllowedAfter = revertAllowedAfter
+      self.isPokerBreakActive = status === 'active'
+      self.updatedDate = updatedDate
+      self.pokerBreakEndTime = expiringOn
     } catch (error) {
-      self.isPokerBreakDataLoading = false
       self.rootStore.onApiError({ error, defaultError: 'getPokerBreakDataFailed', sentryLogText: 'getPokerBreakData' })
     }
   }),
 
-  postPokerBreakData: flow(function* (screenId: string, customDate: string, otp: number) {
-    const updatedSelectedValue = {
-      'poker_break': self.selectedOption.value,
-      'custom_date': customDate,
+  postPokerBreakData: flow(function *(customDate: string, otp: number, isPokerBreak: boolean) {
+    const payload = {
       otp,
-      'app_instance_id': yield getAppInstanceId(),
-      'app_type': Device.appType
+      ...(isPokerBreak ? { poker_break_revert: true } : { poker_break: self.selectedOption.value }),
+      ...(self.selectedOption.value === 'custom' ? { custom_date: customDate } : null)
     }
-    try {
-      self.isPokerBreakRequestInProgress = true
-      yield Api.putResponsibleGamingData(updatedSelectedValue)
-      self.env.lobbyConnector.updateResponsibleGamingData()
-      self.env.lobbyConnectorOFC.updateResponsibleGamingData()
-      self.isPokerBreakRequestInProgress = false
-      self.rootStore.OtpStore.clearOtpData()
-      self.rootStore.ToasterStore.showDialog({
-        id: screenId,
-        status: DIALOG_STATE.SUCCESS,
-        message: 'responsibleGaming.successPokerBreakMessage',
-        note: null,
-        backdropPressDisabled: true,
-        buttons: [
-          {
-            actionText: 'OKAY',
-            action: () => {
-              self.rootStore.AuthStore.logout()
-            },
-          },
-        ],
-      })
-    } catch (error) {
-      self.isPokerBreakRequestInProgress = false
-      if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
-        self.rootStore.OtpStore.setOtpError(true)
-      } else {
-        if (error.code === ERROR_CODES.POKER_BREAK_LIMIT_EXCEEDED) {
-          self.rootStore.onApiError({ error, defaultError: 'pokerBreakLimitExceeded', sentryLogText: 'putResponsibleGamingData' })
-        } else {
-          self.rootStore.onApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
-        }
-      }
-    }
-  }),
 
-  onOTPSubmit: (otp) => {
-    if (otp) {
-      if (self.deleteAccount) {
-        Alert.alert('Hold on!', 'Are you sure you want to delete your account?', [
-          {
-            text: 'YES',
-            style: 'destructive',
-            onPress: () => self.postPokerBreakData('SelfExclusion', dateFormatToSave(self.selfExclusionDate), otp),
-          },
-          {
-            text: 'Cancel',
-            onPress: () => null,
-            style: 'cancel',
-          },
-        ])
+    try {
+      yield Api.postResponsibleGamingData(payload)
+      self.env.lobbyConnectorOFC?.updateResponsibleGamingData?.()
+      self.env.lobbyConnector?.updateResponsibleGamingData?.()
+      const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+      sfsConnector?.userDataRefresh?.()
+      // fetching updated data
+      yield self.getPokerBreakData()
+      self.updateSelectedOption(POKER_BREAK_DEFAULT_OPTION)
+    } catch (error) {
+      if (error?.code && Object.keys(otpErrorMappingRg).includes(error.code)) {
+        return { error: true, errorMessage: otpErrorMappingRg[error.code] }
       } else {
-        self.postPokerBreakData('SelfExclusion', dateFormatToSave(self.selfExclusionDate), otp)
+        self.rootStore.onApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
+        return { error: true }
       }
     }
-  },
+  })
 })
 
 export const PokerBreakModel = types
@@ -114,10 +91,23 @@ export const PokerBreakModel = types
   .actions(pokerBreakActions)
   .volatile(() => ({
     pokerBreakOptionList: [],
-    isPokerBreakDataLoading: true,
-    isPostPokerBreakDataLoading: false,
     selectedOption: { label: '', value: '' },
-    deleteAccount: false,
-    selfExclusionDate: null,
+    revertAllowedAfter: '',
+    isPokerBreakActive: false,
+    pokerBreakEndTime: '',
+    updatedDate: '',
+    selfExclusionDate: '',
     isPokerBreakRequestInProgress: null,
+    showInfoModal: false,
+    isLoading: false
+  }))
+  .views((self) => ({
+    get isRevertEnabled(): boolean {
+      const revertDateObject = new Date(self.revertAllowedAfter)
+      const currentDateObject = new Date()
+      return revertDateObject.getTime() < currentDateObject.getTime()
+    },
+    get pokerBreakStatus(): boolean {
+      return self.isPokerBreakActive && new Date().getTime() < new Date(self.pokerBreakEndTime).getTime()
+    }
   }))

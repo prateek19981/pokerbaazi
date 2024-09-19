@@ -92,7 +92,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [])
 
-  const handleOpenTable = useCallback(async (table: PokerTableType) => {
+  const handleOpenTable = useCallback((table: PokerTableType): void => {
     requestAnimationFrame(() => {
       const tableIndex = store.PokerTables.openTables.findIndex((openTable: PokerTableType) => openTable.id === table?.id)
       tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
@@ -262,7 +262,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
 
     if (store.PokerTables?.openTables.length) {
-      (async () => {
+      ((): void => {
         if (store.PokerTables.isReady) {
           PubSubService.subscribeEvents(processPusherEvent)
           if (store.PokerTables.isLeaderboardTableOpen) {

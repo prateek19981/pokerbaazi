@@ -27,7 +27,10 @@ export const NUDGE_TYPES = {
   BIRTHDAY_NUDGE: 'BIRTHDAY_NUDGE',
   APP_UPDATE_NUDGE: 'APP_UPDATE_NUDGE',
   TDS_DEDUCTION_PRE_NUDGE: 'TDS_DEDUCTION_PRE_NUDGE',
-  AUTO_CLAIMED: 'autoClaimed'
+  AUTO_CLAIMED: 'autoClaimed',
+  POKER_BREAK: 'pokerBreak',
+  BLOCK: 'block'
 }
 
+export const ACCOUNT_BLOCKED = 'blocked'
 export const REVIEW_POKER_SEGMENT = 'review-poker-users'

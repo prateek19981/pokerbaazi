@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,18 +9,17 @@ import { Device, openResponsibleGamingTermsAndConditions } from '@utils'
 
 import { makeStyles } from './cash-limit.styles'
 import { RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
+import { useNavigation } from '@react-navigation/native'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.CashLimit'
 
-interface CashLimitProps {}
-
-export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
+export const CashLimit: FunctionComponent<any> = observer(({ prevRoute }: unknown) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-
+  const navigation = useNavigation()
   const { isKycDone } = store.UserStore
 
   const { selectedOption, isLoading, defaultOption } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
@@ -42,28 +41,46 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   }
 
   const isButtonDisabled = defaultOption.value === selectedOption.value
+  const goBackToTable = useCallback(() => {
+    navigation.navigate({
+      name: 'LobbyNavigator',
+      merge: true
+    })
+  }, [navigation])
 
   return (
     <View style={styles.Container}>
-      {isLoading && (
-        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
-      )}
+      {isLoading && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
       <CardView style={styles.CardView}>
-        <PickerText text={selectedOption.label || DEFAULT_OPTION.label} style={{
-          pickerView: styles.InputAndroidContainer,
-          pickerText: styles.InputAndroidPicker
-        }} onPress={() => setShow(true)}/>
+        <PickerText
+          text={selectedOption.label || DEFAULT_OPTION.label}
+          style={{
+            pickerView: styles.InputAndroidContainer,
+            pickerText: styles.InputAndroidPicker
+          }}
+          onPress={() => setShow(true)}
+        />
         <View style={styles.CView}>
-          <CustomTouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
+          <CustomTouchableOpacity
+            disabled={isButtonDisabled}
+            onPress={prevRoute === 'LobbyNavigator' ? goBackToTable : onSetLimit}
+            style={[styles.Button, isButtonDisabled && styles.DisableButton]}
+          >
             <CustomText style={styles.ButtonText}>SET LIMIT</CustomText>
           </CustomTouchableOpacity>
           <CustomText style={styles.FooterText}>
             By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
-            <CustomText style={styles.TermsText} onPress = {() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.tableLimit)} suppressHighlighting = {true}> PokerBaazi’s Terms & Conditions </CustomText>
+            <CustomText
+              style={styles.TermsText}
+              onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.tableLimit)}
+              suppressHighlighting={true}
+            >
+              {' '}
+              PokerBaazi’s Terms & Conditions{' '}
+            </CustomText>
             of Responsible Gaming
           </CustomText>
         </View>
-
       </CardView>
       <>
         <CustomPicker

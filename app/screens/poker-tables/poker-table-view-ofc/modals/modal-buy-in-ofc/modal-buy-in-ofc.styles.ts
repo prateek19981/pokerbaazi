@@ -11,7 +11,6 @@ const OFC_GAME_TYPE_WIDTH = OFC_GAME_TYPE_HEIGHT * (132 / 60)
 const CLOSE_BUTTON_SIZE = 54
 
 export const styles = StyleSheet.create({
-
   AddCashProgressContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -20,7 +19,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 30,
     paddingRight: 30,
     borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   } as ViewStyle,
 
   BuyInHeaderContainer: {
@@ -30,7 +29,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 24,
     paddingHorizontal: 16,
     borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   } as ViewStyle,
 
   AddCashButton: {
@@ -39,7 +38,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     justifyContent: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingVertical: 8
   } as ViewStyle,
 
   AddCashButtonError: {
@@ -51,13 +50,13 @@ export const styles = StyleSheet.create({
     height: 25,
     width: 85,
     marginTop: 0,
-    marginLeft: 100,
+    marginLeft: 100
   } as ViewStyle,
 
   AutoButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginHorizontal: 35,
+    marginHorizontal: 35
   } as ViewStyle,
 
   AutoButton: {
@@ -67,48 +66,48 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   AutoButtonLabel: {
     fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    marginLeft: 7,
+    marginLeft: 7
   } as TextStyle,
 
   BorderColorActive: {
-    borderColor: colors.palette.blue06,
+    borderColor: colors.palette.blue06
   },
 
   BorderColorInActive: {
-    borderColor: colors.palette.black24,
+    borderColor: colors.palette.black24
   },
 
   BGActiveColor: {
-    backgroundColor: colors.palette.blue48,
+    backgroundColor: colors.palette.blue48
   },
 
   BGInActiveColor: {
-    backgroundColor: colors.palette.black24,
+    backgroundColor: colors.palette.black24
   },
 
   BalanceContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
 
   Balance: {
     color: colors.palette.white,
     textAlign: 'center',
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
 
   BalanceValue: {
     fontFamily: fonts.medium,
-    fontSize: 18,
+    fontSize: 18
   } as TextStyle,
 
   Message: {
@@ -117,7 +116,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     includeFontPadding: false,
-    marginVertical: 20,
+    marginVertical: 20
   } as TextStyle,
 
   BuyInLabelContainer: {
@@ -125,7 +124,7 @@ export const styles = StyleSheet.create({
     width: SLIDER_WIDTH - 30,
     marginBottom: 6,
     alignSelf: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   BuyInLabel: {
@@ -153,32 +152,32 @@ export const styles = StyleSheet.create({
 
   CheckBoxImage: {
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   CheckBoxActiveImage: {
     tintColor: colors.palette.blue,
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   BuyinErrorMessageContainer: {
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    marginHorizontal: 0,
+    marginHorizontal: 0
   },
 
   ShowView: {
-    display: 'flex',
+    display: 'flex'
   } as ViewStyle,
 
   HideView: {
-    display: 'none',
+    display: 'none'
   } as ViewStyle,
 
   ContentContainer: {
-    minHeight: 150,
+    minHeight: 150
   } as ViewStyle,
 
   ErrorBalanceContainer: {
@@ -197,79 +196,77 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.modalHeaderBackgroundColor,
     height: 54,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   H40: {
     position: 'absolute',
     right: 32,
-    height: 36,
+    height: 36
   } as ViewStyle,
 
-  ProgressNumberContainer: {
-
-  } as ViewStyle,
+  ProgressNumberContainer: {} as ViewStyle,
 
   ProgressNumber: {
     color: colors.palette.green11B,
     fontSize: 16,
     fontFamily: fonts.semibold,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   ProgressNumberLabel: {
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.medium,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   WaitingListInfoContainer: {
     paddingVertical: 6,
-    marginTop: 4,
+    marginTop: 4
   } as ViewStyle,
 
   WaitingListInfo: {
     alignSelf: 'center',
     fontFamily: fonts.medium,
     fontSize: 13,
-    color: colors.palette.blueBED,
+    color: colors.palette.blueBED
   } as TextStyle,
 
   SliderStyle: {
-    width: SLIDER_WIDTH,
+    width: SLIDER_WIDTH
   } as ViewStyle,
 
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   },
 
   Title: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 15,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   Chips: {
     height: 15,
-    width: 15,
+    width: 15
   },
 
   TitleContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 11,
+    marginTop: 11
   } as ViewStyle,
 
   ErrorButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    marginHorizontal: 20,
+    marginHorizontal: 20
   },
 
   AddCashErrorButton: {
@@ -278,7 +275,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
-    marginBottom: 15,
+    marginBottom: 15
   },
 
   CloseErrorButton: {
@@ -287,7 +284,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
-    marginBottom: 15,
+    marginBottom: 15
   },
 
   AddCashButtonText: {
@@ -295,7 +292,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    includeFontPadding: false,
+    includeFontPadding: false
   },
 
   AddCashButtonContainer: {
@@ -312,17 +309,17 @@ export const styles = StyleSheet.create({
     marginBottom: 15,
     width: BIG_BUTTON_WIDTH,
     height: BIG_BUTTON_HEIGHT,
-    borderRadius: BIG_BUTTON_BORDER_RADIUS,
+    borderRadius: BIG_BUTTON_BORDER_RADIUS
   } as ViewStyle,
 
   ShowBuyInButton: {
     opacity: 1,
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.palette.green04
   } as ViewStyle,
 
   HideBuyInButton: {
     opacity: 0.25,
-    backgroundColor: colors.palette.grey71,
+    backgroundColor: colors.palette.grey71
   } as ViewStyle,
 
   ErrorButton: {
@@ -333,7 +330,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.blue06,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BuyInButtonText: {
@@ -341,13 +338,13 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    includeFontPadding: false,
+    includeFontPadding: false
   } as TextStyle,
 
   BuyInInput: {
     // color: colors.palette.yellowE3,
     fontSize: 18,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   BuyInInputContainer: {
@@ -358,12 +355,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
-    borderRadius: 10,
+    borderRadius: 10
   } as ViewStyle,
 
   EditIcon: {
     position: 'absolute',
-    left: 12,
+    left: 12
   },
 
   BuyInText: {
@@ -386,11 +383,11 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 30,
     marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
     width: POPUP_WIDTH,
-    overflow: 'visible',
+    overflow: 'visible'
   } as ViewStyle,
 
   Container: {
-    height: 340,
+    height: 340
   } as ViewStyle,
 
   ModalContainer: {
@@ -404,13 +401,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FS17: {
-    fontSize: 17,
+    fontSize: 17
   } as TextStyle,
 
   InfoIcon: {
     position: 'absolute',
     top: -22,
-    right: -2,
+    right: -2
   } as ViewStyle,
 
   LoaderContainer: {
@@ -432,7 +429,7 @@ export const styles = StyleSheet.create({
 
   Slider: {
     height: 60,
-    width: Device.screenWidth,
+    width: Device.screenWidth
   } as ViewStyle,
 
   AutoReadyContainer: {
@@ -449,35 +446,62 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AutoReadyContainerChecked: {
-    borderColor: colors.palette.green11B,
+    borderColor: colors.palette.green11B
   } as ViewStyle,
 
   AutoReadyText: {
     color: colors.palette.white,
     fontSize: 12,
     fontFamily: fonts.medium,
-    marginLeft: 5,
+    marginLeft: 5
+  } as TextStyle,
+
+  PokerBreakContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'column',
+    alignSelf: 'center',
+    marginTop: 30,
+    backgroundColor: colors.palette.navyblue100
+  } as ViewStyle,
+  PokerBreakTagline: {
+    color: colors.palette.white,
+    fontSize: 18,
+    marginVertical: 5,
+    marginTop: 15
+  } as TextStyle,
+
+  GamePlayDisabledTagline: {
+    marginTop: 15,
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
+  PokerBreakTime: {
+    color: colors.palette.redF27,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    marginVertical: 5
   } as TextStyle,
 
   ErrorEmoji: {
     height: 130,
     width: 130,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ImageStyle,
 
   M35: {
-    marginTop: 35,
+    marginTop: 35
   } as ImageStyle,
 
   OFCGameTypeImage: {
     width: OFC_GAME_TYPE_WIDTH,
-    marginLeft: ((POPUP_WIDTH - OFC_GAME_TYPE_WIDTH) / 2) - 10,
+    marginLeft: (POPUP_WIDTH - OFC_GAME_TYPE_WIDTH) / 2 - 10,
     height: OFC_GAME_TYPE_HEIGHT,
     position: 'absolute',
     top: -(OFC_GAME_TYPE_HEIGHT / 2),
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   OFCGameTypeShadow: {
@@ -487,14 +511,14 @@ export const styles = StyleSheet.create({
       height: 10
     },
     shadowOpacity: Device.isIOS ? 0.3 : 0,
-    shadowRadius: Device.isIOS ? 8 : 0,
+    shadowRadius: Device.isIOS ? 8 : 0
   } as ViewStyle,
 
   PointsImage: {
     marginLeft: 16,
     width: 16,
     height: 16,
-    marginRight: 4,
+    marginRight: 4
   },
 
   PointsValue: {
@@ -503,19 +527,19 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     textShadowColor: colors.palette.black00,
     textShadowOffset: { width: 0, height: 1.5 },
-    textShadowRadius: 0,
+    textShadowRadius: 0
   } as TextStyle,
 
   CrossButton: {
     position: 'absolute',
-    top: -(OFC_GAME_TYPE_HEIGHT / 2) - (CLOSE_BUTTON_SIZE) - 10,
-    marginLeft: ((POPUP_WIDTH - CLOSE_BUTTON_SIZE) / 2),
+    top: -(OFC_GAME_TYPE_HEIGHT / 2) - CLOSE_BUTTON_SIZE - 10,
+    marginLeft: (POPUP_WIDTH - CLOSE_BUTTON_SIZE) / 2,
     width: CLOSE_BUTTON_SIZE,
     height: CLOSE_BUTTON_SIZE,
     borderRadius: CLOSE_BUTTON_SIZE / 2,
     backgroundColor: colors.palette.black50,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 1,
+    zIndex: 1
   }
 })

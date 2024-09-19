@@ -39,8 +39,8 @@ export const userInitialData = {
       country: '',
       pinCode: '',
       verificationStatus: 0,
-      docUpdatedDate: '',
-    },
+      docUpdatedDate: ''
+    }
   },
   account: {
     accountHolderName: '',
@@ -67,7 +67,7 @@ export const userInitialData = {
       upi: '',
       upiAccountHolderName: '',
       upiStatus: '',
-      createAt: '',
+      createAt: ''
     }
   },
   kycStatus: true,
@@ -89,8 +89,8 @@ export const userInitialData = {
   selectedStateName: '',
   ftdBonus: {
     ftdStatus: false,
-    ftdPromotionMsg: "",
-    ftdFeaturedCode: "",
+    ftdPromotionMsg: '',
+    ftdFeaturedCode: ''
   },
   userNameDetails: {
     isChanged: false,
@@ -98,7 +98,7 @@ export const userInitialData = {
   },
   postSignupBonusCode: {
     isBonusApplicable: false,
-    bonusExpiry: ""
+    bonusExpiry: ''
   },
   isUsernameUpdateConfirmationVisible: false,
   isUpdateUsernameLoading: false,
@@ -128,7 +128,7 @@ export const userInitialData = {
   kycDocDetails: {
     email: {
       status: 'not_verified',
-      emailId: '',
+      emailId: ''
     },
     address: {
       documentNumber: '',
@@ -140,24 +140,24 @@ export const userInitialData = {
       imageUrl: '',
       docUrl: '',
       supportDocType: '',
-      docComment: '',
+      docComment: ''
     },
     pan: {
       documentNumber: '',
       status: 'not_verified',
       dob: '',
       name: '',
-      docComment: '',
+      docComment: ''
     },
     selfie: {
       status: 'not_verified',
       faceMatch: false,
-      docComment: '',
-    },
+      docComment: ''
+    }
   },
   kycActiveWorkflow: 'email',
   kycLastAttemptTime: '',
   isHyperKycFlowVisible: false,
   isKycDone: false,
-  isPermissionPopupVisible: false,
+  isPermissionPopupVisible: false
 }

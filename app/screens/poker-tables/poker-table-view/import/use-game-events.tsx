@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { autorun } from 'mobx'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { config } from '@config'
@@ -1432,7 +1432,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-break-timer-set') {
         modals.tourneyBreak?.current?.setTimer(params.tourneyBreakTimer)
       } else if (event === 'table-add-on-action-show') {
-        modals.addOnAction?.current?.show()
+        if (!store.AppStateStore.shouldShowRGModal()) {
+          modals.addOnAction?.current?.show()
+        }
       } else if (event === 'table-add-on-action-hide') {
         modals.addOnAction?.current?.hide()
       } else if (event === 'table-add-on-modal-show') {
@@ -1498,7 +1500,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-waiting-list-hide') {
         modals.joinWaitingList?.current?.hide()
       } else if (event === 'table-rebuy-show') {
-        modals.rebuy?.current?.show(params.gameReBuyDetails)
+        if (!store.AppStateStore.shouldShowRGModal()) {
+          modals.rebuy?.current?.show(params.gameReBuyDetails)
+        }
       } else if (event === 'table-rebuy-hide') {
         modals.rebuy?.current?.hide()
       } else if (event === 'table-common-message-show') {
@@ -1532,7 +1536,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-details-set-server-name') {
         modals.gameInfo?.current?.setServerName(params.serverAddress)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn.current.show(gameState, null, true, table.tableIndex)
+        modals.buyIn.current.show(gameState, null, table.tableIndex, true)
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current.hide()
       } else if (event === 'table-zoom-buy-in-open') {
@@ -1789,6 +1793,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.details.current?.resetLeaderboardData()
         table.setLbCurrentRank(0)
         table.setLbWinnerData(null)
+      } else if (event === 'responsible-gaming-error') {
+        GameLobbyUtils.showRGModal({ errorCode: params.errorCode })
       }
     } catch (e) {
       onCatch(e)

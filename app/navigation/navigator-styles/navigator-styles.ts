@@ -5,7 +5,14 @@ import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-
 export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 46
 
-export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = true, tabsVisibleInFirstView = 2, tabBarHeight = TAB_BAR_DEFAULT_HEIGHT, customOptions?: MaterialTopTabNavigationOptions): MaterialTopTabNavigationOptions => ({
+export const makeTopTabBarScreenOptions = (
+  colors: any,
+  isDark: boolean,
+  lazy = true,
+  tabsVisibleInFirstView = 2,
+  tabBarHeight = TAB_BAR_DEFAULT_HEIGHT,
+  customOptions?: MaterialTopTabNavigationOptions
+): MaterialTopTabNavigationOptions => ({
   lazy,
   tabBarIndicatorStyle: {
     backgroundColor: colors.tabBarActiveIndicatorColor,

@@ -14,6 +14,7 @@ import { Logger } from '@services'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
+import { SVGS } from '@assets'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
@@ -291,6 +292,10 @@ export const AOFModalBuyIn = observer(() => {
   }).current
 
   const show = useRef(async (data) => {
+    if (store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(false, undefined, data?.smallBlind, data.bigBlind, data.miniGameTypeId)
+      return
+    }
     buyInEnabledRef.current = true
     aofGameSelected.current = data
     showModalLoader()

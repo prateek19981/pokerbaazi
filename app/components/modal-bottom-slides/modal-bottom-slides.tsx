@@ -1,14 +1,14 @@
-import React, { useEffect, useRef } from 'react'
-import { useTheme } from '@theme'
-import { makeStyles } from './modal-bottom-slides.styles'
-import { CustomView, SwipeModal } from '@components'
 import { Device } from '@baazi-games/rn-utils-device'
+import { CustomView, SwipeModal } from '@components'
+import { useTheme } from '@theme'
+import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, ViewStyle } from 'react-native'
 import { ModalType } from '../index'
+import { makeStyles } from './modal-bottom-slides.styles'
 
 interface ModalBottomSlidesProps {
   activeSlide: number
-  renderData: any
+  renderData: React.ReactNode[]
   isVisible: boolean
   onModalHide: FunctionType
   tag?: string
@@ -23,10 +23,13 @@ export const ModalBottomSlides: React.FunctionComponent<ModalBottomSlidesProps> 
 
   const { activeSlide, renderData, isVisible, onModalHide, tag = '', containerStyle = {}, enableSwipe = true } = props
   const scrollViewRef = useRef(null)
+  const [isLayoutRendered, setIsLayoutRendered] = useState(false)
 
-  useEffect(() => {
-    scrollViewRef.current?.scrollTo({ x: activeSlide * SLIDE_WIDTH, animated: true })
-  }, [activeSlide])
+  useEffect((): void => {
+    if (isLayoutRendered) {
+      scrollViewRef.current?.scrollTo({ x: activeSlide * SLIDE_WIDTH, animated: true })
+    }
+  }, [activeSlide, isLayoutRendered])
 
   return (
     <SwipeModal
@@ -50,6 +53,7 @@ export const ModalBottomSlides: React.FunctionComponent<ModalBottomSlidesProps> 
           ref={scrollViewRef}
           keyboardShouldPersistTaps={'always'}
           horizontal
+          onLayout={() => setIsLayoutRendered(true)}
         >
           {renderData.map((RenderItem: any, index: number) => (
             <CustomView key={index} style={styles.SlideContainer}>

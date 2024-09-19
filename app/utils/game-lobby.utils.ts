@@ -21,7 +21,7 @@ interface PracticeTableConfigType {
 
 export const GameLobbyUtils = {
 
-  navigateToTableNavigator: (openTableIds: any[] = [], showLoader: boolean = false, hideHandHistoryModal: boolean = false) => {
+  navigateToTableNavigator: (openTableIds: any[] = [], showLoader: boolean = false, hideHandHistoryModal: boolean = false): void => {
 
     if (showLoader) {
       StoreRef.store.setIsTableOpening(true)
@@ -56,6 +56,12 @@ export const GameLobbyUtils = {
   handleJoinGame: (item: ObjectType) => {
     if (!StoreRef.store.PokerTables.canJoinTables) {
       return GameLobbyUtils.showAlert()
+    }
+
+    if (StoreRef?.store?.AppStateStore?.shouldShowRGModal() && item.coinTypeId !== COIN_TYPE.PRACTICE) {
+      const {smallBlind, bigBlind, gameId} = item
+      StoreRef?.store?.AppStateStore?.showRGModal(false, undefined, smallBlind, bigBlind, gameId)
+      return
     }
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
       StoreRef.store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
@@ -243,6 +249,7 @@ export const GameLobbyUtils = {
     } else {
       RootNavigation.navigate('HomeCashGamesItemModal', { item })
     }
+
   },
 
   fetchCashListing: async (gameListType: GAME_LIST_TYPE, isRefreshing = false) => {
@@ -329,5 +336,30 @@ export const GameLobbyUtils = {
     } else {
       RootNavigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
     }
+  },
+
+  showRGModal: ({ errorCode, animate = true }: { errorCode?: number; animate?: boolean }): void => {
+    let isDark = true
+    let smallBlind, bigBlind, gameId
+    if (StoreRef.store?.BuyinModalStore.buyInModalData !== null) {
+      smallBlind = StoreRef.store?.BuyinModalStore.buyInModalData.smallBlind
+      bigBlind = StoreRef.store?.BuyinModalStore.buyInModalData.bigBlind
+      gameId = StoreRef.store?.BuyinModalStore.buyInModalData.gameId
+      isDark = false
+    } else if (StoreRef.store?.BuyinModalStore.aofModalData) {
+      const { smallBlind: SB, bigBlind: BB, miniGameTypeId } = StoreRef.store?.BuyinModalStore?.aofModalData ?? {}
+      smallBlind = SB
+      bigBlind = BB
+      gameId = miniGameTypeId
+      isDark = false
+    } else if (StoreRef.store?.PokerTables?.activeTable?.c?.gameState) {
+      const { gameSmallBlind, gameBigBlind } = StoreRef.store.PokerTables.activeTable.c.gameState
+      smallBlind = gameSmallBlind
+      bigBlind = gameBigBlind
+      gameId = StoreRef.store.PokerTables.activeTable.c.gameState.gameId
+    }
+    StoreRef.store?.AppStateStore?.showRGModal(isDark, errorCode, smallBlind, bigBlind, gameId, animate)
+    StoreRef.store?.BuyinModalStore.setBuyInModalData(null)
+    StoreRef.store?.BuyinModalStore.setAofModalData(null)
   }
 }

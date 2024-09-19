@@ -40,20 +40,18 @@ export const ModalRulesOFC = memo(forwardRef((_, ref: Ref<ModalRulesOFCRef>) => 
 
   useImperativeHandle(ref, () => ({ show, hide, test: () => {} }))
 
-  const Tabs = useMemo(() => {
-    return (
-        <>
-          <View style={styles.TabContainer}>
-            {TABS.map((item) => (
-              <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setOfcRulesTab(item)}>
-                <CustomText style={styles.TabItems}>{item}</CustomText>
-                {item === ofcRulesTab ? <View style={styles.BlueBarView} /> : null}
-              </CustomPressable>
-            ))}
-          </View>
-        </>
-    )
-  }, [ofcRulesTab])
+  const Tabs = useMemo(() => (
+    <>
+      <View style={styles.TabContainer}>
+        {TABS.map((item) => (
+          <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setOfcRulesTab(item)}>
+            <CustomText style={styles.TabItems}>{item}</CustomText>
+            {item === ofcRulesTab ? <View style={styles.BlueBarView} /> : null}
+          </CustomPressable>
+        ))}
+      </View>
+    </>
+  ), [ofcRulesTab])
 
   const TabContent = useMemo(() => {
     let ContentComponent
@@ -83,26 +81,26 @@ export const ModalRulesOFC = memo(forwardRef((_, ref: Ref<ModalRulesOFCRef>) => 
   if (ofcRulesTab === TAB_ITEMS_OFC_RULES.NONE) return null
 
   return (
-      <SwipeModal
-        ref={infoModalRef}
-        isVisible={true}
-        animationOffset={-OFC_RULES_MODAL_HEIGHT}
-        tag={'ModalRulesOFC'}
-        onBackdropPress={hide}
-        onModalHide={onModalHide}
-        showHeader={false}
-        contentContainerStyle={styles.Container}
-        containerStyle={styles.ModalContainer}
-        modalStyle={styles.Modal}
-        enableSwipe={true}
-        modalType={ModalType.REANIMATED}
-        inOutAnimation={ModalAnimation.SLIDE}
-      >
-        <View style={styles.Header}>
-          <CustomText style={styles.HeaderText}>{translate('ofc.ofcRules')}</CustomText>
-        </View>
-        {Tabs}
-        {TabContent}
-      </SwipeModal>
+    <SwipeModal
+      ref={infoModalRef}
+      isVisible={true}
+      animationOffset={-OFC_RULES_MODAL_HEIGHT}
+      tag={'ModalRulesOFC'}
+      onBackdropPress={hide}
+      onModalHide={onModalHide}
+      showHeader={false}
+      contentContainerStyle={styles.Container}
+      containerStyle={styles.ModalContainer}
+      modalStyle={styles.Modal}
+      enableSwipe={true}
+      modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SLIDE}
+    >
+      <View style={styles.Header}>
+        <CustomText style={styles.HeaderText}>{translate('ofc.ofcRules')}</CustomText>
+      </View>
+      {Tabs}
+      {TabContent}
+    </SwipeModal>
   )
 }), () => true)

@@ -11,7 +11,6 @@ import { translate } from '@translate'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { topRanks } from '../'
@@ -213,6 +212,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const reBuy = () => {
     hide()
+    if (store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
+      return
+    }
     activeTable?.c.reBuyAvailability(gameState?.userSeatId)
   }
 
@@ -395,6 +398,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     PokerGameUtils.handleAddCash(EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
+  const onTourneyItemPress = (item: any) => {
+    if (store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
+      hide()
+      return
+    }
+
+    item?.onPress?.()
+  }
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -485,7 +498,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           tourneyOptionsListRef.map((item, index) => (
             <CustomTouchableOpacity
               key={item.name}
-              ref={ref => { tourneyOptionRef[index].view = ref }} onPress={item.onPress}
+              ref={ref => { tourneyOptionRef[index].view = ref }} onPress={() => onTourneyItemPress(item)}
               style={styles.DrawerRowContainer}
             >
               <View style={styles.RightRowContainer}>

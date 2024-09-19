@@ -1,5 +1,4 @@
 export const Emojis = {
-
   /**  Emoji */
   Emoji0: { uri: 'emoji_lottie_0.lottie' },
   Emoji1: { uri: 'emoji_lottie_1.lottie' },
@@ -66,7 +65,6 @@ export const Throwables = {
 
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
   Emoji201: { uri: 'emoji_lottie_201.lottie' }
-
 }
 
 export const SplashLotties = {
@@ -178,6 +176,7 @@ export const Lotties = {
   MoneyMakerBracelet: require('./json/money-maker-bracelet.json'),
   NotificationBell: require('./json/notification-bell.json'),
   NewTag: require('./dot-lottie/new-tag.lottie'),
+  Loader: require('./dot-lottie/loader.lottie'),
   Uploading: { uri: 'uploading.lottie' },
 
   /** OFC */

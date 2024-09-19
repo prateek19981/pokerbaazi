@@ -31,6 +31,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     errorTextStyle = null,
     placeholderTextColor = null,
     rightIconContainerStyle,
+    inputRef,
     ...rest
   } = props
 
@@ -38,7 +39,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
   const styles = makeStyles(colors, isDark)
 
   const isValue = !!String(value || '').trim()
-  const amountRef = useRef(null)
+  const amountRef = inputRef ? inputRef : useRef(null)
   const [isFocused, setFocused] = useState(autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
@@ -53,7 +54,7 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     useNativeDriver: true
   }
 
-  const onChangeFocus = (value) => {
+  const onChangeFocus = (value): void => {
     if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,

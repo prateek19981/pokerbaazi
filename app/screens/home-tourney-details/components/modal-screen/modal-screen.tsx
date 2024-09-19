@@ -1,7 +1,6 @@
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-
 import { ButtonType, CustomImage, CustomPressable, CustomText, Icon, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
@@ -9,7 +8,6 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, REGISTER_ACTION } from '@constants'
 import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
-
 import { makeStyles } from './modal-screen.styles'
 
 export interface ModalScreenRef {
@@ -34,7 +32,6 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
   const authDetails = store.AuthStore
   const { userBalance = 0, userPromoBalance = 0 } = authDetails
   const myBalance = showPromoBalanceText ? (userBalance - userPromoBalance) : userBalance
@@ -118,6 +115,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
       animationOffset={-500}
       containerStyle={styles.Modal}
     >
+
       <View style={styles.Container}>
         <View style={styles.CloseButtonContainer}>
           <View style={styles.CloseHandleContainer} />
@@ -174,6 +172,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
           </View>
         </View>
       </View>
+
     </SwipeModal>
   )
 })

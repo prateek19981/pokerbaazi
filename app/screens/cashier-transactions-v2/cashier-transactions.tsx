@@ -14,7 +14,7 @@ import {
   SnackbarDuration,
   TRANSACTIONS_FILTERS_DEFAULT_STATE,
   TRANSACTIONS_FILTER_TYPE,
-  TransactionType,
+  TransactionType
 } from '@constants'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -72,6 +72,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const downloadParams = useRef({ fromDate: '', toDate: '', type: '' })
 
   const isEmailVerified = !!personalInformation.emailVerified
+  const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
 
   const updateFilterValues = (filterValues) => {
     setSelectedFilter(filterValues[TRANSACTIONS_FILTER_TYPE.CATEGORY])
@@ -95,9 +96,9 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         store.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: errorMessage,
+          error: errorMessage
 
-        }, { translate: false, duration: SnackbarDuration.LONG },)
+        }, { translate: false, duration: SnackbarDuration.LONG })
       }
     }
     setIsPageLoading(false)
@@ -137,7 +138,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const revertTransaction = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: 'REVERT',
-      withdraw_transaction_id: String(revertData.transactionId),
+      withdraw_transaction_id: String(revertData.transactionId)
     })
     store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type)
   }).current
@@ -304,6 +305,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
             closeRevertModal()
           }}
           proceedText={'Yes'}
+          debounceDelay={paymentButtonsDebounce}
         />
       )}
       {isRenderedEmailDialog && (
@@ -324,7 +326,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
           successCallback={onDownloadAfterEmailVerification}
           placeHolders={{
             heading: 'Verify your Email ID',
-            subHeading: 'Get timely your statement on registered mail ID',
+            subHeading: 'Get timely your statement on registered mail ID'
           }}
         />
       )}

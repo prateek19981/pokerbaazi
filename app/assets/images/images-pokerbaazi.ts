@@ -313,6 +313,13 @@ export const AllImages = [
   'share_filled_white',
   'download_filled_white',
 
+  'rg_edit_icon',
+  'rg_info_icon',
+  'rg_shield_icon',
+  'rg_thumb_icon',
+  'image_double_arrow',
+  'image_thumb_slider_gameplay',
+
   //icons
   'money_bag_green_icon_24px',
   'money_coins_green_yellow_icon_24px',
@@ -321,6 +328,40 @@ export const AllImages = [
 
   // avatars
   'avatar_ring',
+  'image_first_rank',
+  'image_second_rank',
+  'image_third_rank',
+  'instant_withdraw_rounded_background',
+  'pineapple_blue',
+
+  'declaration_icon',
+  'edit_hand_icon',
+  'limit_change_arrow',
+  'check_box',
+  'check_box_selected',
+  'deposit_limit_info_icon',
+  'resp_gaming_logo',
+  'deposit_limit_logo',
+  'cash_limit_logo',
+  'poker_break_logo',
+  'poker_table',
+  'support_bg',
+  'learn_bg',
+  'gradient',
+  'baazi_care_gradient',
+  'image_lock_icon',
+  'image_rg_right_tick_icon',
+  'clock',
+  'analyse_game',
+  'baazi_care_expert',
+  'baazi_care_guidance',
+  'baazi_care_learn',
+  'baazi_care_logo',
+  'bank_roll',
+  'be_responsible',
+  'select_game',
+  'poker_break_info_icon',
+  'warning',
 
   'image_birthday_cake',
   'image_balloons',
@@ -629,6 +670,41 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
 
     // avatars
     case 'avatar_ring': return getSource(require('./avatars/avatar-ring.webp'))
+    case 'resp_gaming_logo': return getSource(require('./responsible-gaming/logo.webp'))
+    case 'deposit_limit_logo': return getSource(require('./responsible-gaming/deposit-limit.webp'))
+    case 'cash_limit_logo': return getSource(require('./responsible-gaming/cash-limit.webp'))
+    case 'poker_break_logo': return getSource(require('./responsible-gaming/poker-break.webp'))
+    case 'poker_table': return getSource(require('./responsible-gaming/poker-table.webp'))
+    case 'support_bg': return getSource(require('./responsible-gaming/support-bg.webp'))
+    case 'learn_bg': return getSource(require('./responsible-gaming/learn-bg.webp'))
+    case 'gradient': return getSource(require('./responsible-gaming/gradient.webp'))
+    case 'baazi_care_gradient': return getSource(require('./responsible-gaming/baazi-care-gradient.webp'))
+    case 'rg_edit_icon': return getSource(require('./responsible-gaming/edit-icon.webp'))
+    case 'rg_info_icon': return getSource(require('./responsible-gaming/info-icon.webp'))
+    case 'rg_shield_icon': return getSource(require('./responsible-gaming/shield-icon.webp'))
+    case 'rg_thumb_icon': return getSource(require('./responsible-gaming/thumb-icon.webp'))
+    case 'declaration_icon': return getSource(require('./responsible-gaming/declaration-icon.webp'))
+    case 'edit_hand_icon': return getSource(require('./responsible-gaming/edit-hand-icon.webp'))
+    case 'limit_change_arrow': return getSource(require('./responsible-gaming/limit-change-arrow.webp'))
+    case 'check_box': return getSource(require('./responsible-gaming/check-box.webp'))
+    case 'check_box_selected': return getSource(require('./responsible-gaming/check-box-selected.webp'))
+    case 'deposit_limit_info_icon': return getSource(require('./responsible-gaming/deposit-limit-info.webp'))
+
+    case 'image_double_arrow': return getSource(require('./poker-table/double-arrow.webp'))
+    case 'image_thumb_slider_gameplay': return getSource(require('./poker-table/thumb-slilder-gameplay.webp'))
+    case 'image_lock_icon': return getSource(require('./responsible-gaming/lock-icon.webp'))
+    case 'image_rg_right_tick_icon': return getSource(require('./responsible-gaming/right-tick-icon.webp'))
+    case 'clock': return getSource(require('./responsible-gaming/clock.webp'))
+    case 'analyse_game': return getSource(require('./responsible-gaming/analyse-game.webp'))
+    case 'baazi_care_expert': return getSource(require('./responsible-gaming/baazi-care-expert.webp'))
+    case 'baazi_care_guidance': return getSource(require('./responsible-gaming/baazi-care-guidance.webp'))
+    case 'baazi_care_learn': return getSource(require('./responsible-gaming/baazi-care-learn.webp'))
+    case 'baazi_care_logo': return getSource(require('./responsible-gaming/baazi-care.webp'))
+    case 'bank_roll': return getSource(require('./responsible-gaming/bank-roll.webp'))
+    case 'be_responsible': return getSource(require('./responsible-gaming/be-responsible.webp'))
+    case 'select_game': return getSource(require('./responsible-gaming/select-game.webp'))
+    case 'poker_break_info_icon': return getSource(require('./responsible-gaming/poker-break-info.webp'))
+    case 'warning': return getSource(require('./responsible-gaming/warning.webp'))
 
     case 'image_birthday_cake': return getSource(require('./others/birthday-cake.webp'))
     case 'image_balloons': return getSource(require('./others/balloons.webp'))

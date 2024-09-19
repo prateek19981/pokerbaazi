@@ -26,6 +26,8 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
     navigateTo === 'PostSignupBonus' && trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
     if (navigateTo === 'BrowserView' && options.uri === config.CASHIER_FAQ_MSITE) {
       options.uri = `${config.CASHIER_FAQ_MSITE}?${store.UserStore.getChatBotQueryString()}`
+    } else if (navigateTo === 'ResponsibleGaming') {
+      trackEventCleverTap(TRACK_EVENTS.RG_SECTION_CLICKED, store.AuthStore, { source: 'wallet-screen' })
     }
     navigation.navigate(navigateTo, options)
   }

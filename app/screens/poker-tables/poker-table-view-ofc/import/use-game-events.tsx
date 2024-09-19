@@ -17,7 +17,7 @@ import { GameModals } from './use-game-modals'
 import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
 import { useStores } from '@models'
-import { AudioPlayer, convertNumberToCommasKLC, ReanimatedUtils, RootNavigation, SoundType } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, ReanimatedUtils, RootNavigation, SoundType } from '@utils'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { autorun } from 'mobx'
@@ -135,7 +135,7 @@ export const useGameEvents = (
   useEffect(() => {
     const disposer1 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      (async (_) => {
+      ((_): void => {
         try {
           const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
 
@@ -150,7 +150,7 @@ export const useGameEvents = (
       })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
     })
 
-    return () => {
+    return (): void => {
       disposer1()
     }
   }, [])
@@ -163,7 +163,7 @@ export const useGameEvents = (
         return
       }
 
-      const shiftSeats = async (seatId: number) => {
+      const shiftSeats = (seatId: number): void => {
         if (seatId === undefined || seatId === null || seatId < 0) {
           return
         }
@@ -661,11 +661,11 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ShowFoulHandConfirmation) {
-        const confirmPress = () => {
+        const confirmPress = (): void => {
           blocks.handleConfirmPress(true)
           modals.commonMessage.current?.hide()
         }
-        const cancelPress = () => {
+        const cancelPress = (): void => {
           modals.commonMessage.current?.hide()
         }
 
@@ -704,6 +704,10 @@ export const useGameEvents = (
           }
         }
         modals.info.current?.show(data)
+      }
+
+      else if (event === OpenFaceEvents.ResponsibleGamingError) {
+        GameLobbyUtils.showRGModal({ errorCode: params.errorCode })
       }
 
     },

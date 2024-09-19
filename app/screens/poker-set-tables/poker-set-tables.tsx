@@ -134,10 +134,16 @@ export const PokerSetTables = observer(() => {
         if (store.PokerTables.isJoinSimilarInProgress) {
           store.PokerTables.setJoinSimilarInProgress(false)
         }
-        store.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: data?.message || 'Sorry! could not process your Buy-In request'
-        }, ERROR_TOASTER_OPTIONS)
+        if (store.AppStateStore.isRgErrorCode(data.errorCode)) {
+          GameLobbyUtils.showRGModal({ errorCode: data.errorCode, animate: false })
+        }
+        else {
+          store.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: data?.message || 'Sorry! could not process your Buy-In request'
+          }, ERROR_TOASTER_OPTIONS)
+        }
+
         store.PokerTables.setJoinSimilarInProgress(false)
       }
     } else if (event === 'zoom-lobby-quit-game') {

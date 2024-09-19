@@ -267,6 +267,7 @@ export const PokerGameUtils = {
     let table = store.PokerTables.activeTable as PokerTableType
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       const gameState = table?.c?.gameState
+
       if (gameState?.isFreeRollTourney) {
         navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
       } else if (gameState?.isSng) {

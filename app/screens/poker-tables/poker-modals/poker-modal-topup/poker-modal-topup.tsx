@@ -1,6 +1,5 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import {
   CustomImage,
@@ -9,7 +8,7 @@ import {
   CustomTouchableOpacity,
   RangeSlider,
   SliderType,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS, images } from '@utils'
@@ -55,8 +54,6 @@ const SLIDER_OFFSET = Device.isAndroid ? 60 : 16
 
 const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) => {
   const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame, onBuyinPreferencesClick } = props
-
-  const navigation = useNavigation()
   const store = useStores()
 
   const topUpRef = useRef(null)
@@ -85,7 +82,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     isTopUpAllowed: false,
     sliderContent: '',
     override: false,
-    errorCode: 0,
+    errorCode: 0
   }).current
 
   const setPromoBalanceText = useRef((value) => {
@@ -148,7 +145,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
           closeModal()
           store.ToasterStore.showSnackbar(
             { status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' },
-            { priority: ToasterPriority.HIGH },
+            { priority: ToasterPriority.HIGH }
           )
         } else {
           errorTrueRef.current?.setNativeProps({ display: 'flex' })
@@ -193,7 +190,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
       topUpData.errorCode = errorCode
 
       topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
-    },
+    }
   ).current
 
   const show = () => {
@@ -208,7 +205,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     setIsLoading,
     setBalance,
     setTopUpData,
-    setPromoBalanceText,
+    setPromoBalanceText
   }))
 
   const validateTopUpAmount = () => {
@@ -442,7 +439,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: null,
-    isPracticeGame: false,
+    isPracticeGame: false
   })
 
   const topUpModalRef = useRef(null)
@@ -491,13 +488,17 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }).current
 
   const show = async (gameState) => {
+    const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable, isPracticeGame } = gameState || {}
+    if (!isPracticeGame && store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined, gameSmallBlind, gameBigBlind, gameId)
+      return
+    }
     StatusBar.setHidden(false)
     topUpModalRef.current.setIsLoading(true)
 
     topUpModalRef?.current && topUpModalRef.current.show()
 
     currGameState.current = gameState
-    const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable, isPracticeGame } = gameState || {}
 
     if (isPrivateTable) {
       topUpModalRef.current && topUpModalRef.current.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
@@ -514,7 +515,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       gameBigBlind,
       gameSmallBlind,
       gameId,
-      isPracticeGame: isPracticeGame || !Device.isFull,
+      isPracticeGame: isPracticeGame || !Device.isFull
     })
 
   }

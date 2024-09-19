@@ -63,6 +63,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isStandardWithdrawalChargable,
     isInstantUsed
   }
+  const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
     const applicableFeeAmount = instantWithdraw.feeAmount
@@ -210,6 +211,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
         titleStyle={styles.WithdrawButtonText}
         disabled={isStandardWithdrawDisable() && isInstantWithdrawDisable()}
         disabledContainerStyle={styles.DisabledProceedButton}
+        debounceDelay={paymentButtonsDebounce}
       />
     </CustomView>
   )

@@ -1,4 +1,4 @@
-import { Ref } from 'react'
+import React, { Ref } from 'react'
 import { KeyboardTypeOptions, ReturnKeyTypeOptions } from 'react-native'
 import { Input } from '@components'
 
@@ -38,4 +38,5 @@ export interface PaymentTextInputProps {
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters' | undefined
   placeholderInsideTextInput?: string
   rightIconContainerStyle?: object
+  inputRef?: React.MutableRefObject<null>
 }

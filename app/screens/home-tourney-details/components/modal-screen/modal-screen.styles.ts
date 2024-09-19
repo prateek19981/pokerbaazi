@@ -1,16 +1,23 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
+
+const MODAL_BORDER_RADIUS = 46
+const MODAL_MARGIN_HORIZONTAL = 0
+const MODAL_MARGIN_BOTTOM = 0
+const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
+const MODAL_WIDTH = MODAL_MAX_WIDTH - 2 * MODAL_MARGIN_HORIZONTAL
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
-    height: 250,
+    height: 250
   } as ViewStyle,
 
   Modal: {
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   ModalContainer: {
@@ -19,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
     borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
+    borderTopRightRadius: 32
   } as ViewStyle,
 
   BackDropContainer: {
@@ -30,7 +37,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     paddingBottom: 6,
-    paddingTop: 15,
+    paddingTop: 15
+  } as ViewStyle,
+
+  BuyInButton: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.green04,
+    alignItems: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    marginBottom: 15,
+    width: MODAL_WIDTH - 40,
+    height: 50,
+    borderRadius: 8
+  } as ViewStyle,
+
+  BuyInButtonText: {
+    color: colors.palette.white,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    includeFontPadding: false
+  } as TextStyle,
+
+  BuyInLoaderContainer: {
+    marginLeft: 6,
+    display: 'none'
   } as ViewStyle,
 
   CloseHandleContainer: {
@@ -38,7 +71,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 4,
     width: 32,
     borderRadius: 5,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   TitleContainer: {
@@ -47,13 +80,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginVertical: '2%',
-    marginHorizontal: 20,
+    marginHorizontal: 20
   } as ViewStyle,
 
   TitleText: {
     fontSize: 16,
     color: isDark ? colors.palette.whiteEA : colors.palette.black24,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ContentContainer: {
@@ -70,39 +103,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     textAlign: 'center',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   Button: {
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   BalanceView: {
     flex: 1,
     alignSelf: 'center',
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   BuyInContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   BalanceContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   StaticTextRight: {
@@ -122,17 +155,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   BuyInRow: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   BalanceRow: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   TableRoundButton: {
     height: 16,
     width: 16,
-    marginTop: 1,
+    marginTop: 1
   } as ImageStyle,
 
   AmountText: {
@@ -140,7 +173,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 20,
-    marginLeft: 4,
+    marginLeft: 4
   } as TextStyle,
 
   BonusNotAllowedText: {

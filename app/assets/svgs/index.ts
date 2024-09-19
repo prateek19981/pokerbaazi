@@ -177,8 +177,13 @@ import VISA from './VISA.svg'
 import LocationFilledWhite from './location-filled-white.svg'
 import MobileFilledWhite from './mobile-filled-white.svg'
 import ClockFilledWhite from './clock-filled-white.svg'
-
+import PokerBreakClock from './poker-break.svg'
 import BackgroundBlue from './background-blue.svg'
+import StakePreferences from './stake-preferences.svg'
+import RightIcon from './right-icon.svg'
+import PokerBreakSmall from './poker-break-small.svg'
+import AccountBreak from './account-break.svg'
+import AccountBlockSmall from './acc-block.svg'
 
 export const SVGS = {
   AMEX,
@@ -325,6 +330,7 @@ export const SVGS = {
   StatusArrowUp,
   SuccessIcon,
   SummaryIcon,
+  StakePreferences,
   TaxIcon,
   TdsCertificate,
   TdsIcon,
@@ -350,5 +356,10 @@ export const SVGS = {
   WithdrawReverted,
   WithdrawSuccess,
   WithdrawSummary,
-  YellowInfo
+  YellowInfo,
+  PokerBreakClock,
+  RightIcon,
+  PokerBreakSmall,
+  AccountBreak,
+  AccountBlockSmall
 }

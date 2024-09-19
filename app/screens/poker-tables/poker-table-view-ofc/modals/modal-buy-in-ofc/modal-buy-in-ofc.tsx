@@ -3,7 +3,6 @@ import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 
 import {
   ButtonType,
-  CheckBox,
   CustomFastText,
   CustomImage,
   CustomImageBackground,
@@ -12,23 +11,24 @@ import {
   CustomTextInput,
   CustomTouchableOpacity,
   Icon,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import {
   AppHaptics,
   convertNumberToCommasKLC,
   Device,
   EVENT_INITIATIONS,
+  GameLobbyUtils,
   images,
   PLOTLINE_EVENTS,
   TRACK_EVENTS,
   trackCustomEventFirebase,
   trackEventCleverTap,
-  trackPlotlineEvent,
+  trackPlotlineEvent
 } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, LOBBY_ID, OFPGameVariants } from '@constants'
 import { Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
-import { getImage, ImageType } from '@assets'
+import { getImage, ImageType} from '@assets'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -41,26 +41,26 @@ import { GameState } from '../../../poker-table-main/poker-table-main-state-ofc'
 
 const items = [
   { name: 'Auto Top-up', isActive: false },
-  { name: 'Auto Re-buy', isActive: true },
+  { name: 'Auto Re-buy', isActive: true }
 ]
 
 const ERROR_MESSAGE_EMOJI = {
   108: {
-    imageName: 'fox_calm_greyscale' as ImageType,
+    imageName: 'fox_calm_greyscale' as ImageType
   },
   124: {
-    imageName: 'fox_calm_greyscale' as ImageType,
+    imageName: 'fox_calm_greyscale' as ImageType
   },
   500: {
-    imageName: 'shark_angry_greyscale' as ImageType,
-  },
+    imageName: 'shark_angry_greyscale' as ImageType
+  }
 }
 
 const TEXT_ACTIONS = {
   COUNTDOWN_TEXT: 'COUNTDOWN_TEXT',
   INPUT_TEXT: 'INPUT_TEXT',
   RESERVE_SEAT_MESSAGE: 'RESERVE_SEAT_MESSAGE',
-  BALANCE: 'BALANCE',
+  BALANCE: 'BALANCE'
 }
 
 const DISPLAY_ACTIONS = {
@@ -69,7 +69,7 @@ const DISPLAY_ACTIONS = {
   ADD_CASH_BUTTON: 'ADD_CASH_BUTTON',
   CLOSE_BUTTON: 'CLOSE_BUTTON',
   DISPLAY_NONE: 'DISPLAY_NONE',
-  HANDLE_ALL: 'HANDLE_ALL',
+  HANDLE_ALL: 'HANDLE_ALL'
 }
 
 const modalReducer = (state: any, action: any) => {
@@ -78,26 +78,26 @@ const modalReducer = (state: any, action: any) => {
     case TEXT_ACTIONS.COUNTDOWN_TEXT: {
       return {
         ...state,
-        countDownText: payload.countDownText,
+        countDownText: payload.countDownText
       }
     }
     case TEXT_ACTIONS.INPUT_TEXT: {
       return {
         ...state,
-        inputText: payload.inputText,
+        inputText: payload.inputText
       }
     }
     case TEXT_ACTIONS.RESERVE_SEAT_MESSAGE: {
       return {
         ...state,
-        reserveSeatMessage: payload.reserveSeatMessage,
+        reserveSeatMessage: payload.reserveSeatMessage
       }
     }
     case TEXT_ACTIONS.BALANCE: {
       return {
         ...state,
         balanceText: payload.balanceText,
-        balanceTextError: payload.balanceTextError,
+        balanceTextError: payload.balanceTextError
       }
     }
     default:
@@ -111,22 +111,22 @@ const displayReducer = (state: any, action: any) => {
     case DISPLAY_ACTIONS.ERROR_FALSE:
       return {
         ...state,
-        displayBuyIn: payload.displayBuyIn,
+        displayBuyIn: payload.displayBuyIn
       }
     case DISPLAY_ACTIONS.ERROR_TRUE:
       return {
         ...state,
-        displayErrorMessage: payload.displayErrorMessage,
+        displayErrorMessage: payload.displayErrorMessage
       }
     case DISPLAY_ACTIONS.ADD_CASH_BUTTON:
       return {
         ...state,
-        displayAddCashButton: payload.displayAddCashButton,
+        displayAddCashButton: payload.displayAddCashButton
       }
     case DISPLAY_ACTIONS.CLOSE_BUTTON:
       return {
         ...state,
-        displayCloseButton: payload.displayCloseButton,
+        displayCloseButton: payload.displayCloseButton
       }
     case DISPLAY_ACTIONS.DISPLAY_NONE:
       return {
@@ -134,7 +134,7 @@ const displayReducer = (state: any, action: any) => {
         displayBuyIn: false,
         displayErrorMessage: false,
         displayAddCashButton: false,
-        displayCloseButton: false,
+        displayCloseButton: false
       }
     case DISPLAY_ACTIONS.HANDLE_ALL:
       return {
@@ -142,7 +142,7 @@ const displayReducer = (state: any, action: any) => {
         displayBuyIn: payload.displayBuyIn || false,
         displayErrorMessage: payload.displayErrorMessage || false,
         displayAddCashButton: payload.displayAddCashButton || false,
-        displayCloseButton: payload.displayCloseButton || false,
+        displayCloseButton: payload.displayCloseButton || false
       }
     default:
       return state
@@ -158,9 +158,9 @@ export interface ModalBuyInOFCComponentProps {
   resetTimer: () => void
   unReserveSeat: () => Promise<void>
   joinGame: (buyIn: number, extraParam: boolean) => Promise<void>
-  gameId: number,
-  autoReady: boolean,
-  handleAutoReady: () => void,
+  gameId: number
+  autoReady: boolean
+  handleAutoReady: () => void
   onModalHide: () => void
   roomId: number
   pointValue: number
@@ -177,16 +177,18 @@ export interface ModalBuyInOFCRef {
 }
 
 const OFCGameTypeHeader = memo((props: IOFCGameTypeHeaderProps) =>
-  props.pointValue ? (
-    <CustomShadowedView
-      style={[Device.isIOS && styles.OFCGameTypeShadow, Device.isIOS && { shadowColor: getOFCGameTypeShadow(props.fantasyGroupId) }]}
-    >
-      <CustomImageBackground source={getOFCGameTypeImage(props.fantasyGroupId)} style={styles.OFCGameTypeImage}>
-        <CustomImage style={styles.PointsImage} source={images.image_games_chip} />
-        <CustomFastText style={styles.PointsValue}>{props.pointValue}</CustomFastText>
-      </CustomImageBackground>
-    </CustomShadowedView>
-  ) : null,
+  props.pointValue
+    ? (
+      <CustomShadowedView
+        style={[Device.isIOS && styles.OFCGameTypeShadow, Device.isIOS && { shadowColor: getOFCGameTypeShadow(props.fantasyGroupId) }]}
+      >
+        <CustomImageBackground source={getOFCGameTypeImage(props.fantasyGroupId)} style={styles.OFCGameTypeImage}>
+          <CustomImage style={styles.PointsImage} source={images.image_games_chip} />
+          <CustomFastText style={styles.PointsValue}>{props.pointValue}</CustomFastText>
+        </CustomImageBackground>
+      </CustomShadowedView>
+    )
+    : null
 )
 
 const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentProps, ref) => {
@@ -197,7 +199,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     userStake: 0,
     reserveSeatActionMessage: '',
     reserveTimer: 0,
-    itemsList: items,
+    itemsList: items
   }).current
 
   const circularProgressRef = useRef<any>(null)
@@ -209,14 +211,14 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     inputText: '',
     reserveSeatMessage: '',
     balanceText: '',
-    balanceTextError: '',
+    balanceTextError: ''
   }
 
   const initialDisplayState = {
     displayBuyIn: true,
     displayErrorMessage: true,
     displayAddCashButton: true,
-    displayCloseButton: true,
+    displayCloseButton: true
   }
 
   const [buyInModalData, dispatch] = useReducer(modalReducer, initialState)
@@ -285,7 +287,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     if (balance || balance === 0) {
       dispatch({
         type: TEXT_ACTIONS.BALANCE,
-        payload: { balanceText: `${convertNumberToCommasKLC(balance)}`, balanceTextError: `${convertNumberToCommasKLC(balance)}` },
+        payload: { balanceText: `${convertNumberToCommasKLC(balance)}`, balanceTextError: `${convertNumberToCommasKLC(balance)}` }
       })
     }
   }).current
@@ -334,26 +336,26 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       listType: GAME_LIST_TYPE.OPEN_FACE,
       buyinAmount: buyInModalData.inputText,
       coinType,
-      roomId,
+      roomId
     })
     trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_BUY_IN, {
       listType: GAME_LIST_TYPE.OPEN_FACE,
       gameType: OFPGameVariants[gameId],
-      coinType,
+      coinType
     })
 
     await joinGame(buyInModalData.inputText, buyInData.itemsList[1].isActive)
     buyInButtonLoaderToggle(false)
   }, [roomId, buyInModalData, coinType])
 
-  const onPressAddCash = useCallback(async (gameId: number) => {
+  const onPressAddCash = useCallback((gameId: number) => {
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
       clicked_item_text: 'ADD CASH',
       clicked_item_section: 'BuyIn Popup-Insufficient funds available',
       gameType: OFPGameVariants[gameId],
       listType: GAME_LIST_TYPE.OPEN_FACE,
       screenName: store.NavigationState.currentRouteName || '',
-      coinType,
+      coinType
     })
     if (isPracticeGame) {
       store.CashierStore.claimPracticeChips()
@@ -363,7 +365,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     resetTimer()
   }, [isPracticeGame, coinType])
 
-  const onPressAddCashError = useCallback(async (gameId: number) => {
+  const onPressAddCashError = useCallback((gameId: number) => {
     hide()
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
       clicked_item_text: 'ADD CASH',
@@ -393,7 +395,7 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
     setMessageCode,
     setFantasyGroupId,
     setCoinType,
-    setReserveRequestComplete,
+    setReserveRequestComplete
   }))
 
   return (
@@ -412,99 +414,109 @@ const ModalBuyInOFCComponent = memo(forwardRef((props: ModalBuyInOFCComponentPro
       enableSwipe={false}
       animationDuration={150}
     >
-      <OFCGameTypeHeader pointValue={pointValue} fantasyGroupId={fantasyGroupId} />
-      <CustomTouchableOpacity onPress={closeModal} style={styles.CrossButton} >
-        <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-      </CustomTouchableOpacity>
-      <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
-        {loading ? (
-          <ActivityIndicator style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={true} />
-        ) : null}
-        {!loading && displayState.displayBuyIn ? (
-          <View>
-            <View style={styles.ContentContainer}>
-              <View style={styles.AddCashProgressContainer}>
-                <View style={styles.BalanceContainer}>
-                  <CustomFastText style={styles.Balance}>
-                    {translate('pokerTable.balance')}: <CustomFastText style={styles.BalanceValue}>{buyInModalData.balanceText}</CustomFastText>
-                  </CustomFastText>
-                </View>
-                <CustomTouchableOpacity style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId)}>
-                  <CustomFastText style={styles.SmallText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
-                </CustomTouchableOpacity>
-              </View>
-              <CustomTouchableOpacity onPress={handleAutoReady} style={[styles.AutoReadyContainer, autoReady && styles.AutoReadyContainerChecked]}>
-                {
-                  autoReady
-                    ? <Icon name={'checkbox-checked'} size={24} color={colors.palette.green11B} />
-                    : <Icon name={'checkbox-unchecked'} size={24} color={colors.palette.white} />
-                }
-                <CustomFastText style={styles.AutoReadyText}>{translate('ofc.autoReady')}</CustomFastText>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={[styles.BuyInButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton]}
-                onPress={() => onPressBuyIn(gameId)}
-                disabled={hideBuyInButton}
-              >
-                <CustomFastText style={styles.BuyInButtonText}>
-                  {translate('pokerTable.buyIn')}
-                  <CustomFastText style={[styles.BuyInButtonText, styles.BuyInInput]}>{` ₹${buyInModalData.inputText}`}</CustomFastText>
-                </CustomFastText>
-              </CustomTouchableOpacity>
-              {!buyInData.reserveSeatActionMessage && Number(buyInModalData.countDownText) ? (
-                <View style={styles.ProgressNumberContainer}>
-                  <CustomFastText style={styles.ProgressNumber}>
-                    {buyInModalData.countDownText}s
-                    <CustomFastText style={styles.ProgressNumberLabel}>{`  left to buy-in`}</CustomFastText>
-                  </CustomFastText>
-                </View>
-              ) : null}
-            </View>
-          </View>
-        ) : null}
-        {!loading && displayState.displayErrorMessage ? (
-          <View style={styles.BuyinErrorMessageContainer}>
-            <View style={[styles.ErrorBalanceContainer, displayState.displayAddCashButton ? styles.ShowView : styles.HideView]}>
-              <View style={styles.BalanceContainer}>
-                <CustomFastText style={styles.Balance}>
-                  {translate('pokerTable.balance')}: <CustomFastText style={styles.BalanceValue}>{buyInModalData.balanceText}</CustomFastText>
-                </CustomFastText>
-              </View>
-            </View>
-            <CustomImage
-              source={getImage(ERROR_MESSAGE_EMOJI[messageCode.current]?.imageName || 'fox_crying_greyscale')}
-              style={[styles.ErrorEmoji, !displayState.displayAddCashButton ? styles.M35 : null]}
-              contentFit={'contain'}
-            />
-            <CustomTextInput
-              style={styles.Message}
-              editable={false}
-              multiline={true}
-              underlineColorAndroid={colors.palette.transparent}
-              value={buyInModalData.reserveSeatMessage}
-            />
-            <View style={styles.ErrorButtonContainer}>
-              <View style={displayState.displayAddCashButton ? styles.ShowView : styles.HideView}>
-                <View style={styles.AddCashButtonContainer}>
-                  <CustomPressable
-                    useRn={true}
-                    style={styles.AddCashErrorButton}
-                    onPress={() => onPressAddCash(gameId)}
-                    buttonType={ButtonType.LARGE}
+      <>
+        <OFCGameTypeHeader pointValue={pointValue} fantasyGroupId={fantasyGroupId} />
+        <CustomTouchableOpacity onPress={closeModal} style={styles.CrossButton} >
+          <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+        </CustomTouchableOpacity>
+        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
+          {loading
+            ? (
+              <ActivityIndicator style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={true} />
+            )
+            : null}
+          {!loading && displayState.displayBuyIn
+            ? (
+              <View>
+                <View style={styles.ContentContainer}>
+                  <View style={styles.AddCashProgressContainer}>
+                    <View style={styles.BalanceContainer}>
+                      <CustomFastText style={styles.Balance}>
+                        {translate('pokerTable.balance')}: <CustomFastText style={styles.BalanceValue}>{buyInModalData.balanceText}</CustomFastText>
+                      </CustomFastText>
+                    </View>
+                    <CustomTouchableOpacity style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId)}>
+                      <CustomFastText style={styles.SmallText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
+                    </CustomTouchableOpacity>
+                  </View>
+                  <CustomTouchableOpacity onPress={handleAutoReady} style={[styles.AutoReadyContainer, autoReady && styles.AutoReadyContainerChecked]}>
+                    {
+                      autoReady
+                        ? <Icon name={'checkbox-checked'} size={24} color={colors.palette.green11B} />
+                        : <Icon name={'checkbox-unchecked'} size={24} color={colors.palette.white} />
+                    }
+                    <CustomFastText style={styles.AutoReadyText}>{translate('ofc.autoReady')}</CustomFastText>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity
+                    style={[styles.BuyInButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton]}
+                    onPress={() => onPressBuyIn(gameId)}
+                    disabled={hideBuyInButton}
                   >
-                    <CustomFastText style={styles.AddCashButtonText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
-                  </CustomPressable>
+                    <CustomFastText style={styles.BuyInButtonText}>
+                      {translate('pokerTable.buyIn')}
+                      <CustomFastText style={[styles.BuyInButtonText, styles.BuyInInput]}>{` ₹${buyInModalData.inputText}`}</CustomFastText>
+                    </CustomFastText>
+                  </CustomTouchableOpacity>
+                  {!buyInData.reserveSeatActionMessage && Number(buyInModalData.countDownText)
+                    ? (
+                      <View style={styles.ProgressNumberContainer}>
+                        <CustomFastText style={styles.ProgressNumber}>
+                          {buyInModalData.countDownText}s
+                          <CustomFastText style={styles.ProgressNumberLabel}>{'  left to buy-in'}</CustomFastText>
+                        </CustomFastText>
+                      </View>
+                    )
+                    : null}
                 </View>
               </View>
-              <View style={displayState.displayCloseButton ? styles.ShowView : styles.HideView}>
-                <CustomPressable useRn={true} style={styles.CloseErrorButton} onPress={hide} buttonType={ButtonType.LARGE}>
-                  <CustomFastText style={styles.AddCashButtonText}>{translate('pokerTable.close')}</CustomFastText>
-                </CustomPressable>
+            )
+            : null}
+          {!loading && displayState.displayErrorMessage
+            ? (
+              <View style={styles.BuyinErrorMessageContainer}>
+                <View style={[styles.ErrorBalanceContainer, displayState.displayAddCashButton ? styles.ShowView : styles.HideView]}>
+                  <View style={styles.BalanceContainer}>
+                    <CustomFastText style={styles.Balance}>
+                      {translate('pokerTable.balance')}: <CustomFastText style={styles.BalanceValue}>{buyInModalData.balanceText}</CustomFastText>
+                    </CustomFastText>
+                  </View>
+                </View>
+                <CustomImage
+                  source={getImage(ERROR_MESSAGE_EMOJI[messageCode.current]?.imageName || 'fox_crying_greyscale')}
+                  style={[styles.ErrorEmoji, !displayState.displayAddCashButton ? styles.M35 : null]}
+                  contentFit={'contain'}
+                />
+                <CustomTextInput
+                  style={styles.Message}
+                  editable={false}
+                  multiline={true}
+                  underlineColorAndroid={colors.palette.transparent}
+                  value={buyInModalData.reserveSeatMessage}
+                />
+                <View style={styles.ErrorButtonContainer}>
+                  <View style={displayState.displayAddCashButton ? styles.ShowView : styles.HideView}>
+                    <View style={styles.AddCashButtonContainer}>
+                      <CustomPressable
+                        useRn={true}
+                        style={styles.AddCashErrorButton}
+                        onPress={() => onPressAddCash(gameId)}
+                        buttonType={ButtonType.LARGE}
+                      >
+                        <CustomFastText style={styles.AddCashButtonText}>{isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}</CustomFastText>
+                      </CustomPressable>
+                    </View>
+                  </View>
+                  <View style={displayState.displayCloseButton ? styles.ShowView : styles.HideView}>
+                    <CustomPressable useRn={true} style={styles.CloseErrorButton} onPress={hide} buttonType={ButtonType.LARGE}>
+                      <CustomFastText style={styles.AddCashButtonText}>{translate('pokerTable.close')}</CustomFastText>
+                    </CustomPressable>
+                  </View>
+                </View>
               </View>
-            </View>
-          </View>
-        ) : null}
-      </CustomPressable>
+            )
+            : null}
+        </CustomPressable>
+      </>
     </SwipeModal>
   )
 }))
@@ -520,7 +532,7 @@ const InitialBuyInState: BuyInStateInterface = {
   gameId: null,
   reservedSeatId: null,
   autoReady: false,
-  pointValue: 0,
+  pointValue: 0
 }
 
 export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<ModalBuyInOFCRef>) => {
@@ -586,7 +598,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
           table.pointValue || 2,
           table.coinType === COIN_TYPE.CASH,
           table.coinType === COIN_TYPE.PRACTICE,
-          LOBBY_ID.OPEN_FACE,
+          LOBBY_ID.OPEN_FACE
         )
         table.connector?.autoReady?.(buyInStateRef.current.autoReady, buyInStateRef.current.reservedSeatId)
         resetTimer()
@@ -660,8 +672,13 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
   }).current
 
   const show = async (gameState: GameState, seatId: number, autoOpen = false, tableIndex: number, buyInModalData: any, isBurstOut = false) => {
-    try {
 
+    if (gameState.coinType !== COIN_TYPE.PRACTICE && store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined)
+      return
+    }
+
+    try {
       if (modalVisible.current) return
 
       consecutiveBuyIn.current = false
@@ -698,6 +715,14 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         updateBuyInData(buyInData)
       } else if (!autoOpen && seatId >= 0) {
         const buyInData = await table.c.reserveSeat(seatId, true)
+        if (store.AppStateStore.isRgErrorCode(buyInData.errorCode)) {
+          modalVisible.current = false
+          GameLobbyUtils.showRGModal({ errorCode: buyInData.errorCode, animate: false })
+          setTimeout(() => {
+            buyInModalRef.current.hide()
+          }, 100)
+          return
+        }
         buyInData.initialBuyIn = buyInData.gameMaxBuyIn
         buyInData.reserveSeatMessage = buyInData.errorMsg
         buyInData.messageCode = buyInData.errorCode
@@ -712,7 +737,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         updateBuyInData({
           reservedSeatId: seatId,
           reserveSeatMessage: 'Something Went Wrong',
-          messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
+          messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG
         })
         Logger.log(`Poker Modal OFC Buy In Show fn ELSE - seatId - ${seatId} - autoOpen - ${autoOpen} - buyInModalData - ${buyInModalData}`)
       }
@@ -721,7 +746,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
       updateBuyInData({
         reservedSeatId: seatId,
         reserveSeatMessage: 'Something Went Wrong',
-        messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
+        messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG
       })
       Logger.error(`Poker Modal OFC Buy In Show fn - ${e}`, e)
     }
@@ -743,9 +768,8 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
     buyInModalRef.current?.hide()
   }).current
 
-  useEffect(() => {
-    return () => resetTimer()
-  }, [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => (): void => resetTimer(), [])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

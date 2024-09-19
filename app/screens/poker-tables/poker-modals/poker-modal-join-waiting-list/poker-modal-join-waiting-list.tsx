@@ -33,7 +33,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
       setIsVisible(false)
       setChecked(false)
     }
-  }, [],)
+  }, [])
 
   const setData = useRef(waitingListDetails => {
     const position = waitingListDetails.userPosition + 1
@@ -68,6 +68,10 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
 
   const onJoinWaitListPress = useCallback(async () => {
     const gameState = table?.c?.gameState
+    if (!gameState?.isPracticeGame && store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
+      return
+    }
     if (!defaultBuyInPreference?.isSelected && !isChecked && table.newGameEngine && !table.isTableAllInFold && isDefaultBuyInEnabled) {
       const result: any = await table.c.getUserBalanceInfo()
       if (result.success) {
@@ -91,7 +95,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
       isPracticeGame: gameState?.isPracticeGame,
       isPrivateTable: gameState?.isPrivateTable,
       isSng: gameState?.isSng,
-      isTournament: gameState?.isTourney,
+      isTournament: gameState?.isTourney
     })
     handleJoinSimilarTable()
   }).current
@@ -105,7 +109,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
       <CheckboxButtonGlow
         containerStyle={styles.Button}
         isChecked={isChecked}
-        title={`Join Wait List`}
+        title={'Join Wait List'}
         onPress={onJoinWaitListPress}
       />
       <CustomText style={styles.WaitingListText}>{message}</CustomText>

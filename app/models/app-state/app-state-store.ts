@@ -1,6 +1,6 @@
 import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
 
-import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import {
   CleverTap,
   ErrorHandler,
@@ -13,12 +13,34 @@ import {
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
+import moment from 'moment'
 
 const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
   HINDI = 'hi'
+}
+
+type ModalType = 'BLOCKED_USER' | 'POKER_BREAK' | 'STAKE_LIMIT' | null
+
+const errorMap: { [key: number]: ModalType } = {
+  6001: 'POKER_BREAK',
+  6002: 'BLOCKED_USER',
+  5005: 'STAKE_LIMIT',
+  601: 'POKER_BREAK',
+  602: 'BLOCKED_USER',
+  124: 'STAKE_LIMIT'
+}
+
+type RGConfigType = {
+  isVisible: boolean
+  isDark: boolean
+  modalType?: ModalType | null
+  smallBlind?: string | number
+  bigBlind?: string | number
+  miniGameType?: string
+  animate?: boolean
 }
 
 type AppStatePropsType = ModelProperties & {
@@ -82,6 +104,8 @@ type AppStateVolatileType = {
   completedTxnNudgeModalData: ObjectType[]
   linkingHandled: boolean
   fsUserData: FirestoreUserDataType | null
+  rgConfig: RGConfigType
+
 }
 
 type AppStateViewsType = {
@@ -100,6 +124,9 @@ type AppStateViewsType = {
   chipsOffloadInfoPopUpCount: number
   ofcTipAutomaticPlacementCount: number
   aofBuyInCount: number
+  isPokerBreakEnabled: boolean
+  isAccountBlocked: boolean
+  pokerBreakDate: string
   ofcTipEnterFantasyCount: number
   ofcTipReFantasyCount: number
   ofcTipGameTypeCount: number
@@ -131,6 +158,10 @@ type AppStateActionsType = ModelActions & {
   updateAppSessionCount: () => void
   setAppSessionCount: (value: number, force?: boolean) => void
   updateAoFBuyInCount: () => void
+  showRGModal: (isDark: boolean, errorCode?: number, smallBlind?: string, bigBlind?: string, miniGameType?: string, animate?: boolean) => void
+  hideRGModal: () => void
+  shouldShowRGModal: () => boolean
+  isRgErrorCode: (error: number) => boolean
   setAoFBuyInCount: (value: number) => void
   updateChipsOffloadInfoPopUpCount: () => void
   setChipsOffloadInfoPopUpCount: (value: number) => void
@@ -201,6 +232,56 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     await Firestore.updateUserData(data)
   },
 
+  showRGModal: (
+    isDark = true,
+    errorCode?: number,
+    smallBlind?: string,
+    bigBlind?: string,
+    miniGameType?: string,
+    animate = true
+  ): void => {
+    let modalType: ModalType | undefined
+
+    if (self?.isAccountBlocked) {
+      modalType = 'BLOCKED_USER'
+    }
+    else if (self?.isPokerBreakEnabled) {
+      modalType = 'POKER_BREAK'
+    }
+    else if (errorCode) {
+      modalType = errorMap[errorCode]
+    }
+    if (modalType) {
+      self.rgConfig = {
+        modalType,
+        isDark,
+        isVisible: true,
+        bigBlind,
+        miniGameType,
+        smallBlind,
+        animate
+      }
+    }
+  },
+  hideRGModal: (): void => {
+    self.rgConfig = {
+      modalType: undefined,
+      isDark: false,
+      isVisible: false,
+      bigBlind: '',
+      miniGameType: '',
+      smallBlind: '',
+      animate: true
+    }
+
+  },
+  shouldShowRGModal(): boolean {
+    return (self?.isAccountBlocked || self?.isPokerBreakEnabled)
+  },
+
+  isRgErrorCode(error: number): boolean {
+    return error in errorMap
+  },
   incrementNotificationShow: (): void => {
     self.notificationShowAttempts = self.notificationShowAttempts + 1
   },
@@ -583,6 +664,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.showVideoPlayer = false
     self.floatingVideoPlayerDetails = { isVisible: false, videoUrl: '', videoWidth: 200, videoHeight: 300 }
     self.achievedMilestone = null
+    self.rgConfig = {
+      isDark: false,
+      isVisible: false,
+      modalType: null,
+      smallBlind: '',
+      bigBlind: '',
+      miniGameType: ''
+    },
     self.isDrawerOpen = false
     self.tutorialCompleted = false
     self.showNpsShortVideo = false
@@ -658,6 +747,20 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get chipsOffloadInfoPopUpCount(): number {
     return self.fsUserData?.chipsOffloadInfoPopUpCount || 0
+  },
+
+  get isPokerBreakEnabled(): boolean {
+    const isBreakActive = self?.fsUserData?.poker_break?.status?.toLowerCase?.() === 'active'
+    const isDateValid = self?.fsUserData?.poker_break?.end_date ? moment(self?.fsUserData?.poker_break?.end_date).isAfter(moment()) : false
+    return isBreakActive && isDateValid
+  },
+
+  get pokerBreakDate(): string {
+    return timeLeft(self?.fsUserData?.poker_break?.end_date) || '0'
+  },
+
+  get isAccountBlocked(): boolean {
+    return self?.fsUserData?.account_status?.toLowerCase() === 'blocked'
   },
 
   get ofcTipAutomaticPlacementCount(): number {
@@ -753,6 +856,14 @@ export const AppStateModel = types
     tutorialCompleted: false,
     showNpsShortVideo: false,
     showAllGamesModal: false,
+    rgConfig: {
+      isDark: false,
+      isVisible: false,
+      modalType: null,
+      smallBlind: '',
+      bigBlind: '',
+      miniGameType: ''
+    },
     appLaunchChecksComplete: false,
     homeScreenNpsVideoSliderPlaying: false,
     homeScreenNpsVideoSliderLayout: {},

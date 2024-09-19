@@ -18,7 +18,7 @@ import {
   SNACKBAR_STATUS,
   SnackbarStatus,
   ToasterPriority,
-  TOURNEY_TYPE,
+  TOURNEY_TYPE
 } from '@constants'
 import {
   DATE_FORMAT,
@@ -29,7 +29,7 @@ import {
   getFormattedCurrentDateTime,
   trackEventCleverTap,
   TRACK_EVENTS,
-  Device,
+  Device
 } from '@utils'
 
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
@@ -40,7 +40,7 @@ import { translate } from '@translate'
 const fbProfileActions = (self) => ({
   updateFbAccessToken: (accesstoken: string) => {
     self.fbAccessToken = accesstoken
-  },
+  }
 })
 const userActions = (self) => ({
   setUpdateProfileDetailsLoading: (state: boolean) => {
@@ -65,6 +65,7 @@ const userActions = (self) => ({
       currentLBWinnings,
       showTournamentLeaderboard = false,
       kycStatus,
+      rgStatus
     } = data
     self.isKycDone = kycStatus
     if (personalInformation) {
@@ -163,7 +164,7 @@ const userActions = (self) => ({
         const isStake = stakes.find(
           (stake) =>
             +fixedToDecimal(stake.bigBlind, 2, false, false) === gameBigBlind &&
-            +fixedToDecimal(stake.smallBlind, 2, false, false) === gameSmallBlind,
+            +fixedToDecimal(stake.smallBlind, 2, false, false) === gameSmallBlind
         )
         const isTournamentTypeId = tournamentTypes.find(tourneyType => tourneyType.tournamentTypeId === tournamentTypeId)
         if (isMiniGameType && isStake && isTournamentTypeId) {
@@ -188,7 +189,7 @@ const userActions = (self) => ({
   changeUserNameStatusDetails: () => {
     self.userNameDetails = {
       isChanged: true,
-      sessionCount: null,
+      sessionCount: null
     }
   },
 
@@ -220,7 +221,7 @@ const userActions = (self) => ({
     self.skipTutorial = status
   },
 
-  getCashierRelatedData: flow(function* () {
+  getCashierRelatedData: flow(function *() {
     try {
       const params = ['personal_info', 'account_detail']
       const result = yield Api.getCashierData({ info_params: `[${params.map(item => `'${item}'`).join(',')}]` })
@@ -241,7 +242,7 @@ const userActions = (self) => ({
   /**
    *  Fetches user personal info along with other profile screen data
    */
-  getProfileDetails: flow(function* (screenId: string, details: Array<string>) {
+  getProfileDetails: flow(function *(screenId: string, details: Array<string>) {
     try {
       self.isLoadingProfileDetails = true
       const data = yield Api.getProfileDetails({ info_params: `[${details.map(item => `'${item}'`).join(',')}]` })
@@ -254,7 +255,7 @@ const userActions = (self) => ({
     }
   }),
 
-  getStatesList: flow(function* () {
+  getStatesList: flow(function *() {
     try {
       const result = yield Api.getStatesList()
       const { states } = result?.msg || {}
@@ -272,7 +273,7 @@ const userActions = (self) => ({
    *  Update user personal info along with other profile screen data
    *  to update avatar now use : updateProfileImageDetails.
    */
-  updateProfileDetails: flow(function* (payload: ObjectType, fetchData?: any) {
+  updateProfileDetails: flow(function *(payload: ObjectType, fetchData?: any) {
     try {
       self.isUpdatingProfileDetails = true
       yield Api.postProfileDetails(payload)
@@ -289,7 +290,7 @@ const userActions = (self) => ({
         avatarId,
         usernameUpdated,
         activeAvatar,
-        avatarExternalImage,
+        avatarExternalImage
       ) // Need to send avatar as well as table setting request to set avatar at backend
 
       yield self.env.lobbyConnectorOFC.setTableSettings(
@@ -298,13 +299,13 @@ const userActions = (self) => ({
         avatarId,
         usernameUpdated,
         activeAvatar,
-        avatarExternalImage,
+        avatarExternalImage
       )
 
       self.isUpdatingProfileDetails = false
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.SUCCESS,
-        error: 'accountApi.updateProfileDetailsSuccess',
+        error: 'accountApi.updateProfileDetailsSuccess'
       })
       return profileDetails
     } catch (error) {
@@ -320,7 +321,7 @@ const userActions = (self) => ({
   /**
    *  Update user avatar to oge, nge, local.
    */
-  updateProfileImageDetails: flow(function* (payload: {
+  updateProfileImageDetails: flow(function *(payload: {
     avatar_img: number
     active_avatar: ACTIVE_AVATAR
     avatar_external_image: string
@@ -341,7 +342,7 @@ const userActions = (self) => ({
       } else {
         const isImageSetToInternal = yield self.updateInternalAvatarId({
           avatar_id: avatarId,
-          active_avatar: ACTIVE_AVATAR.INTERNAL,
+          active_avatar: ACTIVE_AVATAR.INTERNAL
         })
         isAvatarUpdateSuccessful = isImageSetToInternal
       }
@@ -365,7 +366,7 @@ const userActions = (self) => ({
           defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
           isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
           autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
-          autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
+          autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue
         }
 
         self.env.lobbyConnector.setTableSettings(
@@ -374,7 +375,7 @@ const userActions = (self) => ({
           avatarId,
           false,
           activeAvatar,
-          avatarExternalImage,
+          avatarExternalImage
         ) // Need to send avatar as well as table setting request to set avatar at backend
         self.env.lobbyConnectorOFC.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
@@ -382,7 +383,7 @@ const userActions = (self) => ({
           avatarId,
           false,
           activeAvatar,
-          avatarExternalImage,
+          avatarExternalImage
         )
 
         self.env.lobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
@@ -412,7 +413,7 @@ const userActions = (self) => ({
 
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.updateProfilePicSuccess',
+          error: 'accountApi.updateProfilePicSuccess'
         })
 
         return true
@@ -433,14 +434,14 @@ const userActions = (self) => ({
   /**
    *  Update user email address
    */
-  updateEmail: flow(function* (screenId: string, email: string) {
+  updateEmail: flow(function *(screenId: string, email: string) {
     try {
       yield Api.postProfileDetails({ email })
       yield self.getProfileDetails(screenId, ['personal_info'])
       self.rootStore.ToasterStore.showSnackbar({
         id: screenId,
         status: SNACKBAR_STATUS.SUCCESS,
-        error: 'accountApi.enterOtpToVerify',
+        error: 'accountApi.enterOtpToVerify'
       })
       return true
     } catch (error) {
@@ -449,7 +450,7 @@ const userActions = (self) => ({
     }
   }),
 
-  initKyc: flow(function* (screenId: string, payload: any) {
+  initKyc: flow(function *(screenId: string, payload: any) {
     try {
       const result = yield Api.initiateKyc(payload)
       const data = result?.msg?.response?.data || []
@@ -458,22 +459,22 @@ const userActions = (self) => ({
       return {
         code: error.code,
         message: error.code && error.message ? error.message : translate('accountApi.verificationFailed'),
-        error: true,
+        error: true
       }
     }
   }),
 
-  verifyUpi: flow(function* (screenId: string, payload: any, isFTWFlow = false) {
+  verifyUpi: flow(function *(screenId: string, payload: any, isFTWFlow = false) {
     const kycResponse = yield self.initKyc(screenId, payload)
     if (kycResponse && !isFTWFlow) {
       if (kycResponse.code || kycResponse?.error) {
         self.rootStore.ToasterStore.showSnackbar(
           {
             status: SNACKBAR_STATUS.ERROR,
-            error: kycResponse?.message,
+            error: kycResponse?.message
           },
           {
-            translate: false,
+            translate: false
           }
         )
         const isStatusPending = ACCOUNT_PENDING_ERROR_CODES.includes(kycResponse?.code)
@@ -490,7 +491,7 @@ const userActions = (self) => ({
     return kycResponse
   }),
 
-  getUpiId: flow(function* () {
+  getUpiId: flow(function *() {
     try {
       const result = yield Api.getUpiId()
       const { upi } = result?.msg?.data || {}
@@ -503,7 +504,7 @@ const userActions = (self) => ({
     return null
   }),
 
-  isUsernameAvailable: flow(function* (username: string) {
+  isUsernameAvailable: flow(function *(username: string) {
     try {
       const result = yield Api.getIsUsernameAvailable({ username })
       const data = result?.msg?.response?.data || {}
@@ -513,7 +514,7 @@ const userActions = (self) => ({
     }
   }),
 
-  redeemPostSignupBonusCode: flow(function* (payload: any) {
+  redeemPostSignupBonusCode: flow(function *(payload: any) {
     try {
       const resp = yield Api.postSignupBonusCode(payload)
       const data = resp?.msg?.response?.data || ''
@@ -525,11 +526,11 @@ const userActions = (self) => ({
         self.rootStore.ToasterStore.showSnackbar(
           {
             status: SNACKBAR_STATUS.ERROR,
-            error: data?.message,
+            error: data?.message
           },
           {
-            translate: false,
-          },
+            translate: false
+          }
         )
       }
       return { data, error: '' }
@@ -538,7 +539,7 @@ const userActions = (self) => ({
     }
   }),
 
-  updatePokerShotsLastLogin: flow(function* () {
+  updatePokerShotsLastLogin: flow(function *() {
     try {
       yield Api.postPokerShotsLastLogin({ user_id: self.rootStore.AuthStore.userId })
     } catch (error) {
@@ -551,7 +552,7 @@ const userActions = (self) => ({
     return getQueryString([
       { key: 'email', value: email },
       { key: 'fullname', value: `${firstName} ${lastName}`.trim() },
-      { key: 'mobile', value: mobile },
+      { key: 'mobile', value: mobile }
     ])
   },
 
@@ -562,11 +563,11 @@ const userActions = (self) => ({
       email,
       auth_code: username,
       auth_id: uuid,
-      mobile_no: mobile,
+      mobile_no: mobile
     })
   },
 
-  uploadExternalImage: flow(function* (payload: any) {
+  uploadExternalImage: flow(function *(payload: any) {
 
     let preSignedUrl
     let imageName
@@ -605,7 +606,7 @@ const userActions = (self) => ({
     if (imageName && uploadSuccess) {
       try {
         const imageStorePayload = {
-          image_name: imageName,
+          image_name: imageName
         }
         const { msg } = yield Api.postImageOnProfile(imageStorePayload)
         if (msg) {
@@ -621,7 +622,7 @@ const userActions = (self) => ({
     return avatarExternalImage
   }),
 
-  updateInternalAvatarId: flow(function* (payload: {active_avatar: ACTIVE_AVATAR.INTERNAL, avatar_id: number}) {
+  updateInternalAvatarId: flow(function *(payload: {active_avatar: ACTIVE_AVATAR.INTERNAL; avatar_id: number}) {
     try {
       self.isUpdatingProfileDetails = true
       const response = yield Api.updateInternalAvatar(payload)
@@ -641,7 +642,7 @@ const userActions = (self) => ({
 })
 
 const coinEnquiryActions = (self) => ({
-  fetchCoinsEnquiryFiltersList: flow(function* () {
+  fetchCoinsEnquiryFiltersList: flow(function *() {
     try {
       const result = yield Api.getCoinsEnquiryFiltersList()
       const data = result?.msg || { stakes: [] }
@@ -653,7 +654,7 @@ const coinEnquiryActions = (self) => ({
     }
   }),
 
-  fetchUserCoins: flow(function* () {
+  fetchUserCoins: flow(function *() {
     if (self.filtersUpdated || !self.coinsFetched) {
       try {
         const {
@@ -666,13 +667,13 @@ const coinEnquiryActions = (self) => ({
           gameTypePlo5,
           gameTypePlo6,
           gameFormatCashGame,
-          gameFormatZoom,
+          gameFormatZoom
         } = self.coinEnquiryFiltersEdited
         self.coinsFetched = false
         self.isLoadingCoinsEnquiry = true
         const params: any = {
           from_date: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD),
-          to_date: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD),
+          to_date: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD)
         }
 
         if (blindsFrom) params.stake_from = String(blindsFrom)
@@ -709,7 +710,7 @@ const coinEnquiryActions = (self) => ({
   /**
    *  Update user info - experienced user
    */
-  postUpdateExperiencedUser: flow(function* (payload: ObjectType) {
+  postUpdateExperiencedUser: flow(function *(payload: ObjectType) {
     try {
       yield Api.postProfileUpdateExperiencedUser(payload)
     } catch (error) {
@@ -717,7 +718,7 @@ const coinEnquiryActions = (self) => ({
     }
   }),
 
-  updateAppInstanceId: flow(function* (payload: ObjectType) {
+  updateAppInstanceId: flow(function *(payload: ObjectType) {
     try {
       yield Api.postProfileDetails(payload)
     } catch (error) {
@@ -735,13 +736,13 @@ const coinEnquiryActions = (self) => ({
 
   clearFilters: () => {
     self.coinEnquiryFiltersEdited = { ...defaultFilterValues }
-  },
+  }
 })
 
 const personalisedTargetsActions = (self) => ({
-  setTargetSeen: flow(function* () {
+  setTargetSeen: flow(function *() {
     const params: any = {
-      target_id: self.personalisedModalTargetIdToBeSeen,
+      target_id: self.personalisedModalTargetIdToBeSeen
     }
     try {
       const result = yield Api.putTargetSeen(params)
@@ -753,7 +754,7 @@ const personalisedTargetsActions = (self) => ({
       self.rootStore.onApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
       return false
     }
-  }),
+  })
 })
 
 const newKycActions = (self) => ({
@@ -791,7 +792,7 @@ const newKycActions = (self) => ({
     self.kycLastAttemptTime = kycLastAttemptTime
     self.isKycDone = kycStatus
   },
-  getKycStatus: flow(function* () {
+  getKycStatus: flow(function *() {
     try {
       const data = yield Api.getHypervergeKycStatus()
       self.updateKycDetails(data.msg)
@@ -806,12 +807,12 @@ const newKycActions = (self) => ({
       return {}
     }
   }),
-  processHardBannedStateDetails: flow(function* (screenId: string, payload: any) {
+  processHardBannedStateDetails: flow(function *(screenId: string, payload: any) {
     try {
       const uploadUrls = yield Api.postUploadFileLink(payload.urlPayload)
       const frontImagePayload = {
         uri: payload.frontImagePayload.uri,
-        uploadUrl: uploadUrls.msg.frontUrl,
+        uploadUrl: uploadUrls.msg.frontUrl
       }
       yield Api.putUploadDocs(frontImagePayload)
       yield Api.postBannedState({ ...payload.verifyPayload, file_name: payload.urlPayload.front_file_name })
@@ -821,12 +822,12 @@ const newKycActions = (self) => ({
       self.rootStore.onApiError({
         error,
         defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
+        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails'
       })
       return false
     }
   }),
-  processSoftBannedStateDetails: flow(function* (screenId: string, payload: any) {
+  processSoftBannedStateDetails: flow(function *(screenId: string, payload: any) {
     try {
       yield Api.postBannedState(payload.verifyPayload)
       yield self.getKycStatus()
@@ -835,37 +836,37 @@ const newKycActions = (self) => ({
       self.rootStore.onApiError({
         error,
         defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
+        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails'
       })
       return false
     }
   }),
-  postKycVerifyEmailCommon: flow(function* (screenId: string, payload: ObjectType) {
+  postKycVerifyEmailCommon: flow(function *(screenId: string, payload: ObjectType) {
     try {
       yield Api.postKycVerifyEmailCommon(payload)
       yield self.getKycStatus()
       yield self.getProfileDetails(screenId, ['personal_info'])
       return { error: false }
     } catch (error) {
-      console.log("postKycVerifyEmailCommon error", error)
+      console.log('postKycVerifyEmailCommon error', error)
       const errorMapping = {
         [ERROR_CODES.OTP_INCORRECT_V1]: 'Please enter the correct OTP sent to your device.',
         [ERROR_CODES.OTP_EXPIRED_V1]: 'This OTP has expired. Please request a new OTP.',
-        [ERROR_CODES.OTP_LIMIT_EXCEED_V1]: 'You have exceeded the maximum no. of retries to verify OTP. Please try again after sometime.',
+        [ERROR_CODES.OTP_LIMIT_EXCEED_V1]: 'You have exceeded the maximum no. of retries to verify OTP. Please try again after sometime.'
       }
       if (error?.code && Object.keys(errorMapping).includes(error.code)) {
         return { error: true, errorMessage: errorMapping[error.code] }
       } else {
         self.rootStore.onApiError({ error, defaultError: 'emailVerificationFailed', sentryLogText: 'postKycVerifyEmailOtp' })
-        console.log("apiErrorConfig msg", self.rootStore.AppStaticConfigStore.apiErrorConfig[error?.code])
+        console.log('apiErrorConfig msg', self.rootStore.AppStaticConfigStore.apiErrorConfig[error?.code])
         return { error: true }
       }
     }
   }),
-  handleGetEmailFromGoogle: flow(function* (screenId: string) {
+  handleGetEmailFromGoogle: flow(function *(screenId: string) {
     try {
       trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_CTA_CLICKED, self.rootStore?.AuthStore, {
-        button: 'google',
+        button: 'google'
       })
       self.isHyperKycFlowVisible = true
       const playServicesRes = yield GoogleSignin.hasPlayServices()
@@ -877,27 +878,27 @@ const newKycActions = (self) => ({
         email: userInfo?.user?.email,
         otp: '',
         type: 'token',
-        token: userInfo.idToken,
+        token: userInfo.idToken
       })
     } catch (error) {
-      console.log("handleGetEmail error", error)
+      console.log('handleGetEmail error', error)
       return { error: true }
     } finally {
       self.isHyperKycFlowVisible = false
     }
   }),
-  postSdkResponse: flow(function* (payload: any) {
+  postSdkResponse: flow(function *(payload: any) {
     try {
       yield Api.postHyperKycResponse(payload)
     } catch (error) {
       self.rootStore.onApiError({
         error,
         defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'postDocDetails',
+        sentryLogText: 'postDocDetails'
       })
     }
   }),
-  postHyperSdkResponse: flow(function* (payload: any) {
+  postHyperSdkResponse: flow(function *(payload: any) {
     try {
       yield self.postSdkResponse(payload)
       yield self.getKycStatus()
@@ -905,11 +906,11 @@ const newKycActions = (self) => ({
       self.rootStore.onApiError({
         error,
         defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'postDocDetails',
+        sentryLogText: 'postDocDetails'
       })
     }
   }),
-  launchDigilocker: flow(function* () {
+  launchDigilocker: flow(function *() {
     try {
       self.updateIsHyperKycFlowVisible(true)
       const transactionId = `${self.rootStore.AuthStore.userId}-workflow_digilocker`
@@ -926,7 +927,7 @@ const newKycActions = (self) => ({
         transaction_id: transactionId,
         status: result.status,
         workflow_id: workflow,
-        ...result.details,
+        ...result.details
       })
     } catch (error) {
       console.log('error launch digilocker', error)
@@ -935,7 +936,7 @@ const newKycActions = (self) => ({
       self.updateIsHyperKycFlowVisible(false)
     }
   }),
-  launchPanFlow: flow(function* () {
+  launchPanFlow: flow(function *() {
     try {
       self.kycIsUnableToFetch = false
       trackEventCleverTap(TRACK_EVENTS.KYC_PAN_FETCH_INITIATED, self.rootStore?.AuthStore, {})
@@ -946,7 +947,7 @@ const newKycActions = (self) => ({
       const workflowParams = {
         documentId: 'pan',
         poaName: (address?.name || '').trim() || 'null',
-        poaDOB: address.dob && address.dob !== '000-00-00' ? formatDate(address.dob, DATE_FORMAT.DD_MM_YYYY_DASH, DATE_FORMAT.YYYY_MM_DD) : 'null',
+        poaDOB: address.dob && address.dob !== '000-00-00' ? formatDate(address.dob, DATE_FORMAT.DD_MM_YYYY_DASH, DATE_FORMAT.YYYY_MM_DD) : 'null'
       }
       const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
       self.isKycApiLoading = true
@@ -959,7 +960,7 @@ const newKycActions = (self) => ({
       yield self.postHyperSdkResponse({
         transaction_id: transactionId,
         status: result.status,
-        workflow_id: "workflow_ocr_pan",
+        workflow_id: 'workflow_ocr_pan',
         ...details,
         documentId: details?.documentId || workflowParams.documentId
       })
@@ -972,28 +973,28 @@ const newKycActions = (self) => ({
       self.updateIsHyperKycFlowVisible(false)
     }
   }),
-  launchCaptureSelfie: flow(function* (payload) {
+  launchCaptureSelfie: flow(function *(payload) {
     try {
       const { base64, imageUrl } = payload
       self.updateIsHyperKycFlowVisible(true)
 
-      const isFaceMatch = self.kycDocDetails['selfie'].faceMatch
+      const isFaceMatch = self.kycDocDetails.selfie.faceMatch
       const transactionId = `${self.rootStore.AuthStore.userId}-workflow_liveness_FM`
       const workflow = 'workflow_liveness_FM'
       const workflowParams = {
         faceMatchFlag: base64 && isFaceMatch ? 'yes' : 'no',
-        base64img: base64 && isFaceMatch ? base64 : 'null',
+        base64img: base64 && isFaceMatch ? base64 : 'null'
       }
       const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
       self.isKycApiLoading = true
       self.kycFetchingSteps = SELFIE_FETCHING_STEPS
-      delete result.details['input_image_url']
+      delete result.details.input_image_url
       yield self.postHyperSdkResponse({
         transaction_id: transactionId,
         status: result.status,
         workflow_id: workflow,
         input_image_url: imageUrl,
-        ...result.details,
+        ...result.details
       })
     } catch (error) {
       console.log('error launchCaptureSelfie', error)
@@ -1002,12 +1003,12 @@ const newKycActions = (self) => ({
       self.updateIsHyperKycFlowVisible(false)
     }
   }),
-  launchManualFlow: flow(function* (flowType) {
+  launchManualFlow: flow(function *(flowType) {
     try {
       const flowMap = {
         dl: 'dl',
         voter: 'voterid',
-        passport: 'passport',
+        passport: 'passport'
       }
       self.updateIsHyperKycFlowVisible(true)
       const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_${flowType}`
@@ -1036,14 +1037,14 @@ const newKycActions = (self) => ({
       self.updateIsHyperKycFlowVisible(false)
     }
   }),
-  checkPermissionCamera: flow(function* () {
+  checkPermissionCamera: flow(function *() {
     const requiredPermissions = Device.isIOS ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA
     const result = yield check(requiredPermissions)
     switch (result) {
       case RESULTS.UNAVAILABLE:
         self.rootStore.ToasterStore.showSnackbar(
           { status: SnackbarStatus.FAILURE, error: 'Camera permission not available on this device' },
-          { translate: false, priority: ToasterPriority.HIGH },
+          { translate: false, priority: ToasterPriority.HIGH }
         )
         return false
       case RESULTS.DENIED:
@@ -1063,7 +1064,7 @@ const newKycActions = (self) => ({
         self.isPermissionPopupVisible = true
         return false
     }
-  }),
+  })
 })
 
 const userViews = (self) => ({
@@ -1093,7 +1094,7 @@ const userViews = (self) => ({
       gameType: 0,
       gameFormat: 0,
       date: 1,
-      total: 1,
+      total: 1
     }
 
     self.coinEnquiryFiltersEdited.blindsFrom && counts.blinds++
@@ -1124,7 +1125,7 @@ const userViews = (self) => ({
 
   get isUserAvatarDotVisible() {
     return self.rootStore.MissionsStore.missionsCount > 0
-  },
+  }
 })
 
 export const UserModel = types

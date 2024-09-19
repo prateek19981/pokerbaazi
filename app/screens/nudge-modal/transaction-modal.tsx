@@ -17,7 +17,7 @@ import {
   CustomView,
   Icon,
   StatusStepper,
-  TransactionCtaModal,
+  TransactionCtaModal
 } from '@components'
 import {
   DEPOSIT_TIMEOUT,
@@ -28,7 +28,7 @@ import {
   WithdrawalType,
   getTransactionStatusConfig,
   isInstantWithdrawDelayed,
-  isTatBreached,
+  isTatBreached
 } from '@constants'
 import { useNavigation } from '@react-navigation/core'
 import {
@@ -94,7 +94,8 @@ export const SwipeDetailModal = ({ item, hide }) => {
   const getInfoMessage = () => {
 
     if (isPending && withdrawalType === WithdrawalType.INSTANT) {
-      return item.isFraud ? withdrawMessages.instant.fraudProcessing
+      return item.isFraud
+        ? withdrawMessages.instant.fraudProcessing
         : item?.discountAppliedOnFeeAmount > 0
           ? item?.isRefunded
             ? isTatBreached(item?.createdDate) ? withdrawMessages.instant.tatBreached : instantWithdrawMessages.feeRefunded
@@ -140,7 +141,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
     revertData.transactionType = item?.transactionType
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: 'REVERT',
-      withdraw_transaction_id: String(revertData.transactionId),
+      withdraw_transaction_id: String(revertData.transactionId)
     })
     store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, '')
   }
@@ -182,25 +183,23 @@ export const SwipeDetailModal = ({ item, hide }) => {
     </CardView>
   )
 
-  function standardTimeout(processedDate, currentDate): boolean {
-    return processedDate <= currentDate
-  }
+  const standardTimeout = (processedDate, currentDate): boolean => processedDate <= currentDate
 
   const navigateToDetail = (item) => {
     const statusConfig = getTransactionStatusConfig(
       item?.transactionType,
       item?.paymentStatus,
-      item?.transactionType === TransactionType.DEPOSIT ? 'Deposit' : 'Withdraw',
+      item?.transactionType === TransactionType.DEPOSIT ? 'Deposit' : 'Withdraw'
     )
     const transaction = { ...item }
-    transaction['subTypeKey'] = item?.transactionType === TransactionType.DEPOSIT ? 'Deposit' : 'Withdraw'
-    transaction['date'] = item?.createdDate
-    transaction['transId'] = item?.txnid
-    transaction['balance'] = item?.amount
-    transaction['txnType'] = item?.transactionType
-    transaction['status'] = transaction?.paymentStatus?.toUpperCase()
-    transaction['withdrawType'] = item?.processType
-    transaction['feeDeducted'] = item?.discountAppliedOnFeeAmount
+    transaction.subTypeKey = item?.transactionType === TransactionType.DEPOSIT ? 'Deposit' : 'Withdraw'
+    transaction.date = item?.createdDate
+    transaction.transId = item?.txnid
+    transaction.balance = item?.amount
+    transaction.txnType = item?.transactionType
+    transaction.status = transaction?.paymentStatus?.toUpperCase()
+    transaction.withdrawType = item?.processType
+    transaction.feeDeducted = item?.discountAppliedOnFeeAmount
 
     navigation.navigate('CashierTransactionDetails', {
       transaction,
@@ -209,7 +208,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
       status: transaction?.paymentStatus?.toUpperCase(),
       amount: transaction?.amount,
       onRevert: () => onClickRevert(item),
-      feeRefundTime: item?.feeRefundTime,
+      feeRefundTime: item?.feeRefundTime
     })
   }
 
@@ -241,9 +240,11 @@ export const SwipeDetailModal = ({ item, hide }) => {
   const transactionTimeout = standardTimeout(processedStandardDate, new Date())
 
   const nudgePaymentStatus = {
-    ...PaymentNudgeConfig[`${paymentStatus}_${transactionType}_${withdrawalType}`],
+    ...PaymentNudgeConfig[`${paymentStatus}_${transactionType}_${withdrawalType}`]
     // desc: PaymentNudgeConfig[paymentStatus]?.desc?.replace('__AMOUNT__', convertNumberToCommasKLC(pendingTransaction.amount)),
   }
+
+  const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
 
   const stopTimer = () => {
     clearInterval(timer.current)
@@ -298,7 +299,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
 
   const onCopyTransactionIdPress = () => {
     trackEventCleverTap(TRACK_EVENTS.REF_COPIED, store?.AuthStore, {
-      source: transactionType,
+      source: transactionType
     })
     if (copiedTimer.current) {
       clearTimeout(copiedTimer.current)
@@ -320,18 +321,20 @@ export const SwipeDetailModal = ({ item, hide }) => {
               <View style={styles.Header}>
                 <View style={styles.Nudge} />
               </View>
-              {isReverted ? (
-                <SVGS.WithdrawFeeRefundNew style={styles.RevertedIcon} />
-              ) : (
-                <CustomLottieView
-                  style={isSuccess ? styles.SuccessLottieView : styles.LottieView}
-                  source={
-                    isSuccess ? Lotties.CashierPaymentSuccess : isFailed ? Lotties.CashierPaymentFailed : Lotties.CashierPaymentPending
-                  }
-                  loop={true}
-                  autoPlay={true}
-                />
-              )}
+              {isReverted
+                ? (
+                  <SVGS.WithdrawFeeRefundNew style={styles.RevertedIcon} />
+                )
+                : (
+                  <CustomLottieView
+                    style={isSuccess ? styles.SuccessLottieView : styles.LottieView}
+                    source={
+                      isSuccess ? Lotties.CashierPaymentSuccess : isFailed ? Lotties.CashierPaymentFailed : Lotties.CashierPaymentPending
+                    }
+                    loop={true}
+                    autoPlay={true}
+                  />
+                )}
               <CustomFastText style={styles.PaymentStatusText}>
                 {transactionType === TransactionType.WITHDRAWALS &&
                 paymentStatus === PaymentStatus.REJECTED &&
@@ -340,62 +343,66 @@ export const SwipeDetailModal = ({ item, hide }) => {
                   : nudgePaymentStatus.title}
               </CustomFastText>
               <CustomFastText style={styles.PaymentDateText}>{transactionDateAndTime}</CustomFastText>
-              {transactionType === TransactionType.WITHDRAWALS && withdrawalType !== WithdrawalType.INSTANT && !isReverted ? (
-                <StatusStepper
-                  transactionTimeout={transactionTimeout}
-                  previousStatus={item?.previousStatus}
-                  paymentStatus={item?.paymentStatus}
-                  processedDate={item?.feeRefundTime}
-                />
-              ) : null}
+              {transactionType === TransactionType.WITHDRAWALS && withdrawalType !== WithdrawalType.INSTANT && !isReverted
+                ? (
+                  <StatusStepper
+                    transactionTimeout={transactionTimeout}
+                    previousStatus={item?.previousStatus}
+                    paymentStatus={item?.paymentStatus}
+                    processedDate={item?.feeRefundTime}
+                  />
+                )
+                : null}
               {(isPending && withdrawalType === WithdrawalType.INSTANT) ||
               (withdrawalType === WithdrawalType.NORMAL && isPending) ||
               (isPending && transactionType === TransactionType.DEPOSIT) ||
               isFailed ||
-              isReverted ? (
-                <View
-                  style={[
-                    styles.pendingMsgParentContainer,
-                    isFailed
-                      ? { backgroundColor: colors.palette.red213 }
-                      : isReverted
-                        ? { backgroundColor: colors.palette.green195 }
-                        : { backgroundColor: colors.palette.orange242 },
-                  ]}
-                >
-                  <View style={[styles.AlignStart, showTimerComponent ? styles.Width75 : styles.Width100]}>
-                    {showDepositTxnId && (
-                      <View style={styles.DepositIdContainer}>
-                        <CustomText style={styles.FailedTxnID}>Transaction ID: {item?.paymentGatewayTxnId}</CustomText>
-                        <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
-                          <SVGS.CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
-                          {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
-                        </CustomTouchableOpacity>
-                      </View>
-                    )}
-                    {showDepositTxnId && (
-                      <View style={styles.DashContainer}>
-                        {Array(40)
-                          .fill(0)
-                          .map((_, i) => (
-                            <View key={`dash-${i}`} style={styles.Dash} />
-                          ))}
-                      </View>
-                    )}
+              isReverted
+                ? (
+                  <View
+                    style={[
+                      styles.pendingMsgParentContainer,
+                      isFailed
+                        ? { backgroundColor: colors.palette.red213 }
+                        : isReverted
+                          ? { backgroundColor: colors.palette.green195 }
+                          : { backgroundColor: colors.palette.orange242 }
+                    ]}
+                  >
+                    <View style={[styles.AlignStart, showTimerComponent ? styles.Width75 : styles.Width100]}>
+                      {showDepositTxnId && (
+                        <View style={styles.DepositIdContainer}>
+                          <CustomText style={styles.FailedTxnID}>Transaction ID: {item?.paymentGatewayTxnId}</CustomText>
+                          <CustomTouchableOpacity activeOpacity={1} onPress={onCopyTransactionIdPress} style={styles.CopyButtonContainer}>
+                            <SVGS.CopyIcon color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+                            {isCopied && <CustomText style={styles.CopiedText}>{'COPIED '}</CustomText>}
+                          </CustomTouchableOpacity>
+                        </View>
+                      )}
+                      {showDepositTxnId && (
+                        <View style={styles.DashContainer}>
+                          {Array(40)
+                            .fill(0)
+                            .map((_, i) => (
+                              <View key={`dash-${i}`} style={styles.Dash} />
+                            ))}
+                        </View>
+                      )}
 
-                    <CustomText style={[styles.pendingMsgText, showTimerComponent ? styles.LeftAlignText : {}]}>
-                      {getInfoMessage()}
+                      <CustomText style={[styles.pendingMsgText, showTimerComponent ? styles.LeftAlignText : {}]}>
+                        {getInfoMessage()}
 
-                      {isReverted ? '\n' + transactionUpdatedDateAndTime : ''}
-                    </CustomText>
+                        {isReverted ? '\n' + transactionUpdatedDateAndTime : ''}
+                      </CustomText>
+                    </View>
+                    {showTimerComponent && (
+                      <CustomView style={styles.Timer}>
+                        <CustomText style={styles.TimerText}>{time}</CustomText>
+                      </CustomView>
+                    )}
                   </View>
-                  {showTimerComponent && (
-                    <CustomView style={styles.Timer}>
-                      <CustomText style={styles.TimerText}>{time}</CustomText>
-                    </CustomView>
-                  )}
-                </View>
-                  ) : null}
+                )
+                : null}
               <RenderAmountDetails
                 transaction={item}
                 isReverted={isReverted}
@@ -407,12 +414,12 @@ export const SwipeDetailModal = ({ item, hide }) => {
                 withdrawalType === WithdrawalType.NORMAL &&
                 paymentStatus === PaymentStatus.PENDING &&
                 !item.isFraud && (
-                  <View>
-                    <CustomTouchableOpacity onPress={() => navigateToDetail(item)} style={styles.ViewDetailContainer}>
-                      <CustomText style={styles.ViewDetailText}>View Details</CustomText>
-                      <Icon name={'more-arrow'} size={12} color={colors.palette.black80} />
-                    </CustomTouchableOpacity>
-                  </View>
+                <View>
+                  <CustomTouchableOpacity onPress={() => navigateToDetail(item)} style={styles.ViewDetailContainer}>
+                    <CustomText style={styles.ViewDetailText}>View Details</CustomText>
+                    <Icon name={'more-arrow'} size={12} color={colors.palette.black80} />
+                  </CustomTouchableOpacity>
+                </View>
               )}
             </View>
           </CustomScrollView>
@@ -436,6 +443,7 @@ export const SwipeDetailModal = ({ item, hide }) => {
                 onClickRevert(item)
               }}
               proceedText={'Yes'}
+              debounceDelay={paymentButtonsDebounce}
             />
           )}
         </View>

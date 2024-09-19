@@ -340,6 +340,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     textDecorationLine: 'underline'
   } as TextStyle,
+  PokerBreakOpacity: {
+    opacity: 0.4
+  },
+  PokerBreakBackgroundColor: {
+    backgroundColor: colors.palette.blue210,
+    borderColor: colors.palette.blue210
+  },
+  Opacity1: {
+    opacity: 1
+  },
 
   BirthdayCap: {
     width: 56,

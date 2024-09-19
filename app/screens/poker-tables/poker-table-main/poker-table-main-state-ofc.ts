@@ -43,6 +43,8 @@ export class GameState {
 
   isBuyInOpen = false
 
+  coinType = COIN_TYPE.CASH
+
   public setState(params: any) {
     if (params) {
       Object.keys(params).forEach((key) => {

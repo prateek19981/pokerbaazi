@@ -147,7 +147,8 @@ export const TourneyDetailsPresets = {
   9: { label: translate('tourney.buyChips'), backgroundColor: colors.palette.green0F },
   10: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5 },
   11: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F },
-  12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 }
+  12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 },
+  13: {label: translate('tourney.disabledUser'), backgroundColor: colors.palette.grayE9E}
 }
 
 export enum ESkillScorePlayerType {

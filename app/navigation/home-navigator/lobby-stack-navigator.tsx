@@ -10,6 +10,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
+import { PokerBreakModal } from '@components'
 import {
   ActiveTableBadge,
   AppBlockModal,
@@ -223,6 +224,7 @@ const AppModals = observer(() => {
                 <Screens.LobbyDrawer />
                 <UsernameUpdateModal />
                 <LeaderboardCongratulations />
+                <PokerBreakModal/>
               </>
             )
         )
@@ -488,9 +490,25 @@ export const LobbyStackNavigator = !Device.isFull
             getComponent={() => Screens.LockedAmountDetail}
             options={styles.mainScreenConfig}
           />
-          <LobbyStack.Screen name="ResponsibleGaming" getComponent={() => Screens.ResponsibleGaming} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DeclarationForm" getComponent={() => Screens.DeclarationForm} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen
+            name="ResponsibleGaming"
+            getComponent={() => Screens.ResponsibleGamingHome}
+            options={styles.mainScreenConfig}
+          />
+          <LobbyStack.Screen
+            name="DepositLimits"
+            getComponent={() => Screens.DepositLimits}
+            options={styles.mainScreenConfig}
+          />
+          <LobbyStack.Screen
+            name="PokerBreak"
+            getComponent={() => Screens.PokerBreak}
+            options={styles.mainScreenConfig}
+          />
+          <LobbyStack.Screen name="BaaziCare" getComponent={() => Screens.BaaziCare} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DeclarationForm" getComponent={() => Screens.DeclarationFormNew} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="SelfExclusion" getComponent={() => Screens.SelfExclusion} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="RgGameLimits" getComponent={() => Screens.RgGameLimits} options={styles.mainScreenConfig} />
           <LobbyStack.Screen
             name="CashierTdsCertificate"
             getComponent={() => Screens.CashierTdsCertificate}

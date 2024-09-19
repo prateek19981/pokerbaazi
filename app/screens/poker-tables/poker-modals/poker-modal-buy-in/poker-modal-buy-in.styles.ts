@@ -6,7 +6,6 @@ import { Device } from '@utils'
 const SLIDER_WIDTH = Device.screenWidth - 40
 
 export const styles = StyleSheet.create({
-
   AddCashProgressContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -14,7 +13,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 30,
     paddingRight: 30,
     borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   } as ViewStyle,
 
   BuyInHeaderContainer: {
@@ -24,7 +23,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 24,
     paddingHorizontal: 16,
     borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   } as ViewStyle,
 
   AddCashButton: {
@@ -33,7 +32,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     justifyContent: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingVertical: 8
   } as ViewStyle,
 
   AddCashButtonError: {
@@ -45,13 +44,13 @@ export const styles = StyleSheet.create({
     height: 25,
     width: 85,
     marginTop: 0,
-    marginLeft: 100,
+    marginLeft: 100
   } as ViewStyle,
 
   AutoButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginHorizontal: 35,
+    marginHorizontal: 35
   } as ViewStyle,
 
   AutoButton: {
@@ -61,48 +60,48 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   AutoButtonLabel: {
     fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    marginLeft: 7,
+    marginLeft: 7
   } as TextStyle,
 
   BorderColorActive: {
-    borderColor: colors.palette.blue06,
+    borderColor: colors.palette.blue06
   },
 
   BorderColorInActive: {
-    borderColor: colors.palette.black24,
+    borderColor: colors.palette.black24
   },
 
   BGActiveColor: {
-    backgroundColor: colors.palette.blue48,
+    backgroundColor: colors.palette.blue48
   },
 
   BGInActiveColor: {
-    backgroundColor: colors.palette.black24,
+    backgroundColor: colors.palette.black24
   },
 
   BalanceContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
 
   Balance: {
     color: colors.palette.white,
     textAlign: 'center',
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
 
   BalanceValue: {
     fontFamily: fonts.medium,
-    fontSize: 18,
+    fontSize: 18
   } as TextStyle,
 
   Message: {
@@ -111,7 +110,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     includeFontPadding: false,
-    marginVertical: 60,
+    marginVertical: 60
   } as TextStyle,
 
   BuyInLabelContainer: {
@@ -119,7 +118,7 @@ export const styles = StyleSheet.create({
     width: SLIDER_WIDTH - 30,
     marginBottom: 6,
     alignSelf: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   BuyInLabel: {
@@ -147,32 +146,32 @@ export const styles = StyleSheet.create({
 
   CheckBoxImage: {
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   CheckBoxActiveImage: {
     tintColor: colors.palette.blue,
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   BuyinErrorMessageContainer: {
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    marginHorizontal: 0,
+    marginHorizontal: 0
   },
 
   ShowView: {
-    display: 'flex',
+    display: 'flex'
   } as ViewStyle,
 
   HideView: {
-    display: 'none',
+    display: 'none'
   } as ViewStyle,
 
   ContentContainer: {
-    minHeight: 150,
+    minHeight: 150
   } as ViewStyle,
 
   ErrorBalanceContainer: {
@@ -182,7 +181,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 20,
     borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
+    borderBottomWidth: 1
   } as ViewStyle,
 
   Header: {
@@ -190,13 +189,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.modalHeaderBackgroundColor,
     height: 54,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   H40: {
     position: 'absolute',
     right: 32,
-    height: 36,
+    height: 36
   } as ViewStyle,
 
   ProgressNumber: {
@@ -215,43 +214,43 @@ export const styles = StyleSheet.create({
 
   WaitingListInfoContainer: {
     paddingVertical: 6,
-    marginTop: 4,
+    marginTop: 4
   } as ViewStyle,
 
   WaitingListInfo: {
     alignSelf: 'center',
     fontFamily: fonts.medium,
     fontSize: 13,
-    color: colors.palette.blueBED,
+    color: colors.palette.blueBED
   } as TextStyle,
 
   SliderStyle: {
-    width: SLIDER_WIDTH,
+    width: SLIDER_WIDTH
   } as ViewStyle,
 
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 12
   },
 
   Title: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 15,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   Chips: {
     height: 15,
-    width: 15,
+    width: 15
   },
 
   TitleContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 11,
+    marginTop: 11
   } as ViewStyle,
 
   ErrorButtonContainer: {
@@ -259,7 +258,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     marginVertical: 10,
-    marginHorizontal: 20,
+    marginHorizontal: 20
   },
 
   AddCashErrorButton: {
@@ -283,13 +282,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 20,
-    alignSelf: 'center',
+    alignSelf: 'center'
   },
 
   AddCashButtonText: {
     color: colors.palette.white,
     fontSize: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   },
 
   AddCashButtonContainer: {
@@ -303,17 +302,17 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'center',
     marginTop: 16,
-    marginBottom: 15,
+    marginBottom: 15
   } as ViewStyle,
 
   ShowBuyInButton: {
     opacity: 1,
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.palette.green04
   } as ViewStyle,
 
   HideBuyInButton: {
     opacity: 0.25,
-    backgroundColor: colors.palette.grey71,
+    backgroundColor: colors.palette.grey71
   } as ViewStyle,
 
   ErrorButton: {
@@ -324,7 +323,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.blue06,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BuyInButtonText: {
@@ -332,7 +331,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     textAlign: 'center',
-    includeFontPadding: false,
+    includeFontPadding: false
   } as TextStyle,
 
   BuyInInputContainer: {
@@ -342,12 +341,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     borderRadius: 10,
-    paddingLeft: 12,
+    paddingLeft: 12
   } as ViewStyle,
 
   EditIcon: {
     position: 'absolute',
-    left: 12,
+    left: 12
   },
 
   BuyInInput: {
@@ -381,15 +380,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.modalBackgroundColor,
     borderColor: colors.modalBorderColor,
     borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    borderTopRightRadius: 50
   } as ViewStyle,
 
   Container: {
-    height: 440,
+    height: 440
   } as ViewStyle,
 
   ModalContainer: {
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Modal: {
@@ -397,13 +396,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FS17: {
-    fontSize: 17,
+    fontSize: 17
   } as TextStyle,
 
   InfoIcon: {
     position: 'absolute',
     top: -22,
-    right: -2,
+    right: -2
   } as ViewStyle,
 
   LoaderContainer: {
@@ -425,7 +424,7 @@ export const styles = StyleSheet.create({
 
   Slider: {
     height: 60,
-    width: Device.screenWidth,
-  } as ViewStyle,
+    width: Device.screenWidth
+  } as ViewStyle
 
 })

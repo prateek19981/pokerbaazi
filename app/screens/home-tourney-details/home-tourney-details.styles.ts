@@ -8,18 +8,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // ------------ Header
 
   HeaderRight: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   TableRoundButton: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 24,
+    width: 24
   },
   IconWallet: {
     marginRight: 20,
-    marginLeft: 18,
+    marginLeft: 18
   },
   IconQuestion: {
     marginTop: -2
@@ -27,12 +27,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BlurModalButton: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   LargeIcon: {
     width: 24,
-    height: 24,
+    height: 24
   } as ImageStyle,
 
   TourneyDetailText: {
@@ -41,14 +41,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     marginHorizontal: 10,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   HeaderTitleText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   CenterComponent: {
@@ -56,14 +56,51 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   HeaderTitleTextSmall: {
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
+
+  PokerBreakContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+    position: 'absolute',
+    bottom: Device.verticalScale(60),
+    width: Device.horizontalScale(320),
+    borderRadius: 8,
+    padding: 15,
+    marginTop: 10,
+    backgroundColor: colors.palette.orange100
+  },
+  PokerBreakTagline: {
+    color: isDark ? colors.palette.white : colors.palette.black,
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+
+    marginLeft: 5
+  } as TextStyle,
+  GamePlayDisabledTagline: {
+    marginTop: 15,
+    color: isDark ? colors.palette.white : colors.palette.gray,
+    fontFamily: fonts.medium
+  } as TextStyle,
+  PokerBreakTime: {
+    color: isDark ? colors.palette.white : colors.palette.redF27,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    marginRight: 10
+  } as TextStyle,
+
+  FlexRow: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
 
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    paddingLeft: 4,
+    paddingLeft: 4
   } as TextStyle,
 
   DropDownContainer: {
@@ -71,31 +108,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
   DropDownContentContainer: {
     justifyContent: 'flex-start',
-    paddingVertical: 12,
+    paddingVertical: 12
   } as ViewStyle,
 
   // ----- main-content ------//
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   ModalStyle: {
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   TriangleTourneyDetailViewContainer: {
     position: 'absolute',
-    right: -9,
+    right: -9
   } as ViewStyle,
 
   DropDownParentTourneyDetailViewWithShadow: {
@@ -108,17 +145,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
 
   // -------- navigator --------//
 
   NavigatorContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   LinearGradientBG: {
@@ -126,42 +163,42 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: 62,
+    height: 62
   } as ViewStyle,
 
   InitialLayout: {
     width,
-    height: 100,
+    height: 100
   },
 
   TabBarStyle: {
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   },
 
   IndicatorStyle: {
     height: 3,
     width: 52,
     backgroundColor: colors.palette.blue04,
-    marginHorizontal: (width / 4 - 52) / 2,
+    marginHorizontal: (width / 4 - 52) / 2
   },
 
   LabelStyle: {
     fontSize: 10,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   NavigatorIconStyle: {
     height: 20,
     justifyContent: 'center',
-    alignItems: 'center',
-  },
+    alignItems: 'center'
+  }
 
 })

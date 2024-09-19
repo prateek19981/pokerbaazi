@@ -36,6 +36,7 @@ import { privateTableConfig } from './private-table-config'
 import { rafConfig } from './raf-config'
 import { raiseABugConfig } from './raise-a-bug-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
+import { rgConfig } from './rg-config'
 import { sessionConfig } from './session-config'
 import { snowfallConfig } from './snowfall-config'
 import { socialMediaConfig } from './social-media-config'
@@ -130,6 +131,7 @@ export const AppStaticConfigData = {
   rabbitCardsConfig,
   registerScreenConfig,
   responsibleGamingConfig,
+  rgConfig,
   satelliteDescriptionConfig,
   sessionConfig,
   sitAndGoConfig,
@@ -355,6 +357,7 @@ export const AppStaticConfigModel = types
     raiseABugConfig: types.frozen(AppStaticConfigData.raiseABugConfig),
     rafConfig: types.frozen(AppStaticConfigData.rafConfig),
     responsibleGamingConfig: types.frozen(AppStaticConfigData.responsibleGamingConfig),
+    rgConfig: types.frozen(AppStaticConfigData.rgConfig),
     satelliteDescriptionConfig: types.frozen(AppStaticConfigData.satelliteDescriptionConfig),
     sessionConfig: types.frozen(AppStaticConfigData.sessionConfig),
     sitAndGoConfig: types.frozen(AppStaticConfigData.sitAndGoConfig),

@@ -6,6 +6,7 @@ export const palette = {
   darkGrey: '#363636',
   grey81C: '#10181C',
   lighterGrey: '#CDD4DA',
+  orange100: '#FEF1E7',
   angry: '#dd3333',
   darkBlue: '#0f2772',
   transparent: 'transparent',
@@ -21,6 +22,7 @@ export const palette = {
   pinkEE: '#FFF1EE',
   pink252: 'rgb(252,239,240)',
   turquoiseBF: '#19C6BF',
+  backgroundBlue: '#0E1221',
   brownD01: '#4C2D01',
   brownC01: '#2F1C01',
   brownD4: '#D4604F',
@@ -1424,5 +1426,9 @@ export const palette = {
   lightBlueCE: '#107ECE',
   darkBlue67: '#093f67',
   blue4E: '#052F4E',
-  darkBlue82: '#115282'
+  darkBlue82: '#115282',
+  orangeFEF: '#FEF1E7',
+  blue121: '#121B38',
+  lightBlue200: '#252836',
+  navyblue100: '#1A1E2C'
 }

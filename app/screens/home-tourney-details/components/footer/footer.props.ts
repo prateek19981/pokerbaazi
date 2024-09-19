@@ -7,5 +7,6 @@ export interface FooterProps {
   isBonusChipsAllowed: boolean
   isBreak?: boolean
   buyIn?: number
+  isUserError?: boolean
   showMainSatelliteNudge?: boolean
 }

@@ -17,7 +17,8 @@ export const TransactionCtaModal = (props) => {
     onCancel,
     cancelText,
     onProceed,
-    proceedText
+    proceedText,
+    debounceDelay = 500
   } = props
 
   return (
@@ -38,7 +39,7 @@ export const TransactionCtaModal = (props) => {
           {!!cancelText && <CustomTouchableOpacity style={styles.InvoiceButton} onPress={onCancel}>
             <CustomText style={styles.InvoiceText}>{cancelText}</CustomText>
           </CustomTouchableOpacity>}
-          <CustomTouchableOpacity style={styles.RepeatButton} onPress={onProceed}>
+          <CustomTouchableOpacity style={styles.RepeatButton} onPress={onProceed} debounceDelay={debounceDelay}>
             <CustomText style={styles.RepeatText}>{proceedText}</CustomText>
           </CustomTouchableOpacity>
         </CustomView>

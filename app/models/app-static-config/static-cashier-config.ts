@@ -1,4 +1,6 @@
 export const cashierConfig = {
+  unsupportedCardTypes: ['AMERICAN-EXPRESS', 'DINERS-CLUB', 'DINERS'],
+  unsupportedCardMessage: 'We don’t accept AMEX and Diners Club. Please use a different card.',
   nudgeInitiatedDate: '2024-03-10 00:00:00',
   depositTimeout: 601000,
   bannedState: ['Andhra Pradesh', 'Assam', 'Gujarat', 'Odisha', 'Telangana'],
@@ -132,5 +134,6 @@ export const cashierConfig = {
   withdrawStatusPollingInterval: 2000,
   withdrawTimeout: 10000,
   withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
-  birthdayDepositCode: 'BIRTHDAY'
+  birthdayDepositCode: 'BIRTHDAY',
+  paymentButtonsDebounce: 1000
 }

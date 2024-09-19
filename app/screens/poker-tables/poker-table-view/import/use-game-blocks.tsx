@@ -112,14 +112,13 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
   const onPlayerImagePress = useCallback((seatId: number, lbRank = 0) => {
     if (!table.isTableClosed) {
       const gameState = table?.c?.gameState
-
       const seatInfo = gameState?.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
       Logger.info(`UseGameBlocks::onPlayerImagePress - userSeats: ${JSON.stringify({ seatId, userSeats: gameState?.userSeats, seatInfo})}`)
       if (!seatInfo) {
         if (!table.userSeated && !gameState?.isTourney) {
           Logger.info(`UseGameBlocks::onPlayerImagePress - Show Buy In, modalsBuyIn: ${modals?.buyIn?.current}`)
           trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, { bigBlind: gameState.gameBigBlind })
-          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, table.tableIndex, false)
         }
       } else {
         Logger.info(`UseGameBlocks::onPlayerImagePress - Show Player Details, modalsUserInfo: ${sharedComponents?.userInfo?.current}`)

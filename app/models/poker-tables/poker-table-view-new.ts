@@ -1068,6 +1068,11 @@ const pokerTableEventActions = (self) => ({
   },
 
   async joinSimilarTable() {
+    if (!self.c.gameState?.isPracticeGame && self.rootStore.AppStateStore.shouldShowRGModal()) {
+      const {smallBlind, bigBlind, miniGameTypeId} = self.room.roomProperties
+      self.rootStore?.AppStateStore.showRGModal(true, undefined, smallBlind, bigBlind, miniGameTypeId)
+      return { isSuccess: false }
+    }
     ErrorHandler.addBreadcrumb(`TableStore::joinSimilarTable - roomId: ${self.serverAddress}|${self.roomId}, isZoom: ${self.isZoom}`)
     if (self.isZoom) {
       if (self.userKickedOut) {

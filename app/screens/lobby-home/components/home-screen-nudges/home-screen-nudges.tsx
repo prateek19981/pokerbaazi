@@ -1,11 +1,11 @@
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useRef, useState } from 'react'
 
-import { CustomLinearGradient, PaymentNudge, ReanimatedCarouselRef, TinyCarouselReanimated } from '@components'
+import { CustomLinearGradient, PaymentNudge, PokerBreakNudge, ReanimatedCarouselRef, TinyCarouselReanimated, AccountBlockedNudge } from '@components'
 import { StoreRef, useStores } from '@models'
 import { parseBool } from '@utils'
 
-import { NUDGE_TYPES } from '@constants'
+import { NUDGE_TYPES, ACCOUNT_BLOCKED } from '@constants'
 import { colors } from '@theme'
 import NudgeStatusPolling from '../../../../components/cashier-payment-pending/nudge-status-polling'
 import { AppUpdateNudge } from './app-update-nudge'
@@ -28,15 +28,30 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
     txnNudgesFetched
 
   } = store.CashierStore
-  const [activeIndex, setActiveIndex] = useState<number>(0)
+  const userFirestoreData = store.AppStateStore.fsUserData
+
   const [nudgeList, setNudgeList] = useState<{ nudgeType: string; txnid?: string }[]>([])
 
   const { isMissionNudgeActive, isBirthdayTaskNudgeActive } = store.MissionsStore
   const { updateNudgeVisible, setUpdateNudgeVisible, showUpdateNudge } = store.AppUpdateStore
-
+  const {  pokerBreakStatus, pokerBreakEndTime, setRgStatus} = store.ResponsibleGamingStore.PokerBreakStore
+  const { isAccountBlocked } =  store.AppStateStore
   useEffect(() => {
     setUpdateNudgeVisible(parseBool(showUpdateNudge))
   }, [])
+
+  const sortList = (list) => {
+    const typeOrder = [NUDGE_TYPES.BLOCK, NUDGE_TYPES.POKER_BREAK, NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE, NUDGE_TYPES.TXN_NUDGE, NUDGE_TYPES.APP_UPDATE_NUDGE, NUDGE_TYPES.MISSION_NUDGE]
+    const sortedList = [...list]
+    sortedList.sort((item1, item2) =>
+      typeOrder.indexOf(item1.nudgeType) - typeOrder.indexOf(item2.nudgeType))
+    return sortedList
+
+  }
+
+  useEffect(() => {
+    store.ResponsibleGamingStore.PokerBreakStore.getFireStoreData()
+  }, [userFirestoreData])
 
   useEffect(() => {
     setNudgeList(prevNudgeList => {
@@ -71,6 +86,29 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
     })
 
   }, [isMissionNudgeActive])
+
+  useEffect(() => {
+
+    setNudgeList((prevNudgeList) => {
+      let homeNudge = [...prevNudgeList]
+      if (!isAccountBlocked) {
+        homeNudge = homeNudge.filter((item) => item.nudgeType !== NUDGE_TYPES.BLOCK)
+      }
+      if (!pokerBreakStatus || isAccountBlocked) {
+        homeNudge = homeNudge.filter((item) => item.nudgeType !== NUDGE_TYPES.POKER_BREAK)
+      }
+      if (isAccountBlocked ) {
+        if (homeNudge.findIndex((value) =>  value.nudgeType === NUDGE_TYPES.BLOCK) === -1) {
+          homeNudge.push({ nudgeType: NUDGE_TYPES.BLOCK })
+        }
+      } else if (pokerBreakStatus) {
+        if (homeNudge.findIndex((value) =>  value.nudgeType === NUDGE_TYPES.POKER_BREAK) === -1) {
+          homeNudge.push({ nudgeType: NUDGE_TYPES.POKER_BREAK })
+        }
+      }
+      return sortList(homeNudge)
+    })
+  }, [pokerBreakStatus, isAccountBlocked])
 
   useEffect(() => {
     setNudgeList(prevNudgeList => {
@@ -122,26 +160,13 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
   }
 
-  const sortList = (list: { nudgeType: string; txnid?: string }[]) => {
-    const typeOrder = [NUDGE_TYPES.TDS_DEDUCTION_PRE_NUDGE, NUDGE_TYPES.TXN_NUDGE, NUDGE_TYPES.APP_UPDATE_NUDGE, NUDGE_TYPES.BIRTHDAY_NUDGE, NUDGE_TYPES.MISSION_NUDGE]
-    const sortedList = [...list]
-    sortedList.sort((item1, item2) =>
-      typeOrder.indexOf(item1.nudgeType) - typeOrder.indexOf(item2.nudgeType))
-    return sortedList
-
-  }
-
-  useEffect(() => {
-    setActiveIndex(carouselRef?.current?.getCurrentIndex() ?? 0)
-  }, [carouselRef])
-
   const isAppMinimized = store.isAppMinimized
 
   return (
     <>
       <NudgeStatusPolling />
 
-      {nudgeList && nudgeList.length > 0 && tdsDeductionDetailsFetched && txnNudgesFetched && <CustomLinearGradient
+      {nudgeList && nudgeList.length > 0 && tdsDeductionDetailsFetched && (txnNudgesFetched || pokerBreakStatus || isAccountBlocked) && <CustomLinearGradient
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
         colors={[colors.palette.white00, colors.palette.white]}
@@ -173,6 +198,12 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
             } else if (item?.nudgeType === NUDGE_TYPES.BIRTHDAY_NUDGE){
               return (<BirthdayNudge onCloseNudge={onCloseNudge} />)
             }
+            else if (item?.nudgeType === NUDGE_TYPES.POKER_BREAK){
+              return (<PokerBreakNudge endTime={pokerBreakEndTime} timerEndHandler={(): void => { setRgStatus(false, '') } } screenId={'home'}/>)
+            }
+            else if (item?.nudgeType === NUDGE_TYPES.BLOCK){
+              return (<AccountBlockedNudge/>)
+            }
             return (<></>)
           }}
           autoplay={false}
@@ -182,7 +213,6 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
           loop={false}
           paginationDotActiveScale={1.2}
           paginationDotInactiveScale={0.9}
-          activeIndex={activeIndex}
         />
       </CustomLinearGradient>}
     </>
