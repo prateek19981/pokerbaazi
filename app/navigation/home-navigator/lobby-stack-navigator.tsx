@@ -67,7 +67,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
         <LobbyTabs.Screen
           key={tabItem.name}
           name="MyCareerTab"
-          getComponent={() => getScreen('GameCareer')}
+          component={Screens.LobbyGameProfile}
           options={{ ...getTabOptions(FooterTabsMain.Career, null), ...(tabItem.options || {}) }}
           listeners={mainTabBarListeners}
         />
@@ -445,7 +445,7 @@ export const LobbyStackNavigator = !Device.isFull
             options={styles.mainScreenConfig}
           />
           <LobbyStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyCareer" getComponent={() => getScreen('GameCareer')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DrawerMyCareer" getComponent={() => Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Leaderboards" getComponent={() => Screens.CashLeaderboardsHome} options={styles.mainScreenConfig} />
           <LobbyStack.Screen
             name="LeaderboardGameDashboard"
@@ -546,7 +546,7 @@ export const LobbyStackNavigator = !Device.isFull
             getComponent={() => Screens.OFPDrawerHandHistoryItemModal}
             options={styles.mainScreenConfig}
           />
-          <LobbyStack.Screen name="DrawerWinners" getComponent={() => getScreen('LobbyWinners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DrawerWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />
           <LobbyStack.Screen
             name="CashierPaymentStatus"
             getComponent={() => Screens.CashierPaymentStatus}
@@ -636,7 +636,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="RAFWithoutReferral" component={Screens.RAFWithoutReferral} options={styles.mainScreenConfig} />
           {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled
             ? (
-              <LobbyStack.Screen name="LobbyWinners" getComponent={() => getScreen('LobbyWinners')} options={styles.mainScreenConfig} />
+              <LobbyStack.Screen name="LobbyWinners" getComponent={() => Screens.LobbyWinners} options={styles.mainScreenConfig} />
             )
             : null}
 

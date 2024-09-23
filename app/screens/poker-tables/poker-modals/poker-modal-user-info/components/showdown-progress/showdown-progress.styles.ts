@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'space-evenly',
     height: 44,
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   ShowDownProgressContainer: {
@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     width: POPUP_WIDTH - 32,
     height: 40,
     justifyContent: 'space-between',
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   RowAlignedText: {
@@ -30,28 +30,28 @@ export const styles = StyleSheet.create({
   OrangeProgressBarText: {
     color: colors.palette.yellow42,
     fontSize: 11,
-    fontFamily: fonts.medium,
-    marginLeft: 4
+    fontFamily: fonts.regular,
+    marginLeft: 4,
   } as TextStyle,
 
   BlueProgressBarText: {
     color: colors.palette.blueE3,
     fontSize: 11,
-    fontFamily: fonts.medium,
-    marginLeft: 4
+    fontFamily: fonts.regular,
+    marginLeft: 4,
   } as TextStyle,
 
   OrangePercentageText: {
     color: colors.palette.yellow42,
     fontSize: 14,
     fontFamily: fonts.medium,
-    marginLeft: 6
+    marginLeft: 6,
   } as TextStyle,
 
   BluePercentageText: {
     color: colors.palette.blueE3,
     fontSize: 14,
     fontFamily: fonts.medium,
-    marginLeft: 6
-  } as TextStyle
+    marginLeft: 6,
+  } as TextStyle,
 })

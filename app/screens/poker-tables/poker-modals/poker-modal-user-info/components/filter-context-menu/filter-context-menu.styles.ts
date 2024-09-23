@@ -6,9 +6,9 @@ export const styles = StyleSheet.create({
     width: 120,
     height: 32,
     borderWidth: 1,
-    borderColor: colors.palette.black80,
-    backgroundColor: colors.palette.transparent,
-    borderRadius: 6,
+    borderColor: colors.palette.blue53,
+    backgroundColor: colors.palette.black13,
+    borderRadius: 8,
     alignItems: 'center',
     paddingHorizontal: 10,
     justifyContent: 'space-between',
@@ -23,6 +23,6 @@ export const styles = StyleSheet.create({
 
   ArrowStyle: {
     transform: [{ rotate: '-90deg' }],
-    marginLeft: 4
-  } as ViewStyle
+    marginLeft: 4,
+  } as ViewStyle,
 })

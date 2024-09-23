@@ -3,34 +3,26 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   PlayerStatsContainer: {
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2
+    color: colors.palette.grey9A,
   } as ViewStyle,
 
   TabContainer: {
     height: 38,
+    marginTop: 3,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     flexDirection: 'row',
-    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   TabLabelText: {
-    color: colors.palette.greyBDB,
-    fontFamily: fonts.medium,
-    fontSize: 12
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
   } as TextStyle,
-
-  TabLabelTextActive: {
-    color: colors.palette.white
-  } as TextStyle,
-
-  NewTag: {
-    marginLeft: 10
-  } as ViewStyle,
 
   TabLabelContainer: {
     alignItems: 'center',
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row'
+    justifyContent: 'center'
   } as ViewStyle,
 
   ActiveTabIndicator: {
@@ -40,6 +32,6 @@ export const styles = StyleSheet.create({
     width: 80,
     borderRadius: 4,
     backgroundColor: colors.palette.blueE7
-  } as ViewStyle
+  } as ViewStyle,
 
 })

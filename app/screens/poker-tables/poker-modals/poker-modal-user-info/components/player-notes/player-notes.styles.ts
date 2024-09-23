@@ -1,63 +1,65 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
 const NOTES_HEIGHT = 80
 
 export const styles = StyleSheet.create({
   NotesContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 16
   } as ViewStyle,
 
   NotesInput: {
     minHeight: NOTES_HEIGHT,
     maxHeight: NOTES_HEIGHT,
     height: NOTES_HEIGHT,
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
-    borderRadius: 12
+    backgroundColor: colors.palette.blue842,
+    borderRadius: 4,
+    margin: 5,
   } as ViewStyle,
 
   NotesPlaceholder: {
     color: colors.palette.white,
-    fontSize: 12,
+    fontSize: 14,
     minHeight: NOTES_HEIGHT,
-    fontFamily: fonts.medium,
-    marginHorizontal: 12,
-    marginVertical: 12
+    fontFamily: fonts.regular,
+    marginHorizontal: Device.horizontalScale(10),
+    marginVertical: Device.verticalScale(5),
   } as TextStyle,
 
   NotesPlaceholderEmpty: {
-    color: colors.palette.gre7A7
+    color: colors.palette.grey83,
   } as TextStyle,
 
   StaticText: {
-    marginTop: 12,
-    color: colors.palette.gre7A7,
-    fontSize: 10,
-    fontFamily: fonts.medium
+    color: colors.palette.grey9A,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    marginLeft: 16,
+    marginBottom: Device.horizontalScale(5),
   } as TextStyle,
 
   ColorContainer: {
-    marginTop: 12,
+    margin: 15,
+    height: 32,
     justifyContent: 'space-between',
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   NoColorImage: {
     height: 32,
-    width: 32
-  } as ImageStyle,
+    width: 32,
+  },
 
   ColorTag: {
     height: 32,
     width: 32,
     borderRadius: 16,
     justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
+    alignItems: 'center',
+  },
 
   ColorTickImage: {
     height: 32,
-    width: 32
-  } as ImageStyle
+    width: 32,
+  },
 })

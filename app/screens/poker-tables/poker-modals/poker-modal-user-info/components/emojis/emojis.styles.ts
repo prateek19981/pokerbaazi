@@ -14,35 +14,34 @@ const EMOJI_WIDTH_HEIGHT = (
 export const styles = StyleSheet.create({
 
   LottieContainer: {
-    backgroundColor: colors.sideDrawerBackgroundColorV2,
-    height: 260
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    height: 260,
   } as ViewStyle,
 
   LottieHeaderContainer: {
     flexDirection: 'row',
     width: '100%',
-    height: 50,
-    paddingHorizontal: 12
+    height: 44,
+    backgroundColor: colors.palette.black00,
+    marginBottom: 5,
   } as ViewStyle,
 
   LottieHeaderButton: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 8,
-    marginHorizontal: 4,
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
-    borderRadius: 8
+    marginVertical: 4,
+    marginHorizontal: 6,
   } as ViewStyle,
 
   SelectedLottieHeaderIconContainer: {
-    borderWidth: 1,
-    borderColor: colors.palette.blueF7
+    backgroundColor: colors.palette.black4E,
+    borderRadius: 6
   } as ViewStyle,
 
   LottieHeaderIcon: {
     height: '100%',
-    width: '100%'
+    width: '100%',
   } as ImageStyle,
 
   EmojiNewIcon: {
@@ -50,21 +49,21 @@ export const styles = StyleSheet.create({
     width: Device.horizontalScale(30),
     position: 'absolute',
     right: 0,
-    top: 0
+    top: 0,
   } as ImageStyle,
 
   LottieIcon: {
     height: EMOJI_WIDTH_HEIGHT,
-    width: EMOJI_WIDTH_HEIGHT
+    width: EMOJI_WIDTH_HEIGHT,
   } as ImageStyle,
 
   EmojiContainer: {
     alignItems: 'center',
-    width: '25%'
+    width: '25%',
   },
 
   EmojiColumnContainer: {
-    paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL
+    paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
   },
 
   EmptyEmojiContainer: {
@@ -74,18 +73,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignContent: 'center',
-    padding: 10
+    padding: 10,
   } as ViewStyle,
 
   EmojiListEmptyTextContainer: {
     position: 'absolute',
     zIndex: 9,
-    elevation: 9
+    elevation: 9,
   } as ViewStyle,
 
   ComingSoon: {
     color: colors.palette.white75,
     fontFamily: fonts.regular,
-    fontSize: 18
-  } as TextStyle
+    fontSize: 18,
+  } as TextStyle,
 })

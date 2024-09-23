@@ -5,31 +5,30 @@ import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
 export const styles = StyleSheet.create({
   StatisticContainer: {
     height: STATS_CONTAINER_HEIGHT,
-    paddingVertical: 10
+    paddingVertical: 10,
   } as ViewStyle,
 
   AOFStats: {
     flex: 1,
-    marginHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-around'
+    justifyContent: 'space-around',
   } as ViewStyle,
 
   StatContainer: {
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   StatsValueContainer: {
     marginBottom: 10,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   StatValue: {
     position: 'absolute',
-    fontSize: 16,
-    fontFamily: fonts.semibold,
+    fontSize: 18,
+    fontFamily: fonts.bold,
     color: colors.palette.white
   } as TextStyle,
 
@@ -37,12 +36,12 @@ export const styles = StyleSheet.create({
     width: 54,
     height: 54,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   ValueText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: colors.palette.grey9FA
-  } as TextStyle
+    color: colors.palette.grey9FA,
+  } as TextStyle,
 })

@@ -1,9 +1,9 @@
-import { ACTIVE_AVATAR } from '@constants'
 import { PokerTableType } from '@models'
-import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { colors } from '@theme'
+import { ACTIVE_AVATAR } from '@constants'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
-import { IPlayerNote } from './poker-modal-user-info.utils'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
 
 export interface PlayerInfoData {
   seatId: number
@@ -29,8 +29,12 @@ export interface PlayerInfoData {
   fantasyGroupId: number
   isZoom: boolean
   runMeterValue: number
-  skillScore: number
   lbRank: number
+}
+
+export interface NoteData {
+  activeColorIndex: number
+  note: string
 }
 
 export interface BadBeatSummaryData {
@@ -38,6 +42,15 @@ export interface BadBeatSummaryData {
   badBeatsGiven: number
   badBeatsReceived: number
   showdownHands: number
+}
+
+export interface InfoIconCustomData {
+  header?: string
+  message?: string
+}
+
+export interface PokerModalUserInfoProps {
+  componentsRef: SharedComponentsRef
 }
 
 export interface StatsFilterInterface {
@@ -88,10 +101,9 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   isZoom: false,
   runMeterValue: 1,
   lbRank: 0,
-  skillScore: -1
 }
 
-export const InitialNoteData: IPlayerNote = {
+export const InitialNoteData: NoteData = {
   activeColorIndex: 0,
   note: ''
 }
@@ -100,7 +112,7 @@ export const InitialBadBeatSummaryData: BadBeatSummaryData = {
   runMeterValue: 1,
   badBeatsGiven: 0,
   badBeatsReceived: 0,
-  showdownHands: 0
+  showdownHands: 0,
 }
 
 export const InitialStatsData: ShotsGameStatsInterface = {
@@ -118,7 +130,7 @@ export const InitialStatsData: ShotsGameStatsInterface = {
   vpip: 0,
   wsd: 0,
   wtsd: 0,
-  timestamp: 0
+  timestamp: 0,
 }
 
 export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
@@ -131,7 +143,78 @@ export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
   fantasyPercent: 0,
   refantasyPercent: 0,
   foulPercent: 0,
-  timestamp: 0
+  timestamp: 0,
+}
+
+export const InfoModalContentKeys = {
+  'VPIP': {
+    header: 'accountApi.voluntarilyPutInPotHeader',
+    description: 'accountApi.voluntarilyPutInPotMessages'
+  },
+  'PFR': {
+    header: 'accountApi.preFlopRaiseHeader',
+    description: 'accountApi.preFlopRaiseMessage'
+  },
+  '3-BET': {
+    header: 'accountApi.threeBetHeader',
+    description: 'accountApi.threeBetMessage'
+  },
+  'FOLD TO 3-BET': {
+    header: 'accountApi.foldToThreeBetHeader',
+    description: 'accountApi.foldToThreeBetMessage'
+  },
+  'C-BET': {
+    header: 'accountApi.cBetHeader',
+    description: 'accountApi.cBetMessage'
+  },
+  'FOLD TO C-BET': {
+    header: 'accountApi.foldTocBetHeader',
+    description: 'accountApi.foldTocBetMessage'
+  },
+  'STEAL': {
+    header: 'accountApi.stealHeader',
+    description: 'accountApi.stealMessage'
+  },
+  'CHECK/RAISE': {
+    header: 'accountApi.checkRaiseHeader',
+    description: 'accountApi.checkRaiseMessage'
+  },
+  'WSD': {
+    header: 'accountApi.wonShowdownHeader',
+    description: 'accountApi.wonShowdownMessage'
+  },
+  'WTSD': {
+    header: 'accountApi.wentToShowdownHeader',
+    description: 'accountApi.wentToShowdownMessage'
+  },
+  'ALL-IN': {
+    header: 'accountApi.allInStatsHeader',
+    description: 'accountApi.allInStatsMessage'
+  },
+  'ATS': {
+    header: 'accountApi.atsStatsHeader',
+    description: 'accountApi.atsStatsMessage'
+  },
+  'FOLD': {
+    header: 'accountApi.foldStatsHeader',
+    description: 'accountApi.foldStatsMessage'
+  },
+  'FTA': {
+    header: 'accountApi.ftaStatsHeader',
+    description: 'accountApi.ftaStatsMessage'
+  },
+  'BBCGIVEN': {
+    header: 'accountApi.bbcGivenHeader',
+    description: 'accountApi.bbcGivenMessage'
+  },
+  'BBCRECEIVED': {
+    header: 'accountApi.bbcReceivedHeader',
+    description: 'accountApi.bbcReceivedMessage'
+  },
+  'BBCSHOWDOWNHANDS': {
+    header: 'accountApi.bbcShowdownHandsHeader',
+    description: 'accountApi.bbcShowdownHandsMessage'
+  }
 }
 
 export const NoteColorTags = [
@@ -142,7 +225,7 @@ export const NoteColorTags = [
   colors.palette.pink87,
   colors.palette.blueBF,
   colors.palette.turquoiseBF,
-  colors.palette.green4F
+  colors.palette.green4F,
 ]
 
 export const ScreenId = 'PokerModal.UserInfo'

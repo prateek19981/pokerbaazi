@@ -1,12 +1,13 @@
-import { CircularProgress, CircularProgressRef, CustomFastText, CustomTouchableOpacity, onPressStatsInfo, StatKeysType } from '@components'
-import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface } from '@services'
-import { colors } from '@theme'
-import React, { memo, useCallback, useEffect, useRef } from 'react'
+import React, { memo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
-import { StatsFilterInterface } from '../../poker-modal-user-info.props'
+
+import { CircularProgress, CircularProgressRef, CustomFastText, CustomTouchableOpacity } from '@components'
+import { colors } from '@theme'
+import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field/info-field'
 import { StatsFilters } from '../stats-filters/stats-filters'
-import { styles } from './aof-stats.styles'
+import { StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { ShotsGameStatsInterface } from '@services'
 
 interface IAOFStat {
   id: number
@@ -15,19 +16,19 @@ interface IAOFStat {
   value: number
   color: string
   backgroundColor: string
-  itemKey: StatKeysType
 }
 
 const AOFStats: IAOFStat[] = [
-  { id: 0, title: 'All-In', key: 'allin', itemKey: StatKeysType.ALLIN, value: 0, color: colors.palette.green09, backgroundColor: colors.palette.black25 },
-  { id: 2, title: 'Fold', key: 'fold', itemKey: StatKeysType.FOLD, value: 0, color: colors.palette.redD5, backgroundColor: colors.palette.black25 },
-  { id: 1, title: 'ATS', key: 'ats', itemKey: StatKeysType.ATS, value: 0, color: colors.palette.yellow42, backgroundColor: colors.palette.black25 },
-  { id: 3, title: 'FTA', key: 'fta', itemKey: StatKeysType.FTA, value: 0, color: colors.palette.lightblue, backgroundColor: colors.palette.black25 }
+  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.green09, backgroundColor: colors.palette.black25 },
+  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.redD5, backgroundColor: colors.palette.black25 },
+  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.yellow42, backgroundColor: colors.palette.black25 },
+  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue, backgroundColor: colors.palette.black25 },
 ]
 
-export interface AofStatsProps {
+interface AofStatsProps {
+  onInfoIconPress: FunctionType
   statsData: ShotsGameStatsInterface
-  onPressShotsLogo: () => void
+  onPressShotsLogo: FunctionType
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
   selectedFilter: StatsFilterInterface
@@ -37,22 +38,23 @@ export interface AofStatsProps {
 interface ICircularAOFStatProps {
   stat: IAOFStat
   statsData: ShotsGameStatsInterface
+  onInfoIconPress: FunctionType
 }
 
 const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
 
-  const { stat, statsData } = props
+  const { stat, statsData, onInfoIconPress } = props
 
   const value = statsData ? statsData[stat.key] || 0 : 0
   const circularProgressRef = useRef<CircularProgressRef>(null)
 
   useEffect(() => {
     circularProgressRef.current?.animate(value, 0)
-  }, [statsData, value])
+  }, [statsData])
 
-  const onPress = useCallback(() => {
-    onPressStatsInfo(stat.itemKey, SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD)
-  }, [stat.itemKey])
+  const onPress = useRef(() => {
+    onInfoIconPress(stat.title)
+  }).current
 
   return (
     <CustomTouchableOpacity style={styles.StatContainer} onPress={onPress}>
@@ -60,7 +62,7 @@ const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
         <CircularProgress
           ref={circularProgressRef}
           size={34}
-          width={6}
+          width={5}
           value={value}
           initialValue={value}
           tintColor={stat.color}
@@ -76,13 +78,13 @@ const CircularAOFStat = memo((props: ICircularAOFStatProps) => {
 
 export const AofStats = memo((props: AofStatsProps) => {
 
-  const { onPressShotsLogo, statsData, gameStatsFilters, getGameStats, selectedFilter, setSelectedFilter } = props
+  const { onInfoIconPress, onPressShotsLogo, statsData, gameStatsFilters, getGameStats, selectedFilter, setSelectedFilter } = props
 
   return (
     <View style={styles.StatisticContainer}>
       <StatsFilters getGameStats={getGameStats} gameStatsFilters={gameStatsFilters} onPressShotsLogo={onPressShotsLogo} selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
       <View style={styles.AOFStats}>
-        {AOFStats.map((stat: IAOFStat) => <CircularAOFStat key={`aof-stat-${stat.key}`} stat={stat} statsData={statsData} />)}
+        {AOFStats.map(stat => <CircularAOFStat key={`aof-stat-${stat.key}`} stat={stat} statsData={statsData} onInfoIconPress={onInfoIconPress}/>)}
       </View>
     </View>
   )

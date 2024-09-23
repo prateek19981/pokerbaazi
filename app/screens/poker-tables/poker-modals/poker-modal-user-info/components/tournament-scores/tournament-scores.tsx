@@ -1,41 +1,31 @@
-import { getLbRankImage } from '@assets'
-import { DATE_FORMAT } from '@baazi-games/js-common-utils'
-import { CustomFastText, CustomImage, CustomImageSource, GenericErrorLottie } from '@components'
-import { TournamentScoreInterface } from '@services'
-import { convertNumberToCommasKLC, formatDate, images } from '@utils'
-import React, { FC, memo, useCallback } from 'react'
-import { FlatList, View } from 'react-native'
+import React, { memo, useCallback } from 'react'
 import { styles } from './tournament-scores.styles'
+import { FlatList, View } from 'react-native'
+import { CustomFastText, CustomImage, GenericErrorLottie } from '@components'
+import { TournamentScoreInterface } from '@models'
+import { convertNumberToCommasKLC, formatDate, images } from '@utils'
+import { getLbRankImage } from '../user-info/user-info'
 
 interface TournamentScoresProps {
   tournamentScores: TournamentScoreInterface[]
 }
 
-interface ITournamentData {
-  lbRankImage: CustomImageSource
-  showLbRank: boolean
-  isTicketPrize: boolean
-  prizeText: string | number
-  prizeImage: CustomImageSource
-  date: string
-}
-
-const getTournamentData = (tournament: TournamentScoreInterface): ITournamentData => {
-  const lbRankImage = getLbRankImage(tournament.rank)
+const getTournamentData = (tournament: TournamentScoreInterface) => {
+  const lbRankImage = getLbRankImage(tournament.rank || 0)
   const isTicketPrize = tournament.prizeCoinTypeId === 8
-  const date = formatDate(tournament.date, DATE_FORMAT.Do_MMM_YY)
+  const date = formatDate(tournament.date, 'Do MMM, YYYY')
 
   return {
     lbRankImage,
     showLbRank: [1, 2, 3].includes(tournament.rank || 0) && lbRankImage,
     isTicketPrize,
-    prizeText: isTicketPrize ? 'Ticket' : `₹${convertNumberToCommasKLC(tournament.prize || 0, true, false, true)}`,
+    prizeText: isTicketPrize ? 'Ticket' : convertNumberToCommasKLC(tournament.prize || 0, true, false, true),
     prizeImage: isTicketPrize ? images.image_satellite_icon : images.image_games_tournament_entry,
     date
   }
 }
 
-const ListEmptyComponent: FC = () => (
+const ListEmptyComponent = () => (
   <GenericErrorLottie
     detail={'No Scores Found'}
     lottieSource={images.image_no_chats}
@@ -57,10 +47,12 @@ export const TournamentScores = memo((props: TournamentScoresProps) => {
       <View style={styles.TournamentScoreContainer}>
         <View style={styles.TournamentRankContainer}>
           {showLbRank
-            ? <CustomImage source={lbRankImage} style={styles.TournamentRankImage}/>
-            : <CustomFastText style={styles.TournamentRankValueText}>{tournament.rank}</CustomFastText>
+            ? <CustomImage source={images[lbRankImage]} style={styles.TournamentRankImage}/>
+            : <>
+              <CustomFastText style={styles.TournamentRankValueText}>{tournament.rank}</CustomFastText>
+              <CustomFastText style={styles.TournamentRankLabelText}>Rank</CustomFastText>
+            </>
           }
-          <CustomFastText style={styles.TournamentRankLabelText}>Rank</CustomFastText>
         </View>
         <View style={styles.TournamentScoreNameDateContainer}>
           <CustomFastText style={styles.TournamentNameText} numberOfLines={1} ellipsizeMode={'tail'}>{tournament.tournamentName}</CustomFastText>

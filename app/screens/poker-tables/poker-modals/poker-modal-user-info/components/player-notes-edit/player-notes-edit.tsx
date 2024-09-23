@@ -1,15 +1,14 @@
+import React, { memo, useCallback, useRef, useState } from 'react'
+import { styles } from './player-notes-edit.styles'
+import { Pressable, TextInput, View } from 'react-native'
 import { CustomFastText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { delay } from '@utils'
-import React, { memo, useCallback, useRef, useState } from 'react'
-import { Pressable, TextInput, View } from 'react-native'
+import { EMPTY_NOTES_PLACEHOLDER, NoteData } from '../../poker-modal-user-info.props'
 import Animated, { FadeInDown } from 'react-native-reanimated'
-import { EMPTY_NOTES_PLACEHOLDER } from '../../poker-modal-user-info.props'
-import { IPlayerNote } from '../../poker-modal-user-info.utils'
-import { styles } from './player-notes-edit.styles'
+import { delay } from '@utils'
 
-export interface PlayerNotesEditProps {
-  noteData: IPlayerNote
+interface PlayerNotesEditProps {
+  noteData: NoteData
   onCancelPress: () => void
   onSavePress: (value: string) => void
   username: string
@@ -17,7 +16,13 @@ export interface PlayerNotesEditProps {
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
-  const { noteData, onCancelPress, onSavePress, username } = props
+
+  const {
+    noteData,
+    onCancelPress,
+    onSavePress,
+    username
+  } = props
 
   const noteTextRef = useRef<TextInput>(null)
   const [noteText, onChangeNoteText] = useState<string>(noteData.note)
@@ -47,10 +52,10 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
             maxLength={250}
             placeholder={EMPTY_NOTES_PLACEHOLDER}
             style={styles.Input}
-            placeholderTextColor={colors.palette.gre7A7}
+            placeholderTextColor={colors.palette.grey83}
             onChangeText={onChangeNoteText}
             value={noteText}
-            underlineColorAndroid={colors.palette.transparent}
+            underlineColorAndroid={null}
           />
         </View>
 

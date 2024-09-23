@@ -1,18 +1,18 @@
 import { FlatList } from '@utils'
 import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
-import React, { FC, memo, useEffect, useMemo, useRef, useState } from 'react'
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
-import { IEmojiPreset } from '../../../../../../assets/images/images-emojis.ts'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
+import { POPUP_WIDTH } from '../../../constants'
 import { View } from 'react-native'
 import { colors } from '@theme'
 
-export interface EmojisProps {
-  onEmojiPress: (emojiId: number) => void
+interface EmojisProps {
+  onEmojiPress: FunctionType
 }
 
-const EmojiListEmptyComponent: FC = () => (
+const EmojiListEmptyComponent = () => (
   <View style={styles.EmojiListEmptyTextContainer}>
     <CustomFastText style={styles.ComingSoon}>{'New Emoji\'s Coming Soon'}</CustomFastText>
   </View>
@@ -31,14 +31,12 @@ export const Emojis = memo((props: EmojisProps) => {
   const newTagList = store.AppStaticConfigStore.emojiConfig?.newTag
 
   const recentlyUsedEmojis = useMemo(() => {
-    let recentEmojis: IEmojiPreset[] = []
+    let recentEmojis = []
     UserInfoEmojiPreset.emojis
       .filter(emoji => emojiConfig?.sections[0]?.emojis?.includes(emoji.id))
       .forEach(emoji => {
         if (emojisUsed[`emojiId-${emoji.id}`] > 0) {
-          if (emoji) {
-            recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] || 0 })
-          }
+          recentEmojis.push({ ...emoji, count: emojisUsed[`emojiId-${emoji.id}`] || 0 })
         }
       })
     if (recentEmojis.length) {
@@ -87,6 +85,8 @@ export const Emojis = memo((props: EmojisProps) => {
 
   const emptyEmojiList = !emojis?.length ? UserInfoEmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
 
+  const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
+
   useEffect(() => {
     store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
   }, [selectedSectionId])
@@ -101,7 +101,7 @@ export const Emojis = memo((props: EmojisProps) => {
     )
   }).current
 
-  const LottieHeader: FC = () => (
+  const LottieHeader = () => (
     <View style={styles.LottieHeaderContainer}>
       {
         recentlyUsedEmojis.length
@@ -109,7 +109,8 @@ export const Emojis = memo((props: EmojisProps) => {
             <CustomTouchableOpacity
               style={[
                 styles.LottieHeaderButton,
-                RECENT_EMOJI_SECTION_KEY === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : {}
+                RECENT_EMOJI_SECTION_KEY === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
+                { width }
               ]}
               key={RECENT_EMOJI_SECTION_KEY}
               onPress={() => setSelectedSectionId(RECENT_EMOJI_SECTION_KEY)}
@@ -135,7 +136,8 @@ export const Emojis = memo((props: EmojisProps) => {
             <CustomTouchableOpacity
               style={[
                 styles.LottieHeaderButton,
-                sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : {}
+                sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
+                { width }
               ]}
               key={sectionKey}
               onPress={() => setSelectedSectionId(sectionKey)}
@@ -148,7 +150,7 @@ export const Emojis = memo((props: EmojisProps) => {
     </View>
   )
 
-  const LottieBody: FC = () => {
+  const LottieBody = () => {
     if (emojis?.length) {
       return (
         <FlatList

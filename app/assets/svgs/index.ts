@@ -174,10 +174,6 @@ import VISA from './VISA.svg'
 // https://web.pokerbaazicdn.com/generic/icons/MASTER.svg
 // https://web.pokerbaazicdn.com/generic/icons/RUPAY.svg
 
-import LocationFilledWhite from './location-filled-white.svg'
-import MobileFilledWhite from './mobile-filled-white.svg'
-import ClockFilledWhite from './clock-filled-white.svg'
-
 import BackgroundBlue from './background-blue.svg'
 
 export const SVGS = {
@@ -212,7 +208,6 @@ export const SVGS = {
   CbiIcon,
   CelebrationIcon,
   CheckedIcon,
-  ClockFilledWhite,
   CoinEnquiry,
   CoinIcon,
   CoinPlain,
@@ -271,12 +266,10 @@ export const SVGS = {
   KycShieldIcon,
   LakshmiVilasBankIcon,
   LobbyFilterIcon,
-  LocationFilledWhite,
   LockIcon,
   LockedBonusIcon,
   MAESTRO,
   MASTER,
-  MobileFilledWhite,
   Money,
   MyTransactionsIcon,
   NewTagIcon,

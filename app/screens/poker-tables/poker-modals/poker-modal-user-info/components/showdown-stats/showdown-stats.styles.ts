@@ -8,8 +8,8 @@ export const styles = StyleSheet.create({
   ShowDownProgressBackground: {
     width: PROGRESS_WIDTH,
     height: 8,
-    backgroundColor: colors.palette.grey744,
-    borderRadius: 100
+    backgroundColor: colors.palette.black,
+    borderRadius: 100,
   } as ViewStyle,
 
   OverlappedShowdownProgress: {
@@ -17,14 +17,14 @@ export const styles = StyleSheet.create({
     top: 1,
     height: 6,
     borderRadius: 100,
-    width: 0
+    width: 0,
   } as ViewStyle,
 
   WentToShowdownProgress: {
-    backgroundColor: colors.palette.yellow42
+    backgroundColor: colors.palette.yellow42,
   } as ViewStyle,
 
   WonAtShowdownProgress: {
-    backgroundColor: colors.palette.blueE3
-  } as ViewStyle
+    backgroundColor: colors.palette.blueE3,
+  } as ViewStyle,
 })

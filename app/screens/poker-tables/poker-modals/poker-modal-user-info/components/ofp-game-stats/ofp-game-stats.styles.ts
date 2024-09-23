@@ -1,26 +1,27 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
 import { colors, fonts } from '@theme'
-import { POPUP_WIDTH } from '../../../constants'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../../constants'
 
 const PADDING = 20
 export const PIE_SIZE = 100
+export const SHEET_HEIGHT = 450
 
 export const styles = StyleSheet.create({
   StatisticContainer: {
-    height: STATS_CONTAINER_HEIGHT
+    height: STATS_CONTAINER_HEIGHT,
   } as ViewStyle,
 
   StatsSingleItemsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   SeparatorRow: {
-    backgroundColor: colors.sideDrawerSeparatorColorV2,
+    backgroundColor: colors.palette.grey,
     marginHorizontal: PADDING * 2,
-    height: 0.5
+    height: 0.5,
   } as ViewStyle,
 
   SeparateStatView: {
@@ -34,15 +35,15 @@ export const styles = StyleSheet.create({
     width: '100%',
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 14,
-    fontFamily: fonts.semibold,
-    marginBottom: 4
+    fontSize: 15,
+    fontFamily: fonts.medium,
+    marginBottom: 4,
   } as TextStyle,
 
   Separator: {
-    backgroundColor: colors.sideDrawerSeparatorColorV2,
+    backgroundColor: colors.palette.grey,
     height: 19,
-    width: 0.5
+    width: 0.5,
   } as ViewStyle,
 
   StatsFantasyProgressBarContainer: {
@@ -51,33 +52,33 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-around',
     paddingVertical: 10,
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   PieContainer: {
     alignItems: 'center',
     justifyContent: 'space-around',
-    height: 100
+    height: 100,
   } as ViewStyle,
 
   VictoryPieContainer: {
     marginTop: 8,
     height: PIE_SIZE / 2,
-    width: PIE_SIZE
+    width: PIE_SIZE,
   } as ViewStyle,
 
   EnteringFantasyContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   EnteringFantasyText: {
-    color: colors.sideDrawerLabelColorV2,
-    fontSize: 12,
+    color: colors.palette.grey9A,
+    fontSize: 14,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    marginRight: 4
+    marginRight: 4,
   } as TextStyle,
 
   TotalHandsContainer: {
@@ -85,56 +86,69 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 8,
-    paddingHorizontal: PADDING
+    paddingHorizontal: PADDING,
   } as ViewStyle,
 
   TotalHandsLabel: {
-    color: colors.sideDrawerLabelColorV2,
-    fontSize: 12,
+    color: colors.palette.grey9A,
+    fontSize: 14,
     fontFamily: fonts.medium,
     textAlign: 'left',
-    marginLeft: 6
+    marginLeft: 6,
   } as TextStyle,
 
   TotalHandsTextValue: {
-    fontSize: 14,
-    fontFamily: fonts.semibold,
-    color: colors.palette.white
+    color: colors.palette.white,
   } as TextStyle,
 
   FantasyLabelContainer: {
     paddingLeft: 10,
     alignItems: 'flex-start',
     justifyContent: 'space-around',
-    height: 100
+    height: 100,
   } as ViewStyle,
 
   LabelTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 2
+    marginVertical: 2,
   } as ViewStyle,
 
   LabelColor: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    marginRight: 6
+    marginRight: 6,
   } as ViewStyle,
 
   LabelText: {
-    color: colors.sideDrawerLabelColorV2,
+    color: colors.palette.grey9A,
     textAlign: 'left',
+    fontSize: 14,
     width: 112,
     fontFamily: fonts.medium,
-    fontSize: 12
   } as TextStyle,
 
   LabelTextValue: {
     width: 42,
     textAlign: 'right',
     fontSize: 14,
-    fontFamily: fonts.semibold,
-    color: colors.palette.white
-  } as TextStyle
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  BottomSheetHandleIndicatorStyle: {
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  BottomSheetBackgroundStyle: {
+    backgroundColor: colors.modalHeaderBackgroundColorV2,
+    borderWidth: 1,
+    borderColor: colors.modalBorderColorV2,
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL,
+  } as ViewStyle
 })

@@ -1,82 +1,65 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 16
   } as ViewStyle,
 
   InfoDataRowWrapper: {
-    height: 54,
-    width: '100%',
+    height: '50%',
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start'
-  } as ViewStyle,
-
-  DataItemContainer: {
-    width: '50%',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    flexDirection: 'row',
-    borderColor: colors.palette.transparent
-  } as ViewStyle,
-
-  DataContainer: {
-    paddingLeft: 10,
-    alignItems: 'flex-start',
-    justifyContent: 'space-between'
-  } as ViewStyle,
-
-  StatsImageContainer: {
-    height: 32,
-    width: 32,
-    borderRadius: 8,
-    backgroundColor: colors.palette.grey744,
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
+  DataItemContainer: {
+    marginVertical: 12,
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  LeftBorder: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    backgroundColor: colors.palette.black45,
+    width: 1,
+    height: '80%',
+  } as ViewStyle,
+
+  TopBorder: {
+    position: 'absolute',
+    top: 0,
+    backgroundColor: colors.palette.black45,
+    height: 1,
+    width: 320,
+  } as ViewStyle,
+
   StatsImage: {
     height: 24,
-    width: 24
-  } as ImageStyle,
-
-  StatsImageWon: {
-    height: 20,
-    width: 20
-  } as ImageStyle,
+    width: 25,
+    marginBottom: 4
+  },
 
   PercentageText: {
-    textAlign: 'left',
+    width: '100%',
+    textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 14,
-    fontFamily: fonts.semibold
-  } as TextStyle,
-
-  PercentageTextITM: {
-    color: colors.palette.grey808
+    lineHeight: 18,
+    fontSize: 15,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   CategoryText: {
-    marginTop: 2,
-    color: colors.sideDrawerLabelColorV2,
-    fontSize: 10,
-    textAlign: 'left',
-    fontFamily: fonts.medium
+    color: colors.palette.grey9A,
+    lineHeight: 13,
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    marginRight: 2,
   } as TextStyle,
-
-  SkillTextContainer: {
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  ArrowStyle: {
-    position: 'absolute',
-    transform: [{ rotate: '180deg' }],
-    left: 64,
-    top: -1.5
-  } as ViewStyle
 })

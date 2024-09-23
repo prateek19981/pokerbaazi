@@ -1,25 +1,27 @@
-import React, { memo, useMemo } from 'react'
-import { View } from 'react-native'
-import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
-import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
-
-import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage, SkillScore } from '@components'
-import { Device, getSuperScript, images } from '@utils'
-import { ACTIVE_AVATAR, ESkillScorePlayerType } from '@constants'
-import { getAvatarIcon, getImage } from '@assets'
-import { colors } from '@theme'
-
-import { getAvatarRing } from '../../../../poker-table-view/blocks/block-player/components'
-import { PlayerInfoData } from '../../poker-modal-user-info.props'
+import React, { memo } from 'react'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { styles } from './user-info.styles'
+import { View } from 'react-native'
+import { getSuperScript, images } from '@utils'
+import { useStores } from '@models'
+import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { colors } from '@theme'
+import { getAvatarIcon, getImage } from '@assets'
+import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
+import { Device } from '@baazi-games/rn-utils-device'
+import { ACTIVE_AVATAR } from '@constants'
+import { PlayerInfoData } from '../../poker-modal-user-info.props'
 
 const VerifiedImage = images.image_blue_tick_verified
-const ContextMenuActionsKYC: Array<ContextMenuAction> = [{ title: 'KYC verified', systemIcon: 'checkmark.seal.fill' }]
+const ContextMenuActionsKYC: Array<ContextMenuAction> = [
+  { title: 'KYC verified', systemIcon: 'checkmark.seal.fill' }
+]
 
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
-const getRunMeterImage = (value: number): undefined | number => {
-  if (value <= -1) {
+const getRunMeterImage = (value: number) => {
+
+  if (value === -1) {
     return undefined
   }
 
@@ -39,15 +41,34 @@ const getRunMeterImage = (value: number): undefined | number => {
   }
 }
 
-export interface UserInfoProps {
-  onEditAvatar: () => void
-  onRunMeterPress: () => void
-  onSkillScorePress: () => void
+export const getLbRankImage = (lbRank = 0) => {
+  switch (lbRank) {
+    case 1:
+      return 'image_info_lb_rank_1'
+    case 2:
+      return 'image_info_lb_rank_2'
+    case 3:
+      return 'image_info_lb_rank_3'
+    default:
+      return null
+  }
+}
+
+interface UserInfoProps {
+  onEditAvatar: FunctionType
+  onRunMeterPress: FunctionType
   playerInfoModalData: PlayerInfoData
 }
 
 export const UserInfo = memo((props: UserInfoProps) => {
-  const { onEditAvatar, onRunMeterPress, onSkillScorePress, playerInfoModalData } = props
+
+  const store = useStores()
+
+  const {
+    onEditAvatar,
+    onRunMeterPress,
+    playerInfoModalData
+  } = props
 
   const {
     isOpponent = false,
@@ -58,27 +79,24 @@ export const UserInfo = memo((props: UserInfoProps) => {
     stakeInBB = '',
     device = '',
     avatarId = 0,
+    // runMeterValue = 1,
     activeAvatar = ACTIVE_AVATAR.INTERNAL,
     avatarExternalImage = '',
     runMeterValue = 1,
     lbRank = 0,
-    isOFC = false,
-    skillScore = -1,
-    isTourney
+    isOFC = false
   } = playerInfoModalData || {}
 
-  const runMeterImage = getRunMeterImage(runMeterValue)
-
   const displayUsername = username.substring(0, 15)
-  const lbRankImage = images[getAvatarRing(lbRank)]
+  const lbRankImage = getLbRankImage(lbRank)
   const showLbRank = !isOFC && [1, 2, 3].includes(lbRank) && lbRankImage
-  const rankText: string = showLbRank ? getSuperScript(lbRank) : ''
+  const rankText = showLbRank ? getSuperScript(lbRank) : ''
 
   const ContextMenuActionsLB: Array<ContextMenuAction> = showLbRank
-    ? [{ title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' }]
-    : []
-
-  const seatFrame = useMemo((): CustomImageSource => showLbRank ? lbRankImage : images.image_frame_avatar, [lbRankImage, showLbRank])
+    ? [
+      { title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' }
+    ]
+    : undefined
 
   return (
     <View style={styles.Container}>
@@ -88,21 +106,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
           activeOpacity={isOpponent ? 1 : 0.6}
           onPress={!isOpponent ? onEditAvatar : undefined}
         >
-          <IconAvatar
-            showRing={false}
-            icon={getAvatarIcon(avatarId)}
-            activeAvatar={activeAvatar}
-            avatarExternalImage={avatarExternalImage}
-            style={styles.PlayerIconStyle}
-          />
-          <ContextMenu
-            style={styles.AvatarRingContainer}
-            actions={ContextMenuActionsLB}
-            dropdownMenuMode={true}
-            previewBackgroundColor={colors.palette.transparent}
-          >
-            <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
-          </ContextMenu>
+          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} style={styles.PlayerIconStyle} />
           {!isOpponent
             ? (
               <View style={styles.EditAvatarContainer}>
@@ -110,21 +114,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
               </View>
             )
             : null}
-          {isTourney
-            ? (
-              <CustomTouchableOpacity style={styles.SkillScoreOuterContainer} onPress={onSkillScorePress}>
-                <SkillScore
-                  containerStyle={styles.SkillScoreContainerStyle}
-                  textContainerStyle={styles.SkillScoreTextContainer}
-                  textStyle={styles.SkillScoreText}
-                  skillScore={skillScore}
-                  playerType={ESkillScorePlayerType.GENERIC}
-                  isLoading={false}
-                />
-              </CustomTouchableOpacity>
-            )
-            : null
-          }
         </CustomTouchableOpacity>
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
@@ -133,9 +122,13 @@ export const UserInfo = memo((props: UserInfoProps) => {
               ? null
               : (
                 <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-                  {runMeterImage
+                  {runMeterValue > -1
                     ? (
-                      <ReanimatedCustomImage source={runMeterImage} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
+                      <ReanimatedCustomImage
+                        source={getRunMeterImage(runMeterValue)}
+                        style={styles.BadgeImage}
+                        entering={Device.isIOS ? FlipInXUp : ZoomIn}
+                      />
                     )
                     : (
                       <View style={styles.BadgeImage} />
@@ -146,6 +139,13 @@ export const UserInfo = memo((props: UserInfoProps) => {
               ? (
                 <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
                   <CustomImage source={VerifiedImage} style={styles.BadgeImage} />
+                </ContextMenu>
+              )
+              : null}
+            {showLbRank
+              ? (
+                <ContextMenu actions={ContextMenuActionsLB} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
+                  <CustomImage source={images[lbRankImage]} style={styles.BadgeImage} />
                 </ContextMenu>
               )
               : null}
