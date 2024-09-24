@@ -3,7 +3,7 @@ require Pod::Executable.execute_command('node', ['-p', 'require.resolve( "react-
 require_relative '../node_modules/react-native-permissions/scripts/setup'
 require_relative '../node_modules/expo/scripts/autolinking'
 
-platform :ios, 14.0
+platform :ios, 15.5
 prepare_react_native_project!
 
 linkage = ENV['USE_FRAMEWORKS']
@@ -100,7 +100,18 @@ target 'PokerBaazi' do
       target.build_configurations.each do |config|
         config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
       end
-
+      if target.name == 'BoringSSL-GRPC'
+        target.source_build_phase.files.each do |file|
+          if file.settings && file.settings['COMPILER_FLAGS']
+            flags = file.settings['COMPILER_FLAGS'].split
+            flags.reject! { |flag| flag == '-GCC_WARN_INHIBIT_ALL_WARNINGS' }
+            file.settings['COMPILER_FLAGS'] = flags.join(' ')
+          end
+        end
+      end
+      if target.name == 'HPWebKit'
+        `xcrun -sdk iphoneos bitcode_strip -r Pods/HPWebKit/Frameworks/HaptikWebKit/HPWebKit.xcframework/ios-arm64/HPWebKit.framework/HPWebKit -o Pods/HPWebKit/Frameworks/HaptikWebKit/HPWebKit.xcframework/ios-arm64/HPWebKit.framework/HPWebKit`
+      end
     end
   end
 end

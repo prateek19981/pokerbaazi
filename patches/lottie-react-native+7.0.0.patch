@@ -1,5 +1,5 @@
 diff --git a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
-index 18c5252..375b7db 100644
+index 07d58b2..6965cb6 100644
 --- a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
 +++ b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
 @@ -80,8 +80,9 @@ internal object LottieAnimationViewManagerImpl {
@@ -14,10 +14,10 @@ index 18c5252..375b7db 100644
                  if (startFrame > endFrame) {
                      view.setMinAndMaxFrame(endFrame, startFrame)
 diff --git a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
-index e4bfb4a..4f663cd 100644
+index effa27e..9c0b30f 100644
 --- a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
 +++ b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
-@@ -147,7 +147,7 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
+@@ -148,7 +148,7 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
 
              // resource needs to be loaded in release mode: https://github.com/facebook/react-native/issues/24963#issuecomment-532168307
              val resourceId = view.resources.getIdentifier(
@@ -27,10 +27,10 @@ index e4bfb4a..4f663cd 100644
                  view.context.packageName
              )
 diff --git a/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt b/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
-index af9771e..7543407 100644
+index 65d71eb..164e1f2 100644
 --- a/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
 +++ b/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
-@@ -106,8 +106,8 @@ class LottieAnimationViewManager :
+@@ -107,8 +107,8 @@ class LottieAnimationViewManager :
          delegate.receiveCommand(root, commandId, args)
      }
 
@@ -42,10 +42,10 @@ index af9771e..7543407 100644
 
      override fun reset(view: LottieAnimationView) {
 diff --git a/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt b/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
-index 00b3f93..c824977 100644
+index 3553556..940241e 100644
 --- a/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
 +++ b/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
-@@ -90,10 +90,12 @@ class LottieAnimationViewManager : SimpleViewManager<LottieAnimationView>() {
+@@ -91,10 +91,12 @@ class LottieAnimationViewManager : SimpleViewManager<LottieAnimationView>() {
          args: ReadableArray?
      ) {
          when (commandName) {
@@ -119,7 +119,7 @@ index 83beee3..2087dbf 100644
          return true
      }
 diff --git a/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift b/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
-index 38fd960..fed0de5 100644
+index 46dab74..c7e94e1 100644
 --- a/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
 +++ b/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
 @@ -166,9 +166,12 @@ class ContainerView: RCTView {
@@ -156,8 +156,17 @@ index c43a4e7..45e6dfb 100644
 
  @end
 
+diff --git a/node_modules/lottie-react-native/lib/typescript/specs/LottieAnimationViewNativeComponent.d.ts.map b/node_modules/lottie-react-native/lib/typescript/specs/LottieAnimationViewNativeComponent.d.ts.map
+index 03da951..f348394 100644
+--- a/node_modules/lottie-react-native/lib/typescript/specs/LottieAnimationViewNativeComponent.d.ts.map
++++ b/node_modules/lottie-react-native/lib/typescript/specs/LottieAnimationViewNativeComponent.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"LottieAnimationViewNativeComponent.d.ts","sourceRoot":"","sources":["../../../src/specs/LottieAnimationViewNativeComponent.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,oBAAoB,EACpB,KAAK,EACL,MAAM,EACN,KAAK,EACN,MAAM,2CAA2C,CAAC;AAGnD,OAAO,KAAK,EAAE,mBAAmB,EAAE,SAAS,EAAE,aAAa,EAAE,MAAM,cAAc,CAAC;AAElF,MAAM,MAAM,sBAAsB,GAAG,QAAQ,CAAC;IAC5C,WAAW,EAAE,OAAO,CAAC;CACtB,CAAC,CAAC;AAEH,MAAM,MAAM,qBAAqB,GAAG,QAAQ,CAAC;IAC3C,KAAK,EAAE,MAAM,CAAC;CACf,CAAC,CAAC;AAEH,KAAK,oBAAoB,GAAG,QAAQ,CAAC,EAAE,CAAC,CAAA;AAExC,KAAK,iBAAiB,GAAG,QAAQ,CAAC;IAChC,OAAO,EAAE,MAAM,CAAC;IAChB,KAAK,EAAE,mBAAmB,CAAC;CAC5B,CAAC,CAAC;AAEH,KAAK,mBAAmB,GAAG,QAAQ,CAAC;IAClC,OAAO,EAAE,MAAM,CAAC;IAChB,IAAI,EAAE,MAAM,CAAC;CACd,CAAC,CAAC;AAEH,KAAK,uBAAuB,GAAG,QAAQ,CAAC;IACtC,IAAI,EAAE,MAAM,CAAC;IACb,OAAO,EAAE,MAAM,CAAC;CACjB,CAAC,CAAC;AAEH,MAAM,WAAW,WAAY,SAAQ,SAAS;IAC5C,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,SAAS,CAAC,EAAE,MAAM,CAAC;IACnB,kBAAkB,CAAC,EAAE,MAAM,CAAC;IAC5B,iBAAiB,CAAC,EAAE,MAAM,CAAC;IAC3B,QAAQ,CAAC,EAAE,KAAK,CAAC;IACjB,KAAK,CAAC,EAAE,MAAM,CAAC;IACf,IAAI,CAAC,EAAE,OAAO,CAAC;IACf,QAAQ,CAAC,EAAE,OAAO,CAAC;IACnB,wCAAwC,CAAC,EAAE,OAAO,CAAC;IACnD,qBAAqB,CAAC,EAAE,OAAO,CAAA;IAC/B,2BAA2B,CAAC,EAAE,OAAO,CAAC;IACtC,gBAAgB,CAAC,EAAE,OAAO,CAAC;IAC3B,YAAY,CAAC,EAAE,aAAa,CAAC,iBAAiB,CAAC,CAAC;IAGhD,KAAK,CAAC,EAAE,QAAQ,CAAC;QAAE,KAAK,EAAE,OAAO,CAAA;KAAE,CAAC,CAAC;IACrC,kBAAkB,CAAC,EAAE,aAAa,CAAC,uBAAuB,CAAC,CAAC;IAC5D,cAAc,CAAC,EAAE,aAAa,CAAC,mBAAmB,CAAC,CAAC;IACpD,iBAAiB,CAAC,EAAE,oBAAoB,CACtC,sBAAsB,EACtB,mBAAmB,CACpB,CAAC;IACF,kBAAkB,CAAC,EAAE,oBAAoB,CACvC,qBAAqB,EACrB,oBAAoB,CACrB,CAAC;IACF,iBAAiB,CAAC,EAAE,oBAAoB,CACtC,oBAAoB,EACpB,mBAAmB,CACpB,CAAC;CACH;AAED,KAAK,6BAA6B,GAAG,aAAa,CAAC,WAAW,CAAC,CAAC;AAEhE,UAAU,cAAc;IACtB,IAAI,EAAE,CACJ,OAAO,EAAE,KAAK,CAAC,UAAU,CAAC,6BAA6B,CAAC,EACxD,UAAU,EAAE,KAAK,EACjB,QAAQ,EAAE,KAAK,KACZ,IAAI,CAAC;IACV,KAAK,EAAE,CAAC,OAAO,EAAE,KAAK,CAAC,UAAU,CAAC,6BAA6B,CAAC,KAAK,IAAI,CAAC;IAC1E,KAAK,EAAE,CAAC,OAAO,EAAE,KAAK,CAAC,UAAU,CAAC,6BAA6B,CAAC,KAAK,IAAI,CAAC;IAC1E,MAAM,EAAE,CAAC,OAAO,EAAE,KAAK,CAAC,UAAU,CAAC,6BAA6B,CAAC,KAAK,IAAI,CAAC;CAC5E;AAED,eAAO,MAAM,QAAQ,EAAE,cAErB,CAAC;wBAE0E,aAAa,CAAC,WAAW,CAAC;AAAvG,wBAAwG"}
+\ No newline at end of file
++{"version":3,"file":"LottieAnimationViewNativeComponent.d.ts","sourceRoot":"","sources":["../../../src/specs/LottieAnimationViewNativeComponent.ts"],"names":[],"mappings":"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"}
+\ No newline at end of file
 diff --git a/node_modules/lottie-react-native/src/LottieView/index.tsx b/node_modules/lottie-react-native/src/LottieView/index.tsx
-index bb64c8e..7a8a931 100644
+index 83dbe15..c791d78 100644
 --- a/node_modules/lottie-react-native/src/LottieView/index.tsx
 +++ b/node_modules/lottie-react-native/src/LottieView/index.tsx
 @@ -1,5 +1,5 @@
@@ -167,7 +176,7 @@ index bb64c8e..7a8a931 100644
 
  import { parsePossibleSources } from './utils';
 
-@@ -39,6 +39,8 @@ export class LottieView extends React.PureComponent<Props, {}> {
+@@ -40,6 +40,8 @@ export class LottieView extends React.PureComponent<Props, {}> {
      this.reset = this.reset.bind(this);
      this.pause = this.pause.bind(this);
      this.resume = this.resume.bind(this);
@@ -176,7 +185,7 @@ index bb64c8e..7a8a931 100644
      this.onAnimationFinish = this.onAnimationFinish.bind(this);
      this.captureRef = this.captureRef.bind(this);
 
-@@ -47,11 +49,26 @@ export class LottieView extends React.PureComponent<Props, {}> {
+@@ -48,11 +50,26 @@ export class LottieView extends React.PureComponent<Props, {}> {
      }
    }
 
@@ -204,7 +213,7 @@ index bb64c8e..7a8a931 100644
      );
    }
 
-@@ -90,7 +107,22 @@ export class LottieView extends React.PureComponent<Props, {}> {
+@@ -91,7 +108,22 @@ export class LottieView extends React.PureComponent<Props, {}> {
 
      this.lottieAnimationViewRef = ref;
      if (this.props.autoPlay === true) {
@@ -228,11 +237,191 @@ index bb64c8e..7a8a931 100644
      }
    }
 
+diff --git a/node_modules/lottie-react-native/src/LottieView/index.web.tsx b/node_modules/lottie-react-native/src/LottieView/index.web.tsx
+deleted file mode 100644
+index 74445cb..0000000
+--- a/node_modules/lottie-react-native/src/LottieView/index.web.tsx
++++ /dev/null
+@@ -1,174 +0,0 @@
+-import React, {
+-  forwardRef,
+-  useImperativeHandle,
+-  useRef,
+-  useCallback,
+-  useEffect,
+-} from "react";
+-import { parsePossibleSources } from "./utils";
+-import { LottieViewProps } from "lottie-react-native";
+-import {
+-  DotLottieCommonPlayer,
+-  DotLottiePlayer,
+-  PlayerEvents,
+-} from "@dotlottie/react-player";
+-
+-const LottieView = forwardRef(
+-  (
+-    {
+-      source,
+-      speed,
+-      loop,
+-      webStyle,
+-      autoPlay,
+-      hover,
+-      direction,
+-      progress,
+-      onAnimationFailure,
+-      onAnimationFinish,
+-      onAnimationLoop,
+-    }: LottieViewProps,
+-    ref: any
+-  ) => {
+-    const sources = parsePossibleSources(source);
+-    const lottieSource = sources?.sourceDotLottieURI || sources?.sourceName;
+-    const jsonSource = sources?.sourceURL || sources?.sourceJson;
+-
+-    const [isError, setIsError] = React.useState(false);
+-    const [isReady, setIsReady] = React.useState(false);
+-    const [key, setKey] = React.useState(0);
+-
+-    const playerRef = useRef<DotLottieCommonPlayer | null>(null);
+-    /**
+-     *  If an error occured reset the key when the source changes to force a re-render.
+-     */
+-    useEffect(() => {
+-      if (isError) {
+-        setKey((prevKey) => prevKey + 1);
+-        setIsError(false);
+-      }
+-    }, [source]);
+-
+-    if (progress != undefined && __DEV__) {
+-      console.warn("lottie-react-native: progress is not supported on web");
+-    }
+-
+-    const runAfterReady = useCallback(
+-      (fn: () => void) => {
+-        if (!isReady) {
+-          const container = playerRef.current?.container;
+-          const listener = () => {
+-            fn();
+-            container?.removeEventListener("is_ready", listener);
+-          };
+-          container?.addEventListener("is_ready", listener);
+-        } else {
+-          fn();
+-        }
+-      },
+-      [isReady]
+-    );
+-
+-    const handleEvent = useCallback(
+-      (event: PlayerEvents) => {
+-        switch (event) {
+-          case "ready":
+-            if (isReady) return;
+-            const container = playerRef.current?.container;
+-            setIsReady(true);
+-            container?.dispatchEvent(new Event("is_ready"));
+-            break;
+-          case "error":
+-            onAnimationFailure?.("error");
+-            setIsError(true);
+-            break;
+-
+-          case "complete":
+-            onAnimationFinish?.(false);
+-            //prevent reseting animation if not looping, for consistency with native
+-            autoPlay && !loop && playerRef.current?.stop();
+-            break;
+-
+-          case "stop":
+-          case "pause":
+-            onAnimationFinish?.(true);
+-            break;
+-
+-          //case "loop":
+-          case "loopComplete":
+-            onAnimationLoop?.();
+-            break;
+-        }
+-      },
+-      [isReady]
+-    );
+-
+-    useImperativeHandle(
+-      ref,
+-      () => {
+-        return {
+-          play: (s?: number, e?: number) => {
+-            const player = playerRef.current;
+-            if (!player) return;
+-            runAfterReady(() => {
+-              try {
+-                const bothDefined = s !== undefined && e !== undefined;
+-                const bothUndefined = s === undefined && e === undefined;
+-                const bothEqual = e === s;
+-                if (bothDefined) {
+-                  if (bothEqual) {
+-                    player.goToAndStop(e, true);
+-                    return;
+-                  }
+-                  player.playSegments([s, e], true);
+-                  return;
+-                }
+-                if (s !== undefined && e === undefined) {
+-                  player.goToAndPlay(s, true);
+-                }
+-                if (bothUndefined) {
+-                  player.play();
+-                }
+-              } catch (error) {
+-                console.error(error);
+-              }
+-            });
+-          },
+-          reset: () => {
+-            runAfterReady(() => {
+-              playerRef.current?.goToAndStop(0, false);
+-            });
+-          },
+-          pause: () => {
+-            runAfterReady(() => {
+-              playerRef.current?.pause();
+-            });
+-          },
+-          resume: () => {
+-            runAfterReady(() => {
+-              playerRef.current?.play();
+-            });
+-          },
+-        };
+-      },
+-      [isReady]
+-    );
+-
+-    return (
+-      <DotLottiePlayer
+-        key={key}
+-        ref={playerRef}
+-        src={(lottieSource || jsonSource) as string}
+-        onEvent={handleEvent}
+-        style={webStyle}
+-        autoplay={autoPlay}
+-        speed={speed}
+-        loop={loop}
+-        hover={hover}
+-        direction={direction}
+-      />
+-    );
+-  }
+-);
+-
+-export { LottieView };
 diff --git a/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts b/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
-index 3dc70d8..1ea0161 100644
+index e7dbced..1d17701 100644
 --- a/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
 +++ b/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
-@@ -75,14 +75,17 @@ interface NativeCommands {
+@@ -76,14 +76,17 @@ interface NativeCommands {
      viewRef: React.ElementRef<LottieViewNativeComponentType>,
      startFrame: Int32,
      endFrame: Int32,

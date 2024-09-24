@@ -14,10 +14,10 @@
 bold=$(tput bold)
 normal=$(tput sgr0)
 
-red=`tput setaf 1`
-green=`tput setaf 2`
-yellow=`tput setaf 3`
-blue=`tput setaf 4`
+#red=`tput setaf 1`
+green=$(tput setaf 2)
+#yellow=`tput setaf 3`
+blue=$(tput setaf 4)
 
 execCommand(){
   COMMAND=$1
@@ -30,7 +30,7 @@ echo "${bold}${green}"
 if [[ $1 == 'ios' ]]; then
 
 #  echo "Cleaning IOS"
-  cd ios
+  cd ios || exit
   #execCommand "pod deintegrate"
   #execCommand "repo remove trunk"
   #execCommand "pod cache clean --all"
