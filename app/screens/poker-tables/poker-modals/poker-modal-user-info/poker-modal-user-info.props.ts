@@ -100,7 +100,7 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   fantasyGroupId: 0,
   isZoom: false,
   runMeterValue: 1,
-  lbRank: 0,
+  lbRank: 0
 }
 
 export const InitialNoteData: NoteData = {
@@ -112,7 +112,7 @@ export const InitialBadBeatSummaryData: BadBeatSummaryData = {
   runMeterValue: 1,
   badBeatsGiven: 0,
   badBeatsReceived: 0,
-  showdownHands: 0,
+  showdownHands: 0
 }
 
 export const InitialStatsData: ShotsGameStatsInterface = {
@@ -130,7 +130,7 @@ export const InitialStatsData: ShotsGameStatsInterface = {
   vpip: 0,
   wsd: 0,
   wtsd: 0,
-  timestamp: 0,
+  timestamp: 0
 }
 
 export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
@@ -143,77 +143,77 @@ export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
   fantasyPercent: 0,
   refantasyPercent: 0,
   foulPercent: 0,
-  timestamp: 0,
+  timestamp: 0
 }
 
 export const InfoModalContentKeys = {
   'VPIP': {
-    header: 'accountApi.voluntarilyPutInPotHeader',
-    description: 'accountApi.voluntarilyPutInPotMessages'
+    header: 'pokerShots.cashVPIPHeader',
+    description: 'pokerShots.cashVPIPMessage'
   },
   'PFR': {
-    header: 'accountApi.preFlopRaiseHeader',
-    description: 'accountApi.preFlopRaiseMessage'
+    header: 'pokerShots.cashPFRHeader',
+    description: 'pokerShots.cashPFRMessage'
   },
   '3-BET': {
-    header: 'accountApi.threeBetHeader',
-    description: 'accountApi.threeBetMessage'
+    header: 'pokerShots.cashTBETHeader',
+    description: 'pokerShots.cashTBETMessage'
   },
   'FOLD TO 3-BET': {
-    header: 'accountApi.foldToThreeBetHeader',
-    description: 'accountApi.foldToThreeBetMessage'
+    header: 'pokerShots.cashFTTBETHeader',
+    description: 'pokerShots.cashFTTBETMessage'
   },
   'C-BET': {
-    header: 'accountApi.cBetHeader',
-    description: 'accountApi.cBetMessage'
+    header: 'pokerShots.cashCBETHeader',
+    description: 'pokerShots.cashCBETMessage'
   },
   'FOLD TO C-BET': {
-    header: 'accountApi.foldTocBetHeader',
-    description: 'accountApi.foldTocBetMessage'
+    header: 'pokerShots.cashFTCBETHeader',
+    description: 'pokerShots.cashFTCBETMessage'
   },
   'STEAL': {
-    header: 'accountApi.stealHeader',
-    description: 'accountApi.stealMessage'
+    header: 'pokerShots.cashSTEALHeader',
+    description: 'pokerShots.cashSTEALMessage'
   },
   'CHECK/RAISE': {
-    header: 'accountApi.checkRaiseHeader',
-    description: 'accountApi.checkRaiseMessage'
+    header: 'pokerShots.cashCRHeader',
+    description: 'pokerShots.cashCRMessage'
   },
   'WSD': {
-    header: 'accountApi.wonShowdownHeader',
-    description: 'accountApi.wonShowdownMessage'
+    header: 'pokerShots.cashWSDHeader',
+    description: 'pokerShots.cashWSDMessage'
   },
   'WTSD': {
-    header: 'accountApi.wentToShowdownHeader',
-    description: 'accountApi.wentToShowdownMessage'
+    header: 'pokerShots.cashWTSDHeader',
+    description: 'pokerShots.cashWTSDMessage'
   },
   'ALL-IN': {
-    header: 'accountApi.allInStatsHeader',
-    description: 'accountApi.allInStatsMessage'
+    header: 'pokerShots.aofALLINHeader',
+    description: 'pokerShots.aofALLINMessage'
   },
   'ATS': {
-    header: 'accountApi.atsStatsHeader',
-    description: 'accountApi.atsStatsMessage'
+    header: 'pokerShots.aofATSHeader',
+    description: 'pokerShots.aofATSMessage'
   },
   'FOLD': {
-    header: 'accountApi.foldStatsHeader',
-    description: 'accountApi.foldStatsMessage'
+    header: 'pokerShots.aofFOLDHeader',
+    description: 'pokerShots.aofFOLDMessage'
   },
   'FTA': {
-    header: 'accountApi.ftaStatsHeader',
-    description: 'accountApi.ftaStatsMessage'
+    header: 'pokerShots.aofFTAHeader',
+    description: 'pokerShots.aofFTAMessage'
   },
   'BBCGIVEN': {
-    header: 'accountApi.bbcGivenHeader',
-    description: 'accountApi.bbcGivenMessage'
+    header: 'pokerShots.bbcGivenHeader',
+    description: 'pokerShots.bbcGivenMessage'
   },
   'BBCRECEIVED': {
-    header: 'accountApi.bbcReceivedHeader',
-    description: 'accountApi.bbcReceivedMessage'
+    header: 'pokerShots.bbcReceivedHeader',
+    description: 'pokerShots.bbcReceivedMessage'
   },
   'BBCSHOWDOWNHANDS': {
-    header: 'accountApi.bbcShowdownHandsHeader',
-    description: 'accountApi.bbcShowdownHandsMessage'
+    header: 'pokerShots.bbcShowdownHandsHeader',
+    description: 'pokerShots.bbcShowdownHandsMessage'
   }
 }
 
@@ -225,7 +225,7 @@ export const NoteColorTags = [
   colors.palette.pink87,
   colors.palette.blueBF,
   colors.palette.turquoiseBF,
-  colors.palette.green4F,
+  colors.palette.green4F
 ]
 
 export const ScreenId = 'PokerModal.UserInfo'

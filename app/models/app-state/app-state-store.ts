@@ -1,4 +1,4 @@
-import { flow, ModelProperties, ModelActions, types } from 'mobx-state-tree'
+import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { CleverTap, ErrorHandler, Firestore, FirestoreUserDataType } from '@services'

@@ -19,32 +19,41 @@ const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$
 const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'
 const IPA_PROD_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104'
 
-process.env['VISUAL'] = 'nano'
-process.env['EDITOR'] = 'nano'
+process.env.VISUAL = 'nano'
+process.env.EDITOR = 'nano'
 
-const trimOutput = function (output) {
-  return output.replace(/^\s+|\s+$/g, '')
-}
+const trimOutput =  (output) => output.replace(/^\s+|\s+$/g, '')
 
-const refreshFile = function (file, json) {
-  return new Promise((resolve, reject) => {
+const refreshFile = (file, json) => (
+  new Promise((resolve, reject) => {
     fs.writeFile(file, JSON.stringify(json, null, '  ') + '\n', (err) => {
       if (err) {
         console.error(`Could not save ${file} file!`)
         reject(err)
       } else {
-        // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
+      // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
         resolve(true)
       }
     })
   })
-}
-const ignoreStdErrors = ['Everything up-to-date', 'new tag', 'Create pull request', 'Switched to branch', 'Already on']
+)
 
-const regex = new RegExp(ignoreStdErrors.reduce((acc, current) => `${acc}|${current}`, '').substr(1))
+const ignoreStdErrors = [
+  'Everything up-to-date',
+  'new tag',
+  'Create pull request',
+  'Switched to branch',
+  'Already on',
+  'Updated tag',
+  'forced update'
+]
 
-const execCommand = function (command) {
-  return new Promise((resolve, reject) => {
+const regex = new RegExp(ignoreStdErrors.join('|'))
+
+console.log(regex)
+
+const execCommand =  (command) => (
+  new Promise((resolve, reject) => {
     exec(command, (err, stdout, stderr) => {
       if (err) {
         console.error(`Error executing command: ${err.message}`)
@@ -63,26 +72,24 @@ const execCommand = function (command) {
       resolve(stdout)
     })
   })
-}
+)
 
-async function updateAndroidBuildVersionCode(newVersion) {
+const updateAndroidBuildVersionCode = async (newVersion) => {
   const versionCodeString = await execCommand(`grep -n "versionCode.toInteger()"  ${buildGradleFile}`)
   const currentVersionCode = +versionCodeString.split(':').reverse()[0]
-  await execCommand(
-    `sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`
-  )
+  await execCommand(`sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`)
 
   const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
   const currentVersionName = versionNameString.split(':').reverse()[0].trim()
   await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
 }
 
-function welcomeUser() {
+const welcomeUser = () => {
   console.log(chalk.green('DEPLOY POKER BAAZI MOBILE APP'))
   console.log('')
 }
 
-async function explainUser() {
+const explainUser = () => {
   console.log('')
   console.log('  1) Collect information about a new release (version and changes)')
   console.log('  2) Save release info: package.json, package-lock.json, history.json')
@@ -91,51 +98,47 @@ async function explainUser() {
   console.log('')
 }
 
-async function ensureFiles(files) {
-  return Promise.all(
-    Object.keys(files).map(
-      (fileName) =>
-        new Promise((resolve, reject) => {
-          const fileContents = files[fileName]
-          fs.access(fileName, fs.W_OK, (err) => {
-            if (err) {
-              if (err.code === 'ENOENT' && err.errno === -2) {
-                if (fileContents) {
-                  fs.writeFile(fileName, fileContents, (err) => {
-                    if (err) {
-                      console.error(`Could not create ${fileName} file!`)
-                      reject(err)
-                    } else {
-                      // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
-                      resolve(true)
-                    }
-                  })
-                } else {
-                  console.error(`Could not open ${fileName} file for write!`)
-                  reject(err)
-                }
+const ensureFiles = (files) => Promise.all(
+  Object.keys(files).map(
+    (fileName) =>
+      new Promise((resolve, reject) => {
+        const fileContents = files[fileName]
+        fs.access(fileName, fs.W_OK, (err) => {
+          if (err) {
+            if (err.code === 'ENOENT' && err.errno === -2) {
+              if (fileContents) {
+                fs.writeFile(fileName, fileContents, (error) => {
+                  if (error) {
+                    console.error(`Could not create ${fileName} file!`)
+                    reject(error)
+                  } else {
+                    // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
+                    resolve(true)
+                  }
+                })
+              } else {
+                console.error(`Could not open ${fileName} file for write!`)
+                reject(err)
               }
-            } else {
-              // console.log(`Checking ${path.basename(fileName).underline} file write access -`, 'OK'.bold.green);
-              resolve(true)
             }
-          })
+          } else {
+            // console.log(`Checking ${path.basename(fileName).underline} file write access -`, 'OK'.bold.green);
+            resolve(true)
+          }
         })
-    )
+      })
   )
-}
+)
 
 const config = {}
 
-async function enquireUser() {
+const enquireUser = async () => {
   const currentBranch = trimOutput(await execCommand('git branch --show-current'))
 
   const packageJson = JSON.parse(fs.readFileSync(packageFile))
   const historyJson = JSON.parse(fs.readFileSync(historyFile))
 
-
   const isRelease = currentBranch.includes('master')
-
 
   config.type = await inquirer.select({
     message: 'Who is this deployment intended for?',
@@ -182,8 +185,8 @@ async function enquireUser() {
     config.showUpdateNudge = await inquirer.input({
       message: 'Do you want to show the nudge to the user?',
       choices: [
-        { value: true, name: 'Yes - Users will see nudge install this update'},
-        { value: false, name: 'No - Users will not see nudge install this update'}
+        { value: true, name: 'Yes - Users will see nudge install this update' },
+        { value: false, name: 'No - Users will not see nudge install this update' }
       ]
     })
   }
@@ -192,31 +195,37 @@ async function enquireUser() {
     message: 'Would you like to force this update?',
     choices: [
       // { value: true, name: 'Yes - Users will be forced to install this update'},
-      { value: false, name: 'No - Users will have an option to ignore this update'}
+      { value: false, name: 'No - Users will have an option to ignore this update' }
     ]
   })
 
-  config.changes = (await inquirer.editor({
-    type: 'editor',
-    name: 'changes',
-    message: 'What are the changes introduced by this update?\n\n',
-    default: () => {
-      return 'Performance improvements & bug fixes'
-    }
-  })).trim().split('\n').map((line) => line.trim())
+  config.changes = (
+    await inquirer.editor({
+      type: 'editor',
+      name: 'changes',
+      message: 'What are the changes introduced by this update?\n\n',
+      default: () => 'Performance improvements & bug fixes'
+    })
+  )
+    .trim()
+    .split('\n')
+    .map((line) => line.trim())
 
-  config.confirm = ['yes','y'].includes((await inquirer.input({
-    message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start deployment! Confirm?',
-    default: () => {
-      config.changes.forEach((line) => console.log(chalk.green('  #'), line))
-      return false
-    }
-  })).toLowerCase())
+  config.confirm = ['yes', 'y'].includes(
+    (
+      await inquirer.input({
+        message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start deployment! Confirm?',
+        default: () => {
+          config.changes.forEach((line) => console.log(chalk.green('  #'), line))
+          return false
+        }
+      })
+    ).toLowerCase()
+  )
   console.log('')
 }
 
-async function saveChanges() {
-
+const  saveChanges =  async () => {
   if (config.confirm) {
     const time = new Date().toISOString()
     const packageFileJson = JSON.parse(fs.readFileSync(packageFile))
@@ -228,7 +237,8 @@ async function saveChanges() {
     const isHard = config.mode === 'hard'
     const deployBoth = config.mode === 'both'
 
-    const deployedVersion = config.version + '+' + (config.type + '.') + (deployBoth ? 'soft' : config.mode) + (config.force ? '.force' : '')
+    const deployedVersion =
+      config.version + '+' + (config.type + '.') + (deployBoth ? 'soft' : config.mode) + (config.force ? '.force' : '')
 
     packageFileJson.version = deployedVersion
     packageLockJson.version = deployedVersion
@@ -247,8 +257,8 @@ async function saveChanges() {
     }
 
     const APK_URL = isRelease ? APK_RELEASE_URL : APK_STAGING_URL
-    update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
-    update['apk_url'] = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
+    update.ipa_url = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
+    update.apk_url = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
     if (isRelease) await updateAndroidBuildVersionCode(config.version)
 
@@ -269,7 +279,7 @@ async function saveChanges() {
       await execCommand(`git tag -f -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
       await execCommand(`git push -f origin ${deployedVersion}`)
     }
-    await execCommand(`git push --no-verify`)
+    await execCommand('git push --no-verify')
     process.stdout.write('' + chalk.bold.green('Done!'))
     process.stdout.write('\n\n')
 
@@ -287,7 +297,7 @@ ensureFiles({
   [buildGradleFile]: null
 })
   .then(async () => {
-    await explainUser()
+    explainUser()
     await enquireUser()
     await saveChanges()
     process.exit(0)

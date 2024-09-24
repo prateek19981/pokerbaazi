@@ -12,7 +12,7 @@ import { Types } from './app/types/index.mjs'
 
 export default [
   {
-    files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}']
+    files: ['**/*.{js,mjs,ts,tsx}']
   },
   {
     ignores: ['ios/*', 'android/*', 'node_modules/*', '**/*.yml']
@@ -48,7 +48,7 @@ export default [
       '@typescript-eslint/ban-ts-ignore': 'off',
       '@typescript-eslint/ban-tslint-comment': 'error',
       '@typescript-eslint/default-param-last': 'error',
-      '@typescript-eslint/explicit-function-return-type': 'warn',
+      '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-member-accessibility': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
@@ -106,6 +106,13 @@ export default [
       'stylistic/indent': ['error', 2],
       'stylistic/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
       'stylistic/type-annotation-spacing': 'error'
+    }
+  },
+  {
+    // enable the rule specifically for TypeScript files
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/explicit-function-return-type': 'warn'
     }
   }
 ]
