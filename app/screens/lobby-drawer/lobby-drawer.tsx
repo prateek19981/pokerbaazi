@@ -157,6 +157,12 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
+            <CustomTouchableOpacity testID="lobby-drawer-hand-history" style={styles.Button} onPress={onHandHistoryPress}>
+              <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
+              <CustomText style={styles.MenuItemText}>Game History</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-bad-beat-counter'}
               style={styles.Button}
@@ -281,12 +287,6 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             >
               <IconFooter icon={'footer-winners'} active={isDark} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
-            </CustomTouchableOpacity>
-          )}
-          {Device.isFull && (
-            <CustomTouchableOpacity testID="lobby-drawer-hand-history" style={styles.Button} onPress={onHandHistoryPress}>
-              <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
-              <CustomText style={styles.MenuItemText}>Hand History</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isSchool && (

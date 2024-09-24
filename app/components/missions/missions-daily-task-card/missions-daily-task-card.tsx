@@ -42,7 +42,7 @@ export interface Mission {
   tournamentTypeId: number
   stakesDetails: {
     bigBlinds: Array<string>
-  },
+  }
   minBuyInAmount?: number
 }
 
@@ -68,7 +68,7 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
     stakesDetails
   } = mission || {}
   const missionType = taskType === MISSIONS_TASK_TYPES.GAME ? gameType : taskType
-  const uptoText = taskType === MISSIONS_TASK_TYPES.DEPOSIT && rewardType === MISSIONS_REWARD_TYPES.RCC ? ' Upto' : ''
+  const uptoText = taskType === MISSIONS_TASK_TYPES.DEPOSIT ? ' Upto' : ''
   const missionsTaskConfig = getMissionsTaskConfig(missionType) || {}
   const missionsRewardText = getMissionsRewardText(rewardType) + uptoText || ''
   const hideActionButton = !(missionsTaskConfig)
