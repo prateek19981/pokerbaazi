@@ -28,8 +28,7 @@ export const styles = StyleSheet.create({
   AvatarFrame: {
     position: 'absolute',
     width: '100%',
-    height: '100%',
-    top: -2
+    height: '100%'
   } as ImageStyle,
 
   DotContainer: {

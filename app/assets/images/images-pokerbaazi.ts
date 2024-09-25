@@ -311,7 +311,10 @@ export const AllImages = [
   'money_bag_green_icon_24px',
   'money_coins_green_yellow_icon_24px',
   'table_green_icon_24px',
-  'trophy_yellow_icon_24px'
+  'trophy_yellow_icon_24px',
+
+  // avatars
+  'avatar_ring'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -610,6 +613,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'money_coins_green_yellow_icon_24px': return getSource(require('./icons/money-coins-green-yellow-icon-24px.webp'))
     case 'table_green_icon_24px': return getSource(require('./icons/table-green-icon-24px.webp'))
     case 'trophy_yellow_icon_24px': return getSource(require('./icons/trophy-yellow-icon-24px.webp'))
+
+    // avatars
+    case 'avatar_ring': return getSource(require('./avatars/avatar-ring.webp'))
 
     default: return null
   }

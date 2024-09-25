@@ -1,6 +1,6 @@
-import { AvatarImageType, getAvatarImage } from '@assets'
+import { AvatarImageType, getAvatarImage, getImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
-import { images, Logger } from '@utils'
+import { Logger } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, StyleProp, View, ViewStyle } from 'react-native'
@@ -60,7 +60,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
 
   useEffect(() => {
     let iconSource: CustomImageSource
-    if (isActiveAvatarExternal && avatarExternalImage !== '') {
+    if (isActiveAvatarExternal && avatarExternalImage) {
       iconSource = { uri: avatarExternalImage }
     } else {
       iconSource = getAvatarImage(icon)
@@ -82,7 +82,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
           />
         )
         : null}
-      {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} resizeMode={'contain'} /> : null}
+      {showRing ? <CustomImage source={getImage('avatar_ring')} style={styles.AvatarFrame} resizeMode={'contain'} /> : null}
     </View>
   )
 })
