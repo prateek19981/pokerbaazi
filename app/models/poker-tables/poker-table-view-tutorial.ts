@@ -7,6 +7,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { AppLanguage } from '../app-state'
+import { CurrentTheme } from './poker-table-view-new'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -916,10 +917,13 @@ const pokerTableViews = (self) => ({
     return self.showScreenBlocker
   },
 
-  get currentTheme() {
+  get currentTheme(): CurrentTheme {
+    const { backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
     return {
       backgroundType: 'tutorialBackground1',
-      deskType: 'tutorialDesk1'
+      deskType: 'tutorialDesk1',
+      backCardType,
+      frontCardType
     }
   },
 

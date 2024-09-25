@@ -1205,6 +1205,13 @@ export type TableLbConfigType = {
   ceilCoins: boolean
 }
 
+export interface CurrentTheme {
+  backgroundType: string
+  deskType: string
+  frontCardType: string
+  backCardType: string
+}
+
 const pokerTableViews = (self) => ({
   get tableIndex(): number {
     return self.rootStore.PokerTables?.openTables?.findIndex((table: { roomId: string }) => table.roomId === self.roomId)
@@ -1226,23 +1233,24 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
-  get currentTheme(): { backgroundType: string; deskType: string } {
-    if (self.isZoom) {
-      return {
-        backgroundType: 'tourneyBackgroundZoom',
-        deskType: 'tourneyDeskZoom'
-      }
-    } else if (self.isTableAllInFold) {
-      return {
-        backgroundType: 'tourneyBackgroundAof',
-        deskType: 'tourneyDeskAof'
-      }
-    } else {
-      const currentTheme = self.rootStore.PokerTables.pokerTableSettings.currentTheme
-      const { backgroundType } = currentTheme
-      const deskType = backgroundType
-      return { deskType, backgroundType }
+  get currentTheme(): CurrentTheme {
+    const { backCardType, backgroundType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+    const themeResult: CurrentTheme = {
+      backCardType,
+      backgroundType,
+      frontCardType,
+      deskType: backgroundType
     }
+
+    if (self.isZoom) {
+      themeResult.backgroundType = 'tourneyBackgroundZoom'
+      themeResult.deskType = 'tourneyDeskZoom'
+    } else if (self.isTableAllInFold) {
+      themeResult.backgroundType = 'tourneyBackgroundAof'
+      themeResult.deskType = 'tourneyDeskAof'
+    }
+
+    return themeResult
   },
 
   get isCannotConnect(): boolean {

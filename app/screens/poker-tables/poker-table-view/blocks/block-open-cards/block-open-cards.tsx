@@ -29,7 +29,6 @@ export interface BlockOpenCardsRef {
 }
 
 export interface BlockOpenCardsProps {
-  ref: Ref<BlockOpenCardsRef>
   blocksNotInitialized: SharedValue<boolean>
   secondBoardSize?: BlockCardSize
 }
@@ -44,9 +43,7 @@ interface BlockOpenCardsInternalCard extends BlockCardRef {
   type: CardOpenAnimationType
 }
 
-export const BlockOpenCards = forwardRef((
-  props: BlockOpenCardsProps,
-  ref: Ref<BlockOpenCardsRef>) => {
+export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<BlockOpenCardsRef>) => {
 
   const animQueue = useRef(new AsyncQueue()).current
 

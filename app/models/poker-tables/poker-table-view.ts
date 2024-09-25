@@ -10,6 +10,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { StatsUsersInterface } from './index'
+import { CurrentTheme } from './poker-table-view-new'
 
 const pokerTableProps = {
   id: types.identifier,
@@ -475,11 +476,9 @@ const pokerTableViews = (self) => ({
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
-  get currentTheme() {
-    const currentTheme = self.rootStore.PokerTables.pokerTableSettings.currentTheme
-    const { backgroundType } = currentTheme
-    const deskType = backgroundType
-    return { deskType, backgroundType }
+  get currentTheme(): CurrentTheme {
+    const { backgroundType, backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+    return { deskType: backgroundType, backgroundType, backCardType, frontCardType }
   },
 
   get tableLbConfig() {
