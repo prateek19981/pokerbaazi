@@ -123,7 +123,7 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
         lottieSource={images.image_referral_empty_screen}
         style={styles.EmptyListImage}
         containerStyle={styles.EmptyListContainer}
-        actionText={'Back to Home'}
+        actionText={isReferralStack ? 'Back to Home' : ''}
         buttonStyle={styles.BackToHomeButton}
         onPress={handleNavigateToHome}
         onMount={onBlockedTrackEvent}

@@ -221,8 +221,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.appSessionCount += 1
       self.updateUserFireStoreData({ appSessionCount: self.appSessionCount })
       CleverTap.profileSet({ sessionCount: self.appSessionCount })
-      self.rootStore.AppStaticConfigStore.fetchAppStaticConfig()
     }
+    self.rootStore.AppStaticConfigStore.fetchAppStaticConfig()
     ErrorHandler.addBreadcrumb(`AppStateStore::updateAppSessionCount - appSessionCount: ${self.appSessionCount}`)
   },
 

@@ -13,7 +13,7 @@ import { AVATAR_BASE_RADIUS, makeStyles } from './drawer-my-info-modal.styles'
 import { BlurView } from '@react-native-community/blur'
 import { AllAvatarImages, AvatarImageType, getAvatarImage } from '../../assets/images/images-avatars'
 
-import { Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, images, Logger, TRACK_EVENTS, trackEventCleverTap, } from '@utils'
+import { Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, images, Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
 import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
@@ -46,30 +46,31 @@ const Footer = (props: FooterProps) => {
  *  - blurred avatar in case of ios
  *  - dark opaque incase of android.
  */
-const AvatarImageBackground = React.memo((props:AvatarImageBackgroundProps) => {
+const AvatarImageBackground = React.memo((props: AvatarImageBackgroundProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { isExternalImageSelected, source } = props
 
   return (
-  <>
-    <CustomImage
-      source={source}
-      contentFit={ isExternalImageSelected ? 'stretch' : 'cover' }
-      style={ isExternalImageSelected ? styles.SelectedAvatarExternalBG : styles.SelectedAvatarBG}
-    />
-    {
-      Device.isIOS
-        ? <BlurView style={styles.BlurView} blurType={'extraDark'} blurAmount={10}/>
-        : <View style={styles.BlurViewAndroid}/>
-    }
-  </>
+    <>
+      <CustomImage
+        source={source}
+        contentFit={ isExternalImageSelected ? 'stretch' : 'cover' }
+        style={ isExternalImageSelected ? styles.SelectedAvatarExternalBG : styles.SelectedAvatarBG}
+      />
+      {
+        Device.isIOS
+          ? <BlurView style={styles.BlurView} blurType={'extraDark'} blurAmount={10}/>
+          : <View style={styles.BlurViewAndroid}/>
+      }
+    </>
   )
 })
 
 /**
  * UI Button component to login to facebook.
  * switches to sync when login successful
+ * DO NOT REMOVE: this component is commented in code due to some caching issues, this will be used when facebook pic feture goes live.
  */
 const ConnectFacebook = React.memo((props: ConnectFacebookProps) => {
   const { colors, isDark } = useTheme()
@@ -79,20 +80,20 @@ const ConnectFacebook = React.memo((props: ConnectFacebookProps) => {
   if (!configEnabled) return null
   return (
     <CustomView style={styles.FbBlockPadding32}>
-    {
-    isExternalImageSelected
-      ? <CustomTouchableOpacity style={styles.SyncTapContainer} onPress={hanldleFacebookSync}>
-          <CustomImage source={images['sync_dark']} style={styles.SyncIcon}/>
-          <CustomText style={styles.SyncLabel}>{translate('facebookPicture.sync')}</CustomText>
-          {/* {fbAccessToken ? DisableOverlay : null} */}
-        </CustomTouchableOpacity>
-      : <CustomTouchableOpacity onPress={handleFacebookConnect}>
-          <CustomShadowedView style={styles.FbTapContainer}>
-            <CustomImage source={images["facebook_logo"]} style={styles.FbLogo}/>
-            <CustomText style={styles.FbLabel}>{translate('facebookPicture.useFacebookPic')}</CustomText>
-          </CustomShadowedView>
-        </CustomTouchableOpacity>
-    }
+      {
+        isExternalImageSelected
+          ? <CustomTouchableOpacity style={styles.SyncTapContainer} onPress={hanldleFacebookSync}>
+            <CustomImage source={images.sync_dark} style={styles.SyncIcon}/>
+            <CustomText style={styles.SyncLabel}>{translate('facebookPicture.sync')}</CustomText>
+            {/* {fbAccessToken ? DisableOverlay : null} */}
+          </CustomTouchableOpacity>
+          : <CustomTouchableOpacity onPress={handleFacebookConnect}>
+            <CustomShadowedView style={styles.FbTapContainer}>
+              <CustomImage source={images.facebook_logo} style={styles.FbLogo}/>
+              <CustomText style={styles.FbLabel}>{translate('facebookPicture.useFacebookPic')}</CustomText>
+            </CustomShadowedView>
+          </CustomTouchableOpacity>
+      }
     </CustomView>
 
   )
@@ -114,7 +115,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
     isUpdatingProfileDetails,
     setUpdateProfileDetailsLoading,
     fbAccessToken: currentFbAccessToken,
-    updateFbAccessToken,
+    updateFbAccessToken
   } = store.UserStore
 
   const authDetails = store.AuthStore
@@ -138,17 +139,15 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const showFacebookSdkError = () => {
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
-      error: 'facebookPicture.SdkGenericError',
+      error: 'facebookPicture.SdkGenericError'
     })
   }
 
-  const availableIcons: AvatarImageType[] = useMemo(() => {
-    return (
-      [...AllAvatarImages]
-        .filter((avatarImageType: AvatarImageType) => avatarImageType.startsWith('image_avatar_'))
-        .filter((avatarImageType: AvatarImageType) => !disabledAvatars.length || !disabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
-    )
-  }, [disabledAvatars])
+  const availableIcons: AvatarImageType[] = useMemo(() => (
+    [...AllAvatarImages]
+      .filter((avatarImageType: AvatarImageType) => avatarImageType.startsWith('image_avatar_'))
+      .filter((avatarImageType: AvatarImageType) => !disabledAvatars.length || !disabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
+  ), [disabledAvatars])
 
   const onBackButtonPress = useRef(() => {
     goBackRoute && navigation.goBack()
@@ -183,7 +182,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
       const isProfileDetailsUpdated = await store.UserStore.updateProfileImageDetails({
         avatar_img: avatarId,
         active_avatar: isExternalImageSelected ? ACTIVE_AVATAR.EXTERNAL : ACTIVE_AVATAR.INTERNAL,
-        avatar_external_image: externalImage,
+        avatar_external_image: externalImage
       })
 
       if (isProfileDetailsUpdated) {
@@ -215,8 +214,8 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
       const isFbTokenExpired = isIosFbTokenExpired || isAndroidFbTokenExpired
 
       if (isFbTokenExpired) {
-        setFbAccessToken("")
-        Logger.log ('[FB_SDK]: Token expired or invalidate try login again.')
+        setFbAccessToken('')
+        Logger.log('[FB_SDK]: Token expired or invalidate try login again.')
       }
       reAttemptCount = reAttemptCount + 1
       if (reAttemptCount < 3) {
@@ -303,12 +302,13 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
         activeAvatar={isExternalImageSelected ? ACTIVE_AVATAR.EXTERNAL : ACTIVE_AVATAR.INTERNAL}
         avatarExternalImage={externalImage}
       />
-      <ConnectFacebook
+      {/* DO NOT REMOVE. having cache issues commenting for now, enable it when facebook profile feature is released. */}
+      {/* <ConnectFacebook
         configEnabled={configEnabled}
         isExternalImageSelected={isExternalImageSelected}
         handleFacebookConnect={checkLoginAndFetchData}
         hanldleFacebookSync={checkLoginAndFetchData}
-      />
+      /> */}
       <FlatList
         data={availableIcons}
         renderItem={renderItem}

@@ -36,7 +36,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   const { internalRef, gameType, totalNoOfHands, totalNoOfEntries } = props?.route?.params?.item || {}
 
   const { sessionData, sessionSelectedFilters } = store.GamingHistoryStore
-  const { miniGamesTypeId, hands, bigBlind, totalRecords, tableId } = sessionData[internalRef] || {}
+  const { miniGamesTypeId, hands, bigBlind, totalRecords, tableId, gameVariant } = sessionData[internalRef] || {}
 
   const onHandItemPress = (handData: any, index: number) => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_SESSION_HAND_CLICKED, store.AuthStore, {
@@ -46,7 +46,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
       table_id: tableId,
       hand_id: handData.handId
     })
-    navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef, hands, index, tableId, miniGamesTypeId })
+    navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef, hands, index, tableId, miniGamesTypeId, gameVariant})
   }
 
   const onHandPlayPress = (index: any) => {
