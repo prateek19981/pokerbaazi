@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { appendTextForSingular, convertNumberToCommasKLC, Device, getDate, getDateDiffInMilliseconds, getTime, images } from '@utils'
 import { translate } from '@translate'
-import { TOURNEY_LISTING_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
 import {
@@ -68,13 +68,13 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
   let time = getTime(startTime)
 
-  if (status === TOURNEY_LISTING_STATUS.REGISTERING) {
+  if (status === TOURNEY_LIST_STATUS.REGISTERING) {
     const timeDiffInMinutes = Math.ceil(getDateDiffInMilliseconds(Date.now(), startTime) / 60000)
     if (timeDiffInMinutes >= 0 && timeDiffInMinutes <= 30) {
       date = 'Starts in'
       time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
     }
-  } else if (status === TOURNEY_LISTING_STATUS.LATE_REG) {
+  } else if (status === TOURNEY_LIST_STATUS.LATE_REG) {
     if (lateRegEndTime) {
       let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
       if (lateRegEndTime >= 60) {
@@ -91,7 +91,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     } else {
       date = 'Running Since'
     }
-  } else if (status === TOURNEY_LISTING_STATUS.STARTED) {
+  } else if (status === TOURNEY_LIST_STATUS.STARTED) {
     date = 'Running Since'
   }
 
@@ -151,8 +151,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               <CustomFastText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
                 {date}<CustomFastText style={[styles.TournamentDateText, styles.TournamentTimeText]}> {time}</CustomFastText>
               </CustomFastText>
-              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LISTING_STATUS.ANNOUNCED].backgroundColor }]}>
-                <CustomFastText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LISTING_STATUS.ANNOUNCED].label}</CustomFastText>
+              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
+                <CustomFastText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomFastText>
                 <View style={styles.TournamentStatusArrow}/>
               </View>
             </View>

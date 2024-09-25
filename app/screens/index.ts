@@ -94,7 +94,6 @@ export * from './poker-shots'
 export * from './m-site'
 
 export * from './splash-hand-section'
-// export * from './touney-listing-v2/touney-list'
 export * from './home-tourney-v2/home-tourney'
 export * from './home-tourney-v2/components/home-tourney-registered'
 
