@@ -50,6 +50,9 @@ enum ResetCountType {
   WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
   STP_INFO_SHEET = 'splash-popup-count',
   USER_INFO_TOUR_CAREER_CT = 'user-info-tour-career-count',
+  SKILL_CARD_TUTORIAL = 'skill-card-tutorial',
+  SKILL_CARD_TABLE_TUTORIAL = 'skill-card-table-tutorial',
+  SKILL_CARD_FLIP_TIP = 'skill-card-flip-tip',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -67,7 +70,10 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
   ResetCountType.WITHDRAW_NOTE_VIEW,
-  ResetCountType.USER_INFO_TOUR_CAREER_CT
+  ResetCountType.USER_INFO_TOUR_CAREER_CT,
+  ResetCountType.SKILL_CARD_TUTORIAL,
+  ResetCountType.SKILL_CARD_TABLE_TUTORIAL,
+  ResetCountType.SKILL_CARD_FLIP_TIP
 ]
 
 interface MenuItem extends DeeplinkNavigationDataType {
@@ -315,6 +321,34 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
+      key: ResetCountType.USER_INFO_TOUR_CAREER_CT,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Career Tip Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.SKILL_CARD_TUTORIAL,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Skill Card Table Tutorial',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.SKILL_CARD_TABLE_TUTORIAL,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Skill Card Tutorial',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.SKILL_CARD_FLIP_TIP,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset Skill Card Flip Tip',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
       key: ResetCountType.STP_INFO_SHEET,
       type: DebugMenuItem.TOGGLE,
       title: 'Splash The Pot Sheet',
@@ -396,14 +430,6 @@ export const AppDebug = observer(() => {
       type: DebugMenuItem.TOGGLE,
       title: 'Reset Withdraw Note Count',
       onPress: resetWithdrawViewCount,
-      value: isM0M3User
-    },
-
-    {
-      key: ResetCountType.USER_INFO_TOUR_CAREER_CT,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset Career Tip Count',
-      onPress: onPressMoM3,
       value: isM0M3User
     },
     {
@@ -817,6 +843,15 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.USER_INFO_TOUR_CAREER_CT:
         onPress = (): void => store.AppStateStore.updateUserInfoPopupTournamentCareerTip(true)
+        break
+      case ResetCountType.SKILL_CARD_TUTORIAL:
+        onPress = (): void => store.AppStateStore.setShowSkillCardTutorial(true)
+        break
+      case ResetCountType.SKILL_CARD_TABLE_TUTORIAL:
+        onPress = (): void => store.AppStateStore.setShowSkillCardTableTutorial(true)
+        break
+      case ResetCountType.SKILL_CARD_FLIP_TIP:
+        onPress = (): void => store.AppStateStore.resetSkillCardFlipTipCount()
         break
       default:
         break

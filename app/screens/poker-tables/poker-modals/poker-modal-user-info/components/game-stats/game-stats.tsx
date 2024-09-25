@@ -8,8 +8,7 @@ import { StatsFilterInterface } from '../../poker-modal-user-info.props'
 import { ShotsGameStatsInterface } from '@services'
 
 export interface GameStatsProps {
-  onInfoIconPress: FunctionType
-  onPressShotsLogo: FunctionType
+  onPressShotsLogo: () => void
   statsData: ShotsGameStatsInterface
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
@@ -20,20 +19,19 @@ export interface GameStatsProps {
 export const GameStats = memo((props: GameStatsProps) => {
 
   const {
-    onInfoIconPress,
     onPressShotsLogo,
     statsData,
     getGameStats,
     gameStatsFilters,
     selectedFilter,
-    setSelectedFilter,
+    setSelectedFilter
   } = props
 
   return (
     <View style={styles.StatisticContainer}>
       <StatsFilters gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onPressShotsLogo={onPressShotsLogo} selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
-      <StatsRow onInfoIconPress={onInfoIconPress} statsData={statsData} />
-      <ShowdownProgress wsd={statsData.wsd} wtsd={statsData.wtsd} onInfoIconPress={onInfoIconPress} />
+      <StatsRow statsData={statsData} />
+      <ShowdownProgress wsd={statsData.wsd} wtsd={statsData.wtsd} />
     </View>
   )
 })

@@ -1,4 +1,5 @@
 import React, { FunctionComponent, memo } from 'react'
+import { MSiteFaq } from '../m-site-faq'
 import { MSiteText } from '../m-site-text'
 import { MSiteSectionBodyList } from '../m-site-section-body-list'
 import { MSITE_SECTIONS } from '../m-site-section'
@@ -23,6 +24,8 @@ const MSiteSectionBodyComponent: FunctionComponent<MSiteSectionBodyProps> = (pro
 
       case MSITE_SECTIONS.INFO_TABLE:
         return <MSiteSectionTable section={section} navigateTo={navigateTo} />
+      case MSITE_SECTIONS.FAQ:
+        return <MSiteFaq section={section} body={section?.body} />
 
       default:
         return <MSiteSectionBodyList section={section} navigateTo={navigateTo} />

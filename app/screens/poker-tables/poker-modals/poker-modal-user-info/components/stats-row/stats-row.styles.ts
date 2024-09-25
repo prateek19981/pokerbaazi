@@ -3,41 +3,36 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   HorizontalLine: {
-    borderColor: colors.palette.grey,
-    borderBottomWidth: 0.5,
-    height: 1,
-    top: 61.5
+    backgroundColor: colors.sideDrawerSeparatorColorV2,
+    height: 0.5,
+    marginHorizontal: 16
   } as ViewStyle,
 
-  SecondRowStatView: {
-    height: 122,
-    borderColor: colors.palette.grey,
-    borderBottomWidth: 0.5,
+  StatsRow: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    flexWrap: 'wrap',
+    alignItems: 'center'
   } as ViewStyle,
 
   SeparateStatView: {
-    width: '20%',
+    flex: 1,
     height: 61,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginEnd: 16
   } as ViewStyle,
 
   Separator: {
-    backgroundColor: colors.palette.grey,
+    backgroundColor: colors.sideDrawerSeparatorColorV2,
     height: 19,
-    width: 0.5,
+    width: 0.5
   } as ViewStyle,
 
   PercentageText: {
     width: '100%',
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 15,
-    fontFamily: fonts.medium,
-    marginBottom: 4,
-  } as TextStyle,
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    marginBottom: 4
+  } as TextStyle
 })

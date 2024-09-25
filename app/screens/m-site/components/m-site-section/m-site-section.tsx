@@ -21,6 +21,7 @@ export const MSITE_SECTIONS = {
   MORE_INFO: 'MORE_INFO',
   PROMO_IMAGE: 'PROMO_IMAGE',
   INFO_TABLE: 'INFO_TABLE',
+  FAQ: 'FAQ'
 }
 
 const MSiteSectionComponent = (props: MSiteSectionProps) => {

@@ -121,7 +121,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
   }, [isDark, isPlayerEntriesListEmpty])
 
   const openCareerProfile = (userId: string | number, userName: string): void => {
-    navigation.navigate('DrawerMyCareer', { userId, userName })
+    navigation.navigate('DrawerMyCareer', { userId, userName, from: 'HomeTourneyEntries' })
   }
 
   const renderItem = useCallback(({ item }) => {

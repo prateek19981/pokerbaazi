@@ -31,7 +31,6 @@ type AppStatePropsType = ModelProperties & {
   showHowToUnlockFtd: boolean
   muteTutorialAudio: boolean
   isProPlayer: boolean
-  showUserInfoPopupTournamentCareerTip: boolean
   firstHandPlayed: boolean
   animatedHandHistoryIconShown: boolean
   lastSessionDate: string
@@ -41,6 +40,10 @@ type AppStatePropsType = ModelProperties & {
   isBadBeatsUnlocked: boolean
   badBeatPageVisitCount: number
   isOFPCardTrackerTipVisible: boolean
+  showUserInfoPopupTournamentCareerTip: boolean
+  showSkillCardTutorial: boolean
+  showSkillCardTableTutorial: boolean
+  skillCardFlipTipCount: number
   winnerModalSeenDate: string
   winnerModalSeenCount: number
   goatWinnerModalSeenDate: string
@@ -121,6 +124,10 @@ type AppStateActionsType = ModelActions & {
   setShowPendingTransactionModal: (value: boolean) => void
   setIsBadBeatsUnlocked: (value: boolean) => void
   setIsOFPCardTrackerTipVisible: (value: boolean) => void
+  setShowSkillCardTutorial: (value: boolean) => void
+  setShowSkillCardTableTutorial: (value: boolean) => void
+  updateSkillCardFlipTipCount: () => void
+  resetSkillCardFlipTipCount: () => void
   updateAppSessionCount: () => void
   setAppSessionCount: (value: number, force?: boolean) => void
   updateAoFBuyInCount: () => void
@@ -233,6 +240,28 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   setIsOFPCardTrackerTipVisible: (value: boolean): void => {
     if (self.isOFPCardTrackerTipVisible !== value) {
       self.isOFPCardTrackerTipVisible = value
+    }
+  },
+
+  setShowSkillCardTutorial: (value: boolean): void => {
+    if (self.showSkillCardTutorial !== value) {
+      self.showSkillCardTutorial = value
+    }
+  },
+
+  setShowSkillCardTableTutorial: (value: boolean): void => {
+    if (self.showSkillCardTableTutorial !== value) {
+      self.showSkillCardTableTutorial = value
+    }
+  },
+
+  updateSkillCardFlipTipCount: (): void => {
+    self.skillCardFlipTipCount = (self.skillCardFlipTipCount || 0) + 1
+  },
+
+  resetSkillCardFlipTipCount: (): void => {
+    if (self.skillCardFlipTipCount !== 0) {
+      self.skillCardFlipTipCount = 0
     }
   },
 
@@ -684,7 +713,6 @@ export const AppStateModel = types
     showHowToUnlockFtd: true,
     muteTutorialAudio: false,
     isProPlayer: false,
-    showUserInfoPopupTournamentCareerTip: true,
     // states used for hand replayer
     firstHandPlayed: false,
     animatedHandHistoryIconShown: false,
@@ -695,6 +723,11 @@ export const AppStateModel = types
     isBadBeatsUnlocked: false,
     badBeatPageVisitCount: 0,
     isOFPCardTrackerTipVisible: true,
+    // Game Career
+    showUserInfoPopupTournamentCareerTip: true,
+    showSkillCardTutorial: true,
+    showSkillCardTableTutorial: true,
+    skillCardFlipTipCount: 0,
     // States for Tournament Winners Modal
     winnerModalSeenDate: '',
     winnerModalSeenCount: 0,

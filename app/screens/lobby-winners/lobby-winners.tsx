@@ -1,180 +1,213 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
+import { getImage } from '@assets'
 
-import { CustomImage, CustomPressable, CustomShimmerPlaceholder, CustomText, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
-import { useTheme } from '@theme'
+import {
+  CustomFastText,
+  CustomPressable,
+  CustomShimmerPlaceholder,
+  HEADER_HEIGHT,
+  LoadProgress,
+  ReactNativeModal,
+  ReanimatedFlatList,
+  ScreenHeaderScrollable,
+  ScreenHeaderScrollableImage,
+  ScreenHeaderScrollableOverflow
+} from '@components'
 import { config } from '@config'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, RefreshControl, View, ViewStyle } from 'react-native'
+import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 
-import { makeStyles } from '../lobby-winners/lobby-winners.styles'
-import { getAvatarIcon } from '@assets'
+import { ARROW_SIZE, IMAGE_RATIO, makeStyles, TOOLTIP_HEIGHT, TOOLTIP_WIDTH } from '../lobby-winners/lobby-winners.styles'
+import { LobbyWinnerCard } from './lobby-winner-card/lobby-winner-card'
 
-const ITEM_HEIGHT = 274
+const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14
 
-const getItemLayout = (data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
-
-export const LobbyWinners: React.FunctionComponent = observer(() => {
-
-  const navigation = useNavigation()
-
+export const LobbyWinners: FC = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const { winnersList, totalRecords } = store.WinnersStore
-  const flatListRef = useRef(null)
 
   const [refreshing, setRefreshing] = useState(false)
   const [isLoadingMore, setLoadingMore] = useState(false)
   const [isLoading, setLoading] = useState(true)
 
-  const fetchWinnersList = async (isRefreshing = false, isLoadingMore = false) => {
-    const setLoader = isRefreshing ? setRefreshing : isLoadingMore ? setLoadingMore : setLoading
+  const [isDealToolTipVisible, setDealToolTipVisible] = useState(false)
+  const [dealToolTipPosition, setDealToolTipPosition] = useState({ top: 0, left: 0 })
+
+  const scrollY = useSharedValue(0, true)
+  const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
+    scrollY.value = y
+  })
+
+  const showDealToolTip = useRef((pageY: number, pageX: number, height: number) => {
+    let left = pageX
+    if (pageX + TOOLTIP_WIDTH > Device.screenWidth) {
+      left = Device.screenWidth - TOOLTIP_WIDTH
+    }
+    setDealToolTipPosition({
+      top: pageY + TOOLTIP_ADJ + height,
+      left
+    })
+    setDealToolTipVisible(true)
+  }).current
+
+  const hideDealToolTip = useRef(() => {
+    setDealToolTipVisible(false)
+  }).current
+
+  const tooltipContentStyle = useMemo(
+    () =>
+      ({
+        height: TOOLTIP_HEIGHT,
+        width: TOOLTIP_WIDTH,
+        left: -20
+      }) as ViewStyle,
+    []
+  )
+
+  const BuyInBreakup: FC | null = () =>
+    isDealToolTipVisible
+      ? (
+        <ReactNativeModal
+          isVisible={true}
+          onBackdropPress={hideDealToolTip}
+          animationOutTiming={0}
+          animationInTiming={300}
+          animationIn={'fadeIn'}
+          backdropColor={colors.palette.transparent}
+          useNativeDriver={true}
+        >
+          <CustomPressable
+            animated={false}
+            useRn={false}
+            style={[
+              styles.ToolTipContainer,
+              {
+                top: dealToolTipPosition.top - ARROW_SIZE / 2,
+                left: dealToolTipPosition.left - ARROW_SIZE
+              }
+            ]}
+            onPress={hideDealToolTip}
+          >
+            <View style={styles.ToolTipArrow} />
+            <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
+              <View style={styles.ToolTipContent}>
+                <CustomFastText style={styles.ToolTipText}>
+                  A deal was successfully made between the players on the final table
+                </CustomFastText>
+              </View>
+            </View>
+          </CustomPressable>
+        </ReactNativeModal>
+      )
+      : null
+
+  const fetchWinnersList = useRef(async (isRefreshing = false, isLoadingMoreLocal = false) => {
+    const setLoader = isRefreshing ? setRefreshing : isLoadingMoreLocal ? setLoadingMore : setLoading
     setLoader(true)
-    await store.WinnersStore.fetchWinners(isLoadingMore)
+    await store.WinnersStore.fetchWinners(isLoadingMoreLocal)
     setLoader(false)
-  }
+  }).current
 
-  useFocusEffect(useCallback(() => () => !Device.isFull && winnersList?.length && flatListRef.current?.scrollToIndex({ index: 0 }), [winnersList]))
-
-  const onScrollToIndexFailed = () => {
-    setTimeout(() => flatListRef.current?.scrollToIndex({ index: 0 }), 500)
-  }
   const onRefresh = useRef(() => {
     fetchWinnersList(true, false)
   }).current
 
   const onEndReached = useCallback(() => {
-
-    if (isLoading || refreshing || isLoadingMore || totalRecords <= winnersList) return
+    if (isLoading || refreshing || isLoadingMore || totalRecords <= winnersList.length) return
 
     fetchWinnersList(true, true)
-
   }, [isLoading, refreshing, isLoadingMore, winnersList, totalRecords])
-
-  const onWinnerPress = useRef((winner) => {
-    if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', {
-        userId: winner.winnerId,
-        userName: winner.userName
-      })
-    } else {
-      store.AppBannersStore.showBanner(true)
-    }
-  }).current
 
   useEffect(() => {
     fetchWinnersList(false, false)
   }, [])
 
-  const renderPopover = useCallback(() => (
-    <CustomText style={styles.TooltipText}>A Deal was successfully made between the players on the final table</CustomText>
-  ), [isDark])
-
-  const renderItem = useCallback(({ item }) => (
-    <View style={styles.CardViewContainer}>
-      <View style={styles.TourneyDetailContainer}>
-        <CustomText style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</CustomText>
-        <CustomText style={styles.TourneyDate}>{formatDate(item.date, DATE_FORMAT.Do_MMM)}</CustomText>
+  const renderItem = useCallback(
+    ({ item }) => (
+      <View style={styles.CardViewParentContainer}>
+        <LobbyWinnerCard item={item} showBuyInToolTip={showDealToolTip} />
       </View>
+    ),
+    [isDark]
+  )
 
-      <View style={styles.BreakLine} />
-      <View style={styles.TourneyAmountContainer}>
-        <CustomImage style={styles.TotalPrize} source={images.image_tourney_cup} />
-        <CustomText style={styles.TourneyAmount}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</CustomText>
-      </View>
-      <ScrollView horizontal={true}
-        style={styles.InnerCardContainer}
-        showsHorizontalScrollIndicator={false}>
-        {item.winners.map((item, i) => (
-          <CustomPressable key={i} animated={true} style={styles.InnerCard} onPress={() => onWinnerPress(item)}>
-            <View style={styles.RankContainer}>
-              <CustomText style={styles.Rank}>Rank #{item.rank}</CustomText>
-              <View style={styles.DealDoneContainer} >
-                <Tooltip
-                  closeOnlyOnBackdropPress={true}
-                  skipAndroidStatusBar={true}
-                  containerStyle={styles.TooltipContainer}
-                  backgroundColor={colors.toolTipContainerBackgroundColor}
-                  overlayColor={colors.palette.transparent}
-                  popover={renderPopover()}
-                  height={63}
-                  width={139}
-                >
-                  {item.dealDone && <CustomImage source={images.image_deal_icon} height={16} width={16} />}
-                </Tooltip>
-              </View>
-            </View>
-            <View style={styles.PH}>
+  const ListFooterComponent = useCallback(
+    () => <View style={styles.FooterContainer}>{isLoadingMore ? <ActivityIndicator size="large" /> : null}</View>,
+    [isLoadingMore, isDark]
+  )
 
-              <CustomText style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
-                {item.userName}
-              </CustomText>
-              <View>
-                <IconAvatar icon={getAvatarIcon(item.image)} activeAvatar={item.activeAvatar} avatarExternalImage={item.avatarExternalImage} style={styles.Avatar} />
-              </View>
-            </View>
+  const LoadingView: FC = () =>
+    config.ENABLE_SHIMMER_PLACEHOLDER
+      ? (
+        <View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
+        </View>
+      )
+      : (
+        <LoadProgress visible={true} />
+      )
 
-            <View style={styles.InnerCardBottom}>
-              <CustomText style={styles.WinningAmount}>
-                Won {'\u20B9'}{convertNumberToCommasKLC(item.amount, true, false)}
-              </CustomText>
-            </View>
-
-          </CustomPressable>
-        )
-        )}
-      </ScrollView>
-    </View>
-  ), [isDark])
-
-  const ListFooterComponent = useCallback(() => (
-    <View style={styles.FooterContainer}>
-      {isLoadingMore ? <ActivityIndicator size='large' /> : null}
-    </View>
-  ), [isLoadingMore, isDark])
-
-  const LoadingView = () => config.ENABLE_SHIMMER_PLACEHOLDER
-    ? <CustomShimmerPlaceholder count={3} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
-    : <LoadProgress visible={true} />
+  const ListHeaderComponent: FC = () => (
+    <>
+      <ScreenHeaderScrollableImage
+        scrollY={scrollY}
+        imageSource={getImage('game_career_winners_banner')}
+        imageRatio={IMAGE_RATIO}
+        imageContainerStyle={styles.HeaderImageContainer}
+      />
+      <CustomFastText style={styles.HeadingText}>Recent Big Tournament Winners</CustomFastText>
+    </>
+  )
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={'Winners'}
-        // titleColor={colors.headerTitleColor}
-        // avatarImage={specialSeriesEnabled ? '' : avatarImage}
-        // containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
-        // rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
-        // centerComponent={Device.isFull ? null : <></>}
-        // onBackButtonPress={specialSeriesEnabled ? navigation.goBack : () => null}
+      <ScreenHeaderScrollableOverflow scrollY={scrollY} />
+      <ReanimatedFlatList
+        data={winnersList}
+        renderItem={renderItem}
+        keyExtractor={(item) => `${item.tournamentName}-${String(item.date)}`}
+        ListFooterComponent={ListFooterComponent}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.7}
+        onScroll={onScrollListener}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+        horizontal={false}
+        ListHeaderComponent={ListHeaderComponent}
+        ListEmptyComponent={LoadingView}
+        refreshControl={
+          <RefreshControl
+            style={styles.RefreshControlStyle}
+            refreshing={refreshing}
+            tintColor={colors.palette.white}
+            onRefresh={onRefresh}
+            progressViewOffset={HEADER_HEIGHT}
+          />
+        }
       />
-      {
-        isLoading
-          ? <LoadingView />
-          : (
-            <>
-              <CustomText style={styles.HeadingText}>Recent Big Tournament Winners</CustomText>
-              <FlatList
-                data={winnersList}
-                ref={flatListRef}
-                getItemLayout={getItemLayout}
-                renderItem={renderItem}
-                keyExtractor={(item, index) => String(index)}
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-                ListFooterComponent={ListFooterComponent}
-                onEndReached={onEndReached}
-                onEndReachedThreshold={0.7}
-                showsVerticalScrollIndicator={false}
-                onScrollToIndexFailed={onScrollToIndexFailed}
-              />
-            </>
-          )
-      }
+      <ScreenHeaderScrollable
+        scrollY={scrollY}
+        title={'Winners'}
+        fadeTitleOnScroll={true}
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        scrollableHeaderBackgroundStyle={styles.ScrollableHeaderBackground}
+      />
+      <BuyInBreakup />
     </View>
   )
 })

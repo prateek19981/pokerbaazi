@@ -1,26 +1,40 @@
+import { Device } from '@baazi-games/rn-utils-device'
+import { APP_LOGO_RATIO } from '@components'
+import { colors as defaultColors, fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-import { Device } from '@utils'
-import { APP_LOGO_RATIO } from '@components'
-import { fonts } from '@theme'
+const AVATAR_SIZE = 60
+const AVATAR_RING_SIZE = AVATAR_SIZE + 4
+const CROWN_WIDTH = 27
+const CROWN_HEIGHT = CROWN_WIDTH / 27 * 15
 
-const AVATAR_SIZE = Device.horizontalScreenScale(100)
-const AVATAR_BG_SIZE = AVATAR_SIZE + Device.horizontalScreenScale(70)
+export const AVATAR_GRADIENT_COLORS = [defaultColors.palette.black1616, defaultColors.palette.white, defaultColors.palette.black1616]
+export const AVATAR_CROWN_GRADIENT_COLORS = [defaultColors.palette.orangeE599, defaultColors.palette.orangeFEFA, defaultColors.palette.orangeEBAF]
+
+const HEADER_ROTATE_ANGLE = ((Device.screenWidth - 32) / (360 - 32)) * 11.75
+
+export const SKILL_HEADER_HEIGHT = 194
+export const STATS_USERNAME_HEIGHT = 46
+export const STATS_ITEM_HEIGHT = 340
+export const STATS_ITEM_MARGIN_TOP = -60
+const SKILL_BOARD_HEIGHT = 16
+const SKILL_BOARD_MARGIN_BOTTOM = 16
+const SKILL_BOARD_MARGIN_TOP = 16
+
+const AVATAR_PADDING_TOP = 28
+
+const RANK_WIDTH = 104
+const RANK_HEIGHT = RANK_WIDTH * 18 / 101
+
+export const TOTAL_SKILL_CARD_HEIGHT = STATS_ITEM_HEIGHT + SKILL_HEADER_HEIGHT + STATS_ITEM_MARGIN_TOP + SKILL_BOARD_MARGIN_TOP + SKILL_BOARD_HEIGHT + STATS_USERNAME_HEIGHT + SKILL_BOARD_MARGIN_BOTTOM
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
-  UserAvatarBackground: {
-    width: AVATAR_BG_SIZE,
-    height: AVATAR_BG_SIZE
-  } as ImageStyle,
-
   AvatarRing: {
-    width: AVATAR_SIZE + 6,
-    height: AVATAR_SIZE + 6,
+    width: AVATAR_RING_SIZE,
+    height: AVATAR_RING_SIZE,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: (AVATAR_SIZE + 6) / 2,
-    position: 'absolute'
+    borderRadius: AVATAR_RING_SIZE / 2
   } as ViewStyle,
 
   UserAvatar: {
@@ -28,212 +42,192 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: AVATAR_SIZE
   } as ImageStyle,
 
+  Crown: {
+    position: 'absolute',
+    top: -CROWN_HEIGHT + 2,
+    left: (AVATAR_RING_SIZE - CROWN_WIDTH) / 2,
+    width: CROWN_WIDTH,
+    height: CROWN_HEIGHT
+  } as ImageStyle,
+
+  SkillScoreContainer: {
+    marginTop: -12,
+    width: AVATAR_RING_SIZE
+  } as ViewStyle,
+
+  SkillScoreTextContainer: {
+    paddingHorizontal: 2,
+    paddingVertical: 2
+  } as ViewStyle,
+
   StatsVersusContainerOuter: {
-    backgroundColor: isDark ? colors.sideDrawerBackgroundColorV2 : colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.palette.blue1519 : colors.palette.blueF4,
     marginTop: 4,
-    marginBottom: 20,
     marginHorizontal: 16,
     borderRadius: 16,
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
+    height: TOTAL_SKILL_CARD_HEIGHT
+  } as ViewStyle,
+
+  StatsDownloading: {
+    position: 'absolute',
+    top: SKILL_HEADER_HEIGHT + STATS_ITEM_MARGIN_TOP + STATS_USERNAME_HEIGHT,
+    width: '100%',
+    paddingHorizontal: 16,
+    height: STATS_ITEM_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 999
+  } as ViewStyle,
+
+  StatsDownloadingInner: {
+    flex: 1,
+    width: '100%',
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: isDark ? colors.palette.blue1F2 : colors.palette.white
   } as ViewStyle,
 
   StatsVersusContainerInner: {
     borderRadius: 16,
-    overflow: 'hidden'
+    overflow: 'hidden',
+    backgroundColor: isDark ? colors.palette.blue1519 : colors.palette.blueF4
   } as ViewStyle,
 
   VersusAvatarContainer: {
+    paddingTop: AVATAR_PADDING_TOP,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginVertical: Device.horizontalScale(8)
+    height: SKILL_HEADER_HEIGHT,
+    paddingBottom: -STATS_ITEM_MARGIN_TOP
+  } as ImageStyle,
+
+  VersusAvatarContainerSelf: {
+    justifyContent: 'center'
+  } as ImageStyle,
+
+  HeaderLabelContainer: {
+    marginTop: -STATS_ITEM_MARGIN_TOP - AVATAR_PADDING_TOP,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  HeaderDivider: {
+    position: 'absolute',
+    height: SKILL_HEADER_HEIGHT + Device.horizontalScreenScale(6) * 2,
+    width: 4,
+    marginTop: -Device.horizontalScreenScale(6),
+    transform: [{ rotate: `${HEADER_ROTATE_ANGLE}deg` }],
+    backgroundColor: isDark ? colors.palette.blue1519 : colors.palette.blueF4
   } as ViewStyle,
 
   VersusDataHeaderColumn: {
-    flex: 0.45,
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
-  VersusSkillScoreHeaderColumn: {
-    flex: 0.45,
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  VersusSkillScoreSelfHeaderColumn: {
-    flex: 1
-  } as ViewStyle,
-
-  VersusSkillScoreContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  RankContainer: {
     position: 'absolute',
-    bottom: Device.horizontalScale(20),
-    left: 0,
-    right: 0
-  } as ViewStyle,
-
-  VersusDataHeaderSelfColumn: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    top: -42,
     justifyContent: 'center',
-    marginTop: Device.horizontalScale(8)
-  } as ViewStyle,
-
-  YouTag: {
-    position: 'absolute',
-    height: Device.horizontalScale(16),
-    width: Device.horizontalScale(25),
-    bottom: Device.horizontalScale(-17)
-  } as ImageStyle,
-
-  VersusLabelColumnSkillScore: {
-    position: 'absolute',
-    left: 0,
-    right: 0
-  } as ViewStyle,
-
-  VersusLabelColumnSkillScoreImageBg: {
-    width: Device.horizontalScreenScale(107),
-    height: Device.horizontalScreenScale(26),
-    alignSelf: 'center',
     alignItems: 'center',
-    justifyContent: 'center',
+    height: RANK_HEIGHT,
+    width: RANK_WIDTH,
+    marginBottom: 24,
     flexDirection: 'row'
   } as ImageStyle,
 
-  VersusLabelColumnSkillScoreSingleContainer: {
-    position: 'absolute',
-    bottom: -8
-  } as ImageStyle,
-
-  VersusLabelColumnSkillScoreSingleImageBg: {
-    width: Device.horizontalScreenScale(128),
-    height: Device.horizontalScreenScale(55),
-    paddingTop: Device.horizontalScreenScale(22),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ImageStyle,
-
-  VersusLabel: {
-    textAlign: 'center',
+  RankTextLabel: {
     fontSize: 11,
+    fontFamily: fonts.medium,
+    color: colors.palette.grayBE
+  } as TextStyle,
+
+  RankText: {
+    fontSize: 12,
     fontFamily: fonts.semibold,
-    color: colors.palette.whiteEA
-  } as TextStyle,
-
-  VersusLabelSkillScore: {
-    fontSize: 9.5,
-    fontFamily: fonts.bold,
-    textAlign: 'center',
-    color: colors.palette.whiteFF
-  } as TextStyle,
-
-  QuestionContainer: {
-    marginLeft: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 100,
-    height: 12,
-    width: 12,
-    backgroundColor: colors.palette.white
-  } as ViewStyle,
-
-  QuestionText: {
-    fontSize: 8,
-    fontFamily: fonts.medium,
-    color: colors.palette.black00
-  } as TextStyle,
-
-  VersusValueContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingStart: Device.horizontalScreenScale(8)
-  } as ViewStyle,
-
-  VersusValueSelfContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    paddingEnd: Device.horizontalScreenScale(8)
-  } as ViewStyle,
-
-  VersusData: {
-    fontSize: 14,
-    fontFamily: fonts.bold,
-    color: colors.palette.whiteEA
-  } as TextStyle,
-
-  VersusDataPercent: {
-    fontSize: 14,
-    fontFamily: fonts.medium,
-    color: colors.palette.whiteEA
+    color: colors.palette.white
   } as TextStyle,
 
   VersusStatContainer: {
     alignItems: 'center',
-    paddingBottom: Device.horizontalScreenScale(8)
-  } as ImageStyle,
+    marginHorizontal: 16,
+    backgroundColor: isDark ? colors.palette.blue1619 : colors.palette.blueF4,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    marginTop: STATS_ITEM_MARGIN_TOP
+  } as ViewStyle,
+
+  VersusStatContainerTutorial: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    paddingBottom: 20
+  } as ViewStyle,
 
   UserNameContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: Device.horizontalScreenScale(40),
-    paddingHorizontal: Device.horizontalScreenScale(16)
+    height: STATS_USERNAME_HEIGHT,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   VersusImage: {
-    height: Device.horizontalScreenScale(40),
-    width: Device.horizontalScreenScale(40),
-    marginTop: Device.horizontalScreenScale(2)
+    height: 26,
+    width: 26,
+    marginTop: 2
   } as ImageStyle,
 
+  UserNameInnerContainer: {
+    flex: 1
+  } as ViewStyle,
+
   UserNameText: {
-    flex: 1,
-    fontSize: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.whiteEA
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.palette.greyD3D : colors.palette.black212
   } as TextStyle,
 
   UserNameTextSelf: {
-    flex: 1,
-    fontSize: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.whiteEA,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.palette.greyD3D : colors.palette.black212,
     textAlign: 'right'
   } as TextStyle,
 
   UserNameTextSelfCenter: {
-    flex: 1,
-    fontSize: 15,
-    fontFamily: fonts.medium,
-    color: colors.palette.whiteEA,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.palette.greyD3D : colors.palette.black212,
     textAlign: 'center'
   } as TextStyle,
 
-  VersusStatItemContainer: {
-    flexDirection: 'row',
-    width: Device.horizontalScreenScale(304),
-    height: Device.horizontalScreenScale(28),
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6
-  } as ImageStyle,
+  LocationText: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.grey646 : colors.palette.gre7A7,
+    marginTop: 2
+  } as TextStyle,
 
-  VersusStatsLabelBackground: {
-    height: Device.horizontalScreenScale(23),
-    width: Device.horizontalScreenScale(105),
-    marginBottom: Device.horizontalScreenScale(1),
-    marginHorizontal: Device.horizontalScreenScale(4),
-    justifyContent: 'center'
-  } as ImageStyle,
+  LocationTextSelf: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.grey646 : colors.palette.gre7A7,
+    marginTop: 2,
+    textAlign: 'right'
+  } as TextStyle,
+
+  LocationTextSelfCenter: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.grey646 : colors.palette.gre7A7,
+    marginTop: 2,
+    textAlign: 'center'
+  } as TextStyle,
 
   VersusStatsLabelBackgroundSVG: {
     position: 'absolute',
@@ -241,17 +235,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0
   } as ImageStyle,
 
-  VersusStatsLabel: {
-    textAlign: 'center',
-    fontSize: 11,
-    fontFamily: fonts.medium,
-    color: colors.palette.whiteEA
-  } as TextStyle,
-
   AppLogoContainer: {
     position: 'absolute',
-    left: 8,
-    top: 8
+    left: 0,
+    right: 0,
+    bottom: 12
   } as ViewStyle,
 
   LogoStyle: {
@@ -262,22 +250,120 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ShareContainer: {
     position: 'absolute',
-    top: Device.horizontalScreenScale(8),
-    right: 0,
-    flexDirection: 'row',
+    top: 16,
+    right: 6,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
   DownloadShareIconContainer: {
-    marginRight: Device.horizontalScreenScale(8),
+    marginRight: 0,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
-  HeaderIcon: {
-    height: Device.horizontalScreenScale(24),
-    width: Device.horizontalScreenScale(24)
-  } as ImageStyle
+  DownloadIconContainer: {
+    marginTop: 4
+  } as ViewStyle,
 
+  HeaderIcon: {
+    height: 26,
+    width: 26
+  } as ImageStyle,
+
+  FooterContainer: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    height: SKILL_BOARD_HEIGHT,
+    marginBottom: SKILL_BOARD_MARGIN_BOTTOM,
+    marginTop: SKILL_BOARD_MARGIN_TOP
+  } as ViewStyle,
+
+  SkillScoreBoardContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  SkillScoreBoardText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: isDark ? colors.palette.greyD3D : colors.palette.blue04
+  } as TextStyle,
+
+  Parallelogram: {
+    top: -30,
+    width: 54,
+    height: 40
+  } as ViewStyle,
+
+  ParallelogramInner: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    backgroundColor: isDark ? colors.palette.blue1519 : colors.palette.white,
+    width: 54,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ParallelogramRight: {
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderBottomWidth: 40,
+    borderBottomColor: isDark ? colors.palette.blue1519 : colors.palette.white,
+    top: 0,
+    left: -8,
+    position: 'absolute'
+  } as ViewStyle,
+
+  ParallelogramLeft: {
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderBottomWidth: 40,
+    borderBottomColor: isDark ? colors.palette.blue1519 : colors.palette.white,
+    top: 0,
+    right: -8,
+    position: 'absolute'
+  } as ViewStyle,
+
+  SkillText: {
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: isDark ? colors.palette.greyD3D : colors.palette.blue04
+  } as TextStyle,
+
+  ScoreTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ScoreText: {
+    fontFamily: fonts.semibold,
+    fontSize: 10,
+    marginRight: 3,
+    color: isDark ? colors.palette.greyD3D : colors.palette.blue04
+  } as TextStyle,
+
+  SkillScoreContainerSelf: {
+    position: 'absolute',
+    top: 8,
+    left: 10,
+    height: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
+  SkillScoreContainerSelfText: {
+    textAlign: 'left',
+    marginRight: 6,
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    color: colors.palette.white
+  } as TextStyle
 })

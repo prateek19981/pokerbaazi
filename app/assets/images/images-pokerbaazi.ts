@@ -170,16 +170,16 @@ export const AllImages = [
   // Game Career
   'game_career_winners_banner',
   'game_career_banner',
-  'skill_score_versus_icon',
-  'skill_card_bg',
-  'skill_card_stats_bg',
+  'skill_card_header_bg_dark',
+  'skill_card_header_self_bg_dark',
   'you_tag_blue',
-  'skill_card_stats_item_bg_single',
-  'skill_card_stats_item_bg_multi',
-  'skill_card_user_bg',
-  'skill_card_versus_icon',
-  'skill_score_label_multi_bg',
-  'skill_score_label_single_bg',
+  'skill_card_versus_icon_light',
+  'skill_card_versus_icon_dark',
+  'skill_score_self_score_bg',
+  'skill_score_leaderboard_header_bg',
+  'skill_card_ahead_crown',
+  'skill_card_rank_red_bg',
+  'skill_card_rank_blue_bg',
 
   'pineapple',
   'ofp_reward_block',
@@ -310,8 +310,8 @@ export const AllImages = [
   'coins_two_without_background',
   'trophy_star_background',
   'podium_star',
-  'share_blue',
-  'download_blue',
+  'share_filled_white',
+  'download_filled_white',
 
   //icons
   'money_bag_green_icon_24px',
@@ -355,6 +355,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'stats_graph_filled_green': return getSource(require('./others/stats-graph-green-filled.webp'))
     case 'top_score_yellow': return getSource(require('./others/top-score-yellow.webp'))
     case 'history_yellow': return getSource(require('./others/history-yellow.webp'))
+    case 'lb_rank_1': return getSource(require('./others/lb-rank-1.webp'))
+    case 'lb_rank_2': return getSource(require('./others/lb-rank-2.webp'))
+    case 'lb_rank_3': return getSource(require('./others/lb-rank-3.webp'))
     case 'play_white_outline': return getSource(require('./others/play-white-outline.webp'))
     case 'info_white_outline': return getSource(require('./others/info-white-outline.webp'))
     case 'gift_white_outline': return getSource(require('./others/gift-white-outline.webp'))
@@ -489,16 +492,16 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
 
     case 'game_career_banner': return getSource(require('./game-career/game-career-banner.webp'))
     case 'game_career_winners_banner': return getSource(require('./game-career/game-career-winners-banner.webp'))
-    case 'skill_score_versus_icon': return getSource(require('./game-career/skill-score-versus-icon.webp'))
-    case 'skill_card_bg':  return getSource(require('./game-career/skill-card-bg.webp'))
-    case 'skill_card_stats_bg':  return getSource(require('./game-career/skill-card-stats-bg.webp'))
+    case 'skill_card_header_bg_dark':  return getSource(require('./game-career/skill-card-header-bg-dark.webp'))
+    case 'skill_card_header_self_bg_dark':  return getSource(require('./game-career/skill-card-header-self-bg-dark.webp'))
     case 'you_tag_blue':  return getSource(require('./common/you-tag-blue.webp'))
-    case 'skill_card_stats_item_bg_single':  return getSource(require('./game-career/skill-card-stats-item-bg-single.webp'))
-    case 'skill_card_stats_item_bg_multi':  return getSource(require('./game-career/skill-card-stats-item-bg-multi.webp'))
-    case 'skill_card_user_bg':  return getSource(require('./game-career/skill-card-user-bg.webp'))
-    case 'skill_card_versus_icon':  return getSource(require('./game-career/skill-card-versus-icon.webp'))
-    case 'skill_score_label_multi_bg':  return getSource(require('./game-career/skill-score-label-multi-bg.webp'))
-    case 'skill_score_label_single_bg':  return getSource(require('./game-career/skill-score-label-single-bg.webp'))
+    case 'skill_card_versus_icon_light':  return getSource(require('./game-career/skill-card-versus-icon-light.webp'))
+    case 'skill_card_versus_icon_dark':  return getSource(require('./game-career/skill-card-versus-icon-dark.webp'))
+    case 'skill_score_self_score_bg':  return getSource(require('./game-career/skill-score-self-score-bg.webp'))
+    case 'skill_score_leaderboard_header_bg':  return getSource(require('./game-career/skill-score-leaderboard-header-bg.webp'))
+    case 'skill_card_ahead_crown':  return getSource(require('./game-career/skill-card-ahead-crown.webp'))
+    case 'skill_card_rank_red_bg':  return getSource(require('./game-career/skill-card-rank-red-bg.webp'))
+    case 'skill_card_rank_blue_bg':  return getSource(require('./game-career/skill-card-rank-blue-bg.webp'))
 
     case 'instant_withdraw_background': return getSource(require('./others/instant-withdraw-background.webp'))
     case 'deposit_code_background': return getSource(require('./others/deposit-code-background.webp'))
@@ -613,8 +616,8 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'coins_two_without_background': return getSource(require('./common/coins-two-without-background.webp'))
     case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
     case 'podium_star': return getSource(require('./common/podium-star.webp'))
-    case 'share_blue': return getSource(require('./common/share-blue.webp'))
-    case 'download_blue': return getSource(require('./common/download-blue.webp'))
+    case 'share_filled_white': return getSource(require('./common/share-filled-white.png'))
+    case 'download_filled_white': return getSource(require('./common/download-filled-white.png'))
     case 'image_bonus_kyc': return getSource(require('./kyc/bonus-kyc.webp'))
     case 'image_bonus_cash': return getSource(require('./kyc/bonus-cash.webp'))
 

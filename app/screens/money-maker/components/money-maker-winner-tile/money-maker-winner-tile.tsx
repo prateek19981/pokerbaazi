@@ -26,7 +26,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
   const navigation = useNavigation()
 
   const onPress = useCallback(() => {
-    navigation.navigate('DrawerMyCareer', { userId: winnerId, userName: winnerName })
+    navigation.navigate('DrawerMyCareer', { userId: winnerId, userName: winnerName, from: 'MoneyMakerWinnerTile' })
   }, [winnerId, winnerName])
 
   switch (rank.toString()) {

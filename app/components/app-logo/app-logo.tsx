@@ -1,9 +1,8 @@
-import React, { useCallback } from 'react'
-import { ImageStyle, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
-import Animated from 'react-native-reanimated'
-
-import { CustomImage, CustomText } from '@components'
 import { images } from '@utils'
+import React, { FC, useCallback } from 'react'
+import { ImageStyle, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
+import Reanimated from 'react-native-reanimated'
+import { CustomFastText, CustomImage } from '../custom-native-components'
 
 import { styles } from './app-logo.styles'
 
@@ -22,29 +21,33 @@ const icon = {
   black: images.logo_pb_blue_black
 }
 
-export const AppLogo = (props: AppLogoProps) => {
-
-  const {
-    pbIcon = 'normal',
-    animated = false,
-    showSubTitle = true,
-    logoStyle,
-    subTitleStyle,
-    containerStyle
-  } = props
+export const AppLogo: FC<AppLogoProps> = (props) => {
+  const { pbIcon = 'normal', animated = false, showSubTitle = true, logoStyle, subTitleStyle, containerStyle } = props
 
   const Content = useCallback(() => (
     <>
       <View style={styles.MainLogo}>
-        <CustomImage source={icon[pbIcon]} style={[styles.LogoImage, logoStyle]} />
+        <CustomImage source={icon[pbIcon]} style={[styles.LogoImage, logoStyle]} resizeMode={'contain'} />
       </View>
-      {showSubTitle ? <CustomText style={[styles.SubLogoText, subTitleStyle]}>{'India\'s Biggest Poker Platform'}</CustomText> : null}
+      {showSubTitle
+        ? (
+          <CustomFastText style={[styles.SubLogoText, subTitleStyle]}>{'India\'s Biggest Poker Platform'}</CustomFastText>
+        )
+        : null}
     </>
   ), [pbIcon, logoStyle, showSubTitle, subTitleStyle])
 
   if (animated) {
-    return <Animated.View style={containerStyle}><Content/></Animated.View>
+    return (
+      <Reanimated.View style={containerStyle}>
+        <Content />
+      </Reanimated.View>
+    )
   } else {
-    return <View><Content/></View>
+    return (
+      <View>
+        <Content />
+      </View>
+    )
   }
 }

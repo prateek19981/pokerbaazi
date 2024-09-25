@@ -4,7 +4,7 @@ import { StoreRef } from '@models'
 import { SHOTS_GAME_STATS_GAME_TYPE } from '@services'
 import { colors, darkColors, pokerTableLightColors } from '@theme'
 import { translate } from '@translate'
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
+import React, { FC, memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { View, ViewStyle } from 'react-native'
 import Reanimated, { interpolateColor, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { CustomFastText } from '../custom-native-components'
@@ -16,6 +16,7 @@ import {
   IStatRow,
   IStatsHeader,
   IStatsItem,
+  IStatsListHeader,
   OFP_STATS_DATA,
   SCROLL_DELAY,
   StatKeysType
@@ -30,7 +31,7 @@ const getBottomSheetData = (isDark: boolean = true): BottomSheetDialogProps => {
     message: '',
     children: null,
     enableDynamicSizing: false,
-    snapPoints: [450],
+    snapPoints: [500],
     handleIndicatorStyle: styles.BottomSheetHandleIndicatorStyle,
     backgroundStyle: styles.BottomSheetBackgroundStyle,
     animationConfigs: { duration: 300 },
@@ -80,7 +81,7 @@ const StatRow = memo((props: IStatRow) => {
   )
 })
 
-const StatsHeaderComponent = (props: IStatsHeader) => {
+const StatsHeaderComponent: FC<IStatsHeader> = (props) => {
   const { isDark = true, headerText = '' } = props
   const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
   const styles = makeStyles(styleColors, isDark)
@@ -91,13 +92,27 @@ const StatsHeaderComponent = (props: IStatsHeader) => {
   )
 }
 
-const StatsItemSeparator = ({ isDark = true }) => {
+const StatsListHeaderComponent: FC<IStatsListHeader> = (props) => {
+  const { isDark = true, listHeaderText = '' } = props
+  const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
+  const styles = makeStyles(styleColors, isDark)
+  if (!listHeaderText) {
+    return null
+  }
+  return (
+    <View style={styles.ListHeaderContainer}>
+      <CustomFastText style={styles.StatsListHeaderText}>{listHeaderText}</CustomFastText>
+    </View>
+  )
+}
+
+const StatsItemSeparator: FC<{isDark?: boolean}> = ({ isDark = true }) => {
   const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
   const styles = makeStyles(styleColors, isDark)
   return <View style={styles.InfoContainerSeparator} />
 }
 
-const getHeaderText = (gameType: SHOTS_GAME_STATS_GAME_TYPE): string => {
+const getHeaderText = (gameType?: SHOTS_GAME_STATS_GAME_TYPE): string => {
   switch (gameType) {
     case SHOTS_GAME_STATS_GAME_TYPE.OFP:
       return 'OFP Stats'
@@ -116,14 +131,16 @@ const GameStatsInfoPopup = memo((props: IOFPGameStatsInfoProps) => {
     gameType,
     statsData = null,
     shouldTranslate = true,
-    isDark = true
+    isDark = true,
+    headerText = '',
+    listHeaderText = ''
   } = props
 
   const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
   const styles = makeStyles(styleColors, isDark)
 
   const scrollRef = useRef<BottomSheetFlatListMethods>(null)
-  const timeoutRef = useRef<any>(null)
+  const timeoutRef = useRef<Timeout>(null)
 
   const STATS_DATA: IStatsItem[] = useMemo(() => {
     if (statsData?.length) {
@@ -163,24 +180,26 @@ const GameStatsInfoPopup = memo((props: IOFPGameStatsInfoProps) => {
 
   return (
     <View style={styles.ParentContainer}>
-      <StatsHeaderComponent headerText={getHeaderText(gameType)} isDark={isDark} />
-      <BottomSheetFlatList
-        ref={scrollRef}
-        data={STATS_DATA}
-        renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
-        style={styles.Container}
-        contentContainerStyle={styles.ContentContainer}
-        onScrollToIndexFailed={onScrollToIndexFailed}
-        ItemSeparatorComponent={<StatsItemSeparator isDark={isDark}/> as any}
-      />
+      <StatsHeaderComponent headerText={headerText || getHeaderText(gameType)} isDark={isDark} />
+      <View style={styles.Container}>
+        <StatsListHeaderComponent listHeaderText={listHeaderText} isDark={isDark} />
+        <BottomSheetFlatList
+          ref={scrollRef}
+          data={STATS_DATA}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.ContentContainer}
+          onScrollToIndexFailed={onScrollToIndexFailed}
+          ItemSeparatorComponent={<StatsItemSeparator isDark={isDark}/> as any}
+        />
+      </View>
     </View>
   )
 })
 
-export const onPressStatsInfo = (statKey: StatKeysType, gameType: SHOTS_GAME_STATS_GAME_TYPE, statsData: IStatsItem[] = [], shouldTranslate: boolean = true, isDark: boolean = true) => {
-  const children = <GameStatsInfoPopup statKey={statKey} gameType={gameType} statsData={statsData} shouldTranslate={shouldTranslate} isDark={isDark} />
+export const onPressStatsInfo = (statKey: StatKeysType, gameType?: SHOTS_GAME_STATS_GAME_TYPE, statsData: IStatsItem[] = [], shouldTranslate: boolean = true, isDark: boolean = true, headerText: string = '', listHeaderText: string = ''): void => {
+  const children = <GameStatsInfoPopup statKey={statKey} gameType={gameType} statsData={statsData} shouldTranslate={shouldTranslate} isDark={isDark} headerText={headerText} listHeaderText={listHeaderText} />
   const data: BottomSheetDialogProps = { children }
   const bottomSheetData = getBottomSheetData(isDark)
-  StoreRef.store.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
+  StoreRef.store?.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
 }

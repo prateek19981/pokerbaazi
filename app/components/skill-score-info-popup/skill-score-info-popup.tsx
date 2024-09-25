@@ -38,22 +38,19 @@ const SkillScoreInfoPopup = (props: ISkillScoreInfoPopupProps) => {
   return (
     <View style={styles.ParentContainer}>
       <View style={styles.HeaderContainer}>
-        <CustomFastText style={styles.StatsHeader}>{'Skill Score'}</CustomFastText>
+        <CustomFastText style={styles.StatsHeader}>{translate('pokerShots.skillScoreHelperTextHeading')}</CustomFastText>
       </View>
       <BottomSheetScrollView style={styles.Container} contentContainerStyle={styles.ContentContainer} horizontal={false} showsVerticalScrollIndicator={false}>
-        <CustomFastText style={styles.LeaderboardFormulaMainText}>{translate('pokerShots.skillScoreFormulaMainText')}</CustomFastText>
-        <View style={styles.SkillScoreFormulaContainer}>
-          <CustomFastText style={styles.LeaderboardFormulaSubText}>{translate('pokerShots.skillScoreFormula')}</CustomFastText>
-        </View>
-        <CustomFastText style={styles.LeaderboardFormulaSub2Text}>{translate('pokerShots.skillScoreFormulaVariables')}</CustomFastText>
-        <CustomFastText style={styles.LeaderboardFormulaHelperText}>{translate('pokerShots.skillScoreFormulaHelperText')}</CustomFastText>
+        <CustomFastText style={styles.ContentText}>{translate('pokerShots.skillScoreHelperText')}</CustomFastText>
       </BottomSheetScrollView>
     </View>
   )
 }
 
-export const onPressSkillScoreInfo = (isDark: boolean) => {
-  const data: BottomSheetDialogProps = { children: <SkillScoreInfoPopup isDark={isDark} /> }
-  const bottomSheetData = getBottomSheetData(isDark)
-  StoreRef.store.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
+export const onPressSkillScoreInfo = (isDark: boolean): void => {
+  if (StoreRef.store) {
+    const data: BottomSheetDialogProps = { children: <SkillScoreInfoPopup isDark={isDark} /> }
+    const bottomSheetData = getBottomSheetData(isDark)
+    StoreRef.store.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
+  }
 }

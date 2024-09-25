@@ -31,7 +31,15 @@ export enum StatKeysType {
   BBC_RUN_METER = 'BBC_RUN_METER',
   BBC_SHOWDOWN = 'BBC_SHOWDOWN',
   BBC_GIVEN = 'BBC_GIVEN',
-  BBC_RECEIVED = 'BBC_RECEIVED'
+  BBC_RECEIVED = 'BBC_RECEIVED',
+
+  // SKILL SCORE LABELS
+  SKILL_SCORE_ITM = 'SKILL_SCORE_ITM',
+  SKILL_SCORE_ROI = 'SKILL_SCORE_ROI',
+  SKILL_SCORE_WINNINGS = 'SKILL_SCORE_WINNINGS',
+  SKILL_SCORE_FT = 'SKILL_SCORE_FT',
+  SKILL_SCORE_FIRST_RANK = 'SKILL_SCORE_FIRST_RANK',
+  SKILL_SCORE_BIGGEST_SCORE= 'SKILL_SCORE_BIGGEST_SCORE'
 }
 
 export interface IStatsItem {
@@ -149,6 +157,39 @@ export const AOF_STATS_DATA: Array<IStatsItem> = [
   }
 ]
 
+export const SKILL_SCORE_LABEL_INFO_DATA: Array<IStatsItem> = [
+  {
+    infoHeader: 'pokerShots.skillScoreLabelITMHeader',
+    infoMessage: 'pokerShots.skillScoreLabelITMMessage',
+    statKey: StatKeysType.SKILL_SCORE_ITM
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelROIHeader',
+    infoMessage: 'pokerShots.skillScoreLabelROIMessage',
+    statKey: StatKeysType.SKILL_SCORE_ROI
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelWinningsHeader',
+    infoMessage: 'pokerShots.skillScoreLabelWinningsMessage',
+    statKey: StatKeysType.SKILL_SCORE_WINNINGS
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelFTHeader',
+    infoMessage: 'pokerShots.skillScoreLabelFTMessage',
+    statKey: StatKeysType.SKILL_SCORE_FT
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelFirstRankHeader',
+    infoMessage: 'pokerShots.skillScoreLabelFirstRankMessage',
+    statKey: StatKeysType.SKILL_SCORE_FIRST_RANK
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelBiggestScoreHeader',
+    infoMessage: 'pokerShots.skillScoreLabelBiggestScoreMessage',
+    statKey: StatKeysType.SKILL_SCORE_BIGGEST_SCORE
+  }
+]
+
 export const SCROLL_DELAY = 400
 
 export interface IStatRow {
@@ -160,13 +201,20 @@ export interface IStatRow {
 
 export interface IOFPGameStatsInfoProps {
   statKey: StatKeysType
-  gameType: SHOTS_GAME_STATS_GAME_TYPE
+  gameType?: SHOTS_GAME_STATS_GAME_TYPE
   statsData?: IStatsItem[]
   shouldTranslate?: boolean
   isDark?: boolean
+  headerText?: string
+  listHeaderText?: string
 }
 
 export interface IStatsHeader {
   headerText: string
+  isDark?: boolean
+}
+
+export interface IStatsListHeader {
+  listHeaderText: string
   isDark?: boolean
 }

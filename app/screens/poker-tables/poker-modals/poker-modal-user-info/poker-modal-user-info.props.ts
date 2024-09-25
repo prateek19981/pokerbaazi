@@ -1,9 +1,9 @@
-import { PokerTableType } from '@models'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { colors } from '@theme'
 import { ACTIVE_AVATAR } from '@constants'
-import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
+import { PokerTableType } from '@models'
 import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
+import { colors } from '@theme'
+import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
+import { IPlayerNote } from './poker-modal-user-info.utils'
 
 export interface PlayerInfoData {
   seatId: number
@@ -29,12 +29,8 @@ export interface PlayerInfoData {
   fantasyGroupId: number
   isZoom: boolean
   runMeterValue: number
+  skillScore: number
   lbRank: number
-}
-
-export interface NoteData {
-  activeColorIndex: number
-  note: string
 }
 
 export interface BadBeatSummaryData {
@@ -42,15 +38,6 @@ export interface BadBeatSummaryData {
   badBeatsGiven: number
   badBeatsReceived: number
   showdownHands: number
-}
-
-export interface InfoIconCustomData {
-  header?: string
-  message?: string
-}
-
-export interface PokerModalUserInfoProps {
-  componentsRef: SharedComponentsRef
 }
 
 export interface StatsFilterInterface {
@@ -100,10 +87,11 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   fantasyGroupId: 0,
   isZoom: false,
   runMeterValue: 1,
-  lbRank: 0
+  lbRank: 0,
+  skillScore: -1
 }
 
-export const InitialNoteData: NoteData = {
+export const InitialNoteData: IPlayerNote = {
   activeColorIndex: 0,
   note: ''
 }
@@ -144,77 +132,6 @@ export const InitialOFPStatsData: ShotsOFPGameStatsInterface = {
   refantasyPercent: 0,
   foulPercent: 0,
   timestamp: 0
-}
-
-export const InfoModalContentKeys = {
-  'VPIP': {
-    header: 'pokerShots.cashVPIPHeader',
-    description: 'pokerShots.cashVPIPMessage'
-  },
-  'PFR': {
-    header: 'pokerShots.cashPFRHeader',
-    description: 'pokerShots.cashPFRMessage'
-  },
-  '3-BET': {
-    header: 'pokerShots.cashTBETHeader',
-    description: 'pokerShots.cashTBETMessage'
-  },
-  'FOLD TO 3-BET': {
-    header: 'pokerShots.cashFTTBETHeader',
-    description: 'pokerShots.cashFTTBETMessage'
-  },
-  'C-BET': {
-    header: 'pokerShots.cashCBETHeader',
-    description: 'pokerShots.cashCBETMessage'
-  },
-  'FOLD TO C-BET': {
-    header: 'pokerShots.cashFTCBETHeader',
-    description: 'pokerShots.cashFTCBETMessage'
-  },
-  'STEAL': {
-    header: 'pokerShots.cashSTEALHeader',
-    description: 'pokerShots.cashSTEALMessage'
-  },
-  'CHECK/RAISE': {
-    header: 'pokerShots.cashCRHeader',
-    description: 'pokerShots.cashCRMessage'
-  },
-  'WSD': {
-    header: 'pokerShots.cashWSDHeader',
-    description: 'pokerShots.cashWSDMessage'
-  },
-  'WTSD': {
-    header: 'pokerShots.cashWTSDHeader',
-    description: 'pokerShots.cashWTSDMessage'
-  },
-  'ALL-IN': {
-    header: 'pokerShots.aofALLINHeader',
-    description: 'pokerShots.aofALLINMessage'
-  },
-  'ATS': {
-    header: 'pokerShots.aofATSHeader',
-    description: 'pokerShots.aofATSMessage'
-  },
-  'FOLD': {
-    header: 'pokerShots.aofFOLDHeader',
-    description: 'pokerShots.aofFOLDMessage'
-  },
-  'FTA': {
-    header: 'pokerShots.aofFTAHeader',
-    description: 'pokerShots.aofFTAMessage'
-  },
-  'BBCGIVEN': {
-    header: 'pokerShots.bbcGivenHeader',
-    description: 'pokerShots.bbcGivenMessage'
-  },
-  'BBCRECEIVED': {
-    header: 'pokerShots.bbcReceivedHeader',
-    description: 'pokerShots.bbcReceivedMessage'
-  },
-  'BBCSHOWDOWNHANDS': {
-    header: 'pokerShots.bbcShowdownHandsHeader',
-    description: 'pokerShots.bbcShowdownHandsMessage'
-  }
 }
 
 export const NoteColorTags = [

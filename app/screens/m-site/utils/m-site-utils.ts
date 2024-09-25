@@ -1,14 +1,37 @@
 import { MSITE_PAGES } from '../m-site-pages'
-import ofpHtp from '../resources/ofp-htp.json'
-import splashHtp from '../resources/splash-the-pot-m-site.json'
+
+let ofpHtp = null
+let splashHtp = null
+let skillScoreMSite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
     case MSITE_PAGES.OFP_HTP:
-      return ofpHtp
+      if (ofpHtp === null) {
+        ofpHtp = require('../resources/ofp-htp.json')
+      }
+      if (ofpHtp) {
+        return ofpHtp
+      }
+      break
     case MSITE_PAGES.SPLASH_THE_POT:
-      return splashHtp
+      if (splashHtp === null) {
+        splashHtp = require('../resources/splash-the-pot-m-site.json')
+      }
+      if (splashHtp) {
+        return splashHtp
+      }
+      break
+    case MSITE_PAGES.SKILL_SCORE_HTP:
+      if (skillScoreMSite === null) {
+        skillScoreMSite = require('../resources/skill-score-m-site.json')
+      }
+      if (skillScoreMSite) {
+        return skillScoreMSite
+      }
+      break
     default:
       return {}
   }
+  return {}
 }

@@ -1,4 +1,4 @@
-import React, { JSX, memo, useMemo, useRef } from 'react'
+import React, { FC, memo, useMemo, useRef } from 'react'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { SHOTS_LOGO_HEIGHT, styles } from './stats-filters.styles'
 import { View } from 'react-native'
@@ -10,10 +10,10 @@ import { FilterContextMenu } from '../filter-context-menu/filter-context-menu'
 interface StatsFiltersProps {
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
-  onPressShotsLogo: FunctionType
+  onPressShotsLogo: () => void
   selectedFilter: StatsFilterInterface
   setSelectedFilter: (filter: StatsFilterInterface) => void
-  MiddleComponent?: () => JSX.Element
+  MiddleComponent?: FC
 }
 
 export const StatsFilters = memo((props: StatsFiltersProps) => {
@@ -47,15 +47,25 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
   return (
     <View style={styles.Container}>
       <View style={styles.FilterContainer}>
-        <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={100} />
+        <FilterContextMenu
+          onContextMenuPress={onContextMenuPress}
+          ContextMenuActionsFilters={ContextMenuActionsFilters}
+          selectedTitle={selectedFilter.title}
+          width={100}
+        />
         {MiddleComponent && <MiddleComponent />}
       </View>
-      {(shotsLogoUri && Number(shotsLogoAspectRatio))
-        ? <CustomTouchableOpacity onPress={onPressShotsLogo}>
-          <CustomImage source={{ uri: shotsLogoUri }} style={[styles.ShotsLogo, { width: SHOTS_LOGO_HEIGHT * Number(shotsLogoAspectRatio) }]}/>
-        </CustomTouchableOpacity>
-        : null
-      }
+      {shotsLogoUri && Number(shotsLogoAspectRatio)
+        ? (
+          <CustomTouchableOpacity onPress={onPressShotsLogo}>
+            <CustomImage
+              source={{ uri: shotsLogoUri }}
+              style={[styles.ShotsLogo, { width: SHOTS_LOGO_HEIGHT * Number(shotsLogoAspectRatio) }]}
+              resizeMode={'contain'}
+            />
+          </CustomTouchableOpacity>
+        )
+        : null}
     </View>
   )
 })

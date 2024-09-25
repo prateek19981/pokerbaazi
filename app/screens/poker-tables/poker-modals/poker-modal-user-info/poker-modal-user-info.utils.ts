@@ -1,3 +1,17 @@
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { DefaultCareerData, StoreRef } from '@models'
+import {
+  CareerStatsInterface,
+  CareerStatsType,
+  getOFPStatsKey,
+  getPokerStatsKey,
+  ISkillScoreLeaderboardData,
+  SHOTS_GAME_STATS_GAME_TYPE,
+  ShotsGameStatsInterface,
+  ShotsGameStatsUserData,
+  ShotsOFPGameStatsInterface,
+  ShotsOFPGameStatsUserData
+} from '@services'
 import {
   BadBeatSummaryData,
   InitialBadBeatSummaryData,
@@ -6,34 +20,53 @@ import {
   NoteColorTags,
   ScreenId
 } from '../poker-modal-user-info/poker-modal-user-info.props'
-import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import {
-  getOFPStatsKey,
-  getPokerStatsKey,
-  SHOTS_GAME_STATS_GAME_TYPE,
-  ShotsGameStatsInterface,
-  ShotsGameStatsUserData,
-  ShotsOFPGameStatsInterface,
-  ShotsOFPGameStatsUserData
-} from '@services'
-import { CareerStatsInterface, CareerStatsType, DefaultCareerData, StoreRef, UserCareerStatsData } from '@models'
+
+const DEFAULT_CAREER_STATS_TYPES: CareerStatsType[] = [
+  CareerStatsType.TOP_SCORES_TOURNAMENT,
+  CareerStatsType.RECENT_SCORES_TOURNAMENT,
+  CareerStatsType.TOURNAMENT_CAREER_STATS
+]
+
+export interface IPlayerNote  {
+  note?: string
+  activeColorIndex?: number
+}
+
+export interface IGetPlayerNotes {
+  [userId: string]: IPlayerNote
+}
 
 export const PokerModalUserInfoUtils = {
+  getShotsGameType: (isTourney: boolean, isZoom: boolean, isAllInFold: boolean): SHOTS_GAME_STATS_GAME_TYPE =>
+    isTourney
+      ? SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT
+      : isZoom
+        ? SHOTS_GAME_STATS_GAME_TYPE.ZOOM_GAME
+        : isAllInFold
+          ? SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD
+          : SHOTS_GAME_STATS_GAME_TYPE.CASH,
 
-  getShotsGameType: (isTourney, isZoom, isAllInFold): SHOTS_GAME_STATS_GAME_TYPE => isTourney
-    ? SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT
-    : isZoom
-      ? SHOTS_GAME_STATS_GAME_TYPE.ZOOM_GAME
-      : isAllInFold ? SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD : SHOTS_GAME_STATS_GAME_TYPE.CASH,
-
-  getShotsGameStats: async (userIds: Array<number>, miniGameTypeIds: Array<number>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, period: number = 7): Promise<ShotsGameStatsInterface> => {
-
-    if (!userIds.length || !miniGameTypeIds.length) { return InitialStatsData }
+  getShotsGameStats: async (
+    userIds: Array<number>,
+    miniGameTypeIds: Array<number>,
+    isTourney: boolean = false,
+    isZoom: boolean = false,
+    isAllInFold: boolean = false,
+    period: number = 7
+  ): Promise<ShotsGameStatsInterface> => {
+    if (!userIds.length || !miniGameTypeIds.length || !StoreRef.store) {
+      return InitialStatsData
+    }
 
     const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(isTourney, isZoom, isAllInFold)
-    const myCareerStats: ShotsGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsPokerGameStats(gameType, userIds, miniGameTypeIds, period, true)
+    const myCareerStats: ShotsGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsPokerGameStats(
+      gameType,
+      userIds,
+      miniGameTypeIds,
+      period
+    )
     const pokerStatsKey = getPokerStatsKey(gameType, userIds[0], miniGameTypeIds[0], period)
-    const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
+    const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || ({} as ShotsGameStatsInterface)
 
     return {
       allin: data?.allin || 0,
@@ -54,13 +87,22 @@ export const PokerModalUserInfoUtils = {
     } as ShotsGameStatsInterface
   },
 
-  getShotsOFPGameStats: async (userIds: Array<number>, fantasyGroupIds: Array<number>, period: number = 7): Promise<ShotsOFPGameStatsInterface> => {
+  getShotsOFPGameStats: async (
+    userIds: Array<number>,
+    fantasyGroupIds: Array<number>,
+    period: number = 7
+  ): Promise<ShotsOFPGameStatsInterface> => {
+    if (!userIds.length || !fantasyGroupIds.length || !StoreRef.store) {
+      return InitialOFPStatsData
+    }
 
-    if (!userIds.length || !fantasyGroupIds.length) { return InitialOFPStatsData }
-
-    const myCareerStats: ShotsOFPGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsOFPGameStats(userIds, fantasyGroupIds, period, true)
+    const myCareerStats: ShotsOFPGameStatsUserData = await StoreRef.store.MyCareerStore.getShotsOFPGameStats(
+      userIds,
+      fantasyGroupIds,
+      period
+    )
     const ofpStatsKey = getOFPStatsKey(userIds[0], fantasyGroupIds[0], period)
-    const data: ShotsOFPGameStatsInterface = myCareerStats?.[ofpStatsKey] || {} as ShotsOFPGameStatsInterface
+    const data: ShotsOFPGameStatsInterface = myCareerStats?.[ofpStatsKey] || ({} as ShotsOFPGameStatsInterface)
 
     return {
       totalHandsPlayed: data?.totalHandsPlayed || 0,
@@ -76,18 +118,28 @@ export const PokerModalUserInfoUtils = {
     } as ShotsOFPGameStatsInterface
   },
 
-  getCareerStats: async (userIds: Array<any>, careerStore: any): Promise<UserCareerStatsData> => {
-    if (!userIds.length) { return DefaultCareerData }
-    const result: CareerStatsInterface = await careerStore.getCareerStats(userIds, [CareerStatsType.TOP_SCORES_TOURNAMENT, CareerStatsType.RECENT_SCORES_TOURNAMENT, CareerStatsType.TOURNAMENT_CAREER_STATS, CareerStatsType.TOP_SCORES_CASH], true)
-    return result?.[userIds[0]] || {} as UserCareerStatsData
+  getCareerStats: async (
+    userIds: Array<number>,
+    careerStatsTypes: CareerStatsType[] = DEFAULT_CAREER_STATS_TYPES
+  ): Promise<CareerStatsInterface> => {
+    if (!userIds.length || !StoreRef.store) {
+      return {
+        [0]: DefaultCareerData
+      }
+    }
+    return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, careerStatsTypes)) as CareerStatsInterface
   },
 
-  getBadBeatSummary: async (userIds: Array<any>, bbcStore: any, gameHandsForRunScore = 10): Promise<BadBeatSummaryData> => {
-    if (!userIds.length) {
+  getSkillScoreLeaderboardData: async (): Promise<ISkillScoreLeaderboardData> => (
+    await StoreRef.store?.MyCareerStore.getSkillScoreLeaderboardData()
+  ) as ISkillScoreLeaderboardData,
+
+  getBadBeatSummary: async (userIds: Array<number>, gameHandsForRunScore = 10): Promise<BadBeatSummaryData> => {
+    if (!userIds.length || !StoreRef.store) {
       return InitialBadBeatSummaryData
     }
 
-    const badBeatSummaryData = await bbcStore.getBadBeatSummaryData(userIds, gameHandsForRunScore)
+    const badBeatSummaryData = await StoreRef.store.BadBeatCounterStore.getBadBeatSummaryData(userIds, gameHandsForRunScore)
 
     const data = badBeatSummaryData?.[userIds[0]] || {}
 
@@ -100,20 +152,32 @@ export const PokerModalUserInfoUtils = {
     } as BadBeatSummaryData
   },
 
-  getPlayerNotes: async (userIds: number[]): Promise<any> => {
+  getPlayerNotes: async (userIds: number[]): Promise<IGetPlayerNotes> => {
+    const result: IGetPlayerNotes = {}
+    if (!StoreRef.store) {
+      return result
+    }
     const response = await StoreRef.store.PokerTables.getPlayerNotes(userIds)
-    const result = {}
     Object.keys(response)?.forEach((userId: string) => {
       const { note = '', color = NoteColorTags[0] } = response[userId] || {}
       result[userId] = {
         note,
-        activeColorIndex: color ? NoteColorTags.findIndex(cl => color.toUpperCase() === cl.toUpperCase()) : 0
-      }
+        activeColorIndex: color ? NoteColorTags.findIndex((cl) => color.toUpperCase() === cl.toUpperCase()) : 0
+      } as IPlayerNote
     })
     return result
   },
 
-  savePlayerNotes: async (oldNote: string, oldColorIndex: number, note: string, color: string, toasterStore: any, userId: number): Promise<boolean> => {
+  savePlayerNotes: async (
+    oldNote: string | undefined,
+    oldColorIndex: number | undefined,
+    note: string | null,
+    color: string | null,
+    userId: number | undefined
+  ): Promise<boolean> => {
+    if (!StoreRef.store) {
+      return false
+    }
     const userNote = note === null ? oldNote : note
     const selectedColor = oldColorIndex ? NoteColorTags[oldColorIndex] : ''
     const noteColor = color === null ? selectedColor : color
@@ -121,11 +185,14 @@ export const PokerModalUserInfoUtils = {
     if (response?.success) {
       return true
     }
-    toasterStore.showSnackbar({
-      id: ScreenId,
-      status: SNACKBAR_STATUS.ERROR,
-      error: 'pokerTable.playerNotesUpdateFail'
-    }, { priority: ToasterPriority.HIGH })
+    StoreRef.store.ToasterStore.showSnackbar(
+      {
+        id: ScreenId,
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'pokerTable.playerNotesUpdateFail'
+      },
+      { priority: ToasterPriority.HIGH }
+    )
     return false
   }
 }

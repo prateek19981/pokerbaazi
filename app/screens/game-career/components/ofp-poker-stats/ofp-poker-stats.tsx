@@ -65,7 +65,7 @@ export const OFPStats = memo(forwardRef((props: IOFPStatsProps, ref: Ref<IOFPSta
         <CustomTouchableOpacity style={styles.PieContainer} onPress={() => onPressCareerStatsInfo(StatKeysType.ENTERING_FANTASY)}>
           <View style={styles.EnteringFantasyContainer}>
             <CustomFastText style={styles.EnteringFantasyText}>Entering Fantasy</CustomFastText>
-            <Icon name={'info-icon-big'} color={colors.palette.grey4F} size={14} />
+            <Icon name={'info-icon-big'} color={colors.palette.grey4F} size={12} />
           </View>
           <View style={styles.VictoryPieContainer} pointerEvents={'none'}>
             <VictoryPie

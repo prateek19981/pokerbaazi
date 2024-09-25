@@ -1,9 +1,10 @@
-import { CustomFastText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomFastText, CustomTouchableOpacity, ScreenHeader, SkillCardTutorial } from '@components'
 import { CAREER_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, useStores } from '@models'
 import { CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
 
 import { useTheme } from '@theme'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { PokerModalUserInfoUtils } from '../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -22,6 +23,7 @@ interface LobbyGameProfilePropsProps {
       userId: number
       userName: string
       initialTab: CAREER_TAB_ITEMS
+      from?: string
     }
   }
 }
@@ -51,10 +53,17 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [selfCareerData, setSelfCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
+  const isInitialDataFetchedRef = useRef<boolean>(false)
+  const [showSkillCardTutorial, setShowSkillCardTutorial] = useState<boolean>(store.AppStateStore.showSkillCardTutorial)
 
   const tabScrollRef = useRef<ScrollView>(null)
   const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)
-  const loadedCareerTabs = useRef<Array<CAREER_TAB_ITEMS>>([]).current
+  const loadedCareerTabs = useRef<Array<CAREER_TAB_ITEMS>>(store.AppStateStore.showSkillCardTutorial ? [CAREER_TAB_ITEMS.TourCareer] : []).current
+
+  const hideSkillCardTutorial = useRef(() => {
+    setShowSkillCardTutorial(false)
+    store.AppStateStore.setShowSkillCardTutorial(false)
+  }).current
 
   const getCashCareerStats = useRef(async (): Promise<UserCareerStatsData> => {
     if (!cashCareerDataRef.current) {
@@ -66,25 +75,22 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     return cashCareerDataRef.current
   }).current
 
-  const onTabPress = useCallback(
-    (item: CAREER_TAB_ITEMS) => {
-      const currentTab = activeTab
-      const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
-      const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
-      if (newIndex === oldIndex) {
-        return
-      }
-      setActiveTab(item)
-      if ([0, 1].includes(newIndex)) {
-        tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
-      } else if ([CAREER_TABS.length - 1, CAREER_TABS.length - 2].includes(newIndex)) {
-        tabScrollRef.current?.scrollToEnd({ animated: true })
-      } else {
-        tabScrollRef.current?.scrollTo({ x: (newIndex - 1) * TAB_WIDTH, y: 0, animated: true })
-      }
-    },
-    [activeTab]
-  )
+  const onTabPress = useCallback((item: CAREER_TAB_ITEMS) => {
+    const currentTab = activeTab
+    const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
+    const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
+    if (newIndex === oldIndex) {
+      return
+    }
+    setActiveTab(item)
+    if ([0, 1].includes(newIndex)) {
+      tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
+    } else if ([CAREER_TABS.length - 1, CAREER_TABS.length - 2].includes(newIndex)) {
+      tabScrollRef.current?.scrollToEnd({ animated: true })
+    } else {
+      tabScrollRef.current?.scrollTo({ x: (newIndex - 1) * TAB_WIDTH, y: 0, animated: true })
+    }
+  }, [activeTab])
 
   const CareerTabs = useMemo(
     () => (
@@ -144,6 +150,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
               selfCareerData={selfCareerData}
               isSelf={isSelf}
               isCareerDataLoading={isCareerDataLoading}
+              from={route?.params?.from || ''}
             />
             <PoweredBy />
           </>
@@ -158,12 +165,20 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       default:
         return null
     }
-  }, [activeTab, careerData, isCareerDataLoading])
+  }, [activeTab, careerData, selfCareerData, isCareerDataLoading, isSelf, userId])
 
-  const HeaderComponent = useMemo(
-    () => <Header userName={userName} userId={userId} careerData={careerData} isCareerDataLoading={isCareerDataLoading} />,
-    [userName, userId, careerData, isCareerDataLoading]
-  )
+  const HeaderComponent = useMemo(() =>
+    <Header userName={userName} userId={userId} careerData={careerData} isCareerDataLoading={isCareerDataLoading} />,
+  [userName, userId, careerData, isCareerDataLoading])
+
+  const trackEventTab = useRef((tabName: CAREER_TAB_ITEMS, skillScore: number) => {
+    if (isInitialDataFetchedRef.current) {
+      trackEventCleverTap(TRACK_EVENTS.MY_CAREER_TABS_CLICKED, store?.AuthStore, {
+        skill_score: skillScore,
+        tabs: tabName
+      }, true, false)
+    }
+  }).current
 
   const fetchCareerData = useCallback(async () => {
     const userIds: number[] = [userId]
@@ -174,11 +189,17 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
     setSelfCareerData(careerStatsData?.[store.AuthStore.userId] || ({} as UserCareerStatsData))
     setIsCareerDataLoading(false)
+    isInitialDataFetchedRef.current = true
+    trackEventTab(activeTab, careerStatsData?.[store.AuthStore.userId]?.skillScore || 0)
   }, [userId])
 
   useEffect(() => {
     fetchCareerData()
   }, [fetchCareerData])
+
+  useEffect(() => {
+    trackEventTab(activeTab, selfCareerData.skillScore)
+  }, [activeTab])
 
   return (
     <View style={styles.Container}>
@@ -196,6 +217,17 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       >
         <View style={styles.TabsComponent}>{TabContent}</View>
       </ScrollView>
+      {showSkillCardTutorial && !isCareerDataLoading && activeTab === CAREER_TAB_ITEMS.TourCareer
+        ? (
+          <SkillCardTutorial
+            isSelf={isSelf}
+            careerData={careerData}
+            selfCareerData={selfCareerData}
+            onPress={hideSkillCardTutorial}
+          />
+        )
+        : null
+      }
     </View>
   )
 }

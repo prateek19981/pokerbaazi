@@ -39,6 +39,7 @@ export const pokerTableLightColors = {
   sideDrawerContentBackgroundColorV2: palette.blueF4,
   sideDrawerSeparatorColorV2: palette.black05,
   sideDrawerLabelColorV2: palette.greyA6A,
+  sideDrawerContentTextColorV2: palette.black00,
   sideDrawerSecondaryContentTextColorV2: palette.grey4D5,
   sideDrawerContentHighlightBackgroundColorV2: palette.blueCDE,
   sideDrawerContentHighlightBorderColorV2: palette.blue100

@@ -42,7 +42,7 @@
       },
       "imageResizeMode": "cover",
       "activeOpacity": 1,
-      "headerBannerUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-header.webp",
+      "headerBannerUri": "https://mobile.pokerbaazi.com/config/assets/ofc/ofc-htp-header.webp",
       "headerBannerRatio": 0.966,
       "sectionRedirection": {
         "redirectionType": "SCREEN",
@@ -71,7 +71,7 @@
     },
     {
       "key": "VIDEO_TAB",
-      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-video-thumb.webp",
+      "thumbnailUrl": "https://mobile.pokerbaazi.com/config/assets/ofc/ofc-htp-video-thumb-v2.webp",
       "videoStyle": {
         "container": {
           "backgroundColor": "#FFFAFA"
@@ -135,15 +135,47 @@
         "bodyTable": {
           "title": "Open Face Poker Bottom & Middle Hands Score Sheet",
           "columnCount": 3,
-          "tableHeader": ["Hand", "Bottom Hand", "Middle Hand"],
+          "tableHeader": [
+            "Hand",
+            "Bottom Hand",
+            "Middle Hand"
+          ],
           "tableContent": [
-            ["Trips", "0 Points", "2 Points"],
-            ["Straight", "2 Points", "4 Points"],
-            ["Flush", "4 Points", "8 Points"],
-            ["Full House", "6 Points", "12 Points"],
-            ["Quads", "10 Points", "20 Points"],
-            ["Straight Flush", "15 Points", "30 Points"],
-            ["Royal Flush", "25 Points", "50 Points"]
+            [
+              "Trips",
+              "0 Points",
+              "2 Points"
+            ],
+            [
+              "Straight",
+              "2 Points",
+              "4 Points"
+            ],
+            [
+              "Flush",
+              "4 Points",
+              "8 Points"
+            ],
+            [
+              "Full House",
+              "6 Points",
+              "12 Points"
+            ],
+            [
+              "Quads",
+              "10 Points",
+              "20 Points"
+            ],
+            [
+              "Straight Flush",
+              "15 Points",
+              "30 Points"
+            ],
+            [
+              "Royal Flush",
+              "25 Points",
+              "50 Points"
+            ]
           ],
           "tableStyle": {
             "containerStyle": {},
@@ -210,21 +242,77 @@
         "bodyTable": {
           "title": "Open Face Poker Top Hands Score Sheet",
           "columnCount": 3,
-          "tableHeader": ["Hand", "Pair", "Trips"],
+          "tableHeader": [
+            "Hand",
+            "Pair",
+            "Trips"
+          ],
           "tableContent": [
-            ["2s", "0 Points", "10 Points"],
-            ["3s", "0 Points", "11 Points"],
-            ["4s", "0 Points", "12 Points"],
-            ["5s", "0 Points", "13 Points"],
-            ["6s", "1 Points", "14 Points"],
-            ["7s", "2 Points", "15 Points"],
-            ["8s", "3 Points", "16 Points"],
-            ["9s", "4 Points", "17 Points"],
-            ["10s", "5 Points", "18 Points"],
-            ["Js", "6 Points", "19 Points"],
-            ["Qs", "7 Points", "20 Points"],
-            ["Ks", "8 Points", "21 Points"],
-            ["As", "9 Points", "22 Points"]
+            [
+              "2s",
+              "0 Points",
+              "10 Points"
+            ],
+            [
+              "3s",
+              "0 Points",
+              "11 Points"
+            ],
+            [
+              "4s",
+              "0 Points",
+              "12 Points"
+            ],
+            [
+              "5s",
+              "0 Points",
+              "13 Points"
+            ],
+            [
+              "6s",
+              "1 Points",
+              "14 Points"
+            ],
+            [
+              "7s",
+              "2 Points",
+              "15 Points"
+            ],
+            [
+              "8s",
+              "3 Points",
+              "16 Points"
+            ],
+            [
+              "9s",
+              "4 Points",
+              "17 Points"
+            ],
+            [
+              "10s",
+              "5 Points",
+              "18 Points"
+            ],
+            [
+              "Js",
+              "6 Points",
+              "19 Points"
+            ],
+            [
+              "Qs",
+              "7 Points",
+              "20 Points"
+            ],
+            [
+              "Ks",
+              "8 Points",
+              "21 Points"
+            ],
+            [
+              "As",
+              "9 Points",
+              "22 Points"
+            ]
           ],
           "tableStyle": {
             "containerStyle": {},
@@ -254,7 +342,7 @@
       "body": {
         "bodyText": null,
         "bodyImage": {
-          "imageUri": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-fantasy-htp.webp",
+          "imageUri": "https://mobile.pokerbaazi.com/config/assets/ofc/ofc-fantasy-htp.webp",
           "imageRatio": 1.8,
           "imageStyle": {}
         },

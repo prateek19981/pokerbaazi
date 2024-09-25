@@ -1,3 +1,5 @@
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 import React, { FC, memo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import Reanimated, { SlideInDown } from 'react-native-reanimated'
@@ -8,6 +10,7 @@ import { CAREER_TAB_ITEMS } from '@constants'
 import { UserCareerStatsData } from '@services'
 import { useTheme } from '@theme'
 import { images } from '@utils'
+import { MSITE_PAGES } from '../../../m-site/m-site-pages'
 
 import { TournamentScore } from '../tournament-scores/tournament-scores'
 import { ITEM_HEIGHT } from '../top-scores-cash/top-scores-cash.styles'
@@ -19,6 +22,7 @@ interface ICareerProps {
   isCareerDataLoading: boolean
   isSelf: boolean
   loadedCareerTabs: CAREER_TAB_ITEMS[]
+  from: string
 }
 
 const Loader: FC = () => {
@@ -35,7 +39,11 @@ const CareerComponent: FC<ICareerProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { careerData, selfCareerData, isSelf, isCareerDataLoading, loadedCareerTabs } = props
+  const { careerData, selfCareerData, isSelf, isCareerDataLoading, loadedCareerTabs, from = '' } = props
+
+  const store = useStores()
+
+  const navigation = useNavigation()
 
   const renderItem = useRef(({ item }) => (
     <TournamentScore
@@ -46,6 +54,13 @@ const CareerComponent: FC<ICareerProps> = (props) => {
       date={item.date}
     />
   )).current
+
+  const onSkillScoreHelperPress = useRef(() => {
+    navigation.navigate('MSite', {
+      title: 'What Is Skill Score?',
+      mSiteFileName: MSITE_PAGES.SKILL_SCORE_HTP
+    })
+  }).current
 
   useEffect(() => (): void => {
     if (!loadedCareerTabs.includes(CAREER_TAB_ITEMS.TourCareer)) {
@@ -61,7 +76,14 @@ const CareerComponent: FC<ICareerProps> = (props) => {
 
   return (
     <Reanimated.View style={styles.Container} entering={enteringEffect}>
-      <SkillCard selfCareerData={selfCareerData} careerData={careerData} isSelf={isSelf} />
+      <SkillCard
+        selfCareerData={selfCareerData}
+        careerData={careerData}
+        isSelf={isSelf}
+        isTutorialShown={store.AppStateStore.showSkillCardTutorial}
+        from={from}
+        onSkillScoreHelperPress={onSkillScoreHelperPress}
+      />
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
           <CustomImage source={getImage('top_score_yellow')} style={styles.ImageIcon} resizeMode={'contain'} />

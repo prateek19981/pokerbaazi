@@ -2,42 +2,56 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
+export const IMAGE_RATIO = (1184 / 1440)
+export const ARROW_SIZE = 12
+export const TOOLTIP_WIDTH = 170
+export const TOOLTIP_HEIGHT = 80
+export const AVATAR_SIZE = 54
+
+export const ITEM_HEIGHT = 252
+const TOURNEY_DETAIL_HEIGHT = 50
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
-  HeaderContainer: {
-    backgroundColor: colors.headerColor,
+  ScrollableHeaderBackground: {
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
-  HeaderContainerFree: {
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+  HeaderImageContainer: {
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    marginTop: -1
+  } as ViewStyle,
+
+  RefreshControlStyle: {
+    zIndex: 999
   } as ViewStyle,
 
   HeadingText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 14,
-    marginTop: 16,
-    marginLeft: 21,
-    lineHeight: 20,
-    marginBottom: 10,
-    color: colors.screenHeadingTextColor
+    color: colors.palette.black00,
+    paddingHorizontal: 16,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingTop: 16
   } as TextStyle,
 
-  CardViewContainer: {
+  CardViewParentContainer: {
+    paddingTop: 12,
     backgroundColor: colors.cardViewBackgroundColor,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CardViewContainer: {
+    width: Math.min(Device.screenWidth - 32, 450),
     borderRadius: 16,
-    margin: 15,
-    shadowColor: colors.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 16,
-    elevation: 14,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   TourneyDetailContainer: {
@@ -45,23 +59,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 10,
-    paddingVertical: 13
+    height: TOURNEY_DETAIL_HEIGHT
   } as ViewStyle,
 
   TourneyName: {
     flex: 1,
-    paddingRight: 8,
-    fontSize: 14,
-    fontFamily: fonts.medium,
-    color: colors.inverseBlackWhiteColor,
+    paddingRight: 6,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   TourneyDate: {
-    paddingLeft: 8,
-    fontSize: 10,
-    lineHeight: 15,
+    paddingLeft: 6,
+    fontSize: 11,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   BreakLine: {
@@ -71,37 +84,43 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TourneyAmountContainer: {
     flexDirection: 'row',
-    marginTop: 8,
+    marginVertical: 8,
     marginLeft: 10,
     alignItems: 'center'
   } as ViewStyle,
 
   TotalPrize: {
-    height: 16,
-    width: 16,
+    height: 26,
+    width: 26
   } as ImageStyle,
 
   TourneyAmount: {
     marginLeft: 10,
     color: colors.inverseBlackWhiteColor,
     fontSize: 18,
-    lineHeight: 20,
-    fontFamily: fonts.regular
+    fontFamily: fonts.semibold,
+    marginVertical: 6
   } as TextStyle,
 
   InnerCardContainer: {
-    marginVertical: 6,
-    paddingHorizontal: 6,
+    marginBottom: 6,
+    paddingHorizontal: 6
+  } as ViewStyle,
+
+  InnerCardContentContainer: {
+    paddingRight: 12
   } as ViewStyle,
 
   InnerCard: {
-    width: 90,
-    margin: 6,
+    width: 94,
+    marginHorizontal: 6,
+    marginBottom: 8,
     backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
     paddingTop: 4,
     borderColor: isDark ? colors.palette.grey1D : colors.palette.greyF2,
     borderWidth: 1,
     borderRadius: 10,
+    overflow: 'hidden'
   } as ViewStyle,
 
   RankContainer: {
@@ -112,84 +131,65 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Rank: {
     fontSize: 12,
-    lineHeight: 17,
+    lineHeight: 24,
     fontFamily: fonts.medium,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
+
+  RankImage: {
+    width: 24,
+    height: 24
+  },
+
+  DealIcon: {
+    width: 16,
+    height: 16,
+    marginLeft: 4
+  },
 
   DealDoneContainer: {
     alignSelf: 'center',
     marginLeft: 6
   } as ViewStyle,
 
-  TooltipContainer: {
-    alignItems: 'center',
-    marginLeft: -5,
-    borderRadius: 6,
-    shadowColor: colors.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    elevation: 4.5,
-    zIndex: 1,
-    padding: 5
-  } as ViewStyle,
-
-  TooltipText: {
-    fontSize: 10,
-    textAlign: 'center',
-    fontFamily: fonts.regular,
-    lineHeight: 15,
-    color: colors.toolTipTextColor,
-  } as TextStyle,
-
   PH: {
     paddingHorizontal: 5
   } as ViewStyle,
 
   UserName: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.white : colors.palette.grey68,
+    marginTop: 2,
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.white : colors.palette.grey68
   } as TextStyle,
 
   Avatar: {
-    height: 60,
-    width: 60,
-    borderRadius: 150 / 2,
-    margin: 10,
+    height: AVATAR_SIZE,
+    width: AVATAR_SIZE,
+    borderRadius: AVATAR_SIZE / 2,
+    margin: 10
   } as ImageStyle,
 
   InnerCardBottom: {
-    borderBottomEndRadius: 4,
-    borderBottomStartRadius: 4,
     backgroundColor: colors.palette.blueB3,
-    alignContent: 'center',
+    alignContent: 'center'
   } as ViewStyle,
 
   WinningAmount: {
     fontSize: 12,
-    fontFamily: fonts.regular,
-    paddingHorizontal: 0,
+    fontFamily: fonts.medium,
     paddingVertical: 4,
-    textAlign: 'center',
+    textAlign: 'center'
+  } as TextStyle,
+
+  WinningAmountPrize: {
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   FooterContainer: {
     alignItems: 'center',
     padding: 20,
-    marginBottom: Device.insetBottom + 80,
-  } as ViewStyle,
-
-  ShimmerPlaceholder: {
-    width: '100%',
-    height: 242,
-    borderRadius: 16,
-    marginVertical: 16,
+    marginBottom: Device.insetBottom + 80
   } as ViewStyle,
 
   AddCashButtonFree: {
@@ -197,11 +197,75 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: colors.palette.greyB3,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   ShimmerPlaceholderContainer: {
-    marginHorizontal: 20,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    height: ITEM_HEIGHT,
+    paddingHorizontal: 16,
+    paddingVertical: 16
   } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: '100%',
+    height: ITEM_HEIGHT - 32,
+    borderRadius: 16
+  } as ViewStyle,
+
+  ToolTipContainer: {
+    position: 'absolute'
+  },
+
+  ToolTipContentContainer: {
+    borderRadius: 12,
+    backgroundColor: colors.tooltipColor,
+    zIndex: 99,
+    padding: 12,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    paddingTop: ARROW_SIZE
+  },
+
+  ToolTipContent: {
+    width: '100%',
+    alignSelf: 'flex-start'
+  },
+
+  ToolTipTextType: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular
+  },
+  ToolTipTextValue: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white
+  },
+
+  ToolTipArrow: {
+    top: ARROW_SIZE / 2,
+    left: 50,
+    height: ARROW_SIZE,
+    width: ARROW_SIZE,
+    backgroundColor: colors.tooltipColor,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    transform: [{ rotate: '45deg' }]
+  },
+
+  ToolTipText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12
+  } as TextStyle,
+
+  MiddleCard: {
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginBottom: 1,
+    borderRadius: 16
+  } as ViewStyle
 
 })

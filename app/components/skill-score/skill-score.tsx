@@ -17,6 +17,8 @@ interface ISkillScore {
   skillScore: number
   playerType: ESkillScorePlayerType
   isLoading: boolean
+  animateOnLoad?: boolean
+  duration?: number
   containerStyle?: StyleProp<ViewStyle>
   textContainerStyle?: StyleProp<ViewStyle>
   textStyle?: TextStyle
@@ -25,7 +27,16 @@ interface ISkillScore {
 export const SkillScore: FC<ISkillScore> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { skillScore, playerType, isLoading, containerStyle, textContainerStyle, textStyle } = props
+  const {
+    skillScore,
+    playerType,
+    isLoading,
+    containerStyle,
+    textContainerStyle,
+    textStyle,
+    animateOnLoad = true,
+    duration = 500
+  } = props
   const isSkillScoreLoading = isLoading || skillScore < 0
   const skillScoreChars = (isSkillScoreLoading ? '---' : String(skillScore || 0).padStart(3, '0')).split('')
   let numberHeight: number = (styles?.SkillScoreText?.fontSize || 16) + NumberHeightAdd
@@ -40,7 +51,7 @@ export const SkillScore: FC<ISkillScore> = (props) => {
         playerType === ESkillScorePlayerType.SELF && styles.SkillScoreContainerSelf,
         playerType === ESkillScorePlayerType.OPPONENT && styles.SkillScoreContainerOpponent
       ]}
-      colors={[colors.palette.black38, colors.palette.black00]}
+      colors={[colors.palette.blue040F, colors.palette.blue0E27]}
       useAngle={true}
       angle={180}
     >
@@ -49,14 +60,21 @@ export const SkillScore: FC<ISkillScore> = (props) => {
           key={`skill-score-char-${char}-index-${index}`}
           style={[
             styles.SkillScoreTextContainer,
-            textContainerStyle,
-            index !== skillScoreChars.length - 1 && styles.SkillScoreTextContainerBorder
+            textContainerStyle
           ]}
         >
           {
             isSkillScoreLoading
               ? <CustomFastText style={[styles.SkillScoreText, textStyle]} ellipsizeMode={'tail'}>{char}</CustomFastText>
-              : <AnimatedNumber value={char} numberStyle={[styles.SkillScoreText, textStyle]} height={numberHeight} animateOnLoad={true} />
+              : (
+                <AnimatedNumber
+                  value={char}
+                  numberStyle={[styles.SkillScoreText, textStyle]}
+                  height={numberHeight}
+                  animateOnLoad={animateOnLoad}
+                  duration={duration}
+                />
+              )
           }
         </View>
       ))}

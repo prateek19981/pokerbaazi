@@ -8,15 +8,15 @@ export const TAB_WIDTH = 120
 export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   HeaderContainerStyle: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   ScrollContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   ParentScrollContainer: {
@@ -24,7 +24,7 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TabsComponent: {
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   TabsContainer: {
@@ -32,31 +32,31 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
     height: CAREER_TABS_HEIGHT,
     backgroundColor: colors.palette.white,
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEDE,
+    borderBottomColor: colors.palette.greyEDE
   } as ViewStyle,
 
   TabsContentContainer: {
     // flex: 1,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   Tab: {
     justifyContent: 'center',
     alignItems: 'center',
     width: TAB_WIDTH,
-    height: '100%',
+    height: '100%'
   } as ViewStyle,
 
   TabTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    color: colors.palette.gre7A7,
+    color: colors.palette.gre7A7
   } as TextStyle,
 
   TabTitleActive: {
     fontFamily: fonts.semibold,
-    color: colors.palette.blue04,
+    color: colors.palette.blue04
   } as TextStyle,
 
   ActiveTabIndicator: {
@@ -64,7 +64,7 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.blue04,
     width: '100%',
     bottom: 0,
-    position: 'absolute',
-  } as ViewStyle,
+    position: 'absolute'
+  } as ViewStyle
 
 })

@@ -1,157 +1,248 @@
-import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
+import { CustomFastText, CustomTouchableOpacity, PulsatingDot } from '@components'
+import { DEFAULT_STATS_FILTER, TABLE_CAREER_FILTERS, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
+import { useStores } from '@models'
+import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
+import { colors } from '@theme'
+import React, { FC, ForwardedRef, forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { CustomFastText, CustomTouchableOpacity } from '@components'
 
-import { BadBeatSummaryData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { BadBeatSummaryData, PlayerInfoData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { AofStatsProps } from '../aof-stats/aof-stats'
+import { BadBeatCounterGameProps } from '../bbc/bad-beat-counter-game'
+import { CareerStatsProps } from '../career-stats/career-stats'
+import { GameStatsProps } from '../game-stats/game-stats'
+import { OFPGameStatsProps } from '../ofp-game-stats/ofp-game-stats'
 
 import { styles } from './player-stats.styles'
-import { UserCareerStatsData } from '@models'
-import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface } from '@services'
 
-export enum PLAYER_STATS_TAB_ITEMS {
-  OFP_GAME_STATS = 'OFP Stats',
-  GAME_STATS = 'Game Stats',
-  CAREER_STATS = 'Career Stats',
-  BBC = 'Bad Beat Counter',
-  NONE = 'none'
+interface ITabItem {
+  name: TABLE_PLAYER_STATS_TAB_ITEMS
+  showNew?: boolean
 }
 
 export interface PlayerStatsRef {
-  setSelectedTab?: (tab: PLAYER_STATS_TAB_ITEMS) => void
+  setSelectedTab: (tab: TABLE_PLAYER_STATS_TAB_ITEMS) => void
 }
 
-interface PlayerStatsProps {
-  isAllInFold: boolean
-  isTourney: boolean
-  isOFC: boolean
-  onInfoIconPress: FunctionType
-  onPressShotsLogo: FunctionType
-  getGameBBCData: FunctionType
+export interface PlayerStatsProps {
+  ref: Ref<PlayerStatsRef>
+  playerInfoModalData: PlayerInfoData
+  onPressShotsLogo: () => void
+  getGameBBCData: (gameHandsForRunScore?: number) => Promise<void>
   runMeterFilters: StatsFilterInterface[]
   careerData: UserCareerStatsData
   statsData: ShotsGameStatsInterface
   ofpStatsData: ShotsOFPGameStatsInterface
   badBeatSummaryData: BadBeatSummaryData
-  setIsAnimShown: FunctionType
+  setIsAnimShown: (value: boolean) => void
   isAnimShown: boolean
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
+  onViewSkillCard: () => void
 }
 
-const DefaultStatsFilter: StatsFilterInterface = { title: '7 Days', key: '7-days', value: 7, selected: true, desc: '' }
 const DefaultBBCFilter: StatsFilterInterface = { title: '10 Showdowns', key: '10-showdowns', value: 10, selected: true, desc: '' }
 
-export enum CareerStatsKeys {
-  CAREER = 'tournament-career',
-  TOP_FIVE_SCORES = 'top-five-scores',
-  RECENT_FIVE_SCORES = 'recent-five-scores'
-}
+let GameStats: FC<GameStatsProps> | null = null
+let OFPGameStats: FC<OFPGameStatsProps> | null = null
+let AofStats: FC<AofStatsProps> | null = null
+let BadBeatCounterGame: FC<BadBeatCounterGameProps> | null = null
+let CareerStats: FC<CareerStatsProps> | null = null
 
-export const careerFilters: StatsFilterInterface[] = [
-  { title: 'Tournament Career', selected: true, key: CareerStatsKeys.CAREER, desc: 'Lifetime Career Stats', value: 0 },
-  { title: 'Top Scores', selected: false, key: CareerStatsKeys.TOP_FIVE_SCORES, desc: 'Showing top 5 tournaments', value: 1 },
-  { title: 'Recent Scores', selected: false, key: CareerStatsKeys.RECENT_FIVE_SCORES, desc: 'Showing last 5 tournaments', value: 1 }
-]
+export const PlayerStats = memo(
+  forwardRef((props: PlayerStatsProps, ref: ForwardedRef<PlayerStatsRef>) => {
+    const {
+      getGameBBCData,
+      getGameStats,
+      onPressShotsLogo,
+      runMeterFilters,
+      gameStatsFilters,
+      playerInfoModalData,
+      careerData,
+      statsData,
+      ofpStatsData,
+      badBeatSummaryData,
+      setIsAnimShown,
+      isAnimShown = false,
+      onViewSkillCard
+    } = props
 
-let GameStats = null
-let OFPGameStats = null
-let AofStats = null
-let BadBeatCounterGame = null
-let CareerStats = null
+    const {
+      isAllInFold = false,
+      isTourney = false,
+      isOFC = false,
+      isOpponent = true
+    } = playerInfoModalData
 
-export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: ForwardedRef<PlayerStatsRef>) => {
+    const store = useStores()
+    const [highlightCareerTab, setHighlightCareerTab] = useState<boolean>(store.AppStateStore.showUserInfoPopupTournamentCareerTip)
 
-  const {
-    onInfoIconPress,
-    getGameBBCData,
-    getGameStats,
-    onPressShotsLogo,
-    runMeterFilters,
-    gameStatsFilters,
-    isAllInFold = false,
-    isTourney = false,
-    isOFC = false,
-    careerData,
-    statsData,
-    ofpStatsData,
-    badBeatSummaryData,
-    setIsAnimShown,
-    isAnimShown = false
-  } = props
+    const TabItems = useMemo((): ITabItem[] => {
+      if (isOFC) {
+        return [{ name: TABLE_PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS }] as ITabItem[]
+      }
+      const tabs: ITabItem[] = [
+        { name: TABLE_PLAYER_STATS_TAB_ITEMS.GAME_STATS }, { name: TABLE_PLAYER_STATS_TAB_ITEMS.BBC }
+      ]
+      if (isTourney) {
+        tabs.splice(1, 0, {
+          name: TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS,
+          showNew: highlightCareerTab
+        })
+      }
+      return tabs
+    }, [isTourney, isOFC, highlightCareerTab])
 
-  const TabItems = useMemo((): PLAYER_STATS_TAB_ITEMS[] => {
-    if (isOFC) { return [PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS] }
-    const tabs: PLAYER_STATS_TAB_ITEMS[] = [PLAYER_STATS_TAB_ITEMS.GAME_STATS, PLAYER_STATS_TAB_ITEMS.BBC]
-    if (isTourney) {
-      tabs.splice(1, 0, PLAYER_STATS_TAB_ITEMS.CAREER_STATS)
-    }
-    return tabs
-  }, [isTourney, isOFC])
-
-  const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(TabItems[0] || PLAYER_STATS_TAB_ITEMS.NONE)
-  const [selectedCareerFilter, setSelectedCareerFilter] = useState<StatsFilterInterface>(careerFilters[0])
-  const [selectedStatsFilter, setSelectedStatsFilter] = useState<StatsFilterInterface>(gameStatsFilters.length ? gameStatsFilters[0] : DefaultStatsFilter)
-  const [selectedBBCFilter, setSelectedBBCFilter] = useState<StatsFilterInterface>(runMeterFilters.length ? runMeterFilters[0] : DefaultBBCFilter)
-
-  useImperativeHandle(ref, () => ({ setSelectedTab }))
-
-  const PlayerStatsTabs = useMemo(() => {
-    if (!TabItems?.length || selectedTab === PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS) { return null }
-    return (
-      <>
-        <View style={styles.TabContainer}>
-          {TabItems.map((item) =>
-            <CustomTouchableOpacity onPress={() => setSelectedTab(item)} key={`player-stats-tab-${item}`} style={styles.TabLabelContainer}>
-              <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
-              {item === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
-            </CustomTouchableOpacity>
-          )}
-        </View>
-      </>
+    const [selectedTab, setSelectedTab] = useState<TABLE_PLAYER_STATS_TAB_ITEMS>(TabItems[0].name || TABLE_PLAYER_STATS_TAB_ITEMS.NONE)
+    const [selectedCareerFilter, setSelectedCareerFilter] = useState<StatsFilterInterface>(TABLE_CAREER_FILTERS[0])
+    const [selectedStatsFilter, setSelectedStatsFilter] = useState<StatsFilterInterface>(
+      gameStatsFilters.length ? gameStatsFilters[0] : DEFAULT_STATS_FILTER
     )
-  }, [selectedTab])
+    const [selectedBBCFilter, setSelectedBBCFilter] = useState<StatsFilterInterface>(
+      runMeterFilters.length ? runMeterFilters[0] : DefaultBBCFilter
+    )
 
-  const StatsContent = useMemo(() => {
-    switch (selectedTab) {
-      case PLAYER_STATS_TAB_ITEMS.CAREER_STATS:
-        if (CareerStats === null) {
-          CareerStats = require('../../components/career-stats/career-stats').CareerStats
-        }
-        return <CareerStats careerData={careerData} selectedFilter={selectedCareerFilter} setSelectedFilter={setSelectedCareerFilter} />
-      case PLAYER_STATS_TAB_ITEMS.BBC:
-        if (BadBeatCounterGame === null) {
-          BadBeatCounterGame = require('../../components/bbc/bad-beat-counter-game').BadBeatCounterGame
-        }
-        return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} getGameBBCData={getGameBBCData} runMeterFilters={runMeterFilters} selectedFilter={selectedBBCFilter} setSelectedFilter={setSelectedBBCFilter} />
-      case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
-        if (isAllInFold) {
-          if (AofStats === null) {
-            AofStats = require('../aof-stats/aof-stats').AofStats
-          }
-          return <AofStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
-        } else {
-          if (GameStats === null) {
-            GameStats = require('../game-stats/game-stats').GameStats
-          }
-          return <GameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+    useImperativeHandle(ref, () => ({ setSelectedTab }))
 
-        }
-      case PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS:
-        if (OFPGameStats === null) {
-          OFPGameStats = require('../ofp-game-stats/ofp-game-stats').OfpGameStats
-        }
-        return <OFPGameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} ofpStatsData={ofpStatsData} selectedFilter={selectedStatsFilter} setSelectedFilter={setSelectedStatsFilter} />
+    const changeTab = useRef((item: ITabItem): void => {
+      if (item.name === TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS) {
+        store.AppStateStore.updateUserInfoPopupTournamentCareerTip(false)
+      }
+      setSelectedTab(item.name)
+    }).current
 
-      default:
+    const PlayerStatsTabs = useMemo(() => {
+      if (!TabItems?.length || selectedTab === TABLE_PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS) {
         return null
-    }
+      }
+      return (
+        <>
+          <View style={styles.TabContainer}>
+            {TabItems.map((item: ITabItem) => (
+              <CustomTouchableOpacity onPress={() => changeTab(item)} key={`player-stats-tab-${item.name}`} style={styles.TabLabelContainer}>
+                <CustomFastText style={[styles.TabLabelText, item.name === selectedTab ? styles.TabLabelTextActive : {}]}>{item.name}</CustomFastText>
+                {item.showNew ? <PulsatingDot containerStyle={styles.NewTag} pulseColor={colors.palette.red4E} /> : null}
+                {item.name === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
+              </CustomTouchableOpacity>
+            ))}
+          </View>
+        </>
+      )
+    }, [TabItems, selectedTab])
 
-  }, [isAllInFold, selectedTab, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown, selectedCareerFilter, selectedBBCFilter, selectedStatsFilter])
+    const StatsContent = useMemo(() => {
+      switch (selectedTab) {
+        case TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS:
+          if (CareerStats === null) {
+            CareerStats = require('../../components/career-stats/career-stats').CareerStats
+          }
+          if (CareerStats) {
+            return (
+              <CareerStats
+                isOpponent={isOpponent}
+                careerData={careerData}
+                selectedFilter={selectedCareerFilter}
+                setSelectedFilter={setSelectedCareerFilter}
+                onViewSkillCard={onViewSkillCard}
+                highlightSkillCard={highlightCareerTab}
+                setHighlightCareerTab={setHighlightCareerTab}
+              />
+            )
+          }
+          return null
+        case TABLE_PLAYER_STATS_TAB_ITEMS.BBC:
+          if (BadBeatCounterGame === null) {
+            BadBeatCounterGame = require('../../components/bbc/bad-beat-counter-game').BadBeatCounterGame
+          }
+          if (BadBeatCounterGame) {
+            return (
+              <BadBeatCounterGame
+                badBeatSummaryData={badBeatSummaryData}
+                setIsAnimShown={setIsAnimShown}
+                isAnimShown={isAnimShown}
+                getGameBBCData={getGameBBCData}
+                runMeterFilters={runMeterFilters}
+                selectedFilter={selectedBBCFilter}
+                setSelectedFilter={setSelectedBBCFilter}
+              />
+            )
+          }
+          return null
+        case TABLE_PLAYER_STATS_TAB_ITEMS.GAME_STATS:
+          if (isAllInFold) {
+            if (AofStats === null) {
+              AofStats = require('../aof-stats/aof-stats').AofStats
+            }
+            if (AofStats) {
+              return (
+                <AofStats
+                  gameStatsFilters={gameStatsFilters}
+                  getGameStats={getGameStats}
+                  onPressShotsLogo={onPressShotsLogo}
+                  statsData={statsData}
+                  selectedFilter={selectedStatsFilter}
+                  setSelectedFilter={setSelectedStatsFilter}
+                />
+              )
+            }
+            return null
+          } else {
+            if (GameStats === null) {
+              GameStats = require('../game-stats/game-stats').GameStats
+            }
+            if (GameStats) {
+              return (
+                <GameStats
+                  gameStatsFilters={gameStatsFilters}
+                  getGameStats={getGameStats}
+                  onPressShotsLogo={onPressShotsLogo}
+                  statsData={statsData}
+                  selectedFilter={selectedStatsFilter}
+                  setSelectedFilter={setSelectedStatsFilter}
+                />
+              )
+            }
+            return null
+          }
+        case TABLE_PLAYER_STATS_TAB_ITEMS.OFP_GAME_STATS:
+          if (OFPGameStats === null) {
+            OFPGameStats = require('../ofp-game-stats/ofp-game-stats').OfpGameStats
+          }
+          if (OFPGameStats) {
+            return (
+              <OFPGameStats
+                gameStatsFilters={gameStatsFilters}
+                getGameStats={getGameStats}
+                onPressShotsLogo={onPressShotsLogo}
+                ofpStatsData={ofpStatsData}
+                selectedFilter={selectedStatsFilter}
+                setSelectedFilter={setSelectedStatsFilter}
+              />
+            )
+          }
+          return null
 
-  return (
-    <View testID='game-table-player-info-player-stats' style={styles.PlayerStatsContainer}>
-      {PlayerStatsTabs}
-      {StatsContent}
-    </View>
-  )
-}))
+        default:
+          return null
+      }
+    }, [
+      isAllInFold,
+      selectedTab,
+      careerData,
+      statsData,
+      ofpStatsData,
+      badBeatSummaryData,
+      isAnimShown,
+      selectedCareerFilter,
+      selectedBBCFilter,
+      selectedStatsFilter
+    ])
+
+    return (
+      <View testID="game-table-player-info-player-stats" style={styles.PlayerStatsContainer}>
+        {PlayerStatsTabs}
+        {StatsContent}
+      </View>
+    )
+  })
+)

@@ -1,4 +1,4 @@
-import React, { useCallback, memo, useState, useEffect, useRef } from 'react'
+import React, { useCallback, memo, useState, useEffect, useRef, FC } from 'react'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { View } from 'react-native'
@@ -22,7 +22,7 @@ interface MSiteComponentProps {
   navigation: any
 }
 
-const MSiteComponent = (props: MSiteComponentProps) => {
+const MSiteComponent: FC<MSiteComponentProps> = (props) => {
   const { route, navigation } = props
   const { onBackButtonPress, goBackRoute, goBackRouteParams } = route?.params || {}
   const store = useStores()
@@ -32,31 +32,31 @@ const MSiteComponent = (props: MSiteComponentProps) => {
   const [isLoading, setIsLoading] = useState(true)
   const [theme, setTheme] = useState<any>()
 
-  const keyExtractor = (item: { key: any }, index: any) => `section-${item.key}-${index}`
+  const keyExtractor = (item: { key: any }, index: number): string => `section-${item.key}-${index}`
 
   const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
     scrollY.value = y
   })
 
-  const fetchMSiteData = useRef(async (fileName) => {
+  const fetchMSiteData = useRef(async (fileName: string) => {
     setIsLoading(true)
-    const data = await store.AppStaticConfigStore.getMSiteConfig(fileName)
-    if (data) {
-      setData(data.sections)
-      setTheme(data.theme)
+    const remoteData = await store.AppStaticConfigStore.getMSiteConfig(fileName)
+    if (remoteData) {
+      setData(remoteData.sections)
+      setTheme(remoteData.theme)
     } else {
       const localData: any = getMSitePage(fileName)
-      setData(localData.sections)
-      setTheme(localData.theme)
+      setData(localData?.sections)
+      setTheme(localData?.theme)
     }
     setIsLoading(false)
   }).current
 
-  const navigateTo = useRef((data: DeeplinkNavigationDataType) => {
-    deeplinkNavigate(data)
+  const navigateTo = useRef((navigationData: DeeplinkNavigationDataType) => {
+    deeplinkNavigate(navigationData)
   }).current
 
-  const onFloatingButtonPress = useRef((sectionRedirection) => {
+  const onFloatingButtonPress = useRef((sectionRedirection: DeeplinkNavigationDataType) => {
     if (sectionRedirection) {
       navigateTo(sectionRedirection)
     }
@@ -66,11 +66,9 @@ const MSiteComponent = (props: MSiteComponentProps) => {
     fetchMSiteData(route?.params?.mSiteFileName)
   }, [])
 
-  const renderItem = useCallback(({ item }) => {
-    return <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} />
-  }, [])
+  const renderItem = useCallback(({ item }) => <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} />, [])
 
-  const onHeaderBackPress = () => {
+  const onHeaderBackPress = (): void => {
     if (onBackButtonPress) {
       onBackButtonPress()
     } else if (goBackRoute) {
@@ -82,46 +80,50 @@ const MSiteComponent = (props: MSiteComponentProps) => {
 
   return (
     <View style={[styles.Container, theme?.containerStyle]}>
-      {isLoading ? (
-        <MSiteLoader />
-      ) : (
-        <>
-          <ReanimatedFlatList
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-            onScroll={onScrollListener}
-            horizontal={false}
-            data={data || []}
-            renderItem={renderItem}
-            keyExtractor={keyExtractor}
-            alwaysBounceVertical={true}
-            bounces={true}
-            style={styles.FlatList}
-          />
-          <ScreenHeaderScrollable
-            scrollY={scrollY}
-            scrollableHeaderBackgroundStyle={[styles.ScrollableHeaderBackground, theme?.scrollableHeaderBackgroundStyle]}
-            backButtonColor={theme?.backButtonColor || colors.palette.whiteFF}
-            onBackButtonPress={onHeaderBackPress}
-          />
-          {theme?.floatingButton && (
-            <CustomTouchableOpacity
-              style={[styles.FloatingButtonContainer, theme?.floatingButton?.floatingButtonContainerStyle]}
-              onPress={() => onFloatingButtonPress(theme?.floatingButton?.sectionRedirection)}
-            >
-              <CustomFastText style={[styles.FloatingButtonText, theme?.floatingButton?.floatingButtonTextStyle]}>
-                {theme?.floatingButton?.title || 'Cash Lobby'}
-              </CustomFastText>
-              <IconHeader
-                icon={theme?.floatingButton?.iconName || 'header-back'}
-                color={theme?.floatingButton?.iconColor}
-                size={theme?.floatingButton?.iconSize || 24}
-                style={[styles.FloatingButtonIcon, theme?.floatingButton?.floatingButtonIconStyle]}
-              />
-            </CustomTouchableOpacity>
-          )}
-        </>
-      )}
+      {isLoading
+        ? (
+          <MSiteLoader />
+        )
+        : (
+          <>
+            <ReanimatedFlatList
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              onScroll={onScrollListener}
+              horizontal={false}
+              data={data || []}
+              renderItem={renderItem}
+              keyExtractor={keyExtractor}
+              alwaysBounceVertical={true}
+              bounces={true}
+              style={styles.FlatList}
+            />
+            <ScreenHeaderScrollable
+              scrollY={scrollY}
+              scrollableHeaderBackgroundStyle={[styles.ScrollableHeaderBackground, theme?.scrollableHeaderBackgroundStyle]}
+              backButtonColor={theme?.backButtonColor || colors.palette.whiteFF}
+              onBackButtonPress={onHeaderBackPress}
+              fadeTitleOnScroll={theme?.fadeTitleOnScroll}
+              title={theme?.headerTitle}
+            />
+            {theme?.floatingButton && (
+              <CustomTouchableOpacity
+                style={[styles.FloatingButtonContainer, theme?.floatingButton?.floatingButtonContainerStyle]}
+                onPress={() => onFloatingButtonPress(theme?.floatingButton?.sectionRedirection)}
+              >
+                <CustomFastText style={[styles.FloatingButtonText, theme?.floatingButton?.floatingButtonTextStyle]}>
+                  {theme?.floatingButton?.title || 'Cash Lobby'}
+                </CustomFastText>
+                <IconHeader
+                  icon={theme?.floatingButton?.iconName || 'header-back'}
+                  color={theme?.floatingButton?.iconColor}
+                  size={theme?.floatingButton?.iconSize || 24}
+                  style={[styles.FloatingButtonIcon, theme?.floatingButton?.floatingButtonIconStyle]}
+                />
+              </CustomTouchableOpacity>
+            )}
+          </>
+        )}
     </View>
   )
 }

@@ -146,7 +146,7 @@ const CarouselCard = ({
         cardNumber,
         action: 'view_profile'
       })
-      navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: username })
+      navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: username, from: 'GoatCarousal' })
     }
   }
 

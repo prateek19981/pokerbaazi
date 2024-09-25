@@ -10,15 +10,15 @@ import { screenId } from './poker-modal-winner-popup.types'
 export const PokerModalWinnerPopupUtils = {
   showDownloadSuccess: (): void => {
     const snackbarData = { id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'winnerImage.downloadSuccess' }
-    StoreRef.store.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
+    StoreRef.store?.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
   },
 
   showDownloadFailed: (): void => {
     const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'winnerImage.downloadFailed' }
-    StoreRef.store.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
+    StoreRef.store?.ToasterStore.showSnackbar(snackbarData, { priority: ToasterPriority.HIGH })
   },
 
-  checkPermission: async (): Promise<boolean> => {
+  checkPermission: async (showSnackbar: boolean = true): Promise<boolean> => {
     if (Device.isAndroid) {
 
       // if (Platform.Version >= 33) {
@@ -34,8 +34,8 @@ export const PokerModalWinnerPopupUtils = {
       // }
 
       const hasPermission = await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE)
-      if (!hasPermission) {
-        StoreRef.store.ToasterStore.showSnackbar(
+      if (!hasPermission && showSnackbar) {
+        StoreRef.store?.ToasterStore.showSnackbar(
           {
             status: SnackbarStatus.FAILURE,
             error: 'commonMessages.storagePermissionDenied'
@@ -54,10 +54,10 @@ export const PokerModalWinnerPopupUtils = {
     fileName
   }),
 
-  download: async (viewShotRef: RefObject<ViewShot>, fileName: string = 'PokerBaazi-Winner', event: string = '', eventData = {}): Promise<void> => {
+  download: async (viewShotRef: RefObject<ViewShot>, fileName: string = 'PokerBaazi-Winner', event: string = '', eventData = {}, showSnackbar: boolean = true): Promise<void> => {
     try {
       if (event) {
-        trackEventCleverTap(event, StoreRef.store.AuthStore, {
+        trackEventCleverTap(event, StoreRef.store?.AuthStore, {
           action: 'saved',
           ...eventData
         })
@@ -72,23 +72,23 @@ export const PokerModalWinnerPopupUtils = {
       if (uri) {
         const image = await Camera.save(uri, { type: 'photo' })
         if (image) {
-          PokerModalWinnerPopupUtils.showDownloadSuccess()
+          showSnackbar && PokerModalWinnerPopupUtils.showDownloadSuccess()
         } else {
-          PokerModalWinnerPopupUtils.showDownloadFailed()
+          showSnackbar && PokerModalWinnerPopupUtils.showDownloadFailed()
         }
       } else {
-        PokerModalWinnerPopupUtils.showDownloadFailed()
+        showSnackbar && PokerModalWinnerPopupUtils.showDownloadFailed()
       }
     } catch (error) {
       Logger.log(`PokerModalWinnerPopupUtils - download - Error: ${error}`)
-      PokerModalWinnerPopupUtils.showDownloadFailed()
+      showSnackbar && PokerModalWinnerPopupUtils.showDownloadFailed()
     }
   },
 
   share: async (message: string, viewShotRef: RefObject<ViewShot> | null, fileName: string = 'PokerBaazi-Winner', event: string = '', eventData = {}): Promise<void> => {
     try {
       if (event) {
-        trackEventCleverTap(event, StoreRef.store.AuthStore, { action: 'shared', ...eventData })
+        trackEventCleverTap(event, StoreRef.store?.AuthStore, { action: 'shared', ...eventData })
       }
 
       const uri = viewShotRef ? await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef, fileName) : undefined
@@ -96,7 +96,7 @@ export const PokerModalWinnerPopupUtils = {
         const shareData = {
           url: uri,
           message: Device.isIOS && uri ? undefined : message,
-          title: 'PokerBaazi.com',
+          title: 'PokerBaazi Skill Card',
           subject: fileName,
           type: uri ? 'image/jpeg' : undefined
         }

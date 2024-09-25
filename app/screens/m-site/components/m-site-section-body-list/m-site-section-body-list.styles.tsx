@@ -1,18 +1,46 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   BodyListContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
+
   BodyListItem: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
+
   BodyListLeftAndTextContainer: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
-  ItemTextContainer: {} as ViewStyle,
+
+  BodyListTextContainer: {
+    justifyContent: 'center',
+    flex: 1
+  } as ViewStyle,
+
+  ItemTextContainer: {
+
+  } as TextStyle,
+
+  ItemHeaderContainerStyle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 4
+  } as ViewStyle,
+
+  ItemTextHeaderContainer: {
+    fontSize: 14,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  ItemTextHeaderRightContainer: {
+    fontSize: 12,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
   ItemLeftComponentContainer: {
     width: 56,
     height: 56,
@@ -20,11 +48,15 @@ export const styles = StyleSheet.create({
     marginVertical: 3,
     borderRadius: 8,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
+
   ItemLeftComponentImage: {
     height: 44,
-    width: 44,
+    width: 44
   },
-  ItemRightComponentIcon: {},
+
+  ItemRightComponentIcon: {
+
+  }
 })

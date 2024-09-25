@@ -5,9 +5,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     SkillScoreContainer: {
       backgroundColor: colors.palette.black00,
-      borderWidth: 1.4,
-      borderRadius: 8,
-      borderColor: colors.palette.white06,
+      borderWidth: 1,
+      borderRadius: 24,
+      width: 72,
+      borderColor: colors.palette.white,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center'

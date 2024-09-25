@@ -124,6 +124,16 @@ const SPLASH_THE_POT_EVENTS = {
   STP_WINNERS_CLICKED: 'splash_winners_clicked'
 }
 
+const GAME_CAREER_EVENTS = {
+  SKILL_CARD_DOWNLOAD: 'skill_score_download_clicked',
+  SKILL_CARD_SHARE: 'skill_score_shared',
+  MY_CAREER_TABS_CLICKED: 'my_career_tabs_clicked',
+  SKILL_SCORE_FLIP_CLICKED: 'skill_score_flip_clicked',
+  SKILL_SCORE_COMPARISON_CLICKED: 'skill_score_comparison_clicked',
+  SKILL_SCORE_BOARD_CLICKED: 'skill_score_board_clicked',
+  SKILL_SCORE_INFO_CLICKED: 'skill_score_info_button_clicked'
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -562,7 +572,8 @@ export const TRACK_EVENTS = {
   ...DEV_EVENTS,
   ...CASHIER_MAIN_EVENTS,
   ...BAD_BEAT_COUNTER_EVENTS,
-  ...SPLASH_THE_POT_EVENTS
+  ...SPLASH_THE_POT_EVENTS,
+  ...GAME_CAREER_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

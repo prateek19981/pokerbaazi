@@ -1,11 +1,10 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { POPUP_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
 
   TournamentScoresContainer: {
-
   } as ViewStyle,
 
   TournamentEmptyScoresContainer: {
@@ -13,13 +12,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingBottom: 0,
+    paddingBottom: 0
   } as ViewStyle,
 
   EmptyImageStyle: {
     height: 120,
     width: 120,
-    marginTop: 0,
+    marginTop: 0
   },
 
   EmptyTextStyle: {
@@ -28,75 +27,78 @@ export const styles = StyleSheet.create({
 
   TournamentScoreContainer: {
     flex: 1,
+    marginHorizontal: 16,
     flexDirection: 'row',
-    paddingRight: 10,
-    paddingVertical: 16,
+    paddingVertical: 8,
     justifyContent: 'center',
     borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.black45,
+    borderBottomColor: colors.sideDrawerSeparatorColorV2
   } as ViewStyle,
 
   TournamentRankContainer: {
-    width: 60,
+    width: 44,
+    height: 44,
+    borderRadius: 6,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TournamentScoreNameDateContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'flex-start',
-    paddingRight: 10,
+    marginHorizontal: 6
   } as ViewStyle,
 
   TournamentScorePrizeContainer: {
-    width: 82,
+    width: 74,
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TournamentRankImage: {
-    width: 33,
-    height: 33
-  },
+    width: 22,
+    height: 22
+  } as ImageStyle,
 
   TournamentRankValueText: {
     color: colors.palette.orange,
-    fontSize: 17,
+    fontSize: 15,
     fontFamily: fonts.semibold,
-    marginTop: -1,
+    marginTop: -1
   } as TextStyle,
 
   TournamentRankLabelText: {
-    color: colors.palette.grey82,
-    fontSize: 11,
-    fontFamily: fonts.medium,
+    color: colors.sideDrawerLabelColorV2,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TournamentDateText: {
-    color: colors.palette.grey82,
-    fontSize: 11,
+    color: colors.sideDrawerLabelColorV2,
+    fontSize: 10,
     marginTop: 4,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TournamentNameText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    fontSize: 13,
+    fontSize: 11
   } as TextStyle,
 
   TournamentPrizeText: {
     color: colors.palette.white,
     fontFamily: fonts.semibold,
-    fontSize: 14,
-    marginLeft: 4,
+    fontSize: 13,
+    marginLeft: 4
   } as TextStyle,
 
   TournamentPrizeImage: {
-    width: 20,
-    height: 20,
-  },
+    width: 14,
+    height: 14
+  } as ImageStyle
 
 })

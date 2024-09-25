@@ -65,7 +65,7 @@ const HandRecord = ({
 
   const handlePlayerInfo = () => {
     if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', { userId, userName: username })
+      navigation.navigate('DrawerMyCareer', { userId, userName: username, from: 'DrawerHandHistoryItemModalSummary' })
     } else {
       store.AppBannersStore.showBanner(true)
     }

@@ -18,49 +18,48 @@ export const styles = StyleSheet.create({
   NotesInputContainer: {
     width: POPUP_WIDTH,
     marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     paddingTop: Device.statusBarHeight,
     borderBottomRightRadius: 24,
     borderBottomLeftRadius: 24,
-    paddingBottom: 20,
+    paddingBottom: 20
   } as ViewStyle,
 
   NotesHeader: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
+    paddingVertical: 6
   } as ViewStyle,
 
   UserDetailText: {
     color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   NotesTextInput: {
-    backgroundColor: colors.palette.blue842,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     borderRadius: 4,
     marginTop: 5,
     marginHorizontal: 7,
-    height: 145,
+    height: 145
   } as ViewStyle,
 
   Input: {
-    padding: 0,
-    margin: 10,
-    fontSize: 14,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
     color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    padding: 0,
+    margin: 10
   } as TextStyle,
 
   StaticNoteText: {
-    color: colors.palette.grey9A,
-    lineHeight: 14,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    textAlign: 'center',
     marginTop: 12,
+    color: colors.palette.gre7A7,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    lineHeight: 14,
+    textAlign: 'center'
   } as TextStyle,
 
   CancelSaveButton: {
@@ -68,28 +67,28 @@ export const styles = StyleSheet.create({
     width: 115,
     borderRadius: 6,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ButtonContainer: {
     flexDirection: 'row',
     marginTop: 20,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   CancelButton: {
-    backgroundColor: colors.palette.orange15,
+    backgroundColor: colors.palette.orange15
   } as ViewStyle,
 
   SaveButton: {
     backgroundColor: colors.palette.green4E,
-    marginLeft: 23,
+    marginLeft: 23
   } as ViewStyle,
 
   ButtonText: {
     color: colors.palette.white,
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

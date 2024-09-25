@@ -1,5 +1,7 @@
 export * from './colors/colors'
 export * from './colors/colors.dark'
+export * from './colors/poker-table/colors.pokertable.light'
+export * from './colors/poker-table/colors.pokertable'
 export * from './palette'
 export * from './fonts'
 export * from './styles'

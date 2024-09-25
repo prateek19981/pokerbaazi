@@ -1,6 +1,6 @@
 import React from 'react'
 import { View } from 'react-native'
-import { CustomText } from '@components'
+import { CustomFastText } from '@components'
 import { styles } from './m-site-text.styles'
 
 export interface MSiteTextProps {
@@ -9,10 +9,11 @@ export interface MSiteTextProps {
 
 export const MSiteText = (props: MSiteTextProps) => {
   const { body } = props
-  if (body?.bodyText) {
+  if (body?.bodyText || body?.headerText) {
     return (
       <View style={[styles.BodyTextContainer, body.bodyTextContainerStyle]}>
-        <CustomText style={[styles.BodyText, body.bodyTextStyle]}>{body.bodyText}</CustomText>
+        {body?.headerText ? <CustomFastText style={[styles.HeaderText, body.headerTextStyle]}>{body.headerText}</CustomFastText> : null}
+        {body?.bodyText ? <CustomFastText style={[styles.BodyText, body.bodyTextStyle]}>{body.bodyText}</CustomFastText> : null}
       </View>
     )
   }

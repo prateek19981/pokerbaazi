@@ -1,0 +1,362 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#FFFAFA"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#000000"
+    },
+    "backButtonColor": "#FFFFFF",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "What Is Skill Score"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-score-header-v1.webp",
+      "headerBannerRatio": 0.966
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "Skill Score is a relative measure of how well you do in tournaments compared to other users. It’s based on five weighted performance factors and considers only your last 100 tournaments, with a possible score between 0 and 1000",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "VIDEO_TAB",
+      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-score-htp-video-thumb-v2.webp",
+      "videoStyle": {
+        "container": {
+          "backgroundColor": "#FFFAFA",
+          "paddingBottom": 25
+        },
+        "videoImage": {}
+      },
+      "sectionRedirection": {
+        "redirectionType": "WEBLINK",
+        "redirectionParams": {
+          "redirectionUrl": "https://www.youtube.com/embed/1jpkn4Xdw0A",
+          "browserRedirection": "internal",
+          "showHeader": true,
+          "headerColor": "#000000",
+          "browserHeaderName": "Skill Score Video"
+        }
+      }
+    },
+    {
+      "key": "INFO_TABS",
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "header": {
+        "headerContainer": {},
+        "headerText": "How is Skill Score calculated?",
+        "headerSubText": "To calculate the Skill Score, the below mentioned poker stats of a player are considered from their last 100 tournaments and are given a percentile score (with respect to stats of all PokerBaazi players) out of 1000. A certain weightage is allocated to each factor in the final score. The sum of all percentiles is then calculated, which results in your final Skill Score",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 30,
+          "paddingBottom": 20
+        },
+        "headerTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "700",
+          "color": "#212427"
+        },
+        "headerSubTextStyle": {
+          "marginTop": 6
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "body": {
+        "bodyImage": null,
+        "bodyText": "Hello",
+        "bodyListContainerStyle": {
+          "flex": 1,
+          "alignItems": "center",
+          "paddingBottom": 30
+        },
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "backgroundColor": "#ffffff",
+          "alignItems": "center",
+          "height": 80,
+          "marginHorizontal": 16,
+          "marginVertical": 5,
+          "opacity": 1,
+          "borderRadius": 20,
+          "paddingRight": 8
+        },
+        "bodyTextContainerStyle": {
+          "width": 280,
+          "height": 56,
+          "alignItem": "center",
+          "justifyContent": "center",
+          "padding": 3
+        },
+        "bodyTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "500"
+        }
+      },
+      "itemsKey": "mSiteInfoTab",
+      "itemHeaderContainerStyle": {
+
+      },
+      "itemTextHeaderContainerStyle": {
+        "fontSize": 14
+      },
+      "itemTextHeaderRightContainerStyle": {
+        "color": "#027D4E"
+      },
+      "itemTextContainerStyle": {
+        "fontSize": 12,
+        "color": "#7A7C7D"
+      },
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemTextHeader": "ITM (In the Money)",
+          "itemTextHeaderRight": "Wgt: 35",
+          "itemText": "How often you finished in a prize-winning position",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-itm.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemTextHeader": "ROI (Return on Investment)",
+          "itemTextHeaderRight": "Wgt: 30",
+          "itemText": "Your total profits/your buy-ins then multiplied with log value of your average buy-in",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-roi.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "Winnings",
+          "itemTextHeaderRight": "Wgt: 10",
+          "itemText": "The total amount you've won in the last 100 tournaments",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-winnings.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_4",
+          "itemTextHeader": "Final Tables",
+          "itemTextHeaderRight": "Wgt: 15",
+          "itemText": "The percentage of times you made it to the final table",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-ft.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_5",
+          "itemTextHeader": "1st Rank",
+          "itemTextHeaderRight": "Wgt: 5",
+          "itemText": "Number of times you secured a first place finish",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-first.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_6",
+          "itemTextHeader": "Biggest Score",
+          "itemTextHeaderRight": "Wgt: 5",
+          "itemText": "Your highest win from a single tournament",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/skill-score/skill-htp-biggest.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        }
+      ]
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "headerText": "Criteria for Skill Score calculation:",
+        "bodyText": "• You need to play a minimum of 5 tournaments to generate your skill score\n\n• Satellites, step satellites, freerolls, SNG are not considered while calculating your Skill Score\n\n• Tournaments that took place after 1st Jan 2022 will be considered\n\n• In case a user has played less than 100 tournaments, for skill score calculation, user are penalised slightly basis the number of tournaments they have played",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "marginTop": 0,
+          "paddingTop": 0,
+          "paddingBottom": 25
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "What is a skill score and how is it calculated?",
+            "content": "Skill Score is a relative measure of how well you do in tournaments with respect to other players. It’s based on six key Poker stats and considers only your last 100 tournaments, with a possible score between 0 and 1000. Refer the section 'How is Skill score calculated' on this page above."
+          },
+          {
+            "id": 2,
+            "title": "How should I interpret someone else’s skill score?",
+            "content": "By looking someone’s skill score, you can make an idea on how his/her’s tournament playing skill looks like. By further looking at 6 factors you can get a detailed outlook on how he stands when it comes to those individual factors."
+          },
+          {
+            "id": 3,
+            "title": "Where can I see skill scores of other users?",
+            "content": "You can check other user’s skill score from primarily on tournament tables by tapping on their profile icon, where you can see a comparison of the same by going to Career tab and then tapping on View and Compare. Additionally, you can see this other user’s skill score on their career page."
+          },
+          {
+            "id": 4,
+            "title": "Will I get any rewards if I have good skill score?",
+            "content": "No, there are no incentives associated with skill score. You will not gain or lose anything for having any kind of skill score. It is only an indication of how skilled a user is, when it comes to tournament playing skills."
+          },
+          {
+            "id": 5,
+            "title": "What is the maximum skill score one can get?",
+            "content": "A user can get a maximum of 1000 skill score, although, which is very difficult as user has to be top performing user, when compared to all PokerBaazi users, on all 6 factors."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "FAQs",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

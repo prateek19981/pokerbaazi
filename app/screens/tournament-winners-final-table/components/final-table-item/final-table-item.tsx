@@ -35,17 +35,19 @@ export const FinalTableItem = (props: FinalTableItemProps) => {
   const navigation = useNavigation()
 
   const onPressTableItem = () => {
-    navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: fullName })
+    navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: fullName, from: 'TournamentWinnersFinalTable' })
   }
 
   return (
     <CustomPressable onPress={onPressTableItem} style={styles.Container}>
       <CustomView style={styles.ImageContainer}>
-        {avatarExternalImage ? (
-          <CustomImage source={{ uri: avatarExternalImage }} style={styles.Image} />
-        ) : (
-          <IconAvatar icon={getAvatarIcon(image)} activeAvatar={ACTIVE_AVATAR.INTERNAL} style={styles.Image} />
-        )}
+        {avatarExternalImage
+          ? (
+            <CustomImage source={{ uri: avatarExternalImage }} style={styles.Image} />
+          )
+          : (
+            <IconAvatar icon={getAvatarIcon(image)} activeAvatar={ACTIVE_AVATAR.INTERNAL} style={styles.Image} />
+          )}
       </CustomView>
       <CustomView style={styles.UsernameContainer}>
         <CustomView style={styles.PlayerNameContainer}>
@@ -64,13 +66,15 @@ export const FinalTableItem = (props: FinalTableItemProps) => {
           </CustomView>
         </CustomView>
       </CustomView>
-      {dealDone ? (
-        <CustomView style={styles.DealIconContainer}>
-          <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={images.image_deal} />
-        </CustomView>
-      ) : (
-        <></>
-      )}
+      {dealDone
+        ? (
+          <CustomView style={styles.DealIconContainer}>
+            <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={images.image_deal} />
+          </CustomView>
+        )
+        : (
+          <></>
+        )}
       {renderTournamentRankBadge(rank)}
     </CustomPressable>
   )

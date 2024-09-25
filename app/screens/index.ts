@@ -1,3 +1,5 @@
+import { JSX } from 'react'
+
 export * from './drawer-my-info/drawer-my-info'
 export * from './drawer-my-info-modal/drawer-my-info-modal'
 export * from './drawer-hand-history/drawer-hand-history'
@@ -12,7 +14,6 @@ export * from './drawer-leaderboard/leaderboard-cash-listing'
 export * from './drawer-leaderboard/leaderboard-user-stats'
 export * from './drawer-my-tickets/drawer-my-tickets'
 export * from './drawer-my-tickets-details/drawer-my-tickets-details'
-export * from './lobby-game-profile/lobby-game-profile'
 export * from './drawer-account-security/drawer-account-security'
 export * from './drawer-change-password/drawer-change-password'
 export * from './drawer-kyc-hyperverge/drawer-kyc-hyperverge'
@@ -21,7 +22,6 @@ export * from './ofp-drawer-hand-history-item-modal/ofp-drawer-hand-history-item
 
 export * from './lobby-drawer'
 export * from './lobby-home'
-export * from './lobby-winners'
 export * from './lobby-more-refer-a-friend'
 export * from './lobby-more'
 export * from './home-cash-games'
@@ -154,8 +154,10 @@ export const AllScreens = [
   // Others
   'BrowserView',
   'PostSignupBonus',
-  // Money Maker Screen
   'MoneyMaker',
+  'GameCareer',
+  'GameCareerSkillLeaderboard',
+  'LobbyWinners',
 
   // Poker TV
   'PokerTvHome',
@@ -210,7 +212,7 @@ export const AllScreens = [
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
-const getScreenResource = (key: ScreenType) => {
+const getScreenResource = (key: ScreenType): JSX.Element => {
   switch (key) {
     // App Launch Screens
     case 'AppLaunchMain':
@@ -261,6 +263,12 @@ const getScreenResource = (key: ScreenType) => {
       return require('./browser-view/browser-view').BrowserView
     case 'MoneyMaker':
       return require('./money-maker/money-maker').MoneyMaker
+    case 'GameCareer':
+      return require('./game-career/game-career').GameCareer
+    case 'GameCareerSkillLeaderboard':
+      return require('./game-career-skill-leaderboard/game-career-skill-leaderboard').GameCareerSkillLeaderboard
+    case 'LobbyWinners':
+      return require('./lobby-winners/lobby-winners').LobbyWinners
 
     // Poker TV
     case 'PokerTvHome':
@@ -365,14 +373,12 @@ const getScreenResource = (key: ScreenType) => {
       return require('./poker-school-learning/poker-school-learning').PokerSchoolLearning
     case 'PokerSchoolIntro':
       return require('./poker-school-intro/poker-school-intro').PokerSchoolIntro
-    default:
-      return null
   }
 }
 
 const ScreenMap = {}
 
-export const getScreen = (key: ScreenType) => {
+export const getScreen = (key: ScreenType): JSX.Element => {
   if (!ScreenMap[key]) {
     ScreenMap[key] = getScreenResource(key)
   }

@@ -51,45 +51,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: POPUP_MARGIN_HORIZONTAL
   } as ViewStyle,
 
-  LeaderboardFormulaMainText: {
-    fontSize: 13,
-    fontFamily: fonts.medium,
-    color: colors.sideDrawerHeaderTextColorV2
-  } as TextStyle,
-
-  SkillScoreFormulaContainer: {
-    flex: 1,
-    marginTop: 16,
-    backgroundColor: colors.sideDrawerContentHighlightBackgroundColorV2,
-    paddingVertical: 10,
-    borderRadius: 100,
-    borderWidth: 1,
-    borderColor: colors.sideDrawerContentHighlightBorderColorV2,
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  LeaderboardFormulaSubText: {
-    flex: 1,
-    fontSize: 18,
-    textAlign: 'center',
-    fontFamily: fonts.bold,
-    color: colors.sideDrawerHeaderTextColorV2
-  } as TextStyle,
-
-  LeaderboardFormulaSub2Text: {
-    flex: 1,
-    marginTop: 16,
-    fontSize: 13,
-    textAlign: 'left',
-    fontFamily: fonts.medium,
-    color: colors.sideDrawerHeaderTextColorV2
-  } as TextStyle,
-
-  LeaderboardFormulaHelperText: {
-    marginTop: 16,
+  ContentText: {
     fontSize: 12,
-    fontFamily: fonts.medium,
-    color: colors.sideDrawerHeaderTextColorV2
+    fontFamily: fonts.regular,
+    color: colors.sideDrawerContentTextColorV2
   } as TextStyle
 })
