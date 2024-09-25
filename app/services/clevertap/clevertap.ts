@@ -4,11 +4,6 @@ import { ErrorHandler } from '../error-handler'
 import { StoreRef } from '@models'
 const CTNotification = NativeModules.CTNotification
 
-type CTUserSegment = {
-  cleverTapUserConfigSegment: string
-  cleverTapUserBannerSegment: string
-}
-
 export const CleverTap = {
 
   ...CleverTapService,

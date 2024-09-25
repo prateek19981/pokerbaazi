@@ -1,6 +1,7 @@
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { FC, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, JSX, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
@@ -76,7 +77,7 @@ interface MenuItem extends DeeplinkNavigationDataType {
   header?: string
   title?: string
   subTitle?: string
-  value?: boolean
+  value?: boolean | string
 }
 
 interface IResetContentProps {
@@ -111,7 +112,7 @@ export const tourConfig = [
     address: 'testtour-mainlobby-0.alphabetabox.com:443',
     apiUrl: 'https://testtour-game-api.alphabetabox.com',
     useSSL: true
-  },
+  }
 ]
 
 export const AppDebug = observer(() => {
@@ -123,7 +124,7 @@ export const AppDebug = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
   const [activeTab, setActiveTab] = useState(DebugTabsType.TOGGLE)
-  const [nativeData, setNativeData] = useState<ObjectType | null>(null)
+  const [nativeData, setNativeData] = useState<CTUserSegment | null>(null)
 
   const appSessionCountRef = useRef(null)
 
@@ -224,7 +225,7 @@ export const AppDebug = observer(() => {
   }
 
   const getNativeDisplayData = async (): Promise<void> => {
-    const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = await CleverTap.getCTUserSegment() as ObjectType
+    const { cleverTapUserConfigSegment, cleverTapUserBannerSegment } = await CleverTap.getCTUserSegment() as CTUserSegment
     store.AppStaticConfigStore.fetchAppStaticConfig(false, cleverTapUserConfigSegment, cleverTapUserBannerSegment)
     setNativeData({ cleverTapUserConfigSegment, cleverTapUserBannerSegment })
   }
@@ -236,7 +237,7 @@ export const AppDebug = observer(() => {
     store.AppStaticConfigStore.setNgeEnv(item.key)
   }
 
-  const changeTourNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }) => {
+  const changeTourNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }): void => {
     config.TOURNAMENT_SFS_SERVER.address = item.address
     config.TOURNAMENT_SFS_SERVER.useSSL = item.useSSL
     config.TOURNEY_LIST_API.baseUrl = item.apiUrl
@@ -247,9 +248,15 @@ export const AppDebug = observer(() => {
     {
       key: 'userId',
       type: DebugMenuItem.TEXT,
-      title: 'User Info',
-      onPress: store.DebuggerStore.toggleStorybookEnabled,
-      value: `${store.AuthStore.userId} - ${store.AuthStore.userNickname}`
+      title: 'User Id',
+      onPress: (): void => Clipboard.setString(String(store.AuthStore.userId)),
+      value: String(store.AuthStore.userId)
+    }, {
+      key: 'username',
+      type: DebugMenuItem.TEXT,
+      title: 'User Name',
+      onPress: (): void => Clipboard.setString(store.AuthStore.userNickname),
+      value: store.AuthStore.userNickname
     },
     {
       key: 'storybook',
@@ -549,10 +556,10 @@ export const AppDebug = observer(() => {
       onPress: store.AppConfigStore.fetchAllSegments
     },
     {
-      key: `native-data-${nativeData?.segmentKey}`,
+      key: 'ct-segment-data',
       type: DebugMenuItem.CUSTOM,
-      title: `Native Segment: ${nativeData ? JSON.stringify(nativeData) : 'NOT FOUND'} `,
-      subTitle: '',
+      title: 'Native Segment',
+      subTitle: `${nativeData ? Object.keys(nativeData).map(key => `• ${key}\n\t - ${nativeData[key]}`).join('\n') : 'NOT FOUND'}`,
       onPress: getNativeDisplayData
     }]
 
@@ -605,7 +612,7 @@ export const AppDebug = observer(() => {
   ]
 
   const ngeEnvItems = useMemo(() => {
-    const result: any[] = []
+    const result: object[] = []
 
     result.push({ key: 'cash-header', header: 'Cash games QA Envs', type: 'header' })
     ngeEnvConfig.ngeEnvList.forEach((item: { key: string }) => {
@@ -613,7 +620,7 @@ export const AppDebug = observer(() => {
         ...item,
         onPress: changeNgeEnv,
         type: DebugMenuItem.TOGGLE,
-        value: item.key === ngeSelectedEnvConfig.env,
+        value: item.key === ngeSelectedEnvConfig.env
       })
     })
 
@@ -631,7 +638,7 @@ export const AppDebug = observer(() => {
           ...item,
           onPress: changeTourNgeEnv,
           type: DebugMenuItem.TOGGLE,
-          value: item.key === ngeSelectedEnvConfig.tourEnv,
+          value: item.key === ngeSelectedEnvConfig.tourEnv
         })
       })
     }
@@ -809,7 +816,7 @@ export const AppDebug = observer(() => {
         onPress = resetWithdrawViewCount
         break
       case ResetCountType.USER_INFO_TOUR_CAREER_CT:
-        onPress = () => store.AppStateStore.updateUserInfoPopupTournamentCareerTip(true)
+        onPress = (): void => store.AppStateStore.updateUserInfoPopupTournamentCareerTip(true)
         break
       default:
         break
@@ -859,7 +866,7 @@ export const AppDebug = observer(() => {
         })}
       </View>
       <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
-        {menuItems[activeTab]?.map((menuItem: MenuItem) => {
+        {menuItems[activeTab]?.map((menuItem: MenuItem): JSX.Element | null => {
           const isHeader = menuItem.type === 'header'
           if (menuItem.disabled) return null
           const isToggle = menuItem.type === DebugMenuItem.TOGGLE
@@ -878,9 +885,10 @@ export const AppDebug = observer(() => {
                 }
               }}
             >
-              {!isHeader ? (
-                <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'} />
-              )
+              {!isHeader
+                ? (
+                  <CustomImage style={styles.AppVersionLogo} source={images.image_bug} contentFit={'contain'} />
+                )
                 : (
                   <View style={styles.MenuItemHeaderContainer}>
                     <CustomFastText style={styles.MenuItemHeader}>{menuItem.header}</CustomFastText>
@@ -890,17 +898,16 @@ export const AppDebug = observer(() => {
                 {menuItem.title ? <CustomFastText style={styles.MenuItemTitle}>{menuItem.title}</CustomFastText> : null}
                 {menuItem.subTitle ? <CustomFastText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomFastText> : null}
               </View>
-              {!isHeader ? (
-                ResetCountItems.includes(menuItem.key as ResetCountType) ? (
-                  <ResetContent type={menuItem.key} />
+              {!isHeader
+                ? (
+                  ResetCountItems.includes(menuItem.key as ResetCountType) ?
+                    <ResetContent type={menuItem.key} />
+                    : isToggle ?
+                      <Switch style={styles.MenuItemSwitch} value={!!menuItem.value} disabled={true} />
+                      : isValue
+                        ? <CustomFastText>{menuItem.value}</CustomFastText>
+                        : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
                 )
-                  : isToggle ? (
-                    <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                  )
-                    : (
-                      <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-                    )
-              )
                 : null}
             </CustomTouchableOpacity>
           )

@@ -56,6 +56,9 @@ const CustomTypes = {
   /* toaster types */
   SnackbarOptions: 'readonly',
 
+  /* clevertap types */
+  CTUserSegment: 'readonly'
+
 }
 
 const GlobalTypes = {
