@@ -50,8 +50,6 @@ const ignoreStdErrors = [
 
 const regex = new RegExp(ignoreStdErrors.join('|'))
 
-console.log(regex)
-
 const execCommand =  (command) => (
   new Promise((resolve, reject) => {
     exec(command, (err, stdout, stderr) => {
