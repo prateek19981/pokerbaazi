@@ -1,9 +1,7 @@
 import { getImage, Lotties } from '@assets'
-import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import {
   AnimatedNumber,
   CustomFastText,
-  CustomFlatList,
   CustomImage,
   CustomImageBackground,
   CustomLottieView,
@@ -11,8 +9,6 @@ import {
   CustomView,
   GenericErrorLottie,
   IconHeader,
-  IListItemLayout,
-  LoadProgressV2,
   SwipeModal
 } from '@components'
 import { GAME_ID, GameVariantColorPresets, GameVariants, GameVariantsShort, MINI_GAME_TYPE, SPLASH_HAND_SECTION_TABS } from '@constants'
@@ -21,11 +17,12 @@ import { useNavigation } from '@react-navigation/native'
 import { GameState } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, getGameListType, getStakeType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { FC, forwardRef, JSX, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { convertNumberToCommasKLC, FlatList, getGameListType, getStakeType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import React, { forwardRef, JSX, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator } from 'react-native'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { PokerGameUtils } from '../../poker-table-main/utils'
 import { styles } from './poker-modal-splash-stats.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const ITEM_HEIGHT = 40
 
@@ -64,7 +61,7 @@ interface ListHeaderProps {
   statsData: SplashStatsData
 }
 
-const StatsHeader: FC<SplashStatsHeaderProps> = (props) => {
+const StatsHeader = (props: SplashStatsHeaderProps) => {
   const store = useStores()
   const { gameId = GAME_ID.HOLD_EM, smallBlind = 1, bigBlind = 1 } = props
 
@@ -96,19 +93,17 @@ const StatsHeader: FC<SplashStatsHeaderProps> = (props) => {
         </CustomView>
         <CustomView style={styles.StatsHeaderGameStakeContainer}>
           <CustomImage source={getImage('image_games_chip')} style={styles.StatsHeaderGameStakesIcon} />
-          <CustomFastText style={styles.StatsHeaderGameStakes}>{`${stake}${stakeType ? `, ${stakeType}` : ''}`}</CustomFastText>
+          <CustomFastText
+            style={styles.StatsHeaderGameStakes}
+          >{`${stake}${stakeType ? `, ${stakeType}` : ''}`}</CustomFastText>
         </CustomView>
       </CustomView>
-      {showPromotionalBanner
-        ? (
-          <CustomLottieView style={styles.LottieAnimation} source={Lotties.SplashPot10thAnniversary} autoPlay={true} />
-        )
-        : null}
+      {showPromotionalBanner ? <CustomLottieView style={styles.LottieAnimation} source={Lotties.SplashPot10thAnniversary} autoPlay={true} /> : null}
     </CustomView>
   )
 }
 
-const getTotalDrops = (splashStatsLists: SplashStatsList[]): { dropCount: number; dropAmount: number } => {
+const getTotalDrops = (splashStatsLists: SplashStatsList[]) => {
   let dropCount = 0
   let dropAmount = 0
   if (splashStatsLists?.length) {
@@ -120,7 +115,7 @@ const getTotalDrops = (splashStatsLists: SplashStatsList[]): { dropCount: number
   return { dropCount, dropAmount }
 }
 
-const ListHeader: FC<ListHeaderProps> = (props) => {
+const ListHeader = (props: ListHeaderProps) => {
   const { statsData } = props
 
   const { dropCount, dropAmount } = getTotalDrops(statsData?.list)
@@ -147,11 +142,11 @@ const ListHeader: FC<ListHeaderProps> = (props) => {
   )
 }
 
-const ItemSeparatorComponent: FC = () => <CustomView style={styles.ListSeparator} />
+const ItemSeparatorComponent = () => <CustomView style={styles.ListSeparator} />
 
-const Loader: FC = () => (
+const Loader = () => (
   <CustomView style={styles.LoaderContainer}>
-    <LoadProgressV2 isForceDark={true} />
+    <ActivityIndicator color={colors.palette.white} size={'large'} />
   </CustomView>
 )
 
@@ -178,7 +173,7 @@ interface ISplashPoolAmountProps {
   statsData: SplashStatsData
 }
 
-const SplashPoolAmount: FC<ISplashPoolAmountProps> = (props) => {
+const SplashPoolAmount = (props: ISplashPoolAmountProps): JSX.Element => {
   const { statsData } = props
   const { splashPool, bigBlind, isStackInBB } = statsData
   const splashPoolChars: string[] = PokerGameUtils.getFormattedGameBalance(splashPool, bigBlind, isStackInBB, true, false).split('')
@@ -197,14 +192,14 @@ const SplashPoolAmount: FC<ISplashPoolAmountProps> = (props) => {
   )
 }
 
-export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashStatsProps, ref: Ref<PokerModalSplashStatsRef>) => {
+export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsProps, ref: Ref<PokerModalSplashStatsRef>) => {
   const store = useStores()
   const navigation = useNavigation()
 
   const [isVisible, setIsVisible] = useState(false)
   const [statsData, setStatsData] = useState<SplashStatsData>(InitialSplashStatsData)
 
-  const gameSplashStatsModalRef = useRef<SwipeModalRef>(null)
+  const gameSplashStatsModalRef = useRef<any>(null)
   const isModalOpen = useRef(false)
   const statsDataRef = useRef<SplashStatsData | null>(null)
 
@@ -270,7 +265,7 @@ export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashSt
     statsDataRef.current = null
   }).current
 
-  const onModalShow = useRef(async () => {
+  const onModalShow = useRef(() => {
     isModalOpen.current = true
     putData()
   }).current
@@ -296,11 +291,7 @@ export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashSt
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const getItemLayout = (_item: ArrayLike<SplashStatsList> | null | undefined, index: number): IListItemLayout => ({
-    length: ITEM_HEIGHT,
-    offset: ITEM_HEIGHT * index,
-    index
-  })
+  const getItemLayout = (_: any, index: number) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
 
   const renderListItem = ({ item, index }): JSX.Element => (
     <CustomView style={[styles.ContentListItem, index === 0 && styles.FirstListItem]}>
@@ -350,12 +341,14 @@ export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashSt
       onModalShow={onModalShow}
     >
       {!statsData.loaded
-        ? (
-          <Loader />
-        )
+        ? <Loader />
         : (
           <CustomView style={styles.StatsContainer}>
-            <StatsHeader smallBlind={statsData?.smallBlind || 1} bigBlind={statsData?.bigBlind || 1} gameId={statsData?.gameId} />
+            <StatsHeader
+              smallBlind={statsData?.smallBlind || 1}
+              bigBlind={statsData?.bigBlind || 1}
+              gameId={statsData?.gameId}
+            />
             <CustomView style={styles.StatsListContainer}>
               {statsData.splashPool
                 ? (
@@ -364,12 +357,12 @@ export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashSt
                   </CustomImageBackground>
                 )
                 : null}
-              <CustomFlatList
+              <FlatList
                 contentContainerStyle={styles.FlatListContentContainer}
                 data={statsData.list}
                 ListHeaderComponent={() => <ListHeader statsData={statsData} />}
                 renderItem={renderListItem}
-                keyExtractor={(item: SplashStatsList, index: number) => `${item.splashAmount}-${index}`}
+                keyExtractor={(item, index) => `${item.splashAmount}-${index}`}
                 getItemLayout={getItemLayout}
                 ItemSeparatorComponent={ItemSeparatorComponent}
                 ListEmptyComponent={
@@ -386,7 +379,7 @@ export const PokerModalSplashStats = memo(forwardRef((_props: PokerModalSplashSt
               style={styles.HowItWorksContainer}
             >
               <CustomFastText style={styles.HowItWorksText}>What is Splash The Pot ?</CustomFastText>
-              <IconHeader icon={'header-back'} color={colors.palette.white} size={22} style={styles.RedirectionIcon} />
+              <IconHeader icon={'header-back'} color={colors.palette.white} size={16} style={styles.RedirectionIcon} />
             </CustomTouchableOpacity>
             <CustomTouchableOpacity
               onPress={() => handleOnPress(SPLASH_HAND_SECTION_TABS.splashWinners.name, TRACK_EVENTS.STP_VIEW_ALL_CLICKED)}

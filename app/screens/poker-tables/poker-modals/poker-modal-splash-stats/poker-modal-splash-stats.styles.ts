@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
 
   StatsDarkHeader: {
     paddingBottom: 12,
-    backgroundColor: colors.sideDrawerHeaderDarkBackgroundColorV2
+    backgroundColor: colors.palette.black61B
   } as ViewStyle,
 
   SplashHeaderTextContainer: {
@@ -161,17 +161,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListSeparator: {
-    height: 0.8,
+    height: 1,
     width: '90%',
     alignSelf: 'center',
-    backgroundColor: colors.sideDrawerSeparatorColorV2
+    backgroundColor: colors.modalListSeparatorColorV2
   } as ViewStyle,
 
   ContentListHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    backgroundColor: colors.modalListHeaderBackgroundColorV2,
     paddingHorizontal: ListContentMargin,
     height: ListHeaderContentMargin,
     paddingBottom: 12
@@ -206,7 +206,7 @@ export const styles = StyleSheet.create({
   FirstListItem: {
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    backgroundColor: colors.modalContentBackgroundColorV2,
     marginTop: -12
   } as ViewStyle,
 
@@ -255,6 +255,12 @@ export const styles = StyleSheet.create({
     fontSize: 10
   } as TextStyle,
 
+  Divider: {
+    width: 1,
+    height: '80%',
+    backgroundColor: colors.palette.black25
+  } as ViewStyle,
+
   SplashPoolContainer: {
     width: SPLASH_POOL_WIDTH,
     height: SPLASH_POOL_HEIGHT,
@@ -280,7 +286,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2
+    backgroundColor: colors.modalContentBackgroundColorV2
   } as ViewStyle,
 
   LoaderContainer: {
@@ -316,9 +322,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 15,
-    height: 30,
-    width: 30,
+    borderRadius: 10,
+    height: 20,
+    width: 20,
     transform: [{ rotate: '180deg' }]
   } as ViewStyle,
 
