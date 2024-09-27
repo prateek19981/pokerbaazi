@@ -347,7 +347,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const isCurrentUserFolded = seats.find(user => params.userSeatId === user.seatId && user.state === 'fold')
     if (isCurrentUserFolded) {
-      blocks.dealCards?.current?.dimCards(params.userSeatId, false).catch(onCatch)
+      blocks.dealCards?.current?.dimCards(params.userSeatId, false)
     }
 
     sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
@@ -364,12 +364,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       blocks.dealer?.current?.getByIndex()?.show(false, params.dealSeatId)
     }
 
-    blocks.details?.current?.setData(params)?.catch(onCatch)
+    blocks.details?.current?.setData(params)
 
     if (table?.isZoom && !params.isGameStarted) {
       // Don't show blocks yet. We expect next event as 'table-zoom-players-show' in which we will show all blocks
       ErrorHandler.addBreadcrumb(`UseGameEvents::tableInit - isGameStarted: ${params.isGameStarted}`)
     } else {
+      ErrorHandler.addBreadcrumb(`UseGameEvents::tableInit - Blocks Show: ${params.isGameStarted}`)
       await blocks.showHideBlocks(true, true)
       blocks.hidePlaceholder()
     }
@@ -1200,9 +1201,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-deal-cards-show-cards') {
         await blocks.dealCards?.current?.showCards(theme.frontCardType, theme.backCardType, shouldAnimate, params, gameState?.userSeatId)
       } else if (event === 'table-deal-cards-remove-cards') {
-        blocks.dealCards?.current?.removeCards(params.seatId, false)?.catch(onCatch)
+        blocks.dealCards?.current?.removeCards(params.seatId, false)
       } else if (event === 'table-deal-cards-dim-cards') {
-        blocks.dealCards?.current?.dimCards(params.seatId, shouldAnimate)?.catch(onCatch)
+        blocks.dealCards?.current?.dimCards(params.seatId, shouldAnimate)
       } else if (event === 'table-rabbit-show' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
         blocks.rabbitCards?.current?.initCards(theme)
         modals.rabbit?.current?.show()
@@ -1226,7 +1227,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         const openCards = params.openCards
         gameState.setState({ openCards })
-        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
+        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights)?.catch(onCatch)
         // blocks.bankChips?.current?.animateSplashPot()
       } else if (event === 'table-shift-seats') {
         shiftSeats(params.userSeatId, shouldAnimate)
@@ -1521,7 +1522,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.buyIn?.current?.hide()
         modals.commonMessage?.current?.show(params)
       } else if (event === 'table-details-set-data') {
-        blocks.details?.current?.setData(params)?.catch(onCatch)
+        blocks.details?.current?.setData(params)
       } else if (event === 'table-details-set-server-name') {
         modals.gameInfo?.current?.setServerName(params.serverAddress)
       } else if (event === 'table-buy-in-open') {

@@ -59,6 +59,7 @@ export const Firestore = {
           onResult(userData as FirestoreUserDataType)
         } else {
           ErrorHandler.addBreadcrumb('Firestore::getUserData - userData not available')
+          onResult({})
         }
       }
 

@@ -86,7 +86,6 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
   }))
 
   const store = useStores()
-  const supportBezel = store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId)
 
   const blocks = {
     dealCards: useRef<BlockDealCardsRef>(null),
@@ -115,17 +114,15 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
       const gameState = table?.c?.gameState
 
       const seatInfo = gameState?.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
+      Logger.info(`UseGameBlocks::onPlayerImagePress - userSeats: ${JSON.stringify({ seatId, userSeats: gameState?.userSeats, seatInfo})}`)
       if (!seatInfo) {
         if (!table.userSeated && !gameState?.isTourney) {
-          Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
-          trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, {
-            bigBlind: gameState.gameBigBlind
-          })
+          Logger.info(`UseGameBlocks::onPlayerImagePress - Show Buy In, modalsBuyIn: ${modals?.buyIn?.current}`)
+          trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, { bigBlind: gameState.gameBigBlind })
           modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
         }
       } else {
-        Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
+        Logger.info(`UseGameBlocks::onPlayerImagePress - Show Player Details, modalsUserInfo: ${sharedComponents?.userInfo?.current}`)
         sharedComponents?.userInfo?.current?.show(seatId, table, lbRank)
       }
     }
@@ -155,6 +152,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
   }).current
 
   const showHideBlocks = useRef(async (value: boolean, animate = true) => {
+    Logger.log(`UseGameBlocks::showHideBlocks - value: ${value}, animate: ${animate}`)
     if (!value && !animate) {
       cancelAnimation(showBlocksValue)
       showBlocksValue.value = 0
