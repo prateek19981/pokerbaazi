@@ -159,8 +159,8 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
           unsubscribeBalance.current = await store.AuthStore.getUserBalance()
         }
       }
-      isNGE ?? userBalanceHandler().then()
-      isNGE ?? getTourneyDetails()
+      userBalanceHandler()
+      !isNGE && getTourneyDetails()
       return (): void => {
         unsubscribeBalance.current?.()
       }
