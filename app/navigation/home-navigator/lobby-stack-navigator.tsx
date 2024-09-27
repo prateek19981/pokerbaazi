@@ -357,7 +357,7 @@ export const LobbyStackNavigator = !Device.isFull
               <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.TourneyListV2} options={styles.mainScreenConfig} />
               <LobbyStack.Screen
                 name="HomeTourneyFinished"
-                getComponent={() => getScreen('HomeTourneyFinished')}
+                getComponent={() => getScreen('HomeTourneyFinishedV2')}
                 options={styles.mainScreenConfig}
               />
             </>
@@ -366,7 +366,7 @@ export const LobbyStackNavigator = !Device.isFull
               <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
               <LobbyStack.Screen
                 name="HomeTourneyFinished"
-                getComponent={() => getScreen('HomeTourneyFinishedV2')}
+                getComponent={() => getScreen('HomeTourneyFinished')}
                 options={styles.mainScreenConfig}
               />
             </>
