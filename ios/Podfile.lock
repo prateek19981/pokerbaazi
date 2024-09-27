@@ -1068,7 +1068,7 @@ PODS:
   - NWWebSocket (0.5.4)
   - OpenSSL-Universal (3.1.6000)
   - Plotline (3.7.3)
-  - plotline-engage (4.4.5):
+  - plotline-engage (4.5.5):
     - Plotline
     - React-Core
   - PromisesObjC (2.4.0)
@@ -2887,7 +2887,7 @@ SPEC CHECKSUMS:
   NWWebSocket: 040d22f23438cc09aaeabf537beff67699c3c76d
   OpenSSL-Universal: f8ff60e85501991636ffc3d184078d7526a27ff7
   Plotline: a00686ffa4e0c0015382046f6f11a55cdc1bf37d
-  plotline-engage: 1eab093f568150b5c16290f6c22639e5e523e7c9
+  plotline-engage: bd44f30f4d620b01444bca0c7a9b1216056193a0
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
   pusher-websocket-react-native: 3d0074a657c6be49ea748eb7c95fb39481a1c434
