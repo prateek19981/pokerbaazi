@@ -3,7 +3,7 @@ type AnyType = boolean | string | number | object
 type AnyTypeOptional = boolean | string | number | object | undefined | null
 
 type ObjectType = {
-  [key: string]: boolean | string | number | ObjectType
+  [key: string]: boolean | boolean[] | string | string[] | number | number[] | ObjectType | ObjectType[]
 }
 
 type ObjectTypeNumber = {

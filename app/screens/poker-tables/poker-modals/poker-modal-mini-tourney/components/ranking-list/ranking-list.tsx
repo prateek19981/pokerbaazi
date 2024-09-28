@@ -1,59 +1,86 @@
-import React, { FunctionComponent, memo, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { Device } from '@baazi-games/rn-utils-device'
 
 import { CustomFastText, CustomFlashList } from '@components'
-import { useStores } from '@models'
+import { TOURNEY_LIST_STATUS } from '@constants'
+import { PokerTableType, useStores } from '@models'
+import React, { FunctionComponent, JSX, memo, useCallback, useMemo, useState } from 'react'
+import { View } from 'react-native'
+import Reanimated, { FadeInDown } from 'react-native-reanimated'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { RankingListRow } from '../ranking-list-row/ranking-list-row'
+import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 
 import { styles } from './ranking-list.styles'
-import { RankingListProps } from './ranking-list.props'
-import { RankingListRow } from '../ranking-list-row/ranking-list-row'
-import { TOURNEY_LIST_STATUS } from '@constants'
-import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
-import { PokerGameUtils } from '../../../../poker-table-main/utils'
-import { Device } from '@baazi-games/rn-utils-device'
-import Reanimated, { FadeInDown } from 'react-native-reanimated'
 
-const EmptyList = () => (
-  <CustomFastText style={styles.EmptyList}>No records available</CustomFastText>
-)
+const EmptyList = (): JSX.Element => <CustomFastText style={styles.EmptyList}>No records available</CustomFastText>
 
-const ListHeader = ({ isBounty }) => (
+const ListHeader = ({ isBounty }): JSX.Element => (
   <View style={styles.ListHeader}>
     <CustomFastText style={styles.RankHeader}>Rank</CustomFastText>
     <CustomFastText style={styles.NameHeader}>Name</CustomFastText>
     <CustomFastText style={styles.ChipHeader}>Chip-stack</CustomFastText>
-    {isBounty && (
-      <CustomFastText style={styles.BountyHeader}>Bounty</CustomFastText>
-    )}
+    {isBounty && <CustomFastText style={styles.BountyHeader}>Bounty</CustomFastText>}
   </View>
 )
-const getIsSelfUser = (userNickname: string, userName: string) => {
+const getIsSelfUser = (userNickname: string, userName: string | undefined): boolean => {
 
-  const indexOfReentry = userName.indexOf('(')
+  const indexOfReentry = userName?.indexOf('(') || -1
   return (
-    (userName.toLowerCase() === userNickname.toLowerCase()) ||
-    (indexOfReentry > 0 && userName.substring(0, indexOfReentry).toLowerCase() === userNickname.toLowerCase())
+    userName?.toLowerCase() === userNickname.toLowerCase() ||
+    (indexOfReentry > 0 && userName?.substring(0, indexOfReentry).toLowerCase() === userNickname.toLowerCase())
   )
 }
 
-export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
-  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, winnerList, remainingPlayers, status, onTablePress, startingStake } =
-    props
-  const store = useStores()
-  const table = store.PokerTables.activeTable
-  const gameState = table?.c?.gameState || {}
-  const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
-  const [selfItem, setSelfItem] = useState(null)
+const RankRowContainer = Device.isIOS ? Reanimated.View : View
 
-  const renderItem = ({ item }) => {
+interface RankingListProps {
+  /**
+   *  bounty = true for having bounty in ranking-list
+   */
+  isBounty: boolean
+  playerEntriesList?: ObjectType[]
+  lateRegAvailable?: boolean
+  prizeList?: ObjectType[]
+  winnerList?: ObjectType[]
+  startingStake?: number
+  remainingPlayers?: number
+  status?: number
+  onTablePress: (tableId: string) => Promise<void>
+}
+
+export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
+  const {
+    isBounty,
+    playerEntriesList,
+    lateRegAvailable,
+    prizeList,
+    winnerList,
+    remainingPlayers,
+    status,
+    onTablePress,
+    startingStake
+  } = props
+
+  const store = useStores()
+  const table: PokerTableType | null = store.PokerTables.activeTable as PokerTableType
+  const gameState = table?.c?.gameState || {}
+  const showPrize =
+    Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && Number(remainingPlayers) <= (prizeList?.length || 0))
+  const [selfItem, setSelfItem] = useState<ObjectType | null | undefined>(null)
+
+  const playerItemUserIndex: number = useMemo(() => playerEntriesList?.findIndex((item: ObjectType) =>
+    getIsSelfUser(store.AuthStore.userNickname || '', item.userName ? String(item.userName) : '')
+  ) ?? -1, [playerEntriesList])
+
+  const renderItem = useCallback(({ item }): JSX.Element => {
     const isHighlight = getIsSelfUser(store.AuthStore.userNickname || '', item.userName || '')
 
-    let userPrize = null
+    let userPrize: ObjectType | null | undefined = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
-        userPrize = winnerList?.find((prize) => Number(item.rank) === Number(prize.rank))
+        userPrize = winnerList?.find((prize: ObjectType) => Number(item.rank) === Number(prize.rank))
       } else if (Number(item.status === 0)) {
-        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+        userPrize = prizeList?.find((prize: ObjectType) => Number(item.rank) === Number(prize.rank))
       }
     }
 
@@ -78,38 +105,39 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         onTablePress={onTablePress}
       />
     )
-  }
+  }, [startingStake, isBounty, showPrize, status, prizeList, winnerList])
 
   const StickySelfRow = useMemo(() => {
-    const Container = Device.isIOS ? Reanimated.View : View
     if (selfItem) {
       return (
-        <Container entering={Device.isIOS ? FadeInDown : null} style={styles.StickyContainer}>
+        <RankRowContainer entering={Device.isIOS ? FadeInDown : undefined} style={styles.StickyContainer}>
           {renderItem({ item: selfItem })}
-        </Container>
+        </RankRowContainer>
       )
     }
     return null
-  }, [selfItem])
+  }, [renderItem, selfItem])
 
-  const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    const currentUserIndex = viewableItems.findIndex((item) => getIsSelfUser(store.AuthStore.userNickname || '', item.item?.userName || ''))
+  const onViewableItemsChanged = useCallback(({ viewableItems }) => {
+    const currentUserIndex = viewableItems.findIndex((item: { item: { userName: string } }) =>
+      getIsSelfUser(store.AuthStore.userNickname || '', item.item?.userName || '')
+    )
     if (currentUserIndex > -1) {
       setSelfItem(null)
     } else {
-      const playerItemUserIndex = playerEntriesList.findIndex((item) => getIsSelfUser(store.AuthStore.userNickname || '', item.userName || ''))
       if (playerItemUserIndex > -1) {
-        setSelfItem(playerEntriesList[playerItemUserIndex])
+        setSelfItem(playerEntriesList?.[playerItemUserIndex])
       } else {
         setSelfItem(null)
       }
     }
-  }).current
+  }, [playerEntriesList, playerItemUserIndex])
 
   return (
     <>
       <ListHeader isBounty={isBounty} />
       <CustomFlashList
+        initialScrollIndex={playerItemUserIndex > 5 ? playerItemUserIndex - 2 : 0}
         data={playerEntriesList || []}
         renderItem={renderItem}
         estimatedItemSize={ITEM_HEIGHT}

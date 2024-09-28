@@ -184,6 +184,7 @@ export const Lotties = {
   NewTag: require('./dot-lottie/new-tag.lottie'),
   Loader: require('./dot-lottie/loader.lottie'),
   Uploading: { uri: 'uploading.lottie' },
+  AlarmClock: require('./json/alarm-clock.json'),
 
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },

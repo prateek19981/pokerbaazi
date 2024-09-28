@@ -120,7 +120,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
                   skillScore={skillScore}
                   playerType={ESkillScorePlayerType.GENERIC}
                   isLoading={false}
-                  duration={350}
+                  animateOnLoad={false}
                 />
               </CustomTouchableOpacity>
             )

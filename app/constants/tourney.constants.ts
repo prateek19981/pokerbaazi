@@ -59,6 +59,14 @@ export enum TOURNEY_COMBINED_STATUS {
   CANCELLED = 36,
 }
 
+export interface IBlindStructure {
+  level: number
+  smallBlind: number
+  bigBlind: number
+  ante: number
+  levelPeriod: number
+}
+
 export enum TOURNEY_DETAILS_STATUS {
   NONE = -1,
   ANNOUNCED = 0,
@@ -134,7 +142,14 @@ export const TourneyListPresetsDark = {
   9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blueA2T30, borderColor: colors.palette.blueA2T20 }
 }
 
-export const TourneyDetailsPresets = {
+export type TTourneyDetailsPreset = {
+  label: string
+  backgroundColor: string
+}
+
+export const TourneyDetailsPresets: {
+  [key: string]: TTourneyDetailsPreset
+} = {
   0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F },
   1: { label: translate('tourney.register'), backgroundColor: colors.palette.blue04 },
   2: { label: translate('tourney.unregister'), backgroundColor: colors.palette.redC5 },

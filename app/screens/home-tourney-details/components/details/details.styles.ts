@@ -13,55 +13,55 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     padding: 20,
     backgroundColor: colors.cardViewBackgroundColor,
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   TimeContentContainer: {
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TimeTitle: {
     color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey4F,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   TimeSubTitle: {
-    color: colors.palette.green11B,
-    fontFamily: fonts.medium,
+    color: colors.palette.green4E,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   RowContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   RowContainerCentered: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   MainContainerLabel: {
-    marginTop: 4,
+    marginTop: 4
   } as ViewStyle,
 
   RowContainerSpaced: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   TimeItem: {
     alignItems: 'center',
-    padding: 5,
+    padding: 5
   } as ViewStyle,
 
   TimeName: {
     alignItems: 'center',
     color: colors.palette.grey4F,
     fontFamily: fonts.medium,
-    fontSize: 10,
+    fontSize: 10
   } as TextStyle,
 
   TimeDaysText: {
@@ -69,7 +69,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.brownD4,
     flexDirection: 'row',
     fontFamily: fonts.regular,
-    fontSize: 45,
+    fontSize: 45
   } as TextStyle,
 
   TimeHourText: {
@@ -77,7 +77,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.cyan37,
     flexDirection: 'row',
     fontFamily: fonts.regular,
-    fontSize: 45,
+    fontSize: 45
   } as TextStyle,
 
   TimeMinutesText: {
@@ -85,14 +85,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey4F,
     flexDirection: 'row',
     fontFamily: fonts.regular,
-    fontSize: 45,
+    fontSize: 45
   } as TextStyle,
 
   Circle: {
     borderRadius: 2,
     height: 4,
     width: 4,
-    backgroundColor: colors.palette.greyA2,
+    backgroundColor: colors.palette.greyA2
   } as ViewStyle,
 
   TimeCircleRed: {
@@ -100,96 +100,104 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 4,
     width: 4,
     backgroundColor: colors.palette.redD5,
-    marginRight: 10,
+    marginRight: 10
   } as ViewStyle,
 
   TimeBottomContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
-    margin: 20,
+    margin: 20
+  } as ViewStyle,
+
+  TimeBottomRowContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   TimeSecondItem: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TextMinion: {
     fontSize: 12,
     color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey9D,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ActiveLevel: {
+    color: colors.palette.green4E
   } as TextStyle,
 
   TextMinionMainLabel: {
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   BreakLabelText: {
-    marginBottom: 6,
+    marginBottom: 6
   } as TextStyle,
 
   TextParagraph: {
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TextParagraphChipStackBB: {
     color: colors.palette.green4E,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TextParagraphBB: {
-    fontSize: 9,
+    fontSize: 9
   } as TextStyle,
 
   BreakTextContainer: {
     backgroundColor: colors.palette.green04,
     paddingHorizontal: 10,
     paddingVertical: 2,
-    borderRadius: 100,
+    borderRadius: 100
   } as ViewStyle,
 
   BreakText: {
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   ContentContainer: {
     padding: 20,
-    paddingBottom: 80,
+    paddingBottom: 80
   } as ViewStyle,
 
   PrizeImageStyle: {
     width: 40,
-    height: 40,
+    height: 40
   } as ImageStyle,
 
   PrizeText: {
     fontFamily: fonts.medium,
-    color: colors.palette.orange805,
+    color: colors.palette.orange805
   } as TextStyle,
 
   IconStyle: {
     width: 22,
     height: 22,
-    marginRight: 8,
+    marginRight: 8
   } as ImageStyle,
 
   AlarmClockImage: {
     width: 22,
     height: 22,
-    marginRight: 5,
+    marginRight: 5
   } as ImageStyle,
 
   PrizeTicketIcon: {
     width: 16,
     height: 16,
-    marginLeft: 5,
+    marginLeft: 5
   } as ImageStyle,
 
   FirstCardContainer: {
@@ -201,12 +209,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'row',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   EntriesContainer: {
     width: '33%',
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   PrizeContainer: {
@@ -220,73 +228,73 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 20,
     padding: 20,
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   TextHeadline: {
     fontSize: 16,
     lineHeight: 20,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TextTicketHeadline: {
     fontSize: 14,
     lineHeight: 20,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   BuyinContainer: {
     width: '33%',
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   ContainerItemsFlexStart: {
     flex: 1,
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   ContainerItemsFlexEnd: {
     flex: 1,
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   CircleContainer: {
     width: 20,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BreakInContainer: {
     margin: 20,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   InsertView: {
     width: 20,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   LargeIcon: {
     width: 24,
-    height: 24,
+    height: 24
   },
 
   FirstBottomButton: {
-    marginBottom: 20,
+    marginBottom: 20
   } as ViewStyle,
 
   FirstBottomButtonContentContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BlindLinkText: {
     fontSize: 11,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   SatelliteToContainer: {
@@ -299,7 +307,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: colors.palette.orange43,
+    borderColor: colors.palette.orange43
   } as ViewStyle,
 
   SatelliteToNameContainer: {
@@ -311,7 +319,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SatelliteToImage: {
     width: 30,
     height: 30,
-    marginRight: 10,
+    marginRight: 10
   },
 
   LinkText: {
@@ -323,7 +331,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ParentTournamentName: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   BlindStructureContainer: {
@@ -336,23 +344,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   BlindStructureImage: {
     width: 30,
     height: 30,
-    marginRight: 10,
+    marginRight: 10
   },
 
   BlindStructureText: {
     fontSize: 12,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   Icon: {
-    width: 40,
+    width: 40
   } as ViewStyle,
 
   IconBack: {
@@ -361,7 +369,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignContent: 'center',
-    transform: [{ rotate: '180deg' }],
+    transform: [{ rotate: '180deg' }]
   } as ViewStyle,
 
   IconBackHitSlop: {
@@ -374,11 +382,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InfoIcon: {
     width: 12,
     height: 12,
-    marginLeft: 4,
+    marginLeft: 4
   },
 
   ToolTipContainer: {
-    position: 'absolute',
+    position: 'absolute'
   },
 
   ToolTipContentContainer: {
@@ -389,23 +397,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center',
-    paddingTop: ARROW_SIZE,
+    paddingTop: ARROW_SIZE
   },
 
   ToolTipContent: {
     width: '100%',
-    alignSelf: 'flex-start',
+    alignSelf: 'flex-start'
   },
 
   ToolTipTextType: {
     fontSize: 12,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   },
   ToolTipTextValue: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
 
   ToolTipArrow: {
@@ -417,25 +425,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-    transform: [{ rotate: '45deg' }],
+    transform: [{ rotate: '45deg' }]
   },
 
   DealBadgeContainer: {
     height: 20,
     alignItems: 'flex-start',
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   DealBadgeImage: {
     height: 14,
-    width: 14,
+    width: 14
   } as ImageStyle,
 
   DealBadgeText: {
     marginLeft: 7,
     fontSize: 11,
     textAlign: 'center',
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   DealBadgeTooltipContainer: {
@@ -443,12 +451,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
-    padding: 6,
+    padding: 6
   } as ViewStyle,
 
   DealBadgeTooltipText: {
@@ -475,7 +483,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey79,
     fontSize: 11,
     lineHeight: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   TopMargin: {
@@ -484,5 +492,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RedText: {
     color: colors.palette.red104
-  } as TextStyle,
+  } as TextStyle
 })

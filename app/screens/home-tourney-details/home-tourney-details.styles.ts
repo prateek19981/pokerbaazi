@@ -1,29 +1,33 @@
+import { HEADER_HEIGHT } from '@components'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
+export const DESC_TOOLTIP_WIDTH = 200
+export const DESC_TOOLTIP_HEIGHT = 110
+
+export const ARROW_SIZE = 12
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // ------------ Header
 
   HeaderRight: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
-  TableRoundButton: {
+  IconWallet: {
+    marginRight: 20,
+    marginLeft: 18
+  },
+
+  IconQuestion: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 24,
+    width: 24
   },
-  IconWallet: {
-    marginRight: 20,
-    marginLeft: 18,
-  },
-  IconQuestion: {
-    marginTop: -2
-  },
+
   BlurModalButton: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -35,28 +39,37 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 24,
   } as ImageStyle,
 
-  TourneyDetailText: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey4F,
-    lineHeight: 14,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    marginHorizontal: 10,
+  TourneyDetailNameText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
     textAlign: 'center',
+    marginBottom: 8
+  } as TextStyle,
+
+  TourneyDetailText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    textAlign: 'center'
   } as TextStyle,
 
   HeaderTitleText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   CenterComponent: {
-    width: 270
-  },
+    width: Device.screenWidth - (50 * 2),
+    marginHorizontal: 50,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
 
   HeaderTitleTextSmall: {
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   PokerBreakContainer: {
@@ -100,7 +113,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    paddingLeft: 4,
+    paddingLeft: 4
   } as TextStyle,
 
   DropDownContainer: {
@@ -108,31 +121,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
+
   DropDownContentContainer: {
-    justifyContent: 'flex-start',
-    paddingVertical: 12,
+    justifyContent: 'center',
+    paddingVertical: 6,
+    paddingHorizontal: 6
   } as ViewStyle,
 
   // ----- main-content ------//
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   ModalStyle: {
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   TriangleTourneyDetailViewContainer: {
     position: 'absolute',
-    right: -9,
+    right: -9
   } as ViewStyle,
 
   DropDownParentTourneyDetailViewWithShadow: {
@@ -145,17 +160,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
 
   // -------- navigator --------//
 
   NavigatorContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   LinearGradientBG: {
@@ -163,42 +178,74 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: 62,
+    height: 62
   } as ViewStyle,
 
   InitialLayout: {
     width,
-    height: 100,
+    height: 100
   },
 
   TabBarStyle: {
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   },
 
   IndicatorStyle: {
     height: 3,
     width: 52,
     backgroundColor: colors.palette.blue04,
-    marginHorizontal: (width / 4 - 52) / 2,
+    marginHorizontal: (width / 4 - 52) / 2
   },
 
   LabelStyle: {
     fontSize: 10,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   NavigatorIconStyle: {
     height: 20,
     justifyContent: 'center',
     alignItems: 'center'
+  },
+
+  // Description tool tip style
+  ToolTipContainer: {
+    position: 'absolute',
+    top: HEADER_HEIGHT - 10,
+    right: -16
+  } as ViewStyle,
+
+  ToolTipContentContainer: {
+    borderRadius: 12,
+    width: 300,
+    backgroundColor: colors.tooltipColor,
+    zIndex: 99,
+    paddingVertical: 16,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ToolTipArrow: {
+    position: 'absolute',
+    top: -ARROW_SIZE / 2,
+    right: 20,
+    height: ARROW_SIZE,
+    width: ARROW_SIZE,
+    backgroundColor: colors.tooltipColor,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    transform: [{ rotate: '45deg' }]
   }
 
 })

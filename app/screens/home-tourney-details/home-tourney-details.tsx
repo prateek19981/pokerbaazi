@@ -1,4 +1,12 @@
-import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
+import {
+  CustomFastText,
+  CustomPressable,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  IconHeader,
+  ReactNativeModal,
+  ScreenHeader
+} from '@components'
 import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -6,7 +14,7 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { deeplinkNavigate, GameLobbyUtils, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Pressable, View } from 'react-native'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
@@ -17,11 +25,6 @@ import { HomeTourneyDetailsModal, ModalScreenRef } from './components/modal-scre
 
 import { makeStyles } from './home-tourney-details.styles'
 import { SVGS } from '@assets'
-
-const customProps = {
-  dropDownHeight: 112,
-  dropDownWidth: 226
-}
 
 export interface HomeTourneyDetailsProps {
   route: {
@@ -34,54 +37,83 @@ export interface HomeTourneyDetailsProps {
 }
 
 interface HeaderCenterComponentProps {
-  tourneyName: string
-  tourneyShortName: string
+  tourneyName?: string
+  tourneyShortName?: string
 }
 
-const HeaderCenterComponent: React.FunctionComponent<HeaderCenterComponentProps> = memo((props) => {
-  const { tourneyName, tourneyShortName } = props
+const HeaderCenterComponent: FunctionComponent<HeaderCenterComponentProps> = memo((props) => {
+  const { tourneyName = '', tourneyShortName = '' } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  if (!tourneyName && !tourneyShortName) {
+    return null
+  }
+
   return (
     <View style={styles.CenterComponent}>
-      <CustomText numberOfLines={1} style={[styles.HeaderTitleText, tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}>
+      <CustomFastText numberOfLines={1} style={[styles.HeaderTitleText, tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}>
         {tourneyShortName || tourneyName}
-      </CustomText>
+      </CustomFastText>
     </View>
   )
 })
 
 interface HeaderRightComponentProps {
-  description: string
+  tourneyName?: string
+  tourneyShortName?: string
+  tourneyDescription?: string
 }
 
 const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> = (props) => {
-  const { description } = props
+  const { tourneyName = '', tourneyShortName = '', tourneyDescription = '' } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const renderPopover = useCallback(
-    () => (
-      <View style={styles.DropDownContentContainer}>
-        <CustomText style={styles.TourneyDetailText}>{description}</CustomText>
-      </View>
-    ),
-    [description]
-  )
+  const [isToolTipVisible, setToolTipVisible] = useState<boolean>(false)
+
+  const showToolTip = useRef(() => {
+    setToolTipVisible(true)
+  }).current
+
+  const hideToolTip = useRef(() => {
+    setToolTipVisible(false)
+  }).current
+
+  const DescriptionModal = (): JSX.Element | null =>
+    isToolTipVisible
+      ? (
+        <ReactNativeModal
+          isVisible={true}
+          onBackdropPress={hideToolTip}
+          animationOutTiming={0}
+          animationInTiming={300}
+          animationIn={'fadeIn'}
+          backdropColor={colors.palette.transparent}
+          useNativeDriver={true}
+        >
+          <CustomPressable animated={false} useRn={false} style={styles.ToolTipContainer} onPress={hideToolTip}>
+            <View style={styles.ToolTipArrow} />
+            <View style={styles.ToolTipContentContainer}>
+              <CustomFastText style={styles.TourneyDetailNameText}>{tourneyShortName || tourneyName}</CustomFastText>
+              <CustomFastText style={styles.TourneyDetailText}>{tourneyDescription}</CustomFastText>
+            </View>
+          </CustomPressable>
+        </ReactNativeModal>
+      )
+      : null
+
+  if (!tourneyDescription) {
+    return null
+  }
 
   return (
-    <Tooltip
-      skipAndroidStatusBar={true}
-      containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.screenBackgroundColorHigh}
-      overlayColor={colors.palette.transparent}
-      popover={renderPopover()}
-      height={customProps.dropDownHeight}
-      width={customProps.dropDownWidth}
-    >
-      <IconHeader icon="header-question" color={colors.palette.white} size={24} style={[styles.TableRoundButton, styles.IconQuestion]} />
-    </Tooltip>
+    <>
+      <CustomTouchableOpacity onPress={showToolTip}>
+        <IconHeader icon="header-question" color={colors.palette.white} size={24} style={styles.IconQuestion} />
+      </CustomTouchableOpacity>
+      <DescriptionModal />
+    </>
   )
 }
 
@@ -101,7 +133,9 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const { isNGE = false } = tourney
 
-  const tourneyDetails = isNGE ? store.HomeTourneyDetailsV2.createTourney(screenId, tourney) : store.HomeTourneysDetails.createTourney(screenId, tourney)
+  const tourneyDetails = isNGE
+    ? store.HomeTourneyDetailsV2.createTourney(screenId, tourney)
+    : store.HomeTourneysDetails.createTourney(screenId, tourney)
 
   const {
     tourneyStatus,
@@ -183,25 +217,27 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyDetails.regMessage])
 
-  const navigateToTableNavigator = (table?) => {
+  const navigateToTableNavigator = (table?): void => {
     if (isNGE) {
       navigation.navigate('PokerTableMain', {
         openTableIds: [table],
         disableAnimation: true
       })
     } else {
-      const openTableIds = [table && {
-        id: table.id,
-        roomId: table.roomId,
-        serverId: table.serverId,
-        tourneyId: table.tourneyId,
-        gameType: table.gameId,
-        lobbyId: table.lobbyId,
-        serverUrl: table.serverUrl,
-        gameId: table.gameId,
-        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
-        numberOfSeats: table.numberOfSeats
-      }]
+      const openTableIds = [
+        table && {
+          id: table.id,
+          roomId: table.roomId,
+          serverId: table.serverId,
+          tourneyId: table.tourneyId,
+          gameType: table.gameId,
+          lobbyId: table.lobbyId,
+          serverUrl: table.serverUrl,
+          gameId: table.gameId,
+          gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
+          numberOfSeats: table.numberOfSeats
+        }
+      ]
       GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
     }
   }
@@ -240,6 +276,9 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   }).current
 
   const onButtonPress = useCallback(async () => {
+    if (!tourneyStatus) {
+      return
+    }
     switch (tourneyStatus) {
       case TOURNEY_DETAILS_STATUS.REGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
@@ -257,7 +296,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
           const openTablesRoomIds = store.PokerTables.openTablesRoomIds
           const tableInfo = await tourneyDetails.joinMyTable(tourney.gameType, store.AuthStore.userNickname)
           if (tableInfo) {
-            const isOpenTable = openTablesRoomIds?.includes(tableInfo.roomId)
+            const isOpenTable = openTablesRoomIds?.includes(tableInfo?.roomId)
             if (store.PokerTables.canJoinTables || isOpenTable) {
               navigateToTableNavigator(tableInfo)
             } else {
@@ -293,7 +332,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourney, store.isLobbyConnected])
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     const HomeTourneysDetails = isNGE ? store.HomeTourneyDetailsV2 : store.HomeTourneysDetails
     HomeTourneysDetails.removeTourney(tourney, screenId)
   }, [])
@@ -337,9 +376,14 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
       />
       <View style={styles.Container}>
         <ScreenHeader
-          title={tourney.tourneyName}
-          rightComponent={<HeaderRightComponent description={description} />}
           centerComponent={<HeaderCenterComponent tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
+          rightComponent={
+            <HeaderRightComponent
+              tourneyDescription={description}
+              tourneyName={tourney?.tourneyName}
+              tourneyShortName={tourney?.tourneyShortName}
+            />
+          }
           onBackButtonPress={onBackButtonPress}
         />
         {isFetchingData
