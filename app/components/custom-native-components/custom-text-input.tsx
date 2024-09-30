@@ -7,12 +7,12 @@ import { fonts } from '@theme'
 const styles = StyleSheet.create({
   Default: {
     padding: 0,
-    fontFamily: fonts.regular,
-  },
+    fontFamily: fonts.regular
+  }
 })
 
-export const CustomTextInput = forwardRef((props: TextInputProps, ref:ForwardedRef<TextInput>) => {
-  const { style, allowFontScaling= false, ...rest } = props
+export const CustomTextInput = forwardRef((props: TextInputProps, ref: ForwardedRef<TextInput>) => {
+  const { style, allowFontScaling = false, ...rest } = props
   return <TextInput style={[styles.Default, style]} ref={ref} allowFontScaling={allowFontScaling} {...rest} />
 })
 
