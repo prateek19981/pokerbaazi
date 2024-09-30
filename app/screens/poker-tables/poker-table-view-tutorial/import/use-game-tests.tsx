@@ -7,6 +7,7 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 import { Logger } from '@services'
 import { PokerTableType } from '@models'
+import { SEAT_SHIFT_PROGRESS } from '@constants'
 
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
 import { getPointCoordinates } from './use-game-points-native'
@@ -49,24 +50,24 @@ const styles = StyleSheet.create({
     marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
     marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.red,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   Perimeter: {
     position: 'absolute',
     height: 4,
-    width: 4,
+    width: 4
   },
 
   PointLabel: {
     lineHeight: 16,
     fontSize: 12,
-    textAlign: 'center',
-  },
+    textAlign: 'center'
+  }
 
 })
 
-export const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string }) => {
+export const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string }) => {
 
   const result = props.points.map((point, label) => {
 
@@ -74,8 +75,8 @@ export const TestStaticPoints = (props: { points: readonly StaticPoint[], color:
       backgroundColor: props.color,
       transform: [
         { translateX: point.x },
-        { translateY: point.y },
-      ],
+        { translateY: point.y }
+      ]
     }
 
     return (
@@ -90,7 +91,7 @@ export const TestStaticPoints = (props: { points: readonly StaticPoint[], color:
 
 }
 
-export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[], color: string }) => {
+export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
 
   const result = []
 
@@ -105,15 +106,15 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
         point.points.seatShiftActual,
         point.points.seatShiftTarget,
         point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
+        point.points.spreadingTimeline
       )
 
       return {
         backgroundColor: props.color,
         transform: [
           { translateX: coords.translateX },
-          { translateY: coords.translateY },
-        ],
+          { translateY: coords.translateY }
+        ]
       }
     })
 
@@ -128,23 +129,20 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
 }
 
-export const TestPerimeter = (props: { points, layoutType: LayoutType, color: string }) => {
-
-  return props.points.tableConfig[props.layoutType].points.map((point, index) => (
-    <Animated.View
-      key={`${index}`}
-      style={[
-        styles.Perimeter,
-        {
-          backgroundColor: props.color,
-          transform: [
-            { translateX: point.x },
-            { translateY: point.y }
-          ]
-        }]}
-    />
-  ))
-}
+export const TestPerimeter = (props: { points; layoutType: LayoutType; color: string }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
+  <Animated.View
+    key={`${index}`}
+    style={[
+      styles.Perimeter,
+      {
+        backgroundColor: props.color,
+        transform: [
+          { translateX: point.x },
+          { translateY: point.y }
+        ]
+      }]}
+  />
+))
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
 
@@ -161,10 +159,10 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const shiftSeats = useCallback(async (type: SeatShiftAnimationType = null) => {
     try {
-      table && table.setShiftSeats(1)
+      table && table.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
 
       await Promise.all([
-        blocks.dealCards.current.hidePercentage(),
+        blocks.dealCards.current.hidePercentage()
       ].concat(
         blocks.emoji?.current?.getAll().map(emoji => emoji.hide())
       ).concat(
@@ -173,7 +171,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
       await points.shiftSeats(getNextShiftedSeatId(), type)
 
-      table && table.setShiftSeats(2)
+      table && table.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
 
     } catch (err) {
       Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
@@ -189,11 +187,11 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const openCards = () => {
     // blocks.openCards.current.reset(true)
-    blocks.openCards.current.open(true, ["5D", "9H", "QS"], 'classic', 'classic')
-    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C"], 'classic', 'classic')
-    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C", "8H"], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS'], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C'], 'classic', 'classic')
+    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C', '8H'], 'classic', 'classic')
     blocks.openCards.current.reset(false)
-    blocks.openCards.current.open(false, ["2D", "KH", "KS", "9C"], 'classic', 'classic')
+    blocks.openCards.current.open(false, ['2D', 'KH', 'KS', '9C'], 'classic', 'classic')
   }
 
   const dealCards = async () => {
@@ -210,7 +208,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 4,
           userId: 10709,
@@ -221,7 +219,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 3,
           userId: 10709,
@@ -232,7 +230,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 2,
@@ -244,7 +242,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 1,
@@ -256,7 +254,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'sb',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 0,
@@ -268,12 +266,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: 'Goa',
           state: 'bb',
-          cards: ['5S', '2C'],
-        },
+          cards: ['5S', '2C']
+        }
       ],
       userCards: ['5S', '2C'],
       userSeatId: 0,
-      timestamp: 1675846701010,
+      timestamp: 1675846701010
     }
 
     const userSeats = {
@@ -288,7 +286,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 4,
           userId: 10709,
@@ -299,7 +297,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         }, {
           seatId: 3,
           userId: 10709,
@@ -310,7 +308,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 2,
@@ -322,7 +320,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 1,
@@ -334,7 +332,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'sb',
-          cards: ['CB', 'CB'],
+          cards: ['CB', 'CB']
         },
         {
           seatId: 0,
@@ -346,12 +344,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: 'Goa',
           state: 'bb',
-          cards: ['9D', 'JH'],
-        },
+          cards: ['9D', 'JH']
+        }
       ],
       userCards: ['9D', 'JH'],
       userSeatId: 0,
-      timestamp: 1675846701010,
+      timestamp: 1675846701010
     }
     await blocks.dealCards?.current?.dealCards(true, userSeats.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(true, userSeats.userSeats, 0, 'classic')
@@ -368,96 +366,96 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const testPlayerShifting = () => {
     const params = {
-      "seats": [
+      'seats': [
         {
-          "seatId": 0,
-          "userId": 10781,
-          "avatarId": 5,
-          "username": "user781",
-          "stake": 396,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 0,
+          'userId': 10781,
+          'avatarId': 5,
+          'username': 'user781',
+          'stake': 396,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 1,
-          "userId": 10461,
-          "avatarId": 24,
-          "username": "user461",
-          "stake": 303.62,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 1,
+          'userId': 10461,
+          'avatarId': 24,
+          'username': 'user461',
+          'stake': 303.62,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 2,
-          "userId": 10442,
-          "avatarId": 24,
-          "username": "user442",
-          "stake": 125.38,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 2,
+          'userId': 10442,
+          'avatarId': 24,
+          'username': 'user442',
+          'stake': 125.38,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 3,
-          "userId": 10423,
-          "avatarId": 4,
-          "username": "user423",
-          "stake": 310.14,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 3,
+          'userId': 10423,
+          'avatarId': 4,
+          'username': 'user423',
+          'stake': 310.14,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 4,
-          "userId": 10471,
-          "avatarId": 1,
-          "username": "user471",
-          "stake": 406.45,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 4,
+          'userId': 10471,
+          'avatarId': 1,
+          'username': 'user471',
+          'stake': 406.45,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         },
         {
-          "seatId": 5,
-          "userId": 10472,
-          "avatarId": 1,
-          "username": "user472",
-          "stake": 4060.45,
-          "level": "1",
-          "device": "",
-          "location": "",
-          "state": "none",
-          "cards": []
+          'seatId': 5,
+          'userId': 10472,
+          'avatarId': 1,
+          'username': 'user472',
+          'stake': 4060.45,
+          'level': '1',
+          'device': '',
+          'location': '',
+          'state': 'none',
+          'cards': []
         }
       ],
-      "timestamp": 1650454256091,
-      "userSeatId": (userSeatId + 1) % points.numberOfSeats,
-      "previousUserSeatId": userSeatId
+      'timestamp': 1650454256091,
+      'userSeatId': (userSeatId + 1) % points.numberOfSeats,
+      'previousUserSeatId': userSeatId
     }
     userSeatId = params.userSeatId
     params.seats.splice(userSeatId, 1, {
-      "seatId": params.userSeatId,
-      "userId": 10795,
-      "avatarId": 2,
-      "username": "bhupendra07",
-      "stake": 98765,
-      "level": "1",
-      "device": "",
-      "location": "",
-      "state": "none",
-      "cards": []
+      'seatId': params.userSeatId,
+      'userId': 10795,
+      'avatarId': 2,
+      'username': 'bhupendra07',
+      'stake': 98765,
+      'level': '1',
+      'device': '',
+      'location': '',
+      'state': 'none',
+      'cards': []
     })
     // table.c.fireAnimationEvent('test-shift-seats', params)
     table.c.fireAnimationEvent('table-zoom-players-show', params)
@@ -493,6 +491,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }, [])
 
   return {
-    renderButtons: () => cachedButtons,
+    renderButtons: () => cachedButtons
   }
 }

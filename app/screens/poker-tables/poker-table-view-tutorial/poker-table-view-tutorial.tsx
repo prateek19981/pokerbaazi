@@ -16,7 +16,7 @@ import { styles } from './poker-table-view-tutorial.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableCloseButton } from './components/table-close-button/table-close-button'
 import { CustomImage, CustomPressable } from '@components'
-import { LOBBY_ID } from '@constants'
+import { LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
 import { TablePrevButton } from './components/table-prev-button/table-prev-button'
@@ -278,7 +278,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
             table.eventQueueManager.executeEventQueue(false)
 
             if (table.isAnimationShiftSeatsFinished) {
-              table.setShiftSeats(0)
+              table.setShiftSeats(SEAT_SHIFT_PROGRESS.DEFAULT)
             }
           }
         })(`${table.isAnimationShiftSeatsFinished}`)

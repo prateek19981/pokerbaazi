@@ -1,3 +1,4 @@
+import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { ElementType, useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
@@ -14,7 +15,6 @@ import { WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/pok
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
 import { getPointCoordinates } from './use-game-points-native'
-import { BlockCardSize } from '../blocks/block-open-cards/block-card'
 
 let userSeatId = 0
 
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 1001,
     left: 0,
-    right: 0,
+    right: 0
   },
 
   TestButton: {
@@ -163,19 +163,19 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const shiftSeats = useCallback(async (type?: SeatShiftAnimationType) => {
     try {
-      table && table?.setShiftSeats(1)
+      table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
 
       await Promise.all([
-        blocks.dealCards.current.hidePercentage()
+        blocks.dealCards?.current?.hidePercentage()
       ].concat(
-        blocks.emoji?.current?.getAll().map(emoji => emoji.hide())
+        blocks.emoji?.current?.getAll().map(emoji => emoji?.hide?.())
       ).concat(
-        blocks.chatBubble.current?.getAll().map(bubble => bubble.hide())
+        blocks.chatBubble.current?.getAll().map(bubble => bubble?.hide?.())
       ))
 
       await points.shiftSeats(getNextShiftedSeatId(), type)
 
-      table && table?.setShiftSeats(2)
+      table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
 
     } catch (err) {
       Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
@@ -858,13 +858,13 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     return (
       <>
         <View style={styles.TestContainer}>
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
@@ -899,7 +899,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />*/}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title="STPDropAlready" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardRabbit} title="DB Rabbit" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoardRabbit} title="DB Rabbit" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={runDoubleBoardRabbit} title="DB Run" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={runDoubleBoardRabbit2} title="DB Run 2" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={runDoubleBoardRabbit3} title="DB Run 3" />
@@ -922,7 +922,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDoubleBoard3} title="DB Show River" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={highlightCards} title="Highlight 1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={highlightCards2} title="Highlight 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetBombAndDouble} title="BP-DB Reset" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetBombAndDouble} title="BP-DB Reset" /> */}
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

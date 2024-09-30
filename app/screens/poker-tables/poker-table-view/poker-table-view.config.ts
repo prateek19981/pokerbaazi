@@ -1,3 +1,5 @@
+import { EventQueue } from '../../../models/poker-tables/event-queue-manager'
+
 export const DURATION_BLOCKS = {
   SHIFT_SEATS: 500,
 
@@ -295,12 +297,10 @@ const EVENTS_EXPIRY: IEventsExpiry = {
 
 }
 
-export const getEventExpiry = (event: ObjectType): number => {
-
+export const getEventExpiry = (event: EventQueue): number => {
   if (event.type === 'table-spinner-timing-show') {
-    return (event.params.spinnerInfo.timerTime + 1) * 1000
+    return ((event.params?.spinnerInfo?.timerTime ?? 0) + 1) * 1000
   } else {
     return EVENTS_EXPIRY[event.type] ? EVENTS_EXPIRY[event.type] : 0
   }
-
 }

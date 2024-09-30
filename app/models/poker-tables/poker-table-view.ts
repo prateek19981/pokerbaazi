@@ -2,7 +2,7 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
 import { ErrorHandler, getPokerStatsKey, Logger, TableConnector } from '@services'
-import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
+import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 import { Device } from '@utils'
 
 import { withEnvironment } from '../extensions/with-environment'
@@ -51,7 +51,7 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
   userKickedOut: false,
   isTableClosed: false,
-  shiftSeatsProgress: 0,
+  shiftSeatsProgress: SEAT_SHIFT_PROGRESS.DEFAULT,
   isTableExiting: false,
   isDetached: false,
   pingDisconnect: false
@@ -368,11 +368,11 @@ const pokerTableViews = (self) => ({
   },
 
   get isAnimationShiftSeats(): boolean {
-    return self.shiftSeatsProgress === 1
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.IN_PROGRESS
   },
 
   get isAnimationShiftSeatsFinished(): boolean {
-    return self.shiftSeatsProgress === 2
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.COMPLETED
   },
 
   get c(): TableConnector {

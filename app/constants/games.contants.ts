@@ -201,7 +201,7 @@ export enum TOURNEY_TYPE {
 
 export enum SEAT_SHIFT_PROGRESS {
   DEFAULT = 0,
-  INPROGRESS = 1,
+  IN_PROGRESS = 1,
   COMPLETED = 2
 }
 

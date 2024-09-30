@@ -167,7 +167,7 @@ export const useGameEvents = (
         if (seatId === undefined || seatId === null || seatId < 0) {
           return
         }
-        table.setShiftSeats(SEAT_SHIFT_PROGRESS.INPROGRESS)
+        table.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
 
         // shifting seats
         points.shiftSeats(seatId)

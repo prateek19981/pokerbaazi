@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
-import { GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { config } from '@config'
 import { PokerTableType, useStores } from '@models'
 import { Logger } from '@services'
@@ -64,7 +64,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     try {
 
-      if (animate) table.setShiftSeats(1)
+      if (animate) table.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
 
       await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
 
@@ -73,7 +73,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
       await blocks.dealCards?.current.hidePercentage(animate)
 
-      if (animate) table.setShiftSeats(2)
+      if (animate) table.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
 
     } catch (err) {
       Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)

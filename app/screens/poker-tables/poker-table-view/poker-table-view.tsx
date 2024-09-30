@@ -7,9 +7,9 @@ import { PortalHost } from '@gorhom/portal'
 
 import { CustomPressable, ScreenBlockerNew } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images, TRACE_TYPE } from '@utils'
-import { GameVariants } from '@constants'
+import { GameVariants, SEAT_SHIFT_PROGRESS } from '@constants'
 import { PokerTableType, useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { ErrorHandler, Logger } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
@@ -136,6 +136,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       // Adding all events in eventQueue if it comes before table-init
       // Happening in the case of NGE tables
       if (!table.initialized && table.newGameEngine) {
+        Logger.log(`PokerTableView::handleEvent 2 - addEventToQueue, event: ${event} roomId: ${table.roomId}`)
         table.eventQueueManager.addEventToQueue(event, params)
       }
 
@@ -202,6 +203,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         (table.isAnimationShiftSeats && event !== 'table-player-show') ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === 'table-zoom-players-show' || event === 'table-hide-finding-opponents'))
       ) {
+        Logger.log(`PokerTableView::handleEvent 2 - addEventToQueue, event: ${event} roomId: ${table.roomId}, isReady: ${table.isReady}, isAnimationShiftSeats: ${table.isAnimationShiftSeats}`)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
@@ -221,21 +223,21 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
   const appStateHandler = (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
+    Logger.log(`PokerTableView::appStateHandler - nextAppState: ${nextAppState}, appState: ${appState}, roomId: ${table.roomId}`)
+
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       // Firing dummy table-connect to clear open cards
       appMaximizeTime.current = Date.now()
+      if (appMaximizeTime.current - appMinimizeTime.current > 5000) {
+        Logger.log(`PokerTableView::appStateHandler - Re-init table, roomId: ${table.roomId}`)
+        table.setInitialized(false)
+        // Firing dummy table-connect to clear open cards
+        table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+      }
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       appMinimizeTime.current = Date.now()
     }
 
-    if (appMaximizeTime.current - appMinimizeTime.current > 5000) {
-      const appState = appStateRef.current
-      if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
-        // Firing dummy table-connect to clear open cards
-        table.setInitialized(false)
-        table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-      }
-    }
     appStateRef.current = nextAppState
   }
 
@@ -387,7 +389,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
           table.eventQueueManager.executeEventQueue(false)
 
           if (table.isAnimationShiftSeatsFinished) {
-            table.setShiftSeats(0)
+            table.setShiftSeats(SEAT_SHIFT_PROGRESS.DEFAULT)
           }
         }
       })(`${table.isAnimationShiftSeatsFinished}`)
@@ -503,9 +505,11 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> : null}
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
-      {table?.isTableAllInFold || table?.isSuperHoldem ? (
-        <TableInfoButton sharedComponents={sharedComponents} table={table} modals={modals} />
-      ) : null}
+      {table?.isTableAllInFold || table?.isSuperHoldem
+        ? (
+          <TableInfoButton sharedComponents={sharedComponents} table={table} modals={modals} />
+        )
+        : null}
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

@@ -433,7 +433,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAnimationShiftSeats() {
-    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.INPROGRESS
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.IN_PROGRESS
   },
 
   get isAnimationShiftSeatsFinished() {

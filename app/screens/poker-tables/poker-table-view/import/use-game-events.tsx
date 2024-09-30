@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { autorun } from 'mobx'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
-import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, GamePots, GameState, IEquites, INGEGameConfig, Logger, RoundName } from '@services'
@@ -104,15 +104,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     try {
 
-      if (animate) table.setShiftSeats(1)
+      if (animate) table.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
 
       await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : undefined)
 
-      blocks.dealCards?.current.hidePercentage()
-      blocks.chatBubble?.current?.getAll()?.forEach(bubble => bubble.hide())
-      blocks.emoji?.current?.getAll()?.forEach(emoji => emoji.reset())
+      blocks.dealCards?.current?.hidePercentage()
+      blocks.chatBubble?.current?.getAll()?.forEach(bubble => bubble?.hide?.())
+      blocks.emoji?.current?.getAll()?.forEach(emoji => emoji?.reset?.())
 
-      if (animate) table.setShiftSeats(2)
+      table.isAnimationShiftSeats && table.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
 
     } catch (err) {
       Logger.error(`Shift Seats: ${err}`, err)

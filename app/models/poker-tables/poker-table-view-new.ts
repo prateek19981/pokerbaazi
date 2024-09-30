@@ -23,6 +23,7 @@ import {
   LOBBY_QUIT_REASON,
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
+  SEAT_SHIFT_PROGRESS,
   TABLE_QUIT_REASON
 } from '@constants'
 import { delay, Device } from '@utils'
@@ -80,7 +81,7 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
-  shiftSeatsProgress: 0,
+  shiftSeatsProgress: SEAT_SHIFT_PROGRESS.DEFAULT,
 
   isTableExiting: false,
   isDetached: false,
@@ -1225,11 +1226,11 @@ const pokerTableViews = (self) => ({
   },
 
   get isAnimationShiftSeats(): boolean {
-    return self.shiftSeatsProgress === 1
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.IN_PROGRESS
   },
 
   get isAnimationShiftSeatsFinished(): boolean {
-    return self.shiftSeatsProgress === 2
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.COMPLETED
   },
 
   get c(): RoomHandler {
