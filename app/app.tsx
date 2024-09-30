@@ -11,7 +11,7 @@ import { PortalProvider } from '@gorhom/portal'
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
-import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
+import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
 import { ApiService, ApolloProvider, apolloClient, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -100,17 +100,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       onRequest: (request: ObjectType) => {
         try {
           const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
-          const userAttributes = {
-            userId: StoreRef.store?.AuthStore?.userId ?? '',
-            packVersion: PACK_VERSION ?? ''
-          }
-          const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
+          const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method)
           request.metadata = { requestTrace }
         } catch (error: any) {
-          Logger.error('Main App:: Error on appInitialize function', error)
+          ErrorHandler.log(`App::onRequest url:${request.baseURL} - error: ${error.message}`)
         }
       },
-      onResponse: (response: ObjectType) => {
+      onResponse: (response: any) => {
         try {
           const extraParams = {
             metadata: true,
@@ -124,10 +120,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             errorCode: parseInt(response?.data?.errCode) || null,
             extraParams: JSON.stringify(extraParams)
           }
-          const { requestTrace } = response.config.metadata
-          RequestTrace.endNetworkTrace(requestTrace, responseAttributes)
+          const { requestTrace } = response?.config?.metadata || {}
+          RequestTrace.stopNetworkTrace(requestTrace, responseAttributes)
         } catch (error: any) {
-          Logger.error(error.message, error)
+          ErrorHandler.log(`App::onResponse url:${response.config.baseURL} - error: ${error.message}`)
         }
       }
     }
@@ -152,11 +148,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     (async () => {
       activateKeepAwakeAsync('PokerBaazi')
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
-      TraceUtils.stopAppLoadTrace()
-      TraceUtils.startAppInitTrace()
       await appInitialize()
-      TraceUtils.stopAppInitTrace()
-
       // For handling CleverTap Notification when ios app is in killed state
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)

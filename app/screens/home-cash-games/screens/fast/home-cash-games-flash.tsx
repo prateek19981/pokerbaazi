@@ -13,7 +13,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { makeStyles } from './home-cash-games-flash.styles'
 import {
   CARD_HEIGHT,
-  CARD_HEIGHT_WITH_FOOTER,
+  CARD_HEIGHT_WITH_FOOTER
 } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesFlashProps {
@@ -23,7 +23,7 @@ export interface HomeCashGamesFlashProps {
 export const linearGradientPropsFlash = {
   colors: [colors.palette.green2D, colors.palette.green2FC],
   start: { x: 0, y: 0.5 },
-  end: { x: 1, y: 0.5 },
+  end: { x: 1, y: 0.5 }
 }
 
 export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = observer((props) => {
@@ -56,7 +56,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.ZOOM_GAME)
+    await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.ZOOM_GAME, true)
     setRefreshing(false)
   }
 
@@ -80,15 +80,13 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   useEffect(() => {
     (async () => {
       await delay(300)
-      await GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.ZOOM_GAME)
+      await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.ZOOM_GAME, false)
       setFetchingData(false)
-    }) ()
+    })()
   }, [])
 
-  useEffect(() => {
-    return () => {
-      store.HomeCashGamesGroupsStore.clearList()
-    }
+  useEffect(() => () => {
+    store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
   const getRightComponent = () => (
@@ -107,30 +105,32 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
       />
       <View style={styles.ListContainer}>
         {
-          isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.ZOOM_GAME)}
-            />
-          ) : (
-            <CashGameList
-              isLoading={isFetchingData || isLoading}
-              isRefreshing={isRefreshing}
-              list={flashGameList}
-              onRefresh={onRefresh}
-              onItemPress={onPress}
-              onLongPress={onLongPress}
-              showEmptyFooter={false}
-              gameListType={GAME_LIST_TYPE.ZOOM_GAME}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              banners={(listBanners && showBanners) ? listBanners : null}
-              estimatedItemSize={estimatedItemSize}
-            />
-          )
+          isFailed
+            ? (
+              <GenericErrorLottie
+                detail={translate('emptyStateMessages.noInternetAvailable')}
+                actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                lottieSource={images.image_no_internet}
+                isLottie={false}
+                isImage={true}
+                onPress={() => GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.ZOOM_GAME, false)}
+              />
+            )
+            : (
+              <CashGameList
+                isLoading={isFetchingData || isLoading}
+                isRefreshing={isRefreshing}
+                list={flashGameList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+                onLongPress={onLongPress}
+                showEmptyFooter={false}
+                gameListType={GAME_LIST_TYPE.ZOOM_GAME}
+                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+                banners={(listBanners && showBanners) ? listBanners : null}
+                estimatedItemSize={estimatedItemSize}
+              />
+            )
         }
       </View>
     </View>

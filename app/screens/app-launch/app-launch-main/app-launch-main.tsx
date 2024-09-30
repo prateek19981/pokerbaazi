@@ -28,8 +28,7 @@ import {
   initSounds,
   PACK_VERSION,
   pushNotificationPermission,
-  Storage,
-  TraceUtils
+  Storage
 } from '@utils'
 import { ResizeMode } from 'expo-av'
 import React, { FC, forwardRef, MutableRefObject, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
@@ -347,7 +346,6 @@ export const AppLaunchMain: FC = () => {
 
   useEffect(() => {
     Logger.log(`AppLaunchMain Mounted, isAppLaunched.current - ${isAppLaunched.current}`)
-    TraceUtils.stopSplashTrace()
     appLaunchTimerRef.current = setTimeout(() => {
       if (!isAppLaunched.current) {
         Logger.log('Calling appLaunchTasks from setTimeout')

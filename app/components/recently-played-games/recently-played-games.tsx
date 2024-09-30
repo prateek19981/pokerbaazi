@@ -64,7 +64,7 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
           setIsFetching(true)
         }
         if (recentlyPlayedCashGames?.length) {
-          await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.RECENTLY_PLAYED)
+          await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.RECENTLY_PLAYED, true)
         }
         if (!isInitialDataFetched.current) {
           setIsFetching(false)
@@ -138,26 +138,22 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
       const cacheKey = `${recentlyPlayedItem.gameType}-${recentlyPlayedItem.smallBlind}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.lobbyId}`
       const isOFP = recentlyPlayedItem.lobbyId === LOBBY_ID.OPEN_FACE
       if (isOFP) {
-        realCashGamesItem = ofcList?.find((item: OFCGameGroupType) => {
-          return (
-            item.fantasyGroupId === recentlyPlayedItem.gameType &&
+        realCashGamesItem = ofcList?.find((item: OFCGameGroupType) => (
+          item.fantasyGroupId === recentlyPlayedItem.gameType &&
             item.pointValue === recentlyPlayedItem.bigBlind &&
             item.coinType === COIN_TYPE.CASH
-          )
-        })
+        ))
       } else {
         const isAof = recentlyPlayedItem.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
         const isFlash = recentlyPlayedItem.lobbyId === LOBBY_ID.ZOOM_GAME
         const list = isAof ? aofGameList : isFlash ? flashGameList : ringList
 
-        realCashGamesItem = list?.find((item: CashGameGroupType) => {
-          return (
-            item.gameId === recentlyPlayedItem.gameType &&
+        realCashGamesItem = list?.find((item: CashGameGroupType) => (
+          item.gameId === recentlyPlayedItem.gameType &&
             item.smallBlind === recentlyPlayedItem.smallBlind &&
             item.bigBlind === recentlyPlayedItem.bigBlind &&
             item.lobbyId === recentlyPlayedItem.lobbyId
-          )
-        })
+        ))
       }
 
       if (realCashGamesItem) {

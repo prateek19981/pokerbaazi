@@ -6,7 +6,7 @@ import { autorun } from 'mobx'
 import { PortalHost } from '@gorhom/portal'
 
 import { CustomPressable, ScreenBlockerNew } from '@components'
-import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
+import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images, TRACE_TYPE } from '@utils'
 import { GameVariants } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { ErrorHandler } from '@services'
@@ -80,7 +80,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
     const listType = getGameListType(gameState)
-    RequestTrace.stopTableTrace(table.serverAddress)
+    RequestTrace.stopCustomTrace(TRACE_TYPE.TABLE_JOINING, table?.serverAddress)
     let eventName
     if (Device.isFree) {
       eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
@@ -256,19 +256,20 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         else if (!table.connected && !table.initialized) {
 
           ErrorHandler.addBreadcrumb(`TableView::disposer1 - Connecting game table socket, roomId: ${table.serverAddress}|${table.roomId}`)
-          RequestTrace.startTableConnectTrace(table.serverAddress)
+          RequestTrace.startCustomTrace(TRACE_TYPE.TABLE_CONNECT, table?.serverAddress)
+          const startTime = performance.now()
           await table.connect()
-          RequestTrace.stopTableConnectTrace(table.serverAddress)
-
+          RequestTrace.stopCustomTrace(TRACE_TYPE.TABLE_CONNECT, table?.serverAddress)
+          const endTime = performance.now()
         }
 
         // 02 - Initializing game table
         else if (table.connected && !table.initialized) {
 
           ErrorHandler.addBreadcrumb(`TableView::disposer1 - Initializing game table, roomId: ${table.serverAddress}|${table.roomId}`)
-          RequestTrace.startTableInitTrace(table.serverAddress)
+          RequestTrace.startCustomTrace(TRACE_TYPE.TABLE_INIT, table?.serverAddress)
           await table.initialize()
-          RequestTrace.stopTableInitTrace(table.serverAddress)
+          RequestTrace.stopCustomTrace(TRACE_TYPE.TABLE_INIT, table?.serverAddress)
 
         } else if (table.connected && table.initialized && table.blocksReady && !table.hideBlocker) {
 

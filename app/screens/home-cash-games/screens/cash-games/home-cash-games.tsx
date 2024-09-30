@@ -15,7 +15,7 @@ import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home
 import { makeStyles } from './home-cash-games.styles'
 import {
   CARD_HEIGHT,
-  CARD_HEIGHT_WITH_FOOTER,
+  CARD_HEIGHT_WITH_FOOTER
 } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesProps {
@@ -25,7 +25,7 @@ export interface HomeCashGamesProps {
 const customProps = {
   title: 'Cash Games',
   dropDownHeight: 100,
-  dropDownWidth: 180,
+  dropDownWidth: 180
 }
 
 const dropDownData = [
@@ -37,13 +37,13 @@ const dropDownData = [
       screen: 'Cash',
       goBackRoute: 'HomeCashGames',
       listType: LEADERBOARD_TABS.cashGames.name,
-      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
-    },
+      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME }
+    }
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: "TutorialStartScreen",
+    navigateTo: 'TutorialStartScreen',
     navigationParams: { }
   }
 ]
@@ -87,7 +87,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, gameListType)
+    await GameLobbyUtils.fetchCashListing(gameListType, true)
     setRefreshing(false)
   }
 
@@ -120,9 +120,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (isFocused) {
       (async () => {
         await delay(200)
-        await GameLobbyUtils.fetchCashListing(false, gameListType)
+        await GameLobbyUtils.fetchCashListing(gameListType, false)
         setFetchingData(false)
-      }) ()
+      })()
     }
   }, [isFocused, store.HomeCashGamesGroupsStore.isOGEListingEnabled, store.HomeOpenFaceGroupsStore.isOFCOGEEnabled, gameListType])
 
@@ -132,28 +132,26 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [route?.params])
 
-  useEffect(() => {
-    return () => {
-      store.HomeCashGamesGroupsStore.clearList()
-    }
+  useEffect(() => () => {
+    store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
   const renderPopover = () => (
-      <View style={styles.DropDownContentContainer}>
-        {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-          <CustomTouchableOpacity
-            key={`key-${index}`}
-            style={styles.DropDownItem}
-            onPress={async() => {
-              await tooltipRef.current?.toggleTooltip()
-              navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
-            }}
-          >
-            <Icon style={styles.IconStyle} name={IconName} size={16} />
-            <CustomText style={styles.DropDownText}>{title}</CustomText>
-          </CustomTouchableOpacity>
-        ))}
-      </View>
+    <View style={styles.DropDownContentContainer}>
+      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
+        <CustomTouchableOpacity
+          key={`key-${index}`}
+          style={styles.DropDownItem}
+          onPress={async() => {
+            await tooltipRef.current?.toggleTooltip()
+            navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+          }}
+        >
+          <Icon style={styles.IconStyle} name={IconName} size={16} />
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
+        </CustomTouchableOpacity>
+      ))}
+    </View>
   )
 
   const getRightComponent = () => (
@@ -180,51 +178,55 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   return (
     <View style={styles.Container}>
       {
-        isCashGames ? (
-          <>
-            <ScreenHeader
-              rightComponent={getRightComponent()}
-              title={customProps.title}
-              showTitleDropDown
-              onBackButtonPress={onBackButtonPress}
-            />
-            <FilterButtonsNew
-              filters={CASH_GAME_FILTERS}
-              filterDetails={cashFilterDetails}
-              onViewAllFiltersPress={onViewAllFiltersPress}
-              eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
-              mainFilterTitle={'Sort'}
-            />
-          </>
-        ) : null
+        isCashGames
+          ? (
+            <>
+              <ScreenHeader
+                rightComponent={getRightComponent()}
+                title={customProps.title}
+                showTitleDropDown
+                onBackButtonPress={onBackButtonPress}
+              />
+              <FilterButtonsNew
+                filters={CASH_GAME_FILTERS}
+                filterDetails={cashFilterDetails}
+                onViewAllFiltersPress={onViewAllFiltersPress}
+                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
+                mainFilterTitle={'Sort'}
+              />
+            </>
+          )
+          : null
       }
       <View style={styles.ListContainer}>
         {
-          isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, gameListType)}
-            />
-          ) : (
-            <CashGameList
-              isLoading={isFetchingData}
-              isRefreshing={isRefreshing}
-              list={cashGameList}
-              onRefresh={onRefresh}
-              onItemPress={onPress}
-              onLongPress={onLongPress}
-              showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
-              gameListType={gameListType}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              banners={(listBanners && showBanners) ? listBanners : null}
-              funBanners={funBanners}
-              estimatedItemSize={estimatedItemSize}
-            />
-          )
+          isFailed
+            ? (
+              <GenericErrorLottie
+                detail={translate('emptyStateMessages.noInternetAvailable')}
+                actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                lottieSource={images.image_no_internet}
+                isLottie={false}
+                isImage={true}
+                onPress={() => GameLobbyUtils.fetchCashListing(gameListType, false)}
+              />
+            )
+            : (
+              <CashGameList
+                isLoading={isFetchingData}
+                isRefreshing={isRefreshing}
+                list={cashGameList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+                onLongPress={onLongPress}
+                showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
+                gameListType={gameListType}
+                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+                banners={(listBanners && showBanners) ? listBanners : null}
+                funBanners={funBanners}
+                estimatedItemSize={estimatedItemSize}
+              />
+            )
         }
       </View>
       <HomeCashGamesSortModal filterDetails={cashFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />

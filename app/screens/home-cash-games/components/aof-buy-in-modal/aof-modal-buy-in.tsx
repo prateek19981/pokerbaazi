@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, RequestTrace, TRACE_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
@@ -56,7 +56,7 @@ const AOFModalBuyInComponent = memo(
       errorFalseRef.current.setNativeProps({ display: `${value}` })
     }).current
 
-    const toggleAddCash = useRef((value : 'flex' | 'none') => {
+    const toggleAddCash = useRef((value: 'flex' | 'none') => {
       addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: value })
     }).current
 
@@ -95,7 +95,7 @@ const AOFModalBuyInComponent = memo(
           clicked_item_section: 'BuyIn Popup',
           gameType: GameVariants[gameId],
           listType: GAME_LIST_TYPE.All_IN_OR_FOLD,
-          screenName: store.NavigationState.currentRouteName || "",
+          screenName: store.NavigationState.currentRouteName || '',
           bigBlind
         })
         closeModal()
@@ -112,7 +112,7 @@ const AOFModalBuyInComponent = memo(
       setTopUpMessageRef,
       setErrorFalseRef,
       setErrorTrueRef,
-      toggleAddCash,
+      toggleAddCash
     }))
 
     return (
@@ -136,35 +136,35 @@ const AOFModalBuyInComponent = memo(
         inOutAnimation={ModalAnimation.SPRING}
         springConfig={{ damping: 12, mass: 0.55 }}
       >
-        <CustomImageBackground source={images['image_aof_buyin_bg']} contentFit={'contain'} style={styles.ContainerImage}>
-        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
-          <View style={styles.Nodge} />
-          <View style={styles.Header}>
-            <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <CustomText style={styles.Title}>
-                {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
-              </CustomText>
-            </View>
-            <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
-              <View style={styles.BalanceContainer}>
-                <CustomText style={styles.Balance}>{translate('pokerTable.balance')}:  </CustomText>
-                <CustomTextInput
-                  ref={balanceTextRef}
-                  style={[styles.Balance, styles.FS17]}
-                  editable={false}
-                  pointerEvents={'none'}
-                  underlineColorAndroid={null}
-                />
-              </View>
-              <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
-                <CustomText style={styles.SmallText}>
-                  {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+        <CustomImageBackground source={images.image_aof_buyin_bg} contentFit={'contain'} style={styles.ContainerImage}>
+          <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
+            <View style={styles.Nodge} />
+            <View style={styles.Header}>
+              <View style={styles.TitleContainer}>
+                <CustomImage style={styles.Chips} source={images.image_chips} />
+                <CustomText style={styles.Title}>
+                  {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
                 </CustomText>
-              </CustomPressable>
+              </View>
+              <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
+                <View style={styles.BalanceContainer}>
+                  <CustomText style={styles.Balance}>{translate('pokerTable.balance')}:  </CustomText>
+                  <CustomTextInput
+                    ref={balanceTextRef}
+                    style={[styles.Balance, styles.FS17]}
+                    editable={false}
+                    pointerEvents={'none'}
+                    underlineColorAndroid={null}
+                  />
+                </View>
+                <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
+                  <CustomText style={styles.SmallText}>
+                    {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                  </CustomText>
+                </CustomPressable>
+              </View>
             </View>
-          </View>
-          <View style={styles.ContentContainer}>
+            <View style={styles.ContentContainer}>
               <View ref={errorFalseRef}>
                 <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>Buy-in For ₹</CustomText>
@@ -194,11 +194,11 @@ const AOFModalBuyInComponent = memo(
                 />
               </View>
             </View>
-        </CustomPressable>
+          </CustomPressable>
         </CustomImageBackground>
       </SwipeModal>
     )
-  }),
+  })
 )
 
 export const AOFModalBuyIn = observer(() => {
@@ -217,19 +217,19 @@ export const AOFModalBuyIn = observer(() => {
     bigBlind: null,
     smallBlind: null,
     gameId: 1,
-    listType: null,
+    listType: null
   })
 
   const [buyInData, setBuyInState] = useState({
     minBuyIn: 0,
     maxBuyIn: 0,
-    sliderContent: '0',
+    sliderContent: '0'
   })
 
   const handleBuyInData = useRef((data) => {
     setBuyInState((prevState) => ({
       ...prevState,
-      ...data,
+      ...data
     }))
   }).current
 
@@ -266,7 +266,7 @@ export const AOFModalBuyIn = observer(() => {
 
     aofGameBuyIn.current && aofGameBuyIn.current.setBuyInInput(roundedMinBuyIn)
     handleBuyInData({
-      minBuyIn: roundedMinBuyIn,
+      minBuyIn: roundedMinBuyIn
     })
   }).current
 
@@ -331,7 +331,7 @@ export const AOFModalBuyIn = observer(() => {
     )
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
-      RequestTrace.startTableTrace(aofModalData.serverAddress)
+      RequestTrace.startCustomTrace(TRACE_TYPE.TABLE_JOINING, aofModalData?.serverAddress)
       await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')
     }
     store.BuyinModalStore.setAofModalData(null)

@@ -15,7 +15,7 @@ import { makeStyles } from './home-cash-games-super-holdem.styles'
 import { config } from '@config'
 import {
   CARD_HEIGHT,
-  CARD_HEIGHT_WITH_FOOTER,
+  CARD_HEIGHT_WITH_FOOTER
 } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesSuperHoldemProps {
@@ -25,7 +25,7 @@ export interface HomeCashGamesSuperHoldemProps {
 export const linearGradientPropsSuperHoldem = {
   colors: [colors.palette.orange15, colors.palette.orange2C],
   start: { x: 0, y: 0.5 },
-  end: { x: 1, y: 0.5 },
+  end: { x: 1, y: 0.5 }
 }
 
 export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHoldemProps> = observer((props) => {
@@ -58,7 +58,7 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.SUPER_HOLDEM)
+    await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.SUPER_HOLDEM, true)
     setRefreshing(false)
   }
 
@@ -90,15 +90,13 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
   useEffect(() => {
     (async () => {
       await delay(300)
-      await GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.SUPER_HOLDEM)
+      await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.SUPER_HOLDEM, false)
       setFetchingData(false)
-    }) ()
+    })()
   }, [])
 
-  useEffect(() => {
-    return () => {
-      store.HomeCashGamesGroupsStore.clearList()
-    }
+  useEffect(() => () => {
+    store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
   const onHelpPress = useRef(() => {
@@ -134,30 +132,32 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
       />
       <View style={styles.ListContainer}>
         {
-          isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.SUPER_HOLDEM)}
-            />
-          ) : (
-            <CashGameList
-              isLoading={isFetchingData || isLoading}
-              isRefreshing={isRefreshing}
-              list={superHoldemGameList}
-              onRefresh={onRefresh}
-              onItemPress={onPress}
-              onLongPress={onLongPress}
-              showEmptyFooter={false}
-              gameListType={GAME_LIST_TYPE.SUPER_HOLDEM}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              banners={(listBanners && showBanners) ? listBanners : null}
-              estimatedItemSize={estimatedItemSize}
-            />
-          )
+          isFailed
+            ? (
+              <GenericErrorLottie
+                detail={translate('emptyStateMessages.noInternetAvailable')}
+                actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                lottieSource={images.image_no_internet}
+                isLottie={false}
+                isImage={true}
+                onPress={() => GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.SUPER_HOLDEM, false)}
+              />
+            )
+            : (
+              <CashGameList
+                isLoading={isFetchingData || isLoading}
+                isRefreshing={isRefreshing}
+                list={superHoldemGameList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+                onLongPress={onLongPress}
+                showEmptyFooter={false}
+                gameListType={GAME_LIST_TYPE.SUPER_HOLDEM}
+                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+                banners={(listBanners && showBanners) ? listBanners : null}
+                estimatedItemSize={estimatedItemSize}
+              />
+            )
         }
       </View>
       <HomeCashGamesSortModal filterDetails={superHoldemFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />

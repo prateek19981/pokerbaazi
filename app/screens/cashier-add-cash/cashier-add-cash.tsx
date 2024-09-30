@@ -7,7 +7,7 @@ import { CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHea
 import { LimitToOriginalStoreType, PaymentStatus, UserActions } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
@@ -35,11 +35,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [fetchingDepositLimits, setFetchingDepositLimits] = useState(false)
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
-  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits,getAddCashAmountSuggestions } = store.PaymentStore
+  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData } = store.UserStore
   const { originalStore } = store.ResponsibleGamingStore.DepositLimitStore
   const {getPromoCodes } = store.PromoCardStore
-  const {getCashierData}=store.CashierStore
+  const {getCashierData} = store.CashierStore
 
   const { available, availableCount, typeAmount, typeCount } = depositLimits
 
@@ -79,7 +79,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
-      const promise = [ getCashierRelatedData(),getCashierData(),getAddCashAmountSuggestions(),getPromoCodes(ScreenId, 'all', true)]
+      const promise = [ getCashierRelatedData(), getCashierData(), getAddCashAmountSuggestions(), getPromoCodes(ScreenId, 'all', true)]
       await Promise.all(promise)
       setLoadingStatus(false)
     })()
@@ -125,7 +125,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const onPaymentGatewayResponse = async (juspayResponse?: any) => {
     const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
-    RequestTrace.stopDepositTrace(store.PaymentStore.paymentParameters.txnId)
     if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
       navigation.dispatch(StackActions.pop())
     } else {
@@ -171,9 +170,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     setVisible(false)
   }
 
-  const RenderShieldInfo = () => {
-    return (
-      <SwipeModal
+  const RenderShieldInfo = () => (
+    <SwipeModal
       tag={'ShieldInfoDialogue'}
       isVisible={isVisible}
       onBackdropPress={onModalHide}
@@ -183,46 +181,45 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       showHeader={false}
       containerStyle={styles.ShieldInfoModalContainer}
       enableSwipe={true}
-      >
-        <CustomView style={styles.ShieldInfoDetailsContainer}>
-          <CustomView style={styles.Dragger} />
-          <CustomView style={styles.Row}>
-            <CustomView style={styles.ShieldIconContainer}>
-              <SVGS.ShieldIconBlue />
-            </CustomView>
-            <CustomView>
-              <CustomText style={styles.ShieldInfoHeading}>{'Safe & Certified'}</CustomText>
-            </CustomView>
+    >
+      <CustomView style={styles.ShieldInfoDetailsContainer}>
+        <CustomView style={styles.Dragger} />
+        <CustomView style={styles.Row}>
+          <CustomView style={styles.ShieldIconContainer}>
+            <SVGS.ShieldIconBlue />
           </CustomView>
-          <CustomView style={styles.ShieldInfoDetail}>
-            <CustomView style={styles.FlexDirectionRow}>
-              <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
-              <CustomText style={styles.ShieldInfoDetailText}>
-                <CustomText style={styles.ShieldInfoSubHeading}>{'Secured Payments: '}</CustomText>
-                {`Our payment channels offer advanced security & transparency so you can enjoy easy, fast & safe payments.\n\n`}
-              </CustomText>
-            </CustomView>
-            <CustomView style={styles.FlexDirectionRow}>
-              <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
-              <CustomText style={styles.ShieldInfoDetailText}>
-                <CustomText style={styles.ShieldInfoSubHeading}>{`Baazi Fairplay: `}</CustomText>
-                {`Certified by iTech Labs & GLI, our Random Number Generator ensures that your games are fair and unbiased.`}
-              </CustomText>
-            </CustomView>
+          <CustomView>
+            <CustomText style={styles.ShieldInfoHeading}>{'Safe & Certified'}</CustomText>
           </CustomView>
-          <CustomTouchableOpacity onPress={onModalHide} style={styles.OkayButton}>
-            <CustomText style={styles.OkayButtonText}>{'OKAY'}</CustomText>
-          </CustomTouchableOpacity>
         </CustomView>
-      </SwipeModal>
-    )
-  }
+        <CustomView style={styles.ShieldInfoDetail}>
+          <CustomView style={styles.FlexDirectionRow}>
+            <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
+            <CustomText style={styles.ShieldInfoDetailText}>
+              <CustomText style={styles.ShieldInfoSubHeading}>{'Secured Payments: '}</CustomText>
+              {'Our payment channels offer advanced security & transparency so you can enjoy easy, fast & safe payments.\n\n'}
+            </CustomText>
+          </CustomView>
+          <CustomView style={styles.FlexDirectionRow}>
+            <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
+            <CustomText style={styles.ShieldInfoDetailText}>
+              <CustomText style={styles.ShieldInfoSubHeading}>{'Baazi Fairplay: '}</CustomText>
+              {'Certified by iTech Labs & GLI, our Random Number Generator ensures that your games are fair and unbiased.'}
+            </CustomText>
+          </CustomView>
+        </CustomView>
+        <CustomTouchableOpacity onPress={onModalHide} style={styles.OkayButton}>
+          <CustomText style={styles.OkayButtonText}>{'OKAY'}</CustomText>
+        </CustomTouchableOpacity>
+      </CustomView>
+    </SwipeModal>
+  )
 
   const HeaderRightComponent = userFirstNameAvailable && (
     <CustomTouchableOpacity onPress={() => {
       Keyboard.dismiss()
       setVisible(true)
-      trackEventCleverTap(TRACK_EVENTS.SHIELD_BUTTON_CLICKED, store.AuthStore, { source: store.NavigationState.currentRouteName || "" })
+      trackEventCleverTap(TRACK_EVENTS.SHIELD_BUTTON_CLICKED, store.AuthStore, { source: store.NavigationState.currentRouteName || '' })
     }}>
       <SVGS.ShieldIcon fill={'blue'} />
     </CustomTouchableOpacity>

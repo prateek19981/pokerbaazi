@@ -22,7 +22,7 @@ export interface HomeCashGamesAofProps {
 export const linearGradientPropsAof = {
   colors: [colors.palette.redA80, colors.palette.blue04],
   start: { x: 0, y: 0 },
-  end: { x: 1, y: 1 },
+  end: { x: 1, y: 1 }
 }
 
 export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observer((props) => {
@@ -53,7 +53,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await GameLobbyUtils.fetchCashListing(true, GAME_LIST_TYPE.All_IN_OR_FOLD)
+    await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.All_IN_OR_FOLD, true)
     setRefreshing(false)
   }
 
@@ -85,15 +85,13 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   useEffect(() => {
     (async () => {
       await delay(300)
-      await GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.All_IN_OR_FOLD)
+      await GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.All_IN_OR_FOLD, false)
       setFetchingData(false)
-    }) ()
+    })()
   }, [])
 
-  useEffect(() => {
-    return () => {
-      store.HomeCashGamesGroupsStore.clearList()
-    }
+  useEffect(() => () => {
+    store.HomeCashGamesGroupsStore.clearList()
   }, [])
 
   const onHelpPress = useRef(() => {
@@ -129,30 +127,32 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
       />
       <View style={styles.ListContainer}>
         {
-          isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={() => GameLobbyUtils.fetchCashListing(false, GAME_LIST_TYPE.All_IN_OR_FOLD)}
-            />
-          ) : (
-            <CashGameList
-              isLoading={isFetchingData || isLoading}
-              isRefreshing={isRefreshing}
-              list={aofGameList}
-              onRefresh={onRefresh}
-              onItemPress={onPress}
-              onLongPress={onLongPress}
-              showEmptyFooter={false}
-              gameListType={GAME_LIST_TYPE.All_IN_OR_FOLD}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              banners={(listBanners && showBanners) ? listBanners : null}
-              estimatedItemSize={CARD_HEIGHT}
-            />
-          )
+          isFailed
+            ? (
+              <GenericErrorLottie
+                detail={translate('emptyStateMessages.noInternetAvailable')}
+                actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                lottieSource={images.image_no_internet}
+                isLottie={false}
+                isImage={true}
+                onPress={() => GameLobbyUtils.fetchCashListing(GAME_LIST_TYPE.All_IN_OR_FOLD, false)}
+              />
+            )
+            : (
+              <CashGameList
+                isLoading={isFetchingData || isLoading}
+                isRefreshing={isRefreshing}
+                list={aofGameList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+                onLongPress={onLongPress}
+                showEmptyFooter={false}
+                gameListType={GAME_LIST_TYPE.All_IN_OR_FOLD}
+                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+                banners={(listBanners && showBanners) ? listBanners : null}
+                estimatedItemSize={CARD_HEIGHT}
+              />
+            )
         }
       </View>
       <HomeCashGamesSortModal filterDetails={aofFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />

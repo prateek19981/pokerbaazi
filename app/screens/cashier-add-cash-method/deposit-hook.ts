@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Keyboard } from 'react-native'
 
-import { TRACK_EVENTS, trackCustomEventFirebase, getMaskedEmailId, RequestTrace } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase, getMaskedEmailId } from '@utils'
 import { PaymentMethodModes, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 import { useStores } from '@models'
@@ -25,7 +25,6 @@ export const useDeposit = () => {
     })
     paymentMethod = (paymentMethod === PaymentMethodModes.NETBANKING) ? 'nb' : paymentMethod.toLowerCase()
     const orderInfo = await store.PaymentStore.depositCash(paymentMethod)
-    RequestTrace.startDepositTrace(orderInfo.txnId)
     if (selectedPaymentMode === PaymentModes.JUSPAY) {
       // Order info is different for different payment gateway
       const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = orderInfo

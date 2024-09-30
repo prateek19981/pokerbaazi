@@ -18,6 +18,7 @@ import {
   pushNotificationPermission,
   RequestTrace,
   Storage,
+  TRACE_TYPE,
   trackScreenView
 } from '@utils'
 import { useStores } from '@models'
@@ -190,7 +191,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         appTrackingTransparency()
         subscriptions.current.push(store.AppStateStore.fetchUserFireStoreData())
         subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())
-        const homePageTrace = await RequestTrace.startTrace('HOME_PAGE_LOAD_TIME', {})
+        RequestTrace.startCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
@@ -198,7 +199,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
 
         handleDeviceLanguage()
-        homePageTrace && RequestTrace.endTrace(homePageTrace, {})
+        RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
