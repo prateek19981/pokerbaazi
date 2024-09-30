@@ -31,7 +31,7 @@ type ExtraParamsType = {
   header?: string
   message?: string
   imageUri?: string
-  alertImageStyle?: any
+  alertImageStyle?: ObjectType
   footerText?: string
   fullBrowser?: string
   userIdList?: string
@@ -78,8 +78,8 @@ type DeeplinkNavigationDataType = {
   event?: string
   redirectionParams?: RedirectionParamsType
   height?: number
-  width?: number,
-  borderRadius?: number,
+  width?: number
+  borderRadius?: number
   type?: string
   eventName?: string
   eventParams?: ObjectType
@@ -95,9 +95,9 @@ type DeeplinkNavigationDataType = {
 type NavigationType = {
   key?: string
   index?: number
-  routeNames?: any
-  history?: any
-  routes?: any
+  routeNames?: string[]
+  history?: ObjectType[]
+  routes?: ObjectType[]
   type?: string
   stale?: false
   dispatch?: FunctionType
@@ -138,7 +138,7 @@ interface HomeSectionType {
   subTitleStyle?: TextStyleType
   sectionRedirection?: SectionRedirectionType
   titleImageUrl?: string
-  titleImageStyle?: any
+  titleImageStyle?: ObjectType
   isTabView?: boolean
   isCarousel?: boolean
   itemsPerRow?: number
@@ -146,7 +146,7 @@ interface HomeSectionType {
   marginRight?: number
   marginBottom?: number
   showTitle?: boolean
-  buttonTextStyle?: any
+  buttonTextStyle?: ObjectType
   sectionHeight?: number
   marginTop?: number
   marginBottom?: number
@@ -166,7 +166,7 @@ interface HomeSectionType {
   imageResizeMode?: 'contain' | 'cover' | 'fill' | 'none'
   itemBorderRadius?: number
   itemsKey?: string
-  itemsContainerStyle?: any
-  sectionStyle?: any
+  itemsContainerStyle?: ObjectType
+  sectionStyle?: ObjectType
   items?: HomeSectionType[]
 }
