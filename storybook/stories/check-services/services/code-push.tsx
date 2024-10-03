@@ -2,7 +2,7 @@ import React, { JSX, useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { CodePush, ErrorHandler } from '@services'
+import { CodePush, Logger } from '@services'
 
 import { Box } from '../components/box'
 
@@ -35,7 +35,7 @@ export const CodePushScreen = (): JSX.Element => {
         }
       }
     } catch (err) {
-      ErrorHandler.log(JSON.stringify({ err }))
+      Logger.error(JSON.stringify({ err }), err)
       console.error(err)
     }
     setLoading(false)

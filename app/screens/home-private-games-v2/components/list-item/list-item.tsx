@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images, RED
 import { translate } from '@translate'
 import { GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { makeStyles } from './list-item.styles'
 import newTag from '../../assets/new-tag.json'
@@ -89,7 +89,7 @@ const BottomStrip = (props: BottomStripProps) => {
         title: privateTableShareTitle
       })
     } catch (error) {
-      ErrorHandler.log(`On share table :${JSON.stringify({ error })}`)
+      Logger.error(`On share table :${JSON.stringify({ error })}`, error)
     }
   }).current
 

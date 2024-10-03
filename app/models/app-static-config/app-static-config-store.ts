@@ -6,7 +6,7 @@ import { ModelActions } from 'mobx-state-tree/dist/types/complex-types/model'
 import semverParse from 'semver/functions/parse'
 import satisfies from 'semver/functions/satisfies'
 
-import { Api, CleverTap, ErrorHandler, Logger } from '@services'
+import { Api, CleverTap, Logger } from '@services'
 import { Device } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -191,7 +191,7 @@ const staticConfigActions = (self): ModelActions => ({
         })
       }
     } catch (err) {
-      ErrorHandler.log(`Fetch static app config: ${err}`)
+      Logger.log(`Fetch static app config: ${err}`)
     }
   }),
 
@@ -203,7 +203,7 @@ const staticConfigActions = (self): ModelActions => ({
         self.apiErrorConfig = data
       }
     } catch (err) {
-      ErrorHandler.log(`Fetch static app error config: ${err}`)
+      Logger.log(`Fetch static app error config: ${err}`)
     }
   }),
 
@@ -267,7 +267,7 @@ const staticConfigActions = (self): ModelActions => ({
         homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners }
       }
     } catch (err) {
-      ErrorHandler.log(`'[fetchAppStaticConfig_error]': ${err}`)
+      Logger.error(`'[fetchAppStaticConfig_error]': ${err}`, err)
       self.fullHomeConfig = self.baseHomeConfig
     }
   }),
@@ -290,7 +290,7 @@ const staticConfigActions = (self): ModelActions => ({
       const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
       return response?.msg
     } catch (err) {
-      ErrorHandler.log(`Fetch static MSite config: ${err}`)
+      Logger.log(`Fetch static MSite config: ${err}`)
     }
   }),
 

@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { ErrorHandler, Logger, RoomHandler, connectorConfig, roomManager } from '@services'
+import { Logger, RoomHandler, connectorConfig, roomManager } from '@services'
 
 import { withEnvironment, withRootStore } from '../extensions'
 import { GAME_ID, MAX_OPEN_TABLES, REGISTER_ACTION, TOURNEY_DETAILS_STATUS, TOURNEY_REG_TYPE } from '@constants'
@@ -356,7 +356,7 @@ const tourneyDetailsActions = (self) => ({
       yield self.getRankList()
       yield self.getTableList()
     } catch (err) {
-      ErrorHandler.log(`TourneyDetailsV2::getTableMiniTourneyDetails: error - ${err}`)
+      Logger.error(`TourneyDetailsV2::getTableMiniTourneyDetails: error - ${err}`, err)
     }
 
     const data = {

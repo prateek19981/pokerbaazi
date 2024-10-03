@@ -31,7 +31,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { GameVariants, LOBBY_ID } from '@constants'
-import { ErrorHandler, Logger } from '@services'
+import { Logger } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
@@ -875,7 +875,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         reserveSeatMessage: 'Something Went Wrong',
         messageCode: BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
       })
-      ErrorHandler.log(`Poker Modal Buy In Show fn - ${e}`)
+      Logger.error(`Poker Modal Buy In Show fn - ${e}`, e)
     }
   }
 

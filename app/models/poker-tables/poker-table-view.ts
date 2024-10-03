@@ -204,7 +204,7 @@ const pokerTableModelHooks = (self) => ({
         }
       })
     } catch (error) {
-      ErrorHandler.log(`TableStore::getGamePlayerStats - error: ${error}`)
+      Logger.error(`TableStore::getGamePlayerStats - error: ${error}`, error)
     }
   }),
 

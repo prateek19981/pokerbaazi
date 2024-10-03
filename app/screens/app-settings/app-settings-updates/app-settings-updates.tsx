@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { AppUpdater, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { makeStyles } from './app-settings-updates.styles'
 
@@ -20,7 +20,7 @@ export const AppSettingsUpdates: FunctionComponent<AppSettingsUpdatesProps> = ()
       try {
         await appUpdaterRef.current.checkForUpdate()
       } catch (err) {
-        ErrorHandler.log(`Error in checking for updates: ${err}`)
+        Logger.error(`Error in checking for updates: ${err}`, err)
       }
     })()
   }, [])

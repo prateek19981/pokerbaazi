@@ -2,7 +2,7 @@ import { Reserved } from '@baazi-games/connector-services/connector-ws/methods/o
 import { delay } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
-import { ErrorHandler, OFCConnector, OpenFaceEvents } from '@services'
+import { ErrorHandler, Logger, OFCConnector, OpenFaceEvents } from '@services'
 import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
@@ -99,7 +99,7 @@ const pokerTableModelHooks = (self) => ({
       }
       self.isDetached = true
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
+      Logger.error(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`, error)
     }
   },
 
@@ -184,7 +184,7 @@ const pokerTableModelHooks = (self) => ({
     try {
       yield self.connector?.connect()
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
+      Logger.error(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`, error)
     }
 
     // Flags are set in socket handlers.
@@ -234,11 +234,11 @@ const pokerTableModelHooks = (self) => ({
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
     // reported to the backend team.
-    ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}`)
+    Logger.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       self.c.quit()
     } catch (error) {
-      ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`)
+      Logger.error(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}, error: ${error}`, error)
     }
     // }
 

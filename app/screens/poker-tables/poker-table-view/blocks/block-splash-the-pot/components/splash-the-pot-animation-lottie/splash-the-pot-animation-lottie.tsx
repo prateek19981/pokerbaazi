@@ -4,11 +4,10 @@ import Reanimated, { FadeInUp, interpolate, interpolateColor, runOnJS, useAnimat
 import { useIsFocused } from '@react-navigation/native'
 
 import { CustomFastText, CustomLottieView, CustomLottieViewRef, CustomReanimatedFastText, ReanimatedSlots } from '@components'
-import { addCommasToNumber, AppHaptics, AudioPlayer, Device, SoundType } from '@utils'
+import { addCommasToNumber, AppHaptics, AudioPlayer, Device, Logger, SoundType } from '@utils'
 import { Lotties } from '@assets'
 import { config } from '@config'
 import { PokerTableType, useStores } from '@models'
-import { ErrorHandler } from '@services'
 import { colors } from '@theme'
 
 import { TimelineConstants } from '../../'
@@ -75,7 +74,7 @@ const SplashThePotAnimationLottieComponent = forwardRef((props: SplashThePotAnim
         AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
+      Logger.error(`Cannot play sound: ${err}`, err)
     }
   }).current
 

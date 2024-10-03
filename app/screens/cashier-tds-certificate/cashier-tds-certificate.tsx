@@ -10,7 +10,7 @@ import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@ut
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
@@ -74,7 +74,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       const result = await RNFileSystem.downloadFile({ fromUrl, toFile, background: true }).promise
       return { ...result, toFile }
     } catch (error) {
-      ErrorHandler.log(`TDS certificate download - ${error}`)
+      Logger.error(`TDS certificate download - ${error}`, error)
     }
     return null
   }
@@ -137,13 +137,13 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           showDownloadSuccess()
         }
       } catch (error) {
-        ErrorHandler.log(`TDS certificate zip - ${error}`)
+        Logger.error(`TDS certificate zip - ${error}`, error)
         showDownloadFailed()
       }
       sourcePaths.forEach(tdsCertificatePath => RNFileSystem.unlink(tdsCertificatePath))
       setDownloading(false)
     }).catch(error => {
-      ErrorHandler.log(`TDS certificate download - ${error}`)
+      Logger.error(`TDS certificate download - ${error}`, error)
       showDownloadFailed()
     })
 

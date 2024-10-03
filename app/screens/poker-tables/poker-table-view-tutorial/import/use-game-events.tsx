@@ -1,11 +1,10 @@
-import { Logger } from '@baazi-games/rn-services-logger'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
 import { GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { config } from '@config'
 import { PokerTableType, useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { translate } from '@translate'
 
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
@@ -43,7 +42,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+      Logger.error(`Cannot play sound: ${JSON.stringify({ err })}`, err)
     }
   }, [table])
 
@@ -53,7 +52,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
+      Logger.error(`Cannot vibrate: ${JSON.stringify({ err })}`, err)
     }
   }, [table])
 
@@ -77,7 +76,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       if (animate) table.setShiftSeats(2)
 
     } catch (err) {
-      ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
     }
 
   }
@@ -266,7 +265,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           ])
         }
         else {
-          ErrorHandler.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
+          Logger.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
           return Promise.resolve()
         }
       } else {
@@ -1511,7 +1510,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.handStrengthMeter.current?.reset()
       }
     } catch (e) {
-      ErrorHandler.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
+      Logger.error(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`, e)
     }
 
   }, [table, table?.c?.gameState])

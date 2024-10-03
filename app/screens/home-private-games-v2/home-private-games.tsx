@@ -18,7 +18,7 @@ import {
   Tooltip,
 } from '@components'
 import { useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -137,7 +137,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
     try {
       await store.HomePrivateGamesV2Store.deletePrivateTable(deleteId.current)
     } catch (error) {
-      ErrorHandler.log(`Handle to delete private table: ${JSON.stringify({ error })}`)
+      Logger.error(`Handle to delete private table: ${JSON.stringify({ error })}`, error)
     }
   }).current
 

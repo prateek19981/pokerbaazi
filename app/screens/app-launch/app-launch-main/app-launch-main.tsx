@@ -14,7 +14,7 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
+import { checkAppMaintenance, MaintenanceDataInterface } from '@services'
 import { colors, darkColors } from '@theme'
 import {
   AndroidUtils,
@@ -290,7 +290,7 @@ export const AppLaunchMain: FC = () => {
         maintenanceData = await checkAppMaintenance()
       }
     } catch (err) {
-      ErrorHandler.log(`Error in fetching maintenance: ${err}`)
+      Logger.error(`Error in fetching maintenance: ${err}`, err)
     }
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.END)
     if (maintenanceData?.enabled) {

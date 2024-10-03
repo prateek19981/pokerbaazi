@@ -8,7 +8,7 @@ import tinycolor from 'tinycolor2'
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
 import { MESSAGE_TYPE } from '@constants'
@@ -71,7 +71,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       }
 
     } catch (error) {
-      ErrorHandler.log(`Error in handling webview post message: ${error}`)
+      Logger.error(`Error in handling webview post message: ${error}`, error)
     }
   }
 
@@ -109,7 +109,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       return true
     } else {
       Linking.openURL(event.url).catch((error) => {
-        ErrorHandler.log(`BrowserView:: Failed to open URL: ${JSON.stringify(error)} ${event.url}`)
+        Logger.error(`BrowserView:: Failed to open URL: ${JSON.stringify(error)} ${event.url}`, error)
       })
       return false
     }

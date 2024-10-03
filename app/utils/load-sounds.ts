@@ -2,7 +2,7 @@ import RNSound from 'react-native-sound'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { config } from '@config'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 if (Device.isIOS) {
   RNSound.setCategory('Ambient', true)
@@ -86,7 +86,7 @@ class Sound {
         await this.stop(freeSoundAdapter)
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
-        ErrorHandler.log(`replay error found: ${error}`)
+        Logger.error(`replay error found: ${error}`, error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
     }
@@ -147,7 +147,7 @@ class Sound {
         })
       }
     } catch (error) {
-      ErrorHandler.log(`Stop audio error found: ${error}`)
+      Logger.error(`Stop audio error found: ${error}`, error)
     }
   }
 
@@ -159,7 +159,7 @@ class Sound {
         this.adapters.forEach(adapter => adapter.release())
       }
     } catch (error) {
-      ErrorHandler.log(`Adapter release error found: ${error}`)
+      Logger.error(`Adapter release error found: ${error}`, error)
     }
     this.playing = []
     this.adapters = []
@@ -187,7 +187,7 @@ const loadSound = async (id: SoundType, source?: string | number, title?: string
     await (assets[id] as Sound).load(source, title, icon, count)
     return assets[id]
   } catch (err) {
-    ErrorHandler.log(`Error in loading sounds: id-${id} source- ${source} - ${JSON.stringify(err)}`)
+    Logger.error(`Error in loading sounds: id-${id} source- ${source} - ${JSON.stringify(err)}`, err)
   }
 }
 
@@ -204,10 +204,10 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
       sound.replay(force)
       return sound
     } else {
-      ErrorHandler.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
+      Logger.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
     }
   } catch (err) {
-    ErrorHandler.log(`Play sound through error: ${id} - ${JSON.stringify(err)}`)
+    Logger.error(`Play sound through error: ${id} - ${JSON.stringify(err)}`, err)
   }
 }
 
@@ -232,7 +232,7 @@ export const releaseSounds = async () => {
       sound.release()
       delete assets[id]
     } else {
-      ErrorHandler.log(`LoadSounds::releaseSounds, Audio was not found, id: ${id} `)
+      Logger.log(`LoadSounds::releaseSounds, Audio was not found, id: ${id} `)
     }
   })
 }

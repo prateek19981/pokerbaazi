@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
@@ -70,14 +70,14 @@ const AOFModalBuyInComponent = memo(
 
     const show = () => {
       if (!buyInRef?.current) {
-        ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+        Logger.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current && buyInRef.current.show()
     }
 
     const hide = () => {
       if (!buyInRef?.current) {
-        ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+        Logger.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current?.hide()
     }
@@ -300,7 +300,7 @@ export const AOFModalBuyIn = observer(() => {
       const { balance, practiceBalance } = await store.PokerTables.getUserBalance()
       updatedData = { ...data, balance: data.coinTypeId === COIN_TYPE.CASH ? balance : practiceBalance }
     } catch (e) {
-      ErrorHandler.log(`'AOF_GET_USER_BALANCE_ERROR': ${e}`)
+      Logger.error(`'AOF_GET_USER_BALANCE_ERROR': ${e}`, e)
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: Device.isRelease ? translate('pokerTable.somethingWentWrong') : e }
     }
     const { smallBlind, bigBlind, tableId } = data

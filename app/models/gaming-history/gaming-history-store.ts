@@ -1,6 +1,6 @@
 import { API_GAME_TYPES, HAND_HISTORY_FILTER_TYPES, HAND_HISTORY_WINNINGS_FILTER_VALUES } from '@constants'
 
-import { Api, ErrorHandler, OFPHandHistoryListResponse, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
+import { Api, Logger, OFPHandHistoryListResponse, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { flow, types } from 'mobx-state-tree'
 
@@ -216,7 +216,7 @@ export const GamingHistoryModel = types
           const result: TableHandHistoryOFCResponse = data?.msg || {}
           return result?.hand_history || []
         } else {
-          ErrorHandler.log(` Invalid Table Id in getOFPTableHandHistory tableId-${tableId}`)
+          Logger.log(` Invalid Table Id in getOFPTableHandHistory tableId-${tableId}`)
           return null
         }
       } catch (error) {

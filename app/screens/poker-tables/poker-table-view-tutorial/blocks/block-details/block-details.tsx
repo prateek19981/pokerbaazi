@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing, Shared
 
 import { CustomImage, CustomLottieView } from '@components'
 import { images, animateTiming } from '@utils'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { PokerTableType } from '@models'
 
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
@@ -90,7 +90,7 @@ export const BlockDetails = forwardRef((props:BlockDetailsProps, ref: Ref<BlockD
           rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName, rankJump, payJump })
         }
       } catch (err) {
-        ErrorHandler.log(`Fetch table leaderboard data ${err})}`)
+        Logger.error(`Fetch table leaderboard data ${err})}`, err)
       }
     },
     rotate: async (animate = true): Promise<void> => {

@@ -67,7 +67,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
+      Logger.error(`Cannot play sound: ${err}`, err)
     }
   }, [table])
 
@@ -77,7 +77,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot vibrate: ${err}`)
+      Logger.error(`Cannot vibrate: ${err}`, err)
     }
   }, [table])
 
@@ -100,7 +100,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       if (animate) table.setShiftSeats(2)
 
     } catch (err) {
-      ErrorHandler.log(`Shift Seats: ${err}`)
+      Logger.error(`Shift Seats: ${err}`, err)
     }
 
   }
@@ -182,7 +182,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       }
 
     } catch (error) {
-      ErrorHandler.log(`UseGameEvents::statusUpdate - error: ${error}`)
+      Logger.error(`UseGameEvents::statusUpdate - error: ${error}`, error)
     }
   }
 
@@ -315,7 +315,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           PokerModalUserInfoUtils.getPlayerNotes(sittingUserIds)
           statusUpdate(user.seatId, user.state, user.isSitOut)
         } else {
-          ErrorHandler.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
+          Logger.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
         }
       } else {
         player.setVisibility(false)
@@ -402,7 +402,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             blocks.dealCards?.current?.updateCards(frontCardType, backCardType)
           }
         } catch (error) {
-          ErrorHandler.log(`UseGameEvents::disposer1 - updateCards error: ${error}`)
+          Logger.error(`UseGameEvents::disposer1 - updateCards error: ${error}`, error)
         }
       })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
     })
@@ -455,7 +455,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
             })
           } catch (error) {
-            ErrorHandler.log(`UseGameEvents::disposer2 - betChips,  error: ${error}`)
+            Logger.error(`UseGameEvents::disposer2 - betChips,  error: ${error}`, error)
           }
         }
       })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
@@ -499,7 +499,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     if (!table.isAlive) return
 
     const onCatch = (err) => {
-      ErrorHandler.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${err}`)
+      Logger.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${err}`)
     }
 
     try {
@@ -1512,7 +1512,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {
-            ErrorHandler.log(`UseGameEvents::leaveSeatAction - error: ${error}`)
+            Logger.error(`UseGameEvents::leaveSeatAction - error: ${error}`, error)
           }
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction

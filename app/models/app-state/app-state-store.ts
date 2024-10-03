@@ -1,7 +1,7 @@
 import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { CleverTap, ErrorHandler, Firestore, FirestoreUserDataType } from '@services'
+import { CleverTap, ErrorHandler, Firestore, FirestoreUserDataType, Logger } from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
@@ -231,7 +231,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.appSessionCount = value
       self.updateUserFireStoreData({ appSessionCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setAppSessionCount - error: ${error}`)
+      Logger.error(`AppStateStore::setAppSessionCount - error: ${error}`, error)
     }
   },
 
@@ -243,7 +243,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ aofBuyInCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setAoFBuyInCount - error: ${error}`)
+      Logger.error(`AppStateStore::setAoFBuyInCount - error: ${error}`, error)
     }
   },
 
@@ -255,7 +255,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`)
+      Logger.error(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`, error)
     }
   },
 
@@ -267,7 +267,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ ofcTipEnterFantasyCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setOFCTipEnterFantasyCount - error: ${error}`)
+      Logger.error(`AppStateStore::setOFCTipEnterFantasyCount - error: ${error}`, error)
     }
   },
 
@@ -279,7 +279,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ ofcTipReFantasyCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setOFCTipReFantasyCount - error: ${error}`)
+      Logger.error(`AppStateStore::setOFCTipReFantasyCount - error: ${error}`, error)
     }
   },
 
@@ -291,7 +291,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ ofcTipGameTypeCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setOFCTipGameTypeCount - error: ${error}`)
+      Logger.error(`AppStateStore::setOFCTipGameTypeCount - error: ${error}`, error)
     }
   },
 
@@ -303,7 +303,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ chipsOffloadInfoTooltipCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setChipsOffloadInfoTooltipCount - error: ${error}`)
+      Logger.error(`AppStateStore::setChipsOffloadInfoTooltipCount - error: ${error}`, error)
     }
   },
 
@@ -315,7 +315,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ ofcTipAutomaticPlacementCount: value })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::setOFCTipAutomaticPlacementCount - error: ${error}`)
+      Logger.error(`AppStateStore::setOFCTipAutomaticPlacementCount - error: ${error}`, error)
     }
   },
 
@@ -397,7 +397,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ equityOutsTooltipCount: (self.equityOutsTooltipCount || 0) + 1 })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::updateEquityOutsTooltipCount - error: ${error}`)
+      Logger.error(`AppStateStore::updateEquityOutsTooltipCount - error: ${error}`, error)
     }
   },
 
@@ -487,7 +487,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     try {
       self.updateUserFireStoreData({ user_lb_winnings_v2: [] })
     } catch (error) {
-      ErrorHandler.log(`AppStateStore::clearLeaderboardWinnings - error: ${error}`)
+      Logger.error(`AppStateStore::clearLeaderboardWinnings - error: ${error}`, error)
     }
   },
 

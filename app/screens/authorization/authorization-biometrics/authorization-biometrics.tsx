@@ -7,7 +7,7 @@ import { CustomImage, CustomLottieView, CustomText, SlideToUnlock, SlideToUnlock
 import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { makeStyles } from './authorization-biometrics.styles'
 import { getAvatarImage } from '@assets'
@@ -49,7 +49,7 @@ export const AuthorizationBiometrics = observer(() => {
         setIsVisible(false)
       }
     } catch (err) {
-      ErrorHandler.log(`'[BIOMETRICS_ERROR authenticateBiometrics]': ${err}`)
+      Logger.log(`'[BIOMETRICS_ERROR authenticateBiometrics]': ${err}`)
     }
   }
 

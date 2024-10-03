@@ -46,7 +46,7 @@ import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { SVGS } from '@assets'
 
 export interface SchoolHomeProps {}
@@ -143,7 +143,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               const item = JSON.parse(data.data)
               deeplinkNavigate(item)
             } catch (err) {
-              ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
+              Logger.error(`CTNotification Error - ${JSON.stringify(err)}`, err)
             }
           }
         })

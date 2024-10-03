@@ -1,5 +1,5 @@
 import Razorpay from 'react-native-customui'
-import { Logger, ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { Device } from '@utils'
 
 enum RazorpayPaymentMethods {
@@ -75,8 +75,7 @@ export const RazorpayPayment = {
       } else {
         customError = description
       }
-      ErrorHandler.log(`Payment failed - RazorPay, ${JSON.stringify(e || {})}`)
-      Logger.error(`Payment failed - RazorPay, ${JSON.stringify(e || {})}`)
+      Logger.error(`Payment failed - RazorPay, ${JSON.stringify(e || {})}`, e)
       RazorpayPayment.errorHandler({ aborted, customError, code: e.code, error: e })
     }
   },
@@ -86,8 +85,7 @@ export const RazorpayPayment = {
       const response = await Razorpay.getAppsWhichSupportUPI()
       return response?.data || []
     } catch (error) {
-      ErrorHandler.log(`Failed to fetch available UPI apps - RazorPay, ${error}`)
-      Logger.error(`Failed to fetch available UPI apps - RazorPay, ${error}`)
+      Logger.error(`Failed to fetch available UPI apps - RazorPay, ${error}`, error)
       return []
     }
   },

@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler } from '@services'
+import { Api, Logger } from '@services'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { checkIsAfter, DATE_FORMAT, getDateFromTime, getFormattedCurrentDateTime, setDate } from '@utils'
@@ -174,7 +174,7 @@ export const HomeCashGamesGroupsListModel = types
         }
       } catch (e) {
         console.log(e)
-        ErrorHandler.log(`Error in fetching active leaderboards -${e}`)
+        Logger.log(`Error in fetching active leaderboards -${e}`)
       }
     }),
   }))
@@ -250,7 +250,7 @@ export const HomeCashGamesGroupsListModel = types
         })
         return finalNGECashGameList
       } catch (error) {
-        ErrorHandler.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
+        Logger.error(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`, error)
       }
       return []
     }),
@@ -261,7 +261,7 @@ export const HomeCashGamesGroupsListModel = types
           return transformNGELobbyList(response?.msg?.list, lobbyId, coinTypeId, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
         }
       } catch (e) {
-        ErrorHandler.log(`Error in fetchZoomList -${e}`)
+        Logger.log(`Error in fetchZoomList -${e}`)
       }
       return []
     })
@@ -358,7 +358,7 @@ export const HomeCashGamesGroupsListModel = types
         }
 
       } catch (error) {
-        ErrorHandler.log(`fetch listType: ${listType}, ERROR ${error}`)
+        Logger.error(`fetch listType: ${listType}, ERROR ${error}`, error)
       }
       self.isLoading = false
     }),

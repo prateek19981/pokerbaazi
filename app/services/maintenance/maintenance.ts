@@ -1,6 +1,6 @@
 import { Device } from '@utils'
 import { Api } from '../account-api'
-import { ErrorHandler } from '../error-handler'
+import { Logger } from '@services'
 
 export type MaintenanceDataInterface = {
   enabled: boolean
@@ -32,7 +32,7 @@ export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = asyn
     }
   } catch (err: any) {
     appMaintenance.networkError = err.name === 'APIError'
-    ErrorHandler.log(`Maintenance Error: ${JSON.stringify({ err })}`)
+    Logger.error(`Maintenance Error: ${JSON.stringify({ err })}`, err)
   }
 
   return appMaintenance

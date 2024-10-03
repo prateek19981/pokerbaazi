@@ -1,8 +1,8 @@
 diff --git a/node_modules/@baazi-games/rn-services-logger/src/logger.ts b/node_modules/@baazi-games/rn-services-logger/src/logger.ts
-index c67f7df..167e8be 100644
+index bbcd301..7acaaa7 100644
 --- a/node_modules/@baazi-games/rn-services-logger/src/logger.ts
 +++ b/node_modules/@baazi-games/rn-services-logger/src/logger.ts
-@@ -34,7 +34,7 @@ export const Logger = {
+@@ -89,7 +89,7 @@ export const Logger: LoggerType = {
        await FileLogger.configure(
          {
            logsDirectory: LOGS_DIRECTORY,

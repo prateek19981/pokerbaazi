@@ -5,7 +5,7 @@ import { Alert, ActivityIndicator, View } from 'react-native'
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { config } from '@config'
-import { ErrorHandler, Updater } from '@services'
+import { Logger, Updater } from '@services'
 import { translate } from '@translate'
 
 import { Box } from '../components/box'
@@ -77,7 +77,7 @@ export const UpdaterService = (): JSX.Element => {
           Alert.alert(translate('commonMessages.noNewUpdate'))
         }
       } catch (err) {
-        ErrorHandler.log(JSON.stringify({ err }))
+        Logger.error(JSON.stringify({ err }), err)
         // skip this screen if err ?
         console.log('err', err)
       }

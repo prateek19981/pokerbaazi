@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, CleverTap, ErrorHandler } from '@services'
+import { Api, CleverTap, Logger } from '@services'
 import { Device, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload } from '@components'
 import { withRootStore } from '../extensions'
@@ -38,7 +38,7 @@ const getActiveBanners = (banners: DeeplinkNavigationDataType[]) => {
 
       return isBannerActive && isBannerActiveForCurrentVersion && isBannerActiveForUser
     } catch (error) {
-      ErrorHandler.log(`AppConfigStore::getActiveBanners - error: ${error}, banner: ${JSON.stringify(banner)}`)
+      Logger.error(`AppConfigStore::getActiveBanners - error: ${error}, banner: ${JSON.stringify(banner)}`, error)
     }
     return false
   })
@@ -145,7 +145,7 @@ const appStaticActions = (self: any) => ({
 
       }
     } catch (err) {
-      ErrorHandler.log(`Fetch app config: ${err}`)
+      Logger.error(`Fetch app config: ${err}`, err)
     }
   }),
 
@@ -155,7 +155,7 @@ const appStaticActions = (self: any) => ({
       self.pokerSchoolIntroConfigData = response.msg
     }
     catch (error) {
-      ErrorHandler.log(`Fetch app remote poker school config: ${error}`)
+      Logger.log(`Fetch app remote poker school config: ${error}`)
     }
   }),
 
@@ -166,7 +166,7 @@ const appStaticActions = (self: any) => ({
       self.displaySegments = self.displaySegments || self.displaySegments[0]
     }
     catch (error) {
-      ErrorHandler.log(`getUserDisplaySegments: ${error}`)
+      Logger.log(`getUserDisplaySegments: ${error}`)
     }
   }),
 

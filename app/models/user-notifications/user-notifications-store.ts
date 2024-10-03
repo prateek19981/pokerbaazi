@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Api, ErrorHandler } from '@services'
+import { Api, Logger } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -21,7 +21,7 @@ const notificationActions = (self) => ({
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      ErrorHandler.log(`Clear notifications error: ${JSON.stringify({ ErrorOnClearingNotifications: snackbarData })}`)
+      Logger.log(`Clear notifications error: ${JSON.stringify({ ErrorOnClearingNotifications: snackbarData, error })}`)
       self.showNotificationError(snackbarData)
     }
   }),
@@ -30,7 +30,9 @@ const notificationActions = (self) => ({
     try {
       const data = yield Api.getUserNotificationsStatus()
       self.isNewNotificationsAvailable = data?.msg?.isNewNotificationsAvailable || false
-    } catch (error) {}
+    } catch (error) {
+      Logger.log(`Error in getNotificationsStatus:${JSON.stringify(error)}`)
+    }
   }),
 
   getNotifications: flow(function* (increaseOffset = false) {
@@ -48,12 +50,12 @@ const notificationActions = (self) => ({
           self.notificationOffset = params.offset
         } else {
           const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-          ErrorHandler.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
+          Logger.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
         }
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      ErrorHandler.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
+      Logger.error(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`, error)
       self.showNotificationError(snackbarData)
     }
   }),
@@ -74,7 +76,7 @@ const notificationActions = (self) => ({
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      ErrorHandler.log(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`)
+      Logger.error(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`, error)
       self.showNotificationError(snackbarData)
     }
   }),

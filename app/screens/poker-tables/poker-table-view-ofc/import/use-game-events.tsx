@@ -1,7 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import {
   AvailableEvent,
-  ErrorHandler,
   HAND_STRENGTH,
   HandStrength,
   Logger,
@@ -60,7 +59,7 @@ export const useGameEvents = (
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot vibrate: ${err}`)
+      Logger.error(`Cannot vibrate: ${err}`, err)
     }
   }, [table])
 
@@ -70,7 +69,7 @@ export const useGameEvents = (
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
+      Logger.error(`Cannot play sound: ${err}`, err)
     }
   }, [table])
 
@@ -110,7 +109,7 @@ export const useGameEvents = (
         table.c.gameState.setState({ userSeatId: null, userSeated: false, userInGame: false })
       }
     } catch (error) {
-      ErrorHandler.log(`handleLeaveSeat error - ${error}`)
+      Logger.error(`handleLeaveSeat error - ${error}`, error)
     }
   }
 
@@ -129,7 +128,7 @@ export const useGameEvents = (
         }
       }
     } catch (error) {
-      ErrorHandler.log(`handleExitTable error - ${error}`)
+      Logger.error(`handleExitTable error - ${error}`, error)
     }
   }
 

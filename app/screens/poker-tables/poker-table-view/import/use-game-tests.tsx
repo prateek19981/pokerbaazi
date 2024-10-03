@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
 import { CustomButton, CustomFastText } from '@components'
-import { ErrorHandler, IEquites, randomNumberGenerator } from '@services'
+import { IEquites, Logger, randomNumberGenerator } from '@services'
 import { getImage } from '@assets'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
@@ -177,7 +177,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       table && table.setShiftSeats(2)
 
     } catch (err) {
-      ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
     }
   }, [table])
 

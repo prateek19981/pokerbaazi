@@ -23,7 +23,7 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, ErrorHandler, getFirebaseNotificationToken } from '@services'
+import { CleverTap, getFirebaseNotificationToken, Logger } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
@@ -196,7 +196,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         homePageTrace && RequestTrace.endTrace(homePageTrace, {})
         store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled && store.AuthStore.joinTourMainLobby()
       } catch (error) {
-        ErrorHandler.log(`LobbyHome::Mount - error: ${error}`)
+        Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
     })()
     return (): void => {

@@ -1,7 +1,6 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { StoreRef } from '@models'
-import { ErrorHandler } from '@services'
 import { RNBranch } from '../../services/branch'
 
 import { deeplinkNavigate } from '../deeplink-navigate'
@@ -77,7 +76,7 @@ export const trackEventBranchRegistration = async (userId, username, signUpCode,
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`trackEventBranchRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    Logger.error(`trackEventBranchRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`, e)
   }
 }
 
@@ -96,7 +95,7 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    Logger.error(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`, e)
   }
 }
 
@@ -114,7 +113,7 @@ export const trackCustomBranchEvent = async (eventName = 'customEvent', extraPar
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId : authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`)
+    Logger.error(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId : authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`, e)
   }
 }
 
@@ -133,7 +132,7 @@ export const trackEventBranchAddToCart = async (userId, username, signUpCode, me
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`trackEventBranchAddToCart: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    Logger.error(`trackEventBranchAddToCart: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`, e)
   }
 }
 
@@ -151,7 +150,7 @@ export const trackEventBranchLogin = async (userId, username, method, user, devi
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    ErrorHandler.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    Logger.error(`Exception in trackEventBranchLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`, e)
   }
 }
 
@@ -210,7 +209,7 @@ export const generateBranchObjectLink = async (
 export const initBranch = async () => {
   return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
     if (error) {
-      Logger.error('Branch --> Error: ' + error)
+      Logger.error('Branch --> Error: ' + error, error)
       return
     }
     // params will never be null if error is null

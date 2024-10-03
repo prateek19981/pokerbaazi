@@ -5,7 +5,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { CustomButton, CustomFastText } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { PokerTableType } from '@models'
 
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
@@ -176,7 +176,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       table && table.setShiftSeats(2)
 
     } catch (err) {
-      ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
     }
   }, [table])
 

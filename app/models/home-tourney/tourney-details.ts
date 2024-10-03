@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler } from '@services'
+import { Api, Logger } from '@services'
 
 import { withEnvironment, withRootStore } from '../extensions'
 
@@ -151,7 +151,7 @@ export const TourneyDetailsModel = types
         yield self.tourneyConnector?.getTourneyDetails(self.tourneyId)
 
       } catch (error) {
-        ErrorHandler.log(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`)
+        Logger.error(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`, error)
         self.isLoading = false
         self.success = false
       }
@@ -180,15 +180,15 @@ export const TourneyDetailsModel = types
           const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
 
           if (!maxPlayers) {
-            ErrorHandler.log(`TourneyDetails::observeTable - Cannot Open Empty Table, maxPlayers:${maxPlayers} `)
+            Logger.log(`TourneyDetails::observeTable - Cannot Open Empty Table, maxPlayers:${maxPlayers} `)
           } else if (maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
           } else {
-            ErrorHandler.log(`TourneyDetails::observeTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
+            Logger.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
           }
         }
       } else {
-        ErrorHandler.log('TourneyDetails:: Table not found - not supported')
+        Logger.log('TourneyDetails:: Table not found - not supported')
       }
 
       return null
@@ -201,7 +201,7 @@ export const TourneyDetailsModel = types
         if (maxPlayers && maxPlayers <= 8) {
           return { id, roomId, serverId, tourneyId: self.tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
         } else {
-          ErrorHandler.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
+          Logger.log(`TourneyDetails::joinMyTable - Not Support Nine Player, maxPlayers:${maxPlayers} `)
         }
       }
       return null

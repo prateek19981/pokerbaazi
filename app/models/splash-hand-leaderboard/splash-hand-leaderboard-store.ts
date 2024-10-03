@@ -1,4 +1,4 @@
-import { API_OK, Api, ErrorHandler } from '@services'
+import { API_OK, Api, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { FilterDetail, defaultFilterValues } from './splash-hand-leaderboard-filter'
@@ -56,7 +56,7 @@ export const SplashHandLeaderboardModel = types
           self.setGlobalSplashList(result.msg.list)
         }
       } catch (e) {
-        ErrorHandler.log(`SplashHandLeaderboard::fetchGlobalSplashList - ${e}`)
+        Logger.log(`SplashHandLeaderboard::fetchGlobalSplashList - ${e}`)
       }
       self.isGlobalSplashListLoading = false
     }),
@@ -69,7 +69,7 @@ export const SplashHandLeaderboardModel = types
           self.setUserSplashList(result.msg.list)
         }
       } catch (e) {
-        ErrorHandler.log(`SplashHandLeaderboard::fetchUserSplashList - ${e}`)
+        Logger.log(`SplashHandLeaderboard::fetchUserSplashList - ${e}`)
       }
       self.isUserSplashListLoading = false
     }),
@@ -82,7 +82,7 @@ export const SplashHandLeaderboardModel = types
         }
         return []
       } catch (e) {
-        ErrorHandler.log(`SplashHandLeaderboard::fetchTableSplashStats - ${e}`)
+        Logger.log(`SplashHandLeaderboard::fetchTableSplashStats - ${e}`)
       }
     })
   }))

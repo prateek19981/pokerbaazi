@@ -7,7 +7,7 @@ import { CustomFastText, CustomTouchable, Icon } from '@components'
 import { deeplinkNavigate, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { makeStyles } from './home-screen-faq.styles'
 
@@ -59,7 +59,7 @@ export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observ
         }
       }
     } catch (error) {
-      ErrorHandler.log(`Error in FAQ title tracking - ${error}`)
+      Logger.error(`Error in FAQ title tracking - ${error}`, error)
     }
     setActiveSections(indexes)
   }

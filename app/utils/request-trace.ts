@@ -1,7 +1,7 @@
 import { NativeModules } from 'react-native'
 import perf, { FirebasePerformanceTypes } from '@react-native-firebase/perf'
 import { Device } from '@utils'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 const ATTRIBUTE_MAX_LENGTH = 99
 const AppPerformance = NativeModules.AppPerformance
@@ -28,7 +28,7 @@ class RequestTrace {
           }
           if (value !== '') {
             value = value.length > ATTRIBUTE_MAX_LENGTH ? value.slice(0, ATTRIBUTE_MAX_LENGTH) : value
-            requestTrace.putAttribute(key, value)
+            requestTrace?.putAttribute?.(key, value)
           }
         }
       }
@@ -43,7 +43,7 @@ class RequestTrace {
         RequestTrace.tableOpeningTrace[`TABLE_JOINING_${serverUrl}`] = requestTrace
         return true
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
     return null
@@ -57,7 +57,7 @@ class RequestTrace {
           delete RequestTrace.tableOpeningTrace[`TABLE_JOINING_${serverUrl}`]
         }
       } catch (e) {
-        ErrorHandler.log(`Error in stopping trace, ${e}`)
+        Logger.log(`Error in stopping trace, ${e}`)
       }
     }
   }
@@ -70,7 +70,7 @@ class RequestTrace {
         RequestTrace.addAttributesToTrace(requestTrace, attributes)
         return requestTrace
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
     return null
@@ -84,7 +84,7 @@ class RequestTrace {
         await requestTrace.start()
         return requestTrace
       } catch (e) {
-        ErrorHandler.log(`Error in starting network trace for api, ${e}`)
+        Logger.log(`Error in starting network trace for api, ${e}`)
       }
     }
     return null
@@ -96,7 +96,7 @@ class RequestTrace {
         attributes?.extraParams && RequestTrace.addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
         await requestTrace.stop()
       } catch (e) {
-        ErrorHandler.log(`Error in stopping trace, ${e}`)
+        Logger.log(`Error in stopping trace, ${e}`)
       }
     }
   }
@@ -108,7 +108,7 @@ class RequestTrace {
         attributes?.status && requestTrace.setHttpResponseCode(Number(attributes.status))
         await requestTrace.stop()
       } catch (e) {
-        ErrorHandler.log(`Error in stopping trace, ${e}`)
+        Logger.log(`Error in stopping trace, ${e}`)
       }
     }
   }
@@ -146,7 +146,7 @@ class RequestTrace {
         RequestTrace.addAttributesToTrace(requestTrace, attributes)
         await requestTrace.stop()
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
+        Logger.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
       }
     }
     return null
@@ -160,7 +160,7 @@ class RequestTrace {
         RequestTrace.depositTrace[txnId] = requestTrace
         return true
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
     return null
@@ -174,7 +174,7 @@ class RequestTrace {
           delete RequestTrace.depositTrace[txnId]
         }
       } catch (e) {
-        ErrorHandler.log(`Error in stopping trace, ${e}`)
+        Logger.log(`Error in stopping trace, ${e}`)
       }
     }
   }
@@ -187,7 +187,7 @@ class RequestTrace {
           delete RequestTrace.tableConnectTrace[`TABLE_CONNECT_${serverUrl}`]
         }
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
   }
@@ -199,7 +199,7 @@ class RequestTrace {
         await requestTrace.start()
         RequestTrace.tableConnectTrace[`TABLE_CONNECT_${serverUrl}`] = requestTrace
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
   }
@@ -212,7 +212,7 @@ class RequestTrace {
           delete RequestTrace.tableInitTrace[`TABLE_INIT_${serverUrl}`]
         }
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
   }
@@ -224,7 +224,7 @@ class RequestTrace {
         await requestTrace.start()
         RequestTrace.tableInitTrace[`TABLE_INIT_${serverUrl}`] = requestTrace
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
   }
@@ -248,7 +248,7 @@ const TraceUtils = {
       try {
         AppPerformance.startAppInitTrace()
       } catch (e) {
-        ErrorHandler.log(`Error in starting trace for api, ${e}`)
+        Logger.log(`Error in starting trace for api, ${e}`)
       }
     }
   },

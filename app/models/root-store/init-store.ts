@@ -1,7 +1,7 @@
 import { onSnapshot } from 'mobx-state-tree'
 
 import { Storage, Device } from '@utils'
-import { ErrorHandler } from '@services'
+import { ErrorHandler, Logger } from '@services'
 
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
@@ -77,7 +77,7 @@ export async function initStore() {
             ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map((context) => context.path).join('/')} - ${validationError.message}`)
           })
           StoreRef.store = RootStoreModel.create({}, Environment)
-          ErrorHandler.log('Root store validation failed')
+          Logger.log('Root store validation failed')
         } else {
           if (storeMigrationResult.storesMigrated?.length) {
             for (const store of storeMigrationResult.storesMigrated) {
@@ -92,7 +92,7 @@ export async function initStore() {
         StoreRef.store = RootStoreModel.create({}, Environment)
       }
     } catch (e) {
-      ErrorHandler.log(`Initial root store error: ${e}`)
+      Logger.error(`Initial root store error: ${e}`, e)
       await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
       StoreRef.store = RootStoreModel.create({}, Environment)
     }

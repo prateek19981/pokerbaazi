@@ -6,6 +6,7 @@ import {
   getPokerStatsKey,
   joinedZoomLobby,
   joinRoomQueue,
+  Logger,
   RoomHandler,
   roomManager,
   SfsConnector,
@@ -134,7 +135,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
       self.room?.removeListener('zoom-lobby-player-status', self.sitOutListener)
       self.isDetached = true
     } catch (e) {
-      ErrorHandler.log(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}, error:${e}`)
+      Logger.error(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}, error:${e}`, e)
     }
   },
 
@@ -271,7 +272,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
   },
 
   disconnectedListener: flow(function *(reason: string) {
-    ErrorHandler.log(`TableStore::disconnectedListener - roomId: ${self.serverAddress}|${self.roomId}, reason:${reason}`)
+    Logger.log(`TableStore::disconnectedListener - roomId: ${self.serverAddress}|${self.roomId}, reason:${reason}`)
     if (isAlive(self)) {
       try {
         if (self.roomId.includes('Zoom-buy-in-')) {
@@ -306,7 +307,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
   }),
 
   roomJoinFailureListener: (data: { errorCode: ROOM_JOIN_ERROR; roomName: string }): void => {
-    ErrorHandler.log(
+    Logger.log(
       `TableStore::roomJoinFailureListener - roomId: ${self.serverAddress}|${self.roomId}, initialized: ${self.initialized}, errorCode: ${data.errorCode}, roomName: ${data.roomName}`
     )
     if (isAlive(self) && data.roomName === self.roomId) {
@@ -353,7 +354,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
   },
 
   serverPingListener: ({ pingDropped }: { pingDropped: boolean }): void => {
-    ErrorHandler.log(`TableStore::serverPingListener - roomId: ${self.serverAddress}|${self.roomId}, pingDropped: ${pingDropped}`)
+    Logger.log(`TableStore::serverPingListener - roomId: ${self.serverAddress}|${self.roomId}, pingDropped: ${pingDropped}`)
     self.setPingDisconnect(pingDropped)
   },
 
@@ -417,7 +418,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
           }
         }
       } catch (e) {
-        ErrorHandler.log(`TableStore::quitTableListener - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)
+        Logger.error(`TableStore::quitTableListener - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`, e)
       }
     }
   },
@@ -698,7 +699,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         self.replacingTableData = null
       }
     } catch (e) {
-      ErrorHandler.log(`TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)
+      Logger.error(`TableStore::changeToNewTable - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`, e)
     }
   },
 
@@ -743,7 +744,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
       }
 
     } catch (e) {
-      ErrorHandler.log(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`)
+      Logger.error(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`, e)
     }
   },
 
@@ -801,7 +802,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
 
   getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     try {
-      ErrorHandler.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
+      Logger.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
       const userIds = users.map((user) => Number(user.userId))
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
 
@@ -826,12 +827,12 @@ const pokerTableModelHooks = (self): ModelActions => ({
         }
       })
     } catch (error) {
-      ErrorHandler.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`)
+      Logger.error(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`, error)
     }
   }),
 
   getUserBalanceInfo: flow(function *() {
-    ErrorHandler.log(`TableStore::getUserBalanceInfo - roomId: ${self.serverAddress}|${self.roomId}`)
+    Logger.log(`TableStore::getUserBalanceInfo - roomId: ${self.serverAddress}|${self.roomId}`)
     return yield self.room.getUserBalanceInfo()
   }),
 
@@ -842,7 +843,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
   }),
 
   autoExitTable: (): void => {
-    ErrorHandler.log(`TableStore::autoExitTable - roomId: ${self.serverAddress}|${self.roomId}`)
+    Logger.log(`TableStore::autoExitTable - roomId: ${self.serverAddress}|${self.roomId}`)
     self.rootStore.PokerTables.exitTable(self, false)
   },
 
@@ -859,7 +860,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         self.c.quit()
       }
     } catch (error) {
-      ErrorHandler.log(`TableStore::exit - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`)
+      Logger.error(`TableStore::exit - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`, error)
     }
   },
 

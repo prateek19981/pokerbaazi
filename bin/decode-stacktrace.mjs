@@ -46,6 +46,11 @@ async function generateSourceMap(platform, version, mode) {
   }
 }
 
+function rectifyPath(stacktrace) {
+  const final = stacktrace?.replace(/\/[^\s]*\/mobile\//g, './')
+  return final
+}
+
 // Function to download the source map
 async function downloadFile(url, outputPath) {
   const response = await fetch(url)
@@ -92,7 +97,7 @@ async function deminifyStackTrace(sourceMapPath, stackTracePath) {
     if (stderr) {
       console.error(chalk.red(`Error in symbolication: ${stderr}`))
     }
-    return stdout
+    return rectifyPath(stdout)
   } catch (error) {
     console.error(chalk.red(`Failed to deminify stack trace: ${error.message}`))
     process.exit(1)

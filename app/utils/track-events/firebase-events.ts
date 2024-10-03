@@ -1,7 +1,7 @@
 import analytics from '@react-native-firebase/analytics'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { getCommonParams } from '../oauth-params'
@@ -33,7 +33,7 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
-    ErrorHandler.log(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
+    Logger.error(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`, e)
   }
 }
 
@@ -46,7 +46,7 @@ export const trackCustomEventFirebaseWithJustEventData = async (eventName = 'cus
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
-    ErrorHandler.log(`trackCustomEventFirebaseWithJustEventData: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
+    Logger.error(`trackCustomEventFirebaseWithJustEventData: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`, e)
   }
 }
 
@@ -69,7 +69,7 @@ export const trackEventFirebaseRegistration = async (userId: string, username: s
     }
     await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
-    ErrorHandler.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    Logger.error(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`, e)
   }
 
   trackCustomEventFirebase(TRACK_EVENTS.SIGNUP_SUCCESS, { username, userId, isLoggedIn: true }, { method: parseString(method), ...eventData })
@@ -82,7 +82,7 @@ export const trackEventFirebaseLogin = async (userId: string, username: string, 
     }
     await analytics().logLogin({ method: parseString(method) })
   } catch (e) {
-    ErrorHandler.log(
+    Logger.error(
       `Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`,
     )
   }

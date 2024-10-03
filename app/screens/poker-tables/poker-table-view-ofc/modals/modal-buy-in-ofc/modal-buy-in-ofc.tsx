@@ -27,7 +27,7 @@ import {
   trackPlotlineEvent,
 } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, LOBBY_ID, OFPGameVariants } from '@constants'
-import { ErrorHandler, Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
+import { Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
 import { getImage, ImageType } from '@assets'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -592,7 +592,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         resetTimer()
       }
     } else {
-      ErrorHandler.log(`Poker Modal OFC Buy In joinGame buyInStateRef - ${buyInStateRef.current}`)
+      Logger.log(`Poker Modal OFC Buy In joinGame buyInStateRef - ${buyInStateRef.current}`)
     }
   }).current
 
@@ -714,7 +714,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
           reserveSeatMessage: 'Something Went Wrong',
           messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
         })
-        ErrorHandler.log(`Poker Modal OFC Buy In Show fn ELSE - seatId - ${seatId} - autoOpen - ${autoOpen} - buyInModalData - ${buyInModalData}`)
+        Logger.log(`Poker Modal OFC Buy In Show fn ELSE - seatId - ${seatId} - autoOpen - ${autoOpen} - buyInModalData - ${buyInModalData}`)
       }
     } catch (e) {
       consecutiveBuyIn.current = false
@@ -723,7 +723,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         reserveSeatMessage: 'Something Went Wrong',
         messageCode: OFC_BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
       })
-      ErrorHandler.log(`Poker Modal OFC Buy In Show fn - ${e}`)
+      Logger.error(`Poker Modal OFC Buy In Show fn - ${e}`, e)
     }
     buyInModalRef.current?.setReserveRequestComplete(true)
   }

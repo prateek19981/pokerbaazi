@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
 import { AndroidUtils, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useStores } from '@models'
 
 import { styles } from './floating-video.styles'
@@ -91,7 +91,7 @@ const FloatingVideoComponent = observer(() => {
   }).current
 
   const onError = useCallback((error) => {
-    ErrorHandler.log(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`)
+    Logger.error(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`, error)
     hidePlayer()
   }, [])
 

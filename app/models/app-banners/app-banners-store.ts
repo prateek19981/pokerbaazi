@@ -59,7 +59,7 @@ export const AppBannersModel = types
           }
         }
       } catch (err) {
-        // ErrorHandler.log(`Fetch app banners: ${err}`)
+        // Logger.log(`Fetch app banners: ${err}`)
       }
     }),
   }))

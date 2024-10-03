@@ -93,7 +93,7 @@ export const CentrifugeService: CentrifugeServiceType = {
         const _eventName = eventName.slice(0, eventName.indexOf(':'))
         CentrifugeService.eventCallbacks.forEach((callback: PubSubEventCallbackType) => callback(channelName, _eventName, eventData))
       } catch (error) {
-        ErrorHandler.log(`CENTRIFUGE::eventHandler - error: ${error}`)
+        Logger.error(`CENTRIFUGE::eventHandler - error: ${error}`, error)
       }
     }
   },
@@ -201,7 +201,7 @@ export const CentrifugeService: CentrifugeServiceType = {
       CentrifugeService.centrifuge?.publish(channelName, payload)
       Logger.log(`CENTRIFUGE::sendEvent - channelName: ${channelName}, event: ${eventName}, payload: ${payload}`)
     } catch (error) {
-      ErrorHandler.log(`CENTRIFUGE::sendEvent - error: ${error}, event: ${eventName} payload: ${payload}`)
+      Logger.error(`CENTRIFUGE::sendEvent - error: ${error}, event: ${eventName} payload: ${payload}`, error)
     }
   },
 

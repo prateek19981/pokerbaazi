@@ -1,4 +1,4 @@
-import { Api, ErrorHandler, Logger } from '@services'
+import { Api, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { AVAILABLE_LANG, POKER_TV_SECTIONS, POKER_TV_SERIES_CONTENT_TYPE, POKER_TV_TABS, POKER_TV_TAB_NAME } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -194,7 +194,7 @@ const pokerTvActions = (self) => ({
       }
     } catch (error) {
       Logger.log('Poker Tv post video watched error', error)
-      ErrorHandler.log(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'postVideoWatchedActivityPokerTv' }))
+      Logger.error(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'postVideoWatchedActivityPokerTv' }), error)
     }
   }),
 

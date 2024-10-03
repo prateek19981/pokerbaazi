@@ -1,7 +1,6 @@
 import ShieldFraud from 'react-native-shield-fraud-plugin'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Logger } from '@utils'
-import { ErrorHandler } from '../error-handler'
 
 export type ShieldDeviceResultType = {
   device_intelligence?:
@@ -64,7 +63,7 @@ export const Shield = {
               resolve(data as ShieldDeviceResultType)
             } catch (error) {
               resolve(null)
-              ErrorHandler.log(`ShieldModule: getShieldLatestDeviceResult ${error}`)
+              Logger.error(`ShieldModule: getShieldLatestDeviceResult ${error}`, error)
             }
           }
           const onError = (error: ObjectType) => {

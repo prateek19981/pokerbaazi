@@ -121,7 +121,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO)
         await AudioPlayer.playSound(sound, true)
     } catch (err) {
-      Logger.error('Cannot play sound: ', sound, err)
+      Logger.error(`Cannot play sound: ${sound}`, err)
     }
   }, [table, store.isAppMinimized])
 

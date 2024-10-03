@@ -8,7 +8,7 @@ import { CustomFastText, CustomReanimatedShadowedView, CustomTouchableOpacity, I
 import { generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useStores } from '@models'
 
 import { ListItem } from '../list-item/list-item'
@@ -66,7 +66,7 @@ export const HomePrivateGamesShareTable: React.FunctionComponent<SharePrivateTab
         title: privateTableShareTitle
       })
     } catch (error) {
-      ErrorHandler.log(`On share table :${JSON.stringify({ error })}`)
+      Logger.error(`On share table :${JSON.stringify({ error })}`, error)
     }
   }, [item])
 

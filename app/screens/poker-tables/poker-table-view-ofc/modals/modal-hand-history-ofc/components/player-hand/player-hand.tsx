@@ -2,7 +2,7 @@ import { CustomFastText, CustomImage, CustomLinearGradient } from '@components'
 import React, { memo } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { HAND_RANK_POINT_GRADIENT_COLORS, styles } from './player-hand.styles'
-import { ErrorHandler, OFCHandHistoryPlayerDetailsInterface, OFCPointsInterface } from '@services'
+import { Logger, OFCHandHistoryPlayerDetailsInterface, OFCPointsInterface } from '@services'
 import { CARD_SUITS } from '@constants'
 import { CardType, getImage, getPokerDeckCardImage } from '@assets'
 
@@ -16,7 +16,7 @@ export const getOFPCardRank = (rank: string) => {
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
   else {
-    ErrorHandler.log(`Not found rank in OFC Hand History: ${JSON.stringify({ rank })}`)
+    Logger.log(`Not found rank in OFC Hand History: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -27,7 +27,7 @@ export const getOFPCardSuit = (suit: string) => {
   else if (suit === CARD_SUITS.CLUB) return 'C'
   else if (suit === CARD_SUITS.DIAMOND) return 'D'
   else {
-    ErrorHandler.log(`Not found suit in OFC Hand History: ${JSON.stringify({ suit })}`)
+    Logger.log(`Not found suit in OFC Hand History: ${JSON.stringify({ suit })}`)
     return null
   }
 }

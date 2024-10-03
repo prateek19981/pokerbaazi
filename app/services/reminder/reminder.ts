@@ -129,7 +129,7 @@ export class Reminder {
         }
       },
       (result) => {
-        Logger.error(result)
+        Logger.error(result, new Error(result))
       },
     )
   }

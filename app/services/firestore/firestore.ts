@@ -1,7 +1,7 @@
 import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firestore'
 
 import { StoreRef } from '@models'
-import { ErrorHandler } from '../index'
+import { ErrorHandler, Logger } from '../index'
 
 const CACHE_AGE_MILLIS = 5 * 1000
 
@@ -63,11 +63,11 @@ export const Firestore = {
         }
       }
 
-      const onError = (error: Error): void => ErrorHandler.log(`Firestore::getUserData - error: ${error}`)
+      const onError = (error: Error): void => Logger.error(`Firestore::getUserData - error: ${error}`, error)
 
       return firestore().collection('user').doc(String(StoreRef.store.AuthStore.userId)).onSnapshot(onResultHandler, onError)
     } catch (error) {
-      ErrorHandler.log(`Firestore::getUserData - error: ${error}`)
+      Logger.error(`Firestore::getUserData - error: ${error}`, error)
     }
     return null
   },
@@ -83,7 +83,7 @@ export const Firestore = {
         }
       }
     } catch (error) {
-      ErrorHandler.log(`Firestore::updateUserData - error: ${error}`)
+      Logger.error(`Firestore::updateUserData - error: ${error}`, error)
     }
   },
 
@@ -109,7 +109,7 @@ export const Firestore = {
       }
       return FIRESTORE_CACHE.globalData.data
     } catch (error) {
-      ErrorHandler.log(`Firestore::getGlobalGameData - error: ${error}`)
+      Logger.error(`Firestore::getGlobalGameData - error: ${error}`, error)
     }
   },
 
@@ -125,11 +125,11 @@ export const Firestore = {
         }
       }
 
-      const onError = (error: Error): void => ErrorHandler.log(`Firestore::getOutageData - error: ${error}`)
+      const onError = (error: Error): void => Logger.log(`Firestore::getOutageData - error: ${error}`)
 
       return firestore().collection('outages').doc('mobile').onSnapshot(onResultHandler, onError)
     } catch (error){
-      ErrorHandler.log(`Firestore::getOutageData - error: ${error}`)
+      Logger.error(`Firestore::getOutageData - error: ${error}`, error)
     }
     return null
   }

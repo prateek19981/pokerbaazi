@@ -12,7 +12,7 @@ import { RequestTrace, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
 
-import { ErrorHandler, Logger, PaymentService } from '@services'
+import { Logger, PaymentService } from '@services'
 import { SVGS } from '@assets'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { AddCashView } from './components/add-cash-view'
@@ -141,7 +141,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }
   const errorListener = useCallback(async (error) => {
-    ErrorHandler.log(`Juspay::CashierAddCash - error: ${JSON.stringify(error)}`)
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${JSON.stringify(error)}`)
     await store.PaymentStore.clearPaymentState(false)
     await onPaymentGatewayResponse(error)

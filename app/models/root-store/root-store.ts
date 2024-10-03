@@ -12,7 +12,7 @@ import {
   GameLobbyUtils
 } from '@utils'
 import { LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS } from '@constants'
-import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
+import { ApiService, ErrorHandler, Logger, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
@@ -223,14 +223,14 @@ const rootAppStateActions = (self: any) => ({
           ErrorHandler.addBreadcrumb('RootStore::setSfsMainLobbyConnector - login_success')
         })
         self.ngeMainLobbyConnector?.on('login_failure', (data: ObjectType) => {
-          ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
+          Logger.log(`RootStore::setSfsMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
           if (data.errorCode === 7) {
             self.setZoomServerFull(true)
           }
         })
         self.ngeMainLobbyConnector?.on('disconnected', async (reason: string) => {
           self.setNgeMainLobbyConnected(false)
-          ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - disconnected, reason: ${reason}`)
+          Logger.log(`RootStore::setSfsMainLobbyConnector - disconnected, reason: ${reason}`)
           const isNewGameTableOpened = self.PokerTables.openTables.find(
             (table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in')
           )
@@ -285,7 +285,7 @@ const rootAppStateActions = (self: any) => ({
             }
             self.AppStateStore.setShowAllGamesModal(false)
           } catch (error) {
-            ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`)
+            Logger.error(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`, error)
           }
         })
       }
@@ -300,14 +300,14 @@ const rootAppStateActions = (self: any) => ({
           ErrorHandler.addBreadcrumb('RootStore::setSfsTourMainLobbyConnector - login_success')
         })
         self.ngeTourMainLobbyConnector?.on('login_failure', (data: ObjectType) => {
-          ErrorHandler.log(`RootStore::setSfsTourMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
+          Logger.log(`RootStore::setSfsTourMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
           if (data.errorCode === 7) {
             self.setZoomServerFull(true)
           }
         })
         self.ngeTourMainLobbyConnector?.on('disconnected', async (reason: string) => {
           self.setNgeTourMainLobbyConnected(false)
-          ErrorHandler.log(`RootStore::setSfsTourMainLobbyConnector - disconnected, reason: ${reason}`)
+          Logger.log(`RootStore::setSfsTourMainLobbyConnector - disconnected, reason: ${reason}`)
           const isNewGameTableOpened = self.PokerTables.openTables.find((table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
@@ -365,7 +365,7 @@ const rootAppStateActions = (self: any) => ({
             })
 
           } catch (error) {
-            ErrorHandler.log(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`)
+            Logger.error(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`, error)
           }
         })
         self.ngeTourMainLobbyConnector?.on('ngeLobbyConnector', self.handleAutoOpenTables)
@@ -399,7 +399,7 @@ const rootAppStateActions = (self: any) => ({
           const isNewGameTableOpened = self.PokerTables.openTables.find(
             (table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in')
           )
-          ErrorHandler.log(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}`)
+          Logger.log(`RootStore::setNgeLobbyConnector - disconnected, address: ${address},reason: ${reason}`)
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
             const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
@@ -426,14 +426,14 @@ const rootAppStateActions = (self: any) => ({
     }
   },
   handleAutoOpenTables: (type, event, data) => {
-    ErrorHandler.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
+    Logger.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
     if (event === 'go-to-table') {
       try {
         const { table } = data
         const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME
           ? self.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
           : self.PokerTables.openTables?.find(_table => _table.roomId === table.roomId)
-        ErrorHandler.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
+        Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
         if (alreadyOpenTable && [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(table.lobbyId)) {
           RootNavigation.navigate('PokerTableMain', {
             openTableIds: [table],
@@ -451,7 +451,7 @@ const rootAppStateActions = (self: any) => ({
           }
         }
       } catch (e) {
-        ErrorHandler.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
+        Logger.error(`Error when navigating to zoom table : ${JSON.stringify(e)}`, e)
       }
     }
   },
@@ -551,7 +551,7 @@ const rootCommonAppActions = (self: any) => ({
     if (IGNORE_KEYWORDS_REGEX.test(sentryErrorMessage.toLowerCase())) {
       ErrorHandler.addBreadcrumb(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
     } else {
-      ErrorHandler.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+      Logger.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
     }
     if (!noSnackbar) {
       self.ToasterStore.showSnackbar(

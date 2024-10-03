@@ -6,7 +6,7 @@ import WebView from 'react-native-webview'
 import { useFocusEffect } from '@react-navigation/native'
 
 import { config } from '@config'
-import { ApiService, ErrorHandler, getNewFirebaseToken } from '@services'
+import { ApiService, getNewFirebaseToken, Logger } from '@services'
 import { deeplinkNavigate, Device, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -58,7 +58,7 @@ export const PokerShots = observer((props:PokerShotsProps) => {
         deeplinkNavigate(params)
       }
     } catch (error) {
-      ErrorHandler.log(`Error in handling webview post message: ${error}`)
+      Logger.error(`Error in handling webview post message: ${error}`, error)
     }
   }
 

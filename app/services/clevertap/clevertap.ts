@@ -1,7 +1,7 @@
 import { NativeModules } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
-import { ErrorHandler } from '../error-handler'
 import { StoreRef } from '@models'
+import { Logger } from '@services'
 const CTNotification = NativeModules.CTNotification
 
 export const CleverTap = {
@@ -81,7 +81,7 @@ export const CleverTap = {
           const item = JSON.parse(response.data)
           onSuccess(item)
         } catch (err) {
-          ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
+          Logger.error(`CTNotification Error - ${JSON.stringify(err)}`, err)
         }
       }
     })

@@ -7,7 +7,7 @@ import { CustomFastText, Icon } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { makeStyles } from './raf-screen-faq.styles'
 import { RAF_TAB_NAMES } from '@constants'
@@ -61,7 +61,7 @@ export const RAFScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observe
         }
       }
     } catch (error) {
-      ErrorHandler.log(`Error in FAQ title tracking - ${error}`)
+      Logger.error(`Error in FAQ title tracking - ${error}`, error)
     }
     setActiveSections(indexes)
   }

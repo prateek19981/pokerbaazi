@@ -2,9 +2,8 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo
 import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
-import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
+import { isNumber, images, PanGestureHandler, State, TapGestureHandler, Logger } from '@utils'
 import { colors } from '@theme'
-import { ErrorHandler, Logger } from '@services'
 
 import { CustomImage } from '../custom-native-components'
 
@@ -56,10 +55,10 @@ export const RangeSliderAnimated = React.memo(
 
     const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
-      ErrorHandler.log(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
+      Logger.log(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }
     if (type === 'range' && valueMin >= valueMax) {
-      ErrorHandler.log(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
+      Logger.log(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
     }
     if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
       // Logger.warn(
@@ -299,7 +298,7 @@ export const RangeSliderAnimated = React.memo(
     }
 
     const setValue = useCallback((newValue: number) => {
-      if (!newValue && newValue !== 0) Logger.error('Value is required')
+      if (!newValue && newValue !== 0) Logger.log('Value is required')
 
       if (!isGestureActive.current) {
         currentValue.current = newValue

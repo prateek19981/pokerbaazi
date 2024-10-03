@@ -144,7 +144,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             await AudioPlayer.playSound(sound, true)
           }
         } catch (err) {
-          Logger.error('Cannot play sound: ', sound, err)
+          Logger.error(`Cannot play sound: ${sound}`, err)
         }
       },
       [table, store.isAppMinimized],

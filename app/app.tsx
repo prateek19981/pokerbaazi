@@ -29,9 +29,7 @@ import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, 
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
-import FirebasePerf from '@react-native-firebase/perf'
 import { ENV } from './constants/connector.constants'
-import Crashlytics from '@react-native-firebase/crashlytics'
 import { getScreen } from '@screens'
 import { ApolloProvider } from '@apollo/client'
 import { client } from './services/apollo-client'
@@ -89,7 +87,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appInitialize = async () => {
     Storage.init({ securely: Device.isProd, logger: Logger })
     StoreRef.store = rootStoreRef.current = await initStore()
-    ErrorHandler.init({ logger: Logger, isRelease: Device.isRelease })
 
     if (!Device.isRelease && StoreRef.store.DebuggerStore.networkLoggingEnabled) {
       startNetworkLogging({ forceEnable: true })
@@ -105,7 +102,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addNotificationClickedListener(handleNotificationClicked)
     CleverTap.addInAppNotificationClickedListener(handleNotificationClicked)
     Biometrics.initBiometrics(true)
-    Logger.init()
+    Logger.init({ errorHandler: ErrorHandler, isRelease: Device.isRelease })
     const commonRequestParams = await getCommonRequestPayload()
 
     const apiLogger = {
@@ -113,7 +110,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         ErrorHandler.addBreadcrumb(message)
       },
       error: (message: string) => {
-        ErrorHandler.log(message)
+        Logger.error(message, new Error(message))
       },
       onRequest: (request: ObjectType) => {
         try {
@@ -125,7 +122,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
         } catch (error: any) {
-          ErrorHandler.log(error.message)
+          Logger.error('Main App:: Error on appInitialize function', error)
         }
       },
       onResponse: (response: ObjectType) => {
@@ -145,7 +142,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const { requestTrace } = response.config.metadata
           RequestTrace.endNetworkTrace(requestTrace, responseAttributes)
         } catch (error: any) {
-          ErrorHandler.log(error.message)
+          Logger.error(error.message, error)
         }
       }
     }
@@ -159,8 +156,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ApiService.getInstance().logoutHandler(logout)
 
     // External packages required for Connector Services
-    const connectorUtils = { Logger, FirebasePerf, RNFS, Device, Crashlytics, getUnixTimeStamp }
-    ConnectorService.getInstance().init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, Sentry: null, ...connectorUtils })
+    const connectorUtils = { Logger, ErrorHandler, RNFS, Device, getUnixTimeStamp, RequestTrace }
+    ConnectorService.init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, ...connectorUtils })
 
     setCanRenderApp(true)
 

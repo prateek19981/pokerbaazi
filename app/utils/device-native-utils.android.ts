@@ -1,6 +1,6 @@
 import { NativeModules, Permission, PermissionsAndroid, Platform } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
@@ -50,7 +50,7 @@ export const AndroidUtils = {
         }
       }
     } catch (error) {
-      ErrorHandler.log(`'[ANDROID_GET_APPS_ERROR]': ${error}`)
+      Logger.error(`'[ANDROID_GET_APPS_ERROR]': ${error}`, error)
     }
     return getAppsResponse
   },

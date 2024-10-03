@@ -2,7 +2,7 @@ import { PixelRatio } from 'react-native'
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { BaaziLocationCheck, ErrorHandler, GameLoginApiRequest, getFirebaseNotificationToken, Shield } from '@services'
+import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Logger, Shield } from '@services'
 
 import { BUILD_VERSION, PACK_VERSION } from './version'
 
@@ -16,7 +16,7 @@ const getScreenSize = (): string => {
     const actualScreenWidth = Math.floor(screenWidth * PixelRatio.get())
     return `${screenWidth}x${screenHeight} (${actualScreenWidth}x${actualScreenHeight}) (${PixelRatio.get()}x)`
   } catch (e) {
-    ErrorHandler.log(`getScreenSize: NOT_FOUND`)
+    Logger.error('getScreenSize: NOT_FOUND', e)
     return 'NOT_FOUND'
   }
 }
@@ -25,7 +25,7 @@ export const getDeviceFingerprintId = (): string => {
   try {
     return Device.uniqueId
   } catch (e) {
-    ErrorHandler.log(`getDeviceFingerprintId: NOT_FOUND`)
+    Logger.error('getDeviceFingerprintId: NOT_FOUND', e)
     return 'NOT_FOUND'
   }
 }
@@ -34,7 +34,7 @@ const getDeviceId = (): string => {
   try {
     return Device.uniqueId
   } catch (e) {
-    ErrorHandler.log(`getDeviceId: NOT_FOUND`)
+    Logger.error('getDeviceId: NOT_FOUND', e)
     return 'NOT_FOUND'
   }
 }
@@ -52,7 +52,7 @@ const getOS = (): string => {
   try {
     return Device.systemName + ' ' + Device.systemVersion
   } catch (e) {
-    ErrorHandler.log(`getOS: NOT_FOUND`)
+    Logger.error('getOS: NOT_FOUND', e)
     return 'NOT_FOUND'
   }
 }
@@ -61,7 +61,7 @@ const getDeviceModel = (): string => {
   try {
     return Device.model
   } catch (e) {
-    ErrorHandler.log(`getDeviceModel: NOT_FOUND`)
+    Logger.error('getDeviceModel: NOT_FOUND', e)
     return 'NOT_FOUND'
   }
 }
@@ -97,7 +97,7 @@ const getSignInParams = async () => {
       ...commonParams,
     }
   } catch (error) {
-    ErrorHandler.log(`Error while preparing sign in params: ${error}`)
+    Logger.error(`Error while preparing sign in params: ${error}`, error)
     // Return required fields with default values
     return {
       app_type: 0,
@@ -126,7 +126,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       ...signUpParams,
     }
   } catch (error) {
-    ErrorHandler.log(`Error while preparing sign up params: ${error}`)
+    Logger.error(`Error while preparing sign up params: ${error}`, error)
     // Return required fields with default values
     return {
       app_type: 0,

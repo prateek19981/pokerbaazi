@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority, TransactionSuccessRate, UserActions } from '@constants'
-import { Api, ERROR_CODES, ValidateDepositAmountResponse, ErrorHandler } from '@services'
+import { Api, ERROR_CODES, ValidateDepositAmountResponse, Logger } from '@services'
 import { trackEventCleverTap, TRACK_EVENTS, Storage } from '@utils'
 import { translate } from '@translate'
 
@@ -353,7 +353,7 @@ const paymentActions = (self) => ({
       const { url } = result?.msg || {}
       return url
     } catch (error) {
-      ErrorHandler.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
     }
   }),
 
@@ -388,7 +388,7 @@ const paymentActions = (self) => ({
       const result = yield Api.getAddCashAmountSuggestionsV2()
       result?.msg && self.updateDepositLimits(result?.msg)
     } catch (error) {
-      ErrorHandler.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       // no need to show error as we are getting default value form static config
     }
   }),

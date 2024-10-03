@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { CircularProgress } from '../circular-progress'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 interface MusicPlaceholderProps {
   children?: any
@@ -76,7 +76,7 @@ export const CustomAudioPlayerComponent = observer(
         isLoaded = await new Promise((resolve) => {
           audioAdapter = new RNSound(sound, RNSound.MAIN_BUNDLE, (error) => {
             if (error) {
-              ErrorHandler.log(`'[loadLocalAudio RNSound]': ${error}`)
+              Logger.log(`'[loadLocalAudio RNSound]': ${error}`)
               audioAdapter = null
               resolve(false)
             } else {
@@ -90,7 +90,7 @@ export const CustomAudioPlayerComponent = observer(
           audioAdapter = null
         }
       } catch (error) {
-        ErrorHandler.log(`'[loadLocalAudio catch]': ${error}`)
+        Logger.error(`'[loadLocalAudio catch]': ${error}`, error)
       }
       return isLoaded
     }).current

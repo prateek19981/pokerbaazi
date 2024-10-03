@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Api, ErrorHandler } from '@services'
+import { Api, Logger } from '@services'
 
 const specialSeriesConfig = {
   '1': {
@@ -50,7 +50,7 @@ export const PokerSpecialSeriesModel = types
         self.setLoading(false)
       } catch (err) {
         self.setLoading(false)
-        ErrorHandler.log(`Fetch special series: ${err}`)
+        Logger.log(`Fetch special series: ${err}`)
       }
     }),
   }))

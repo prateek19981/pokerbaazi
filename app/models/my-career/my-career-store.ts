@@ -4,7 +4,6 @@ import { DIALOG_STATE } from '@constants'
 import {
   Api,
   API_OK,
-  ErrorHandler,
   getOFPStatsKey,
   getPokerStatsKey,
   SHOTS_GAME_STATS_GAME_TYPE,
@@ -192,7 +191,7 @@ export const MyCareerModel = types
           }
         }
       } catch (error) {
-        ErrorHandler.log(`MyCareerStore::getShotsOFPGameStats error: ${error}`)
+        Logger.error(`MyCareerStore::getShotsOFPGameStats error: ${error}`, error)
       }
       return self.ofpUserStats as ShotsOFPGameStatsUserData
     }),
@@ -230,7 +229,7 @@ export const MyCareerModel = types
           }
         }
       } catch (error) {
-        ErrorHandler.log(`MyCareerStore::getShotsPokerGameStats error: ${error}`)
+        Logger.error(`MyCareerStore::getShotsPokerGameStats error: ${error}`, error)
       }
       return self.pokerUserStats as ShotsGameStatsUserData
     }),
@@ -308,7 +307,7 @@ export const MyCareerModel = types
             })
           }
         } catch (error) {
-          ErrorHandler.log(`Error in getCareerStats error - ${error}`)
+          Logger.error(`Error in getCareerStats error - ${error}`, error)
         }
       }
       return finalData

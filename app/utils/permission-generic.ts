@@ -3,7 +3,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { check, checkNotifications, Permission, PERMISSIONS, PermissionStatus, request, RESULTS } from 'react-native-permissions'
 
 import { StoreRef } from '@models'
-import { ErrorHandler } from '@services'
+import { ErrorHandler, Logger } from '@services'
 
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 
@@ -20,7 +20,7 @@ export const checkPermissionStatus = async (permission: Permission): Promise<Per
         return await request(permission)
     }
   } catch (error) {
-    ErrorHandler.log(`Permissions::checkPermission - permission: ${permission}, error: ${error}`)
+    Logger.error(`Permissions::checkPermission - permission: ${permission}, error: ${error}`, error)
     return RESULTS.UNAVAILABLE
   }
 }
@@ -56,7 +56,7 @@ export const checkNotificationPermission = async (grantedCallback: () => void, b
       }
     }
   } catch (error) {
-    ErrorHandler.log(`Permissions::checkNotificationPermission - permission: Notification, error: ${error}`)
+    Logger.log(`Permissions::checkNotificationPermission - permission: Notification, error: ${error}`, error)
   }
 }
 
@@ -82,6 +82,6 @@ export const debugNotificationPermissionGranted = async (): Promise<void> => {
     const checkRequest = await checkNotifications()
     ErrorHandler.addBreadcrumb(`Permissions::debugNotificationPermissionGranted - device: ${Device.OS}, version: ${Platform.Version}, checkRequest: ${JSON.stringify(checkRequest)}`)
   } catch (error) {
-    ErrorHandler.log(`Permissions::debugNotificationPermissionGranted - error: ${error}`)
+    Logger.error(`Permissions::debugNotificationPermissionGranted - error: ${error}`, error)
   }
 }

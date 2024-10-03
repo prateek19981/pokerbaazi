@@ -51,7 +51,7 @@ import { animateTiming, AudioPlayer, Device, SoundType } from '@utils'
 import { dragInit, sortCards } from '../blocks/game-cards/draggable'
 import { GameChatsBubble, GameChatsBubbleRef } from '../blocks/game-chat-bubble/game-chat-bubble'
 import { translate } from '@translate'
-import { ErrorHandler, Logger } from '@services'
+import { Logger } from '@services'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -328,7 +328,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
+      Logger.error(`Cannot play sound: ${err}`, err)
     }
   }).current
 

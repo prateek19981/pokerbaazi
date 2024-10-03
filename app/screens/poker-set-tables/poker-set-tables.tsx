@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { RootNavigation, trackEventCleverTap, TRACK_EVENTS, GameLobbyUtils } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
-import { Logger, ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
   priority: ToasterPriority.HIGH,
@@ -103,7 +103,7 @@ export const PokerSetTables = observer(() => {
           openPokerTable(table)
         }
       } catch (e) {
-        ErrorHandler.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
+        Logger.error(`Error when navigating to zoom table : ${JSON.stringify(e)}`, e)
       }
     }
     else if (event === 'go-to-dummy-table') {

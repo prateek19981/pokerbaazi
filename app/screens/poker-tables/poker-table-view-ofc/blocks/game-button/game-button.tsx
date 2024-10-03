@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useImperativeHandle, ForwardedRef, useS
 import { PokerTableViewOFC } from 'app/models/poker-tables/poker-table-view-ofc'
 import { AudioPlayer, SoundType } from '@utils'
 import { config } from '@config'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import OFCActionButton from './action-button/action-button'
@@ -37,7 +37,7 @@ const GameButtonComponent = forwardRef((props: GameButtonProps, ref: ForwardedRe
           await AudioPlayer.playSound(sound, force)
         }
       } catch (err) {
-        ErrorHandler.log(`Cannot play sound: ${err}`)
+        Logger.error(`Cannot play sound: ${err}`, err)
       }
     },
     [table],

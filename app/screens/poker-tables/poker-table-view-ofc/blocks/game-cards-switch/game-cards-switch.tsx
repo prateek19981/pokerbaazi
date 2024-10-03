@@ -4,7 +4,7 @@ import { styles } from './game-cards-switch.styles'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
 import { config } from '@config'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { useStores } from '@models'
 import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
 
@@ -55,7 +55,7 @@ const GameCardsSwitchComponent = forwardRef((props: GameCardsSwitchProps, ref: F
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${err}`)
+      Logger.error(`Cannot play sound: ${err}`, err)
     }
   }, [table])
 

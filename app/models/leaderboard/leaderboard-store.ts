@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler, Logger } from '@services'
+import { Api, Logger } from '@services'
 import { LeaderboardGameType, SNACKBAR_STATUS, STAKE_TYPES } from '@constants'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, getMillis, subtractFromDate, TIME_HANDS } from '@utils'
 
@@ -350,7 +350,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateLeaderboardUsers([])
     }
   }),
@@ -377,7 +377,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateMyLeaderboardUsers([])
     }
   }),
@@ -401,7 +401,7 @@ const leaderboardActions = (self) => ({
       self.updateMyLeaderboardUsers(userList)
     } catch (e) {
       self.isErrorUserList = true
-      ErrorHandler.log(`Fetch leaderBoard users list by leaderboard id: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Fetch leaderBoard users list by leaderboard id: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateMyLeaderboardUsers([])
     }
   }),
@@ -430,7 +430,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateMyLeaderboardUsers([])
     }
   }),
@@ -443,7 +443,7 @@ const leaderboardActions = (self) => ({
       if (msg?.groupId) return msg
 
     } catch (error) {
-      ErrorHandler.log(`LeaderboardStore::fetchLeaderboardForTable - gameType: ${gameType}, bigBlind: ${bigBlind}, tournamentTypeId: ${tournamentTypeId}, error:${error}`)
+      Logger.log(`LeaderboardStore::fetchLeaderboardForTable - gameType: ${gameType}, bigBlind: ${bigBlind}, tournamentTypeId: ${tournamentTypeId}, error:${error}`)
     }
     return null
   }),

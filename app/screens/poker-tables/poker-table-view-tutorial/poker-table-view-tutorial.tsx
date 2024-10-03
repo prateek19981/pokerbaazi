@@ -254,7 +254,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
           // Hide animation blocks (user feedback first).
           // blocks.hideBlocks().then(() => {})
 
-          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          Logger.log('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
           // When our game table screen unmounts, we should stop event handling ASAP,
           // before DOM stops being unavailable and this results in an exception.
           table.eventQueueManager.detachQueueHandler()
@@ -263,7 +263,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
           // Pass events from connector to event queue
           table.c.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          Logger.log('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
         }
@@ -279,14 +279,14 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
         if (table.c) {
 
           // This is to make sure we have updated handleMain registered by attachQueueHandler
-          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          Logger.log('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
           table.eventQueueManager.detachQueueHandler()
           table.c.detachEventHandler()
 
           // Pass events from connector to event queue
           table.c.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          Logger.log('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
 
@@ -326,7 +326,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
 
-      Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+      Logger.log('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
       table.eventQueueManager.detachQueueHandler()

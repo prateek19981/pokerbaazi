@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, Device, FlatList, formatDate, PACK_VERSION } from '@utils'
 import { config } from '@config'
-import { CodePush, ErrorHandler, Updater } from '@services'
+import { CodePush, Logger, Updater } from '@services'
 import { useStores } from '@models'
 
 import { CustomLottieView } from '../custom-lottie-view'
@@ -32,7 +32,7 @@ interface IAppUpdaterProps {
 const enableUpdates = !Device.isDebug
 
 const onUpdaterError = (type?, description?) => {
-  ErrorHandler.log(`type - ${type} = description - ${description}`)
+  Logger.error(`type - ${type} = description - ${description}`, new Error('AppUpdater:: Error while updating app'))
 }
 
 const update = new Updater({
@@ -132,7 +132,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     try {
       time = formatDate(item.time, DATE_FORMAT.DD_MMM_YYYY)
     } catch (e) {
-      ErrorHandler.log(`'APP_UPDATE_PARSE_TIME_ERROR': ${e}`)
+      Logger.log(`'APP_UPDATE_PARSE_TIME_ERROR': ${e}`)
     }
 
     const version = item.version?.split('+')[0] || '9.9.9'
@@ -210,7 +210,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
       }
       await update.install()
     } catch (error) {
-      ErrorHandler.log(`On Update game button press: ${error}`)
+      Logger.error(`On Update game button press: ${error}`, error)
     }
     store.AppUpdateStore.setDownloading(false)
   }
@@ -268,7 +268,7 @@ export const AppUpdater = observer(forwardRef((props:IAppUpdaterProps, ref: Ref<
       try {
         updateInfoResponse = await update.checkForUpdate(type === 'screen')
       } catch (err) {
-        ErrorHandler.log(`Error in checkForUpdate: ${err}`)
+        Logger.error(`Error in checkForUpdate: ${err}`, err)
       }
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {

@@ -177,7 +177,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
           // Hide animation blocks (user feedback first).
           // blocks.hideBlocks().then(() => {})
 
-          Logger.error('Detaching Event Listener - use game events', table?.roomId)
+          Logger.log('Detaching Event Listener - use game events', table?.roomId)
           // When our game table screen unmounts, we should stop event handling ASAP,
           // before DOM stops being unavailable and this results in an exception.
           table.eventQueueManager.detachQueueHandler()
@@ -186,7 +186,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
           // Pass events from connector to event queue
           table.connector.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.roomId)
+          Logger.log('Attaching Event Listener - use game events', table?.roomId)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
         }
@@ -203,14 +203,14 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
         if (table.c) {
 
           // This is to make sure we have updated handleMain registered by attachQueueHandler
-          Logger.error('Detaching Event Listener - use game events', table?.roomId)
+          Logger.log('Detaching Event Listener - use game events', table?.roomId)
           table.eventQueueManager.detachQueueHandler()
           table.connector.detachEventHandler()
 
           // Pass events from connector to event queue
           table.connector.attachEventHandler(handleEvent)
 
-          Logger.error('Attaching Event Listener - use game events', table?.roomId)
+          Logger.log('Attaching Event Listener - use game events', table?.roomId)
           // Update game table and start animation
           table.eventQueueManager.attachQueueHandler(events.handleMain)
 
@@ -250,7 +250,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
       blocks.hideBlocks()
 
-      Logger.error('Detaching Event Listener - use game events', table?.roomId)
+      Logger.log('Detaching Event Listener - use game events', table?.roomId)
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
       table?.eventQueueManager.detachQueueHandler()

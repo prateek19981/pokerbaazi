@@ -1,5 +1,5 @@
 import crashlytics from '@react-native-firebase/crashlytics'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 export const crashlyticsRegistration = async (userId: string, username: string, method: string, deviceParams: CommonDeviceParamsInterface) => {
   try {
@@ -12,6 +12,6 @@ export const crashlyticsRegistration = async (userId: string, username: string, 
       }),
     ])
   } catch (e) {
-    ErrorHandler.log(`Exception in crashlyticsRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    Logger.error(`Exception in crashlyticsRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`, e)
   }
 }

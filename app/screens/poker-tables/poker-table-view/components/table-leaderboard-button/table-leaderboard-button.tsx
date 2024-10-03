@@ -21,7 +21,6 @@ import { ACTIVE_AVATAR, LEADERBOARD_TABS } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 
-import { ErrorHandler } from '../../../../../services/error-handler'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { styles, TABLE_LEADERBOARD_BUTTON_SIZE, UP_DOWN_ARROW_HEIGHT } from './table-leaderboard-button.styles'
 
@@ -836,7 +835,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
         if (!progress || progress >= 100) syncTableLeaderboards()
       } catch (error) {
-        ErrorHandler.log(`TableLeaderBoardButton::updateLeaderBoardStatus - error: ${error}`)
+        Logger.error(`TableLeaderBoardButton::updateLeaderBoardStatus - error: ${error}`, error)
       }
     } else {
       syncTableLeaderboards()

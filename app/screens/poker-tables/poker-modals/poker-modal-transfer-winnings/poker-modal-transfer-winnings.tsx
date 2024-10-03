@@ -3,7 +3,6 @@ import { View } from 'react-native'
 
 import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, RangeSlider, SliderType, SwipeModal, SwipeModalRef } from '@components'
 import { Device, TRACK_EVENTS, convertNumberToCommasKLC, getGameListType, trackEventCleverTap } from '@utils'
-import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
@@ -67,7 +66,7 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
       store.AppStateStore.setChipsOffloadInfoTooltipCount(4)
       transferWinningsRef.current?.hide()
     } catch (e) {
-      ErrorHandler.log(`Handle Chips offload fn - ${e}`)
+      Logger.error(`Handle Chips offload fn - ${e}`, e)
     }
   }).current
 

@@ -28,7 +28,7 @@ import {
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useFocusEffect, useNavigation } from '@react-navigation/core'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 const TagsRow = (props: TagsRowProps) => {
   const { tagsData = [], onTagPress } = props
@@ -320,7 +320,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const onErrorCustom = () => {
     setUnmountPlayer(true)
     setPlay(false)
-    store.isLobbyConnected && ErrorHandler.log(`Error in playing video with id ${youtubeId}`, 'pokerTvYoutubePlayer')
+    store.isLobbyConnected && Logger.log(`Error in playing video with id ${youtubeId}`, 'pokerTvYoutubePlayer')
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
       error: `pokerTv.errorPlayingVideo`,

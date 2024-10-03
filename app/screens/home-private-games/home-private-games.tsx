@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, LoadProgress, CustomShimmerPlaceholder, CustomText, Icon } from '@components'
 import { useStores } from '@models'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { GameLobbyUtils, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -89,7 +89,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     try {
       await store.HomePrivateGamesStore.deletePrivateTable(self.id)
     } catch (error) {
-      ErrorHandler.log(`Handle to delete private table: ${JSON.stringify({ error })}`)
+      Logger.error(`Handle to delete private table: ${JSON.stringify({ error })}`, error)
     }
   }).current
 

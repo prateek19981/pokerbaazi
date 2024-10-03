@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api, ErrorHandler } from '@services'
+import { Api, Logger } from '@services'
 import { assetsUpdatedTimestamp } from './last-updated-assets-config'
 import { cashTableThemeNames } from './table-themes-assets-config'
 import { AndroidUtils, Device, IOSUtils } from '@utils'
@@ -56,7 +56,7 @@ const assetsActions = (self) => ({
       }
       self.assetsUpdatedTimestamp = assetsUpdatedTimestamp
     } catch (err) {
-      ErrorHandler.log(`clearAssetsCache error: ${err}`)
+      Logger.error(`clearAssetsCache error: ${err}`, err)
     }
   }),
 

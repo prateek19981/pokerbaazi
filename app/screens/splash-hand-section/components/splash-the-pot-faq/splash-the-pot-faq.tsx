@@ -7,7 +7,7 @@ import { makeStyles } from './splash-the-pot-faq.styles'
 import { View, ScrollView } from 'react-native'
 import { CustomFastText, CustomText, Icon, CustomYoutubeIframe, CustomTouchableOpacity } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 const FaqVideoComponent = (props) => {
   const { styles, videoId } = props
@@ -80,7 +80,7 @@ export const SplashThePotFaq = observer(() => {
         }
       }
     } catch (error) {
-      ErrorHandler.log(`Error in FAQ title tracking - ${error}`)
+      Logger.error(`Error in FAQ title tracking - ${error}`, error)
     }
     setActiveSections(indexes)
   }

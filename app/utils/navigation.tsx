@@ -10,8 +10,7 @@ import { fonts } from '@theme'
 
 import { getBranchInstallParams, TRACK_EVENTS, trackCustomEventFirebase } from './track-events'
 import { trackPokerSchoolEvent } from './poker-school-event'
-import { ErrorHandler } from '../services/error-handler'
-import { AppHaptics } from './index'
+import { AppHaptics, Logger } from './index'
 
 type ScreenOptionsType = {
   tabBarTestID: string
@@ -59,7 +58,7 @@ export const hideSplash = (): void => {
   try {
     RNBootSplash.hide({ fade: true })
   } catch (error) {
-    ErrorHandler.log(`Navigation::hideSplash - error: ${error}`)
+    Logger.error(`Navigation::hideSplash - error: ${error}`, error)
   }
 }
 

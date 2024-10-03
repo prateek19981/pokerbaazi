@@ -18,7 +18,7 @@ export const RadialGradientBackground = (props: RadialGradientBackgroundProps): 
 
   // render fail cases
   if (colors.length < 2) {
-    Logger.error('gradient requires atleast two color formats')
+    Logger.log('gradient requires atleast two color formats')
     return null
   }
 

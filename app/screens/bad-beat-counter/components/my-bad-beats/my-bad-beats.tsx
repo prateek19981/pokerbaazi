@@ -10,7 +10,7 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { Lotties } from '@assets'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { AnimatedNumberWithImages } from '../animated-numbers-with-images'
 import { GIVEN_NUMBER_IMAGES, RECIEVED_NUMBER_IMAGES } from '../../bad-beat-counter.constants'
@@ -65,7 +65,7 @@ const MyBadBeatsComponent: React.FC<MyBadBeatProps> = observer(() => {
   }).current
 
   const onError = useRef((err: any) => {
-    ErrorHandler.log(`Bad Beat video error - ${err}`)
+    Logger.log(`Bad Beat video error - ${err}`)
     setVideoPlaceholderVisible(true)
   }).current
 

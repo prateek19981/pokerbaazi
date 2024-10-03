@@ -1,6 +1,6 @@
 import { Linking } from 'react-native'
 import Share from 'react-native-share'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { Device, REDIRECTION_TYPE, TRACK_EVENTS, generateBranchObjectLink, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { SHARE_FROM, WHATSAPP_INSTALLED_STATUS } from '@constants'
@@ -58,10 +58,10 @@ const onShareRAF = async (store: any, shareMessage: string, trackEvent = false, 
         }
       })
       .catch((error) => {
-        ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
+        Logger.error(`Share my app using refer and earn button: ${error}`, error)
       })
   } catch (error) {
-    ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
+    Logger.error(`Share my app using refer and earn button: ${error}`, error)
   }
 }
 
@@ -108,7 +108,7 @@ const onWhatsAppShareRAF = async (store: any, shareMessage: string, rafShareImag
       Share.shareSingle(shareOptions)
         .then((res) => res)
         .catch((error) => {
-          error && ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
+          error && Logger.error(`Share my app using refer and earn button: ${error}`, error)
         })
     }
 

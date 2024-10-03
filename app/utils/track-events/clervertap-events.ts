@@ -1,6 +1,6 @@
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
-import { ErrorHandler, CleverTap } from '@services'
+import { CleverTap, Logger } from '@services'
 
 import { setFireBaseUserProperty, trackCustomEventFirebase, trackCustomEventFirebaseWithJustEventData } from './firebase-events'
 import { getCommonParams } from '../oauth-params'
@@ -24,7 +24,7 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
 
   CleverTap.getCleverTapID((error, cleverTapId) => {
     if (error) {
-      ErrorHandler.log(`Error getting CT id - ${error}`)
+      Logger.error(`Error getting CT id - ${error}`, error)
     } else {
       setFireBaseUserProperty('ct_objectId', String(cleverTapId))
     }

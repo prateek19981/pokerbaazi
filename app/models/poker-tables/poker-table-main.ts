@@ -142,7 +142,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenTables')
       yield Environment.lobbyConnector?.getUserOpenTableList(1)
     } catch (error) {
-      ErrorHandler.log(`PokerTableMain::fetchAutoOpenTables - error: ${error}`)
+      Logger.error(`PokerTableMain::fetchAutoOpenTables - error: ${error}`, error)
     }
   }),
 
@@ -151,7 +151,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenOFCTables')
       yield Environment.lobbyConnectorOFC?.getUserOpenTableList(1)
     } catch (error) {
-      ErrorHandler.log(`PokerTableMain::fetchAutoOpenOFCTables - error: ${error}`)
+      Logger.error(`PokerTableMain::fetchAutoOpenOFCTables - error: ${error}`, error)
     }
   }),
 
@@ -177,7 +177,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
         })
       }
     } catch (error) {
-      ErrorHandler.log(`PokerTableMain::joinZoomLobbies - error: ${error}`)
+      Logger.error(`PokerTableMain::joinZoomLobbies - error: ${error}`, error)
     }
   }),
 
@@ -206,7 +206,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
         ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - retryCount: ${retryCount}, reconnectSwitchTables: ${reconnectSwitchTables}, error: ${error}`)
         setTimeout(() => self.getUserJoinedRooms(reconnectSwitchTables, ++retryCount), RETRY_DURATION)
       } else {
-        ErrorHandler.log(`PokerTableMain::getUserJoinedRooms - error: ${error}`)
+        Logger.error(`PokerTableMain::getUserJoinedRooms - error: ${error}`, error)
       }
     }
   }),
@@ -236,7 +236,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
       return table
 
     } catch (error) {
-      ErrorHandler.log(`PokerTableMain::openTable - error: ${error}, tableInfo:${tableInfo}`)
+      Logger.error(`PokerTableMain::openTable - error: ${error}, tableInfo:${tableInfo}`, error)
     }
   },
 
@@ -279,7 +279,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
   removeTable: function (openTable: PokerTableType | null): void {
     if (openTable) {
-      // ErrorHandler.log('Removing Table : ' + JSON.stringify(openTable))
+      // Logger.error('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
       detach(openTable)
     }
@@ -837,7 +837,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
         ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomGameRequest - value: ${value}`)
       }
     } catch (error) {
-      ErrorHandler.log(`PokerTableMain::joinZoomGameRequest - error: ${error}`)
+      Logger.error(`PokerTableMain::joinZoomGameRequest - error: ${error}`, error)
       return { errorMessage: 'Error in Joining game' }
     }
   }),

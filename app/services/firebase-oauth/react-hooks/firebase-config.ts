@@ -1,6 +1,6 @@
 import firebaseApp, { ReactNativeFirebase } from '@react-native-firebase/app'
 import firebaseAuth, { FirebaseAuthTypes } from '@react-native-firebase/auth'
-import { ErrorHandler } from '../../error-handler'
+import { Logger } from '@services'
 
 const CHECK_FIREBASE_USER_TIMEOUT = 10000
 
@@ -12,7 +12,7 @@ export const getFirebaseCustomClaimsUserId = async (user: FirebaseAuthTypes.User
     const idTokenResult = await user.getIdTokenResult()
     return idTokenResult?.claims?.cst_uid?.toString()
   } catch (error) {
-    ErrorHandler.log(`getFirebaseCustomClaimsUserId error - ${error}`)
+    Logger.error(`getFirebaseCustomClaimsUserId error - ${error}`, error)
     return null
   }
 }
@@ -23,7 +23,7 @@ export const getFirebaseCustomClaimsUsername = async (user: FirebaseAuthTypes.Us
     const idTokenResult: FirebaseAuthTypes.IdTokenResult = await user.getIdTokenResult()
     return idTokenResult?.claims?.cst_uname?.toString()
   } catch (error) {
-    ErrorHandler.log(`getFirebaseCustomClaimsUsername error - ${error}`)
+    Logger.error(`getFirebaseCustomClaimsUsername error - ${error}`, error)
     return null
   }
 }

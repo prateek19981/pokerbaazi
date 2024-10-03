@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 export const camelize = (str: string): string => str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
@@ -26,8 +26,8 @@ export const getDeepClone = (collectionObj:  ObjectType ): ObjectType => {
 export const parseJwt = (token: string): AnyTypeOptional => {
   try {
     return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
-  } catch (error: unknown) {
-    ErrorHandler.log(`Helper::parseJwt - error: ${error}`)
+  } catch (error) {
+    Logger.error('Token Parsing error', error)
   }
   return null
 }

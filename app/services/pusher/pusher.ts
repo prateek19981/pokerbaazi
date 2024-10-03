@@ -62,7 +62,7 @@ export const PusherService = {
       ErrorHandler.addBreadcrumb(`PUSHER::onAuthorizer - response: ${JSON.stringify(body)}`)
       return body
     } catch (error) {
-      ErrorHandler.log(`PUSHER::onAuthorizer - error: ${error}`)
+      Logger.error(`PUSHER::onAuthorizer - error: ${error}`, error)
       return {}
     }
   },
@@ -86,7 +86,7 @@ export const PusherService = {
         Logger.log(`PUSHER::eventHandler - channelName: ${channelName}, eventName: ${eventName}`)
         eventCallbacks.forEach((callback: PubSubEventCallbackType) => callback(channelName, eventName, eventData))
       } catch (error) {
-        ErrorHandler.log(`PUSHER::eventHandler - error: ${error}`)
+        Logger.error(`PUSHER::eventHandler - error: ${error}`, error)
       }
     }
   },
@@ -135,7 +135,7 @@ export const PusherService = {
           resolve(true)
         }
       } catch (error) {
-        ErrorHandler.log(`PUSHER::subscribeChannel - channelName: ${channelName}, error: ${error}`)
+        Logger.error(`PUSHER::subscribeChannel - channelName: ${channelName}, error: ${error}`, error)
       }
     })
   },
@@ -150,7 +150,7 @@ export const PusherService = {
         Logger.log(`PUSHER::unsubscribeChannel - No active channels, channelName: ${channelName}`)
       }
     } catch (error) {
-      ErrorHandler.log(`PUSHER::unsubscribeChannel - channelName: ${channelName}, error: ${error}`)
+      Logger.error(`PUSHER::unsubscribeChannel - channelName: ${channelName}, error: ${error}`, error)
     }
   },
 
@@ -168,7 +168,7 @@ export const PusherService = {
         }
       }
     } catch (error) {
-      ErrorHandler.log(`PUSHER::sendEvent - error: ${error}, channelName: ${channelName}, event: ${event} payload: ${JSON.stringify(payload)}`)
+      Logger.error(`PUSHER::sendEvent - error: ${error}, channelName: ${channelName}, event: ${event} payload: ${JSON.stringify(payload)}`, error)
     }
   },
 

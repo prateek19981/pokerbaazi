@@ -1,53 +1,44 @@
 import crashlytics from '@react-native-firebase/crashlytics'
+import { Device } from '@utils'
 
 interface User {
-  [key: string]: any;
-  id?: string | number;
-  ip_address?: string;
-  email?: string;
-  username?: string;
-  segment?: string;
+  [key: string]: any
+  id?: string | number
+  ip_address?: string
+  email?: string
+  username?: string
+  segment?: string
 }
 
-interface LoggerType {
-  log: (...messages: any[]) => void
-  info: (...messages: any[]) => void
-  error: (...messages: any[]) => void
+export enum ErrorSeverity {
+  LOW,
+  MODERATE,
+  HIGH,
 }
 
-interface CustomOptions {
-  logger?: LoggerType
-  isRelease: boolean
+export interface ErrorHandlerType {
+  setUser: (user: User) => void
+  error: (err: Error, errorType?: string) => void
+  addBreadcrumb: (message: string, severity?: ErrorSeverity) => void
+  isEnable: boolean
 }
 
-export const ErrorHandler = {
-  Logger: undefined,
-  isRelease: false,
+export const ErrorHandler: ErrorHandlerType = {
+  isEnable: Device.isRelease || (Device.isStaging && Device.isProd),
 
-  init: (customOptions : CustomOptions) => {
-    ErrorHandler.Logger = customOptions.logger
-    ErrorHandler.isRelease = customOptions.isRelease
+  setUser: (userInfo: User) => {
+    ErrorHandler.isEnable && crashlytics().setAttributes(userInfo)
   },
 
-  setUser: (userInfo : User) => {
-    crashlytics().setAttributes(userInfo)
+  error: (error: Error, errorType?: string) => {
+    ErrorHandler.isEnable && crashlytics().recordError(error, errorType)
   },
 
-  log: (message : string, errorName?: string) => {
-    message = typeof message === 'string' ? message : JSON.stringify(message)
-    crashlytics().recordError(new Error(message), errorName)
-    !ErrorHandler.isRelease && ErrorHandler.Logger?.error(message)
-  },
-
-  error: (error : Error, errorType?: string) => {
-    crashlytics().recordError(error, errorType)
-    !ErrorHandler.isRelease && ErrorHandler.Logger?.error(error.message)
-  },
-
-  addBreadcrumb: (message: string) => {
-    message = typeof message === 'string' ? message : JSON.stringify(message)
-    crashlytics().log(message)
-    !ErrorHandler.isRelease && ErrorHandler.Logger?.error(message)
+  addBreadcrumb: (message: string, severity = ErrorSeverity.HIGH) => {
+    if (ErrorHandler.isEnable && severity === ErrorSeverity.HIGH) {
+      message = typeof message === 'string' ? message : JSON.stringify(message)
+      crashlytics().log(`${severity ? `Severity: ${severity}, ` : ''} ${message}`)
+    }
   }
 
 }

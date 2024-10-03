@@ -1,6 +1,6 @@
 import RNOtpVerify from 'react-native-otp-verify'
 import { Device } from '@baazi-games/rn-utils-device'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 const OTP_REGEX = /(\d{6})/g
 
@@ -19,7 +19,7 @@ export const OTPReader = {
             }
           }
         } catch (e) {
-          ErrorHandler.log(`OTP listening error: ${e}`)
+          Logger.error(`OTP listening error: ${e}`, e)
         }
       }))
     }

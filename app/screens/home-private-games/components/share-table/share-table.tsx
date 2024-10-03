@@ -17,7 +17,7 @@ import {
 import { generateBranchObjectLink, REDIRECTION_TYPE, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { ErrorHandler } from '@services'
+import { Logger } from '@services'
 
 import { ListItem } from '../list-item/list-item'
 import InviteFriend from '../../assets/invite-friend.json'
@@ -84,7 +84,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         title: privateTableShareTitle
       })
     } catch (error) {
-      ErrorHandler.log(`On share table :${JSON.stringify({ error })}`)
+      Logger.error(`On share table :${JSON.stringify({ error })}`, error)
     }
   }
 

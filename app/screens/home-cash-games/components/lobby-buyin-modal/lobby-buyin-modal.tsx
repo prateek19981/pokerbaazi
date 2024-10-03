@@ -7,7 +7,6 @@ import { convertNumberToCommasKLC, Device, Logger, PLOTLINE_EVENTS, TRACK_EVENTS
 } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { ErrorHandler } from '@services'
 import { COIN_TYPE, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 
@@ -195,14 +194,14 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
 
   const show = () => {
     if (!buyInRef?.current) {
-      ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+      Logger.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
     }
     buyInRef.current && buyInRef.current.show()
   }
 
   const hide = () => {
     if (!buyInRef?.current) {
-      ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+      Logger.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
     }
     buyInRef.current?.hide()
   }
@@ -515,7 +514,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       const joinZoomLobby = new Promise(async resolve => {
         const backupJoinZoomLobby = setTimeout(_ => {
           resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current?.roomName, zoomGameSelected.current.serverAddress))
-          Logger.error("Backup joinZoomLobby being called")
+          Logger.log('Backup joinZoomLobby being called')
         }, 3000)
         const realJoinZoomLobby = await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
         resolve(realJoinZoomLobby)
