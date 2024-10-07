@@ -1,7 +1,15 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { config } from '@config'
-import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
-import { StoreRef } from '@models'
+import {
+  COIN_TYPE,
+  FREEROLL_PRACTICE_TABS,
+  GAME_LIST_TYPE,
+  MAX_OPEN_TABLES,
+  SNACKBAR_STATUS,
+  ToasterPriority,
+  TransactionType
+} from '@constants'
+import { PokerTableType, RootStore, StoreRef } from '@models'
 import { addCommasToNumber, OFCNotificationType, sfsLoginDetails } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -12,6 +20,8 @@ import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { GameState } from '../poker-table-main-state'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
+import { ScreenBlockerType } from 'app/components/screen-blocker/screen-blocker.props.tsx'
+import { RefObject } from 'react'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -115,28 +125,28 @@ const SplashThePotInfoMessages: TableInfoDescritptionInterface[] = [
 
 export const PokerGameUtils = {
 
-  handleAddCash: (initiationPoint = '') => {
+  handleAddCash: (initiationPoint = ''): void => {
     const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null, initiationPoint } }
     RootNavigation.navigate('CashierAddCash', params)
   },
 
-  handleCashier: () => {
+  handleCashier: (): void => {
     RootNavigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
     RootNavigation.navigate('Cashier')
   },
 
-  handleProfile: () => {
+  handleProfile: (): void => {
     RootNavigation.navigate('HomeNavigator', {
       screen: 'DrawerMyInfo',
       params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
     })
   },
 
-  handleOFPRewards: (initiationPoint = '') => {
+  handleOFPRewards: (initiationPoint = ''): void => {
     RootNavigation.navigate('AllOfcPromotions', { goBackRoute: 'PokerTableMain', initiationPoint })
   },
 
-  handleOFPHowToPlay: (initiationPoint = '', ofcHowToPlayVideoUrl = '') => {
+  handleOFPHowToPlay: (initiationPoint = '', ofcHowToPlayVideoUrl = ''): void => {
     if (ofcHowToPlayVideoUrl) {
       const navigationItem = {
         redirectionType: REDIRECTION_TYPE.MODAL,
@@ -152,7 +162,7 @@ export const PokerGameUtils = {
     }
   },
 
-  handleTransactions: () => {
+  handleTransactions: (): void => {
     RootNavigation.navigate('CashierTransactions', {
       tab: TransactionType.TOURNEY_WIN_REFUND,
       goBackRoute: 'PokerTableMain',
@@ -160,7 +170,7 @@ export const PokerGameUtils = {
     })
   },
 
-  handleSupport: () => {
+  handleSupport: (): void => {
     RootNavigation.navigate('BrowserView', {
       uri: config.SUPPORT,
       title: 'Contact Us',
@@ -169,7 +179,7 @@ export const PokerGameUtils = {
     })
   },
 
-  goBackFromTable: (gameState: GameState) => {
+  goBackFromTable: (gameState: GameState): void => {
     const navigationParams: any = {
       disableAnimation: true,
       from: 'PokerTable'
@@ -215,9 +225,9 @@ export const PokerGameUtils = {
     RootNavigation.navigate(screen, navigationParams)
   },
 
-  showMenuLeaderboard: (gameState: GameState) => Device.isFull && !gameState?.isTourney,
+  showMenuLeaderboard: (gameState: GameState): boolean => Device.isFull && !gameState?.isTourney,
 
-  showMenuRewardsOFC: (gameState) => (
+  showMenuRewardsOFC: (gameState: GameState): boolean => (
     Device.isFull &&
       StoreRef.store.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
       gameState?.coinType === COIN_TYPE.CASH
@@ -225,7 +235,7 @@ export const PokerGameUtils = {
 
   showStatsHelper: Device.isFull,
 
-  handleJoinSimilarError: (store, navigation, errorMessage?: string) => {
+  handleJoinSimilarError: (store: RootStore, navigation: NavigationType, errorMessage?: string): void => {
     Alert.alert(
       'Information',
       errorMessage || 'No similar table found!',
@@ -237,10 +247,10 @@ export const PokerGameUtils = {
         {
           text: 'Lobby',
           style: 'default',
-          onPress: () => {
-            const table = store.PokerTables.activeTable
+          onPress: (): void => {
+            const table = store.PokerTables.activeTable as PokerTableType
             const gameState = table?.c?.gameState
-            if (table.isOFC) {
+            if (table?.isOFC) {
               navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, from: 'PokerTable' })
             } else if (gameState?.isPracticeGame) {
               navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
@@ -253,8 +263,8 @@ export const PokerGameUtils = {
     )
   },
 
-  handleJoinSimilar: async (store, navigation, blockerRef) => {
-    const table = store.PokerTables.activeTable
+  handleJoinSimilar: async (store: RootStore, navigation: NavigationType, blockerRef: RefObject<ScreenBlockerType>): Promise<void> => {
+    let table = store.PokerTables.activeTable as PokerTableType
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       const gameState = table?.c?.gameState
       if (gameState?.isFreeRollTourney) {
@@ -267,7 +277,7 @@ export const PokerGameUtils = {
         navigation.navigate('HomePrivateGames')
       } else if (table?.newGameEngine) {
         store.PokerTables.setJoinSimilarInProgress(true)
-        const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
+        const joinSimilarResponse = await table?.joinSimilarTable?.()
         if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
           if (table.isTableAllInFold) {
             store.AppStateStore.updateAoFBuyInCount()
@@ -283,7 +293,7 @@ export const PokerGameUtils = {
       }
       else {
         store.PokerTables.setJoinSimilarInProgress(true)
-        const table = await store.PokerTables.joinTable()
+        table = await store.PokerTables.joinTable() as PokerTableType
         if (!table) {
           store.PokerTables.setJoinSimilarInProgress(false)
           PokerGameUtils.handleJoinSimilarError(store, navigation, '')
@@ -306,7 +316,7 @@ export const PokerGameUtils = {
     }
   },
 
-  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false, convertToKLC = true) => {
+  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false, convertToKLC = true): string | number => {
     bigBlind = bigBlind || 1
 
     if (convertToBB) {
@@ -332,9 +342,9 @@ export const PokerGameUtils = {
     }
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, infoType: InfoType, store: any = null, gameState: any = {}) => {
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, infoType: InfoType, store: RootStore | null = null, gameState: any = {}): void => {
     const buttons: TableInfoButtonInterface[] = []
-    const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
+    const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store?.AppStaticConfigStore?.gameTableConfig?.chipsOffloadConfig ?? {}
     let note = ''
     let isMultipleNotes = false
     let description: TableInfoDescritptionInterface[] = []
@@ -391,15 +401,15 @@ export const PokerGameUtils = {
       noteContainerStyle = { marginTop: -16 } as ViewStyle
     } else if (infoType === InfoType.CHIPS_OFFLOADING) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = bottomSheetNote
+      note = bottomSheetNote as string
       isMultipleNotes = true
       description = [
         {
           image: images.image_transfer_winnings,
-          text: bottomSheetDesc.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
+          text: bottomSheetDesc?.replace?.('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
         }
       ]
-      header = bottomSheetHeader
+      header = bottomSheetHeader as string
       imageRatio = 1
       imageWidth = 35
       imageHeight = 35
@@ -432,7 +442,7 @@ export const PokerGameUtils = {
     })
   },
 
-  getGameNameFromGameState: (gameState: any) => {
+  getGameNameFromGameState: (gameState: any): string => {
     if (!gameState) {
       return ''
     }
@@ -458,9 +468,9 @@ export const PokerGameUtils = {
     return gameName
   },
 
-  showOFCNotification: (store: any, tableId, ofcNotificationType: OFCNotificationType, show: boolean) => {
-    let snackbarData: SnackbarData
-    let readyOptions: SnackbarOptions
+  showOFCNotification: (store: RootStore, tableId: number, ofcNotificationType: OFCNotificationType, show: boolean): void => {
+    let snackbarData: SnackbarData | undefined
+    let readyOptions: SnackbarOptions | undefined
     const id = `${ofcNotificationType}-${tableId}`
 
     if (ofcNotificationType === OFCNotificationType.OFC_TIP_RE_FANTASY) {
@@ -492,7 +502,7 @@ export const PokerGameUtils = {
       return
     }
 
-    const navigateToTable = () => {
+    const navigateToTable = (): void => {
       RootNavigation.navigate('PokerTableMain', { openTableIds: [{ id: tableId }], disableAnimation: true })
     }
 
