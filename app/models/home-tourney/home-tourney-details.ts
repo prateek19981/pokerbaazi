@@ -1,16 +1,15 @@
 import { detach, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { TourneyDetailsModel } from '../home-tourney/tourney-details'
-import { TourneyType } from '@constants'
 
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
   .volatile(() => ({
-    showSatelliteNudge: true,
+    showSatelliteNudge: true
   }))
   .props({
-    tourneys: types.array(TourneyDetailsModel),
+    tourneys: types.array(TourneyDetailsModel)
   })
   .actions((self) => ({
     createTourney: (screenId: string, newTourney: TourneyType) => {

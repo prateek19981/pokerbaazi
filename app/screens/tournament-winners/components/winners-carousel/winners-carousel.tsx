@@ -32,7 +32,7 @@ import {
   trackEventCleverTap
 } from '@utils'
 
-import { styles } from './winners-carousel.styles.ts'
+import { styles } from './winners-carousel.styles'
 
 interface PaginationProps {
   section: Array<any>
@@ -91,7 +91,7 @@ const Pagination = forwardRef((props: PaginationProps, ref) => {
   )
 })
 
-const shareMessage = `__NAME__ just won Rs.__AMOUNT__ in India's Biggest Tournament Series - The Indian Poker Masters 60CR GTD on PokerBaazi🎉\nDownload the app and join the action! __LINK__`
+const shareMessage = '__NAME__ just won Rs.__AMOUNT__ in India\'s Biggest Tournament Series - The Indian Poker Masters 60CR GTD on PokerBaazi🎉\nDownload the app and join the action! __LINK__'
 const referShareCustomMetadata = {
   redirection_type: REDIRECTION_TYPE.SCREEN,
   redirection_url: 'TournamentWinners'
@@ -122,10 +122,10 @@ const CarouselCard = ({
         'IPM Winners 2024',
         'IPM Winners 2024',
         referShareCustomMetadata,
-        translate(`inviteAndEarn.branchShareReferFeature`),
-        translate(`inviteAndEarn.branchShareReferGenericChannel`),
-        translate(`inviteAndEarn.branchShareReferCampaign`),
-        translate(`inviteAndEarn.branchShareReferDesktopUrl`)
+        translate('inviteAndEarn.branchShareReferFeature'),
+        translate('inviteAndEarn.branchShareReferGenericChannel'),
+        translate('inviteAndEarn.branchShareReferCampaign'),
+        translate('inviteAndEarn.branchShareReferDesktopUrl')
       )
       if (branchLinkData.url) {
         branchLinkRef.current = branchLinkData.url
@@ -199,7 +199,7 @@ const CarouselCard = ({
     }
   }
 
-  const onPressShare = async () => {
+  const onPressShare = () => {
     setIsShareModalOpen(true)
     trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_CLICKED, store.AuthStore, {
       cardNumber,
@@ -211,72 +211,80 @@ const CarouselCard = ({
 
   return (
     <CustomView style={[styles.CarouselCard, hideButtons && styles.CarouselCardHideButton]}>
-      <CustomImageBackground resizeMode={'stretch'} style={styles.CardBackground} source={images['image_winner_card_bg']}>
+      <CustomImageBackground resizeMode={'stretch'} style={styles.CardBackground} source={images.image_winner_card_bg}>
         {!isLastItem && !hideButtons && (
           <CustomPressable onPress={onPressShare} style={styles.ShareButton} hitSlop={styles.ShareHitSlop}>
-            <CustomImage source={images['image_profile_share']} style={styles.ShareButtonImage} />
+            <CustomImage source={images.image_profile_share} style={styles.ShareButtonImage} />
           </CustomPressable>
         )}
-        {isLastItem ? (
-          <CustomView style={styles.LastItemAvatar}>
-            <CustomImage source={images['image_profile_last_item']} style={styles.LastItemAvatarImage} />
-          </CustomView>
-        ) : (
-          <CustomView style={styles.AvatarOuterRing}>
-            <CustomView style={styles.AvatarInnerRing}>
-              {profileImage ? (
-                <CustomImage source={{ uri: profileImage }} style={styles.ProfilePicture} />
-              ) : (
-                <IconAvatar icon={getAvatarIcon(avatarImage)} activeAvatar={ACTIVE_AVATAR.INTERNAL} style={styles.ProfilePicture} />
-              )}
+        {isLastItem
+          ? (
+            <CustomView style={styles.LastItemAvatar}>
+              <CustomImage source={images.image_profile_last_item} style={styles.LastItemAvatarImage} />
             </CustomView>
-          </CustomView>
-        )}
+          )
+          : (
+            <CustomView style={styles.AvatarOuterRing}>
+              <CustomView style={styles.AvatarInnerRing}>
+                {profileImage
+                  ? (
+                    <CustomImage source={{ uri: profileImage }} style={styles.ProfilePicture} />
+                  )
+                  : (
+                    <IconAvatar icon={getAvatarIcon(avatarImage)} activeAvatar={ACTIVE_AVATAR.INTERNAL} style={styles.ProfilePicture} />
+                  )}
+              </CustomView>
+            </CustomView>
+          )}
 
         <CustomView style={styles.Content}>
-          {isLastItem ? (
-            <CustomImage source={images['image_last_card_data']} style={styles.LastCardDataImage} />
-          ) : (
-            <>
-              <CustomFastText style={styles.FullName}>{name}</CustomFastText>
-              <CustomFastText style={styles.Username}>{username}</CustomFastText>
-              <CustomImage style={styles.Divider} source={images['image_gradient_divider']} />
-              <CustomView style={styles.AddressContainer}>
-                <Icon name={'location-icon'} size={16} color={colors.palette.white} />
-                {!!city && <CustomFastText style={styles.Address}>{`${city}${state && ','}`}</CustomFastText>}
-                {!!state && <CustomFastText style={styles.Address}>{state}</CustomFastText>}
-              </CustomView>
-            </>
-          )}
+          {isLastItem
+            ? (
+              <CustomImage source={images.image_last_card_data} style={styles.LastCardDataImage} />
+            )
+            : (
+              <>
+                <CustomFastText style={styles.FullName}>{name}</CustomFastText>
+                <CustomFastText style={styles.Username}>{username}</CustomFastText>
+                <CustomImage style={styles.Divider} source={images.image_gradient_divider} />
+                <CustomView style={styles.AddressContainer}>
+                  <Icon name={'location-icon'} size={16} color={colors.palette.white} />
+                  {!!city && <CustomFastText style={styles.Address}>{`${city}${state && ','}`}</CustomFastText>}
+                  {!!state && <CustomFastText style={styles.Address}>{state}</CustomFastText>}
+                </CustomView>
+              </>
+            )}
         </CustomView>
 
         {!isLastItem && (
-          <CustomImageBackground resizeMode={'contain'} style={styles.AmountContainer} source={images['image_amount_background']}>
+          <CustomImageBackground resizeMode={'contain'} style={styles.AmountContainer} source={images.image_amount_background}>
             <CustomFastText style={styles.WinText}>{`WON - ${translate('common.rupee')}`}</CustomFastText>
             <CustomFastText style={[styles.WinText, styles.Amount]}>
               {addCommasToNumber(fixedToDecimal(amount, 0, true, true))}
             </CustomFastText>
           </CustomImageBackground>
         )}
-        {isLastItem ? (
-          <CustomPressable onPress={onPressViewAllEvent} style={styles.ViewAllEventButton}>
-            <CustomFastText style={styles.ViewAllEventButtonText}>View All Events</CustomFastText>
-          </CustomPressable>
-        ) : (
-          <>
-            {!hideButtons && (
-              <CustomView style={styles.ButtonContainer}>
-                <Button onPress={onPressViewProfile} buttonStyle={styles.Button} title={'View Profile'} titleStyle={styles.ButtonTitle} />
-                <Button
-                  onPress={onPressFinalTable}
-                  buttonStyle={[styles.Button, styles.TableButton]}
-                  title={'Final Table'}
-                  titleStyle={[styles.ButtonTitle, styles.TableButtonTitle]}
-                />
-              </CustomView>
-            )}
-          </>
-        )}
+        {isLastItem
+          ? (
+            <CustomPressable onPress={onPressViewAllEvent} style={styles.ViewAllEventButton}>
+              <CustomFastText style={styles.ViewAllEventButtonText}>View All Events</CustomFastText>
+            </CustomPressable>
+          )
+          : (
+            <>
+              {!hideButtons && (
+                <CustomView style={styles.ButtonContainer}>
+                  <Button onPress={onPressViewProfile} buttonStyle={styles.Button} title={'View Profile'} titleStyle={styles.ButtonTitle} />
+                  <Button
+                    onPress={onPressFinalTable}
+                    buttonStyle={[styles.Button, styles.TableButton]}
+                    title={'Final Table'}
+                    titleStyle={[styles.ButtonTitle, styles.TableButtonTitle]}
+                  />
+                </CustomView>
+              )}
+            </>
+          )}
       </CustomImageBackground>
     </CustomView>
   )
@@ -291,7 +299,7 @@ export const WinnersCarousel = ({
   setIsShareModalOpen,
   storeData
 }) => {
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const timeoutRef = useRef<Timeout>(null)
   const scrollY = useSharedValue(0, true)
   const width = Device.screenWidth
   const carouselHeight = hideButtons ? 340 : 370
@@ -347,11 +355,9 @@ export const WinnersCarousel = ({
     [winners]
   )
 
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current)
-      }
+  useEffect(() => () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
     }
   }, [])
 

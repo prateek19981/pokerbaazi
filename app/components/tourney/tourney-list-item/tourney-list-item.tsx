@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { appendTextForSingular, convertNumberToCommasKLC, Device, getDate, getDateDiffInMilliseconds, getTime, images } from '@utils'
 import { translate } from '@translate'
-import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark, TOURNEY_LISTING_STATUS, TourneyListingPresets } from '@constants'
 import { useTheme } from '@theme'
 
 import {
@@ -18,6 +18,7 @@ import {
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
 import { BottomContainerData, FeaturedIcon } from './components'
+import { useStores } from '@models'
 
 const tournamentCardIconUris = {
   1: images.image_tournament_icon,
@@ -27,7 +28,7 @@ const tournamentCardIconUris = {
   5: images.image_timer_icon
 }
 
-const getTourneyIcon = (tourney) => {
+const getTourneyIcon = (tourney: TourneyType) => {
   if (tourney.isMultiDay) return 4
   else if (tourney.bountyTournament) return 3
   else if (tourney.timerTournament) return 5
@@ -38,7 +39,7 @@ const getTourneyIcon = (tourney) => {
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
-  const { tourney, onPress, style } = props
+  const { tourney, onPress, style, isNewListing = false } = props
   const {
     tourneyName = '',
     featured,
@@ -54,13 +55,17 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     firstRankPrize,
     completionTime,
     lateRegEndTime,
-    tourneyShortName
+    tourneyShortName,
+    isNGE = false
   } = tourney
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const TourneyPresets = isDark ? TourneyListPresetsDark : TourneyListPresets
+  const store = useStores()
+  const { showDebugInfo } = store.DebuggerStore
+
+  const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
 
   let date = getDate(startTime)
   if (date === getDate(Date.now())) {
@@ -68,13 +73,15 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
   let time = getTime(startTime)
 
-  if (status === TOURNEY_LIST_STATUS.REGISTERING) {
+  const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
+
+  if (status === STATUS_ENUM.REGISTERING) {
     const timeDiffInMinutes = Math.ceil(getDateDiffInMilliseconds(Date.now(), startTime) / 60000)
     if (timeDiffInMinutes >= 0 && timeDiffInMinutes <= 30) {
       date = 'Starts in'
       time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
     }
-  } else if (status === TOURNEY_LIST_STATUS.LATE_REG) {
+  } else if (status === STATUS_ENUM.LATE_REG) {
     if (lateRegEndTime) {
       let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
       if (lateRegEndTime >= 60) {
@@ -91,7 +98,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     } else {
       date = 'Running Since'
     }
-  } else if (status === TOURNEY_LIST_STATUS.STARTED) {
+  } else if (status === STATUS_ENUM.STARTED) {
     date = 'Running Since'
   }
 
@@ -123,7 +130,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
           <View style={styles.CardTopRightContainer}>
-            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomFastText>
+            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}{showDebugInfo && isNGE && <CustomFastText style={styles.NGETag}> NGE</CustomFastText>}</CustomFastText>
             <View style={styles.TournamentInfoContainer}>
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
                 <CustomImage width={16} height={16} style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
@@ -151,8 +158,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               <CustomFastText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
                 {date}<CustomFastText style={[styles.TournamentDateText, styles.TournamentTimeText]}> {time}</CustomFastText>
               </CustomFastText>
-              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
-                <CustomFastText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomFastText>
+              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[STATUS_ENUM.ANNOUNCED].backgroundColor }]}>
+                <CustomFastText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[STATUS_ENUM.ANNOUNCED].label}</CustomFastText>
                 <View style={styles.TournamentStatusArrow}/>
               </View>
             </View>

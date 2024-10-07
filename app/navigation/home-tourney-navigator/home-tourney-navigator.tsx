@@ -13,7 +13,7 @@ interface HomeTourneyTopNavigatorProps {
   tabs: any[]
   route
   renderScreen: (a: any, b: any) => React.ReactNode
-  tabPress: FunctionType
+  tabPress?: FunctionType
 }
 
 const width = Device.screenWidth

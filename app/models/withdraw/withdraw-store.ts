@@ -64,12 +64,12 @@ const withdrawActions = (self) => ({
     self.isCohortUser = data.cohort_user
   },
 
-  resetWithdrawLimitsViewCount: flow(function* () {
+  resetWithdrawLimitsViewCount: flow(function *() {
     self.withdrawLimitsNoteDisplayedCount = 0
     yield self.rootStore.AppStateStore.updateUserFireStoreData({ withdrawLimitsNoteDisplayedCount: 0 })
   }),
 
-  getWithdrawData: flow(function* () {
+  getWithdrawData: flow(function *() {
     try {
       const result = yield Api.withdrawData()
       const { account, kycStatus, balances } = result.msg
@@ -86,7 +86,7 @@ const withdrawActions = (self) => ({
     }
   }),
 
-  getWithdrawLimits: flow(function* (updateViewCount) {
+  getWithdrawLimits: flow(function *(updateViewCount) {
     try {
       const result = yield Api.withdrawLimitsV2()
       self.updateWithdrawLimits(result.msg.response.data)
@@ -100,8 +100,8 @@ const withdrawActions = (self) => ({
       const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayedCount
 
       if (updateViewCount && isNewWithdrawFlow && withdrawLimitsDiscVisitCount < withdrawLimitsDiscVisitCountLimit) {
-        const userFirestoreData = self.rootStore.AppStateStore.userFirestoreData
-        const withdrawLimitsNoteViewCount = userFirestoreData?.withdrawLimitsNoteDisplayedCount || 0
+        const fsUserData = self.rootStore.AppStateStore.fsUserData
+        const withdrawLimitsNoteViewCount = fsUserData?.withdrawLimitsNoteDisplayedCount || 0
         self.withdrawLimitsNoteDisplayedCount = withdrawLimitsNoteViewCount
         if (withdrawLimitsNoteViewCount < withdrawLimitsDiscVisitCountLimit) {
           const updatedCount = withdrawLimitsNoteViewCount + 1
@@ -120,7 +120,7 @@ const withdrawActions = (self) => ({
   },
 
   /** account-api-invokes call for withdraw money */
-  withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false) {
+  withdrawMoney: flow(function *(screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false) {
     const payload = {
       amount: isCommission ? self.rootStore.CashierStore.commission : self.intAmount,
       type: isCommission ? 'commission' : 'cash',
@@ -194,7 +194,7 @@ const withdrawActions = (self) => ({
   }),
 
   /** account-api-invokes call for transfer rewards/commission money */
-  transferRewardsToWithdrawable: flow(function* () {
+  transferRewardsToWithdrawable: flow(function *() {
 
     self.toggleWithdrawDoneStatus(false)
     const payload = {
@@ -222,7 +222,7 @@ const withdrawActions = (self) => ({
   /**
    * make post withdraw check account-api-invokes call
    */
-  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, withdrawableAmount: string | number) {
+  postWithdrawAmount: flow(function *(withdrawalAmount: string | number, withdrawableAmount: string | number) {
     self.updateAmountToWithDraw(withdrawalAmount)
     const minimumWithdrawAllowed = self.minimumWithdrawLimit
     if (((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount >= minimumWithdrawAllowed))) {
@@ -234,12 +234,12 @@ const withdrawActions = (self) => ({
     } else if (((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount < minimumWithdrawAllowed))) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountInsufficient',
+        error: 'accountApi.postWithdrawAmountInsufficient'
       })
     } else if (withdrawalAmount > withdrawableAmount) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountInsufficient',
+        error: 'accountApi.postWithdrawAmountInsufficient'
       })
     }
     else {
@@ -247,7 +247,7 @@ const withdrawActions = (self) => ({
         const payload = {
           amount: self.intAmount,
           type: 'cash',
-          txn_type: 'withdraw',
+          txn_type: 'withdraw'
         }
         self.isPostWithdrawAmountLoading = true
         const result = yield Api.postWithdrawAmountV2(payload)
@@ -262,7 +262,7 @@ const withdrawActions = (self) => ({
         self.rootStore.onApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
       }
     }
-  }),
+  })
 })
 
 export const WithdrawModel = types
@@ -310,7 +310,7 @@ export const WithdrawModel = types
         isFeeWaived: false,
         amount: 0,
         discountAmountApplicableOnFee: 0,
-        isEligibleForFtw: false,
+        isEligibleForFtw: false
       },
       normal: {
         discountRateApplicableOnFee: 0,
@@ -318,7 +318,7 @@ export const WithdrawModel = types
         feeAmount: 0,
         isFeeWaived: false,
         amount: 0,
-        discountAmountApplicableOnFee: 0,
+        discountAmountApplicableOnFee: 0
       }
     },
     isInstantWithdraw: false,
@@ -333,7 +333,7 @@ export const WithdrawModel = types
     normalFreeMonthlyWithdrawConsumedCount: 0,
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
-    isCohortUser: false,
+    isCohortUser: false
   }))
   .props({
     withdrawLimitsNoteDisplayedCount: 0

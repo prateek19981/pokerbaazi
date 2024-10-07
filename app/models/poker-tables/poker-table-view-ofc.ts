@@ -1,4 +1,4 @@
-import { Reserved } from '@baazi-games/connector-services/connector-ws/methods/ofc/modals.ts'
+import { Reserved } from '@baazi-games/connector-services/connector-ws/methods/ofc/modals'
 import { delay } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 

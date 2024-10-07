@@ -62,11 +62,11 @@ const dropDownDataFree = [
 
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
-export const HomePracticeGames = props => {
+export const HomePracticeGames = (props) => {
+
   const showAvatar = Device.isSchool || props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
   const store = useStores()
-  const graphQLlistingEnabled = store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled
   const tooltipRef = useRef(null)
 
   const { colors, isDark } = useTheme()
@@ -131,7 +131,7 @@ export const HomePracticeGames = props => {
         }}
       />
       <View style={styles.ListContainer}>
-        <HomePracticeGamesTopNavigator {...props} graphQLlistingEnabled={graphQLlistingEnabled} />
+        <HomePracticeGamesTopNavigator {...props} />
       </View>
     </View>
   )

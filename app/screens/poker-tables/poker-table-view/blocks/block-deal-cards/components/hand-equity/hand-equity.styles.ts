@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS, Z_INDEX_MODALS } from '../../../../poker-table-view.config'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
-import { PLAYER_WIDTH } from '../../../block-player/block-player.styles.ts'
+import { PLAYER_WIDTH } from '../../../block-player/block-player.styles'
 
 export const PERCENTAGE_WIDTH = 46 * Device.tableScale
 export const ARROW_SIZE = 12
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 3 * Device.tableScale,
+    borderRadius: 3 * Device.tableScale
   } as ViewStyle,
 
   Percentage: {
@@ -36,13 +36,13 @@ export const styles = StyleSheet.create({
     fontSize: 10 * Device.tableScale,
     paddingVertical: Device.tableScale,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   DrawingDeadImage: {
     width: 10 * Device.tableScale,
     height: 10 * Device.tableScale,
-    marginVertical: 2 * Device.tableScale,
+    marginVertical: 2 * Device.tableScale
   },
 
   Outs: {
@@ -51,15 +51,15 @@ export const styles = StyleSheet.create({
     fontSize: 9 * Device.tableScale,
     paddingVertical: 2 * Device.tableScale,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   OutsTooltipContainer: {
     position: 'absolute',
-    top: Device.tableHeight + Device.tableShift - (2 * Device.tableScale)  -PLAYER_WIDTH + (10 * Device.tableScale),
+    top: Device.tableHeight + Device.tableShift - (2 * Device.tableScale)  - PLAYER_WIDTH + (10 * Device.tableScale),
     left: (Device.screenWidth / 2) - (TOOLTIP_WIDTH / 2),
     width: TOOLTIP_WIDTH,
-    zIndex: Z_INDEX_MODALS.OUTS_TOOL_TIP,
+    zIndex: Z_INDEX_MODALS.OUTS_TOOL_TIP
   } as ViewStyle,
 
   OutsTooltipArrow: {
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-    transform: [{ rotate: '45deg' }],
+    transform: [{ rotate: '45deg' }]
   } as ViewStyle,
 
   OutsTooltipContentContainer: {
@@ -83,12 +83,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 6 * Device.tableScale,
     justifyContent: 'center',
     alignContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   OutsTooltipText: {
     fontSize: 10 * Device.tableScale,
     color: colors.palette.white,
     fontFamily: fonts.medium
-  } as ViewStyle,
+  } as ViewStyle
 })

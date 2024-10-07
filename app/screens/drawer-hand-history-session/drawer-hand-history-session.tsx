@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { GAME_HISTORY_LOADER_VARIANT, GameHistoryLoader, WinningsFilter } from '../drawer-hand-history/components'
-import { ListFooterComponent } from '../drawer-hand-history/components/list-footer/list-footer-loader.tsx'
+import { ListFooterComponent } from '../drawer-hand-history/components/list-footer/list-footer-loader'
 import { HandItemCard } from './components'
 import { SessionHeader } from './components/hand-history-session-header'
 

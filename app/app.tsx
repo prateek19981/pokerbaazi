@@ -11,28 +11,13 @@ import { PortalProvider } from '@gorhom/portal'
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
-import {
-  AudioPlayer,
-  Biometrics,
-  Device,
-  getAppInstanceId,
-  handleNotification,
-  handleNotificationClicked,
-  PACK_VERSION,
-  RootNavigation,
-  Storage,
-  RequestTrace,
-  getUnixTimeStamp,
-  TraceUtils
-} from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
+import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
+import { ApiService, ApolloProvider, apolloClient, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
 import { ENV } from './constants/connector.constants'
 import { getScreen } from '@screens'
-import { ApolloProvider } from '@apollo/client'
-import { client } from './services/apollo-client'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -205,7 +190,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
-        <ApolloProvider client={client} >
+        <ApolloProvider client={apolloClient} >
           <RootStoreProvider value={StoreRef.store}>
             {/* Uncomment to support dark theme */}
             {/* <CustomThemeProvider> */}
@@ -230,4 +215,5 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }, [canRenderApp])
 })
 
+App.displayName = 'App'
 export default App

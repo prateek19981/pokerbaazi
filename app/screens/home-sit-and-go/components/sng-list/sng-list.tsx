@@ -10,7 +10,7 @@ import {
   CustomTouchableOpacity,
   Icon,
   MyRegisteredTourneyListCompact,
-  TinyCarouselReanimated,
+  TinyCarouselReanimated
 } from '@components'
 import { translate } from '@translate'
 import { Device, insertPlotlineWidgets } from '@utils'
@@ -48,7 +48,7 @@ const titleDetails = [
   { title: 'Registrations ending soon', icon: 'late-reg-available-icon' },
   { title: 'Starting Soon', icon: 'starting-next-hours-icon' },
   { title: 'Starting later', icon: 'starting-later-icon' },
-  { title: 'Started/Finished', icon: 'started-finished-icon' },
+  { title: 'Started/Finished', icon: 'started-finished-icon' }
 ]
 
 const SectionTitle = ({ title }) => {
@@ -115,19 +115,17 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
     navigation.dispatch(pushAction)
   }).current
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <View style={styles.HeaderContainer}>
-        <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.SIT_AND_GO} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
-      </View>
-    )
-  }, [])
+  const HeaderComponent = useMemo(() => (
+    <View style={styles.HeaderContainer}>
+      <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.SIT_AND_GO} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
+    </View>
+  ), [])
 
   const renderItem = ({ item }) => {
     if (item.itemType === TITLE.NO_TITLE) {
       return <SngListItem tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === TITLE.MY_TOURNEY) {
-      return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} isSng={true} lobbyType={LOBBY_TYPE.SNG} />
+      return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} isSng={true} lobbyType={LOBBY_TYPE.SNG} isNewListing={false} />
     } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
     } else {
@@ -203,8 +201,8 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         }
         ListHeaderComponent={HeaderComponent as any}
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewPastSng} onlyCompleted={onlyCompleted} /> as any}
-        emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
+        emptyListTitle={translate('emptyStateMessages.noSitAndGosAvailableHeading')}
+        emptyListMessage={translate('emptyStateMessages.noSitAndGosAvailableText')}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

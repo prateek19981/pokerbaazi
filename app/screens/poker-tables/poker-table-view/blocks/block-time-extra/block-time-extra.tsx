@@ -5,7 +5,7 @@ import { images, Device, animateTiming, trackEventCleverTap, TRACK_EVENTS } from
 import { CustomFastText, CustomImageBackground, CustomTouchable } from '@components'
 import { useStores } from '@models'
 import { PokerTableType } from '../../../../../models/poker-tables'
-import { DURATION_TYPE } from '../../poker-table-view.config.ts'
+import { DURATION_TYPE } from '../../poker-table-view.config'
 
 import { styles } from './block-time-extra.styles'
 
@@ -20,8 +20,8 @@ export interface BlockTimeExtraRef {
 
 export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
-  ref?: Ref<BlockTimeExtraRef>,
-  blocksNotInitialized: SharedValue<boolean>,
+  ref?: Ref<BlockTimeExtraRef>
+  blocksNotInitialized: SharedValue<boolean>
   table: PokerTableType
 }
 
@@ -53,23 +53,23 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
     } : {
       opacity: visibility.value,
       scaleX: scale,
-      scaleY: scale,
+      scaleY: scale
       // rotate: `${rotate}deg`,
     }
   })
 
-  const preflopExtraTimeStyle = useAnimatedStyle(() => {
-    return Device.isIOS || blocksNotInitialized.value ? {
+  const preflopExtraTimeStyle = useAnimatedStyle(() => Device.isIOS || blocksNotInitialized.value
+    ? {
       opacity: preflopVisibility.value,
       transform: [
-        { scale: preflopScale.value },
+        { scale: preflopScale.value }
       ]
-    } : {
+    }
+    : {
       opacity: preflopVisibility.value,
       scaleX: preflopScale.value,
-      scaleY: preflopScale.value,
-    }
-  })
+      scaleY: preflopScale.value
+    })
 
   const updateTextAmount = useRef((time: number) => {
     const text = `0${time}`.slice(-2)
@@ -90,7 +90,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
     trackEventCleverTap(TRACK_EVENTS.AVAIL_TIMEBANK_CLICKED, store.AuthStore, {
       hand_id: table.c?.gameState?.gameHandId,
       table_id: table.id,
-      big_blind: table.c?.gameState?.gameBigBlind,
+      big_blind: table.c?.gameState?.gameBigBlind
     })
   }, [buttonPressed, table])
 
@@ -112,7 +112,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       })
     },
 
-    setPreflopTimer: async (time: number) => {
+    setPreflopTimer: (time: number) => {
       updatePreflopExtraTime(time)
     },
 
@@ -137,7 +137,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       bump.value = 0
       await animateTiming(bump, 1, { duration: 500 })
       bump.value = 0
-    },
+    }
 
   }))
 
@@ -157,7 +157,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
         </CustomTouchable>
       </Animated.View>
       <Animated.View style={[styles.Container, style]} pointerEvents={'none'}>
-        <CustomImageBackground style={styles.Icon} contentFit={'contain'} source={images['image_extra_time']}>
+        <CustomImageBackground style={styles.Icon} contentFit={'contain'} source={images.image_extra_time}>
           <CustomFastText style={styles.Text}>{extraTime}</CustomFastText>
         </CustomImageBackground>
       </Animated.View>

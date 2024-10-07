@@ -17,10 +17,9 @@ import { ListLoader } from '../loader/loader'
 import { translate } from '@translate'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { ITouney } from 'app/screens/home-tourney-v2/constants'
 
 export interface EntriesScreenProps {
-  tourney: ITouney
+  tourney: TourneyType
   openTable: FunctionType
   tourneyDetails: TourneyDetailsType
   showMainSatelliteNudge?: boolean
@@ -57,8 +56,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
     reEntries = 0,
     addOnCount = 0,
     currentLevel,
-    startingStake = 0,
-    tourneyStatus
+    startingStake = 0
   } = tourneyDetails || {}
 
   const contents: ContentObject[] = []
@@ -130,9 +128,9 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
     let userPrize = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
-        userPrize = winnerList?.find((prize: { rank: any }) => Number(item.rank) === Number(prize.rank))
+        userPrize = winnerList?.find((prize: { rank: number }) => Number(item.rank) === Number(prize.rank))
       } else if (Number(item.status === TOURNEY_LIST_STATUS.ANNOUNCED)) {
-        userPrize = prizeList?.find((prize: { rank: any }) => Number(item.rank) === Number(prize.rank))
+        userPrize = prizeList?.find((prize: { rank: number }) => Number(item.rank) === Number(prize.rank))
       }
     }
     const isBusted = tourney.isNGE ? item.walletAmount === 0 : item.status === 0 && item.walletAmount === 0

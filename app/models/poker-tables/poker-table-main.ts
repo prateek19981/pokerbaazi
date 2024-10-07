@@ -3,7 +3,7 @@ import { Instance, detach, flow, types } from 'mobx-state-tree'
 import { AppHaptics, GameLobbyUtils } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
 import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
-import { Environment } from '../environment.ts'
+import { Environment } from '../environment'
 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -485,7 +485,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
 
   get isStackInBBTourney() {
     return self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes(BB_OPTIONS.TOURNEY)
-  },
+  }
 })
 
 const pokerTableMainProps = {

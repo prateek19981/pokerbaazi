@@ -11,6 +11,7 @@ export interface IFilterButtonProps {
   isForceDark?: boolean
   isInitialSelected?: boolean
   rightIconName?: string
+  label?: string
 }
 
 export interface IFilterButtonRef {

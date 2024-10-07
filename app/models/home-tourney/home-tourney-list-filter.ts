@@ -1,8 +1,6 @@
-import { types } from 'mobx-state-tree'
 import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
-import { TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
-
-export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS, TOURNEY_VARIANT } from '@constants'
+import { Instance, types } from 'mobx-state-tree'
 
 const buyInLow = { min: 0, max: 100 }
 const buyInMid = { min: 100, max: 1000 }
@@ -13,21 +11,7 @@ export enum SortByEnum {
   TIME_DESCENDING = 'Time: Descending',
   BUY_IN_LOW_TO_HIGH = 'BuyIn: Low to High',
   BUY_IN_HIGH_TO_LOW = 'BuyIn: High to Low',
-  PRIZE_HIGH_TO_LOW = 'Prize: High to Low',
-}
-
-interface BuyInInterface {
-  low: boolean
-  mid: boolean
-  high: boolean
-  counter: number
-}
-
-export const BuyIn: BuyInInterface = {
-  low: true,
-  mid: true,
-  high: true,
-  counter: 0,
+  PRIZE_HIGH_TO_LOW = 'Prize: High to Low'
 }
 
 export const category = {
@@ -35,7 +19,7 @@ export const category = {
   upcoming: { label: 'Last Registration', defaultValue: false },
   started: { label: 'Last Registration', defaultValue: false },
   finished: { label: 'Last Registration', defaultValue: false },
-  hideSatellites: { label: 'Last Registration', defaultValue: false },
+  hideSatellites: { label: 'Last Registration', defaultValue: false }
 }
 
 export const defaultFilterValues = {
@@ -63,13 +47,12 @@ export const defaultFilterValues = {
   buyInLow: false,
   buyInMid: false,
   buyInHigh: false,
-  searchText: '',
 
-  totalFilterCount: 0,
+  totalFilterCount: 0
 }
 
 /**
- * Cash games group filter model.
+ * Tournament filter model.
  */
 export const HomeTourneyFilterModel = types
   .model('TourneyFilter')
@@ -98,15 +81,17 @@ export const HomeTourneyFilterModel = types
     buyInLow: false,
     buyInMid: false,
     buyInHigh: false,
-    searchText: '',
 
-    totalFilterCount: 0,
+    totalFilterCount: 0
   })
+  .volatile(() => ({
+    searchText: ''
+  }))
   .views((self) => ({
-    get isGameTypeFilterEnabled() {
+    get isGameTypeFilterEnabled(): boolean {
       return self.gameTypeTexas || self.gameTypePlo
     },
-    get isFormatFilterEnabled() {
+    get isFormatFilterEnabled(): boolean {
       return (
         !self.formatAll &&
         (self.formatFreezeOut ||
@@ -118,26 +103,26 @@ export const HomeTourneyFilterModel = types
           self.formatWinTheButtons)
       )
     },
-    get isCategoryFilterEnabled() {
+    get isCategoryFilterEnabled(): boolean {
       return self.categoryUpcoming || self.categoryStarted || self.categoryFinished
     },
-    get isFeaturedFilterEnabled() {
+    get isFeaturedFilterEnabled(): boolean {
       return self.categoryFeatured
     },
-    get isHideSatellitesFilterEnabled() {
+    get isHideSatellitesFilterEnabled(): boolean {
       return self.categoryHideSatellites
     },
-    get isBuyInFilterEnabled() {
+    get isBuyInFilterEnabled(): boolean {
       return self.buyInLow || self.buyInMid || self.buyInHigh
     },
-    get buyInCounter() {
+    get buyInCounter(): number {
       let counter = 0
       self.buyInLow && counter++
       self.buyInMid && counter++
       self.buyInHigh && counter++
       return counter
     },
-    getBuyInFilteredResult(item) {
+    getBuyInFilteredResult(item: TourneyType): boolean {
       if (!self.buyInLow && !self.buyInMid && !self.buyInHigh) {
         return true
       }
@@ -147,15 +132,15 @@ export const HomeTourneyFilterModel = types
         (self.buyInHigh && item.buyIn >= buyInHigh.min)
       )
     },
-    getSearchFilteredResult(item) {
-      return self.searchText !== '' && item.tourneyName.toLowerCase().includes(self.searchText.toLowerCase())
+    getSearchFilteredResult(item: TourneyType): boolean {
+      return self.searchText !== '' && item.tourneyShortName.toLowerCase().includes(self.searchText.toLowerCase())
     },
-    get isSearchFilterEnabled() {
+    get isSearchFilterEnabled(): boolean {
       return self.searchText !== ''
-    },
+    }
   }))
   .views((self) => ({
-    getFormatFilteredResult(item) {
+    getFormatFilteredResult(item: TourneyType): boolean {
       return (
         (self.formatFreezeOut && !item.isRebuy) ||
         (self.formatReEntry && !item.isAddon) ||
@@ -167,32 +152,31 @@ export const HomeTourneyFilterModel = types
       )
     },
 
-    getCategoryFilteredResult(item) {
+    getCategoryFilteredResult(item: TourneyType): boolean {
       const isCategorySelected = self.categoryUpcoming || self.categoryStarted || self.categoryFinished
       return (
-        (!isCategorySelected ||
-          (self.categoryUpcoming && checkUpcomingTourney(item)) ||
-          (self.categoryStarted && item.status === TOURNEY_LIST_STATUS.STARTED) ||
-          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)
-        )
+        !isCategorySelected ||
+        (self.categoryUpcoming && checkUpcomingTourney(item)) ||
+        (self.categoryStarted && (item.status === TOURNEY_LIST_STATUS.STARTED || item.status === TOURNEY_LISTING_STATUS.STARTED)) ||
+        (self.categoryFinished && (item.status === TOURNEY_LIST_STATUS.FINISHED || item.status === TOURNEY_LISTING_STATUS.FINISHED))
       )
     },
 
-    getFeaturedFilteredResult(item) {
+    getFeaturedFilteredResult(item: TourneyType): boolean {
       if (self.categoryFeatured) {
         return item.featured
       }
       return true
     },
 
-    getHideSatellitesFilteredResult(item) {
+    getHideSatellitesFilteredResult(item: TourneyType): boolean {
       if (self.categoryHideSatellites) {
         return !item.isSatellite
       }
       return true
     },
 
-    getGameTypeFilteredResult(item) {
+    getGameTypeFilteredResult(item: TourneyType): boolean {
       return (
         (!self.gameTypePlo && !self.gameTypeTexas) ||
         (self.gameTypeTexas && item.gameId === 1) ||
@@ -201,13 +185,13 @@ export const HomeTourneyFilterModel = types
         (self.gameTypePlo && item.gameId === 2)
       )
     },
-    get gameTypeCounter() {
+    get gameTypeCounter(): number {
       let counter = 0
       self.gameTypeTexas && counter++
       self.gameTypePlo && counter++
       return counter
     },
-    get formatCounter() {
+    get formatCounter(): number {
       let counter = 0
       self.formatAll && counter++
       self.formatFreezeOut && counter++
@@ -220,7 +204,7 @@ export const HomeTourneyFilterModel = types
       self.formatLiveTournaments && counter++
       return counter
     },
-    get categoryCounter() {
+    get categoryCounter(): number {
       let counter = 0
       self.categoryFeatured && counter++
       self.categoryUpcoming && counter++
@@ -228,16 +212,14 @@ export const HomeTourneyFilterModel = types
       self.categoryFinished && counter++
       self.categoryHideSatellites && counter++
       return counter
-    },
+    }
   }))
   .views((self) => ({
-    get numberOfFilters() {
+    get numberOfFilters(): number {
       return self.gameTypeCounter + self.formatCounter + self.categoryCounter + self.buyInCounter
     },
-    sortList(filteredArray) {
-      if (self.sortBy === 'Time: Ascending') {
-        return filteredArray.sort((a, b) => a.startTime - b.startTime)
-      } else if (self.sortBy === 'Time: Descending') {
+    sortList(filteredArray: TourneyType[], onlyCompleted = false): TourneyType[] {
+      if (onlyCompleted || self.sortBy === 'Time: Descending') {
         return filteredArray.sort((a, b) => b.startTime - a.startTime)
       } else if (self.sortBy === 'BuyIn: Low to High') {
         return filteredArray.sort((a, b) => a.buyIn - b.buyIn)
@@ -246,10 +228,15 @@ export const HomeTourneyFilterModel = types
       } else if (self.sortBy === 'Prize: High to Low') {
         return filteredArray.sort((a, b) => b.winAmount - a.winAmount)
       }
-    },
+      // 'Time: Ascending'
+      return filteredArray.sort((a, b) => a.startTime - b.startTime)
+    }
   }))
   .views((self) => ({
-    filter: (list = [], type?: number, onlyCompleted = false) => {
+    filter: (list: TourneyType[] = [], type?: number, onlyCompleted = false, lobbyType: LOBBY_TYPE = LOBBY_TYPE.TOURNEY): TourneyType[] => {
+
+      const isFreeRolls = lobbyType === LOBBY_TYPE.PRACTICE_GAME
+
       const isGameTypeFilterEnabled = self.isGameTypeFilterEnabled
       const isFormatFilterEnabled = self.isFormatFilterEnabled
       const isCategoryFilterEnabled = self.isCategoryFilterEnabled
@@ -259,28 +246,33 @@ export const HomeTourneyFilterModel = types
       const isSearchFilterEnabled = self.isSearchFilterEnabled
 
       const filteredList = list.filter((item) => {
+
         let isAllowed = true
-        if (isAllowed && onlyCompleted) isAllowed = item.status === TOURNEY_LIST_STATUS.FINISHED
-        if (isAllowed && isGameTypeFilterEnabled) isAllowed = self.getGameTypeFilteredResult(item)
-        if (isAllowed && isFormatFilterEnabled) isAllowed = self.getFormatFilteredResult(item)
-        if (isAllowed && isCategoryFilterEnabled) isAllowed = self.getCategoryFilteredResult(item)
+        if (isAllowed && onlyCompleted) isAllowed = TOURNEY_LIST_STATUS.FINISHED === item.status || TOURNEY_LISTING_STATUS.FINISHED === item.status
+        if (isAllowed && isGameTypeFilterEnabled && !onlyCompleted && !isFreeRolls) isAllowed = self.getGameTypeFilteredResult(item)
+        if (isAllowed && isFormatFilterEnabled && !onlyCompleted && !isFreeRolls) isAllowed = self.getFormatFilteredResult(item)
+        if (isAllowed && isCategoryFilterEnabled && !onlyCompleted) isAllowed = self.getCategoryFilteredResult(item)
         if (isAllowed && isFeaturedFilterEnabled) isAllowed = self.getFeaturedFilteredResult(item)
-        if (isAllowed && isHideSatellitesFilterEnabled) isAllowed = self.getHideSatellitesFilteredResult(item)
-        if (isAllowed && isBuyInFilterEnabled) isAllowed = self.getBuyInFilteredResult(item)
+        if (isAllowed && isHideSatellitesFilterEnabled && !isFreeRolls) isAllowed = self.getHideSatellitesFilteredResult(item)
+        if (isAllowed && isBuyInFilterEnabled && !isFreeRolls) isAllowed = self.getBuyInFilteredResult(item)
         if (isAllowed && isSearchFilterEnabled) isAllowed = self.getSearchFilteredResult(item)
-        if (isAllowed && !onlyCompleted && !isSearchFilterEnabled) isAllowed = item.status !== TOURNEY_LIST_STATUS.FINISHED
+        if (isAllowed && !onlyCompleted && !isSearchFilterEnabled) isAllowed = TOURNEY_LIST_STATUS.FINISHED !== item.status && TOURNEY_LISTING_STATUS.FINISHED !== item.status
         return isAllowed
       })
-      self.sortList(filteredList)
-      return (typeof type === 'undefined' || type === TOURNEY_VARIANT.ALL) ? filteredList : filteredList.filter((item) => item.type?.includes(type))
-    },
+      self.sortList(filteredList, onlyCompleted)
+      return !type || type === TOURNEY_VARIANT.ALL
+        ? filteredList
+        : filteredList.filter((item) => item.type?.includes(type) || item.tabs?.includes(type))
+    }
   }))
   .actions((self) => ({
-    resetFilter: () => {
+    resetFilter: (): void => {
       Object.assign(self, defaultFilterValues)
     },
 
-    applyFilter: (filter) => {
-      Object.assign(self, filter)
-    },
+    applyFilter: (filterData: { [key: string]: string }): void => {
+      Object.assign(self, filterData)
+    }
   }))
+
+export type TourneyListFilterType = Instance<typeof HomeTourneyFilterModel>

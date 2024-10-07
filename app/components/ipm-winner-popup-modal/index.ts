@@ -1,1 +1,1 @@
-export * from './ipm-winner-popup-modal.tsx'
+export * from './ipm-winner-popup-modal'

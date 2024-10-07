@@ -76,7 +76,7 @@ import { tournamentHighlightsConfig } from './static-tournament-highlights-confi
 import { tutorialConfig, tutorialUsersData } from './static-tutorial-events'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
-import { tournamentWinnersConfig } from './tournament-winners.config.ts'
+import { tournamentWinnersConfig } from './tournament-winners.config'
 import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
@@ -554,9 +554,9 @@ export const AppStaticConfigModel = types
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
     },
 
-    setTourNgeEnv: (tourEnv: string) => {
+    setTourNgeEnv: (tourEnv: string): void => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, tourEnv }
-    },
+    }
   }))
   .actions((self) => ({
     setAppTheme: (theme: AppTheme): void => {

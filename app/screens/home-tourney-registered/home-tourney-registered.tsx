@@ -1,73 +1,62 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, View } from 'react-native'
+import React, { FC, JSX, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, ScreenHeader, TourneyListItem } from '@components'
+import { config } from '@config'
+import { LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-import { makeStyles } from './home-tourney-registered.style'
-import { LOBBY_TYPE } from '@constants'
 import { SngListItem } from '../home-sit-and-go/components/sng-list-item/sng-list-item'
-import { useTheme } from '@theme'
-import { config } from '@config'
+import { HomeTourneyV1 } from '../home-tourney/home-tourney-v1'
+import { HomeTourneyV2 } from '../home-tourney/home-tourney-v2'
+
+import { TourneyComponentRef } from '../home-tourney/home-tourney.props'
+import { makeStyles } from './home-tourney-registered.styles'
 
 export interface TourneyRegisteredProps {
-  navigation: any
   route: {
     params: {
       tab?: string
-      lobbyType?: number
+      lobbyType: number
+      registeredTourneyList?: TourneyType[]
     }
   }
 }
 
 const customProps = {
-  title: 'Registered Tournaments',
+  title: 'Registered Tournaments'
 }
 
-export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
+export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props) => {
   const navigation = useNavigation()
-  const lobbyType = props.route.params.lobbyType
+  const { lobbyType } = props.route.params
   const store = useStores()
+
   const isSng = lobbyType === LOBBY_TYPE.SNG
-  const { registeredTourneyList } = store.HomeTourneysListStore
+  const registeredTourneyList = store.HomeTourneysListStore.registeredTourneyList
+  const graphQLListingEnabled = !isSng && store.AppStateStore.graphQLListingEnabled
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const tourneyRef = useRef<TourneyComponentRef>(null)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const fetchRegisteredTourneyList = useRef(async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
-    loaderSetter(true)
-    await store.HomeTourneysListStore.fetchRegisteredTourney(lobbyType)
-    loaderSetter(false)
+  const goBack = (): void => {
+    navigation.goBack()
+  }
+
+  const onTourneyRefresh = useRef(() => {
+    tourneyRef.current?.fetchTourneyList(true)
   }).current
 
-  const getTourneyList = useRef(async() => {
-    setRefreshing(true)
-    await fetchRegisteredTourneyList()
-    setRefreshing(false)
-  }).current
-
-  useEffect(() => {
-    if (store.isLobbyConnected) {
-      fetchRegisteredTourneyList()
-    }
-  }, [store.isLobbyConnected])
-
-  useEffect(() => {
-    store.AuthStore.authenticateOGE(false, false)
-    return () => {
-      store.HomeTourneysListStore.clearRegisteredTourneyList()
-    }
-  }, [])
-
-  const onTourneyPress = useRef(tourney => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
@@ -75,58 +64,63 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
         serverId: tourney.serverId,
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
-        tourneyName: tourney.tourneyName,
+        tourneyName: tourney.tourneyName
       }
     })
   }).current
 
-  const renderListItem = ({ item }) => {
+  const renderListItem = ({ item }): JSX.Element => {
     if (isSng) {
-      return (<SngListItem tourney={item} onPress={onTourneyPress} />)
+      return <SngListItem tourney={item} onPress={onTourneyPress} />
     } else {
-      return (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={graphQLListingEnabled} />
     }
   }
 
-  const renderHeaderComponent = () => (<View style={styles.HeaderView} />)
+  const renderHeaderComponent = (): JSX.Element => <View style={styles.HeaderView} />
 
-  const goBack = () => {
-    navigation.goBack()
-  }
+  const renderEmptyListComponent = (): JSX.Element => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableHeading' : 'noRegisteredTournamentsAvailableHeading'}`)}
+      detail={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableText' : 'noRegisteredTournamentsAvailableText'}`)}
+      actionText={translate(`emptyStateMessages.${isSng ? 'actionTextViewAllSitAndGos' : 'actionTextViewAllTournaments'}`)}
+      lottieSource={images.image_no_results}
+      isLottie={false}
+      isImage={true}
+      onPress={goBack}
+    />
+  )
 
-  const renderEmptyListComponent = () => {
-    return (
-      <GenericErrorLottie
-        title={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableHeading' : 'noRegisteredTournamentsAvailableHeading'}`)}
-        detail={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableText' : 'noRegisteredTournamentsAvailableText'}`)}
-        actionText={translate(`emptyStateMessages.${isSng ? 'actionTextViewAllSitAndGos' : 'actionTextViewAllTournaments'}`)}
-        lottieSource={images['image_no_results']}
-        isLottie={false}
-        isImage={true}
-        onPress={goBack}
-      />
-    )
-  }
+  const HomeTourneyComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={customProps.title} />
-      {
-        (isLoading && !isRefreshing)
-          ? config.ENABLE_SHIMMER_PLACEHOLDER
+      <HomeTourneyComponent
+        ref={tourneyRef}
+        listType={lobbyType === LOBBY_TYPE.PRACTICE_GAME ? 'FREE_ROLL' : 'TOURNAMENT'}
+        setRefreshing={setRefreshing}
+        setIsLoading={setIsLoading}
+        lobbyType={lobbyType}
+      />
+      {isLoading && !isRefreshing
+        ? (
+          config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
             : <LoadProgress />
-          : <FlatList
-              data={registeredTourneyList}
-              renderItem={renderListItem}
-              refreshing={isRefreshing}
-              onRefresh={getTourneyList}
-              ListEmptyComponent={renderEmptyListComponent}
-              ListHeaderComponent={renderHeaderComponent}
-              scrollEventThrottle={16}
-              showsVerticalScrollIndicator={false}
-            />
-      }
+        )
+        : (
+          <FlatList
+            data={registeredTourneyList}
+            renderItem={renderListItem}
+            refreshing={isRefreshing}
+            onRefresh={onTourneyRefresh}
+            ListEmptyComponent={renderEmptyListComponent}
+            ListHeaderComponent={renderHeaderComponent}
+            scrollEventThrottle={16}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
     </View>
   )
 })

@@ -89,7 +89,7 @@ const rootStoreProps = {
   AppStateStore: types.optional(AppStateModel, {}),
   AppUpdateStore: types.optional(AppUpdateModel, {}),
 
-  NavigationState: types.frozen({ state: null }),
+  NavigationState: types.frozen({ state: null, currentRouteName: '', previousRouteName: '' }),
   DebuggerStore: types.optional(DebuggerModel, {}),
   ToasterStore: types.optional(ToasterModel, {}),
   AppConfigStore: types.optional(AppConfigModel, AppConfigData),
@@ -493,16 +493,12 @@ const rootNavStateActions = (self: any) => {
       }
       if (currentRouteName === TUTORIAL_TABLE_JOINED) currentRouteName = 'PokerTableMain'
       routeName.current = currentRouteName
-      self.NavigationState = {
-        state: navState,
-        currentRouteName,
-        previousRouteName
-      }
+      self.NavigationState = { state: navState, currentRouteName, previousRouteName }
       const screenViewLog = `Screen View - ${JSON.stringify({ currentRouteName, previousRouteName })}`
       ErrorHandler.addBreadcrumb(screenViewLog)
     },
     resetNavState: (): void => {
-      self.NavigationState = { state: null }
+      self.NavigationState = { state: null, currentRouteName: '', previousRouteName: '' }
     },
     appResetSession: (): void => {
       // Clearing all open tables

@@ -19,7 +19,7 @@ import { View } from 'react-native'
 
 import { CashGameItem } from '../cash-game-list-item'
 import { GAME_HISTORY_LOADER_VARIANT, GameHistoryLoader } from '../game-history-loader'
-import { ListFooterComponent } from '../list-footer/list-footer-loader.tsx'
+import { ListFooterComponent } from '../list-footer/list-footer-loader'
 import { OFPGameItem } from '../open-face-poker-game-list-item'
 import { SortingModal } from '../sorting-modal'
 import { TournamentListItem } from '../tournament-list-item'

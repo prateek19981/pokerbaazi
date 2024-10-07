@@ -1,32 +1,16 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { config } from '@config'
-import {
-  COIN_TYPE,
-  FREEROLL_PRACTICE_TABS,
-  GAME_LIST_TYPE,
-  MAX_OPEN_TABLES,
-  SNACKBAR_STATUS,
-  ToasterPriority,
-  TransactionType
-} from '@constants'
+import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
 import { StoreRef } from '@models'
 import { addCommasToNumber, OFCNotificationType, sfsLoginDetails } from '@services'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
-import {
-  convertNumberToCommasKLC,
-  deeplinkNavigate,
-  images,
-  REDIRECTION_TYPE,
-  RootNavigation,
-  TRACK_EVENTS,
-  trackEventCleverTap
-} from '@utils'
+import { convertNumberToCommasKLC, deeplinkNavigate, images, REDIRECTION_TYPE, RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Alert, ViewStyle } from 'react-native'
 import { SnackbarData } from '../../../../models/toaster'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
-import { GameState } from '../poker-table-main-state.ts'
+import { GameState } from '../poker-table-main-state'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
@@ -241,7 +225,7 @@ export const PokerGameUtils = {
 
   showStatsHelper: Device.isFull,
 
-  handleJoinSimilarError: async (store, navigation, errorMessage?: string) => {
+  handleJoinSimilarError: (store, navigation, errorMessage?: string) => {
     Alert.alert(
       'Information',
       errorMessage || 'No similar table found!',
@@ -452,7 +436,7 @@ export const PokerGameUtils = {
     if (!gameState) {
       return ''
     }
-    let gameName = ''
+    let gameName: string
     if (gameState.isAllInFold) {
       gameName = 'AllInfold'
     } else if (gameState.isZoomGame) {

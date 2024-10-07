@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite'
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
-import { styles } from './chat-header.style.ts'
+import { styles } from './chat-header.style'
 
 export const TIP_MESSAGES: string[] = [
   'Swipe right to reply to a message',
@@ -47,7 +47,7 @@ const ChatHeaderComponent = observer(forwardRef((props: IChatHeaderProps, ref: R
     const data: Array<ContextMenuAction> = []
     chatOptionsList?.forEach((chatOption) => {
       const isSelected = store.PokerTables.pokerTableSettings.chatSettings[chatOption.key]
-      data.push({ title: chatOption.title, selected: isSelected, icon: isSelected ? "check" : "transparent" })
+      data.push({ title: chatOption.title, selected: isSelected, icon: isSelected ? 'check' : 'transparent' })
     })
     return data
   }, [store.PokerTables.pokerTableSettings.chatSettings])
@@ -57,7 +57,7 @@ const ChatHeaderComponent = observer(forwardRef((props: IChatHeaderProps, ref: R
       const selectionKey = chatOptionsList[nativeEvent.index].key
       store.PokerTables.setChatSettings(selectionKey)
       if (selectionKey === 'muteAll') {
-        const muteAllValue = store.PokerTables.pokerTableSettings.chatSettings['muteAll']
+        const muteAllValue = store.PokerTables.pokerTableSettings.chatSettings.muteAll
         setIsMuteAll(muteAllValue)
       }
     }

@@ -1,7 +1,7 @@
 import { Device } from '@utils'
 import { StyleSheet, ViewStyle } from 'react-native'
-import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config.ts'
-import { POPUP_WIDTH } from '../../../constants.ts'
+import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
+import { POPUP_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
 

@@ -2,20 +2,25 @@ import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
 import { config } from '@config'
 import { getNewFirebaseToken } from '../account-api'
 
-const cache = new InMemoryCache()
+type RequestOptionsType = RequestInit & {
+  headers?: HeadersInit & {
+    Authorization?: string
+  }
+}
 
-export const REFRESH_TOKEN_TIME = 59 * 60 * 1000
+const customFetch = async (_uri: RequestInfo | URL, options?: RequestOptionsType): Promise<Response> => {
+  const { operationName } = options?.body ? JSON.parse(String(options.body)) : {}
+  const token = await getNewFirebaseToken(false)
 
-const customFetch = async (uri, options) => {
-  const { operationName } = JSON.parse(options.body)
-  const token = await getNewFirebaseToken()
-  options.headers.Authorization = token ? `Bearer ${token}` : ''
+  if (options?.headers) {
+    options.headers.Authorization = token ? `Bearer ${token}` : ''
+  }
   return fetch(`${config.TOURNEY_LIST_API.baseUrl}${config.TOURNEY_LIST_API.graphQlEndpoint}?opname=${operationName}`, options)
 }
 
-const httpLink = new HttpLink({ fetch: customFetch })
-
-export const client = new ApolloClient({
-  link: httpLink,
-  cache
+export const apolloClient = new ApolloClient({
+  link: new HttpLink({ fetch: customFetch }),
+  cache: new InMemoryCache()
 })
+
+export * from '@apollo/client'

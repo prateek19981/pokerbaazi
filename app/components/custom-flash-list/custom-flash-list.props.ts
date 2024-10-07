@@ -12,5 +12,5 @@ export interface CustomFlashListProps extends FlashListProps<any> {
   emptyListTitle?: string
   emptyListMessage?: string
   emptyListImage?: CustomImageSource
-  loaderComponent?: JSX.Element
+  loaderComponent?: JSX.Element | null
 }

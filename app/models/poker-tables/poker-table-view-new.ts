@@ -26,7 +26,7 @@ import {
   TABLE_QUIT_REASON
 } from '@constants'
 import { delay, Device } from '@utils'
-import { Environment } from '../environment.ts'
+import { Environment } from '../environment'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'

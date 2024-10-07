@@ -2,7 +2,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
-import { POPUP_WIDTH } from '../../../constants.ts'
+import { POPUP_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
 

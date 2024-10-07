@@ -1,4 +1,5 @@
 import { onSnapshot } from 'mobx-state-tree'
+import { IValidationError } from 'mobx-state-tree/dist/core/type/type-checker'
 
 import { Storage, Device } from '@utils'
 import { ErrorHandler, Logger } from '@services'
@@ -21,7 +22,7 @@ const ROOT_STATE_STORAGE_KEY = 'root'
  * like events between models.
  */
 
-export const StoreRef: { store: RootStore } = { store: null }
+export const StoreRef: { store?: RootStore } = { store: undefined }
 
 const storesToBackup = [
   'VersionStore',
@@ -55,10 +56,10 @@ if (!Device.isRelease) {
   storesToBackup.push('DebuggerStore')
 }
 
-export async function initStore() {
+export const initStore = async(): Promise<RootStore> => {
   if (!StoreRef.store) {
     try {
-      let dataFromStorage : any = {}
+      let dataFromStorage: object = {}
       for await (const store of storesToBackup) {
         const storeData = (await Storage.load(`${ROOT_STATE_STORAGE_KEY}.${store}`, false)) as RootStore
         if (storeData) {
@@ -73,7 +74,7 @@ export async function initStore() {
         const validationErrors = RootStoreModel.validate(dataFromStorage, [{ path: '', type: RootStoreModel }])
 
         if (validationErrors.length) {
-          validationErrors.forEach((validationError: { context: any[]; message: any }) => {
+          validationErrors.forEach((validationError: IValidationError): void => {
             ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map((context) => context.path).join('/')} - ${validationError.message}`)
           })
           StoreRef.store = RootStoreModel.create({}, Environment)
@@ -98,7 +99,7 @@ export async function initStore() {
     }
 
     storesToBackup.forEach((store) => {
-      onSnapshot(StoreRef.store[store], (snapshot: any) => {
+      onSnapshot(StoreRef.store?.[store], (snapshot: ObjectType) => {
         let save = snapshot
         if (store === 'PokerTables') {
           save = {
@@ -109,7 +110,7 @@ export async function initStore() {
             rabbitTapEmoji: snapshot.rabbitTapEmoji,
             preflopExtraTimerInfoCount: snapshot.preflopExtraTimerInfoCount,
             preflopExtraTimerSheetCount: snapshot.preflopExtraTimerSheetCount,
-            splashThePotInfoSheetCount: snapshot.splashThePotInfoSheetCount,
+            splashThePotInfoSheetCount: snapshot.splashThePotInfoSheetCount
           }
         }
         Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)

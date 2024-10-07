@@ -1,7 +1,7 @@
 import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { CleverTap, ErrorHandler, Firestore, FirestoreUserDataType, Logger } from '@services'
+import { CleverTap, ErrorHandler, Firestore, FirestoreGlobalAppConfigType, FirestoreTournamentConfigType, FirestoreUserDataType, Logger } from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
@@ -34,9 +34,11 @@ type AppStatePropsType = ModelProperties & {
   isBadBeatsUnlocked: boolean
   badBeatPageVisitCount: number
   isOFPCardTrackerTipVisible: boolean
-  userFirestoreData: FirestoreUserDataType | null
   winnerModalSeenDate: string
   winnerModalSeenCount: number
+
+  // App configs
+  fsTournamentConfig: FirestoreTournamentConfigType
 }
 
 type AppStateVolatileType = {
@@ -68,6 +70,7 @@ type AppStateVolatileType = {
   outageDismissedScreens: string[]
   completedTxnNudgeModalData: ObjectType[]
   linkingHandled: boolean
+  fsUserData: FirestoreUserDataType | null
 }
 
 type AppStateViewsType = {
@@ -91,12 +94,16 @@ type AppStateViewsType = {
   ofcTipGameTypeCount: number
   chipsOffloadInfoTooltipCount: number
   equityOutsTooltipCount: number
+  graphQLListingEnabled: boolean
+  graphQLNGEListingEnabled: boolean
 }
 
 type AppStateActionsType = ModelActions & {
   // Actions
   setUserFireStoreData: (data: FirestoreUserDataType) => void
+  setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType) => void
   fetchUserFireStoreData: () => (() => void) | null
+  fetchGlobalAppConfigFireStoreData: () => (() => void) | null
   updateUserFireStoreData: (data: FirestoreUserDataType) => Promise<void>
   incrementNotificationShow: () => void
   resetNotificationValues: () => void
@@ -124,7 +131,7 @@ type AppStateActionsType = ModelActions & {
   setOFCTipAutomaticPlacementCount: (value: number) => void
   setShowVideoPlayer: (value: boolean, videoUrl: string) => void
   updateVideoPlayedCount: (reset: boolean) => void
-  showFloatingVideoPlayer: (isVisible: boolean, videoUrl: string, videoWidth: number, videoHeight: number) => void
+  showFloatingVideoPlayer: (isVisible: boolean, videoUrl?: string, videoWidth?: number, videoHeight?: number) => void
   setAppLanguage: (value: AppLanguage) => void
   toggleAppLanguage: () => void
   closeAppDrawer: () => void
@@ -159,14 +166,20 @@ export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVola
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   setUserFireStoreData: (data: FirestoreUserDataType): void => {
-    if (!self.userFirestoreData) {
+    if (!self.fsUserData) {
       self.appSessionCount = data.appSessionCount || 0
       self.updateAppSessionCount()
     }
-    self.userFirestoreData = data
+    self.fsUserData = data
+  },
+
+  setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType): void => {
+    Object.keys(data).forEach((key) => self[key] = data[key])
   },
 
   fetchUserFireStoreData: (): (() => void) | null => Firestore.getUserData(self.setUserFireStoreData),
+
+  fetchGlobalAppConfigFireStoreData: (): (() => void) | null => Firestore.getGlobalAppConfigData(self.setGlobalAppConfigFireStoreData),
 
   updateUserFireStoreData: async (data: FirestoreUserDataType): Promise<void> => {
     await Firestore.updateUserData(data)
@@ -516,7 +529,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.winnerModalSeenDate = ''
     self.winnerModalSeenCount = 0
 
-    self.userFirestoreData = null
+    self.fsUserData = null
     self.isGameAuthNetworkError = false
     self.showHowToPlayPokerModal = false
     self.showPendingTransactionModal = false
@@ -595,39 +608,47 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   },
 
   get leaderboardWinnings(): ObjectType[] {
-    return self.rootStore.AppStateStore.userFirestoreData?.user_lb_winnings_v2
+    return self.fsUserData?.user_lb_winnings_v2 || []
   },
 
   get chipsOffloadInfoPopUpCount(): number {
-    return self.userFirestoreData?.chipsOffloadInfoPopUpCount || 0
+    return self.fsUserData?.chipsOffloadInfoPopUpCount || 0
   },
 
   get ofcTipAutomaticPlacementCount(): number {
-    return self.userFirestoreData?.ofcTipAutomaticPlacementCount || 0
+    return self.fsUserData?.ofcTipAutomaticPlacementCount || 0
   },
 
   get aofBuyInCount(): number {
-    return self.userFirestoreData?.aofBuyInCount || 0
+    return self.fsUserData?.aofBuyInCount || 0
   },
 
   get ofcTipEnterFantasyCount(): number {
-    return self.userFirestoreData?.ofcTipEnterFantasyCount || 0
+    return self.fsUserData?.ofcTipEnterFantasyCount || 0
   },
 
   get ofcTipReFantasyCount(): number {
-    return self.userFirestoreData?.ofcTipReFantasyCount || 0
+    return self.fsUserData?.ofcTipReFantasyCount || 0
   },
 
   get ofcTipGameTypeCount(): number {
-    return self.userFirestoreData?.ofcTipGameTypeCount || 0
+    return self.fsUserData?.ofcTipGameTypeCount || 0
   },
 
   get chipsOffloadInfoTooltipCount(): number {
-    return self.userFirestoreData?.chipsOffloadInfoTooltipCount || 0
+    return self.fsUserData?.chipsOffloadInfoTooltipCount || 0
   },
 
   get equityOutsTooltipCount(): number {
-    return self.userFirestoreData?.equityOutsTooltipCount || 0
+    return self.fsUserData?.equityOutsTooltipCount || 0
+  },
+
+  get graphQLListingEnabled(): boolean {
+    return self.fsTournamentConfig?.graphQLListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLListingEnabled
+  },
+
+  get graphQLNGEListingEnabled(): boolean {
+    return self.fsTournamentConfig?.graphQLNGEListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLNGEListingEnabled
   }
 
 })
@@ -659,10 +680,11 @@ export const AppStateModel = types
     isOFPCardTrackerTipVisible: true,
     // States for Tournament Winners Modal
     winnerModalSeenDate: '',
-    winnerModalSeenCount: 0
+    winnerModalSeenCount: 0,
+    fsTournamentConfig: types.optional(types.frozen(), null)
   })
   .volatile(() => ({
-    userFirestoreData: null,
+    fsUserData: null,
     isGameAuthNetworkError: false,
     isSplashVisible: true,
     showHowToPlayPokerModal: false,

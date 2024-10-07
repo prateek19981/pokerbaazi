@@ -9,6 +9,7 @@ export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
   chipsOffloadInfoPopUpCount?: number
+  ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number
   ofcTipReFantasyCount?: number
   ofcTipGameTypeCount?: number
@@ -16,6 +17,11 @@ export type FirestoreUserDataType = {
   ofcTipAutomaticPlacementCount?: number
   equityOutsTooltipCount?: number
   user_lb_winnings_v2?: ObjectType[]
+  appReviewData?: {
+    lastRequestedTimestamp: number
+    requestedCount: number
+    lastReviewAction: string
+  }
 }
 
 export type FirestoreGlobalGameType = {
@@ -27,6 +33,15 @@ export type FirestoreOutageDataType = {
   title: string
   message: string
   isDismissable: boolean
+}
+
+export type FirestoreTournamentConfigType = {
+  graphQLListingEnabled: boolean
+  graphQLNGEListingEnabled: boolean
+}
+
+export type FirestoreGlobalAppConfigType = {
+  fsTournamentConfig?: FirestoreTournamentConfigType
 }
 
 type FireStoreCacheType = {
@@ -52,10 +67,14 @@ export const Firestore = {
    */
   getUserData: (onResult: (value: FirestoreUserDataType) => void): (() => void) | null  => {
     try {
+      const userDoc = firestore().collection('user').doc(String(StoreRef.store?.AuthStore.userId))
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
         const userData = documentSnapshot?.exists && documentSnapshot?.data()
         if (userData) {
           ErrorHandler.addBreadcrumb(`Firestore::getUserData - ${JSON.stringify(userData)}`)
+          if (userData.user_lb_winnings) {
+            userDoc.update({ user_lb_winnings: firestore.FieldValue.delete()})
+          }
           onResult(userData as FirestoreUserDataType)
         } else {
           ErrorHandler.addBreadcrumb('Firestore::getUserData - userData not available')
@@ -65,16 +84,40 @@ export const Firestore = {
 
       const onError = (error: Error): void => Logger.error(`Firestore::getUserData - error: ${error}`, error)
 
-      return firestore().collection('user').doc(String(StoreRef.store.AuthStore.userId)).onSnapshot(onResultHandler, onError)
+      return userDoc.onSnapshot(onResultHandler, onError)
     } catch (error) {
       Logger.error(`Firestore::getUserData - error: ${error}`, error)
     }
     return null
   },
 
+  /**
+   *  This method can be used to fetch global app config data which is common for all users from the firestore.
+   */
+  getGlobalAppConfigData: (onResult: (value: FirestoreGlobalAppConfigType) => void): (() => void) | null  => {
+    try {
+      const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
+        const globalAppConfigData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (globalAppConfigData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getGlobalAppConfigData - ${JSON.stringify(globalAppConfigData)}`)
+          onResult(globalAppConfigData as FirestoreGlobalAppConfigType)
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::getGlobalAppConfigData - userData not available')
+          onResult({})
+        }
+      }
+      const onError = (error: Error): void => ErrorHandler.log(`Firestore::getGlobalAppConfigData - error: ${error}`)
+      return firestore().collection('global_data').doc(String('app_config')).onSnapshot(onResultHandler, onError)
+
+    } catch (error) {
+      ErrorHandler.log(`Firestore::getGlobalAppConfigData - error: ${error}`)
+    }
+    return null
+  },
+
   updateUserData: async (userData: FirestoreUserDataType, merge = true): Promise<void> => {
     try {
-      if (StoreRef.store.AuthStore.userId) {
+      if (StoreRef.store?.AuthStore.userId) {
         const userDoc = firestore().collection('user').doc(String(StoreRef.store.AuthStore.userId))
         if (userDoc) {
           await userDoc.set(userData, { merge })

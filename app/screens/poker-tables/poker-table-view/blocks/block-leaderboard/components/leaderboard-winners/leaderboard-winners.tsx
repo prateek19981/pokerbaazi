@@ -1,9 +1,9 @@
 import { CustomText, ReanimatedCustomImage } from '@components'
 import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useState } from 'react'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { PlayerPoints } from '../../../../import/use-game-points.tsx'
-import { getPointCoordinates } from '../../../../import/use-game-points-native.ts'
-import { LEADBOARD_STAR_HEIGHT_OFFSET, styles } from './leaderboard-winners.styles.ts'
+import { PlayerPoints } from '../../../../import/use-game-points'
+import { getPointCoordinates } from '../../../../import/use-game-points-native'
+import { LEADBOARD_STAR_HEIGHT_OFFSET, styles } from './leaderboard-winners.styles'
 import { animateTiming, Device, images } from '@utils'
 import { PLAYER_HEIGHT } from '../../../block-player/block-player.styles'
 import { useStores } from '@models'
@@ -12,7 +12,7 @@ const ThrowRange = [0, 1]
 
 export interface WinnerInfoInterface {
   seatId: number
-  prize: number,
+  prize: number
   username: string
 }
 
@@ -72,7 +72,7 @@ const LeaderboardWinnerComponent: React.FunctionComponent<LeaderboardWinnerProps
     const offset = (Device.isAndroid ? 12 : 0) * Device.tableScale
 
     const translateX = coordinates.value?.pointX || 0
-    const translateY = coordinates.value?.pointY + PLAYER_HEIGHT + offset|| 0
+    const translateY = coordinates.value?.pointY + PLAYER_HEIGHT + offset || 0
     return {
       opacity: interpolate(winnerAmount.value, [0, 1], [0, 1]),
       transform: [{ translateX }, { translateY }]
@@ -86,14 +86,16 @@ const LeaderboardWinnerComponent: React.FunctionComponent<LeaderboardWinnerProps
   return (
     <>
       <ReanimatedCustomImage
-        source={images['image_table_leaderboard_star']}
+        source={images.image_table_leaderboard_star}
         style={[styles.LeaderboardWinnerContainer, starAnimationStyle]}
       />
-      {userId !== store.AuthStore.userId ? (
-        <Reanimated.View style={[styles.WinnerAmountContainer, winnerAmountAnimationStyle]}>
-          <CustomText style={styles.WinnerAmount}>+₹{prize}</CustomText>
-        </Reanimated.View>
-      ) : null}
+      {userId !== store.AuthStore.userId
+        ? (
+          <Reanimated.View style={[styles.WinnerAmountContainer, winnerAmountAnimationStyle]}>
+            <CustomText style={styles.WinnerAmount}>+₹{prize}</CustomText>
+          </Reanimated.View>
+        )
+        : null}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
-import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType, SnackbarStatus } from '@constants'
+import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'

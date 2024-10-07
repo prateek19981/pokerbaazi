@@ -6,7 +6,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useState } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { styles } from './ipm-winner-popup-modal.styles.ts'
+import { styles } from './ipm-winner-popup-modal.styles'
 
 export const IPMWinnerPopupModal = observer(() => {
   const navigation = useNavigation()
@@ -27,12 +27,10 @@ export const IPMWinnerPopupModal = observer(() => {
     setIsVisible(false)
   }
 
-  const animatedButtonStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: translateY.value }],
-      opacity: opacity.value
-    }
-  })
+  const animatedButtonStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: translateY.value }],
+    opacity: opacity.value
+  }))
 
   const startButtonAnimation = () => {
     translateY.value = withTiming(1, { duration: 500 })

@@ -15,7 +15,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
     borderCurve: 'continuous',
-    overflow:'hidden'
   } as ViewStyle,
 
   CardTopContainer: {
@@ -303,6 +302,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 8,
     color: colors.palette.greyF2
-  } as TextStyle
+  } as TextStyle,
+
+  NGETag: {
+    fontSize: 6
+  }
 
 })

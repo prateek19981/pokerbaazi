@@ -8,7 +8,7 @@ import { colors } from '@theme'
 import { GAME_ID, GameVariantsShort, LOBBY_ID } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { CardType, getImage, Lotties } from '@assets'
-import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc.ts'
+import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
 
 import { styles } from './table-tabs.styles'
 

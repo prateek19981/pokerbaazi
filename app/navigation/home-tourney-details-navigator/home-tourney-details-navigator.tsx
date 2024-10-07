@@ -19,7 +19,6 @@ import {
   TablesScreenProps
 } from '../../screens/home-tourney-details/components'
 import { makeStyles } from './home-tourney-details-navigator.styles'
-import { ITouney } from '../../screens/home-tourney-v2/constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -53,7 +52,7 @@ const NotStartedArray = [TOURNEY_LIST_STATUS.REGISTERING, TOURNEY_LIST_STATUS.AN
 export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
     params: {
-      tourney: ITouney
+      tourney: TourneyType
     }
   }
   openTable: FunctionType

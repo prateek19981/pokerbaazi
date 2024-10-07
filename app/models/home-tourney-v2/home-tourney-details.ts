@@ -1,7 +1,6 @@
 import { detach, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { TourneyDetailsV2Model } from '../home-tourney-v2/tourney-details'
-import { TourneyType } from '@constants'
 import { Logger } from '@services'
 
 export const HomeTourneyDetailsV2Model = types

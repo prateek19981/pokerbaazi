@@ -1,4 +1,4 @@
-import { Environment } from '../environment.ts'
+import { Environment } from '../environment'
 
 /**
  * Adds a environment property to the node for accessing our
@@ -11,6 +11,6 @@ export const withEnvironment = () => ({
      */
     get env() {
       return Environment
-    },
-  },
+    }
+  }
 })

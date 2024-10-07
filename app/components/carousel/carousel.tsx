@@ -2,7 +2,7 @@ import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PanGestureHandler, State } from '@utils'
 import { CarouselProps } from './carousel.props'
-import { styles } from './carousel.styles.ts'
+import { styles } from './carousel.styles'
 
 const isMoveEnd = (state: State) => (
   state !== State.ACTIVE && state !== State.BEGAN
@@ -12,7 +12,7 @@ const {
   Value,
   event,
   multiply,
-  add,
+  add
 } = Animated
 
 export const Carousel = memo((props: CarouselProps) => {
@@ -41,7 +41,7 @@ export const Carousel = memo((props: CarouselProps) => {
         data[data.length - 1],
         ...data,
         data[0],
-        data[1],
+        data[1]
       ]
     }
 
@@ -54,7 +54,7 @@ export const Carousel = memo((props: CarouselProps) => {
 
     const x = {
       offset: new Value(0),
-      index: new Value(index),
+      index: new Value(index)
     }
 
     return ({
@@ -67,8 +67,8 @@ export const Carousel = memo((props: CarouselProps) => {
       x,
       onGestureEvent: event(
         [{ nativeEvent: { translationX: x.offset } }],
-        { useNativeDriver: true },
-      ),
+        { useNativeDriver: true }
+      )
     })
   })()).current
 
@@ -91,21 +91,21 @@ export const Carousel = memo((props: CarouselProps) => {
 
     const value = add(
       multiply(self.x.index, -itemWidth),
-      self.x.offset,
+      self.x.offset
     )
 
     const translateX = value.interpolate({
       inputRange: [max - itemWidth, max, min, itemWidth],
       outputRange: [max - itemWidth / 3, max, min, itemWidth / 3],
-      extrapolate: 'clamp',
+      extrapolate: 'clamp'
     })
 
     return {
       translateX,
       animatedIndex: translateX.interpolate({
         inputRange: [-itemWidth, 0],
-        outputRange: [1, 0],
-      }),
+        outputRange: [1, 0]
+      })
     }
   }, [carouselData.length, itemWidth, self.x.index, self.x.offset])
 
@@ -131,7 +131,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [loop, carouselData.length, self.index])
 
   const runAnimation = useCallback(({
-    index, duration = 150, looped = true, shouldResetAutoplay = true,
+    index, duration = 150, looped = true, shouldResetAutoplay = true
   }) => {
     self.isAnimationFinished = false
 
@@ -144,14 +144,14 @@ export const Carousel = memo((props: CarouselProps) => {
         toValue: 0,
         duration,
         easing: Easing.out(Easing.ease),
-        useNativeDriver: true,
+        useNativeDriver: true
       }),
       Animated.timing(self.x.index, {
         toValue: index,
         duration,
         easing: Easing.out(Easing.ease),
-        useNativeDriver: true,
-      }),
+        useNativeDriver: true
+      })
     ]).start(() => {
       self.isAnimationFinished = true
       if (looped) {
@@ -246,7 +246,7 @@ export const Carousel = memo((props: CarouselProps) => {
                 item,
                 animatedIndex,
                 itemWidth,
-                index,
+                index
               })}
             </View>
           ))}
@@ -258,10 +258,10 @@ export const Carousel = memo((props: CarouselProps) => {
           ? animatedIndex.interpolate({
             inputRange: [2, carouselData.length + 2],
             outputRange: [0, carouselData.length],
-            extrapolate: 'clamp',
+            extrapolate: 'clamp'
           })
           : animatedIndex,
-        itemWidth,
+        itemWidth
       })}
     </View>
   )

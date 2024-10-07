@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
+import React, { FunctionComponent, JSX, memo, useMemo, useRef } from 'react'
 import { RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -7,7 +7,7 @@ import { colors, useTheme } from '@theme'
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { config } from '@config'
 import { SVGS } from '@assets'
 
@@ -28,10 +28,10 @@ import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { TourneyHighlightItem } from '../tourney-highlights-item'
 
-enum TITLE {
+enum ITEM_TYPE {
   MY_TOURNEY = -3,
   SNG_COMPACT = -2,
-  NO_TITLE = -1,
+  TOURNEY = -1,
   LATE_REG,
   STARTING_NEXT,
   STARTING_LATER,
@@ -90,13 +90,13 @@ const titleDetails = [
   }
 ]
 
-const FooterComponent = () => {
+const FooterComponent = ({ lobbyType }: {lobbyType: LOBBY_TYPE}): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
 
   const onViewCompletedTournaments = useRef(() => {
-    navigation.navigate('HomeTourneyFinished')
+    navigation.navigate('HomeTourneyFinished', { lobbyType })
   }).current
 
   return (
@@ -171,26 +171,23 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     lobbyType = LOBBY_TYPE.TOURNEY,
     onlyCompleted = false,
     showSpecialHighlights = false,
+    isNewListing = false
   } = props
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore?.plotlineConfig || {}
-  const {
-    tournamentListWidgets = [],
-    freeRollListWidgets = [],
-  } = plotlineWidgetConfig
+  const { tournamentListWidgets = [], freeRollListWidgets = [] } = plotlineWidgetConfig
+  const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
 
   // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
-  if (tabFocusedRef.current !== tabFocused) {
-    tabFocusedRef.current = tabFocused
-  }
+  tabFocusedRef.current = tabFocused
 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const getSectionWithHighlight = useRef((tourneyList: any[], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: TITLE) => {
+  const getSectionWithHighlight = useRef((tourneyList: any[], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: ITEM_TYPE) => {
     const heading: any[] = []
     if (tourneyList.length) {
       heading.push({ itemType })
@@ -198,52 +195,53 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     let sectionItems: any[] = [...heading, ...tourneyList]
     if (isShowHighlight) {
       if (tournamentHighlightsConfig?.alignPosition === -1) {
-        sectionItems = [{ itemType: TITLE.HIGHLIGHTS }, ...heading, ...tourneyList]
+        sectionItems = [{ itemType: ITEM_TYPE.HIGHLIGHTS }, ...heading, ...tourneyList]
       } else if (tournamentHighlightsConfig?.alignPosition === 0) {
-        sectionItems = [...heading, { itemType: TITLE.HIGHLIGHTS }, ...tourneyList]
+        sectionItems = [...heading, { itemType: ITEM_TYPE.HIGHLIGHTS }, ...tourneyList]
       } else {
-        sectionItems = [...heading, ...tourneyList, { itemType: TITLE.HIGHLIGHTS }]
+        sectionItems = [...heading, ...tourneyList, { itemType: ITEM_TYPE.HIGHLIGHTS }]
       }
     }
     return sectionItems
   }).current
 
   const data = useMemo(() => {
+
     if (onlyCompleted) {
-      const finished: any[] = []
-      tourneyList.forEach((item: { status: number; startTime: number }) => {
-        finished.push({ itemType: TITLE.NO_TITLE, ...item })
-      })
-      return finished.sort((a, b) => a.status - b.status)
+      return tourneyList.map((item: TourneyType) => ({ itemType: ITEM_TYPE.TOURNEY, ...item }))
     }
 
-    const lateReg: any[] = []
-    const startingNext: any[] = []
-    const startingLater: any[] = []
-    const finished: any[] = []
+    const lateReg: TourneyType[] = []
+    const startingNext: TourneyType[] = []
+    const startingLater: TourneyType[] = []
+    const finished: TourneyType[] = []
 
-    tourneyList.forEach((item: { status: number; startTime: number }) => {
-      if (item.status === 8) {
-        lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
+    tourneyList.forEach((item: TourneyType) => {
+      if (item.status === STATUS_ENUM.LATE_REG) {
+        lateReg.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
       }
 
-      if (item.status === 1 && Date.now() - item.startTime < 7200) {
-        const toStart = item.startTime - new Date().getTime()
+      if (item.status === STATUS_ENUM.REGISTERING) {
+        const toStart = item.startTime - Date.now()
         if (toStart < 7200000) {
-          startingNext.push({ itemType: TITLE.NO_TITLE, ...item })
+          startingNext.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
         } else {
-          startingLater.push({ itemType: TITLE.NO_TITLE, ...item })
+          startingLater.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
         }
       }
 
-      if (item.status === 0) {
-        startingLater.push({ itemType: TITLE.NO_TITLE, ...item })
-      } else if ([3, 5].includes(item.status)) {
-        finished.push({ itemType: TITLE.NO_TITLE, ...item })
+      if (item.status === STATUS_ENUM.ANNOUNCED) {
+        startingLater.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
+      } else if ([STATUS_ENUM.STARTED, STATUS_ENUM.FINISHED].includes(item.status)) {
+        finished.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
       }
     })
 
-    finished.sort((a, b) => a.status - b.status)
+    if (isNewListing){
+      finished.sort((a, b) => Number(TOURNEY_LIST_STATUS[a.status]) - Number(TOURNEY_LIST_STATUS[b.status]))
+    } else {
+      finished.sort((a, b) => a.status - b.status)
+    }
 
     const mergedData: any[] = []
 
@@ -251,27 +249,27 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const isShowHighlight = showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights
 
-    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === 'LATE_REG', tournamentHighlightsConfig, TITLE.LATE_REG))
+    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === 'LATE_REG', tournamentHighlightsConfig, ITEM_TYPE.LATE_REG))
 
-    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_NEXT', tournamentHighlightsConfig, TITLE.STARTING_NEXT))
+    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_NEXT', tournamentHighlightsConfig, ITEM_TYPE.STARTING_NEXT))
 
-    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_LATER', tournamentHighlightsConfig, TITLE.STARTING_LATER))
+    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_LATER', tournamentHighlightsConfig, ITEM_TYPE.STARTING_LATER))
 
-    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTED', tournamentHighlightsConfig, TITLE.FINISHED))
+    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTED', tournamentHighlightsConfig, ITEM_TYPE.FINISHED))
 
     if (tourneyList?.length) {
       if (
         (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
         (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
       ) {
-        const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: TITLE.SNG_COMPACT })
+        const sngIndex = mergedData.findIndex(item => item.itemType === ITEM_TYPE.STARTING_NEXT)
+        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: ITEM_TYPE.SNG_COMPACT })
       }
     }
 
     // My Tournaments
     if (registeredTourneyList?.length) {
-      mergedData.unshift({ itemType: TITLE.MY_TOURNEY })
+      mergedData.unshift({ itemType: ITEM_TYPE.MY_TOURNEY })
     }
 
     let plotlineTourneyListWidgets: any[]
@@ -295,6 +293,27 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
     AudioPlayer.playClickSound()
+
+    if (tabFocusedRef.current) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          tourneyId: tourney.tourneyId,
+          serverId: tourney.serverId,
+          gameType: tourney.gameType,
+          serverUrl: tourney.serverUrl,
+          tourneyName: tourney.tourneyName,
+          tourneyShortName: tourney.tourneyShortName,
+          listType: GAME_LIST_TYPE.TOURNAMENT,
+          lobbyId: LOBBY_TYPE.TOURNEY,
+          buyIn: tourney.buyIn,
+          tourneyCoinType: 1,
+          lobbyName: tourney.lobbyName,
+          isNGE: tourney.isNGE,
+          status: tourney.status
+        }
+      })
+    }
+
     trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_SELECTED, store.AuthStore,
       {
         buyIn: tourney.buyIn,
@@ -309,42 +328,31 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         isMultiDay: tourney.isMultiDay,
         isBountyTournament: tourney.bountyTournament,
         isWinTheButtonTournament: tourney.winTheButtons,
-        listType,
+        listType: listType || GAME_LIST_TYPE.TOURNAMENT,
         gameType: GameVariants[tourney.gameId]
-      },
+      }
     )
-    if (tabFocusedRef.current) {
-      navigation.navigate('HomeTourneyDetails', {
-        tourney: {
-          status: tourney.status,
-          tourneyId: tourney.tourneyId,
-          serverId: tourney.serverId,
-          gameType: tourney.gameType,
-          serverUrl: tourney.serverUrl,
-          tourneyName: tourney.tourneyName,
-          tourneyShortName: tourney.tourneyShortName,
-          listType
-        },
-      })
-    }
+
   }).current
 
   const HeaderComponent = useMemo(() => {
     if (!store.AppStaticConfigStore?.playStoreHideDetails && banners?.length) {
-      return listType === GAME_LIST_TYPE.TOURNAMENT ? (
-        <View style={styles.HeaderContainer}>
-          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid} />
-        </View>
-      ) : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid} />
+      return listType === GAME_LIST_TYPE.TOURNAMENT
+        ? (
+          <View style={styles.HeaderContainer}>
+            <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid} />
+          </View>
+        )
+        : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid} />
     } else {
-      return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
+      return listType === GAME_LIST_TYPE.TOURNAMENT || listType === GAME_LIST_TYPE.FREE_ROLL ? <View style={styles.HeaderContainer} /> : null
     }
   }, [])
 
   const renderItem = ({ item }) => {
-    if (item.itemType === TITLE.NO_TITLE) {
-      return <TourneyListItem tourney={item} onPress={onTourneyPress} />
-    } else if (item.itemType === TITLE.SNG_COMPACT) {
+    if (item.itemType === ITEM_TYPE.TOURNEY) {
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={isNewListing} />
+    } else if (item.itemType === ITEM_TYPE.SNG_COMPACT) {
       return (
         <SngListComponent
           styles={styles}
@@ -357,15 +365,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           }}
         />
       )
-    } else if (item.itemType === TITLE.MY_TOURNEY) {
-      if (!store.HomeTourneysListStore?.filterDetails?.searchText) {
-        return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} />
+    } else if (item.itemType === ITEM_TYPE.MY_TOURNEY) {
+      if (!store.HomeTourneysListStore?.filterDetails?.searchText && registeredTourneyList?.length) {
+        return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} isNewListing={isNewListing} />
       } else {
         return null
       }
     } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
-    } else if (item.itemType === TITLE.HIGHLIGHTS) {
+    } else if (item.itemType === ITEM_TYPE.HIGHLIGHTS) {
       return <TourneyHighlightItem />
     } else {
       return <SectionTitle title={item.itemType} />
@@ -390,8 +398,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         keyExtractor={item => `${item.itemType}-${item.tourneyId}`}
         emptyListTitle={translate('emptyStateMessages.noTournamentsAvailableHeading')}
         emptyListMessage={translate('emptyStateMessages.noTournamentsAvailableText')}
-        ListHeaderComponent={HeaderComponent as any}
-        ListFooterComponent={Device.isFree || onlyCompleted ? null : FooterComponent}
+        ListHeaderComponent={HeaderComponent as JSX.Element}
+        ListFooterComponent={Device.isFree || onlyCompleted ? null : <FooterComponent lobbyType={lobbyType}/>}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

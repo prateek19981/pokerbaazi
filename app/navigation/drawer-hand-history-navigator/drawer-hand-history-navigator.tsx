@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { Device, handHistoryTabOptions } from '@utils'
 
 import { HAND_HISTORY_TABS_CONFIG } from '@constants'
-import { styles } from './drawer-hand-history-navigator.styles.ts'
+import { styles } from './drawer-hand-history-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 

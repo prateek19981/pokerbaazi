@@ -53,8 +53,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
 
-  const branchUnsubscribe = useRef<FunctionType | null>(null)
-  const fireStoreUnsubscribe = useRef<FunctionType | null>(null)
+  const subscriptions = useRef<(FunctionType | null)[]>([])
+  const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
 
   const getRequiredDetails = async (initialDataFetched: boolean): Promise<void> => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
@@ -135,7 +135,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (isBiometricVerified) {
         playHomeMusic()
         trackScreenView('Home')
-        branchUnsubscribe.current = await initBranch()
+        subscriptions.current.push(await initBranch())
 
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
@@ -165,18 +165,21 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified])
 
   useEffect(() => {
-    let hardwareBackListener: NativeEventSubscription | null = null
+    store.AppStateStore.graphQLListingEnabled && store.AuthStore.joinTourMainLobby()
+  }, [store.AppStateStore.graphQLListingEnabled])
+
+  useEffect(() => {
     if (isFocused) {
       store.AppInboxStore.clearStore()
       store.OfcRewardsStore.getOfcPromotionNudges()
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
-      hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      hardwareBackListener.current = BackHandler.addEventListener('hardwareBackPress', onBackPress)
     } else {
-      hardwareBackListener?.remove()
+      hardwareBackListener.current?.remove()
     }
     return (): void => {
-      hardwareBackListener?.remove()
+      hardwareBackListener.current?.remove()
     }
   }, [isFocused])
 
@@ -184,7 +187,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     (async (): Promise<void> => {
       try {
         appTrackingTransparency()
-        fireStoreUnsubscribe.current = store.AppStateStore.fetchUserFireStoreData()
+        subscriptions.current.push(store.AppStateStore.fetchUserFireStoreData())
+        subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())
         const homePageTrace = await RequestTrace.startTrace('HOME_PAGE_LOAD_TIME', {})
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
@@ -194,14 +198,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         handleDeviceLanguage()
         homePageTrace && RequestTrace.endTrace(homePageTrace, {})
-        store.AppStaticConfigStore.tournamentConfig?.graphQLlistingEnabled && store.AuthStore.joinTourMainLobby()
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
     })()
     return (): void => {
-      fireStoreUnsubscribe.current?.()
-      branchUnsubscribe.current?.()
+      subscriptions.current?.forEach(unsubscribe => unsubscribe?.())
       logoutPlotline()
     }
   }, [])

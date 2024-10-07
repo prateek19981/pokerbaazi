@@ -1,8 +1,14 @@
 import { getImage } from '@assets'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useState } from 'react'
-import { styles } from './splash-placeholder.styles.ts'
+import { styles } from './splash-placeholder.styles'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+export enum VISIBLE_ELEMENT {
+  NONE,
+  SPLASH,
+  SPLASHED
+}
 
 export interface ISplashPlaceholderRef {
   setIsVisible: (value: VISIBLE_ELEMENT) => void
@@ -10,12 +16,6 @@ export interface ISplashPlaceholderRef {
 
 interface ISplashPlaceholderProps {
   handleSplashStatsOpen: () => void
-}
-
-export enum VISIBLE_ELEMENT {
-  NONE,
-  SPLASH,
-  SPLASHED
 }
 
 const SplashPlaceholderComponent = forwardRef((props: ISplashPlaceholderProps, ref: ForwardedRef<ISplashPlaceholderRef>) => {

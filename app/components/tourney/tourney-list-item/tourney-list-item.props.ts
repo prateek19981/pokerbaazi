@@ -1,7 +1,8 @@
-import { TourneyType } from '@constants'
+import { ViewStyle } from 'react-native'
 
 export interface TourneyListItemProps {
   tourney: TourneyType
   onPress: (tourney: TourneyType) => void
-  style?: any
+  style?: ViewStyle
+  isNewListing: boolean
 }

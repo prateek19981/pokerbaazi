@@ -13,11 +13,11 @@ export const getDecodedTokenResult = async (): Promise<FirebaseAuthTypes.IdToken
   }
 }
 
-export const getNewFirebaseToken = async (): Promise<string> => {
+export const getNewFirebaseToken = async (forceRefresh = true): Promise<string> => {
   try {
     const user: FirebaseAuthTypes.User | null = await getFirebaseUser()
     if (user) {
-      return await user.getIdToken(true)
+      return await user.getIdToken(forceRefresh)
     }
     return ''
   } catch (error) {

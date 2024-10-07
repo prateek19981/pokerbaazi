@@ -23,7 +23,7 @@ export interface OfcPromotionScreenProps {
   route: {
     params: {
       goBackRoute?: string
-      goBackRouteParams?: any
+      goBackRouteParams?: ObjectType
       selectedCategory?: string
     }
   }
@@ -40,18 +40,6 @@ export interface slabsList{
   vProgressPercentage: number
 }
 
-export interface OfcPromotionsDetailDataResponse {
-  coinBalance: number
-  ofcRewardEndsAt: string
-  slabsList: slabsList[]
-  categoriesList: {
-    ofcPromotionCategory: string
-    blinds: string
-  }[]
-  eligibleBlindsList: number[]
-  vInitialProgress: number
-}
-
 export enum REWARD_STATUS {
   UNLOCKED = 'unlocked',
   LOCKED = 'locked',
@@ -65,31 +53,21 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
   const navigation = useNavigation()
   const store = useStores()
   const {
-    fetchPromotionsDetail,
     showShortOnCoinsModal,
-    updateShortOnCoinsModal,
     rewardInfoCount,
-    updateRewardInfoCount,
     showEligibleRewardModal,
-    updateEligibleRewardModal,
     selectedRedeemCategory,
-    claimOfcRewards,
     selectedPromotionData,
-    updatePromotionData,
     redeemPopupSlabValue,
-    setRedeemPopupSlabValue,
-    updateLoaderValue,
     showInfoVideoModal,
-    updateInfoVideoModal,
-    updateInfoToolTipCount,
-    infoToolTipCount,
+    infoToolTipCount
   } = store.OfcRewardsStore
   const { infoTileMaxViewCount } = store.AppStaticConfigStore.ofcRewardsConfig
   const { goBackRouteParams, goBackRoute, selectedCategory } = props.route.params
   const [showRewardInfo, updateRewardInfo] = useState(rewardInfoCount > 0)
   const [isLoading, setIsLoading] = useState(false)
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     if (goBackRoute) {
       navigation.goBack()
       navigation.navigate(goBackRoute, goBackRouteParams)
@@ -110,8 +88,8 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     })
   }, [])
 
-  const startPlayingAction = () => {
-    updateShortOnCoinsModal(false)
+  const startPlayingAction = (): void => {
+    store.OfcRewardsStore.updateShortOnCoinsModal(false)
     navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
   }
 
@@ -121,38 +99,38 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     }
   }, [selectedPromotionData])
 
-  const fetchAndUpdateOfcViewCount = async () => {
-    const userFirestoreData = store.AppStateStore.userFirestoreData
-    const ofcViewCount = userFirestoreData?.ofcRewardViewCount || 0
-    updateInfoToolTipCount(ofcViewCount)
+  const fetchAndUpdateOfcViewCount = async (): Promise<void> => {
+    const fsUserData = store.AppStateStore.fsUserData
+    const ofcViewCount = fsUserData?.ofcRewardViewCount || 0
+    store.OfcRewardsStore.updateInfoToolTipCount(ofcViewCount)
     if (ofcViewCount <= infoTileMaxViewCount) {
       const updatedCount = ofcViewCount + 1
       await store.AppStateStore.updateUserFireStoreData({ ofcRewardViewCount: updatedCount })
-      updateInfoToolTipCount(updatedCount)
+      store.OfcRewardsStore.updateInfoToolTipCount(updatedCount)
     }
   }
-  const fetchDetail = async (category, callback?: any) => {
+  const fetchDetail = async (category, callback?: CallableFunction | null): Promise<void> => {
     setIsLoading(true)
     callback && (await callback())
-    const promotionsResponse = await fetchPromotionsDetail(category)
+    const promotionsResponse = await store.OfcRewardsStore.fetchPromotionsDetail(category)
     if (promotionsResponse?.msg) {
-      updatePromotionData(promotionsResponse.msg)
+      store.OfcRewardsStore.updatePromotionData(promotionsResponse.msg)
     }
   }
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       if (selectedCategory) {
         await fetchDetail(selectedCategory, infoToolTipCount <= infoTileMaxViewCount ? fetchAndUpdateOfcViewCount : null)
       }
     })()
   }, [selectedCategory])
 
-  const redeemCategory = async () => {
-    setRedeemPopupSlabValue(-1)
-    updateLoaderValue(true)
+  const redeemCategory = async (): Promise<void> => {
+    store.OfcRewardsStore.setRedeemPopupSlabValue(-1)
+    store.OfcRewardsStore.updateLoaderValue(true)
 
-    const response = await claimOfcRewards(selectedRedeemCategory || selectedCategory)
+    const response = await store.OfcRewardsStore.claimOfcRewards(selectedRedeemCategory || selectedCategory)
     if (response) {
       AppReview.reviewApp(APP_REVIEW_MODULES.OFP_REWARD_CLAIM)
       navigation.navigate('OfcClaimRewardPopup', {
@@ -161,29 +139,26 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
           trackEventCleverTap(TRACK_EVENTS.OFCM_CONGRATS_CONTINUE_CLICKED, store.AuthStore, {
             stake_category: selectedRedeemCategory,
             points: selectedPromotionData.eligibleBlindsList
-              .reduce((blindString, blind) => {
-                return blindString + blind.toString() + ','
-              }, '')
-              .slice(0, -1),
+              .reduce((blindString, blind) => blindString + String(blind) + ',', '')
+              .slice(0, -1)
           })
           navigation.navigate('OfcPromotionScreen', { selectedCategory: selectedRedeemCategory })
-        },
+        }
       })
       if (selectedCategory === selectedRedeemCategory) {
         await fetchDetail(selectedRedeemCategory || selectedCategory)
       }
-      updateLoaderValue(false)
+      store.OfcRewardsStore.updateLoaderValue(false)
     }
     else {
-      updateLoaderValue(false)
+      store.OfcRewardsStore.updateLoaderValue(false)
     }
   }
 
-  const calculateMsg = () => {
+  const calculateMsg = (): string => {
     const { slabsList, coinBalance } = selectedPromotionData
     if (redeemPopupSlabValue < slabsList.length && redeemPopupSlabValue > -1) {
-      let cashback = 0
-      cashback = slabsList[redeemPopupSlabValue]?.slabStart - coinBalance
+      const cashback = slabsList[redeemPopupSlabValue]?.slabStart - coinBalance
       return `Earn ${cashback} coins more and redeem at ${slabsList[redeemPopupSlabValue].cashbackPercent}%`
     }
     return ''
@@ -191,7 +166,7 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
   // Commented this code due to YouTube video is available from the product side
   // const RightComponent = () => {
   //   return (
-  //     <CustomTouchableOpacity onPress={() => updateInfoVideoModal(true)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+  //     <CustomTouchableOpacity onPress={() => store.OfcRewardsStore.updateInfoVideoModal(true)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
   //       <CustomImage source={getImage('info_white_outline')} style={styles.HeaderInfoStyle} />
   //     </CustomTouchableOpacity>
   //   )
@@ -200,15 +175,17 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
     <View style={styles.ParentContainerStyle}>
       <ScreenHeader title={'OFP Rewards'} onBackButtonPress={onBackButtonPress}/>
 
-      {isLoading ? (
-        <DailyMissionsShimmer isFullScreen />
-      ) : (
-        <StakesTopNavigator selectedCategory={selectedCategory} />
-      )}
+      {isLoading
+        ? (
+          <DailyMissionsShimmer isFullScreen />
+        )
+        : (
+          <StakesTopNavigator selectedCategory={selectedCategory} />
+        )}
       <ShortOnCoinsModal
         isVisible={showShortOnCoinsModal}
         onModalHide={() => {
-          updateShortOnCoinsModal(false)
+          store.OfcRewardsStore.updateShortOnCoinsModal(false)
         }}
         playNowAction={startPlayingAction}
       />
@@ -217,16 +194,16 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
         isVisible={showRewardInfo}
         onModalHide={() => {
           updateRewardInfo(false)
-          updateRewardInfoCount()
+          store.OfcRewardsStore.updateRewardInfoCount()
         }}
       />
       <OfcRewardEligibleGamesDialog
         isVisible={showEligibleRewardModal}
         onModalHide={() => {
-          updateEligibleRewardModal(false)
+          store.OfcRewardsStore.updateEligibleRewardModal(false)
         }}
         goToOfcLobbyAction={() => {
-          updateEligibleRewardModal(false)
+          store.OfcRewardsStore.updateEligibleRewardModal(false)
           navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
         }}
         eligiblePoints={selectedPromotionData.eligibleBlindsList}
@@ -234,16 +211,16 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
       />
       <OfcRewardClaimDialog
         isVisible={redeemPopupSlabValue > 0}
-        onModalHide={() => setRedeemPopupSlabValue(-1)}
+        onModalHide={() => store.OfcRewardsStore.setRedeemPopupSlabValue(-1)}
         playMoreAction={() => {
           trackEventCleverTap(TRACK_EVENTS.OFCM_REDEEM_BS_BUTTON_CLICKED, store.AuthStore, {
             stake_category: selectedRedeemCategory,
             button: 'earn_more',
             cb_value: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.availableCashback || 0,
             current_coins: selectedPromotionData?.coinBalance,
-            cb_percent: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.cashbackPercent || 0,
+            cb_percent: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.cashbackPercent || 0
           })
-          setRedeemPopupSlabValue(-1)
+          store.OfcRewardsStore.setRedeemPopupSlabValue(-1)
           navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
         }}
         redeemAction={() => {
@@ -252,7 +229,7 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
             button: 'redeem',
             cb_value: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.availableCashback || 0,
             current_coins: selectedPromotionData?.coinBalance,
-            cb_percent: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.cashbackPercent || 0,
+            cb_percent: selectedPromotionData.slabsList.find((item) => item.slabNo === redeemPopupSlabValue)?.cashbackPercent || 0
           })
           redeemCategory()
         }}
@@ -261,14 +238,14 @@ export const OfcPromotionScreen = observer((props: OfcPromotionScreenProps) => {
         initialStage={selectedPromotionData.slabsList.filter((obj) => obj.status === REWARD_STATUS.LOCKED).length > 0}
       />
       <OfcInfoVideoModal
-       isVisible={showInfoVideoModal}
-       onModalHide={() => {
-         updateInfoVideoModal(false)
-       }}
-       goToOfpLobbyAction ={() => {
-         updateInfoVideoModal(false)
-         navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
-       }}
+        isVisible={showInfoVideoModal}
+        onModalHide={() => {
+          store.OfcRewardsStore.updateInfoVideoModal(false)
+        }}
+        goToOfpLobbyAction ={() => {
+          store.OfcRewardsStore.updateInfoVideoModal(false)
+          navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE })
+        }}
       />
     </View>
   )

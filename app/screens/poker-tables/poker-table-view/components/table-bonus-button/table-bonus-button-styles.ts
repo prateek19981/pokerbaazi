@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import { LEADERBOARD_ICON_POSITION, LEADERBOARD_ICON_SIZE } from '../table-leaderboard-button/table-leaderboard-button.styles.ts'
+import { LEADERBOARD_ICON_POSITION, LEADERBOARD_ICON_SIZE } from '../table-leaderboard-button/table-leaderboard-button.styles'
 
 export const styles = StyleSheet.create({
   TableBonusButton: {

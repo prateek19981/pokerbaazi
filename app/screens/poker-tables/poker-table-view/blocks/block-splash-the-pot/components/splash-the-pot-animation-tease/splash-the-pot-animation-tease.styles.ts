@@ -3,9 +3,9 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import {
   LEADERBOARD_ICON_POSITION,
   LEADERBOARD_ICON_SIZE
-} from '../../../../components/table-leaderboard-button/table-leaderboard-button.styles.ts'
-import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config.ts'
-import { LOTTIE_SCREEN_RATIO } from '../splash-the-pot-animation-lottie/splash-the-pot-animation-lottie.styles.ts'
+} from '../../../../components/table-leaderboard-button/table-leaderboard-button.styles'
+import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
+import { LOTTIE_SCREEN_RATIO } from '../splash-the-pot-animation-lottie/splash-the-pot-animation-lottie.styles'
 
 export const styles = StyleSheet.create({
 
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     top: -Device.tableShift + LEADERBOARD_ICON_POSITION + LEADERBOARD_ICON_SIZE + (8 * LOTTIE_SCREEN_RATIO),
     right: -Device.tableShiftHorizontal,
     height: Math.floor(49 * LOTTIE_SCREEN_RATIO),
-    width: Math.floor(49 * LOTTIE_SCREEN_RATIO),
+    width: Math.floor(49 * LOTTIE_SCREEN_RATIO)
   } as ViewStyle
 
 })

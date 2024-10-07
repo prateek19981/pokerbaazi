@@ -1,1 +1,1 @@
-export * from './list-footer-loader.tsx'
+export * from './list-footer-loader'

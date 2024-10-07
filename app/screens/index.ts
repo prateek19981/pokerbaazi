@@ -94,8 +94,6 @@ export * from './poker-shots'
 export * from './m-site'
 
 export * from './splash-hand-section'
-export * from './home-tourney-v2/home-tourney'
-export * from './home-tourney-v2/components/home-tourney-registered'
 
 // Bad Beat Counter
 export * from './bad-beat-counter'
@@ -169,7 +167,6 @@ export const AllScreens = [
 
   // Game Listing Screens
   'HomeTourneyFinished',
-  'HomeTourneyFinishedV2',
 
   // Guest Screens
   'GuestActivateLegacyUser',
@@ -279,8 +276,6 @@ const getScreenResource = (key: ScreenType) => {
     // Game Listing Screens
     case 'HomeTourneyFinished':
       return require('./home-tourney/home-tourney-finished').HomeTourneyFinished
-    case 'HomeTourneyFinishedV2':
-      return require('./home-tourney-v2/home-tourney-finished').HomeTourneyFinishedV2
 
     // Debug Screens
     case 'DebugModal':

@@ -3,7 +3,7 @@ import { CustomLottieView } from '@components'
 import React, { memo, useEffect, useRef } from 'react'
 import { TimelineConstants } from '../../block-splash-the-pot'
 
-import { styles } from './splash-the-pot-animation-tease.styles.ts'
+import { styles } from './splash-the-pot-animation-tease.styles'
 
 interface SplashThePotAnimationTeaseProps {
   onTeaseAnimationStarted: () => void
@@ -23,10 +23,8 @@ const SplashThePotAnimationTeaseComponent = (props: SplashThePotAnimationTeasePr
     }, TimelineConstants.TeaseSplash)
   }).current
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timeoutRef.current)
-    }
+  useEffect(() => () => {
+    clearTimeout(timeoutRef.current)
   }, [])
 
   return (

@@ -5,7 +5,7 @@ import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-
 import { ISplashData } from '../splash-animation/splash-animation.props'
 import { SplashThePotAnimationLottie, SplashThePotAnimationLottieRef } from '../splash-the-pot-animation-lottie'
 
-import { styles } from './splash-lottie.styles.ts'
+import { styles } from './splash-lottie.styles'
 
 export interface SplashLottieRef {
   show: () => void
@@ -25,9 +25,7 @@ const SplashLottieComponent = forwardRef((props: SplashLottieProps, ref: Forward
   const splashAnimationRef = useRef<SplashThePotAnimationLottieRef>(null)
   const animationOpacity = useSharedValue<number>(0, true)
 
-  const splashAnimationStyle = useAnimatedStyle(() => {
-    return { opacity: animationOpacity.value }
-  })
+  const splashAnimationStyle = useAnimatedStyle(() => ({ opacity: animationOpacity.value }))
 
   const show = useRef(() => {
     animationOpacity.value = withTiming(1, { duration: 10 })

@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { getAvatarIcon } from '@assets'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import { Winner } from '../splash-list-item/splash-list-item.tsx'
+import { Winner } from '../splash-list-item/splash-list-item'
 
 import { makeStyles } from './splash-distribution-modal.styles'
 
@@ -38,7 +38,7 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
 
   return (
     <SwipeModal
-      tag={`SplashDistributionModal`}
+      tag={'SplashDistributionModal'}
       ref={modalRef}
       isVisible={true}
       showHeader={false}
@@ -54,37 +54,35 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
         </CustomView>
       </CustomView>
       <CustomView style={styles.Container}>
-         {winnersData?.map((item, index) => {
-           return (
-             <CustomView key={index}>
-               <CustomView style={styles.UserInfoContainer}>
-                 <CustomView style={styles.UserNameIconContainer}>
-                   <CustomView style={styles.UserIconContainer}>
-                     <IconAvatar
-                       icon={getAvatarIcon(parseInt(item?.avatarImg))}
-                       showRing={true}
-                       style={styles.AvatarIcon}
-                       activeAvatar={item?.activeAvatar}
-                       avatarExternalImage={item?.avatarExternalImage}
-                     />
-                   </CustomView>
-                   <CustomView style={styles.UserNameContainer}>
-                     <CustomText style={styles.UserNameText} numberOfLines={1} ellipsizeMode="tail">
-                       {item?.username}
-                     </CustomText>
-                   </CustomView>
-                 </CustomView>
-                 <CustomView style={styles.SplashAmountContainer}>
-                   <CustomImage source={images.image_games_tournament_entry} style={styles.RupeeCoinImage} />
-                   <CustomText style={styles.SplashAmountText} numberOfLines={1}>
-                     {`₹${convertNumberToCommasKLC(item?.splashAmount || 0, false, true, true)}`}
-                   </CustomText>
-                 </CustomView>
-               </CustomView>
-               {index < winnersData.length - 1 && <CustomView style={styles.LineBreakContainer} />}
-             </CustomView>
-           )
-         })}
+        {winnersData?.map((item, index) => (
+          <CustomView key={index}>
+            <CustomView style={styles.UserInfoContainer}>
+              <CustomView style={styles.UserNameIconContainer}>
+                <CustomView style={styles.UserIconContainer}>
+                  <IconAvatar
+                    icon={getAvatarIcon(parseInt(item?.avatarImg))}
+                    showRing={true}
+                    style={styles.AvatarIcon}
+                    activeAvatar={item?.activeAvatar}
+                    avatarExternalImage={item?.avatarExternalImage}
+                  />
+                </CustomView>
+                <CustomView style={styles.UserNameContainer}>
+                  <CustomText style={styles.UserNameText} numberOfLines={1} ellipsizeMode="tail">
+                    {item?.username}
+                  </CustomText>
+                </CustomView>
+              </CustomView>
+              <CustomView style={styles.SplashAmountContainer}>
+                <CustomImage source={images.image_games_tournament_entry} style={styles.RupeeCoinImage} />
+                <CustomText style={styles.SplashAmountText} numberOfLines={1}>
+                  {`₹${convertNumberToCommasKLC(item?.splashAmount || 0, false, true, true)}`}
+                </CustomText>
+              </CustomView>
+            </CustomView>
+            {index < winnersData.length - 1 && <CustomView style={styles.LineBreakContainer} />}
+          </CustomView>
+        ))}
       </CustomView>
     </SwipeModal>
   )

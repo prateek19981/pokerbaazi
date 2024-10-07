@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '@services'
@@ -13,19 +13,19 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 
 export interface ITourneyHighlightsList {
   tournamentId: number
-  serverId: number
-  gameType: number
-  serverURL: string
+  serverId?: number
+  gameType?: string
+  serverURL?: string
   listType: string
   tournamentName: string
   tournamentShortName: string
-  startTime: string
+  startTime: number
   tournamentWinAmount: number
   isPrizeTicket: boolean
   firstRankPrize: number
   isEntryTicket: boolean
   buyIn: number
-  status: number
+  status: TourneyStatusType
 }
 
 export interface ITourneyHighlights {
@@ -38,7 +38,7 @@ export interface ITourneyHighlights {
   status: number
 }
 
-const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): ITourneyHighlights => {
+const transformHighlights = (specialHighlights: ITourneyHighlights, tourneyList: TourneyType[]): ITourneyHighlights => {
   const result: ITourneyHighlights = {
     position: specialHighlights.position || 0,
     headerBannerPath: specialHighlights.headerBannerPath || '',
@@ -70,7 +70,7 @@ const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): I
         firstRankPrize: tournament.firstRankPrize,
         isEntryTicket: tournament.isEntryTicket,
         buyIn: tournament.buyIn,
-        status: tournament.status,
+        status: tournament.status
       })
     }
     return relevantTournaments.length === specialHighlightTournamentIds.length
@@ -78,7 +78,7 @@ const transformHighlights = (specialHighlights: any, tourneyList: Array<any>): I
 
   specialHighlightTournamentIds.forEach(tourneyId => {
     const tournament = relevantTournaments.find(tourney => tourney.tournamentId === tourneyId)
-    if (tournament && parseInt(tournament.startTime) > Date.now()) {
+    if (tournament && tournament.startTime > Date.now()) {
       result.tournaments.push(tournament)
     }
   })
@@ -91,86 +91,81 @@ export const HomeTourneyListModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .props({
-    filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
-    filterDetailsFinished: types.optional(HomeTourneyFilterModel, defaultFilterValues)
+    filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues)
   })
   .volatile(() => ({
-    list: [] as any,
+    list: [] as TourneyType[],
     specialHighlights: {} as ITourneyHighlights,
-    registeredTourneyList: [] as any,
+    registeredTourneyList: [] as TourneyType[],
     isFailed: false,
-    isRegisteredTourneyLoading: false,
-    isRegisteredTourneyTimeout: false,
     isFetching: false,
     isFilterModalVisible: false
   }))
   .views((self) => ({
-    get finishedList() {
-      return self.filterDetailsFinished.filter(self.list, TOURNEY_VARIANT.ALL, true)
+    get finishedList(): TourneyType[] {
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.ALL, true)
     },
 
-    get filteredList() {
+    get filteredList(): TourneyType[] {
       return self.filterDetails.filter(self.list, TOURNEY_VARIANT.ALL, false)
     },
 
-    get satelliteList() {
+    get satelliteList(): TourneyType[] {
       return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SATELLITE, false)
     },
 
-    get nlpList() {
+    get nlpList(): TourneyType[] {
       return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL1, false)
     },
 
-    get plsList() {
+    get plsList(): TourneyType[] {
       return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL2, false)
+    },
+
+    get freerollList(): TourneyType[] {
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.ALL, false, LOBBY_TYPE.PRACTICE_GAME)
     }
+
   }))
   .actions((self) => ({
-    setList: (list: Array<any>) => {
+    setList: (list: TourneyType[]): void => {
       self.list = list
     },
 
-    setSpecialHighlights: (specialHighlights: ITourneyHighlights) => {
+    setFailed: (value: boolean): void => {
+      self.isFailed = value
+    },
+
+    setSpecialHighlights: (specialHighlights: ITourneyHighlights): void => {
       self.specialHighlights = specialHighlights
     },
 
-    setRegisteredTourneyList: (list: Array<any>) => {
+    setRegisteredTourneyList: (list: TourneyType[]): void => {
       self.registeredTourneyList = list
     },
 
-    updateList: (list: Array<any>) => {
-      for (let i = 0; i < list.length; i++) {
-        for (let j = 0; j < self.list.length; j++) {
-          if (list[i].tourneyId === self.list[j].tourneyId) {
-            list[i] = self.list[j]
-          }
-        }
-      }
-
-      self.list = [...self.list]
-    },
-
-    clearList: () => {
+    clearList: (): void  => {
       self.list = []
+      self.registeredTourneyList = []
       self.specialHighlights = {} as ITourneyHighlights
     },
 
-    clearSelectedTourneyFilter: () => {
+    clearSelectedTourneyFilter: (): void  => {
       self.filterDetails.resetFilter()
     },
 
-    clearRegisteredTourneyList: () => {
+    clearRegisteredTourneyList: (): void  => {
       self.registeredTourneyList = []
     },
 
-    setIsFilterModalVisible: (value: boolean) => {
+    setIsFilterModalVisible: (value: boolean): void  => {
       if (self.isFilterModalVisible !== value) {
         self.isFilterModalVisible = value
       }
     }
   }))
   .actions((self) => ({
-    fetchSpecialHighlights: flow(function* (allTourneysList: Array<any>) {
+    fetchSpecialHighlights: flow(function *(allTourneysList: TourneyType[]) {
       if (self.rootStore?.AppStaticConfigStore?.tournamentHighlightsConfig?.showTournamentHighlights) {
         const specialHighlights = yield Api.getTournamentSpecialHighlights({
           segmentKey: self.rootStore?.AppStaticConfigStore?.userSegmentConfig?.currentSegmentKey || DEFAULT_SEGMENT_KEY
@@ -182,24 +177,17 @@ export const HomeTourneyListModel = types
           }
         }
       }
-    }),
+    })
   }))
   .actions((self) => ({
-    fetchRegisteredTourney: flow(function* (lobbyType: number) {
-      self.isRegisteredTourneyLoading = true
+    fetchRegisteredTourney: flow(function *(lobbyType: number) {
       const data = yield self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1)
       if (data?.success) {
-        self.isRegisteredTourneyLoading = false
-        self.isRegisteredTourneyTimeout = false
         self.setRegisteredTourneyList(data.list)
-      } else {
-        self.isRegisteredTourneyLoading = false
       }
     }),
-  }))
-  .actions((self) => ({
-    fetchTourneys: flow(function* (lobbyType: number, fetchMyRegisteredTourneys = false) {
-      const fetchListArr: Promise<any>[] = []
+    fetchTourneys: flow(function *(lobbyType: number, fetchMyRegisteredTourneys = false) {
+      const fetchListArr: Promise<object | undefined>[] = []
       if (!self.isFetching) {
         self.isFetching = true
         self.isFailed = false
@@ -227,5 +215,5 @@ export const HomeTourneyListModel = types
       } else {
         return false
       }
-    }),
+    })
   }))

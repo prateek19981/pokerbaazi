@@ -1,1 +1,1 @@
-export * from './skill-score.tsx'
+export * from './skill-score'

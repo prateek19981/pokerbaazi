@@ -1,1 +1,1 @@
-export * from './skill-score-info-popup.tsx'
+export * from './skill-score-info-popup'

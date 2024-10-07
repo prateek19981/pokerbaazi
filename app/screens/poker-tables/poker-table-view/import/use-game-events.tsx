@@ -1636,7 +1636,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const tableTheme = isFinalTable ? gameState?.finalTableThemeId : tableThemeId || 0
 
         let deskTheme = `tourneyDesk${tableTheme}`
-        let backgroundTheme = `tourneyDesk${tableTheme}`
+        let backgroundTheme = `tourneyBackground${tableTheme}`
 
         if (deskType && backgroundType) {
           deskTheme = deskType

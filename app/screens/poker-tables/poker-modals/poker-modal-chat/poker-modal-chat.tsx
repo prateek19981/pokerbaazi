@@ -38,7 +38,7 @@ import {
   UserListModal
 } from './components'
 import { InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
-import { styles } from './poker-modal-chat.styles.ts'
+import { styles } from './poker-modal-chat.styles'
 
 const DeprecatedChat: FC = () => (
   <GenericErrorLottie
@@ -126,7 +126,7 @@ export const PokerModalChat = memo(
       await table?.c?.sendChatMessage(msg)
     }).current
 
-    const onClickChatPhrases = useRef(async (item: string) => {
+    const onClickChatPhrases = useRef((item: string) => {
       const replyInfo = chatActionComponentRef.current?.getReplyInfo()
       const sendData = {
         message: item,

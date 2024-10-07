@@ -1,10 +1,10 @@
-import React, { FunctionComponent, memo, useCallback, useMemo, useRef } from 'react'
+import React, { FC, JSX, memo, useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { SngListCompactItem, TourneyListItem } from '@components'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { GameVariants, LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -18,12 +18,13 @@ import { makeStyles } from './my-registered-tourney-list-compact.styles'
 
 interface MyRegisteredTourneyListCompactProps {
   showCustomScrollbar?: boolean
-  registeredTourneyList: any
+  registeredTourneyList: TourneyType[]
   isSng?: boolean
   lobbyType?: number
+  isNewListing: boolean
 }
 
-const EmptyListComponent = () => {
+const EmptyListComponent = (): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -34,10 +35,10 @@ const EmptyListComponent = () => {
         <View style={styles.ShimmerStyle} />
         <View style={styles.ShimmerStyle} />
       </View>
-      )
+    )
 }
 
-const SectionHeader = ({ onPress, title }) => {
+const SectionHeader = ({ onPress, title }): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -56,30 +57,19 @@ const SectionHeader = ({ onPress, title }) => {
   )
 }
 
-export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegisteredTourneyListCompactProps> = (props) => {
+export const MyRegisteredTourneyListCompactComponent: FC<MyRegisteredTourneyListCompactProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
 
-  const {
-    showCustomScrollbar = true,
-    registeredTourneyList,
-    isSng = false,
-    lobbyType = LOBBY_TYPE.TOURNEY
-  } = props
+  const { showCustomScrollbar = true, registeredTourneyList, isSng = false, lobbyType = LOBBY_TYPE.TOURNEY, isNewListing } = props
 
-  const clickEventName = useMemo(() => {
-    return isSng ? TRACK_EVENTS.MY_SNG_COMPACT_LIST_TOURNEY_CLICKED : TRACK_EVENTS.MY_TOURNEY_COMPACT_LIST_TOURNEY_CLICKED
-  }, [isSng])
+  const clickEventName = useMemo(() => isSng ? TRACK_EVENTS.MY_SNG_COMPACT_LIST_TOURNEY_CLICKED : TRACK_EVENTS.MY_TOURNEY_COMPACT_LIST_TOURNEY_CLICKED, [isSng])
 
-  const viewAllClickEventName = useMemo(() => {
-    return isSng ? TRACK_EVENTS.MY_SNG_COMPACT_LIST_VIEW_ALL_CLICKED : TRACK_EVENTS.MY_TOURNEY_COMPACT_LIST_VIEW_ALL_CLICKED
-  }, [isSng])
+  const viewAllClickEventName = useMemo(() => isSng ? TRACK_EVENTS.MY_SNG_COMPACT_LIST_VIEW_ALL_CLICKED : TRACK_EVENTS.MY_TOURNEY_COMPACT_LIST_VIEW_ALL_CLICKED, [isSng])
 
-  const title = useMemo(() => {
-    return isSng ? 'My Sit & Go`s' : 'My Tournaments'
-  }, [isSng])
+  const title = useMemo(() => isSng ? 'My Sit & Go`s' : 'My Tournaments', [isSng])
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
     trackCustomEventFirebase(clickEventName, store.AuthStore,
@@ -98,7 +88,7 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
         isWinTheButtonTournament: tourney.winTheButtons,
         lobbyId: LOBBY_TYPE.TOURNEY,
         gameType: GameVariants[tourney.gameId]
-      },
+      }
     )
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
@@ -110,7 +100,12 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
         tourneyName: tourney.tourneyName,
         tourneyShortName: tourney.tourneyShortName,
         lobbyId: LOBBY_TYPE.TOURNEY,
-      },
+        lobbyName: tourney.lobbyName,
+        buyIn: tourney.buyIn,
+        tourneyCoinType: 1,
+        listType: GAME_LIST_TYPE.TOURNAMENT,
+        isNGE: tourney.isNGE
+      }
     })
   }).current
 
@@ -118,7 +113,7 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
     if (isSng) {
       return <SngListCompactItem tourney={item} onPress={onTourneyPress} isMyTourney={true} />
     } else {
-      return <TourneyListItem tourney={item} onPress={onTourneyPress} style={styles.TourneyStyle} />
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} style={styles.TourneyStyle} isNewListing={isNewListing} />
     }
   }, [])
 

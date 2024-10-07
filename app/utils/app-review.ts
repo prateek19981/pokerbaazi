@@ -31,15 +31,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LaterTextStyle: {
-    color: colors.palette.blue04,
-  } as TextStyle,
+    color: colors.palette.blue04
+  } as TextStyle
 })
-
-interface AppReviewDataInterface {
-  lastRequestedTimestamp: number
-  requestedCount: number
-  lastReviewAction: REVIEW_ACTION
-}
 
 enum REVIEW_ACTION {
   YES = 'Yes',
@@ -48,23 +42,29 @@ enum REVIEW_ACTION {
   SKIP_FEEDBACK = 'Skip'
 }
 
+interface AppReviewDataInterface {
+  lastRequestedTimestamp: number
+  requestedCount: number
+  lastReviewAction: REVIEW_ACTION
+}
+
 const BottomSheetID = 'APP_REVIEW_GIVE_FEEDBACK'
 
-const onReviewAction = async (reviewSelected: REVIEW_ACTION) => {
+const onReviewAction = (reviewSelected: REVIEW_ACTION): void => {
   trackEventCleverTap(TRACK_EVENTS.APP_STORE_REVIEW_SELECTED, StoreRef.store?.AuthStore, {
     selection: reviewSelected,
-    eventInitiationModule,
+    eventInitiationModule
   })
   const appReviewData: AppReviewDataInterface = {
     lastRequestedTimestamp: Date.now(),
-    requestedCount: Number(StoreRef.store?.AppStateStore.userFirestoreData?.appReviewData?.requestedCount || 0) + 1,
+    requestedCount: Number(StoreRef.store?.AppStateStore.fsUserData?.appReviewData?.requestedCount || 0) + 1,
     lastReviewAction: reviewSelected
   }
   Logger.log('updating new firestore data', appReviewData)
-  await StoreRef.store?.AppStateStore.updateUserFireStoreData({ appReviewData })
+  StoreRef.store?.AppStateStore.updateUserFireStoreData({ appReviewData })
 }
 
-const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
+const shouldRequestReview = (reviewModule: APP_REVIEW_MODULES): boolean => {
   const appReviewConfig = StoreRef.store?.AppStaticConfigStore?.appReviewConfig
   const isForced = appReviewConfig?.forcedModules?.includes(reviewModule)
   Logger.log({ appReviewConfig, isForced })
@@ -73,12 +73,12 @@ const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
     return false
   }
 
-  const userFirestoreData = StoreRef.store?.AppStateStore.userFirestoreData
-  Logger.log('shouldRequestReview', { userFirestoreData })
-  const appReviewData: AppReviewDataInterface = userFirestoreData?.appReviewData || {
+  const fsUserData = StoreRef.store?.AppStateStore.fsUserData
+  Logger.log('shouldRequestReview', { fsUserData })
+  const appReviewData: AppReviewDataInterface = fsUserData?.appReviewData || {
     lastRequestedTimestamp: 0,
     requestedCount: 0,
-    lastReviewAction: REVIEW_ACTION.NO,
+    lastReviewAction: REVIEW_ACTION.NO
   }
 
   const currentTimeStamp = Date.now()
@@ -105,7 +105,7 @@ const shouldRequestReview = async (reviewModule: APP_REVIEW_MODULES) => {
   return currentTimeStamp > futureTimestamp
 }
 
-const openReviewDialog = async () => {
+const openReviewDialog = async (): Promise<void> => {
   onReviewAction(REVIEW_ACTION.YES)
   if (await StoreReview.hasAction()) {
     const isAvailable = await StoreReview.isAvailableAsync()
@@ -116,23 +116,23 @@ const openReviewDialog = async () => {
   }
 }
 
-const onGiveFeedbackPress = () => {
-  trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store.AuthStore, {
+const onGiveFeedbackPress = (): void => {
+  trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store?.AuthStore, {
     selection: REVIEW_ACTION.GIVE_FEEDBACK,
-    eventInitiationModule,
+    eventInitiationModule
   })
   Linking.openURL('mailto:' + config.SUPPORT_CONFIG.EMAIL_ID)
 }
 
-const onLaterPress = () => {
-  trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store.AuthStore, {
+const onLaterPress = (): void => {
+  trackEventCleverTap(TRACK_EVENTS.APP_STORE_GIVE_FEEDBACK_SELECTED, StoreRef.store?.AuthStore, {
     selection: REVIEW_ACTION.SKIP_FEEDBACK,
-    eventInitiationModule,
+    eventInitiationModule
   })
-  StoreRef.store.ToasterStore.removeBottomSheetDialog(BottomSheetID)
+  StoreRef.store?.ToasterStore.removeBottomSheetDialog(BottomSheetID)
 }
 
-const onNegativeReview = () => {
+const onNegativeReview = (): void => {
   onReviewAction(REVIEW_ACTION.NO)
   const footerButtons: ToasterFooterButtonsInterface[] = [
     { text: REVIEW_ACTION.SKIP_FEEDBACK, buttonStyle: styles.LaterStyle, textStyle: styles.LaterTextStyle, onPress: onLaterPress },
@@ -141,26 +141,26 @@ const onNegativeReview = () => {
 
   const data: BottomSheetDialogProps = {
     id: BottomSheetID,
-    header: translate(`commonMessages.appReviewNegativeFeedbackHeader`),
-    message: translate(`commonMessages.appReviewNegativeFeedbackMessage`),
+    header: translate('commonMessages.appReviewNegativeFeedbackHeader'),
+    message: translate('commonMessages.appReviewNegativeFeedbackMessage'),
     imageSource: null,
     children: null,
     enableDynamicSizing: true,
     footerButtons
   }
-  StoreRef.store.ToasterStore.showBottomSheetDialog(data, { translate: false })
+  StoreRef.store?.ToasterStore.showBottomSheetDialog(data, { translate: false })
 }
 
-const reviewApp = async (reviewModule: APP_REVIEW_MODULES) => {
+const reviewApp = (reviewModule: APP_REVIEW_MODULES): void => {
   eventInitiationModule = reviewModule
-  if (Device.isIOS && await shouldRequestReview(reviewModule)) {
+  if (Device.isIOS && shouldRequestReview(reviewModule)) {
     Logger.log('Date is valid for review and review is enabled for user')
     Alert.alert(
-      translate(`commonMessages.appReviewHeader`),
-      translate(`commonMessages.appReviewMessage`),
+      translate('commonMessages.appReviewHeader'),
+      translate('commonMessages.appReviewMessage'),
       [
         { text: REVIEW_ACTION.NO, onPress: onNegativeReview, style: 'destructive' },
-        { text: REVIEW_ACTION.YES, onPress: openReviewDialog },
+        { text: REVIEW_ACTION.YES, onPress: openReviewDialog }
       ]
     )
   } else {
@@ -169,5 +169,5 @@ const reviewApp = async (reviewModule: APP_REVIEW_MODULES) => {
 }
 
 export const AppReview = {
-  reviewApp,
+  reviewApp
 }

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
-import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config.ts'
-import { CHIP_SIZE } from '../../../block-bank-chips/block-bank-chips.style.ts'
+import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
+import { CHIP_SIZE } from '../../../block-bank-chips/block-bank-chips.style'
 
 export const styles = StyleSheet.create({
   ReturnChip: {

@@ -1,7 +1,7 @@
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { MODAL_WIDTH } from '../../../constants.ts'
+import { MODAL_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
   HeaderStyle: {
@@ -20,14 +20,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderStyleAndroid: {
-    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
   } as ViewStyle,
 
   BlurView: {
     position: 'absolute',
     width: MODAL_WIDTH,
     paddingTop: Device.statusBarHeight,
-    height: 40 + Device.statusBarHeight,
+    height: 40 + Device.statusBarHeight
   } as ViewStyle,
 
   TipContainer: {
@@ -39,16 +39,16 @@ export const styles = StyleSheet.create({
 
   TipImage: {
     width: 30,
-    height: 30,
+    height: 30
   },
 
   TipTextStyle: {
     flex: 1,
     color: colors.palette.white,
-    fontSize: 11,
+    fontSize: 11
   } as TextStyle,
 
   ChatActionIcon: {
 
-  } as ViewStyle,
+  } as ViewStyle
 })

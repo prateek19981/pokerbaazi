@@ -1,5 +1,6 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { FC, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { TextInput, View } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 
 import { CustomTextInput, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
@@ -9,27 +10,29 @@ import FilterSearchIcon from '../assets/lobby-filter-search-icon.svg'
 import { makeStyles } from './filter-search-input.styles'
 
 interface FilterSearchInputProps {
-  onSearchFilter: any
+  onSearchFilter: (value: string) => void
   placeholder?: string
   eventOnSearchTap?: () => boolean
 }
 
-const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
+const FilterSearchInputComponent: FC<FilterSearchInputProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const { onSearchFilter, placeholder = '', eventOnSearchTap  } = props
 
   const searchQueryRef = useRef<TextInput>(null)
   const [clearButtonVisible, setClearButtonVisible] = useState(false)
 
-  const handleSearchTextChange = useRef((text: string) => {
-    setClearButtonVisible(!!text)
-    onSearchFilter(text.trim())
-  }).current
+  const handleSearchTextChange = useCallback((text: string) => {
+    if (isFocused) {
+      setClearButtonVisible(!!text)
+      onSearchFilter(text.trim())
+    }
+  }, [isFocused])
 
   const handleClearSearchButton = useRef(() => {
-    // Keyboard.dismiss()
     setClearButtonVisible(false)
     searchQueryRef.current?.clear()
     onSearchFilter('')
@@ -37,7 +40,7 @@ const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
 
   useEffect(() => {
     handleClearSearchButton()
-  }, [])
+  }, [isFocused])
 
   return (
     <View onStartShouldSetResponderCapture={eventOnSearchTap} style={styles.SearchInputContainer }>
@@ -57,10 +60,10 @@ const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
       </View>
       {clearButtonVisible
         ? (
-            <CustomTouchableOpacity hitSlop={styles.ClearSearchContainerHitSlop} style={styles.ClearSearchContainer} onPress={handleClearSearchButton}>
-              <Icon name={'header-cross-filled'} size={18} color={isDark ? colors.palette.greyB0B : colors.palette.gray} />
-            </CustomTouchableOpacity>
-          )
+          <CustomTouchableOpacity hitSlop={styles.ClearSearchContainerHitSlop} style={styles.ClearSearchContainer} onPress={handleClearSearchButton}>
+            <Icon name={'header-cross-filled'} size={18} color={isDark ? colors.palette.greyB0B : colors.palette.gray} />
+          </CustomTouchableOpacity>
+        )
         : null
       }
     </View>

@@ -3,7 +3,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
-import { CONTAINER_TOTAL_HEIGHT as CHAT_ACTION_HEIGHT } from '../chat-action-component/chat-action-component.styles.ts'
+import { CONTAINER_TOTAL_HEIGHT as CHAT_ACTION_HEIGHT } from '../chat-action-component/chat-action-component.styles'
 
 export const EXPAND_BUTTON_WIDTH = 46
 export const EXPAND_BUTTON_HEIGHT = 40
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: Device.screenHeight,
     position: 'absolute',
-    bottom: CHAT_ACTION_HEIGHT,
+    bottom: CHAT_ACTION_HEIGHT
   } as ViewStyle,
 
   Container: {
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     bottom: CHAT_ACTION_HEIGHT,
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
-    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
   } as ViewStyle,
 
   ExpandButton: {
@@ -40,24 +40,24 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
-    zIndex: 99,
+    zIndex: 99
   } as ViewStyle,
 
   ExpandIcon: {
-    color: colors.palette.white,
+    color: colors.palette.white
   } as ViewStyle,
 
   ListContainer: {
-    marginTop: 20,
+    marginTop: 20
   } as ViewStyle,
 
   ListContentContainer: {
     paddingHorizontal: 6,
-    paddingBottom: 10,
+    paddingBottom: 10
   } as ViewStyle,
 
   ChatItemContainerParent: {
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   ChatItemContainer: {
@@ -67,16 +67,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.sideDrawerBackgroundColorV2,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    marginHorizontal: 4,
+    marginHorizontal: 4
   } as ViewStyle,
 
   ChatItemVertical: {
-    marginVertical: 8,
+    marginVertical: 8
   } as ViewStyle,
 
   ChatItemText: {
     color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

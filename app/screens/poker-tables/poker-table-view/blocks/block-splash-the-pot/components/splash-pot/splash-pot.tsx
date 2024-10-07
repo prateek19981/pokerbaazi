@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { withAnchorPointWorklet } from '@baazi-games/rn-utils-anchor-point'
-import { Point as AnchorPoint, Size as AnchorPointSize } from '@baazi-games/rn-utils-anchor-point/src/anchor-point.props.ts'
+import { Point as AnchorPoint, Size as AnchorPointSize } from '@baazi-games/rn-utils-anchor-point/src/anchor-point.props'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CustomFastText, ReanimatedCustomImage } from '@components'
 import { addCommasToNumber } from '@utils'
@@ -10,7 +10,7 @@ import Reanimated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, wit
 import { PlayerPoints } from '../../../../import/use-game-points'
 import { getPointCoordinates } from '../../../../import/use-game-points-native'
 import { TimelineConstants } from '../../block-splash-the-pot'
-import { ISplashData } from '../splash-animation/splash-animation.props.ts'
+import { ISplashData } from '../splash-animation/splash-animation.props'
 import { SPLASH_POT_HEIGHT_OFFSET } from '../splash-the-pot-animation-lottie/splash-the-pot-animation-lottie'
 import { IMAGE_RATIO, IMAGE_SIZE, styles } from './splash-pot.styles'
 
@@ -45,7 +45,7 @@ const SplashPotComponent: React.FunctionComponent<SplashPotProps> = (props) => {
     coordinates.value = {
       type: 'moving',
       pointX: coords.translateX,
-      pointY: coords.translateY - SPLASH_POT_HEIGHT_OFFSET,
+      pointY: coords.translateY - SPLASH_POT_HEIGHT_OFFSET
     }
 
     move.value = withTiming(1, { duration: TimelineConstants.ThrowTravel }, () => {
@@ -70,8 +70,8 @@ const SplashPotComponent: React.FunctionComponent<SplashPotProps> = (props) => {
       opacity: 1 - move.value,
       transform: [
         { translateX },
-        { translateY },
-      ],
+        { translateY }
+      ]
     }
 
   }, [])
@@ -80,7 +80,7 @@ const SplashPotComponent: React.FunctionComponent<SplashPotProps> = (props) => {
     const scale = interpolate(move.value, [0, 0.5, 1], [1, 1.7, 0])
     return {
       transform: [
-        { scale: scale },
+        { scale: scale }
       ]
     }
   })

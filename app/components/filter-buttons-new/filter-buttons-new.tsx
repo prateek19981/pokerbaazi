@@ -1,17 +1,17 @@
 import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
 import { ImageStyle, ScrollView, View } from 'react-native'
-import { observer } from "mobx-react-lite"
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { useTheme } from "@theme"
-import { useStores } from "@models"
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { AppHaptics, trackCustomEventFirebase } from '@utils'
-import { buyInDropDownFilters, LOBBY_TYPE } from "@constants"
+import { buyInDropDownFilters, LOBBY_TYPE } from '@constants'
 
-import { FilterButton } from "./filter-button.nonanimated"
+import { FilterButton } from './filter-button.nonanimated'
 import { DropdownButton } from './dropdown-button'
 
-import { makeStyles } from "./filter-buttons-new.styles"
+import { makeStyles } from './filter-buttons-new.styles'
 
 interface FilterType {
   key?: string
@@ -20,20 +20,21 @@ interface FilterType {
   title?: string
   icon?: string
   iconStyle?: ImageStyle
+  label?: string
 }
 
 export interface FilterButtonsProps {
-  filters?: FilterType[]
+  filters: FilterType[]
   filterDetails: any
   onViewAllFiltersPress?: () => void | null
   eventName?: string
   mainFilterTitle?: string
   showViewAll?: boolean
-  isSng?: boolean
+  lobbyType?: LOBBY_TYPE
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, showViewAll = true, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter', isSng = false } = props
+  const { filterDetails, showViewAll = true, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter', lobbyType = LOBBY_TYPE.TOURNEY } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -41,13 +42,14 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const navigation = useNavigation()
+  const isFocused = useIsFocused()
 
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<any>({}).current
 
   const filterValues = useMemo(() => filters
     .map((filter: FilterType) => ({ ...filter, value: !!filterDetails[filter.key] }))
-    .sort((a:FilterType, b:FilterType) => {
+    .sort((a: FilterType, b: FilterType) => {
       if (filterDetails[a.key] && !filterDetails[b.key]) {
         return -1
       }
@@ -55,7 +57,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         return 1
       }
       return a.order - b.order
-    }), [])
+    }), [isFocused])
 
   const filterOrder = useMemo(() => filterValues.map((filter) => filter.order).join(''), [filterValues])
 
@@ -68,12 +70,12 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     if (filterKey === 'categoryMyTourneys') {
-      navigation.navigate('HomeTourneyRegistered', { lobbyType: LOBBY_TYPE.TOURNEY, uri: '' })
+      navigation.navigate('HomeTourneyRegistered', { lobbyType })
       return
     }
 
     if (filterKey === 'categoryFinished') {
-      navigation.navigate('HomeTourneyFinished')
+      navigation.navigate('HomeTourneyFinished', { lobbyType })
       return
     }
 
@@ -82,64 +84,62 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     if (eventName) {
       trackCustomEventFirebase(eventName, store.AuthStore, { filterName: filterKey, filterValue: !value })
     }
-
     await childButtonsRef[filterKey]?.toggleFilter(newValue ? 1 : 0)
     filterDetails.applyFilter({ [filterKey]: newValue })
   }
 
-  const FilterButtons = useMemo(() => {
-    return (
-      <ScrollView
-        showsHorizontalScrollIndicator={false}
-        overScrollMode={'always'}
-        horizontal={true}
-        contentContainerStyle={styles.FilterButtonsScroll}
-      >
-        { filterValues.map((filter, index) => {
-          if (filter.key === 'buyIn')
-            return (
-              <DropdownButton
-                key={'button-' + index}
-                index={index}
-                displayTitle={filter.title}
-                dropDownData={buyInDropDownFilters}
-                icon={filter.icon}
-                iconStyle={filter.iconStyle}
-                filterDetails={filterDetails}
-              />
-            )
-          if (filter.enabled) {
-            return (
-              <FilterButton
-                ref={(ref) => { childButtonsRef[filter.key] = ref }}
-                key={filter.key}
-                filterKey={filter.key}
-                title={filter.title}
-                onPress={onPressButtonFilter}
-                iconPosition={'right'}
-                icon={filter.icon}
-                iconStyle={filter.iconStyle}
-              />
-            )
-          }
-          return null
-        }) }
-      </ScrollView>
-    )
-  }, [filterValues, filters, filterOrder])
+  const FilterButtons = useMemo(() => (
+    <ScrollView
+      showsHorizontalScrollIndicator={false}
+      overScrollMode={'always'}
+      horizontal={true}
+      contentContainerStyle={styles.FilterButtonsScroll}
+    >
+      { filterValues.map((filter, index) => {
+        if (filter.key === 'buyIn')
+          return (
+            <DropdownButton
+              key={'button-' + index}
+              index={index}
+              displayTitle={filter.title}
+              dropDownData={buyInDropDownFilters}
+              icon={filter.icon}
+              iconStyle={filter.iconStyle}
+              filterDetails={filterDetails}
+            />
+          )
+        if (filter.enabled) {
+          return (
+            <FilterButton
+              ref={(ref) => { childButtonsRef[filter.key] = ref }}
+              key={filter.key}
+              filterKey={filter.key}
+              title={filter.title}
+              onPress={onPressButtonFilter}
+              iconPosition={'right'}
+              icon={filter.icon}
+              iconStyle={filter.iconStyle}
+              label={filter.label}
+            />
+          )
+        }
+        return null
+      }) }
+    </ScrollView>
+  ), [filterValues, filters, filterOrder, isFocused])
 
   return (
     <View testID='games-lobby-filter' style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
       {showViewAll
         ? <FilterButton
-            ref={mainButtonRef}
-            key={'button-filter'}
-            title={mainFilterTitle}
-            filterKey={'view-all'}
-            onPress={onViewAllFiltersPress}
-            totalFilterCount={totalFilterCount}
-            iconPosition={'left'}
-          />
+          ref={mainButtonRef}
+          key={'button-filter'}
+          title={mainFilterTitle}
+          filterKey={'view-all'}
+          onPress={onViewAllFiltersPress}
+          totalFilterCount={totalFilterCount}
+          iconPosition={'left'}
+        />
         : null
       }
       {FilterButtons}

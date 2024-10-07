@@ -1,15 +1,15 @@
-import { TOURNEY_LISTING_STATUS } from '@constants'
+type TourneyStatusType = 'ANNOUNCED' | 'REGISTERING' | 'SEATING' | 'STARTED' | 'FINISHED' | 'CANCELLED' | 'LATE_REG' | 'REGISTERED' | 'HIGHLIGHTS' | number
 
-interface TourneyType {
+type TourneyType = {
   tourneyId: number
   gameId: number
   tourneyName: string
-  status: TOURNEY_LISTING_STATUS
+  status: TourneyStatusType
   featured: boolean
   winAmount: number
   playerCount: number
   buyIn: number
-  startTime: string
+  startTime: number
   showNps: boolean
   isMultiDay: boolean
   multiDayType: number
@@ -38,4 +38,9 @@ interface TourneyType {
   lobbyId: number
   listType?: string
   isNGE?: boolean
+  isRebuy?: boolean
+  isAddon?: boolean
+  lobbyName?: string
+  type?: number[]
+  tabs?: number[]
 }

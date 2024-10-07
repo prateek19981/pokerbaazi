@@ -15,9 +15,9 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
-import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details.ts'
+import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
 
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { ListLoader } from '../loader/loader'

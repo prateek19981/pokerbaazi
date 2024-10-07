@@ -1,6 +1,6 @@
 import cardType from 'credit-card-type'
 import { PaymentMethodSections } from '@constants'
-import { RNShare } from './index.ts'
+import { RNShare } from './index'
 import RNFileSystem from 'react-native-fs'
 import { Device } from '@baazi-games/rn-utils-device'
 import { SVGS } from '@assets'

@@ -8,14 +8,14 @@ export const formatFilterValues = [
   { key: 'formatTimeBomb', title: 'Time Bomb' },
   { key: 'formatMultiFlight', title: 'Multi-Flight' },
   { key: 'formatKnockOut', title: 'Knockout' },
-  { key: 'formatWinTheButtons', title: 'Win The Button' },
+  { key: 'formatWinTheButtons', title: 'Win The Button' }
 ]
 export const categoryFilterValues = [
   { key: 'categoryFeatured', title: 'Featured' },
   { key: 'categoryUpcoming', title: 'Upcoming' },
   { key: 'categoryHideSatellites', title: 'Hide Satellites' },
-  { key: 'categoryStarted', title: 'Started' },
-  { key: 'categoryFinished', title: 'Finished' },
+  { key: 'categoryStarted', title: 'Started' }
+  // { key: 'categoryFinished', title: 'Finished', }
 ]
 
 export const gameTypeFilterValues = [
@@ -28,12 +28,12 @@ export const sortByValues = [
   { label: 'Time: Descending', value: SortByEnum.TIME_DESCENDING },
   { label: 'Buy-in: Low to High', value: SortByEnum.BUY_IN_LOW_TO_HIGH },
   { label: 'Buy-in: High to Low', value: SortByEnum.BUY_IN_HIGH_TO_LOW },
-  { label: 'Prize: High to Low', value: SortByEnum.PRIZE_HIGH_TO_LOW },
+  { label: 'Prize: High to Low', value: SortByEnum.PRIZE_HIGH_TO_LOW }
 ]
 export const filterOptions = ['Sort By', 'Format', 'Game Type', 'Category', 'Buy In']
 
 export const buyInFilterValues = [
   { key: 'buyInLow', title: 'Low' },
   { key: 'buyInMid', title: 'Mid' },
-  { key: 'buyInHigh', title: 'High' },
+  { key: 'buyInHigh', title: 'High' }
 ]

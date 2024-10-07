@@ -7,7 +7,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef,
 import { Keyboard, View } from 'react-native'
 import { getChatOptionItemLayout } from '../../poker-modal-chat.props'
 import { CancelButton } from '../cancel-button/cancel-button'
-import { styles } from './user-list-modal.style.ts'
+import { styles } from './user-list-modal.style'
 
 export interface IUserListModalProps {
   onClickUserPress: (username: string) => void

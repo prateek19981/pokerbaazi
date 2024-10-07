@@ -42,6 +42,7 @@ const CustomTypes = {
 
   /* tourney types */
   TourneyType: 'readonly',
+  TourneyStatusType: 'readonly',
 
   /* personalised-targets types */
   PRIZE_TYPES: 'readonly',
