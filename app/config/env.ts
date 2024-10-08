@@ -9,7 +9,7 @@ export default {
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
-    randomizationFactor: 0,
+    randomizationFactor: 0
   },
   // Table socket
   TABLE_SOCKET_CONFIG: {
@@ -19,37 +19,37 @@ export default {
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
-    randomizationFactor: 0,
+    randomizationFactor: 0
   },
 
   SFS_CONNECTION_CONFIG: {
     timeout: 5000,
-    reconnectionAttempts: Infinity,
+    reconnectionAttempts: Infinity
   },
 
   // App update
   UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
 
-  UPDATE_VERSION_URL_RELEASE_ANDROID: 'https://mobile.pokerbaazi.com/sources/release-android-version.json',
-  UPDATE_VERSION_URL_RELEASE_IOS: 'https://mobile.pokerbaazi.com/sources/release-ios-version.json',
+  UPDATE_VERSION_URL_RELEASE_ANDROID: 'https://mobile.pokerbaazi.com/sources/release-android.json',
+  UPDATE_VERSION_URL_RELEASE_IOS: 'https://mobile.pokerbaazi.com/sources/release-ios.json',
   UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_PROD_ANDROID: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-android-version.json',
-  UPDATE_VERSION_URL_STAGING_PROD_IOS: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-ios-version.json',
+  UPDATE_VERSION_URL_STAGING_PROD_ANDROID: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-android.json',
+  UPDATE_VERSION_URL_STAGING_PROD_IOS: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-ios.json',
   UPDATE_APK_PROVIDER_STAGING_PROD: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_TEST_ANDROID: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-android-version.json',
-  UPDATE_VERSION_URL_STAGING_TEST_IOS: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-ios-version.json',
+  UPDATE_VERSION_URL_STAGING_TEST_ANDROID: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-android.json',
+  UPDATE_VERSION_URL_STAGING_TEST_IOS: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-ios.json',
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
   DEEP_LINKING_CONFIG: {
-    deepLinkItemStorageKey: 'DEEP_LINKING_ITEM',
+    deepLinkItemStorageKey: 'DEEP_LINKING_ITEM'
   },
 
   BIOMETRICS_CONFIG: {
     biometricsEnabledKey: 'BIOMETRICS_ENABLED',
     biometricsEnabled: 'ENABLED',
-    biometricsDisabled: 'DISABLED',
+    biometricsDisabled: 'DISABLED'
   },
 
   // ENABLE_QUEUE: false,
@@ -103,12 +103,12 @@ export default {
   POKERBAAZI_SCHOOL_PLAY_STORE: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school',
 
   SUPPORT_CONFIG: {
-    EMAIL_ID: 'playerrelations@pokerbaazi.com',
+    EMAIL_ID: 'playerrelations@pokerbaazi.com'
   },
 
   ENABLE_SHIMMER_PLACEHOLDER: true,
   PAYMENT_CONFIG: {
     EMAIL_ID: '__USERID__@mobile.com'
-  },
+  }
 
 }
