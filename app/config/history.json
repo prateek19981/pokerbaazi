@@ -1,10 +1,22 @@
 [
   {
+    "time": "2024-10-08T12:55:04.984Z",
+    "version": "4.74.0+release.soft",
+    "showUpdateNudge": false,
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.74.0.apk"
+  },
+  {
     "time": "2024-09-27T10:41:16.357Z",
     "version": "4.73.0+release.hard",
     "showUpdateNudge": false,
     "changes": [
-      "Performance improvements & bug fixes"
+      "Checkout enhanced “Game History” section from left hand side menu of the app to review your sessions and hands played",
+      "In case you face issue while playing OFP, now you can report it from game table’s hand history section",
+      "Improvements & bug fixes🦗"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.73.0.apk"
@@ -22,17 +34,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.57.0.apk"
-  },
-  {
-    "time": "2024-08-02T02:50:33.141Z",
-    "version": "4.53.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "RAF 2.0 - revamped referral program and easy referring process🤩",
-      "You and your friends earn together with no time restrictions🧑🏼‍🤝‍🧑🏻",
-      "Improvements & bug fixes🦗"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.53.0.apk"
   }
 ]
