@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, ScreenHeader, TourneyListItem } from '@components'
 import { config } from '@config'
-import { LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -64,7 +64,14 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
         serverId: tourney.serverId,
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
-        tourneyName: tourney.tourneyName
+        tourneyName: tourney.tourneyName,
+        tourneyShortName: tourney.tourneyShortName,
+        lobbyId: LOBBY_TYPE.TOURNEY,
+        lobbyName: tourney.lobbyName,
+        buyIn: tourney.buyIn,
+        tourneyCoinType: 1,
+        listType: GAME_LIST_TYPE.TOURNAMENT,
+        isNGE: tourney.isNGE
       }
     })
   }).current

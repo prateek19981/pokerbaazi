@@ -43,4 +43,5 @@ type TourneyType = {
   lobbyName?: string
   type?: number[]
   tabs?: number[]
+  roomName?: string
 }

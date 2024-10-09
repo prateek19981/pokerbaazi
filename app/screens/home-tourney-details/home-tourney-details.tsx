@@ -146,9 +146,6 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const getTourneyDetails = useRef(async () => {
     setFetchingData(true)
-    if (isNGE && !tourneyDetails.connected) {
-      await tourneyDetails.initializeConnector()
-    }
     await tourneyDetails.getTourneyDetails()
     setFetchingData(false)
   }).current
@@ -160,8 +157,8 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
           unsubscribeBalance.current = await store.AuthStore.getUserBalance()
         }
       }
-      userBalanceHandler()
-      !isNGE && getTourneyDetails()
+      !isNGE && userBalanceHandler()
+      getTourneyDetails()
       return (): void => {
         unsubscribeBalance.current?.()
       }
@@ -290,27 +287,29 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyStatus])
 
-  if (!isNGE) {
-    useEffect(() => {
-      if (tourney && store.isLobbyConnected) {
-        getTourneyDetails()
-      }
-    }, [tourney, store.isLobbyConnected])
-  } else {
-    useEffect(() => {
-      if (tourney) {
-        getTourneyDetails()
-      }
-    }, [tourney])
-  }
+  useEffect(() => {
+    if (tourney && store.isLobbyConnected && !isNGE) {
+      getTourneyDetails()
+    }
+  }, [tourney, store.isLobbyConnected])
 
   useEffect(() => () => {
     const HomeTourneysDetails = isNGE ? store.HomeTourneyDetailsV2 : store.HomeTourneysDetails
     HomeTourneysDetails.removeTourney(tourney, screenId)
   }, [])
 
-  const onTabPress = useRef(() => {
-    tourneyDetails.getTourneyDetails()
+  const onTabPress = useRef((tabName) => {
+    switch (tabName) {
+      case 'Entries':
+        tourneyDetails.getRankList()
+        break
+      case 'Tables':
+        tourneyDetails.getTableList()
+        break
+      default:
+        tourneyDetails.getTourneyDetails()
+        break
+    }
   }).current
 
   const onRevertPokerBreak = React.useCallback(() => {

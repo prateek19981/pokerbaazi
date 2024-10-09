@@ -167,8 +167,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified])
 
   useEffect(() => {
-    store.AppStateStore.graphQLListingEnabled && store.AuthStore.joinTourMainLobby()
-  }, [store.AppStateStore.graphQLListingEnabled])
+    store.AppStateStore.graphQLListingEnabled && store.AuthStore.userNickname && store.AuthStore.joinTourMainLobby()
+  }, [store.AppStateStore.graphQLListingEnabled, store.AuthStore.userNickname])
 
   useEffect(() => {
     if (isFocused) {

@@ -125,34 +125,30 @@ const tourneyDetailsHooks = (self) => ({
 
 const tourneyDetailsActions = (self) => ({
   initializeConnector: flow(function *() {
-    try {
-      self.address = self.serverUrl.split(';')[0]
-      Logger.info('TourneyDetailsV2:: initializeConnector - ', self.address)
-      if (connectorConfig.TOURNAMENT_SFS_SERVER.address === self.address) {
-        self.connector = yield self.rootStore.AuthStore.joinTourMainLobby()
-      } else {
-        self.connector = self.env.getSfsConnector(self.address)
-        self.rootStore.setNgeLobbyConnector(self.connector, self.address)
-        yield self.connector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
-      }
-      Logger.info('TourneyDetailsV2::initializeConnector - Tourney server connected', self.address)
+    self.address = self.serverUrl.split(';')[0]
+    Logger.info('TourneyDetailsV2:: initializeConnector - ', self.address)
+    if (connectorConfig.TOURNAMENT_SFS_SERVER.address === self.address) {
+      self.connector = yield self.rootStore.AuthStore.joinTourMainLobby()
+    } else {
+      self.connector = self.env.getSfsConnector(self.address)
+      self.rootStore.setNgeLobbyConnector(self.connector, self.address)
+      yield self.connector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, yield self.rootStore.AuthStore.getFirebaseIdToken())
+    }
+    Logger.info('TourneyDetailsV2::initializeConnector - Tourney server connected', self.address)
 
-      const roomId = self.roomName
-      const { success } = yield self.connector.joinRoomRequest(roomId)
-      Logger.info(`TourneyDetailsV2::initializeConnector - joined room success: ${success}`)
-      if (success) {
-        const uniquePlayerId = Date.now().toString()
-        self.room = roomManager.createRoom(uniquePlayerId, roomId, new RoomHandler()).roomHandler
-        self.uniquePlayerId = uniquePlayerId
-        if (!self.room.roomData) {
-          self.room.setRoomData(self.connector.sfs, self.connector.sfs.getRoomByName(roomId), self.address)
-        }
-        self.setSuccess(true)
-        self.setConnected(true)
-        self.room.attachEventHandler(self.handleLobbyEvent)
+    const roomId = self.roomName
+    const { success } = yield self.connector.joinRoomRequest(roomId)
+    Logger.info(`TourneyDetailsV2::initializeConnector - joined room success: ${success}`)
+    if (success) {
+      const uniquePlayerId = Date.now().toString()
+      self.room = roomManager.createRoom(uniquePlayerId, roomId, new RoomHandler()).roomHandler
+      self.uniquePlayerId = uniquePlayerId
+      if (!self.room.roomData) {
+        self.room.setRoomData(self.connector.sfs, self.connector.sfs.getRoomByName(roomId), self.address)
       }
-    } catch (e) {
-      Logger.error('TourneyDetailsV2::initializeConnector - error', e)
+      self.setSuccess(true)
+      self.setConnected(true)
+      self.room.attachEventHandler(self.handleLobbyEvent)
     }
   }),
 
@@ -239,9 +235,19 @@ const tourneyDetailsActions = (self) => ({
       self.setData({playerEntriesList: playerEntries, remainingPlayers: params.remainingPlayers, entrants: params.entrants})
     } else if (event === 'go-to-table') {
       if (params.table) {
-        const alreadyOpenTable = self.rootStore.PokerTables.openTables?.find(_table => _table.roomId === params.table.previousTableName)
-        if (alreadyOpenTable) {
-          alreadyOpenTable.tableShift(params.table)
+        const toShiftTable = self.rootStore.PokerTables.openTables?.find(_table => _table.roomId === params.table.previousTableName)
+        const alreadyOpenTable = self.rootStore.PokerTables.openTables?.find(_table => _table.roomId === params.table.roomId)
+        if (toShiftTable && alreadyOpenTable) {
+          RootNavigation.navigate('PokerTableMain', { openTableIds: [params.table], disableAnimation: false })
+          toShiftTable?.setTableExiting(true)
+          // Added setTimeout so that we navigate first and then exit the table
+          setTimeout(() => {
+            self.rootStore.PokerTables.exitTable(toShiftTable, true)
+          }, 60)
+        } else if (toShiftTable) {
+          toShiftTable.tableShift(params.table)
+        } else if (alreadyOpenTable) {
+          RootNavigation.navigate('PokerTableMain', { openTableIds: [params.table], disableAnimation: false })
         } else if (self.rootStore.PokerTables.openTables?.length < MAX_OPEN_TABLES) {
           params.table.tourneyInfo = {
             tourneyId: self.tourneyId,
@@ -255,7 +261,7 @@ const tourneyDetailsActions = (self) => ({
         } else {
           Alert.alert(
             translate('tableTourneyMessages.tournamentStarting'),
-            translate('tableTourneyMessages.couldNotStartTourney'),
+            translate('tableTourneyMessages.couldNotStartTourney')
           )
         }
 
@@ -266,21 +272,22 @@ const tourneyDetailsActions = (self) => ({
   getTourneyDetails: flow(function *() {
     Logger.info('TourneyDetailsV2::getTourneyDetails')
     try {
-      if (!self.connector?.connected) {
+      if (!self.connected || !self.connector?.connected) {
         yield self.initializeConnector()
       }
       return yield self.room?.tourneyDetails?.()
     } catch (e) {
+      self.setSuccess(false)
       Logger.error('TourneyDetailsV2::getTourneyDetails', e)
     }
   }),
 
   getRankList: flow(function *() {
     try {
-      if (!self.connector?.connected) {
+      if (!self.connected || !self.connector?.connected) {
         yield self.initializeConnector()
       }
-      return yield self.room?.rankList?.()
+      self.room?.rankList?.()
     } catch (e) {
       Logger.error('TourneyDetailsV2::getRankList', e)
     }
@@ -288,37 +295,42 @@ const tourneyDetailsActions = (self) => ({
 
   getTableList: flow(function *() {
     try {
-      if (!self.connector?.connected) {
+      if (!self.connected || !self.connector?.connected) {
         yield self.initializeConnector()
       }
-      return yield self.room?.tableList?.()
+      self.room?.tableList?.()
     } catch (e) {
       Logger.error('TourneyDetailsV2::getTableList', e)
     }
   }),
 
   setTourneyRegistration: flow(function *(action: REGISTER_ACTION, gameType?: GAME_ID, username?: string) {
-    let method = TOURNEY_REG_TYPE.CASH
-    if (self.ticketAvailable && self.isEntryTicket) {
-      method = TOURNEY_REG_TYPE.TICKET
+    try {
+      let method = TOURNEY_REG_TYPE.CASH
+      if (self.ticketAvailable && self.isEntryTicket) {
+        method = TOURNEY_REG_TYPE.TICKET
+      }
+      if (!self.connected || !self.connector?.connected) {
+        yield self.initializeConnector()
+      }
+      const toRegister = action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(self.tourneyStatus)
+      const response = yield self.room.registerTourney(self.roomName, method, toRegister, self.tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG, self.isReEntry)
+      yield self.getTourneyDetails()
+      return response
+    } catch (e) {
+      Logger.error('TourneyDetailsV2::setTourneyRegistration', e)
     }
-    if (!self.connector?.connected) {
-      yield self.initializeConnector()
-    }
-    const toRegister = action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(self.tourneyStatus)
-    const response = yield self.room.registerTourney(self.roomName, method, toRegister, self.tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG, self.isReEntry)
-    if (response?.success) {
-      self.setRegStatus(response.message)
-    }
-    return response
-
   }),
 
   joinMyTable: flow(function *() {
-    if (!self.connector?.connected) {
-      yield self.initializeConnector()
+    try {
+      if (!self.connected || !self.connector?.connected) {
+        yield self.initializeConnector()
+      }
+      self.room.joinMyTable(self.roomName)
+    } catch (e) {
+      Logger.error('TourneyDetailsV2::joinMyTable', e)
     }
-    self.room.joinMyTable(self.roomName)
   }),
 
   observeTable: (tableId?: string) => {
@@ -353,8 +365,8 @@ const tourneyDetailsActions = (self) => ({
 
     try {
       yield self.getTourneyDetails()
-      yield self.getRankList()
-      yield self.getTableList()
+      self.getRankList()
+      self.getTableList()
     } catch (err) {
       Logger.error(`TourneyDetailsV2::getTableMiniTourneyDetails: error - ${err}`, err)
     }

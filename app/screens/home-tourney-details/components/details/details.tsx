@@ -159,7 +159,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   let timeTitleValue = ''
   if (lateRegAvailable) {
     timeTitleValue = `${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
-    if ([0, 1].includes(tourneyStatus) || (tourneyStatus === 9 && status === 1)) {
+    if ([0, 1, 2].includes(tourneyStatus) || (tourneyStatus === 9 && status === 1)) {
       timeTitle = 'Late registration available for '
     } else {
       timeTitle = 'Late reg ending in '

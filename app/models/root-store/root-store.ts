@@ -358,7 +358,7 @@ const rootAppStateActions = (self: any) => ({
             Object.keys(data).forEach(serverAddress => {
               data[serverAddress].forEach(lobbyName => {
                 const newTourneyLobby = self.HomeTourneyDetailsV2.createTourney('Home', {serverUrl: serverAddress, lobbyName })
-                if (!newTourneyLobby.connected) {
+                if (!newTourneyLobby.connected  || !newTourneyLobby.connector?.connected) {
                   newTourneyLobby.initializeConnector()
                 }
               })

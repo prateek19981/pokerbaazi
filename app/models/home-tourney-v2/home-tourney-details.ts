@@ -44,14 +44,15 @@ export const HomeTourneyDetailsV2Model = types
       }
     },
     removeTourney: (oldTourney: TourneyType, screenId: string) => {
-      Logger.info('HomeTourneyDetailsV2Model:: removeTourney', oldTourney.serverUrl, oldTourney.roomName, screenId)
-      const tourney = self.tourneys.find((tourney) => tourney.roomName === oldTourney.roomName && tourney.serverUrl === oldTourney.serverUrl)
+      const newServerUrl = oldTourney.serverUrl?.split(';')[0]
+      Logger.info('HomeTourneyDetailsV2Model:: removeTourney', newServerUrl, oldTourney.lobbyName, screenId)
+      const tourney = self.tourneys.find((tourney) => tourney.roomName === oldTourney.lobbyName && tourney.serverUrl === newServerUrl)
       if (tourney && !tourney.isUserRegistered) {
         tourney.screenIds.remove(screenId)
         if (!tourney.screenIds.length) {
           detach(tourney)
-          self.tourneys = self.tourneys.filter((tourney) => tourney.roomName !== oldTourney.roomName)
-          Logger.info('HomeTourneyDetailsV2Model:: removeTourney from list', oldTourney.serverUrl, oldTourney.roomName, screenId)
+          self.tourneys = self.tourneys.filter((tourney) => tourney.roomName !== oldTourney.lobbyName)
+          Logger.info('HomeTourneyDetailsV2Model:: removeTourney from list', newServerUrl, oldTourney.lobbyName, screenId)
         }
       }
     },
