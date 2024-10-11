@@ -190,6 +190,9 @@ export const AllScreens = [
   'TournamentWinnersAllEvents',
   'TournamentWinnersFinalTable',
 
+  // GOAT Winners
+  'GoatWinners',
+
   // PokerSchool Screens
   'PokerSchoolChapter',
   'PokerSchoolCourses',
@@ -330,6 +333,10 @@ const getScreenResource = (key: ScreenType) => {
 
     case 'TournamentWinnersFinalTable':
       return require('./tournament-winners-final-table/tournament-winners-final-table').TournamentWinnersFinalTable
+
+    // GOAT Winners
+    case 'GoatWinners':
+      return require('./goat-winners/goat-winners').GoatWinners
 
     // PokerSchool Screens
     case 'PokerSchoolChapter':

@@ -1,7 +1,15 @@
 import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { CleverTap, ErrorHandler, Firestore, FirestoreGlobalAppConfigType, FirestoreTournamentConfigType, FirestoreUserDataType, Logger } from '@services'
+import {
+  CleverTap,
+  ErrorHandler,
+  Firestore,
+  FirestoreGlobalAppConfigType,
+  FirestoreTournamentConfigType,
+  FirestoreUserDataType,
+  Logger
+} from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
@@ -14,7 +22,6 @@ export enum AppLanguage {
 }
 
 type AppStatePropsType = ModelProperties & {
-
   // Props
   appSessionCount: number
   lastSessionTimeStamp: number
@@ -36,13 +43,14 @@ type AppStatePropsType = ModelProperties & {
   isOFPCardTrackerTipVisible: boolean
   winnerModalSeenDate: string
   winnerModalSeenCount: number
+  goatWinnerModalSeenDate: string
+  goatWinnerModalSeenCount: number
 
   // App configs
   fsTournamentConfig: FirestoreTournamentConfigType
 }
 
 type AppStateVolatileType = {
-
   // Volatile
   isGameAuthNetworkError: boolean
   isSplashVisible: boolean
@@ -156,6 +164,8 @@ type AppStateActionsType = ModelActions & {
   setCompletedTxnNudgeModalData: (value: ObjectType[]) => void
   setWinnerModalSeenCount: (value: number) => void
   setWinnerModalSeenDate: (value: string) => void
+  setGoatWinnerModalSeenCount: (value: number) => void
+  setGoatWinnerModalSeenDate: (value: string) => void
   clearLeaderboardWinnings: () => void
   setLinkingHandled: (value: boolean) => void
   clearAppStateData: () => void
@@ -164,7 +174,6 @@ type AppStateActionsType = ModelActions & {
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
 
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
-
   setUserFireStoreData: (data: FirestoreUserDataType): void => {
     if (!self.fsUserData) {
       self.appSessionCount = data.appSessionCount || 0
@@ -174,7 +183,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType): void => {
-    Object.keys(data).forEach((key) => self[key] = data[key])
+    Object.keys(data).forEach((key) => (self[key] = data[key]))
   },
 
   fetchUserFireStoreData: (): (() => void) | null => Firestore.getUserData(self.setUserFireStoreData),
@@ -488,6 +497,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.winnerModalSeenDate = value
   },
 
+  setGoatWinnerModalSeenCount: (value: number): void => {
+    self.goatWinnerModalSeenCount = value
+  },
+
+  setGoatWinnerModalSeenDate: (value: string): void => {
+    self.goatWinnerModalSeenDate = value
+  },
+
   setLinkingHandled: (value: boolean): void => {
     self.linkingHandled = value
   },
@@ -505,7 +522,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   clearAppStateData: (): void => {
-
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
     self.lastPlayedVideoUrl = ''
@@ -528,6 +544,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     // States for Tournament Winners Modal
     self.winnerModalSeenDate = ''
     self.winnerModalSeenCount = 0
+    self.goatWinnerModalSeenDate = ''
+    self.goatWinnerModalSeenCount = 0
 
     self.fsUserData = null
     self.isGameAuthNetworkError = false
@@ -549,11 +567,9 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
   }
-
 })
 
 const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
-
   get isAppLanguageEnglish(): boolean {
     return self.appLanguage === AppLanguage.ENGLISH
   },
@@ -648,9 +664,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   },
 
   get graphQLNGEListingEnabled(): boolean {
-    return self.fsTournamentConfig?.graphQLNGEListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLNGEListingEnabled
+    return (
+      self.fsTournamentConfig?.graphQLNGEListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLNGEListingEnabled
+    )
   }
-
 })
 
 export const AppStateModel = types
@@ -681,6 +698,8 @@ export const AppStateModel = types
     // States for Tournament Winners Modal
     winnerModalSeenDate: '',
     winnerModalSeenCount: 0,
+    goatWinnerModalSeenDate: '',
+    goatWinnerModalSeenCount: 0,
     fsTournamentConfig: types.optional(types.frozen(), null)
   })
   .volatile(() => ({

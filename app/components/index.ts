@@ -181,4 +181,7 @@ export * from './cash-game-list-leaderboard-item'
 
 export * from './ipm-winner-popup-modal'
 
+// IPM Winner component
+export * from './goat-winner-popup-modal'
+
 export * from './shimmer'

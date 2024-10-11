@@ -1230,5 +1230,25 @@ export const images = {
   'image_profile_share': getSource(require('../../screens/tournament-winners/assets/ipm-share-icon.webp')),
   'image_final_table_screen_bg': getSource(require('../../screens/tournament-winners-final-table/assets/final-table-bg.webp')),
   'image_last_card_data': getSource(require('../../screens/tournament-winners/assets/last-card-data.webp')),
-  'image_ipm_no_internet': getSource(require('../../screens/tournament-winners/assets/something-went-wrong-ipm.webp'))
+  'image_ipm_no_internet': getSource(require('../../screens/tournament-winners/assets/something-went-wrong-ipm.webp')),
+
+  // GOAT Winners
+  'image_goat_header': getSource(require('../../screens/goat-winners/assets/bg-top.webp')),
+  'image_goat_main': getSource(require('../../screens/goat-winners/assets/bg-bottom.webp')),
+  'image_goat_card': getSource(require('../../screens/goat-winners/assets/card-bg.webp')),
+  'image_goat_amount_bg': getSource(require('../../screens/goat-winners/assets/divider.webp')),
+  'image_goat_gradient_divider': getSource(require('../../screens/goat-winners/assets/decorative-divider.webp')),
+  'image_goat_bg': getSource(require('../../screens/goat-winners/assets/goat-bg.webp')),
+  'image_goat_share': getSource(require('../../screens/goat-winners/assets/goat-share.webp')),
+  'image_goat_summary_bg': getSource(require('../../screens/goat-winners/assets/goat-summary-bg.webp')),
+  'image_goat_summary_header': getSource(require('../../screens/goat-winners/assets/goat-summary-header.webp')),
+  'image_goat_rank_one': getSource(require('../../screens/goat-winners/assets/goat-rank-one.webp')),
+  'image_goat_rank_two': getSource(require('../../screens/goat-winners/assets/goat-rank-two.webp')),
+  'image_goat_rank_three': getSource(require('../../screens/goat-winners/assets/goat-rank-three.webp')),
+  'image_goat_rank_four': getSource(require('../../screens/goat-winners/assets/goat-rank-four.webp')),
+  'image_goat_rank_five': getSource(require('../../screens/goat-winners/assets/goat-rank-five.webp')),
+  'image_goat_rank_six': getSource(require('../../screens/goat-winners/assets/goat-rank-six.webp')),
+  'image_goat_rank_seven': getSource(require('../../screens/goat-winners/assets/goat-rank-seven.webp')),
+  'image_goat_rank_eight': getSource(require('../../screens/goat-winners/assets/goat-rank-eight.webp')),
+  'image_goat_rank_summary': getSource(require('../../screens/goat-winners/assets/goat-summary.webp'))
 }

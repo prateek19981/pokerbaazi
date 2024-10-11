@@ -27,7 +27,7 @@ import {
   UsernameUpdateModal,
   VideoHome,
   ReferralRewardPopupModal,
-  IPMWinnerPopupModal
+  GoatWinnerPopupModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -192,9 +192,9 @@ const AppModals = observer(() => {
     <>
       {isBiometricVerified
         ? (
-          store.TournamentWinnersStore.showTournamentWinnersModal
+          store.TournamentWinnersStore.showGoatTournamentWinnersModal
             ? (
-              <IPMWinnerPopupModal />
+              <GoatWinnerPopupModal />
             )
             : (
               <>
@@ -650,7 +650,7 @@ export const LobbyStackNavigator = !Device.isFull
 
           <LobbyStack.Screen name="MoneyMaker" getComponent={() => getScreen('MoneyMaker')} options={styles.mainScreenConfig} />
 
-          {/*Tournament Winners*/}
+          {/*IPM Tournament Winners*/}
           <LobbyStack.Screen
             name="TournamentWinners"
             getComponent={() => getScreen('TournamentWinners')}
@@ -665,6 +665,13 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen
             name="TournamentWinnersAllEvents"
             getComponent={() => getScreen('TournamentWinnersAllEvents')}
+            options={styles.mainScreenConfig}
+          />
+
+          {/* GOAT Tournament Winners*/}
+          <LobbyStack.Screen
+            name="GoatWinners"
+            getComponent={() => getScreen('GoatWinners')}
             options={styles.mainScreenConfig}
           />
 

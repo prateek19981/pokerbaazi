@@ -198,6 +198,13 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>IPM Winners</CustomText>
             </CustomTouchableOpacity>
           )}
+
+          {Device.isFull && store.AppStaticConfigStore?.goatTournamentWinnersConfig?.enabled && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('GoatWinners')}>
+              <Icon name={'goat-winners'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>G.O.A.T. Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-raf'}

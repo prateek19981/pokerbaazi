@@ -77,6 +77,7 @@ import { tutorialConfig, tutorialUsersData } from './static-tutorial-events'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
 import { tournamentWinnersConfig } from './tournament-winners.config'
+import { goatTournamentWinnersConfig } from './goat-tournament-winners.config'
 import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
@@ -157,6 +158,7 @@ export const AppStaticConfigData = {
   rafConfig,
   userSegmentConfig,
   tournamentWinnersConfig,
+  goatTournamentWinnersConfig,
   pubSubEventsConfig,
   statesConfig
 }
@@ -378,6 +380,7 @@ export const AppStaticConfigModel = types
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
+    goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig)
   })

@@ -547,6 +547,12 @@ export const TRACK_EVENTS = {
   BIRTHDAY_NUDGE_EXPLORE_BUTTON_CLICKED: 'birthday_nudge_explore_button_clicked',
   BIRTHDAY_VIEW_EARNING_BUTTON_CLICKED: 'birthday_view_earning_button_clicked',
 
+  // GOAT Winners
+  GOAT_BOTTOM_SHEET_CLICKED: 'goat_winners_bottom_sheet_clicked',
+  GOAT_WINNER_CARD_CLICKED: 'goat_winner_card_clicked',
+  GOAT_WINNER_CARD_SWIPED: 'goat_winner_swipe',
+  GOAT_SHARE_CLICKED: 'goat_share_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
