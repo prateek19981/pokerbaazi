@@ -120,7 +120,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     tourneyDetails: details
   } = tourneyDetails || {}
 
-  const [isFetchingData, setFetchingData] = useState(false)
+  const [isFetchingData, setFetchingData] = useState(true)
 
   const shouldShowTicketAvailability =
     ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
