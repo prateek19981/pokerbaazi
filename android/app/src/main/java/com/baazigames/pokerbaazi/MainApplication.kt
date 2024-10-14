@@ -11,6 +11,7 @@ import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPack
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TrueCallerAuthPackage
+import com.baazigames.pokerbaazi.nativemodules.kaspersky.KasperskyPackage
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage
 import com.clevertap.android.sdk.ActivityLifecycleCallback
 import com.clevertap.android.sdk.CleverTapAPI
@@ -48,6 +49,7 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
         packages.add(HaptikChatBotPackage())
         packages.add(AppUtilPackage())
         packages.add(AppPerformancePackage())
+        packages.add(KasperskyPackage())
 
         return packages
       }

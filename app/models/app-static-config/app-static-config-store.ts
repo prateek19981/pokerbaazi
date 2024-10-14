@@ -91,6 +91,7 @@ import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config.ts'
 import { personalisedTargetConfig } from './personalised-target-config'
+import { fraudConfig } from './static-fraud-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -180,7 +181,8 @@ export const AppStaticConfigData = {
   statesConfig,
   tableInfoModalConfig,
   shuffledConfig,
-  npsUserConfig
+  npsUserConfig,
+  fraudConfig,
 }
 
 export enum AppTheme {
@@ -412,7 +414,8 @@ export const AppStaticConfigModel = types
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
     shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
-    npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig)
+    npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
+    fraudConfig: types.frozen(AppStaticConfigData.fraudConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

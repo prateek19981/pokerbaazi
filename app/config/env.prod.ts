@@ -19,6 +19,8 @@ export const coreEnv = {
   GAME_LOGIN_URL: 'https://nxtgenapi.pokerbaazi.com',
   AUTH_LOCATION_CHECK_URL: 'https://nxtgenapi.pokerbaazi.com',
 
+  KASPERSKY_BASE_URL: 'https://tool-support-backend.pokerbaazi.com',
+
   // Account api end point
   TRANSACTION_API: 'https://nxtgenapi.pokerbaazi.com/txn',
   ACCOUNT_API: 'https://nxtgenapi.pokerbaazi.com/msc',

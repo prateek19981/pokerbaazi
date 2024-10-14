@@ -36,7 +36,7 @@
 		2459E9BD29A24F81009CFC5E /* player_action_zoom_fast_fold.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E95F29A24F80009CFC5E /* player_action_zoom_fast_fold.mp3 */; };
 		2459E9C029A24F81009CFC5E /* card_deal_community.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96229A24F80009CFC5E /* card_deal_community.mp3 */; };
 		2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */; };
-		246B16002BDB622900B6A9FA /* (null) in Resources */ = {isa = PBXBuildFile; };
+		246B16002BDB622900B6A9FA /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		2470DBE62B10F36800DB17BF /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2470DBE32B10F36800DB17BF /* AppDelegate.mm */; };
 		2470DBE72B10F36800DB17BF /* AppCenter-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2470DBE42B10F36800DB17BF /* AppCenter-Config.plist */; };
 		2480DCD02BA02C6C00E4E1EE /* bbc_unlock.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2480DC672BA02C6C00E4E1EE /* bbc_unlock.lottie */; };
@@ -183,6 +183,8 @@
 		B70CDA952A69415F00F931B3 /* h1d15_en.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B70CDA932A69415E00F931B3 /* h1d15_en.mp3 */; };
 		B70CDA962A69415F00F931B3 /* h1d15_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B70CDA942A69415F00F931B3 /* h1d15_hi.mp3 */; };
 		B70F924D2A73CC960083C8CD /* h1d3_en.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B70F924C2A73CC960083C8CD /* h1d3_en.mp3 */; };
+		B74BCF5F2CBDB3530013C7FD /* KasperskyModule.m in Sources */ = {isa = PBXBuildFile; fileRef = B74BCF5E2CBDB3530013C7FD /* KasperskyModule.m */; };
+		B74BCF6C2CC275500013C7FD /* KasperskyModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74BCF5C2CBDB3470013C7FD /* KasperskyModule.swift */; };
 		B75093A52A3247BE0020800E /* h2d4_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093532A3247B70020800E /* h2d4_hi.mp3 */; };
 		B75093A62A3247BE0020800E /* h1d1_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093542A3247B70020800E /* h1d1_hi.mp3 */; };
 		B75093A72A3247BE0020800E /* h1d12_en.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093552A3247B70020800E /* h1d12_en.mp3 */; };
@@ -263,6 +265,8 @@
 		B75093F82A33A4060020800E /* h1d29_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093F72A33A4060020800E /* h1d29_hi.mp3 */; };
 		B7738C722BC53619005BFA3D /* fantasy_lottie.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */; };
 		B776EA522C510444006A61B9 /* prize_pool.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B776EA512C510444006A61B9 /* prize_pool.lottie */; };
+		B7976A8B2D4420120084C62E /* KfpMobileKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */; };
+		B7976A8C2D4420120084C62E /* KfpMobileKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B7CBC1F02A3CDE8A00D915F4 /* h1d22_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */; };
 		B8E78FE728A3754B007FF107 /* AppUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE628A3754B007FF107 /* AppUtil.m */; };
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
@@ -319,6 +323,17 @@
 				5494BAF326B198ED00A262D5 /* CleverTapNotification.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7CE250E2CBD42AB00F81972 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 12;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				B7976A8C2D4420120084C62E /* KfpMobileKit.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -516,6 +531,9 @@
 		B70CDA932A69415E00F931B3 /* h1d15_en.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d15_en.mp3; sourceTree = "<group>"; };
 		B70CDA942A69415F00F931B3 /* h1d15_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d15_hi.mp3; sourceTree = "<group>"; };
 		B70F924C2A73CC960083C8CD /* h1d3_en.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d3_en.mp3; sourceTree = "<group>"; };
+		B74BCF5C2CBDB3470013C7FD /* KasperskyModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasperskyModule.swift; sourceTree = "<group>"; };
+		B74BCF5E2CBDB3530013C7FD /* KasperskyModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KasperskyModule.m; sourceTree = "<group>"; };
+		B74BCF602CBDB35C0013C7FD /* KasperskyModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KasperskyModule.h; sourceTree = "<group>"; };
 		B75093532A3247B70020800E /* h2d4_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h2d4_hi.mp3; sourceTree = "<group>"; };
 		B75093542A3247B70020800E /* h1d1_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d1_hi.mp3; sourceTree = "<group>"; };
 		B75093552A3247B70020800E /* h1d12_en.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d12_en.mp3; sourceTree = "<group>"; };
@@ -596,6 +614,7 @@
 		B75093F72A33A4060020800E /* h1d29_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d29_hi.mp3; sourceTree = "<group>"; };
 		B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = fantasy_lottie.lottie; sourceTree = "<group>"; };
 		B776EA512C510444006A61B9 /* prize_pool.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = prize_pool.lottie; sourceTree = "<group>"; };
+		B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = KfpMobileKit.xcframework; sourceTree = "<group>"; };
 		B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d22_hi.mp3; sourceTree = "<group>"; };
 		B8E78FE628A3754B007FF107 /* AppUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppUtil.m; sourceTree = "<group>"; };
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
@@ -644,6 +663,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B7976A8B2D4420120084C62E /* KfpMobileKit.xcframework in Frameworks */,
 				BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */,
 				BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */,
 				910B90EB934309B3B70704C1 /* libPods-PokerBaazi.a in Frameworks */,
@@ -962,6 +982,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */,
 				54914A6728D1CF4800DBBC4C /* hermes.xcframework */,
 				BB7BE2842664A29800DDE3EF /* AdServices.framework */,
 				BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */,
@@ -995,6 +1016,9 @@
 				54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */,
 				B8E78FE628A3754B007FF107 /* AppUtil.m */,
 				B8E78FE828A37585007FF107 /* AppUtil.swift */,
+				B74BCF5C2CBDB3470013C7FD /* KasperskyModule.swift */,
+				B74BCF5E2CBDB3530013C7FD /* KasperskyModule.m */,
+				B74BCF602CBDB35C0013C7FD /* KasperskyModule.h */,
 			);
 			path = NativeModules;
 			sourceTree = "<group>";
@@ -1105,6 +1129,7 @@
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				5494BAE126B1982A00A262D5 /* Embed App Extensions */,
+				B7CE250E2CBD42AB00F81972 /* Embed Frameworks */,
 				E54D9AACC39970465DC847A0 /* [CP] Embed Pods Frameworks */,
 				2CDBF86AE41CA0C438746721 /* [CP] Copy Pods Resources */,
 				153C1AED1F8D6B08147DF01B /* [CP-User] [RNFB] Core Configuration */,
@@ -1406,7 +1431,7 @@
 				2480DD2D2BA02C6C00E4E1EE /* update.lottie in Resources */,
 				B75093CB2A3247BE0020800E /* h2d9_en.mp3 in Resources */,
 				248AF9B02C0D6525006710FC /* emoji_lottie_40.lottie in Resources */,
-				246B16002BDB622900B6A9FA /* (null) in Resources */,
+				246B16002BDB622900B6A9FA /* BuildFile in Resources */,
 				7939C6C42CC9D86600F520E0 /* chips_offload.lottie in Resources */,
 				B75093DC2A3247BE0020800E /* h1d20_en.mp3 in Resources */,
 				2480DCDD2BA02C6C00E4E1EE /* emoji_lottie_1.lottie in Resources */,
@@ -1852,6 +1877,7 @@
 				84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */,
 				5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */,
 				B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */,
+				B74BCF6C2CC275500013C7FD /* KasperskyModule.swift in Sources */,
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
 				54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */,
 				24B9546E2AD512F1001A6F86 /* TrueCallerAuthModule.m in Sources */,
@@ -1863,6 +1889,7 @@
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				24B9546C2AD50B88001A6F86 /* TrueCallerAuthModule.swift in Sources */,
 				546903F0E6C0687BAD092545 /* ExpoModulesProvider.swift in Sources */,
+				B74BCF5F2CBDB3530013C7FD /* KasperskyModule.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

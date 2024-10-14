@@ -14,7 +14,8 @@ import {
   SignInMethods,
   Storage,
   TRACK_EVENTS,
-  trackEventCleverTap
+  trackEventCleverTap,
+  getKasperskyLoginParams
 } from '@utils'
 import { ACTIVE_AVATAR, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import {
@@ -56,6 +57,7 @@ import { ChangePassword } from 'app/services/firebase-oauth/types/legacy-user/ch
 import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-otp'
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { getAvatarIcon } from '@assets'
+import { NativeModules } from 'react-native'
 
 const OGE_LOBBY_RETRY_CONFIG = {
   maxRetries: 5,
@@ -267,18 +269,77 @@ const authSessionActions = (self: any) => ({
     }
   },
 
-  checkUserLocation: flow(function* () {
-    const params = yield getGameLoginLocationCheckParams(self.sessionId)
-    ErrorHandler.addBreadcrumb('AuthStore::checkUserLocation - Sending request for location check')
-    const locationResult = yield Api.gameLoginLocationCheck(params)
-    ErrorHandler.addBreadcrumb(`AuthStore::checkUserLocation, data: ${JSON.stringify(locationResult)}`)
-    if (locationResult?.kind === 'ok') {
-      const isLocationAllowed = locationResult?.msg?.isLocationAllowed
-      const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
-      self.isLocationAllowed = isLocationAllowed
-      self.isDeviceParamsAllowed = isDeviceParamsAllowed
-    } else {
-      Logger.log('AuthStore::checkUserLocation - Location check request failed')
+  sendKasperskyEvents: async () => {
+    try {
+      if (NativeModules.KasperskyModule) {
+        self.rootStore.AppStateStore.setSendKasperskyEvents(false)
+        const result = await NativeModules.KasperskyModule.activate()
+        Logger.log('Activation result:', result)
+        const checkIfActivated = await NativeModules.KasperskyModule.checkIfActivated()
+        Logger.log('checkIfActivated:', checkIfActivated)
+        if (checkIfActivated?.success) {
+          const sessionId = NativeModules.KasperskyModule.sendSessionId(self.sessionId)
+          Logger.log('Kaspersky sessionId event:', sessionId)
+          const analyzeEnvironment = NativeModules.KasperskyModule.analyzeEnvironment()
+          Logger.log('analyzeEnvironment:', analyzeEnvironment)
+          const sendGeolocation = NativeModules.KasperskyModule.sendGeolocation()
+          Logger.log('sendGeolocation:', sendGeolocation)
+          const loginInfo = await NativeModules.KasperskyModule.getDeviceTag()
+          Logger.log('getDeviceTag', loginInfo)
+
+          // Api call for login event
+          const params = getKasperskyLoginParams(loginInfo?.deviceTag)
+          ErrorHandler.addBreadcrumb('AuthStore::Kaspersky - Sending request for kaspersky login event')
+
+          const response = await Api.kasperskyLoginEvent(params)
+          Logger.log('Kaspersky Api Response', response)
+
+          // [TODO]: Enable it when backend is ready
+          // if (response?.kind === 'ok') {
+          //   const isLocationAllowed = response?.msg?.isLocationAllowed
+          //   const isDeviceParamsAllowed = response?.msg?.isDeviceParamsAllowed
+          //   self.isLocationAllowed = isLocationAllowed
+          //   self.isDeviceParamsAllowed = isDeviceParamsAllowed
+          // } else {
+          //    Logger.log('AuthStore::checkFraudUser - Location check request failed')
+          // }
+
+        }
+      } else {
+        Logger.error('Kaspersky module is not available', '')
+      }
+    } catch (error) {
+      Logger.error('Activation failed:', error)
+    }
+  },
+
+  checkFraudUser: flow(function* () {
+    try {
+      // Shield implementation
+      // Add if condition when kaspersky is fully functional
+      const gameLocParams = yield getGameLoginLocationCheckParams(self.sessionId)
+      ErrorHandler.addBreadcrumb('AuthStore::checkFraudUser - Sending request for location check')
+      const locationResult = yield Api.gameLoginLocationCheck(gameLocParams)
+      ErrorHandler.addBreadcrumb(`AuthStore::checkFraudUser, data: ${JSON.stringify(locationResult)}`)
+      if (locationResult?.kind === 'ok') {
+        const isLocationAllowed = locationResult?.msg?.isLocationAllowed
+        const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
+        self.isLocationAllowed = isLocationAllowed
+        self.isDeviceParamsAllowed = isDeviceParamsAllowed
+      } else {
+        Logger.log('AuthStore::checkFraudUser - Location check request failed')
+      }
+
+      // Kaspersky implementation
+      const fraudConfig = self.rootStore.AppStaticConfigStore?.fraudConfig || {}
+      const sendEvents = self.rootStore.AppStateStore.sendKasperskyEvents
+      Logger.log('Kaspersky config:', fraudConfig, sendEvents)
+
+      if (fraudConfig?.enableKaspersky && sendEvents) {
+        self.sendKasperskyEvents()
+      }
+    } catch (err) {
+      Logger.log('ERROR in checking fraud user', err)
     }
   }),
 
@@ -305,7 +366,8 @@ const authSessionActions = (self: any) => ({
       setLoginError(true, checkSession?.errorMessage || translate('emptyStateMessages.somethingWentWrong'))
     } else if (checkSession?.success) {
       setLoginError(false, '.')
-      !Device.isDebug && Device.isFull && !isOFC && checkLocation && self.checkUserLocation()
+      Logger.log('Calling Fraud Detection api', Device.isDebug, Device.isFull, isOFC, checkLocation)
+      !Device.isDebug && Device.isFull && !isOFC && checkLocation && self.checkFraudUser()
     } else {
       setLoginError(true, checkSession?.errorMessage || translate('emptyStateMessages.somethingWentWrong'))
     }
@@ -561,7 +623,19 @@ const authSessionActions = (self: any) => ({
     }
   },
 
-  logout: flow(function *() {
+  sendKasperskyLogoutEvent: async() => {
+    const fraudConfig = self.rootStore.AppStaticConfigStore?.fraudConfig || {}
+    const { setSendKasperskyEvents } = self.rootStore.AppStateStore
+
+    if (fraudConfig?.enableKaspersky) {
+      setSendKasperskyEvents(true)
+      const sendLogout = await NativeModules.KasperskyModule.sendLogout()
+      Logger.log('Kaspersky sendLogout event', sendLogout)
+    }
+  },
+
+  logout: flow(function* () {
+    self.sendKasperskyLogoutEvent()
     ChatBot.logout()
 
     self.clearUserSessionData()

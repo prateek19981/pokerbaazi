@@ -46,6 +46,9 @@ allprojects {
     maven {
       url = "https://s3.ap-south-1.amazonaws.com/hvsdk/android/releases"
     }
+    maven {
+      url = "file://${rootProject.projectDir}/app/libs"
+    }
   }
 }
 

@@ -110,6 +110,7 @@ type AppStateVolatileType = {
   outageDismissedScreens: string[]
   completedTxnNudgeModalData: ObjectType[]
   linkingHandled: boolean
+  sendKasperskyEvents: boolean
   fsUserData: FirestoreUserDataType | null
   rgConfig: RGConfigType
 
@@ -226,6 +227,7 @@ type AppStateActionsType = ModelActions & {
   setWPTWinnerModalSeenDate: (value: string) => void
   clearLeaderboardWinnings: () => void
   setLinkingHandled: (value: boolean) => void
+  setSendKasperskyEvents: (value: boolean) => void
   clearAppStateData: () => void
 }
 
@@ -672,6 +674,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.linkingHandled = value
   },
 
+  setSendKasperskyEvents: (value: boolean): void => {
+    self.sendKasperskyEvents = value
+  },
+
   resetHandleLinking(): void {
     self.setLinkingHandled(false)
   },
@@ -992,5 +998,6 @@ export const AppStateModel = types
     nudgeModalData: [],
     outageDismissedScreens: [],
     completedTxnNudgeModalData: [],
-    linkingHandled: false
+    linkingHandled: false,
+    sendKasperskyEvents: true
   }))
