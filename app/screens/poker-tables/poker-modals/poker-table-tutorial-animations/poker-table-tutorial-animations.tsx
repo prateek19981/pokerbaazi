@@ -52,7 +52,7 @@ export const PokerTableTutorialAnimations = observer(
 
     const handlePress = () => {
       setMuteTutorialAudio(!muteTutorialAudio)
-      store.PokerTables.activeTable.c.fireAnimationEvent('table-mute-unmute-audio', { volume: !muteTutorialAudio ? 0 : 1 })
+      store.PokerTables.activeTable?.c?.fireAnimationEvent('table-mute-unmute-audio', { volume: !muteTutorialAudio ? 0 : 1 })
     }
 
     const playArrowLottie = (arrowNum) => {
@@ -155,14 +155,14 @@ export const PokerTableTutorialAnimations = observer(
     const handleOnPressHandPointer = useRef((key: string) => {
       if (!key) return
       const { event, params, cb, cbParams } = HAND_POINTER_STYLE[key]
-      event && store.PokerTables.activeTable.c.fireAnimationEvent(event, params)
-      cb && store.PokerTables.activeTable.c.fireAnimationEvent(cb, cbParams)
+      event && store.PokerTables.activeTable?.c?.fireAnimationEvent(event, params)
+      cb && store.PokerTables.activeTable?.c?.fireAnimationEvent(cb, cbParams)
     }).current
 
     const hideHandPointer = (params) => {
       const { userActionPerformed = true } = params || {}
       setPointerLottieStyle(styles.PointerLottieContainer)
-      store.PokerTables.activeTable.c.userActionPerformed(currentlyActiveListenerTutorial)
+      store.PokerTables.activeTable?.c?.userActionPerformed(currentlyActiveListenerTutorial)
       if (userActionPerformed) {
         handleOnPressHandPointer(currentlyActiveListenerTutorial)
       }
@@ -263,9 +263,9 @@ export const PokerTableTutorialAnimations = observer(
           <CustomLottieView style={styles.PointerLottie} source={Lotties.TutorialFingerGesture} resizeMode={'contain'} loop={true} autoPlay={true} />
         </View>
         <View style={styles.PlaceholderContainer}>
-            <CustomImage ref={flopPlaceholderRef} style={styles.FlopPlaceholderImg} source={images['image_flop_placeholder']} contentFit={'contain'} />
-            <CustomImage ref={turnPlaceholderRef} style={styles.TurnPlaceholderImg} source={images['image_turn_placeholder']} contentFit={'contain'} />
-            <CustomImage ref={riverPlaceholderRef} style={styles.RiverPlaceholderImg} source={images['image_river_placeholder']} contentFit={'contain'} />
+          <CustomImage ref={flopPlaceholderRef} style={styles.FlopPlaceholderImg} source={images.image_flop_placeholder} contentFit={'contain'} />
+          <CustomImage ref={turnPlaceholderRef} style={styles.TurnPlaceholderImg} source={images.image_turn_placeholder} contentFit={'contain'} />
+          <CustomImage ref={riverPlaceholderRef} style={styles.RiverPlaceholderImg} source={images.image_river_placeholder} contentFit={'contain'} />
         </View>
       </>
     )

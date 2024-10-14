@@ -7,16 +7,12 @@ import { GAME_LIST_TYPE } from '@constants'
 import { PlayerInfo } from './poker-modal-player-info'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { EmojiPreset } from '@assets'
-
-interface PokerModalPlayerDetailsProps {
-}
-
 interface PokerModalPlayerDetailsRef {
   show: (seatId: number, gameState) => void
   hide: () => void
 }
 
-export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlayerDetailsProps, ref: ForwardedRef<PokerModalPlayerDetailsRef>) => {
+export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: ForwardedRef<PokerModalPlayerDetailsRef>) => {
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
@@ -56,9 +52,9 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
   const onEmojiPress = useCallback(
     (smilyId: number) => {
       hide()
-      store.PokerTables.activeTable.c.sendEmoji({ smilyId, seatId: 1 })
-      store.PokerTables.activeTable.c.userActionPerformed('playerDetails')
-      store.PokerTables.activeTable.c.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
+      store.PokerTables.activeTable?.c?.sendEmoji({ smilyId, seatId: 1 })
+      store.PokerTables.activeTable?.c?.userActionPerformed('playerDetails')
+      store.PokerTables.activeTable?.c?.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
     },
     [store.PokerTables.activeTable],
   )
@@ -67,14 +63,14 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
     (objectId: number) => {
       hide()
       const userSeatId = currGameState.current.userSeatId
-      store.PokerTables.activeTable.c.throwObject({ toSeatId: currentUserSeatId.current, fromSeatId: userSeatId, objectId })
-      store.PokerTables.activeTable.c.userActionPerformed('opponentDetails')
-      store.PokerTables.activeTable.c.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
+      store.PokerTables.activeTable?.c?.throwObject({ toSeatId: currentUserSeatId.current, fromSeatId: userSeatId, objectId })
+      store.PokerTables.activeTable?.c?.userActionPerformed('opponentDetails')
+      store.PokerTables.activeTable?.c?.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
     },
     [store.PokerTables.activeTable],
   )
 
-  const setData = async (seatId) => {
+  const setData = (seatId) => {
     const { userSeatId, isTourney, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame = false } = currGameState.current
 
     const userInfo = userSeats.find((user) => user.seatId === seatId)
@@ -133,7 +129,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
     showPlayerInfo()
   }
 
-  const show = async (seatId: number, gameState: any) => {
+  const show = (seatId: number, gameState: any) => {
     currentUserSeatId.current = seatId
     currGameState.current = gameState
 

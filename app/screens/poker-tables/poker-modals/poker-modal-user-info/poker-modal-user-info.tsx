@@ -261,7 +261,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = gameState.userSeatId
-    store.PokerTables.activeTable.c.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
+    store.PokerTables.activeTable?.c?.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
   }).current
 
   const onEmojiPress = useRef((emojiId: number) => {

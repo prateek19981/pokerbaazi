@@ -137,7 +137,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
     } else {
       let result = {success: false, data: null}
       // get data from NGE tourney lobby
-      if (store.PokerTables.activeTable.newGameEngine) {
+      if (store.PokerTables.activeTable?.newGameEngine) {
         const tourneyLobby = await getNGETourney()
         const tourneyTable = tourneyLobby?.observeTable(tableId)
         if (tourneyTable) {
@@ -145,7 +145,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
           result.data = tourneyTable
         }
       } else {
-        result = await store.PokerTables.activeTable.c.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
+        result = await store.PokerTables.activeTable?.c?.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
       }
       const {data: tableInfo, success} = result
       if (success) {

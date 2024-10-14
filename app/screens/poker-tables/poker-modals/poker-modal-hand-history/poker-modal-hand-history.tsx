@@ -93,9 +93,9 @@ export const PokerModalHandHistory = memo(
 
     const getData = useRef(async () => {
       const table = store.PokerTables.activeTable
-      const gameState = store.PokerTables.activeTable.c.gameState
+      const gameState = store.PokerTables.activeTable?.c?.gameState
       const { gameSmallBlind, gameBigBlind, gameId } = gameState
-      const _table = table.newGameEngine ? table : table.c
+      const _table = table?.newGameEngine ? table : table?.c
       const data = await _table.getGameHandHistory()
       if (data?.success) {
         handHistoryData.current = {

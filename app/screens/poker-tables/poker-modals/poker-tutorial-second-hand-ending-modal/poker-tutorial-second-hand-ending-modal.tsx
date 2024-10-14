@@ -38,7 +38,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
     const hide = async () => {
       if (loading) return
       store.PokerTables.activeTable?.setTutorialModalOpened(false)
-      store.PokerTables.activeTable.c.userActionPerformed('secondHandEndingModal')
+      store.PokerTables.activeTable?.c?.userActionPerformed('secondHandEndingModal')
       await modals.closeTutorial?.current?.closeTutorial(true)
       secondRoundModalRef.current?.hide()
     }
@@ -51,7 +51,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
       setLoading(false)
     }
 
-    const navigateToPracticeTable = async(userClicked?: boolean) => {
+    const navigateToPracticeTable = (userClicked?: boolean) => {
       const { tutorialScreenNo } = store.UserStore
       const { appLanguage } = store.AppStateStore
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
@@ -101,12 +101,12 @@ export const PokerTutorialSecondHandEndingModal = observer(
           <CustomLottieView style={styles.Confetti} source={Lotties.TutorialConfetti} resizeMode={'contain'} loop={true} autoPlay={true} />
 
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={onClosePress}>
-            <CustomImage source={images['image_close']} style={styles.CloseButton} />
+            <CustomImage source={images.image_close} style={styles.CloseButton} />
           </CustomTouchableOpacity>
-          <CustomImage source={images['image_kudos']} style={styles.Kudos} contentFit={'contain'} />
+          <CustomImage source={images.image_kudos} style={styles.Kudos} contentFit={'contain'} />
           <CustomText style={styles.SubTitle}>{translate('tutorial.allSetToPlay').toUpperCase()}</CustomText>
           <View style={styles.Image}>
-            <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} contentFit={'contain'} />
+            <CustomImage source={images.image_practice_poker} style={styles.PracticePokerImage} contentFit={'contain'} />
           </View>
           <View style={styles.ButtonContainer}>
             <CustomAnimatedButtonWithLottie

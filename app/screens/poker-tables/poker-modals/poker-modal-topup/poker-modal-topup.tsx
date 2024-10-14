@@ -386,7 +386,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
         <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
           <View style={styles.ContentContainer}>
             <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
-              <CustomImage style={styles.CashEmoji} source={images['image_cash_emoji']} />
+              <CustomImage style={styles.CashEmoji} source={images.image_cash_emoji} />
             </View>
             <CustomTextInput
               ref={topUpMessageRef}
@@ -476,7 +476,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }, [])
 
   const overrideTopUp = useRef(async () => {
-    const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
+    const table = store.PokerTables.activeTable?.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable?.c
     const data = await table.getUserTopUpAvailability(currGameState.current.userSeatId, 1)
     if (data?.success) {
       updateModalUI(data)
@@ -484,7 +484,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }).current
 
   const onTopUpPress = useRef(async (topUpAmount) => {
-    const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
+    const table = store.PokerTables.activeTable?.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable?.c
     currGameState.current.setGameState({ isTopUpSuccess: false, isTopUpPending: true })
     await table.topUpUserChips(topUpAmount)
     topUpModalRef.current?.hide()
@@ -505,7 +505,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       topUpModalRef.current && topUpModalRef.current.setPromoBalanceText('')
     }
 
-    const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
+    const table = store.PokerTables.activeTable?.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable?.c
     const topUpData = await table.getUserTopUpAvailability(userSeatId, 0)
 
     if (topUpData?.success) updateModalUI(topUpData)
