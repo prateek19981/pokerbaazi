@@ -74,10 +74,11 @@ export const GoatWinners = observer(() => {
 
   useEffect(() => {
     fetchData()
-    return () => setWinners([])
+    store.TournamentWinnersStore.setGoatModalVisibility(false)
+    return (): void =>  setWinners([])
   }, [])
 
-  const onPressRetryButton = () => {
+  const onPressRetryButton = (): void => {
     fetchData()
   }
 

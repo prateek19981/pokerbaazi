@@ -103,5 +103,5 @@ export const TournamentWinnersModel = types
   .actions(tournamentWinnersActions)
   .volatile(() => ({
     showTournamentWinnersModal: false,
-    showGoatTournamentWinnersModal: false,
+    showGoatTournamentWinnersModal: false
   }))

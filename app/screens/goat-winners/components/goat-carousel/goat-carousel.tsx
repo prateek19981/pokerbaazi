@@ -100,7 +100,7 @@ const Pagination = forwardRef((props: PaginationProps, ref) => {
 const shareMessage = '__NAME__ just won ₹__AMOUNT__ in the India\'s Biggest Poker tournament G.O.A.T with 25 CR GTD on PokerBaazi🎉\nTake a look at the full winners list here:\n__LINK__'
 const referShareCustomMetadata = {
   redirection_type: REDIRECTION_TYPE.SCREEN,
-  redirection_url: 'TournamentWinners'
+  redirection_url: 'GoatWinners'
 }
 
 const CarouselCard = ({
