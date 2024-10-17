@@ -11,7 +11,7 @@ import { PortalProvider } from '@gorhom/portal'
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
-import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
+import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, RootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
 import { ApiService, ApolloProvider, apolloClient, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -23,7 +23,7 @@ ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 
 interface AppProps {
-  UIApplicationLaunchOptionsRemoteNotificationKey?: any
+  UIApplicationLaunchOptionsRemoteNotificationKey?: { data: string }
 }
 
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
@@ -62,14 +62,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     handleNotification(remoteMessage)
   }).current
 
-  const logout = () => StoreRef.store.logout()
+  const logout = (): Promise<void> | void => StoreRef.store?.logout()
 
-  const getCommonRequestPayload = async () => {
-    const appInstanceId = await getAppInstanceId()
-    return { app_instance_id: appInstanceId, app_type: Device.appType }
-  }
-
-  const appInitialize = async () => {
+  const appInitialize = async (): Promise<void> => {
     Storage.init({ securely: Device.isProd, logger: Logger })
     StoreRef.store = rootStoreRef.current = await initStore()
 
@@ -88,25 +83,24 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(handleNotificationClicked)
     Biometrics.initBiometrics(true)
     Logger.init({ errorHandler: ErrorHandler, isRelease: Device.isRelease })
-    const commonRequestParams = await getCommonRequestPayload()
 
     const apiLogger = {
-      log: (message: string) => {
+      log: (message: string): void => {
         ErrorHandler.addBreadcrumb(message)
       },
-      error: (message: string) => {
+      error: (message: string): void => {
         Logger.error(message, new Error(message))
       },
-      onRequest: (request: ObjectType) => {
+      onRequest: (request: APIRequest): void => {
         try {
           const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
           const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method)
           request.metadata = { requestTrace }
-        } catch (error: any) {
-          ErrorHandler.log(`App::onRequest url:${request.baseURL} - error: ${error.message}`)
+        } catch (error) {
+          ErrorHandler.addBreadcrumb(`App::onRequest url:${request.baseURL} - error: ${error.message}`)
         }
       },
-      onResponse: (response: any) => {
+      onResponse: (response: APIResponse): void => {
         try {
           const extraParams = {
             metadata: true,
@@ -116,20 +110,24 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             errorMessage: response?.data?.errMessage ?? ''
           }
           const responseAttributes = {
-            status: parseInt(response?.status) || 500,
-            errorCode: parseInt(response?.data?.errCode) || null,
+            status: Number(response?.status) || 500,
+            errorCode: Number(response?.data?.errCode) || null,
             extraParams: JSON.stringify(extraParams)
           }
           const { requestTrace } = response?.config?.metadata || {}
-          RequestTrace.stopNetworkTrace(requestTrace, responseAttributes)
-        } catch (error: any) {
-          ErrorHandler.log(`App::onResponse url:${response.config.baseURL} - error: ${error.message}`)
+          if (requestTrace) {
+            RequestTrace.stopNetworkTrace(requestTrace, responseAttributes)
+          }
+        } catch (error) {
+          ErrorHandler.addBreadcrumb(`App::onResponse url:${response.config.baseURL} - error: ${error.message}`)
         }
       }
     }
+
     ApiService.getInstance().init({
       configType: Device.isProd ? 'prod' : 'qa',
-      config, commonRequestParams,
+      config,
+      commonRequestParams: { app_instance_id: await getAppInstanceId(), app_type: Device.appType },
       logger: apiLogger,
       getDecodedToken: getDecodedTokenResult,
       getNewIdToken: getNewFirebaseToken
@@ -145,7 +143,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       activateKeepAwakeAsync('PokerBaazi')
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
@@ -155,7 +153,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       }
     })()
 
-    return () => {
+    return (): void => {
       CleverTap.removeNotificationClickedListener()
     }
   }, [])
@@ -189,7 +187,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             <BottomSheetModalProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
                 <PortalProvider>
-                  <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store.onNavStateChange}>
+                  <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
                     <RootNavigator />
                   </NavigationContainer>
                 </PortalProvider>

@@ -18,15 +18,12 @@ type TraceType = typeof TRACE_TYPE[keyof typeof TRACE_TYPE]
 interface RequestTraceInterface {
   traceMap: { [key: string]: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric }
   getTraceName: (traceType: TraceType, uniqueId?: string | number | null) => string
-  createNetworkTrace: (
-    requestUrlWithoutQuery: string,
-    httpMethod: FirebasePerformanceTypes.HttpMethod
-  ) => FirebasePerformanceTypes.HttpMetric | any
+  createNetworkTrace: (requestUrlWithoutQuery: string, httpMethod: FirebasePerformanceTypes.HttpMethod) => FirebasePerformanceTypes.HttpMetric | null
   addAttributesToTrace: (trace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric, attributes: ObjectType) => void
-  startCustomTrace: (traceType: TraceType, uniqueId?: string | number | null, attributes?: ObjectType) => any
+  startCustomTrace: (traceType: TraceType, uniqueId?: string | number | null, attributes?: ObjectType) => void
   stopCustomTrace: (traceType: TraceType, uniqueId?: string | number | null) => void
-  startNetworkTrace: (url: string, httpMethod: FirebasePerformanceTypes.HttpMethod | any) => any
-  stopNetworkTrace: (trace: FirebasePerformanceTypes.HttpMetric, attributes: any) => void
+  startNetworkTrace: (url: string, httpMethod: FirebasePerformanceTypes.HttpMethod | string) =>  FirebasePerformanceTypes.HttpMetric | null
+  stopNetworkTrace: (trace: FirebasePerformanceTypes.HttpMetric, attributes: APIResponseAttributes) => void
   getRequestUrlFromRequestInterceptor: (baseUrl: string, endpoint: string) => string
 }
 
@@ -63,7 +60,7 @@ const RequestTrace: RequestTraceInterface = {
     }
   },
 
-  startCustomTrace: (traceType: TraceType, uniqueId?: string | number | null, attributes?: ObjectType) => {
+  startCustomTrace: (traceType: TraceType, uniqueId?: string | number | null, attributes?: ObjectType): void => {
     if (!Device.isDebug) {
       if (!traceType) {
         console.error('Trace cannot be started, traceType is NULL')
@@ -72,7 +69,7 @@ const RequestTrace: RequestTraceInterface = {
       const traceKey = RequestTrace.getTraceName(traceType, uniqueId)
       try {
         if (RequestTrace.traceMap[traceKey]) {
-          ErrorHandler.log(`Trace ${traceKey} already exists`)
+          ErrorHandler.addBreadcrumb(`Trace ${traceKey} already exists`)
           return
         } else {
           const trace = perf().newTrace(traceKey)
@@ -82,7 +79,7 @@ const RequestTrace: RequestTraceInterface = {
           return
         }
       } catch (e) {
-        ErrorHandler.log(`ERROR in starting trace ${traceKey}: ${e}`)
+        ErrorHandler.addBreadcrumb(`ERROR in starting trace ${traceKey}: ${e}`)
       }
     }
   },
@@ -101,32 +98,32 @@ const RequestTrace: RequestTraceInterface = {
           trace.stop()
           return
         } else {
-          ErrorHandler.log(`Trace ${traceKey} doesn't exists`)
+          ErrorHandler.addBreadcrumb(`Trace ${traceKey} doesn't exists`)
           return
         }
       } catch (e) {
-        ErrorHandler.log(`ERROR in stopping trace ${traceKey}: ${e}`)
+        ErrorHandler.addBreadcrumb(`ERROR in stopping trace ${traceKey}: ${e}`)
       }
     }
   },
 
-  startNetworkTrace: (url: string, httpMethod: FirebasePerformanceTypes.HttpMethod | any) => {
+  startNetworkTrace: (url: string, httpMethod: FirebasePerformanceTypes.HttpMethod | string) => {
     if (!Device.isDebug) {
       if (!url || !httpMethod) {
-        return
-      }
-      try {
-        const trace = RequestTrace.createNetworkTrace(url, httpMethod)
-        trace.start()
-        return trace
-      } catch (e) {
-        ErrorHandler.log(`ERROR in starting network trace ${url}: ${e}`)
         return null
       }
+      try {
+        const trace = RequestTrace.createNetworkTrace(url, httpMethod as FirebasePerformanceTypes.HttpMethod)
+        trace?.start()
+        return trace
+      } catch (e) {
+        ErrorHandler.addBreadcrumb(`ERROR in starting network trace ${url}: ${e}`)
+      }
     }
+    return null
   },
 
-  stopNetworkTrace: (trace: FirebasePerformanceTypes.HttpMetric, attributes: any) => {
+  stopNetworkTrace: (trace: FirebasePerformanceTypes.HttpMetric, attributes: APIResponseAttributes) => {
     if (!Device.isDebug) {
       if (!trace) {
         return
@@ -136,18 +133,12 @@ const RequestTrace: RequestTraceInterface = {
         attributes?.status && trace.setHttpResponseCode(Number(attributes.status))
         trace.stop()
       } catch (e) {
-        ErrorHandler.log(`Error in stopping custom network trace, ${e}`)
+        ErrorHandler.addBreadcrumb(`Error in stopping custom network trace, ${e}`)
       }
     }
   },
 
   getRequestUrlFromRequestInterceptor: (baseUrl: string, endpoint: string) => {
-    if (!endpoint || typeof endpoint !== 'string') {
-      throw new Error('endpoint not string value')
-    }
-    if (!baseUrl || typeof baseUrl !== 'string') {
-      throw new Error('baseUrl not string value')
-    }
     const shouldAddBackSlash = baseUrl[baseUrl.length - 1] !== '/' && endpoint[0] !== '/'
     const requestUrlName = baseUrl + (shouldAddBackSlash ? '/' : '') + endpoint
     return requestUrlName?.split('?')[0]

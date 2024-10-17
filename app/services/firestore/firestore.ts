@@ -106,11 +106,11 @@ export const Firestore = {
           onResult({})
         }
       }
-      const onError = (error: Error): void => ErrorHandler.log(`Firestore::getGlobalAppConfigData - error: ${error}`)
+      const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalAppConfigData - error: ${error}`)
       return firestore().collection('global_data').doc(String('app_config')).onSnapshot(onResultHandler, onError)
 
     } catch (error) {
-      ErrorHandler.log(`Firestore::getGlobalAppConfigData - error: ${error}`)
+      ErrorHandler.addBreadcrumb(`Firestore::getGlobalAppConfigData - error: ${error}`)
     }
     return null
   },

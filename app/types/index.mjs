@@ -19,6 +19,9 @@ const CustomTypes = {
   ObjectTypeWithFunction: 'readonly',
   CustomImageSourceType: 'readonly',
   CommonDeviceParamsInterface: 'readonly',
+  APIRequest: 'readonly',
+  APIResponseAttributes: 'readonly',
+  APIResponse: 'readonly',
 
   /* leaderboard types */
   LeaderboardDataType: 'readonly',

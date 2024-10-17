@@ -52,3 +52,43 @@ type CommonDeviceParamsInterface = {
   device_token: string
   user_id_game: string
 }
+
+type RequestTrace = {
+  getAttribute: (attribute: string) => string | null
+  getAttributes: () => { [key: string]: string }
+  setHttpResponseCode: (code: number | null) => void
+  putAttribute: (attribute: string, value: string) => void
+  removeAttribute: (attribute: string) => void
+  setHttpResponseCode: (code: number | null) => void
+  setRequestPayloadSize: (bytes: number | null) => void
+  setResponsePayloadSize: (bytes: number | null) => void
+  setResponseContentType: (contentType: string | null) => void
+  start: () => Promise<null>
+  stop: () => Promise<null>
+}
+
+type APIMetaData = {
+  requestTrace: RequestTrace | null
+}
+
+type APIRequest = Request & {
+  baseURL: string
+  metadata: APIMetaData
+}
+
+type APIResponseAttributes = {
+  status: number
+  errorCode: number | null
+  extraParams: string
+}
+
+type APIResponse = Response & {
+  data: {
+    errCode: number | string
+    errMessage: string
+  }
+  config: {
+    baseURL: string
+    metadata: APIMetaData
+  }
+}
