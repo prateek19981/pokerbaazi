@@ -37,7 +37,7 @@ const getIsSelfUser = (userNickname: string, userName: string) => {
 }
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
-  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, onTablePress } = props
+  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, winnerList, remainingPlayers, status, onTablePress } = props
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
@@ -50,7 +50,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     let userPrize = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
-        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+        userPrize = winnerList?.find((prize) => Number(item.rank) === Number(prize.rank))
       } else if (Number(item.status === 0)) {
         userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
       }

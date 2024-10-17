@@ -7,6 +7,7 @@ export interface RankingListProps {
   playerEntriesList?: any
   lateRegAvailable?: boolean
   prizeList?: any
+  winnerList?: any
   remainingPlayers?: number
   status?: number
   onTablePress

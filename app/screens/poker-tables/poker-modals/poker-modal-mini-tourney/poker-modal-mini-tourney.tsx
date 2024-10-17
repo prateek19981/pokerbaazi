@@ -36,7 +36,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
   const store = useStores()
   const navigation = useNavigation()
 
-  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel, clubbedPrizeList, stakeDetails } = miniTourneyData.gameMiniTourney || { }
+  const { tourneyDetails, playerEntriesList, tableList, prizeList, winnerList, isAddOnAvailable, gameLevel, clubbedPrizeList, stakeDetails } = miniTourneyData.gameMiniTourney || { }
 
   const onTabPress = useRef(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -195,15 +195,18 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
       case TAB_ITEMS.BLINDS:
         return <BlindList stakeDetails={store.PokerTables.activeTable?.newGameEngine ? stakeDetails : miniTourneyData.gameTourneyStakeDetails} currentLevel={tourneyDetails?.currentLevel} />
       case TAB_ITEMS.RANKING:
-        return <RankingList
-          isBounty={tourneyDetails?.isBounty}
-          playerEntriesList={playerEntriesList}
-          lateRegAvailable={tourneyDetails?.lateRegAvailable}
-          prizeList={prizeList}
-          remainingPlayers={tourneyDetails?.remainingPlayers}
-          status={tourneyDetails?.status}
-          onTablePress={onTablePress}
-        />
+        return (
+          <RankingList
+            isBounty={tourneyDetails?.isBounty}
+            playerEntriesList={playerEntriesList}
+            lateRegAvailable={tourneyDetails?.lateRegAvailable}
+            prizeList={prizeList}
+            winnerList={winnerList}
+            remainingPlayers={tourneyDetails?.remainingPlayers}
+            status={tourneyDetails?.status}
+            onTablePress={onTablePress}
+          />
+        )
       default:
         return null
     }
