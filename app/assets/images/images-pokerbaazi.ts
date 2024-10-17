@@ -373,6 +373,7 @@ export const AllImages = [
   'game_feature_icon_bomb_pot',
   'game_feature_icon_bomb_pot_random',
   'game_feature_icon_anonymous',
+  'shuffled-tooltip-msg',
 
   // avatars
   'avatar_ring',
@@ -433,7 +434,14 @@ export const AllImages = [
   // ReKyc
   'image_orange_warning',
   'image_red_warning',
-  'image_red_clock'
+  'image_red_clock',
+
+  // shuffled.
+  'image_share_single',
+  'image_share_full',
+  'image_more_frames',
+  'image_shuffled_ingress',
+  'star_element'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -493,6 +501,7 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'rit_icon': return getSource(require('./poker-table/rit-icon.webp'))
     case 'edit_pen_icon': return getSource(require('./poker-table/edit-pen-icon.webp'))
     case 'range_slider_thumb': return getSource(require('./poker-table/range-slider-thumb.webp'))
+    case 'shuffled-tooltip-msg': return getSource(require('./poker-table/shuffled-tooltip-msg.webp'))
     case 'error_try_again': return getSource(require('./poker-table/error-try-again.webp'))
     case 'error_add_cash': return getSource(require('./poker-table/error-add-cash.webp'))
     case 'hand_rankings_chart': return getSource(require('./poker-table/hand-rankings-chart.webp'))
@@ -833,6 +842,13 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_orange_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/orange-warning.webp`)
     case 'image_red_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-warning.webp`)
     case 'image_red_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-clock.webp`)
+
+    case 'image_share_single': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/share-single.webp`)
+    case 'image_share_full':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/share-full.webp`)
+    case 'image_more_frames':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/more-frames.webp`)
+    case 'image_shuffled_ingress':  return getSource(require('./shuffled/shuffled-ingress.webp'))
+    case 'star_element':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/star-elements.webp`)
+
     default: return null
   }
 }

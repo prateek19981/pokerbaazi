@@ -76,6 +76,11 @@ export const SplashLotties = {
   SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' }
 }
 
+export const SplashShuffleLotties = {
+  NormalSplash: {uri: 'splash_shuffle.lottie'},
+  MegaSplash: {uri: 'mega_splash_shuffle.lottie'}
+}
+
 export const BombPotLotties = {
   BombPot: { uri: 'bomb_pot_bomb.lottie' },
   BombPotSmoke: { uri: 'bomb_pot_smoke.lottie' }

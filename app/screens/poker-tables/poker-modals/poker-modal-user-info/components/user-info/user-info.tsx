@@ -1,10 +1,20 @@
-import React, { memo, useMemo } from 'react'
+import React, { memo, useEffect, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 
-import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage, SkillScore } from '@components'
-import { Device, getSuperScript, images } from '@utils'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomImageSource,
+  CustomTouchableOpacity,
+  IconAvatar,
+  ReanimatedCustomImage,
+  SkillScore,
+  Tooltip,
+  TooltipRef
+} from '@components'
+import { Device, getSuperScript, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ACTIVE_AVATAR, ESkillScorePlayerType } from '@constants'
 import { getAvatarIcon, getImage } from '@assets'
 import { colors } from '@theme'
@@ -12,6 +22,8 @@ import { colors } from '@theme'
 import { getAvatarRing } from '../../../../poker-table-view/blocks/block-player/components'
 import { PlayerInfoData } from '../../poker-modal-user-info.props'
 import { styles } from './user-info.styles'
+import { useStores } from '@models'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [{ title: 'KYC verified', systemIcon: 'checkmark.seal.fill' }]
@@ -68,6 +80,10 @@ export const UserInfo = memo((props: UserInfoProps) => {
   } = playerInfoModalData || {}
 
   const runMeterImage = getRunMeterImage(runMeterValue)
+  const store = useStores()
+
+  const tooltipRef = useRef<TooltipRef>(null)
+  const badgeTitle = store.PokerShuffledStore.getBadgeTitle(avatarId)
 
   const displayUsername = username.substring(0, 15)
   const lbRankImage = images[getAvatarRing(lbRank)]
@@ -78,55 +94,104 @@ export const UserInfo = memo((props: UserInfoProps) => {
     ? [{ title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' }]
     : []
 
-  const seatFrame = useMemo((): CustomImageSource => showLbRank ? lbRankImage : images.image_frame_avatar, [lbRankImage, showLbRank])
+  const seatFrame = useMemo((): CustomImageSource => (showLbRank ? lbRankImage : images.image_frame_avatar), [lbRankImage, showLbRank])
+
+  const UserAvatarView = (): React.JSX.Element => (
+    <>
+      <IconAvatar
+        showRing={false}
+        icon={getAvatarIcon(avatarId)}
+        activeAvatar={activeAvatar}
+        avatarExternalImage={avatarExternalImage}
+        style={styles.PlayerIconStyle}
+      />
+      <ContextMenu
+        style={styles.AvatarRingContainer}
+        actions={ContextMenuActionsLB}
+        dropdownMenuMode={true}
+        previewBackgroundColor={colors.palette.transparent}
+      >
+        <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
+      </ContextMenu>
+      {!isOpponent ?
+        <View style={styles.EditAvatarContainer}>
+          <CustomImage source={images.image_edit_avatar} style={styles.EditAvatar} />
+        </View>
+        : null}
+      {isTourney ?
+        <CustomTouchableOpacity style={styles.SkillScoreOuterContainer} onPress={onSkillScorePress}>
+          <SkillScore
+            containerStyle={styles.SkillScoreContainerStyle}
+            textContainerStyle={styles.SkillScoreTextContainer}
+            textStyle={styles.SkillScoreText}
+            skillScore={skillScore}
+            playerType={ESkillScorePlayerType.GENERIC}
+            isLoading={false}
+            animateOnLoad={false}
+          />
+        </CustomTouchableOpacity>
+        : null}
+    </>
+  )
+
+  const onShuffledBadgeTooltipOpen = (): void => {
+    const table = store.PokerTables.activeTable
+    const gameState = table?.c?.gameState
+
+    trackEventCleverTap(TRACK_EVENTS.SHUFFLED_OPPONENT_BADGE_CLICKED, store.AuthStore, {
+      badge_name: badgeTitle,
+      list_type: PokerGameUtils.getGameNameFromGameState(gameState),
+      game_type: gameState?.gameId,
+      big_blind: gameState?.gameBigBlind,
+      min_buyin: gameState?.gameMinBuyIn,
+      buyin: gameState?.gameMaxBuyIn,
+      max_player: table?.numberOfSeats,
+      active_player: gameState?.userSeats?.length
+    })
+  }
+  useEffect(() => {
+    let tooltipAutoShow: Timeout
+    let tooltipAutoHide: Timeout
+
+    if (store.PokerShuffledStore.shouldShowShuffledAvatarNameToOpponent() && badgeTitle && isOpponent) {
+      tooltipAutoShow = setTimeout(() => tooltipRef.current?.toggleTooltip(true), 0) // TODO: find a better way to do this
+      store.PokerShuffledStore.updateOpponentHasViewedMsg()
+      tooltipAutoHide = setTimeout(() => tooltipRef.current?.toggleTooltip(false), 5000)
+    }
+    return () => {
+      tooltipAutoShow && clearTimeout(tooltipAutoShow)
+      tooltipAutoHide && clearTimeout(tooltipAutoHide)
+    }
+  }, [])
 
   return (
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
-        <CustomTouchableOpacity
-          style={styles.AvatarContainer}
-          activeOpacity={isOpponent ? 1 : 0.6}
-          onPress={!isOpponent ? onEditAvatar : undefined}
-        >
-          <IconAvatar
-            showRing={false}
-            icon={getAvatarIcon(avatarId)}
-            activeAvatar={activeAvatar}
-            avatarExternalImage={avatarExternalImage}
-            style={styles.PlayerIconStyle}
-          />
-          <ContextMenu
-            style={styles.AvatarRingContainer}
-            actions={ContextMenuActionsLB}
-            dropdownMenuMode={true}
-            previewBackgroundColor={colors.palette.transparent}
+        {isOpponent && badgeTitle ?
+          <Tooltip
+            direction='up'
+            ref={tooltipRef}
+            closeOnlyOnBackdropPress={false}
+            onOpen={onShuffledBadgeTooltipOpen}
+            overlayColor={colors.palette.transparent}
+            backgroundColor={colors.palette.grey744}
+            containerStyle={styles.TooltipContainer}
+            popover={<CustomFastText style={styles.ShuffledText}>{badgeTitle}</CustomFastText>}
           >
-            <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
-          </ContextMenu>
-          {!isOpponent
-            ? (
-              <View style={styles.EditAvatarContainer}>
-                <CustomImage source={images.image_edit_avatar} style={styles.EditAvatar} />
-              </View>
-            )
-            : null}
-          {isTourney
-            ? (
-              <CustomTouchableOpacity style={styles.SkillScoreOuterContainer} onPress={onSkillScorePress}>
-                <SkillScore
-                  containerStyle={styles.SkillScoreContainerStyle}
-                  textContainerStyle={styles.SkillScoreTextContainer}
-                  textStyle={styles.SkillScoreText}
-                  skillScore={skillScore}
-                  playerType={ESkillScorePlayerType.GENERIC}
-                  isLoading={false}
-                  animateOnLoad={false}
-                />
-              </CustomTouchableOpacity>
-            )
-            : null
-          }
-        </CustomTouchableOpacity>
+            <View style={styles.AvatarContainer}>
+              <UserAvatarView />
+            </View>
+          </Tooltip>
+          :
+          <CustomTouchableOpacity
+            style={styles.AvatarContainer}
+            activeOpacity={isOpponent ? 1 : 0.6}
+            onPress={!isOpponent ? onEditAvatar : undefined}
+          >
+            <UserAvatarView />
+          </CustomTouchableOpacity>
+        }
+
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>

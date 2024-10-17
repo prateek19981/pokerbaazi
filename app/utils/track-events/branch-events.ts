@@ -45,7 +45,7 @@ export const handleBranchDeeplink = (params: RNBranch.BranchParams) => {
     branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
     branchDeepLinkItem.redirectionParams.showHeader = params.show_header !== '0'
     try {
-      if(params.extra_params && typeof params.extra_params === 'string') {
+      if (params.extra_params && typeof params.extra_params === 'string') {
         branchDeepLinkItem.redirectionParams.extraParams = JSON.parse(params.extra_params)
       }
     } catch (error) {
@@ -61,7 +61,7 @@ export const handleBranchDeeplink = (params: RNBranch.BranchParams) => {
   }
 }
 
-export const trackEventBranchRegistration = async (userId, username, signUpCode, method, deviceParams) => {
+export const trackEventBranchRegistration = (userId, username, signUpCode, method, deviceParams) => {
   try {
     userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.CompleteRegistration)
@@ -80,7 +80,7 @@ export const trackEventBranchRegistration = async (userId, username, signUpCode,
   }
 }
 
-export const trackEventBranchPurchase = async (userId, username, signUpCode, method, deviceParams) => {
+export const trackEventBranchPurchase = (userId, username, signUpCode, method, deviceParams) => {
   try {
     userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Purchase)
@@ -99,7 +99,7 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
   }
 }
 
-export const trackCustomBranchEvent = async (eventName = 'customEvent', extraParams:any = {}) => {
+export const trackCustomBranchEvent = async (eventName = 'customEvent', extraParams: any = {}) => {
   const authDetails = StoreRef.store.AuthStore
   try {
     const event = new RNBranch.BranchEvent(eventName)
@@ -113,11 +113,11 @@ export const trackCustomBranchEvent = async (eventName = 'customEvent', extraPar
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Logger.error(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId : authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`, e)
+    Logger.error(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId: authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`, e)
   }
 }
 
-export const trackEventBranchAddToCart = async (userId, username, signUpCode, method, deviceParams) => {
+export const trackEventBranchAddToCart = (userId, username, signUpCode, method, deviceParams) => {
   try {
     userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.AddToCart)
@@ -136,7 +136,7 @@ export const trackEventBranchAddToCart = async (userId, username, signUpCode, me
   }
 }
 
-export const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
+export const trackEventBranchLogin = (userId, username, method, user, deviceParams) => {
   try {
     userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Login)
@@ -177,7 +177,7 @@ export const generateBranchObjectLink = async (
   channel: string,
   campaign: string,
   desktopUrl: string,
-  webUrl = null
+  webUrl: string = ''
 ) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
@@ -206,39 +206,35 @@ export const generateBranchObjectLink = async (
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async () => {
-  return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
-    if (error) {
-      Logger.error('Branch --> Error: ' + error, error)
-      return
-    }
-    // params will never be null if error is null
+export const initBranch = () => RNBranch.default.subscribe(({ error, params, /* uri */ }) => {
+  if (error) {
+    Logger.error('Branch --> Error: ' + error, error)
+    return
+  }
+  // params will never be null if error is null
 
-    if (params?.['+non_branch_link']) {
-      // const nonBranchUrl = params['+non_branch_link']
-      // Route non-Branch URL if appropriate.
-      return
-    }
+  if (params?.['+non_branch_link']) {
+    // const nonBranchUrl = params['+non_branch_link']
+    // Route non-Branch URL if appropriate.
+    return
+  }
 
-    if (!params?.['+clicked_branch_link']) {
-      // Indicates initialization success and some other conditions.
-      // No link was opened.
-      return
-    }
+  if (!params?.['+clicked_branch_link']) {
+    // Indicates initialization success and some other conditions.
+    // No link was opened.
+    return
+  }
 
-    // A Branch link was opened.
-    // Route link based on data in params, e.g.
+  // A Branch link was opened.
+  // Route link based on data in params, e.g.
 
-    // Get title and url for route
-    // const title = params.$og_title
-    // const url = params.$canonical_url
-    // const image = params.$og_image_url
+  // Get title and url for route
+  // const title = params.$og_title
+  // const url = params.$canonical_url
+  // const image = params.$og_image_url
 
-    // Now push the view for this URL
-    handleBranchDeeplink(params)
-  })
-}
+  // Now push the view for this URL
+  handleBranchDeeplink(params)
+})
 
-export const getBranchInstallParams = async () => {
-  return await RNBranch.default.getLatestReferringParams()
-}
+export const getBranchInstallParams = async () => await RNBranch.default.getLatestReferringParams()

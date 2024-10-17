@@ -3,6 +3,16 @@ import { StoreRef } from '@models'
 
 export const AllAvatarImages = [
   'none',
+  'image_avatar_1001',
+  'image_avatar_1002',
+  'image_avatar_1003',
+  'image_avatar_1004',
+  'image_avatar_1005',
+  'image_avatar_1006',
+  'image_avatar_1007',
+  'image_avatar_1008',
+  'image_avatar_1009',
+  'image_avatar_1010',
   'image_avatar_1',
   'image_avatar_2',
   'image_avatar_3',
@@ -71,6 +81,16 @@ const getAvatarResource = (key: AvatarImageType) => {
     case 'image_avatar_26': return getSource(require('../../components/icon-avatar/assets/avatar-26.webp'))
     case 'image_avatar_27': return getSource(require('../../components/icon-avatar/assets/avatar-27.webp'))
     case 'image_avatar_28': return getSource(require('../../components/icon-avatar/assets/avatar-28.webp'))
+    case 'image_avatar_1001': return getSource(require('../../components/icon-avatar/assets/avatar-1001.webp'))
+    case 'image_avatar_1002': return getSource(require('../../components/icon-avatar/assets/avatar-1002.webp'))
+    case 'image_avatar_1003': return getSource(require('../../components/icon-avatar/assets/avatar-1003.webp'))
+    case 'image_avatar_1004': return getSource(require('../../components/icon-avatar/assets/avatar-1004.webp'))
+    case 'image_avatar_1005': return getSource(require('../../components/icon-avatar/assets/avatar-1005.webp'))
+    case 'image_avatar_1006': return getSource(require('../../components/icon-avatar/assets/avatar-1006.webp'))
+    case 'image_avatar_1007': return getSource(require('../../components/icon-avatar/assets/avatar-1007.webp'))
+    case 'image_avatar_1008': return getSource(require('../../components/icon-avatar/assets/avatar-1008.webp'))
+    case 'image_avatar_1009': return getSource(require('../../components/icon-avatar/assets/avatar-1009.webp'))
+    case 'image_avatar_1010': return getSource(require('../../components/icon-avatar/assets/avatar-1010.webp'))
 
     case 'tutorial_image_avatar_101': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-1.webp'))
     case 'tutorial_image_avatar_102': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-2.webp'))
@@ -103,7 +123,9 @@ export const getAvatarIcon = (avatarId = 1): AvatarImageType => {
     return `tutorial_image_avatar_${avatarId}` as AvatarImageType
   }
 
-  avatarId = Number(avatarId % 29)
+  if (avatarId < 1001 || avatarId > 1010) {
+    avatarId = Number(avatarId % 29)
+  }
 
   if (isValidAvatarImageType(`image_avatar_${avatarId}`)) {
     return `image_avatar_${avatarId}` as AvatarImageType

@@ -16,6 +16,7 @@ export const defaultFilterValues = {
 
 export const userInitialData = {
   personalInformation: {
+    uuid: '',
     email: '',
     emailVerified: 0,
     mobile: 0,

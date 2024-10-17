@@ -211,7 +211,9 @@ export const AllScreens = [
   'PokerSchoolVideoPlayer',
   'PokerSchoolThankYou',
   'PokerSchoolLearning',
-  'PokerSchoolIntro'
+  'PokerSchoolIntro',
+  'PokerShuffledSavedFrames',
+  'PokerShuffled'
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -378,6 +380,11 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./poker-school-learning/poker-school-learning').PokerSchoolLearning
     case 'PokerSchoolIntro':
       return require('./poker-school-intro/poker-school-intro').PokerSchoolIntro
+    case 'PokerShuffledSavedFrames':
+      return require('./poker-shuffled-saved-frames/poker-shuffled-saved-frames').PokerShuffledSavedFrames
+    case 'PokerShuffled':
+      return require('./poker-shuffled/poker-shuffled').PokerShuffled
+
   }
 }
 

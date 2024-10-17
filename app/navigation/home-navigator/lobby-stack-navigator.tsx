@@ -10,8 +10,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
-import { PokerBreakModal } from '@components'
 import {
+  PokerBreakModal,
   ActiveTableBadge,
   AppBlockModal,
   BannerModal,
@@ -29,7 +29,10 @@ import {
   VideoHome,
   ReferralRewardPopupModal,
   GoatWinnerPopupModal,
-  ReKycModal
+  ReKycModal,
+  PokerShuffledAvatarRemovedModal,
+  PokerShuffledIngressModal,
+  PokerShuffledAvatarAddedModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -177,7 +180,12 @@ const AppModals = observer(() => {
   const store = useStores()
 
   const { isBiometricVerified } = store.BiometricsStore
-
+  const shuffledModalsVisible = (
+    store.PokerShuffledStore.isShuffledVisible
+    || store.PokerShuffledStore.ingressModalVisible
+    || store.PokerShuffledStore.isAvatarBadgeChangeSheetVisible
+    || store.PokerShuffledStore.isAvatarBadgeExpirySheetVisible
+  )
   const blockerRef = useRef<ScreenBlockerType>(null)
 
   useEffect(() => {
@@ -192,13 +200,19 @@ const AppModals = observer(() => {
 
   return (
     <>
-      {isBiometricVerified
-        ? (
-          store.TournamentWinnersStore.showGoatTournamentWinnersModal
-            ? (
-              <GoatWinnerPopupModal />
-            )
-            : (
+      { isBiometricVerified
+        ?
+        <>
+          {
+            shuffledModalsVisible
+              ? store.PokerShuffledStore.isShuffledVisible
+                ?  null
+                :  <>
+                  <PokerShuffledAvatarRemovedModal/>
+                  <PokerShuffledAvatarAddedModal/>
+                  <PokerShuffledIngressModal/>
+                </>
+              :
               <>
                 <ReferralRewardPopupModal />
                 <BannerModal />
@@ -228,8 +242,8 @@ const AppModals = observer(() => {
                 <LeaderboardCongratulations />
                 <PokerBreakModal/>
               </>
-            )
-        )
+          }
+        </>
         : null}
       <AppBlockModal />
       <Screens.AuthorizationBiometrics />
@@ -454,6 +468,18 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="TournamentWinnersFinalTable" getComponent={() => getScreen('TournamentWinnersFinalTable')} options={styles.mainScreenConfig} />
 
           <LobbyStack.Screen name="TournamentWinnersAllEvents" getComponent={() => getScreen('TournamentWinnersAllEvents')} options={styles.mainScreenConfig} />
+
+          <LobbyStack.Screen
+            name='PokerShuffled'
+            getComponent={() => getScreen('PokerShuffled')}
+            options={styles.shuffledScreenConfig}
+          />
+
+          <LobbyStack.Screen
+            name="PokerShuffledSavedFrames"
+            getComponent={() => getScreen('PokerShuffledSavedFrames')}
+            options={styles.shuffledScreenConfig}
+          />
 
           {/* GOAT Tournament Winners*/}
           <LobbyStack.Screen name="GoatWinners" getComponent={() => getScreen('GoatWinners')} options={styles.mainScreenConfig} />

@@ -84,6 +84,7 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
 import { tableInfoModalConfig } from './table-info-modal-config'
+import { shuffledConfig } from './static-shuffled-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -166,7 +167,8 @@ export const AppStaticConfigData = {
   goatTournamentWinnersConfig,
   pubSubEventsConfig,
   statesConfig,
-  tableInfoModalConfig
+  tableInfoModalConfig,
+  shuffledConfig
 }
 
 export enum AppTheme {
@@ -391,7 +393,8 @@ export const AppStaticConfigModel = types
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
-    tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig)
+    tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
+    shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -9,10 +9,13 @@ import { SeatAvatarAndroid, SeatAvatarIOS, SeatAvatarRef } from '../seat-avatar'
 import { SeatBadge, SeatBadgeRef } from '../seat-badge/seat-badge'
 
 import { styles } from './seat.styles'
+import { CustomImage } from '@components'
+import { getImage } from '@assets'
 
 export interface SeatRef {
   getUsername: () => string | undefined
   setUsername: (value: string) => void
+  showTooltip: (value: boolean) => void
   getBalance: () => string | undefined
   setBalance: (value: string) => void
   updateBorder: (color?: string | null) => void
@@ -43,41 +46,46 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   const seatContainerRef = useRef<View>(null)
   const visibilityValueRef = useRef<boolean | undefined>(false)
+  const [showTooltipMsg, setShowTooltipMsg] = useState(false)
+
+  const showTooltip = (value: boolean): void => {
+    value = Boolean(value)
+    setShowTooltipMsg(value)
+  }
 
   useImperativeHandle(ref, () => ({
-    getUsername: () => seatBadgeRef.current?.getUsername(),
+    getUsername: (): string | undefined => seatBadgeRef.current?.getUsername(),
 
-    setUsername: (value) => seatBadgeRef.current?.setUsername(value),
+    setUsername: (value): void => seatBadgeRef.current?.setUsername(value),
 
-    getBalance: () => seatBadgeRef.current?.getBalance(),
+    showTooltip,
 
-    setBalance: (value: string) => seatBadgeRef.current?.setBalance(value),
+    getBalance: (): string | undefined => seatBadgeRef.current?.getBalance(),
 
-    updateBorder: (color) => seatBadgeRef.current?.updateBorder(color),
+    setBalance: (value: string): void => seatBadgeRef.current?.setBalance(value),
 
-    flip: () => seatAvatarRef.current?.flip(),
+    updateBorder: (color): void => seatBadgeRef.current?.updateBorder(color),
 
-    setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => {
+    flip: (): void => seatAvatarRef.current?.flip(),
+
+    setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string): void => {
       seatAvatarRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
-    setLbRank: (lbRank: number) => seatAvatarRef.current?.setLbRank(lbRank),
+    setLbRank: (lbRank: number): void => seatAvatarRef.current?.setLbRank(lbRank),
 
-    getLbRank: () => seatAvatarRef.current?.getLbRank(),
+    getLbRank: (): number | undefined => seatAvatarRef.current?.getLbRank(),
 
-    getVisibility: () => {
-      return visibilityValueRef.current
-    },
-
-    setVisibility: (value: boolean | typeof TOGGLE) => {
+    getVisibility: (): boolean | undefined => visibilityValueRef.current,
+    setVisibility: (value: boolean | typeof TOGGLE): void => {
       visibilityValueRef.current = value
       seatContainerRef.current?.setNativeProps(value ? SHOW_NATIVE_PROPS : HIDE_NATIVE_PROPS)
-    },
-
+    }
   }))
 
   return (
     <View ref={seatContainerRef} testID={testID} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
+      {showTooltipMsg ? <CustomImage source={getImage('shuffled-tooltip-msg')} style={styles.ShuffledTooltipMsg} /> : null}
       <SeatAvatar ref={seatAvatarRef} />
       <SeatBadge ref={seatBadgeRef} />
     </View>

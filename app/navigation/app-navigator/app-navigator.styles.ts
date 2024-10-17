@@ -7,6 +7,10 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
   animation: Device.isIOS ? 'simple_push' : 'none',
   animationDuration: 200,
 }
+export const shuffledScreenConfig: NativeStackNavigationOptions = {
+  gestureEnabled: false,
+  animation: 'slide_from_bottom'
+}
 
 export const fadeScreenConfig: NativeStackNavigationOptions = {
   animation: 'fade',
@@ -24,10 +28,10 @@ export const baseModalConfig: NativeStackNavigationOptions =
   Device.isAndroid
     ? mainScreenConfig
     : {
-        presentation: 'modal',
-        headerShown: false,
-        contentStyle: { backgroundColor: 'transparent' },
-      }
+      presentation: 'modal',
+      headerShown: false,
+      contentStyle: { backgroundColor: 'transparent' },
+    }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
   animation: 'fade',

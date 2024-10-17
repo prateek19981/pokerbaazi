@@ -50,6 +50,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
+  const isShuffledDataAvailable = store.PokerShuffledStore?.isShuffledDataAvailable
+  const isShuffledVisible = store.PokerShuffledStore?.isShuffledVisible
   const { homeMusicConfig, fullHomeConfig, missionsConfig } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
@@ -90,6 +92,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     store.UserStore.updateReKycStatus()
     store.UserStore.shouldShowReKycModal()
+    // Poker Shuffled fetch data
+    if (store.AppStaticConfigStore?.shuffledConfig?.enabled ) {
+      store.PokerShuffledStore.fetchUserShuffledData()
+      //fetch avatars when isShuffledWatchedOnce is true
+      store.PokerShuffledStore.fetchAvatarData()
+      store.PokerShuffledStore.validateSavedFramesImages()
+      store.PokerShuffledStore.checkAndClearShuffledAvatars()
+    }
   }
 
   const getAppConfig = useRef(async (): Promise<void> => {
@@ -167,6 +177,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
     })()
   }, [isBiometricVerified])
+
+  useEffect(() => {
+    if (isBiometricVerified) {
+      if (store.AppStaticConfigStore?.shuffledConfig?.enabled) {
+        store.PokerShuffledStore.shouldShowShuffledIngressModal()
+        store.PokerShuffledStore.shouldShowAddedAvatarsModal()
+      }
+      store.PokerShuffledStore.shouldShowShuffledBadgeExpiredModal()
+    }
+  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId])
 
   useEffect(() => {
     store.AppStateStore.graphQLListingEnabled && store.AuthStore.userNickname && store.AuthStore.joinTourMainLobby()

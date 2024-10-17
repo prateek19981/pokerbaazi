@@ -188,12 +188,15 @@ import PlayerCareerRank1 from './player-career-rank-1.svg'
 import PlayerCareerRank2 from './player-career-rank-2.svg'
 import PlayerCareerRank3 from './player-career-rank-3.svg'
 import FilterSearchIcon from './lobby-filter-search-icon.svg'
+import BookmarkIcon from './bookmark-icon.svg'
+import AddBookmarkIcon from './add-bookmark-icon.svg'
 
 export const SVGS = {
   AMEX,
   AccountLedger,
   AccountSecurity,
   ActiveFilterIcon,
+  AddBookmarkIcon,
   AddCard,
   AirtelPaymentsIcon,
   AlertIcon,
@@ -209,6 +212,7 @@ export const SVGS = {
   BankOfBarodaIcon,
   BankOfMaharashtraIcon,
   BonusEnquiry,
+  BookmarkIcon,
   CanaraIcon,
   Cancel,
   CaretDown,

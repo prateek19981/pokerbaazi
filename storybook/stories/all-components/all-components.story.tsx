@@ -1,5 +1,5 @@
 import React, { JSX } from 'react'
-import { View } from 'react-native'
+import { Alert, View } from 'react-native'
 
 import { CardView, CustomImage, CustomLottieView, Icon, PieChart, RangeSlider, Switch, VideoComponent } from '@components'
 import { colors } from '@theme'
@@ -185,6 +185,7 @@ export const AllComponentsStory = (): JSX.Element => (
             size={20}
             style={styles.M10}
             color={colors.palette.black}
+            onPress={() => Alert.alert(icon.icon.tags[0])}
           />
         ))}
       </View>

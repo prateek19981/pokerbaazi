@@ -152,6 +152,11 @@ export const coreEnv = {
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.alphabetabox.com/',
 
   HAND_REPLAYER_URL: 'https://hrweb.alphabetabox.com/',
+
+  //shuffled.
+  SHUFFLED_WEB_URL: 'https://shuffle-web.alphabetabox.com',
+  SHUFFLED_X_API_KEY: 'yV4UFRQ9U691YSoo1y2YT7O5w65VHG4v2i9VgljR',
+
   // Player Notes API
   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
 

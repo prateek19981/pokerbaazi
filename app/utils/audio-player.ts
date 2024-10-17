@@ -34,7 +34,7 @@ const AudioPlayer = {
   },
 
   // To Play Local Files (JS Bundle)
-  createAsync: async (audioURL, isLooping: boolean) => {
+  loadLocalAudio: async (audioURL, isLooping: boolean) => {
     const { sound } = await Audio.Sound.createAsync(audioURL, { isLooping })
     return sound
   }

@@ -1,9 +1,9 @@
 import { flow, types } from 'mobx-state-tree'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
-
+import { StoreRef } from '@models'
 import { Api, ERROR_CODES, ErrorHandler, launchHyperKyc, GoogleSignin, Logger } from '@services'
 import { defaultFilterValues, userInitialData } from './user-data'
-
+import { showChangeShuffledAvatarToast } from '../../components/change-avatar-toast'
 import {
   AADHAAR_FETCHING_STEPS,
   ACCOUNT_PENDING_ERROR_CODES,
@@ -404,10 +404,18 @@ const userActions = (self) => ({
 
         self.rootStore.PokerTables.setUserAvatar(avatarId, activeAvatar, avatarExternalImage) // Updating avatar across all open tables
 
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.updateProfilePicSuccess'
-        })
+        if (StoreRef?.store?.PokerShuffledStore.shuffledAvatars.includes(avatarId)) {
+          StoreRef?.store?.PokerShuffledStore.setSelectedShuffledAvatarId(String(avatarId))
+          StoreRef?.store?.PokerShuffledStore?.updateHasUserSwitchedToShuffedAvatarOnce(true)
+          trackEventCleverTap(TRACK_EVENTS.SHUFFLED_CHANGED_AVATAR, StoreRef?.store?.AuthStore, {avatar: avatarId})
+          showChangeShuffledAvatarToast(avatarId)
+        } else {
+          StoreRef?.store?.PokerShuffledStore.setSelectedShuffledAvatarId('')
+          self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.SUCCESS,
+            error: 'accountApi.updateProfilePicSuccess'
+          })
+        }
 
         return true
       } else {

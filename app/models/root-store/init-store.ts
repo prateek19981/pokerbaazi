@@ -49,7 +49,8 @@ const storesToBackup = [
   'HomeOpenFaceGroupsStore',
   'HomeOpenFaceTables',
   'AppInboxStore',
-  'OfcRewardsStore'
+  'OfcRewardsStore',
+  'PokerShuffledStore'
 ]
 
 if (!Device.isRelease) {

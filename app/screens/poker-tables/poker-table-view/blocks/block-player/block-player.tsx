@@ -29,6 +29,7 @@ export interface BlockPlayerProps {
 export interface BlockPlayerRef {
   getUsername: () => string | undefined
   setUsername: (value: string) => void
+  showTooltip: (value: boolean) => void
   getBalance: () => string | undefined
   setBalance: (value: string) => void
   setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => void
@@ -98,6 +99,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     setUsername: (value: string) => {
       playerSeatRef.current?.setUsername(value)
+    },
+
+    showTooltip: (value: boolean): void => {
+      playerSeatRef.current?.showTooltip(value)
     },
 
     getBalance: () => playerSeatRef.current?.getBalance(),

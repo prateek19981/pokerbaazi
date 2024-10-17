@@ -11,7 +11,7 @@ import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordi
 import { makeStyles } from './tooltip.style'
 
 export interface TooltipRef {
-  toggleTooltip: () => Promise<void>
+  toggleTooltip: (val?: boolean) => Promise<void>
 }
 
 interface TooltipProps {
@@ -19,6 +19,7 @@ interface TooltipProps {
   popover?: JSX.Element
   toggleOnPress?: boolean
   toggleAction?: 'onPress' | 'onLongPress'
+  direction?: 'auto' | 'up' | 'down'
   height?: FlexStyle['height']
   width?: FlexStyle['width']
   containerStyle?: StyleProp<ViewStyle>
@@ -64,7 +65,8 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
     containerStyle = {},
     onClose,
     onOpen,
-    statusBarTranslucent
+    statusBarTranslucent,
+    direction = 'auto'
   } = props
 
   const Triangle = ({ style, isDown }): JSX.Element => (
@@ -73,7 +75,7 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
 
   const renderedElement = useRef<View>(null)
 
-  const getElementPosition = (_e: number, check = false): void => {
+  const getElementPosition = (_e: number, check = false, toggleValue: boolean | undefined = undefined): void => {
     if (renderedElement.current) {
       renderedElement.current.measure(
         (_frameOffsetX, _frameOffsetY, newElementWidth = 0, newElementHeight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
@@ -86,7 +88,11 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
             if (isVisible) {
               onClose?.()
             }
-            setIsVisible(prev => !prev)
+            if (toggleValue === undefined) {
+              setIsVisible((prev) => !prev)
+            } else {
+              setIsVisible(toggleValue)
+            }
           }
         }
       )
@@ -97,8 +103,12 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
     requestAnimationFrame(getElementPosition)
   }, [])
 
-  const toggleTooltip = useRef(async (): Promise<void> => {
-    getElementPosition(0, true)
+  const toggleTooltip = useRef(async (value?: boolean): Promise<void> => {
+    if (typeof value === 'boolean') {
+      getElementPosition(0, true, value)
+    } else {
+      getElementPosition(0, true)
+    }
     await delay(10)
   }).current
 
@@ -128,7 +138,8 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
         Device.screenHeight,
         width,
         height,
-        withPointer
+        withPointer,
+        direction
       )
 
       return StyleSheet.flatten([

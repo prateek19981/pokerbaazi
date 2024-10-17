@@ -71,6 +71,11 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
     screen && navigation.navigate(screen, params)
   }).current
 
+  const onShuffledPress = useRef(() => {
+    closeDrawer()
+    navigation.navigate('PokerShuffled')
+  }).current
+
   const onAvatarPress = useRef(() => {
     onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
     Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
@@ -194,6 +199,16 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             >
               <Icon name={'footer-winners-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && store.AppStaticConfigStore?.shuffledConfig?.enabled && store.PokerShuffledStore?.isShuffledDataAvailable  && (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-shuffled'}
+              style={styles.Button}
+              onPress={onShuffledPress}
+            >
+              <Icon name={'shuffled'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Shuffled 2024</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && store.AppStaticConfigStore?.tournamentWinnersConfig?.enabled && (
