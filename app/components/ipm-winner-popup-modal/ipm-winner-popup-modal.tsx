@@ -53,6 +53,7 @@ export const IPMWinnerPopupModal = observer(() => {
     <SwipeModal
       enableSwipe={true}
       onBackdropPress={hideModal}
+      onModalHide={hideModal}
       isVisible={isVisible}
       showHeader={false}
       containerStyle={styles.ModalContainer}
