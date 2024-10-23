@@ -205,6 +205,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
             remainingPlayers={tourneyDetails?.remainingPlayers}
             status={tourneyDetails?.status}
             onTablePress={onTablePress}
+            startingStake={tourneyDetails?.startingStake}
           />
         )
       default:

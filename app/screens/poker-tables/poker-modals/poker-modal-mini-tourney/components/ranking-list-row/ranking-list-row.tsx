@@ -26,13 +26,13 @@ const BustedContainer = (props: any) => {
 }
 
 const PrizeContainer = (props: any) => {
-
   const { userPrize, isHighlight } = props
 
   if (userPrize?.isPrizeTicket) {
     return (
       <View style={styles.PrizeLabelContainer}>
-        <Icon name={'my-tickets'}
+        <Icon
+          name={'my-tickets'}
           size={16}
           color={isHighlight ? colors.palette.yellow85 : colors.palette.white}
           style={styles.MoneyIconStyle}
@@ -48,7 +48,7 @@ const PrizeContainer = (props: any) => {
           +userPrize.amount,
           true,
           false,
-          true,
+          true
         )}`}</CustomFastText>
       </View>
     )
@@ -61,45 +61,50 @@ const ThirdRowContent = (props: any) => {
   if (userPrize) {
     return <PrizeContainer userPrize={userPrize} isHighlight={isHighlight} />
   } else {
-    return isBusted ? <BustedContainer isHighlight={isHighlight} /> : <ChipStackContainer isHighlight={isHighlight} walletAmount={walletAmount} />
+    return isBusted ? (
+      <BustedContainer isHighlight={isHighlight} />
+    ) : (
+      <ChipStackContainer isHighlight={isHighlight} walletAmount={walletAmount} />
+    )
   }
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
-  const {
-    item,
-    isHighlight,
-    isBounty,
-    walletAmount,
-    showTableIcon = false,
-    userPrize,
-    isBusted,
-    onTablePress,
-  } = props
+  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, onTablePress } = props
 
   const isFadeOut = !userPrize && isBusted
 
   return (
     <View style={[styles.SubContainer, isFadeOut && styles.SubContainerDisabled, isHighlight && styles.SubContainerSelf]}>
       <CustomFastText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomFastText>
-      <CustomFastText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText, !showTableIcon && styles.UsernameLabelMoreFlex, userPrize && styles.UsernameLabelLessFlex]}>{item.userName || '-'}</CustomFastText>
-      {
-        showTableIcon && item.tableId
-          ? <CustomPressable
-              useRn={true}
-              style={styles.TableLabel}
-              hitSlop={styles.TableLabelHitSlop}
-              onPress={() => { onTablePress(item.tableId) }}
-            >
-            <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle}>
-              <IconHeader onPress={null} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-            </CustomImageBackground>
-            </CustomPressable>
-          : null
-      }
+      <CustomFastText
+        numberOfLines={1}
+        style={[
+          styles.UsernameLabel,
+          isHighlight && styles.HighlightText,
+          !showTableIcon && styles.UsernameLabelMoreFlex,
+          userPrize && styles.UsernameLabelLessFlex
+        ]}
+      >
+        {item.userName || '-'}
+      </CustomFastText>
+      {showTableIcon && item.tableId ? (
+        <CustomPressable
+          useRn={true}
+          style={styles.TableLabel}
+          hitSlop={styles.TableLabelHitSlop}
+          onPress={() => {
+            onTablePress(item.tableId)
+          }}
+        >
+          <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle}>
+            <IconHeader onPress={null} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
+          </CustomImageBackground>
+        </CustomPressable>
+      ) : null}
       <ThirdRowContent userPrize={userPrize} isBusted={isBusted} isHighlight={isHighlight} walletAmount={walletAmount} />
       {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
-      {!showTableIcon ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
+      {isBusted ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
     </View>
   )
 })

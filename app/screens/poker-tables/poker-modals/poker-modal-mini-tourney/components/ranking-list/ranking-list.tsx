@@ -28,7 +28,6 @@ const ListHeader = ({ isBounty }) => (
   </View>
 )
 const getIsSelfUser = (userNickname: string, userName: string) => {
-
   const indexOfReentry = userName.indexOf('(')
   return (
     (userName.toLowerCase() === userNickname.toLowerCase()) ||
@@ -37,7 +36,8 @@ const getIsSelfUser = (userNickname: string, userName: string) => {
 }
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
-  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, winnerList, remainingPlayers, status, onTablePress } = props
+  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, winnerList, remainingPlayers, status, onTablePress, startingStake } =
+    props
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
@@ -55,8 +55,14 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
       }
     }
+
     const isBusted = table.newGameEngine ? item.walletAmount === 0 : item.status === 0 && item.walletAmount === 0
     const showTableIcon = !userPrize && !isBusted && item.tableId
+
+    if ((item.status === TOURNEY_LIST_STATUS.REGISTERING || item.status === TOURNEY_LIST_STATUS.LATE_REG) && !(item.walletAmount > 0) && !isBusted) {
+      item.walletAmount = startingStake || 0
+    }
+
     const walletAmount = PokerGameUtils.getFormattedGameBalance(item.walletAmount, gameState?.gameBigBlind, table?.isStackBB, true)
 
     return (

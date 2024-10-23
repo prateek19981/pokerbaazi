@@ -11,4 +11,5 @@ export interface RankingListProps {
   remainingPlayers?: number
   status?: number
   onTablePress
+  startingStake?: number
 }

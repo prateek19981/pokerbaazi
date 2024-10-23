@@ -137,7 +137,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
     const showTableIcon = !userPrize && !isBusted && [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED].includes(status)
     const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
 
-    if (status === TOURNEY_LIST_STATUS.REGISTERING && !(item.walletAmount > 0)) {
+    if ((status === TOURNEY_LIST_STATUS.REGISTERING || status === TOURNEY_LIST_STATUS.LATE_REG) && !(item.walletAmount > 0) && !isBusted) {
       item.walletAmount = startingStake || 0
     }
 

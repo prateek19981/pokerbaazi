@@ -1,0 +1,12 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-details.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-details.ts
+index 18f96c4..d07511f 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-details.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-details.ts
+@@ -92,6 +92,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
+       currentLevel: this.parseString(mainTourneyDetails.currentLevel),
+       lateRegEndTime: this.parseString(mainTourneyDetails.lateRegEndTime),
+       regButtonType: this.parseInt(mainTourneyDetails.tournmentRegButtonType),
++      startingStake: this.parseInt(mainTourneyDetails.startingStake),
+       smallestStake: this.parseInt(mainTourneyDetails.smallestStake),
+       largestStake: this.parseInt(mainTourneyDetails.largestStake),
+       nextLevel: this.parseString(mainTourneyDetails.nextLevel),
