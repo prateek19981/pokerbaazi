@@ -33,7 +33,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
     const registeredTourneys: TourneyType[] = []
 
     if (data?.listTournaments?.tournamentList) {
-      if (!store.AppStateStore.graphQLNGEListingEnabled){
+      if (!store.AppStateStore.graphQLNGEListingEnabled) {
         tourneyStatuses.forEach((tourneyStatus) => {
           data.listTournaments.tournamentList[tourneyStatus]?.forEach((tourney: TourneyType) => {
             if (!tourney.isNGE) {
@@ -54,6 +54,10 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
           registeredTourneys.push(...data.listTournaments.tournamentList.REGISTERED)
         }
       }
+      allTourneys?.forEach((tourney: TourneyType) => {
+        tourney.satelliteCount =
+          allTourneys?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
+      })
       store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
       store.HomeTourneysListStore.setList(allTourneys)
     }
@@ -90,7 +94,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType) => {
   useEffect(() => {
     const registeredTourneys: TourneyType[] = []
     if (data?.listTournaments?.tournamentList?.REGISTERED) {
-      if (!store.AppStateStore.graphQLNGEListingEnabled){
+      if (!store.AppStateStore.graphQLNGEListingEnabled) {
         data.listTournaments.tournamentList.REGISTERED.forEach((tourney: TourneyType) => {
           if (!tourney.isNGE) registeredTourneys.push(tourney)
         })

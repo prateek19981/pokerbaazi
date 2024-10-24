@@ -1,6 +1,8 @@
 type TourneyStatusType = 'ANNOUNCED' | 'REGISTERING' | 'SEATING' | 'STARTED' | 'FINISHED' | 'CANCELLED' | 'LATE_REG' | 'REGISTERED' | 'HIGHLIGHTS' | number
 
 type TourneyType = {
+  itemType?: number
+  satelliteCount?: number
   tourneyId: number
   gameId: number
   tourneyName: string

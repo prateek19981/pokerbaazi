@@ -17,7 +17,7 @@ import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Pressable, View } from 'react-native'
 
-import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
+import { HomeTourneyDetailsTopNavigator, TourneyDetailsTabName } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer } from './components/footer/footer'
 import { Loader } from './components/loader/loader'
@@ -30,6 +30,7 @@ export interface HomeTourneyDetailsProps {
   route: {
     params: {
       tourney: TourneyType
+      initialTabName?: TourneyDetailsTabName
       goBackRoute: string
       goBackRouteParams: ObjectType
     }

@@ -1,32 +1,34 @@
-import React, { FunctionComponent, JSX, memo, useMemo, useRef } from 'react'
-import { RefreshControl, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
-
-import { colors, useTheme } from '@theme'
-import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { translate } from '@translate'
-import { useStores } from '@models'
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
-import { config } from '@config'
 import { SVGS } from '@assets'
+import { config } from '@config'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+
+import { colors as defaultThemeColors, useTheme } from '@theme'
+import { translate } from '@translate'
+import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { FC, FunctionComponent, JSX, memo, useMemo, useRef } from 'react'
+import { RefreshControl, View } from 'react-native'
+import { TourneyDetailsTabName } from '../../../navigation/home-tourney-details-navigator'
+
+import { FILTERS_CONTAINER_HEIGHT } from '../../../screens/home-tourney/home-tourney.styles'
+import { TinyCarouselReanimated } from '../../carousel-reanimated'
 
 import { CustomFlashList } from '../../custom-flash-list'
-import { SngListCompact } from '../../sng'
+import { CustomLinearGradient } from '../../custom-linear-gradient'
 import { CustomFastText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomPlotlineWidget } from '../../custom-plotline-widget'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
-import { TourneyListItem } from '../tourney-list-item/tourney-list-item'
-import { CustomLinearGradient } from '../../custom-linear-gradient'
-import { TinyCarouselReanimated } from '../../carousel-reanimated'
 import { Icon } from '../../icon'
+import { SngListCompact } from '../../sng'
 
 import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-compact'
-
-import { FILTERS_CONTAINER_HEIGHT } from '../../../screens/home-tourney/home-tourney.styles'
+import { TourneyHighlightItem } from '../tourney-highlights-item'
+import { TourneyListItem } from '../tourney-list-item/tourney-list-item'
+import { TOURNEY_CARD_HEIGHT } from '../tourney-list-item/tourney-list-item.styles'
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
-import { TourneyHighlightItem } from '../tourney-highlights-item'
 
 enum ITEM_TYPE {
   MY_TOURNEY = -3,
@@ -44,53 +46,93 @@ const titleDetails = [
     title: 'Late registration available',
     icon: 'late-reg-available-icon',
     lightStyle: {
-      background: [colors.palette.green0FT40, colors.palette.green0FT11, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.green0F
+      background: [
+        defaultThemeColors.palette.green0FT40,
+        defaultThemeColors.palette.green0FT11,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.green0F
     },
     darkStyle: {
-      background: [colors.palette.green0FT80, colors.palette.green0FT11, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.greyD3
+      background: [
+        defaultThemeColors.palette.green0FT80,
+        defaultThemeColors.palette.green0FT11,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.greyD3
     }
   },
   {
     title: 'Starting in next 2 hours',
     icon: 'starting-next-hours-icon',
     lightStyle: {
-      background: [colors.palette.blue04T40, colors.palette.blue04T11, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.blue04
+      background: [
+        defaultThemeColors.palette.blue04T40,
+        defaultThemeColors.palette.blue04T11,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.blue04
     },
     darkStyle: {
-      background: [colors.palette.blue04T90, colors.palette.blue04T40, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.greyD3
+      background: [
+        defaultThemeColors.palette.blue04T90,
+        defaultThemeColors.palette.blue04T40,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.greyD3
     }
   },
   {
     title: 'Starting later',
     icon: 'starting-later-icon',
     lightStyle: {
-      background: [colors.palette.blue04T40, colors.palette.blue04T11, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.blue04
+      background: [
+        defaultThemeColors.palette.blue04T40,
+        defaultThemeColors.palette.blue04T11,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.blue04
     },
     darkStyle: {
-      background: [colors.palette.blue04T90, colors.palette.blue04T40, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.greyD3
+      background: [
+        defaultThemeColors.palette.blue04T90,
+        defaultThemeColors.palette.blue04T40,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.greyD3
     }
   },
   {
     title: 'Started',
     icon: 'started-finished-icon',
     lightStyle: {
-      background: [colors.palette.redAE40, colors.palette.redAE10, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.redAE
+      background: [
+        defaultThemeColors.palette.redAE40,
+        defaultThemeColors.palette.redAE10,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.redAE
     },
     darkStyle: {
-      background: [colors.palette.redAE40, colors.palette.redAE10, colors.palette.transparent, colors.palette.transparent],
-      color: colors.palette.greyD3
+      background: [
+        defaultThemeColors.palette.redAE40,
+        defaultThemeColors.palette.redAE10,
+        defaultThemeColors.palette.transparent,
+        defaultThemeColors.palette.transparent
+      ],
+      color: defaultThemeColors.palette.greyD3
     }
   }
 ]
 
-const FooterComponent = ({ lobbyType }: {lobbyType: LOBBY_TYPE}): JSX.Element => {
+const FooterComponent = ({ lobbyType }: { lobbyType: LOBBY_TYPE }): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -106,8 +148,14 @@ const FooterComponent = ({ lobbyType }: {lobbyType: LOBBY_TYPE}): JSX.Element =>
   )
 }
 
-const SngListComponent = observer((props: any) => {
-  const { styles, onHeaderPress, colors } = props
+interface ISngListComponent {
+  onHeaderPress: () => void
+}
+
+const SngListComponent: FC<ISngListComponent> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { onHeaderPress } = props
   const store = useStores()
 
   if (store.HomeTourneysListStore?.filterDetails?.searchText) {
@@ -133,7 +181,7 @@ const SngListComponent = observer((props: any) => {
   )
 })
 
-const SectionTitle = ({ title }) => {
+const SectionTitle = ({ title }): JSX.Element | null => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -146,18 +194,24 @@ const SectionTitle = ({ title }) => {
         angle={90}
         style={styles.Content}
       >
-        <Icon name={titleDetails[title].icon}
+        <Icon
+          name={titleDetails[title].icon}
           size={20}
           style={styles.ContentIcon}
-          color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color} />
-        <CustomFastText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomFastText>
+          color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color}
+        />
+        <CustomFastText
+          style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}
+        >
+          {titleDetails[title].title}
+        </CustomFastText>
       </CustomLinearGradient>
     )
   }
   return null
 }
 
-const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
+const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
   const {
     tourneyList = [],
     onRefresh,
@@ -187,26 +241,27 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const getSectionWithHighlight = useRef((tourneyList: any[], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: ITEM_TYPE) => {
-    const heading: any[] = []
-    if (tourneyList.length) {
-      heading.push({ itemType })
-    }
-    let sectionItems: any[] = [...heading, ...tourneyList]
-    if (isShowHighlight) {
-      if (tournamentHighlightsConfig?.alignPosition === -1) {
-        sectionItems = [{ itemType: ITEM_TYPE.HIGHLIGHTS }, ...heading, ...tourneyList]
-      } else if (tournamentHighlightsConfig?.alignPosition === 0) {
-        sectionItems = [...heading, { itemType: ITEM_TYPE.HIGHLIGHTS }, ...tourneyList]
-      } else {
-        sectionItems = [...heading, ...tourneyList, { itemType: ITEM_TYPE.HIGHLIGHTS }]
+  const getSectionWithHighlight = useRef(
+    (localTourneyList: any[], isShowHighlight: boolean, tournamentHighlightsConfig: Record<string, any>, itemType: ITEM_TYPE) => {
+      const heading: Array<{ itemType: ITEM_TYPE }> = []
+      if (localTourneyList.length) {
+        heading.push({ itemType })
       }
+      let sectionItems: any[] = [...heading, ...localTourneyList]
+      if (isShowHighlight) {
+        if (tournamentHighlightsConfig?.alignPosition === -1) {
+          sectionItems = [{ itemType: ITEM_TYPE.HIGHLIGHTS }, ...heading, ...localTourneyList]
+        } else if (tournamentHighlightsConfig?.alignPosition === 0) {
+          sectionItems = [...heading, { itemType: ITEM_TYPE.HIGHLIGHTS }, ...localTourneyList]
+        } else {
+          sectionItems = [...heading, ...localTourneyList, { itemType: ITEM_TYPE.HIGHLIGHTS }]
+        }
+      }
+      return sectionItems
     }
-    return sectionItems
-  }).current
+  ).current
 
   const data = useMemo(() => {
-
     if (onlyCompleted) {
       return tourneyList.map((item: TourneyType) => ({ itemType: ITEM_TYPE.TOURNEY, ...item }))
     }
@@ -237,10 +292,10 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       }
     })
 
-    if (isNewListing){
+    if (isNewListing) {
       finished.sort((a, b) => Number(TOURNEY_LIST_STATUS[a.status]) - Number(TOURNEY_LIST_STATUS[b.status]))
     } else {
-      finished.sort((a, b) => a.status - b.status)
+      finished.sort((a, b) => Number(a.status) - Number(b.status))
     }
 
     const mergedData: any[] = []
@@ -249,20 +304,48 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
     const isShowHighlight = showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights
 
-    mergedData.push(...getSectionWithHighlight(lateReg, isShowHighlight && tournamentHighlightsConfig.sectionId === 'LATE_REG', tournamentHighlightsConfig, ITEM_TYPE.LATE_REG))
+    mergedData.push(
+      ...getSectionWithHighlight(
+        lateReg,
+        isShowHighlight && tournamentHighlightsConfig.sectionId === 'LATE_REG',
+        tournamentHighlightsConfig,
+        ITEM_TYPE.LATE_REG
+      )
+    )
 
-    mergedData.push(...getSectionWithHighlight(startingNext, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_NEXT', tournamentHighlightsConfig, ITEM_TYPE.STARTING_NEXT))
+    mergedData.push(
+      ...getSectionWithHighlight(
+        startingNext,
+        isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_NEXT',
+        tournamentHighlightsConfig,
+        ITEM_TYPE.STARTING_NEXT
+      )
+    )
 
-    mergedData.push(...getSectionWithHighlight(startingLater, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_LATER', tournamentHighlightsConfig, ITEM_TYPE.STARTING_LATER))
+    mergedData.push(
+      ...getSectionWithHighlight(
+        startingLater,
+        isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTING_LATER',
+        tournamentHighlightsConfig,
+        ITEM_TYPE.STARTING_LATER
+      )
+    )
 
-    mergedData.push(...getSectionWithHighlight(finished, isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTED', tournamentHighlightsConfig, ITEM_TYPE.FINISHED))
+    mergedData.push(
+      ...getSectionWithHighlight(
+        finished,
+        isShowHighlight && tournamentHighlightsConfig.sectionId === 'STARTED',
+        tournamentHighlightsConfig,
+        ITEM_TYPE.FINISHED
+      )
+    )
 
     if (tourneyList?.length) {
       if (
         (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
         (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
       ) {
-        const sngIndex = mergedData.findIndex(item => item.itemType === ITEM_TYPE.STARTING_NEXT)
+        const sngIndex = mergedData.findIndex((item) => item.itemType === ITEM_TYPE.STARTING_NEXT)
         mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: ITEM_TYPE.SNG_COMPACT })
       }
     }
@@ -288,10 +371,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       return insertPlotlineWidgets(mergedData, plotlineTourneyListWidgets, listType)
     }
     return mergedData
-
   }, [tourneyList, registeredTourneyList])
 
-  const onTourneyPress = useRef((tourney: TourneyType) => {
+  const onTourneyPress = useRef((tourney: TourneyType, initialTabName: TourneyDetailsTabName = TourneyDetailsTabName.DetailsTab) => {
     AudioPlayer.playClickSound()
 
     if (tabFocusedRef.current) {
@@ -310,29 +392,27 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           lobbyName: tourney.lobbyName,
           isNGE: tourney.isNGE,
           status: tourney.status
-        }
+        },
+        initialTabName
       })
     }
 
-    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_SELECTED, store.AuthStore,
-      {
-        buyIn: tourney.buyIn,
-        featured: tourney.featured,
-        miniGameTypeId: tourney.gameId,
-        isSatellite: tourney.isSatellite,
-        playerCount: tourney.playerCount,
-        tournamentStartTime: tourney.startTime,
-        tournamentPrize: tourney.winAmount,
-        tournamentName: tourney.tourneyName,
-        tournamentId: tourney.tourneyId,
-        isMultiDay: tourney.isMultiDay,
-        isBountyTournament: tourney.bountyTournament,
-        isWinTheButtonTournament: tourney.winTheButtons,
-        listType: listType || GAME_LIST_TYPE.TOURNAMENT,
-        gameType: GameVariants[tourney.gameId]
-      }
-    )
-
+    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_SELECTED, store.AuthStore, {
+      buyIn: tourney.buyIn,
+      featured: tourney.featured,
+      miniGameTypeId: tourney.gameId,
+      isSatellite: tourney.isSatellite,
+      playerCount: tourney.playerCount,
+      tournamentStartTime: tourney.startTime,
+      tournamentPrize: tourney.winAmount,
+      tournamentName: tourney.tourneyName,
+      tournamentId: tourney.tourneyId,
+      isMultiDay: tourney.isMultiDay,
+      isBountyTournament: tourney.bountyTournament,
+      isWinTheButtonTournament: tourney.winTheButtons,
+      listType: listType || GAME_LIST_TYPE.TOURNAMENT,
+      gameType: GameVariants[tourney.gameId]
+    })
   }).current
 
   const HeaderComponent = useMemo(() => {
@@ -343,31 +423,35 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
             <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid} />
           </View>
         )
-        : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid} />
+        : (
+          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid} />
+        )
     } else {
-      return listType === GAME_LIST_TYPE.TOURNAMENT || listType === GAME_LIST_TYPE.FREE_ROLL ? <View style={styles.HeaderContainer} /> : null
+      return listType === GAME_LIST_TYPE.TOURNAMENT || listType === GAME_LIST_TYPE.FREE_ROLL
+        ? (
+          <View style={styles.HeaderContainer} />
+        )
+        : null
     }
   }, [])
 
-  const renderItem = ({ item }) => {
+  const onSngHeaderPress = useRef(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
+      screenName: store.NavigationState?.currentRouteName
+    })
+    navigation.navigate('HomeSitAndGo')
+  }).current
+
+  const renderItem = ({ item }): JSX.Element | null => {
     if (item.itemType === ITEM_TYPE.TOURNEY) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={isNewListing} />
     } else if (item.itemType === ITEM_TYPE.SNG_COMPACT) {
-      return (
-        <SngListComponent
-          styles={styles}
-          colors={colors}
-          onHeaderPress={() => {
-            trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
-              { screenName: store.NavigationState?.currentRouteName }
-            )
-            navigation.navigate('HomeSitAndGo')
-          }}
-        />
-      )
+      return <SngListComponent onHeaderPress={onSngHeaderPress} />
     } else if (item.itemType === ITEM_TYPE.MY_TOURNEY) {
       if (!store.HomeTourneysListStore?.filterDetails?.searchText && registeredTourneyList?.length) {
-        return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} isNewListing={isNewListing} />
+        return (
+          <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} isNewListing={isNewListing} />
+        )
       } else {
         return null
       }
@@ -385,7 +469,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
-        estimatedItemSize={134}
+        estimatedItemSize={TOURNEY_CARD_HEIGHT}
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
@@ -395,14 +479,16 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           />
         }
         onScroll={onScrollListener}
-        keyExtractor={item => `${item.itemType}-${item.tourneyId}`}
+        keyExtractor={(item) => `${item.itemType}-${item.tourneyId}`}
         emptyListTitle={translate('emptyStateMessages.noTournamentsAvailableHeading')}
         emptyListMessage={translate('emptyStateMessages.noTournamentsAvailableText')}
         ListHeaderComponent={HeaderComponent as JSX.Element}
-        ListFooterComponent={Device.isFree || onlyCompleted ? null : <FooterComponent lobbyType={lobbyType}/>}
+        ListFooterComponent={Device.isFree || onlyCompleted ? null : <FooterComponent lobbyType={lobbyType} />}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
-            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            ? (
+              <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            )
             : null
         }
       />

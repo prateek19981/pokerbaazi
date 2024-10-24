@@ -22,26 +22,38 @@ import { makeStyles } from './home-tourney-details-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
+export enum TourneyDetailsTabName {
+  DetailsTab = 'Details',
+  EntriesTab = 'Entries',
+  PrizeTab = 'Prize',
+  SatellitesTab = 'Satellites',
+  QualifiersTab = 'Qualifiers',
+  TablesTab = 'Tables'
+}
+
 interface ITourneyDetailsTabs {
-  name: string
+  name: TourneyDetailsTabName
   icon: CustomImageSource
   component: FC<EntriesScreenProps | DetailsScreenProps | PrizeScreenProps | TablesScreenProps | SattelitesProps>
+  label: string
 }
 
 const TourneyDetailsTabs: ITourneyDetailsTabs[] = [
-  { name: 'Details', icon: images.image_game_cards, component: Details },
-  { name: 'Entries', icon: images.image_games_tournament_players, component: Entries },
-  { name: 'Prize', icon: images.image_games_tournament_prize, component: Prize }
+  { name: TourneyDetailsTabName.DetailsTab, label: TourneyDetailsTabName.DetailsTab, icon: images.image_game_cards, component: Details },
+  { name: TourneyDetailsTabName.EntriesTab, label: TourneyDetailsTabName.EntriesTab, icon: images.image_games_tournament_players, component: Entries },
+  { name: TourneyDetailsTabName.PrizeTab, label: TourneyDetailsTabName.PrizeTab, icon: images.image_games_tournament_prize, component: Prize }
 ]
 
 const SatelliteTab: ITourneyDetailsTabs = {
-  name: 'Satellites',
+  name: TourneyDetailsTabName.SatellitesTab,
+  label: TourneyDetailsTabName.SatellitesTab,
   icon: images.image_satellite_icon,
   component: Sattelites
 }
 
 const TablesTab: ITourneyDetailsTabs = {
-  name: 'Tables',
+  name: TourneyDetailsTabName.TablesTab,
+  label: TourneyDetailsTabName.TablesTab,
   icon: images.image_table_link,
   component: Tables
 }
@@ -53,6 +65,7 @@ export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
     params: {
       tourney: TourneyType
+      initialTabName?: TourneyDetailsTabName
     }
   }
   openTable: FunctionType
@@ -67,14 +80,14 @@ interface ITabIconProps {
 }
 
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
-  const { tourney } = props.route?.params || {}
+  const { tourney, initialTabName = TourneyDetailsTabs[0].name } = props.route?.params || {}
   const { openTable, tourneyDetails, showMainSatelliteNudge, onTabPress } = props
 
   const { satelliteTourneyCount, isFinalDay, status } = tourneyDetails || {}
 
-  const [initialTab, setInitialTab] = useState<string>(TourneyDetailsTabs[0].name)
+  const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
 
-  const satelliteTabName = isFinalDay ? 'Qualifiers' : 'Satellites'
+  const satelliteTabLabel = isFinalDay ? TourneyDetailsTabName.QualifiersTab : TourneyDetailsTabName.SatellitesTab
 
   const tourneyTabs: ITourneyDetailsTabs[] = [...TourneyDetailsTabs]
 
@@ -84,9 +97,9 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
 
   if (satelliteTourneyCount > 0) {
     if (NotStartedArray.includes(status)) {
-      tourneyTabs.splice(1, 0, { ...SatelliteTab, name: `${satelliteTabName} (${satelliteTourneyCount})` })
+      tourneyTabs.splice(1, 0, { ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
     } else {
-      tourneyTabs.push({ ...SatelliteTab, name: `${satelliteTabName} (${satelliteTourneyCount})` })
+      tourneyTabs.push({ ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
     }
   }
 
@@ -126,15 +139,18 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
       sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorHigh }}
       initialRouteName={initialTab}
     >
-      {tourneyTabs.map(({ icon, name, component: Screen }) => (
+      {tourneyTabs.map(({ icon, name, component: Screen, label }) => (
         <Tab.Screen
           key={name}
           name={name}
-          options={{ tabBarIcon: () => <TabIcon name={name} source={icon} />, tabBarTestID: `games-lobby-tournaments-details-tab-${name}` }}
+          options={{
+            tabBarIcon: () => <TabIcon name={name} source={icon} />, tabBarTestID: `games-lobby-tournaments-details-tab-${name}`,
+            tabBarLabel: label
+          }}
           listeners={{
             tabPress: (e) => {
-              const tab = e.target.split('-')[0]
-              tourney.isNGE && onTabPress(tab)
+              const tab = e.target?.split('-')[0]
+              tourney.isNGE && tab && onTabPress(tab)
               trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
                 screenName: store.NavigationState.currentRouteName || '',
                 tabName: name
@@ -142,9 +158,9 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             }
           }}
         >
-          {(props) => (
+          {(screenProps) => (
             <Screen
-              {...props}
+              {...screenProps}
               showMainSatelliteNudge={showMainSatelliteNudge}
               tourneyDetails={{...tourneyDetails, status}}
               tourney={tourney}

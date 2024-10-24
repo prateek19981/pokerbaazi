@@ -1,9 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const TOURNEY_CARD_HEIGHT = 134
 export const TOURNEY_CARD_TOP_HEIGHT = 106
-export const TOURNEY_CARD_BOTTOM_HEIGHT = TOURNEY_CARD_HEIGHT - TOURNEY_CARD_TOP_HEIGHT
+export const TOURNEY_CARD_BOTTOM_HEIGHT = 28
+export const TOURNEY_CARD_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + TOURNEY_CARD_BOTTOM_HEIGHT
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
@@ -14,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   CardTopContainer: {
@@ -206,6 +206,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 4
   } as ViewStyle,
 
+  CardBottomRightContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: '100%'
+  } as ViewStyle,
+
   CardBottomFirstPrize: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
@@ -250,11 +256,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.greyA2 : colors.palette.grey50
   } as TextStyle,
 
-  TournamentEndText: {
+  TimeHelperTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TimeHelperText: {
     fontSize: 11,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey34
   } as TextStyle,
+
+  SeparatorView: {
+    marginHorizontal: 6,
+    width: 1,
+    borderRadius: 100,
+    height: '80%',
+    backgroundColor: isDark ? colors.palette.greyA2 : colors.palette.greyA2
+  } as ViewStyle,
+
+  SatelliteTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Arrow: {
+    marginLeft: -2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '180deg' }]
+  } as ViewStyle,
 
   ToolTipText: {
     fontSize: 11,
@@ -283,7 +314,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RibbonUpper: {
     height: 34,
     width: 84
-  } as ViewStyle,
+  } as ImageStyle,
 
   RibbonIconContainer: {
     marginHorizontal: 16
