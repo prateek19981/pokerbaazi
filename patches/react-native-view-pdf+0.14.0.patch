@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-view-pdf/android/build.gradle b/node_modules/react-native-view-pdf/android/build.gradle
-index a954187..2577b44 100644
+index a954187..fb19e66 100644
 --- a/node_modules/react-native-view-pdf/android/build.gradle
 +++ b/node_modules/react-native-view-pdf/android/build.gradle
 @@ -29,8 +29,8 @@ android {
@@ -8,7 +8,7 @@ index a954187..2577b44 100644
  dependencies {
 -    def pdfViewerVersion = safeExtGet('pdfViewerVersion', '2.8.2')
 -    def pdfViewerRepo = safeExtGet('pdfViewerRepo', 'com.github.barteksc')
-+    def pdfViewerVersion = safeExtGet('pdfViewerVersion', '3.2.0-beta.1')
++    def pdfViewerVersion = safeExtGet('pdfViewerVersion', '3.2.0-beta.2')
 +    def pdfViewerRepo = safeExtGet('pdfViewerRepo', 'com.github.mhiew')
  
      //noinspection GradleDynamicVersion
