@@ -25,8 +25,8 @@ export enum AppLanguage {
 type ModalType = 'BLOCKED_USER' | 'POKER_BREAK' | 'STAKE_LIMIT' | null
 
 const errorMap: { [key: number]: ModalType } = {
-  6001: 'POKER_BREAK',
-  6002: 'BLOCKED_USER',
+  5020: 'POKER_BREAK',
+  5021: 'BLOCKED_USER',
   5005: 'STAKE_LIMIT',
   601: 'POKER_BREAK',
   602: 'BLOCKED_USER',
