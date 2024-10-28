@@ -79,7 +79,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
         gameState.gameMinBuyIn = result.minBuyIn
         gameState.userStake = result.balance
       }
-      result.success && buyInRef?.current && buyInRef?.current.show(gameState, gameState.seatId, false, table.tableIndex, 0, true, onJoinWaitList)
+      result.success && buyInRef?.current && buyInRef?.current.show(gameState, gameState.seatId, table.tableIndex, false, 0, true, onJoinWaitList)
     } else {
       onJoinWaitList()
     }
