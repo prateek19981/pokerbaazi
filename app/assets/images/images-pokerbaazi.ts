@@ -357,6 +357,8 @@ export const AllImages = [
   'range_slider_thumb',
   'error_try_again',
   'error_add_cash',
+  'first_rank_icon_yellow_fill',
+  'flash_thunderbolt_icon_yellow_fill',
 
   // Table Specifications Icons
   'game_feature_icon_straddle',
@@ -449,6 +451,8 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'hand_history_white_outline': return getSource(require('./others/hand-history-white-outline.webp'))
     case 'cancel_blue_solid': return getSource(require('./others/cancel-blue-solid.webp'))
     case 'verified_green': return getSource(require('./others/verified-green.webp'))
+    case 'first_rank_icon_yellow_fill': return getSource(require('./others/first-rank-icon-yellow-fill.webp'))
+    case 'flash_thunderbolt_icon_yellow_fill': return getSource(require('./others/flash-thunderbolt-icon-yellow-fill.webp'))
 
     // Poker Table
     case 'table_switch_active':return getSource(require('./poker-table/table-switch-active.webp'))

@@ -388,8 +388,6 @@ export const images = {
   'image_time_bomb': getSource(require('../../screens/home-sit-and-go/assets/time-bomb/time-bomb.png')),
   'image_first_position_win': getSource(require('../../screens/home-sit-and-go/assets/1st/1st.png')),
   'image_player': getSource(require('../../screens/home-sit-and-go/assets/player/player.png')),
-  'image_sng_regular_speed': getSource(require('../../screens/home-sit-and-go/assets/regular-speed/h-turbo.png')),
-  'image_sng_turbo_speed': getSource(require('../../screens/home-sit-and-go/assets/turbo/h-turbo.png')),
   'image_sng_hyper_turbo_speed': getSource(require('../../screens/home-sit-and-go/assets/hyper-turbo/hh-turbo.png')),
   'image_sng_all_icon': getSource(require('../../screens/home-sit-and-go/assets/all-icon.webp')),
   'image_sng_heads_up_icon': getSource(require('../../screens/home-sit-and-go/assets/heads-up-icon.webp')),

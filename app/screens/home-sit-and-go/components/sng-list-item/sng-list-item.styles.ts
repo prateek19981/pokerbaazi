@@ -1,73 +1,82 @@
-import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+
+const SNG_LIST_ITEM_TOP_HEIGHT = 90
+const SNG_LIST_ITEM_FOOTER_HEIGHT = 36
+export const SNG_LIST_ITEM_HEIGHT = SNG_LIST_ITEM_TOP_HEIGHT + SNG_LIST_ITEM_FOOTER_HEIGHT
+
+export const ARROW_SIZE = 12
+const TOOLTIP_WIDTH = 210
+const TOOLTIP_HEIGHT = 60
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     marginHorizontal: 16,
     marginVertical: 10,
-    height: 127,
+    height: SNG_LIST_ITEM_HEIGHT,
     backgroundColor: colors.cardViewBackgroundColor,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   GameTypeBadge: {
     position: 'absolute',
-    top: -8,
+    top: -10,
     left: 20,
     zIndex: 9,
     backgroundColor: colors.palette.redA80,
-    height: 17,
+    height: 20,
     width: 64,
     justifyContent: 'center',
     borderRadius: 2,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   GameTypeBadgeText: {
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 10,
-    fontFamily: fonts.medium,
+    fontSize: 11,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   UserInfoContainer: {
+    height: SNG_LIST_ITEM_TOP_HEIGHT,
     flex: 1,
+    justifyContent: 'center',
     paddingHorizontal: 14,
     paddingTop: 12,
     borderRadius: 8,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   CenterSpacedRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   EntryTitle: {
     color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey79,
-    fontSize: 11,
-    lineHeight: 16,
-    fontFamily: fonts.regular,
-    maxWidth: Device.screenWidth - 100,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    maxWidth: Device.screenWidth - 100
   } as TextStyle,
 
   EntryTitleTicket: {
     color: colors.palette.green04,
-    textDecorationLine: 'line-through',
+    textDecorationLine: 'line-through'
   } as TextStyle,
 
   TopMargin: {
-    marginTop: 5,
+    marginTop: 6
   } as ViewStyle,
 
   IconRowWrapper: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   IconRowWrapperBuyIn: {
@@ -75,7 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 4,
     borderCurve: 'continuous',
     width: 70,
-    height: 24,
+    height: 28,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -83,140 +92,218 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentIcon: {
     opacity: 0.9,
     width: 20,
-    height: 20,
+    height: 20
   } as ImageStyle,
 
   CenterRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ContentValue: {
     fontSize: 18,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     color: colors.inverseBlackWhiteColor,
     marginTop: -2,
-    marginLeft: 3,
+    marginLeft: 3
   } as TextStyle,
 
   TicketAlignment: {
     marginTop: -3,
     marginLeft: 5,
-    marginRight: 5,
+    marginRight: 5
   } as ImageStyle,
-
-  CashIcon: {
-    width: 16,
-    height: 16,
-  } as ViewStyle,
 
   BuyInTicketValue: {
     color: isDark ? colors.inverseBlackWhiteColor : colors.palette.blackF3F,
     fontFamily: fonts.regular,
     fontSize: 12,
-    marginLeft: 3,
+    marginLeft: 3
   } as TextStyle,
 
   BuyInValue: {
     color: colors.palette.white,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 14,
-    marginLeft: 3,
+    marginLeft: 3
   } as TextStyle,
 
-  ProgressContainer: {
-    flex: 1,
-    justifyContent: 'center',
+  SpotsText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.red104
+  } as TextStyle,
+
+  SpotsTextDivider: {
+    width: 1,
+    height: '100%',
+    marginHorizontal: 6,
+    backgroundColor: isDark ? colors.inverseBlackWhiteColor : colors.palette.greyC9
   } as ViewStyle,
 
-  RedText: {
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.red104,
+  TotalSpotsText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey79
   } as TextStyle,
 
   Footer: {
     backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
     borderBottomLeftRadius: 16,
     borderBottomRightRadius: 16,
-    height: 28,
+    height: SNG_LIST_ITEM_FOOTER_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   FooterInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-start',
     flex: 1,
-    marginLeft: 9,
+    height: '100%',
+    paddingLeft: 16
   } as ViewStyle,
 
-  FirstPrizeContainer: {
-    minWidth: '40%',
+  FooterDividerContainer: {
+    width: 1,
+    backgroundColor: isDark ? colors.inverseBlackWhiteColor : colors.palette.greyDC,
+    height: '70%'
   } as ViewStyle,
 
-  Row: {
+  SeatsProgressContainer: {
+    paddingHorizontal: 16,
+    width: '55%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  TouchableLeftContainer: {
     flexDirection: 'row',
+    height: '100%'
+  } as ViewStyle,
+
+  SeatProgressTextContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  SeatsProgressOuter: {
+    marginTop: 4,
+    height: 3,
+    borderRadius: 100,
+    backgroundColor: colors.palette.redCDD,
+    width: '100%'
+  } as ViewStyle,
+
+  SeatsProgressInner: {
+    height: '100%',
+    flexDirection: 'row',
+    width: '100%'
+  } as ViewStyle,
+
+  FirstPrizeIconContainer: {
+    height: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   PlayerIcon: {
-    width: 14,
-    height: 14,
-    marginRight: 4,
+    width: 16,
+    height: 16,
+    marginRight: 4
   } as ImageStyle,
 
   FooterValueText: {
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.greyD4D,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
 
-  Flex: {
-    flex: 1,
+  SpeedIconContainer: {
+    flexDirection: 'row',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 8
   } as ViewStyle,
 
   SpeedIcon: {
-    width: 14,
-    height: 14,
-    marginRight: 0,
+    width: 16,
+    height: 16,
+    marginRight: -2
+  } as ImageStyle,
+
+  LessSpeedIcon: {
+    opacity: 0.3
   } as ImageStyle,
 
   RegistrationTextContainer: {
-    borderTopLeftRadius: 16,
-    borderBottomRightRadius: 16,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    width: 111,
+    position: 'absolute',
+    top: -10,
+    left: 96,
+    zIndex: 9,
+    borderRadius: 2,
+    borderCurve: 'continuous',
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 20,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   RegistrationText: {
-    fontSize: 14,
+    textAlign: 'center',
+    fontSize: 11,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium
   } as TextStyle,
 
-  ArrowWrapper: {
-    justifyContent: 'center',
+  // Tool tip
+  ToolTipContainer: {
+    position: 'absolute'
   } as ViewStyle,
 
-  Arrow: {
-    borderColor: colors.palette.white,
-    borderTopWidth: 0,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
-    borderLeftWidth: 0,
-    padding: 3,
-    transform: [{ rotate: '-45deg' }],
-  } as TextStyle,
+  ToolTipContentContainer: {
+    height: TOOLTIP_HEIGHT,
+    width: TOOLTIP_WIDTH,
+    left: 0,
+    borderRadius: 12,
+    backgroundColor: colors.tooltipColor,
+    zIndex: 99,
+    padding: 12,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    paddingTop: ARROW_SIZE
+  } as ViewStyle,
 
-  ArrowPosition: {
-    top: 2,
-    bottom: 5,
-    left: 5,
-    right: 5,
-  } as Insets,
+  ToolTipContent: {
+    width: '100%',
+    alignSelf: 'flex-start'
+  },
 
-  ToolTipText: {
+  ToolTipArrow: {
+    top: ARROW_SIZE / 2,
+    left: 22,
+    height: ARROW_SIZE,
+    width: ARROW_SIZE,
+    backgroundColor: colors.tooltipColor,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    transform: [{ rotate: '45deg' }]
+  },
+
+  DealBadgeTooltipText: {
     fontSize: 11,
-    fontFamily: fonts.regular,
+    lineHeight: 16,
+    textAlign: 'left',
     color: colors.palette.white,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 })
