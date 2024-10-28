@@ -1,13 +1,13 @@
 [
   {
-    "time": "2024-10-25T11:55:01.022Z",
-    "version": "4.80.0+release.soft",
+    "time": "2024-10-28T10:34:16.747Z",
+    "version": "4.81.0+release.soft",
     "showUpdateNudge": false,
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.80.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.81.0.apk"
   },
   {
     "time": "2024-10-23T12:58:25.391Z",
@@ -20,8 +20,18 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.79.0.apk"
   },
   {
-    "time": "2024-10-08T10:41:16.357Z",
-    "version": "4.74.0+release.hard",
+    "time": "2024-10-14T16:45:40.528Z",
+    "version": "4.77.0+release.hard.force",
+    "showUpdateNudge": false,
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.77.0.apk"
+  },
+  {
+    "time": "2024-09-27T10:41:16.357Z",
+    "version": "4.73.0+release.hard",
     "showUpdateNudge": false,
     "changes": [
       "Checkout enhanced “Game History” section from left hand side menu of the app to review your sessions and hands played",
