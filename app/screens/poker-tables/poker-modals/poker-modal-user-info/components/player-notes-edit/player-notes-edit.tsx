@@ -1,4 +1,4 @@
-import { CustomFastText, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { delay } from '@utils'
 import React, { memo, useCallback, useRef, useState } from 'react'
@@ -34,12 +34,20 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
   }).current
 
   return (
-    <CustomTouchableOpacity style={styles.OuterContainer} onPress={onCancelPress} activeOpacity={1}>
+    <SwipeModal
+      tag={'PlayerNotesEdit'}
+      isVisible={true}
+      showHeader={false}
+      onBackdropPress={onCancelPress}
+      onModalHide={onCancelPress}
+      modalStyle={styles.Modal}
+      containerStyle={styles.ModalContainer}
+    >
       <AnimatedPressable style={styles.NotesInputContainer} entering={FadeInDown} onPress={onElseWherePress}>
         <View style={styles.NotesHeader}>
           <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
         </View>
-        <View style={styles.NotesTextInput} pointerEvents={'none'}>
+        <View style={styles.NotesTextInput}>
           <CustomTextInput
             ref={noteTextRef}
             multiline={true}
@@ -65,6 +73,6 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
           </CustomTouchableOpacity>
         </View>
       </AnimatedPressable>
-    </CustomTouchableOpacity>
+    </SwipeModal>
   )
 })

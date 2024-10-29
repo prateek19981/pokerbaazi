@@ -5,14 +5,12 @@ import { POPUP_WIDTH } from '../../../constants'
 import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
-  Flex: {
-    flex: 1
+  Modal: {
+    zIndex: Z_INDEX_MODALS.USER_INFO_NOTES_EDIT,
   } as ViewStyle,
 
-  OuterContainer: {
-    height: Device.screenHeight,
-    position: 'absolute',
-    zIndex: Z_INDEX_MODALS.USER_INFO_NOTES_EDIT
+  ModalContainer: {
+    justifyContent: 'flex-start',
   } as ViewStyle,
 
   NotesInputContainer: {
