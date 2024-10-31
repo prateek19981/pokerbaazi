@@ -99,7 +99,7 @@ export const PokerModalStats = memo(
         const roomId = table?.roomId || 0
 
         statsData.current = {
-          userTotalCount: userTotalCount || userProfitLossList?.length || -1,
+          userTotalCount: userTotalCount || userProfitLossList?.length || 0,
           userProfitLossList,
           gameBigBlind,
           roomId,

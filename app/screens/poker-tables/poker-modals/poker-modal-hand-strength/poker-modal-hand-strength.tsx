@@ -51,6 +51,8 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
   const show = useCallback((ranks: string[]) => {
     setIsBarVisible(true)
 
+    if (!ranks.length) return
+
     const handStrengthsData: { handStrengthText: string; selectionPosition: number; barColors: { color: string }[] }[] = []
     ranks.forEach((rank, index) => {
       const rankIndex = HAND_STRENGTH.findIndex(hand => String(hand.rank).toLowerCase() === String(rank).toLowerCase())

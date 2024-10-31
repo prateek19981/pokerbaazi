@@ -1361,7 +1361,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.player?.current?.getByIndex(params.seatId)?.getBountyChip()?.hide()
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
-          const handStrengths = [params.handStrength]
+          const handStrengths: string[] = []
+          if (params.handStrength) handStrengths.push(params.handStrength)
           if (params.handStrengthDoubleBoard) handStrengths.push(params.handStrengthDoubleBoard)
           modals.handStrengthMeter.current?.show(handStrengths)
         }
