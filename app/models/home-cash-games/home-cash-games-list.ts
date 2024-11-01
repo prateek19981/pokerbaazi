@@ -263,7 +263,7 @@ export const HomeCashGamesGroupsListModel = types
         const response = yield Api.getLobbyList({ lobbyId: [LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD], isBombpot })
         const configMap = {}
         response.msg.list.forEach((item: CashGameGroupType) => {
-          if (item.isBombpot) {
+          if (item.isBombpot && item.isFixedHandBombpot) {
             const key = `${item.bigBlind}_${item.lobbyId}_${item.miniGameTypeId}`
             if (configMap[key]) {
               configMap[key].configIds.push(item.configId)
