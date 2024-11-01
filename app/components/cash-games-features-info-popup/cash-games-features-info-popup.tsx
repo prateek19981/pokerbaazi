@@ -4,7 +4,7 @@ import { StoreRef } from '@models'
 import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
 import { TableSpecificationInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
-import { TableSpecificationsData } from '../../screens/poker-tables/poker-modals/poker-modal-stats/poker-modal-stats-utils'
+import { LobbyFeatureSpecificationsData } from '../../screens/poker-tables/poker-modals/poker-modal-stats/poker-modal-stats-utils'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
 import { styles } from './cash-games-features-info-popup.styles'
@@ -56,7 +56,7 @@ const CashGamesFeaturesInfoPopup = memo(() => {
       </View>
       <View style={styles.Container}>
         <BottomSheetFlatList
-          data={TableSpecificationsData}
+          data={LobbyFeatureSpecificationsData}
           renderItem={renderItem}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.ContentContainer}

@@ -85,6 +85,105 @@ export const TableSpecificationsData: Array<TableSpecificationInterface> = [
   }
 ]
 
+export const LobbyFeatureSpecificationsData: Array<TableSpecificationInterface> = [
+  {
+    key: TABLE_SPECIFICATIONS.RUN_IN_TWICE.key,
+    title: TABLE_SPECIFICATIONS.RUN_IN_TWICE.value,
+    icon: 'game_feature_icon_rit',
+    iconHeight: 12,
+    iconWidth: 12,
+    content:
+      'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: null
+  },
+  {
+    key: TABLE_SPECIFICATIONS.ANONYMOUS.key,
+    title: TABLE_SPECIFICATIONS.ANONYMOUS.value,
+    icon: 'game_feature_icon_anonymous',
+    iconHeight: 12,
+    iconWidth: 12,
+    content: 'Anonymous tables are ones which hide player identities, preventing tracking of player\'s stats.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: null
+  },
+  {
+    key: TABLE_SPECIFICATIONS.BOMB_POT.key,
+    title: TABLE_SPECIFICATIONS.BOMB_POT.value,
+    icon: 'game_feature_icon_bomb_pot',
+    iconHeight: 12,
+    iconWidth: 12,
+    contents: [
+      {
+        header: 'Bomb Pot - Every Hand',
+        description: 'In a bomb pot, all players post a mandatory ante to create the initial pot, and action begins at the flop.'
+      },
+      {
+        header: 'Double Board',
+        description: 'In a bomb pot, two boards are dealt simultaneously, and players must use their hole cards to play on both boards at the same time.'
+      }
+    ],
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: TABLE_SPECIFICATIONS.BOMB_POT.EXTRA_INFO
+  },
+  {
+    key: TABLE_SPECIFICATIONS.BOMB_POT_RANDOM.key,
+    title: TABLE_SPECIFICATIONS.BOMB_POT_RANDOM.value,
+    icon: 'game_feature_icon_bomb_pot_random',
+    iconHeight: 12,
+    iconWidth: 12,
+    contents: [
+      {
+        header: 'Bomb Pot - Random Hands',
+        description: 'Bomb pot will be declared on random hands'
+      }
+    ],
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: TABLE_SPECIFICATIONS.BOMB_POT.EXTRA_INFO
+  },
+  {
+    key: TABLE_SPECIFICATIONS.SPLASH.key,
+    title: TABLE_SPECIFICATIONS.SPLASH.value,
+    icon: 'game_feature_icon_splash',
+    iconHeight: 12,
+    iconWidth: 12,
+    content: 'Splash the pot feature drops money directly onto your cash game tables randomly in real time.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: null
+  },
+  {
+    key: TABLE_SPECIFICATIONS.CHIPS_OFFLOAD.key,
+    title: TABLE_SPECIFICATIONS.CHIPS_OFFLOAD.value,
+    icon: 'game_feature_icon_offload',
+    iconHeight: 12,
+    iconWidth: 12,
+    content: 'Chip Offload lets you instantly transfer a certain amount of your chips to your wallet without leaving the table.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: TABLE_SPECIFICATIONS.CHIPS_OFFLOAD.EXTRA_INFO
+  },
+  {
+    key: TABLE_SPECIFICATIONS.STRADDLE.key,
+    title: TABLE_SPECIFICATIONS.STRADDLE.value,
+    icon: 'game_feature_icon_straddle',
+    iconHeight: 12,
+    iconWidth: 12,
+    content:
+      'Straddle bet in is a voluntary blind bet that is placed by a player before the hole cards are dealt and is twice the big blind.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: null
+  },
+  {
+    key: TABLE_SPECIFICATIONS.ANTI_BANKING.key,
+    title: TABLE_SPECIFICATIONS.ANTI_BANKING.value,
+    icon: 'game_feature_icon_anti_banking',
+    iconHeight: 12,
+    iconWidth: 12,
+    content: 'If you leave the seat and buy-in again within the anti-banking time of this table, you will have to re-buy with the same stack as was at the time of leaving seat.',
+    status: TABLE_SPECIFICATION_STATUS.INACTIVE,
+    extraInfo: TABLE_SPECIFICATIONS.ANTI_BANKING.EXTRA_INFO
+  }
+]
+
 const featureStatusChecker = (tableFeature: TableSpecificationInterface, checkCondition: boolean): void => {
   tableFeature.status = checkCondition ? TABLE_SPECIFICATION_STATUS.ACTIVE : TABLE_SPECIFICATION_STATUS.INACTIVE
 }

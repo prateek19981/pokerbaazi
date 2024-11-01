@@ -365,6 +365,7 @@ export const AllImages = [
   'game_feature_icon_offload',
   'game_feature_icon_anti_banking',
   'game_feature_icon_bomb_pot',
+  'game_feature_icon_bomb_pot_random',
   'game_feature_icon_anonymous',
 
   // avatars
@@ -463,6 +464,7 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'game_feature_icon_rit': return getSource(require('./poker-table/table-specifications/game-feature-icon-rit.webp'))
     case 'game_feature_icon_anonymous': return getSource(require('./poker-table/table-specifications/game-feature-icon-anonymous.webp'))
     case 'game_feature_icon_bomb_pot': return getSource(require('./poker-table/table-specifications/game-feature-icon-bomb-pot.webp'))
+    case 'game_feature_icon_bomb_pot_random': return getSource(require('./poker-table/table-specifications/game-feature-icon-bomb-pot-random.webp'))
     case 'rit_icon': return getSource(require('./poker-table/rit-icon.webp'))
     case 'edit_pen_icon': return getSource(require('./poker-table/edit-pen-icon.webp'))
     case 'range_slider_thumb': return getSource(require('./poker-table/range-slider-thumb.webp'))

@@ -69,15 +69,15 @@ export const styles = StyleSheet.create({
   FeatureIconContainer: {
     borderRadius: 8,
     backgroundColor: colors.palette.greyE8E7,
-    height: 50,
-    width: 50,
+    height: 58,
+    width: 58,
     justifyContent: 'center',
     alignItems: 'center'
   } as ImageStyle,
 
   FeatureIcon: {
-    height: 32,
-    width: 32
+    height: 38,
+    width: 38
   } as ImageStyle,
 
   FeatureContentContainer: {

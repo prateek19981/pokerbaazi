@@ -51,6 +51,10 @@ export const TABLE_SPECIFICATIONS = {
         value: ''
       }
     }
+  },
+  BOMB_POT_RANDOM: {
+    key: 'table-feature-BOMB_POT_RANDOM',
+    value: 'Bomb Pot - Random Hands'
   }
 }
 
