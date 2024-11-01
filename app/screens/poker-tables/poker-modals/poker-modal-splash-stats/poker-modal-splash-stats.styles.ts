@@ -163,15 +163,14 @@ export const styles = StyleSheet.create({
   ListSeparator: {
     height: 1,
     width: '90%',
-    alignSelf: 'center',
-    backgroundColor: colors.modalListSeparatorColorV2
+    alignSelf: 'center'
   } as ViewStyle,
 
   ContentListHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: colors.modalListHeaderBackgroundColorV2,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     paddingHorizontal: ListContentMargin,
     height: ListHeaderContentMargin,
     paddingBottom: 12
@@ -200,13 +199,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: ListContentMargin,
-    height: ListContentHeight
+    height: ListContentHeight,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
   } as ViewStyle,
 
   FirstListItem: {
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    backgroundColor: colors.modalContentBackgroundColorV2,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     marginTop: -12
   } as ViewStyle,
 
@@ -286,7 +286,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: colors.modalContentBackgroundColorV2
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   LoaderContainer: {
