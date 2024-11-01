@@ -1,6 +1,6 @@
 import React, { FunctionComponent, JSX, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameList, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader } from '@components'
@@ -15,17 +15,15 @@ import { makeStyles } from './home-cash-games-bomb-pot.styles'
 import { config } from '@config'
 import { CARD_HEIGHT } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
-export interface HomeCashGamesAofProps {
+export interface HomeCashGamesBombPotProps {
   route?: RouteParamsType
 }
 
-export const HomeCashGamesBombPot: FunctionComponent<HomeCashGamesAofProps> = observer((props) => {
+export const HomeCashGamesBombPot: FunctionComponent<HomeCashGamesBombPotProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const isFocused = useIsFocused()
 
   const { isLoading, isFailed, bombPotGameList, bombPotFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
@@ -62,15 +60,8 @@ export const HomeCashGamesBombPot: FunctionComponent<HomeCashGamesAofProps> = ob
   }
 
   const onHelpPress = useRef(() => {
-    navigation.navigate('BrowserView', { uri: config.AOF_FAQ, showHeader: false })
+    navigation.navigate('BrowserView', { uri: config.BOMB_POT_FAQ, showHeader: false })
   }).current
-
-  useEffect(() => {
-    if (!isFocused) {
-      store.BuyinModalStore.setBuyInModalData(null)
-      store.BuyinModalStore.setAofModalData(null)
-    }
-  }, [isFocused])
 
   useEffect(() => {
     if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
@@ -107,7 +98,7 @@ export const HomeCashGamesBombPot: FunctionComponent<HomeCashGamesAofProps> = ob
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={'Bomb Pot'}
-        showTitleDropDown
+        showTitleDropDown={true}
         onBackButtonPress={onBackButtonPress}
       />
       <FilterButtonsNew

@@ -73,6 +73,7 @@ export default {
   CASHIER_FAQ_MSITE: 'https://msite.pokerbaazi.com/faqdeposit',
   SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
   AOF_FAQ: 'https://msite.pokerbaazi.com/allinfold',
+  BOMB_POT_FAQ: 'https://msite.pokerbaazi.com/bombpot',
   HOW_TO_PLAY_SNG: 'https://msite.pokerbaazi.com/sitandgo',
 
   // WEBSITE PAGES

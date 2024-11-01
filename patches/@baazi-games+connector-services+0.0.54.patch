@@ -1179,9 +1179,9 @@ index 0000000..9831b19
 +export function getNGEGameConfig(this: RoomHandler): INGEGameConfig {
 +  const result: INGEGameConfig = {
 +    gameName: '',
-+    smallBlind: this.parseInt(this.roomProperties.smallBlind),
-+    bigBlind: this.parseInt(this.roomProperties.bigBlind),
-+    ante: this.parseInt(this.roomProperties.ante),
++    smallBlind: this.parseFloat(this.roomProperties.smallBlind),
++    bigBlind: this.parseFloat(this.roomProperties.bigBlind),
++    ante: this.parseFloat(this.roomProperties.ante),
 +    isRit: this.parseBool(this.roomProperties.isRit),
 +    isAnonymous: this.parseBool(this.roomProperties.isAnonymous),
 +    isStraddle: this.parseBool(this.roomProperties.isStraddle),
@@ -1192,8 +1192,8 @@ index 0000000..9831b19
 +    isBombpot: this.parseBool(this.roomProperties.isBombpot),
 +    isFixedHandBombpot: this.parseBool(this.roomProperties.isFixedHandBombpot),
 +    handsInBombpot: this.parseInt(this.roomProperties.handsInBombpot),
-+    bombPotMinAnte: this.parseInt(this.roomProperties.minAnte),
-+    bombPotMaxAnte: this.parseInt(this.roomProperties.maxAnte)
++    bombPotMinAnte: this.parseFloat(this.roomProperties.minAnte),
++    bombPotMaxAnte: this.parseFloat(this.roomProperties.maxAnte)
 +  }
 +  return result
 +}
