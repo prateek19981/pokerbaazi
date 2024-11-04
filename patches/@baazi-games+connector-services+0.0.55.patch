@@ -23,3 +23,15 @@ index bf10d7f..12daf42 100644
    return result
  }
  
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-stake-details.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-stake-details.ts
+index 67d3a2a..bccc9b8 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-stake-details.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-get-tourney-stake-details.ts
+@@ -10,6 +10,7 @@ function processTourneyStakeDetails(this: TableConnector, response: any) {
+   const result: any = { gameTourneyStakeDetails: [], timestamp: 0 }
+ 
+   result.paidPlayers = this.parseInt(source.playersPerTable)
++  result.rebuyEndLevel = this.parseInt(source.rebuyEndLevel || 0)
+ 
+   if (source.tournamentStakeLevel) {
+     const tourneyStakeLevel: any = Object.values(source.tournamentStakeLevel)

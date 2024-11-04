@@ -10,6 +10,7 @@ import { ITEM_HEIGHT, styles } from './blind-list.styles'
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[]
   currentLevel: string
+  rebuyEndLevel: number
 }
 
 const ListHeader = (): JSX.Element => (
@@ -22,7 +23,7 @@ const ListHeader = (): JSX.Element => (
 )
 
 export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
-  const { stakeDetails, currentLevel = '' } = props
+  const { stakeDetails, currentLevel = '', rebuyEndLevel = 0 } = props
 
   const currentLevels = currentLevel.split('/')
   const currentStakeIndex = stakeDetails.findIndex(
@@ -30,21 +31,33 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
   )
 
   const renderItem = ({ item }: { item: PokerTableStakeDetails }): JSX.Element => {
-    let isHighlight: boolean = false
+    let isCurrentLevel: boolean = false
+    const isRebuyLevel: boolean = rebuyEndLevel > 0 && Number(item.level) === rebuyEndLevel
     if (currentLevels.length > 1) {
-      isHighlight = Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind
+      isCurrentLevel = Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind
     }
 
     return (
-      <CustomTouchableOpacity activeOpacity={1} style={styles.SubContainer}>
-        <CustomFastText style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</CustomFastText>
-        <CustomFastText style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
-          {convertNumberToCommasKLC(item.smallBlind, true, false, true)}/ {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
-        </CustomFastText>
-        <CustomFastText style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>
-          {convertNumberToCommasKLC(item.ante, true, false, true)}
-        </CustomFastText>
-        <CustomFastText style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</CustomFastText>
+      <CustomTouchableOpacity activeOpacity={1} style={[styles.SubContainer, isRebuyLevel ? styles.SubContainerSpecial : {}]}>
+        <View style={styles.SubInnerContainer}>
+          {isCurrentLevel ? <View style={styles.TableItemCurrentArrow} /> : null}
+          <CustomFastText style={[styles.LevelLabel, isCurrentLevel && styles.HighlightText]}>{item.level}</CustomFastText>
+          <CustomFastText style={[styles.SmallBlindLabel, isCurrentLevel && styles.HighlightText]}>
+            {convertNumberToCommasKLC(item.smallBlind, true, false, true)}/ {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
+          </CustomFastText>
+          <CustomFastText style={[styles.AnteLabel, isCurrentLevel && styles.HighlightText]}>
+            {convertNumberToCommasKLC(item.ante, true, false, true)}
+          </CustomFastText>
+          <CustomFastText style={[styles.PeriodLabel, isCurrentLevel && styles.HighlightText]}>{item.levelPeriod}</CustomFastText>
+        </View>
+        {isRebuyLevel
+          ? (
+            <View style={styles.SubInnerContainerSpecial}>
+              <CustomFastText style={styles.SubInnerContainerSpecialText}>{'Final level for re-buys'}</CustomFastText>
+            </View>
+          )
+          : null
+        }
       </CustomTouchableOpacity>
     )
   }
@@ -53,7 +66,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     <>
       <ListHeader />
       <CustomFlashList
-        initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
+        initialScrollIndex={currentStakeIndex > 2 ? currentStakeIndex - 1 : 0}
         data={stakeDetails}
         renderItem={renderItem}
         estimatedItemSize={ITEM_HEIGHT}

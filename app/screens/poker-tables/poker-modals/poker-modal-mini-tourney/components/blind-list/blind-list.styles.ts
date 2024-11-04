@@ -3,6 +3,12 @@ import { colors, fonts } from '@theme'
 import { MODAL_WIDTH } from '../../../constants'
 
 export const ITEM_HEIGHT = 40
+export const ITEM_HEIGHT_SPECIAL = ITEM_HEIGHT + 30
+const ARROW_WIDTH = 6
+
+const LEVEL_WIDTH = 66
+const ANTE_WIDTH = 66
+const TIME_WIDTH = 66
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -11,119 +17,151 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    width: MODAL_WIDTH,
+    width: MODAL_WIDTH
   } as ViewStyle,
 
   HeaderText: {
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 13,
-    color: colors.palette.white,
-    textAlign: 'center',
+    color: colors.palette.white
   } as TextStyle,
 
   LevelHeader: {
-    flex: 0.25,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
+    width: LEVEL_WIDTH,
+    textAlign: 'center'
+  } as TextStyle,
 
   BlindsHeader: {
-    flex: 0.35,
-    justifyContent: 'center',
-    alignItems: 'center',
+    flex: 1,
+    textAlign: 'right'
   } as ViewStyle,
 
   AnteHeader: {
-    flex: 0.2,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
+    width: ANTE_WIDTH,
+    textAlign: 'right'
+  } as TextStyle,
 
   MinsHeader: {
-    flex: 0.2,
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: TIME_WIDTH,
+    textAlign: 'center'
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   FlashListContentContainer: {
-    paddingBottom: 30,
+    paddingBottom: 30
   } as ViewStyle,
 
   ListText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     lineHeight: 14,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   AnteLabel: {
-    flex: 0.2,
+    width: ANTE_WIDTH,
+    textAlign: 'right',
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
-    color: colors.palette.white,
-    textAlign: 'center',
+    color: colors.palette.white
   } as TextStyle,
 
   PeriodLabel: {
-    flex: 0.2,
+    width: TIME_WIDTH,
+    textAlign: 'center',
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
-    color: colors.palette.white,
-    textAlign: 'center',
+    color: colors.palette.white
   } as TextStyle,
 
   SmallBlindLabel: {
-    flex: 0.35,
+    flex: 1,
+    textAlign: 'right',
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
-    color: colors.palette.white,
-    textAlign: 'center',
+    color: colors.palette.white
   } as TextStyle,
 
   LevelLabel: {
-    flex: 0.25,
+    width: LEVEL_WIDTH,
+    textAlign: 'center',
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
-    color: colors.palette.white,
-    textAlign: 'center',
+    color: colors.palette.white
   } as TextStyle,
 
   SubContainer: {
-    flexDirection: 'row',
     height: ITEM_HEIGHT,
+    borderWidth: 0,
+    borderColor: colors.palette.transparent,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.grey34,
+    borderRadius: 8,
+    overflow: 'hidden',
+    width: MODAL_WIDTH
+  } as ViewStyle,
+
+  SubContainerSpecial: {
+    height: ITEM_HEIGHT_SPECIAL,
+    borderWidth: 1,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.green04,
+    borderColor: colors.palette.green04
+  } as ViewStyle,
+
+  SubInnerContainer: {
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    width: MODAL_WIDTH,
+    width: '100%',
+    height: ITEM_HEIGHT
   } as ViewStyle,
 
-  PB35: {
-    paddingBottom: 35,
+  SubInnerContainerSpecial: {
+    width: '100%',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.green04
   } as ViewStyle,
 
-  TACenter: {
+  SubInnerContainerSpecialText: {
     textAlign: 'center',
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.white
   } as TextStyle,
+
+  TableItemCurrentArrow: {
+    position: 'absolute',
+    top: (ITEM_HEIGHT - (ARROW_WIDTH * 1.5)) / 2,
+    left: -ARROW_WIDTH / 2,
+    width: 0,
+    height: 0,
+    backgroundColor: colors.palette.transparent,
+    borderStyle: 'solid',
+    borderLeftWidth: ARROW_WIDTH,
+    borderRightWidth: ARROW_WIDTH,
+    borderBottomWidth: ARROW_WIDTH,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.yellow85,
+    transform: [{ rotate: '90deg' }]
+  } as ViewStyle,
 
   EmptyList: {
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.white,
-    marginVertical: 30,
+    marginVertical: 30
   } as TextStyle,
 
   HighlightText: {
+    fontFamily: fonts.semibold,
     color: colors.palette.yellow85
-  } as TextStyle,
+  } as TextStyle
 })

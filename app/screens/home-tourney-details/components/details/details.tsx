@@ -199,9 +199,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   const onBlindStructurePress = useCallback(() => {
     navigation.navigate('HomeTourneyBlindsModal', {
       stakeDetails: (stakeDetails || []) as IBlindStructure[],
-      currentLevel: currentLevel as string
+      currentLevel: currentLevel as string,
+      rebuyEndLevel: rebuyEndLevel as number
     })
-  }, [stakeDetails, currentLevel])
+  }, [rebuyEndLevel, stakeDetails, currentLevel])
 
   const TimeContainer = (): JSX.Element | null => {
     let sngProgress = 1

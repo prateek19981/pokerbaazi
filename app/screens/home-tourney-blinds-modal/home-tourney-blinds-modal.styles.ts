@@ -3,6 +3,7 @@ import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const CURRENT_LEVEL_COLORS = [defaultColors.palette.blueDCF, defaultColors.palette.blue7C]
+export const REBUY_LEVEL_COLORS = [defaultColors.palette.yellowED, defaultColors.palette.yellow72]
 export const LEVEL_COLORS = [defaultColors.palette.transparent, defaultColors.palette.transparent]
 export const ITEM_HEIGHT = 50
 const ARROW_WIDTH = 10
@@ -76,6 +77,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 200
   } as ViewStyle,
 
+  SpecialLevelText: {
+    marginTop: 2,
+    textAlign: 'right',
+    color: colors.palette.black00,
+    fontSize: 11,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
   ItemSeparator: {
     position: 'absolute',
     bottom: 0,
@@ -96,10 +105,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: ITEM_HEIGHT
   } as ViewStyle,
 
-  TableItemContainerCurrent: {
-    backgroundColor: colors.palette.blue2SK
-  } as ViewStyle,
-
   TableItemCurrentArrow: {
     position: 'absolute',
     top: (ITEM_HEIGHT - (ARROW_WIDTH * 1.5)) / 2,
@@ -115,6 +120,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.blue2F,
     transform: [{ rotate: '90deg' }]
+  } as ViewStyle,
+
+  TableItemCurrentArrowRebuy: {
+    borderBottomColor: colors.palette.yellow42
   } as ViewStyle,
 
   Column: {
@@ -134,13 +143,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ColumnAnte: {
     flex: 0,
-    width: 90,
+    width: 70,
     alignItems: 'flex-end'
   } as ViewStyle,
 
   ColumnBlindsUp: {
     flex: 0,
-    width: 100
+    width: 90
   } as ViewStyle,
 
   Minion: {
@@ -152,10 +161,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Paragraph: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black00
-  } as TextStyle,
-
-  ParagraphCurrent: {
     color: isDark ? colors.palette.whiteEA : colors.palette.black00
   } as TextStyle,
 

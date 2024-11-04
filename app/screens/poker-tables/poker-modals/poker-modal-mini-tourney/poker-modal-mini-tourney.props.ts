@@ -20,6 +20,7 @@ export enum TAB_ITEMS {
 export interface MiniTourneyData {
   gameMiniTourney: ObjectType
   gameTourneyStakeDetails: Array<any>
+  rebuyEndLevel: number
   roomId: any
   error: boolean
   loaded: boolean
@@ -29,6 +30,7 @@ export const InitialMiniTourneyData: MiniTourneyData = {
   gameMiniTourney: {},
   gameTourneyStakeDetails: [],
   roomId: null,
+  rebuyEndLevel: 0,
   error: false,
   loaded: false
 }
