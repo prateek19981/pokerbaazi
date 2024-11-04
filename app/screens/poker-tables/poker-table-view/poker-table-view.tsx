@@ -74,8 +74,23 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const appMinimizeTime = useRef<number>(0)
   const appMaximizeTime = useRef<number>(0)
   const isEventSent = useRef(false)
+  const customBackgroundRef = useRef(null)
+  const customDeskRef =  useRef(null)
+  const customTableTopUpRef = useRef(null)
 
   const { backgroundType, deskType } = table?.currentTheme || {}
+
+  const handleThemeRefUpdate = (): void => {
+    if (sharedComponents.background.current) {
+      sharedComponents.background.current[table.roomId] = customBackgroundRef.current
+    }
+    if (sharedComponents.desk.current) {
+      sharedComponents.desk.current[table.roomId] = customDeskRef.current
+    }
+    if (sharedComponents.topUpButton.current) {
+      sharedComponents.topUpButton.current[table.roomId] = customTableTopUpRef.current
+    }
+  }
 
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
@@ -235,6 +250,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     table.setPointsReady(true)
 
     ErrorHandler.addBreadcrumb(`TableView - MOUNT - roomId: ${table.serverAddress}|${table.roomId}`)
+    handleThemeRefUpdate()
 
     const disposer1 = autorun(() => {
 
@@ -313,6 +329,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
         ErrorHandler.addBreadcrumb(`TableView::disposer2 - roomId: ${table.serverAddress}|${table.roomId}`)
         if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
+          handleThemeRefUpdate()
 
           // Updating handler when the room id changes due to exiting or replacing a table
           prevRoomId.current = table?.roomId
@@ -477,11 +494,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     <View style={styles.Container}>
 
       <CustomImageXFade
-        ref={(ref) => {
-          if (sharedComponents.background.current) {
-            sharedComponents.background.current[roomId] = ref
-          }
-        }}
+        ref={customBackgroundRef}
         source={tableBackgrounds[backgroundType]}
         style={StyleSheet.absoluteFill}
       />
@@ -498,11 +511,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
         <CustomImageXFade
-          ref={(ref) => {
-            if (sharedComponents.desk.current) {
-              sharedComponents.desk.current[roomId] = ref
-            }
-          }}
+          ref={customDeskRef}
           source={tableDesks[deskType]}
           style={styles.TableBackground}
           contentFit={'contain'}
@@ -512,7 +521,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
-        <TableTopUpButton ref={(ref) => { sharedComponents.topUpButton.current[roomId] = ref }} sharedComponents={sharedComponents} table={table} />
+        <TableTopUpButton ref={customTableTopUpRef} sharedComponents={sharedComponents} table={table} />
         {table?.isTableAllInFold ? <TableRemoveChipsButton table={table} /> : null}
         <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals} />
       </CustomPressable>

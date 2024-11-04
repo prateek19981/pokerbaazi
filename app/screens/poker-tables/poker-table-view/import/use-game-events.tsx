@@ -794,6 +794,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         ])?.catch(onCatch)
         // hide the auto sit-out persistent modal when the user is removed from seat
         modals?.commonMessage?.current?.hide(true)
+      } else if (event === 'tourney-update-theme') {
+        sharedComponents.desk.current?.[table.roomId]?.setSource(tableDesks[`tourneyDesk${params.tourneyThemeId}`])
+        sharedComponents.background.current?.[table.roomId]?.setSource(tableBackgrounds[`tourneyBackground${params.tourneyThemeId}`])
+
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
           const stake = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)

@@ -10,3 +10,61 @@ index ece28af..754c383 100644
  
  /**
   * emits a request to the server whether to join the waiting list of a room
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index db9c453..70494ec 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -959,6 +959,20 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       bombPotMaxAnte
+     } = getGameStateInfo.call(this, params)
+ 
++    const tourneyTheme = this.getSFSVariable(this.room, 'TournamentTheme')
++
++    if (isTourney && tourneyTheme) {
++      const { current_stage = 'TOUR_START', stage = {} } = tourneyTheme
++      const tableThemeId = stage[current_stage] || 0
++
++      if(current_stage !== 'FINAL_TABLE'){
++        gameState.tableThemeId = tableThemeId
++      } else {
++        gameState.finalTableThemeId = tableThemeId
++      }
++      this.fireAnimationEvent('tourney-update-theme', { tourneyThemeId: tableThemeId })
++    }
++
+     const ngeGameConfig: INGEGameConfig = getNGEGameConfig.call(this)
+     const bombPotInfo: BombPot = getBombPotInfo.call(this, params)
+     const tableConfig: INGEGameConfig = {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
+index 417a7ae..4a7f48a 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-start-game-details.ts
+@@ -152,6 +152,8 @@ async function processGameStartDetails(this: RoomHandler, params: any) {
+ 
+     const dealSeatId = getDealerSeatIdInfo.call(this, params)
+ 
++    const tourneyTheme = this.getSFSVariable(this.room, 'TournamentTheme')
++
+     const userSeats = deepClone(this.userList)
+ 
+     const seatInfo = {
+@@ -189,6 +191,19 @@ async function processGameStartDetails(this: RoomHandler, params: any) {
+     this.fireAnimationEvent('table-player-init', seatInfo)
+     this.fireAnimationEvent('table-get-latest-vpip', { seats: seatInfo.seats })
+ 
++    if (this.gameState.isTourney && tourneyTheme) {
++      const { current_stage = 'TOUR_START', stage = {} } = tourneyTheme
++      const tableThemeId = stage[current_stage] || 0
++      
++      if(current_stage !== 'FINAL_TABLE'){
++        gameState.tableThemeId = tableThemeId
++      } else {
++        gameState.finalTableThemeId = tableThemeId
++      }
++      this.fireAnimationEvent('tourney-update-theme', { tourneyThemeId: tableThemeId })
++    }
++ 
++
+     // If current user is seating on table
+     // firing deal cards when we get table player info event
+     if (dealCardsInfo.dealCards) {
