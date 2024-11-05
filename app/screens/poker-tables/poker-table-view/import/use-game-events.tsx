@@ -15,7 +15,7 @@ import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableBackgrounds, tableDesks } from '../assets'
-import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -1679,18 +1679,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
-        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStateStore.showBombPotDoubleBoardInfoPopUp) {
-          store.AppStateStore.updateBombPotDoubleBoardInfoPopUpCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.BOMB_POT_DOUBLE_BOARD, store, gameState)
-        } else if (gameState?.gameTransferLimit > 0 && params.userSeated && store.AppStateStore.showChipsOffloadInfoPopUp) {
-          store.AppStateStore.updateChipsOffloadInfoPopUpCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.CHIPS_OFFLOADING, store, gameState)
-        } else if (params.userSeated && table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store.AppStaticConfigStore.splashThePotConfig?.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.splashThePotConfig?.splashThePotMaxInfoSheetCount) {
-          store.PokerTables.incrementSplashThePotInfoSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.SPLASH_THE_POT, store, gameState)
-        } else if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
-          store.PokerTables.incrementPreflopExtraTimerSheetCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, InfoType.TIME_BANK, store, gameState)
+        if (params.userSeated) {
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, store, table)
         }
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params

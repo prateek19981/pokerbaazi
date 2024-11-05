@@ -7,7 +7,7 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Modal: {
     zIndex: Z_INDEX_MODALS.COMMON_MODAL,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Container: {
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Header: {
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 5,
     alignItems: 'center',
     backgroundColor: colors.palette.orange15
-  } as ViewStyle,
+  } as ImageStyle,
 
   HeaderText: {
     color: colors.modalHeaderTextColor,
@@ -44,9 +44,11 @@ export const styles = StyleSheet.create({
     color: colors.modalContentAlternateTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
-    textAlign: 'left',
-    includeFontPadding: false,
-    lineHeight: 20,
+    includeFontPadding: false
+  } as TextStyle,
+
+  ContentHeader: {
+    fontFamily: fonts.bold
   } as TextStyle,
 
   ButtonContainer: {
@@ -57,7 +59,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 10,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ButtonText: {
@@ -66,7 +68,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     padding: 0,
-    includeFontPadding: false,
+    includeFontPadding: false
   } as TextStyle,
 
   ContentContainer: {
@@ -74,15 +76,21 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     justifyContent: 'space-around',
     alignItems: 'flex-start',
-    marginVertical: 6,
+    marginVertical: 6
+  } as ViewStyle,
+
+  ContentDescription: {
+    flex: 1,
+    justifyContent: 'space-around',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   Image: {
-    marginRight: 16,
+    marginRight: 16
   } as ImageStyle,
 
   Description: {
-    marginVertical: 12,
+    marginVertical: 12
   } as ViewStyle,
 
   NoteContainer: {
@@ -97,19 +105,19 @@ export const styles = StyleSheet.create({
 
   MultipleNotesContainer: {
     paddingHorizontal: 12,
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   SingleBulletAndNoteContainer: {
     flexDirection: 'row',
-    paddingBottom: 4,
+    paddingBottom: 4
   } as ViewStyle,
 
   Bullet: {
     width: 12,
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   },
 
   NoteHeading: {
@@ -125,14 +133,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    flex: 1,
+    flex: 1
   } as TextStyle,
 
   ButtonsContainer: {
     flexDirection: 'row',
     marginHorizontal: 15,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   SubFooterText: {
@@ -143,7 +151,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'left',
     includeFontPadding: false,
-    lineHeight: 16,
+    lineHeight: 16
   } as TextStyle,
 
   SubHeaderText: {
@@ -154,7 +162,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'left',
     includeFontPadding: false,
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle
 
 })

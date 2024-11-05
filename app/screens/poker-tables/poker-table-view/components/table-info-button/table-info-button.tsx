@@ -40,7 +40,7 @@ export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = ob
       gameType: GameVariants[table.gameId],
       listType: getGameListType(gameState)
     })
-    PokerGameUtils.showInfoPopup(sharedComponents, modals, infoModalType, store, gameState)
+    PokerGameUtils.showInfoPopup(sharedComponents, modals, store, table, infoModalType)
   }).current
 
   return (

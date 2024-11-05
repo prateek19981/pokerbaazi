@@ -1,7 +1,7 @@
 import React, { Ref, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomImageBackground, CustomPressable, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomView, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-table-info.styles'
 import { ModalAnimation } from '@baazi-games/rn-components-swipe-modal'
@@ -11,12 +11,9 @@ export interface PokerModalTableInfoRef {
   hide: () => void
 }
 
-interface PokerModalTableInfoComponentProps {
-  ref: PokerModalTableInfoRef
-}
-
 export interface TableInfoDescritptionInterface {
-  image: any
+  image?: any
+  header?: string
   text?: string
   TextComponent?: any
 }
@@ -36,7 +33,7 @@ export interface TableInfoDataInterface {
   isMultipleNotes?: boolean
   note?: string
   noteContainerStyle?: StyleProp<ViewStyle>
-  loaded: boolean
+  loaded?: boolean
   buttons: TableInfoButtonInterface[]
   headerBackground: any
   imageWidth: number
@@ -67,7 +64,7 @@ const initialModalData: TableInfoDataInterface = {
   SubFooterComponent: null
 }
 
-export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoComponentProps, ref: Ref<PokerModalTableInfoRef>) => {
+export const PokerModalTableInfo = memo(forwardRef((props, ref: Ref<PokerModalTableInfoRef>) => {
 
   const infoModalRef = useRef(null)
   const [modalData, setModalData] = useState<TableInfoDataInterface>(initialModalData)
@@ -128,12 +125,15 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
   }
 
   const DescriptionComponent = (props: TableInfoDescritptionInterface) => {
-    const { text, image, TextComponent } = props
+    const { text, image, header, TextComponent } = props
 
     return (
       <View key={text} style={styles.ContentContainer}>
-        <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} contentFit={'contain'} />
-        {TextComponent ? <TextComponent /> : <CustomFastText style={[styles.ContentText, { flex: modalData.imageRatio }]} >{text}</CustomFastText>}
+        {image ? <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} contentFit={'contain'} /> : <CustomView style={[styles.Image, { height: modalData.imageHeight, width: modalData.imageWidth }]} />}
+        <CustomView style={styles.ContentDescription}>
+          {header ? <CustomFastText style={[styles.ContentText, styles.ContentHeader]} >{header}</CustomFastText> : null}
+          {TextComponent ? <TextComponent /> : <CustomFastText style={styles.ContentText} >{text}</CustomFastText>}
+        </CustomView>
       </View>
     )
   }
@@ -142,7 +142,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     return null
   }
 
-  const notesList = modalData.note.split('\n').map(point => point.trim().replace(/^•\s*/, ''))
+  const notesList = modalData.note ? modalData.note?.split('\n').map(point => point.trim().replace(/^•\s*/, '')) : []
 
   return (
     <SwipeModal
@@ -161,7 +161,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
       springConfig={{ mass: 0.45 }}
     >
       <View>
-        { modalData.headerBackground
+        {modalData.headerBackground
           ? <CustomImageBackground source={modalData.headerBackground} style={styles.Header}>
             <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
           </CustomImageBackground>

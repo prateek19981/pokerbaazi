@@ -14,15 +14,15 @@ import { addCommasToNumber, OFCNotificationType, sfsLoginDetails } from '@servic
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, deeplinkNavigate, images, REDIRECTION_TYPE, RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Alert, ViewStyle } from 'react-native'
+import { Alert, StyleProp, ViewStyle } from 'react-native'
 import { SnackbarData } from '../../../../models/toaster'
-import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
+import { TableInfoButtonInterface, TableInfoDataInterface } from '../../poker-modals'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { GameState } from '../poker-table-main-state'
-import { BombPotDoubleBoardDescription, TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 import { ScreenBlockerType } from 'app/components/screen-blocker/screen-blocker.props.tsx'
 import { RefObject } from 'react'
-import { getImage } from '@assets'
+import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
+import { getImage, ImageType } from '@assets'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -65,12 +65,17 @@ const ofcTipEnterFantasyNotificationData = {
 }
 
 export enum InfoType {
-  SUPER_HOLDEM = 'superholdem',
+  SUPER_HOLDEM = 'superHoldem',
   AOF = 'aof',
-  TIME_BANK = 'timebank',
-  CHIPS_OFFLOADING = 'offloadchips',
-  SPLASH_THE_POT = 'splash-the-pot',
+  TIME_BANK = 'timeBank',
+  CHIPS_OFFLOADING = 'chipsOffload',
+  SPLASH_THE_POT = 'splashThePot',
   BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard'
+}
+
+export enum InfoPopupButtonType {
+  CONFIGURE = 'configure',
+
 }
 
 interface NavigationParams {
@@ -80,64 +85,45 @@ interface NavigationParams {
   gameListType?: string
 }
 
-const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
-  {
-    image: images.image_super_rule_1,
-    text: translate('pokerTable.superRule1')
-  },
-  {
-    image: images.image_super_rule_2,
-    text: translate('pokerTable.superRule2')
-  }
-]
+export interface Description {
+  image?: string
+  text?: string
+  header?: string
+}
 
-const AofInfoMessages: TableInfoDescritptionInterface[] = [
-  {
-    image: images.image_aof_rule_1,
-    text: translate('pokerTable.aofRule1')
-  },
-  {
-    image: images.image_aof_rule_2,
-    text: translate('pokerTable.aofRule2')
-  },
-  {
-    image: images.image_aof_rule_3,
-    text: translate('pokerTable.aofRule3')
-  },
-  {
-    image: images.image_aof_rule_4,
-    text: translate('pokerTable.aofRule4')
-  }
-]
+interface IButton {
+  key?: string
+  label: string
+  customStyle?: StyleProp<ViewStyle>
+  handler?: () => void
+}
 
-const TimeBankInfoMessages: TableInfoDescritptionInterface[] = [
-  {
-    image: images.image_time_bank_rule_1,
-    TextComponent: TimeBankInfoRule1
-  },
-  {
-    image: images.image_time_bank_rule_2,
-    TextComponent: TimeBankInfoRule2
-  }
-]
+export interface InfoModalConfig {
+  header: string
+  description: Description[]
+  note?: string
+  imageRatio?: number
+  imageWidth?: number
+  imageHeight?: number
+  transferWinningsHeader?: string
+  transferWinningsInfo1?: string
+  transferWinningsInfo2?: string
+  headerBackground?: string
+  isMultipleNotes?: boolean
+  headerStyle?: StyleProp<ViewStyle>
+  noteContainerStyle?: StyleProp<ViewStyle>
+  buttons?: IButton[]
+}
 
-const SplashThePotInfoMessages: TableInfoDescritptionInterface[] = [
-  {
-    image: images.image_splash_the_pot_rule_1,
-    text: translate('pokerTable.splashThePotRule1')
-  },
-  {
-    image: images.image_splash_the_pot_rule_2,
-    text: translate('pokerTable.splashThePotRule2')
-  }
-]
-
-const BombPotInfoMessages: TableInfoDescritptionInterface[] = [
-  {
-    image: getImage('bomb_pot_bomb_icon'),
-    TextComponent: BombPotDoubleBoardDescription
-  }
-]
+interface TableInfoModalConfig {
+  enabledModals: InfoType[]
+  bombPot: InfoModalConfig
+  chipsOffload: InfoModalConfig
+  splashThePot: InfoModalConfig
+  timeBank: InfoModalConfig
+  superHoldem: InfoModalConfig
+  aof: InfoModalConfig
+}
 
 export const PokerGameUtils = {
 
@@ -364,111 +350,87 @@ export const PokerGameUtils = {
     }
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, infoType: InfoType, store: RootStore | null = null, gameState: any = {}): void => {
-    const buttons: TableInfoButtonInterface[] = []
-    const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store?.AppStaticConfigStore?.gameTableConfig?.chipsOffloadConfig ?? {}
-    let note = ''
-    let isMultipleNotes = false
-    let description: TableInfoDescritptionInterface[] = []
-    let header = ''
-    let imageRatio = 1
-    let imageWidth = 1
-    let imageHeight = 1
-    let headerBackground = ''
-    let headerStyle = {}
-    let noteContainerStyle = {}
-
-    if (infoType === InfoType.AOF) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} })
-      const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
-      if (currentUser) {
-        buttons.push({
-          label: translate('pokerTable.aofConfigure'),
-          handler: () => {
-            sharedComponents?.commonModalTableInfo?.current?.hide()
-            modals?.removeChips?.current?.show()
-          },
-          customStyle: {
-            backgroundColor: colors.palette.transparent
-          },
-          customTextStyle: {
-            color: colors.palette.blueA2,
-            textDecorationLine: 'underline'
-          }
-        })
+  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, store: RootStore | null, sharedComponents: SharedComponentsRef, modals, infoModalType?: InfoType): TableInfoDataInterface => {
+    const gameState = table?.c?.gameState
+    const popupInfoType = infoModalType || tableInfoModalConfig?.enabledModals?.find((infoType: InfoType) => {
+      if (infoType === InfoType.TIME_BANK && (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && table.newGameEngine && (store?.PokerTables?.preflopExtraTimerSheetCount ?? 0) < (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3))) {
+        return true
+      } else if (infoType === InfoType.CHIPS_OFFLOADING && (gameState?.gameTransferLimit > 0 && store?.AppStateStore?.showChipsOffloadInfoPopUp)) {
+        return true
+      } else if (infoType === InfoType.SPLASH_THE_POT && (table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store?.AppStaticConfigStore?.splashThePotConfig?.isSplashEnabled && (store?.PokerTables?.splashThePotInfoSheetCount ?? 0) < (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3))) {
+        return true
+      } else if (infoType === InfoType.BOMB_POT_DOUBLE_BOARD && (table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp)) {
+        return true
+      } else {
+        return false
       }
-      description = AofInfoMessages
-      header = translate('pokerTable.aofHeader')
-      imageRatio = 3
-      imageWidth = 48
-      imageHeight = 48
-      headerBackground = images.image_aof_header_bg
-    } else if (infoType === InfoType.SUPER_HOLDEM) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = translate('pokerTable.superNote')
-      description = SuperHoldemInfoMessages
-      header = translate('pokerTable.superHoldemHeader')
-      imageRatio = 2
-      imageWidth = 100
-      imageHeight = 70
-    } else if (infoType === InfoType.TIME_BANK) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = translate('pokerTable.timeBankNote')
-      description = TimeBankInfoMessages
-      header = translate('pokerTable.timeBankHeader')
-      imageRatio = 2
-      imageWidth = 60
-      imageHeight = 71.2
-      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
-      noteContainerStyle = { marginTop: -16 } as ViewStyle
-    } else if (infoType === InfoType.CHIPS_OFFLOADING) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = bottomSheetNote as string
-      isMultipleNotes = true
-      description = [
-        {
-          image: images.image_transfer_winnings,
-          text: bottomSheetDesc?.replace?.('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`)
-        }
-      ]
-      header = bottomSheetHeader as string
-      imageRatio = 1
-      imageWidth = 35
-      imageHeight = 35
-      headerStyle = { backgroundColor: colors.palette.black111 } as ViewStyle
-    } else if (infoType === InfoType.SPLASH_THE_POT) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      note = translate('pokerTable.splashThePotNote')
-      description = SplashThePotInfoMessages
-      header = translate('pokerTable.splashThePotHeader')
-      imageRatio = 2
-      imageWidth = 60
-      imageHeight = 71.2
-      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
-    } else if (infoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
-      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
-      description = BombPotInfoMessages
-      header = translate('pokerTable.bombPotHeader')
-      note = translate('pokerTable.bombPotNote')
-      imageWidth = 40
-      imageHeight = 40
-      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
+    })
+
+    if (!popupInfoType) {
+      return {} as TableInfoDataInterface
     }
 
-    sharedComponents?.commonModalTableInfo?.current?.show({
-      header,
-      description,
-      buttons,
-      note,
-      isMultipleNotes,
-      imageRatio,
-      imageWidth,
-      loaded: false,
-      imageHeight,
-      headerBackground,
-      headerStyle,
-      noteContainerStyle
-    })
+    const infoTypeConfig: InfoModalConfig = tableInfoModalConfig[popupInfoType]
+    const modalConfig = { ...infoTypeConfig } as TableInfoDataInterface // deep copy the config
+
+    if (popupInfoType !== InfoType.CHIPS_OFFLOADING) {
+      modalConfig.description = infoTypeConfig.description.map(desc => ({
+        image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
+        text: desc.text || '',
+        header: desc.header || ''
+      }))
+    }
+    modalConfig.headerBackground = infoTypeConfig.headerBackground ? images[infoTypeConfig.headerBackground] : null
+    modalConfig.headerStyle = infoTypeConfig.headerStyle || { backgroundColor: colors.modalHeaderBackgroundColor }
+    modalConfig.noteContainerStyle = infoTypeConfig.noteContainerStyle || {}
+    modalConfig.imageRatio = infoTypeConfig.imageRatio || 2
+
+    if (infoTypeConfig.buttons?.length) {
+      const currentUser = gameState?.userSeats?.find((user: PokerTableUserSeatModel) => user.username === sfsLoginDetails.username)
+      if (currentUser) {
+        const buttons: TableInfoButtonInterface[] = []
+        infoTypeConfig.buttons.forEach((button: IButton) => {
+          buttons.push({
+            label: button.label || '',
+            handler: (): void => {
+              sharedComponents?.commonModalTableInfo?.current?.hide()
+              if (button.key === InfoPopupButtonType.CONFIGURE) {
+                modals?.removeChips?.current?.show()
+              }
+            },
+            customStyle: button.customStyle || {}
+          })
+        })
+        modalConfig.buttons = [...buttons]
+      }
+    }
+
+    if (popupInfoType === InfoType.TIME_BANK) {
+      store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
+    } else if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
+      modalConfig.description = infoTypeConfig.description.map(desc => ({
+        image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
+        text: desc.text?.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`),
+        header: desc.header || ''
+      }))
+      store?.AppStateStore?.updateChipsOffloadInfoPopUpCount()
+    } else if (popupInfoType === InfoType.SPLASH_THE_POT) {
+      store?.PokerTables?.incrementSplashThePotInfoSheetCount()
+    } else if (popupInfoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
+      store?.AppStateStore?.updateBombPotDoubleBoardInfoPopUpCount()
+    }
+
+    return modalConfig
+  },
+
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, store: RootStore | null, table: PokerTableType, infoModalType?: InfoType): void => {
+    const tableInfoModalConfig = store?.AppStaticConfigStore?.tableInfoModalConfig ?? {} as TableInfoModalConfig
+    if (!tableInfoModalConfig) return
+
+    const showInfoPopupConfig = PokerGameUtils.getInfoPopup(tableInfoModalConfig as TableInfoModalConfig, table, store, sharedComponents, modals, infoModalType)
+    if (showInfoPopupConfig.header) {
+      sharedComponents?.commonModalTableInfo?.current?.show(showInfoPopupConfig)
+    }
   },
 
   getGameNameFromGameState: (gameState: any): string => {
@@ -500,14 +462,14 @@ export const PokerGameUtils = {
   showOFCNotification: (store: RootStore, tableId: number, ofcNotificationType: OFCNotificationType, show: boolean): void => {
     let snackbarData: SnackbarData | undefined
     let readyOptions: SnackbarOptions | undefined
-    const id = `${ofcNotificationType}-${tableId}`
+    const messageId = `${ofcNotificationType}-${tableId}`
 
     if (ofcNotificationType === OFCNotificationType.OFC_TIP_RE_FANTASY) {
       if (store.AppStateStore.showOFCTipReFantasy) {
         const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
         const title = ofcTipConfig?.ofcTipReFantasyHeader || translate('ofc.ofcTipReFantasyHeader')
         const description = ofcTipConfig?.ofcTipReFantasyMessage || translate('ofc.ofcTipReFantasyMessage')
-        store.ToasterStore.showNotification({ ...ofcTipReFantasyNotificationData, id, title, description })
+        store.ToasterStore.showNotification({ ...ofcTipReFantasyNotificationData, messageId, title, description })
         store.AppStateStore.updateOFCTipReFantasyCount()
       }
       return
@@ -516,7 +478,7 @@ export const PokerGameUtils = {
         const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
         const title = ofcTipConfig?.ofcTipGameTypeHeader || translate('ofc.ofcTipGameTypeHeader')
         const description = ofcTipConfig?.ofcTipGameTypeMessage || translate('ofc.ofcTipGameTypeMessage')
-        store.ToasterStore.showNotification({ ...ofcTipGameTypeNotificationData, id, title, description })
+        store.ToasterStore.showNotification({ ...ofcTipGameTypeNotificationData, messageId, title, description })
         store.AppStateStore.updateOFCTipGameTypeCount()
       }
       return
@@ -525,7 +487,7 @@ export const PokerGameUtils = {
         const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
         const title = ofcTipConfig?.ofcTipEnterFantasyHeader || translate('ofc.ofcTipEnterFantasyHeader')
         const description = ofcTipConfig?.ofcTipEnterFantasyMessage || translate('ofc.ofcTipEnterFantasyMessage')
-        store.ToasterStore.showNotification({ ...ofcTipEnterFantasyNotificationData, id, title, description })
+        store.ToasterStore.showNotification({ ...ofcTipEnterFantasyNotificationData, messageId, title, description })
         store.AppStateStore.updateOFCTipEnterFantasyCount()
       }
       return
@@ -545,14 +507,14 @@ export const PokerGameUtils = {
       readyOptions = ofcGameStartingSnackbarOptions
     }
 
-    if (!id || !snackbarData) {
+    if (!messageId || !snackbarData) {
       return
     }
 
     if (show) {
-      store.ToasterStore.showSnackbar({ ...snackbarData, id, actionButton: snackbarActionData }, readyOptions)
+      store.ToasterStore.showSnackbar({ ...snackbarData, id: messageId, actionButton: snackbarActionData }, readyOptions)
     } else {
-      store.ToasterStore.removeSnackbar(id)
+      store.ToasterStore.removeSnackbar(messageId)
     }
   }
 

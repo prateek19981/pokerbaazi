@@ -83,6 +83,7 @@ import { goatTournamentWinnersConfig } from './goat-tournament-winners.config'
 import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
+import { tableInfoModalConfig } from './table-info-modal-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -164,7 +165,8 @@ export const AppStaticConfigData = {
   tournamentWinnersConfig,
   goatTournamentWinnersConfig,
   pubSubEventsConfig,
-  statesConfig
+  statesConfig,
+  tableInfoModalConfig
 }
 
 export enum AppTheme {
@@ -388,7 +390,8 @@ export const AppStaticConfigModel = types
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
-    statesConfig: types.frozen(AppStaticConfigData.statesConfig)
+    statesConfig: types.frozen(AppStaticConfigData.statesConfig),
+    tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

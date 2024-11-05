@@ -79,7 +79,7 @@ interface NotificationData {
   body?: string
   data: any
   messageId: string
-  sentTime: number
+  sentTime?: number
   duration?: number
   navigation?: any
   description?: string

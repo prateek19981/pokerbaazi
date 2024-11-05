@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, Icon, IconAvatar, ModalType, SwipeModal } from '@components'
 import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { GAME_LIST_TYPE } from '@constants'
@@ -383,9 +383,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     activeTable.c?.fireAnimationEvent('table-show-remove-chips', { })
   }
 
-  const onSplashThePotPress = () => {
+  const onSplashThePotPress = (): void => {
     hide()
-    PokerGameUtils.showInfoPopup(componentsRef, null, InfoType.SPLASH_THE_POT, store, gameState)
+    PokerGameUtils.showInfoPopup(componentsRef, null, store, store.PokerTables.activeTable as PokerTableType, InfoType.SPLASH_THE_POT)
   }
 
   const onPressAddCash = useRef(async () => {
