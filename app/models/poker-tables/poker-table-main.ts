@@ -576,6 +576,8 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
+
+    yield self.rootStore.AuthStore.joinMainLobby()
     Environment.ngeMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
