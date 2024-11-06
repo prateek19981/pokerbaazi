@@ -12,25 +12,28 @@ export interface ICustomImageXFadeRef {
 }
 
 const CustomImageXFadeComponent = forwardRef((props: ICustomImageXFadeProps, ref: Ref<ICustomImageXFadeRef>) => {
-
   const { source, style, ...rest } = props
 
   const [currentSource, setCurrentSource] = useState<ICustomImageSource>(source)
   const [newSource, setNewSource] = useState<ICustomImageSource | null>(null)
   const isLoaded = useRef<boolean>(false)
   const animationDuration = useRef<number>(0)
+  const currentSourceRef = useRef<string>(source.uri)
 
   const opacity = useSharedValue<number>(0)
 
   const setSource = (source: ICustomImageSource, duration = 1000) => {
-    if (duration) {
-      isLoaded.current = false
-      animationDuration.current = duration
-      if (currentSource.uri !== source.uri) {
-        setNewSource(source)
+    if (currentSourceRef.current !== source.uri) {
+      currentSourceRef.current = source.uri
+      if (duration) {
+        isLoaded.current = false
+        animationDuration.current = duration
+        if (currentSource.uri !== source.uri) {
+          setNewSource(source)
+        }
+      } else {
+        setCurrentSource(source)
       }
-    } else {
-      setCurrentSource(source)
     }
   }
 
@@ -64,11 +67,7 @@ const CustomImageXFadeComponent = forwardRef((props: ICustomImageXFadeProps, ref
 
   return (
     <>
-      <ReanimatedCustomImage
-        style={[style, currentImageAnimatedStyle]}
-        source={currentSource}
-        {...rest}
-      />
+      <ReanimatedCustomImage style={[style, currentImageAnimatedStyle]} source={currentSource} {...rest} />
       {newSource ? (
         <ReanimatedCustomImage
           style={[styles.NewXFadeImage, style, newImageAnimatedStyle]}
