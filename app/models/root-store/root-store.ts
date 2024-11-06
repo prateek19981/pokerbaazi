@@ -308,7 +308,6 @@ const rootAppStateActions = (self: any) => ({
         self.ngeTourMainLobbyConnector?.on('disconnected', async (reason: string) => {
           self.setNgeTourMainLobbyConnected(false)
           Logger.log(`RootStore::setSfsTourMainLobbyConnector - disconnected, reason: ${reason}`)
-          const isNewGameTableOpened = self.PokerTables.openTables.find((table: CashGameTableType) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
             const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
@@ -316,9 +315,6 @@ const rootAppStateActions = (self: any) => ({
             if (firebaseIdToken) {
               self.ngeTourMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
             }
-          } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
-            ErrorHandler.addBreadcrumb(`RootStore::setSfsTourMainLobbyConnector - Trying to reconnect, isAppMinimized: ${self.isAppMinimized}`)
-            self.ngeTourMainLobbyConnector?.onReconnect()
           } else if (reason === SFS_IDLE_DISCONNECTION) {
             self.ngeTourMainLobbyConnector.removeAllListeners()
             self.ngeTourMainLobbyConnector.removeAllSfsListeners()

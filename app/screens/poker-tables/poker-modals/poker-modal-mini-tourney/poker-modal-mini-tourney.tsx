@@ -100,7 +100,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
       putData()
       if (!gameState.gameName) {
         const gameName = gameMiniTourney?.data?.tourneyDetails?.tourneyName
-        table?.c?.fireAnimationEvent('table-details-set-data', { gameName })
+        table?.c?.fireAnimationEvent('table-details-set-config', { gameName })
         table?.c?.gameState.setState({ gameName })
       }
     } catch (e) {

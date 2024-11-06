@@ -152,6 +152,23 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
+  roomJoinRequest: flow(function *() {
+    const roomId = self.roomName
+    const { success } = yield self.connector.joinRoomRequest(roomId)
+    Logger.info(`TourneyDetailsV2::initializeConnector - joined room success: ${success}`)
+    if (success) {
+      const uniquePlayerId = Date.now().toString()
+      self.room = roomManager.createRoom(uniquePlayerId, roomId, new RoomHandler()).roomHandler
+      self.uniquePlayerId = uniquePlayerId
+      if (!self.room.roomData) {
+        self.room.setRoomData(self.connector.sfs, self.connector.sfs.getRoomByName(roomId), self.address)
+      }
+      self.setSuccess(true)
+      self.setConnected(true)
+      self.room.attachEventHandler(self.handleLobbyEvent)
+    }
+  }),
+
   setData: (data: ObjectType) => {
     data && Object.keys(data).forEach(key => (self[key] = data[key]))
   },
@@ -270,10 +287,16 @@ const tourneyDetailsActions = (self) => ({
   },
 
   getTourneyDetails: flow(function *() {
-    Logger.info('TourneyDetailsV2::getTourneyDetails')
+    Logger.info('TourneyDetailsV2::getTourneyDetails', self.connected, self.connector?.connected)
+    const roomObject = self.connector?.sfs?.getRoomByName(self.roomName)
+
     try {
       if (!self.connected || !self.connector?.connected) {
         yield self.initializeConnector()
+      } else if (!roomObject?.containsUser(self.connector.sfs.mySelf)) {
+        // When lobby is diconnected due to being idle, it reconnects but the room isn't joined
+        // In this case, we send a joinRoomRequest again
+        yield self.roomJoinRequest()
       }
       return yield self.room?.tourneyDetails?.()
     } catch (e) {
@@ -316,6 +339,9 @@ const tourneyDetailsActions = (self) => ({
       const toRegister = action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(self.tourneyStatus)
       const response = yield self.room.registerTourney(self.roomName, method, toRegister, self.tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG, self.isReEntry)
       yield self.getTourneyDetails()
+      if (response?.success) {
+        self.setRegStatus({regMessage: response.message})
+      }
       return response
     } catch (e) {
       Logger.error('TourneyDetailsV2::setTourneyRegistration', e)

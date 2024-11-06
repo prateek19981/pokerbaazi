@@ -97,9 +97,11 @@ const TableMissionsProgressButtonComponent = observer((props: any) => {
           const tourneyLobby = tourneyInfo ? store.HomeTourneyDetailsV2.createTourney(`poker-table-${table.id}`, tourneyInfo) : null
           const data = await tourneyLobby?.getTableMiniTourneyDetails()
           tournamentBuyInAmount = data?.tourneyDetails?.tournamentBuyInAmount || 0
-          const gameName = data?.data?.tourneyDetails?.tourneyName
-          table?.c?.fireAnimationEvent('table-details-set-data', { gameName })
-          table?.c?.gameState.setState({ gameName })
+          if (!table?.c?.gameState.gameName) {
+            const gameName = data?.data?.tourneyDetails?.tourneyName
+            table?.c?.fireAnimationEvent('table-details-set-config', { gameName })
+            table?.c?.gameState.setState({ gameName })
+          }
         } else {
           const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
           tournamentBuyInAmount = data?.data?.tourneyDetails?.tournamentBuyInAmount || 0

@@ -45,7 +45,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [bombPotMaxAnte, setBombPotMaxAnte] = useState<number>(1)
 
   const GameNameText = useMemo((): JSX.Element | null => {
-    if (lobbyId === LOBBY_ID.TOURNAMENT && gameName) {
+    if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId) && gameName) {
       return <CustomFastText style={styles.TableName}>{gameName}</CustomFastText>
     }
     return null
@@ -87,7 +87,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
     const convertedAnteAmount = convertNumberToCommasKLC(anteAmount, false, false, false, false)
 
     let text: string
-    if (lobbyId === LOBBY_ID.TOURNAMENT) {
+    if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId)) {
       text = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${anteAmount > 0 ? ` (${convertedAnteAmount})` : ''}`
     } else {
       text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT ? ' (RIT)' : ''}`
