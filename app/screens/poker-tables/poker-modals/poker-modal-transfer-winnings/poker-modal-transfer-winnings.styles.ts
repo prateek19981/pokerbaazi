@@ -65,9 +65,9 @@ export const styles = StyleSheet.create({
 
   MaxLabelStyle: {
     top: -35,
-    right: -10.5,
+    right: -2,
     backgroundColor: colors.palette.blue141,
-    paddingHorizontal: 0,
+    paddingHorizontal: 6,
     ...Platform.select({
       android: {
         paddingVertical: 0
@@ -82,7 +82,11 @@ export const styles = StyleSheet.create({
   LabelTextStyle: {
     color: colors.palette.white,
     fontSize: 13,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    flex: 1,
+    minWidth: 30,
+    width: '100%',
+    textAlign: 'center'
   } as TextStyle,
 
   SliderContainer: {

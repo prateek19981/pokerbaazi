@@ -43,7 +43,7 @@ export default {
     item6: {
       items: [
         { name: 'Straddle', isActive: false },
-        { name: 'Run it Twice', isActive: false },
+        { name: 'Run It Twice', isActive: false },
       ],
     },
   },

@@ -4,11 +4,13 @@ import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
 
+const DEFINED_SCALE = 16
+
 export const styles = StyleSheet.create({
 
   Modal: {
     zIndex: Z_INDEX_MODALS.COMMON_MODAL,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Container: {
@@ -52,8 +54,17 @@ export const styles = StyleSheet.create({
     textTransform: 'none'
   } as TextStyle,
 
+  ModalContentContainer: {
+    paddingVertical: DEFINED_SCALE,
+    paddingHorizontal: 25,
+    marginHorizontal: DEFINED_SCALE,
+    marginVertical: 8,
+    borderRadius: DEFINED_SCALE,
+    backgroundColor: colors.palette.black212A
+  } as ViewStyle,
+
   SecondHeaderText: {
-    color: colors.palette.white,
+    color: colors.modalHeaderTextColor,
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center',
@@ -62,7 +73,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SecondHeaderContentText: {
-    color: colors.palette.white,
+    color: colors.modalContentTextColor,
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
@@ -72,7 +83,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SecondHeaderFooterText: {
-    color: colors.palette.white,
+    color: colors.modalContentTextColor,
     fontFamily: fonts.medium,
     fontSize: 12,
     textAlign: 'center',
@@ -92,25 +103,23 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     backgroundColor: colors.palette.black212A,
-    minWidth: 140,
     height: 40,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
-  ButtonContainerMore: {
-    minWidth: 100
+  ButtonContainerLess: {
+    minWidth: 140
   } as ViewStyle,
 
   ButtonText: {
     color: colors.modalButtonTextColor,
-    fontFamily: fonts.regular,
-    fontSize: 14,
+    fontFamily: fonts.medium,
+    fontSize: DEFINED_SCALE,
     textAlign: 'center',
-    padding: 0,
-    includeFontPadding: false,
+    includeFontPadding: false
   } as TextStyle,
 
   ButtonsContainer: {
@@ -130,7 +139,7 @@ export const styles = StyleSheet.create({
 
   NoteHeading: {
     color: colors.noteHeadingTextColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 12,
     lineHeight: 16
   } as TextStyle,

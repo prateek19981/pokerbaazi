@@ -34,7 +34,16 @@ const RITBadge = (props: any) => {
   const { styles } = props
   return (
     <View style={styles.RITBadge}>
-      <CustomImage source={getImage('rit_icon')} height={10} width={27}/>
+      <CustomImage source={getImage('rit')} contentFit={'contain'} />
+    </View>
+  )
+}
+
+const RITBadgeOld = (props: any) => {
+  const { styles } = props
+  return (
+    <View style={[styles.RITBadge, styles.RITBadgeOld]}>
+      <CustomImage source={getImage('rit_icon')} />
     </View>
   )
 }
@@ -49,6 +58,7 @@ const CashGameTableListFlashItemComponent: React.FunctionComponent<GameTableList
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
+  const isInteractiveRit = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
 
   const { onPress, item } = props
 
@@ -63,11 +73,11 @@ const CashGameTableListFlashItemComponent: React.FunctionComponent<GameTableList
 
   return (
     <CustomShadowedView>
-      <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
+      <CustomTouchableOpacity onPress={onPress} style={[styles.CardContainerWrapper, !isInteractiveRit && styles.CardContainerWrapperOld]}>
         <View style={styles.CardContainer}>
           {!Device.isRelease && showDebugInfo ? <DebugTag styles={styles} roomName={roomName} configId={configId} coinType={coinType} /> : null}
           <CustomImage contentFit={'contain'} style={styles.SwitchBackgroundImg} source={images.image_zoom_list} />
-          {isRit ? <RITBadge styles={styles} /> : null}
+          {isRit ? isInteractiveRit ? <RITBadge styles={styles} /> : <RITBadgeOld styles={styles} /> : null}
           <View style={styles.SwitchImageContainer}>
             <CustomImage style={styles.SwitchImage} source={images.image_switch_logo_yellow} />
           </View>

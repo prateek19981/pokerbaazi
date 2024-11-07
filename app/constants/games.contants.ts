@@ -105,6 +105,12 @@ export enum OFC_VARIANTS {
   ULTIMATE = 17
 }
 
+export enum RIT_RUN_ID {
+  RunItOnce = 0,
+  RunItTwice = 1,
+  RunItTwoPlusOne = 2
+}
+
 export enum GAME_LIST_TYPE {
   CASH_GAME = 'cashGame',
   OPEN_FACE = 'openFace',

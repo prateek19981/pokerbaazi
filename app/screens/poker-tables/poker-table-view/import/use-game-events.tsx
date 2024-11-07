@@ -41,14 +41,18 @@ import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-m
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { tableBackgrounds, tableDesks } from '../assets'
+import { RITType } from '../../poker-modals'
 
-const getPots = (pots: number[] = [], potsRIT = [], potsDoubleBoard = [], bigBlind = 1, isStackBB = false): string[] => {
-  const finalPots: string[] = []
+const getPots = (pots: number[] = [], potsRIT: number[] = [], potsRIT2: number[] = [], potsDoubleBoard: number[] = [], bigBlind: number = 1, isStackBB: boolean = false): (string | number)[] => {
+  const finalPots: (string | number)[] = []
   if (pots?.length) {
     pots.forEach(pot => finalPots.push(PokerGameUtils.getFormattedGameBalance(pot, bigBlind, isStackBB)))
   }
   if (potsRIT?.length) {
     potsRIT.forEach(pot => finalPots.push(PokerGameUtils.getFormattedGameBalance(pot, bigBlind, isStackBB)))
+  }
+  if (potsRIT2?.length) {
+    potsRIT2.forEach(pot => finalPots.push(PokerGameUtils.getFormattedGameBalance(pot, bigBlind, isStackBB)))
   }
   if (potsDoubleBoard?.length) {
     potsDoubleBoard.forEach(pot => finalPots.push(PokerGameUtils.getFormattedGameBalance(pot, bigBlind, isStackBB)))
@@ -321,19 +325,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       modals.gameMessage?.current?.hide()
     }
 
-    // if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
-    //   store.AppStateStore.updateAoFStackInfoPopUpCount()
-    //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.AOF)
-    // }
-
     // const currentUserData = seats.find(user => user.seatId === params.userSeatId)
     currentUserSeatedRef.current = params.userSeated
 
-    potsRef.current = [...params.gamePots, ...params.gamePotsRit, ...(params.gamePotsDoubleBoard || [])]
+    potsRef.current = [...params.gamePots, ...params.gamePotsRit, ...(params.gamePotsRit2 || []), ...(params.gamePotsDoubleBoard || [])]
     chipsRef.current = [...params.gameChips]
 
     // Formatting pots amount
-    const pots = getPots(params.gamePots || [], params.gamePotsRit || [], params.gamePotsDoubleBoard || [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
+    const pots = getPots(params.gamePots || [], params.gamePotsRit || [], params.gamePotsRit2 || [], params.gamePotsDoubleBoard || [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
 
     // Formatting chips amount
     const userChips = params.gameChips.map(user => {
@@ -491,7 +490,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
                 return { ...user, amount }
               })
 
-              const pots = getPots([...potsRef.current], [], [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
+              const pots = getPots([...potsRef.current], [], [], [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
               const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
               const splashPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
               const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
@@ -654,6 +653,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
         blocks.splashThePot?.current?.reset()
         modals.bombPot.current?.reset()
+        modals.ritActionButton.current?.hide()
+        modals.ritMessage.current?.hide()
         if (!syncTable) {
           const updateTableConfig: INGEGameConfig = {
             isCurrentHandBombPot: false
@@ -669,7 +670,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.rabbitCards?.current?.reset(),
-          blocks.rit?.current?.reset(shouldAnimateOnReset),
+          store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled ? modals.ritBadge?.current?.hide() : blocks.rit?.current?.reset(shouldAnimateOnReset),
           // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
           Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
             await winner.reset(shouldAnimateOnReset)
@@ -781,15 +782,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.dealer?.current?.getByIndex()?.hide(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
-          // blocks.commonValues?.current?.setCurrentUserSeated(true)
-          // if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
-          //   store.AppStateStore.updateAoFStackInfoPopUpCount()
-          //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.AOF)
-          // }
-          // else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
-          //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-          //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.SUPER_HOLDEM)
-          // }
           currentUserSeatedRef.current = true
         }
 
@@ -1078,13 +1070,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             await blocks.bankChips?.current?.collectAnteChips(collectChipsSeatIds, shouldAnimate)
           }
         }
-        potsRef.current = [...(params?.gamePots) || [], ...(params?.gamePotsRit || []), ...(params?.gamePotsDoubleBoard || [])]
-        const pots = getPots(params?.gamePots || [], params?.gamePotsRit || [], params?.gamePotsDoubleBoard || [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
+        potsRef.current = [...(params?.gamePots) || [], ...(params?.gamePotsRit || []), ...(params?.gamePotsRit2 || []), ...(params?.gamePotsDoubleBoard || [])]
+        const pots = getPots(params?.gamePots || [], params?.gamePotsRit || [], params?.gamePotsRit2 || [], params?.gamePotsDoubleBoard || [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
         blocks.bankChips?.current?.updatePotsAmounts(pots)
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
         const splashPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
-        const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
+        const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true) as string
         const hideTotalPot = params.gameTotalPotAmount === 0
         blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount, params.isBombpot)
         sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
@@ -1188,6 +1180,16 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
                 formattedHandStrength = formattedHandStrengthRIT
                 response.handStrength = userWinType?.winTypeRIT
               }
+
+              // Show the best hand strength out of the three in RIT+1 format
+              if (userWinType?.winTypeRIT2) {
+                const formattedHandStrengthRIT2 = userWinType?.winTypeRIT2?.replaceAll(' ', '_').toLowerCase()
+
+                if (formattedHandStrength && formattedHandStrengthRIT2 && handDetails[formattedHandStrengthRIT2]?.rank <= handDetails[formattedHandStrength]?.rank) {
+                  formattedHandStrength = formattedHandStrengthRIT2
+                  response.handStrength = userWinType?.winTypeRIT2
+                }
+              }
             }
 
             if (formattedHandStrength && handDetails[formattedHandStrength]?.rank <= winningBestHandRankByGameId) {
@@ -1272,7 +1274,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           if (!player?.getVisibility()) {
             return
           }
-          player.handStrength([user.winType, user.winTypeRIT, user.winTypeDoubleBoard])
+          player.handStrength([user.winType, user.winTypeRIT, user.winTypeRIT2, user.winTypeDoubleBoard])
         })
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
@@ -1337,6 +1339,23 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (params?.rabbitMessage) {
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.RABBIT, message: params?.rabbitMessage })
         }
+      } else if (event === 'table-interactive-rit-actions-show') {
+        modals.ritActionButton.current.show(params.ritOptions, params.ritTimer, params.lastAction)
+        const activeTable = store.PokerTables.activeTable
+        if (table.id !== activeTable?.id) {
+          sharedComponents.tableTabs?.current?.setTabTimer(table.tableIndex, '!')
+        }
+      } else if (event === 'table-interactive-rit-actions-hide') {
+        modals.ritActionButton.current.hide()
+      } else if (event === 'table-interactive-rit-message-show') {
+        modals.ritMessage.current.show(params.id, params.message, params.time)
+        sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
+      } else if (event === 'table-interactive-rit-message-hide') {
+        modals.ritMessage.current.hide()
+      } else if (event === 'table-open-cards-shift-down') {
+        if (params.roundName) {
+          blocks.openCards?.current?.shiftCardsDown(shouldAnimate, params.roundName)
+        }
       } else if (event === 'table-open-cards-open') {
         play('communityCards')
         const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
@@ -1353,7 +1372,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         const openCards = params.openCards
         gameState.setState({ openCards })
-        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, params.isDoubleBoard, displayHandStrength, params.allTurns).catch(onCatch)
+        const animate = params.shouldAnimate ?? shouldAnimate // TODO: [Manish] remove this after use-game-tests testing
+        blocks.openCards?.current?.open(animate, openCards, theme.frontCardType, theme.backCardType, params.isDoubleBoard, displayHandStrength, params.allTurns).catch(onCatch)
         // blocks.bankChips?.current?.animateSplashPot()
       } else if (event === 'table-open-cards-reset') {
         blocks.openCards?.current?.reset(shouldAnimate)
@@ -1364,9 +1384,17 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-shift-seats') {
         shiftSeats(params.userSeatId, shouldAnimate)
       } else if (event === 'table-rit-show') {
-        blocks.rit?.current?.show(shouldAnimate)?.catch(onCatch)
+        if (store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && params.isInteractiveRit) {
+          modals.ritBadge?.current?.show(params.runItTwicePlusOne ? RITType.RIT_2_1 : RITType.RIT)
+        } else if (!store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && params.isLegacyRit) {
+          blocks.rit?.current?.show(shouldAnimate)?.catch(onCatch)
+        }
       } else if (event === 'table-rit-hide') {
-        blocks.rit?.current?.hide(shouldAnimate)?.catch(onCatch)
+        if (store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled) {
+          modals.ritBadge?.current?.hide()
+        } else {
+          blocks.rit?.current?.hide(shouldAnimate)?.catch(onCatch)
+        }
       } else if (event === 'table-win-percentage') {
         const equities: IEquites = params.equities as IEquites
         Object.keys(equities || {}).forEach((seatIndex: string) => {

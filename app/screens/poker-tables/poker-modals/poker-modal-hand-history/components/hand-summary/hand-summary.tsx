@@ -1,6 +1,6 @@
 import React, { memo, ReactElement, JSX } from 'react'
 
-import { CustomFastText, CustomImageBackground, CustomView, IconCard } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomView, IconCard } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
@@ -9,7 +9,7 @@ import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import { PokerModalHandHistoryDataRef } from '../../poker-modal-hand-history.props'
 import { HandText } from '../hand-text/hand-text'
 import { HandRank, HandSplashDetails } from '../../../../../poker-tables/poker-table-main/poker-table-main-state.props'
-import { CardType, DeckType } from '@assets'
+import { CardType, DeckType, getImage } from '@assets'
 
 export interface HandSummaryProps {
   data?: PokerModalHandHistoryDataRef
@@ -39,7 +39,7 @@ const HoleCards = (props: HoleCards): JSX.Element => {
 export const HandSummary = memo((props: HandSummaryProps) => {
   const { data, handIndex } = props
   const store = useStores()
-  const { communityCards = [], communityCardsRIT = [], communityCardsDoubleBoard = [], isBombPot, isDoubleBoard, totalPot = 0, playerDetails = [], splashDetails = {} as HandSplashDetails, bigBlind = data?.gameBigBlind || 1 } = data?.handHistory[handIndex || 0] || { }
+  const { communityCards = [], communityCardsRIT = [], communityCardsDoubleBoard = [], hasRit2, communityCardsThirdBoard = [], isBombPot, isDoubleBoard, totalPot = 0, playerDetails = [], splashDetails = {} as HandSplashDetails, bigBlind = data?.gameBigBlind || 1 } = data?.handHistory[handIndex || 0] || { }
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
 
   const table = store.PokerTables.activeTable as PokerTableType
@@ -50,15 +50,27 @@ export const HandSummary = memo((props: HandSummaryProps) => {
       {playerDetails.length > 0 && (
         <CustomView style={styles.HeaderContainer}>
           <CustomView style={styles.LeftHeaderBox}>
-            <CustomFastText numberOfLines={1} style={styles.ItemText}>Community Cards</CustomFastText>
+            <CustomView style={styles.CommunityCardsContainer}>
+              <CustomFastText numberOfLines={1} style={styles.ItemText}>Community Cards</CustomFastText>
+              {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || communityCardsRIT.length) && <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />}
+            </CustomView>
             <CustomView style={styles.CommunityCardContainer}>
               {communityCards.map((card, index) =>
                 <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
               )}
             </CustomView>
             {communityCardsSecondBoard.length
-              ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
+              ? <CustomView style={styles.CommunityCardSecondaryContainer}>
                 {communityCardsSecondBoard.map((card, index) =>
+                  communityCards.find(item => item === card && card !== 'CB')
+                    ? <CustomView key={`${card}-${index}`} style={styles.cardIcon} />
+                    : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
+                )}
+              </CustomView>
+              : null}
+            {communityCardsThirdBoard.length
+              ? <CustomView style={styles.CommunityCardSecondaryContainer}>
+                {communityCardsThirdBoard.map((card, index) =>
                   communityCards.find(item => item === card && card !== 'CB')
                     ? <CustomView key={`${card}-${index}`} style={styles.cardIcon} />
                     : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
@@ -79,7 +91,6 @@ export const HandSummary = memo((props: HandSummaryProps) => {
           </CustomView>
         </CustomView>
       )}
-
       {playerDetails.map((item) => {
         const isSelf = item.username === store.AuthStore.userNickname
         return (

@@ -21,6 +21,7 @@ import { badBeatCounterConfig } from './bad-beat-counter-config'
 import { bottomTabsConfigV2 } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
 import { bombPotConfig } from './bomb-pot-config'
+import { interactiveRitConfig } from './interactive-rit-config'
 import { facebookPictureConfig } from './facebook-picture-config'
 import { freeAppConfig } from './free-app-config'
 import { gameAllConfig } from './game-all-config'
@@ -116,6 +117,7 @@ export const AppStaticConfigData = {
   bottomTabsConfigV2,
   cashGameConfig,
   bombPotConfig,
+  interactiveRitConfig,
   cashierConfig,
   chatConfig,
   emojiConfig,
@@ -356,6 +358,7 @@ export const AppStaticConfigModel = types
     bottomTabsConfigV2: types.frozen(AppStaticConfigData.bottomTabsConfigV2),
     cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
     bombPotConfig: types.frozen(AppStaticConfigData.bombPotConfig),
+    interactiveRitConfig: types.frozen(AppStaticConfigData.interactiveRitConfig),
     cashierConfig: types.frozen(AppStaticConfigData.cashierConfig),
     chatConfig: types.frozen(AppStaticConfigData.chatConfig),
     drawerStatus: types.optional(types.string, 'closed'),

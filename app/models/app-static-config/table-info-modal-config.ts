@@ -1,5 +1,7 @@
 export const tableInfoModalConfig = {
   enabledModals: [
+    'interactiveRit',
+    'runItMultipleTimes',
     'bombPotDoubleBoard',
     'chipsOffload',
     'splashThePot',
@@ -7,6 +9,61 @@ export const tableInfoModalConfig = {
     'superHoldem',
     'aof'
   ],
+  runItMultipleTimes: {
+    description: [
+      {
+        image: 'rit_interactive',
+        text: 'When two players go all-in, they can mutually decide how many times the remaining community cards are dealt:'
+      },
+      {
+        header: 'Run It Once',
+        text: 'One board is dealt, and the winner takes the whole pot.'
+      },
+      {
+        header: 'Run It Twice',
+        text: 'Two boards are dealt, with each half of the pot going to the winner of each board.'
+      },
+      {
+        header: 'Run It Twice⁺¹',
+        text: 'A third board is dealt only if one player wins the main pot after the first two boards.'
+      }
+    ],
+    header: 'Run It Multiple Times',
+    note: 'For double boards, interactive RIT options will not be available to players',
+    imageWidth: 48,
+    imageHeight: 48,
+    buttons: [
+      {
+        key: 'understood',
+        label: 'Understood'
+      },
+      {
+        key: 'configure',
+        label: 'Configure Preferences'
+      }
+    ]
+  },
+  interactiveRit: {
+    description: [
+      {
+        image: 'rit_plus_one',
+        text: 'On twice⁺¹ tables, when players go all-in, the remaining community cards are dealt twice.'
+      },
+      {
+        text: 'If one player wins the main pot in both the runs, a third set of remaining community cards are dealt and the entire pot will be split accordingly.'
+      }
+    ],
+    header: 'Introducing Run It Twice⁺¹ tables',
+    note: 'For double boards, twice⁺¹ option will not be available to players.',
+    imageWidth: 48,
+    imageHeight: 48,
+    buttons: [
+      {
+        key: 'understood',
+        label: 'Understood'
+      }
+    ]
+  },
   bombPotDoubleBoard: {
     description: [
       {
@@ -38,9 +95,6 @@ export const tableInfoModalConfig = {
       }
     ],
     header: 'Offload Chips',
-    headerStyle: {
-      backgroundColor: '#11161A'
-    },
     note: '• Your final withdrawable balance will be updated once you leave the table\\n• Offloading chips to wallet are subjected to your current table stakes',
     transferWinningsHeader: 'What is offload chips?',
     transferWinningsInfo1: 'If your stack goes above',

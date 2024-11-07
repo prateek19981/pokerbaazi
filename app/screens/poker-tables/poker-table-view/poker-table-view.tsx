@@ -40,8 +40,8 @@ import { CustomImageXFade } from './components/custom-image-xfade'
 interface PokerTableViewProps {
   roomId: number|string
   sharedComponents: SharedComponentsRef
-  handleJoinSimilarTable: FunctionType
-  hideAllModals: FunctionType
+  handleJoinSimilarTable: () => void
+  hideAllModals: () => void
 }
 
 const PERIMETER_POINTS_COUNT = 100

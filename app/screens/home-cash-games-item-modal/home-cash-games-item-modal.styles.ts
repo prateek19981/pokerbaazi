@@ -2,10 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  AlignSelf: {
-    alignSelf: 'flex-end'
-  },
+export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
 
   Wrapper: {
     flex: 1,
@@ -102,15 +99,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ModalHeader: {
-    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.white
   } as ViewStyle,
 
   ModalHeaderContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 23,
-    marginHorizontal: 35,
-    height: 55
+    padding: 20,
+    paddingTop: 8,
+    backgroundColor: colors.palette.blue67
   } as ViewStyle,
 
   ModalHeaderContainerNewGame: {
@@ -128,14 +125,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0
   } as ViewStyle,
 
+  ModalHeaderContentContainer: {
+    flex: .33,
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
+  CenterContentContainer: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RightContentContainer: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
   ModalHeaderContent: {
-    justifyContent: 'center'
+    alignItems: 'center'
   } as ViewStyle,
 
   ModalHeaderContentValues: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 5
+    justifyContent: 'center',
+    gap: 6
   } as ViewStyle,
 
   GameVariantContent: {
@@ -168,22 +179,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   ContentIconSvg: {
-    right: 2,
-    width: 14,
-    height: 14
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  TableIcon: {
+    width: 12,
+    height: 18
   } as ImageStyle,
 
   ContentValue: {
     fontSize: 16,
     fontFamily: fonts.medium,
-    marginLeft: 4,
-    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black27
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.white
   } as TextStyle,
 
   ContentText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
-    color: colors.palette.grey9E,
+    color: colors.palette.grayBE,
     marginLeft: 3
   } as TextStyle,
 
@@ -245,9 +259,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // -------- Filter buttons Styles ----------//
 
   FilterButtonContainer: {
-    height: 65,
-    paddingHorizontal: 8
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    gap: 8
   } as ViewStyle,
+
+  IconStyle: {
+    height: 13,
+    width: 13
+  } as ImageStyle,
 
   ButtonContainer: {
     justifyContent: 'center',

@@ -8,34 +8,35 @@ import { styles } from './raise-a-bug-ingress-button.styles'
 import { useStores } from '@models'
 import { PokerGameUtils } from '../../../../screens/poker-tables/poker-table-main/utils'
 
+export interface HandInfo {
+  handId: string | number
+  pointValue?: string|number
+  stakeBB?: string | number
+  tableId: string | number
+  gameInfo: {
+    isCashGame: boolean
+    isPrivateTable: boolean
+    isSng: boolean
+    isFreeRollTourney: boolean
+    isTournament: boolean
+    isOfc: boolean
+    isAllInFold: boolean
+    isPracticeGame: boolean
+    isZoomGame: boolean
+  }
+  gameType?: string
+  miniGamesTypeId?: number
+  tournamentId?: number
+  handReplayerLink?: string
+}
+
 export interface RaiseABugIngressButtonProps {
   variant: RAISE_A_BUG_NAVIGATION_FROM
-  handInfo: {
-    handId: string | number
-    pointValue?: string|number
-    stakeBB?: string | number
-    tableId: string | number
-    gameInfo: {
-      isCashGame: boolean
-      isPrivateTable: boolean
-      isSng: boolean
-      isFreeRollTourney: boolean
-      isTournament: boolean
-      isOfc: boolean
-      isAllInFold: boolean
-      isPracticeGame: boolean
-      isZoomGame: boolean
-    }
-    gameType?: string
-    miniGamesTypeId?: string
-    tournamentId?: string
-    handReplayerLink?: string
-  }
+  handInfo: HandInfo
   playerDetails: Array<{
     username: string
     avatarId?: string
   }>
-
 }
 
 export const RaiseABugIngressButton = (props: RaiseABugIngressButtonProps) => {

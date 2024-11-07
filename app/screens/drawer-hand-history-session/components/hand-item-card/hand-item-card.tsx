@@ -4,6 +4,7 @@ import Clipboard from '@react-native-clipboard/clipboard'
 import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
 import {
   CustomFastText,
+  CustomImage,
   CustomLinearGradient,
   CustomTouchableOpacity,
   CustomView,
@@ -18,7 +19,7 @@ import { styles } from './hand-item-card.styles'
 import { VerticalItemInfo } from '../../../../screens/drawer-hand-history/components/vertical-item-info'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 import { translate } from '@translate'
-import { CardType } from '@assets'
+import { CardType, getImage } from '@assets'
 import { GestureResponderEvent } from 'react-native'
 
 interface IHandItemCard {
@@ -26,8 +27,10 @@ interface IHandItemCard {
     handId: string
     startDateTime: string
     playerCards: CardType[]
+    tableRit: number
     tableCards: CardType[]
     tableRitCards: CardType[]
+    tableRit2Cards: CardType[]
     doubleBoardCards: CardType[]
     winLoss: number
     bigBlind: number
@@ -35,6 +38,7 @@ interface IHandItemCard {
     megaSplashDropped: boolean
     bombAnte: number
     isBombPot: boolean
+    isInteractive: boolean
   }
   onItemPress: () => void
   onHandPlayPress: (event: GestureResponderEvent) => void
@@ -49,7 +53,7 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
 
   const { data, onItemPress, onHandPlayPress, showHandPlayIcon } = props
 
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot } = data
+  const { handId, startDateTime, playerCards, isInteractive, tableCards, tableRitCards, tableRit2Cards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot } = data
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
@@ -61,10 +65,11 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
   const MainInfoComponent = (): JSX.Element => (
     <CustomView>
       <CustomView style={styles.FlexContainerBetween}>
-        <CustomTouchableOpacity onPress={copyHandId}>
+        <CustomTouchableOpacity style={styles.HandIdContainer} onPress={copyHandId}>
           <CustomFastText style={styles.HandId}>
             Hand Id: {handId} <Icon name="copy-icon" size={11} color={colors.palette.gre7A7} style={styles.CopyIcon} />
           </CustomFastText>
+          {isInteractive && (tableRit2Cards.length || tableRitCards.length) && <CustomImage source={getImage(tableRit2Cards.length ? 'rit_plus_one' : 'rit')} style={styles.RitIcon} contentFit={'contain'} />}
         </CustomTouchableOpacity>
         <CustomFastText style={styles.Date}>{formatDate(startDateTime, DATE_FORMAT.DD_MMM_H_MM_A)}</CustomFastText>
       </CustomView>
@@ -78,7 +83,6 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
               cards={[playerCards]}
               cardHeight={CARD_DIMENSIONS.cardHeight}
               cardWidth={CARD_DIMENSIONS.cardWidth}
-              cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
               frontCardType={frontCardType}
               backCardType={backCardType}
             />
@@ -89,19 +93,20 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
           colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]}
           style={styles.GradientLine}
         />
-        <CustomView style={[styles.CardsView, doubleBoardCards.length ? styles.DoubleCardsView : null]}>
-          <CustomView style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
-            <OverlapCardHolder
-              cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
-              cardHeight={CARD_DIMENSIONS.cardHeight}
-              cardWidth={CARD_DIMENSIONS.cardWidth}
-              cardOverlapLeftMargin={CARD_DIMENSIONS.overlapMargin}
-              isBoardCard={true}
-              isDoubleBoard={doubleBoardCards.length > 0}
-              frontCardType={frontCardType}
-              backCardType={backCardType}
-            />
-          </CustomView>
+        <CustomView style={[styles.CardsView, tableRit2Cards.length ? styles.TripleCardsView : doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
+          <OverlapCardHolder
+            cards={[
+              tableCards,
+              doubleBoardCards.length ? doubleBoardCards : tableRitCards,
+              tableRit2Cards.length ? tableRit2Cards : []
+            ]}
+            cardHeight={CARD_DIMENSIONS.cardHeight}
+            cardWidth={CARD_DIMENSIONS.cardWidth}
+            isBoardCard={true}
+            isDoubleBoard={doubleBoardCards.length > 0}
+            frontCardType={frontCardType}
+            backCardType={backCardType}
+          />
           <CustomFastText style={styles.Label}>{translate('handHistory.boardCards')}</CustomFastText>
         </CustomView>
       </CustomView>

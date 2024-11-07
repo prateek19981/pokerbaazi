@@ -57,5 +57,27 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'micro_interaction_rank_down_image',
     'micro_interaction_itm_image',
     'micro_interaction_itm_coin_image'
+  ],
+  'pokertable': [
+    'rit_interactive',
+    'rit',
+    'rit_plus_one',
+    'image_run_it_once',
+    'image_run_it_twice',
+    'image_run_it_thrice',
+    'image_rit_action_background',
+    'image_rit_accept',
+    'image_rit_reject',
+    'image_rit_badge',
+    'image_rit_plus_one_badge',
+    'image_rit_message_time_background',
+    'icon_interactive_rit_disabled',
+    'icon_turbo',
+    'icon_turbo_disabled',
+    'icon_bomb_pot',
+    'icon_bomb_pot_random',
+    'icon_bomb_pot_disabled',
+    'icon_anonymous',
+    'icon_anonymous_disabled'
   ]
 }

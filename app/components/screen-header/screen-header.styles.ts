@@ -4,7 +4,7 @@ import { fonts } from '@theme'
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
@@ -49,7 +49,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   IconBack: {
     height: 32,
-    width: 32
+    width: 32,
+    left: -10
   } as ViewStyle,
 
   IconBackHitSlop: {

@@ -4,14 +4,17 @@ import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
 import { CustomButton, CustomFastText } from '@components'
+
 import { PokerTableType, useStores } from '@models'
-import { Logger } from '@services'
+import { delay, GAME_MESSAGES, Logger, TOURNEY_MESSAGES, TourneyMessageInterface } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
 import { getPointCoordinates } from './use-game-points-native'
+import { RITType } from '../../poker-modals/poker-modal-rit-badge/poker-modal-rit-badge.props'
+import { ROUND_NAME } from '../blocks'
 
 const styles = StyleSheet.create({
 
@@ -445,11 +448,21 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     })
   }
 
-  // TODO: please remove this after sign off from gameX
-  const handleShowStartAnimation = (time: number): void => {
-    table?.c.fireAnimationEvent('table-tourney-start-show', {
-      countDownTime: time
-    })
+  const testActionButtons = () => {
+    const params = {
+      'callAmount': 10,
+      'fold': true,
+      'check': false,
+      'allIn': null,
+      'raiseMax': 960,
+      'userBalance': 960,
+      'raiseMin': 30,
+      'roundMaxBet': 20,
+      'totalPotAmount': 30,
+      'isPotOpen': true,
+      'gameBigBlind': 10
+    }
+    table?.c.fireAnimationEvent('table-player-action-show', params)
   }
 
   const cachedButtons = useMemo(() => {
@@ -462,28 +475,18 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAnimation} title="showAnimation" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('This tournament is now finished since the players made a successful deal')} title="Deal Success 1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('A successful deal was made between the players. Players may now play for the rank')} title="Deal Success 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('Tournament will now resume since the deal was unsuccessful')} title="Deal Success 3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideDealMessage} title="Hide Deal" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDealInProgress} title="Deal in progress" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideAllDealStatuses} title="Hide All Deal Statuses" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleShowMicroNotification} title="handleShowMicroNotification" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleShowMicroNotification} title="handleShowMicroNotification" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(15)} title="handleShowStartAnimation15" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(10)} title="handleShowStartAnimation10" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(5)} title="handleShowStartAnimation5" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(0)} title="handleShowStartAnimation0" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(0)} title="handleShowStartAnimation0" /> */}
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
-        <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
+      <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
         {/* <TestMovingPoints points={points.seats} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.chips} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FF0000'} /> */}

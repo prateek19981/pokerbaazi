@@ -1,14 +1,13 @@
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import Reanimated, {
   cancelAnimation,
   Extrapolation,
   FadeIn,
-  FadeOut,
   interpolate,
   SharedValue,
   useAnimatedStyle,
-  useSharedValue,
+  useSharedValue
 } from 'react-native-reanimated'
 
 import { animateTiming, AnimationConfig, Device, images, TOGGLE } from '@utils'
@@ -34,7 +33,10 @@ export enum BlockCardSize {
 export interface BlockCardVars {
   id: string
   width: number
+  margin: number
   positionX: SharedValue<number>
+  positionY: SharedValue<number>
+  cardScale: SharedValue<number>
   visibilityProgress: SharedValue<number>
   flipProgress: SharedValue<number>
 }
@@ -45,6 +47,8 @@ export interface BlockCardRef {
   setCard: (card: CardType, frontCompulsory?: boolean) => void
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (x: number, animationConfig: AnimationConfig) => Promise<void>
+  setVerticalPosition: (y: number, animationConfig: AnimationConfig) => Promise<void>
+  setCardScale: (scale: number, animationConfig: AnimationConfig) => Promise<void>
   setVisibility: (value: boolean) => void
   setFlip: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   setBezel: (value: boolean | typeof TOGGLE) => void
@@ -58,14 +62,16 @@ export interface BlockCardProps {
   deck?: DeckType
   size?: BlockCardSize
   style?: StyleProp<ViewStyle>
-  isSecondBoard: boolean
+  isSecondBoard?: boolean
+  isThirdBoard?: boolean
   blocksNotInitialized: SharedValue<boolean>
 }
 
-export const getTranslateY = (size: string, isSecondBoard: boolean) => {
+export const getTranslateY = (size: string, isSecondBoard?: boolean, isThirdBoard?: boolean, scale = 1): number => {
   const height = styles[size].height
-  const openedY = -18 - height / 2
-  return openedY + (isSecondBoard ? height + 5 * Device.tableScale : 0)
+  const openedY = -18 - height / 2 * scale
+  const boardHeight = (height + 5 * Device.tableScale) * scale
+  return openedY + (isThirdBoard ? 2 * boardHeight : isSecondBoard ? boardHeight : 0)
 }
 
 export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<BlockCardRef>) => {
@@ -84,6 +90,12 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
   const positionX = useSharedValue(0, true)
   const positionXValueRef = useRef<number>(0)
 
+  const positionY = useSharedValue(getTranslateY(size, isSecondBoard), true)
+  const positionYValueRef = useRef<number>(0)
+
+  const cardScale = useSharedValue(1, true)
+  const scaleValueRef = useRef<number>(0)
+
   const visibilityProgress = useSharedValue(0, true)
   const visibilityValueRef = useRef<boolean>(false)
 
@@ -97,10 +109,10 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
   const [showBezel, setShowBezel] = useState<boolean>(false)
   const [cardDim, setCardDim] = useState<boolean>(false)
 
-  const translateY = useMemo(() => getTranslateY(size, isSecondBoard), [])
-
   const cardContainerStyle = useAnimatedStyle(() => {
     const translateX = positionX.value
+    const translateY = positionY.value
+    const scale = cardScale.value
     const opacity = visibilityProgress.value
 
     return Device.isIOS || blocksNotInitialized.value
@@ -108,13 +120,16 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
         opacity,
         transform: [
           { translateX },
-          { translateY }
+          { translateY },
+          { scale }
         ]
       }
       : {
         opacity,
         translateX,
-        translateY
+        translateY,
+        scaleX: scale,
+        scaleY: scale
       }
   })
 
@@ -130,39 +145,41 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getVariables: () => ({
+    getVariables: (): BlockCardVars => ({
       id,
       width: styles[size].width,
       margin: styles[size].margin,
       positionX,
+      positionY,
+      cardScale,
       visibilityProgress,
       flipProgress
     }),
 
-    getCard: () => cardValueRef.current,
+    getCard: (): CardType => cardValueRef.current,
 
-    setCard: (card: CardType, frontCompulsory = true) => {
+    setCard: (cardValue: CardType, frontCompulsory = true): void => {
       if (!cardImageRef.current) {
         return
       }
-      if (cardImageRef.current && (card !== cardValueRef.current)) {
-        if (frontCompulsory && !getPokerDeckCardImage(deckFrontValueRef.current as DeckType, card as CardType)) {
+      if (cardImageRef.current && (cardValue !== cardValueRef.current)) {
+        if (frontCompulsory && !getPokerDeckCardImage(deckFrontValueRef.current as DeckType, cardValue as CardType)) {
           return
         }
-        cardValueRef.current = card as CardType
+        cardValueRef.current = cardValue as CardType
         if (!flipValueRef.current) {
-          cardImageRef.current?.setImageSource(getPokerDeckCardImage(deckFrontValueRef.current, card as CardType))
+          cardImageRef.current?.setImageSource(getPokerDeckCardImage(deckFrontValueRef.current, cardValue as CardType))
         }
       }
     },
 
-    setDeck: (backDeck: DeckType, frontDeck?: DeckType) => {
+    setDeck: (backDeck: DeckType, frontDeck?: DeckType): void => {
       if (cardImageRef.current && (backDeck !== deckBackValueRef.current || frontDeck !== deckFrontValueRef.current)) {
         deckBackValueRef.current = backDeck || deckBackValueRef.current
         deckFrontValueRef.current = frontDeck || backDeck || deckFrontValueRef.current
-        const card = flipValueRef.current ? 'CB' : cardValueRef.current
-        const deck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
-        cardImageRef.current?.setImageSource(getPokerDeckCardImage(deck, card))
+        const cardFront = flipValueRef.current ? 'CB' : cardValueRef.current
+        const cardDeck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
+        cardImageRef.current?.setImageSource(getPokerDeckCardImage(cardDeck, cardFront))
       }
     },
 
@@ -173,6 +190,24 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
 
       positionXValueRef.current = x
       await animateTiming(positionX, x, animationConfig)
+    },
+
+    setVerticalPosition: async (y: number, animationConfig?: AnimationConfig): Promise<void> => {
+      if (positionYValueRef.current === y) {
+        return
+      }
+
+      positionYValueRef.current = y
+      await animateTiming(positionY, y, animationConfig)
+    },
+
+    setCardScale: async (scale: number, animationConfig?: AnimationConfig): Promise<void> => {
+      if (scaleValueRef.current === scale) {
+        return
+      }
+
+      scaleValueRef.current = scale
+      await animateTiming(cardScale, scale, animationConfig)
     },
 
     setVisibility: (value: boolean | typeof TOGGLE): void => {
@@ -202,12 +237,13 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
       setShowBezel(toValue)
     },
 
-    dimCard: (value: boolean) => {
+    dimCard: (value: boolean): void => {
       setCardDim(value)
     },
 
-    pauseAnimation: () => {
-      const sharedValueArray: Array<SharedValue<any> | false> = [positionX, visibilityProgress, flipProgress]
+    pauseAnimation: (): void => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const sharedValueArray: Array<SharedValue<any> | false> = [positionX, positionY, cardScale, visibilityProgress, flipProgress]
       sharedValueArray.forEach((sharedVal) => {
         if (sharedVal) {
           cancelAnimation(sharedVal)

@@ -3,5 +3,6 @@ export const MSITE_PAGES = {
   OFP_HTP: 'ofp-htp.json',
   SKILL_SCORE_HTP: 'skill-score-m-site.json',
   POY_POINTS_HTP: 'poy-points-m-site.json',
-  TROPHY_CABINET: 'trophy-cabinet-m-site.json'
+  TROPHY_CABINET: 'trophy-cabinet-m-site.json',
+  INTERACTIVE_RIT: 'interactive-rit-m-site.json'
 }

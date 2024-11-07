@@ -5,6 +5,7 @@ let splashHtp = null
 let skillScoreMSite = null
 let poyPointsMSite = null
 let trophyCabinetMsite = null
+let interactiveRitHtp = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -14,6 +15,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (ofpHtp) {
         return ofpHtp
+      }
+      break
+    case MSITE_PAGES.INTERACTIVE_RIT:
+      if (interactiveRitHtp === null) {
+        interactiveRitHtp = require('../resources/interactive-rit-m-site.json')
+      }
+      if (interactiveRitHtp) {
+        return interactiveRitHtp
       }
       break
     case MSITE_PAGES.SPLASH_THE_POT:

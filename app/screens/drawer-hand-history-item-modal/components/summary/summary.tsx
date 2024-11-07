@@ -164,7 +164,9 @@ interface SummaryProps {
     handId: number | string
     tableCards: CardType[]
     tableRitCards: CardType[]
+    tableRit2Cards: CardType[]
     tableRit: boolean
+    isInteractive: boolean
     isBombPot: boolean
     doubleBoardCards: CardType[]
     isDoubleBoard: boolean
@@ -182,7 +184,7 @@ export const Summary = observer((props: SummaryProps) => {
   const store = useStores()
 
   const { sessionData, handData, miniGamesTypeId, tableId, containerStyle, isSummaryScreen = true } = props
-  const { bigBlind, handId, tableCards, tableRitCards, tableRit, isBombPot, doubleBoardCards, isDoubleBoard } = handData
+  const { bigBlind, handId, tableCards, tableRitCards, tableRit2Cards, tableRit, isInteractive, isBombPot, doubleBoardCards, isDoubleBoard } = handData
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
 
@@ -214,7 +216,7 @@ export const Summary = observer((props: SummaryProps) => {
 
       const pushed: ObjectType = {
         ...userHands[userHand][0],
-        winType: userHands[userHand][0]?.winType ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}` : '',
+        winType: userHands[userHand][0]?.winType ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}${userHands[userHand][2]?.winType ? `, ${userHands[userHand][2]?.winType}` : ''}` : '',
         winLoss: (winLossRoundOne + winLossRoundTwo).toString()
       }
       ritUsers.push(pushed)
@@ -229,10 +231,17 @@ export const Summary = observer((props: SummaryProps) => {
   }).current
 
   const TopContainer = (): JSX.Element => (
-    <CustomView style={styles.SummaryCardHeader}>
-      <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.boardCards') : translate('handHistory.overview')}</CustomText>
+    <CustomView style={[styles.SummaryCardHeader, tableRit2Cards.length ? styles.TripleBoardCardHeader : null]}>
+      <CustomView style={styles.SummaryCard}>
+        <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.boardCards') : translate('handHistory.overview')}</CustomText>
+        {isInteractive && (tableRit2Cards.length || tableRitCards.length) && <CustomImage source={getImage(tableRit2Cards.length ? 'rit_plus_one' : 'rit')} style={styles.RitIcon} contentFit={'contain'} />}
+      </CustomView>
       <OverlapCardHolder
-        cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+        cards={[
+          tableCards,
+          doubleBoardCards.length ? doubleBoardCards : tableRitCards,
+          tableRit2Cards.length ? tableRit2Cards : []
+        ]}
         style={styles.OverviewHeaderCard}
         cardHeight={30}
         cardWidth={20}

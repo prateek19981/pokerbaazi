@@ -1,5 +1,5 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   FlexContainerBetween: {
@@ -15,11 +15,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardsView: {
-    alignItems: 'center'
+    alignItems: 'center',
+    gap: 8
   } as ViewStyle,
 
   DoubleCardsView: {
-    gap: 10
+    gap: 14
+  } as ViewStyle,
+
+  TripleCardsView: {
+    gap: 20
   } as ViewStyle,
 
   CustomStyles: {
@@ -28,6 +33,17 @@ export const styles = StyleSheet.create({
 
   CopyIcon: {
     marginLeft: 4
+  } as ViewStyle,
+
+  RitIcon: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  HandIdContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6
   } as ViewStyle,
 
   HandId: {
@@ -60,8 +76,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 13,
     fontFamily: fonts.semibold,
-    color: colors.palette.grey373,
-    marginTop: 8
+    color: colors.palette.grey373
   } as TextStyle,
 
   GradientLine: {

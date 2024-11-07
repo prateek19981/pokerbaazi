@@ -30,6 +30,8 @@ import { TableInfoButtonInterface, TableInfoDataInterface } from '../../poker-mo
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
+import { CustomImageSource } from '@components'
+
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
 
@@ -76,7 +78,9 @@ export enum InfoType {
   TIME_BANK = 'timeBank',
   CHIPS_OFFLOADING = 'chipsOffload',
   SPLASH_THE_POT = 'splashThePot',
-  BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard'
+  BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard',
+  INTERACTIVE_RUN_IT_TWICE = 'interactiveRit',
+  RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes'
 }
 
 export enum InfoPopupButtonType {
@@ -113,7 +117,7 @@ export interface InfoModalConfig {
   transferWinningsHeader?: string
   transferWinningsInfo1?: string
   transferWinningsInfo2?: string
-  headerBackground?: string
+  headerBackground?: string | CustomImageSource | null
   isMultipleNotes?: boolean
   headerStyle?: StyleProp<ViewStyle>
   noteContainerStyle?: StyleProp<ViewStyle>
@@ -366,6 +370,25 @@ export const PokerGameUtils = {
       infoModalType ||
       tableInfoModalConfig?.enabledModals?.find((infoType: InfoType) => {
         if (
+          infoType === InfoType.INTERACTIVE_RUN_IT_TWICE &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          gameState.ngeGameConfig.isRit2 &&
+          store?.AppStateStore?.showInteractiveRitInfoPopup
+        ) {
+          return true
+        } else if (
+          infoType === InfoType.RUN_IT_MULTIPLE_TIMES &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          store?.AppStateStore?.showRIMultipleTimesInfoPopup
+        ) {
+          return true
+        } else if (
           infoType === InfoType.TIME_BANK &&
           table.newGameEngine &&
           !table.isPrivateTable &&
@@ -415,6 +438,8 @@ export const PokerGameUtils = {
     }
 
     const infoTypeConfig: InfoModalConfig = tableInfoModalConfig[popupInfoType]
+    if (!infoTypeConfig) return {} as TableInfoDataInterface
+
     const modalConfig = { ...infoTypeConfig } as TableInfoDataInterface // deep copy the config
 
     if (popupInfoType !== InfoType.CHIPS_OFFLOADING) {
@@ -424,8 +449,8 @@ export const PokerGameUtils = {
         header: desc.header || ''
       }))
     }
-    modalConfig.headerBackground = infoTypeConfig.headerBackground ? images[infoTypeConfig.headerBackground] : null
-    modalConfig.headerStyle = infoTypeConfig.headerStyle || { backgroundColor: colors.modalHeaderBackgroundColor }
+    modalConfig.headerBackground = infoTypeConfig.headerBackground ? images[infoTypeConfig.headerBackground as string] : null
+    modalConfig.headerStyle = infoTypeConfig.headerStyle || { backgroundColor: colors.sideDrawerBackgroundColorV2 }
     modalConfig.noteContainerStyle = infoTypeConfig.noteContainerStyle || {}
     modalConfig.imageRatio = infoTypeConfig.imageRatio || 2
 
@@ -434,13 +459,25 @@ export const PokerGameUtils = {
       if (currentUser) {
         const buttons: TableInfoButtonInterface[] = []
         infoTypeConfig.buttons.forEach((button: IButton) => {
+          if (button.key === InfoPopupButtonType.CONFIGURE) {
+            modalConfig.configureButton = {
+              label: button.label || '',
+              handler: (): void => {
+                sharedComponents?.commonModalTableInfo?.current?.hide()
+                if (popupInfoType === InfoType.AOF) {
+                  modals?.removeChips?.current?.show()
+                } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
+                  sharedComponents?.settings?.current?.show()
+                }
+              },
+              customStyle: button.customStyle || {}
+            }
+            return
+          }
           buttons.push({
             label: button.label || '',
             handler: (): void => {
               sharedComponents?.commonModalTableInfo?.current?.hide()
-              if (button.key === InfoPopupButtonType.CONFIGURE) {
-                modals?.removeChips?.current?.show()
-              }
             },
             customStyle: button.customStyle || {}
           })
@@ -449,19 +486,28 @@ export const PokerGameUtils = {
       }
     }
 
-    if (popupInfoType === InfoType.TIME_BANK) {
-      store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
-    } else if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
-      modalConfig.description = infoTypeConfig.description.map((desc) => ({
+    if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
+      modalConfig.description = infoTypeConfig.description.map(desc => ({
         image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
         text: desc.text?.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`),
         header: desc.header || ''
       }))
-      store?.AppStateStore?.updateChipsOffloadInfoPopUpCount()
-    } else if (popupInfoType === InfoType.SPLASH_THE_POT) {
-      store?.PokerTables?.incrementSplashThePotInfoSheetCount()
-    } else if (popupInfoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
-      store?.AppStateStore?.updateBombPotDoubleBoardInfoPopUpCount()
+    }
+
+    if (!infoModalType) {
+      if (popupInfoType === InfoType.TIME_BANK) {
+        store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
+      } else if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
+        store?.AppStateStore?.updateChipsOffloadInfoPopUpCount()
+      } else if (popupInfoType === InfoType.SPLASH_THE_POT) {
+        store?.PokerTables?.incrementSplashThePotInfoSheetCount()
+      } else if (popupInfoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
+        store?.AppStateStore?.updateBombPotDoubleBoardInfoPopUpCount()
+      } else if (popupInfoType === InfoType.INTERACTIVE_RUN_IT_TWICE) {
+        store?.AppStateStore?.updateInteractiveRitInfoPopupCount()
+      } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
+        store?.AppStateStore?.updateRIMultipleTimesInfoPopupCount()
+      }
     }
 
     return modalConfig

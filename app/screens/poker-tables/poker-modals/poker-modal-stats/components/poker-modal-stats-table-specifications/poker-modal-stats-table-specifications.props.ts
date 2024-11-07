@@ -28,7 +28,13 @@ export const TABLE_SPECIFICATIONS = {
   },
   RUN_IN_TWICE: {
     key: 'table-feature-RUN_IN_TWICE',
-    value: 'Run it twice'
+    value: 'Run It Multiple Times',
+    EXTRA_INFO: {
+      TABLE_TYPE: {
+        key: 'Table Type',
+        value: ''
+      }
+    }
   },
   STRADDLE: {
     key: 'table-feature-STRADDLE',
@@ -64,8 +70,16 @@ export enum TABLE_SPECIFICATION_STATUS {
 }
 
 interface Content {
-  header: string
+  header?: string
   description: string
+  isSubHeader?: boolean
+}
+
+interface ExtraInfo {
+  [key: string]: {
+    key: string
+    value: string
+  }
 }
 
 export interface TableSpecificationInterface {
@@ -76,18 +90,26 @@ export interface TableSpecificationInterface {
   iconWidth: number
   content?: string
   contents?: Content[]
-  status: string
-  extraInfo: any
+  status?: string
+  extraInfo: ExtraInfo | null
 }
 
 export interface ExtraInfoProps {
-  extraInfoData: { key: string; value: string }
+  extraInfoData: {
+    [key: string]: {
+      key: string
+      value: string
+    }
+  }
 }
 
 export interface State extends GameState {
   chipsOffloadEnabled?: boolean
   isSplashThePotEnabled?: boolean
+  gameTableTypeValue?: string
+  isInteractiveRitEnabled?: boolean
 }
+
 export interface TableSpecificationsProps {
   onAntiBankingInfoIconPress: () => void
 }

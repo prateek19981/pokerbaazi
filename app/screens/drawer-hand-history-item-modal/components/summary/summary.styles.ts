@@ -154,9 +154,19 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SummaryCardHeader: {
       flexDirection: 'row',
       paddingHorizontal: 16,
-      height: 48,
+      height: 52,
       justifyContent: 'space-between',
       alignItems: 'center'
+    } as ViewStyle,
+
+    TripleBoardCardHeader: {
+      height: 76
+    } as ViewStyle,
+
+    SummaryCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6
     } as ViewStyle,
 
     SummaryCardTitle: {
@@ -168,6 +178,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       letterSpacing: 0.018
     } as TextStyle,
 
+    RitIcon: {
+      height: 16,
+      width: 16
+    } as ImageStyle,
+
     PositionTextContainer: {
       borderRadius: 4,
       height: 16,
@@ -178,8 +193,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     OverviewHeaderCard: {
       zIndex: -1,
-      alignSelf: 'flex-start',
-      top: 8
+      alignItems: 'center'
     } as ViewStyle,
 
     OverviewPlayerCard: {

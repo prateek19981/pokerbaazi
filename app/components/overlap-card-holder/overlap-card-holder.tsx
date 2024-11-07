@@ -48,7 +48,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
     let secondRowWidth = 0
 
     for (let row = 0; row < totalRows; row++) {
-      if (row === 1) {
+      if (row >= 1) {
         cards[row] = cards[row]?.filter((card: CardType, i: number) => card !== cards[0][i] && card !== 'folded')
       }
 
@@ -136,6 +136,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
     <CustomView style={[styles.CardsContainer, { height: cardsIcon[1]?.length ? 1.5 * cardComponentHeight : cardComponentHeight, marginBottom: cardsIcon[1]?.length && -cardComponentHeight * 0.7, width: totalCardWidth }, style]}>
       {cardsIcon[0]}
       <CustomView style={[{ width: secondRowWidth }, styles.secondRowCard]}>{cardsIcon[1]}</CustomView>
+      <CustomView style={[{ width: secondRowWidth }, styles.secondRowCard]}>{cardsIcon[2]}</CustomView>
     </CustomView>
   )
 }

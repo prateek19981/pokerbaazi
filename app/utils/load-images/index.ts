@@ -51,6 +51,7 @@ export const preloadTourneyNotificationImages = (): void => {
   )
   CustomImagePreload(uris)
 }
+
 export const getTourneyNotificationImage = (id: number): { uri: string } | null =>
   getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/image-${id}.webp`)
 

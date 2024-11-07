@@ -5,27 +5,24 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   BuyInPreferenceContainer: {
-    paddingVertical: 11,
-    borderBottomWidth: 1,
     borderBottomColor: colors.palette.grey152
   } as ViewStyle,
 
   BuyInItemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
+    alignItems: 'center'
   } as ViewStyle,
 
   SettingsIconTitleContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   SettingsTitleText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   InfoView: {
@@ -40,13 +37,13 @@ export const styles = StyleSheet.create({
   InfoText: {
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   BuyInPreferenceInfoIcon: {
     height: 16,
     width: 16,
-    marginLeft: 8,
+    marginLeft: 8
   } as ImageStyle,
 
   ItemDesc: {
@@ -54,13 +51,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     marginVertical: 4,
-    paddingHorizontal: 16,
+    width: '80%'
   } as TextStyle,
 
   SliderContainer: {
     justifyContent: 'center',
-    width: Device.screenWidth,
-    alignSelf: 'center',
-  } as ViewStyle,
+    width: Device.screenWidth - 32,
+    alignSelf: 'center'
+  } as ViewStyle
 
 })

@@ -44,6 +44,8 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [bigBlind, setBigBlind] = useState<number>(1)
   const [anteAmount, setAnteAmount] = useState<number>(0)
   const [isRIT, setIsRIT] = useState<boolean>(false)
+  const [isRIT2, setIsRIT2] = useState<boolean>(false)
+  // const [isDoubleBoard, setIsDoubleBoard] = useState<boolean>(true)
   const [isBombpot, setIsBombpot] = useState<boolean>(false)
   const [isFixedHandBombpot, setIsFixedHandBombpot] = useState<boolean>(false)
   const [handsInBombpot, setHandsInBombpot] = useState<number>(0)
@@ -100,11 +102,11 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
     if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId)) {
       text = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${anteAmount > 0 ? ` (${convertedAnteAmount})` : ''}`
     } else {
-      text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT ? ' (RIT)' : ''}`
+      text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT2 ? ' (RIT⁺¹)' : isRIT ? ' (RIT)' : ''}`
     }
 
     return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
-  }, [smallBlind, bigBlind, anteAmount, lobbyId, miniGameTypeId, isRIT])
+  }, [smallBlind, bigBlind, anteAmount, lobbyId, miniGameTypeId, isRIT, isRIT2])
 
   const setNGEGameConfig = (tableConfig: INGEGameConfig): void => {
     if (!tableConfig) {
@@ -118,6 +120,8 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       bigBlind: setBigBlind,
       ante: setAnteAmount,
       isRit: setIsRIT,
+      isRit2: setIsRIT2,
+      // isDoubleBoard: setIsDoubleBoard,
       isBombpot: setIsBombpot,
       isFixedHandBombpot: setIsFixedHandBombpot,
       handsInBombpot: setHandsInBombpot,

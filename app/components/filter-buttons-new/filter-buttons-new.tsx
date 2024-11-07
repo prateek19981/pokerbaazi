@@ -13,6 +13,7 @@ import { DropdownButton } from './dropdown-button'
 import { IFilterButtonRef } from './filter-button.props.ts'
 
 import { makeStyles } from './filter-buttons-new.styles'
+import { CustomView } from '@components'
 
 interface FilterType {
   key: string
@@ -90,42 +91,39 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   }
 
   const FilterButtons = useMemo(() => (
-    <ScrollView
-      showsHorizontalScrollIndicator={false}
-      overScrollMode={'always'}
-      horizontal={true}
-      contentContainerStyle={styles.FilterButtonsScroll}
-    >
-      { filterValues.map((filter, index) => {
-        if (filter.key === 'buyIn')
-          return (
-            <DropdownButton
-              key={'button-' + index}
-              index={index}
-              displayTitle={filter.title}
-              dropDownData={buyInDropDownFilters}
-              icon={filter.icon}
-              iconStyle={filter.iconStyle}
-              filterDetails={filterDetails}
-            />
-          )
-        if (filter.enabled) {
-          return (
-            <FilterButton
-              ref={(ref) => { childButtonsRef[filter.key] = ref }}
-              key={filter.key}
-              filterKey={filter.key}
-              title={filter.title}
-              onPress={onPressButtonFilter}
-              iconPosition={'right'}
-              icon={filter.icon}
-              iconStyle={filter.iconStyle}
-              label={filter.label}
-            />
-          )
-        }
-        return null
-      }) }
+    <ScrollView showsHorizontalScrollIndicator={false} overScrollMode={'always'} horizontal={true}>
+      <CustomView style={styles.FiltersContainer}>
+        {filterValues.map((filter, index) => {
+          if (filter.key === 'buyIn')
+            return (
+              <DropdownButton
+                key={'button-' + index}
+                index={index}
+                displayTitle={filter.title}
+                dropDownData={buyInDropDownFilters}
+                icon={filter.icon}
+                iconStyle={filter.iconStyle}
+                filterDetails={filterDetails}
+              />
+            )
+          if (filter.enabled) {
+            return (
+              <FilterButton
+                ref={(ref) => { childButtonsRef[filter.key] = ref }}
+                key={filter.key}
+                filterKey={filter.key}
+                title={filter.title}
+                onPress={onPressButtonFilter}
+                iconPosition={'right'}
+                icon={filter.icon}
+                iconStyle={filter.iconStyle}
+                label={filter.label}
+              />
+            )
+          }
+          return null
+        })}
+      </CustomView>
     </ScrollView>
   ), [filterValues, filters, filterOrder, isFocused])
 

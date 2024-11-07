@@ -1,9 +1,11 @@
+import { RIT_RUN_ID } from '@constants'
 import { types } from 'mobx-state-tree'
 
 export const defaultFilterValues = {
   headsUp: false,
   bombPot: false,
   runItTwice: false,
+  runItTwicePlusOne: false,
   hideFullTables: false,
   turbo: false
 }
@@ -14,35 +16,43 @@ export const HomeCashGamesTablesFilterModel = types
     headsUp: types.boolean,
     bombPot: types.boolean,
     runItTwice: types.boolean,
+    runItTwicePlusOne: types.boolean,
     hideFullTables: types.boolean,
     turbo: types.boolean
   })
   .actions(self => ({
-    set: (key, value) => {
+    set: (key: string, value: boolean): void => {
       self[key] = value
     },
 
-    sortList: (list) => list?.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount) || [],
+    sortList: (list: CashGameTableType[]): CashGameTableType[] => list?.slice().sort((minPlayer: CashGameTableType, maxPlayer: CashGameTableType) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount) || [],
 
-    setHeadsUp: (value) => {
+    setHeadsUp: (value: boolean): void => {
       self.headsUp = value
     },
 
-    setTurbo: (value) => {
+    setTurbo: (value: boolean): void => {
       self.turbo = value
     },
 
-    setRunItTwice: (value) => {
+    setRunItTwice: (value: boolean): void => {
       self.runItTwice = value
     },
 
-    getHeadsUpFilteredResult: (item) => item.maxPlayersCount === 2,
+    setRunItTwicePlusOne: (value: boolean): void => {
+      self.runItTwicePlusOne = value
+    },
 
-    getTurboFilteredResult: (item) => item.isTurbo,
+    getHeadsUpFilteredResult: (item: CashGameTableType): boolean => item.maxPlayersCount === 2,
 
-    getBombPotTablesFilteredResult: (item) => item.isBombpot,
+    getTurboFilteredResult: (item: CashGameTableType): boolean => item.isTurbo,
 
-    getRunItTwiceFilteredResult: (item) => item.runItTwice || item.isRit,
+    getBombPotTablesFilteredResult: (item: CashGameTableType): boolean => item.isBombpot,
 
-    getHideFullTablesFilteredResult: (item) => item.currentPlayersCount !== item.maxPlayersCount
+    getRunItTwiceFilteredResult: (item: CashGameTableType): boolean => (item.runItTwice || item.isRit) && item.runId !== RIT_RUN_ID.RunItTwoPlusOne,
+
+    getRunItTwicePlusOneFilteredResult: (item: CashGameTableType): boolean => item.runId === RIT_RUN_ID.RunItTwoPlusOne && item.isRit,
+
+    getHideFullTablesFilteredResult: (item: CashGameTableType): boolean => item.currentPlayersCount !== item.maxPlayersCount
+
   }))

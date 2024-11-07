@@ -179,6 +179,12 @@ const RESPONSIBLE_GAMING_EVENTS = {
   RG_FAQ_CLICKED: 'rg_faq_clicked'
 }
 
+const INTERACTIVE_RUN_IT_TWICE_EVENTS = {
+  IRIT_ACTION_CLICKED: 'rit_action_clicked',
+  IRIT_AGREEMENT_BUTTON_CLICKED: 'rit_agreement_button_clicked',
+  IRIT_SWITCH_ACTION: 'rit_switch_action'
+}
+
 const NGE_TOURNAMENT_EVENTS = {
   TOURNAMENT_TABLE_RANK_NUDGE_VIEWED: 'tour_game_table_nudge_viewed'
 }
@@ -683,6 +689,7 @@ export const TRACK_EVENTS = {
   ...SPLASH_THE_POT_EVENTS,
   ...GAME_CAREER_EVENTS,
   ...RESPONSIBLE_GAMING_EVENTS,
+  ...INTERACTIVE_RUN_IT_TWICE_EVENTS,
   ...NGE_TOURNAMENT_EVENTS
 }
 

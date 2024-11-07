@@ -21,7 +21,7 @@ enum StoresType {
 type MigrationDataType = {
   [key in StoresType]?: ObjectType
 }
-type MigrationFunctionType = (data: MigrationDataType) => MigrationData
+type MigrationFunctionType = (data: MigrationDataType) => MigrationDataType
 
 type MigrationResultType = {
   data: MigrationDataType
@@ -29,6 +29,8 @@ type MigrationResultType = {
   storesMigrated: StoresType[]
   fromVersion?: number
   toVersion?: number
+  dataMigrated?: boolean
+  storesMigrated?: StoresType[]
 }
 type MigrationStoreFunctionType = (data: MigrationDataType) => MigrationResultType
 

@@ -45,11 +45,10 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
   } as ImageStyle,
 
   MinLabel: {
-    bottom: 25 * Device.tableScale,
+    bottom: 20,
     position: 'absolute',
     alignItems: 'center',
-    width: 50 * Device.tableScale,
-    left: 10 * Device.tableScale
+    left: 5
   } as ViewStyle,
 
   MinLabelText: {
@@ -58,21 +57,20 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
   } as TextStyle,
 
   SingleText: {
-    left: 5 * Device.tableScale,
+    left: 5,
     top: 55,
     color: isDark ? colors.palette.white : colors.palette.black212
   } as TextStyle,
 
   MaxLabel: {
-    top: 25 * Device.tableScale,
+    top: 20,
     position: 'absolute',
     alignItems: 'center',
-    width: 55,
-    right: 5 * Device.tableScale
+    right: 0
   } as ViewStyle,
 
   SingleMaxLabel: {
-    top: -13
+    top: -24
   } as ViewStyle,
 
   MaxLabelText: {

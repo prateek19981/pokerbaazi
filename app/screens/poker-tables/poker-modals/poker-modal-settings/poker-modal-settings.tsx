@@ -1,32 +1,35 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomPressable, CustomText, SwipeModal } from '@components'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-import { PokerModalSettingsBasicOptions, PokerModalSettingsBetOptions, PokerModalSettingsBuyInPreference } from './components'
+import { IBetOptionsSettings, PokerModalSettingsBasicOptions, PokerModalSettingsBetOptions, PokerModalSettingsBuyInPreference, PokerModalSettingsBuyInPreferenceRef } from './components'
 import {
   BUY_IN_OPTIONS,
+  BuyInPreferences,
   initialBetOptions,
   initialBuyInPreferences,
   initialListSwitchItems,
-  initialPreFlops
+  initialPreFlops,
+  PokerTableSettingOptions,
+  PokerTableType
 } from '../../../../models/poker-tables/poker-table-main'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import SettingsIcon from '../../../../screens/lobby-drawer/assets/settings-icon.svg'
 
 import { styles } from './poker-modal-settings.styles'
 
-const SLIDER_OFFSET = 42
+const SLIDER_OFFSET = 74
 const SLIDER_WIDTH = Device.screenWidth - SLIDER_OFFSET
 
 export enum TAB_ITEMS {
   NONE = 'none',
   BASIC = 'Basic',
-  BUY_IN ='Buy-in',
+  BUY_IN = 'Buy-in',
   BETTING_OPTIONS = 'Betting Options'
 }
 
@@ -36,7 +39,7 @@ interface PokerModalSettingsProps {
 
 interface SettingsData {
   selectedTab: TAB_ITEMS
-  activeTable: any
+  activeTable: PokerTableType | null
 }
 export interface SettingsRef {
   show: (tab: TAB_ITEMS) => void
@@ -57,10 +60,10 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
 
   const { isTourney, newGameEngine, isTableAllInFold } = settingsData?.activeTable || {}
 
-  const settingsRef = useRef(null)
-  const buyInPreferenceRef = useRef(null)
-  const initialDefaultBuyInRef = useRef(null)
-  const tableSettingsRef = useRef({
+  const settingsRef = useRef<SwipeModalRef>(null)
+  const buyInPreferenceRef = useRef<PokerModalSettingsBuyInPreferenceRef>(null)
+  const initialDefaultBuyInRef = useRef<number | null>(null)
+  const tableSettingsRef = useRef<PokerTableSettingOptions>({
     buyInPreferences: initialBuyInPreferences,
     preFlop: initialPreFlops,
     betOptions: initialBetOptions,
@@ -77,7 +80,7 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     tableSettingsRef.betOptions = betOptions
     tableSettingsRef.settingOptions = settingOptions
 
-    initialDefaultBuyInRef.current = tableSettingsRef.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct
+    initialDefaultBuyInRef.current = tableSettingsRef.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct || null
     buyInPreferenceRef.current?.loadSettings()
 
     const { isTourney, newGameEngine, isTableAllInFold } = store.PokerTables.activeTable
@@ -89,20 +92,20 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     })
   }
 
-  const saveModalSettings = async () => {
+  const saveModalSettings = async (): Promise<void> => {
     await store.PokerTables.saveTableSettings(tableSettingsRef)
   }
 
-  const onBuyInPreferenceUpdated = (value: any) => {
+  const onBuyInPreferenceUpdated = (value: BuyInPreferences): void => {
     tableSettingsRef.buyInPreferences = value
   }
 
-  const onBettingOptionsUpdated = (value: any) => {
+  const onBettingOptionsUpdated = (value: IBetOptionsSettings): void => {
     tableSettingsRef.preFlop = value.preFlop
     tableSettingsRef.betOptions = value.betOptions
   }
 
-  const onModalHide = async () => {
+  const onModalHide = async (): Promise<void> => {
     await saveModalSettings()
     await trackEventCleverTap(TRACK_EVENTS.DEFAULT_BUYIN_SLIDER_POSITION, store.AuthStore, {
       start: initialDefaultBuyInRef.current,
@@ -117,9 +120,27 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     setSettingsData(InitialSettingsData)
   }
 
-  const show = useRef((tab: TAB_ITEMS = TAB_ITEMS.BASIC) => {
-    loadTableSettings(tab)
-  }).current
+  const show = useCallback((tab: TAB_ITEMS = TAB_ITEMS.BASIC) => {
+    const { buyInPreferences, preFlop, betOptions, settingOptions } = store.PokerTables.pokerTableSettings.currentSettings
+    tableSettingsRef.buyInPreferences = buyInPreferences
+    tableSettingsRef.preFlop = preFlop
+    tableSettingsRef.betOptions = betOptions
+    tableSettingsRef.settingOptions = settingOptions
+
+    initialDefaultBuyInRef.current = tableSettingsRef.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct as number
+    buyInPreferenceRef.current?.loadSettings()
+
+    const showPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
+
+    setSettingsData({
+      selectedTab: tab === TAB_ITEMS.BUY_IN && !showPreferences ? TAB_ITEMS.BASIC : tab,
+      activeTable: store.PokerTables.activeTable as PokerTableType
+    })
+
+    if (tab !== TAB_ITEMS.NONE) {
+      settingsRef.current?.show()
+    }
+  }, [autoTopUpEnabled, defaultBuyinEnabled, isTableAllInFold, isTourney, newGameEngine, store.PokerTables.activeTable, store.PokerTables.pokerTableSettings.currentSettings, tableSettingsRef])
 
   const hide = useRef(() => {
     settingsRef.current?.hide()
@@ -141,23 +162,22 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     if (!isOFC) tabs.push(TAB_ITEMS.BETTING_OPTIONS)
 
     return (
-      <>
-        <View style={styles.TabContainer}>
-          {tabs.map((item) => (
-            <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setSelectedTab(item)}>
-              <CustomText style={styles.TabItems}>{item}</CustomText>
-              {item === settingsData.selectedTab ? <View style={styles.BlueBarView} /> : null}
-            </CustomPressable>
-          ))}
-        </View>
-      </>
+      <View style={styles.TabContainer}>
+        {tabs.map((item) => {
+          const selected = item === settingsData.selectedTab
+          return <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setSelectedTab(item)}>
+            <CustomText style={selected ? styles.TabItemsSel : styles.TabItemsUnsel}>{item}</CustomText>
+            {selected ? <View style={styles.BlueBarView} /> : null}
+          </CustomPressable>
+        })}
+      </View>
     )
-  }, [settingsData, showBuyInPreferences])
+  }, [setSelectedTab, settingsData?.activeTable, settingsData.selectedTab, showBuyInPreferences])
 
   const TabContent = useMemo(() => {
     switch (settingsData.selectedTab) {
       case TAB_ITEMS.BASIC:
-        return <PokerModalSettingsBasicOptions activeTable={settingsData.activeTable} settingOptions={tableSettingsRef.settingOptions} />
+        return <PokerModalSettingsBasicOptions activeTable={settingsData.activeTable} isInteractiveRitEnabled={store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled} settingOptions={tableSettingsRef.settingOptions} />
 
       case TAB_ITEMS.BUY_IN:
         return <PokerModalSettingsBuyInPreference ref={buyInPreferenceRef} activeTable={settingsData.activeTable} sliderWidth={SLIDER_WIDTH} onSettingsUpdated={onBuyInPreferenceUpdated}/>

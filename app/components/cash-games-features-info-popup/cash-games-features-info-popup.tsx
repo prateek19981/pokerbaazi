@@ -3,7 +3,7 @@ import { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { StoreRef } from '@models'
 import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
-import { TableSpecificationInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
+import { TABLE_SPECIFICATIONS, TableSpecificationInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
 import { LobbyFeatureSpecificationsData } from '../../screens/poker-tables/poker-modals/poker-modal-stats/poker-modal-stats-utils'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
@@ -15,6 +15,15 @@ interface IFeatureRowProps {
 
 const FeatureRow = memo((props: IFeatureRowProps) => {
   const { feature } = props
+
+  const isInteractiveRitEnabled = StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
+  if (!isInteractiveRitEnabled && feature.key === TABLE_SPECIFICATIONS.RUN_IN_TWICE.key) {
+    feature.title = 'Run It Twice'
+    feature.icon = 'game_feature_icon_rit'
+    feature.extraInfo = null
+    feature.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
+    feature.contents = []
+  }
 
   return (
     <CustomView style={styles.InfoContainer}>
@@ -30,10 +39,10 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
         )
         : feature.contents?.length
           ? (
-            <CustomView style={styles.FeatureContentContainer}>
+            <CustomView style={styles.FeatureContentsContainer}>
               {feature.contents?.map((content) => (
-                <CustomView style={styles.FeatureContentMultipleContainer} key={`${content.header}`}>
-                  <CustomFastText style={styles.FeatureTitle}>{content.header}</CustomFastText>
+                <CustomView key={`${content.header}`}>
+                  <CustomFastText style={[styles.FeatureTitle, content.isSubHeader && styles.SubFeatureTitle]}>{content.header}</CustomFastText>
                   <CustomFastText style={styles.FeatureContent}>{content.description}</CustomFastText>
                 </CustomView>
               ))}

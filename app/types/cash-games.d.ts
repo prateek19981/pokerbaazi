@@ -54,6 +54,9 @@ interface CashGameTableType {
   isAnonymous: boolean
   isPrivate: boolean
   isRit: boolean
+  isBombpot: boolean
+  isDoubleBoard: boolean
+  runId: number
   isTurbo: boolean
   joinedUserCount: number
   listType: string

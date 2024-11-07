@@ -149,6 +149,8 @@ type AppStateViewsType = {
   userSessionType: string | undefined
   showChipsOffloadInfoPopUp: boolean
   showBombPotDoubleBoardInfoPopUp: boolean
+  showInteractiveRitInfoPopup: boolean
+  showRIMultipleTimesInfoPopup: boolean
   bombPotDoubleBoardInfoPopUpCount: number
   showChipsOffloadInfoTooltip: boolean
   isLastNotificationShownToday: boolean
@@ -159,6 +161,8 @@ type AppStateViewsType = {
   showFestivities: boolean
   leaderboardWinnings: ObjectType[]
   chipsOffloadInfoPopUpCount: number
+  interactiveRitInfoPopupCount: number
+  rIMultipleTimesInfoPopupCount: number
   ofcTipAutomaticPlacementCount: number
   aofBuyInCount: number
   isPokerBreakEnabled: boolean
@@ -219,6 +223,10 @@ type AppStateActionsType = ModelActions & {
   setAoFBuyInCount: (value: number) => void
   updateBombPotDoubleBoardInfoPopUpCount: () => void
   setBombPotDoubleBoardInfoPopUpCount: (value: number) => void
+  updateInteractiveRitInfoPopupCount: () => void
+  setInteractiveRitInfoPopupCount: (value: number) => void
+  updateRIMultipleTimesInfoPopupCount: () => void
+  setRIMultipleTimesInfoPopupCount: (value: number) => void
   updateChipsOffloadInfoPopUpCount: () => void
   setChipsOffloadInfoPopUpCount: (value: number) => void
   updateOFCTipEnterFantasyCount: () => void
@@ -520,16 +528,40 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.setBombPotDoubleBoardInfoPopUpCount(self.bombPotDoubleBoardInfoPopUpCount + 1)
   },
 
-  updateChipsOffloadInfoPopUpCount: (): void => {
-    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
-  },
-
   setChipsOffloadInfoPopUpCount: (value: number): void => {
     try {
       self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
     } catch (error) {
       Logger.error(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`, error)
     }
+  },
+
+  updateChipsOffloadInfoPopUpCount: (): void => {
+    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
+  },
+
+  setInteractiveRitInfoPopupCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ interactiveRitInfoPopupCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setInteractiveRitInfoPopupCount - error: ${error}`, error)
+    }
+  },
+
+  updateInteractiveRitInfoPopupCount: (): void => {
+    self.setInteractiveRitInfoPopupCount(self.interactiveRitInfoPopupCount + 1)
+  },
+
+  setRIMultipleTimesInfoPopupCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ rIMultipleTimesInfoPopupCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setRIMultipleTimesInfoPopupCount - error: ${error}`, error)
+    }
+  },
+
+  updateRIMultipleTimesInfoPopupCount: (): void => {
+    self.setRIMultipleTimesInfoPopupCount(self.rIMultipleTimesInfoPopupCount + 1)
   },
 
   updateOFCTipEnterFantasyCount: (): void => {
@@ -982,6 +1014,14 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 0)
   },
 
+  get showInteractiveRitInfoPopup(): boolean {
+    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.interactiveRitInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxInteractiveRitInfoPopUpCount ?? 0)
+  },
+
+  get showRIMultipleTimesInfoPopup(): boolean {
+    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.rIMultipleTimesInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRIMultipleTimesInfoPopUpCount ?? 0)
+  },
+
   get showChipsOffloadInfoTooltip(): boolean {
     return self.chipsOffloadInfoTooltipCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoTooltipCount ?? 3)
   },
@@ -1039,6 +1079,14 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get chipsOffloadInfoPopUpCount(): number {
     return self.fsUserData?.chipsOffloadInfoPopUpCount || 0
+  },
+
+  get interactiveRitInfoPopupCount(): number {
+    return self.fsUserData?.interactiveRitInfoPopupCount || 0
+  },
+
+  get rIMultipleTimesInfoPopupCount(): number {
+    return self.fsUserData?.rIMultipleTimesInfoPopupCount || 0
   },
 
   get isPokerBreakEnabled(): boolean {

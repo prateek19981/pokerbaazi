@@ -174,7 +174,8 @@ export const BlockRabbitCards = memo(forwardRef((props: BlockRabbitCardsProps, r
 
   const getTranslateX = (isDoubleBoard: boolean): number => {
     const openCardsCount = getOpenCardsLength(isDoubleBoard)
-    return Number(isDoubleBoard ? (styles.DoubleBoardCardSizeStyle.width + styles.DoubleBoardCardSizeStyle.margin) : (styles.CardSizeStyle.width + styles.CardSizeStyle.margin)) * (openCardsCount || 0)
+    const initalTranslate = (isDoubleBoard ? styles.DoubleBoardCardSizeStyle.margin : styles.CardSizeStyle.margin ?? 0) * 0.5
+    return initalTranslate + Number(isDoubleBoard ? (styles.DoubleBoardCardSizeStyle.width + styles.DoubleBoardCardSizeStyle.margin) : (styles.CardSizeStyle.width + styles.CardSizeStyle.margin)) * (openCardsCount || 0)
   }
 
   const runCards = useRef((params: RabbitCards, betRoundName: string): void => {

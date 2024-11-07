@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     borderColor: colors.modalBorderColor,
     width: POPUP_WIDTH,
     borderTopLeftRadius: 30,
@@ -26,9 +26,12 @@ export const styles = StyleSheet.create({
   Header: {
     paddingHorizontal: 15,
     paddingVertical: 5,
-    alignItems: 'center',
-    backgroundColor: colors.palette.orange15
+    alignItems: 'center'
   } as ImageStyle,
+
+  RunItTwiceContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
 
   HeaderText: {
     color: colors.modalHeaderTextColor,
@@ -38,6 +41,14 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
     lineHeight: 24,
     includeFontPadding: false
+  } as TextStyle,
+
+  HeaderSmallText: {
+    color: colors.modalHeaderTextColor,
+    fontFamily: fonts.medium,
+    fontSize: 13,
+    marginVertical: 10,
+    lineHeight: 18
   } as TextStyle,
 
   ContentText: {
@@ -51,10 +62,16 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold
   } as TextStyle,
 
+  ContentHeaderSmall: {
+    fontFamily: fonts.bold,
+    fontSize: 10
+  } as TextStyle,
+
   ButtonContainer: {
     backgroundColor: colors.modalButtonPositiveBackgroundColor,
+    flex: 1,
     minWidth: 140,
-    height: 44,
+    height: 40,
     marginHorizontal: 4,
     paddingHorizontal: 10,
     borderRadius: 10,
@@ -69,6 +86,21 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     padding: 0,
     includeFontPadding: false
+  } as TextStyle,
+
+  ConfigureButton: {
+    marginBottom: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 4
+  } as ViewStyle,
+
+  ConfigureButtonText: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    lineHeight: 16,
+    color: colors.palette.white06
   } as TextStyle,
 
   ContentContainer: {
@@ -89,18 +121,27 @@ export const styles = StyleSheet.create({
     marginRight: 16
   } as ImageStyle,
 
+  ModalContentContainer: {
+    marginHorizontal: 16,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    borderRadius: 16,
+    marginBottom: 16
+  } as ViewStyle,
+
   Description: {
     marginVertical: 12
   } as ViewStyle,
 
   NoteContainer: {
-    width: Device.screenWidth,
     flexDirection: 'row',
     justifyContent: 'flex-start',
     borderTopWidth: 1,
     borderTopColor: colors.noteSeparatorColor,
-    paddingVertical: 24,
-    paddingHorizontal: 16
+    padding: 16
+  } as ViewStyle,
+
+  SingleNoteContainer: {
+    flex: 1
   } as ViewStyle,
 
   MultipleNotesContainer: {
@@ -124,16 +165,13 @@ export const styles = StyleSheet.create({
     color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
     width: 36,
-    fontSize: 12,
-    lineHeight: 16,
-    paddingTop: Device.isAndroid && 2
+    fontSize: 12
   } as TextStyle,
 
   Note: {
-    color: colors.palette.white,
+    color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
-    fontSize: 12,
-    flex: 1
+    fontSize: 12
   } as TextStyle,
 
   ButtonsContainer: {

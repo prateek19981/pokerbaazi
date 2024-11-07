@@ -10,6 +10,8 @@ export type FirestoreUserDataType = {
   aofBuyInCount?: number
   wptWinnerModalSeenCount?: number
   chipsOffloadInfoPopUpCount?: number
+  interactiveRitInfoPopupCount?: number
+  rIMultipleTimesInfoPopupCount?: number
   bombPotDoubleBoardInfoPopUpCount?: number
   ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number

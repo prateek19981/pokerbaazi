@@ -1,5 +1,5 @@
 import { darkColors, useTheme } from '@theme'
-import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { Animated, View } from 'react-native'
 import { AnimationType, CustomAnimatedText, CustomImage, CustomPressable, CustomText } from '../custom-native-components'
 import { Icon } from '../icon'
@@ -66,16 +66,16 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     transform: [{ scale: Animated.subtract(1, animatedValue) }]
   }
 
-  const toggleFilter = (value: number) => {
+  const toggleFilter = useCallback((value: number): Promise<number> => {
     animatedValueRef.current = value
     return new Promise((resolve) => {
       Animated.timing(animatedValue, {
         toValue: value,
         duration: ANIMATION_DURATION,
         useNativeDriver: false
-      }).start(resolve)
+      }).start(() => resolve(animatedValueRef.current))
     })
-  }
+  }, [animatedValue])
 
   useImperativeHandle(ref, () => ({ toggleFilter }))
 
@@ -83,8 +83,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     if (!totalFilterCount !== !animatedValueRef.current) {
       toggleFilter(totalFilterCount ? 1 : 0)
     }
-
-  }, [totalFilterCount])
+  }, [toggleFilter, totalFilterCount])
 
   if (iconPosition === 'left') {
     return (
@@ -123,7 +122,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle]}
       onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
     >
-      {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
+      {icon ? <CustomImage contentFit={'contain'} source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
       {showIcon ?
         <Animated.View style={[styles.IconContainer, iconContainerStyle]}>

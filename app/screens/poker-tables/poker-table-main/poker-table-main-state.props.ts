@@ -78,10 +78,12 @@ export interface PokerTableHandHistoryItemModel {
   handId: number
   numberOfPlayers: number
   hasRit: boolean
+  hasRit2: boolean
   numberOfHoleCards: number
   communityCards: CardType[]
   communityCardsRIT: CardType[]
   communityCardsDoubleBoard: CardType[]
+  communityCardsThirdBoard: CardType[]
   playerDetails: PokerTableHandHistoryPlayerDetails[]
   roundDetails: PokerTableHandHistoryRoundDetails
   totalPot: number

@@ -1,13 +1,15 @@
 import { ErrorHandler } from '@services'
 
 import { migrateFromV0toV1 } from './migrate-v0-v1'
+import { migrateFromV1toV2 } from './migrate-v1-v2'
 import { STORE_VERSION } from '../version-store'
 
 const migrations: MigrationsType = {
-  v0_v1: migrateFromV0toV1
+  v0_v1: migrateFromV0toV1,
+  v1_v2: migrateFromV1toV2
 }
 
-export const migrateStore: MigrationStoreFunctionType = (data) => {
+export const migrateStore: MigrationStoreFunctionType = (data): MigrationResultType => {
   const result: MigrationResultType = {
     data: data || {},
     dataMigrated: false,
@@ -23,7 +25,7 @@ export const migrateStore: MigrationStoreFunctionType = (data) => {
       ErrorHandler.addBreadcrumb(`Migrating store from version ${fromVersion} to version ${STORE_VERSION}`)
       const migrationMethod = migrations[`v${fromVersion}_v${fromVersion + 1}`]
       if (migrationMethod) {
-        const migrationResult = migrationMethod(migratedData)
+        const migrationResult: MigrationDataType = migrationMethod(migratedData)
         migratedData = { ...migratedData, ...migrationResult }
         result.storesMigrated.push(...Object.keys(migrationResult) as StoresType[])
       } else {

@@ -62,12 +62,23 @@ export const styles = StyleSheet.create({
     marginRight: 14
   } as ViewStyle,
 
+  RoundContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    width: 60
+  } as ViewStyle,
+
+  HandTypeIcon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
+
   ItemHeaderText: {
     fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 16,
-    color: colors.palette.white,
-    width: 60
+    color: colors.palette.white
   } as TextStyle,
 
   ItemText: {
@@ -97,6 +108,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 8
+  } as ViewStyle,
+
+  LastItemInfoRow: {
+    marginBottom: 8
   } as ViewStyle,
 
   ItemContainer: {
@@ -138,7 +153,9 @@ export const styles = StyleSheet.create({
 
   ItemRightBox: {
     justifyContent: 'center',
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
+    maxWidth: '50%',
+    gap: 2
   } as ViewStyle,
 
   EVText: {
@@ -270,7 +287,7 @@ export const styles = StyleSheet.create({
 
   CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
-    marginTop: -12,
+    marginTop: -12
   } as ViewStyle,
 
   CardsContainer: {
@@ -304,11 +321,6 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     color: colors.palette.white
   } as TextStyle,
-
-  RITCard: {
-    borderColor: colors.palette.grey,
-    borderWidth: StyleSheet.hairlineWidth
-  } as ViewStyle,
 
   EventText: {
     fontFamily: fonts.regular,
@@ -356,9 +368,6 @@ export const styles = StyleSheet.create({
   },
 
   EVContainer: {
-    // backgroundColor: colors.palette.red,
-    // borderBottomWidth: 5,
-    // borderColor: colors.black
     paddingBottom: 4
   } as ImageStyle,
 
@@ -406,7 +415,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SplashInfoContainer: {
-    // backgroundColor: 'orange',
     flexDirection: 'row',
     paddingVertical: 5,
     paddingBottom: 10,

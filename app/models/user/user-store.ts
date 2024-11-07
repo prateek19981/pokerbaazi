@@ -402,9 +402,13 @@ const userActions = (self) => ({
 
         const ngeMainLobbyConnector = yield self.rootStore.AuthStore.joinMainLobby()
         ngeMainLobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        const ngeSettingOptions = {
+          autoMuck: settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          showHandStrength: settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          interactiveRit: settings[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected
+        }
         ngeMainLobbyConnector?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          ngeSettingOptions,
           requiredBuyInPreferences,
           self.rootStore.AuthStore.userId,
           avatarId,

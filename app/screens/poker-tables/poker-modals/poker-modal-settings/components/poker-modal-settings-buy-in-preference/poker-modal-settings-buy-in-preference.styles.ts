@@ -1,7 +1,12 @@
+import { colors } from '@theme'
 import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   BuyInContainer: {
-    paddingBottom: 11,
-  } as ViewStyle,
+    margin: 16,
+    padding: 16,
+    borderRadius: 16,
+    backgroundColor: colors.palette.blue836,
+    gap: 16
+  } as ViewStyle
 })

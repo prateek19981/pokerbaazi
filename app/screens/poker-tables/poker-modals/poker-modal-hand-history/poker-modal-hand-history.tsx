@@ -17,10 +17,13 @@ import {
   TAB_ITEMS
 } from './poker-modal-hand-history.props'
 import { translate } from '@translate'
-import { ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { HandReplayButton } from '../../../poker-table-replayer'
-import { RaiseABugIngressButton } from '../../../raise-a-bug/components'
+import { HandInfo, RaiseABugIngressButton } from '../../../raise-a-bug/components'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+
+const ARROW_IN_ACTIVE_OPACITY = 0.2
 
 const Loader = (): JSX.Element => (
   <View style={styles.LoaderContainer}>
@@ -28,17 +31,15 @@ const Loader = (): JSX.Element => (
   </View>
 )
 
-const ARROW_IN_ACTIVE_OPACITY = 0.2
-
 export const PokerModalHandHistory = memo(
-  forwardRef((props: PokerModalHandHistoryProps, ref: Ref<PokerModalHandHistoryRef>) => {
+  forwardRef((_props: PokerModalHandHistoryProps, ref: Ref<PokerModalHandHistoryRef>) => {
     const [data, setData] = useState<PokerModalHandHistoryDataRef>(InitialHandHistoryData)
     const [handIndex, setHandIndex] = useState(0)
     const [selectedTab, setSelectedTab] = useState<TAB_ITEMS>(TAB_ITEMS.NONE)
 
-    const handHistoryModalRef = useRef(null)
-    const isModalOpen = useRef(false)
-    const handHistoryData = useRef<PokerModalHandHistoryDataRef>(null)
+    const handHistoryModalRef = useRef<SwipeModalRef>(null)
+    const isModalOpen = useRef<boolean>(false)
+    const handHistoryData = useRef<PokerModalHandHistoryDataRef | null>(null)
 
     const navigation = useNavigation()
 
@@ -57,7 +58,7 @@ export const PokerModalHandHistory = memo(
     }, [handIndex])
 
     const handleHandHistoryReplay = useCallback(() => {
-      const table = store.PokerTables.activeTable
+      const table = store.PokerTables.activeTable as PokerTableView
       const gameState = table?.c?.gameState
       const gameName = PokerGameUtils.getGameNameFromGameState(gameState)
       const miniGamesTypeId = gameState?.gameId
@@ -81,7 +82,7 @@ export const PokerModalHandHistory = memo(
         miniGamesTypeId,
         numberOfSeats: gameState?.gameNumberOfSeats
       })
-    }, [data.handHistory, handIndex])
+    }, [data.handHistory, handIndex, navigation, store.AuthStore, store.PokerTables.activeTable])
 
     const putData = useRef(() => {
       if (isModalOpen.current && handHistoryData.current) {
@@ -90,15 +91,15 @@ export const PokerModalHandHistory = memo(
     }).current
 
     const getData = useRef(async () => {
-      const table = store.PokerTables.activeTable
-      const gameState = store.PokerTables.activeTable.c.gameState
+      const table = store.PokerTables.activeTable as PokerTableView
+      const gameState = table?.c?.gameState
       const { gameSmallBlind, gameBigBlind, gameId } = gameState
       const _table = table?.newGameEngine ? table : table?.c
-      const data = await _table.getGameHandHistory()
-      if (data?.success) {
+      const gameHandHistoryData = await _table.getGameHandHistory()
+      if (gameHandHistoryData?.success) {
         handHistoryData.current = {
           loaded: true,
-          handHistory: data.handHistory,
+          handHistory: gameHandHistoryData.handHistory,
           gameSmallBlind,
           gameBigBlind,
           gameId,
@@ -136,7 +137,7 @@ export const PokerModalHandHistory = memo(
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    const table = store.PokerTables.activeTable
+    const table = store.PokerTables.activeTable as PokerTableView
     const gameState = table?.c?.gameState
     const { handReplayerConfig } = store.AppStaticConfigStore
 
@@ -164,13 +165,13 @@ export const PokerModalHandHistory = memo(
     }
     const tableIdSplitted = String(table?.roomId || '')?.split(' ')
     const tableId = tableIdSplitted?.[tableIdSplitted?.length - 1]
-    const handInfo = {
+    const handInfo: HandInfo = {
       gameInfo,
       handId: selectedHandHistory?.handId || '',
       stakeBB: selectedHandHistory?.bigBlind,
       tableId,
       miniGamesTypeId: gameState?.gameId,
-      gametype: PokerGameUtils.getGameNameFromGameState(gameState)
+      gameType: PokerGameUtils.getGameNameFromGameState(gameState)
     }
 
     if (table?.tournamentId) {

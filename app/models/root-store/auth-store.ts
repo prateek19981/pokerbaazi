@@ -533,10 +533,11 @@ const authSessionActions = (self: any) => ({
             self.userNickname = gameTokenResponse.msg.user_details?.username
             self.isGameLoggedInOGE = true
 
-            const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
+            const { autoMuck, showHandStrength, interactiveRit, autoTopUpData, buyInPreference } = gameTokenResponse.msg
             const settingsData = {
               autoMuck: parseBool(autoMuck),
               showHandStrength: parseBool(showHandStrength),
+              interactiveRit: parseBool(interactiveRit),
               isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
               defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
               isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),

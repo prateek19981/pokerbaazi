@@ -25,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemHeaderContainer: {
     paddingHorizontal: 16,
     flexDirection: 'row',
-    height: 48,
+    height: 52,
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
@@ -69,6 +69,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 16
   } as ViewStyle,
 
+  ItemHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6
+  } as ViewStyle,
+
   ItemHeaderText: {
     fontSize: 12,
     lineHeight: 12,
@@ -77,6 +83,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     letterSpacing: 0.018
   } as TextStyle,
+
+  RitIcon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
 
   SplashText: {
     position: 'absolute',
@@ -238,7 +249,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OverLapCardContainer: {
     zIndex: -1,
-    left: 0,
     alignItems: 'center'
   } as ViewStyle,
 

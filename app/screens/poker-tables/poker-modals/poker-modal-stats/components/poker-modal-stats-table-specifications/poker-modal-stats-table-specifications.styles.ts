@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
   ActiveSectionInfoContainer: {
     backgroundColor: colors.palette.black252,
     borderRadius: 12,
-    padding: 12
+    paddingHorizontal: 12
   } as ViewStyle,
 
   ActiveSectionContainer: {
@@ -106,12 +106,11 @@ export const styles = StyleSheet.create({
 
   ContentsContainer: {
     gap: 10,
-    paddingVertical: 6
+    paddingVertical: 8
   } as ViewStyle,
 
   ActiveSectionInfoHeader: {
-    color: colors.palette.white,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.bold
   } as TextStyle,
 
   ActiveSectionInfoText: {
@@ -120,15 +119,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white06
   } as TextStyle,
 
-  ActiveSectionDescText: {
-    marginTop: 4
-  } as TextStyle,
-
   SectionExtraInfoContainer: {
-    paddingBottom: 8,
+    paddingVertical: 8,
     borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.white14,
-    marginBottom: 8
+    borderBottomColor: colors.palette.white14
   } as ViewStyle,
 
   ExtraInfoMarginTop: {
@@ -142,7 +136,7 @@ export const styles = StyleSheet.create({
 
   ExtraInfoKey: {
     fontSize: 12,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     color: colors.palette.greyF2
   } as TextStyle,
 
@@ -151,4 +145,5 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     color: colors.palette.greyF2
   } as TextStyle
+
 })

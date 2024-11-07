@@ -1,12 +1,10 @@
 import React, { memo } from 'react'
-import { View } from 'react-native'
-
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { getImage, SVGS } from '@assets'
 
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
 
 import { makeStyles } from './cash-game-table-list-item.styles'
@@ -18,34 +16,17 @@ export interface GameTableListItemProps {
   maxPlayersCount: number
   averageStackValue: number
   runItTwice?: boolean
+  runItTwicePlusOne?: boolean
   isAnonymous?: boolean
   minBuyIn: number
   currentPlayersCount: number
-  tableId?: number
+  roomId?: string
   isBombPot?: boolean
   isFixedBombPot?: boolean
-}
-
-const GameTag = (props: any) => {
-  const { styles, isDark, isTurbo = false, maxPlayersCount = 2 } = props
-
-  let showCustomTag = false
-  let imageTag = ''
-  if (isTurbo) {
-    showCustomTag = true
-    imageTag = isDark ? 'image_turbo_tag_dark' : 'image_turbo_tag_light'
-  } else if (maxPlayersCount === 2) {
-    showCustomTag = true
-    imageTag = isDark ? 'image_heads_up_tag_dark' : 'image_heads_up_tag_light'
-  }
-
-  return showCustomTag
-    ? (
-      <View style={styles.TurboContainer}>
-        <CustomImage contentFit={'contain'} source={images[imageTag]} width={77} height={22}/>
-      </View>
-    )
-    : null
+  fixedHandsFrequency?: number
+  isBombPotAndDoubleBoard?: boolean
+  isDoubleBoard?: boolean
+  runItOnce?: boolean
 }
 
 const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps> = (props) => {
@@ -63,64 +44,61 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
     maxPlayersCount = 2,
     averageStackValue = 0,
     runItTwice = false,
+    runItTwicePlusOne = false,
     isAnonymous = false,
     minBuyIn = 0,
     currentPlayersCount = 0,
-    tableId = 0,
+    roomId = '',
     isBombPot = false,
-    isFixedBombPot = false
+    isDoubleBoard = false,
+    runItOnce = false,
+    isFixedBombPot = false,
+    fixedHandsFrequency = 0,
+    isBombPotAndDoubleBoard = false
   } = props
 
   return (
     <CustomShadowedView style={styles.CardContainerWrapper}>
       <CustomTouchableOpacity onPress={onPress}>
-        <View style={styles.CardContainer}>
-          {tableId && !Device.isRelease && showDebugInfo
+        <CustomView style={styles.CardContainer}>
+          {roomId && !Device.isRelease && showDebugInfo
             ? (
-              <CustomFastText style={styles.TestLabel}>{tableId}</CustomFastText>
+              <CustomFastText style={styles.TestLabel}>{roomId}</CustomFastText>
             )
             : null}
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
-          <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
-          <View style={styles.TableDetailsContainer}>
-            <CustomFastText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomFastText>
-            <CustomFastText style={styles.TableDetailsValues}>Avg Stack</CustomFastText>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              {runItTwice && (<CustomImage source={getImage('rit_icon')} height={13} width={32}/>)}
-            </View>
-            <CustomFastText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomFastText>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              {isAnonymous && (<CustomImage source={images.anonymous_available_icon} style={styles.AnonymousIcon} />)}
-            </View>
-            <CustomFastText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomFastText>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.MinBuyinContainer}>
-              <SVGS.Money width={16} height={16} style={styles.ContentIconSvgRow}/>
-              <CustomFastText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
-            </View>
-            <CustomFastText style={styles.TableDetailsValues}>Min Buy-in</CustomFastText>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <CustomFastText style={styles.TableDetails}>
-              {currentPlayersCount}/{maxPlayersCount}
-            </CustomFastText>
-            <CustomFastText style={styles.TableDetailsValues}>Players</CustomFastText>
-          </View>
-          <View style={styles.BottomTableDetailsContainer}>
-            {isBombPot
-              ? <CustomImage resizeMode={'contain'} style={styles.BombPotIcon} source={getImage(isFixedBombPot ? 'bomb_pot_fixed' : 'bomb_pot_random')} />
-              : isTurbo
-                ? <CustomImage contentFit={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
-                : null
-            }
-          </View>
-
-        </View>
+          <CustomView style={styles.TableInfoContainer}>
+            <CustomView style={styles.TableLeftContainer}>
+              <CustomView>
+                <CustomFastText style={styles.TableValue}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomFastText>
+                <CustomFastText style={styles.TableInfo}>Avg Stack</CustomFastText>
+              </CustomView>
+              <CustomView>
+                <CustomFastText style={styles.TableValue}>{currentPlayersCount}/{maxPlayersCount}</CustomFastText>
+                <CustomFastText style={styles.TableInfo}>Players</CustomFastText>
+              </CustomView>
+            </CustomView>
+            <CustomView style={styles.TableRightContainer}>
+              <CustomView style={styles.TableBuyInContainer}>
+                <CustomView style={styles.BuyInIcon}>
+                  <SVGS.Money width={16} height={16} />
+                </CustomView>
+                <CustomView>
+                  <CustomFastText style={styles.TableValue}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
+                  <CustomFastText style={styles.TableInfo}>Min Buy-in</CustomFastText>
+                </CustomView>
+              </CustomView>
+              <Icon size={10} name={'more-arrow'} />
+            </CustomView>
+          </CustomView>
+          <CustomView style={styles.CardDivider} />
+          <CustomView style={styles.TableSpecsContainer}>
+            <CustomImage source={getImage(isTurbo ? 'icon_turbo' : 'icon_turbo_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+            <CustomImage source={getImage(isBombPot ? isFixedBombPot ? 'icon_bomb_pot' : 'icon_bomb_pot_random' : 'icon_bomb_pot_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+            <CustomImage source={getImage(!(isFixedBombPot && isBombPotAndDoubleBoard && fixedHandsFrequency === 1) && !isDoubleBoard && !runItOnce ? runItTwice ? runItTwicePlusOne ? 'rit_plus_one' : 'rit' : 'rit_interactive' : 'icon_interactive_rit_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+            <CustomImage source={getImage(isAnonymous ? 'icon_anonymous' : 'icon_anonymous_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+          </CustomView>
+        </CustomView>
       </CustomTouchableOpacity>
     </CustomShadowedView>
   )

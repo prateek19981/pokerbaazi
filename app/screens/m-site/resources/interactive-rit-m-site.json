@@ -1,0 +1,137 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#FFFAFA"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#000000"
+    },
+    "backButtonColor": "#FFFFFF",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "Skill Score"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.pokerbaazi.com/config/assets/interactive-rit/interactive-rit-top-banner.webp",
+      "headerBannerRatio": 0.966
+    },
+    {
+      "key": "INFO_TABS",
+      "containerStyle": {
+        "marginVertical": 20
+      },
+      "body": {
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "alignItems": "center",
+          "marginHorizontal": 16,
+          "marginVertical": 10
+        }
+      },
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemTextHeader": "Run It Multiple Times",
+          "itemText": "\"Run It Multiple Times\" is a feature that allows players to run the board more than once after players involved in a hand go all-in before the river. The number of runs is decided by a mutual agreement between the players at the table. Each \"run\" is treated as a separate hand, and the pot is divided based on the outcome of each run. "
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemTextHeader": "Run It Twice or RIT",
+          "itemText": "In Run It Twice or RIT tables, when all players involved in a hand go all-in, the remaining community cards are dealt in two separate runs. Each run is treated as an independent hand, and the pot is divided based on the results of each run."
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "Run It Twice⁺¹ or RIT⁺¹",
+          "itemText": "In Run it Twice⁺¹ or RIT⁺¹ tables the board is initially run twice. If the same player wins the main pot for both the runs, only then, a third board will be dealt."
+        },
+        {
+          "key": "INFO_TAB_4",
+          "itemTextHeader": "Interactive Run It Multiple Times",
+          "itemText": "The interactive option for Run It Multiple Times table is enabled only when there are two players involved in the hand. After both players go all-in, the player with the highest equity can choose how the board will run. Once the opponent accepts, they can run the board once, twice, or in the RIT⁺¹ format."
+        }
+      ]
+    },
+    {
+      "key": "VIDEO_TAB",
+      "thumbnailUrl": "https://mobile.pokerbaazi.com/config/assets/interactive-rit/interactive-rit-video-thumbnail.webp",
+      "videoStyle": {
+        "container": {
+          "paddingTop": 0
+        },
+        "videoImage": {}
+      },
+      "sectionRedirection": {
+        "redirectionType": "WEBLINK",
+        "redirectionParams": {
+          "redirectionUrl": "https://youtu.be/2ijgN5e4RE4",
+          "browserRedirection": "internal",
+          "showHeader": true,
+          "headerColor": "#1f6b48",
+          "browserHeaderName": "Interactive Run It Twice"
+        }
+      }
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "What does Run it Multiple Times mean?",
+            "content": "When all players involved in the hand go all-in before the river and agree to run the board multiple times, the remaining community cards are dealt multiple times. The number of times the board will run depends on the agreement between the players, with each run to be considered as one individual hand."
+          },
+          {
+            "id": 2,
+            "title": "What is RIT and how’s it different from RIT⁺¹?",
+            "content": "Run It Twice (RIT) is when all players involved in the hand go all-in and agree to run the board twice, the remaining community cards will be dealt in two separate boards. The pot is split between the winners of each board.\n\nIn case of RIT⁺¹, initially, the board will run twice. But if the same player wins both the boards, a third board will be dealt. If different players win the first two boards, the third board will not be dealt."
+          },
+          {
+            "id": 3,
+            "title": "What does Interactive \"Run It Multiple Times\" mean?",
+            "content": "When two players are all-in before the river in interactive \"Run It Multiple Times,\" the player with the highest equity will get the option to run the board once, twice, or RIT⁺¹ times:\n\nIf the player with highest equity chooses:\n\n • 𝙊𝙣𝙘𝙚, the second player has no choice, and the board will be dealt 1 time only.\n\n • 𝙍𝙄𝙏, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it the board will be dealt twice.\n\n • 𝙍𝙄𝙏⁺¹, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it the board will be dealt twice. If both the boards are won by the same player, only then, the third board will be dealt."
+          },
+          {
+            "id": 4,
+            "title": "For which tables \"Run It Multiple Times\" option is available?",
+            "content": "This option is available on cash tables, except AoF, Bomb Pots, mandatory RIT and RIT⁺¹ tables."
+          },
+          {
+            "id": 5,
+            "title": "How much time do players get to decide the options?",
+            "content": "Players have 10 seconds to decide if they want to run the board multiple times."
+          },
+          {
+            "id": 6,
+            "title": "When will the interactive option appear?",
+            "content": "The interactive option appears after the pot value crosses a certain threshold and both players involved in the hand have gone all-in before the river."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "Frequently Asked Questions",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

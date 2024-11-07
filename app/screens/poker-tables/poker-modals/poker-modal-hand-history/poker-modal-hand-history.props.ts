@@ -16,7 +16,7 @@ export interface PokerModalHandHistoryDataRef {
   gameSmallBlind: number
   gameBigBlind: number
   gameId: number
-  roomId: any
+  roomId: number
 }
 
 export const InitialHandHistoryData: PokerModalHandHistoryDataRef = {

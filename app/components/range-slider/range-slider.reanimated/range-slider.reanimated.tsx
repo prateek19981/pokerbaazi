@@ -57,7 +57,6 @@ export interface RangeSliderReanimatedProps {
   barHeight?: number
 }
 
-const SLIDER_OFFSET = 26
 const SLIDER_WIDTH_OFFSET = 32
 
 export const RangeSliderReanimated = forwardRef(
@@ -100,6 +99,7 @@ export const RangeSliderReanimated = forwardRef(
     ref: Ref<RangeSliderReanimatedRef>
   ) => {
     const POSITION_OFFSET = barHeight || (isVertical ? 6 : 10)
+    const SLIDER_OFFSET = (thumbWidth - 2) || 26
     const isNoRangeAvailable = min === max
     const rangeDiff = max - min || max
     const validatedRange = rangeValue >= max ? max : rangeValue <= min ? min : rangeValue <= minIntValue ? minIntValue : rangeValue - min

@@ -1,5 +1,5 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
-index 6f60a9c..204caae 100644
+index 6f60a9c..fa745d6 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 @@ -112,6 +112,7 @@ import getPlayerAddonInfo from './methods/tourney/get-player-addon-info'
@@ -31,6 +31,49 @@ index 6f60a9c..204caae 100644
      }
    }
  
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
+index 2670c06..ca88716 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-pot-info.ts
+@@ -68,10 +68,10 @@ function getSplitPotsInfo(this: RoomHandler, params: PotInfoResponse): GamePots
+  * returns information about RIT on a table
+  * @param this RoomHandler
+  * @param params PotInfoResponse
+- * @returns `{ runItTwice: boolean, runItTwicePlusOne: boolean, timestamp: number | null }`
++ * @returns `{ runItTwice: boolean, runItTwicePlusOne: boolean, isLegacyRit: boolean, timestamp: number | null }`
+  */
+ function getRITInfo(this: RoomHandler, params: PotInfoResponse) {
+-  const result = { runItTwice: false, runItTwicePlusOne: false, timestamp: null }
++  const result = { runItTwice: false, runItTwicePlusOne: false, isLegacyRit: true, timestamp: null }
+   result.runItTwice = !!params.potAmountListRit?.length
+   result.runItTwicePlusOne = !!params.potAmountListRit2?.length
+   result.timestamp = params.timestamp
+@@ -114,9 +114,9 @@ async function processPotInfo(this: RoomHandler, params: PotInfoResponse) {
+   }
+ 
+   // show RIT message
+-  // if (ritMessage.runItTwice) {
+-  //   this.fireAnimationEvent('table-rit-show', ritMessage)
+-  // }
++  if (ritMessage.runItTwice) {
++    this.fireAnimationEvent('table-rit-show', ritMessage)
++  }
+ }
+ 
+ export default {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rit-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rit-info.ts
+index 59fb17d..2786d23 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rit-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-rit-info.ts
+@@ -15,7 +15,7 @@ export interface RitInfo {
+ async function processRitInfo(this: RoomHandler, response: RitInfo) {
+   if (response) {
+     if (response.runId) {
+-      this.fireAnimationEvent('table-rit-show', { runItTwicePlusOne: response.runId === RIT_RUN_ID.RunItTwoPlusOne })
++      this.fireAnimationEvent('table-rit-show', { isInteractiveRit: true, runItTwicePlusOne: response.runId === RIT_RUN_ID.RunItTwoPlusOne })
+     }
+     if (response.ritRoundName) {
+       this.fireAnimationEvent('table-open-cards-shift-down', { roundName: response.ritRoundName })
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
 index 3c2359a..a86e0c4 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
@@ -94,3 +137,15 @@ index 0000000..3b3a745
 +  }]
 +}
 \ No newline at end of file
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-collect-chips.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-collect-chips.ts
+index c219887..71c735d 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-collect-chips.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/table/table-collect-chips.ts
+@@ -65,6 +65,7 @@ function processCollectChips(this: TableConnector, response: any) {
+   totalPot.timestamp = source.timestamp
+ 
+   ritMessage.runItTwice = this.parseBool(source.runItTwice)
++  ritMessage.isLegacyRit = true
+   ritMessage.timestamp = source.timestamp
+ 
+   collectChips.timestamp = source.timestamp

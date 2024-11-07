@@ -1,6 +1,7 @@
 import {
   CustomFastText,
   CustomFlatList,
+  CustomImage,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
@@ -20,7 +21,7 @@ import { Summary } from '../summary/summary'
 
 import { makeStyles } from './detail.styles'
 import { ThemeColor } from '../../../poker-tables/poker-table-main/poker-table-main-state.props'
-import { CardType } from '@assets'
+import { CardType, getImage } from '@assets'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -102,13 +103,16 @@ const DetailItem = (props): JSX.Element => {
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const { frontCardType, backCardType } = currentTheme
 
-  const { type, tableCards, usersAction, bigBlind, handData } = props
-  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
+  const { type, tableCards, usersAction, isLastActionRound, bigBlind, handData } = props
+  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, isInteractive, tableRitCards, tableRit2Cards, doubleBoardCards } = handData
   const filteredTableCards = tableCards.filter(card => card !== 'folded')
 
   const HeaderComponent = (): JSX.Element  => (
     <CustomView style={styles.ItemHeaderContainer}>
-      <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
+      <CustomView style={styles.ItemHeader}>
+        <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
+        {isInteractive && isLastActionRound && (tableRit2Cards.length || tableRitCards.length) && <CustomImage source={getImage(tableRit2Cards.length ? 'rit_plus_one' : 'rit')} style={styles.RitIcon} contentFit={'contain'} />}
+      </CustomView>
       {tableCards.length && type !== 'Pre-Flop'
         ? (
           <OverlapCardHolder
@@ -181,6 +185,8 @@ interface DetailProps {
     handId: number | string
     tableCards: CardType[]
     tableRitCards: CardType[]
+    tableRit2Cards: CardType[]
+    isInteractive: boolean
     tableRit: boolean
     isBombPot: boolean
     doubleBoardCards: CardType[]
@@ -259,7 +265,7 @@ export const Detail = observer((props: DetailProps) => {
     }
   }
 
-  const renderItem = ({ item }): JSX.Element | null => {
+  const renderItem = ({ item, index }): JSX.Element | null => {
     if (item?.key === 'overview') {
       return (
         <Summary
@@ -278,6 +284,7 @@ export const Detail = observer((props: DetailProps) => {
             handData={handData}
             type={item.type}
             {...item.data}
+            isLastActionRound={index === sections.length - 2}
             bigBlind={bigBlind}
             summaryData={evRoundName === item.type ? summaryData : null}
             store={store}

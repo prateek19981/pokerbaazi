@@ -85,20 +85,27 @@ export const styles = StyleSheet.create({
     marginLeft: 12
   } as ViewStyle,
 
-  FeatureContentMultipleContainer: {
-    marginBottom: 16
+  FeatureContentsContainer: {
+    flex: 1,
+    marginLeft: 12,
+    gap: 16
   } as ViewStyle,
 
   FeatureTitle: {
     color: pokerTableLightColors.sideDrawerHeaderTextColorV2,
     fontSize: 14,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.semibold,
+    marginBottom: 6
+  } as TextStyle,
+
+  SubFeatureTitle: {
+    marginBottom: 0,
+    color: pokerTableLightColors.sideDrawerSecondaryContentTextColorV2
   } as TextStyle,
 
   FeatureContent: {
     color: pokerTableLightColors.sideDrawerSecondaryContentTextColorV2,
     fontSize: 12,
-    fontFamily: fonts.medium,
-    marginTop: 6
+    fontFamily: fonts.medium
   } as TextStyle
 })

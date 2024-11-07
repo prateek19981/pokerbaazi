@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef, useState } from 'react'
+import React, { FC, memo, useCallback, useRef, useState } from 'react'
 import { CustomFastText, CustomImage, CustomView, Icon } from '@components'
 import { styles } from './poker-modal-stats-table-specifications.styles'
 import { colors } from '@theme'
@@ -9,12 +9,13 @@ import {
   ExtraInfoProps,
   TABLE_SPECIFICATION_STATUS,
   TableSpecificationInterface,
-  TableSpecificationsProps
+  TableSpecificationsProps,
+  TABLE_SPECIFICATIONS
 } from './poker-modal-stats-table-specifications.props'
 import { getTableSpecifications } from '../../poker-modal-stats-utils'
 import { getImage } from '@assets'
 
-const ExtraInfo = (props: ExtraInfoProps) => {
+const ExtraInfo: FC<ExtraInfoProps> = (props) => {
   const { extraInfoData } = props
 
   return (
@@ -29,13 +30,14 @@ const ExtraInfo = (props: ExtraInfoProps) => {
   )
 }
 
-export const PokerModalStatsTableSpecifications: React.FC<TableSpecificationsProps> = memo(() => {
+export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = memo(() => {
   const [activeSections, setActiveSections] = useState<Array<number>>([])
   const store = useStores()
   const table = store.PokerTables.activeTable as PokerTableType
   const gameState = table?.c?.gameState
   const chipsOffloadEnabled = store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled
-  const state = { ...gameState, chipsOffloadEnabled } as State
+  const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
+  const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled } as State
 
   const data = useRef(getTableSpecifications(state)).current
 
@@ -46,6 +48,14 @@ export const PokerModalStatsTableSpecifications: React.FC<TableSpecificationsPro
       const customBottomWidthStyle = bottomBorderWidthFlg ? styles.BottomBorderStyle : {}
 
       const toggleIcon = isActive ? 'table-arrow-up' : 'table-arrow-down'
+
+      if (!isInteractiveRitEnabled && section.title === TABLE_SPECIFICATIONS.RUN_IN_TWICE.value) {
+        section.title = 'Run It Twice'
+        section.icon = 'game_feature_icon_rit'
+        section.extraInfo = null
+        section.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
+        section.contents = []
+      }
 
       return (
         <CustomView style={isActive && styles.ActiveFeatureItemContainer}>
@@ -87,20 +97,22 @@ export const PokerModalStatsTableSpecifications: React.FC<TableSpecificationsPro
         {section?.extraInfo && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
           ? (
             <CustomView style={styles.SectionExtraInfoContainer}>
-              <ExtraInfo extraInfoData={section?.extraInfo || {}} />
+              <ExtraInfo extraInfoData={section?.extraInfo} />
             </CustomView>
           )
           : null}
         {section?.content
-          ? <CustomFastText style={styles.ActiveSectionInfoText}>
-            {section?.content}
-          </CustomFastText>
+          ? (
+            <CustomView style={styles.ContentsContainer}>
+              <CustomFastText style={styles.ActiveSectionInfoText}>{section?.content}</CustomFastText>
+            </CustomView>
+          )
           : null}
         {section.contents?.length
           ? <CustomView style={styles.ContentsContainer}>
-            {section.contents?.map(content => <CustomView key={content.header}>
-              <CustomFastText style={[styles.ActiveSectionInfoText, styles.ActiveSectionInfoHeader]}>{content.header}</CustomFastText>
-              <CustomFastText style={[styles.ActiveSectionInfoText, styles.ActiveSectionDescText]}>{content.description}</CustomFastText>
+            {section.contents?.map((content, index) => <CustomView key={`${index}-${content.header}`}>
+              {content.header ? <CustomFastText style={[styles.ActiveSectionInfoText, styles.ActiveSectionInfoHeader]}>{content.header}</CustomFastText> : null}
+              <CustomFastText style={styles.ActiveSectionInfoText}>{content.description}</CustomFastText>
             </CustomView>)}
           </CustomView>
           : null}

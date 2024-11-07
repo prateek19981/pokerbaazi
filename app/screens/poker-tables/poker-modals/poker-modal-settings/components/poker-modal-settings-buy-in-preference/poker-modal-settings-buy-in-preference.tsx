@@ -1,27 +1,31 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useState } from 'react'
 import { View } from 'react-native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
-import { BUY_IN_OPTIONS } from '../../../../../../models/poker-tables'
+import { BUY_IN_OPTIONS, BuyInPreferences, BuyInPreferencesOption } from '../../../../../../models/poker-tables'
 import { PokerModalSettingsBuyInItem } from '../poker-modal-settings-buy-in-item'
 import { styles } from './poker-modal-settings-buy-in-preference.styles'
 
 interface PokerModalSettingsBuyInPreferenceProps {
-  activeTable: PokerTableType
+  activeTable: PokerTableType | null
   sliderWidth: number
-  onSettingsUpdated: (data: any) => void
+  onSettingsUpdated: (data: BuyInPreferences) => void
 }
 
-export const PokerModalSettingsBuyInPreference = forwardRef((props:PokerModalSettingsBuyInPreferenceProps, ref) => {
+export interface PokerModalSettingsBuyInPreferenceRef {
+  loadSettings: () => void
+}
+
+export const PokerModalSettingsBuyInPreference = forwardRef((props: PokerModalSettingsBuyInPreferenceProps, ref: ForwardedRef<PokerModalSettingsBuyInPreferenceRef>) => {
 
   const { sliderWidth, onSettingsUpdated } = props
   const store = useStores()
   const currentSettings = store.PokerTables.pokerTableSettings.currentSettings
 
-  const [buyInPreferences, setBuyInPreferences] = useState<any>(currentSettings.buyInPreferences)
+  const [buyInPreferences, setBuyInPreferences] = useState<BuyInPreferences>(currentSettings.buyInPreferences)
 
-  const setPreferenceValue = (index: number, value: boolean, isDefaultBuyIn: boolean) => {
+  const setPreferenceValue = (index: number, value: boolean, isDefaultBuyIn: boolean): void => {
     if (buyInPreferences?.options?.[index]) {
       if (index === BUY_IN_OPTIONS.defaultBuyIn)
         buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = value
@@ -31,23 +35,23 @@ export const PokerModalSettingsBuyInPreference = forwardRef((props:PokerModalSet
 
       trackEventCleverTap(isDefaultBuyIn ? TRACK_EVENTS.DEFAULT_BUYIN_TOGGLE : TRACK_EVENTS.AUTO_TOPUP_TOGGLE, store.AuthStore, {
         action: value ? 'enable' : 'disable',
-        clicked_item_section: 'game_menu',
+        clicked_item_section: 'game_menu'
       })
     }
     onSettingsUpdated({ ...buyInPreferences })
   }
 
-  const handleSliderValueChange = (index: number, value: number, isMinimum?: boolean) => {
+  const handleSliderValueChange = (index: number, value: number | string, isMinimum?: boolean): void => {
     if (buyInPreferences?.options?.[index]) {
-      if (index === BUY_IN_OPTIONS.defaultBuyIn) buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = value
-      else if (isMinimum) buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = value
-      else buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = value
+      if (index === BUY_IN_OPTIONS.defaultBuyIn) buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = value as number
+      else if (isMinimum) buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = value as number
+      else buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = value as number
 
       onSettingsUpdated({ ...buyInPreferences })
     }
   }
 
-  const loadSettings = () => {
+  const loadSettings = (): void => {
     const tableSettings = store.PokerTables.pokerTableSettings.currentSettings
     if (tableSettings.buyInPreferences) {
       buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected
@@ -66,7 +70,7 @@ export const PokerModalSettingsBuyInPreference = forwardRef((props:PokerModalSet
   return (
     <View testID="table-settings-buy-in-preferences">
       <View style={styles.BuyInContainer}>
-        {buyInPreferences?.options?.map((option: any, index: number) => (
+        {buyInPreferences?.options?.map((option: BuyInPreferencesOption, index: number) => (
           <PokerModalSettingsBuyInItem
             key={option.title}
             item={option}

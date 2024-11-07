@@ -8,6 +8,7 @@ import {
   CustomImageRef,
   CustomText,
   CustomTouchableOpacity,
+  Divider,
   HeaderAddCashButton,
   Icon,
   IconAvatar,
@@ -450,6 +451,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     PokerGameUtils.showInfoPopup(componentsRef, null, store.PokerTables.activeTable as PokerTableType, InfoType.SPLASH_THE_POT)
   }
 
+  const onRunOnMultipleTimesPress = (): void => {
+    hide()
+    PokerGameUtils.showInfoPopup(componentsRef, null, store, store.PokerTables.activeTable as PokerTableType, InfoType.RUN_IT_MULTIPLE_TIMES)
+  }
+
   const onPressAddCash = useRef(async () => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
@@ -583,16 +589,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 </CustomTouchableOpacity>
               )}
 
-              {!gameState?.isTourney && !gameState?.gameRitAllowed && !activeTable?.isTableAllInFold && (
-                <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
-                  <View style={styles.RightRowContainer}>
-                    <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                    <CustomText style={styles.MenuItemText}>Run it Twice</CustomText>
-                  </View>
-                  <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images.image_checkbox} />
-                </CustomTouchableOpacity>
-              )}
-
               {gameState?.isTourney
                 ? tourneyOptionsListRef.map((item, index) => (
                   <CustomTouchableOpacity
@@ -618,6 +614,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 ))
                 : null}
 
+              {!store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && !gameState?.isTourney && !gameState?.gameRitAllowed && !activeTable?.isTableAllInFold && (
+                <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
+                  <View style={styles.RightRowContainer}>
+                    <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+                    <CustomText style={styles.MenuItemText}>Run it Twice</CustomText>
+                  </View>
+                  <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images.image_checkbox} />
+                </CustomTouchableOpacity>
+              )}
+
               {itemsList.map((item, index) => (
                 <CustomTouchableOpacity onPress={() => updateActiveItems(index)} key={`item-${index}`} style={styles.DrawerRowContainer}>
                   <View style={styles.RightRowContainer}>
@@ -637,21 +643,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 </CustomTouchableOpacity>
               )}
 
-              {activeTable?.newGameEngine &&
-            !activeTable?.isPracticeTable &&
-            !activeTable?.isPrivateTable &&
-            splashThePotConfig?.isSplashEnabled &&
-            !activeTable?.isTourney
-                ? (
-                  <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
-                    <View style={styles.RightRowContainer}>
-                      <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
-                      <CustomText style={styles.MenuItemText}>Splash the POT</CustomText>
-                    </View>
-                  </CustomTouchableOpacity>
-                )
-                : null}
-
               {activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && gameTableConfig.chipsOffloadEnabled && !gameState?.isTourney && (
                 <CustomTouchableOpacity onPress={toggleAutoOffload} style={styles.DrawerRowContainer}>
                   <View style={styles.RightRowContainer}>
@@ -667,6 +658,30 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
           )
           : null}
+
+        {gameState?.userSeated && !activeTable?.isTourney && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && <View style={styles.MenuOptionsContainer}>
+          {(store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && !gameState?.isTourney && activeTable?.newGameEngine && gameState?.userSeated && !gameState.isPracticeGame && !activeTable?.isPrivateTable && !activeTable?.isTableAllInFold)
+            ? (
+              <CustomTouchableOpacity onPress={onRunOnMultipleTimesPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'run-it-multiple-times'} color={colors.palette.white} size={20} />
+                  <CustomText style={styles.MenuItemText}>Run It Multiple Times</CustomText>
+                </View>
+              </CustomTouchableOpacity>
+            )
+            : null}
+
+          {(gameState?.userSeated && activeTable?.newGameEngine && !activeTable?.isPracticeTable && !activeTable?.isPrivateTable && splashThePotConfig?.isSplashEnabled && !activeTable?.isTourney)
+            ? (
+              <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
+                  <CustomText style={styles.MenuItemText}>Splash the POT</CustomText>
+                </View>
+              </CustomTouchableOpacity>
+            )
+            : null}
+        </View>}
 
         {store.PokerTables.openTables.length
           ? (

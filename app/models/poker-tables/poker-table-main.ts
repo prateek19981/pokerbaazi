@@ -13,7 +13,7 @@ import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 
 export interface BetOptionValue {numerator: number; denominator: number}
-export interface SettingsOption {title: string; isSelected?: boolean; desc?: string; values?: string[]; isDisabled?: boolean}
+export interface SettingsOption {title: string; isSelected?: boolean; desc?: string; values?: string[]; isDisabled?: boolean ;onStateDesc?: string;offStateDesc?: string}
 export interface BetSettingsOptions { label: string; value: number | BetOptionValue; isSelected: boolean }
 export interface BuyInPreferencesOption {
   title: string
@@ -63,7 +63,8 @@ export enum SETTINGS_OPTIONS {
   muckHand,
   sounds,
   dealerVoice,
-  vibration
+  vibration,
+  runItMultipleTimes,
 }
 
 export enum BUY_IN_OPTIONS {
@@ -90,7 +91,8 @@ export const initialListSwitchItems = [
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },
-  { title: 'Vibration', isSelected: true }
+  { title: 'Vibration', isSelected: true },
+  { title: 'Run It Multiple Times', isSelected: true, onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead' }
 ]
 
 export const initialPreFlops = [
@@ -574,15 +576,21 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     )
 
     yield self.rootStore.AuthStore.joinMainLobby()
+    const ngeSettingOptions = {
+      autoMuck: settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
+      showHandStrength: settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
+      interactiveRit: settingOptions[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected
+    }
     Environment.ngeMainLobbyConnector?.setTableSettings(
-      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
-      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
+      ngeSettingOptions,
       requiredBuyInPreferences,
       self.rootStore.AuthStore.userId,
       avatarId,
       activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
+
+    // Todo [Ankit]: Integrate RIT multiple times backend event
 
     // TODO: since the listener on OGE for change in settings has been removed
     // self.setSettingsData(false)
@@ -625,9 +633,9 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     const buyInPreferences: { title: string; options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
 
     if (data) {
-      const { autoMuck, showHandStrength, isDefaultBuyInAllowed, defaultBuyInPct, isAutoTopUpAllowed, autoTopUpStakeThreshold, autoTopUpValue } = data
-
+      const { autoMuck, showHandStrength, interactiveRit, isDefaultBuyInAllowed, defaultBuyInPct, isAutoTopUpAllowed, autoTopUpStakeThreshold, autoTopUpValue } = data
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = autoMuck
+      settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected = interactiveRit
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = showHandStrength
       buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = isDefaultBuyInAllowed
       buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = defaultBuyInPct

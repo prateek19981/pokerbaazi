@@ -122,6 +122,30 @@ export const AllImages = [
   'bomb_pot_8',
   'bomb_pot_9',
 
+  // Interactive-RIT
+  'rit_interactive',
+  'rit',
+  'rit_plus_one',
+  'image_run_it_once',
+  'image_run_it_twice',
+  'image_run_it_thrice',
+  'image_rit_action_background',
+  'image_rit_accept',
+  'image_rit_reject',
+  'image_rit_badge',
+  'image_rit_plus_one_badge',
+  'image_rit_message_time_background',
+
+  // Table list common icons
+  'icon_interactive_rit_disabled',
+  'icon_turbo',
+  'icon_turbo_disabled',
+  'icon_bomb_pot',
+  'icon_bomb_pot_random',
+  'icon_bomb_pot_disabled',
+  'icon_anonymous',
+  'icon_anonymous_disabled',
+
   // Poker Table
   'table_switch_active',
   'table_switch_active_ofc',
@@ -800,6 +824,30 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'bomb_pot_7': return getSource(require('./bomb-pot/bomb-pot-7.webp'))
     case 'bomb_pot_8': return getSource(require('./bomb-pot/bomb-pot-8.webp'))
     case 'bomb_pot_9': return getSource(require('./bomb-pot/bomb-pot-9.webp'))
+
+    // Interactive-RIT
+    case 'rit_interactive': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-interactive.webp`)
+    case 'rit': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit.webp`)
+    case 'rit_plus_one': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-plus-one.webp`)
+    case 'image_rit_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-badge.webp`)
+    case 'image_rit_plus_one_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-plus-one-badge.webp`)
+    case 'image_run_it_once': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-once.webp`)
+    case 'image_run_it_twice': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice.webp`)
+    case 'image_run_it_thrice': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-thrice.webp`)
+    case 'image_rit_action_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-action-background.webp`)
+    case 'image_rit_accept': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/image-accept.webp`)
+    case 'image_rit_reject': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/image-reject.webp`)
+    case 'image_rit_message_time_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-message-time-background.webp`)
+
+    // Table list common icons
+    case 'icon_interactive_rit_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-interactive-rit-disabled.webp`)
+    case 'icon_turbo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-turbo.webp`)
+    case 'icon_turbo_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-turbo-disabled.webp`)
+    case 'icon_bomb_pot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-bomb-pot.webp`)
+    case 'icon_bomb_pot_random': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-bomb-pot-random.webp`)
+    case 'icon_bomb_pot_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-bomb-pot-disabled.webp`)
+    case 'icon_anonymous': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous.webp`)
+    case 'icon_anonymous_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous-disabled.webp`)
 
     case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
     case 'splashed_icon': return getSource(require('./splash-the-pot/splashed-icon.webp'))

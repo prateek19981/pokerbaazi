@@ -41,7 +41,7 @@ export const WinType = forwardRef((_props, ref: Ref<WinTypeRef>) => {
   return (
     <Reanimated.View style={styles.TypesContainer} entering={ZoomInUp.withInitialValues(styles.TypesContainerInitialValue)}>
       <CustomImage style={styles.TypesBackground} contentFit={'fill'} source={winTypeBackground} />
-      <CustomFastText style={styles.Types} numberOfLines={2}>
+      <CustomFastText style={styles.Types} numberOfLines={3}>
         {winTypeText}
       </CustomFastText>
     </Reanimated.View>

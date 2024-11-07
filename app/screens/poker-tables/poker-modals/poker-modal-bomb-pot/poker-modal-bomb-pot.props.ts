@@ -36,7 +36,7 @@ export const AnimationRange: IAnimationRange = {
   All: [0, 1, 2],
   Bomb: [1, 0, 0],
   Smoke: [0, 1, 1],
-  Amount: [0, 0, 1],
+  Amount: [0, 0, 1]
 }
 
 export const AnimationDuration: IAnimationDuration = {

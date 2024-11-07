@@ -1,29 +1,31 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
 
   Container: {
     zIndex: 1,
     flexDirection: 'row',
     height: 48,
     alignItems: 'center',
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
   ContainerNoViewAll: {
-    marginLeft: -16,
+    marginLeft: -16
   } as ViewStyle,
 
-  FilterButtonsScroll: {
+  FiltersContainer: {
     paddingRight: 16,
     paddingLeft: 28,
+    flexDirection: 'row',
+    gap: 8
   } as ViewStyle,
 
   FilterPanelContentContainer: {
     justifyContent: 'flex-start',
     paddingRight: 0,
-    marginRight: 0,
+    marginRight: 0
   } as ViewStyle,
 
   OverlayFilterButtonContainer: {
@@ -35,7 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 7,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: 16
   } as ViewStyle,
 
   FiltersOverlayCountContainer: {
@@ -50,7 +52,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NumberOfFiltersContainer: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
     borderRadius: 32,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   FilterOverlayIconContainer: {
@@ -62,15 +64,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 14,
     fontSize: 12,
     alignSelf: 'center',
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   FilterOverlayIcon: {
-    marginRight: 6,
+    marginRight: 6
   },
 
   ButtonContainer: {
-    zIndex: 1,
+    zIndex: 1
   } as ViewStyle,
 
   ButtonLeft: {
@@ -81,7 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 16,
     height: 48,
     justifyContent: 'space-between',
-    width: 80,
+    width: 80
   } as ViewStyle,
 
   Triangle: {
@@ -91,29 +93,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 80,
     zIndex: 1,
     backgroundColor: colors.palette.transparent,
-    borderStyle: "solid",
+    borderStyle: 'solid',
     borderRightWidth: 24,
     borderTopWidth: 48,
     borderRightColor: colors.palette.transparent,
-    borderTopColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blueEFF,
+    borderTopColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blueEFF
   } as ViewStyle,
 
   ButtonBorder: {
-    borderRadius: 8,
-    borderCurve: 'continuous',
-    overflow: 'hidden',
+    borderRadius: 9,
     backgroundColor: colors.filtersButtonBackgroundColor,
     borderWidth: 1,
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
+    padding: 6,
     paddingHorizontal: 10,
-    height: 36,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ButtonBorderNormal: {
-    marginRight: 12,
+    marginRight: 12
   } as ViewStyle,
 
   ButtonBorderSelected: {
@@ -129,14 +129,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
     fontSize: 13,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TableButtonTitleMain: {
     color: colors.filterInactiveTextColor,
     lineHeight: 17,
     fontSize: 12,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TableButtonTitleSelected: {
@@ -148,11 +148,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   IconContainer: {
-    width: 16,
+    width: 16
   } as ViewStyle,
 
   TableRoundButton: {
-    marginLeft: 3,
+    marginLeft: 3
   },
 
   DropdownNumberOfFilters: {
@@ -186,7 +186,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 8
   } as ViewStyle,
 
   CheckBoxContainerStyle: {
@@ -200,11 +200,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    marginLeft: 8,
+    marginLeft: 8
   } as TextStyle,
 
   RadioButtonTitleSelected: {
-    color: colors.filterActiveTextColor,
+    color: colors.filterActiveTextColor
   } as TextStyle,
 
   DownArrowIcon: {
@@ -213,14 +213,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DownArrowIconBuyin: {
     color: colors.filterIconColor,
-    marginLeft: 4,
+    marginLeft: 4
   },
 
   SearchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    height: 30,
+    height: 30
   },
   InputStyle: {
     fontSize: 12,
@@ -233,6 +233,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FilterIconStyle: {
     marginRight: 6
-  },
+  } as ImageStyle
 
 })

@@ -85,6 +85,9 @@ export const gameTableComponentsConfig = {
   // Modal Blocks
   modalBlocksGameMessage: true,
   modalBlockBombPot: true,
+  modalRITBadge: true,
+  ritActions: true,
+  ritMessage: true,
 
   // OFC Blocks
   gameCells: true,

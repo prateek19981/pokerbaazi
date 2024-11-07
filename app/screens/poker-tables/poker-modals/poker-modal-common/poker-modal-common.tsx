@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, JSX, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
 import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@components'
@@ -46,8 +46,8 @@ export interface CommonModalParamsData {
   secondDescription?: string
   footerText?: string
   messageStyle?: StyleProp<TextStyle>
-  messageComponent?: React.JSX.Element
-  textIcon?: React.JSX.Element
+  messageComponent?: JSX.Element
+  textIcon?: JSX.Element
   isAllInFold?: boolean
   topUpAction?: () => void
   buyInAction?: () => void
@@ -88,8 +88,9 @@ export interface ModalData {
   descriptionAlignment?: TEXT_ALIGNMENT
   hideOnBackdropPress?: boolean
   descriptionStyle?: StyleProp<TextStyle>
-  descriptionComponent?: React.ReactNode
   headerTextTransformNone?: boolean
+  descriptionComponent?: JSX.Element | null
+  descriptionIcon?: JSX.Element | null
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref: Ref<PokerModalCommonRef>) => {
@@ -118,17 +119,17 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     }
   }).current
 
-  const setData = useRef((data) => {
+  const setData = useRef((data: CommonModalParamsData) => {
 
     const result: ModalData = {
-      buttons: [MESSAGE_ID.NO_BALANCE, MESSAGE_ID.NO_BALANCE_OFC].includes(data.id)
+      buttons: [MESSAGE_ID.NO_BALANCE, MESSAGE_ID.NO_BALANCE_OFC].includes(data.id as MESSAGE_ID)
         ? [
           { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
           { label: 'Leave seat', handler: data.leaveSeatAction }
         ]
         : data.buttons?.length ? data.buttons : data?.hideDefaultButtons ? null : [{ label: 'Okay', handler: hide }],
       description: data.message,
-      header: data.id === MESSAGE_ID.NO_BALANCE ? 'Rebuy' : data.header || 'Info',
+      header: data.id === MESSAGE_ID.NO_BALANCE ? 'Rebuy' : data.header || 'INFO',
       note: data.id === MESSAGE_ID.NO_BALANCE ? '' : data.note || '',
       descriptionAlignment: parseBool(data.leftAlign) ? TEXT_ALIGNMENT.LEFT : TEXT_ALIGNMENT.CENTER,
       secondHeaderData: {
@@ -138,7 +139,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       },
       descriptionStyle: data.messageStyle || {},
       descriptionComponent: data?.messageComponent || null,
-      headerTextTransformNone: data?.headerTextTransformNone || false
+      headerTextTransformNone: data?.headerTextTransformNone || false,
+      descriptionIcon: data?.textIcon || null
     }
 
     hideOnBackdropClick.current = !(data.hideOnBackdropPress === false)
@@ -213,7 +215,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
           ? modalData.buttons?.map((item, index) => (
             <CustomTouchableOpacity
               key={`$common-modal-button-${item.label || index}`}
-              style={[styles.ButtonContainer, (modalData.buttons?.length ?? 0) > 2 && styles.ButtonContainerMore, item?.customStyle]}
+              style={[styles.ButtonContainer, (modalData.buttons?.length ?? 3) < 3 && styles.ButtonContainerLess, item?.customStyle]}
               onPress={item.handler}
               debounceDelay={item.debounceDelay}
             >

@@ -102,7 +102,7 @@ const CashGameListDataItem: FC<DataItemProps> = (props) => {
   }
 }
 
-const CashGameListGameTypeBadge: FC<{gameId: number; testID: string}> = ({ gameId = 1, testID }) =>  {
+const CashGameListGameTypeBadge: FC<{ gameId: number; testID: string }> = ({ gameId = 1, testID }) =>  {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   return (
@@ -115,7 +115,7 @@ const CashGameListGameTypeBadge: FC<{gameId: number; testID: string}> = ({ gameI
   )
 }
 
-const CashGameListBombPotBadge: FC<{testID: string}> = ({ testID }) => {
+const CashGameListBombPotBadge: FC<{ testID: string }> = ({ testID }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -141,7 +141,7 @@ const CashGameListPracticeGameBadge: FC = () => {
   )
 }
 
-const CashGameListVipBadge: FC<{imageUrl: string; imageWidth?: number; imageHeight?: number}> = (props) => {
+const CashGameListVipBadge: FC<{ imageUrl: string; imageWidth?: number; imageHeight?: number }> = (props) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -177,15 +177,15 @@ const CashGameListFlashFooter: FC = () => {
   )
 }
 
-const CashGameListRITBadge: FC<{gameId: number}> = (props) => {
-  const { gameId } = props
+const CashGameListRITBadge: FC<{ gameId: number; isInteractiveRit?: boolean }> = (props) => {
+  const { gameId, isInteractiveRit } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const position = gameId === GAME_ID.SUPER_HOLD_EM ? { left: 108 } : { left: 86 }
 
   return (
     <View style={{ ...styles.RITBadge, ...position }}>
-      <CustomImage source={getImage('rit_icon')} style={styles.RitIcon} />
+      <CustomImage source={getImage(isInteractiveRit ? 'rit' : 'rit_icon')} style={styles.RitIcon} />
     </View>
   )
 }
@@ -198,6 +198,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
+  const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
 
   const {
     item,
@@ -336,7 +337,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {showCustomPracticeBadge ? <CashGameListPracticeGameBadge /> : null}
 
         {isFlash ? <CashGameListFlashBadge /> : null}
-        {isFlash && isRit ? <CashGameListRITBadge gameId={gameId} /> : null}
+        {isFlash && isRit ? <CashGameListRITBadge gameId={gameId} isInteractiveRit={isInteractiveRitEnabled} /> : null}
         <CashGameListGameTypeBadge testID={testID} gameId={gameId}/>
 
         {isBombpot && isBombPotList && <CashGameListBombPotBadge testID={testID} />}

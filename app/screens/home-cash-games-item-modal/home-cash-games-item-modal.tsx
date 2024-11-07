@@ -2,6 +2,7 @@ import {
   CashGameListLeaderboardItem,
   CashGameTableListFlashItem,
   CashGameTableListItem,
+  CashGameTableListItemOld,
   CustomFastText,
   CustomImage,
   CustomScrollView,
@@ -15,7 +16,7 @@ import {
   ReanimatedFlatList,
   ScreenHeader
 } from '@components'
-import { CASH_TABLES_FILTERS_WITHOUT_BOMB_POT, CASH_TABLES_FILTERS, COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { CASH_TABLES_FILTERS_WITHOUT_BOMB_POT, CASH_TABLES_FILTERS, COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID, RIT_RUN_ID, CASH_TABLES_FILTERS_WITHOUT_BOMB_POT_OLD, CASH_TABLES_FILTERS_OLD } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { AppHaptics, convertNumberToCommasKLC, GameLobbyUtils, images } from '@utils'
@@ -26,6 +27,7 @@ import { FadeInDown } from 'react-native-reanimated'
 import { QuickJoin } from './components'
 
 import { makeStyles } from './home-cash-games-item-modal.styles'
+import { getImage, ImageType } from '@assets'
 
 interface CashGamesModalProps {
   route: {
@@ -41,6 +43,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId, newGameEngine, listType } = cashGameGroup || {}
 
   const store = useStores()
+  const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
 
   const { flashGameList } = store.HomeCashGamesGroupsStore
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
@@ -118,6 +121,25 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
     const onPress = (): void => onItemPress(item)
 
+    if (!isInteractiveRitEnabled) {
+      return (
+        <CashGameTableListItemOld
+          onPress={onPress}
+          isOpenTable={isOpenTable}
+          isTurbo={item?.isTurbo}
+          maxPlayersCount={item.maxPlayersCount}
+          averageStackValue={item.averageStack}
+          runItTwice={newGameEngine ? item.isRit : item.runItTwice}
+          isAnonymous={item.isAnonymous}
+          minBuyIn={item?.minBuyIn}
+          currentPlayersCount={item.currentPlayersCount}
+          tableId={item?.tableId}
+          isBombPot={item?.isBombpot}
+          isFixedBombPot={item?.isFixedHandBombpot}
+        />
+      )
+    }
+
     return (
       <CashGameTableListItem
         onPress={onPress}
@@ -126,17 +148,28 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         maxPlayersCount={item.maxPlayersCount}
         averageStackValue={item.averageStack}
         runItTwice={newGameEngine ? item.isRit : item.runItTwice}
+        runItTwicePlusOne={item.runId === RIT_RUN_ID.RunItTwoPlusOne}
+        runItOnce={item.runId === null}
         isAnonymous={item.isAnonymous}
         minBuyIn={item?.minBuyIn}
         currentPlayersCount={item.currentPlayersCount}
-        tableId={item?.tableId}
+        roomId={item?.roomId}
+        isDoubleBoard={item?.isDoubleBoard}
         isBombPot={item?.isBombpot}
         isFixedBombPot={item?.isFixedHandBombpot}
+        fixedHandsFrequency={item?.handsInBombpot}
+        isBombPotAndDoubleBoard={item?.bombpotInducesDoubleBoard}
       />
     )
   }
 
   const RightComponent = useMemo(() => (
+    <CustomTouchableOpacity onPress={onPressCashGamesFeaturesInfo} style={styles.RightContainer}>
+      <Icon name={'info-icon-cashier'} size={24} color={colors.palette.white} />
+    </CustomTouchableOpacity>
+  ), [filteredList])
+
+  const RightComponentOld = useMemo(() => (
     <CustomTouchableOpacity onPress={onPressCashGamesFeaturesInfo} style={styles.RightContainer}>
       {filteredList?.length
         ? (
@@ -202,6 +235,30 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const FiltersContainer = useMemo(() => {
     const filters = (cashGameGroup.onlyBombPot || isPractice || !store.AppStateStore.isBombPotEnabled) ? CASH_TABLES_FILTERS_WITHOUT_BOMB_POT : CASH_TABLES_FILTERS
     return (
+      <CustomScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        <CustomView style={styles.FilterButtonContainer}>
+          {filters.map(({ icon, title, key }, index) => (
+            <FilterButton
+              ref={(ref) => (buttonsRef[index] = ref)}
+              key={'button-' + index}
+              title={title}
+              filterKey={key}
+              onPress={() => onFilterButtonPress(key, index)}
+              totalFilterCount={0}
+              iconPosition={'right'}
+              icon={getImage(icon as ImageType)}
+              iconStyle={styles.IconStyle}
+              isInitialSelected={store.HomeCashGamesTables.filterDetails[key]}
+            />
+          ))}
+        </CustomView>
+      </CustomScrollView>
+    )
+  }, [])
+
+  const FiltersContainerOld = useMemo(() => {
+    const filters = (cashGameGroup.onlyBombPot || isPractice || !store.AppStateStore.isBombPotEnabled) ? CASH_TABLES_FILTERS_WITHOUT_BOMB_POT_OLD : CASH_TABLES_FILTERS_OLD
+    return (
       <CustomScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.FilterButtonContainer}>
         {filters.map(({ title, key }, index) => (
           <FilterButton
@@ -220,6 +277,47 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [])
 
   const ModalHeader = useMemo(() => {
+    const totalPlayersCount = Number(cashGameGroup?.playersCount || 0) + Number(cashGameGroup?.flashItemPlayersCount || 0)
+    return (
+      <CustomView style={styles.ModalHeader}>
+        <CustomView style={styles.ModalHeaderContainer}>
+          <CustomView style={styles.ModalHeaderContentContainer}>
+            <CustomView style={styles.ModalHeaderContent}>
+              <CustomView style={styles.ModalHeaderContentValues}>
+                <CustomImage contentFit={'contain'} source={images.image_games_chip} style={styles.ContentIconSvg} />
+                <CustomFastText style={styles.ContentValue}>
+                  {cashGameGroup && convertNumberToCommasKLC(cashGameGroup.smallBlind, true, false, false, false)}/
+                  {cashGameGroup && convertNumberToCommasKLC(cashGameGroup.bigBlind, true, false, false, false)}
+                </CustomFastText>
+              </CustomView>
+              <CustomFastText style={styles.ContentText}>Blinds</CustomFastText>
+            </CustomView>
+          </CustomView>
+          <CustomView style={[styles.ModalHeaderContentContainer, styles.CenterContentContainer]}>
+            <CustomView style={styles.ModalHeaderContentValues}>
+              <CustomImage contentFit={'contain'} source={images.image_games_tournament_players} style={styles.ContentIconSvg} />
+              <CustomFastText style={styles.ContentValue}>{totalPlayersCount}</CustomFastText>
+            </CustomView>
+            <CustomFastText style={styles.ContentText}>Playing</CustomFastText>
+          </CustomView>
+          <CustomView style={[styles.ModalHeaderContentContainer, styles.RightContentContainer]}>
+            <CustomView style={styles.ModalHeaderContent}>
+              <CustomView style={styles.ModalHeaderContentValues}>
+                <CustomImage contentFit={'contain'} source={images.image_desk_1} style={styles.TableIcon} />
+                <CustomFastText style={styles.ContentValue}>
+                  {filteredList?.length}
+                </CustomFastText>
+              </CustomView>
+              <CustomFastText style={styles.ContentText}>Table{`${filteredList.length === 1 ? '' : 's'}`}</CustomFastText>
+            </CustomView>
+          </CustomView>
+        </CustomView>
+        {FiltersContainer}
+      </CustomView>
+    )
+  }, [isDark, filteredList?.length, isInteractiveRitEnabled])
+
+  const ModalHeaderOld = useMemo(() => {
     const totalPlayersCount = Number(cashGameGroup?.playersCount || 0) + Number(cashGameGroup?.flashItemPlayersCount || 0)
     return (
       <CustomView style={styles.ModalHeader}>
@@ -251,7 +349,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <CustomFastText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomFastText>
           </CustomView>
         </CustomView>
-        {FiltersContainer}
+        {FiltersContainerOld}
       </CustomView>
     )
   }, [isDark])
@@ -259,12 +357,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader
-        rightComponent={RightComponent}
+        rightComponent={isInteractiveRitEnabled ? RightComponent : RightComponentOld}
         title={gameTitle}
         containerStyle={styles.HeaderContainer}
         titleStyle={styles.CenterComponentText}
       />
-      {ModalHeader}
+      {isInteractiveRitEnabled ? ModalHeader : ModalHeaderOld}
       <QuickJoin item={cashGameGroup} />
       {TableListing}
     </CustomView>

@@ -1,7 +1,7 @@
 import { TABLE_SPECIFICATIONS, TABLE_SPECIFICATION_STATUS, TableSpecificationInterface } from './components'
 import { State } from './components'
 
-export const TableSpecificationsData: Array<TableSpecificationInterface> = [
+export const TableSpecificationsData: TableSpecificationInterface[] = [
   {
     key: TABLE_SPECIFICATIONS.ANTI_BANKING.key,
     title: TABLE_SPECIFICATIONS.ANTI_BANKING.value,
@@ -35,13 +35,28 @@ export const TableSpecificationsData: Array<TableSpecificationInterface> = [
   {
     key: TABLE_SPECIFICATIONS.RUN_IN_TWICE.key,
     title: TABLE_SPECIFICATIONS.RUN_IN_TWICE.value,
-    icon: 'game_feature_icon_rit',
+    icon: 'rit_interactive',
     iconHeight: 12,
     iconWidth: 12,
-    content:
-      'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.',
+    contents: [
+      {
+        description: 'When players are all-in, the remaining community cards can be dealt in the following ways:'
+      },
+      {
+        header: 'Run It Once',
+        description: 'One board is dealt, the winner takes the whole pot.'
+      },
+      {
+        header: 'Run It Twice',
+        description: 'Two boards are dealt, with each half of the pot going to the winner of each board.'
+      },
+      {
+        header: 'Run It Twice⁺¹',
+        description: 'A third board is dealt only if one player wins the main pot after the first two boards.'
+      }
+    ],
     status: TABLE_SPECIFICATION_STATUS.INACTIVE,
-    extraInfo: null
+    extraInfo: TABLE_SPECIFICATIONS.RUN_IN_TWICE.EXTRA_INFO
   },
   {
     key: TABLE_SPECIFICATIONS.STRADDLE.key,
@@ -85,17 +100,36 @@ export const TableSpecificationsData: Array<TableSpecificationInterface> = [
   }
 ]
 
-export const LobbyFeatureSpecificationsData: Array<TableSpecificationInterface> = [
+export const LobbyFeatureSpecificationsData: TableSpecificationInterface[] = [
   {
     key: TABLE_SPECIFICATIONS.RUN_IN_TWICE.key,
     title: TABLE_SPECIFICATIONS.RUN_IN_TWICE.value,
-    icon: 'game_feature_icon_rit',
+    icon: 'rit_interactive',
     iconHeight: 12,
     iconWidth: 12,
-    content:
-      'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.',
+    contents: [
+      {
+        header: 'Run It Multiple Times',
+        description: 'When players are all-in, the remaining community cards can be dealt in the following ways:'
+      },
+      {
+        header: 'Run It Once',
+        description: 'One board is dealt, the winner takes the whole pot.',
+        isSubHeader: true
+      },
+      {
+        header: 'Run It Twice',
+        description: 'Two boards are dealt, with each half of the pot going to the winner of each board.',
+        isSubHeader: true
+      },
+      {
+        header: 'Run It Twice⁺¹',
+        description: 'A third board is dealt only if one player wins the main pot after the first two boards.',
+        isSubHeader: true
+      }
+    ],
     status: TABLE_SPECIFICATION_STATUS.INACTIVE,
-    extraInfo: null
+    extraInfo: TABLE_SPECIFICATIONS.RUN_IN_TWICE.EXTRA_INFO
   },
   {
     key: TABLE_SPECIFICATIONS.ANONYMOUS.key,
@@ -200,7 +234,10 @@ export const getTableSpecifications = (state: State): TableSpecificationInterfac
         tableFeature.extraInfo.WINNINGS_TRANSFER_LIMIT.value = `${state.gameTransferLimit} BB`
         break
       case TABLE_SPECIFICATIONS.RUN_IN_TWICE.key:
-        featureStatusChecker(tableFeature, state?.gameRitAllowed)
+        featureStatusChecker(tableFeature, !state.isInteractiveRitEnabled ? state.gameRitAllowed : (!state.ngeGameConfig?.isRunItOnce || state.ngeGameConfig?.isRit || !!state.ngeGameConfig?.isRit2) && !state?.ngeGameConfig?.isDoubleBoard && !(state?.ngeGameConfig.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard))
+        if (state.isInteractiveRitEnabled) {
+          tableFeature.extraInfo.TABLE_TYPE.value = state?.ngeGameConfig.isRit2 ? 'Run It Twice⁺¹' : state?.ngeGameConfig.isRit ? 'Run It Twice' : 'Interactive'
+        }
         break
       case TABLE_SPECIFICATIONS.SPLASH.key:
         featureStatusChecker(tableFeature, state?.isSplashThePotEnabled ?? false)

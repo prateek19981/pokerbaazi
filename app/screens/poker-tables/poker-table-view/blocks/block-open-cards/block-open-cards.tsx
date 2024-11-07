@@ -16,6 +16,8 @@ import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { CardType, DeckType, getImage } from '@assets'
 import { CustomImageBackground, CustomReanimatedFastText } from '@components'
 
+const RESPONSIVE_CARD_SCALE = 0.8
+
 enum CardOpenAnimationType {
   Flop,
   Turn,
@@ -23,17 +25,27 @@ enum CardOpenAnimationType {
 
 const OpenCardsTemplate = [
   CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
   CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn
 ]
 
 const DoubleBoardCardsTemplate = [
   CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
   CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn
 ]
+
+export const ROUND_NAME = {
+  PRE_FLOP: 'PREFLOP',
+  FLOP: 'FLOP',
+  TURN: 'TURN',
+  RIVER: 'RIVER'
+}
 
 export interface BlockOpenCardsRef {
   open: (animate: boolean, cards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, isDoubleBoard: boolean, onOpenCardsAnimationFinished?: () => void) => Promise<void>
   reset: (animate: boolean) => void
+  shiftCardsDown: (animate: boolean, roundName: string) => void
   updateCards: (frontDeckType: DeckType) => void
 }
 
@@ -46,19 +58,34 @@ const openCardsCenter = {
 }
 
 interface BlockOpenCardsInternalCard extends BlockCardRef {
-  isSecondBoard: boolean
+  isSecondBoard?: boolean
+  isThirdBoard?: boolean
   index: number
+  key: number
   type: CardOpenAnimationType
+}
+
+interface IBlockOpenCard {
+  cardRef: BlockOpenCardsInternalCard
+  front: CardType
 }
 
 interface WinType {
   text: string
   size: BlockCardSize
-  isSecondBoard: boolean
+  isSecondBoard?: boolean
+  isThirdBoard?: boolean
+}
+
+interface iResponsiveCardStyle {
+  scale: number
+  translateY: number
+  isResponsiveSecondBoard: boolean
+  isResponsiveThirdBoard: boolean
 }
 
 const WinType: FC<WinType> = (props) => {
-  const { text, size, isSecondBoard } = props
+  const { text, size, isSecondBoard = false, isThirdBoard = false } = props
 
   const formattedHandStrength = getFormattedPokerHandStrengthByString(String(text)).handStrength
 
@@ -72,7 +99,7 @@ const WinType: FC<WinType> = (props) => {
     {
       transform: [
         { translateX: styles[size].margin / 2 },
-        { translateY: getTranslateY(size, isSecondBoard) + (17 * Device.tableScale) }
+        { translateY: getTranslateY(size, isSecondBoard, isThirdBoard) + (17 * Device.tableScale) }
       ],
       height,
       width
@@ -161,13 +188,65 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
       }
   ))
 
+  const getResponsiveCardStyle = useRef((iCards: CardType[], index: number): iResponsiveCardStyle => {
+    const isResponsiveThirdBoard = iCards.length > 10 && index < 5
+    const isResponsiveSecondBoard = (iCards.length > 5 && iCards.length <= 10 && index < 5) || (iCards.length > 10 && index >= 5 && index < 10)
+    const scale = isResponsiveSecondBoard || isResponsiveThirdBoard ? RESPONSIVE_CARD_SCALE : 1
+    const translateY = getTranslateY(BlockCardSize.Larger, isResponsiveSecondBoard, isResponsiveThirdBoard, scale)
+
+    return { scale, translateY, isResponsiveSecondBoard, isResponsiveThirdBoard }
+  }).current
+
+  const _shiftCardsDown = (animate: boolean, roundName?: string, newCardsOverride?: CardType[]): void => {
+    const newCards: CardType[] = newCardsOverride || [...prevCards.current]
+    if (roundName) {
+      if (roundName === ROUND_NAME.PRE_FLOP) {
+        newCards.push(...['', '', ''] as CardType[])
+      } else if (roundName === ROUND_NAME.FLOP) {
+        newCards.push(...[null, null, null, ''] as CardType[])
+      } else if (roundName === ROUND_NAME.TURN) {
+        newCards.push(...[null, null, null, null, ''] as CardType[])
+      }
+    }
+
+    if (prevCards.current.length && prevCards.current.length % 5 === 0) {
+      const interactiveBoardCards = newCards.map((_, index): void => {
+        if (newCards[index + 5] === null) return
+
+        const cardRef = cardRefs.current[index]
+        if (!cardRef?.getVariables) return
+
+        const { scale, translateY } = getResponsiveCardStyle(newCards, index)
+        const { width, margin } = cardRef.getVariables()
+        const firstX = openCardsCenter.x - (2.5 * width + 2 * margin)
+        const x = (firstX + ((width + margin) * cardRef.index)) * scale
+
+        if (!animate) {
+          cardRef.setVerticalPosition(translateY, false),
+          cardRef.setCardScale(scale, false),
+          cardRef.setPosition(x, false)
+          return
+        }
+
+        cardRef.setVerticalPosition(translateY, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+        cardRef.setCardScale(scale, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+        cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+      })
+      Promise.all([interactiveBoardCards])
+    }
+    animQueue.acknowledgement(`Shift Cards Down ${newCards.join(' ')}`)
+  }
+
   const _open = async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished, isCardDoubleBoard: boolean): Promise<void> => {
+    if (prevCards.current.length && newCards.length && !isCardDoubleBoard) {
+      _shiftCardsDown(animate, undefined, newCards)
+    }
     const blocks = newCards
-      .reduce((previous: any, front: CardType, index) => {
+      .reduce((previous: IBlockOpenCard[][], front: CardType, index) => {
         if (prevCards.current[index] !== front && cardRefs.current[index]) {
           const cardRef = cardRefs.current[index]
           if (!isCardDoubleBoard) {
-            const prevBlocks: any[] = previous[previous.length - 1]
+            const prevBlocks: IBlockOpenCard[] = previous[previous.length - 1]
             if (
               cardRef?.type !== CardOpenAnimationType.Flop ||
               (prevBlocks[prevBlocks.length - 1] && prevBlocks[prevBlocks.length - 1].cardRef?.type !== CardOpenAnimationType.Flop)
@@ -183,16 +262,19 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
             }
           }
           prevCards.current[index] = front
+        } else if (prevCards.current[index] === undefined) {
+          prevCards.current[index] = null
         }
         return previous
       }, [[]])
 
     for (const block of blocks) {
-      const promiseBlocksArr = block.map(async ({ cardRef, front }: any) => {
+      const promiseBlocksArr = block.map(async ({ cardRef, front }: IBlockOpenCard) => {
         if (!cardRef?.getVariables) return
 
+        const { scale, translateY, isResponsiveSecondBoard, isResponsiveThirdBoard } = getResponsiveCardStyle(newCards, cardRef.key)
         const { width, margin } = cardRef.getVariables()
-        const firstX = openCardsCenter.x - (2.5 * (width + margin))
+        const firstX = openCardsCenter.x - (2.5 * width + 2 * margin)
         const initialX = openCardsCenter.x
         const x = firstX + ((width + margin) * cardRef.index)
         cardRef.setCard(front, false)
@@ -205,11 +287,19 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
           cardRef.setVisibility(false)
         ])
 
-        if (!animate) {
+        if (!animate || ((isResponsiveSecondBoard || isResponsiveThirdBoard) && !isCardDoubleBoard)) {
           await Promise.all([
             cardRef.setVisibility(true),
             cardRef.setPosition(x, false)
           ])
+
+          if (!isCardDoubleBoard && newCards[cardRef.key + 5] !== null) {
+            await Promise.all([
+              cardRef.setVerticalPosition(translateY, false),
+              cardRef.setCardScale(scale, false),
+              cardRef.setPosition(x * scale, false)
+            ])
+          }
           return
         }
 
@@ -244,7 +334,7 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
   }
 
   useImperativeHandle(ref, () => ({
-    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, isDoubleBoardCard: boolean, onOpenCardsAnimationFinished, allTurns = false, secondBoardCardSize = BlockCardSize.Default): Promise<void> => {
+    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, isDoubleBoardCard: boolean, onOpenCardsAnimationFinished, allTurns = false, secondBoardCardSize = BlockCardSize.Larger): Promise<void> => {
       if (!newCards.length) return
       secondBoardSize.current = secondBoardCardSize
       isDoubleBoard.current = isDoubleBoardCard
@@ -266,6 +356,12 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
       scaleSecondBoard.value = 1
       setWinTypes([])
     },
+    shiftCardsDown: (animate: boolean, roundName: string): void => {
+      animQueue.enqueue(
+        _shiftCardsDown.bind(null, animate, roundName),
+        `Shift Cards Down ${roundName}`
+      )
+    },
     updateCards: (deck: DeckType): void => {
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
     },
@@ -281,6 +377,7 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
         const card = cardRef.getCard()
         cardRef.dimCard(!bestCards?.includes(card as CardType))
       })
+
       if (isSecondBoard) {
         scaleFirstBoard.value = withTiming(0.85, { duration: 200 })
         scaleSecondBoard.value = withTiming(1, { duration: 200 })
@@ -296,8 +393,7 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
   const firstBoard = openCards.slice(0, 5).map((type: CardOpenAnimationType, key) => {
     const id = `block-open-cards-${type}-${key}`
     const index = key % 5
-    const isSecondBoard = key > 4
-    const size = isDoubleBoard.current ? BlockCardSize.Medium : isSecondBoard ? secondBoardSize.current : BlockCardSize.Larger
+    const size = isDoubleBoard.current ? BlockCardSize.Medium : BlockCardSize.Larger
 
     if (!cards[key]) {
       return null
@@ -308,10 +404,10 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
         id={id}
         key={id}
         size={size}
-        isSecondBoard={isSecondBoard}
+        isSecondBoard={false}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
         blocksNotInitialized={blocksNotInitialized}
-        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, isSecondBoard, type }, ref) }}
+        ref={(firstBoardRef) => { cardRefs.current[key] = Object.assign({}, { index, key, type }, firstBoardRef) }}
       />
     )
   })
@@ -320,8 +416,7 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
     key += 5
     const id = `block-open-cards-${type}-${key}`
     const index = key % 5
-    const isSecondBoard = key > 4
-    const size = isDoubleBoard.current ? BlockCardSize.Medium : isSecondBoard ? secondBoardSize.current : BlockCardSize.Larger
+    const size = isDoubleBoard.current ? BlockCardSize.Medium : BlockCardSize.Larger
 
     if (!cards[key]) {
       return null
@@ -332,10 +427,33 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
         id={id}
         key={id}
         size={size}
-        isSecondBoard={isSecondBoard}
+        isSecondBoard={isDoubleBoard.current}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
         blocksNotInitialized={blocksNotInitialized}
-        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, isSecondBoard, type }, ref) }}
+        ref={(secondBoardRef) => { cardRefs.current[key] = Object.assign({}, { index, key, isSecondBoard: isDoubleBoard.current, type }, secondBoardRef) }}
+      />
+    )
+  })
+
+  const thirdBoard = openCards.slice(10, 15).map((type: CardOpenAnimationType, key) => {
+    key += 10
+    const id = `block-open-cards-${type}-${key}`
+    const index = key % 5
+    const size = isDoubleBoard.current ? BlockCardSize.Medium : secondBoardSize.current
+
+    if (!cards[key]) {
+      return null
+    }
+
+    return (
+      <BlockCard
+        id={id}
+        key={id}
+        size={size}
+        isThirdBoard={true}
+        style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
+        blocksNotInitialized={blocksNotInitialized}
+        ref={(thirdBoardRef) => { cardRefs.current[key] = Object.assign({}, { index, key, isThirdBoard: true, type }, thirdBoardRef) }}
       />
     )
   })
@@ -356,6 +474,9 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
           <WinType text={winTypes[1]} isSecondBoard={true} size={sizeSecondBoard} />
         )
         : null}
+    </Reanimated.View>
+    <Reanimated.View key={'block-open-cards-board-3'} pointerEvents={'none'} style={styles.BlockOpenCardsContainer}>
+      {thirdBoard}
     </Reanimated.View>
   </>)
 })

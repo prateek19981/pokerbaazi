@@ -29,7 +29,7 @@ export const HandText = memo((props: HandTextProps) => {
           {item.handRank.map((hand, index) => (
             <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
               {getFormattedPokerHandStrengthByString(String(hand.rank)).handStrength}
-              {item.handRank && index !== item.handRank.length - 1 && ', '}
+              {item.handRank && index !== item.handRank.length - 1 && ','}
             </CustomFastText>
           ))}
         </View>

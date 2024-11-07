@@ -53,6 +53,8 @@ enum ResetCountType {
   SKILL_CARD_TUTORIAL = 'skill-card-tutorial',
   SKILL_CARD_TABLE_TUTORIAL = 'skill-card-table-tutorial',
   SKILL_CARD_FLIP_TIP = 'skill-card-flip-tip',
+  RITM = 'run-it-multiple-times',
+  RIT_PLUS_ONE = 'rit-plus-one'
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -65,6 +67,8 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_GT,
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
+  ResetCountType.RITM,
+  ResetCountType.RIT_PLUS_ONE,
   ResetCountType.BOMB_INFO,
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
@@ -344,6 +348,20 @@ export const AppDebug = observer(() => {
       key: ResetCountType.PF_ET_SHEET,
       type: DebugMenuItem.TOGGLE,
       title: 'Preflop Extra Timer Sheet',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.RITM,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset RIMT Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.RIT_PLUS_ONE,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset RIT+1 Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -721,6 +739,14 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
   }
 
+  const resetRunItMultipleTimesSheet = (): void => {
+    store.AppStateStore.setRIMultipleTimesInfoPopupCount(0)
+  }
+
+  const resetRunItTwicePlusOneSheet = (): void => {
+    store.AppStateStore.setInteractiveRitInfoPopupCount(0)
+  }
+
   const resetOFCTipGameTypeCount = (): void => {
     store.AppStateStore.setOFCTipGameTypeCount(0)
   }
@@ -772,6 +798,12 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.PF_ET_SHEET:
         onPress = resetPreflopExtraTimerSheet
+        break
+      case ResetCountType.RITM:
+        onPress = resetRunItMultipleTimesSheet
+        break
+      case ResetCountType.RIT_PLUS_ONE:
+        onPress = resetRunItTwicePlusOneSheet
         break
       case ResetCountType.BOMB_INFO:
         onPress = resetBombPopUpCount

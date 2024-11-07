@@ -76,10 +76,9 @@ const HoleCards = ({ holeCards, backCardType, frontCardType }): JSX.Element => {
 export const HandDetail = memo((props: HandDetailProps) => {
   const { data, handIndex = 0 } = props
   const store = useStores()
-  const { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], communityCardsDoubleBoard = [], totalPot = 0, ante = 0, isBombPot, isDoubleBoard, bigBlind = data?.gameBigBlind || 1, showEvChop = true, totalEVChop = 0, splashDetails = {} as HandSplashDetails } = data?.handHistory?.[handIndex] || { }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { roundDetails = {}, communityCards = [], playerDetails = [], hasRit2, communityCardsRIT = [], communityCardsDoubleBoard = [], communityCardsThirdBoard = [], totalPot = 0, ante = 0, isBombPot, isDoubleBoard, bigBlind = data?.gameBigBlind || 1, showEvChop = true, totalEVChop = 0, splashDetails = {} as HandSplashDetails } = data?.handHistory?.[handIndex] || { }
+
   const roundDetailsMap = Object.entries(roundDetails) as Array<any>
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const lastRound = roundDetailsMap.findLast(([_, roundInfo]) => roundInfo.length !== 0)
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
 
@@ -88,12 +87,16 @@ export const HandDetail = memo((props: HandDetailProps) => {
 
   return (
     <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollViewContentContainer} showsVerticalScrollIndicator={false}>
-      {roundDetailsMap.map(([roundName, roundInfo]) =>
-        // if (!roundInfo || roundInfo.length === 0) return null
-        (
+      {roundDetailsMap.map(([roundName, roundInfo]) => {
+        if (!roundInfo || roundInfo.length === 0) return null
+        const isLastRound = roundName === lastRound[0]
+        return (
           <CustomView key={roundName}>
             <CustomView style={styles.ItemHeader}>
-              <CustomFastText style={styles.ItemHeaderText} >{RoundNameText[roundName]}</CustomFastText>
+              <CustomView style={styles.RoundContainer}>
+                <CustomFastText style={styles.ItemHeaderText}>{RoundNameText[roundName]}</CustomFastText>
+                {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || communityCardsRIT.length) && isLastRound && <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />}
+              </CustomView>
               <CustomView style={isDoubleBoard && styles.CardsContainer}>
                 <CustomView style={styles.ItemHeaderCardContainer}>
                   {communityCards.map((card, index) => (
@@ -108,7 +111,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
                   </CustomView>
                   : null}
               </CustomView>
-              {showEvChop && totalEVChop !== 0 && roundName === lastRound[0] && <CustomImageBackground source={images.image_ev_used_bg} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
+              {showEvChop && totalEVChop !== 0 && isLastRound && <CustomImageBackground source={images.image_ev_used_bg} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
               {(splashDetails?.splashDropAmount || isBombPot) && Object.keys(RoundNameText)[0] === roundName
                 ? <CustomView style={styles.HandTypeContainer}>
                   {splashDetails?.splashDropAmount
@@ -137,8 +140,9 @@ export const HandDetail = memo((props: HandDetailProps) => {
               if (infoRow.userAction === 'ANTE') {
                 return null
               }
+              const isLast = indexRow === roundInfo.length - 1
               return (
-                <CustomView key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
+                <CustomView key={`itemRow${indexRow}`} style={[styles.ItemInfoRow, isLast && styles.LastItemInfoRow]}>
                   <CustomFastText style={styles.EventText}>{infoRow.userPosition}</CustomFastText>
                   <CustomView style={styles.InfoRowRightBox}>
                     <CustomView style={styles.PlayerEventInfo} >
@@ -153,7 +157,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
 
           </CustomView>
         )
-      )}
+      })}
       <CustomView style={styles.EVDetailContainer}>
         {showEvChop && totalEVChop !== 0 && playerDetails.map((item) => {
           const isSelf = item.username === store.AuthStore.userNickname
@@ -195,6 +199,15 @@ export const HandDetail = memo((props: HandDetailProps) => {
               {communityCardsSecondBoard.length
                 ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
                   {communityCardsSecondBoard.map((card, index) =>
+                    communityCards.find(item => item === card && card !== 'CB')
+                      ? <CustomView key={index} style={styles.cardIcon}/>
+                      : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
+                  )}
+                </CustomView>
+                : null}
+              {communityCardsThirdBoard.length
+                ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
+                  {communityCardsThirdBoard.map((card, index) =>
                     communityCards.find(item => item === card && card !== 'CB')
                       ? <CustomView key={index} style={styles.cardIcon}/>
                       : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>

@@ -65,12 +65,27 @@ export const BOMB_POT_FILTERS = [
 
 export const CASH_TABLES_FILTERS = [
   // { title: 'Heads Up', key: 'headsUp' },
+  { title: 'Turbo', key: 'turbo', icon: 'icon_turbo' },
+  { title: 'Bomb Pot', key: 'bombPot', icon: 'icon_bomb_pot' },
+  { title: 'Run It Twice', key: 'runItTwice', icon: 'rit' },
+  { title: 'Run It Twice⁺¹', key: 'runItTwicePlusOne', icon: 'rit_plus_one' },
+  { title: 'Hide Full', key: 'hideFullTables' }
+]
+export const CASH_TABLES_FILTERS_WITHOUT_BOMB_POT = [
+  { title: '🔥 Turbo', key: 'turbo', icon: 'icon_turbo' },
+  { title: 'Run It Twice', key: 'runItTwice', icon: 'rit' },
+  { title: 'Run It Twice⁺¹', key: 'runItTwicePlusOne', icon: 'rit_plus_one' },
+  { title: 'Hide Full', key: 'hideFullTables' }
+]
+
+export const CASH_TABLES_FILTERS_OLD = [
+  // { title: 'Heads Up', key: 'headsUp' },
   { title: '🔥 Turbo', key: 'turbo' },
   { title: '💣 Bomb Pot', key: 'bombPot' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
-export const CASH_TABLES_FILTERS_WITHOUT_BOMB_POT = [
+export const CASH_TABLES_FILTERS_WITHOUT_BOMB_POT_OLD = [
   { title: '🔥 Turbo', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }

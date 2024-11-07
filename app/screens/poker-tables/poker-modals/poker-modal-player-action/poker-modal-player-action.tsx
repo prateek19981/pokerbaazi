@@ -55,7 +55,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         // setVisibleState(VISIBLE_STATE.HIDE)
       }
     }).current
-
     const show = useRef((data, animate = true) => {
       commonModalRef.current?.hide()
       data && setData(data)
@@ -93,12 +92,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       fold()
     }
 
-    const onCallPress = async () => {
+    const onCallPress = async (): void => {
       hide()
       await table.c.gameCallAction()
     }
 
-    const onCheckPress = async () => {
+    const onCheckPress = async (): void => {
       hide()
       await table.c.gameCheckAction()
     }
@@ -130,7 +129,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         </Animated.View>
       )
     }
-
     return (
       <>
         <Animated.View testID='game-table-action-buttons-container' style={[styles.Container, actionButtonPositionStyle]}>
