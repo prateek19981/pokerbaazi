@@ -6,14 +6,15 @@ import { colors, useTheme } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, groupBy, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { useCallback } from 'react'
-import { ScrollView } from 'react-native'
+import React, { JSX, useCallback, useRef } from 'react'
+import { ScrollView, StyleProp, ViewStyle } from 'react-native'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 import { makeStyles } from './summary.styles'
-import { getImage } from '@assets'
+import { CardType, getImage } from '@assets'
+import { ThemeColor } from '../../../../screens/poker-tables/poker-table-main/poker-table-main-state.props'
 
-const actionThemeColor = (action: string) => {
+const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
     case 'Fold':
     case 'FOLD':
@@ -39,8 +40,8 @@ const HandRecord = ({
   splashAmount,
   megaSplashDropped,
   splashPotAmount
-}) => {
-  const { colors, isDark } = useTheme()
+}): JSX.Element => {
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
@@ -49,7 +50,10 @@ const HandRecord = ({
   const isWinning = winLoss > 0
   const isFolded = Array.isArray(playerCards) ? playerCards.includes('folded') : false
 
-  const getWinType = () => {
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  const { frontCardType, backCardType } = currentTheme
+
+  const getWinType = (): string => {
     if (winType) {
       return winType && isFolded && isMuckEnabled ? 'Muck' : winType
     } else {
@@ -64,7 +68,7 @@ const HandRecord = ({
   const action = getWinType()
   const { backgroundColor, color, width } = actionThemeColor(action)
 
-  const handlePlayerInfo = () => {
+  const handlePlayerInfo = (): void => {
     if (Device.isFull) {
       navigation.navigate('DrawerMyCareer', { userId, userName: username, from: 'DrawerHandHistoryItemModalSummary' })
     } else {
@@ -121,6 +125,8 @@ const HandRecord = ({
           cardWidth={20}
           cardOverlapLeftMargin={18}
           isBoardCard={false}
+          frontCardType={frontCardType}
+          backCardType={backCardType}
         />
         {splashAmount
           ? (
@@ -150,16 +156,27 @@ const HandRecord = ({
 }
 
 interface SummaryProps {
-  sessionData: any
-  handData: any
-  miniGamesTypeId: any
-  tableId: any
-  containerStyle?: any
+  sessionData: {
+    gameName: string
+  }
+  handData: {
+    bigBlind: number
+    handId: number | string
+    tableCards: CardType[]
+    tableRitCards: CardType[]
+    tableRit: boolean
+    isBombPot: boolean
+    doubleBoardCards: CardType[]
+    isDoubleBoard: boolean
+  }
+  miniGamesTypeId: number
+  tableId: number
+  containerStyle?: StyleProp<ViewStyle>
   isSummaryScreen?: boolean
 }
 
 export const Summary = observer((props: SummaryProps) => {
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
@@ -169,8 +186,11 @@ export const Summary = observer((props: SummaryProps) => {
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
 
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  const { frontCardType, backCardType } = currentTheme
+
   useFocusEffect(
-    useCallback(() => {
+    useCallback((): void => {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
         big_blind: bigBlind,
         list_type: sessionData.gameName || 'tournament',
@@ -179,10 +199,12 @@ export const Summary = observer((props: SummaryProps) => {
         hand_id: handData.handId,
         tab: 'Summary'
       })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
   )
 
-  const userHands = groupBy(summaryData, 'username')
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const userHands: any = groupBy(summaryData, 'username')
   const ritUsers: Array<ObjectType> = []
 
   if (tableRit || isDoubleBoard) {
@@ -201,12 +223,12 @@ export const Summary = observer((props: SummaryProps) => {
 
   const summaryDataToRender = (tableRit || isDoubleBoard) ? ritUsers : summaryData
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useRef(({ item, index }) => {
     const lastItemIndex = summaryDataToRender.length - 1 === index
     return <HandRecord key={index} {...item} bigBlind={bigBlind} lastItem={lastItemIndex} rit={tableRit} />
-  }, [])
+  }).current
 
-  const TopContainer = () => (
+  const TopContainer = (): JSX.Element => (
     <CustomView style={styles.SummaryCardHeader}>
       <CustomText style={styles.SummaryCardTitle}>{isSummaryScreen ? translate('handHistory.boardCards') : translate('handHistory.overview')}</CustomText>
       <OverlapCardHolder
@@ -216,12 +238,14 @@ export const Summary = observer((props: SummaryProps) => {
         cardWidth={20}
         cardOverlapLeftMargin={18}
         isBoardCard={true}
-        isDoubleBoard={doubleBoardCards.length}
+        isDoubleBoard={doubleBoardCards.length > 0}
+        frontCardType={frontCardType}
+        backCardType={backCardType}
       />
     </CustomView>
   )
 
-  const MainContainer = () => (
+  const MainContainer = (): JSX.Element => (
     <CustomView>
       <CustomView style={styles.TotalPotContainer}>
         <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
@@ -232,7 +256,7 @@ export const Summary = observer((props: SummaryProps) => {
           </CustomText>
         </CustomView>
       </CustomView>
-      {summaryDataToRender.map((item: any, index: number) => renderItem({ item, index }))}
+      {summaryDataToRender.map((item: ObjectType, index: number) => renderItem({ item, index }))}
     </CustomView>
   )
 

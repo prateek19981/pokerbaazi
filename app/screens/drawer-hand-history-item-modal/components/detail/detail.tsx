@@ -12,15 +12,17 @@ import { HAND_INFO_FILTER_OPTIONS } from '@constants'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, FlatList, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { JSX, useCallback, useMemo, useRef, useState } from 'react'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 import { Summary } from '../summary/summary'
 
 import { makeStyles } from './detail.styles'
+import { ThemeColor } from '../../../poker-tables/poker-table-main/poker-table-main-state.props'
+import { CardType } from '@assets'
 
-const actionThemeColor = (action: string) => {
+const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
     case 'CALL':
       return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
@@ -43,8 +45,8 @@ const actionThemeColor = (action: string) => {
   }
 }
 
-const DetailRow = (props) => {
-  const { colors, isDark } = useTheme()
+const DetailRow = (props): JSX.Element => {
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
@@ -56,7 +58,7 @@ const DetailRow = (props) => {
 
   const { backgroundColor, color } = actionThemeColor(action)
 
-  const handlePress = () => {
+  const handlePress = (): void => {
     if (Device.isFull) {
       navigation.navigate('DrawerMyCareer', { userId, userName: username, from: 'DrawerHandHistoryItemModalDetail' })
     } else {
@@ -92,9 +94,13 @@ const DetailRow = (props) => {
   )
 }
 
-const DetailItem = (props) => {
-  const { colors, isDark } = useTheme()
+const DetailItem = (props): JSX.Element => {
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  const { frontCardType, backCardType } = currentTheme
 
   const { type, tableCards, usersAction, bigBlind, handData } = props
   const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
@@ -114,6 +120,8 @@ const DetailItem = (props) => {
             isBoardCard={true}
             noCardVisible={false}
             isDoubleBoard={doubleBoardCards.length}
+            frontCardType={frontCardType}
+            backCardType={backCardType}
           />
         )
         : splashAmount || isBombPot
@@ -143,7 +151,7 @@ const DetailItem = (props) => {
     </CustomView>
   )
 
-  const MainComponent = () => (
+  const MainComponent = (): JSX.Element => (
     <>
       {usersAction.length
         ? <CustomView style={styles.ItemBodyContainer}>
@@ -165,14 +173,25 @@ const DetailItem = (props) => {
 }
 
 interface DetailProps {
-  sessionData: any
-  handData: any
-  miniGamesTypeId: any
-  tableId: any
+  sessionData: {
+    gameName: string
+  }
+  handData: {
+    bigBlind: number
+    handId: number | string
+    tableCards: CardType[]
+    tableRitCards: CardType[]
+    tableRit: boolean
+    isBombPot: boolean
+    doubleBoardCards: CardType[]
+    isDoubleBoard: boolean
+  }
+  miniGamesTypeId: number
+  tableId: number
 }
 
 export const Detail = observer((props: DetailProps) => {
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
@@ -183,34 +202,34 @@ export const Detail = observer((props: DetailProps) => {
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
-  const flatListRef = useRef<any>(null)
+  const flatListRef = useRef<FlatList>(null)
   const [activeFilter, setActiveFilter] = useState('')
-  const isScrollTriggeredByFilterClick = useRef<any>(null)
+  const isScrollTriggeredByFilterClick = useRef<boolean | null>(null)
 
   const [sections, filters] = useMemo(() => {
-    const sections: Array<ObjectType> = []
-    const filters: Array<FilterOptions> = []
+    const sectionsArr: Array<ObjectType> = []
+    const filtersArr: Array<FilterOptions> = []
     if (preFlop?.usersAction?.length || ante?.usersAction?.length) {
-      sections?.push({ key: 'preFlop', data: preFlop, type: 'Pre-Flop' })
-      filters?.push(HAND_INFO_FILTER_OPTIONS.preflop)
+      sectionsArr?.push({ key: 'preFlop', data: preFlop, type: 'Pre-Flop' })
+      filtersArr?.push(HAND_INFO_FILTER_OPTIONS.preflop)
     }
     if (flop?.usersAction?.length) {
-      sections?.push({ key: 'flop', data: flop, type: 'Flop' })
-      filters?.push(HAND_INFO_FILTER_OPTIONS.flop)
+      sectionsArr?.push({ key: 'flop', data: flop, type: 'Flop' })
+      filtersArr?.push(HAND_INFO_FILTER_OPTIONS.flop)
     }
     if (turn?.usersAction?.length) {
-      sections?.push({ key: 'turn', data: turn, type: 'Turn' })
-      filters?.push(HAND_INFO_FILTER_OPTIONS.turn)
+      sectionsArr?.push({ key: 'turn', data: turn, type: 'Turn' })
+      filtersArr?.push(HAND_INFO_FILTER_OPTIONS.turn)
     }
     if (river?.usersAction?.length) {
-      sections?.push({ key: 'river', data: river, type: 'River' })
-      filters?.push(HAND_INFO_FILTER_OPTIONS.river)
+      sectionsArr?.push({ key: 'river', data: river, type: 'River' })
+      filtersArr?.push(HAND_INFO_FILTER_OPTIONS.river)
     }
 
-    sections.push({ key: 'overview', data: sessionData, type: 'Community Cards' })
-    filters.push(HAND_INFO_FILTER_OPTIONS.overview)
-    return [sections, filters]
-  }, [])
+    sectionsArr.push({ key: 'overview', data: sessionData, type: 'Community Cards' })
+    filtersArr.push(HAND_INFO_FILTER_OPTIONS.overview)
+    return [sectionsArr, filtersArr]
+  }, [ante?.usersAction?.length, flop, preFlop, river, sessionData, turn])
 
   useFocusEffect(
     useCallback(() => {
@@ -222,10 +241,11 @@ export const Detail = observer((props: DetailProps) => {
         hand_id: handData.handId,
         tab: 'Details'
       })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
   )
 
-  const onPressFilter = (filter: [string]) => {
+  const onPressFilter = (filter: string[]): void => {
     const [filterName] = filter
     const index = sections.findIndex((section) => section.key === filterName)
     if (index !== -1 && flatListRef.current) {
@@ -239,7 +259,7 @@ export const Detail = observer((props: DetailProps) => {
     }
   }
 
-  const renderItem = ({ item }) => {
+  const renderItem = ({ item }): JSX.Element | null => {
     if (item?.key === 'overview') {
       return (
         <Summary
@@ -277,7 +297,8 @@ export const Detail = observer((props: DetailProps) => {
   const viewabilityConfig = { itemVisiblePercentThreshold: 100 }
   const viewabilityConfigCallbackPairs = useRef([{ viewabilityConfig, onViewableItemsChanged }])
 
-  const keyExtractor = useRef((item: ObjectType) => item?.key).current
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const keyExtractor = useRef((item: any) => item?.key).current
 
   return (
     <CustomView style={styles.SceneContainer}>

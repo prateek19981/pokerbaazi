@@ -1,12 +1,13 @@
 import { ViewStyle } from 'react-native'
-import React, { useMemo } from 'react'
+import React, { useMemo, JSX } from 'react'
 import { useTheme } from '@theme'
 import { CustomText, CustomView } from '../custom-native-components'
 import { IconCard } from '../icon-card'
 import { makeStyles } from './overlap-card-holder.styles'
+import { CardType, DeckType } from '@assets'
 
 interface OverlapCardHolderProps {
-  cards: any[]
+  cards: CardType[][]
   cardOverlapLeftMargin?: number
   cardOverlapTopMargin?: number
   cardHeight?: number
@@ -16,9 +17,11 @@ interface OverlapCardHolderProps {
   noCardVisible?: boolean
   cardDeckAlignment?: 'left' | 'right'
   isDoubleBoard?: boolean
+  backCardType?: DeckType
+  frontCardType?: DeckType
 }
 
-export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
+export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -32,7 +35,9 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
     isBoardCard = false,
     noCardVisible = true,
     cardDeckAlignment = 'left',
-    isDoubleBoard = false
+    isDoubleBoard = false,
+    backCardType = 'classic',
+    frontCardType = 'classic'
   } = props
 
   const cardsData = useMemo(() => {
@@ -44,7 +49,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
 
     for (let row = 0; row < totalRows; row++) {
       if (row === 1) {
-        cards[row] = cards[row]?.filter((card, i) => card !== cards[0][i] && card !== 'folded')
+        cards[row] = cards[row]?.filter((card: CardType, i: number) => card !== cards[0][i] && card !== 'folded')
       }
 
       cardsIcon.push([])
@@ -59,15 +64,15 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
       if (row > 0 && cards[row].length > 0) cardComponentHeight += cardOverlapTopMargin
 
       for (let i = 0; i < cards[row].length; i++) {
-        const backCardType = cards[row][i]?.replace('CB', 'CBH')?.replace('folded', 'CBH')
+        const backCard = cards[row][i]?.replace('folded', 'CB') as CardType
         cardsIcon[row]?.push(
           <IconCard
             key={`key${row}-${i}`}
-            cardType={backCardType}
-            deckType={'classic'}
+            cardType={backCard}
+            deckType={backCard === 'CB' ? backCardType : frontCardType}
             contentFit={'stretch'}
             style={[
-              backCardType === 'CBH' ? styles.BackCardIcon : styles.CardIcon,
+              backCard === 'CB' ? styles.BackCardIcon : styles.CardIcon,
               styles.AbsolutePosition,
               { width: cardWidth, height: cardHeight },
               { top: row * cardOverlapTopMargin },
@@ -91,7 +96,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
       totalCardWidth,
       secondRowWidth
     }
-  }, [cards, cardHeight, cardOverlapLeftMargin, cardOverlapTopMargin, cardWidth, cardDeckAlignment, isBoardCard])
+  }, [cards, cardHeight, cardOverlapLeftMargin, cardWidth, isBoardCard, isDoubleBoard, cardOverlapTopMargin, backCardType, frontCardType, styles.BackCardIcon, styles.CardIcon, styles.AbsolutePosition, cardDeckAlignment])
 
   const { cardsIcon, cardComponentHeight, totalCardWidth, secondRowWidth } = cardsData
 
@@ -102,9 +107,9 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
         backCards?.push(
           <IconCard
             key={`back-card-${i}`}
-            cardType={'CBH'}
-            deckType={'classic'}
-            resizeMode={'stretch'}
+            cardType={'CB'}
+            deckType={backCardType}
+            contentFit={'stretch'}
             style={[
               styles.BackCardIcon,
               styles.AbsolutePosition,

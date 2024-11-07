@@ -32,17 +32,28 @@ export interface HandSplashDetails {
   isSuperMegaSplash: boolean
 }
 
+export interface ThemeColor {
+  width?: number
+  backgroundColor?: string
+  color: string
+}
+
+export interface HandRank {
+  rank: string
+  isWin: boolean
+}
+
 export interface PokerTableHandHistoryPlayerDetails {
   username: string
   winType: string
   userPosition: string
   userCards: string[]
-  holeCards: string[]
+  holeCards: CardType[]
   cardFlip: boolean
   winningAmount: number
   evChopDetails?: EvChopDetailsData
   splashDetails?: PlayerSplashDetails
-  handRank?: string[]
+  handRank?: HandRank[]
 }
 
 export interface PokerTableHandHistoryUserAction {

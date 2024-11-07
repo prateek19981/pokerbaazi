@@ -1,7 +1,7 @@
-import React, { memo, ReactElement } from 'react'
+import React, { memo, ReactElement, JSX } from 'react'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomView, IconCard } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, images, ScrollView } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 
 import { styles } from './hand-detail.style'
@@ -9,8 +9,9 @@ import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import { PokerModalHandHistoryDataRef } from '../../poker-modal-hand-history.props'
 import { HandText } from '../hand-text/hand-text'
 import { getImage } from '@assets'
+import { HandRank, HandSplashDetails, ThemeColor } from '../../../../poker-table-main/poker-table-main-state.props'
 
-const getActionColorTheme = (action) => {
+const getActionColorTheme = (action: string): ThemeColor => {
   switch (action) {
     case 'FOLD': return { backgroundColor: colors.palette.green36, color: colors.palette.black21 }
     case 'BET': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
@@ -38,7 +39,7 @@ const FrontCardCount = {
   'river': 5
 }
 
-const playerActionText = (action) => {
+const playerActionText = (action: string): string => {
   switch (action) {
     case 'SB': return 'SB'
     case 'BB': return 'BB'
@@ -60,10 +61,10 @@ export interface HandDetailProps {
   showEvChop?: boolean
 }
 
-const HoleCards = ({ holeCards }) => {
+const HoleCards = ({ holeCards, backCardType, frontCardType }): JSX.Element => {
   const cards: ReactElement[] = []
   for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15 }]} />)
+    cards.push(<IconCard key={`key${i}`} deckType={holeCards[i] === 'CB' ? backCardType : frontCardType} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15 }]} />)
   }
   return (
     <CustomView style={styles.HoleCardsContainer} >
@@ -75,10 +76,15 @@ const HoleCards = ({ holeCards }) => {
 export const HandDetail = memo((props: HandDetailProps) => {
   const { data, handIndex = 0 } = props
   const store = useStores()
-  const { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], communityCardsDoubleBoard = [], totalPot = 0, ante = 0, isBombPot, isDoubleBoard, bigBlind = data?.gameBigBlind || 1, showEvChop = true, totalEVChop = 0, splashDetails = {} as any } = data?.handHistory?.[handIndex] || { }
+  const { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], communityCardsDoubleBoard = [], totalPot = 0, ante = 0, isBombPot, isDoubleBoard, bigBlind = data?.gameBigBlind || 1, showEvChop = true, totalEVChop = 0, splashDetails = {} as HandSplashDetails } = data?.handHistory?.[handIndex] || { }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const roundDetailsMap = Object.entries(roundDetails) as Array<any>
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const lastRound = roundDetailsMap.findLast(([_, roundInfo]) => roundInfo.length !== 0)
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
+
+  const table = store.PokerTables.activeTable as PokerTableType
+  const { frontCardType, backCardType } = table.currentTheme
 
   return (
     <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollViewContentContainer} showsVerticalScrollIndicator={false}>
@@ -91,13 +97,13 @@ export const HandDetail = memo((props: HandDetailProps) => {
               <CustomView style={isDoubleBoard && styles.CardsContainer}>
                 <CustomView style={styles.ItemHeaderCardContainer}>
                   {communityCards.map((card, index) => (
-                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
                   ))}
                 </CustomView>
                 {isDoubleBoard
                   ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
                     {communityCardsDoubleBoard.map((card, index) => (
-                      FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                      FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
                     ))}
                   </CustomView>
                   : null}
@@ -183,7 +189,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
               <CustomFastText numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</CustomFastText>
               <CustomView style={styles.CommunityCardContainer}>
                 {communityCards.map((card, index) =>
-                  <IconCard key={`${card}-${index}`} cardType={card} style={styles.cardIcon}/>
+                  <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
                 )}
               </CustomView>
               {communityCardsSecondBoard.length
@@ -191,7 +197,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
                   {communityCardsSecondBoard.map((card, index) =>
                     communityCards.find(item => item === card && card !== 'CB')
                       ? <CustomView key={index} style={styles.cardIcon}/>
-                      : <IconCard key={`${card}-${index}`} cardType={card} style={styles.cardIcon}/>
+                      : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.cardIcon}/>
                   )}
                 </CustomView>
                 : null}
@@ -212,7 +218,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
                     <CustomFastText style={styles.PositionText}>{item.userPosition}</CustomFastText>
                     <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
                   </CustomView>
-                  <HoleCards holeCards={item.holeCards}/>
+                  <HoleCards holeCards={item.holeCards} frontCardType={frontCardType} backCardType={backCardType} />
                 </CustomView>
                 <CustomView style={styles.ItemRightBox}>
                   {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images.image_ev_used_bg} style={styles.EVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
@@ -242,7 +248,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
                     <CustomFastText style={[styles.WinAmount, item.winningAmount < 0 && styles.RedText]}>
                       {`${item.winningAmount > 0 ? '+' : ''}${convertNumberToCommasKLC(item.winningAmount, true, false, false)}\n(${PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})`}
                     </CustomFastText>
-                    {item?.handRank?.map((hand: any, index) => (
+                    {item?.handRank?.map((hand: HandRank, index) => (
                       <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinHandStrength, !hand.isWin && styles.LoseTypeText]}>{hand.rank}</CustomFastText>
                     ))}
                   </CustomView>
