@@ -219,22 +219,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FirstPrizeIcon: {
-    width: 12,
-    height: 12,
+    width: 16,
+    height: 16,
     marginRight: 4
   } as ImageStyle,
 
   FirstPrizeTicketIcon: {
-    width: 14,
-    height: 14,
+    width: 20,
+    height: 20,
+    transform: [{ rotate: '45deg' }],
     marginLeft: 3,
     marginBottom: 1
   } as ImageStyle,
 
   FirstPrizeText: {
-    fontSize: 13,
-    fontFamily: fonts.medium,
-    color: colors.inverseBlackWhiteColor
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
 
   MultipleTicketsContainer: {
@@ -245,15 +246,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FirstPrizeTicketText: {
     fontSize: 12,
     lineHeight: 12,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
 
   FirstPrizeTicketSuperScriptText: {
     fontSize: 8,
     lineHeight: 8,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+    fontFamily: fonts.semibold,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
 
   TimeHelperTextContainer: {
@@ -335,8 +336,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.greyF2
   } as TextStyle,
 
+  NGETagContainer: {
+    position: 'absolute',
+    top: 75,
+    left: 17,
+    backgroundColor: colors.palette.red2424,
+    width: 40,
+    height: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.red2424,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
   NGETag: {
-    fontSize: 6
+    textAlign: 'center',
+    fontFamily: fonts.bold,
+    color: colors.palette.red891C,
+    fontSize: 12
   }
 
 })

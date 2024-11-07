@@ -1,5 +1,5 @@
 import { CustomImage, CustomImageSource } from '@components'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { useStores } from '@models'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from '@theme'
@@ -86,6 +86,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const { satelliteTourneyCount, isFinalDay, status } = tourneyDetails || {}
 
   const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
+  const STATUS_ENUM = tourney.isNGE ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
 
   const satelliteTabLabel = isFinalDay ? TourneyDetailsTabName.QualifiersTab : TourneyDetailsTabName.SatellitesTab
 
@@ -103,7 +104,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
     }
   }
 
-  if (status === TOURNEY_LIST_STATUS.FINISHED) {
+  if ([STATUS_ENUM.FINISHED, STATUS_ENUM.STARTED].includes(status)) {
     if (initialTab !== TourneyDetailsTabs[1].name) {
       setInitialTab(TourneyDetailsTabs[1].name)
     }

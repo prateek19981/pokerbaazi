@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import { IconHeader } from '@components'
 import { config } from '@config'
 import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
@@ -39,9 +40,9 @@ const FirstPrizeTicket: FC<IFirstPrizeTicketProps> = (props) => {
           </View>
         )
         : (
-          <CustomImage style={styles.FirstPrizeIcon} source={images.image_first_position_win} />
+          <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
         )}
-      <CustomImage source={images.image_ticket_icon} style={styles.FirstPrizeTicketIcon} />
+      <CustomImage source={images.image_satellite_icon} style={styles.FirstPrizeTicketIcon} />
     </>
   )
 }
@@ -53,7 +54,7 @@ const FirstPrizeAmount = ({ firstRankPrize }): JSX.Element | null => {
 
   return (
     <>
-      <CustomImage style={styles.FirstPrizeIcon} source={images.image_first_position_win} />
+      <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
       <CustomFastText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomFastText>
     </>
   )
@@ -167,14 +168,15 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
     isPrizeTicket,
     completionTime,
     isMultiDay = false,
-    satelliteCount = 0
+    satelliteCount = 0,
+    isFinalDay = false
   } = tourney
 
   const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
   const isRightTextAllowed = [STATUS_ENUM.ANNOUNCED, STATUS_ENUM.REGISTERING].includes(status)
 
   const satelliteText: string =
-    isRightTextAllowed && satelliteCount > 0 ? `${satelliteCount} satellite${satelliteCount > 1 ? 's' : ''}` : ''
+    isRightTextAllowed && satelliteCount > 0 ? `${satelliteCount} ${isFinalDay ? 'qualifier' : 'satellite'}${satelliteCount > 1 ? 's' : ''}` : ''
 
   const timeHelperText = isRightTextAllowed ? getTimeHelperText(Number(completionTime || 0), timeHelperTemplate, timeHelperTemplateReplaceKey) : ''
 
@@ -186,7 +188,7 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
           : <FirstPrizeAmount firstRankPrize={firstRankPrize} />
         }
       </View>
-      <View style={styles.CardBottomRightContainer}>
+      <View testID={`${testID}-footer-right`} style={styles.CardBottomRightContainer}>
         <TimeHelper timeHelperText={timeHelperText} testID={testID} />
         {(timeHelperText && satelliteText)
           ? <View style={styles.SeparatorView} />

@@ -55,6 +55,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
         }
       }
       allTourneys?.forEach((tourney: TourneyType) => {
+        tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
         tourney.satelliteCount =
           allTourneys?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
       })

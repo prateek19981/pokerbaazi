@@ -143,22 +143,38 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     >
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight }, style]}>
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
-          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
+          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage} />
+          {(showDebugInfo && isNGE)
+            ? (
+              <View style={styles.NGETagContainer}>
+                <CustomFastText style={styles.NGETag}>NGE</CustomFastText>
+              </View>
+            )
+            : null
+          }
           <View style={styles.CardTopRightContainer}>
-            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}{showDebugInfo && isNGE && <CustomFastText style={styles.NGETag}> NGE</CustomFastText>}</CustomFastText>
+            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>
+              {tourneyShortName || tourneyName}
+            </CustomFastText>
             <View style={styles.TournamentInfoContainer}>
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
                 <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
-                <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomFastText>
-                {isPrizeTicket && !isMultiDay && <CustomImage source={images.image_ticket_icon} style={styles.PrizeTicketIcon}/>}
+                <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
+                  {isPrizeTicket && !isMultiDay ? `${prize} Seats` : `₹${prize}`}
+                </CustomFastText>
               </View>
               <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
                 <CustomImage style={styles.TournamentPlayersIcon} source={images.image_games_tournament_players} />
                 <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomFastText>
               </View>
               <View testID={`${testID}-entry`} style={styles.TournamentEntryContainer}>
-                <CustomImage style={styles.TournamentEntryIcon} source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry} />
-                <CustomFastText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}>
+                <CustomImage
+                  style={styles.TournamentEntryIcon}
+                  source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry}
+                />
+                <CustomFastText
+                  style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}
+                >
                   {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
                 </CustomFastText>
               </View>
@@ -171,26 +187,29 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               ]}
             >
               <CustomFastText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
-                {date}<CustomFastText style={[styles.TournamentDateText, styles.TournamentTimeText]}> {time}</CustomFastText>
+                {date}
+                <CustomFastText style={[styles.TournamentDateText, styles.TournamentTimeText]}> {time}</CustomFastText>
               </CustomFastText>
-              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[STATUS_ENUM.ANNOUNCED].backgroundColor }]}>
-                <CustomFastText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[STATUS_ENUM.ANNOUNCED].label}</CustomFastText>
-                <View style={styles.TournamentStatusArrow}/>
+              <View
+                testID={`${testID}-register`}
+                style={[
+                  styles.TournamentStatusView,
+                  { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[STATUS_ENUM.ANNOUNCED].backgroundColor }
+                ]}
+              >
+                <CustomFastText style={styles.TournamentStatusText}>
+                  {TourneyPresets[status]?.label || TourneyPresets[STATUS_ENUM.ANNOUNCED].label}
+                </CustomFastText>
+                <View style={styles.TournamentStatusArrow} />
               </View>
             </View>
           </View>
         </View>
-        {
-          showBottomContainer
-            ? <BottomContainerData
-              testID={testID}
-              prize={prize}
-              isNewListing={isNewListing}
-              tourney={tourney}
-              onPress={onPress}
-            />
-            : null
-        }
+        {showBottomContainer
+          ? (
+            <BottomContainerData testID={testID} prize={prize} isNewListing={isNewListing} tourney={tourney} onPress={onPress} />
+          )
+          : null}
         {featured ? <FeaturedIcon /> : null}
       </CustomShadowedView>
     </Container>

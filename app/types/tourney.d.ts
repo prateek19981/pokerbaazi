@@ -22,6 +22,7 @@ type TourneyType = {
   isPrizeTicket: boolean
   prizeTicketsCount: boolean
   isSatellite: boolean
+  isFinalDay: boolean
   winTheButtons: boolean
   maxPlayers: number
   tourneyMaxPlayers: number

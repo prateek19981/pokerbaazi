@@ -1,8 +1,16 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-get-table-group-list.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-get-table-group-list.ts
-index bf10d7f..12daf42 100644
+index bf10d7f..28e052c 100644
 --- a/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-get-table-group-list.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-get-table-group-list.ts
-@@ -146,12 +146,20 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
+@@ -139,6 +139,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
+             bountyTournament: this.parseBool(tourney.bountyTournament),
+             winAmount: this.parseFloat(tourney.tournamentWinAmount),
+             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
++            isFinalDay: !this.parseBool(tourney.parentTournamentId) && this.parseBool(tourney.multiDay),
+             isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
+             firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
+             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
+@@ -146,12 +147,20 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
              completionTime: this.parseInt(tourney.approximateRuntime),
              lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
              tourneyShortName: this.parseString(tourney.lobbyName),
