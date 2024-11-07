@@ -8,11 +8,11 @@ export const splashThePotConfig = {
     '25': true,
     '50': true,
     '100': true,
-    '200': true,
+    '200': true
   },
   splashThePotMaxInfoSheetCount: 0,
   megaSplashNotificationThresholdBB: 100,
-  isMegaSplashThemeEnabled: false,
+  isSplashThemeEnabled: false,
   faqVideoId: 'QhnRM1hjfJc',
   faqs: [
     {

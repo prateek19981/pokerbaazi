@@ -1691,14 +1691,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
         const tableTheme = isFinalTable ? gameState?.finalTableThemeId : tableThemeId || 0
+        const currentTheme = table.currentTheme
 
-        let deskTheme = `tourneyDesk${tableTheme}`
-        let backgroundTheme = `tourneyBackground${tableTheme}`
+        let deskTheme = table.isTourney ? `tourneyDesk${tableTheme}` : currentTheme.deskType
+        let backgroundTheme = table.isTourney ? `tourneyBackground${tableTheme}` : currentTheme.backgroundType
 
         if (deskType && backgroundType) {
           deskTheme = deskType
           backgroundTheme = backgroundType
-        } else if (isMegaSplash && store.AppStaticConfigStore.splashThePotConfig?.isMegaSplashThemeEnabled) {
+        } else if (isMegaSplash && store.AppStaticConfigStore.splashThePotConfig?.isSplashThemeEnabled) {
           deskTheme = table.isTableAllInFold ? 'megaSplashDeskAof' : 'megaSplashDesk'
           backgroundTheme = table.isTableAllInFold ? 'megaSplashBackgroundAof' : 'megaSplashBackground'
         }
