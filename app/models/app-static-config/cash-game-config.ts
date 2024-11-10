@@ -162,6 +162,7 @@ export const cashGameConfig = {
     autoJoinPracticeTableMinBuyInAmount: 6000
   },
   ngeListingConfig: {
+    isAutoJoinEnabled: false,
     autoJoinTables: [
       { gameId: 1, bigBlind: 50, coinTypeId: 2 },
       { gameId: 2, bigBlind: 50, coinTypeId: 2 },

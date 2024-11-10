@@ -108,7 +108,11 @@ export const GameLobbyUtils = {
         Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
         return
       }
-      if (item.hasFlashStake || (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled)) {
+      const isAutoJoinEnabled = StoreRef.store?.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
+      if (!isAutoJoinEnabled) {
+        item.onlyBombPot = gameListType === GAME_LIST_TYPE.BOMB_POT
+        RootNavigation.navigate('HomeCashGamesItemModal', { item })
+      } else if (item.hasFlashStake || (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled)) {
         item.onlyBombPot = gameListType === GAME_LIST_TYPE.BOMB_POT
         RootNavigation.navigate('HomeCashGamesItemModal', { item })
       } else if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
@@ -240,7 +244,8 @@ export const GameLobbyUtils = {
   },
 
   onCashItemLongPress: (item: CashGameGroupType): void => {
-    if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled)) {
+    const isAutoJoinEnabled = StoreRef.store?.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled && isAutoJoinEnabled)) {
       GameLobbyUtils.handleJoinGame(item)
     } else {
       RootNavigation.navigate('HomeCashGamesItemModal', { item })
@@ -319,7 +324,9 @@ export const GameLobbyUtils = {
   },
 
   handlePracticeGamesNavigation: (): void => {
-    if (StoreRef.store) {
+    const isAutoJoinEnabled = StoreRef.store?.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
+
+    if (isAutoJoinEnabled) {
       const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
       const { appSessionCount } = StoreRef.store.AppStateStore
       const { isPracticeChipsClaimed, practiceChips } = StoreRef.store.CashierStore

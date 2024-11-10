@@ -293,19 +293,24 @@ export const PokerGameUtils = {
       } else if (gameState?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else if (table?.newGameEngine) {
-        store.PokerTables.setJoinSimilarInProgress(true)
-        const joinSimilarResponse = await table?.joinSimilarTable?.()
-        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
-          if (table.isTableAllInFold) {
-            store.AppStateStore.updateAoFBuyInCount()
+        const isAutoJoinEnabled = StoreRef.store?.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
+        if (!isAutoJoinEnabled) {
+          PokerGameUtils.goBackFromTable(gameState)
+        } else {
+          store.PokerTables.setJoinSimilarInProgress(true)
+          const joinSimilarResponse = await table?.joinSimilarTable?.()
+          if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
+            if (table.isTableAllInFold) {
+              store.AppStateStore.updateAoFBuyInCount()
+            }
+            await blockerRef.current.show('Joining a table...')
           }
-          await blockerRef.current.show('Joining a table...')
-        }
-        store.PokerTables.setJoinSimilarInProgress(false)
-        if (joinSimilarResponse?.errorCode) {
-          PokerGameUtils.handleJoinSimilarError(store, navigation, joinSimilarResponse?.message)
-        } else if (joinSimilarResponse?.navigateToLobby) {
-          navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+          store.PokerTables.setJoinSimilarInProgress(false)
+          if (joinSimilarResponse?.errorCode) {
+            PokerGameUtils.handleJoinSimilarError(store, navigation, joinSimilarResponse?.message)
+          } else if (joinSimilarResponse?.navigateToLobby) {
+            navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+          }
         }
       }
       else {

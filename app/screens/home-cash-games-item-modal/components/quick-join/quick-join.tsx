@@ -15,9 +15,10 @@ interface QuickJoinProps {
   item: CashGameGroupType
 }
 
-export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
+export const QuickJoin: React.FunctionComponent<QuickJoinProps> = (props) => {
   const { item } = props
   const store = useStores()
+  const isAutoJoinEnabled = store.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -37,6 +38,10 @@ export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
     } else {
       GameLobbyUtils.handleJoinGame(item)
     }
+  }
+
+  if (item.onlyBombPot || !isAutoJoinEnabled) {
+    return null
   }
 
   return (

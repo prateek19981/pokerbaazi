@@ -265,7 +265,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         titleStyle={styles.CenterComponentText}
       />
       {ModalHeader}
-      {!cashGameGroup.onlyBombPot && <QuickJoin item={cashGameGroup} />}
+      <QuickJoin item={cashGameGroup} />
       {TableListing}
     </CustomView>
   )
