@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import React, { FC, JSX, useMemo, useRef, useState } from 'react'
 import { Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
@@ -78,7 +79,7 @@ const TournamentTabIcon = ({ imageUri }): JSX.Element => {
 
   return (
     <View style={styles.TabView}>
-      <CustomImage style={styles.TabImage} source={imageUri ? { uri: imageUri } : images.image_all_active_icon} />
+      <CustomImage style={styles.TabImage} source={imageUri ? { uri: imageUri } : getImage('tournament_icon_all')} />
     </View>
   )
 }

@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import { CustomImage, CustomImageSource } from '@components'
 import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { useStores } from '@models'
@@ -47,7 +48,7 @@ const TourneyDetailsTabs: ITourneyDetailsTabs[] = [
 const SatelliteTab: ITourneyDetailsTabs = {
   name: TourneyDetailsTabName.SatellitesTab,
   label: TourneyDetailsTabName.SatellitesTab,
-  icon: images.image_satellite_icon,
+  icon: getImage('tournament_icon_satellite'),
   component: Sattelites
 }
 

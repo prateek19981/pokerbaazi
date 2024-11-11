@@ -1,4 +1,4 @@
-import { Lotties } from '@assets'
+import { getImage, Lotties } from '@assets'
 import {
   CustomFastText,
   CustomImage,
@@ -58,7 +58,7 @@ const SatelliteToComponent = ({ tourney, onPress }): JSX.Element => {
     <CustomTouchableOpacity onPress={() => onPress(tourney)}>
       <CustomShadowedView style={styles.SatelliteToContainer}>
         <View style={styles.SatelliteToNameContainer}>
-          <CustomImage source={images.image_satellite_icon} style={styles.SatelliteToImage} />
+          <CustomImage source={getImage('tournament_icon_satellite')} style={styles.SatelliteToImage} />
           <CustomFastText numberOfLines={1} style={styles.LinkText}>
             Satellite to <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>{tourney?.tourneyName}</CustomFastText>
           </CustomFastText>

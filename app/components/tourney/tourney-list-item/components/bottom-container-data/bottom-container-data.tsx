@@ -42,7 +42,7 @@ const FirstPrizeTicket: FC<IFirstPrizeTicketProps> = (props) => {
         : (
           <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
         )}
-      <CustomImage source={images.image_satellite_icon} style={styles.FirstPrizeTicketIcon} />
+      <CustomImage source={getImage('tournament_icon_satellite')} style={styles.FirstPrizeTicketIcon} />
     </>
   )
 }

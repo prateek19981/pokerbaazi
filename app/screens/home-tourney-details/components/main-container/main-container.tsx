@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import React from 'react'
 
 import { CustomImage, CustomShadowedView, CustomText } from '@components'
@@ -25,7 +26,7 @@ export const MainContainer: React.FunctionComponent<MainContainerProps> = observ
     entrants,
     reEntries,
     isAddOnAvailable,
-    addOnCount,
+    addOnCount
   } = tourneyDetails || {}
 
   const entriesLabel = isAddOnAvailable
@@ -37,7 +38,7 @@ export const MainContainer: React.FunctionComponent<MainContainerProps> = observ
       <BuyIn tourneyDetails={tourneyDetails}/>
       <View testID='games-lobby-tournaments-prize' style={styles.PrizeContainer}>
         <View style={styles.RowContainerCentered}>
-          <CustomImage style={styles.IconStyle} source={images.image_tournament_icon} />
+          <CustomImage style={styles.IconStyle} source={getImage('tournament_icon_default')} />
           <CustomText style={[styles.TextHeadline, styles.PrizeText]}>{convertNumberToCommasKLC(prizeAmount, true, true, true)}</CustomText>
         </View>
         <View style={styles.MainContainerLabel}>

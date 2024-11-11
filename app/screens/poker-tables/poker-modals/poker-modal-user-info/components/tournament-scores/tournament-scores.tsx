@@ -1,4 +1,4 @@
-import { getLbRankImage } from '@assets'
+import { getImage, getLbRankImage } from '@assets'
 import { DATE_FORMAT } from '@baazi-games/js-common-utils'
 import { CustomFastText, CustomImage, CustomImageSource, GenericErrorLottie } from '@components'
 import { TournamentScoreInterface } from '@services'
@@ -12,7 +12,7 @@ interface TournamentScoresProps {
 }
 
 interface ITournamentData {
-  lbRankImage: CustomImageSource
+  lbRankImage: CustomImageSource | null
   showLbRank: boolean
   isTicketPrize: boolean
   prizeText: string | number
@@ -27,10 +27,10 @@ const getTournamentData = (tournament: TournamentScoreInterface): ITournamentDat
 
   return {
     lbRankImage,
-    showLbRank: [1, 2, 3].includes(tournament.rank || 0) && lbRankImage,
+    showLbRank: [1, 2, 3].includes(tournament.rank || 0) && !!lbRankImage,
     isTicketPrize,
     prizeText: isTicketPrize ? 'Ticket' : `₹${convertNumberToCommasKLC(tournament.prize || 0, true, false, true)}`,
-    prizeImage: isTicketPrize ? images.image_satellite_icon : images.image_games_tournament_entry,
+    prizeImage: isTicketPrize ? getImage('tournament_icon_satellite') : images.image_games_tournament_entry,
     date
   }
 }

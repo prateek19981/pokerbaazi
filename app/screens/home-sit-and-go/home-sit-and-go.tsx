@@ -1,9 +1,22 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { getImage } from '@assets'
+import React, { JSX, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, ScreenHeader, Tooltip } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  Icon,
+  IconHeader,
+  ScreenHeader,
+  Tooltip,
+  TooltipRef
+} from '@components'
 import { images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, LOBBY_TYPE, SNG_FILTERS } from '@constants'
@@ -12,7 +25,7 @@ import { translate } from '@translate'
 import { config } from '@config'
 
 import { SngList } from './components/sng-list/sng-list'
-import { HomeSNGNavigator } from '../../navigation/home-sng-navigator'
+import { HomeSNGNavigator, SNGTab } from '../../navigation/home-sng-navigator'
 
 import { HomeSitAndGoProps } from './home-sit-and-go.props'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-sit-and-go.styles'
@@ -58,13 +71,13 @@ const dropDownData = [
   }
 ]
 
-const SNGTabIcon = ({ imageUri }) => {
+const SNGTabIcon = ({ imageUri }): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
     <View style={styles.TabView}>
-      <CustomImage style={styles.TabImage} source={imageUri || images.image_all_active_icon} />
+      <CustomImage style={styles.TabImage} source={imageUri || getImage('tournament_icon_all')} />
     </View>
   )
 }
@@ -72,7 +85,7 @@ const SNGTabIcon = ({ imageUri }) => {
 export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const tooltipRef = useRef(null)
+  const tooltipRef = useRef<TooltipRef>(null)
 
   const { route } = props
   const onlyCompleted = !!route.params?.onlyCompleted
@@ -92,8 +105,8 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const fetchTourneyList = useRef(async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
+  const fetchTourneyList = useRef(async (isRefreshingLocal = false) => {
+    const loaderSetter = isRefreshingLocal ? setRefreshing : setIsLoading
     loaderSetter(true)
     const isSuccess = await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG, true, onlyCompleted)
     if (isSuccess) {
@@ -101,10 +114,13 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     }
   }).current
 
-  const onToolTipItemPress = useRef(async (navigateTo: string, title: any, navigationParams: any) => {
-    await tooltipRef.current.toggleTooltip()
+  const onToolTipItemPress = useRef(async (navigateTo: string, title: string, navigationParams: { lobbyType?: LOBBY_TYPE; uri?: string }) => {
+    if (tooltipRef.current) {
+      await tooltipRef.current.toggleTooltip()
+    }
     navigation.navigate(navigateTo, { title, ...navigationParams })
-  }).current
+  }
+  ).current
 
   const onBackButtonPress = useRef(() => {
     if (onlyCompleted) {
@@ -124,7 +140,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     fetchTourneyList(true)
   }).current
 
-  const tabs = [
+  const tabs: SNGTab[] = [
     {
       name: 'TAB1',
       list: filteredList,
@@ -162,12 +178,12 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
 
   useEffect(() => {
     store.AuthStore.authenticateOGE(false, false)
-    return () => {
+    return (): void => {
       store.HomeSitAndGoListStore.clearList()
     }
   }, [])
 
-  const renderPopover = () => (
+  const renderPopover = (): JSX.Element => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity
@@ -182,7 +198,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     </View>
   )
 
-  const getRightComponent = () => (
+  const getRightComponent = (): JSX.Element => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton />
       <Tooltip
@@ -238,7 +254,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           showViewAll={false}
           filters={SNG_FILTERS}
           eventName={TRACK_EVENTS.SNG_FILTER_APPLIED}
-          isSng={true}
+          lobbyType={LOBBY_TYPE.SNG}
         />
       </Animated.View>
     </View>
@@ -265,7 +281,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           tabs={tabs}
           tabPress={showFilters}
           {...props}
-          renderScreen={(props, tab) => (
+          renderScreen={(screenProps, tab: SNGTab) => (
             <>
               {isFailed
                 ? (
@@ -286,7 +302,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
                     isRefreshing={isRefreshing}
                     isPlaceholderVisible={isLoading}
                     onScrollListener={onScrollListener}
-                    tabFocused={props.navigation.isFocused()}
+                    tabFocused={screenProps.navigation.isFocused()}
                     banners={sngBanners}
                     onlyCompleted={onlyCompleted}
                     listType={GAME_LIST_TYPE.SIT_AND_GO}

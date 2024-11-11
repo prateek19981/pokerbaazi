@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import { memo, useRef } from 'react'
 import { Image } from 'react-native'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@services'
@@ -28,8 +29,8 @@ const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
         serverUrl: tourney.serverURL,
         tourneyName: tourney.tournamentName,
         tourneyShortName: tourney.tournamentShortName,
-        listType: tourney.listType,
-      },
+        listType: tourney.listType
+      }
     }
     navigation.navigate('HomeTourneyDetails', params)
   }).current
@@ -51,10 +52,12 @@ const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
           <CustomImage resizeMode='contain' style={styles.TourneyBottomItemLogo} source={images.image_games_tournament_prize} />
           <CustomFastText style={styles.TourneyBottomItemText}>{`₹${convertNumberToCommasKLC(tournament.tournamentWinAmount)}`}</CustomFastText>
         </CustomView>
-        {tournament.isPrizeTicket || tournament.firstRankPrize ? <CustomView style={styles.TourneyBottomItemContainer}>
-          <CustomImage resizeMode='contain' style={styles.TourneyBottomItemLogo} source={tournament.isPrizeTicket ? images.image_satellite_icon : images.image_tournament_first_prize} />
-          <CustomFastText style={styles.TourneyBottomItemText}>{tournament.isPrizeTicket ? 'Ticket(s)' : `₹${convertNumberToCommasKLC(tournament.firstRankPrize || 0)}`}</CustomFastText>
-        </CustomView> : null}
+        {tournament.isPrizeTicket || tournament.firstRankPrize
+          ? <CustomView style={styles.TourneyBottomItemContainer}>
+            <CustomImage resizeMode='contain' style={styles.TourneyBottomItemLogo} source={tournament.isPrizeTicket ? getImage('tournament_icon_satellite') : images.image_tournament_first_prize} />
+            <CustomFastText style={styles.TourneyBottomItemText}>{tournament.isPrizeTicket ? 'Ticket(s)' : `₹${convertNumberToCommasKLC(tournament.firstRankPrize || 0)}`}</CustomFastText>
+          </CustomView>
+          : null}
         <CustomView style={styles.TourneyBottomItemContainer}>
           <CustomImage resizeMode='contain' style={styles.TourneyBottomItemLogo} source={images.image_games_tournament_entry} />
           <CustomFastText style={styles.TourneyBottomItemText}>{tournament.isEntryTicket ? 'Ticket' : `₹${convertNumberToCommasKLC(tournament.buyIn || 0)}`}</CustomFastText>

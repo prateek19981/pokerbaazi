@@ -412,7 +412,20 @@ export const AllImages = [
   'image_party_cap',
   'image_eclipse',
 
-  'image_reanimated_thumb_slider'
+  'image_reanimated_thumb_slider',
+
+  // tournament card icons
+  'tournament_icon_all',
+  'tournament_icon_default',
+  'tournament_icon_satellite',
+  'tournament_icon_bounty',
+  'tournament_icon_multi_day',
+  'tournament_icon_timer',
+  'tournament_icon_default_wpt',
+  'tournament_icon_trophy_wpt',
+  'tournament_icon_satellite_wpt',
+  'tournament_icon_bounty_wpt',
+  'tournament_icon_multi_day_wpt'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -795,6 +808,18 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_balloons': return getSource(require('./others/balloons.webp'))
     case 'image_party_cap': return getSource(require('./others/party-cap.webp'))
     case 'image_eclipse': return getSource(require('./others/eclipse.webp'))
+
+    case 'tournament_icon_all': return getSource(require('./tournament-icons/tournament-icon-all.webp'))
+    case 'tournament_icon_default': return getSource(require('./tournament-icons/tournament-icon-default.webp'))
+    case 'tournament_icon_satellite': return getSource(require('./tournament-icons/tournament-icon-satelltie.webp'))
+    case 'tournament_icon_bounty': return getSource(require('./tournament-icons/tournament-icon-bounty.webp'))
+    case 'tournament_icon_multi_day': return getSource(require('./tournament-icons/tournament-icon-multi-day.webp'))
+    case 'tournament_icon_timer': return getSource(require('./tournament-icons/tournament-icon-timer.webp'))
+    case 'tournament_icon_default_wpt': return getSource(require('./tournament-icons/tournament-icon-default-wpt.webp'))
+    case 'tournament_icon_trophy_wpt': return getSource(require('./tournament-icons/tournament-icon-wpt-trophy.webp'))
+    case 'tournament_icon_satellite_wpt': return getSource(require('./tournament-icons/tournament-icon-satelltie-wpt.webp'))
+    case 'tournament_icon_bounty_wpt': return getSource(require('./tournament-icons/tournament-icon-bounty-wpt.webp'))
+    case 'tournament_icon_multi_day_wpt': return getSource(require('./tournament-icons/tournament-icon-multi-day-wpt.webp'))
 
     default: return null
   }

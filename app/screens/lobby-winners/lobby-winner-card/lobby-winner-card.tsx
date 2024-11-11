@@ -11,7 +11,7 @@ import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } fro
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners.styles'
-import { getAvatarIcon, getLbRankImage } from '@assets'
+import { getAvatarIcon, getImage, getLbRankImage } from '@assets'
 
 interface ILobbyWinnerCardProps {
   item: WinnersListData
@@ -76,7 +76,7 @@ const LobbyWinnerCardComponent: FC<ILobbyWinnerCardProps> = (props) => {
       </View>
       <View style={styles.MiddleCard}>
         <View style={styles.TourneyAmountContainer}>
-          <CustomImage style={styles.TotalPrize} source={images.image_tournament_icon} />
+          <CustomImage style={styles.TotalPrize} source={getImage('tournament_icon_default')} />
           <CustomFastText style={styles.TourneyAmount}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</CustomFastText>
         </View>
         <ScrollView

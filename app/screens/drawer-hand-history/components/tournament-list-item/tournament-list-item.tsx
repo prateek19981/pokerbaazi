@@ -6,7 +6,7 @@ import { CustomFastText, CustomImage, CustomView, DoubleDeckerCard, Icon } from 
 import { styles } from './tournament-list-item.styles'
 import { HorizontalItemInfo } from '../../../drawer-hand-history/components/horizontal-item-info'
 import { VerticalItemInfo } from '../../../drawer-hand-history/components/vertical-item-info'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 import { TOURNAMENT_RANKS } from '@constants'
 
 interface TournamentItemProps {
@@ -140,7 +140,7 @@ export const TournamentListItem = (props: TournamentItemProps) => {
             icon={
               isTicket
                 ? (
-                  <CustomImage style={styles.TicketStyle} source={images.image_satellite_icon} />
+                  <CustomImage style={styles.TicketStyle} source={getImage('tournament_icon_satellite')} />
                 )
                 : isWinningAmountZero
                   ? (

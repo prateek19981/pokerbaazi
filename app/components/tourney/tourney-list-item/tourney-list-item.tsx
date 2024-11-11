@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import React, { FunctionComponent, memo, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
 
@@ -11,6 +12,7 @@ import {
   AnimationType,
   CustomFastText,
   CustomImage,
+  CustomImageSource,
   CustomShadowedView,
   CustomTouchable,
   CustomTouchableOpacity
@@ -21,20 +23,37 @@ import { makeStyles, TOURNEY_CARD_HEIGHT, TOURNEY_CARD_TOP_HEIGHT } from './tour
 import { BottomContainerData, FeaturedIcon } from './components'
 import { useStores } from '@models'
 
-const tournamentCardIconUris = {
-  1: images.image_tournament_icon,
-  2: images.image_satellite_icon,
-  3: images.image_bounty_icon,
-  4: images.image_multi_day_icon,
-  5: images.image_timer_icon
+const isWPT = (tourney: TourneyType, wptIdentifier: string): boolean => {
+  if (!wptIdentifier) {
+    return false
+  }
+  return (
+    tourney.tourneyShortName?.toLowerCase()?.includes(wptIdentifier?.toLowerCase() || '') ||
+    tourney.tourneyName?.toLowerCase()?.includes(wptIdentifier?.toLowerCase() || '')
+  )
 }
 
-const getTourneyIcon = (tourney: TourneyType): number => {
-  if (tourney.isMultiDay) return 4
-  else if (tourney.bountyTournament) return 3
-  else if (tourney.timerTournament) return 5
-  else if (tourney.parentTournamentId !== 0) return 2
-  return 1
+const isWPTTrophy = (tourney: TourneyType, wptTrophyIdentifiers: string[]): boolean =>
+  wptTrophyIdentifiers.some(
+    (wptTrophyIdentifier: string) =>
+      wptTrophyIdentifier &&
+      !tourney.parentTournamentId &&
+      (
+        tourney.tourneyShortName?.toLowerCase()?.includes(wptTrophyIdentifier?.toLowerCase() || '') ||
+        tourney.tourneyName?.toLowerCase()?.includes(wptTrophyIdentifier?.toLowerCase() || '')
+      )
+  )
+
+const getTourneyIcon = (tourney: TourneyType, wptIdentifier: string, wptTrophyIdentifiers: string[]): CustomImageSource => {
+  const isWPTEvent = isWPT(tourney, wptIdentifier)
+  const isWPTTrophyEvent = wptTrophyIdentifiers?.length && isWPTTrophy(tourney, wptTrophyIdentifiers)
+
+  if (isWPTTrophyEvent) return getImage('tournament_icon_trophy_wpt')
+  if (tourney.isMultiDay && !tourney.isFinalDay) return isWPTEvent ? getImage('tournament_icon_multi_day_wpt') : getImage('tournament_icon_multi_day')
+  else if (tourney.bountyTournament) return isWPTEvent ? getImage('tournament_icon_bounty_wpt') : getImage('tournament_icon_bounty')
+  else if (tourney.timerTournament) return getImage('tournament_icon_timer')
+  else if (tourney.parentTournamentId !== 0) return isWPTEvent ? getImage('tournament_icon_satellite_wpt') : getImage('tournament_icon_satellite')
+  return isWPTEvent ? getImage('tournament_icon_default_wpt') : getImage('tournament_icon_default')
 }
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
@@ -66,6 +85,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
+  const { wptIdentifier = '', wptTrophyIdentifiers = [] } = store.AppStaticConfigStore?.tournamentConfig || {}
 
   const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
 
@@ -143,7 +163,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     >
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight }, style]}>
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
-          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage} />
+          <CustomImage source={getTourneyIcon(tourney, wptIdentifier, wptTrophyIdentifiers)} style={styles.TournamentImage} resizeMode={'contain'} />
           {(showDebugInfo && isNGE)
             ? (
               <View style={styles.NGETagContainer}>

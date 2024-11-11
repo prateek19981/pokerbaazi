@@ -7,7 +7,7 @@ import { CustomFastText, CustomImage, CustomShadowedView } from '@components'
 
 import { TournamentScoreProps } from './tournament-score.props'
 import { makeStyles } from './tournament-scores.styles'
-import { getLbRankImage } from '@assets'
+import { getImage, getLbRankImage } from '@assets'
 
 const TicketPrize: FC = () => {
   const { colors, isDark } = useTheme()
@@ -15,7 +15,7 @@ const TicketPrize: FC = () => {
   return (
     <View style={styles.PrizeContainer}>
       <CustomFastText style={styles.PrizeLabel}>Prize:</CustomFastText>
-      <CustomImage source={images.image_satellite_icon} style={styles.PrizeImage} />
+      <CustomImage source={getImage('tournament_icon_satellite')} style={styles.PrizeImage} />
       <CustomFastText style={styles.PrizeTicket}>Ticket</CustomFastText>
     </View>
   )
