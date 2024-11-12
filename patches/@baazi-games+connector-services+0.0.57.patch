@@ -1,0 +1,12 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-waiting-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-waiting-list.ts
+index ece28af..754c383 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-waiting-list.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-waiting-list.ts
+@@ -1,6 +1,6 @@
+ import { TABLE_EVENT } from '../sfs-connector-methods'
+ import { RoomHandler } from '../../connector'
+-import { isRGErrorCode } from 'utils'
++import { isRGErrorCode } from '../../../utils'
+ 
+ /**
+  * emits a request to the server whether to join the waiting list of a room
