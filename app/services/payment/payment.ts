@@ -5,11 +5,12 @@ import { RazorpayPayment } from '../razorpay-payment/razorpay-payments'
 export const PaymentService = {
   paymentGateway: PaymentModes.JUSPAY,
 
-  init: async (paymentGateway, errorListener, successListener) => {
-    PaymentService.paymentGateway = paymentGateway
-    if (PaymentService.paymentGateway === PaymentModes.RAZORPAY) {
+  init: (paymentGateway, errorListener, successListener) => {
+    if (paymentGateway === PaymentModes.RAZORPAY) {
+      PaymentService.paymentGateway = PaymentModes.RAZORPAY
       return RazorpayPayment.init(errorListener, successListener)
     }
+    PaymentService.paymentGateway = PaymentModes.JUSPAY
     return Juspay.init(errorListener, successListener)
   },
 
@@ -70,10 +71,10 @@ export const PaymentService = {
 
   payWithUpiIntent: async (orderId, clientAuthToken, app) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      return Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
+      return await Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     } else {
       // RazorPay
-      return RazorpayPayment.upiIntent(orderId, app.packageName)
+      return await RazorpayPayment.upiIntent(orderId, app.packageName)
     }
   },
 
