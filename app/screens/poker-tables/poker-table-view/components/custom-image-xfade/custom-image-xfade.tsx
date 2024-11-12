@@ -28,7 +28,7 @@ const CustomImageXFadeComponent = forwardRef((props: ICustomImageXFadeProps, ref
       if (duration) {
         isLoaded.current = false
         animationDuration.current = duration
-        if (currentSource.uri !== source.uri) {
+        if (currentSource.uri !== source.uri || newSource?.uri !== source.uri) {
           setNewSource(source)
         }
       } else {

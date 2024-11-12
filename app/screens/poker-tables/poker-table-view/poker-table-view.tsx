@@ -503,10 +503,9 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> : null}
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
-      {table?.isTableAllInFold || table?.isSuperHoldem
-        ? <TableInfoButton sharedComponents={sharedComponents} table={table} modals={modals} />
-        : null
-      }
+      {table?.isTableAllInFold || table?.isSuperHoldem ? (
+        <TableInfoButton sharedComponents={sharedComponents} table={table} modals={modals} />
+      ) : null}
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
