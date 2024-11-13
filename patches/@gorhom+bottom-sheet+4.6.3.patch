@@ -1,0 +1,51 @@
+diff --git a/node_modules/@gorhom/bottom-sheet/src/components/bottomSheet/BottomSheet.tsx b/node_modules/@gorhom/bottom-sheet/src/components/bottomSheet/BottomSheet.tsx
+index f20e3dc..30b68f8 100644
+--- a/node_modules/@gorhom/bottom-sheet/src/components/bottomSheet/BottomSheet.tsx
++++ b/node_modules/@gorhom/bottom-sheet/src/components/bottomSheet/BottomSheet.tsx
+@@ -89,6 +89,26 @@ Animated.addWhitelistedUIProps({
+ 
+ type BottomSheet = BottomSheetMethods;
+ 
++// Helper function to sanitize an individual snap point
++function sanitizePoint(point) {
++  if (typeof point === 'string' && point.includes('%')) {
++    return point;
++  }
++  // Convert strings to numbers if needed, and ensure it's non-negative
++  const numericPoint = typeof point === 'string' ? parseFloat(point) : point;
++  return Math.max(numericPoint, 1);  // Setting minimum value to 1
++}
++
++function sanitizeSnapPoints(snapPoints) {
++  if (Array.isArray(snapPoints)) {
++    // If it's an array, map over it to ensure all values are sanitized
++    return snapPoints.map(point => sanitizePoint(point));
++  } else {
++    // Otherwise, sanitize a single point (string or number)
++    return sanitizePoint(snapPoints);
++  }
++}
++
+ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
+   function BottomSheet(props, ref) {
+     //#region validate props
+@@ -102,7 +122,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
+ 
+       // configurations
+       index: _providedIndex = 0,
+-      snapPoints: _providedSnapPoints,
++      snapPoints,
+       animateOnMount = DEFAULT_ANIMATE_ON_MOUNT,
+       enableContentPanningGesture = DEFAULT_ENABLE_CONTENT_PANNING_GESTURE,
+       enableHandlePanningGesture = DEFAULT_ENABLE_HANDLE_PANNING_GESTURE,
+@@ -172,6 +192,10 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
+     } = props;
+     //#endregion
+ 
++    const _providedSnapPoints = sanitizeSnapPoints(snapPoints)
++    
++
++
+     //#region layout variables
+     /**
+      * This variable is consider an internal variable,
