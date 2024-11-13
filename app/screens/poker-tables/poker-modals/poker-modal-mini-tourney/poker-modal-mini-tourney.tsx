@@ -268,3 +268,5 @@ export const PokerModalMiniTourney = memo(forwardRef((_props: PokerModalMiniTour
     </SwipeModal>
   )
 }))
+
+PokerModalMiniTourney.displayName = 'PokerModalMiniTourney'

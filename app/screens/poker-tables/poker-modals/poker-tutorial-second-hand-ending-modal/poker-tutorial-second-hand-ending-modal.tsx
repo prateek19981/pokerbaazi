@@ -35,7 +35,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
       buttonAnimationRef.current?.animateButton()
     }).current
 
-    const hide = async () => {
+    const hide = async (): Promise<void> => {
       if (loading) return
       store.PokerTables.activeTable?.setTutorialModalOpened(false)
       store.PokerTables.activeTable?.c?.userActionPerformed('secondHandEndingModal')
@@ -51,7 +51,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
       setLoading(false)
     }
 
-    const navigateToPracticeTable = (userClicked?: boolean) => {
+    const navigateToPracticeTable = (userClicked?: boolean): void => {
       const { tutorialScreenNo } = store.UserStore
       const { appLanguage } = store.AppStateStore
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
@@ -121,5 +121,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
         </CustomLinearGradient>
       </SwipeModal>
     )
-  }),
+  })
 )
+
+PokerTutorialSecondHandEndingModal.displayName = 'PokerTutorialSecondHandEndingModal'

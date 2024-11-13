@@ -513,3 +513,5 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     </>
   )
 })
+
+PokerModalUserInfo.displayName = 'PokerModalUserInfo'

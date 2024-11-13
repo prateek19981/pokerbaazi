@@ -11,7 +11,7 @@ import { ActionButtonImage } from '../poker-modal-player-action/components'
 import { styles } from './poker-modal-ev-chop-action.styles'
 
 export interface PokerModalEVChopActionProps {
-  ref: Ref<{ show: (arg1: ObjectType) => void, hide: () => void }>
+  ref: Ref<{ show: (arg1: ObjectType) => void; hide: () => void }>
   table: PokerTableType
 }
 
@@ -33,12 +33,12 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
     table.c?.gameEvChopAction(false)
   }, [])
 
-  const show = (data: ObjectType) => {
+  const show = (data: ObjectType): void => {
     setVisible(true)
     setData(data)
   }
 
-  const hide = () => {
+  const hide = (): void => {
     setVisible(false)
   }
 
@@ -60,6 +60,7 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
 
       clearInterval(timer.current)
 
+      // eslint-disable-next-line require-await
       timer.current = setInterval(async () => {
         const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
 
@@ -93,12 +94,12 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
     <View style={styles.Container}>
       <ActionButtonImage
         onPress={rejectEVChop}
-        imageSource={images['image_no_ev_cta_bg']}
+        imageSource={images.image_no_ev_cta_bg}
         customStyle={styles.ButtonNoChop}
         title={'Decline EV'}
       />
-      <CustomImageBackground source={images['image_ev_timer_bg']} style={styles.ImageBackground} contentFit={'contain'} >
-        <CustomImageBackground source={images['image_timer']} style={styles.H40}>
+      <CustomImageBackground source={images.image_ev_timer_bg} style={styles.ImageBackground} contentFit={'contain'} >
+        <CustomImageBackground source={images.image_timer} style={styles.H40}>
           <CircularProgress
             ref={circularProgressRef}
             size={14}
@@ -117,20 +118,22 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
           />
         </CustomImageBackground>
         <View>
-        <View style={styles.Pot}>
-          <CustomText style={styles.TotalPot}>Pot:</CustomText>
-          <CustomText style={styles.PotAmount}> {potAmount}</CustomText>
-        </View>
+          <View style={styles.Pot}>
+            <CustomText style={styles.TotalPot}>Pot:</CustomText>
+            <CustomText style={styles.PotAmount}> {potAmount}</CustomText>
+          </View>
         </View>
       </CustomImageBackground>
       <ActionButtonImage
         onPress={applyEVChop}
-        imageSource={images['image_ev_cta_bg']}
+        imageSource={images.image_ev_cta_bg}
         customStyle={styles.ButtonChop}
-        title={`Accept EV`}
+        title={'Accept EV'}
         subtitle={`${payOut >= 100 ? Math.floor(payOut) : payOut}`}
       />
     </View>
   )
 }),
 () => true)
+
+PokerModalEVChopAction.displayName = 'PokerModalEVChopAction'

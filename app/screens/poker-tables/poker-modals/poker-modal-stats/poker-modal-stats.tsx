@@ -20,7 +20,7 @@ import { PokerModalStatsTableSpecifications } from './components/poker-modal-sta
 import { PokerModalStatsGameResults } from './components/poker-modal-stats-game-results'
 import { GameState } from '@services'
 
-const Loader = () => (
+const Loader = (): React.JSX.Element => (
   <View style={styles.LoaderContainer}>
     <ActivityIndicator color={colors.palette.white} size={'large'} />
   </View>
@@ -194,3 +194,5 @@ export const PokerModalStats = memo(
     )
   })
 )
+
+PokerModalStats.displayName = 'PokerModalStats'

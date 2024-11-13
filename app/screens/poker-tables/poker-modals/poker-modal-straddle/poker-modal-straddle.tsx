@@ -40,7 +40,7 @@ export const PokerModalStraddle: React.FunctionComponent<PokerModalStraddleProps
         list_type: getGameListType(gameState),
         game_type: gameState.gameType,
         table_id: table.roomId,
-        hand_id: gameState.gameHandId,
+        hand_id: gameState.gameHandId
       })
     }).current
 
@@ -53,5 +53,7 @@ export const PokerModalStraddle: React.FunctionComponent<PokerModalStraddleProps
         <CustomText style={styles.StraddleButtonText}>{'Straddle'}</CustomText>
       </CustomTouchableOpacity>
     )
-  }),
+  })
 )
+
+PokerModalStraddle.displayName = 'PokerModalStraddle'

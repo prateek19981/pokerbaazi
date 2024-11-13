@@ -8,7 +8,7 @@ import { PokerTableType } from '@models'
 import { styles } from './poker-modal-deal-action.styles'
 
 interface PokerModalDealActionProps {
-  ref?: Ref<{ show: any, hide: any }>
+  ref?: Ref<{ show: any; hide: any }>
   table: PokerTableType
 }
 
@@ -37,14 +37,16 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     return (
       <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
-         <CustomImageBackground style={styles.ButtonDealGlowImage} source={getImage('button_light_blue')} contentFit={'contain'}>
-           <CustomImage
-             style={styles.HandShakeIconContainer}
-             source={images['image_deal_icon']}
-             contentFit={'contain'}
-           />
-           <CustomText style={styles.DealText}>DEAL</CustomText>
-         </CustomImageBackground>
+        <CustomImageBackground style={styles.ButtonDealGlowImage} source={getImage('button_light_blue')} contentFit={'contain'}>
+          <CustomImage
+            style={styles.HandShakeIconContainer}
+            source={images.image_deal_icon}
+            contentFit={'contain'}
+          />
+          <CustomText style={styles.DealText}>DEAL</CustomText>
+        </CustomImageBackground>
       </CustomTouchableOpacity>
     )
   }))
+
+PokerModalDealAction.displayName = 'PokerModalDealAction'

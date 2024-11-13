@@ -3,12 +3,12 @@ import { TouchableWithoutFeedback, View } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { AnimationType, CustomLottieView, CustomPressable, CustomText, RangeSlider, CustomTextInput } from '@components'
-import { AudioPlayer, SoundType, animateTiming } from "@utils"
-import { colors } from "@theme"
-import { useStores } from "@models"
-import { config } from "@config"
-import { Logger } from "@services"
-import { GAME_ID } from "@constants"
+import { AudioPlayer, SoundType, animateTiming } from '@utils'
+import { colors } from '@theme'
+import { useStores } from '@models'
+import { config } from '@config'
+import { Logger } from '@services'
+import { GAME_ID } from '@constants'
 
 import { PresetButton, SliderButton } from './components'
 import pointerLottie from './assets/finger-gesture.json'
@@ -18,18 +18,16 @@ import { PokerModalPlayerTutorialRaiseActionProps } from './poker-modal-player-t
 import { styles } from './poker-modal-player-tutorial-raise-action.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 
-const ALL_IN_LABEL = `All-in`
-const POT_LABEL = `Pot`
+const ALL_IN_LABEL = 'All-in'
+const POT_LABEL = 'Pot'
 
 const MovingPointer = forwardRef((props: any, ref) => {
   const movingPointer = useSharedValue(-1, true)
   const containerRef = useRef(null)
 
-  const movingPointerStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: interpolate(movingPointer.value, [-1, 0, 1], [0, -200, 0]) }],
-    }
-  })
+  const movingPointerStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(movingPointer.value, [-1, 0, 1], [0, -200, 0]) }]
+  }))
 
   const hide = () => {
     containerRef.current?.setNativeProps({ display: 'none' })
@@ -72,7 +70,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
       min: 0,
       max: 1,
       roundMaxBet: (callAmount || 0) + (gameState?.currentBetAmount || 0),
-      totalPotAmount: gameState?.gameTotalPotAmount || 0,
+      totalPotAmount: gameState?.gameTotalPotAmount || 0
     }).current
     let prevSliderValue = useRef(0).current
 
@@ -133,9 +131,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
       }
     }).current
 
-    const isRaiseActionVisible = () => {
-      return isRaiseVisible.current
-    }
+    const isRaiseActionVisible = () => isRaiseVisible.current
 
     useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible, updateStack }))
 
@@ -149,7 +145,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
           Logger.error(`Cannot play sound: ${sound}`, err)
         }
       },
-      [table, store.isAppMinimized],
+      [table, store.isAppMinimized]
     )
 
     const isPotOpen = (callAmount) => {
@@ -256,19 +252,17 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
       return presetLabels
     }
 
-    const PresetLabels = () => {
-      return getRaisePresetLabels().map(({ label, value, disabled }, index) => (
-        <PresetButton
-          key={label + index}
-          title={label}
-          disabled={disabled}
-          onPress={() => {
-            updateRaiseValue(value)
-            play('raiseBar').then(() => {})
-          }}
-        />
-      ))
-    }
+    const PresetLabels = () => getRaisePresetLabels().map(({ label, value, disabled }, index) => (
+      <PresetButton
+        key={label + index}
+        title={label}
+        disabled={disabled}
+        onPress={() => {
+          updateRaiseValue(value)
+          play('raiseBar').then(() => {})
+        }}
+      />
+    ))
 
     const isValueMax = raiseValue >= values.max && values.max >= Math.floor(userBalance)
     return (
@@ -338,5 +332,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
         </CustomPressable>
       </View>
     )
-  }),
+  })
 )
+
+PokerModalPlayerTutorialRaiseAction.displayName = 'PokerModalPlayerTutorialRaiseAction'

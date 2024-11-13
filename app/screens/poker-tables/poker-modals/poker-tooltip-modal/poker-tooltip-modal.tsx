@@ -14,9 +14,10 @@ const INITIAL_STATE = {
   customImageName: '',
   modalContainerStyle: {},
   title: '',
-  imageContainerStyle: {},
+  imageContainerStyle: {}
 }
 
+//eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface PokerToolTipModalProps {}
 
 export const PokerToolTipModal = observer(
@@ -36,18 +37,14 @@ export const PokerToolTipModal = observer(
       if (data.title === 'pause') {
         data.title = !playingTutorial ? 'Play' : 'Pause'
       }
-      setState(() => {
-        return { ...state, ...data }
-      })
+      setState(() => ({ ...state, ...data }))
       tooltipModalRef.current?.show()
     }
 
     const showCustomToolTip = (params) => {
       if (!params?.key) return
       const data = TOOLTIP_CONFIG[params.key]
-      setState(() => {
-        return { ...state, ...data }
-      })
+      setState(() => ({ ...state, ...data }))
       tooltipModalRef.current?.show()
     }
 
@@ -76,5 +73,7 @@ export const PokerToolTipModal = observer(
         </CustomImageBackground>
       </SwipeModal>
     )
-  }),
+  })
 )
+
+PokerToolTipModal.displayName = 'PokerToolTipModal'

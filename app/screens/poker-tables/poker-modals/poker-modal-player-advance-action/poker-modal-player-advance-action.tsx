@@ -27,7 +27,7 @@ export interface IAdvanceOptions {
 }
 
 export interface PokerModalPlayerAdvanceActionProps {
-  ref: Ref<{ show: (arg1) => void, hide: () => void }>
+  ref: Ref<{ show: (arg1) => void; hide: () => void }>
   table: PokerTableType
   onCloseModal: () => void
 }
@@ -39,7 +39,7 @@ const ADVANCE_OPTIONS: IAdvanceOptions = {
   CHECK_AND_FOLD: { key: 4, title: 'C/F', amount: 0, isSelected: false }, // Is this entry used ??
   CALL: { key: 5, title: 'Call', amount: 0, isSelected: false },
   CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
-  ALL_IN: { key: 0, title: 'All In', amount: 0, isSelected: false },
+  ALL_IN: { key: 0, title: 'All In', amount: 0, isSelected: false }
 }
 
 const NEW_SERVER_ADVANCE_OPTIONS: IAdvanceOptions = {
@@ -50,7 +50,7 @@ const NEW_SERVER_ADVANCE_OPTIONS: IAdvanceOptions = {
   CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
   CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
   CALL_ANY: { key: 9, title: 'Call Any', amount: 0, isSelected: false },
-  ALL_IN: { key: 6, title: 'All In', amount: 0, isSelected: false },
+  ALL_IN: { key: 6, title: 'All In', amount: 0, isSelected: false }
 }
 
 interface IAoFAdvanceActionButtonsProps {
@@ -98,11 +98,9 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   // const [isVisible, setIsVisible] = useState<boolean>(false)
   const isVisible = useRef<boolean>(false)
 
-  const actionButtonPositionStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: actionContainerPosition.value }]
-    }
-  })
+  const actionButtonPositionStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: actionContainerPosition.value }]
+  }))
 
   const hideZoomAction = useRef(() => {
     setZoomGameActions([])
@@ -207,9 +205,11 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   return (
     <Reanimated.View style={[styles.Container, actionButtonPositionStyle]}>
       <View style={styles.ButtonContainer}>
-        {zoomGameActions?.includes(1) ? (
-          <ActionButton title={`Fast Fold`} onPress={onFastFoldPress} customStyle={styles.ButtonFastFold} />
-        ) : null}
+        {zoomGameActions?.includes(1)
+          ? (
+            <ActionButton title={'Fast Fold'} onPress={onFastFoldPress} customStyle={styles.ButtonFastFold} />
+          )
+          : null}
         {buttonsData.map((button) => (
           <CheckboxButtonGlow
             key={button.key}
@@ -223,3 +223,5 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   )
 }),
 () => true)
+
+PokerModalPlayerAdvanceAction.displayName = 'PokerModalPlayerAdvanceAction'

@@ -45,7 +45,7 @@ const InitialMessageData: TourneyMessageDataInterface = {
   onTitlePress: undefined,
   hideMessage: true,
   time: 0,
-  countDown: 0,
+  countDown: 0
 }
 
 const getHeaderImage = (messageId: number) => {
@@ -65,7 +65,7 @@ const getHeaderImage = (messageId: number) => {
   }
 }
 
-const getMessageImage = (messageId: number) => {
+const getMessageImage = (messageId: number): string | null => {
   switch (messageId) {
     case TOURNEY_MESSAGES.HAND_STARTING: {
       return images.image_hand_starting
@@ -139,7 +139,7 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
         hideMessage: data.hideMessage,
         time: data.time,
         countDown: data.countDown,
-        onTitlePress: undefined,
+        onTitlePress: undefined
       }
 
       if (data.id === TOURNEY_MESSAGES.HAND_FOR_HAND) {
@@ -154,10 +154,8 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
 
   useImperativeHandle(ref, () => ({ show, hide, hideBubble }))
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(autoHideRef.current)
-    }
+  useEffect(() => () => {
+    clearTimeout(autoHideRef.current)
   }, [])
 
   if (!tourneyMessageData.isVisible) {
@@ -183,3 +181,5 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
 })
 
 export const PokerModalTourneyMessage = memo(PokerModalTourneyMessageComponent)
+
+PokerModalTourneyMessage.displayName = 'PokerModalTourneyMessage'

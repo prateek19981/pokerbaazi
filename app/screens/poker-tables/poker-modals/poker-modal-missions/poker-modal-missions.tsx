@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { Mission, SwipeModal } from '@components'
 import { styles } from './poker-modal-missions.styles'
 import { colors } from '@theme'
-import { Logger, TRACK_EVENTS, trackEventCleverTap, } from '@utils'
+import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { defaultCashGameTableConfig, GAME_ID, GameVariants, MISSIONS_TABLE_CARD_TYPES, TOURNEY_TYPE } from '@constants'
 import { useGameTableOpen } from '../../poker-table-main/utils/use-game-table-open'
 import { useStores } from '@models'
@@ -23,7 +23,7 @@ export const PokerModalMissionsCardViewComponent = memo(forwardRef((props: any, 
     missionCardRef?.current?.hide()
   }).current
 
-  const getTableCard = () => {
+  const getTableCard = (): React.JSX.Element => {
     if (!missionData) { return <></> }
     switch (cardVariant) {
       case MISSIONS_TABLE_CARD_TYPES.PROGRESS:
@@ -87,7 +87,7 @@ export const PokerModalMissions = observer(forwardRef((_, ref: any) => {
     setIsLoading(true)
     if (cardVariant === MISSIONS_TABLE_CARD_TYPES.CONGRATS) {
       trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_MILESTONE_COMPLETED, store.AuthStore, {
-        button_name: translate("missions.playCashGame"),
+        button_name: translate('missions.playCashGame'),
         milestone_name: missionData?.title,
         game_type: missionData?.coinType === 1 ? 'cash' : 'practice',
         mini_game_type: GameVariants[missionData?.miniGameTypeId]
@@ -112,12 +112,14 @@ export const PokerModalMissions = observer(forwardRef((_, ref: any) => {
 
   return (
     <PokerModalMissionsCardViewComponent
-        ref={missionsModalRef}
-        missionData={missionData}
-        cardVariant={cardVariant}
-        isLoading={isLoading}
-        onActionPress={navigateToTable}
-        onCrossIconPress={onCrossIconPress}
-      />
+      ref={missionsModalRef}
+      missionData={missionData}
+      cardVariant={cardVariant}
+      isLoading={isLoading}
+      onActionPress={navigateToTable}
+      onCrossIconPress={onCrossIconPress}
+    />
   )
 }))
+
+PokerModalMissions.displayName = 'PokerModalMissions'

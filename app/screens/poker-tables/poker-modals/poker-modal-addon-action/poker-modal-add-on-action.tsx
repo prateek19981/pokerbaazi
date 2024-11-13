@@ -38,3 +38,5 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
 }),
 () => true
 )
+
+PokerModalAddOnAction.displayName = 'PokerModalAddOnAction'

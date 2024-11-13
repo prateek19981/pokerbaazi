@@ -5,7 +5,7 @@ import {
   CustomTouchableOpacity, CustomView,
   PersonalisedTargetsPrizeItem,
   PersonalisedTargetsProgressBar,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import { addCommasToNumber, fixedToDecimal, images } from '@utils'
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
@@ -15,6 +15,7 @@ import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { useNavigation } from '@react-navigation/native'
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface PokerModalPersonalisedTargetProps {}
 interface Milestone {
   prizes: any
@@ -57,35 +58,38 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
   useImperativeHandle(ref, () => ({ show, hide, arrowButtonRef }))
 
   return (
-      <SwipeModal
-        enableSwipe={true}
-        onBackdropPress={hide}
-        showHeader={false}
-        ref={personalisedTargetRef}
-        slideDirection={'left'}
-        containerStyle={styles.ModalContainerStyle}
-        animationInDuration={250}
-        animationOutDuration={250}
-        animationOffset={-350} tag={''} >
-        <CustomView style={styles.Container}>
-          <CustomImageBackground style={styles.Background} source={images['image_popup_bg']} contentFit={'cover'}>
-            <CustomView style={styles.InnerContainer}>
-              <CustomView style={styles.TopContainer}>
-                <CustomImage source={images['image_money_bag']} style={styles.MoneyBagIcon} contentFit={'cover'} />
-                {
-                  allMilestonesAchieved ? (
+    <SwipeModal
+      enableSwipe={true}
+      onBackdropPress={hide}
+      showHeader={false}
+      ref={personalisedTargetRef}
+      slideDirection={'left'}
+      containerStyle={styles.ModalContainerStyle}
+      animationInDuration={250}
+      animationOutDuration={250}
+      animationOffset={-350} tag={''} >
+      <CustomView style={styles.Container}>
+        <CustomImageBackground style={styles.Background} source={images.image_popup_bg} contentFit={'cover'}>
+          <CustomView style={styles.InnerContainer}>
+            <CustomView style={styles.TopContainer}>
+              <CustomImage source={images.image_money_bag} style={styles.MoneyBagIcon} contentFit={'cover'} />
+              {
+                allMilestonesAchieved
+                  ? (
                     <CustomText numberOfLines={2} style={styles.HeaderText}>
-                      {translate(`personalisedTarget.allMilestonesAchieved`)}
-                    </CustomText>) : (
+                      {translate('personalisedTarget.allMilestonesAchieved')}
+                    </CustomText>)
+                  : (
                     <CustomText numberOfLines={2} style={styles.HeaderText}>{`You are just ${coinsToEarn > 0 ? fixedToDecimal(coinsToEarn, 2, false, true) : 0} coins\n`}
-                      <CustomText style={styles.SubText}>{translate(`personalisedTarget.awayFromRewards`)}</CustomText>
+                      <CustomText style={styles.SubText}>{translate('personalisedTarget.awayFromRewards')}</CustomText>
                     </CustomText>
                   )
-                }
-              </CustomView>
-              <CustomView style={styles.ProgressContainer}>
-                <PersonalisedTargetsProgressBar progressPercentage={percentageCompleted} />
-                {percentageCompleted < 100 ? (
+              }
+            </CustomView>
+            <CustomView style={styles.ProgressContainer}>
+              <PersonalisedTargetsProgressBar progressPercentage={percentageCompleted} />
+              {percentageCompleted < 100
+                ? (
                   <CustomView style={styles.ProgressContentContainer}>
                     <CustomText style={styles.EarnText}>{`${fixedToDecimal(percentageCompleted, 2, true, false)}% completed. Earn `}</CustomText>
                     <CustomImage contentFit={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
@@ -94,21 +98,26 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
                     </CustomText>
                     <CustomText style={styles.EarnText}>to win prize.</CustomText>
                   </CustomView>
-                ) : (
+                )
+                : (
                   <CustomView style={styles.ProgressContentContainer}>
                     <CustomText style={styles.EarnText}>
                       {`${fixedToDecimal(percentageCompleted, 0, true)}% completed.`}
                     </CustomText>
                   </CustomView>
                 )}
-              </CustomView>
-              {
-                allMilestonesAchieved ? (<></>) : (
+            </CustomView>
+            {
+              allMilestonesAchieved
+                ? (<></>)
+                : (
                   <CustomView style={styles.MilestoneRewards}>
                     {
-                      activeMilestone?.prizes?.length ? (
-                        <CustomText style={styles.MilestoneRewardHeader}>{translate(`personalisedTarget.nextMilestoneRewards`)}</CustomText>
-                      ) : null
+                      activeMilestone?.prizes?.length
+                        ? (
+                          <CustomText style={styles.MilestoneRewardHeader}>{translate('personalisedTarget.nextMilestoneRewards')}</CustomText>
+                        )
+                        : null
                     }
                     {activeMilestone?.prizes?.map((prize, index) => (
                       <PersonalisedTargetsPrizeItem
@@ -125,19 +134,21 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
                     ))}
                   </CustomView>
                 )
-              }
-              <CustomTouchableOpacity onPress={handleClaimButtonClick} style={styles.ClaimButton}>
-                <CustomText style={styles.ClaimText}>{translate(`personalisedTarget.claimButtonTitle`)}</CustomText>
-              </CustomTouchableOpacity>
-            </CustomView>
-          </CustomImageBackground>
-          <CustomView >
-            <CustomTouchableOpacity onPress={hide} style={styles.ArrowContainer}>
-              <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} contentFit={'contain'}/>
+            }
+            <CustomTouchableOpacity onPress={handleClaimButtonClick} style={styles.ClaimButton}>
+              <CustomText style={styles.ClaimText}>{translate('personalisedTarget.claimButtonTitle')}</CustomText>
             </CustomTouchableOpacity>
           </CustomView>
+        </CustomImageBackground>
+        <CustomView >
+          <CustomTouchableOpacity onPress={hide} style={styles.ArrowContainer}>
+            <CustomImage source={images.image_forward_arrow} style={styles.ArrowIcon} contentFit={'contain'}/>
+          </CustomTouchableOpacity>
         </CustomView>
-      </SwipeModal>
+      </CustomView>
+    </SwipeModal>
   )
 })
 )
+
+PokerModalPersonalisedTarget.displayName = 'PokerModalPersonalisedTarget'

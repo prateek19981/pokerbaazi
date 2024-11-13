@@ -97,7 +97,7 @@ const CountDown = ({ endTime }) => {
   )
 }
 
-const UserItem = (props: any) => {
+const UserItem = (props: unknown): React.JSX.Element => {
   const { user, active, onLayout } = props
   const { rank, rankUp, rankDown, username, points, prize, isCurrentUser } = user || {}
   return (
@@ -516,3 +516,5 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
     </SwipeModal>
   )
 })
+
+PokerModalLeaderboard.displayName = 'PokerModalLeaderboard'

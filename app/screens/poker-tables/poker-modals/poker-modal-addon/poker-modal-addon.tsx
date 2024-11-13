@@ -15,7 +15,6 @@ interface PokerModalAddonProps {
 export const PokerModalAddon = memo(
   forwardRef((props: PokerModalAddonProps, ref) => {
     const { table } = props
-
     const store = useStores()
     const addOnModalRef = useRef(null)
     const balanceInputRef = useRef(null)
@@ -98,3 +97,5 @@ export const PokerModalAddon = memo(
   }),
   () => true
 )
+
+PokerModalAddon.displayName = 'PokerModalAddon'

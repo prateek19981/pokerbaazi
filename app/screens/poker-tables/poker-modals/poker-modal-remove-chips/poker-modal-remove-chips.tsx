@@ -26,7 +26,7 @@ const DisabledOverlay = ({ isEligible = false, autoOffloadEnabled = false }) => 
   )
 }
 
-const Loader = () => (
+const Loader = (): React.JSX.Element => (
   <View style={styles.LoaderContainer}>
     <ActivityIndicator color={colors.palette.white} size={'large'} />
   </View>
@@ -281,3 +281,5 @@ export const PokerModalRemoveChips = memo(forwardRef((props: PokerModalRemoveChi
     </SwipeModal>
   )
 }))
+
+PokerModalRemoveChips.displayName = 'PokerModalRemoveChips'

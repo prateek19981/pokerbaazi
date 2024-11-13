@@ -96,7 +96,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
     table.setPointsReady(true)
 
-    Logger.log(`PokerTableViewOFC - MOUNT`)
+    Logger.log('PokerTableViewOFC - MOUNT')
 
     const disposer1 = autorun(() => {
 
@@ -166,7 +166,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
     const disposer2 = autorun(() => {
 
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line  require-await
       (async (_) => {
 
         if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
@@ -197,7 +197,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
     const disposer3 = autorun(() => {
 
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line  require-await
       (async (_) => {
 
         if (table.c) {
@@ -239,7 +239,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
     return () => {
 
-      Logger.log(`PokerTableViewOFC - UNMOUNT`)
+      Logger.log('PokerTableViewOFC - UNMOUNT')
       appStateListener?.remove()
 
       // Dispose autorun listeners
@@ -288,9 +288,9 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
 
   useEffect(() => {
     const disposer = autorun(() => {
-      (async (_) => {
+      ((_) => {
         if (!table.isTableClosed && (table.pingDisconnect || table.isReconnecting)) {
-          blockerRef.current?.show("Reconnecting....")
+          blockerRef.current?.show('Reconnecting....')
         } else {
           blockerRef.current?.hide()
         }
@@ -367,3 +367,5 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
     </CustomImageBackground>
   )
 })
+
+PokerTableViewOFC.displayName = 'PokerTableViewOFC'

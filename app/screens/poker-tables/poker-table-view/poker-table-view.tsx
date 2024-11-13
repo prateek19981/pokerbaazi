@@ -533,3 +533,5 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   )
 
 }, () => false)
+
+PokerTableView.displayName = 'PokerTableView'

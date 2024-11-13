@@ -45,8 +45,8 @@ export interface CommonModalParamsData {
   secondDescription?: string
   footerText?: string
   messageStyle?: StyleProp<TextStyle>
-  messageComponent?: JSX.Element
-  textIcon?: JSX.Element
+  messageComponent?: React.JSX.Element
+  textIcon?: React.JSX.Element
   isAllInFold?: boolean
   topUpAction?: () => void
   buyInAction?: () => void
@@ -219,3 +219,5 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     </SwipeModal>
   )
 }), () => true)
+
+PokerModalCommon.displayName = 'PokerModalCommon'

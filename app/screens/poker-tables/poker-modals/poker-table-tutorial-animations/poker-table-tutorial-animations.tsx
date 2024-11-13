@@ -47,7 +47,7 @@ export const PokerTableTutorialAnimations = observer(
       arrowTwoLottieRef,
       arrowThreeLottieRef,
       arrowFourLottieRef,
-      arrowFiveLottieRef,
+      arrowFiveLottieRef
     }
 
     const handlePress = () => {
@@ -187,7 +187,7 @@ export const PokerTableTutorialAnimations = observer(
       hideAllAnimations,
       hideFlopPlaceholder,
       hideTurnPlaceholder,
-      hideRiverPlaceholder,
+      hideRiverPlaceholder
     }))
 
     return (
@@ -269,5 +269,7 @@ export const PokerTableTutorialAnimations = observer(
         </View>
       </>
     )
-  }),
+  })
 )
+
+PokerTableTutorialAnimations.displayName = 'PokerTableTutorialAnimations'

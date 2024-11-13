@@ -61,7 +61,7 @@ interface ListHeaderProps {
   statsData: SplashStatsData
 }
 
-const StatsHeader = (props: SplashStatsHeaderProps) => {
+const StatsHeader = (props: SplashStatsHeaderProps): React.JSX.Element => {
   const store = useStores()
   const { gameId = GAME_ID.HOLD_EM, smallBlind = 1, bigBlind = 1 } = props
 
@@ -115,7 +115,7 @@ const getTotalDrops = (splashStatsLists: SplashStatsList[]) => {
   return { dropCount, dropAmount }
 }
 
-const ListHeader = (props: ListHeaderProps) => {
+const ListHeader = (props: ListHeaderProps): React.JSX.Element => {
   const { statsData } = props
 
   const { dropCount, dropAmount } = getTotalDrops(statsData?.list)
@@ -142,9 +142,9 @@ const ListHeader = (props: ListHeaderProps) => {
   )
 }
 
-const ItemSeparatorComponent = () => <CustomView style={styles.ListSeparator} />
+const ItemSeparatorComponent = (): React.JSX.Element => <CustomView style={styles.ListSeparator} />
 
-const Loader = () => (
+const Loader = (): React.JSX.Element => (
   <CustomView style={styles.LoaderContainer}>
     <ActivityIndicator color={colors.palette.white} size={'large'} />
   </CustomView>
@@ -392,3 +392,5 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
     </SwipeModal>
   )
 }))
+
+PokerModalSplashStats.displayName = 'PokerModalSplashStats'

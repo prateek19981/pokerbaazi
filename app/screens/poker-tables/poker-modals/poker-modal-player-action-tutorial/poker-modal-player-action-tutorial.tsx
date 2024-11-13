@@ -12,7 +12,7 @@ import pulseLottie from './assets/pulse.json'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 
 export interface PokerModalPlayerActionTutorialProps {
-  ref?: Ref<{ show: any, hide: any, setData: any }>
+  ref?: Ref<{ show: any; hide: any; setData: any }>
   table: PokerTableType
   onRaisePress: () => void
 }
@@ -33,7 +33,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
       actionsContainerRef.current?.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
       setHighlight(false)
@@ -47,7 +47,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       Animated.timing(opacity, {
         toValue: 1,
         duration: 0,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start()
     }).current
 
@@ -62,7 +62,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       await table.c.gameFoldAction(7)
     }
 
-    const onFoldPress = async () => {
+    const onFoldPress = (): void => {
       if (highlight) return
       fold()
     }
@@ -88,15 +88,13 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       onRaisePress()
     }
 
-    const buttonDisabledStatus = (button) => {
-      return actionData?.actionButton !== button
-    }
+    const buttonDisabledStatus = (button) => actionData?.actionButton !== button
 
     const LOTTIE_POSITION = {
       Fold: { value: 35 * Device.tableScale, callback: onFoldPress },
       Call: { value: Device.screenWidth / 2.3, callback: onCallPress },
       Check: { value: Device.screenWidth / 2.3, callback: onCheckPress },
-      Raise: { value: Device.screenWidth / 1.35, callback: onRaisePress },
+      Raise: { value: Device.screenWidth / 1.35, callback: onRaisePress }
     }
 
     const handleOnPressButton = () => {
@@ -105,7 +103,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const pointerStyle = {
       left: LOTTIE_POSITION[actionData?.actionButton]?.value,
-      opacity: actionData ? 1 : 0,
+      opacity: actionData ? 1 : 0
     }
 
     return (
@@ -118,71 +116,81 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
                 <CustomLottieView style={styles.PointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
               </View>
               <View style={[styles.TransparentContainer, pointerStyle]}>
-                <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton}></CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton} />
               </View>
             </>
           )}
 
-          {actionData?.fold ? (
-            <View style={buttonDisabledStatus('Fold') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
-              <Button
-                disabled={buttonDisabledStatus('Fold')}
-                activeOpacity={!highlight ? 0.3 : 1}
-                disabledStyle={styles.FoldDisabled}
-                disabledTitleStyle={styles.TableButtonTitleDisabled}
-                title={'Fold'}
-                buttonStyle={styles.ButtonFold}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onFoldPress}
-              />
-            </View>
-          ) : null}
-          {actionData?.callAmount ? (
-            <View style={buttonDisabledStatus('Call') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
-              <Button
-                disabled={buttonDisabledStatus('Call')}
-                activeOpacity={!highlight ? 0.3 : 1}
-                disabledStyle={styles.ButtonDisabled}
-                disabledTitleStyle={styles.TableButtonTitleDisabled}
-                title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, gameState?.gameBigBlind, false)}`}
-                buttonStyle={styles.CommonButton}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onCallPress}
-              />
-            </View>
-          ) : null}
-          {actionData?.check ? (
-            <View style={buttonDisabledStatus('Check') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
-              <Button
-                disabled={buttonDisabledStatus('Check')}
-                disabledStyle={styles.ButtonDisabled}
-                activeOpacity={!highlight ? 0.3 : 1}
-                disabledTitleStyle={styles.TableButtonTitleDisabled}
-                title={'Check'}
-                buttonStyle={styles.CommonButton}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onCheckPress}
-              />
-            </View>
-          ) : null}
+          {actionData?.fold
+            ? (
+              <View style={buttonDisabledStatus('Fold') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
+                <Button
+                  disabled={buttonDisabledStatus('Fold')}
+                  activeOpacity={!highlight ? 0.3 : 1}
+                  disabledStyle={styles.FoldDisabled}
+                  disabledTitleStyle={styles.TableButtonTitleDisabled}
+                  title={'Fold'}
+                  buttonStyle={styles.ButtonFold}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onFoldPress}
+                />
+              </View>
+            )
+            : null}
+          {actionData?.callAmount
+            ? (
+              <View style={buttonDisabledStatus('Call') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
+                <Button
+                  disabled={buttonDisabledStatus('Call')}
+                  activeOpacity={!highlight ? 0.3 : 1}
+                  disabledStyle={styles.ButtonDisabled}
+                  disabledTitleStyle={styles.TableButtonTitleDisabled}
+                  title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, gameState?.gameBigBlind, false)}`}
+                  buttonStyle={styles.CommonButton}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onCallPress}
+                />
+              </View>
+            )
+            : null}
+          {actionData?.check
+            ? (
+              <View style={buttonDisabledStatus('Check') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
+                <Button
+                  disabled={buttonDisabledStatus('Check')}
+                  disabledStyle={styles.ButtonDisabled}
+                  activeOpacity={!highlight ? 0.3 : 1}
+                  disabledTitleStyle={styles.TableButtonTitleDisabled}
+                  title={'Check'}
+                  buttonStyle={styles.CommonButton}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onCheckPress}
+                />
+              </View>
+            )
+            : null}
 
-          {actionData?.raise ? (
-            <View style={buttonDisabledStatus('Raise') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
-              <Button
-                disabled={buttonDisabledStatus('Raise')}
-                activeOpacity={!highlight ? 0.3 : 1}
-                disabledStyle={styles.ButtonRaiseDisabled}
-                disabledTitleStyle={styles.TableButtonTitleDisabled}
-                title={'Raise'}
-                buttonStyle={styles.ButtonRaise}
-                titleStyle={styles.TableButtonTitle}
-                onPress={handleOnRaisePress}
-              />
-            </View>
-          ) : null}
+          {actionData?.raise
+            ? (
+              <View style={buttonDisabledStatus('Raise') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
+                <Button
+                  disabled={buttonDisabledStatus('Raise')}
+                  activeOpacity={!highlight ? 0.3 : 1}
+                  disabledStyle={styles.ButtonRaiseDisabled}
+                  disabledTitleStyle={styles.TableButtonTitleDisabled}
+                  title={'Raise'}
+                  buttonStyle={styles.ButtonRaise}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={handleOnRaisePress}
+                />
+              </View>
+            )
+            : null}
         </Animated.View>
       </>
     )
   }),
-  () => true,
+  () => true
 )
+
+PokerModalPlayerActionTutorial.displayName = 'PokerModalPlayerActionTutorial'

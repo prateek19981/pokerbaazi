@@ -317,3 +317,5 @@ export const PokerModalHandHistory = memo(
     )
   })
 )
+
+PokerModalHandHistory.displayName = 'PokerModalHandHistory'

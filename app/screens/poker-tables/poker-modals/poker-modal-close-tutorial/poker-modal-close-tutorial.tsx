@@ -137,3 +137,5 @@ export const PokerModalCloseTutorial = observer(forwardRef((_props: PokerModalCl
   )
 })
 )
+
+PokerModalCloseTutorial.displayName = 'PokerModalCloseTutorial'

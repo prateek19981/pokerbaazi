@@ -150,3 +150,5 @@ export const PokerModalBombPot = forwardRef((_, ref: Ref<PokerModalBombPotRef>) 
     </CustomView>
   )
 })
+
+PokerModalBombPot.displayName = 'PokerModalBombPot'

@@ -23,12 +23,10 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
   const animatedTextTranslate = useSharedValue(0, true)
   const { appLanguage } = store.AppStateStore
 
-  const TextContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedTextOpacity.value,
-      transform: [{ translateY: interpolate(animatedTextTranslate.value, [-1, 0, 1], [50, 0, -50]) }],
-    }
-  })
+  const TextContainerStyle = useAnimatedStyle(() => ({
+    opacity: animatedTextOpacity.value,
+    transform: [{ translateY: interpolate(animatedTextTranslate.value, [-1, 0, 1], [50, 0, -50]) }]
+  }))
 
   const show = useRef(() => {
     narratorModalRef.current?.show()
@@ -54,7 +52,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     /** animating previous text from bottom to top */
     await Promise.all([
       animateTiming(animatedTextTranslate, 1, { duration: 200 }),
-      animateTiming(animatedTextOpacity, 0, { duration: 200 }),
+      animateTiming(animatedTextOpacity, 0, { duration: 200 })
     ])
 
     /** resetting animation so that new animation can be animated again */
@@ -67,7 +65,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     /** animating new text from bottom to top */
     await Promise.all([
       animateTiming(animatedTextTranslate, 0, { duration: 200 }),
-      animateTiming(animatedTextOpacity, 1, { duration: 200 }),
+      animateTiming(animatedTextOpacity, 1, { duration: 200 })
     ])
 
     /** playing audio at the end when animation and state of new sound has been set. */
@@ -101,14 +99,14 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     for (const text of textArr) {
       if (text.includes('<yellow>')) {
         updatedText.push(
-            <CustomFastText key={text} style={styles.ColoredText}>
-              {text.replace('<yellow>', '')}
-            </CustomFastText>,
+          <CustomFastText key={text} style={styles.ColoredText}>
+            {text.replace('<yellow>', '')}
+          </CustomFastText>
         )
       } else if (text === 'dealer-icon') {
-        updatedText.push(<CustomImage key={text} source={images['image_dealer_button_icon']} style={styles.ChipsIcon} contentFit={'contain'}/>)
+        updatedText.push(<CustomImage key={text} source={images.image_dealer_button_icon} style={styles.ChipsIcon} contentFit={'contain'}/>)
       } else if (text === 'chip-icon') {
-        updatedText.push(<CustomImage key={text} source={images['image_narrator_text_chip']} style={styles.ChipsIcon} contentFit={'contain'}/>)
+        updatedText.push(<CustomImage key={text} source={images.image_narrator_text_chip} style={styles.ChipsIcon} contentFit={'contain'}/>)
       } else {
         updatedText.push(text)
       }
@@ -133,33 +131,35 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
   useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio, toggleAudio }))
 
   return (
-      <SwipeModal
-        tag={'PokerModalNarrator'}
-        ref={narratorModalRef}
-        animationOffset={-500}
-        modalStyle={styles.Modal}
-        showHeader={false}
-        avoidKeyboard={true}
-        keyboardVerticalOffset={-140}
-        enableSwipe={false}
-        backdropColor={colors.transparent}
-        containerStyle={styles.Container}
-        slideDirection={'right'}
+    <SwipeModal
+      tag={'PokerModalNarrator'}
+      ref={narratorModalRef}
+      animationOffset={-500}
+      modalStyle={styles.Modal}
+      showHeader={false}
+      avoidKeyboard={true}
+      keyboardVerticalOffset={-140}
+      enableSwipe={false}
+      backdropColor={colors.transparent}
+      containerStyle={styles.Container}
+      slideDirection={'right'}
+    >
+      <CustomLinearGradient
+        colors={[colors.palette.blueBA9, colors.palette.blue25A]}
+        start={{ x: 0.7, y: 1 }}
+        end={{ x: 1, y: 0.1 }}
+        style={styles.TextContainer}
       >
-        <CustomLinearGradient
-          colors={[colors.palette.blueBA9, colors.palette.blue25A]}
-          start={{ x: 0.7, y: 1 }}
-          end={{ x: 1, y: 0.1 }}
-          style={styles.TextContainer}
-        >
-          <CustomAudioPlayerComponent ref={audioPlayerRef} childStyle={styles.ProgressStyle} childProgressSize={Device.screenWidth / 15}>
-            <CustomImage style={styles.NarratorImage} source={images['image_narrator']} />
-          </CustomAudioPlayerComponent>
-          <Animated.View style={[styles.Flex, TextContainerStyle]}>
-            <CustomFastText style={styles.NarrationText}>{handleNarratorText()}</CustomFastText>
-          </Animated.View>
-        </CustomLinearGradient>
-      </SwipeModal>
+        <CustomAudioPlayerComponent ref={audioPlayerRef} childStyle={styles.ProgressStyle} childProgressSize={Device.screenWidth / 15}>
+          <CustomImage style={styles.NarratorImage} source={images.image_narrator} />
+        </CustomAudioPlayerComponent>
+        <Animated.View style={[styles.Flex, TextContainerStyle]}>
+          <CustomFastText style={styles.NarrationText}>{handleNarratorText()}</CustomFastText>
+        </Animated.View>
+      </CustomLinearGradient>
+    </SwipeModal>
   )
-}),
+})
 )
+
+PokerModalNarratorText.displayName = 'PokerModalNarratorText'

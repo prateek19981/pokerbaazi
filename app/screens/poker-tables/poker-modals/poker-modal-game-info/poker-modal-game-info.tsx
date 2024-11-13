@@ -21,7 +21,7 @@ export interface PokerModalGameInfoProps {
 
 const TOASTER_DATA: SnackbarData = {
   status: SNACKBAR_STATUS.SUCCESS,
-  error: 'Hand ID Copied',
+  error: 'Hand ID Copied'
 }
 
 const TOASTER_OPTIONS: SnackbarOptions = {
@@ -68,3 +68,5 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
     </CustomTouchableOpacity>
   )
 }), () => true)
+
+PokerModalGameInfo.displayName = 'PokerModalGameInfo'

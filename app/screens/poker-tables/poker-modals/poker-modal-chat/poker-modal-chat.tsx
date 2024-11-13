@@ -352,3 +352,5 @@ export const PokerModalChat = memo(
     )
   })
 )
+
+PokerModalChat.displayName = 'PokerModalChat'

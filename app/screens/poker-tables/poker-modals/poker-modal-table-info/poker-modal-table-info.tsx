@@ -61,10 +61,10 @@ const initialModalData: TableInfoDataInterface = {
   imageWidth: 50,
   imageHeight: 50,
   imageRatio: 1,
-  subHeaderText: "",
-  subFooterText: "",
+  subHeaderText: '',
+  subFooterText: '',
   SubHeaderComponent: null,
-  SubFooterComponent: null,
+  SubFooterComponent: null
 }
 
 export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoComponentProps, ref: Ref<PokerModalTableInfoRef>) => {
@@ -94,10 +94,10 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
       loaded: true,
       headerStyle: data.headerStyle || {},
       noteContainerStyle: data.noteContainerStyle || {},
-      subHeaderText: data.subHeaderText || "",
-      subFooterText: data.subFooterText || "",
+      subHeaderText: data.subHeaderText || '',
+      subFooterText: data.subFooterText || '',
       SubHeaderComponent: data.SubHeaderComponent || null,
-      SubFooterComponent: data.SubFooterComponent || null,
+      SubFooterComponent: data.SubFooterComponent || null
     }
 
     setModalData(data)
@@ -105,7 +105,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const SubHeader = () => {
+  const SubHeader = (): React.JSX.Element | null => {
     if (modalData.SubHeaderComponent) {
       const SubHeaderComponent = modalData.SubHeaderComponent
       return <SubHeaderComponent />
@@ -116,7 +116,7 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     return null
   }
 
-  const SubFooter = () => {
+  const SubFooter = (): React.JSX.Element | null => {
     if (modalData.SubFooterComponent) {
       const SubFooterComponent = modalData.SubFooterComponent
       return <SubFooterComponent />
@@ -163,11 +163,11 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
       <View>
         { modalData.headerBackground
           ? <CustomImageBackground source={modalData.headerBackground} style={styles.Header}>
-              <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
-            </CustomImageBackground>
+            <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
+          </CustomImageBackground>
           : <View style={[styles.Header, modalData.headerStyle]} >
-              <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
-            </View>
+            <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
+          </View>
         }
         <SubHeader />
         <View style={styles.Description}>
@@ -178,25 +178,23 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
         <SubFooter />
         {modalData?.note
           ? <View style={[styles.NoteContainer, modalData.noteContainerStyle]}>
-              <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
-              {modalData.isMultipleNotes
-                ? (
-                  <View style={styles.MultipleNotesContainer}>
-                    {notesList.map((item, index) => {
-                      return (
-                        <View key={index} style={styles.SingleBulletAndNoteContainer}>
-                          <CustomFastText style={styles.Bullet}>•</CustomFastText>
-                          <CustomFastText style={styles.Note}>{item}</CustomFastText>
-                        </View>
-                      )
-                    })}
-                  </View>
-                  )
-                : (
-                  <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
-                  )
-              }
-            </View>
+            <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
+            {modalData.isMultipleNotes
+              ? (
+                <View style={styles.MultipleNotesContainer}>
+                  {notesList.map((item, index) => (
+                    <View key={index} style={styles.SingleBulletAndNoteContainer}>
+                      <CustomFastText style={styles.Bullet}>•</CustomFastText>
+                      <CustomFastText style={styles.Note}>{item}</CustomFastText>
+                    </View>
+                  ))}
+                </View>
+              )
+              : (
+                <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
+              )
+            }
+          </View>
           : null
         }
         <View style={styles.ButtonsContainer}>
@@ -219,3 +217,5 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     </SwipeModal>
   )
 }), () => true)
+
+PokerModalTableInfo.displayName = 'PokerModalTableInfo'

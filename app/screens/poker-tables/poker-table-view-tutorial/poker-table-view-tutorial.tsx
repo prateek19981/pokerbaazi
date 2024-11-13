@@ -3,7 +3,7 @@ import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
-import { PokerTableType, useStores } from '@models'
+import { useStores } from '@models'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -363,3 +363,5 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
   },
   () => false
 )
+
+PokerTableViewTutorial.displayName = 'PokerTableViewTutorial'

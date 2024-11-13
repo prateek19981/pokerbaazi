@@ -475,3 +475,5 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     </View>
   )
 })
+
+PokerTableMain.displayName = 'PokerTableMain'

@@ -48,5 +48,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
         <CustomText style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</CustomText>
       </CustomPressable>
     )
-  }),
+  })
 )
+
+PokerModalRejoin.displayName = 'PokerModalRejoin'

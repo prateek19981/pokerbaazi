@@ -26,7 +26,7 @@ const initialActionData = {
   raiseMin: 0,
   isPotOpen: false,
   gameBigBlind: 0,
-  userBalance: 0,
+  userBalance: 0
 }
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
@@ -39,11 +39,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
     const isVisible = useRef<boolean>(false)
 
-    const actionButtonPositionStyle = useAnimatedStyle(() => {
-      return {
-        transform: [{ translateY: actionContainerPosition.value }]
-      }
-    })
+    const actionButtonPositionStyle = useAnimatedStyle(() => ({
+      transform: [{ translateY: actionContainerPosition.value }]
+    }))
 
     const updateCallAmountText = () => forceReload(!reload)
 
@@ -71,17 +69,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     useImperativeHandle(ref, () => ({ show, hide, setData, updateCallAmountText }))
 
-    const fold = async () => {
+    const fold = async (): Promise<void> => {
       commonModalRef.current?.hide()
       hide()
       await table.c.gameFoldAction(7)
     }
 
-    const hideCommonModal = () => {
+    const hideCommonModal = (): void => {
       commonModalRef.current?.hide()
     }
 
-    const onFoldPress = async () => {
+    const onFoldPress = (): void => {
       if (actionData?.check) {
         commonModalRef.current?.show({
           message: translate('pokerTable.cardFoldingInfoMessage'),
@@ -121,12 +119,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         <Animated.View style={[styles.AofContainer, actionButtonPositionStyle]}>
           <ActionButtonAof
             onPress={onFoldPress}
-            imageSource={images['image_aof_fold_button']}
+            imageSource={images.image_aof_fold_button}
             customStyle={styles.ButtonAofFold}
           />
           <ActionButtonAof
             onPress={onAllInPress}
-            imageSource={images['image_aof_allin_button']}
+            imageSource={images.image_aof_allin_button}
             customStyle={styles.ButtonAofAllin}
           />
         </Animated.View>
@@ -136,24 +134,36 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     return (
       <>
         <Animated.View testID='game-table-action-buttons-container' style={[styles.Container, actionButtonPositionStyle]}>
-          {actionData.fold ? (
-            <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
-          ) : null}
-          {actionData?.callAmount ? (
-            <ActionButton onPress={onCallPress} customStyle={styles.ButtonCall} title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, actionData?.gameBigBlind, table?.isStackBB)}`} />
-          ) : null}
-          {actionData.check ? (
-            <ActionButton title={'Check'} onPress={onCheckPress} customStyle={styles.ButtonCall} />
-          ) : null}
-          {actionData.allIn || (actionData.raiseMax && actionData.raiseMax === actionData.raiseMin) ? (
-            <ActionButton title={'All In'} onPress={onAllInPress} customStyle={styles.ButtonRaise} />
-          ) : null}
-          {actionData.raiseMax && (actionData.raiseMax !== actionData.raiseMin) ? (
-            <ActionButton title={'Raise'} onPress={onRaisePress} customStyle={styles.ButtonRaise} />
-          ) : null}
+          {actionData.fold
+            ? (
+              <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
+            )
+            : null}
+          {actionData?.callAmount
+            ? (
+              <ActionButton onPress={onCallPress} customStyle={styles.ButtonCall} title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, actionData?.gameBigBlind, table?.isStackBB)}`} />
+            )
+            : null}
+          {actionData.check
+            ? (
+              <ActionButton title={'Check'} onPress={onCheckPress} customStyle={styles.ButtonCall} />
+            )
+            : null}
+          {actionData.allIn || (actionData.raiseMax && actionData.raiseMax === actionData.raiseMin)
+            ? (
+              <ActionButton title={'All In'} onPress={onAllInPress} customStyle={styles.ButtonRaise} />
+            )
+            : null}
+          {actionData.raiseMax && (actionData.raiseMax !== actionData.raiseMin)
+            ? (
+              <ActionButton title={'Raise'} onPress={onRaisePress} customStyle={styles.ButtonRaise} />
+            )
+            : null}
         </Animated.View>
         <PokerModalCommon ref={commonModalRef} />
       </>
     )
   }),
   () => true)
+
+PokerModalPlayerAction.displayName = 'PokerModalPlayerAction'

@@ -16,7 +16,7 @@ const dealInfoLabels = ['rank', 'userName', 'chips', 'payout', 'icm', 'dealStatu
 const AnimatedView = Animated.createAnimatedComponent(View)
 
 export interface PokerModalDealProps {
-  table: PokerTableType,
+  table: PokerTableType
   modals: any
 }
 
@@ -71,12 +71,12 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           const isNumberValue = ['chips', 'payout', 'icm'].includes(cell.label)
           let value = deals[index]?.[cell.label]
           if (cell.label === 'icm' && previousDeal.current) {
-            const previousValue = (previousDeal.current.find(item => item.userName === deals[index]?.['userName']) || { icm: value })['icm']
+            const previousValue = (previousDeal.current.find(item => item.userName === deals[index]?.userName) || { icm: value }).icm
             const color = value > previousValue ? colors.palette.green4C : value < previousValue ? colors.palette.red06 : colors.palette.transparent
             row.bgRef.current?.setNativeProps({ style: { backgroundColor: color } })
             cell.iconRef.current && cell.iconRef.current?.setNativeProps({
               display: value === previousValue ? 'none' : 'flex',
-              source: value > previousValue ? images['image_up_green_icon'] : images['image_down_red_icon'],
+              source: value > previousValue ? images.image_up_green_icon : images.image_down_red_icon,
               style: { marginBottom: value > previousValue ? 2 : 0 }
             })
           }
@@ -94,7 +94,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           } else {
             cell.ref.current?.setNativeProps({
               text: `${value || (isNumberValue ? 0 : '')}`,
-              color: deals[index]['isCurrentUser'] ? colors.palette.yellow85 : colors.palette.white
+              color: deals[index].isCurrentUser ? colors.palette.yellow85 : colors.palette.white
             })
           }
         })
@@ -161,50 +161,37 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     isBackdropPressEnabled.current && hide()
   }).current
 
-  const fieldHeader = useRef(() => {
-    return (
-      <View style={styles.TableHeaderContainer}>
-        {tableHeader.map((item, index) => {
-          return (
-            <View key={`${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
-              <CustomText style={styles.TitleText}>{item}</CustomText>
-            </View>
-          )
-        })}
-      </View>
-    )
-  }).current
+  const fieldHeader = useRef(() => (
+    <View style={styles.TableHeaderContainer}>
+      {tableHeader.map((item, index) => (
+        <View key={`${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
+          <CustomText style={styles.TitleText}>{item}</CustomText>
+        </View>
+      ))}
+    </View>
+  )).current
 
-  const fieldRows = useRef(() => {
-    return rowsData.map((row, indexRow) => {
-      return (
-        <View key={`row-${indexRow}`}>
-          <View ref={row.ref} style={styles.FieldContainer}>
-            {row.info && row.info.map((cell, index) => {
-              return (
-                <View key={`cell-${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
-                  {cell.label === 'dealStatus' ? (
-                    <>
-                      <View ref={cell.check.ref}>
-                        <Icon name={'tick'} style={styles.CheckIcon} size={20}/>
-                      </View>
-                      <View ref={cell.cross.ref}>
-                        <Icon name={'header-cross'} style={styles.CrossIcon} size={20}/>
-                      </View>
-                    </>
-                  ) : (
-                    cell.label === 'icm' ? (
-                      <View style={styles.MovementIconContainer}>
-                        <CustomImage ref={cell.iconRef} source={images['image_up_green_icon']} style={styles.MovementIcon} />
-                        <CustomTextInput
-                          ref={cell.ref}
-                          style={styles.RowInfoText}
-                          editable={false}
-                          underlineColorAndroid={null}
-                          defaultValue={'0'}
-                        />
-                      </View>
-                    ) : (
+  const fieldRows = useRef(() => rowsData.map((row, indexRow) => (
+    <View key={`row-${indexRow}`}>
+      <View ref={row.ref} style={styles.FieldContainer}>
+        {row.info && row.info.map((cell, index) => (
+          <View key={`cell-${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
+            {cell.label === 'dealStatus'
+              ? (
+                <>
+                  <View ref={cell.check.ref}>
+                    <Icon name={'tick'} style={styles.CheckIcon} size={20}/>
+                  </View>
+                  <View ref={cell.cross.ref}>
+                    <Icon name={'header-cross'} style={styles.CrossIcon} size={20}/>
+                  </View>
+                </>
+              )
+              : (
+                cell.label === 'icm'
+                  ? (
+                    <View style={styles.MovementIconContainer}>
+                      <CustomImage ref={cell.iconRef} source={images.image_up_green_icon} style={styles.MovementIcon} />
                       <CustomTextInput
                         ref={cell.ref}
                         style={styles.RowInfoText}
@@ -212,17 +199,24 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
                         underlineColorAndroid={null}
                         defaultValue={'0'}
                       />
-                    )
-                  )}
-                </View>
-              )
-            })}
-            <AnimatedView ref={row.bgRef} style={[styles.AnimatedBg, highlightTimelineStyle]}/>
+                    </View>
+                  )
+                  : (
+                    <CustomTextInput
+                      ref={cell.ref}
+                      style={styles.RowInfoText}
+                      editable={false}
+                      underlineColorAndroid={null}
+                      defaultValue={'0'}
+                    />
+                  )
+              )}
           </View>
-        </View>
-      )
-    })
-  }).current
+        ))}
+        <AnimatedView ref={row.bgRef} style={[styles.AnimatedBg, highlightTimelineStyle]}/>
+      </View>
+    </View>
+  ))).current
 
   const onInfoPress = () => {
     modals.commonMessage.current && modals.commonMessage.current.show({
@@ -305,3 +299,5 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     </SwipeModal>
   )
 }))
+
+PokerModalDeal.displayName = 'PokerModalDeal'

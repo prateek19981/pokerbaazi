@@ -30,3 +30,5 @@ const PokerModalFindingOpponentsComponent = memo(forwardRef((props: PokerModalFi
 }))
 
 export const PokerModalFindingOpponents = memo(PokerModalFindingOpponentsComponent)
+
+PokerModalFindingOpponents.displayName = 'PokerModalFindingOpponents'

@@ -1,11 +1,9 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-
 import { CustomFastText, CustomPressable, Icon, ModalAnimation, ModalType, RangeSlider, SliderType, SwipeModal, SwipeModalRef } from '@components'
-import { Device, TRACK_EVENTS, convertNumberToCommasKLC, getGameListType, trackEventCleverTap } from '@utils'
+import { Device, Logger, TRACK_EVENTS, convertNumberToCommasKLC, getGameListType, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-transfer-winnings.styles'
 import { RangeSliderReanimatedRef } from 'app/components/range-slider/range-slider.reanimated/range-slider.reanimated'
@@ -154,3 +152,5 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
     </SwipeModal>
   )
 })
+
+PokerModalTransferWinnings.displayName = 'PokerModalTransferWinnings'

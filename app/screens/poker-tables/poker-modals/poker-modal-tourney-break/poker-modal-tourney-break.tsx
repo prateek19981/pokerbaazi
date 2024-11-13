@@ -6,6 +6,7 @@ import { colors } from '@theme'
 
 import { styles } from './poker-modal-tourney-break.styles'
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface PokerModalTournamentBreakProps { }
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTournamentBreakProps, ref) => {
@@ -69,3 +70,5 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
 }),
 () => true
 )
+
+PokerModalTourneyBreak.displayName = 'PokerModalTourneyBreak'

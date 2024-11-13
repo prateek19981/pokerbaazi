@@ -11,7 +11,7 @@ import {
   CustomTouchableOpacity,
   RangeSlider,
   SliderType,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import {
   AppHaptics,
@@ -25,7 +25,7 @@ import {
   trackCustomEventFB,
   trackCustomEventFirebase,
   trackEventCleverTap,
-  trackPlotlineEvent,
+  trackPlotlineEvent
 } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -44,7 +44,7 @@ import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
 
 const items = [
   { name: 'Auto Top-up', isActive: false },
-  { name: 'Auto Re-buy', isActive: false },
+  { name: 'Auto Re-buy', isActive: false }
 ]
 
 enum BUY_IN_MESSAGE_CODE {
@@ -63,7 +63,7 @@ const TEXT_ACTIONS = {
   MID_BUYIN_TEXT: 'MID_BUYIN_TEXT',
   MAX_BUYIN_TEXT: 'MAX_BUYIN_TEXT',
   PROMO_BALANCE: 'PROMO_BALANCE',
-  BALANCE: 'BALANCE',
+  BALANCE: 'BALANCE'
 }
 
 const DISPLAY_ACTIONS = {
@@ -72,7 +72,7 @@ const DISPLAY_ACTIONS = {
   ADD_CASH_BUTTON: 'ADD_CASH_BUTTON',
   CLOSE_BUTTON: 'CLOSE_BUTTON',
   DISPLAY_NONE: 'DISPLAY_NONE',
-  HANDLE_ALL: 'HANDLE_ALL',
+  HANDLE_ALL: 'HANDLE_ALL'
 }
 
 const modalReducer = (state: any, action: any) => {
@@ -81,51 +81,51 @@ const modalReducer = (state: any, action: any) => {
     case TEXT_ACTIONS.COUNTDOWN_TEXT: {
       return {
         ...state,
-        countDownText: payload.countDownText,
+        countDownText: payload.countDownText
       }
     }
     case TEXT_ACTIONS.INPUT_TEXT: {
       return {
         ...state,
-        inputText: payload.inputText,
+        inputText: payload.inputText
       }
     }
     case TEXT_ACTIONS.RESERVE_SEAT_MESSAGE: {
       return {
         ...state,
-        reserveSeatMessage: payload.reserveSeatMessage,
+        reserveSeatMessage: payload.reserveSeatMessage
       }
     }
     case TEXT_ACTIONS.MIN_BUYIN_TEXT: {
       return {
         ...state,
-        minBuyInText: payload.minBuyInText,
+        minBuyInText: payload.minBuyInText
       }
     }
     case TEXT_ACTIONS.MID_BUYIN_TEXT: {
       return {
         ...state,
-        midBuyInText: payload.midBuyInText,
+        midBuyInText: payload.midBuyInText
       }
     }
     case TEXT_ACTIONS.MAX_BUYIN_TEXT: {
       return {
         ...state,
-        maxBuyInText: payload.maxBuyInText,
+        maxBuyInText: payload.maxBuyInText
       }
     }
     case TEXT_ACTIONS.PROMO_BALANCE: {
       return {
         ...state,
         promoBalanceText: payload.promoBalanceText,
-        promoBalanceTextError: payload.promoBalanceTextError,
+        promoBalanceTextError: payload.promoBalanceTextError
       }
     }
     case TEXT_ACTIONS.BALANCE: {
       return {
         ...state,
         balanceText: payload.balanceText,
-        balanceTextError: payload.balanceTextError,
+        balanceTextError: payload.balanceTextError
       }
     }
     default:
@@ -139,22 +139,22 @@ const displayReducer = (state: any, action: any) => {
     case DISPLAY_ACTIONS.ERROR_FALSE:
       return {
         ...state,
-        displayErrorFalse: payload.displayErrorFalse,
+        displayErrorFalse: payload.displayErrorFalse
       }
     case DISPLAY_ACTIONS.ERROR_TRUE:
       return {
         ...state,
-        displayErrorTrue: payload.displayErrorTrue,
+        displayErrorTrue: payload.displayErrorTrue
       }
     case DISPLAY_ACTIONS.ADD_CASH_BUTTON:
       return {
         ...state,
-        displayAddCashButton: payload.displayAddCashButton,
+        displayAddCashButton: payload.displayAddCashButton
       }
     case DISPLAY_ACTIONS.CLOSE_BUTTON:
       return {
         ...state,
-        displayCloseButton: payload.displayCloseButton,
+        displayCloseButton: payload.displayCloseButton
       }
     case DISPLAY_ACTIONS.DISPLAY_NONE:
       return {
@@ -162,7 +162,7 @@ const displayReducer = (state: any, action: any) => {
         displayErrorFalse: false,
         displayErrorTrue: false,
         displayAddCashButton: false,
-        displayCloseButton: false,
+        displayCloseButton: false
       }
     case DISPLAY_ACTIONS.HANDLE_ALL:
       return {
@@ -170,7 +170,7 @@ const displayReducer = (state: any, action: any) => {
         displayErrorFalse: payload.displayErrorFalse || false,
         displayErrorTrue: payload.displayErrorTrue || false,
         displayAddCashButton: payload.displayAddCashButton || false,
-        displayCloseButton: payload.displayCloseButton || false,
+        displayCloseButton: payload.displayCloseButton || false
       }
     default:
       return state
@@ -763,7 +763,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       }
       trackCustomEventFB(eventName, store.AuthStore, {
         roomId: table?.roomId,
-        buyIn,
+        buyIn
       })
     }
     resetTimer()
@@ -864,7 +864,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     autoOpen = false,
     messageCode?: BUY_IN_MESSAGE_CODE,
     isWaitingListModal?: boolean,
-    onJoinWaitList?: (arg) => void,
+    onJoinWaitList?: (arg) => void
   ) => {
     if (store.AppStateStore.shouldShowRGModal() && !gameState.isPracticeGame) {
       GameLobbyUtils.showRGModal({ animate: true })
@@ -938,7 +938,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       updateBuyInData({
         reservedSeatId: seatId,
         reserveSeatMessage: 'Something Went Wrong',
-        messageCode: BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG,
+        messageCode: BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG
       })
       Logger.error(`Poker Modal Buy In Show fn - ${e}`, e)
     }
@@ -961,9 +961,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     sharedComponents.settings.current?.show(TAB_ITEMS.BUY_IN)
   }).current
 
-  useEffect(() => {
-    return () => resetTimer()
-  }, [])
+  useEffect(() => () => resetTimer(), [])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -988,3 +986,5 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     />
   )
 })
+
+PokerModalBuyIn.displayName = 'PokerModalBuyIn'

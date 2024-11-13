@@ -7,6 +7,7 @@ import { colors } from '@theme'
 
 import { styles } from './poker-modal-deal-message.styles'
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface PokerModalDealMessageProps {}
 
 export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessageProps, ref) => {
@@ -26,7 +27,7 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
 
   return (
     <View ref={containerRef} style={styles.Container}>
-      <CustomImage source={images['image_deal_icon']} style={styles.MessageIcon} contentFit={'contain'} />
+      <CustomImage source={images.image_deal_icon} style={styles.MessageIcon} contentFit={'contain'} />
       <CustomTextInput
         ref={messageRef}
         style={styles.Message}
@@ -44,3 +45,5 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
     </View>
   )
 }))
+
+PokerModalDealMessage.displayName = 'PokerModalDealMessage'

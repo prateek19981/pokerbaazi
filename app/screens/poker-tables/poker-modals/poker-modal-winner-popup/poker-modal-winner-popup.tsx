@@ -399,3 +399,5 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     </SwipeModal>
   )
 })
+
+PokerModalWinnerPopup.displayName = 'PokerModalWinnerPopup'

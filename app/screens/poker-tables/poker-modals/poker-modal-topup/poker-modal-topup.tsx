@@ -8,7 +8,7 @@ import {
   CustomTouchableOpacity,
   RangeSlider,
   SliderType,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS, images } from '@utils'
@@ -82,7 +82,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     isTopUpAllowed: false,
     sliderContent: '',
     override: false,
-    errorCode: 0,
+    errorCode: 0
   }).current
 
   const setPromoBalanceText = useRef((value) => {
@@ -145,7 +145,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
           closeModal()
           store.ToasterStore.showSnackbar(
             { status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' },
-            { priority: ToasterPriority.HIGH },
+            { priority: ToasterPriority.HIGH }
           )
         } else {
           errorTrueRef.current?.setNativeProps({ display: 'flex' })
@@ -190,7 +190,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
       topUpData.errorCode = errorCode
 
       topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
-    },
+    }
   ).current
 
   const show = () => {
@@ -205,7 +205,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     setIsLoading,
     setBalance,
     setTopUpData,
-    setPromoBalanceText,
+    setPromoBalanceText
   }))
 
   const validateTopUpAmount = () => {
@@ -439,7 +439,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: null,
-    isPracticeGame: false,
+    isPracticeGame: false
   })
 
   const topUpModalRef = useRef(null)
@@ -515,12 +515,12 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       gameBigBlind,
       gameSmallBlind,
       gameId,
-      isPracticeGame: isPracticeGame || !Device.isFull,
+      isPracticeGame: isPracticeGame || !Device.isFull
     })
 
   }
 
-  const hide = () => {
+  const hide = (): void => {
     topUpModalRef.current?.hide()
   }
 
@@ -543,3 +543,5 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     />
   )
 })
+
+PokerModalTopup.displayName = 'PokerModalTopup'

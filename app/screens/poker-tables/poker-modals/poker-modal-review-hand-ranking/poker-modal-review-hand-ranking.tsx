@@ -11,6 +11,7 @@ import { AppLanguage } from '../../../../models/app-state'
 
 import { styles } from './poker-modal-review-hand-ranking.styles'
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface ReviewHandRankingProps {
 }
 
@@ -59,12 +60,14 @@ export const PokerModalReviewHandRanking = observer(
         containerStyle={styles.Container}
         slideDirection={'bottom'}
       >
-        <CustomImageBackground source={images['image_review_hand_ranking']} contentFit={'contain'} style={styles.TextContainer}>
+        <CustomImageBackground source={images.image_review_hand_ranking} contentFit={'contain'} style={styles.TextContainer}>
           <CustomFastText style={styles.HandRankingText}>
             {translate(appLanguage === AppLanguage.HINDI ? TOOLTIP_TEXT[text]?.hi : TOOLTIP_TEXT[text]?.en)}
           </CustomFastText>
         </CustomImageBackground>
       </SwipeModal>
     )
-  }),
+  })
 )
+
+PokerModalReviewHandRanking.displayName = 'PokerModalReviewHandRanking'

@@ -33,7 +33,7 @@ const InitialMessageData: GameMessageDataInterface = {
   isVisible: false,
   headerImageSource: null,
   messageImageSource: null,
-  onTitlePress: undefined,
+  onTitlePress: undefined
 }
 
 const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMessageProps, ref: Ref<PokerModalGameMessageRef>) => {
@@ -51,7 +51,7 @@ const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMes
         messageImageSource: null,
         message: data.message || '',
         showLoader: data.showLoader,
-        onTitlePress: undefined,
+        onTitlePress: undefined
       }
 
       gameMessageDataRef.current = putData
@@ -85,3 +85,5 @@ const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMes
 }))
 
 export const PokerModalGameMessage = memo(PokerModalGameMessageComponent)
+
+PokerModalGameMessage.displayName = 'PokerModalGameMessage'

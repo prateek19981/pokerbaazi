@@ -7,7 +7,6 @@ import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { PokerTableType, useStores } from '@models'
 
-
 import { styles } from './poker-modal-rebuy.styles'
 
 interface PokerModalRebuyProps {
@@ -37,7 +36,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   // FIXME: Make timer a separate ref
 
   const reBuyData = useRef({
-    time: 0,
+    time: 0
   }).current
 
   const setCountDown = useRef(value => {
@@ -124,10 +123,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     hide()
   }
 
-  useEffect(() => {
-    return () => {
-      resetTimer()
-    }
+  useEffect(() => () => {
+    resetTimer()
   }, [])
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -221,3 +218,5 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
 }),
 () => true)
+
+PokerModalRebuy.displayName = 'PokerModalRebuy'

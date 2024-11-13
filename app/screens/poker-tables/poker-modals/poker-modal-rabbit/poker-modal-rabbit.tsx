@@ -51,14 +51,16 @@ export const PokerModalRabbit: React.FunctionComponent<PokerModalRabbitProps> = 
       </CustomTouchableOpacity>
       {rabbitButtonData.showTapEmoji
         ? <View style={styles.TapToRevealContainer} pointerEvents={'none'}>
-            <CustomLottieView
-              style={styles.TapLottie}
-              source={LottieTapToReveal}
-              autoPlay={true}
-              loop={true} />
-            <CustomText style={styles.TapText}>Tap to reveal card</CustomText>
-          </View>
+          <CustomLottieView
+            style={styles.TapLottie}
+            source={LottieTapToReveal}
+            autoPlay={true}
+            loop={true} />
+          <CustomText style={styles.TapText}>Tap to reveal card</CustomText>
+        </View>
         : null}
     </>
   )
 }))
+
+PokerModalRabbit.displayName = 'PokerModalRabbit'

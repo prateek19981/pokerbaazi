@@ -28,7 +28,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
       firstRoundModalRef.current?.show()
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
         hands_completed: 1,
-        language: store.AppStateStore.appLanguage,
+        language: store.AppStateStore.appLanguage
       })
     }).current
 
@@ -49,14 +49,14 @@ export const PokerTutorialFirstHandEndingModal = observer(
       setLoading(false)
     }
 
-    const navigateToPracticeGames = async () => {
+    const navigateToPracticeGames = (): void => {
       const { tutorialScreenNo } = store.UserStore
       const { appLanguage } = store.AppStateStore
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
         screen_number: tutorialScreenNo,
         hands_completed: 1,
         source: 'manual',
-        language: appLanguage,
+        language: appLanguage
       })
       joinPracticeTable()
       modals.closeTutorial?.current?.closeTutorial(false)
@@ -67,7 +67,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
       const { tutorialScreenNo } = store.UserStore
       hide()
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND, store.AuthStore, {
-        screen_number: tutorialScreenNo,
+        screen_number: tutorialScreenNo
       })
     }
 
@@ -104,22 +104,24 @@ export const PokerTutorialFirstHandEndingModal = observer(
         >
           <CustomLottieView style={styles.Confetti} source={Lotties.TutorialConfetti} resizeMode={'contain'} loop={true} autoPlay={true} />
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={onClosePress}>
-            <CustomImage source={images['image_close']} style={styles.CloseButton} />
+            <CustomImage source={images.image_close} style={styles.CloseButton} />
           </CustomTouchableOpacity>
           <CustomText style={styles.Title}>{translate('tutorial.congratulations').toUpperCase()}</CustomText>
           <CustomText style={styles.SubTitle}>{translate('tutorial.completedFirstHand')}</CustomText>
           <View style={styles.Image}>
-            <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} contentFit={'contain'} />
+            <CustomImage source={images.image_practice_poker} style={styles.PracticePokerImage} contentFit={'contain'} />
           </View>
           <CustomTouchableOpacity style={[styles.ButtonContainer, styles.GreenButton]} onPress={navigateToPracticeGames}>
-            {loading ? (
-              <View style={styles.LoadingContainer}>
-                <CustomText style={styles.LoadingText}>{translate('tutorial.loading')}</CustomText>
-                <ActivityIndicator color={colors.palette.white} />
-              </View>
-            ) : (
-              <CustomText style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</CustomText>
-            )}
+            {loading
+              ? (
+                <View style={styles.LoadingContainer}>
+                  <CustomText style={styles.LoadingText}>{translate('tutorial.loading')}</CustomText>
+                  <ActivityIndicator color={colors.palette.white} />
+                </View>
+              )
+              : (
+                <CustomText style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</CustomText>
+              )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={continueTutorial}>
             <CustomText style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</CustomText>
@@ -127,5 +129,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
         </CustomLinearGradient>
       </SwipeModal>
     )
-  }),
+  })
 )
+
+PokerTutorialFirstHandEndingModal.displayName = 'PokerTutorialFirstHandEndingModal'

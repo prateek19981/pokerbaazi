@@ -67,3 +67,5 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   )
 }),
 () => true)
+
+PokerModalPlayerPostBlinds.displayName = 'PokerModalPlayerPostBlinds'

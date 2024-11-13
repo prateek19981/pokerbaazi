@@ -125,3 +125,5 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
     </View>
   )
 }))
+
+PokerModalJoinWaitingList.displayName = 'PokerModalJoinWaitingList'

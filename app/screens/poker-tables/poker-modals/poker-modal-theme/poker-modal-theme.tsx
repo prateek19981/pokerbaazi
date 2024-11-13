@@ -30,14 +30,14 @@ const cardsThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
   { key: 'fullColor', name: 'Minimal', isActive: false, card: 'KD' },
   { key: 'fourColor', name: '4 Color', isActive: false, card: 'KD' },
-  { key: 'bigFoot', name: 'Full Color', isActive: false, card: 'KD' },
+  { key: 'bigFoot', name: 'Full Color', isActive: false, card: 'KD' }
 ]
 
 const cardBackThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
   { key: 'fullColor', name: 'Yellow', isActive: false, card: 'CB' },
   { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
-  { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' },
+  { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' }
 ]
 
 export interface ThemeConfigData {
@@ -74,7 +74,7 @@ const InitialThemeModalData: ThemeData = {
   cardEnabled: false,
   cardBackEnabled: false,
   customPreviewImageSource: null,
-  isOFC: false,
+  isOFC: false
 }
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
@@ -82,9 +82,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
-  const tableThemeData = themeTabItems.map((themeDeskItem, index) => {
-    return { ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }
-  })
+  const tableThemeData = themeTabItems.map((themeDeskItem, index) => ({ ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }))
 
   const [themeModalData, setThemeModalData] = useState<ThemeData>(InitialThemeModalData)
   const themeModalRef = useRef(null)
@@ -156,78 +154,72 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     setThemeModalData({ ...themeModalData, selectedTheme, selectedCards, selectedCardBack })
   }, [themeModalData])
 
-  const TableThemes = useMemo(() => {
-    return (
-      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-        {
-          tableThemeData.map((item, index) => {
-            const isActive = index === themeModalData.selectedTheme
-            return (
-              <CustomPressable
-                useRn={true}
-                key={'table-theme-' + item.key}
-                onPress={() => setSelectedTheme(index)}
-                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-              >
-                <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'}/>
-                <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
-              </CustomPressable>
-            )
-          })
-        }
-        </ScrollView>
-    )
-  }, [themeModalData])
+  const TableThemes = useMemo(() => (
+    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+      {
+        tableThemeData.map((item, index) => {
+          const isActive = index === themeModalData.selectedTheme
+          return (
+            <CustomPressable
+              useRn={true}
+              key={'table-theme-' + item.key}
+              onPress={() => setSelectedTheme(index)}
+              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+            >
+              <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'}/>
+              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+            </CustomPressable>
+          )
+        })
+      }
+    </ScrollView>
+  ), [themeModalData])
 
-  const CardsFace = useMemo(() => {
-    return (
-      <>
-        {
-          cardsThemeData.map((item, index) => {
-            const isActive = index === themeModalData.selectedCards
-            return (
-              <CustomPressable
-                useRn={true}
-                onPress={() => { setSelectedCards(index) }}
-                key={'card-theme-' + item.key}
-                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-              >
-                <View style={styles.ThemesSmallImageContainer}>
-                  <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
-                </View>
-                <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
-              </CustomPressable>
-            )
-          })
-        }
-      </>
-    )
-  }, [themeModalData])
+  const CardsFace = useMemo(() => (
+    <>
+      {
+        cardsThemeData.map((item, index) => {
+          const isActive = index === themeModalData.selectedCards
+          return (
+            <CustomPressable
+              useRn={true}
+              onPress={() => { setSelectedCards(index) }}
+              key={'card-theme-' + item.key}
+              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+            >
+              <View style={styles.ThemesSmallImageContainer}>
+                <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
+              </View>
+              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+            </CustomPressable>
+          )
+        })
+      }
+    </>
+  ), [themeModalData])
 
-  const CardsBack = useMemo(() => {
-    return (
-      <>
-        {
-          cardBackThemeData.map((item, index) => {
-            const isActive = index === themeModalData.selectedCardBack
-            return (
-              <CustomPressable
-                useRn={true}
-                onPress={() => setSelectedCardsBack(index)}
-                key={'tab' + index}
-                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-              >
-                <View style={styles.ThemesSmallImageContainer}>
-                  <IconCard deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
-                </View>
-                <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
-              </CustomPressable>
-            )
-          })
-        }
-      </>
-    )
-  }, [themeModalData])
+  const CardsBack = useMemo(() => (
+    <>
+      {
+        cardBackThemeData.map((item, index) => {
+          const isActive = index === themeModalData.selectedCardBack
+          return (
+            <CustomPressable
+              useRn={true}
+              onPress={() => setSelectedCardsBack(index)}
+              key={'tab' + index}
+              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+            >
+              <View style={styles.ThemesSmallImageContainer}>
+                <IconCard deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
+              </View>
+              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+            </CustomPressable>
+          )
+        })
+      }
+    </>
+  ), [themeModalData])
 
   const Footer = useMemo(() => {
     const isDisabled =
@@ -240,16 +232,16 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         {
           isDisabled
             ? <View style={styles.FooterText}>
-                <CustomText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomText>
-              </View>
+              <CustomText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomText>
+            </View>
             : <View style={styles.FooterButton}>
-                <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
-                  <CustomText style={styles.ButtonText}>Reset</CustomText>
-                </CustomPressable>
-                <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
-                  <CustomText style={styles.ButtonText}>Apply</CustomText>
-                </CustomPressable>
-              </View>
+              <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
+                <CustomText style={styles.ButtonText}>Reset</CustomText>
+              </CustomPressable>
+              <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
+                <CustomText style={styles.ButtonText}>Apply</CustomText>
+              </CustomPressable>
+            </View>
         }
       </View>
     )
@@ -383,3 +375,5 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     </SwipeModal>
   )
 })
+
+PokerModalTheme.displayName = 'PokerModalTheme'

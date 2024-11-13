@@ -13,7 +13,7 @@ import {
   initialBetOptions,
   initialBuyInPreferences,
   initialListSwitchItems,
-  initialPreFlops,
+  initialPreFlops
 } from '../../../../models/poker-tables/poker-table-main'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import SettingsIcon from '../../../../screens/lobby-drawer/assets/settings-icon.svg'
@@ -41,7 +41,7 @@ interface SettingsData {
 
 const InitialSettingsData: SettingsData = {
   selectedTab: TAB_ITEMS.NONE,
-  activeTable: null,
+  activeTable: null
 }
 
 export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, ref) => {
@@ -60,7 +60,7 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     buyInPreferences: initialBuyInPreferences,
     preFlop: initialPreFlops,
     betOptions: initialBetOptions,
-    settingOptions: initialListSwitchItems,
+    settingOptions: initialListSwitchItems
   }).current
 
   const showBuyInPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
@@ -125,7 +125,7 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
   const setSelectedTab = useCallback((selectedTab: TAB_ITEMS) => {
     setSettingsData({
       activeTable: settingsData.activeTable,
-      selectedTab,
+      selectedTab
     })
   }, [settingsData])
 
@@ -195,3 +195,5 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     </SwipeModal>
   )
 })
+
+PokerModalSettings.displayName = 'PokerModalSettings'

@@ -295,3 +295,5 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     )
   })
 )
+
+PokerModalHandStrengthMeter.displayName = 'PokerModalHandStrengthMeter'

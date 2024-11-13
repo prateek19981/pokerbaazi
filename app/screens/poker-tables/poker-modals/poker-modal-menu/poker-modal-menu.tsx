@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, Icon, IconAvatar, ModalType, SwipeModal } from '@components'
+import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, Icon, IconAvatar, ModalType, SwipeModal } from '@components'
 import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -11,7 +11,6 @@ import { translate } from '@translate'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { topRanks } from '../'
@@ -40,7 +39,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState<any[]>([])
 
-  const { learnVideoConfig = {}, gameTableConfig = {}, splashThePotConfig = {} } = store.AppStaticConfigStore
+  const { gameTableConfig = {}, splashThePotConfig = {} } = store.AppStaticConfigStore
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -696,3 +695,5 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     </SwipeModal>
   )
 })
+
+PokerModalMenu.displayName = 'PokerModalMenu'

@@ -20,14 +20,14 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
   // Emojis Sorting
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
   const emojis = [...EmojiPreset.emojis].sort(
-    (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
+    (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]
   )
   const [emojiData, setEmojiData] = useState(emojis)
 
   // Throwables Sorting
   const throwableClickCounter = useRef(store.PokerTables.throwableUsed.counter)
   const throwables = [...EmojiPreset.tutorialThrowObjects].sort(
-    (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`],
+    (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]
   )
   const [throwableData, setThrowableData] = useState(throwables)
 
@@ -56,7 +56,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
       store.PokerTables.activeTable?.c?.userActionPerformed('playerDetails')
       store.PokerTables.activeTable?.c?.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
     },
-    [store.PokerTables.activeTable],
+    [store.PokerTables.activeTable]
   )
 
   const onThrowingObjectPress = useCallback(
@@ -67,7 +67,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
       store.PokerTables.activeTable?.c?.userActionPerformed('opponentDetails')
       store.PokerTables.activeTable?.c?.fireAnimationEvent('table-hide-hand-pointer', { userActionPerformed: false })
     },
-    [store.PokerTables.activeTable],
+    [store.PokerTables.activeTable]
   )
 
   const setData = (seatId) => {
@@ -85,8 +85,8 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
       setEmojiData(
         [...EmojiPreset.emojis].sort(
-          (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
-        ),
+          (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]
+        )
       )
     }
 
@@ -95,8 +95,8 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
       throwableClickCounter.current = store.PokerTables.throwableUsed.counter
       setThrowableData(
         [...EmojiPreset.throwingObjects].sort(
-          (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`],
-        ),
+          (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]
+        )
       )
     }
 
@@ -121,7 +121,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
       isAnonymous: gameAnonymous,
       isTourney,
       throwingObjectsEnabled: userSeated,
-      isAllInFold,
+      isAllInFold
     })
 
     currentUserId.current = userId
@@ -149,3 +149,5 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props, ref: Forwarded
     />
   )
 })
+
+PokerModalTutorialPlayerDetails.displayName = 'PokerModalTutorialPlayerDetails'

@@ -20,18 +20,16 @@ import { TUTORIAL_Z_INDEX } from '../../poker-table-view-tutorial/poker-table-vi
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 
-const ALL_IN_LABEL = `All-in`
-const POT_LABEL = `Pot`
+const ALL_IN_LABEL = 'All-in'
+const POT_LABEL = 'Pot'
 
 const MovingPointer = forwardRef((props: any, ref) => {
   const movingPointer = useSharedValue(-1, true)
   const containerRef = useRef(null)
 
-  const movingPointerStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: interpolate(movingPointer.value, [-1, 0, 1], [0, -200, 0]) }],
-    }
-  })
+  const movingPointerStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(movingPointer.value, [-1, 0, 1], [0, -200, 0]) }]
+  }))
 
   const hide = () => {
     containerRef.current?.setNativeProps({ display: 'none' })
@@ -73,7 +71,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       min: 0,
       max: 1,
       roundMaxBet: (callAmount || 0) + (gameState?.currentBetAmount || 0),
-      totalPotAmount: gameState?.gameTotalPotAmount || 0,
+      totalPotAmount: gameState?.gameTotalPotAmount || 0
     }).current
     let prevSliderValue = useRef(0).current
 
@@ -131,9 +129,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }).current
 
-    const isRaiseActionVisible = () => {
-      return isRaiseVisible.current
-    }
+    const isRaiseActionVisible = () => isRaiseVisible.current
 
     useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible, updateStack }))
 
@@ -147,7 +143,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           Logger.error(`Cannot play sound: ${sound}`, err)
         }
       },
-      [table, store.isAppMinimized],
+      [table, store.isAppMinimized]
     )
 
     const isPotOpen = (callAmount) => {
@@ -248,19 +244,17 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       return presetLabels
     }
 
-    const PresetLabels = () => {
-      return getRaisePresetLabels().map(({ label, value, disabled }, index) => (
-        <PresetButton
-          key={label + index}
-          title={label}
-          disabled={disabled}
-          onPress={() => {
-            updateRaiseValue(value)
-            play('raiseBar').then(() => {})
-          }}
-        />
-      ))
-    }
+    const PresetLabels = () => getRaisePresetLabels().map(({ label, value, disabled }, index) => (
+      <PresetButton
+        key={label + index}
+        title={label}
+        disabled={disabled}
+        onPress={() => {
+          updateRaiseValue(value)
+          play('raiseBar').then(() => {})
+        }}
+      />
+    ))
 
     const isValueMax = raiseValue >= values.max && values.max >= Math.floor(userBalance)
     return (
@@ -327,5 +321,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         </CustomPressable>
       </View>
     )
-  }),
+  })
 )
+
+PokerModalPlayerRaiseAction.displayName = 'PokerModalPlayerRaiseAction'
