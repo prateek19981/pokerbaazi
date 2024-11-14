@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { memo, useEffect, useRef, useState, JSX } from 'react'
 import { TextInput, View } from 'react-native'
 
 import { CustomTextInput, CustomTouchableOpacity, Icon } from '@components'
@@ -9,12 +9,12 @@ import FilterSearchIcon from '../assets/lobby-filter-search-icon.svg'
 import { makeStyles } from './filter-search-input.styles'
 
 interface FilterSearchInputProps {
-  onSearchFilter: any
+  onSearchFilter: (searchText: string) => void
   placeholder?: string
   eventOnSearchTap?: () => boolean
 }
 
-const FilterSearchInputComponent = (props: FilterSearchInputProps) => {
+const FilterSearchInputComponent = (props: FilterSearchInputProps): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

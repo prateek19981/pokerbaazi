@@ -1,8 +1,8 @@
 import { Insets, StyleSheet, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { Colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: Colors, isDark: boolean): ReturnType<typeof StyleSheet.create> => StyleSheet.create({
 
   SearchInputContainer: {
     flexDirection: 'row',
@@ -39,7 +39,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InputContainer: {
     flex: 1,
     alignSelf: 'stretch',
-    color: colors.inverseBlackWhiteColor
+    color: colors.inverseBlackWhiteColor as string
   },
 
   ClearSearchContainer: {

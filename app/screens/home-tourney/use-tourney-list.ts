@@ -4,7 +4,24 @@ import { useEffect, useRef } from 'react'
 
 import { TourneyTab } from './constants'
 
+import { ApolloQueryResult } from '@apollo/client'
+
 const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
+
+type TourneyStatus = (typeof tourneyStatuses)[number] | 'REGISTERED'
+
+interface TournamentListData {
+  listTournaments?: {
+    tournamentList?: {
+      [key in TourneyStatus]?: TourneyType[]
+    }
+  }
+}
+
+interface UseTourneyListGraphQLType {
+  data: TournamentListData | undefined
+  fetchTourneys: () => Promise<ApolloQueryResult<TournamentListData>>
+}
 
 const QUERY_MAP = {
   TOURNAMENT: Queries.GET_TOURNEY_LIST,
@@ -15,7 +32,7 @@ const QUERY_MAP = {
 
 type LobbyType = keyof typeof QUERY_MAP
 
-export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
+export const useTourneyListGraphQL = (lobbyType: LobbyType): UseTourneyListGraphQLType => {
   const store = useStores()
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
@@ -24,9 +41,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
     fetchPolicy: 'no-cache'
   })
 
-  const fetchTourneys = useRef(async () => {
-    await refetch({ Tab: TourneyTab.ALL_NO_FILTER })
-  }).current
+  const fetchTourneys = useRef(async () => await refetch({ Tab: TourneyTab.ALL_NO_FILTER })).current
 
   useEffect(() => {
     const allTourneys: TourneyType[] = []
@@ -79,7 +94,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType) => {
   return { data, fetchTourneys }
 }
 
-export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType) => {
+export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType): UseTourneyListGraphQLType => {
   const store = useStores()
 
   const { data, refetch } = useQuery(QUERY_MAP[lobbyType], {
@@ -88,9 +103,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType) => {
     fetchPolicy: 'no-cache'
   })
 
-  const fetchTourneys = useRef(async () => {
-    await refetch({ Tab: TourneyTab.ALL_NO_FILTER })
-  }).current
+  const fetchTourneys = useRef(async () => await refetch({ Tab: TourneyTab.ALL_NO_FILTER })).current
 
   useEffect(() => {
     const registeredTourneys: TourneyType[] = []

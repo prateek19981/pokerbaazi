@@ -223,14 +223,14 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
     </View>
   )
 
-  const getRightComponent = () => (
+  const getRightComponent = (): JSX.Element => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton />
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.inverseWhiteBlackColor}
+        backgroundColor={colors.inverseWhiteBlackColor as string}
         overlayColor={colors.palette.transparent}
         popover={renderPopover()}
         height={customProps.dropDownHeight}

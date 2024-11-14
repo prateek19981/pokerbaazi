@@ -1,360 +1,362 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { Colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '@navigation'
 
 export const FILTERS_CONTAINER_HEIGHT = 104
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  TitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center'
-  },
-  Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
-    flex: 1,
-    height: '100%',
-    padding: 0
-  } as ViewStyle,
 
-  FiltersListParentContainer: {
-    flex: 1
-  } as ViewStyle,
-
-  FiltersContainer: {
-    overflow: 'hidden',
-    position: 'absolute',
-    zIndex: 1,
-    height: FILTERS_CONTAINER_HEIGHT,
-    top: TAB_BAR_TOURNEY_DETAILS_HEIGHT
-  } as ViewStyle,
-
-  FiltersContainerFinished: {
-    top: 0
-  } as ViewStyle,
-
-  FiltersAnimatedContainer: {
-    backgroundColor: colors.screenBackgroundColorHigh,
-    width: Device.screenWidth,
-    zIndex: 1
-  } as ViewStyle,
-
-  BannersAnimatedContainer: {
-    backgroundColor: colors.screenBackgroundColorHigh,
-    width: Device.screenWidth
-  } as ViewStyle,
-
-  DropDownContainer: {
-    backgroundColor: colors.inverseWhiteBlackColor,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2
+export const makeStyles = (colors: Colors): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
+    TitleContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+      alignItems: 'center'
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5
-  } as ViewStyle,
-  Flex: {
-    flex: 1
-  } as ViewStyle,
-  ModalPosition: {
-    top: 60,
-    zIndex: 1000,
-    justifyContent: 'flex-start'
-  } as ViewStyle,
-  ContentContainer: {
-    flex: 1,
-    justifyContent: 'space-between'
-  } as ViewStyle,
+    Container: {
+      backgroundColor: colors.screenBackgroundColorLow,
+      flex: 1,
+      height: '100%',
+      padding: 0
+    } as ViewStyle,
 
-  Wrapper: {
-    backgroundColor: colors.palette.blue04,
-    justifyContent: 'flex-end',
-    paddingHorizontal: 10
-  } as ViewStyle,
+    FiltersListParentContainer: {
+      flex: 1
+    } as ViewStyle,
 
-  IconStyle: {
-    height: 32,
-    width: 32,
-    marginHorizontal: 8,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ImageStyle,
+    FiltersContainer: {
+      overflow: 'hidden',
+      position: 'absolute',
+      zIndex: 1,
+      height: FILTERS_CONTAINER_HEIGHT,
+      top: TAB_BAR_TOURNEY_DETAILS_HEIGHT
+    } as ViewStyle,
 
-  DefaultIconStyle: {
-    backgroundColor: colors.palette.redAE,
-    paddingLeft: 10
-  } as ImageStyle,
+    FiltersContainerFinished: {
+      top: 0
+    } as ViewStyle,
 
-  TwoIconHeaderContainerStyle: {
-    flexDirection: 'row',
-    width: 60,
-    justifyContent: 'space-evenly'
-  } as ViewStyle,
+    FiltersAnimatedContainer: {
+      backgroundColor: colors.screenBackgroundColorHigh,
+      width: Device.screenWidth,
+      zIndex: 1
+    } as ViewStyle,
 
-  HeaderContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 5
-  } as ViewStyle,
+    BannersAnimatedContainer: {
+      backgroundColor: colors.screenBackgroundColorHigh,
+      width: Device.screenWidth
+    } as ViewStyle,
 
-  ActionsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: -8
-  } as ViewStyle,
+    DropDownContainer: {
+      backgroundColor: colors.inverseWhiteBlackColor,
+      shadowColor: colors.palette.shadowColor,
+      shadowOffset: {
+        width: 0,
+        height: 2
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 4.5
+    } as ViewStyle,
+    Flex: {
+      flex: 1
+    } as ViewStyle,
+    ModalPosition: {
+      top: 60,
+      zIndex: 1000,
+      justifyContent: 'flex-start'
+    } as ViewStyle,
+    ContentContainer: {
+      flex: 1,
+      justifyContent: 'space-between'
+    } as ViewStyle,
 
-  BackButton: {
-    height: 32,
-    width: 32,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ImageStyle,
+    Wrapper: {
+      backgroundColor: colors.palette.blue04,
+      justifyContent: 'flex-end',
+      paddingHorizontal: 10
+    } as ViewStyle,
 
-  TitleText: {
-    fontSize: 16,
-    color: colors.palette.white,
-    paddingLeft: 4,
-    fontFamily: fonts.regular
-  } as TextStyle,
+    IconStyle: {
+      height: 32,
+      width: 32,
+      marginHorizontal: 8,
+      justifyContent: 'center',
+      alignItems: 'center'
+    } as ImageStyle,
 
-  Triangle: {
-    borderWidth: 6,
-    width: 10,
-    marginLeft: 190,
-    borderTopColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent
-  } as ViewStyle,
+    DefaultIconStyle: {
+      backgroundColor: colors.palette.redAE,
+      paddingLeft: 10
+    } as ImageStyle,
 
-  DropDownParentView: {
-    width: 168,
-    alignSelf: 'flex-end',
-    backgroundColor: colors.palette.white,
-    borderRadius: 4,
-    zIndex: 10000
-  } as ViewStyle,
+    TwoIconHeaderContainerStyle: {
+      flexDirection: 'row',
+      width: 60,
+      justifyContent: 'space-evenly'
+    } as ViewStyle,
 
-  DropDownChildView: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    paddingHorizontal: 25,
-    paddingVertical: 12,
-    alignItems: 'center'
-  } as ViewStyle,
+    HeaderContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: 5
+    } as ViewStyle,
 
-  DropDownText: {
-    fontSize: 12,
-    marginLeft: 10,
-    fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor
-  } as TextStyle,
+    ActionsContainer: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: -8
+    } as ViewStyle,
 
-  DropDownIcon: {
-    justifyContent: 'flex-start'
-  },
+    BackButton: {
+      height: 32,
+      width: 32,
+      justifyContent: 'center',
+      alignItems: 'center'
+    } as ImageStyle,
 
-  HeaderTextTriangle: {
-    marginTop: 6,
-    marginLeft: 3,
-    borderWidth: 5,
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent,
-    borderTopColor: colors.palette.white
-  } as TextStyle,
+    TitleText: {
+      fontSize: 16,
+      color: colors.palette.white,
+      paddingLeft: 4,
+      fontFamily: fonts.regular
+    } as TextStyle,
 
-  NavigationTextNormal: {
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    color: colors.palette.white,
-    marginVertical: 20,
-    textAlign: 'center'
-  } as TextStyle,
+    Triangle: {
+      borderWidth: 6,
+      width: 10,
+      marginLeft: 190,
+      borderTopColor: colors.palette.transparent,
+      borderRightColor: colors.palette.transparent,
+      borderBottomColor: colors.palette.white,
+      borderLeftColor: colors.palette.transparent
+    } as ViewStyle,
 
-  NavigationTextHighlighted: {
-    fontFamily: fonts.medium,
-    fontSize: 20,
-    color: colors.palette.white,
-    marginVertical: 20
-  } as TextStyle,
+    DropDownParentView: {
+      width: 168,
+      alignSelf: 'flex-end',
+      backgroundColor: colors.palette.white,
+      borderRadius: 4,
+      zIndex: 10000
+    } as ViewStyle,
 
-  BlurStyle: {
-    position: 'absolute',
-    top: -30,
-    left: -30,
-    bottom: 0,
-    right: 0
-  } as ViewStyle,
+    DropDownChildView: {
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      paddingHorizontal: 25,
+      paddingVertical: 12,
+      alignItems: 'center'
+    } as ViewStyle,
 
-  CrossIconStyle: {
-    bottom: 40,
-    position: 'absolute',
-    alignSelf: 'center'
-  },
+    DropDownText: {
+      fontSize: 12,
+      marginLeft: 10,
+      fontFamily: fonts.regular,
+      color: colors.inverseBlackWhiteColor
+    } as TextStyle,
 
-  FlatListView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 370
-  } as ViewStyle,
+    DropDownIcon: {
+      justifyContent: 'flex-start'
+    },
 
-  FlatListItem: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1
-  } as ViewStyle,
+    HeaderTextTriangle: {
+      marginTop: 6,
+      marginLeft: 3,
+      borderWidth: 5,
+      borderLeftColor: colors.palette.transparent,
+      borderRightColor: colors.palette.transparent,
+      borderBottomColor: colors.palette.transparent,
+      borderTopColor: colors.palette.white
+    } as TextStyle,
 
-  DropDownParentTourneyDetailView: {
-    alignSelf: 'flex-end',
-    backgroundColor: colors.palette.white,
-    borderRadius: 4,
-    justifyContent: 'center',
-    marginTop: 6
-  } as ViewStyle,
+    NavigationTextNormal: {
+      fontFamily: fonts.regular,
+      fontSize: 16,
+      color: colors.palette.white,
+      marginVertical: 20,
+      textAlign: 'center'
+    } as TextStyle,
 
-  TriangleTourneyDetailView: {
-    position: 'absolute',
-    top: -8,
-    right: 8,
-    borderWidth: 8,
-    borderTopColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent
-  } as ViewStyle,
+    NavigationTextHighlighted: {
+      fontFamily: fonts.medium,
+      fontSize: 20,
+      color: colors.palette.white,
+      marginVertical: 20
+    } as TextStyle,
 
-  TourneyDetailText: {
-    color: colors.palette.grey4F,
-    lineHeight: 14,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    marginHorizontal: 10,
-    textAlign: 'center'
-  } as TextStyle,
+    BlurStyle: {
+      position: 'absolute',
+      top: -30,
+      left: -30,
+      bottom: 0,
+      right: 0
+    } as ViewStyle,
 
-  TableRoundButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: 32,
-    width: 24
-  },
+    CrossIconStyle: {
+      bottom: 40,
+      position: 'absolute',
+      alignSelf: 'center'
+    },
 
-  IconWallet: {
-    marginRight: 20,
-    marginLeft: 18
-  },
+    FlatListView: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 370
+    } as ViewStyle,
 
-  IconMore: {
-    marginLeft: 0,
-    marginTop: -2
-  },
+    FlatListItem: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      flex: 1
+    } as ViewStyle,
 
-  DropDownContentContainer: {
-    justifyContent: 'flex-start',
-    paddingVertical: 12
-  } as ViewStyle,
+    DropDownParentTourneyDetailView: {
+      alignSelf: 'flex-end',
+      backgroundColor: colors.palette.white,
+      borderRadius: 4,
+      justifyContent: 'center',
+      marginTop: 6
+    } as ViewStyle,
 
-  DropDownItem: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingVertical: 12
-  } as ViewStyle,
+    TriangleTourneyDetailView: {
+      position: 'absolute',
+      top: -8,
+      right: 8,
+      borderWidth: 8,
+      borderTopColor: colors.palette.transparent,
+      borderRightColor: colors.palette.transparent,
+      borderBottomColor: colors.palette.white,
+      borderLeftColor: colors.palette.transparent
+    } as ViewStyle,
 
-  IconStyleDropDown: {
-    color: colors.inverseBlackWhiteColor
-  },
+    TourneyDetailText: {
+      color: colors.palette.grey4F,
+      lineHeight: 14,
+      fontSize: 12,
+      fontFamily: fonts.regular,
+      marginHorizontal: 10,
+      textAlign: 'center'
+    } as TextStyle,
 
-  HeaderRightComponentContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'center'
-  } as ViewStyle,
+    TableRoundButton: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: 32,
+      width: 24
+    },
 
-  TabImage: {
-    width: 20,
-    height: 20
-  } as ImageStyle,
+    IconWallet: {
+      marginRight: 20,
+      marginLeft: 18
+    },
 
-  TabView: {
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
+    IconMore: {
+      marginLeft: 0,
+      marginTop: -2
+    },
 
-  FinishedTitleStyle: {
-    fontSize: 14
-  } as TextStyle,
+    DropDownContentContainer: {
+      justifyContent: 'flex-start',
+      paddingVertical: 12
+    } as ViewStyle,
 
-  FlashListContainerStyle: {
-    paddingTop: FILTERS_CONTAINER_HEIGHT
-  } as ViewStyle,
+    DropDownItem: {
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      paddingHorizontal: 15,
+      paddingVertical: 12
+    } as ViewStyle,
 
-  ShimmerPlaceholderContainer: {
-    position: 'absolute',
-    backgroundColor: colors.screenBackgroundColorHigh,
-    paddingHorizontal: 20,
-    paddingTop: FILTERS_CONTAINER_HEIGHT
-  } as ViewStyle,
+    IconStyleDropDown: {
+      color: colors.inverseBlackWhiteColor
+    },
 
-  ShimmerPlaceholderContainerSng: {
-    paddingTop: 0
-  } as ViewStyle,
+    HeaderRightComponentContainer: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      alignItems: 'center'
+    } as ViewStyle,
 
-  ShimmerPlaceholder: {
-    width: Device.screenWidth - 40,
-    borderRadius: 16,
-    marginVertical: 8
-  } as ViewStyle,
+    TabImage: {
+      width: 20,
+      height: 20
+    } as ImageStyle,
 
-  ListContainer: {
-    flex: 1,
-    marginTop: 0,
-    paddingTop: FILTERS_CONTAINER_HEIGHT,
-    backgroundColor: colors.screenBackgroundColorHigh
-  } as ViewStyle,
+    TabView: {
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center'
+    } as ViewStyle,
 
-  ContentIcon: {
-    marginLeft: 16
-  },
+    FinishedTitleStyle: {
+      fontSize: 14
+    } as TextStyle,
 
-  ContentValue: {
-    marginLeft: 8,
-    fontSize: 13,
-    fontFamily: fonts.regular,
-    color: colors.tournamentSectionHeaderTextColor
-  } as TextStyle,
+    FlashListContainerStyle: {
+      paddingTop: FILTERS_CONTAINER_HEIGHT
+    } as ViewStyle,
 
-  Content: {
-    flexDirection: 'row',
-    marginTop: 8,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    marginBottom: 8
-  } as ViewStyle,
+    ShimmerPlaceholderContainer: {
+      position: 'absolute',
+      backgroundColor: colors.screenBackgroundColorHigh,
+      paddingHorizontal: 20,
+      paddingTop: FILTERS_CONTAINER_HEIGHT
+    } as ViewStyle,
 
-  FinishedContainer: {
-    borderWidth: 1,
-    borderRadius: 8,
-    borderColor: colors.palette.greyC1C1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'center',
-    height: 40,
-    marginTop: 12,
-    marginBottom: 200,
-    paddingHorizontal: 20
-  } as ViewStyle,
+    ShimmerPlaceholderContainerSng: {
+      paddingTop: 0
+    } as ViewStyle,
 
-  FinishedText: {
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.semibold,
-    fontSize: 12
-  } as TextStyle
-})
+    ShimmerPlaceholder: {
+      width: Device.screenWidth - 40,
+      borderRadius: 16,
+      marginVertical: 8
+    } as ViewStyle,
+
+    ListContainer: {
+      flex: 1,
+      marginTop: 0,
+      paddingTop: FILTERS_CONTAINER_HEIGHT,
+      backgroundColor: colors.screenBackgroundColorHigh
+    } as ViewStyle,
+
+    ContentIcon: {
+      marginLeft: 16
+    },
+
+    ContentValue: {
+      marginLeft: 8,
+      fontSize: 13,
+      fontFamily: fonts.regular,
+      color: colors.tournamentSectionHeaderTextColor
+    } as TextStyle,
+
+    Content: {
+      flexDirection: 'row',
+      marginTop: 8,
+      height: 30,
+      alignItems: 'center',
+      justifyContent: 'flex-start',
+      marginBottom: 8
+    } as ViewStyle,
+
+    FinishedContainer: {
+      borderWidth: 1,
+      borderRadius: 8,
+      borderColor: colors.palette.greyC1C1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      alignSelf: 'center',
+      height: 40,
+      marginTop: 12,
+      marginBottom: 200,
+      paddingHorizontal: 20
+    } as ViewStyle,
+
+    FinishedText: {
+      color: colors.inverseBlackWhiteColor,
+      fontFamily: fonts.semibold,
+      fontSize: 12
+    } as TextStyle
+  })

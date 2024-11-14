@@ -17,12 +17,12 @@ const AnimatedFilterButtonComponent: FunctionComponent<AnimatedFilterButtonProps
 
   const titleColorAnimationConfig = useMemo(() => ({
     inputRange: [0, 1],
-    outputRange: [colors.palette.white86, isDark ? colors.palette.whiteEA : selectedColor || colors.palette.blue0A],
+    outputRange: [colors.palette.white86, isDark ? colors.palette.whiteEA : selectedColor || colors.palette.blue0A]
   }), [isDark])
 
   const borderColorAnimationConfig = useMemo(() => ({
     inputRange: [0, 1],
-    outputRange: [colors.palette.greyCAC, isDark ? colors.palette.whiteEA : selectedColor || colors.palette.blue04],
+    outputRange: [colors.palette.greyCAC, isDark ? colors.palette.whiteEA : selectedColor || colors.palette.blue04]
   }), [isDark])
 
   const titleColor = useMemo(() => isSelected.interpolate(titleColorAnimationConfig), [isDark])
