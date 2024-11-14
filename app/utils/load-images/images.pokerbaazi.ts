@@ -8,7 +8,7 @@ const APP_STATIC_IMAGE_URL = config.STATIC_IMAGE_CONFIG_BASE_URL
 
 export const remoteImages = {
   // App Splash Screen Image
-  image_app_launch_splash: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/splash/splash-image.webp`),
+  image_app_launch_splash: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/splash/splash-mobile.webp`),
 
   image_desk_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-1.webp`),
   image_desk_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-2.webp`),
