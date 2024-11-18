@@ -48,7 +48,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const progress = (playerCount / tourneyMaxPlayers) * 100
+  const progress = ((playerCount || 0) / (tourneyMaxPlayers || 1)) * 100
   const singularCheck = (check: boolean): string => (check ? 's' : '')
 
   const getSpotText = (): string => {
