@@ -31,10 +31,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TournamentImage: {
-    marginTop: 16,
     marginHorizontal: 6,
     width: 54,
-    height: 54
+    height: 54,
+    alignSelf: 'center'
   } as ImageStyle,
 
   CardTopRightContainer: {
