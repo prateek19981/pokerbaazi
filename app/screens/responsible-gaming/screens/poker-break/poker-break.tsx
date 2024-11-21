@@ -11,7 +11,6 @@ import {
   DatePicker,
   Icon,
   LoadProgress,
-  OtpDialogRg,
   ScreenHeader
 } from '@components'
 import { getImage } from '@assets'
@@ -19,6 +18,7 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate, openResponsibleGamingTermsAndConditions, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
+import PokerBreakConfirmModal from '../../components/poker-break-confirm-modal/poker-break-confirm-modal.tsx'
 import { PokerBreakRevertNudge } from '../../components/poker-break-revert-nudge'
 import { makeStyles } from './poker-break.style'
 import RgInfoModal from '../../components/rg-info-modal/rg-info-modal'
@@ -51,7 +51,6 @@ export const PokerBreak = observer(() => {
     updateSelectedOption,
     pokerBreakEndTime,
     updateSelfExclusionDate,
-    postPokerBreakData,
     isLoading,
     updateIsLoading,
     isRevertEnabled,
@@ -84,9 +83,6 @@ export const PokerBreak = observer(() => {
     label && updateSelectedOption({ label, value })
     Device.isAndroid && setShowDatePicker(value === CUSTOM)
   }
-
-  const onSubmitOtp = async (otp: string): Promise<{ errorMessage?: string; error: boolean }> =>
-    await postPokerBreakData(formatDate(selfExclusionDate, DATE_FORMAT.YYYY_MM_DD), otp, isPokerBreak)
 
   useEffect(() => {
     ;(async () => {
@@ -188,7 +184,7 @@ export const PokerBreak = observer(() => {
               <PokerBreakRevertNudge
                 isRevertEnable={isRevertEnable}
                 onRevertPress={() => {
-                  setShowConfirmModal(2)
+                  navigation.navigate('DeclarationBreakRevert')
                 }}
                 expiringOn={pokerBreakEndTime}
                 timerEndHandler={() => {
@@ -229,24 +225,7 @@ export const PokerBreak = observer(() => {
           text={selectedOption.label}
         />
       </>
-      {showConfirmModal != 0 && <OtpDialogRg
-        screenId='rg-poker-break'
-        title={showConfirmModal === 2 ? 'Want to revert Poker Break?' : 'Want to enable Poker Break?'}
-        isVisible={showConfirmModal != 0}
-        onModalHide={() => setShowConfirmModal(0)}
-        placeHolders={{
-          heading: showConfirmModal === 2  ? 'Poker Break Removed Successfully' : 'Your Poker Break has been set successfully!',
-          subHeading: ''
-        }}
-        submitOtp={onSubmitOtp}
-        limitChangesComponent={
-          <CustomText style={styles.DialogText}>
-            {isPokerBreak
-              ? 'I hereby agree to play responsibly, use the responsible gaming features and acknowledge the financial risks involved in poker. To proceed confirm via OTP.'
-              : 'By enabling Poker Break, you’ll self-exclude yourself from gameplay on all PokerBaazi platforms for your selected duration. To proceed confirm via OTP.'}
-          </CustomText>
-        }
-      />}
+      <PokerBreakConfirmModal setShowConfirmModal={setShowConfirmModal} showConfirmModal={showConfirmModal}  />
       <RgInfoModal
         headerImage={getImage('poker_break_info_icon')}
         title="Poker Break"

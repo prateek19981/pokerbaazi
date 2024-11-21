@@ -92,8 +92,8 @@ export const RgGameLimit: FunctionComponent<RgGameLimitProps> = (props) => {
     <CustomView style={styles.Container}>
       <CustomView style={styles.CardView}>
         <CustomText style={styles.Heading}>{'Select Stake'}</CustomText>
-        <TouchableWithoutFeedback onPress={() => items.length && !isUserInCooldown && setShow(true)}>
-          <CustomView style={[styles.PickerView, isUserInCooldown && styles.CooldownPickerView]}>
+        <TouchableWithoutFeedback onPress={() => items.length && setShow(true)}>
+          <CustomView style={styles.PickerView}>
             <CustomText style={styles.InputAndroidPicker}>{selectedOption.label || DEFAULT_OPTION.label}</CustomText>
             <Icon name={'table-arrow-down'} size={12} color={colors.palette.grey646} />
           </CustomView>

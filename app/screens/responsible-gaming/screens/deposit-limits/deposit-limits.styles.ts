@@ -1,8 +1,8 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { fonts } from '@theme'
+import { Colors, fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: any) =>
+export const makeStyles = (colors: Colors): ReturnType<typeof StyleSheet.create> =>
   StyleSheet.create({
     Flex: {
       flex: 1,
@@ -110,6 +110,10 @@ export const makeStyles = (colors: any) =>
       backgroundColor: colors.palette.white48,
       padding: 16,
       justifyContent: 'flex-end'
+    },
+
+    CooldownDisabledView: {
+      top: null
     },
 
     CooldownRow: {

@@ -42,7 +42,7 @@ export const BaaziCare: React.FC = () => {
         <ScreenHeader onBackButtonPress={onBackButtonPress} />
         <CustomImageBackground source={getImage('baazi_care_gradient')} style={styles.HeaderContainer} resizeMode={'stretch'}>
           <CustomText style={styles.Heading}>{'Baazi Care'}</CustomText>
-          <CustomText style={styles.Description}>{'Get expert help to regain balance and rebuild\nhealthy gaming habits.'}</CustomText>
+          <CustomText style={styles.Description}>{'Get expert help to regain emotional balance\nand rebuild healthy gaming habits.'}</CustomText>
         </CustomImageBackground>
         <CustomView style={[styles.MainContainer, styles.flex]}>
           <CustomScrollView showsVerticalScrollIndicator={false} bounces={false} overScrollMode="never">

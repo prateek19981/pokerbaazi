@@ -4,8 +4,8 @@ export const rgConfig = {
   depositLimitMin: 50,
   baaziCareBannerData: {
     isVisible: true,
-    title: 'Need help in Limits?',
-    subTitle: 'We are here to assist you!'
+    title: 'Get Expert Help!',
+    subTitle: 'Talk to our Baazi Care Counsellors.'
   },
   learnPokerBannerData: {
     isVisible: true,

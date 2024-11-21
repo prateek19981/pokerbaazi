@@ -24,7 +24,7 @@ export const SupportBanner: React.FC<ISupportBanner> = (props: ISupportBanner) =
           <CustomText style={styles.PrimaryText}>{title}</CustomText>
           <CustomText style={styles.SecondaryText}>{subTitle}</CustomText>
         </CustomView>
-        <CustomButton title={'Get Help'} containerStyle={styles.ButtonContainer} titleStyle={styles.ButtonTitle} onPress={handlePress} />
+        <CustomButton title={'Connect Now'} containerStyle={styles.ButtonContainer} titleStyle={styles.ButtonTitle} onPress={handlePress} />
       </CustomView>
       <CustomImage source={getImage('baazi_care_logo')} style={styles.Image} resizeMode={'stretch'} />
     </CustomImageBackground>

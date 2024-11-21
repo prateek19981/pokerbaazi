@@ -378,6 +378,7 @@ export const LobbyStackNavigator = !Device.isFull
           />
           <LobbyStack.Screen name="BaaziCare" getComponent={() => Screens.BaaziCare} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DeclarationForm" getComponent={() => Screens.DeclarationFormNew} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DeclarationBreakRevert" getComponent={() => Screens.DeclarationBreakRevert} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DeleteAccount" component={Screens.DeleteAccount} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name="RgGameLimits" getComponent={() => Screens.RgGameLimits} options={styles.mainScreenConfig} />
           <LobbyStack.Screen

@@ -12,7 +12,7 @@ import {
   LoadProgress,
   ScreenHeader
 } from '@components'
-import { MIN_PER_DAY_AMOUNT, PLAYER_CATEGORY, PLAYER_CATEGORY_MAP, RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
+import { MIN_PER_DAY_AMOUNT, PLAYER_CATEGORY, PLAYER_CATEGORY_MAP, RESPONSIBLE_GAMING_URL_CONSTANTS, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -105,10 +105,16 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
 
   const onClickSubmit = (): void => {
     if (isDeclarationRequired) {
-      trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_DECLARATION_SUBMITED, store.AuthStore, {value: inputAmount, prev_value: limitPerDay.depositLimitAmount})
+      trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_DECLARATION_SUBMITED, store.AuthStore, {
+        value: inputAmount,
+        prev_value: limitPerDay.depositLimitAmount
+      })
       navigation.navigate('DeclarationForm')
     } else {
-      trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_PROCEED_CLICKED, store.AuthStore, {value: inputAmount, prev_value: limitPerDay.depositLimitAmount})
+      trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_PROCEED_CLICKED, store.AuthStore, {
+        value: inputAmount,
+        prev_value: limitPerDay.depositLimitAmount
+      })
       setShowConfirmModal(true)
     }
   }
@@ -117,6 +123,13 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
     const transformedString = text.split(',').join('')
     const strToNum = parseInt(transformedString)
     const num = isNaN(strToNum) ? 0 : strToNum
+    if (isUserInCooldown && num > amountPerDay) {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'responsibleGaming.increaseLimitOnCooldown'
+      })
+      return
+    }
     if (num <= dailyLimitMaxValue) {
       if (num > 0) {
         updateInputAmount(num)
@@ -127,16 +140,28 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
     }
   }
 
-  const handleSlider = useCallback((value) => {
-    const isMinAndMaxSame = MIN_PER_DAY_AMOUNT === dailyLimitMaxValue
-    if (isMinAndMaxSame) return
-    const calculatedValue = isKycDone ? Math.round(value / 1000) * 1000 : value
-    if (calculatedValue > 0) {
-      updateInputAmount(calculatedValue)
-    } else {
-      updateInputAmount(MIN_PER_DAY_AMOUNT)
-    }
-  }, [dailyLimitMaxValue, isKycDone])
+  const handleSlider = useCallback(
+    (value) => {
+      if (isUserInCooldown && value > amountPerDay) {
+        store.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'responsibleGaming.increaseLimitOnCooldown'
+        })
+        updateInputAmount(amountPerDay)
+        sliderRef.current && sliderRef.current.setValue(amountPerDay)
+        return
+      }
+      const isMinAndMaxSame = MIN_PER_DAY_AMOUNT === dailyLimitMaxValue
+      if (isMinAndMaxSame) return
+      const calculatedValue = isKycDone ? Math.round(value / 1000) * 1000 : value
+      if (calculatedValue > 0) {
+        updateInputAmount(calculatedValue)
+      } else {
+        updateInputAmount(MIN_PER_DAY_AMOUNT)
+      }
+    },
+    [dailyLimitMaxValue, isKycDone]
+  )
 
   const onClickReset = (): void => {
     updateInputAmount(amountPerDay)
@@ -192,159 +217,165 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
           </CustomTouchableOpacity>
         }
       />
-      {isLoading
-        ? (
-          <LoadProgress visible />
-        )
-        : (
-          <>
-            <CustomScrollView>
-              <CustomShadowedView style={styles.CommonCardView}>
-                <CustomText style={styles.CardTitle}>Set Daily Deposit Limits</CustomText>
-                <CustomView style={styles.LimitPerDayView}>
-                  <CustomText style={styles.LimitPerDay}>{`${limitPerDay.numberOfTransactions} per Day`}</CustomText>
-                  <CustomTouchableOpacity
-                    onPress={() => {
-                      trackEventCleverTap(TRACK_EVENTS.RG_DAILY_DEPOSIT_LIMIT_INFO_CLICKED, store.AuthStore)
-                      setIsPerTxnModalVisible(true)
-                    }}
-                    hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-                  >
-                    <CustomImage style={styles.DayLimitInfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
-                  </CustomTouchableOpacity>
-                </CustomView>
-                <CustomTouchableOpacity style={styles.InputContainer} onPress={onEditIconPress}>
-                  <PaymentTextInput
-                    inputRef={inputRef}
-                    onChangeText={updateDepositAmount}
-                    maxLength={inputAmountMaxLength}
-                    onSubmitEditing={() => {
-                      Keyboard.dismiss()
-                    }}
-                    value={inputAmount ? formatNumber(inputAmount) : ''}
-                    containerStyle={styles.WithdrawInput}
-                    style={styles.InputStyle}
-                    isUnderline={false}
-                    placeholderTextColor={colors.palette.grey909}
-                    isAnimationRequired={false}
-                    keyboardType="number-pad"
-                    leftIcon={
-                      <CustomView style={styles.InputIconView}>
-                        <CustomText style={styles.InputRupeeIconStyle}>{'₹'}</CustomText>
-                      </CustomView>
-                    }
-                    rightIcon={
-                      <CustomView style={styles.InputIconView}>
-                        <CustomImage style={styles.EditIcon} source={getImage('rg_edit_icon')} />
-                      </CustomView>
-                    }
-                    contextMenuHidden={true}
-                    returnKeyType={'done'}
-                    onFocus={() => trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_EDIT_CLICKED, store.AuthStore, { value: inputAmount, medium: 'Pencil' })}
-                  />
+      {isLoading ? (
+        <LoadProgress visible />
+      ) : (
+        <>
+          <CustomScrollView>
+            <CustomShadowedView style={styles.CommonCardView}>
+              <CustomText style={styles.CardTitle}>Set Daily Deposit Limits</CustomText>
+              <CustomView style={styles.LimitPerDayView}>
+                <CustomText style={styles.LimitPerDay}>{`${limitPerDay.numberOfTransactions} per Day`}</CustomText>
+                <CustomTouchableOpacity
+                  onPress={() => {
+                    trackEventCleverTap(TRACK_EVENTS.RG_DAILY_DEPOSIT_LIMIT_INFO_CLICKED, store.AuthStore)
+                    setIsPerTxnModalVisible(true)
+                  }}
+                  hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+                >
+                  <CustomImage style={styles.DayLimitInfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
                 </CustomTouchableOpacity>
-                <CustomText style={styles.CurrentLimit}>Your Current Limit</CustomText>
+              </CustomView>
+              <CustomTouchableOpacity style={styles.InputContainer} onPress={onEditIconPress}>
+                <PaymentTextInput
+                  inputRef={inputRef}
+                  onChangeText={updateDepositAmount}
+                  maxLength={inputAmountMaxLength}
+                  onSubmitEditing={() => {
+                    Keyboard.dismiss()
+                  }}
+                  value={inputAmount ? formatNumber(inputAmount) : ''}
+                  containerStyle={styles.WithdrawInput}
+                  style={styles.InputStyle}
+                  isUnderline={false}
+                  placeholderTextColor={colors.palette.grey909}
+                  isAnimationRequired={false}
+                  keyboardType="number-pad"
+                  leftIcon={
+                    <CustomView style={styles.InputIconView}>
+                      <CustomText style={styles.InputRupeeIconStyle}>{'₹'}</CustomText>
+                    </CustomView>
+                  }
+                  rightIcon={
+                    <CustomView style={styles.InputIconView}>
+                      <CustomImage style={styles.EditIcon} source={getImage('rg_edit_icon')} />
+                    </CustomView>
+                  }
+                  contextMenuHidden={true}
+                  returnKeyType={'done'}
+                  onFocus={() =>
+                    trackEventCleverTap(TRACK_EVENTS.RG_DEPOSIT_LIMIT_EDIT_CLICKED, store.AuthStore, {
+                      value: inputAmount,
+                      medium: 'Pencil'
+                    })
+                  }
+                />
+              </CustomTouchableOpacity>
+              <CustomText style={styles.CurrentLimit}>Your Current Limit</CustomText>
 
-                <LimitSlider handleSlider={handleSlider} ref={sliderRef} maxValue={dailyLimitMaxValue} />
-                {!isKycDone && <KycLimitTile navigateToKyc={navigateToKyc} />}
-                {(isUserInCooldown || isDeclarationRequestPending) && (
-                  <>
-                    <CustomView style={styles.DisabledViewHeight} />
-                    <CustomView style={styles.DisabledView}>
-                      <CustomView style={styles.CooldownRow}>
-                        <CustomText style={styles.CooldownText}>
-                          {isDeclarationRequestPending ? 'Wait for new approval limit' : 'Cooldown Period'}
-                        </CustomText>
-                        <CustomTouchableOpacity onPress={onClickCooldownInfo}>
-                          <CustomImage style={styles.CooldownIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
-                        </CustomTouchableOpacity>
-                        <CustomView style={styles.TimerView}>
-                          <RgTimer cooldownDate={cooldownDate} timerEndHandler={handleTimerEnd} screenId="DepositLimit" />
-                        </CustomView>
+              <LimitSlider handleSlider={handleSlider} ref={sliderRef} maxValue={dailyLimitMaxValue} />
+              {!isKycDone && <KycLimitTile navigateToKyc={navigateToKyc} />}
+              {(isUserInCooldown || isDeclarationRequestPending) && (
+                <>
+                  <CustomView style={styles.DisabledViewHeight} />
+                  <CustomView style={[styles.DisabledView, isUserInCooldown && styles.CooldownDisabledView]}>
+                    <CustomView style={styles.CooldownRow}>
+                      <CustomText style={styles.CooldownText}>
+                        {isDeclarationRequestPending ? 'Wait for new approval limit' : 'Cooldown Period'}
+                      </CustomText>
+                      <CustomTouchableOpacity onPress={onClickCooldownInfo}>
+                        <CustomImage style={styles.CooldownIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
+                      </CustomTouchableOpacity>
+                      <CustomView style={styles.TimerView}>
+                        <RgTimer cooldownDate={cooldownDate} timerEndHandler={handleTimerEnd} screenId="DepositLimit" />
                       </CustomView>
                     </CustomView>
-                  </>
-                )}
-              </CustomShadowedView>
-
-              <CustomShadowedView style={[styles.CommonCardView, styles.PaddingZero]}>
-                <LimitBreakup perDayLimit={inputAmount} limitPerDay={limitPerDay} limitPerWeek={limitPerWeek} limitPerMonth={limitPerMonth} isKycDone={isKycDone} preKycLimitMax={rgConfig[PLAYER_CATEGORY_MAP[PLAYER_CATEGORY.preKyc]]?.depositLimitMax} />
-              </CustomShadowedView>
-
-              <CustomView style={styles.InfoRow}>
-                <CustomImage style={styles.DayLimitInfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
-                <CustomText style={[styles.LimitText, styles.InfoRowText]}>
-                  Weekly and Monthly Limits are set automatically according to your Daily Limits
-                </CustomText>
-              </CustomView>
-            </CustomScrollView>
-            <CustomView style={[styles.BottomAction, isDeclarationRequired && styles.cardWithBorderRadius]}>
-              {isDeclarationRequired && (
-                <CustomView style={styles.DeclarationView}>
-                  <CustomImage style={styles.DeclarationIcon} source={getImage('edit_hand_icon')} />
-                  <CustomText style={styles.DeclarationText}>Fill Declaration to increase your Deposit limit</CustomText>
-                </CustomView>
+                  </CustomView>
+                </>
               )}
-              <CustomView style={styles.ActionRow}>
-                <CustomButton
-                  title="Reset"
-                  type="solid"
-                  disabled={!isAmountChangedValid}
-                  style={[styles.ButtonStyle, styles.ResetStyle]}
-                  titleStyle={styles.ResetTextStyle}
-                  loaderColor={colors.palette.white}
-                  disabledContainerStyle={styles.DisabledResetButtonStyle}
-                  disabledTitleStyle={styles.DisabledResetButtonTextStyle}
-                  onPress={onClickReset}
-                />
+            </CustomShadowedView>
 
-                <CustomButton
-                  title={isDeclarationRequired ? 'Fill Declaration' : 'Proceed'}
-                  type="solid"
-                  disabled={!isAmountChangedValid}
-                  style={[styles.ButtonStyle, styles.ProceedStyle]}
-                  titleStyle={styles.ProceedTextStyle}
-                  disabledContainerStyle={styles.DisabledButtonStyle}
-                  disabledTitleStyle={styles.DisabledButtonTextStyle}
-                  loaderColor={colors.palette.white}
-                  onPress={onClickSubmit}
-                />
-              </CustomView>
+            <CustomShadowedView style={[styles.CommonCardView, styles.PaddingZero]}>
+              <LimitBreakup
+                perDayLimit={inputAmount}
+                limitPerDay={limitPerDay}
+                limitPerWeek={limitPerWeek}
+                limitPerMonth={limitPerMonth}
+                isKycDone={isKycDone}
+                preKycLimitMax={rgConfig[PLAYER_CATEGORY_MAP[PLAYER_CATEGORY.preKyc]]?.depositLimitMax}
+              />
+            </CustomShadowedView>
 
-              <CustomText style={styles.AcknowledgeText}>
-                I acknowledge that I am 18 years of age or older and agree to adhere to
-                <CustomText
-                  style={[styles.AcknowledgeText, styles.TermText]}
-                  onPress={openTermsAndConditions}
-                  suppressHighlighting={true}
-                >
-                  {' PokerBaazi\'s terms and conditions'}
-                </CustomText>{' '}
-                for responsible gaming
+            <CustomView style={styles.InfoRow}>
+              <CustomImage style={styles.DayLimitInfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
+              <CustomText style={[styles.LimitText, styles.InfoRowText]}>
+                Weekly and Monthly Limits are set automatically according to your Daily Limits
               </CustomText>
             </CustomView>
-            <RgInfoModal
-              headerImage={getImage('deposit_limit_info_icon')}
-              title="Deposit Limits"
-              subTitle="This is the total sum that you can deposit daily in your wallet."
-              isVisible={isInfoModalVisible}
-              onModalHide={() => setIsInfoModalVisible(false)}
-            />
-            <DepositCountModal
-              isVisible={isPerTxnModalVisible}
-              onModalHide={() => setIsPerTxnModalVisible(false)}
-              dalyTxnNumber={limitPerDay.numberOfTransactions}
-            />
-            <CooldownModal
-              isVisible={isCooldownModalVisible}
-              onModalHide={() => setIsCooldownModalVisible(false)}
-              cooldownDate={cooldownDate}
-              timerEndHandler={handleTimerEnd}
-            />
-            <LimitApprovalModal isVisible={isApproveLimitVisible} onModalHide={() => setIsApproveLimitVisible(false)} />
-            <DepositLimitConfirmModal showConfirmModal={showConfirmModal} setShowConfirmModal={setShowConfirmModal} isLimitAutoApproved />
-          </>
-        )}
+          </CustomScrollView>
+          <CustomView style={[styles.BottomAction, isDeclarationRequired && styles.cardWithBorderRadius]}>
+            {isDeclarationRequired && (
+              <CustomView style={styles.DeclarationView}>
+                <CustomImage style={styles.DeclarationIcon} source={getImage('edit_hand_icon')} />
+                <CustomText style={styles.DeclarationText}>Fill Declaration to increase your Deposit limit</CustomText>
+              </CustomView>
+            )}
+            <CustomView style={styles.ActionRow}>
+              <CustomButton
+                title="Reset"
+                type="solid"
+                disabled={!isAmountChangedValid}
+                style={[styles.ButtonStyle, styles.ResetStyle]}
+                titleStyle={styles.ResetTextStyle}
+                loaderColor={colors.palette.white}
+                disabledContainerStyle={styles.DisabledResetButtonStyle}
+                disabledTitleStyle={styles.DisabledResetButtonTextStyle}
+                onPress={onClickReset}
+              />
+
+              <CustomButton
+                title={isDeclarationRequired ? 'Fill Declaration' : 'Proceed'}
+                type="solid"
+                disabled={!isAmountChangedValid}
+                style={[styles.ButtonStyle, styles.ProceedStyle]}
+                titleStyle={styles.ProceedTextStyle}
+                disabledContainerStyle={styles.DisabledButtonStyle}
+                disabledTitleStyle={styles.DisabledButtonTextStyle}
+                loaderColor={colors.palette.white}
+                onPress={onClickSubmit}
+              />
+            </CustomView>
+
+            <CustomText style={styles.AcknowledgeText}>
+              I acknowledge that I am 18 years of age or older and agree to adhere to
+              <CustomText style={[styles.AcknowledgeText, styles.TermText]} onPress={openTermsAndConditions} suppressHighlighting={true}>
+                {' PokerBaazi\'s terms and conditions'}
+              </CustomText>{' '}
+              for responsible gaming
+            </CustomText>
+          </CustomView>
+          <RgInfoModal
+            headerImage={getImage('deposit_limit_info_icon')}
+            title="Deposit Limits"
+            subTitle="This is the total sum that you can deposit daily in your wallet."
+            isVisible={isInfoModalVisible}
+            onModalHide={() => setIsInfoModalVisible(false)}
+          />
+          <DepositCountModal
+            isVisible={isPerTxnModalVisible}
+            onModalHide={() => setIsPerTxnModalVisible(false)}
+            dalyTxnNumber={limitPerDay.numberOfTransactions}
+          />
+          <CooldownModal
+            isVisible={isCooldownModalVisible}
+            onModalHide={() => setIsCooldownModalVisible(false)}
+            cooldownDate={cooldownDate}
+            timerEndHandler={handleTimerEnd}
+          />
+          <LimitApprovalModal isVisible={isApproveLimitVisible} onModalHide={() => setIsApproveLimitVisible(false)} />
+          <DepositLimitConfirmModal showConfirmModal={showConfirmModal} setShowConfirmModal={setShowConfirmModal} isLimitAutoApproved />
+        </>
+      )}
     </View>
   )
 })
