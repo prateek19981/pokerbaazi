@@ -42,7 +42,6 @@ const TableHeader = (): JSX.Element => {
 }
 
 export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalProps> = (props) => {
-
   const currentLevel = props.route?.params?.currentLevel || ''
   const rebuyEndLevel = props.route?.params?.rebuyEndLevel || 0
   const stakeDetails: IBlindStructure[] = (props.route?.params?.stakeDetails || [] as IBlindStructure[]) || [] as IBlindStructure[]
@@ -54,49 +53,42 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const styles = makeStyles(colors, isDark)
   const scrollRef = useRef<FlashList<IBlindStructure>>(null)
 
-  const renderItem = useCallback(({ item, index }) => {
-    const isRebuyLevel = rebuyEndLevel > 0 && Number(item.level) === rebuyEndLevel
-    const isCurrentLevel = currentLevelDetailsIndex === index
-    return (
-      <CustomLinearGradient
-        colors={isCurrentLevel ? CURRENT_LEVEL_COLORS : isRebuyLevel ? REBUY_LEVEL_COLORS : LEVEL_COLORS}
-        style={styles.TableItemContainer}
-        angle={90}
-        useAngle={true}
-      >
-        <View style={[styles.Column, styles.ColumnLevel]}>
-          <CustomFastText style={styles.Paragraph}> {item.level}</CustomFastText>
-        </View>
-        <View style={[styles.Column, styles.ColumnBlinds]}>
-          <CustomFastText style={styles.Paragraph}>
-            {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
-          </CustomFastText>
-          {isRebuyLevel
-            ? (
-              <CustomFastText style={styles.SpecialLevelText}>
-                {'(Final level for re-buys)'}
-              </CustomFastText>
-            )
-            : null
-          }
-        </View>
-        <View style={[styles.Column, styles.ColumnAnte]}>
-          <CustomFastText style={styles.Paragraph}>
-            {' '}
-            {convertNumberToCommasKLC(item.ante, true, false, true)}
-          </CustomFastText>
-        </View>
-        <View style={[styles.Column, styles.ColumnBlindsUp]}>
-          <CustomFastText style={styles.Paragraph}>
-            {' '}
-            {item.levelPeriod}m
-          </CustomFastText>
-        </View>
-        {isCurrentLevel || isRebuyLevel ? <View style={[styles.TableItemCurrentArrow, (isRebuyLevel && !isCurrentLevel) ? styles.TableItemCurrentArrowRebuy : {}]} /> : null}
-        <View style={styles.ItemSeparator} />
-      </CustomLinearGradient>
-    )
-  }, [rebuyEndLevel, currentLevelDetailsIndex])
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      const isRebuyLevel = rebuyEndLevel > 0 && Number(item.level) === rebuyEndLevel
+      const isCurrentLevel = currentLevelDetailsIndex === index
+      return (
+        <CustomLinearGradient
+          colors={isCurrentLevel ? CURRENT_LEVEL_COLORS : isRebuyLevel ? REBUY_LEVEL_COLORS : LEVEL_COLORS}
+          style={styles.TableItemContainer}
+          angle={90}
+          useAngle={true}
+        >
+          <View style={[styles.Column, styles.ColumnLevel]}>
+            <CustomFastText style={styles.Paragraph}> {item.level}</CustomFastText>
+          </View>
+          <View style={[styles.Column, styles.ColumnBlinds]}>
+            <CustomFastText style={styles.Paragraph}>
+              {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
+            </CustomFastText>
+            {isRebuyLevel ? <CustomFastText style={styles.SpecialLevelText}>{'(Final level for re-buys)'}</CustomFastText> : null}
+          </View>
+          <View style={[styles.Column, styles.ColumnAnte]}>
+            <CustomFastText style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</CustomFastText>
+          </View>
+          <View style={[styles.Column, styles.ColumnBlindsUp]}>
+            <CustomFastText style={styles.Paragraph}> {item.levelPeriod}m</CustomFastText>
+          </View>
+          {isCurrentLevel || isRebuyLevel
+            ?
+            <View style={[styles.TableItemCurrentArrow, isRebuyLevel && !isCurrentLevel ? styles.TableItemCurrentArrowRebuy : {}]} />
+            : null}
+          <View style={styles.ItemSeparator} />
+        </CustomLinearGradient>
+      )
+    },
+    [rebuyEndLevel, currentLevelDetailsIndex]
+  )
 
   const scrollList = useCallback(() => {
     if (currentLevelDetailsIndex > 2 && scrollRef.current) {
@@ -104,8 +96,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     }
   }, [currentLevelDetailsIndex])
 
-  const keyExtractor = (item: IBlindStructure): string =>
-    `blind-level-${item.level}-${item.bigBlind}`
+  const keyExtractor = (item: IBlindStructure): string => `blind-level-${item.level}-${item.bigBlind}`
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? [] : []}>

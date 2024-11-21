@@ -5,7 +5,20 @@ import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, FilterButtonsNew, FilterSearchInput, GenericErrorLottie, HeaderAddCashButton, Icon, IconHeader, ScreenHeader, Tooltip, TourneyList } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
+  FilterSearchInput,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  Icon,
+  IconHeader,
+  ScreenHeader,
+  Tooltip,
+  TourneyList
+} from '@components'
 import { images, PACK_VERSION, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_TYPE, TOURNEY_FILTERS } from '@constants'
 import { config } from '@config'
@@ -74,8 +87,8 @@ const dropDownData = [
 ]
 
 const TournamentTabIcon = ({ imageUri }): JSX.Element => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   return (
     <View style={styles.TabView}>
@@ -106,7 +119,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
   const [isLoading, setIsLoading] = useState(true)
 
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(colors)
 
   const positionY = useSharedValue<number>(0)
 
@@ -247,20 +260,23 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
     </View>
   )
 
-  const AnimatedFilters = useMemo(() => (
-    <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
-      <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
-        <FilterButtonsNew
-          filterDetails={store.HomeTourneysListStore.filterDetails}
-          onViewAllFiltersPress={onViewAllFiltersPress}
-          filters={TOURNEY_FILTERS}
-          eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
-          lobbyType={LOBBY_TYPE.TOURNEY}
-        />
-        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate('tourney.searchInputPlaceholder')} />
-      </Reanimated.View>
-    </View>
-  ), [isDark, isFocused])
+  const AnimatedFilters = useMemo(
+    () => (
+      <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
+        <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
+          <FilterButtonsNew
+            filterDetails={store.HomeTourneysListStore.filterDetails}
+            onViewAllFiltersPress={onViewAllFiltersPress}
+            filters={TOURNEY_FILTERS}
+            eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
+            lobbyType={LOBBY_TYPE.TOURNEY}
+          />
+          <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate('tourney.searchInputPlaceholder')} />
+        </Reanimated.View>
+      </View>
+    ),
+    [isDark, isFocused]
+  )
 
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {
@@ -295,16 +311,15 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
           renderScreen={(_props, tab) => (
             <>
               {isFailed
-                ? (
-                  <GenericErrorLottie
-                    detail={translate('emptyStateMessages.noInternetAvailable')}
-                    actionText={translate('emptyStateMessages.actionTextTryAgain')}
-                    lottieSource={images.image_no_internet}
-                    isLottie={false}
-                    isImage={true}
-                    onPress={() => tourneyRef.current?.fetchTourneyList(false)}
-                  />
-                )
+                ?
+                <GenericErrorLottie
+                  detail={translate('emptyStateMessages.noInternetAvailable')}
+                  actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                  lottieSource={images.image_no_internet}
+                  isLottie={false}
+                  isImage={true}
+                  onPress={() => tourneyRef.current?.fetchTourneyList(false)}
+                />
                 : (
                   <TourneyList
                     onScrollListener={onScrollListener}

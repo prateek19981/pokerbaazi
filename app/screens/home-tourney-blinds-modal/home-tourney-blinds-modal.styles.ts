@@ -1,6 +1,6 @@
-import { colors as defaultColors, fonts } from '@theme'
+import { createStyleSheet, colors as defaultColors, fonts } from '@theme'
 import { Device } from '@utils'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { TextStyle, ViewStyle } from 'react-native'
 
 export const CURRENT_LEVEL_COLORS = [defaultColors.palette.blueDCF, defaultColors.palette.blue7C]
 export const REBUY_LEVEL_COLORS = [defaultColors.palette.yellowED, defaultColors.palette.yellow72]
@@ -8,7 +8,7 @@ export const LEVEL_COLORS = [defaultColors.palette.transparent, defaultColors.pa
 export const ITEM_HEIGHT = 50
 const ARROW_WIDTH = 10
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
@@ -107,7 +107,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TableItemCurrentArrow: {
     position: 'absolute',
-    top: (ITEM_HEIGHT - (ARROW_WIDTH * 1.5)) / 2,
+    top: (ITEM_HEIGHT - ARROW_WIDTH * 1.5) / 2,
     left: -ARROW_WIDTH / 2,
     width: 0,
     height: 0,
@@ -177,4 +177,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   H55: {
     height: 55
   }
-})
+}))

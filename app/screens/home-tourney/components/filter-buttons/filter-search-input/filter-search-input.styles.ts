@@ -1,9 +1,8 @@
-import { Insets, StyleSheet, ViewStyle } from 'react-native'
-import { Colors, fonts } from '@theme'
+import { Insets, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
-export const makeStyles = (colors: Colors, isDark: boolean): ReturnType<typeof StyleSheet.create> => StyleSheet.create({
-
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   SearchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -59,5 +58,4 @@ export const makeStyles = (colors: Colors, isDark: boolean): ReturnType<typeof S
   FilterOverlayIcon: {
     marginRight: 6
   }
-
-})
+}))

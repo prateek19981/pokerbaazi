@@ -65,8 +65,10 @@ const CustomTypes = {
   SnackbarOptions: 'readonly',
 
   /* clevertap types */
-  CTUserSegment: 'readonly'
+  CTUserSegment: 'readonly',
 
+  // styles types
+  ColorsType: 'readonly'
 }
 
 const GlobalTypes = {
