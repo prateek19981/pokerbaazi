@@ -33,7 +33,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isInstantWithdrawLimitUnavailable,
     taxes,
     withdrawalCountLimits,
-    isInstantUsed
+    isInstantUsed,
+    isInstantWithdrawDisabled
   } = props
 
   const instantLimits = withdrawalCountLimits?.instant
@@ -61,7 +62,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     normalFreeMonthlyWithdrawCount,
     normalFreeMonthlyWithdrawConsumedCount,
     isStandardWithdrawalChargable,
-    isInstantUsed
+    isInstantUsed,
+    isInstantWithdrawDisabled
   }
   const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
   const getInstantWithdrawDetails = () => {
@@ -93,7 +95,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
 
   const isStandardWithdrawDisable = () => withdrawalCountLimits && standardLimits?.least_available?.available < 1
 
-  const isInstantWithdrawDisable = () => isInstantWithdrawLimitExhausted || instantLimits?.least_available?.available < 1
+  const isInstantWithdrawDisable = () => isInstantWithdrawLimitExhausted || instantLimits?.least_available?.available < 1 || isInstantWithdrawDisabled
 
   const onProceed = () => {
     onConfirm(mode === WithdrawalType.INSTANT, isTaxesBreakupExpanded.current)

@@ -62,6 +62,7 @@ const withdrawActions = (self) => ({
     self.normalFreeMonthlyWithdrawCount = data.normal_free_monthly_withdraw_count
     self.normalFreeMonthlyWithdrawConsumedCount = data.normal_free_monthly_withdraw_consumed_count
     self.isCohortUser = data.cohort_user
+    self.isInstantWithdrawDisabled = data.is_instant_withdraw_disabled
   },
 
   resetWithdrawLimitsViewCount: flow(function *() {
@@ -333,7 +334,8 @@ export const WithdrawModel = types
     normalFreeMonthlyWithdrawConsumedCount: 0,
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
-    isCohortUser: false
+    isCohortUser: false,
+    isInstantWithdrawDisabled: false
   }))
   .props({
     withdrawLimitsNoteDisplayedCount: 0

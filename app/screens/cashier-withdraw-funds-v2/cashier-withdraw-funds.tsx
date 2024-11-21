@@ -55,7 +55,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     upiTransactionAmountLimit,
     withdrawalCountLimits,
     withdrawLimitsNoteDisplayedCount,
-    isStandardWithdrawalChargable
+    isStandardWithdrawalChargable,
+    isInstantWithdrawDisabled
   } = store.WithDrawStore
   const { account: bankDetails } = store.UserStore
 
@@ -299,6 +300,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     instantAvailableCount: instantWithdrawalAvailableCount,
     isInstantWithdrawLimitExhausted: isInstantWithdrawLimitExhausted(Number(withdrawalAmount)),
     isInstantWithdrawLimitUnavailable: userFlag === 3,
+    isInstantWithdrawDisabled,
     isInstantUsed: isInstantUsed(Number(withdrawalAmount)),
     taxes: fixedToDecimal(tds, 2, true, true),
     taxBreakup: [
