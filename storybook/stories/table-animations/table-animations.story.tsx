@@ -3,8 +3,8 @@ import { ScrollView, View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
 import { CustomButton, CustomImage, CustomImageBackground } from '@components'
-import { AudioPlayer, SoundType } from '@utils'
-import { DeckType, AllCards } from '@assets'
+import { AudioPlayer, delay, SoundType } from '@utils'
+import { DeckType, AllCards, CardType } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 import { SeatType } from '../../../app/screens/poker-tables/poker-table-view/blocks/block-player/seat-buttons/seat-buttons.assets.ts'
 
@@ -41,7 +41,6 @@ import {
   BlockWinners,
   BlockWinnersRef
 } from '../../../app/screens/poker-tables/poker-table-view/blocks'
-import { BlockCardSize } from '../../../app/screens/poker-tables/poker-table-view/blocks/block-open-cards/block-card'
 
 const play = (sound: SoundType, force = false): void => {
   AudioPlayer.playSound(sound, force)
@@ -180,7 +179,7 @@ const ChipsUseCase = ({ blocks }): JSX.Element => {
 }
 
 const BankUseCase = ({blocks}): JSX.Element => {
-  const timerIds = useRef<number[]>([])
+  const timerIds = useRef<Timeout[]>([])
 
   const onWin = (): void => {
     const seatIds = [0, 2]
@@ -195,11 +194,15 @@ const BankUseCase = ({blocks}): JSX.Element => {
   }
 
   const onStacksInTurn = (): void => {
-    timerIds.current.forEach((id) => clearTimeout(id))
+    timerIds.current.forEach((id: Timeout) => {
+      if (id) {
+        clearTimeout(id)
+      }
+    })
     Array(14)
       .fill(0)
       .forEach((_stake, id) => {
-        const timerId: number = setTimeout(() => {
+        const timerId: Timeout = setTimeout(() => {
           const pots = Array(Math.min(id, 7))
             .fill(0)
             .map((_pot: ObjectType, i: number) => String(Math.round((i + 1) * 10.7)))
@@ -210,7 +213,11 @@ const BankUseCase = ({blocks}): JSX.Element => {
   }
 
   const onReset = (): void => {
-    timerIds.current.forEach((id) => clearTimeout(id))
+    timerIds.current.forEach((id: Timeout) => {
+      if (id) {
+        clearTimeout(id)
+      }
+    })
     blocks.bankChips?.current?.reset()
   }
 
@@ -226,7 +233,7 @@ const BankUseCase = ({blocks}): JSX.Element => {
           title="Stacks"
           titleStyle={styles.TableButtonTitle}
           style={styles.Button}
-          onPress={() => onStacks(['85.52K', '85.52K'])}
+          onPress={() => onStacks(['85.52K', '85.52K', '85.52K'])}
           containerStyle={styles.ButtonContainer}
         />
         <CustomButton
@@ -234,7 +241,7 @@ const BankUseCase = ({blocks}): JSX.Element => {
           title="Stacks"
           titleStyle={styles.TableButtonTitle}
           style={styles.Button}
-          onPress={() => onStacks(['85.52K'])}
+          onPress={() => onStacks(['85.52K', '85.52K', '85.52K', '85.52K'])}
           containerStyle={styles.ButtonContainer}
         />
         <CustomButton
@@ -712,32 +719,45 @@ const OpenCardsUseCase = ({ blocks }): JSX.Element => (
   </UseCase>
 )
 
-const getRandomCard = (): string => {
+const getRandomCard = (): CardType => {
   const rank = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
   const suit = ['H', 'S', 'C', 'D']
 
   const randomRank = rank[Math.floor(Math.random() * rank.length)]
   const randomSuit = suit[Math.floor(Math.random() * suit.length)]
 
-  return `${randomRank}${randomSuit}`
+  return `${randomRank}${randomSuit}` as CardType
 }
 
 const DealCardsUseCase = ({ blocks, USERS, numberOfCards }): JSX.Element => {
-  const dealCards = async (animation = true): Promise<void> => {
-    const users = USERS.map((user: ObjectType) => ({
-      ...user,
-      cards: Array(numberOfCards).fill('AS')
-    }))
-    await blocks.dealCards?.current?.dealCards(animation, users, 0, 'classic', 'classic')
+  const dealCards = async (animation: boolean): Promise<void> => {
+    const users = USERS.map((user: ObjectType) => {
+      const cards: Array<CardType> = []
+      if (!cards.length) {
+        for (let i = 0; i < numberOfCards; i++) {
+          cards.push(getRandomCard())
+        }
+      }
+      return {
+        ...user,
+        cards
+      }
+    })
+    await blocks.dealCards?.current?.dealCards(animation, 0, 'classic', 'classic', users)
   }
 
-  const openCards = async (animation = true, seatIds = [0, 1, 2, 3, 4, 5, 6, 7]): Promise<void> => {
+  const openCards = async (animation: boolean, seatIds: Array<number> = [0, 1, 2, 3, 4, 5, 6, 7]): Promise<void> => {
     const users = USERS.map((user: ObjectType, index: number) => {
-      const cards = Array(numberOfCards).fill(seatIds.includes(index) ? 'AS' : 'CB')
+      const cards: Array<CardType> = []
+      if (!cards.length) {
+        for (let i = 0; i < numberOfCards; i++) {
+          cards.push(seatIds.includes(index) ? getRandomCard() : 'CB')
+        }
+      }
       return { ...user, cards }
     })
 
-    await blocks.dealCards?.current?.openCards(animation, users, 0, 'classic' as DeckType, 'classic' as DeckType, true, true)
+    await blocks.dealCards?.current?.openCards('classic' as DeckType, 'classic' as DeckType, true, true, animation, users, -1)
   }
 
   const dealAndOpen = async (animation = true): Promise<void> => {
@@ -1397,7 +1417,7 @@ const TABLE_DESK_TYPE = 'classic'
 export const TableAnimationStory = (props: INewTableAnimationStory): JSX.Element => {
   const blocksNotInitialized = useSharedValue(true, true)
 
-  const { numberOfCards = 2, numberOfSeats = 6 } = props.route?.params || { numberOfCards: 2, numberOfSeats: 8 }
+  const { numberOfCards = 6, numberOfSeats = 6 } = props.route?.params || { numberOfCards: 6, numberOfSeats: 6 }
 
   const { USERS, SEAT_IDS } = useMemo(() => {
 
@@ -1446,8 +1466,9 @@ export const TableAnimationStory = (props: INewTableAnimationStory): JSX.Element
     emoji: useRef(null)
   }
 
-  const onCardPress = (seatId: number, showCardDetails: ObjectType): boolean => {
+  const onCardPress = async (seatId: number, showCardDetails: ObjectType): Promise<boolean> => {
     console.log('onCardPress', seatId, showCardDetails)
+    await delay(100)
     return true
   }
 
@@ -1476,11 +1497,11 @@ export const TableAnimationStory = (props: INewTableAnimationStory): JSX.Element
       <View style={styles.Buttons}>
         <ScrollView>
           <CardsHandStrengthUseCase points={points} blocks={blocks} />
+          <BankUseCase blocks={blocks} />
           <DealCardsUseCase blocks={blocks} USERS={USERS} numberOfCards={numberOfCards} />
           <OpenCardsUseCase blocks={blocks} />
           <EmojiUseCase points={points} blocks={blocks} />
           <ThrowObjectUseCase points={points} blocks={blocks} />
-          <BankUseCase blocks={blocks} />
           <PlayerUseCase blocks={blocks} />
           <StatusesUseCase blocks={blocks} />
           <ChipsUseCase blocks={blocks} />

@@ -1,18 +1,33 @@
+import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
 import { Logger } from '@baazi-games/rn-services-logger'
-import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { Easing, Extrapolation, FadeIn, FadeOut, interpolate, SharedValue, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated'
-import { animateTiming, AsyncQueue, Device, images } from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
+import { useStores } from '@models'
 import { colors } from '@theme'
-
-import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
+import { animateTiming, AsyncQueue, Device, images } from '@utils'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { Pressable } from 'react-native'
+import Reanimated, {
+  Easing,
+  Extrapolation,
+  FadeIn,
+  FadeOut,
+  interpolate,
+  SharedValue,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue
+} from 'react-native-reanimated'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+
+import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
 
 import {
   CARD_HEIGHT,
   CARD_WIDTH,
+  CARD_WIDTH_OPPONENT,
   DEAL_CARD_OFFSET_HORIZONTAL,
+  DEAL_CARD_OFFSET_HORIZONTAL_SELF,
   DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL,
   DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
   DEAL_CARD_SCALE,
@@ -21,9 +36,6 @@ import {
   styles
 } from './block-deal-cards.styles'
 import { BlockCardsFan, BlockCardsFanRef, HandEquity, HandEquityRef } from './components'
-import { CardType, DeckType, getPokerDeckCardImage } from '@assets'
-import { useStores } from '@models'
-import { Pressable } from 'react-native'
 
 export { CARD_HEIGHT, CARD_WIDTH }
 
@@ -95,7 +107,7 @@ export interface BlockDealCardProps {
 
 const formatCardNo = (index: number) => `showCardNo${index + 1}`
 
-const ReanimatedPressable = Animated.createAnimatedComponent(Pressable)
+const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
 
 export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: ForwardedRef<BlockDealCardRef>) => {
   const {
@@ -156,10 +168,10 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
 
     const scale = open ? (isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN) : DEAL_CARD_SCALE
 
-    const rotate = (open <= 0.5 ? dealAngle : 0)
-    const opacity = interpolate(move, [0.50, 0.51, 1], [0, 0.1, 1], Extrapolation.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolation.CLAMP)
+    const rotate = open <= 0.5 ? dealAngle : 0
+    const opacity = interpolate(move, [0.5, 0.51, 1], [0, 0.1, 1], Extrapolation.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolation.CLAMP)
 
-    const offset = cardIndex * DEAL_CARD_OFFSET_HORIZONTAL
+    const offset = cardIndex * (isUserCurrent.value ? DEAL_CARD_OFFSET_HORIZONTAL_SELF : DEAL_CARD_OFFSET_HORIZONTAL)
 
     const offsetPointCard = isUserCurrent.value || open ? offset : 0
     const angleOffset = (CARD_HEIGHT / 2) * scale
@@ -228,7 +240,9 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
         shouldUpdateRefs = false
         deckFrontValueRef.current = frontDeck
         deckBackValueRef.current = backDeck
-        cardImageRef.current?.setNativeProps({ source: getPokerDeckCardImage(getCardDeckByValue(cardValueRef.current), cardValueRef.current) })
+        cardImageRef.current?.setNativeProps({
+          source: getPokerDeckCardImage(getCardDeckByValue(cardValueRef.current), cardValueRef.current)
+        })
       }
     }
 
@@ -309,15 +323,19 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
   }, [showCardVisible])
 
   return (
-    <ReanimatedPressable testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onPress={onHandlerPress}>
+    <ReanimatedPressable
+      testID={`game-table-block-deal-cards-${seatId}`}
+      style={[styles.Container, styles.ShadowView, containerStyle]}
+      onPress={onHandlerPress}
+    >
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} contentFit={'fill'} ref={cardImageRef} source={cardImageSource} />
       {showCardVisible && <CustomImage source={images.show_card_icon} style={styles.ShowCardIcon} />}
-      <Animated.View entering={FadeIn} exiting={FadeOut} style={[styles.Card, styles.CardDim, cardDim && styles.ShowCardDim, cardStyle]} />
-      {showBezel &&
-        <Animated.View entering={FadeIn} exiting={FadeOut} style={[styles.BorderStyle, styles.Bezel, cardStyle]} >
+      <Reanimated.View entering={FadeIn} exiting={FadeOut} style={[styles.Card, styles.CardDim, cardDim && styles.ShowCardDim, cardStyle]} />
+      {showBezel && (
+        <Reanimated.View entering={FadeIn} exiting={FadeOut} style={[styles.BorderStyle, styles.Bezel, cardStyle]}>
           <CustomImage style={[styles.BorderStyle, styles.Highlight]} source={images.image_highlight_overlay} resizeMode="contain" />
-        </Animated.View>
-      }
+        </Reanimated.View>
+      )}
     </ReanimatedPressable>
   )
 })
@@ -362,17 +380,8 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
 
   const showCardDetailsValue = useRef(false)
 
-  const PLAYER_WIDTH = 62 * Device.tableScale
-  const tableWidth = 140 * Device.tableScale
-
-  const isCenterOrEdge = points.numberOfCards < 4
-  const offsetPointLeft = isCenterOrEdge
-    ? -(DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards - 1)) / 2
-    : -((PLAYER_WIDTH / 2) - DEAL_CARD_OFFSET_HORIZONTAL)
-
-  const offsetPointRight = isCenterOrEdge
-    ? -(DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards - 1)) / 2
-    : (PLAYER_WIDTH / 2) - (DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards))
+  const numberOfCards = points.numberOfCards
+  const isHoldem = numberOfCards < 4
 
   const dealing = useSharedValue(0, true)
 
@@ -383,7 +392,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     const visible = useSharedValue(0, true)
     const blackout = useSharedValue(0, true)
     const isUserCurrent = useSharedValue(0, true)
-    const isUserCurrentValue = true
+    const isUserCurrentValue = false
     const fanCardOpen = useSharedValue(0, true)
     const fanCardOpenValue = false
 
@@ -391,19 +400,29 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     const seatShiftTimeline = point.seatShiftTimeline
 
     const style = useAnimatedStyle(() => {
-
       const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
       const openToggle = interpolate(openProgress.value, [0, 0.5, 1], [1, 0, 1], Extrapolation.CLAMP)
 
-      const offsetPointCards = interpolate(
-        openBool.value,
-        [0, 1],
-        [
-          DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
-          interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
-        ], Extrapolation.CLAMP
-      )
+      const diff = Device.tableWidth / 2 - Math.abs(coords.translateX)
+      const centerCoords = -(DEAL_CARD_OFFSET_HORIZONTAL * (numberOfCards - 1)) / 2
+
+      const offsetPointLeft = isHoldem ? centerCoords : -diff + CARD_WIDTH_OPPONENT / 2
+
+      const offsetPointRight = isHoldem ? centerCoords : diff - DEAL_CARD_OFFSET_HORIZONTAL * (numberOfCards - 1) - CARD_WIDTH_OPPONENT / 2
+
+      let offsetPointCards = 0
+      if (openBool.value) {
+        if (coords.translateX > 0) {
+          offsetPointCards = offsetPointRight
+        } else if (coords.translateX < 0) {
+          offsetPointCards = offsetPointLeft
+        } else {
+          offsetPointCards = isUserCurrent.value ? DEAL_CARD_OFFSET_HORIZONTAL_SELF : DEAL_CARD_OFFSET_HORIZONTAL
+        }
+      } else {
+        offsetPointCards = DEAL_CARD_PLAYER_OFFSET_HORIZONTAL
+      }
 
       const opacity = visible.value * openToggle
 
@@ -820,7 +839,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       const percentage = handStrengthRefs.current[Number(seatId)]
       const seat = seatValues[seatId]
       if (!seat || !percentage) return
-      percentage.show(equity, isAhead, winOuts, tieOuts, showOutsTooltip, isDoubleBoard)
+      percentage.show(equity, isAhead, winOuts, tieOuts, seat.isUserCurrentValue, showOutsTooltip, isDoubleBoard)
     },
 
     hidePercentage: () => {
@@ -888,8 +907,12 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       )
     }
 
-    return (<Animated.View pointerEvents={'box-none'} key={key} style={[styles.Wrapper, values.style]}>{dealCards}</Animated.View>)
+    return (
+      <Reanimated.View pointerEvents={'box-none'} key={key} style={[styles.Wrapper, values.style]}>
+        {dealCards}
+      </Reanimated.View>
+    )
   })
 
-  return (<>{components}</>)
+  return <>{components}</>
 })

@@ -3,13 +3,16 @@ import { colors, getShadowStyle } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
+const CARD_ASPECT_RATIO = 174 / 258
 export const CARD_WIDTH = 34 * Device.tableScale
-export const CARD_HEIGHT = 48 * Device.tableScale
+export const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
 
 export const DEAL_CARD_SCALE = 0.4
-export const DEAL_CARD_SCALE_OPEN = 0.95
+export const DEAL_CARD_SCALE_OPEN = 0.85
+export const CARD_WIDTH_OPPONENT = CARD_WIDTH * DEAL_CARD_SCALE_OPEN
 export const DEAL_CARD_SCALE_OPEN_USER_CURRENT = 1
-export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
+export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH_OPPONENT / 2.4)
+export const DEAL_CARD_OFFSET_HORIZONTAL_SELF = (CARD_WIDTH / 2)
 export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
 export const DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL = 17 * Device.tableScale
 
