@@ -5,7 +5,7 @@ import { makeStyles } from './cashier-transaction-details.styles'
 import { TransactionDetails } from './components/transaction-details/transaction-details'
 
 import { Lotties } from '@assets'
-import { TransactionSubType, TransactionType, WITHDRAW_MESSAGES } from '@constants'
+import { TransactionSubType, TransactionType, WITHDRAW_MESSAGES, WithdrawalType } from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/core'
 import { DATE_FORMAT, REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, formatDate, trackEventCleverTap } from '@utils'
@@ -107,62 +107,53 @@ export const CashierTransactionDetails: React.FunctionComponent<CashierTransacti
     })()
   }
 
+  const generateHaptikData = (isInstantWithdrawal, utr) => {
+    let extraData = {}
+    let launchMessage = ''
+    if (transaction.txnType === TransactionType.DEPOSIT) {
+      extraData = {
+        status: String(transaction.status || ''),
+        ['depositCode']: String(transaction.depositCode || '')
+      }
+      launchMessage = `Report_issue_deposit{api_name:report_issue, status:${transaction.status}}`
+    } else if (transaction.txnType === TransactionType.WITHDRAWALS) {
+      let txnStatus = String(transaction.status || '')
+        .replace('APPROVED', 'SUCCESS')
+        .replace('IN_PROCESS', 'IN-PROCESS')
+      if (isInstantWithdrawal) {
+        txnStatus = txnStatus.replace('REJECTED', 'FAILED')
+      }
+      extraData = {
+        status: String(transaction.status || ''),
+        ['isFraud']: String(transaction.isFraud || false)
+      }
+      const newDate = transaction?.date.replaceAll(':', '#')
+      const previousStatus =
+        transaction?.previousStatus && !isInstantWithdrawal ? ' | preStatus=' + String(transaction.previousStatus || '').toUpperCase() : ''
+      launchMessage = `Report_issue_withdrawal{api_name:report_issue, status:${txnStatus}${
+        previousStatus ? previousStatus : ''
+      } | instant=${isInstantWithdrawal} | updatedDate=${newDate} | isFraud=${String(
+        transaction.isFraud || false
+      )} ${utr ? ' | utr=' + utr : ''}} `
+    }
+    const customData = {
+      ['subType']: String(transaction.subType || ''),
+      ['txnId']: String(transaction.transId || ''),
+      amount: String(transaction.amount || ''),
+      date: String(transaction.date || ''),
+      balance: String(transaction.balance || ''),
+      ...extraData
+    }
+    return { customData, launchMessage }
+  }
+
   const onReportIssues = () => {
     trackEventCleverTap(TRACK_EVENTS.REPORT_ISSUE, rootStore?.AuthStore, {
       source: transaction?.txnType
     })
-    // let extraData = {}
-    if (transactionType === TransactionType.DEPOSIT) {
-      // extraData = {
-      //
-      //   "status": String(transaction.status),
-      //
-      //   "depositCode": String(transaction.depositCode)
-      // }
-    } else if (transactionType === TransactionType.WITHDRAWALS) {
-      // extraData = {
-      //
-      //   "status": String(transaction.status),
-      //
-      //   "isFraud": String(transaction.isFraud)
-      // }
-    } else if (transactionType === TransactionType.GAMEPLAY) {
-      // extraData = {
-      //
-      //   date: String(transaction.buyIn?.date_time || ''),
-      //
-      //   amount: String(transaction.buyIn?.amount || ''),
-      //
-      //   balance: String(transaction.buyIn?.closing_balance || ''),
-      // }
-    }
-    // const customData = {
+    const { customData, launchMessage } = generateHaptikData(transactionDetails.withdrawType === WithdrawalType.INSTANT, transactionDetails.utr)
 
-    //   "subType": String(transaction.subType),
-
-    //   "txnId": String(transaction.transId) || '',
-
-    //   "amount": String(transaction.amount) || '',
-
-    //   "date": String(transaction.date),
-
-    //   "balance": String(transaction.balance),
-
-    //   ...extraData
-
-    // }
-    let launchMessage = ''
-    if (transactionType === TransactionType.DEPOSIT) {
-      launchMessage = `Report_issue_deposit{api_name:report_issue, status:“${String(transaction.status)}"}`
-    } else if (transactionType === TransactionType.WITHDRAWALS) {
-      if (transaction.tdsDeducted > 0) {
-        launchMessage = `Report_issue_withdrawal_with_tds{api_name:report_issue, status:“${String(transaction.status)}”}`
-      } else {
-        launchMessage = `Report_issue_withdrawal{api_name:report_issue, status:“${String(transaction.status)}"}`
-      }
-    }
-    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
-    // deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT }, undefined, customData, launchMessage)
+    deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT }, undefined, customData, launchMessage)
   }
 
   const navigateToLeaderboard = async () => {
