@@ -67,7 +67,7 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
     updateInputAmount
   } = DepositLimitStore
 
-  const amountPerDay = Number(limitPerDay.depositLimitAmount) || 0
+  const amountPerDay = Number(limitPerDay?.depositLimitAmount) || 0
   const { rgConfig } = store.AppStaticConfigStore
   let dailyLimitMaxValue = amountPerDay
   if (isKycDone && Object.keys(PLAYER_CATEGORY_MAP).includes(playerCategory)) {
@@ -142,7 +142,11 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
 
   const handleSlider = useCallback(
     (value) => {
-      if (isUserInCooldown && value > amountPerDay) {
+      const isMinAndMaxSame = MIN_PER_DAY_AMOUNT === dailyLimitMaxValue
+      if (isMinAndMaxSame) return
+      const calculatedValue = isKycDone ? Math.round(value / 1000) * 1000 : value
+
+      if (isUserInCooldown && calculatedValue > amountPerDay) {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: 'responsibleGaming.increaseLimitOnCooldown'
@@ -151,16 +155,13 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
         sliderRef.current && sliderRef.current.setValue(amountPerDay)
         return
       }
-      const isMinAndMaxSame = MIN_PER_DAY_AMOUNT === dailyLimitMaxValue
-      if (isMinAndMaxSame) return
-      const calculatedValue = isKycDone ? Math.round(value / 1000) * 1000 : value
       if (calculatedValue > 0) {
         updateInputAmount(calculatedValue)
       } else {
         updateInputAmount(MIN_PER_DAY_AMOUNT)
       }
     },
-    [dailyLimitMaxValue, isKycDone]
+    [dailyLimitMaxValue, isKycDone, amountPerDay, isUserInCooldown]
   )
 
   const onClickReset = (): void => {
@@ -225,7 +226,7 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
             <CustomShadowedView style={styles.CommonCardView}>
               <CustomText style={styles.CardTitle}>Set Daily Deposit Limits</CustomText>
               <CustomView style={styles.LimitPerDayView}>
-                <CustomText style={styles.LimitPerDay}>{`${limitPerDay.numberOfTransactions} per Day`}</CustomText>
+                <CustomText style={styles.LimitPerDay}>{`${limitPerDay?.numberOfTransactions} per Day`}</CustomText>
                 <CustomTouchableOpacity
                   onPress={() => {
                     trackEventCleverTap(TRACK_EVENTS.RG_DAILY_DEPOSIT_LIMIT_INFO_CLICKED, store.AuthStore)
@@ -298,7 +299,7 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
             <CustomShadowedView style={[styles.CommonCardView, styles.PaddingZero]}>
               <LimitBreakup
                 perDayLimit={inputAmount}
-                limitPerDay={limitPerDay}
+                limitPerDay={limitPerDay || {}}
                 limitPerWeek={limitPerWeek}
                 limitPerMonth={limitPerMonth}
                 isKycDone={isKycDone}
@@ -364,7 +365,7 @@ export const DepositLimits: React.FunctionComponent<IDepositLimits> = observer((
           <DepositCountModal
             isVisible={isPerTxnModalVisible}
             onModalHide={() => setIsPerTxnModalVisible(false)}
-            dalyTxnNumber={limitPerDay.numberOfTransactions}
+            dalyTxnNumber={limitPerDay?.numberOfTransactions}
           />
           <CooldownModal
             isVisible={isCooldownModalVisible}

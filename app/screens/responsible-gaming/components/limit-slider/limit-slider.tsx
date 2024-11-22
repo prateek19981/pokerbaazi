@@ -33,7 +33,7 @@ const LimitSlider = memo(
           thumbWidth={30}
           thumbHeight={30}
           barHeight={4}
-          debounceDelay={10}
+          debounceDelay={100}
           containerStyle={styles.SliderContainerStyle}
           customThumbStyle={styles.SliderThumbStyle}
         />

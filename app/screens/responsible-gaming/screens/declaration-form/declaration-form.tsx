@@ -45,6 +45,7 @@ export const DeclarationFormNew: React.FunctionComponent = () => {
     }
   }
 
+  const userFullName = firstName ? (firstName || '') + ' ' + (lastName || '') : ''
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={'Declaration Form'} />
@@ -54,7 +55,7 @@ export const DeclarationFormNew: React.FunctionComponent = () => {
         </CustomView>
 
         <CustomText style={styles.DeclarationText}>
-          I <CustomText style={styles.UserText}>{firstName + ' ' + lastName}</CustomText> known via username
+          I <CustomText style={styles.UserText}>{userFullName}</CustomText> known via username
           <CustomText style={styles.UserText}> {userNickname}</CustomText> here by declare that I am increasing below limit(s)
         </CustomText>
 
@@ -67,7 +68,7 @@ export const DeclarationFormNew: React.FunctionComponent = () => {
               <CustomImage style={styles.CheckBox} source={getImage(acceptedTerms ? 'check_box_selected' : 'check_box')} />
             </CustomTouchableOpacity>
             <CustomText style={styles.AcceptText}>
-              I <CustomText style={styles.BoldText}>{firstName + ' ' + lastName}</CustomText>, have read and agreed to terms and conditions.
+              I <CustomText style={styles.BoldText}>{userFullName}</CustomText>, have read and agreed to terms and conditions.
             </CustomText>
           </CustomView>
         </CustomView>

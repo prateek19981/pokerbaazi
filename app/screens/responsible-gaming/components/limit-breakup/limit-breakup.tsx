@@ -57,8 +57,8 @@ const LimitBreakup: React.FunctionComponent<ILimitBreakup> = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const [activeTab, setActiveTab] = useState(tabs[0].id)
-  const isLimitChanged = perDayLimit !== Number(limitPerDay.depositLimitAmount)
-  let calculateAmount = Number(activeTab === 1 ? limitPerWeek.depositLimitAmount : limitPerMonth.depositLimitAmount)
+  const isLimitChanged = perDayLimit !== Number(limitPerDay?.depositLimitAmount)
+  let calculateAmount = Number(activeTab === 1 ? limitPerWeek?.depositLimitAmount : limitPerMonth?.depositLimitAmount)
   if (isLimitChanged) {
     calculateAmount = perDayLimit * (activeTab === 1 ? 7 : 30)
     calculateAmount = isKycDone ? calculateAmount : Math.min(calculateAmount, preKycLimitMax)
@@ -81,7 +81,7 @@ const LimitBreakup: React.FunctionComponent<ILimitBreakup> = (props) => {
         <CustomText style={styles.LimitText}>Deposit Count</CustomText>
         <CustomText
           style={styles.LimitText}
-        >{`${activeTab === 1 ? limitPerWeek.numberOfTransactions : limitPerMonth.numberOfTransactions}`}</CustomText>
+        >{`${activeTab === 1 ? limitPerWeek?.numberOfTransactions : limitPerMonth?.numberOfTransactions}`}</CustomText>
       </CustomView>
       <CustomView style={[styles.LimitRow, styles.LimitSecondRow]}>
         <CustomText style={styles.LimitText}>Deposit Amount</CustomText>

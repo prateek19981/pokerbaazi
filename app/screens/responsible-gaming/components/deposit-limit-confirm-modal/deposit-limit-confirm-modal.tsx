@@ -26,7 +26,7 @@ const DepositLimitConfirmModal: React.FunctionComponent<IDepositLimitConfirmModa
   const { DepositLimitStore } = store.ResponsibleGamingStore
   const { postDepositLimitData, inputAmount, limitPerDay, playerCategory } = DepositLimitStore
 
-  const amountSavedInDb = Number(limitPerDay.depositLimitAmount)
+  const amountSavedInDb = Number(limitPerDay?.depositLimitAmount)
   const oldLimit = `₹${formatNumber(amountSavedInDb)}`
   const newLimit = `₹${formatNumber(inputAmount)}`
   const isIncreasingMode = amountSavedInDb < inputAmount

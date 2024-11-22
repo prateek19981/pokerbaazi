@@ -38,6 +38,7 @@ export const DeclarationBreakRevert: React.FunctionComponent = () => {
     }
   }
 
+  const userFullName = firstName ? firstName + ' ' + lastName : userNickname
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={'Declaration Form'} />
@@ -47,7 +48,7 @@ export const DeclarationBreakRevert: React.FunctionComponent = () => {
         </CustomView>
 
         <CustomText style={styles.DeclarationText}>
-          I, <CustomText style={styles.UserText}>{firstName ? firstName + ' ' + lastName : userNickname}</CustomText>, hereby acknowledge
+          I, <CustomText style={styles.UserText}>{userFullName}</CustomText>, hereby acknowledge
           that:
         </CustomText>
         <CustomView style={styles.TermsContainer}>
@@ -59,7 +60,7 @@ export const DeclarationBreakRevert: React.FunctionComponent = () => {
               <CustomImage style={styles.CheckBox} source={getImage(acceptedTerms ? 'check_box_selected' : 'check_box')} />
             </CustomTouchableOpacity>
             <CustomText style={styles.AcceptText}>
-              I, <CustomText style={styles.BoldText}>{firstName ? firstName + ' ' + lastName : userNickname}</CustomText>, have read and agreed to terms and conditions.
+              I, <CustomText style={styles.BoldText}>{userFullName}</CustomText>, have read and agreed to terms and conditions.
             </CustomText>
           </CustomView>
         </CustomView>
