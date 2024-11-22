@@ -10,12 +10,11 @@ export interface PokerModalRemoveChipsRef {
 }
 
 export interface RemoveChipsData {
-  gameBigBlind: number | string
-  gameSmallBlind: number | string
+  gameBigBlind: number
+  gameSmallBlind: number
   gameId: number
-  currentChips: number | string
-  userStake: number | string
-  gameMinBuyIn: number | string
+  currentChips: number
+  gameMinBuyIn: number
   removeChips: boolean
   loaded: boolean
 }
@@ -30,13 +29,7 @@ export const InitialModalData: RemoveChipsData = {
   gameSmallBlind: 1,
   gameId: 1,
   currentChips: 0,
-  userStake: 0,
   gameMinBuyIn: 0,
-  removeChips: true,
+  removeChips: false,
   loaded: false
-}
-
-export const InitialSliderData: SliderData = {
-  sliderContent: '0',
-  gameMinBuyIn: 0
 }

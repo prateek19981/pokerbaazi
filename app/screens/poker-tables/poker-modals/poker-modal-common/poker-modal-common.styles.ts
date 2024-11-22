@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     borderColor: colors.modalBorderColor,
     width: POPUP_WIDTH,
     borderTopLeftRadius: 30,
@@ -21,14 +21,20 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Header: {
     paddingHorizontal: 15,
     paddingVertical: 5,
-    alignItems: 'center',
-    backgroundColor: colors.modalHeaderBackgroundColor
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContentContainer: {
+    borderRadius: 16,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    marginBottom: 16,
+    marginHorizontal: 16
   } as ViewStyle,
 
   HeaderText: {
@@ -38,7 +44,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 10,
     lineHeight: 24,
-    includeFontPadding: false
+    includeFontPadding: false,
+    textTransform: 'uppercase'
   } as TextStyle,
 
   SecondHeaderText: {
@@ -75,24 +82,22 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
-    marginVertical: 25,
-    marginHorizontal: 24,
+    margin: 16,
     includeFontPadding: false
   } as TextStyle,
 
   ButtonContainer: {
-    backgroundColor: colors.modalButtonBackgroundColor,
+    backgroundColor: colors.palette.black212A,
     minWidth: 140,
-    height: 44,
-    marginHorizontal: 8,
-    paddingHorizontal: 10,
+    height: 40,
+    paddingHorizontal: 16,
     borderRadius: 10,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ButtonContainerMore: {
-    minWidth: 100,
+    minWidth: 100
   } as ViewStyle,
 
   ButtonText: {
@@ -106,34 +111,32 @@ export const styles = StyleSheet.create({
 
   ButtonsContainer: {
     flexDirection: 'row',
-    marginHorizontal: 15,
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginHorizontal: 16,
+    justifyContent: 'space-around',
+    alignItems: 'center'
   } as ViewStyle,
 
   NoteContainer: {
     flexDirection: 'row',
     marginHorizontal: 16,
-    justifyContent: 'flex-start',
     borderTopWidth: 1,
     borderTopColor: colors.noteSeparatorColor,
-    paddingVertical: 24
+    paddingVertical: 16
   } as ViewStyle,
 
   NoteHeading: {
     color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
-    flex: 1
+    lineHeight: 16
   } as TextStyle,
 
   Note: {
-    color: colors.noteTextColor,
+    color: colors.sideDrawerContentTextColorV2,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 16,
-    flex: 7
-  } as TextStyle,
+    flex: 1
+  } as TextStyle
 
 })

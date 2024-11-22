@@ -11,7 +11,6 @@ import { makeStyles } from './range-slider.reanimated.styles'
 import { CustomFastText, CustomImage, CustomText, CustomTextInput, CustomView } from '../../custom-native-components'
 import { Device, convertNumberToCommasKLC, debounce } from '@utils'
 import { useTheme } from '@theme'
-import { translate } from '@translate'
 import { getImage, ImageType } from '@assets'
 
 export interface RangeSliderReanimatedRef {
@@ -24,6 +23,7 @@ export interface RangeSliderReanimatedProps {
   sliderWidth?: number
   min: number
   max: number
+  disabled?: boolean
   step?: number
   unit?: string
   minIntValue?: number
@@ -46,7 +46,7 @@ export interface RangeSliderReanimatedProps {
   customSliderStyle?: StyleProp<ViewStyle>
   maxMinIntValue?: number
   minMaxIntValue?: number
-  getPointerTextValue?: (isMinValue: boolean, minValue, maxValue, single, sliderValue) => string
+  getPointerTextValue?: (isMinValue: boolean, minValue: number, maxValue: number, single: boolean, sliderValue: number) => string
   minLabelStyle?: StyleProp<ViewStyle>
   maxLabelStyle?: StyleProp<ViewStyle>
   containerStyle?: StyleProp<ViewStyle>
@@ -62,6 +62,7 @@ const SLIDER_WIDTH_OFFSET = 32
 export const RangeSliderReanimated = forwardRef(
   (
     {
+      disabled = false,
       barHeight = 10,
       sliderWidth = Device.screenWidth - SLIDER_WIDTH_OFFSET,
       max,
@@ -92,15 +93,14 @@ export const RangeSliderReanimated = forwardRef(
       minLabelStyle,
       maxLabelStyle,
       containerStyle,
-      labelTextStyle,
-      currentStack = 0
+      labelTextStyle
     }: RangeSliderReanimatedProps,
     ref: Ref<RangeSliderReanimatedRef>
   ) => {
     const POSITION_OFFSET = barHeight || (isVertical ? 6 : 10)
     const isNoRangeAvailable = min === max
     const rangeDiff = max - min || max
-    const validatedRange = rangeValue > max ? max : rangeValue < min ? min : rangeValue < minIntValue ? minIntValue : rangeValue - min
+    const validatedRange = rangeValue >= max ? max : rangeValue <= min ? min : rangeValue <= minIntValue ? minIntValue : rangeValue - min
     const positionStep = (sliderWidth / rangeDiff) * step
 
     let minInitialPosition = ((minIntValue < min ? 0 : minIntValue - min) / rangeDiff) * sliderWidth
@@ -354,23 +354,12 @@ export const RangeSliderReanimated = forwardRef(
     }))
 
     return (
-      <CustomView style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
-        {sliderId === 'transfer-winnings' && <CustomView style={styles.StackContainer}>
-          <CustomView style={styles.CurrentStack}>
-            <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.currentStack')}</CustomFastText>
-            <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack)}</CustomFastText>
-          </CustomView>
-          <CustomImage style={styles.ImageDoubleArrow} source={getImage('image_double_arrow')} />
-          <CustomView style={styles.CurrentStack}>
-            <CustomFastText style={styles.StackTextHeader}>{translate('pokerTable.offloadStack')}</CustomFastText>
-            <CustomFastText style={styles.StackText}>₹{convertNumberToCommasKLC(currentStack - sliderValue)}</CustomFastText>
-          </CustomView>
-        </CustomView>}
+      <CustomView style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable || disabled ? 'none' : 'auto'}>
         <TouchableHighlight>
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
             <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
-                <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
+                <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }, customSliderStyle]} />
                 <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
               </>
               {(!single || showMinValue) && (
@@ -414,7 +403,6 @@ export const RangeSliderReanimated = forwardRef(
         </CustomView>}
         {sliderId === 'default-buy-in' && <CustomText style={styles.SliderText}>{`You will be seated with ${sliderValue}${unit} of the table max buy-in`}</CustomText>}
         {sliderId === 'auto-top-up' && <CustomText style={styles.SliderText}>If your stack drops below <CustomText style={styles.MinimumValueText}>{minValue}{unit}</CustomText> of the table max buy-in, your stack will automatically be topped up to <CustomText style={styles.MaximumValueText}>{maxValue}{unit}</CustomText> of the table max buy-in</CustomText>}
-        {sliderId === 'transfer-winnings' && <CustomText style={styles.TransferSliderText}>{`₹${convertNumberToCommasKLC(sliderValue)} chips will be removed from your current stack and will be credited to your wallet`}</CustomText>}
       </CustomView>
     )
   }

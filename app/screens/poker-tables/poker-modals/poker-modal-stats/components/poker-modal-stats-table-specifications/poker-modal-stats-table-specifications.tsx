@@ -14,7 +14,7 @@ import {
 import { getTableSpecifications } from '../../poker-modal-stats-utils'
 import { getImage } from '@assets'
 
-const ExtraInfo: React.FC<ExtraInfoProps> = (props) => {
+const ExtraInfo = (props: ExtraInfoProps) => {
   const { extraInfoData } = props
 
   return (

@@ -2,7 +2,6 @@ import { colors, fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-
   SpecificationsContainer: {
     marginVertical: 12
   } as ViewStyle,
@@ -10,17 +9,6 @@ export const styles = StyleSheet.create({
   SectionContainerStyle: {
     justifyContent: 'center',
     paddingHorizontal: 10
-  } as ViewStyle,
-
-  AntiBankingContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: 24,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.white14,
-    marginBottom: 12
   } as ViewStyle,
 
   FlexRow: {
@@ -35,18 +23,6 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.white14
   } as ViewStyle,
 
-  AnitBankingTitle: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyF2
-  } as TextStyle,
-
-  AntiBankingValue: {
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    color: colors.palette.white
-  } as TextStyle,
-
   FeatureItemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -55,8 +31,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FeatureIconContainer: {
-    height: 32,
-    width: 32,
+    height: 20,
+    width: 20,
     backgroundColor: colors.palette.grey744,
     borderRadius: 6,
     justifyContent: 'center',
@@ -65,24 +41,15 @@ export const styles = StyleSheet.create({
 
   FeatureIcon: {
     height: 240,
-    width: 20
+    width: 12
   } as ImageStyle,
 
   FeatureNameText: {
     color: colors.palette.greyF2,
     textAlign: 'center',
     fontSize: 12,
-    fontFamily: fonts.medium
+    fontFamily: fonts.regular
   } as TextStyle,
-
-  InfoIcon: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 1,
-    marginLeft: 4,
-    height: 13,
-    width: 13
-  },
 
   FeatureStatus: {
     justifyContent: 'center',
@@ -102,7 +69,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FeatureStatusText: {
-    fontSize: 11,
+    fontSize: 10,
     fontFamily: fonts.medium
   } as TextStyle,
 

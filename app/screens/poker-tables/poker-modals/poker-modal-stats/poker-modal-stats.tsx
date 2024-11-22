@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState, useMemo, FC, useCallback } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
 import { CustomFastText, CustomTouchableOpacity, SwipeModal, SwipeModalRef } from '@components'
@@ -65,37 +65,28 @@ export const PokerModalStats = memo(
     const isModalOpen = useRef<boolean>(false)
     const statsData = useRef<StatsDataRef | null>(null)
 
-    const onTabPress = useRef(() => {
+    const onTabPress = useRef((): void => {
       store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     }).current
 
-    const onPress = (tab: TAB_ITEMS): void => {
+    const onPress = useCallback((tab: TAB_ITEMS): void => {
       setSelectedTab(tab)
       onTabPress()
-    }
+    }, [onTabPress])
 
-    const putData = useRef(() => {
+    const putData = useRef((): void => {
       if (isModalOpen.current && statsData.current) {
         setData(statsData.current)
       }
     }).current
 
-    const getData = useRef(async () => {
+    const getData = useRef(async (): Promise<void> => {
       const table = store.PokerTables.activeTable as PokerTableType
       if (table?.connected) {
         const gameState = table?.c?.gameState || {}
-        const { gameBigBlind, userSeats } = gameState as GameState
+        const { gameBigBlind } = gameState as GameState
         const _table = table.newGameEngine ? table : table.c
         const { userProfitLossList, userTotalCount = 0 } = await _table.getProfitLossDetails()
-        userProfitLossList.forEach((item) => {
-          const user = userSeats.find((user) => user.username === item.username)
-          if (user) {
-            item.avatarId = user.avatarId
-            item.avatarExternalImage = user.avatarExternalImage
-            item.activeAvatar = user.activeAvatar
-          }
-        })
-
         const roomId = table?.roomId || 0
 
         statsData.current = {
@@ -110,16 +101,16 @@ export const PokerModalStats = memo(
       putData()
     }).current
 
-    const show = useRef(() => {
+    const show = useRef((): void => {
       setIsVisible(true)
       getData()
     }).current
 
-    const hide = useRef(() => {
+    const hide = useRef((): void => {
       gameStatsModalRef.current?.hide()
     }).current
 
-    const onModalHide = useRef(() => {
+    const onModalHide = useRef((): void => {
       setSelectedTab(TAB_ITEMS.GAME_RESULTS)
       setIsVisible(false)
       setData(InitialStatsData)
@@ -127,20 +118,20 @@ export const PokerModalStats = memo(
       statsData.current = null
     }).current
 
-    const onModalShow = useRef(() => {
+    const onModalShow = useRef((): void => {
       isModalOpen.current = true
       putData()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    const onAntiBankingInfoIconPress = useRef(() => {
+    const onAntiBankingInfoIconPress = useRef((): void => {
       commonModal?.current?.show({
         message: translate('pokerTable.antiBankingInfo'),
         header: translate('pokerTable.antiBankingHeader'),
         note: translate('pokerTable.unfairPolicyInfo'),
         buttons: [
-          { label: 'Understood', handler: () => commonModal?.current?.hide(), customStyle: { backgroundColor: colors.palette.green04 } }
+          { label: 'Understood', handler: (): void => commonModal?.current?.hide(), customStyle: { backgroundColor: colors.palette.green04 } }
         ],
         leftAlign: true
       })

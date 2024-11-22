@@ -1,12 +1,11 @@
-import React, { JSX, memo } from 'react'
+import React, { FC, JSX, memo } from 'react'
 import { styles } from './poker-modal-stats-game-results.styles'
-import { CustomFastText, CustomView, GenericErrorLottie } from '@components'
+import { CustomFastText, CustomView, GenericErrorLottie, CustomText } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { FlatList } from '@utils'
 import { translate } from '@translate'
 import { PokerGameUtils } from '../../../../../poker-tables/poker-table-main/utils'
-import { ACTIVE_AVATAR } from '@constants'
 import { StatsDataRef } from '../../poker-modal-stats.props'
 
 interface UserProfitLossListInterface {
@@ -14,9 +13,7 @@ interface UserProfitLossListInterface {
   profit: number
   buyIn: number
   playerCount: number
-  avatarId: string
-  avatarExternalImage: string
-  activeAvatar: ACTIVE_AVATAR
+  chipsOffloaded: number
 }
 
 interface ActivePlayersProps {
@@ -29,9 +26,15 @@ interface ActivePlayersProps {
 
 const ListHeaderComponent = (): JSX.Element => (
   <CustomView style={styles.ActivePlayersListHeaderContainer}>
-    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.PlayerText]}>Player</CustomFastText>
-    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.BuyinText]}>Buy-In</CustomFastText>
-    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.WinningsText]}>Winnings</CustomFastText>
+    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.ActivePlayerName]}>
+      Player
+    </CustomFastText>
+    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.ActivePlayerBuyInAmt]}>
+      Buy-In
+    </CustomFastText>
+    <CustomFastText numberOfLines={1} style={[styles.HeaderText, styles.ActivePlayerWinningsBB]}>
+      Winnings
+    </CustomFastText>
   </CustomView>
 )
 
@@ -42,7 +45,7 @@ const ItemSeparatorComponent = (): JSX.Element => (
 const ActivePlayers = (props: ActivePlayersProps): JSX.Element => {
   const { username, sortedProfitList, userTotalCount, gameBigBlind, isStackBB } = props
 
-  const renderListItem = ({ item }: { item: UserProfitLossListInterface; index: number }): JSX.Element => {
+  const renderListItem = ({ item }: { item: UserProfitLossListInterface }): JSX.Element => {
     const multipleUsernameString = `${username.toLowerCase()}(`
     const isSelf =
       String(item.username).toLowerCase() === String(username).toLowerCase() ||
@@ -53,31 +56,46 @@ const ActivePlayers = (props: ActivePlayersProps): JSX.Element => {
     }
 
     return (
-      <CustomView style={styles.ActivePlayersListItemContainer}>
-        <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerName, isSelf && styles.SelfPlayerText]}>{item?.username}</CustomFastText>
-        <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerBuyInAmt, isSelf && styles.SelfBuyInAmount]}>
-          {String(PokerGameUtils.getFormattedGameBalance(item.buyIn, gameBigBlind, isStackBB)).split('BB')[0]}
-          {isStackBB
-            ? (
-              <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerBuyInAmt, isSelf && styles.SelfBuyInAmount, styles.BBStack]}>
-                {'BB'}
-              </CustomFastText>
-            )
-            : null
-          }
-        </CustomFastText>
-        <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerWinningsBB, customWinningsColorStyle, isSelf && styles.SelfPlayerText]}>
-          {item?.profit > 0 ? '+' : ''}
-          {String(PokerGameUtils.getFormattedGameBalance(item.profit, gameBigBlind, isStackBB)).split('BB')[0]}
-          {isStackBB
-            ? (
-              <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerWinningsBB, customWinningsColorStyle, isSelf && styles.SelfPlayerText, styles.BBStack]}>
-                {'BB'}
-              </CustomFastText>
-            )
-            : null
-          }
-        </CustomFastText>
+      <CustomView style={styles.ActivePlayersListAndOffloadContainer}>
+        <CustomView style={styles.ActivePlayersListItemContainer}>
+          <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerName, isSelf && styles.SelfPlayerText]}>
+            {item?.username}
+          </CustomFastText>
+          <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerBuyInAmt, isSelf && styles.SelfPlayerText]}>
+            {String(PokerGameUtils.getFormattedGameBalance(item.buyIn, gameBigBlind, isStackBB)).split('BB')[0]}
+            {isStackBB
+              ? (
+                <CustomFastText numberOfLines={1} style={[styles.ContentText, styles.ActivePlayerBuyInAmt, isSelf && styles.SelfPlayerText]}>
+                  {'BB'}
+                </CustomFastText>
+              )
+              : null}
+          </CustomFastText>
+          <CustomFastText
+            numberOfLines={1}
+            style={[styles.ContentText, styles.ActivePlayerWinningsBB, customWinningsColorStyle, isSelf && styles.SelfPlayerText]}
+          >
+            {item?.profit > 0 ? '+' : ''}
+            {String(PokerGameUtils.getFormattedGameBalance(item.profit, gameBigBlind, isStackBB)).split('BB')[0]}
+            {isStackBB
+              ? (
+                <CustomFastText
+                  numberOfLines={1}
+                  style={[styles.ContentText, styles.ActivePlayerWinningsBB, customWinningsColorStyle, isSelf && styles.SelfPlayerText]}
+                >
+                  {'BB'}
+                </CustomFastText>
+              )
+              : null}
+          </CustomFastText>
+        </CustomView>
+        {item?.chipsOffloaded
+          ? (
+            <CustomText style={[styles.OffloadedText, isSelf && styles.SelfPlayerText]}>
+              {`(${PokerGameUtils.getFormattedGameBalance(item.chipsOffloaded, gameBigBlind, isStackBB)} Offloaded)`}
+            </CustomText>
+          )
+          : null}
       </CustomView>
     )
   }
@@ -86,10 +104,10 @@ const ActivePlayers = (props: ActivePlayersProps): JSX.Element => {
     <CustomView>
       <CustomFastText style={styles.HeadingText}>{`Active Players (${userTotalCount || 0})`}</CustomFastText>
       <CustomView style={styles.ActivePlayersList}>
+        <ListHeaderComponent />
         <FlatList
           data={sortedProfitList}
           contentContainerStyle={styles.ListContentContainer}
-          ListHeaderComponent={ListHeaderComponent}
           ItemSeparatorComponent={ItemSeparatorComponent}
           renderItem={renderListItem}
           showsVerticalScrollIndicator={false}

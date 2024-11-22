@@ -863,6 +863,25 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('topup-arrow-animate', { isTransactionWinnings: true })
   }
 
+  const offloadChips = (): void => {
+    const response = {
+      id: 9,
+      transferredChips: randomNumberGenerator(1000, 200000)
+    }
+    table?.c.fireAnimationEvent('table-buyout-status-show', response)
+  }
+
+  const offloadChipsEligibilityMessage = (): void => {
+    table?.c.fireAnimationEvent('chips-offload-eligibility-message-show', { difference: 100.8781 })
+  }
+
+  const topupStatusAnimation = (value: 0 | 1 | 2): void => {
+    table?.c.fireAnimationEvent('table-top-up-show-status', {
+      isTopUpSuccess: value === 1,
+      topUpMessage: value === 0 ? 'Top-up Pending' : 'Top-up Failed'
+    })
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -935,15 +954,20 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={highlightCards} title="Highlight 1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={highlightCards2} title="Highlight 2" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetBombAndDouble} title="BP-DB Reset" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTopUp} title="Show Top Up" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOffload} title="Show Offload" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['high card'])} title="Hand Strength" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['one pair'])} title="Hand Strength" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['three of a kind', 'straight flush'])} title="Hand Strength DB" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetHandStrength} title="Reset Hand Strength" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['two pair'])} title="Win Type" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['three of a kind', 'straight flush'])} title="Win Type 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType([])} title="Reset Win Type" />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['high card'])} title="Hand Strength" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['one pair'])} title="Hand Strength" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['three of a kind', 'straight flush'])} title="Hand Strength DB" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetHandStrength} title="Reset Hand Strength" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['two pair'])} title="Win Type" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['three of a kind', 'straight flush'])} title="Win Type 2" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType([])} title="Reset Win Type" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTopUp} title="Top-up Icon" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOffload} title="Offload Icon" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => topupStatusAnimation(0)} title="Top-up Pending" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => topupStatusAnimation(1)} title="Top-up Success" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => topupStatusAnimation(2)} title="Top-up Failed" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={offloadChips} title="Offload Success" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={offloadChipsEligibilityMessage} title="offloadChipsEligibilityMessage" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

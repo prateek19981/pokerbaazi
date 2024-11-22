@@ -142,7 +142,7 @@ export class GameState {
 
   isAllInFold = false
 
-  removeChips = true
+  removeChips = false
 
   isTutorial = false
 

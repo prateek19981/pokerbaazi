@@ -1317,18 +1317,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
       } else if (event === 'topup-arrow-animate') {
-        if (params?.isTransactionWinnings) {
-          sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(true, params?.transferableStack)
-        } else {
-          sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(false, params?.transferableStack)
-        }
+        sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(params?.isTransactionWinnings, params.transferableStack)
       } else if (event === 'table-buyout-status-show') {
         if (params?.id === GAME_MESSAGES.HAND_END_BUYOUT_SUCCESS) {
-          sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess()
-          store.ToasterStore.showSnackbar({
-            status: SNACKBAR_STATUS.SUCCESS,
-            error: 'Winnings successfully credited to your wallet!'
-          }, { translate: false, priority: ToasterPriority.HIGH })
+          sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess(params.transferredChips)
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.FAILURE,
@@ -1679,6 +1671,17 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             actionButtonStyle
           })
         }
+      } else if (event === 'chips-offload-eligibility-message-show') {
+        if (!params.difference) return
+        store.ToasterStore.showNotification({
+          description: `You are ${Math.ceil(params.difference / (gameState.gameBigBlind ?? 1))}BB away from offloading chips to your wallet`,
+          imageUrl: getImage('chips_offload_icon').uri,
+          imageStyle: { height: 24, width: 24 },
+          data: '',
+          sentTime: 0,
+          duration: 10000,
+          messageId: params?.gameHandId
+        })
       } else if (event === 'table-player-tab-cards-show') {
         sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
       } else if (event === 'table-player-tab-cards-hide') {

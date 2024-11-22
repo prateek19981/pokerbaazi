@@ -1,8 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, TextStyle, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomTouchableOpacity, CustomView, ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@components'
+import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@components'
 import { delay, Device, EVENT_INITIATIONS, GameLobbyUtils, parseBool } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
@@ -21,8 +20,8 @@ interface ButtonData {
   label?: string
   handler?: () => void
   debounceDelay?: number
-  customStyle?: any
-  customTextStyle?: any
+  customStyle?: StyleProp<ViewStyle>
+  customTextStyle?: StyleProp<TextStyle>
 }
 
 export enum TEXT_ALIGNMENT {
@@ -35,7 +34,7 @@ export interface CommonModalParamsData {
   description?: string
   note?: string
   buttons?: ButtonData[]
-  descriptionAlignment: TEXT_ALIGNMENT
+  descriptionAlignment?: TEXT_ALIGNMENT
   hideOnBackdropPress?: boolean
   leaveSeatAction?: () => void
   message: string
@@ -53,7 +52,7 @@ export interface CommonModalParamsData {
 }
 
 export interface PokerModalCommonRef {
-  show: (data: any) => void
+  show: (data: CommonModalParamsData) => void
   hide: (enableHide?: boolean, exitTable?: boolean) => void
 }
 
@@ -65,10 +64,10 @@ enum MESSAGE_ID {
 
 interface ButtonData {
   label?: string
-  handler?: FunctionType
+  handler?: () => void
   debounceDelay?: number
-  customStyle?: any
-  customTextStyle?: any
+  customStyle?: StyleProp<ViewStyle>
+  customTextStyle?: StyleProp<TextStyle>
 }
 
 interface SecondHeaderData {
@@ -93,15 +92,17 @@ export interface ModalData {
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref: Ref<PokerModalCommonRef>) => {
 
   const store = useStores()
-  const navigation = useNavigation()
-  const commonModalRef = useRef(null)
+  const commonModalRef = useRef<SwipeModalRef>(null)
 
-  const [modalData, setModalData] = useState<ModalData>(null)
+  const [modalData, setModalData] = useState<ModalData | null>(null)
   const hideOnBackdropClick = useRef<boolean>(true)
 
   const hide = useRef((enableHide: boolean = false, exitTable: boolean = false) => {
     if (hideOnBackdropClick.current || enableHide) commonModalRef.current?.hide()
-    if (exitTable) PokerGameUtils.goBackFromTable(store.PokerTables.activeTable?.c?.gameState)
+    if (exitTable) {
+      const table = store.PokerTables.activeTable as PokerTableType
+      PokerGameUtils.goBackFromTable(table?.c?.gameState)
+    }
   }).current
 
   const buyChips = useRef(async () => {
@@ -139,9 +140,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     hideOnBackdropClick.current = !(data.hideOnBackdropPress === false)
 
     if (!data.isAllInFold && data.id === MESSAGE_ID.NO_BALANCE) {
-      result.buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
+      result.buttons?.unshift({ label: 'Top-up', handler: data.topUpAction })
     } else if (data.id === MESSAGE_ID.NO_BALANCE_OFC && data.buyInAction) {
-      result.buttons.unshift({ label: 'Buy-in', handler: data.buyInAction })
+      result.buttons?.unshift({ label: 'Buy-in', handler: data.buyInAction })
       result.header = 'Rebuy'
     }
 
@@ -189,24 +190,26 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       <View style={styles.Header} >
         <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
       </View>
-      {modalData?.descriptionComponent}
-      {modalData.description && <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }, modalData.descriptionStyle]}>{modalData.description}</CustomFastText>}
-      {modalData.secondHeaderData.secondHeader ? <CustomFastText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomFastText> : null}
-      {modalData.secondHeaderData.secondDescription ? <CustomFastText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomFastText> : null}
-      {modalData.secondHeaderData.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomFastText> : null}
-      {modalData?.note
-        ? <View style={styles.NoteContainer}>
-          <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
-          <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
-        </View>
-        : null
-      }
+      <View style={styles.ContentContainer}>
+        {modalData?.descriptionComponent}
+        {modalData.description && <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }, modalData.descriptionStyle]}>{modalData.description}</CustomFastText>}
+        {modalData.secondHeaderData?.secondHeader ? <CustomFastText style={styles.SecondHeaderText}>{modalData.secondHeaderData?.secondHeader}</CustomFastText> : null}
+        {modalData.secondHeaderData?.secondDescription ? <CustomFastText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData?.secondDescription}</CustomFastText> : null}
+        {modalData.secondHeaderData?.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData?.footerText}</CustomFastText> : null}
+        {modalData?.note
+          ? <View style={styles.NoteContainer}>
+            <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
+            <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
+          </View>
+          : null
+        }
+      </View>
       <View style={styles.ButtonsContainer}>
-        {modalData.buttons.length
-          ? modalData.buttons.map((item, index) => (
+        {modalData.buttons?.length
+          ? modalData.buttons?.map((item, index) => (
             <CustomTouchableOpacity
               key={`$common-modal-button-${item.label || index}`}
-              style={[styles.ButtonContainer, modalData.buttons.length > 2 && styles.ButtonContainerMore, item?.customStyle]}
+              style={[styles.ButtonContainer, (modalData.buttons?.length ?? 0) > 2 && styles.ButtonContainerMore, item?.customStyle]}
               onPress={item.handler}
               debounceDelay={item.debounceDelay}
             >

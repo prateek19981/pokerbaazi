@@ -129,6 +129,11 @@ export const AllImages = [
   'table_switch_active_splash',
   'outs_drawing_dead_icon',
   'rabbit_icon_white_big',
+  'modal_error_override_topup',
+  'modal_error_add_cash',
+  'modal_error_try_again',
+  'modal_error_already_seated',
+  'chips_offload_icon',
 
   // OFC Images
   'background_ofc_1',
@@ -358,11 +363,10 @@ export const AllImages = [
   'rit_icon',
   'edit_pen_icon',
   'range_slider_thumb',
-  'error_try_again',
-  'error_add_cash',
-  'hand_rankings_chart',
+  'range_slider_thumb_disabled',
   'first_rank_icon_yellow_fill',
   'flash_thunderbolt_icon_yellow_fill',
+  'hand_rankings_chart',
 
   // Table Specifications Icons
   'game_feature_icon_straddle',
@@ -503,14 +507,18 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'edit_pen_icon': return getSource(require('./poker-table/edit-pen-icon.webp'))
     case 'range_slider_thumb': return getSource(require('./poker-table/range-slider-thumb.webp'))
     case 'shuffled-tooltip-msg': return getSource(require('./poker-table/shuffled-tooltip-msg.webp'))
-    case 'error_try_again': return getSource(require('./poker-table/error-try-again.webp'))
-    case 'error_add_cash': return getSource(require('./poker-table/error-add-cash.webp'))
+    case 'range_slider_thumb_disabled': return getSource(require('./poker-table/range-slider-thumb-disabled.webp'))
     case 'hand_rankings_chart': return getSource(require('./poker-table/hand-rankings-chart.webp'))
+    case 'modal_error_try_again': return getSource(require('./poker-table/modal-error/modal-error-try-again.webp'))
+    case 'modal_error_add_cash': return getSource(require('./poker-table/modal-error/modal-error-add-cash.webp'))
+    case 'modal_error_override_topup': return getSource(require('./poker-table/modal-error/modal-error-override-topup.webp'))
+    case 'modal_error_already_seated': return getSource(require('./poker-table/modal-error/modal-error-already-seated.webp'))
 
     case 'image_thumb_slider_gameplay': return getSource(require('./common/thumb-slilder-gameplay.png'))
     case 'image_reanimated_thumb_slider': return getSource(require('./common/image-reanimated-thumb-slider.webp'))
 
     case 'winner_info_win_type_bg': return getSource(require('./poker-table/winner-info-win-type-bg.webp'))
+    case 'chips_offload_icon': return getSource(require('./poker-table/chips-offload-icon.webp'))
 
     // Bomb Pot
     case 'bomb_pot_table_icon': return getSource(require('./bomb-pot/bomb-pot-table-icon.webp'))

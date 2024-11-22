@@ -104,6 +104,9 @@ export const Lotties = {
   WinnerButton: { uri: 'winner_button.lottie' },
 
   /** Game Modals */
+  /** Chips Offload */
+  ChipsOffload: { uri: 'chips_offload.lottie' },
+
   /** Winner Popup */
   WinnerPopupRays: { uri: 'winner_popup_rays.lottie' },
   WinnerPopupChip: { uri: 'winner_popup_chip.lottie' },

@@ -1,14 +1,15 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useReducer, useRef, useState } from 'react'
+import React, { FC, JSX, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useReducer, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import {
   ButtonType,
   CircularProgress,
+  CustomImage,
   CustomPressable,
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
+  Icon,
   RangeSlider,
   SliderType,
   SwipeModal
@@ -34,48 +35,33 @@ import { translate } from '@translate'
 import { GameVariants, LOBBY_ID } from '@constants'
 import { Logger } from '@services'
 
-import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
+import {
+  PokerModalBuyInComponentProps,
+  PokerModalBuyInProps,
+  MODAL_STATUS,
+  BUY_IN_MESSAGE_CODE,
+  ModalState,
+  BuyInModalErrorComponentProps,
+  BuyInMainButtonComponentProps,
+  TEXT_ACTIONS,
+  ErrorComponentConfig,
+  PokerModalBuyInData,
+  ErrorComponentConfigInterface,
+  ModalAction
+} from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
-import EditIcon from './assets/edit-icon.svg'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { getGameListType } from '../../../../utils/game'
 import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
 import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
+import { getImage } from '@assets'
 
 const items = [
   { name: 'Auto Top-up', isActive: false },
   { name: 'Auto Re-buy', isActive: false }
 ]
 
-enum BUY_IN_MESSAGE_CODE {
-  SOMETHING_WENT_WRONG = 500,
-  INSUFFICIENT_BALANCE = 101,
-  SEAT_RESERVED,
-  TABLE_LIMIT_EXCEEDED,
-  INSUFFICIENT_BALANCE_NGE = 5008,
-}
-
-const TEXT_ACTIONS = {
-  COUNTDOWN_TEXT: 'COUNTDOWN_TEXT',
-  INPUT_TEXT: 'INPUT_TEXT',
-  RESERVE_SEAT_MESSAGE: 'RESERVE_SEAT_MESSAGE',
-  MIN_BUYIN_TEXT: 'MIN_BUYIN_TEXT',
-  MID_BUYIN_TEXT: 'MID_BUYIN_TEXT',
-  MAX_BUYIN_TEXT: 'MAX_BUYIN_TEXT',
-  PROMO_BALANCE: 'PROMO_BALANCE',
-  BALANCE: 'BALANCE'
-}
-
-const DISPLAY_ACTIONS = {
-  ERROR_FALSE: 'ERROR_FALSE',
-  ERROR_TRUE: 'ERROR_TRUE',
-  ADD_CASH_BUTTON: 'ADD_CASH_BUTTON',
-  CLOSE_BUTTON: 'CLOSE_BUTTON',
-  DISPLAY_NONE: 'DISPLAY_NONE',
-  HANDLE_ALL: 'HANDLE_ALL'
-}
-
-const modalReducer = (state: any, action: any) => {
+const modalReducer = (state: ModalState, action: ModalAction): ModalState => {
   const { type, payload } = action
   switch (type) {
     case TEXT_ACTIONS.COUNTDOWN_TEXT: {
@@ -133,49 +119,77 @@ const modalReducer = (state: any, action: any) => {
   }
 }
 
-const displayReducer = (state: any, action: any) => {
-  const { type, payload } = action
-  switch (type) {
-    case DISPLAY_ACTIONS.ERROR_FALSE:
-      return {
-        ...state,
-        displayErrorFalse: payload.displayErrorFalse
-      }
-    case DISPLAY_ACTIONS.ERROR_TRUE:
-      return {
-        ...state,
-        displayErrorTrue: payload.displayErrorTrue
-      }
-    case DISPLAY_ACTIONS.ADD_CASH_BUTTON:
-      return {
-        ...state,
-        displayAddCashButton: payload.displayAddCashButton
-      }
-    case DISPLAY_ACTIONS.CLOSE_BUTTON:
-      return {
-        ...state,
-        displayCloseButton: payload.displayCloseButton
-      }
-    case DISPLAY_ACTIONS.DISPLAY_NONE:
-      return {
-        ...state,
-        displayErrorFalse: false,
-        displayErrorTrue: false,
-        displayAddCashButton: false,
-        displayCloseButton: false
-      }
-    case DISPLAY_ACTIONS.HANDLE_ALL:
-      return {
-        ...state,
-        displayErrorFalse: payload.displayErrorFalse || false,
-        displayErrorTrue: payload.displayErrorTrue || false,
-        displayAddCashButton: payload.displayAddCashButton || false,
-        displayCloseButton: payload.displayCloseButton || false
-      }
-    default:
-      return state
+const LoaderComponent: FC = () => (
+  <ActivityIndicator color={colors.palette.lightblue} size={'large'} animating={true} />
+)
+
+const ShortCutBuyInLabel = memo(
+  ({ buyInAmount, onPress }: { buyInAmount: number; onPress: (...args) => void }): JSX.Element => (
+    <CustomPressable style={styles.BuyInLabel} onPress={onPress}>
+      <CustomText style={styles.BuyInLabelText}>{`₹${convertNumberToCommasKLC(buyInAmount, false, true)}`}</CustomText>
+    </CustomPressable>
+  )
+)
+
+const BuyInModalErrorComponent: FC<BuyInModalErrorComponentProps> = (props) => {
+  const { modalStatus, balanceText } = props
+  if (modalStatus === MODAL_STATUS.BUY_IN_MODAL_SHOW) {
+    return null
   }
+
+  const { errorType, errorTitle, errorSubTitle } = ErrorComponentConfig[modalStatus] as ErrorComponentConfigInterface
+  let formattedSubTitle: string = errorSubTitle
+  if (modalStatus === MODAL_STATUS.INSUFFICIENT_BALANCE) {
+    formattedSubTitle = errorSubTitle.replace('__USER_BALANCE__', `₹${convertNumberToCommasKLC(balanceText)}`)
+  }
+
+  return (
+    <View style={styles.ErrorContainer}>
+      <CustomImage source={getImage(errorType)} style={styles.ErrorImage} />
+      <CustomText style={styles.ErrorTitle}>{errorTitle}</CustomText>
+      <CustomText style={styles.ErrorSubText}>{formattedSubTitle}</CustomText>
+    </View>
+  )
 }
+
+const BuyInMainButtonComponent: FC<BuyInMainButtonComponentProps> = memo((props) => {
+  const {
+    modalStatus,
+    isWaitingModal,
+    gameId,
+    listType,
+    gameBigBlind,
+    isPracticeGame,
+    hideBuyInButton,
+    onPressBuyIn,
+    onPressAddCash,
+    hide
+  } = props
+  let onButtonPress: (...args) => void = hide
+  let buttonText: string = 'Retry'
+
+  if (modalStatus === MODAL_STATUS.BUY_IN_MODAL_SHOW) {
+    buttonText = translate(isWaitingModal ? 'pokerTable.joinWaitlist' : 'pokerTable.buyIn')
+    onButtonPress = () => onPressBuyIn(gameId, listType, gameBigBlind)
+  } else if (modalStatus === MODAL_STATUS.INSUFFICIENT_BALANCE) {
+    buttonText = isPracticeGame ? translate('pokerTable.claimFreeChips') : 'Add Cash'
+    onButtonPress = () => onPressAddCash(gameId, listType, gameBigBlind)
+  } else if (modalStatus === MODAL_STATUS.SEAT_RESERVED || modalStatus === MODAL_STATUS.SOMETHING_WENT_WRONG) {
+    buttonText = 'Retry'
+    onButtonPress = hide
+  }
+
+  return (
+    <CustomPressable
+      useRn={true}
+      style={[styles.MainButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton]}
+      onPress={onButtonPress}
+      buttonType={ButtonType.LARGE}
+    >
+      <CustomText style={styles.BuyInButtonText}>{buttonText}</CustomText>
+    </CustomPressable>
+  )
+})
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
@@ -212,8 +226,9 @@ const PokerModalBuyInComponent = memo(
     const buyInRef = useRef<any>(null)
     const sliderRef = useRef<any>(null)
     const messageCode = useRef<number>(0)
+    const buyInInputRef = useRef<any>(null)
 
-    const initialState = {
+    const initialState: ModalState = {
       countDownText: '',
       inputText: '',
       reserveSeatMessage: '',
@@ -226,112 +241,80 @@ const PokerModalBuyInComponent = memo(
       balanceTextError: ''
     }
 
-    const initialDisplayState = {
-      displayErrorFalse: true,
-      displayErrorTrue: true,
-      displayAddCashButton: true,
-      displayCloseButton: true
-    }
-
     const [buyInModalData, dispatch] = useReducer(modalReducer, initialState)
     const [loading, setLoading] = useState<boolean>(true)
-    const [displayState, dispatchDisplayState] = useReducer(displayReducer, initialDisplayState)
-    const [showBalance, setShowBalance] = useState<boolean>(true)
     const [hideBuyInButton, setHideBuyInButton] = useState<boolean>(false)
+    const [buyInInputFocused, setBuyInInputFocused] = useState<boolean>(false)
+    const [modalStatus, setModalStatus] = useState<MODAL_STATUS>(MODAL_STATUS.BUY_IN_MODAL_SHOW)
 
-    const setCountDown = useRef((value) => {
+    const setCountDown = useRef((value: number): void => {
       dispatch({ type: TEXT_ACTIONS.COUNTDOWN_TEXT, payload: { countDownText: `${value}` } })
       circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
     }).current
 
-    const setBuyInInput = (value: number | string) => {
+    const setBuyInInput = (value: number | string): void => {
       dispatch({ type: TEXT_ACTIONS.INPUT_TEXT, payload: { inputText: `${value}` } })
     }
 
-    const setMessageCode = useRef((value: number) => {
+    const setMessageCode = useRef((value: number): void => {
       messageCode.current = value
     }).current
 
-    const setSliderContent = useRef((value: number) => {
+    const setSliderContent = useRef((value: number): void => {
       buyInData.sliderContent = `${value}`
     }).current
 
-    const setReserveTimer = useRef((value) => {
+    const setReserveTimer = useRef((value: number): void => {
       buyInData.reserveTimer = value
     }).current
 
-    const setReserveSeatMessage = useRef((msg) => {
+    const setReserveSeatMessage = useRef((msg: string): void => {
       buyInData.reserveSeatActionMessage = `${msg}`
       dispatch({ type: TEXT_ACTIONS.RESERVE_SEAT_MESSAGE, payload: { reserveSeatMessage: `${msg}` } })
     }).current
 
-    const setIsLoading = useRef((loading, isWaitingListModal?) => {
+    const setIsLoading = useCallback((loading: boolean, isWaitingListModal?: boolean): void => {
       if (loading) {
         setLoading(true)
-        dispatchDisplayState({ type: DISPLAY_ACTIONS.DISPLAY_NONE })
       } else {
         if (
           buyInData.reserveTimer ||
           (isWaitingListModal && newGameEngine && isDefaultBuyInEnabled && buyInData.userStake >= buyInData.minBuyIn)
         ) {
-          dispatchDisplayState({ type: DISPLAY_ACTIONS.HANDLE_ALL, payload: { displayErrorFalse: true } })
+          setModalStatus(MODAL_STATUS.BUY_IN_MODAL_SHOW)
         } else {
-          dispatchDisplayState({ type: DISPLAY_ACTIONS.ERROR_TRUE, payload: { displayErrorTrue: true } })
-          dispatchDisplayState({ type: DISPLAY_ACTIONS.ERROR_FALSE, payload: { displayErrorFalse: false } })
           if (
             [BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE, BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE_NGE].includes(messageCode.current) ||
             buyInData.userStake < buyInData.minBuyIn
           ) {
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.ADD_CASH_BUTTON, payload: { displayAddCashButton: true } })
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.CLOSE_BUTTON, payload: { displayCloseButton: false } })
-            dispatch({
-              type: TEXT_ACTIONS.RESERVE_SEAT_MESSAGE,
-              payload: { reserveSeatMessage: translate('pokerTable.buyInInsufficient') }
-            })
+            setModalStatus(MODAL_STATUS.INSUFFICIENT_BALANCE)
           } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SEAT_RESERVED) {
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.ADD_CASH_BUTTON, payload: { displayAddCashButton: false } })
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.CLOSE_BUTTON, payload: { displayCloseButton: true } })
-            dispatch({
-              type: TEXT_ACTIONS.RESERVE_SEAT_MESSAGE,
-              payload: { reserveSeatMessage: translate('pokerTable.buyInSeatReserved') }
-            })
-          } else if (messageCode.current === BUY_IN_MESSAGE_CODE.TABLE_LIMIT_EXCEEDED) {
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.ADD_CASH_BUTTON, payload: { displayAddCashButton: false } })
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.CLOSE_BUTTON, payload: { displayCloseButton: true } })
-            dispatch({
-              type: TEXT_ACTIONS.RESERVE_SEAT_MESSAGE,
-              payload: { reserveSeatMessage: translate('pokerTable.buyInTableLimitExceeded') }
-            })
+            setModalStatus(MODAL_STATUS.SEAT_RESERVED)
           } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG) {
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.ADD_CASH_BUTTON, payload: { displayAddCashButton: false } })
-            dispatchDisplayState({ type: DISPLAY_ACTIONS.CLOSE_BUTTON, payload: { displayCloseButton: true } })
-            dispatch({
-              type: TEXT_ACTIONS.RESERVE_SEAT_MESSAGE,
-              payload: { reserveSeatMessage: translate('pokerTable.somethingWentWrong') }
-            })
+            setModalStatus(MODAL_STATUS.SOMETHING_WENT_WRONG)
           }
         }
         setLoading(false)
       }
-    }).current
+    }, [buyInData.reserveTimer, isWaitingListModal, newGameEngine, isDefaultBuyInEnabled, buyInData.userStake, buyInData.minBuyIn, messageCode.current])
 
-    const setMinBuyInRef = useRef((value) => {
+    const setMinBuyInRef = useRef((value: number): void => {
       dispatch({ type: TEXT_ACTIONS.MIN_BUYIN_TEXT, payload: { minBuyInText: `${value}` } })
     }).current
 
-    const setMidBuyInRef = useRef((value) => {
+    const setMidBuyInRef = useRef((value: number): void => {
       dispatch({ type: TEXT_ACTIONS.MID_BUYIN_TEXT, payload: { midBuyInText: `${value}` } })
     }).current
 
-    const setMaxBuyInRef = useRef((value) => {
+    const setMaxBuyInRef = useRef((value: number): void => {
       dispatch({ type: TEXT_ACTIONS.MAX_BUYIN_TEXT, payload: { maxBuyInText: `${value}` } })
     }).current
 
-    const setPromoBalanceText = useRef((value) => {
+    const setPromoBalanceText = useRef((value: string): void => {
       dispatch({ type: TEXT_ACTIONS.PROMO_BALANCE, payload: { promoBalanceText: `${value}`, promoBalanceTextError: `${value}` } })
     }).current
 
-    const setBuyInData = (minBuyIn: number, maxBuyIn: number, initialBuyIn: number, userStake: number) => {
+    const setBuyInData = (minBuyIn: number, maxBuyIn: number, initialBuyIn: number, userStake: number): void => {
       buyInData.minBuyIn = minBuyIn
       buyInData.maxBuyIn = maxBuyIn
       buyInData.userStake = userStake
@@ -339,21 +322,14 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(initialBuyIn)
     }
 
-    const hideBalanceContainer = useRef((hide: boolean) => {
-      setShowBalance(!hide)
-    }).current
+    const setBalance = (balance: number): void => {
+      dispatch({
+        type: TEXT_ACTIONS.BALANCE,
+        payload: { balanceText: `${convertNumberToCommasKLC(balance)}`, balanceTextError: `${convertNumberToCommasKLC(balance)}` }
+      })
+    }
 
-    const setBalance = useRef((balance: number) => {
-      if (balance) {
-        dispatch({
-          type: TEXT_ACTIONS.BALANCE,
-          payload: { balanceText: `${convertNumberToCommasKLC(balance)}`, balanceTextError: `${convertNumberToCommasKLC(balance)}` }
-        })
-      }
-      hideBalanceContainer(!balance)
-    }).current
-
-    const validateValue = useRef((value) => {
+    const validateValue = useRef((value: number): number => {
       if (value > buyInData.maxBuyIn) {
         value = buyInData.maxBuyIn
       } else if (value < buyInData.minBuyIn) {
@@ -362,7 +338,7 @@ const PokerModalBuyInComponent = memo(
       return value
     }).current
 
-    const setSliderValue = useRef((value: number) => {
+    const setSliderValue = useRef((value: number): void => {
       if (buyInData.sliderContent) {
         const updatedValue = validateValue(value)
         setSliderContent(updatedValue)
@@ -370,7 +346,7 @@ const PokerModalBuyInComponent = memo(
       }
     }).current
 
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
+    const changeText = (value: string | any | ((prevState: string) => string)): void => {
       value = value.replace(/\D/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '' && !isNaN(value)) {
@@ -381,7 +357,7 @@ const PokerModalBuyInComponent = memo(
       setBuyInInput(value)
     }
 
-    const validateBuyInAmount = () => {
+    const validateBuyInAmount = (): void => {
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
         buyInData.sliderContent = String(buyInData.minBuyIn)
       } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
@@ -392,11 +368,20 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
     }
 
-    const buyInButtonLoaderToggle = useRef((hide: boolean) => {
+    const handleInputFocus = useRef((): void => {
+      setBuyInInputFocused(true)
+    }).current
+
+    const handleInputBlur = (): void => {
+      setBuyInInputFocused(false)
+      validateBuyInAmount()
+    }
+
+    const buyInButtonLoaderToggle = useRef((hide: boolean): void => {
       setHideBuyInButton(hide)
     }).current
 
-    const closeModal = useRef(async () => {
+    const closeModal = useRef(async (): Promise<void> => {
       setLoading(false)
       buyInButtonLoaderToggle(false)
       onModalHide()
@@ -405,20 +390,20 @@ const PokerModalBuyInComponent = memo(
       }
     }).current
 
-    const show = useRef(() => {
+    const show = useRef((): void => {
       buyInRef.current?.show()
     }).current
 
-    const hide = useRef(() => {
+    const hide = useRef((): void => {
       buyInRef.current?.hide()
     }).current
 
-    const buyChips = useRef(() => {
+    const buyChips = useRef((): void => {
       PokerGameUtils.handleAddCash(EVENT_INITIATIONS.BUY_IN_MODAL)
     }).current
 
     const onPressBuyIn = useCallback(
-      async (gameId, listType, gameBigBlind) => {
+      async (gameId: number, listType: string, gameBigBlind: number): Promise<void> => {
         buyInButtonLoaderToggle(true)
         validateBuyInAmount()
         if (isWaitingListModal && newGameEngine && isDefaultBuyInEnabled) {
@@ -453,54 +438,62 @@ const PokerModalBuyInComponent = memo(
       [isWaitingListModal, newGameEngine, isDefaultBuyInEnabled, buyInData.sliderContent, roomId, buyInData.itemsList[1].isActive]
     )
 
-    const onPressAddCash = useCallback((gameId, listType, gameBigBlind) => {
-      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-        clicked_item_text: 'ADD CASH',
-        clicked_item_section: 'BuyIn Popup-Insufficient funds available',
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind: gameBigBlind,
-        screenName: store.NavigationState.currentRouteName || ''
-      })
-      if (isPracticeGame) {
-        store.CashierStore.claimPracticeChips()
-      } else {
-        resetTimer()
-        buyChips()
-      }
-    },
-    [isPracticeGame]
+    const onPressAddCash = useCallback(
+      (gameId: number, listType: string, gameBigBlind: number): void => {
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'ADD CASH',
+          clicked_item_section: 'BuyIn Popup-Insufficient funds available',
+          gameType: GameVariants[gameId],
+          listType,
+          bigBlind: gameBigBlind,
+          screenName: store.NavigationState.currentRouteName || ''
+        })
+        if (isPracticeGame) {
+          store.CashierStore.claimPracticeChips()
+        } else {
+          resetTimer()
+          buyChips()
+        }
+      },
+      [isPracticeGame]
     )
 
-    const onPressAddCashError = useCallback((gameId, listType, gameBigBlind) => {
-      hide()
-      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-        clicked_item_text: 'ADD CASH',
-        clicked_item_section: 'BuyIn Popup',
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind: gameBigBlind,
-        screenName: store.NavigationState.currentRouteName || ''
-      })
-      if (isPracticeGame) {
-        store.CashierStore.claimPracticeChips()
-      } else {
-        buyChips()
-      }
-    },
-    [isPracticeGame]
+    const onPressAddCashError = useCallback(
+      (gameId: number, listType: string, gameBigBlind: number): void => {
+        hide()
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'ADD CASH',
+          clicked_item_section: 'BuyIn Popup',
+          gameType: GameVariants[gameId],
+          listType,
+          bigBlind: gameBigBlind,
+          screenName: store.NavigationState.currentRouteName || ''
+        })
+        if (isPracticeGame) {
+          store.CashierStore.claimPracticeChips()
+        } else {
+          buyChips()
+        }
+      },
+      [isPracticeGame]
     )
 
-    const onBuyInShortcutPress = useRef((value) => {
+    const onBuyInShortcutPress = useRef((value: number): void => {
       setSliderContent(value)
       sliderRef.current?.setValue(value)
       setBuyInInput(value)
     }).current
 
-    const onBuyInPreferencePress = useRef(() => {
+    const onBuyInPreferencePress = useRef((): void => {
       closeModal()
       onBuyinPreferencesClick()
     }).current
+
+    const shortCutBuyInAmounts = [
+      { buyInAmount: buyInModalData.minBuyInText, isVisible: true },
+      { buyInAmount: buyInModalData.midBuyInText, isVisible: Number(buyInModalData.midBuyInText) > 0 },
+      { buyInAmount: buyInModalData.maxBuyInText, isVisible: true }
+    ]
 
     useImperativeHandle(ref, () => ({
       show,
@@ -517,8 +510,7 @@ const PokerModalBuyInComponent = memo(
       setBuyInData,
       setBalance,
       setMessageCode,
-      setPromoBalanceText,
-      hideBalanceContainer
+      setPromoBalanceText
     }))
 
     const isWaitingModal = newGameEngine && isDefaultBuyInEnabled && isWaitingListModal
@@ -530,160 +522,160 @@ const PokerModalBuyInComponent = memo(
         onModalHide={closeModal}
         showHeader={false}
         animationOffset={-500}
-        contentContainerStyle={styles.ModalContentContainer}
-        containerStyle={styles.ModalContainer}
         modalStyle={styles.Modal}
+        containerStyle={styles.ModalContainer}
+        contentContainerStyle={styles.ModalContentContainer}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
         enableSwipe={false}
         animationInDuration={300}
         animationOutDuration={100}
       >
-        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
+        <CustomPressable style={styles.Container} animated={false} onPress={Keyboard.dismiss}>
           {loading
-            ? <ActivityIndicator
-              style={styles.LoaderContainer}
-              color={colors.palette.grey99}
-              size={'large'}
-              animating={true}
-            />
-            : null}
-          <View style={styles.Header}>
-            <CustomText style={styles.Title}>
-              {`${gameSmallBlind}/${gameBigBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
-            </CustomText>
-            {!isWaitingModal && <View style={styles.H40}>
-              <CircularProgress
-                ref={circularProgressRef}
-                size={18}
-                width={1.5}
-                value={100}
-                tintColor={colors.palette.yellow42}
-                backgroundColor={colors.palette.black}
-              />
-              <CustomTextInput
-                style={styles.ProgressNumber}
-                textAlignVertical={'center'}
-                editable={false}
-                underlineColorAndroid={colors.palette.transparent}
-                value={buyInModalData.countDownText}
-              />
-            </View>}
-          </View>
-          { !loading
-            ? <View style={displayState.displayErrorFalse ? styles.ShowView : styles.HideView}>
-              <View style={styles.ContentContainer}>
-                <View style={styles.AddCashProgressContainer}>
-                  <View style={styles.BalanceContainer}>
-                    <CustomText style={styles.Balance}>
-                      {translate('pokerTable.balance')}: <CustomText style={styles.BalanceValue}>{buyInModalData.balanceText}</CustomText>
-                    </CustomText>
-                  </View>
-                  <CustomPressable useRn={true} style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId, listType, gameBigBlind)}>
-                    <CustomText style={styles.SmallText}>
-                      {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                    </CustomText>
-                  </CustomPressable>
-                </View>
-                <CustomText style={styles.BuyInText}>Buy-in Amount</CustomText>
-                <View style={styles.BuyInInputContainer}>
-                  <EditIcon style={styles.EditIcon}/>
-                  <CustomTextInput
-                    style={styles.BuyInInput}
-                    onChangeText={(text) => changeText(text)}
-                    onBlur={validateBuyInAmount}
-                    keyboardType={'number-pad'}
-                    clearButtonMode={'while-editing'}
-                    selectTextOnFocus={true}
-                    maxLength={7}
-                    returnKeyType={'done'}
-                    underlineColorAndroid={colors.palette.transparent}
-                    value={buyInModalData.inputText}
-                  />
-                </View>
-                <View style={styles.Slider}>
-                  <RangeSlider
-                    ref={sliderRef}
-                    step={gameBigBlind || 1}
-                    sliderWidth={sliderWidth}
-                    min={buyInData.minBuyIn}
-                    max={buyInData.maxBuyIn}
-                    single={true}
-                    sliderType={SliderType.REANIMATED}
-                    rangeValue={+buyInData.sliderContent}
-                    onValueChange={setSliderValue}
-                    thumbWidth={70}
-                    thumbHeight={35}
-                  />
-                </View>
-                <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
-                  <CustomText style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInModalData.minBuyInText)}>{`₹${convertNumberToCommasKLC(buyInModalData.minBuyInText, false, true)}`}</CustomText>
-                  {Number(buyInModalData.midBuyInText) > 0
-                    ? <CustomText style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInModalData.midBuyInText)}>{`₹${convertNumberToCommasKLC(buyInModalData.midBuyInText, false, true)}`}</CustomText>
-                    : null
-                  }
-                  <CustomText style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInModalData.maxBuyInText)}>{`₹${convertNumberToCommasKLC(buyInModalData.maxBuyInText, false, true)}`}</CustomText>
-                </View>
-                <CustomTouchableOpacity onPress={onBuyInPreferencePress} style={styles.WaitingListInfoContainer}>
-                  <CustomText style={styles.WaitingListInfo}>Configure Buy-in Preferences</CustomText>
-                </CustomTouchableOpacity>
-                <CustomPressable useRn={true} style={[styles.BuyInButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton]} onPress={() => onPressBuyIn(gameId, listType, gameBigBlind)} buttonType={ButtonType.LARGE}>
-                  <CustomText style={styles.BuyInButtonText}>{translate(isWaitingModal ? 'pokerTable.joinWaitlist' : 'pokerTable.buyIn')}</CustomText>
-                </CustomPressable>
+            ? (
+              <LoaderComponent />
+            )
+            : <View style={styles.ModalInfoContainer}>
+              <View style={styles.Header}>
+                <CustomText style={styles.Title}>
+                  {`${gameSmallBlind}/${gameBigBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
+                </CustomText>
+                {!isWaitingModal && modalStatus === MODAL_STATUS.BUY_IN_MODAL_SHOW
+                  ? (
+                    <View>
+                      <CircularProgress
+                        ref={circularProgressRef}
+                        size={14}
+                        width={1.5}
+                        value={100}
+                        tintColor={colors.palette.yellow42}
+                        backgroundColor={colors.palette.black}
+                      />
+                      <CustomTextInput
+                        style={styles.ProgressNumber}
+                        textAlignVertical={'center'}
+                        editable={false}
+                        underlineColorAndroid={colors.palette.transparent}
+                        value={buyInModalData.countDownText}
+                      />
+                    </View>
+                  )
+                  : null}
+              </View>
+              <View style={styles.BuyinParentAndButtonContainer}>
+                {modalStatus === MODAL_STATUS.BUY_IN_MODAL_SHOW
+                  ? (
+                    <View style={styles.ContentContainer}>
+                      <View style={styles.AddCashAndBuyInContainer}>
+                        <View style={styles.AddCashContainer}>
+                          <View style={styles.BalanceContainer}>
+                            <CustomText style={styles.Balance}>
+                              {translate('pokerTable.balance')}:{' '}
+                              <CustomText style={styles.BalanceValue}>{convertNumberToCommasKLC(buyInModalData.balanceText)}</CustomText>
+                            </CustomText>
+                          </View>
+                          <CustomPressable
+                            useRn={true}
+                            style={styles.AddCashButton}
+                            onPress={() => onPressAddCashError(gameId, listType, gameBigBlind)}
+                          >
+                            <CustomText style={styles.SmallText}>
+                              {isPracticeGame ? translate('pokerTable.claimFreeChips') : 'Add Cash'}
+                            </CustomText>
+                          </CustomPressable>
+                        </View>
+                        <View style={styles.BuyInContainer}>
+                          <View style={styles.BuyInTextAndInputContainer}>
+                            <CustomText style={styles.BuyInText}>Buy In Amount:</CustomText>
+                            <View style={[styles.BuyInInputContainer, buyInInputFocused ? styles.BuyInInputContainerFocused : {}]}>
+                              <CustomTextInput
+                                ref={buyInInputRef}
+                                style={[styles.BuyInInput, styles.BuyInInputText]}
+                                onChangeText={(text) => changeText(text)}
+                                onFocus={handleInputFocus}
+                                onBlur={handleInputBlur}
+                                keyboardType={'number-pad'}
+                                clearButtonMode={'never'}
+                                selectTextOnFocus={true}
+                                maxLength={7}
+                                returnKeyType={'done'}
+                                underlineColorAndroid={colors.palette.transparent}
+                                value={translate('common.rupee') + buyInModalData.inputText}
+                              />
+                              {!buyInInputFocused
+                                ? (
+                                  <CustomPressable onPress={() => buyInInputRef.current?.focus()}>
+                                    <CustomImage source={getImage('edit_pen_icon')} style={styles.EditIcon} />
+                                  </CustomPressable>
+                                )
+                                : null}
+                            </View>
+                          </View>
+                          <RangeSlider
+                            ref={sliderRef}
+                            step={gameBigBlind || 1}
+                            sliderWidth={sliderWidth}
+                            min={buyInData.minBuyIn}
+                            max={buyInData.maxBuyIn}
+                            single={true}
+                            sliderType={SliderType.REANIMATED}
+                            rangeValue={+buyInData.sliderContent}
+                            onValueChange={setSliderValue}
+                            maxThumb={'range_slider_thumb'}
+                            thumbWidth={34}
+                            thumbHeight={22}
+                            customSliderStyle={styles.SliderContainerStyle}
+                          />
+                          <View
+                            style={styles.ShortCutBuyInContainer}
+                            onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width - 30)}
+                          >
+                            {shortCutBuyInAmounts.map((item, index) =>
+                              item.isVisible
+                                ? (
+                                  <ShortCutBuyInLabel
+                                    key={index}
+                                    buyInAmount={+item?.buyInAmount}
+                                    onPress={() => onBuyInShortcutPress(+item?.buyInAmount)}
+                                  />
+                                )
+                                : null
+                            )}
+                          </View>
+                        </View>
+                      </View>
+                      <CustomTouchableOpacity onPress={onBuyInPreferencePress} style={styles.WaitingListInfoContainer}>
+                        <CustomText style={styles.WaitingListInfo}>Configure Buy-in Preferences</CustomText>
+                        <Icon name="ios-arrow-forward" color={colors.palette.grayBD} />
+                      </CustomTouchableOpacity>
+                    </View>
+                  )
+                  : (
+                    <BuyInModalErrorComponent modalStatus={modalStatus} balanceText={buyInModalData.balanceText} />
+                  )}
+                <BuyInMainButtonComponent
+                  modalStatus={modalStatus}
+                  isWaitingModal={!!isWaitingModal}
+                  gameId={gameId}
+                  listType={listType}
+                  gameBigBlind={gameBigBlind}
+                  isPracticeGame={isPracticeGame}
+                  hideBuyInButton={hideBuyInButton}
+                  onPressBuyIn={onPressBuyIn}
+                  onPressAddCash={onPressAddCash}
+                  hide={hide}
+                />
+              </View>
+              {buyInModalData.promoBalanceText && (
                 <CustomTextInput
                   style={styles.PromoBalanceText}
                   editable={false}
                   underlineColorAndroid={colors.palette.transparent}
                   value={buyInModalData.promoBalanceText}
                 />
-              </View>
-            </View>
-            : null}
-          { !loading
-            ? <View style={[styles.BuyinErrorMessageContainer, displayState.displayErrorTrue ? styles.ShowView : styles.HideView]}>
-              <View style={[styles.ErrorBalanceContainer, showBalance ? styles.ShowView : styles.HideView]}>
-                <CustomText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomText>
-                <CustomTextInput
-                  style={[styles.Balance, styles.FS17]}
-                  editable={false}
-                  pointerEvents={'none'}
-                  underlineColorAndroid={colors.palette.transparent}
-                  value={buyInModalData.balanceTextError}
-                />
-              </View>
-              <CustomTextInput
-                style={styles.Message}
-                editable={false}
-                multiline={true}
-                underlineColorAndroid={colors.palette.transparent}
-                value={buyInModalData.reserveSeatMessage}
-              />
-              <View style={styles.ErrorButtonContainer}>
-                <View style={displayState.displayAddCashButton ? styles.ShowView : styles.HideView}>
-                  <View style={styles.AddCashButtonContainer}>
-                    <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={() => onPressAddCash(gameId, listType, gameBigBlind)}>
-                      <CustomText style={styles.AddCashButtonText}>
-                        {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                      </CustomText>
-                    </CustomPressable>
-                    {Device.isFull && (
-                      <CustomTextInput
-                        style={styles.PromoBalanceText}
-                        editable={false}
-                        underlineColorAndroid={colors.palette.transparent}
-                        value={buyInModalData.promoBalanceTextError}
-                      />
-                    )}
-                  </View>
-                </View>
-                <View style={displayState.displayCloseButton ? styles.ShowView : styles.HideView}>
-                  <CustomPressable useRn={true} style={styles.CloseErrorButton} onPress={hide}>
-                    <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.close')}</CustomText>
-                  </CustomPressable>
-                </View>
-              </View>
-            </View>
-            : null}
+              )}
+            </View>}
         </CustomPressable>
       </SwipeModal>
     )
@@ -701,7 +693,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled
 
-  const [data, setData] = useState<any>({
+  const [data, setData] = useState<PokerModalBuyInData>({
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: null,
@@ -709,17 +701,17 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     listType: null,
     isPracticeGame: null,
     isWaitingListModal: false,
-    onJoinWaitList: (arg) => {}
+    onJoinWaitList: (...args) => {}
   })
 
-  const resetTimer = useRef(() => {
+  const resetTimer = useRef((): void => {
     buyInModalRef.current?.setCountDown(0)
     timer.current && clearInterval(timer.current)
 
     buyInModalRef.current?.hide()
   }).current
 
-  const vibrate = useCallback(() => {
+  const vibrate = useCallback((): void => {
     try {
       if (table.canVibrate && !store.isAppMinimized) {
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -729,14 +721,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
   }, [store.isAppMinimized])
 
-  const unReserveSeat = useRef(async () => {
+  const unReserveSeat = useRef(async (): Promise<void> => {
     if (!joinGameInPressed.current) {
       table.unReserveSeat(currGameState.current?.reservedSeatId)
-      await table.c.reserveSeat(currGameState.current?.reservedSeatId, false)
+      await table.c?.reserveSeat(currGameState.current?.reservedSeatId, false)
     }
   }).current
 
-  const joinGame = useRef(async (buyIn: number, extraParam) => {
+  const joinGame = useRef(async (buyIn: number, extraParam): Promise<void> => {
     joinGameInPressed.current = true
 
     if (buyIn < currGameState.current?.gameMinBuyIn) {
@@ -745,7 +737,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       buyIn = currGameState.current?.gameMaxBuyIn
     }
 
-    const isSuccess = await table.c.joinGame(currGameState.current.reservedSeatId, buyIn, extraParam)
+    const isSuccess = await table.c?.joinGame(currGameState.current.reservedSeatId, buyIn, extraParam)
     if (isSuccess) {
       store.PokerTables.setCashGamesRecentlyPlayedFrequency(
         currGameState.current.gameId || 0,
@@ -770,7 +762,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const updateModalUI = useCallback(
-    (data, isWaitingListModal?) => {
+    (data, isWaitingListModal?: boolean): void => {
       const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, initialBuyIn, messageCode } = data
 
       let roundedMinBuyIn = Math.ceil(gameMinBuyIn)
@@ -794,7 +786,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
       const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
       if (buyInPreference?.isSelected && table.newGameEngine && isDefaultBuyInEnabled)
-        roundedBuyIn = Math.floor((buyInPreference?.defaultBuyInPct / 100) * gameMaxBuyIn)
+        roundedBuyIn = Math.floor((buyInPreference?.defaultBuyInPct ?? 0 / 100) * gameMaxBuyIn)
       if (roundedBuyIn < roundedMinBuyIn) roundedBuyIn = roundedMinBuyIn
       if (roundedBuyIn > roundedMaxBuyIn) roundedBuyIn = roundedMaxBuyIn
 
@@ -802,8 +794,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
       if (userStake || userStake === 0) {
         buyInModalRef.current?.setBalance(userStake)
-      } else {
-        buyInModalRef.current?.hideBalanceContainer(true)
       }
 
       buyInModalRef.current?.setReserveSeatMessage(reserveSeatMessage || '')
@@ -833,7 +823,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     [isDefaultBuyInEnabled, table?.newGameEngine]
   )
 
-  const updateBuyInData = (data, isWaitingListModal?) => {
+  const updateBuyInData = (data, isWaitingListModal?): void => {
     const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
 
     /* We need to set reserve timer in both cases to handle the case
@@ -854,7 +844,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
   }
 
-  const getInitialBuyIn = (buyInData, buyInPercent) =>
+  const getInitialBuyIn = (buyInData, buyInPercent): number =>
     Math.floor(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
 
   const show = async (
@@ -864,22 +854,22 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     autoOpen = false,
     messageCode?: BUY_IN_MESSAGE_CODE,
     isWaitingListModal?: boolean,
-    onJoinWaitList?: (arg) => void
-  ) => {
+    onJoinWaitList?: (arg: number) => void
+  ): Promise<void> => {
     if (store.AppStateStore.shouldShowRGModal() && !gameState.isPracticeGame) {
       GameLobbyUtils.showRGModal({ animate: true })
       return
     }
     try {
       if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        const res =  await table.c.reserveSeat(seatId, true)
+        const res = await table.c?.reserveSeat(seatId, true)
         if (store.AppStateStore.isRgErrorCode(res?.messageCode)) {
           GameLobbyUtils.showRGModal({ errorCode: res?.messageCode, animate: true })
           return
         }
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake >= maxBuyIn) {
-          table.c.joinGame(seatId, maxBuyIn, false)
+          table.c?.joinGame(seatId, maxBuyIn, false)
           store.AppStateStore.updateAoFBuyInCount()
           store.PokerTables.setCashGamesRecentlyPlayedFrequency(
             gameState.gameId || 0,
@@ -919,8 +909,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
       if (!autoOpen && seatId >= 0 && table.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD) {
         const buyInData =
-          isWaitingListModal && table.newGameEngine && isDefaultBuyInEnabled ? gameState : await table.c.reserveSeat(seatId, true)
-        if (store.AppStateStore.isRgErrorCode(buyInData.messageCode)){
+          isWaitingListModal && table.newGameEngine && isDefaultBuyInEnabled ? gameState : await table.c?.reserveSeat(seatId, true)
+        if (store.AppStateStore.isRgErrorCode(buyInData.messageCode)) {
           GameLobbyUtils.showRGModal({ errorCode: buyInData.messageCode, animate: false })
           buyInModalRef.current.hide()
           return
@@ -944,7 +934,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
   }
 
-  const hide = useRef(() => {
+  const hide = useRef((): void => {
     resetTimer()
     currGameState.current?.setState({ isBuyInOpen: false })
 
@@ -957,7 +947,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     buyInModalRef.current?.hide()
   }).current
 
-  const onBuyinPreferencesClick = useRef(() => {
+  const onBuyinPreferencesClick = useRef((): void => {
     sharedComponents.settings.current?.show(TAB_ITEMS.BUY_IN)
   }).current
 

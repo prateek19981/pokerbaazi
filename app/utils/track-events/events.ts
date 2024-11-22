@@ -562,6 +562,8 @@ export const TRACK_EVENTS = {
   TRANSFER_WINNINGS_RAISE_BAR: 'transfer_winnings_raise_bar',
   TRANSFER_WINNINGS_ENABLE: 'transfer_winnings_enable',
 
+  REMOVE_CHIPS_RAISE_BAR: 'remove_chips_raise_bar',
+
   //RAF 2.0
   RAF_PRIVATE_TABLE_BANNER_CLICKED: 'raf_private_table_banner_clicked',
   RAF_LANG_CHANGED: 'raf_lang_changed',

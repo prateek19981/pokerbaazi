@@ -6,7 +6,8 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device } from '@utils'
 import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
 import { SnackbarProps } from '../../components/toaster/component/snackbar/snackbar'
-import { StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { RedirectionData } from '../../components/toaster/component'
 
 const generateID = (customKey = 'toaster-key') => {
   let first: any = (Math.random() * 46656) | 0
@@ -75,7 +76,7 @@ interface DialogWithViewOptions {
 }
 
 interface NotificationData {
-  title: string
+  title?: string
   body?: string
   data: any
   messageId: string
@@ -84,7 +85,8 @@ interface NotificationData {
   navigation?: any
   description?: string
   imageUrl?: string
-  redirectionData?: any
+  imageStyle?: StyleProp<ImageStyle>
+  redirectionData?: RedirectionData
   containerStyle?: StyleProp<ViewStyle>
   actionButtonStyle?: StyleProp<ViewStyle>
   titleStyle?: StyleProp<TextStyle>

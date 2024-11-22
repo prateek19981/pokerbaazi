@@ -196,7 +196,7 @@ export const getTableSpecifications = (state: State): TableSpecificationInterfac
         tableFeature.extraInfo.TIME.value = `${state?.gameAntiBankingTime} MIN`
         break
       case TABLE_SPECIFICATIONS.CHIPS_OFFLOAD.key:
-        featureStatusChecker(tableFeature, state.chipsOffloadEnabled ?? false)
+        featureStatusChecker(tableFeature, (state.gameTransferLimit && state.chipsOffloadEnabled) || false)
         tableFeature.extraInfo.WINNINGS_TRANSFER_LIMIT.value = `${state.gameTransferLimit} BB`
         break
       case TABLE_SPECIFICATIONS.RUN_IN_TWICE.key:
