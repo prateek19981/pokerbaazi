@@ -1,9 +1,8 @@
 import React from 'react'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 
 import { CustomButton, CustomImage, CustomScrollView, CustomText, CustomView } from '@components'
-import { deeplinkNavigate, images, REDIRECTION_TYPE } from '@utils'
+import { deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-rejected.styles'
@@ -17,26 +16,27 @@ interface KycFailedProps {
 
 export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((props) => {
   const store = useStores()
-  const { kycDocDetails = {}, kycActiveWorkflow } = store.UserStore
+  const { kycDocDetails = {}, kycActiveWorkflow, reKycStatus, reKycDocDetails, reKycWorkflow } = store.UserStore
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { setIsKycFailed, setIsEnteredInRejectedFlow } = props
-
-  const getErrorArray = () => {
-    const docsKeys = Object.keys(kycDocDetails)
+  const docDetails = reKycStatus ? reKycDocDetails : kycDocDetails
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
+  const getErrorArray = (): { title: string; detail: string }[] => {
+    const docsKeys = Object.keys(docDetails)
     return docsKeys.reduce((ac, current: string) => {
       const docsTypeMap = {
         address: 'Address',
         pan: 'PAN',
-        selfie: 'Selfie',
+        selfie: 'Selfie'
       }
-      if (['rejected'].includes(kycDocDetails[current].status)) {
+      if (['rejected'].includes(docDetails[current].status)) {
         return [
           ...ac,
           {
             title: `${docsTypeMap[current]} Verification Failed`,
-            detail: kycDocDetails[current].docComment,
-          },
+            detail: docDetails[current].docComment
+          }
         ]
       }
       return ac
@@ -46,7 +46,7 @@ export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((pr
   return (
     <CustomScrollView contentContainerStyle={styles.KycFailed}>
       <CustomImage source={getImage('image_kyc_failed_icon')} style={styles.ImageStyle} />
-      <CustomText style={styles.KycFailedHeaderTitle}>KYC Verification Failed!</CustomText>
+      <CustomText style={styles.KycFailedHeaderTitle}>{`${reKycStatus ? 'Re-KYC' : 'KYC'} Verification Failed!`}</CustomText>
 
       {errorArray.map((el, index) => (
         <CustomView style={styles.KycFailedBox} key={index}>
@@ -55,27 +55,29 @@ export const KycRejected: React.FunctionComponent<KycFailedProps> = observer((pr
         </CustomView>
       ))}
 
-      {kycActiveWorkflow ? (
-        <>
-          <CustomButton
-            title="Retry KYC"
-            type="solid"
-            style={styles.ProceedButton}
-            titleStyle={styles.ProceedButtonText}
-            onPress={() => {
-              setIsEnteredInRejectedFlow(true)
-              setIsKycFailed(false)
-            }}
-          />
-          <CustomButton
-            title="Contact Us"
-            type="solid"
-            style={styles.ContactButton}
-            titleStyle={styles.ContactButtonText}
-            onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
-          />
-        </>
-      ) : null}
+      {workFlow
+        ? (
+          <>
+            <CustomButton
+              title="Retry KYC"
+              type="solid"
+              style={styles.ProceedButton}
+              titleStyle={styles.ProceedButtonText}
+              onPress={() => {
+                setIsEnteredInRejectedFlow(true)
+                setIsKycFailed(false)
+              }}
+            />
+            <CustomButton
+              title="Contact Us"
+              type="solid"
+              style={styles.ContactButton}
+              titleStyle={styles.ContactButtonText}
+              onPress={() => deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })}
+            />
+          </>
+        )
+        : null}
     </CustomScrollView>
   )
 })

@@ -1451,5 +1451,11 @@ export const palette = {
   lightBlue200: '#252836',
   navyblue100: '#1A1E2C',
   greyb3: '#B3B4B9',
-  grey3F: '#3F424E'
+  grey3F: '#3F424E',
+
+  orange251: 'rgba(251, 141, 40, 0.08)',
+  orange012: 'rgba(251, 141, 40, 0.12)',
+  red012: 'rgba(213, 54, 73, 0.12)',
+  red251: 'rgba(251, 40, 116, 0.08)',
+  redFAD: '#FADFE2'
 }

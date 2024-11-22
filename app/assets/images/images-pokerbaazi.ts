@@ -1,5 +1,8 @@
-import { getSource } from '@baazi-games/rn-utils-images'
+import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { CustomImageSource } from '@components'
+import { config } from '@config'
+
+const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`
 
 export const AllImages = [
   'image_cash_games_buyIn_icon',
@@ -425,7 +428,11 @@ export const AllImages = [
   'tournament_icon_trophy_wpt',
   'tournament_icon_satellite_wpt',
   'tournament_icon_bounty_wpt',
-  'tournament_icon_multi_day_wpt'
+  'tournament_icon_multi_day_wpt',
+  // ReKyc
+  'image_orange_warning',
+  'image_red_warning',
+  'image_red_clock'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -821,6 +828,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'tournament_icon_bounty_wpt': return getSource(require('./tournament-icons/tournament-icon-bounty-wpt.webp'))
     case 'tournament_icon_multi_day_wpt': return getSource(require('./tournament-icons/tournament-icon-multi-day-wpt.webp'))
 
+    case 'image_orange_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/orange-warning.webp`)
+    case 'image_red_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-warning.webp`)
+    case 'image_red_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-clock.webp`)
     default: return null
   }
 }

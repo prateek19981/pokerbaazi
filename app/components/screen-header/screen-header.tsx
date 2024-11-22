@@ -49,7 +49,7 @@ const DefaultStatusBarProps: StatusBarProps = {
 
 const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) => {
 
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (<IconHeader
@@ -65,17 +65,17 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) =>
 const FreeUserAvatarComponent = observer((props: any) => {
   const { onAvatarPress, avatarImage, isUsernameChangeAllowed, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = props
 
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const navigation = useNavigation()
   const { homeScreenBanner } = store.AppBannersStore
 
-  const onPressJoinVip = async () => {
+  const onPressJoinVip = () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, {}, true, true)
-    trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED,{ userContactNumber: `${mobile}` })
+    trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, { userContactNumber: `${mobile}` })
     homeScreenBanner?.redirectionParams?.redirectionUrl && navigation.navigate('BrowserView', {
       uri: homeScreenBanner.redirectionParams.redirectionUrl,
       title: homeScreenBanner.redirectionParams.browserHeaderName ? homeScreenBanner.redirectionParams.browserHeaderName : 'PokerBaazi',
@@ -89,7 +89,7 @@ const FreeUserAvatarComponent = observer((props: any) => {
       banner_name: 'Join VIP',
       lobby_name: 'Home Screen',
       redirection: homeScreenBanner.redirectionParams.redirectionUrl,
-      banner_type: 'Header',
+      banner_type: 'Header'
     })
   }
 
@@ -100,7 +100,7 @@ const FreeUserAvatarComponent = observer((props: any) => {
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
       {Device.isAndroid && <CustomTouchableOpacity testID={'upgrade_pro_free'} style={styles.VipContainer} onPress={onPressJoinVip}>
-        <CustomImage contentFit={'contain'} style={styles.VipImage} source={images['image_free_join_vip']} />
+        <CustomImage contentFit={'contain'} style={styles.VipImage} source={images.image_free_join_vip} />
       </CustomTouchableOpacity>}
     </View>
   )
@@ -110,12 +110,13 @@ const UserAvatarComponent = observer((props: any) => {
 
   const { leftContainerStyle, onAvatarPress, isUsernameChangeAllowed, avatarImage, showUsername, activeAvatar, avatarExternalImage } = props
 
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
-  const showDot = store.UserStore.isUserAvatarDotVisible
+  const { reKycStatus } = store.UserStore
+  const showDot = (store.UserStore.isUserAvatarDotVisible || reKycStatus )
   return (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
@@ -129,7 +130,8 @@ const UserAvatarComponent = observer((props: any) => {
                 <View style={styles.OnlineIcon} />
                 <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
               </View>
-              ) : <></>
+            )
+            : <></>
           }
         </View>
       }
@@ -144,7 +146,7 @@ const HeaderLeftComponent = observer((props: any) => {
 
   const { isUsernameChangeAllowed } = store.UserStore
 
-  const onAvatarPress = useRef(async () => {
+  const onAvatarPress = useRef(() => {
     AudioPlayer.playClickSound()
     trackPlotlineEvent(PLOTLINE_EVENTS.PROFILE_ICON_CLICKED)
     trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
@@ -164,7 +166,7 @@ const HeaderLeftComponent = observer((props: any) => {
 
 const HeaderRightComponent = ({ rightComponent }) => {
 
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
@@ -197,14 +199,14 @@ const HeaderCenterComponent = ({ styles, title, titleIcon, titleStyle }) => {
   )
 }
 
-const getTitleComponent = (titleColor: ColorValue, title?: string, styles?: { [key: string] : ViewStyle }, titleStyle?: StyleProp<TextStyle>) => ({
+const getTitleComponent = (titleColor: ColorValue, title?: string, styles?: { [key: string]: ViewStyle }, titleStyle?: StyleProp<TextStyle>) => ({
   text: title,
   style: [commonStyles.HeaderTitle, styles?.HeaderTitleWidth, { color: titleColor }, titleStyle]
 })
 
 const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
 
-  const { colors, isDark } = useTheme()
+  const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const {

@@ -71,6 +71,7 @@ type AppStatePropsType = ModelProperties & {
   winnerModalSeenCount: number
   goatWinnerModalSeenDate: string
   goatWinnerModalSeenCount: number
+  reKycModalSeenDate: string
 
   // App configs
   fsTournamentConfig: FirestoreTournamentConfigType
@@ -138,6 +139,7 @@ type AppStateViewsType = {
   graphQLListingEnabled: boolean
   graphQLNGEListingEnabled: boolean
   isBombPotEnabled: boolean
+  reKycDate: string
 }
 
 type AppStateActionsType = ModelActions & {
@@ -644,6 +646,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  updateReKycModalDate: (): void => {
+    const currentDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+    if (currentDate != self.reKycModalSeenDate) self.reKycModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -697,6 +704,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.nudgeModalData = []
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
+    self.reKycModalSeenDate = ''
   }
 })
 
@@ -824,6 +832,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get isBombPotEnabled(): boolean {
     return self.rootStore.AppStaticConfigStore?.bombPotConfig?.isBombPotEnabled || false
+  },
+
+  get reKycDate(): string {
+    return self.fsUserData?.kyc_expiry_date || ''
   }
 })
 
@@ -861,7 +873,8 @@ export const AppStateModel = types
     winnerModalSeenCount: 0,
     goatWinnerModalSeenDate: '',
     goatWinnerModalSeenCount: 0,
-    fsTournamentConfig: types.optional(types.frozen(), null)
+    fsTournamentConfig: types.optional(types.frozen(), null),
+    reKycModalSeenDate: ''
   })
   .volatile(() => ({
     fsUserData: null,

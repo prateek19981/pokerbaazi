@@ -20,6 +20,7 @@ import { OffersAndPromotionsCard } from '../offers-and-promotions-card'
 import { DepositBottomSheet } from '../deposit-bottom-sheet'
 import { BreakupInfoModal } from '../../../cashier-add-cash-method/components'
 import { translate } from '@translate'
+import { ReKycStrip } from '../re-kyc-strip/re-kyc-strip'
 
 export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit, transactionPaymentModeDetails, isPokerBreakActive, pokerBreakEndTime, setRgStatus, isAccountBlocked }: any) => {
   const store = useStores()
@@ -42,7 +43,8 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
 
   const { allPromoCards } = store.PromoCardStore
   const { totalBalance, minimumDeposit } = store.CashierStore
-  const { isKycDone } = store.UserStore
+  const { isKycDone, reKycStatus } = store.UserStore
+  const { reKycDate } = store.AppStateStore
 
   const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees } = store.PaymentStore
   const { lastPaymentMode, lastPaymentModeDetails } = gatewayFee
@@ -375,7 +377,11 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
               </CustomView>
               {!isCountLimitAboutToReach && <Icon name={'table-arrow-up'} size={16} color={colors.palette.greyA6A} style={styles.RightIcon} />}
             </CustomTouchableOpacity>
-            : null}
+            : reKycStatus
+              ? (
+                <ReKycStrip reKycStatus={reKycStatus} reKycDate={reKycDate} store={store}/>
+              )
+              : null}
         {tdsApplicableComponent()}
         <CustomView style={styles.ContentContainer}>
           <CustomView style={styles.CashBalanceHeader}>

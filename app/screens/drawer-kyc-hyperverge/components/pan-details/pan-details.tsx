@@ -2,25 +2,31 @@ import React, { useEffect } from 'react'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './pan-details.styles'
-import { images } from '@utils'
 import { CustomImage, CustomText, CustomView } from '@components'
 import { observer } from 'mobx-react-lite'
 import { CameraPermissionDialog } from '../camera-permission-dialog/camera-permission-dialog'
 import { getImage } from '@assets'
+import { SnackbarStatus } from '@constants'
 
-interface PanDetailsProps {}
-export const PanDetails: React.FunctionComponent<PanDetailsProps> = observer(() => {
+export const PanDetails: React.FunctionComponent = observer(() => {
   const store = useStores()
-  const { launchPanFlow, kycFetchingSteps, kycIsUnableToFetch, checkPermissionCamera } = store.UserStore
+  const { launchPanFlow, kycFetchingSteps, kycIsUnableToFetch, checkPermissionCamera, reKycStatus, reKycDocDetails, kycDocDetails } =
+    store.UserStore
+  const { kycConfig } = store.AppStaticConfigStore
+  const docDetails = reKycStatus ? reKycDocDetails : kycDocDetails
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const launchSdkPanFlow = async () => {
+  const launchSdkPanFlow = async (): Promise<void> => {
     await launchPanFlow()
   }
 
-  const launchSdk = async () => {
+  const launchSdk = async (): Promise<void> => {
+    if (docDetails.pan.attemptCount >= kycConfig.maxKycAttemptCount) {
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'kycAttemptExhausted' })
+      return
+    }
     const result = await checkPermissionCamera()
     if (result) {
       launchSdkPanFlow()

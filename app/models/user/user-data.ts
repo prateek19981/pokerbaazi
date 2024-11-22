@@ -140,24 +140,62 @@ export const userInitialData = {
       imageUrl: '',
       docUrl: '',
       supportDocType: '',
-      docComment: ''
+      docComment: '',
+      attemptCount: 0
     },
     pan: {
       documentNumber: '',
       status: 'not_verified',
       dob: '',
       name: '',
-      docComment: ''
+      docComment: '',
+      attemptCount: 0
     },
     selfie: {
       status: 'not_verified',
       faceMatch: false,
-      docComment: ''
+      docComment: '',
+      attemptCount: 0
+    }
+  },
+  reKycDocDetails: {
+    address: {
+      documentNumber: '',
+      type: '',
+      status: 'not_verified',
+      name: '',
+      dob: '',
+      documentAddress: '',
+      imageUrl: '',
+      docUrl: '',
+      supportDocType: '',
+      docComment: '',
+      attemptCount: 0
+    },
+    pan: {
+      documentNumber: '',
+      status: 'not_verified',
+      dob: '',
+      name: '',
+      docComment: '',
+      attemptCount: 0
+    },
+    selfie: {
+      status: 'not_verified',
+      faceMatch: false,
+      docComment: '',
+      attemptCount: 0
     }
   },
   kycActiveWorkflow: 'email',
   kycLastAttemptTime: '',
   isHyperKycFlowVisible: false,
   isKycDone: false,
-  isPermissionPopupVisible: false
+  isPermissionPopupVisible: false,
+  kycExpiry: '',
+  reKycWorkflow: '',
+  isReKycModalOpen: false,
+  reKycStatus: '',
+  depositLimit: 125000,
+  reKycCount: 0
 }

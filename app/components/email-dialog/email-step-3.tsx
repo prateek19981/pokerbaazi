@@ -1,5 +1,5 @@
 import { CustomButton, CustomFastText, CustomImage, CustomText, CustomView } from '@components'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React from 'react'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -12,15 +12,15 @@ interface EmailStep3Props {
   onModalHide: FunctionType
   successModalType?: string
 }
-export const EmailStep3 = (props: EmailStep3Props) => {
+export const EmailStep3: React.FC<EmailStep3Props> = (props: EmailStep3Props) => {
   const rootStore = useStores()
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { onModalHide, successModalType } = props
 
-  const renderSuccessContent = () => {
+  const renderSuccessContent = (): React.JSX.Element => {
     if (successModalType === EMAIL_SUCCESS_MODAL_TYPE) {
-      return <CustomFastText style={styles.RABEmailVerified}>{translate(`raiseABug.emailVerified`)}</CustomFastText>
+      return <CustomFastText style={styles.RABEmailVerified}>{translate('raiseABug.emailVerified')}</CustomFastText>
     } else if (successModalType === 'download-statement' || successModalType === 'download-statement-email') {
       return (
         <>
@@ -42,7 +42,10 @@ export const EmailStep3 = (props: EmailStep3Props) => {
           </CustomText>
           <CustomButton
             onPress={() => {
-              trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_SUCCESS_BUTTON_CLICKED, rootStore?.AuthStore, {})
+              trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_SUCCESS_BUTTON_CLICKED, rootStore?.AuthStore, {
+                kyc_type: rootStore?.UserStore?.reKycStatus ? 'rekyc' : 'new',
+                rekyc_count: rootStore?.UserStore?.reKycCount
+              })
               onModalHide()
             }}
             title={'Okay'}

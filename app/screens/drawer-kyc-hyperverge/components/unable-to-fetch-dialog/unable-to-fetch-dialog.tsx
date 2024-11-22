@@ -2,7 +2,7 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, SwipeModal } from '@components'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './unable-to-fetch-dialog.styles'
@@ -16,9 +16,11 @@ export enum UNABLE_FETCH_STATES {
   MANUAL_ADDRESS = 'manual_address',
   PAN = 'pan',
   SELFIE = 'selfie',
+  DOCUMENT_DIFFERENT_ADDRESS = 'document_different_address',
+  DOCUMENT_DIFFERENT_PAN = 'document_different_pan',
 }
-interface UnableToFetchDialogProps {}
-export const UnableToFetchDialog: React.FunctionComponent<UnableToFetchDialogProps> = observer(() => {
+
+export const UnableToFetchDialog: React.FC = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
@@ -28,79 +30,114 @@ export const UnableToFetchDialog: React.FunctionComponent<UnableToFetchDialogPro
     updateKycShowManualKyc,
     kycActiveWorkflow,
     kycDocDetails,
+    reKycStatus,
+    reKycWorkflow,
+    reKycDocDetails,
+    reKycCount
   } = store.UserStore
 
   const navigation = useNavigation()
+  const docDetails = reKycStatus ? reKycDocDetails : kycDocDetails
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
 
-  const onModalHide = () => {
+  const onModalHide = (): void => {
     updateKycIsUnableToFetch(false)
   }
 
-  const handleUpdateManually = () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_INITIATED, store?.AuthStore, {
+  const handleUpdateManually = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_ERROR_BS_CLICKED, store?.AuthStore, {
       button: 'UploadManual',
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
     })
     updateKycShowManualKyc(true)
     onModalHide()
   }
 
-  const handleRetryDigilocker = () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_INITIATED, store?.AuthStore, {
+  const handleRetryDigilocker = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_ERROR_BS_CLICKED, store?.AuthStore, {
       button: 'Retry Digilocker',
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+
     })
     updateKycShowManualKyc(false)
     onModalHide()
   }
 
-  const handlePanRetry = () => {
+  const handlePanRetry = (): void => {
     onModalHide()
   }
 
   const unableToFetchData = {
     [UNABLE_FETCH_STATES.AADHAAR]: {
       title: 'Unable to fetch documents \nfrom Digilocker',
-      subTitle: "Don't worry! You can either retry or upload the documents manually.",
+      subTitle: 'Don\'t worry! You can either retry or upload the documents manually.',
       secondaryAction: handleUpdateManually,
       secondaryText: 'Upload Manually',
       primaryAction: handleRetryDigilocker,
       primaryText: 'Retry Digilocker',
-      disableModalHide: false,
+      disableModalHide: false
     },
     [UNABLE_FETCH_STATES.MANUAL_ADDRESS]: {
       title: 'Unable to fetch document',
-      subTitle: "Don't worry! You can either retry uploading the documents manually or proceed via Digilocker",
+      subTitle: 'Don\'t worry! You can either retry uploading the documents manually or proceed via Digilocker',
       secondaryAction: handleUpdateManually,
       secondaryText: 'Upload Manually',
       primaryAction: handleRetryDigilocker,
       primaryText: 'Proceed Via Digilocker',
-      disableModalHide: false,
+      disableModalHide: false
     },
     [UNABLE_FETCH_STATES.PAN]: {
       title: 'Unable to fetch PAN',
       subTitle: 'We couldn’t retrieve your PAN, please retry uploading the document.',
-      secondaryAction: () => navigation.goBack(),
+      secondaryAction: (): void => navigation.goBack(),
       secondaryText: 'I’ll do it later',
       primaryAction: handlePanRetry,
       primaryText: 'Retry PAN Upload',
-      disableModalHide: true,
+      disableModalHide: true
     },
     [UNABLE_FETCH_STATES.SELFIE]: {
       title: 'Unable to fetch selfie',
       subTitle: 'There was an error while you were taking your selfie.',
-      secondaryAction: () => {},
+      secondaryAction: (): void => {},
       secondaryText: '',
       primaryAction: handleRetryDigilocker,
       primaryText: 'Retake Selfie',
-      disableModalHide: false,
+      disableModalHide: false
     },
+    [UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_ADDRESS]: {
+      title: 'Unable to Verify Your Details',
+      subTitle: 'Some information in your new document doesn’t match our records. Please check and try again.',
+      secondaryAction: handleUpdateManually,
+      secondaryText: 'Upload Manually',
+      primaryAction: handleRetryDigilocker,
+      primaryText: 'Retry Digilocker',
+      disableModalHide: false
+    },
+    [UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_PAN]: {
+      title: 'Unable to Verify Your Details',
+      subTitle: 'Some information in your new document doesn’t match our records. Please check and try again.',
+      secondaryAction: (): void => navigation.goBack(),
+      secondaryText: 'I’ll do it later',
+      primaryAction: handlePanRetry,
+      primaryText: 'Retry PAN Upload',
+      disableModalHide: true
+    }
   }
 
-  const getFailedState = () => {
-    if (kycActiveWorkflow === KYC_WORKFLOWS.ADDRESS_OCR) {
-      return kycDocDetails.address.type !== 'aadhar' ? UNABLE_FETCH_STATES.MANUAL_ADDRESS : UNABLE_FETCH_STATES.AADHAAR
-    } else if (kycActiveWorkflow === KYC_WORKFLOWS.PAN_OCR) {
+  const getFailedState = (): string => {
+    if (workFlow === KYC_WORKFLOWS.ADDRESS_OCR) {
+      if (docDetails.address?.docComment?.includes('not matched')) {
+        return UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_ADDRESS
+      }
+      return docDetails.address.type !== 'aadhar' ? UNABLE_FETCH_STATES.MANUAL_ADDRESS : UNABLE_FETCH_STATES.AADHAAR
+    } else if (workFlow === KYC_WORKFLOWS.PAN_OCR) {
+      if (docDetails.address?.docComment?.includes('not matched')) {
+        return UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_PAN
+      }
       return UNABLE_FETCH_STATES.PAN
-    } else if (kycActiveWorkflow === KYC_WORKFLOWS.SELFIE_CAPTURE) {
+    } else if (workFlow === KYC_WORKFLOWS.SELFIE_CAPTURE) {
       return UNABLE_FETCH_STATES.SELFIE
     }
     return ''
@@ -115,9 +152,9 @@ export const UnableToFetchDialog: React.FunctionComponent<UnableToFetchDialogPro
     <SwipeModal
       tag={'UnableToFetchDialog'}
       isVisible={isVisible}
-      onBackdropPress={renderData.disableModalHide ? () => {} : onModalHide}
+      onBackdropPress={renderData.disableModalHide ? (): void => {} : onModalHide}
       slideDirection={'bottom'}
-      onModalHide={renderData.disableModalHide ? () => {} : onModalHide}
+      onModalHide={renderData.disableModalHide ? (): void => {} : onModalHide}
       animationOffset={-500}
       showHeader={false}
       containerStyle={styles.ModalContainer}
@@ -128,11 +165,13 @@ export const UnableToFetchDialog: React.FunctionComponent<UnableToFetchDialogPro
           <CustomImage source={getImage('image_kyc_unable_to_fetch')} style={styles.UnableToFetchIcon} />
           <CustomText style={styles.InfoHeading}>{renderData.title}</CustomText>
         </CustomView>
-        {renderData.subTitle ? (
-          <CustomText style={styles.InfoDetailText}>{renderData.subTitle}</CustomText>
-        ) : (
-          <CustomText style={styles.InfoDetailEmpty} />
-        )}
+        {renderData.subTitle
+          ? (
+            <CustomText style={styles.InfoDetailText}>{renderData.subTitle}</CustomText>
+          )
+          : (
+            <CustomText style={styles.InfoDetailEmpty} />
+          )}
         <CustomView style={styles.Row}>
           {renderData.secondaryText && (
             <CustomTouchableOpacity onPress={renderData.secondaryAction} style={styles.SecondaryButton}>

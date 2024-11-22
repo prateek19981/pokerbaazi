@@ -370,7 +370,7 @@ export const RangeSliderReanimated = forwardRef(
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
             <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
-                <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }, customSliderStyle]} />
+                <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
                 <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
               </>
               {(!single || showMinValue) && (

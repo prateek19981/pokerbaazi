@@ -28,6 +28,7 @@ export type FirestoreUserDataType = {
     end_date: string
   }
   account_status?: string
+  kyc_expiry_date?: string
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

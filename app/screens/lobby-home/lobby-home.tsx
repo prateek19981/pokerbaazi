@@ -88,6 +88,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (store.ReferralStore.whatsappInstalledStatus === WHATSAPP_INSTALLED_STATUS.NOT_CHECKED) {
       store.ReferralStore.checkIsWhatsappInstalled()
     }
+    store.UserStore.updateReKycStatus()
+    store.UserStore.shouldShowReKycModal()
   }
 
   const getAppConfig = useRef(async (): Promise<void> => {

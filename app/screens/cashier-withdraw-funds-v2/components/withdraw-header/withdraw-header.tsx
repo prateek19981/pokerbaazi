@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { ReactElement, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { BetterInput, CustomButton, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { SVGS } from '@assets'
@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './withdraw-header.styles'
 import { useStores } from '@models'
 import { Keyboard, View } from 'react-native'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, formatNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ACCOUNT_STATUS, DIALOG_STATE, WithdrawType } from '@constants'
 import { TdsApplicableComponent } from '../tds-applicable-component'
 import { PopUpForWithdrawLimits } from '../pop-up-withdraw-limits'
@@ -35,6 +35,7 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const [commaSepratedAmount, setCommaSepratedAmount] = useState('')
   const [isInputFocused, setIsInputFocused] = useState(false)
   const store = useStores()
   const {
@@ -44,7 +45,7 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
     instantWithdrawalAvailableCount,
     minimumWithdrawLimit: minimumWithdrawAllowed,
     isEligibleForDailyFirstFreeWithdrawal,
-    withdrawalCountLimits,
+    withdrawalCountLimits
   } = store.WithDrawStore
   const { withdrawableAmount } = store.CashierStore
   const { account: bankDetails } = store.UserStore
@@ -53,35 +54,41 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
   const isInvalidBank = bankDetails?.defaultMethod === 'bank' && bankDetails?.invalidBank
   const introducingGradient = isDark ? [colors.palette.blueA48, colors.palette.blueA48] : [colors.palette.blue4A, colors.palette.blue3A0]
 
-  const openBalanceSummary = () => {
+  const openBalanceSummary = (): void => {
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_BALANCE_BUTTON_INFO, store.AuthStore, {}, true, true)
     store.ToasterStore.showDialogWithView({
       id: screenId,
       status: DIALOG_STATE.NONE,
       header: 'accountApi.balanceSummaryInfoHeader',
-      renderCustomView: () => <Summary />,
+      renderCustomView: () => <Summary />
     })
   }
 
-  const onChangeWithdrawalAmount = (text) => {
-    if (/^\d*$/.test(text)) {
-      const strToNum = parseInt(text)
-      const value = isNaN(strToNum) || strToNum === 0 ? '' : String(strToNum)
-      setWithdrawalAmount(value)
+  const onChangeWithdrawalAmount = (text: string): void => {
+    let transformedString = text.split(',').join('')
+    if (transformedString.length > 6) {
+      transformedString = transformedString.substring(0, 6)
+    }
+    const strToNum = parseInt(transformedString)
+    const num = isNaN(strToNum) ? 0 : strToNum
+    if (num > 0) {
+      setWithdrawalAmount(num.toString())
+      setCommaSepratedAmount(formatNumber(num))
+    } else {
+      setWithdrawalAmount('')
+      setCommaSepratedAmount('')
     }
   }
 
-  const isExhaustedWithdrawCounts = () => {
+  const isExhaustedWithdrawCounts = (): boolean | null => {
     const instantLimits = withdrawalCountLimits?.instant
     const standardLimits = withdrawalCountLimits?.standard
     return withdrawalCountLimits && +instantLimits?.least_available?.available < 1 && +standardLimits?.least_available?.available < 1
   }
 
-  const isExhaustedStandardWithdrawCounts = () => {
-    return withdrawalCountLimits && +withdrawalCountLimits?.standard?.least_available?.available < 1
-  }
+  const isExhaustedStandardWithdrawCounts = (): boolean | null => withdrawalCountLimits && +withdrawalCountLimits?.standard?.least_available?.available < 1
 
-  const isLowWithdrawCounts = () => {
+  const isLowWithdrawCounts = (): boolean | null => {
     const instantLimits = withdrawalCountLimits?.instant
     const standardLimits = withdrawalCountLimits?.standard
     return (
@@ -91,76 +98,70 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
     )
   }
 
-  const isInstantWithdrawLimitExhaustedInitially = () => {
-    return (
-      !instantWithdrawalAvailableCount ||
-      perTransactionAmountLimit < minimumWithdrawAllowed ||
-      dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
-    )
-  }
+  const isInstantWithdrawLimitExhaustedInitially = (): boolean => (
+    !instantWithdrawalAvailableCount ||
+    perTransactionAmountLimit < minimumWithdrawAllowed ||
+    dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
+  )
 
-  const openWithdrawLimitsPopup = () => {
+  const openWithdrawLimitsPopup = (): void => {
     Keyboard.dismiss()
     store.ToasterStore.showDialogWithView({
       id: screenId,
       status: DIALOG_STATE.SETTINGS,
       header: 'accountApi.WithdrawLimitsPopupHeader',
       style: styles.SupportMailText,
-      renderCustomView: PopUpForWithdrawLimits,
+      renderCustomView: PopUpForWithdrawLimits
     })
   }
 
-  const renderWithdrawLimitValidations = () => {
-    return (
-      <Collapsible collapsed={!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !isInputFocused && !withdrawalAmount))}>
-        <CustomView style={styles.WithdrawLimitContainer}>
-          <CustomView>
-            <CustomView
-              style={[styles.WithdrawLimitValidationContainer, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorder]}
-            >
-              <CustomText style={styles.WithdrawLimitValidationText}>
-                {isExhaustedWithdrawCounts() ? 'You have exhausted your withdrawal counts' : 'You have last few withdrawals left'}
-              </CustomText>
-              <CustomTouchableOpacity onPress={openWithdrawLimitsPopup} style={styles.CenteredRow}>
-                <CustomText style={styles.WithdrawLimitActionText}>{'Know More'}</CustomText>
-                <Icon name={'table-arrow-up'} size={12} color={colors.palette.blueF7} style={styles.RightIcon} />
-              </CustomTouchableOpacity>
-              <CustomView style={styles.WithdrawLimitTrinagleContainer}>
-                <CustomView
-                  style={[styles.WithdrawLimitTriangle, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorderBottom]}
-                />
-                <CustomView style={styles.WithdrawLimitTriangleInside} />
-              </CustomView>
+  const renderWithdrawLimitValidations = (): ReactElement => (
+    <Collapsible collapsed={!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !isInputFocused && !withdrawalAmount))}>
+      <CustomView style={styles.WithdrawLimitContainer}>
+        <CustomView>
+          <CustomView
+            style={[styles.WithdrawLimitValidationContainer, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorder]}
+          >
+            <CustomText style={styles.WithdrawLimitValidationText}>
+              {isExhaustedWithdrawCounts() ? 'You have exhausted your withdrawal counts' : 'You have last few withdrawals left'}
+            </CustomText>
+            <CustomTouchableOpacity onPress={openWithdrawLimitsPopup} style={styles.CenteredRow}>
+              <CustomText style={styles.WithdrawLimitActionText}>{'Know More'}</CustomText>
+              <Icon name={'table-arrow-up'} size={12} color={colors.palette.blueF7} style={styles.RightIcon} />
+            </CustomTouchableOpacity>
+            <CustomView style={styles.WithdrawLimitTrinagleContainer}>
+              <CustomView
+                style={[styles.WithdrawLimitTriangle, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorderBottom]}
+              />
+              <CustomView style={styles.WithdrawLimitTriangleInside} />
             </CustomView>
           </CustomView>
         </CustomView>
-      </Collapsible>
-    )
-  }
+      </CustomView>
+    </Collapsible>
+  )
 
-  const isUPIDefault = () => {
-    return bankDetails.defaultMethod === 'upi'
-  }
+  const isUPIDefault = (): boolean => bankDetails.defaultMethod === 'upi'
 
-  const withdrawAmount = async () => {
+  const withdrawAmount = async (): Promise<void> => {
     await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
   }
-  const onWithdraw = async () => {
+  const onWithdraw = (): void => {
     Keyboard.dismiss()
     trackEventCleverTap(
       TRACK_EVENTS.WITHDRAWAL_ATTEMPT,
       store.AuthStore,
       { payment_mode: isUPIDefault() ? 'upi' : 'bank', amount: Number(withdrawalAmount) },
       true,
-      true,
+      true
     )
     if (ACCOUNT_STATUS.PENDING === bankDetails.bankStatus && ACCOUNT_STATUS.PENDING === bankDetails.upiStatus) {
       store.ToasterStore.showDialog({
         status: DIALOG_STATE.NONE,
         header: 'cashier.bothBankAndUpiPending',
         message: 'cashier.bothBankAndUpiPendingDescription',
-        buttons: [{ actionText: 'Okay', action: () => null }],
-        dynamicValues: { message: { __SUPPORT_MAIL__: config.SUPPORT_CONFIG.EMAIL_ID } },
+        buttons: [{ actionText: 'Okay', action: (): null => null }],
+        dynamicValues: { message: { __SUPPORT_MAIL__: config.SUPPORT_CONFIG.EMAIL_ID } }
       })
       return
     }
@@ -194,19 +195,19 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
         <CustomView style={styles.WithdrawalInputBoxContainer}>
           <CustomView testID="cashier-withdraw-funds-enter-amount" style={styles.WithdrawInputContainer}>
             <BetterInput
-              maxLength={Math.max(String(withdrawableAmount || '').length, 6)}
+              maxLength={8}
               onChangeText={onChangeWithdrawalAmount}
               onSubmitEditing={() => {
                 Keyboard.dismiss()
               }}
               placeholderStyle={styles.placeHolderStyle}
-              value={withdrawalAmount.replace(/\s/g, '')}
+              value={commaSepratedAmount}
               containerStyle={[
                 styles.WithdrawInput,
                 !isInvalidBank &&
-                  (isExhaustedWithdrawCounts()
-                    ? styles.WithdrawLimitExhaustedBorder
-                    : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder),
+                (isExhaustedWithdrawCounts()
+                  ? styles.WithdrawLimitExhaustedBorder
+                  : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder)
               ]}
               style={styles.InputStyle}
               isUnderline={false}
@@ -222,21 +223,23 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
                 {renderWithdrawLimitValidations()}
                 {!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !withdrawalAmount && !isInputFocused)) && (
                   <CustomView style={styles.MarginTop}>
-                    {withdrawState.error ? (
-                      <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
-                        {withdrawState.error}
-                      </CustomText>
-                    ) : (
-                      withdrawState.note &&
-                      !(
-                        withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST &&
-                        (isInstantWithdrawLimitExhaustedInitially() || isExhaustedStandardWithdrawCounts())
-                      ) && (
-                        <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
-                          {withdrawState.note}
+                    {withdrawState.error
+                      ? (
+                        <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
+                          {withdrawState.error}
                         </CustomText>
                       )
-                    )}
+                      : (
+                        withdrawState.note &&
+                        !(
+                          withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST &&
+                          (isInstantWithdrawLimitExhaustedInitially() || isExhaustedStandardWithdrawCounts())
+                        ) && (
+                          <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
+                            {withdrawState.note}
+                          </CustomText>
+                        )
+                      )}
                   </CustomView>
                 )}
               </>

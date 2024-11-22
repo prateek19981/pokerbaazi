@@ -14,14 +14,14 @@ const emailConstraints = {
   email: {
     presence: true,
     email: {
-      message: '^Invalid email',
-    },
-  },
+      message: '^Invalid email'
+    }
+  }
 }
 
 const screenId = 'kyc-email'
 const OTP_PAYLOAD = { send_to: 'email', send_for: 'email-verify' }
-const testEmail = (newEmail) => /^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/.test(newEmail)
+const testEmail = (newEmail): boolean => /^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/.test(newEmail)
 interface EmailStep1Props {
   setVerificationState: FunctionType
   successCallback: FunctionType
@@ -30,7 +30,7 @@ interface EmailStep1Props {
 }
 export const EmailStep1 = observer((props: EmailStep1Props) => {
   const rootStore = useStores()
-  const { personalInformation, handleGetEmailFromGoogle } = rootStore.UserStore
+  const { personalInformation, handleGetEmailFromGoogle, reKycStatus, reKycCount } = rootStore.UserStore
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { setVerificationState, successCallback, placeHolders, downloadStatementCallback } = props
@@ -43,11 +43,11 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
 
   useEffect(() => {
     GoogleSignin.configure({
-      webClientId: config.GOOGLE_WEB_CLIENT_ID,
+      webClientId: config.GOOGLE_WEB_CLIENT_ID
     })
   }, [])
 
-  const validateEmail = (newEmail = '') => {
+  const validateEmail = (newEmail = ''): boolean => {
     const error = validate(emailConstraints, { email: newEmail })
     if (error?.email) {
       return false
@@ -55,11 +55,13 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
       return testEmail(newEmail)
     }
   }
-  const onSubmit = async () => {
-    const isEmailValid = validateEmail(email)
-    if (isEmailValid) {
+  const onSubmit = async (): Promise<void> => {
+    const emailIsValid = validateEmail(email)
+    if (emailIsValid) {
       trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_CTA_CLICKED, rootStore?.AuthStore, {
         button: 'otp',
+        kyc_type: reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: reKycCount
       })
       Keyboard.dismiss()
       setIsLoading(true)
@@ -75,16 +77,16 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
     }
   }
 
-  const handleEmailChange = (newEmail = '') => {
+  const handleEmailChange = (newEmail = ''): void => {
     setEmail(newEmail)
     setErrorMsgForEmail('')
-    const isEmailValid = validateEmail(newEmail)
-    setIsEmailValid(isEmailValid)
+    const emailIsValid = validateEmail(newEmail)
+    setIsEmailValid(emailIsValid)
   }
 
-  const handleGetEmail = async () => {
+  const handleGetEmail = async (): Promise<void> => {
     setShowGoogleLoading(true)
-    const status = await handleGetEmailFromGoogle()
+    const status = await handleGetEmailFromGoogle(rootStore?.NavigationState?.currentRouteName)
     setShowGoogleLoading(false)
     if (!status.error) {
       if (successCallback) {
@@ -96,7 +98,7 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
       setVerificationState(2)
     }
   }
-  const handlePassword = () => {}
+  const handlePassword = (): void => {}
 
   return (
     <CustomView style={styles.DetailsContainer}>
@@ -147,14 +149,16 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
       </CustomView>
 
       <CustomTouchableOpacity onPress={handleGetEmail} disabled={showGoogleLoading} style={styles.ContinueButton}>
-        {showGoogleLoading ? (
-          <ActivityIndicator size={'small'} color={colors.palette.black} />
-        ) : (
-          <CustomView style={styles.Row}>
-            <GoogleIcon height={24} width={24} style={styles.GoogleIcon} />
-            <CustomText style={styles.ContinueButtonText}>{'Continue with Google'}</CustomText>
-          </CustomView>
-        )}
+        {showGoogleLoading
+          ? (
+            <ActivityIndicator size={'small'} color={colors.palette.black} />
+          )
+          : (
+            <CustomView style={styles.Row}>
+              <GoogleIcon height={24} width={24} style={styles.GoogleIcon} />
+              <CustomText style={styles.ContinueButtonText}>{'Continue with Google'}</CustomText>
+            </CustomView>
+          )}
       </CustomTouchableOpacity>
     </CustomView>
   )

@@ -5,12 +5,12 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalContainer: {
-    width: 300,
+    width: 300
   } as ViewStyle,
 
   Container: {
     height: Device.screenHeight,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   Divider: {
@@ -21,12 +21,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserInfoContainer: {
     paddingTop: Device.statusBarHeight + 10,
     paddingBottom: 10,
-    backgroundColor: colors.palette.black1618,
+    backgroundColor: colors.palette.black1618
   } as ViewStyle,
 
   UserInfoContainerTouchable: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   AvatarImage: {
@@ -48,44 +48,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     marginLeft: 8,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   UserNicknameProfile: {
     fontFamily: fonts.regular,
     marginTop: 2,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   UserLevel: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   UserLevelIcon: {
     width: 34,
     height: 26,
-    marginLeft: 2,
+    marginLeft: 2
   } as ImageStyle,
 
   BugIcon: {
     width: 48,
     height: 48,
-    marginLeft: 2,
+    marginLeft: 2
   } as ImageStyle,
 
   UserLevelText: {
     marginLeft: 0,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   ProfileArrow: {
     alignItems: 'flex-end',
-    marginRight: 24,
+    marginRight: 24
   } as ViewStyle,
 
   ContentContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   Button: {
@@ -98,12 +98,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   MenuIconColor: {
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   },
 
   BBCIcon: {
     height: 12,
-    width: 20,
+    width: 20
   },
 
   ReferralIcon: {
@@ -115,43 +115,43 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 16,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   HelpContainer: {
     justifyContent: 'flex-end',
     marginBottom: 24,
     alignItems: 'center',
-    height: 75,
+    height: 75
   } as ViewStyle,
 
   HelpIconText: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HelpIconTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 24,
+    height: 24
   } as ViewStyle,
 
   HelpText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    marginLeft: 8,
+    marginLeft: 8
   } as TextStyle,
 
   HelpArrow: {
     marginLeft: 8,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   },
 
   AppVersionText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.greyCC : colors.palette.greyFC,
+    color: isDark ? colors.palette.greyCC : colors.palette.greyFC
   } as TextStyle,
 
   AppVersionContainer: {
@@ -159,17 +159,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     alignContent: 'center',
     justifyContent: 'center',
-    marginTop: 12,
+    marginTop: 12
   } as ViewStyle,
 
   AppVersionLogoContainer: {
     marginLeft: 8,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   AppVersionLogo: {
     width: 30,
-    height: 30,
+    height: 30
   } as ImageStyle,
 
   ConnectWithUs: {
@@ -181,22 +181,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   IconContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    flexWrap: 'wrap',
     marginHorizontal: 16,
     paddingBottom: 7,
-    paddingTop: 14,
+    paddingTop: 14
   },
 
   SocialMediaIconContainer: {
-    marginHorizontal: 8,
+    marginHorizontal: 8
   } as ViewStyle,
 
   SocialMediaIcon: {
     width: 30,
-    height: 30,
+    height: 30
   } as ImageStyle,
 
   EditUsernameText: {
@@ -217,7 +217,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   MissionIcon: {
     height: 20,
-    width: 20,
+    width: 20
   },
   MissionsCountContainer: {
     height: 16,
@@ -226,11 +226,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 32,
     backgroundColor: colors.palette.redD5,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
   MissionsCount: {
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.bold
-  }
+  },
+  UpdateUsernameNudge: {
+    position: 'absolute',
+    top: 0,
+    right: 10,
+    backgroundColor: colors.palette.redD74,
+    width: 12,
+    height: 12,
+    borderRadius: 6
+  } as ViewStyle
 })

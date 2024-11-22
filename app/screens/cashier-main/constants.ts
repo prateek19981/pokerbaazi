@@ -13,7 +13,7 @@ export const OTHER_SECTION_ITEMS = [
     description: translate('cashier.cashierTdsApplicableSubText'),
     icon: 'image_tds_applicable',
     Icon1: SVGS.TdsCertificate,
-    navigateTo: 'TaxLedgerReset',
+    navigateTo: 'TaxLedgerReset'
   },
   {
     title: translate('cashier.cashierFAQ'),
@@ -25,78 +25,87 @@ export const OTHER_SECTION_ITEMS = [
       title: 'Helpdesk',
       uri: config.CASHIER_FAQ_MSITE,
       showHeader: false,
-      avoidKeyboard: Device.isAndroid,
-    },
+      avoidKeyboard: Device.isAndroid
+    }
   },
   {
     title: translate('cashier.cashierMyTransactionsTitle'),
     description: translate('cashier.cashierMyTransactionsSubText'),
     icon: 'image_transactions',
     Icon1: SVGS.MyTransactionsIcon,
-    navigateTo: 'CashierTransactions',
+    navigateTo: 'CashierTransactions'
   },
   {
     title: translate('cashier.ftdBonusTitle'),
     description: translate('cashier.ftdBonusSubText'),
     icon: 'image_bonus',
     Icon1: SVGS.BonusEnquiry,
-    navigateTo: 'FTDBonusDetails',
+    navigateTo: 'FTDBonusDetails'
   },
   {
     title: translate('cashier.cashierOffersTitle'),
     description: translate('accountApi.cashierOffersSubText'),
     icon: 'image_offers',
     Icon1: SVGS.OffersIcon,
-    navigateTo: 'CashierOffers',
+    navigateTo: 'CashierOffers'
   },
   {
     title: translate('cashier.cashierCoinsEnquiryTitle'),
     description: translate('cashier.cashierCoinsEnquirySubText'),
     icon: 'image_coins_summary',
     Icon1: SVGS.CoinEnquiry,
-    navigateTo: 'CashierCoinsEnquiry',
+    navigateTo: 'CashierCoinsEnquiry'
   },
   {
     title: translate('cashier.cashierAccountSecurity'),
     description: translate('cashier.cashierAccountSecuritySubText'),
     icon: 'image_account_security',
     Icon1: SVGS.AccountSecurity,
-    navigateTo: 'DrawerAccountSecurity',
+    navigateTo: 'DrawerAccountSecurity'
   },
   {
     title: translate('cashier.cashierResponsibleGamingTitle'),
     description: translate('cashier.cashierResponsibleGamingSubText'),
     icon: 'image_lock',
     Icon1: SVGS.ResponsibleGaming,
-    navigateTo: 'ResponsibleGaming',
+    navigateTo: 'ResponsibleGaming'
   },
   {
     title: translate('cashier.cashierTdsCertificateDownload'),
     description: translate('cashier.cashierTdsCertificateDownloadSubtext'),
     icon: 'image_tds_certificate',
     Icon1: SVGS.TdsCertificate,
-    navigateTo: 'CashierTdsCertificate',
+    navigateTo: 'CashierTdsCertificate'
   },
   {
     title: translate('cashier.postSignupBonusCodeHeader'),
     description: translate('cashier.postSignupBonusCodeMsg'),
     icon: 'post_signup_bonus_icon',
     Icon1: SVGS.ReferralIcon,
-    navigateTo: 'PostSignupBonus',
+    navigateTo: 'PostSignupBonus'
   },
   {
     title: translate('cashier.cashierGiftCardTitle'),
     description: translate('cashier.cashierGiftCardSubText'),
     icon: 'image_redeem_gift_card',
     Icon1: SVGS.RedeemIcon,
-    navigateTo: 'CashierGiftCard',
-  },
+    navigateTo: 'CashierGiftCard'
+  }
 ]
 
-export const CASHIER_SECTIONS = ['TDS_APPLICABLE', 'BANNERS', 'FTD', 'PENDING_BONUS', 'OTHER_BALANCE', 'OTHER_SECTION', 'FOOTER_IMAGE']
+export const CASHIER_SECTIONS = [
+  'RE_KYC',
+  'TDS_APPLICABLE',
+  'BANNERS',
+  'FTD',
+  'PENDING_BONUS',
+  'OTHER_BALANCE',
+  'OTHER_SECTION',
+  'FOOTER_IMAGE'
+]
 export const CASHIER_LOADING_SECTIONS = ['LOADING']
 
-export const getTitle = (bonusType: string) => {
+export const getTitle = (bonusType: string): string => {
   switch (bonusType) {
     case BonusType.FTD:
       return translate('cashier.ftd')
@@ -109,7 +118,7 @@ export const getTitle = (bonusType: string) => {
   }
 }
 
-export const getBonusText = (bonusType: string) => {
+export const getBonusText = (bonusType: string): ObjectType => {
   switch (bonusType) {
     case BonusType.FTD:
       return { header: 'accountApi.ftdHeader', message: 'accountApi.ftdMessage' }

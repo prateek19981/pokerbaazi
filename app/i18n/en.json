@@ -1474,5 +1474,6 @@
     "selectInterval": "Select Interval",
     "boardCards": "Board Cards",
     "overview": "Overview"
-  }
+  },
+  "kycAttemptExhausted": "You have exhausted the attempts for the day. Please try again tomorrow."
 }

@@ -20,12 +20,12 @@ export const CameraPermissionDialog: React.FunctionComponent<CameraPermissionDia
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const { kycActiveWorkflow, updateIsPermissionPopupVisible, isPermissionPopupVisible } = store.UserStore
+  const { kycActiveWorkflow, updateIsPermissionPopupVisible, isPermissionPopupVisible, reKycStatus, reKycWorkflow } = store.UserStore
   const appState = useRef(AppState.currentState)
-
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
   const navigation = useNavigation()
 
-  const checkPermissionAndLaunchSdk = async () => {
+  const checkPermissionAndLaunchSdk = async (): Promise<void> => {
     const requiredPermissions = Device.isIOS ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA
     const result = await check(requiredPermissions)
     if (result === RESULTS.GRANTED) {
@@ -42,18 +42,17 @@ export const CameraPermissionDialog: React.FunctionComponent<CameraPermissionDia
         }
         appState.current = nextAppState
       })
-      return () => {
+      return (): void => {
         subscription.remove()
       }
     }
-    return () => {}
   }, [isPermissionPopupVisible])
 
-  const onModalHide = () => {
+  const onModalHide = (): void => {
     updateIsPermissionPopupVisible(false)
   }
 
-  const handleOpenSetting = () => {
+  const handleOpenSetting = (): void => {
     openSettings()
   }
 
@@ -63,21 +62,21 @@ export const CameraPermissionDialog: React.FunctionComponent<CameraPermissionDia
     [KYC_WORKFLOWS.ADDRESS_OCR]: {
       subTitle: `Camera ${permissionText} is needed to capture photos of your ID. Please allow your camera ${permissionText} in settings.`,
       secondaryText: '',
-      disableModalHide: false,
+      disableModalHide: false
     },
     [KYC_WORKFLOWS.PAN_OCR]: {
       subTitle: `Camera ${permissionText} is needed to capture photos of your ID. Please allow your camera ${permissionText} in settings.`,
       secondaryText: 'I’ll do it later',
-      disableModalHide: true,
+      disableModalHide: true
     },
     [KYC_WORKFLOWS.SELFIE_CAPTURE]: {
       subTitle: `Camera ${permissionText} is needed to capture photos of your selfie. Please allow your camera ${permissionText} in settings.`,
       secondaryText: '',
-      disableModalHide: false,
-    },
+      disableModalHide: false
+    }
   }
 
-  const renderData = unableToFetchData[kycActiveWorkflow]
+  const renderData = unableToFetchData[workFlow]
   if (!renderData) {
     return null
   }
@@ -86,9 +85,9 @@ export const CameraPermissionDialog: React.FunctionComponent<CameraPermissionDia
     <SwipeModal
       tag={'CameraPermissionDialog'}
       isVisible={isPermissionPopupVisible}
-      onBackdropPress={renderData.disableModalHide ? () => {} : onModalHide}
+      onBackdropPress={renderData.disableModalHide ? (): void => {} : onModalHide}
       slideDirection={'bottom'}
-      onModalHide={renderData.disableModalHide ? () => {} : onModalHide}
+      onModalHide={renderData.disableModalHide ? (): void => {} : onModalHide}
       animationOffset={0}
       showHeader={false}
       containerStyle={styles.ModalContainer}
@@ -96,7 +95,7 @@ export const CameraPermissionDialog: React.FunctionComponent<CameraPermissionDia
     >
       <CustomView style={styles.DetailsContainer}>
         <CustomView style={styles.Row}>
-          <CustomText style={styles.InfoHeading}>{`Not able to access camera`}</CustomText>
+          <CustomText style={styles.InfoHeading}>{'Not able to access camera'}</CustomText>
         </CustomView>
 
         <CustomText style={styles.InfoDetailText}>{renderData.subTitle}</CustomText>

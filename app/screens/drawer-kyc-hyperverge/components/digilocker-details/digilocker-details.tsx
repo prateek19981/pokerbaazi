@@ -21,29 +21,31 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
   const { onClickLetsBegin, onBackButtonPress } = props
   const [showEmail, setShowEmail] = useState(false)
   const store = useStores()
-  const { kycActiveWorkflow, kycIsUnableToFetch } = store.UserStore
+  const { kycActiveWorkflow, kycIsUnableToFetch, reKycStatus, reKycWorkflow } = store.UserStore
 
   const isLottiePlayable = useRef(null)
   const lottieRef1 = useRef(null)
   const lottieRef2 = useRef(null)
 
-  const playLotties = () => {
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
+
+  const playLotties = (): void => {
     if (isLottiePlayable.current) {
       lottieRef1.current?.play()
       lottieRef2.current?.play()
     }
   }
-  const handleAppStateChange = (nextAppState: AppStateStatus) => {
+  const handleAppStateChange = (nextAppState: AppStateStatus): void => {
     if (nextAppState === 'active') {
       playLotties()
     }
   }
   useEffect(() => {
-    if (kycActiveWorkflow === KYC_WORKFLOWS.EMAIL) {
+    if (workFlow === KYC_WORKFLOWS.EMAIL) {
       setShowEmail(true)
     }
     const subscription = AppState.addEventListener('change', handleAppStateChange)
-    return () => {
+    return (): void => {
       subscription.remove()
     }
   }, [])
@@ -55,7 +57,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
         playLotties()
       }
     }, 200)
-    return () => {
+    return (): void => {
       clearTimeout(timerRef)
     }
   }, [showEmail, kycIsUnableToFetch])
@@ -73,7 +75,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
             </CustomView>
             <CustomText
               style={styles.DescriptionText}
-            >{`Digilocker automatically verifies the documents that are needed to complete your KYC verification on PokerBaazi.`}</CustomText>
+            >{'Digilocker automatically verifies the documents that are needed to complete your KYC verification on PokerBaazi.'}</CustomText>
             <CustomView style={[styles.Row, styles.GreenStrip]}>
               <CustomView style={styles.ShieldCircle}>
                 <CustomImage source={getImage('image_kyc_shield')} style={styles.ShieldImage} />
@@ -87,16 +89,16 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
               <CustomImage source={getImage('image_kyc_info')} style={styles.InfoIcon} />
               <CustomText
                 style={styles.InfoIconText}
-              >{`Please ensure that Aadhaar Card & PAN \nCard are selected in the final screen.`}</CustomText>
+              >{'Please ensure that Aadhaar Card & PAN \nCard are selected in the final screen.'}</CustomText>
             </CustomView>
             <CustomView style={styles.IssuedContainer}>
               <CustomView style={styles.Row}>
-                <CustomImage source={images['image_arrow_forward']} style={[styles.ArrowIcon, styles.ArrowDownIcon]} />
-                <CustomText style={styles.NameText}>{`Issued Documents (3)`}</CustomText>
+                <CustomImage source={images.image_arrow_forward} style={[styles.ArrowIcon, styles.ArrowDownIcon]} />
+                <CustomText style={styles.NameText}>{'Issued Documents (3)'}</CustomText>
               </CustomView>
               <CustomView style={styles.Row}>
                 <CustomView style={styles.SpaceView} />
-                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{`Aadhaar Card (XXXX)`}</CustomText>
+                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{'Aadhaar Card (XXXX)'}</CustomText>
                 <CustomLottieView
                   source={Lotties.KYCCheckbox}
                   // key={`checkbox-1-${!showEmail}`}
@@ -108,11 +110,11 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
               </CustomView>
               <CustomView style={styles.Row}>
                 <CustomView style={styles.SpaceView} />
-                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{`Driving License (XXXX)`}</CustomText>
+                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{'Driving License (XXXX)'}</CustomText>
               </CustomView>
               <CustomView style={styles.Row}>
                 <CustomView style={styles.SpaceView} />
-                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{`PAN Verification Record (XXXX)`}</CustomText>
+                <CustomText style={[styles.NameText, styles.MarginVertical4]}>{'PAN Verification Record (XXXX)'}</CustomText>
                 <CustomLottieView
                   source={Lotties.KYCCheckbox}
                   // key={`checkbox-2-${!showEmail}`}

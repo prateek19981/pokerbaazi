@@ -39,12 +39,12 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
     activeStep = 0,
     successModalType = '',
     downloadStatementCallback,
-    enableBackdrop,
+    enableBackdrop
   } = props
-  const [verificationState, setVerificationState] = useState(0 || activeStep)
+  const [verificationState, setVerificationState] = useState(activeStep || 0)
   const rootStore = useStores()
   const { sendingOTP } = rootStore.OtpStore
-  const { personalInformation } = rootStore.UserStore
+  const { personalInformation, reKycStatus, reKycCount } = rootStore.UserStore
   const enableSwipe = verificationState >= 2 || enableBackdrop
 
   const onModalClose = useCallback(() => {
@@ -53,9 +53,12 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
     }
   }, [verificationState])
 
-  const onResendHandler = () => {
+  const onResendHandler = (): void => {
     if (!sendingOTP) {
-      trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_RESEND_OTP, rootStore?.AuthStore, {})
+      trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_RESEND_OTP, rootStore?.AuthStore, {
+        kyc_type: reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: reKycCount
+      })
       rootStore.OtpStore.requestOtp(screenId, OTP_PAYLOAD)
     }
   }
@@ -74,14 +77,17 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
       enabled={true}
       onResend={onResendHandler}
       onEditClick={() => {
-        trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_EDIT_CLICKED, rootStore?.AuthStore, {})
+        trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_EDIT_CLICKED, rootStore?.AuthStore, {
+          kyc_type: reKycStatus ? 'rekyc' : 'new',
+          rekyc_count: reKycCount
+        })
         setVerificationState(0)
       }}
       setVerificationState={setVerificationState}
       successCallback={successCallback}
       downloadStatementCallback={downloadStatementCallback}
     />,
-    <EmailStep3 key={3} onModalHide={onModalHide} successModalType={successModalType} />,
+    <EmailStep3 key={3} onModalHide={onModalHide} successModalType={successModalType} />
   ]
   return (
     <ModalBottomSlides

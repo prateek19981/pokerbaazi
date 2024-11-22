@@ -4,6 +4,7 @@ export const makeStyles = (colors: any) =>
   StyleSheet.create({
     OtherBalanceCardView: {
       paddingHorizontal: 10,
+      paddingRight: 0,
       justifyContent: 'center',
       backgroundColor: colors.cardViewBackgroundColor,
       marginHorizontal: 15,
@@ -16,6 +17,6 @@ export const makeStyles = (colors: any) =>
     BorderTop: {
       borderColor: colors.palette.black267,
       borderTopWidth: 0.5
-    },
+    }
 
   })

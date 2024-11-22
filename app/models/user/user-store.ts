@@ -64,8 +64,7 @@ const userActions = (self) => ({
       personalisedTargets,
       currentLBWinnings,
       showTournamentLeaderboard = false,
-      kycStatus,
-      rgStatus
+      kycStatus
     } = data
     self.isKycDone = kycStatus
     if (personalInformation) {
@@ -124,8 +123,8 @@ const userActions = (self) => ({
   },
 
   updateMyMissionEarnedCoins: (data) => {
-    data.forEach(item => {
-      self.personalisedTargets.activeTargets.forEach(target => {
+    data.forEach((item) => {
+      self.personalisedTargets.activeTargets.forEach((target) => {
         if (target.targetId === +item.target_id) {
           target.totalCoinsEarned = +item.total_coins_earned
         }
@@ -135,10 +134,12 @@ const userActions = (self) => ({
   },
 
   updateMyMissionMilestone: (targetId) => {
-    const activeTarget = self.personalisedTargets.activeTargets.find(target => target.targetId === targetId)
+    const activeTarget = self.personalisedTargets.activeTargets.find((target) => target.targetId === targetId)
     if (activeTarget) {
       const { milestones } = activeTarget
-      const activeMilestone = milestones.find((milestone) => milestone.coins > activeTarget.totalCoinsEarned - activeTarget.totalCoinsConsumed)
+      const activeMilestone = milestones.find(
+        (milestone) => milestone.coins > activeTarget.totalCoinsEarned - activeTarget.totalCoinsConsumed
+      )
       if (activeMilestone) {
         activeTarget.activeMilestone = activeMilestone
         self.personalisedTargets = Object.assign({}, self.personalisedTargets)
@@ -166,7 +167,7 @@ const userActions = (self) => ({
             +fixedToDecimal(stake.bigBlind, 2, false, false) === gameBigBlind &&
             +fixedToDecimal(stake.smallBlind, 2, false, false) === gameSmallBlind
         )
-        const isTournamentTypeId = tournamentTypes.find(tourneyType => tourneyType.tournamentTypeId === tournamentTypeId)
+        const isTournamentTypeId = tournamentTypes.find((tourneyType) => tourneyType.tournamentTypeId === tournamentTypeId)
         if (isMiniGameType && isStake && isTournamentTypeId) {
           return target
         }
@@ -224,7 +225,7 @@ const userActions = (self) => ({
   getCashierRelatedData: flow(function *() {
     try {
       const params = ['personal_info', 'account_detail']
-      const result = yield Api.getCashierData({ info_params: `[${params.map(item => `'${item}'`).join(',')}]` })
+      const result = yield Api.getCashierData({ info_params: `[${params.map((item) => `'${item}'`).join(',')}]` })
       const { personalInformation, password, account, kycStatus } = result?.msg || {}
       if (account) {
         self.account = account
@@ -245,7 +246,7 @@ const userActions = (self) => ({
   getProfileDetails: flow(function *(screenId: string, details: Array<string>) {
     try {
       self.isLoadingProfileDetails = true
-      const data = yield Api.getProfileDetails({ info_params: `[${details.map(item => `'${item}'`).join(',')}]` })
+      const data = yield Api.getProfileDetails({ info_params: `[${details.map((item) => `'${item}'`).join(',')}]` })
       self.updateUserDetail(data.msg)
       self.isLoadingProfileDetails = false
       return data.msg
@@ -262,7 +263,7 @@ const userActions = (self) => ({
       self.states = states.sort((a, b) => {
         const nameA = a?.label?.toUpperCase()
         const nameB = b?.label?.toUpperCase()
-        return (nameA < nameB) ? -1 : (nameA > nameB) ? 1 : 0
+        return nameA < nameB ? -1 : nameA > nameB ? 1 : 0
       })
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
@@ -330,11 +331,7 @@ const userActions = (self) => ({
       self.isUpdatingProfileDetails = true
       let isAvatarUpdateSuccessful = false
 
-      const {
-        avatar_img: avatarId,
-        active_avatar: activeAvatar,
-        avatar_external_image: avatarExternalImage
-      } = payload
+      const { avatar_img: avatarId, active_avatar: activeAvatar, avatar_external_image: avatarExternalImage } = payload
 
       if (activeAvatar === ACTIVE_AVATAR.EXTERNAL) {
         const isExternalImageUpdated = yield self.uploadExternalImage({ image: avatarExternalImage })
@@ -568,7 +565,6 @@ const userActions = (self) => ({
   },
 
   uploadExternalImage: flow(function *(payload: any) {
-
     let preSignedUrl
     let imageName
     let uploadSuccess = false
@@ -597,7 +593,6 @@ const userActions = (self) => ({
         } else {
           Logger.log('S3 uploading failed')
         }
-
       } catch (e) {
         Logger.log('Error in uploading to S3', e)
       }
@@ -622,12 +617,14 @@ const userActions = (self) => ({
     return avatarExternalImage
   }),
 
-  updateInternalAvatarId: flow(function *(payload: {active_avatar: ACTIVE_AVATAR.INTERNAL; avatar_id: number}) {
+  updateInternalAvatarId: flow(function *(payload: { active_avatar: ACTIVE_AVATAR.INTERNAL; avatar_id: number }) {
     try {
       self.isUpdatingProfileDetails = true
       const response = yield Api.updateInternalAvatar(payload)
       self.isUpdatingProfileDetails = false
-      if (response.msg?.status === 'fail') { return false }
+      if (response.msg?.status === 'fail') {
+        return false
+      }
       if (response.kind === 'ok') {
         return true
       } else {
@@ -758,6 +755,42 @@ const personalisedTargetsActions = (self) => ({
 })
 
 const newKycActions = (self) => ({
+  shouldShowReKycModal: () => {
+    const reKycSeenDate = self.rootStore.AppStateStore.reKycModalSeenDate
+    const seenDate = new Date(reKycSeenDate)
+    const currentDate = new Date()
+    // Set the time parts to zero
+    seenDate.setHours(0, 0, 0, 0)
+    currentDate.setHours(0, 0, 0, 0)
+    if (reKycSeenDate === '' || seenDate < currentDate) {
+      self.updateIsReKycModalOpen(true)
+    }
+  },
+  updateIsReKycModalOpen: (state: boolean) => {
+    self.isReKycModalOpen = state
+  },
+  updateReKycStatus: (reset?: boolean) => {
+    if (reset) {
+      self.reKycStatus = ''
+    } else {
+      if (self.rootStore.AppStateStore.fsUserData?.kyc_expiry_date) {
+        const expDate = new Date(self.rootStore.AppStateStore.fsUserData?.kyc_expiry_date)
+        expDate.setHours(0, 0, 0, 0)
+        expDate.setDate(expDate.getDate() + 1)
+        const diffInTime = new Date(expDate).getTime() - new Date().getTime()
+        const diffInDays = Math.ceil(diffInTime / (1000 * 3600 * 24))
+        if (diffInDays <= 0) {
+          self.reKycStatus = 'EXPIRED'
+        } else if (diffInDays <= 1) {
+          self.reKycStatus = 'URGENT'
+        } else if (diffInDays <= 10) {
+          self.reKycStatus = 'CRITICAL'
+        } else if (diffInDays <= self.rootStore.AppStaticConfigStore.kycConfig.reKycActiveDays) {
+          self.reKycStatus = 'GRACE'
+        }
+      } else self.reKycStatus = ''
+    }
+  },
   updateIsHyperKycFlowVisible: (value: boolean) => {
     self.isHyperKycFlowVisible = value
   },
@@ -778,6 +811,35 @@ const newKycActions = (self) => ({
     self.kycIsUnableToFetch = false
     self.isHyperKycFlowVisible = false
     self.isPermissionPopupVisible = false
+    self.reKycDocDetails = {
+      address: {
+        documentNumber: '',
+        type: '',
+        status: 'not_verified',
+        name: '',
+        dob: '',
+        documentAddress: '',
+        imageUrl: '',
+        docUrl: '',
+        supportDocType: '',
+        docComment: '',
+        attemptCount: 0
+      },
+      pan: {
+        documentNumber: '',
+        status: 'not_verified',
+        dob: '',
+        name: '',
+        docComment: '',
+        attemptCount: 0
+      },
+      selfie: {
+        status: 'not_verified',
+        faceMatch: false,
+        docComment: '',
+        attemptCount: 0
+      }
+    }
   },
   updateKycIsUnableToFetch: (status) => {
     self.kycIsUnableToFetch = status
@@ -786,21 +848,38 @@ const newKycActions = (self) => ({
     self.kycShowManualKyc = status
   },
   updateKycDetails: (data) => {
-    const { kycActiveWorkflow, kycLastAttemptTime, kycDocDetails = {}, kycStatus } = data
+    const {
+      kycActiveWorkflow,
+      kycLastAttemptTime,
+      kycDocDetails = {},
+      kycStatus,
+      reKycWorkflow,
+      kycExpiry = '',
+      reKycDocDetails = {},
+      depositLimit,
+      reKycCount = 0
+    } = data
     self.kycDocDetails = kycDocDetails
     self.kycActiveWorkflow = kycActiveWorkflow
     self.kycLastAttemptTime = kycLastAttemptTime
     self.isKycDone = kycStatus
+    self.reKycWorkflow = reKycWorkflow
+    self.kycExpiry = kycExpiry
+    self.depositLimit = depositLimit
+    self.reKycCount = reKycCount
+    if (Object.keys(reKycDocDetails).length) self.reKycDocDetails = reKycDocDetails
   },
   getKycStatus: flow(function *() {
     try {
       const data = yield Api.getHypervergeKycStatus()
       self.updateKycDetails(data.msg)
-      const { kycActiveWorkflow, kycDocDetails } = data.msg
-      if (kycActiveWorkflow === KYC_WORKFLOWS.CONSENT_REQUIRED && !((self.states || []).length > 0)) {
+      const workFlow = self.reKycStatus ? self.reKycWorkflow : self.kycActiveWorkflow
+      const docDetails = self.reKycStatus ? self.reKycDocDetails : self.kycDocDetails
+
+      if (workFlow === KYC_WORKFLOWS.CONSENT_REQUIRED && !((self.states || []).length > 0)) {
         yield self.getStatesList()
       }
-      self.kycShowManualKyc = kycActiveWorkflow === KYC_WORKFLOWS.ADDRESS_OCR && kycDocDetails.address.type !== 'aadhar'
+      self.kycShowManualKyc = workFlow === KYC_WORKFLOWS.ADDRESS_OCR && docDetails.address.type !== 'aadhar'
       return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getKycStatusFailed', sentryLogText: 'getKycStatus' })
@@ -815,7 +894,11 @@ const newKycActions = (self) => ({
         uploadUrl: uploadUrls.msg.frontUrl
       }
       yield Api.putUploadDocs(frontImagePayload)
-      yield Api.postBannedState({ ...payload.verifyPayload, file_name: payload.urlPayload.front_file_name })
+      yield Api.postBannedState({
+        ...payload.verifyPayload,
+        file_name: payload.urlPayload.front_file_name,
+        ...(self.reKycStatus && { kyc_type: 're_kyc' })
+      })
       yield self.getKycStatus()
       return true
     } catch (error) {
@@ -829,7 +912,7 @@ const newKycActions = (self) => ({
   }),
   processSoftBannedStateDetails: flow(function *(screenId: string, payload: any) {
     try {
-      yield Api.postBannedState(payload.verifyPayload)
+      yield Api.postBannedState({ ...payload.verifyPayload, ...(self.reKycStatus && { kyc_type: 're_kyc' }) })
       yield self.getKycStatus()
       return true
     } catch (error) {
@@ -866,7 +949,9 @@ const newKycActions = (self) => ({
   handleGetEmailFromGoogle: flow(function *(screenId: string) {
     try {
       trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_CTA_CLICKED, self.rootStore?.AuthStore, {
-        button: 'google'
+        button: 'google',
+        kyc_type: self.reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: self.reKycCount
       })
       self.isHyperKycFlowVisible = true
       const playServicesRes = yield GoogleSignin.hasPlayServices()
@@ -889,7 +974,11 @@ const newKycActions = (self) => ({
   }),
   postSdkResponse: flow(function *(payload: any) {
     try {
-      yield Api.postHyperKycResponse(payload)
+      const modifiedPayload = {
+        ...payload,
+        ...(self.reKycStatus && { kyc_type: 're_kyc' })
+      }
+      yield Api.postHyperKycResponse(modifiedPayload)
     } catch (error) {
       self.rootStore.onApiError({
         error,
@@ -913,7 +1002,7 @@ const newKycActions = (self) => ({
   launchDigilocker: flow(function *() {
     try {
       self.updateIsHyperKycFlowVisible(true)
-      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_digilocker`
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_digilocker${self.reKycStatus ? `-re_kyc-${self.reKycCount}` : ''}`
       const workflow = 'workflow_digilocker'
       const workflowParams = {}
       const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
@@ -939,10 +1028,14 @@ const newKycActions = (self) => ({
   launchPanFlow: flow(function *() {
     try {
       self.kycIsUnableToFetch = false
-      trackEventCleverTap(TRACK_EVENTS.KYC_PAN_FETCH_INITIATED, self.rootStore?.AuthStore, {})
+      trackEventCleverTap(TRACK_EVENTS.KYC_PAN_FETCH_INITIATED, self.rootStore?.AuthStore, {
+        kyc_type: self.reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: self.reKycCount
+      })
       self.updateIsHyperKycFlowVisible(true)
-      const { address } = self.kycDocDetails
-      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_pan`
+      const docDetails = self.reKycStatus ? self.reKycDocDetails : self.kycDocDetails
+      const { address } = docDetails
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_pan${self.reKycStatus ? `-re_kyc-${self.reKycCount}` : ''}`
       const workflow = 'workflow_ocr'
       const workflowParams = {
         documentId: 'pan',
@@ -977,9 +1070,9 @@ const newKycActions = (self) => ({
     try {
       const { base64, imageUrl } = payload
       self.updateIsHyperKycFlowVisible(true)
-
-      const isFaceMatch = self.kycDocDetails.selfie.faceMatch
-      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_liveness_FM`
+      const docDetails = self.reKycStatus ? self.reKycDocDetails : self.kycDocDetails
+      const isFaceMatch = docDetails.selfie.faceMatch
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_liveness_FM${self.reKycStatus ? `-re_kyc-${self.reKycCount}` : ''}`
       const workflow = 'workflow_liveness_FM'
       const workflowParams = {
         faceMatchFlag: base64 && isFaceMatch ? 'yes' : 'no',
@@ -1011,7 +1104,7 @@ const newKycActions = (self) => ({
         passport: 'passport'
       }
       self.updateIsHyperKycFlowVisible(true)
-      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_${flowType}`
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_${flowType}${self.reKycStatus ? `-re_kyc-${self.reKycCount}` : ''}`
       const workflow = 'workflow_ocr'
       const workflowParams = { documentId: flowMap[flowType], poaName: 'null', poaDOB: 'null' }
       const result = yield launchHyperKyc(workflow, workflowParams, transactionId)

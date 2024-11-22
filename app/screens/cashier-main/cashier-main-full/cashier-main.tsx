@@ -12,15 +12,9 @@ import {
   FTDBonusTileView,
   HEADER_HEIGHT,
   LoadProgress,
-  TinyCarouselReanimated,
+  TinyCarouselReanimated
 } from '@components'
-import {
-  animateTiming,
-  APP_REVIEW_MODULES,
-  AppReview,
-  convertNumberToCommasKLC,
-  Device,
-} from '@utils'
+import { animateTiming, APP_REVIEW_MODULES, AppReview, convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -32,10 +26,9 @@ import BottomSheet, { BottomSheetFlatList, BottomSheetFlatListMethods } from '@g
 import { LoaderOthers } from '../components/loader/loader-others'
 import { CASHIER_LOADING_SECTIONS, CASHIER_SECTIONS } from '../constants'
 import { getImage } from '@assets'
+import { ReKycNudge } from '../components/re-kyc-nudge/re-kyc-nudge'
 
-export interface CashierMainFullProps {}
-
-export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observer(() => {
+export const CashierMain: React.FC = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -82,7 +75,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const openBottomSheet = useRef((header: string, message: string, imageSource: CustomImageSource | null = null) => {
     const dynamicValues = {
       header: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
-      message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+      message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
     const data: BottomSheetDialogProps = { header, message, imageSource, dynamicValues, children: null, enableDynamicSizing: true }
     store.ToasterStore.showBottomSheetDialog(data)
@@ -92,7 +85,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.winnings',
       'cashier.withdrawableBalanceInfoMessage',
-      getImage(isDark ? 'image_withdrawable_balance_dark' : 'image_withdrawable_balance'),
+      getImage(isDark ? 'image_withdrawable_balance_dark' : 'image_withdrawable_balance')
     )
   }, [isDark])
 
@@ -100,7 +93,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.depositCash',
       'cashier.depositBalanceInfoMessage',
-      getImage(isDark ? 'image_unused_balance_dark' : 'image_unused_balance'),
+      getImage(isDark ? 'image_unused_balance_dark' : 'image_unused_balance')
     )
   }, [isDark])
 
@@ -108,7 +101,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.practiceChipInfoHeader',
       'cashier.practiceChipInfoMessage',
-      getImage(isDark ? 'image_practice_chips_dark' : 'image_practice_chips'),
+      getImage(isDark ? 'image_practice_chips_dark' : 'image_practice_chips')
     )
   }, [isDark])
 
@@ -116,7 +109,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.lockedAmountInfoHeader',
       'cashier.lockedAmountInfoMessage',
-      getImage(isDark ? 'image_locked_balance_dark' : 'image_locked_balance'),
+      getImage(isDark ? 'image_locked_balance_dark' : 'image_locked_balance')
     )
   }, [isDark])
 
@@ -124,7 +117,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.lockedFtdBonusInfoHeader',
       'cashier.lockedFtdBonusInfoMessage',
-      getImage(isDark ? 'image_releasable_balance_dark' : 'image_releasable_balance'),
+      getImage(isDark ? 'image_releasable_balance_dark' : 'image_releasable_balance')
     )
   }, [isDark])
 
@@ -132,7 +125,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openBottomSheet(
       'cashier.commissionInfoHeader',
       'cashier.commissionInfoMessage',
-      getImage(isDark ? 'image_rewards_balance_dark' : 'image_rewards_balance'),
+      getImage(isDark ? 'image_rewards_balance_dark' : 'image_rewards_balance')
     )
   }, [isDark])
 
@@ -142,35 +135,29 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     setRefreshing(false)
   }).current
 
-  const ftdAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      height: ftdAnimatedValue.value * 104,
-      marginBottom: ftdAnimatedValue.value * 20,
-      marginTop: ftdAnimatedValue.value * 8,
-      opacity: ftdAnimatedValue.value,
-    }
-  })
+  const ftdAnimatedStyle = useAnimatedStyle(() => ({
+    height: ftdAnimatedValue.value * 104,
+    marginBottom: ftdAnimatedValue.value * 20,
+    marginTop: ftdAnimatedValue.value * 8,
+    opacity: ftdAnimatedValue.value
+  }))
 
-  const totalBalanceStyle = useAnimatedStyle(() => {
-    return {
-      opacity: interpolate(scrollY.value, [0, 1], [0, 1], Extrapolation.CLAMP),
-    }
-  })
+  const totalBalanceStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [0, 1], [0, 1], Extrapolation.CLAMP)
+  }))
 
-  const titleStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateX: interpolate(scrollY.value, [0, 1], [Device.screenWidth / 2 - 65, 0], Extrapolation.CLAMP) }],
-    }
-  })
+  const titleStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: interpolate(scrollY.value, [0, 1], [Device.screenWidth / 2 - 65, 0], Extrapolation.CLAMP) }]
+  }))
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
+      ;(async (): Promise<void> => {
         !isInitialDataFetched.current && setLoading(true)
         await initCashierInfo()
         isInitialDataFetched.current = true
       })()
-    }, []),
+    }, [])
   )
 
   useEffect(() => {
@@ -197,54 +184,60 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         </Animated.Text>
       </View>
     ),
-    [isDark, total],
+    [isDark, total]
   )
 
   const snapPoints = useMemo(() => {
     const height = commission >= 1 ? 380 : 240
     return [Device.screenHeight - (height + HEADER_HEIGHT), Device.screenHeight - HEADER_HEIGHT]
   }, [commission])
-
-  const renderItem = useCallback(({ item }) => {
-    switch (item) {
-      case 'BANNERS':
-        return cashierBanners?.length ? (
-          <TinyCarouselReanimated
-            items={cashierBanners}
-            from={'CashierMain'}
-            showHowToPlay={false}
-            showLb={false}
-            paginationStyle={styles.PaginationStyle}
-          />
-        ) : null
-      case 'FTD':
-        return (
-          <Animated.View style={ftdAnimatedStyle}>
-            <FTDBonusTileView />
-          </Animated.View>
-        )
-      case 'PENDING_BONUS':
-        return <PendingBonusSection />
-      case 'OTHER_BALANCE':
-        return (
-          <OtherBalanceSection
-            openLockedAmountModal={openLockedAmountModal}
-            openLockedBonusModal={openLockedBonusModal}
-            openPracticeChipsModal={openPracticeChipsModal}
-          />
-        )
-      case 'OTHER_SECTION':
-        return <OthersSection />
-      case 'FOOTER_IMAGE':
-        return <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
-      case 'TDS_APPLICABLE':
-        return <TDSApplicableItem />
-      case 'LOADING':
-        return <LoaderOthers />
-      default:
-        return null
-    }
-  }, [cashierBanners])
+  const renderItem = useCallback(
+    ({ item }) => {
+      switch (item) {
+        case 'BANNERS':
+          return cashierBanners?.length
+            ? (
+              <TinyCarouselReanimated
+                items={cashierBanners}
+                from={'CashierMain'}
+                showHowToPlay={false}
+                showLb={false}
+                paginationStyle={styles.PaginationStyle}
+              />
+            )
+            : null
+        case 'RE_KYC':
+          return <ReKycNudge />
+        case 'FTD':
+          return (
+            <Animated.View style={ftdAnimatedStyle}>
+              <FTDBonusTileView />
+            </Animated.View>
+          )
+        case 'PENDING_BONUS':
+          return <PendingBonusSection />
+        case 'OTHER_BALANCE':
+          return (
+            <OtherBalanceSection
+              openLockedAmountModal={openLockedAmountModal}
+              openLockedBonusModal={openLockedBonusModal}
+              openPracticeChipsModal={openPracticeChipsModal}
+            />
+          )
+        case 'OTHER_SECTION':
+          return <OthersSection />
+        case 'FOOTER_IMAGE':
+          return <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
+        case 'TDS_APPLICABLE':
+          return <TDSApplicableItem />
+        case 'LOADING':
+          return <LoaderOthers />
+        default:
+          return null
+      }
+    },
+    [cashierBanners]
+  )
 
   const onAnimate = useRef((_: number, toIndex: number) => {
     if (toIndex === 0) {
@@ -256,28 +249,30 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     <View style={styles.Container}>
       {CashierHeader}
       <View style={styles.ContentContainer}>
-        {isLoading && !isRefreshing ? (
-          <Loader />
-        ) : (
-          <CashBalanceSection
-            total={total}
-            withdrawable={withdrawable}
-            rewards={rewards}
-            rewardsTransferSuccess={rewardsTransferSuccess}
-            rewardsTransferInProgress={rewardsTransferInProgress}
-            isRefreshing={isRefreshing}
-            onRefresh={onRefresh}
-            openDepositModal={openDepositModal}
-            openWithdrawableModal={openWithdrawableModal}
-            openCommissionAmountModal={openCommissionAmountModal}
-            setRewardsTransferInProgress={setRewardsTransferInProgress}
-            setTotal={setTotal}
-            setRewards={setRewards}
-            setWithdrawable={setWithdrawable}
-            setRewardsTransferSuccess={setRewardsTransferSuccess}
-            setIsWithdrawDataLoading={setIsWithdrawDataLoading}
-          />
-        )}
+        {isLoading && !isRefreshing
+          ? (
+            <Loader />
+          )
+          : (
+            <CashBalanceSection
+              total={total}
+              withdrawable={withdrawable}
+              rewards={rewards}
+              rewardsTransferSuccess={rewardsTransferSuccess}
+              rewardsTransferInProgress={rewardsTransferInProgress}
+              isRefreshing={isRefreshing}
+              onRefresh={onRefresh}
+              openDepositModal={openDepositModal}
+              openWithdrawableModal={openWithdrawableModal}
+              openCommissionAmountModal={openCommissionAmountModal}
+              setRewardsTransferInProgress={setRewardsTransferInProgress}
+              setTotal={setTotal}
+              setRewards={setRewards}
+              setWithdrawable={setWithdrawable}
+              setRewardsTransferSuccess={setRewardsTransferSuccess}
+              setIsWithdrawDataLoading={setIsWithdrawDataLoading}
+            />
+          )}
         <BottomSheet
           snapPoints={snapPoints}
           animatedIndex={scrollY}
@@ -293,7 +288,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             data={isLoading && !isRefreshing ? CASHIER_LOADING_SECTIONS : CASHIER_SECTIONS}
           />
         </BottomSheet>
-        {isWithdrawDataLoading && <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>}
+        {isWithdrawDataLoading && <LoadProgress visible={true} containerStyle={styles.LoaderContainer} />}
       </View>
     </View>
   )

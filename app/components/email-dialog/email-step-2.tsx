@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CustomButton, CustomText, CustomTouchableOpacity, CustomView, CustomImage } from '@components'
@@ -47,7 +47,7 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
 
   const { enabled, onResend, setVerificationState, successCallback, downloadStatementCallback } = props
   const store = useStores()
-  const { personalInformation } = store.UserStore
+  const { personalInformation, reKycStatus, reKycCount } = store.UserStore
 
   const [timerValue, setTimerValue] = useState(25)
   const [visible, setVisible] = useState(enabled)
@@ -55,26 +55,23 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
 
   const [otpError, setOtpError] = useState<string>('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  let timerInterval
+  useEffect(() => (): void => {
+    store.OtpStore.stopListeningForOTP()
+    store.OtpStore.setOTP('')
+    timerInterval && clearTimeout(timerInterval)
 
-  useEffect(() => {
-    return () => {
-      store.OtpStore.stopListeningForOTP()
-      store.OtpStore.setOTP('')
-      timerInterval && clearTimeout(timerInterval)
-
-      setOTP('')
-      setOtpError('')
-    }
+    setOTP('')
+    setOtpError('')
   }, [])
 
-  let timerInterval
   useEffect(() => {
     if (timerValue > 0 && visible) {
       timerInterval = setTimeout(() => {
         setTimerValue(timerValue - 1)
       }, 1000)
     }
-    return () => {
+    return (): void => {
       clearTimeout(timerInterval)
     }
   }, [timerValue, visible])
@@ -86,34 +83,28 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
     setVisible(enabled)
   }, [enabled])
 
-  const onResendAction = () => {
+  const onResendAction = (): void => {
     onResend()
     setTimerValue(25)
   }
 
-  const onChange = (otp) => {
+  const onChange = (updatedOtp): void => {
     setOtpError('')
-    setOTP(otp)
+    setOTP(updatedOtp)
   }
 
-  const onSubmit = () => {
-    if (otp.length !== 6) {
-      setOtpError('Please enter the correct OTP sent to your device.')
-      return
-    }
-    onOtpSubmitHandler(otp)
+  const onOtpSubmitHandler = async (otp): Promise<void> => {
     setOtpError('')
-  }
-
-  const onOtpSubmitHandler = async (otp) => {
-    setOtpError('')
-    trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_OTP_SUBMITTED, store?.AuthStore, {})
+    trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_OTP_SUBMITTED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     setIsLoading(true)
     const status = await store.UserStore.postKycVerifyEmailCommon(screenId, {
       email: personalInformation.email,
       otp,
       type: 'otp',
-      token: '',
+      token: ''
     })
     if (!status.error) {
       Keyboard.dismiss()
@@ -129,6 +120,15 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
       setOtpError(status.errorMessage)
     }
     setIsLoading(false)
+  }
+
+  const onSubmit = (): void => {
+    if (otp.length !== 6) {
+      setOtpError('Please enter the correct OTP sent to your device.')
+      return
+    }
+    onOtpSubmitHandler(otp)
+    setOtpError('')
   }
 
   const isTimmerVissible = timerValue > 0

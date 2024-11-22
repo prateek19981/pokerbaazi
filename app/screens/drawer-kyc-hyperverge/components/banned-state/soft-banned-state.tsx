@@ -8,27 +8,25 @@ import {
   CustomScrollView,
   CustomText,
   CustomTouchableOpacity,
-  CustomView,
+  CustomView
 } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './soft-banned-state.styles'
-import { DATE_FORMAT, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DATE_FORMAT, Device, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { TouchableWithoutFeedback, View } from 'react-native'
 import { useStores } from '@models'
 import { getImage } from '@assets'
 
-interface BannedStateProps {}
-
 const screenId = 'banned-state'
 
-export const SoftBannedState: React.FunctionComponent<BannedStateProps> = observer(() => {
+export const SoftBannedState: React.FC = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const { kycDocDetails, processSoftBannedStateDetails, states, kycActiveWorkflow } = store.UserStore
-  const { address } = kycDocDetails
-
+  const { kycDocDetails, processSoftBannedStateDetails, states, kycActiveWorkflow, reKycDocDetails, reKycStatus, reKycWorkflow, reKycCount } = store.UserStore
+  const { address } = reKycStatus ? reKycDocDetails : kycDocDetails
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
   const DEFAULT_OPTION = { label: 'Select State', value: 'default' }
   const items = states
 
@@ -60,8 +58,8 @@ Sincerely,
 
 [Customer's Name]`
     .replaceAll('[Date]', formatDate(new Date(), DATE_FORMAT.DD_MM_YYYY_DASH))
-    .replaceAll("[Customer's Selected State]", `${selectedOption.label}`)
-    .replaceAll("[Customer's Name]", address.name)
+    .replaceAll('[Customer\'s Selected State]', `${selectedOption.label}`)
+    .replaceAll('[Customer\'s Name]', address.name)
 
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [showSelectList, setShowSelectList] = useState(false)
@@ -71,26 +69,31 @@ Sincerely,
   const consentHeight = useRef(null)
   const consentContentHeight = useRef(null)
 
-  const resetState = () => {
+  const resetState = (): void => {
     setIsChecked(false)
     setIsScrolledFullContent(false)
   }
 
   const onValueChange = useCallback((index) => {
-    const itemObj: any = items?.[index] || {}
+    const itemObj = items?.[index] || {}
     setSelectedOption(itemObj)
     resetState()
     trackEventCleverTap(TRACK_EVENTS.KYC_ALTERNATIVE_STATE_SELECTED, store?.AuthStore, {
       alternative_state: itemObj.label,
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
     })
   }, [])
 
   const isDefaultSelected = selectedOption.label === DEFAULT_OPTION.label
 
-  const onSubmitHandler = async () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_CONSENT_CONFIRM_CLICKED, store?.AuthStore, {})
+  const onSubmitHandler = async (): Promise<void> => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_CONSENT_CONFIRM_CLICKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     setLoading(true)
-    const payload = { verifyPayload: { state: selectedOption.label, workflow: kycActiveWorkflow } }
+    const payload = { verifyPayload: { state: selectedOption.label, workflow: workFlow } }
     const status = await processSoftBannedStateDetails(screenId, payload)
     if (status) {
       resetState()
@@ -99,14 +102,14 @@ Sincerely,
   }
   const disableSubmitButton = isDefaultSelected || !isChecked
 
-  const checkIfScrollEnabled = () => {
+  const checkIfScrollEnabled = (): void => {
     if (consentContentHeight.current && consentHeight.current && consentContentHeight.current === consentHeight.current) {
       setIsScrolledFullContent(true)
     }
   }
 
-  const handleSelectOpen = () => setShowSelectList(true)
-  const onPickerValueChange = (value, itemIndex) => {
+  const handleSelectOpen = (): void => setShowSelectList(true)
+  const onPickerValueChange = (value, itemIndex): void => {
     if (showSelectList) {
       onValueChange(itemIndex)
       setSelectedIndexPicker(itemIndex)
@@ -114,38 +117,39 @@ Sincerely,
     Device.isAndroid && setShowSelectList(false)
   }
 
-  const onScrollLayout = (event) => {
+  const onScrollLayout = (event): void => {
     const { height } = event.nativeEvent.layout
     consentHeight.current = Math.round(height)
     checkIfScrollEnabled()
   }
 
-  const onScrollContentChange = (contentWidth, scrollHeight) => {
+  const onScrollContentChange = (contentWidth, scrollHeight): void => {
     consentContentHeight.current = Math.round(scrollHeight)
     checkIfScrollEnabled()
   }
 
-  const handleOnScroll = ({ nativeEvent }) => {
+  const handleOnScroll = ({ nativeEvent }): void => {
     const paddingToBottom = 20
-    const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
-      return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
-    }
+    const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }): boolean => layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
     if (!isScrolledFullContent && isCloseToBottom(nativeEvent)) {
       setIsScrolledFullContent(true)
     }
   }
 
-  const onSelectCheckbox = () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_CONSENT_CHECKBOX_CHECKED, store?.AuthStore, {})
+  const onSelectCheckbox = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_CONSENT_CHECKBOX_CHECKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     setIsChecked(!isChecked)
   }
 
   return (
     <>
       <CustomView style={styles.BannedState}>
-        <CustomText style={styles.BannedStateTitle}>{`Select Alternative State`}</CustomText>
+        <CustomText style={styles.BannedStateTitle}>{'Select Alternative State'}</CustomText>
         <CustomText style={styles.BannedStateSubtitle}>
-          {`The submitted document(s) have details belonging to a restricted state. However, you can provide us with your consent and proceed to experience our platform.`}
+          {'The submitted document(s) have details belonging to a restricted state. However, you can provide us with your consent and proceed to experience our platform.'}
         </CustomText>
 
         <TouchableWithoutFeedback onPress={handleSelectOpen}>
@@ -215,7 +219,7 @@ Sincerely,
         items={items}
         done={'Done'}
         pickerStyles={styles.pickerStyles}
-        prompt={`Select Alternative State`}
+        prompt={'Select Alternative State'}
         isVisible={showSelectList}
         selectedValue={selectedOption?.value}
         onValueChange={onPickerValueChange}

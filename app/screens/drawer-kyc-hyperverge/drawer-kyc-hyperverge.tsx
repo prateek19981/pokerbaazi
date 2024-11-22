@@ -5,10 +5,10 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomTouchableOpacity, IconHeader, LoadProgress, ScreenHeader } from '@components'
 
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
-import { ALL_SCREEN, DIALOG_STATE, HYPER_KYC_STATUS, KYC_WORKFLOWS } from '@constants'
+import { ALL_SCREEN, DIALOG_STATE, HYPER_KYC_STATUS, KYC_WORKFLOWS, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './drawer-kyc-hyperverge.styles'
@@ -35,7 +35,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
   const store = useStores()
   const navigation = useNavigation()
 
-  const { isOpenedFromMyInfoAfterKYC } = props?.route?.params || {}
+  const { isOpenedFromMyInfoAfterKYC, isOpenedFromMyInfo } = props?.route?.params || {}
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const isFocused = useIsFocused()
@@ -51,19 +51,26 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     kycShowManualKyc,
     updateKycIsUnableToFetch,
     isKycApiLoading,
+    reKycStatus,
+    reKycDocDetails,
+    reKycWorkflow,
+    updateReKycStatus,
+    reKycCount
   } = store.UserStore
-  const checkStatusIfAnyoneExist = (statusValue: string) => {
-    const docsKeys = Object.keys(kycDocDetails)
-    return docsKeys.reduce((ac, current) => ac || kycDocDetails[current].status === statusValue, false)
+  const { kycConfig } = store.AppStaticConfigStore
+
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
+  const docDetails = reKycStatus ? reKycDocDetails : kycDocDetails
+
+  const checkStatusIfAnyoneExist = (statusValue: string): boolean => {
+    const docsKeys = Object.keys(docDetails)
+    return docsKeys.reduce((ac, current) => ac || docDetails[current].status === statusValue, false)
   }
   const isAnyWorkFlowNotStarted = checkStatusIfAnyoneExist(HYPER_KYC_STATUS.NOT_VERIFIED)
   const isFailed = checkStatusIfAnyoneExist(HYPER_KYC_STATUS.FAILED)
   const isRejected = !isFailed && checkStatusIfAnyoneExist(HYPER_KYC_STATUS.REJECTED)
   const isPending =
-    kycActiveWorkflow === KYC_WORKFLOWS.STATUS_SCREEN &&
-    !isFailed &&
-    !isAnyWorkFlowNotStarted &&
-    checkStatusIfAnyoneExist(HYPER_KYC_STATUS.PENDING)
+    workFlow === KYC_WORKFLOWS.STATUS_SCREEN && !isFailed && !isAnyWorkFlowNotStarted && checkStatusIfAnyoneExist(HYPER_KYC_STATUS.PENDING)
 
   const [isLoading, setLoading] = useState(true)
   const [isVisible, setVisible] = useState(false)
@@ -74,19 +81,19 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
   const [isMountedAndDataFetched, setIsMountedAndDataFetched] = useState(false)
 
   useEffect(() => {
-    (async () => {
+    ;((): void => {
       if (!isLoading && !isKycApiLoading) {
         setIsKycRejected(isRejected)
-        if (kycActiveWorkflow === KYC_WORKFLOWS.STATUS_SCREEN) {
+        if (workFlow === KYC_WORKFLOWS.STATUS_SCREEN) {
           setIsEnteredInRejectedFlow(false)
         }
-        const showFailedStateAtMount = isMountedAndDataFetched || kycActiveWorkflow === KYC_WORKFLOWS.ADDRESS_OCR
-        const panDocComment = kycDocDetails.pan.docComment || ''
+        const showFailedStateAtMount = isMountedAndDataFetched || workFlow === KYC_WORKFLOWS.ADDRESS_OCR
+        const panDocComment = docDetails.pan.docComment || ''
         const panNotFailedMessage = 'Pan details not captured from digilocker'
         if (
-          isFailed &&
+          (workFlow === KYC_WORKFLOWS.ADDRESS_OCR || isFailed) &&
           showFailedStateAtMount &&
-          !(kycActiveWorkflow === KYC_WORKFLOWS.PAN_OCR && panDocComment.includes(panNotFailedMessage))
+          !(workFlow === KYC_WORKFLOWS.PAN_OCR && panDocComment.includes(panNotFailedMessage))
         ) {
           updateKycIsUnableToFetch(true)
         } else {
@@ -98,7 +105,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
   }, [isLoading, isKycApiLoading, isFailed])
 
   useEffect(() => {
-    (async () => {
+    ;(async (): Promise<void> => {
       setLoading(true)
       const kycStatusData = await store.UserStore.getKycStatus()
       if (kycStatusData?.kycStatus) {
@@ -110,46 +117,59 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
       }
       setLoading(false)
     })()
-    return () => resetNewKycSate()
+    return (): void => resetNewKycSate()
   }, [])
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []): void => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons, disableDark: true }, { translate: false })
   }
+  useEffect(() => {
+    if (typeof reKycWorkflow != 'string') updateReKycStatus(true)
+    else updateReKycStatus()
+  }, [reKycWorkflow])
 
-  const onBackButtonPress = () => {
-    if ((isKycDone || isPending || (isRejected && !kycActiveWorkflow)) && !kycFetchingSteps.steps.length) {
+  const onBackButtonPress = (): void => {
+    if (
+      (((isKycDone && reKycStatus === '') || isPending || (isRejected && !workFlow)) && !kycFetchingSteps.steps.length) ||
+      (isOpenedFromMyInfo && reKycStatus)
+    ) {
       navigation.goBack()
     } else {
       trackEventCleverTap(TRACK_EVENTS.KYC_EXIT_INITAITED, store?.AuthStore, {
         source: store?.NavigationState.currentRouteName,
+        kyc_type: reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: reKycCount
       })
       openDialog('Exit KYC', 'Are you sure you want to exit KYC?', null, DIALOG_STATE.REQUESTED, [
         {
           actionText: 'No',
-          action: () => {
+          action: (): void => {
             trackEventCleverTap(TRACK_EVENTS.KYC_EXIT_STATUS, store?.AuthStore, {
               source: store?.NavigationState.currentRouteName,
               button: 'no',
+              kyc_type: reKycStatus ? 'rekyc' : 'new',
+              rekyc_count: reKycCount
             })
-          },
+          }
         },
         {
           actionText: 'Yes',
-          action: () => {
+          action: (): void => {
             trackEventCleverTap(TRACK_EVENTS.KYC_EXIT_STATUS, store?.AuthStore, {
               source: store?.NavigationState.currentRouteName,
               button: 'yes',
+              kyc_type: reKycStatus ? 'rekyc' : 'new',
+              rekyc_count: reKycCount
             })
             navigation.goBack()
           },
-          style: { button: styles.CancelButton, text: styles.CancelText },
-        },
+          style: { button: styles.CancelButton, text: styles.CancelText }
+        }
       ])
     }
   }
 
-  const onHardwareBackPress = () => {
+  const onHardwareBackPress = (): boolean => {
     onBackButtonPress()
     return true
   }
@@ -160,12 +180,12 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     } else {
       hardwareBackListener?.remove()
     }
-    return () => {
+    return (): void => {
       hardwareBackListener?.remove()
     }
   }, [isFocused])
 
-  const onModalHide = () => {
+  const onModalHide = (): void => {
     setVisible(false)
   }
 
@@ -174,6 +194,8 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
       onPress={() => {
         trackEventCleverTap(TRACK_EVENTS.KYC_SHIELD_CLICKED, store?.AuthStore, {
           source: store?.NavigationState.currentRouteName,
+          kyc_type: reKycStatus ? 'rekyc' : 'new',
+          rekyc_count: reKycCount
         })
         setVisible(true)
       }}
@@ -182,12 +204,15 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     </CustomTouchableOpacity>
   )
 
-  const onClickLetsBegin = () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_STARTED, store?.AuthStore)
+  const onClickLetsBegin = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_STARTED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     setIsLetsBegin(true)
   }
 
-  const getKycScreenName = () => {
+  const getKycScreenName = (): string => {
     let activeScreen = ALL_SCREEN.INSTRUCTION
     if (isLoading || !isMountedAndDataFetched) {
       activeScreen = ALL_SCREEN.MAIN_LOADING
@@ -218,8 +243,39 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     }
     return activeScreen
   }
-  const screenName = getKycScreenName()
 
+  const getReKycScreenName = (): string => {
+    let activeScreen = ALL_SCREEN.DONE
+    if (isLoading || !isMountedAndDataFetched) {
+      activeScreen = ALL_SCREEN.MAIN_LOADING
+    } else if (kycFetchingSteps.steps.length) {
+      activeScreen = ALL_SCREEN.LOADING
+    } else if ((!reKycWorkflow && typeof reKycWorkflow === 'string') || (isKycRejected && !isEnteredInRejectedFlow)) {
+      activeScreen = ALL_SCREEN.REJECTED
+    } else if (isPending) {
+      activeScreen = ALL_SCREEN.PENDING
+    } else if (isOpenedFromMyInfo) {
+      activeScreen = ALL_SCREEN.DONE
+    } else if (reKycWorkflow === KYC_WORKFLOWS.EMAIL && !isLetsBegin) {
+      activeScreen = ALL_SCREEN.INSTRUCTION
+    } else if (kycShowManualKyc) {
+      activeScreen = ALL_SCREEN.ADDRESS_OCR
+    } else if (
+      reKycWorkflow === KYC_WORKFLOWS.EMAIL ||
+      reKycWorkflow === KYC_WORKFLOWS.ADDRESS_OCR ||
+      reKycWorkflow === KYC_WORKFLOWS.DIGILOCKER_WORKFLOW
+    ) {
+      activeScreen = ALL_SCREEN.DIGILOCKER
+    } else if (reKycWorkflow === KYC_WORKFLOWS.CONSENT_REQUIRED || reKycWorkflow === KYC_WORKFLOWS.ADDITIONAL_DOC_REQUIRED) {
+      activeScreen = ALL_SCREEN.BANNED_STATE
+    } else if (reKycWorkflow === KYC_WORKFLOWS.PAN_OCR) {
+      activeScreen = ALL_SCREEN.PAN_OCR
+    } else if (reKycWorkflow === KYC_WORKFLOWS.SELFIE_CAPTURE) {
+      activeScreen = ALL_SCREEN.SELFIE_CAPTURE
+    }
+    return activeScreen
+  }
+  const screenName = reKycStatus ? getReKycScreenName() : getKycScreenName()
   const kycComponents = {
     [ALL_SCREEN.MAIN_LOADING]: <LoadProgress disableDark={true} visible={isLoading} />,
     [ALL_SCREEN.LOADING]: <KycLoading />,
@@ -232,18 +288,25 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     [ALL_SCREEN.DIGILOCKER]: (
       <DigilockerDetails
         onClickLetsBegin={() => {
-          trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_INITIATED, store?.AuthStore, {})
-          launchDigilocker()
+          trackEventCleverTap(TRACK_EVENTS.KYC_DIGILOCKER_INITIATED, store?.AuthStore, {
+            kyc_type: reKycStatus ? 'rekyc' : 'new',
+            rekyc_count: reKycCount
+          })
+          if (docDetails.address.attemptCount >= kycConfig.maxKycAttemptCount) {
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'kycAttemptExhausted' })
+          } else {
+            launchDigilocker()
+          }
         }}
         onBackButtonPress={onBackButtonPress}
       />
     ),
-    [ALL_SCREEN.BANNED_STATE]: <BannedState isHardBannedState={kycActiveWorkflow === KYC_WORKFLOWS.ADDITIONAL_DOC_REQUIRED} />,
+    [ALL_SCREEN.BANNED_STATE]: <BannedState isHardBannedState={workFlow === KYC_WORKFLOWS.ADDITIONAL_DOC_REQUIRED} reKycStatus={reKycStatus} reKycCount={reKycCount}/>,
     [ALL_SCREEN.PAN_OCR]: <PanDetails />,
     [ALL_SCREEN.SELFIE_CAPTURE]: <SelfieDetails />,
-    [ALL_SCREEN.PENDING]: <KycPending kycLastAttemptTime={kycLastAttemptTime} />,
+    [ALL_SCREEN.PENDING]: <KycPending kycLastAttemptTime={kycLastAttemptTime} />
   }
-  const renderHeader = () => {
+  const renderHeader = (): React.JSX.Element | null => {
     if (screenName === ALL_SCREEN.MAIN_LOADING) {
       return null
     } else if (screenName === ALL_SCREEN.REJECTED || screenName === ALL_SCREEN.PENDING || screenName === ALL_SCREEN.DONE) {
@@ -264,7 +327,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
         />
       )
     } else {
-      const kycTitle = kycActiveWorkflow === KYC_WORKFLOWS.EMAIL && !isLetsBegin ? '' : 'KYC'
+      const kycTitle = workFlow === KYC_WORKFLOWS.EMAIL && !isLetsBegin ? '' : 'KYC'
       const headerTitle = kycShowManualKyc && !kycFetchingSteps.steps.length ? 'Upload KYC' : kycTitle
       return (
         <ScreenHeader
@@ -281,7 +344,7 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     <View style={styles.Container}>
       {renderHeader()}
       {kycComponents[screenName]}
-      {!kycFetchingSteps.steps.length && <UnableToFetchDialog />}
+      {!kycFetchingSteps.steps.length && screenName != ALL_SCREEN.DONE && <UnableToFetchDialog />}
       <ShieldInfoDialog isVisible={isVisible} onModalHide={onModalHide} />
     </View>
   )

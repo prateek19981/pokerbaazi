@@ -9,12 +9,14 @@ import { SoftBannedState } from './soft-banned-state'
 
 interface BannedStateProps {
   isHardBannedState: boolean
+  reKycCount: number
+  reKycStatus: string
 }
 
 export const BannedState: React.FunctionComponent<BannedStateProps> = observer((props: BannedStateProps) => {
   const store = useStores()
 
-  const { isHardBannedState } = props
+  const { isHardBannedState, reKycCount, reKycStatus } = props
 
   const [isVisible, setIsVisible] = useState(false)
 
@@ -26,7 +28,10 @@ export const BannedState: React.FunctionComponent<BannedStateProps> = observer((
     trackEventCleverTap(
       isHardBannedState ? TRACK_EVENTS.KYC_UPLOAD_ALT_DOC_CLICKED : TRACK_EVENTS.KYC_GIVE_CONSENT_CLICKED,
       store?.AuthStore,
-      {},
+      {
+        kyc_type: reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: reKycCount
+      }
     )
     setIsVisible(false)
   }

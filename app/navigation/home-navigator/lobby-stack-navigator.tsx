@@ -28,7 +28,8 @@ import {
   UsernameUpdateModal,
   VideoHome,
   ReferralRewardPopupModal,
-  GoatWinnerPopupModal
+  GoatWinnerPopupModal,
+  ReKycModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -215,6 +216,7 @@ const AppModals = observer(() => {
                 <PersonalisedTargetsMilestoneAchievedModal />
                 <BirthdayModal/>
                 <MissionsDailyTaskModal />
+                <ReKycModal/>
                 <EnableNotification />
                 <Screens.HomeNavigationModal />
                 <Screens.NudgeModal />

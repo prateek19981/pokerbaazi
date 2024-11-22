@@ -42,7 +42,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
-  const { isUsernameChangeAllowed, showTournamentLeaderboard } = store.UserStore
+  const { isUsernameChangeAllowed, showTournamentLeaderboard, reKycStatus } = store.UserStore
   const { isDrawerOpen } = store.AppStateStore
   const { missionsCount, activeMissions } = store.MissionsStore
   const { isMissionAssignedInLifetime } = activeMissions || {}
@@ -114,12 +114,15 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
-            <IconAvatar
-              style={styles.AvatarImage}
-              icon={avatarImage}
-              activeAvatar={activeAvatar}
-              avatarExternalImage={avatarExternalImage}
-            />
+            <CustomView>
+              <IconAvatar
+                style={styles.AvatarImage}
+                icon={avatarImage}
+                activeAvatar={activeAvatar}
+                avatarExternalImage={avatarExternalImage}
+              />
+              {(isUsernameChangeAllowed || (reKycStatus)) && <View style={styles.UpdateUsernameNudge} />}
+            </CustomView>
             <View style={styles.UserDetails}>
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
                 {userNickname}

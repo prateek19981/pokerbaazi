@@ -477,7 +477,7 @@ export const TRACK_EVENTS = {
   KYC_EMAIL_RESEND_OTP: 'kyc_email_resend_otp',
   KYC_EMAIL_EDIT_CLICKED: 'kyc_email_edit_clicked',
   KYC_EMAIL_SUCCESS_BUTTON_CLICKED: 'kyc_email_success_button_clicked',
-  KYC_EXIT_INITAITED: 'kyc_exit_initaited ',
+  KYC_EXIT_INITAITED: 'kyc_exit_initaited',
   KYC_EXIT_STATUS: 'kyc_exit_status',
   KYC_DIGILOCKER_INITIATED: 'kyc_digilocker_initiated',
   KYC_DIGILOCKER_ERROR_BS_CLICKED: 'kyc_digilocker_error_bs_clicked',
@@ -496,6 +496,7 @@ export const TRACK_EVENTS = {
   KYC_UPLOAD_BUTTON_AGAIN_CLICKED: 'kyc_upload_button_again_clicked',
   KYC_DOWNLOAD_SAMPLE_CLICKED: 'kyc_download_sample_clicked',
   KYC_ALT_DOC_CONFIRMED_CLICKED: 'kyc_alt_doc_confirmed_clicked',
+  KYC_REKYC_UPDATE_CLICKED: 'kyc_rekyc_update_clicked',
   WITHDRAW_FTW_LINK_CLICKED: 'withdrawal_link_bank_clicked',
 
   FILTER_APPLIED: 'filter_applied',

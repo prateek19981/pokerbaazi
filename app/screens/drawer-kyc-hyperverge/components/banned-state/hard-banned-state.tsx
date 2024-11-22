@@ -10,12 +10,12 @@ import {
   CustomTouchableOpacity,
   CustomView,
   DocumentPickerResponse,
-  ImagePickerResponse,
+  ImagePickerResponse
 } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './hard-banned-state.styles'
-import { deeplinkNavigate, Device, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Linking, TouchableWithoutFeedback, View } from 'react-native'
 import { useStores } from '@models'
 import { PickDocumentDialog } from '../pick-document-dialog/pick-document-dialog'
@@ -33,44 +33,45 @@ export enum ADDITIONAL_DOCS {
 const additionalDocTypes = [
   {
     label: ADDITIONAL_DOCS.BROADBAND_POSTPAID_BILL,
-    value: 'broadband',
+    value: 'broadband'
   },
   {
     label: ADDITIONAL_DOCS.ELECTRICITY_BILL,
-    value: 'electricity_bill',
+    value: 'electricity_bill'
   },
   {
     label: ADDITIONAL_DOCS.GAS_CONNECTION_COPY,
-    value: 'gas_connection',
+    value: 'gas_connection'
   },
   {
     label: ADDITIONAL_DOCS.NOTARIZED_AFFIDAVIT,
-    value: 'affidavit',
+    value: 'affidavit'
   },
   {
     label: ADDITIONAL_DOCS.WATER_BILL,
-    value: 'water_bill',
+    value: 'water_bill'
   },
   {
     label: ADDITIONAL_DOCS.NOTARIZED_AFFIDAVIT_RENT,
-    value: 'affidavit_rent_agreement',
-  },
+    value: 'affidavit_rent_agreement'
+  }
 ]
 
 const DISABLE_SELECT_OPTIONS = true
-interface BannedStateProps {}
 
 const maxFileSize = 10
 const screenId = 'banned-state'
 
 const sampleAffidavitUrl = `${config.STATIC_ASSETS_BASE_URL}/assets/kyc/sample-affidavit.docx`
 
-export const HardBannedState: React.FunctionComponent<BannedStateProps> = observer(() => {
+export const HardBannedState: React.FC = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const { processHardBannedStateDetails, kycActiveWorkflow } = store.UserStore
+  const { processHardBannedStateDetails, kycActiveWorkflow, reKycStatus, reKycWorkflow, reKycCount } = store.UserStore
   const { userId } = store.AuthStore
+
+  const workFlow = reKycStatus ? reKycWorkflow : kycActiveWorkflow
 
   const DEFAULT_OPTION = { label: 'Select the Document', value: 'default' }
   const items = additionalDocTypes
@@ -86,53 +87,59 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
   const [isPickDocumentVisible, setIsPickDocumentVisible] = useState(false)
   const [isLoading, setLoading] = useState(false)
 
-  const resetState = () => {
+  const resetState = (): void => {
     setPickedFile(null)
     setFileError('')
   }
 
   const onValueChange = useCallback((index) => {
-    const itemObj: any = items?.[index] || {}
+    const itemObj = items?.[index] || {}
     setSelectedOption(itemObj)
     resetState()
     trackEventCleverTap(TRACK_EVENTS.KYC_DOCUMENT_SELECTED_NEW, store?.AuthStore, {
       document_type: itemObj.label,
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
     })
   }, [])
 
   const isDefaultSelected = selectedOption.label === DEFAULT_OPTION.label
 
-  const downloadSample = async () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_DOWNLOAD_SAMPLE_CLICKED, store?.AuthStore, {})
+  const downloadSample = async (): Promise<void> => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_DOWNLOAD_SAMPLE_CLICKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     const supported = await Linking.canOpenURL(sampleAffidavitUrl)
     if (supported) {
       deeplinkNavigate({
         redirectionType: REDIRECTION_TYPE.WEBLINK,
-        redirectionParams: { redirectionUrl: sampleAffidavitUrl, browserRedirection: 'external' },
+        redirectionParams: { redirectionUrl: sampleAffidavitUrl, browserRedirection: 'external' }
       })
     }
   }
 
-  const getFileType = (pickedFile: DocumentPickerResponse) => {
-    return (pickedFile.type ? pickedFile.type.split('/').pop() : pickedFile.name.split('.').pop()).toLowerCase()
-  }
+  const getFileType = (file: DocumentPickerResponse): string => (file.type ? file.type.split('/').pop() : file.name.split('.').pop()).toLowerCase()
 
-  const pickFileHandler = (pickedFile) => {
+  const pickFileHandler = (file): void => {
     setFileError('')
     setIsPickDocumentVisible(false)
-    const fileSize = (pickedFile.size * 0.000001).toFixed(2)
-    setPickedFile(pickedFile)
+    const fileSize = (file.size * 0.000001).toFixed(2)
+    setPickedFile(file)
     const permittedTypes = ['jpg', 'jpeg', 'png', 'heic', 'pdf']
-    const fileType = getFileType(pickedFile)
+    const fileType = getFileType(file)
     if (Number(fileSize) > maxFileSize) {
       setFileError(`File size is greater than ${maxFileSize} MB`)
     } else if (!permittedTypes.includes(fileType)) {
-      setFileError(`File type is not supported`)
+      setFileError('File type is not supported')
     }
   }
 
-  const imageHandler = (response: ImagePickerResponse) => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_UPLOAD_BUTTON_CLICKED, store?.AuthStore, {})
+  const imageHandler = (response: ImagePickerResponse): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_UPLOAD_BUTTON_CLICKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     if (!response.didCancel && response.assets?.length) {
       const imageData = response.assets[0]
       const imageResponse = { ...imageData, size: imageData.fileSize, name: imageData.fileName }
@@ -140,16 +147,22 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
     }
   }
 
-  const fileHandler = (response: [DocumentPickerResponse]) => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_UPLOAD_BUTTON_CLICKED, store?.AuthStore, {})
+  const fileHandler = (response: [DocumentPickerResponse]): void => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_UPLOAD_BUTTON_CLICKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     if (response.length) {
-      const pickedFile = response[0]
-      pickFileHandler(pickedFile)
+      const file = response[0]
+      pickFileHandler(file)
     }
   }
 
-  const onSubmitHandler = async () => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_DOC_CONFIRMED_CLICKED, store?.AuthStore, {})
+  const onSubmitHandler = async (): Promise<void> => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_ALT_DOC_CONFIRMED_CLICKED, store?.AuthStore, {
+      kyc_type: reKycStatus ? 'rekyc' : 'new',
+      rekyc_count: reKycCount
+    })
     setLoading(true)
     const fileType = getFileType(pickedFile)
     const docType = selectedOption.value
@@ -157,7 +170,7 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
     const payload = {
       urlPayload: { front_file_name: fileName },
       frontImagePayload: { uri: pickedFile.uri },
-      verifyPayload: { support_doc_type: selectedOption.value, workflow: kycActiveWorkflow },
+      verifyPayload: { support_doc_type: selectedOption.value, workflow: workFlow }
     }
     const status = await processHardBannedStateDetails(screenId, payload)
     if (status) {
@@ -167,11 +180,19 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
   }
   const disableSubmitButton = isDefaultSelected || !pickedFile || !!fileError
 
-  const handleSelectOpen = () => setShowSelectList(true)
+  const handleSelectOpen = (): void => setShowSelectList(true)
 
-  const openDocPicker = () => setIsPickDocumentVisible(true)
+  const openDocPicker = (type: string): void => {
+    if (type) {
+      trackEventCleverTap(TRACK_EVENTS.KYC_UPLOAD_BUTTON_AGAIN_CLICKED, store?.AuthStore, {
+        kyc_type: reKycStatus ? 'rekyc' : 'new',
+        rekyc_count: reKycCount
+      })
+    }
+    setIsPickDocumentVisible(true)
+  }
 
-  const onPickerValueChange = (value, itemIndex) => {
+  const onPickerValueChange = (value, itemIndex): void => {
     if (showSelectList) {
       onValueChange(itemIndex)
       setSelectedIndexPicker(itemIndex)
@@ -181,9 +202,9 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
   return (
     <>
       <CustomView style={styles.BannedState}>
-        <CustomText style={styles.BannedStateTitle}>{`Upload Additional Document`}</CustomText>
+        <CustomText style={styles.BannedStateTitle}>{'Upload Additional Document'}</CustomText>
         <CustomText style={styles.BannedStateSubtitle}>
-          {`The submitted document(s) have details belonging to a restricted state. To proceed further, you must provide additional documents.`}
+          {'The submitted document(s) have details belonging to a restricted state. To proceed further, you must provide additional documents.'}
         </CustomText>
 
         <TouchableWithoutFeedback onPress={handleSelectOpen}>
@@ -197,21 +218,23 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
 
         {!isDefaultSelected && (
           <>
-            {pickedFile ? (
-              <CustomView style={[styles.UploadStyle, styles.PickedFileStyle]}>
-                <CustomText numberOfLines={1} style={styles.UploadFileText} ellipsizeMode="middle">
-                  {pickedFile.name}
-                </CustomText>
-                <CustomTouchableOpacity onPress={openDocPicker}>
-                  <CustomText style={styles.UploadAgainText}>Upload again</CustomText>
+            {pickedFile
+              ? (
+                <CustomView style={[styles.UploadStyle, styles.PickedFileStyle]}>
+                  <CustomText numberOfLines={1} style={styles.UploadFileText} ellipsizeMode="middle">
+                    {pickedFile.name}
+                  </CustomText>
+                  <CustomTouchableOpacity onPress={() => {openDocPicker('again')}}>
+                    <CustomText style={styles.UploadAgainText}>Upload again</CustomText>
+                  </CustomTouchableOpacity>
+                </CustomView>
+              )
+              : (
+                <CustomTouchableOpacity style={styles.UploadStyle} onPress={() => {openDocPicker('first')}}>
+                  <CustomImage source={getImage('image_kyc_upload_icon')} style={styles.UploadIcon} />
+                  <CustomText style={styles.UploadText}>Upload</CustomText>
                 </CustomTouchableOpacity>
-              </CustomView>
-            ) : (
-              <CustomTouchableOpacity style={styles.UploadStyle} onPress={openDocPicker}>
-                <CustomImage source={getImage('image_kyc_upload_icon')} style={styles.UploadIcon} />
-                <CustomText style={styles.UploadText}>Upload</CustomText>
-              </CustomTouchableOpacity>
-            )}
+              )}
 
             {fileError && <CustomText style={styles.ErrorText}>{fileError}</CustomText>}
 
@@ -253,7 +276,7 @@ export const HardBannedState: React.FunctionComponent<BannedStateProps> = observ
         items={items}
         done={'Done'}
         pickerStyles={styles.pickerStyles}
-        prompt={`Select Additional Document`}
+        prompt={'Select Additional Document'}
         isVisible={DISABLE_SELECT_OPTIONS ? false : showSelectList}
         selectedValue={selectedOption?.value}
         onValueChange={onPickerValueChange}
