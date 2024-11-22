@@ -5,8 +5,8 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { BADGE_HEIGHT, PLAYER_WIDTH } from '../block-player/block-player.styles'
 import { TOP_UP_MARGIN, TOP_UP_SIZE } from '../../components/table-top-up-button/table-top-up-button.styles'
 
-const EXTRA_TIME_ICON_SIZE = 26 * Device.tableScale
-const EXTRA_TIME_ICON_MARGIN = TOP_UP_MARGIN + TOP_UP_SIZE + (8 * Device.tableScale)
+const EXTRA_TIME_ICON_SIZE = 28 * Device.tableScale
+const EXTRA_TIME_ICON_MARGIN = TOP_UP_MARGIN + TOP_UP_SIZE + (6 * Device.tableScale)
 const TURN_EXTRA_TIME_WIDTH = 52 * Device.tableScale
 const TURN_EXTRA_TIME_HEIGHT = 28 * Device.tableScale
 
@@ -14,19 +14,20 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    bottom: 2,
-    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) - (PLAYER_WIDTH / 2) - EXTRA_TIME_ICON_SIZE - EXTRA_TIME_ICON_MARGIN,
+    bottom: 1.5 * Device.tableScale,
+    height: BADGE_HEIGHT,
+    left: -Device.tableShiftHorizontal + Device.screenWidth / 2 - PLAYER_WIDTH / 2 - EXTRA_TIME_ICON_SIZE - EXTRA_TIME_ICON_MARGIN,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
+    zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER
   } as ViewStyle,
 
   TooltipContainer: {
     zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
     elevation: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
     position: 'absolute',
-    bottom: 60 * Device.tableScale,
-    left: 15 * Device.tableScale,
+    bottom: 72 * Device.tableScale,
+    left: -Device.tableShiftHorizontal + Device.screenWidth / 2 - PLAYER_WIDTH / 2 - (3.75 * EXTRA_TIME_ICON_SIZE) - EXTRA_TIME_ICON_MARGIN
   } as ViewStyle,
 
   Tooltip: {
@@ -34,13 +35,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black181,
     maxWidth: 150 * Device.tableScale,
     padding: 4 * Device.tableScale,
-    borderRadius: 6
+    borderRadius: 6 * Device.tableScale
   } as ViewStyle,
 
   TooltipText: {
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10 * Device.tableScale
   } as TextStyle,
 
   TooltipTail: {
@@ -54,16 +55,16 @@ export const styles = StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderTopColor: colors.palette.black181,
-    marginLeft: 80 * Device.tableScale,
+    marginLeft: 80 * Device.tableScale
   } as ViewStyle,
 
   PreflopExtraTimeContainer: {
     position: 'absolute',
-    bottom: 5 + EXTRA_TIME_ICON_SIZE,
-    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) - (PLAYER_WIDTH / 2) - 1.5 * EXTRA_TIME_ICON_SIZE - EXTRA_TIME_ICON_MARGIN,
+    bottom: (12 * Device.tableScale) + EXTRA_TIME_ICON_SIZE,
+    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) - (PLAYER_WIDTH / 2) - (1.5 * EXTRA_TIME_ICON_SIZE) - EXTRA_TIME_ICON_MARGIN,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
+    zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER
   } as ViewStyle,
 
   PreflopExtraTime: {
@@ -71,7 +72,7 @@ export const styles = StyleSheet.create({
     height: TURN_EXTRA_TIME_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 12 * Device.tableScale,
+    marginTop: 12 * Device.tableScale
   } as ImageStyle,
 
   PreflopExtraTimeText: {
@@ -83,25 +84,22 @@ export const styles = StyleSheet.create({
     textAlignVertical: 'center'
   } as TextStyle,
 
-  PreflopExtraTimePressedText: {
-    bottom: 1.5 * Device.tableScale,
-  } as TextStyle,
-
-  Icon: {
+  ClockIcon: {
     height: EXTRA_TIME_ICON_SIZE,
     width: EXTRA_TIME_ICON_SIZE,
     alignItems: 'center',
     justifyContent: 'center'
   } as ImageStyle,
 
-  Text: {
+  ClockText: {
     top: 2 * Device.tableScale,
     padding: 0,
     color: colors.palette.black,
     includeFontPadding: false,
+    fontFamily: fonts.semibold,
     fontSize: 10 * Device.tableScale,
     textAlign: 'center',
     textAlignVertical: 'center'
-  } as TextStyle,
+  } as TextStyle
 
 })

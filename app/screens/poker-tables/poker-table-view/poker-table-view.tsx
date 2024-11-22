@@ -524,7 +524,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
-        <TableTopUpButton ref={customTableTopUpRef} sharedComponents={sharedComponents} table={table} />
+        <TableTopUpButton ref={customTableTopUpRef} sharedComponents={sharedComponents} />
         {table?.isTableAllInFold ? <TableRemoveChipsButton table={table} /> : null}
         <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals} />
       </CustomPressable>

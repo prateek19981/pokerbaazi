@@ -1,28 +1,29 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { BADGE_HEIGHT, PLAYER_WIDTH } from '../../blocks/block-player/block-player.styles'
 import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { BADGE_HEIGHT, PLAYER_WIDTH } from '../../blocks/block-player/block-player.styles'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const TOP_UP_SIZE = 26 * Device.tableScale
 export const TOP_UP_MARGIN = 6 * Device.tableScale
 
 export const styles = StyleSheet.create({
-
   TableTopUpButton: {
     position: 'absolute',
-    bottom: 1,
+    bottom: 0,
     height: BADGE_HEIGHT,
-    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) - (PLAYER_WIDTH / 2) - TOP_UP_SIZE - TOP_UP_MARGIN,
+    left: -Device.tableShiftHorizontal + Device.screenWidth / 2 - PLAYER_WIDTH / 2 - TOP_UP_SIZE - TOP_UP_MARGIN,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: Z_INDEX_BLOCKS.TOP_UP,
+    zIndex: Z_INDEX_BLOCKS.TOP_UP
   } as ViewStyle,
 
   TopUpIcon: {
     height: TOP_UP_SIZE,
     width: TOP_UP_SIZE,
-    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row'
   } as ImageStyle,
 
   TopUpLottie: {
@@ -42,15 +43,16 @@ export const styles = StyleSheet.create({
   },
 
   TopUpArrow: {
-    position: 'relative',
-    bottom: -16,
-    left: -7
+    position: 'absolute',
+    bottom: 0,
+    right: -2 * Device.tableScale,
+    transform: [{ translateY: 0 }]
   },
 
   PlusIcon: {
-    position: 'relative',
-    bottom: -13,
-    left: -10,
+    position: 'absolute',
+    bottom: -2 * Device.tableScale,
+    right: -3 * Device.tableScale
   },
 
   TooltipContainer: {
@@ -58,7 +60,7 @@ export const styles = StyleSheet.create({
     elevation: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
     position: 'absolute',
     bottom: 40 * Device.tableScale,
-    left: 15 * Device.tableScale,
+    left: 15 * Device.tableScale
   } as ViewStyle,
 
   Tooltip: {
@@ -72,7 +74,7 @@ export const styles = StyleSheet.create({
   TooltipText: {
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10 * Device.tableScale
   } as TextStyle,
 
   TooltipTail: {
@@ -86,7 +88,6 @@ export const styles = StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderTopColor: colors.palette.black181,
-    marginLeft: 110 * Device.tableScale,
-  } as ViewStyle,
-
+    marginLeft: 110 * Device.tableScale
+  } as ViewStyle
 })

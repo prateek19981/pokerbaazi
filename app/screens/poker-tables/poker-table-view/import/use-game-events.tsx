@@ -5,7 +5,7 @@ import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getG
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { config } from '@config'
-import { ErrorHandler, GamePots, GameState, IEquites, INGEGameConfig, Logger, RoundName } from '@services'
+import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, INGEGameConfig, Logger, RoundName } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
@@ -627,8 +627,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         ReanimatedUtils.garbageCollection(true)
 
-        !gameState?.isZoomGame && blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
-        !gameState?.isZoomGame && blocks.timeExtra?.current?.hidePreflopTimer(false)?.catch(onCatch)
+        if (!gameState?.isZoomGame) {
+          blocks.timeExtra?.current?.hideExtraTimeClock()
+        }
+
+        blocks.timeExtra?.current?.hidePreflopTimer()
+        blocks.timeExtra?.current?.setFlopState(FLOP_STATE.PRE_FLOP)
 
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
@@ -659,8 +663,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           modals.reJoin?.current?.hide()
           store.BuyinModalStore.setBuyInModalData(null)
           modals.findingOpponents?.current?.hide()
-          blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
-          blocks.timeExtra?.current?.hidePreflopTimer(false)?.catch(onCatch)
+          blocks.timeExtra?.current?.hideExtraTimeClock()
+          blocks.timeExtra?.current?.hidePreflopTimer()
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
         }
 
@@ -683,25 +687,28 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           const seatId = params.spinnerInfo.turnSeatId
           const timerTime = params.spinnerInfo.timerTime * 1000
 
-          if (selfTimer && params.spinnerInfo.preflopExtraTime && gameState.flopState === 'preFlop')
+          if (selfTimer && params.spinnerInfo.preflopExtraTime && gameState.flopState === FLOP_STATE.PRE_FLOP)
             blocks.timeExtra?.current?.setPreflopTimer(params.spinnerInfo.preflopExtraTime)
 
-          const callback = selfTimer
-            ? (currentTime: number) => {
-              if (currentTime === 5) {
-                play('timeEnding', true).then(() => {})
-              }
-              sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
-              if (params.isExtraTimer) {
-                blocks.timeExtra?.current?.hidePreflopTimer(true)
-                const extraTime = params.spinnerInfo.availableExtraTime - params.spinnerInfo.timerTime + currentTime
-                blocks.timeExtra?.current?.tick(extraTime, currentTime)
-              }
+          const selfTimerCallback = (currentTime: number): void => {
+            if (currentTime === 5) {
+              play('timeEnding', true)
             }
-            : undefined
+            sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
+            if (params.isExtraTimer) {
+              blocks.timeExtra?.current?.hidePreflopTimer()
+              const extraTime = params.spinnerInfo.availableExtraTime - params.spinnerInfo.timerTime + currentTime
+              blocks.timeExtra?.current?.tick(extraTime, currentTime, shouldAnimate)
+            }
+          }
 
-          const isPreflopExtraTimer = gameState.flopState === 'preFlop' && params.spinnerInfo.timerName === 'extraTime' && params.spinnerInfo.timerTime
-          if (gameState.flopState !== 'preFlop') blocks.timeExtra?.current?.hidePreflopTimer(true)
+          const callback = selfTimer ? selfTimerCallback : undefined
+
+          if (gameState.flopState !== FLOP_STATE.PRE_FLOP) {
+            blocks.timeExtra?.current?.hidePreflopTimer()
+          }
+
+          const isPreflopExtraTimer = gameState.flopState === FLOP_STATE.PRE_FLOP && params.spinnerInfo.timerName === 'extraTime' && params.spinnerInfo.timerTime
           blocks.timing?.current?.show(seatId, timerTime, callback, isPreflopExtraTimer)
         } catch (err) {
           onCatch(err)
@@ -933,21 +940,27 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         })
       } else if (event === 'table-player-clean') {
         statusClean(true, false)
+      } else if (event === 'table-update-flop-state') {
+        if (params?.flopState) {
+          blocks.timeExtra?.current?.setFlopState(params.flopState)
+        }
       } else if (event === 'table-player-extra-timer-show') {
         if (!table.isTutorial) {
-          blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)?.catch(onCatch)
+          blocks.timeExtra?.current?.showExtraTimeClock(params.availableExtraTime)
           if (params.preflopExtraTime) {
-            blocks.timeExtra?.current?.setPreflopTimer(params.preflopExtraTime)?.catch(onCatch)
+            blocks.timeExtra?.current?.setPreflopTimer(params.preflopExtraTime)
           } else {
-            blocks.timeExtra?.current?.hidePreflopTimer(false)
+            blocks.timeExtra?.current?.hidePreflopTimer()
           }
         }
       } else if (event === 'table-preflop-extra-timer-show') {
-        if (gameState.flopState === 'preFlop' && store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerEnabled) blocks.timeExtra?.current?.showPreflopTimer(true, params.preflopExtraTimeEnabled)
+        if (store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerEnabled) {
+          blocks.timeExtra?.current?.showPreflopTimer(params.preflopExtraTimeEnabled)
+        }
       } else if (event === 'table-preflop-extra-timer-hide') {
-        blocks.timeExtra?.current?.hidePreflopTimer(true)
+        blocks.timeExtra?.current?.hidePreflopTimer()
       } else if (event === 'table-player-extra-timer-hide') {
-        blocks.timeExtra?.current?.hide(shouldAnimate)?.catch(onCatch)
+        blocks.timeExtra?.current?.hideExtraTimeClock()
       } else if (event === 'table-player-update-balance') {
         const userChips = params.betChipsInfo.map(betChipUser => {
           const userCurrentBalance = gameState?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
@@ -1415,7 +1428,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-player-action-hide') {
         modals.playerAction?.current?.hide()
         modals.raiseAction?.current?.hide()
-        blocks.timeExtra?.current?.hidePreflopTimer(true)
+        blocks.timeExtra?.current?.hidePreflopTimer()
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)?.stake || 0
         if (!gameState?.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
