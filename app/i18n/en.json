@@ -355,7 +355,9 @@
     "noClaimedDetails": "Your completed missions and rewards will be shown here.",
     "noClaimedTitle": "No Claims Yet!",
     "noTicketsFound": "No Tickets Found",
-    "noExpiredTargetsFound": "No Expired Missions Found"
+    "noExpiredTargetsFound": "No Expired Missions Found",
+    "noSkillScoreAvailableTitle": "No player found",
+    "noSkillScoreAvailableDetails": "Please check the username or try searching with another"
   },
 
   "tableTourneyMessages": {

@@ -58,7 +58,10 @@ export const MyCareerModel = types
   .volatile(() => ({
     winnersData: {},
     ofpUserStats: {},
-    pokerUserStats: {}
+    pokerUserStats: {},
+    skillScoreSearchUsers: [] as Array<ObjectType>,
+    offset: 0,
+    skillScoreSearchUsersTotalCount: 0
   }))
   .props({
     showGameTournamentCareerTip: types.optional(types.boolean, true)
@@ -263,5 +266,40 @@ export const MyCareerModel = types
         Logger.error(`Error in getCareerStats error - ${error}`, error)
       }
       return undefined
-    })
+    }),
+
+    getSkillScoreSearchDetails: flow(function *(offset = 0, searchVal = '') {
+      try {
+        if (offset) {
+          self.offset = self.offset + offset
+        } else {
+          self.offset = offset
+        }
+        const payload = { offset: self.offset, limit: 20, query: searchVal }
+        let result: { msg: { skillScoreSearchedDetails: { skillScoreSearchedResult: []; totalCount: 0 } } }
+
+        if (searchVal.length === 0 || searchVal.length >= 3) {
+          result = yield Api.getSkillScoreSearchDetails(payload)
+        } else {
+          result = { msg: { skillScoreSearchedDetails: { skillScoreSearchedResult: [], totalCount: 0 } } }
+        }
+        const { skillScoreSearchedResult = [], totalCount = 0 } = result?.msg?.skillScoreSearchedDetails || {}
+        self.skillScoreSearchUsersTotalCount = totalCount as number
+        if (self.offset === 0) {
+          self.skillScoreSearchUsers = skillScoreSearchedResult as Array<ObjectType>
+        } else {
+          self.skillScoreSearchUsers.push(...skillScoreSearchedResult)
+        }
+      } catch (error) {
+        self.skillScoreSearchUsersTotalCount = 0
+        Logger.error(`Error in getSkillScoreSearchDetails error - ${error}`, error)
+        self.rootStore.onApiError({})
+      }
+    }),
+
+    clearSkillSearch: (): void => {
+      self.skillScoreSearchUsers = []
+      self.skillScoreSearchUsersTotalCount = 0
+      self.offset = 0
+    }
   }))

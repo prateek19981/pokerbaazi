@@ -408,6 +408,7 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
                 selfCareerData={selfCareerData}
                 isForceDark={isForceDark}
                 isTutorialShown={isTutorialShown}
+                isCapturingViewShot={isCapturingViewShot}
               />
             </CustomShadowedView>
             <View style={styles.FooterContainer}>

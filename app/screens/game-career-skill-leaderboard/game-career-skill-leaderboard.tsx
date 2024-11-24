@@ -6,12 +6,13 @@ import {
   ScreenHeader,
   SkillLeaderboard
 } from '@components'
+import { SVGS } from '@assets'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { FC, JSX, useRef, useState } from 'react'
+import React, { FC, JSX, ReactElement, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { MSITE_PAGES } from '../m-site/m-site-pages'
 import { styles } from './game-career-skill-leaderboard.styles'
@@ -61,9 +62,18 @@ const HeaderRightComponent: FC = () => {
       )
       : null
 
+  const onSearchClick = (): void => {
+    navigation.navigate('GameCareerPlayerRank', { navigationFrom: 'skill-score-search' })
+  }
+
+  const SearchComponent = (): ReactElement => <CustomTouchableOpacity testID = {'skill-score-search-icon'} onPress={onSearchClick}>
+    <SVGS.FilterSearchIcon height={24} width={24} fill={colors.palette.white} />
+  </CustomTouchableOpacity>
+
   return (
     <>
-      <CustomTouchableOpacity onPress={showToolTip}>
+      <CustomTouchableOpacity onPress={showToolTip} style={styles.HeaderRightComponentContainer}>
+        <SearchComponent/>
         <IconHeader icon="header-question" color={colors.palette.white} size={24} style={styles.IconQuestion} />
       </CustomTouchableOpacity>
       <DescriptionModal />

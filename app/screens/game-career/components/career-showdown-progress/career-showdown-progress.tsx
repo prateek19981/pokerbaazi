@@ -41,15 +41,15 @@ const CareerShowdownProgressComponent = (props: ICareerShowdownProgressProps) =>
   return (
     <View style={styles.ProgressBarContainer}>
       <View style={styles.ShowDownProgressContainer}>
-        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => onPress(StatKeysType.WSD)}>
-          <CustomFastText style={[styles.LabelText, { color: progressColorWsd }]}>{wsdLabel}</CustomFastText>
-          <CustomFastText style={[styles.ValueText, { color: progressColorWsd }]}>{`${wsd}%`}</CustomFastText>
-          <Icon name={'info-icon-big'} color={progressColorWsd} size={14} />
-        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => onPress(StatKeysType.WTSD)}>
-          <Icon name={'info-icon-big'} color={progressColorWtsd} size={14} />
-          <CustomFastText style={[styles.ValueText, { color: progressColorWtsd }]}>{`${wtsd}%`}</CustomFastText>
           <CustomFastText style={[styles.LabelText, { color: progressColorWtsd }]}>{wtsdLabel}</CustomFastText>
+          <CustomFastText style={[styles.ValueText, { color: progressColorWtsd }]}>{`${wtsd}%`}</CustomFastText>
+          <Icon name={'info-icon-big'} color={progressColorWtsd} size={14} />
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => onPress(StatKeysType.WSD)}>
+          <Icon name={'info-icon-big'} color={progressColorWsd} size={14} />
+          <CustomFastText style={[styles.ValueText, { color: progressColorWsd }]}>{`${wsd}%`}</CustomFastText>
+          <CustomFastText style={[styles.LabelText, { color: progressColorWsd }]}>{wsdLabel}</CustomFastText>
         </CustomTouchableOpacity>
       </View>
       <View>

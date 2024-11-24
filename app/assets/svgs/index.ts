@@ -184,6 +184,10 @@ import RightIcon from './right-icon.svg'
 import PokerBreakSmall from './poker-break-small.svg'
 import AccountBreak from './account-break.svg'
 import AccountBlockSmall from './acc-block.svg'
+import PlayerCareerRank1 from './player-career-rank-1.svg'
+import PlayerCareerRank2 from './player-career-rank-2.svg'
+import PlayerCareerRank3 from './player-career-rank-3.svg'
+import FilterSearchIcon from './lobby-filter-search-icon.svg'
 
 export const SVGS = {
   AMEX,
@@ -361,5 +365,9 @@ export const SVGS = {
   RightIcon,
   PokerBreakSmall,
   AccountBreak,
-  AccountBlockSmall
+  AccountBlockSmall,
+  PlayerCareerRank1,
+  PlayerCareerRank2,
+  PlayerCareerRank3,
+  FilterSearchIcon
 }

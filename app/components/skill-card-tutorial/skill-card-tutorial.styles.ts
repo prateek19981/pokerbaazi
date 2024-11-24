@@ -42,11 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     flexDirection: 'row',
     top: CONTAINER_PADDING_TOP - 42,
-    left: 0,
-    right: 0,
-    alignSelf: 'center',
-    justifyContent: 'center',
-    alignItems: 'center'
+    left: 32 + 32 // Card padding + container padding
   } as ViewStyle,
 
   TapFlipContainer: {
@@ -59,13 +55,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CloseButton: {
-    marginLeft: 16,
     alignItems: 'center',
     justifyContent: 'center',
     height: 36,
     width: 36,
     borderRadius: 100,
-    backgroundColor: isDark ? colors.palette.white03 : colors.palette.blackT30
+    backgroundColor: isDark ? colors.palette.white03 : colors.palette.blackT30,
+    left: 45
   } as ViewStyle,
 
   TapFlipText: {

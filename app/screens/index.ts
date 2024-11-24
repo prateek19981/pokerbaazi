@@ -116,6 +116,7 @@ export * from './refer-a-friend'
 export * from './raf-with-referral'
 export * from './raf-without-referral'
 export * from './raf-referred-by'
+export * from './game-career/components/game-career-player-rank/game-career-player-rank'
 
 export const AllScreens = [
   // App Launch Screens
@@ -158,6 +159,7 @@ export const AllScreens = [
   'MoneyMaker',
   'GameCareer',
   'GameCareerSkillLeaderboard',
+  'GameCareerPlayerRank',
   'LobbyWinners',
 
   // Poker TV
@@ -266,6 +268,8 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./money-maker/money-maker').MoneyMaker
     case 'GameCareer':
       return require('./game-career/game-career').GameCareer
+    case 'GameCareerPlayerRank':
+      return require('./game-career/components/game-career-player-rank/game-career-player-rank').GameCareerPlayerRank
     case 'GameCareerSkillLeaderboard':
       return require('./game-career-skill-leaderboard/game-career-skill-leaderboard').GameCareerSkillLeaderboard
     case 'LobbyWinners':

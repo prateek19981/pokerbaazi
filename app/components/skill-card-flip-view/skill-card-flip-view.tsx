@@ -57,6 +57,7 @@ interface IStatsItemsProps {
   animatedStyle: AnimatedStyle
   flipRef?: RefObject<number>
   flipContainer?: () => void
+  isCapturingViewShot?: boolean
 }
 
 const StatsItems: FC<IStatsItemsProps> = (props) => {
@@ -163,7 +164,7 @@ const StatsItems: FC<IStatsItemsProps> = (props) => {
 }
 
 const StatsReverseItems: FC<IStatsItemsProps> = (props) => {
-  const { isSelf, careerData, selfCareerData, isForceDark, animatedStyle, flipRef, flipContainer } = props
+  const { isSelf, careerData, selfCareerData, isForceDark, animatedStyle, flipRef, flipContainer, isCapturingViewShot } = props
 
   const { colors, isDark: isThemeDark } = useTheme()
   const isDark = isForceDark ? true : isThemeDark
@@ -214,12 +215,16 @@ const StatsReverseItems: FC<IStatsItemsProps> = (props) => {
               }}
             >
               <CustomFastText style={styles.VersusStatsLabel}>{statsItem.title}</CustomFastText>
-              <Icon
-                name={'info-icon-cashier'}
-                color={isDark ? defaultColors.palette.grayBE : defaultColors.palette.black80}
-                size={11}
-                style={styles.InfoIconReverseLabel}
-              />
+              {
+                !isCapturingViewShot
+                  ? <Icon
+                    name={'info-icon-cashier'}
+                    color={isDark ? defaultColors.palette.grayBE : defaultColors.palette.black80}
+                    size={11}
+                    style={styles.InfoIconReverseLabel}
+                  />
+                  : null
+              }
             </CustomTouchableOpacity>
 
             <View style={styles.VersusValueSelfContainer}>
@@ -268,10 +273,11 @@ interface ISkillCardFlipViewProps {
   isForceDark?: boolean
   supportsFlip?: boolean
   isTutorialShown?: boolean
+  isCapturingViewShot?: boolean
 }
 
 export const SkillCardFlipView = forwardRef((props: ISkillCardFlipViewProps, ref: Ref<ISkillCardFlipViewRef>) => {
-  const { isSelf, careerData, selfCareerData, isForceDark = false, supportsFlip = true, isTutorialShown = false } = props
+  const { isSelf, careerData, selfCareerData, isForceDark = false, supportsFlip = true, isTutorialShown = false, isCapturingViewShot } = props
 
   const { colors, isDark: isThemeDark } = useTheme()
   const isDark = isForceDark ? true : isThemeDark
@@ -354,6 +360,7 @@ export const SkillCardFlipView = forwardRef((props: ISkillCardFlipViewProps, ref
         animatedStyle={reverseItemsStyle}
         flipRef={flipRef}
         flipContainer={flipContainer}
+        isCapturingViewShot={isCapturingViewShot}
       />
     </FlipView>
   )

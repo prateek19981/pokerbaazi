@@ -131,7 +131,8 @@ const GAME_CAREER_EVENTS = {
   SKILL_SCORE_FLIP_CLICKED: 'skill_score_flip_clicked',
   SKILL_SCORE_COMPARISON_CLICKED: 'skill_score_comparison_clicked',
   SKILL_SCORE_BOARD_CLICKED: 'skill_score_board_clicked',
-  SKILL_SCORE_INFO_CLICKED: 'skill_score_info_button_clicked'
+  SKILL_SCORE_INFO_CLICKED: 'skill_score_info_button_clicked',
+  SKILL_SCORE_SEARCH: 'skill_score_search'
 }
 
 const RESPONSIBLE_GAMING_EVENTS = {

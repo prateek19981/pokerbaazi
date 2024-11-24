@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
@@ -23,6 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     SkillScoreTextContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
       padding: 4
     } as TextStyle,
 
@@ -36,5 +38,21 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 16,
       fontFamily: fonts.bold,
       color: colors.palette.whiteFF
+    } as TextStyle,
+    InfoIcon: {
+      marginLeft: 4
+    } as ImageStyle,
+    InfoView: {
+      backgroundColor: colors.palette.white,
+      paddingHorizontal: 0,
+      paddingVertical: 5,
+      width: 179,
+      height: 'auto'
+    } as ViewStyle,
+    InfoText: {
+      color: colors.palette.black,
+      fontSize: 12,
+      fontFamily: 'medium',
+      margin: 8
     } as TextStyle
   })

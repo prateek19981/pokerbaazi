@@ -7,9 +7,11 @@ import { Device } from '@utils'
 
 import { AnimatedNumber } from '../animated-number'
 import { CustomLinearGradient } from '../custom-linear-gradient'
-import { CustomFastText } from '../custom-native-components'
+import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 
 import { makeStyles } from './skill-score.styles'
+import { Tooltip } from '../../components/tooltip'
+import { Icon } from '@components'
 
 const NumberHeightAdd = Device.isIOS ? 4 : 8
 
@@ -38,7 +40,8 @@ export const SkillScore: FC<ISkillScore> = (props) => {
     duration = 500
   } = props
   const isSkillScoreLoading = isLoading || skillScore < 0
-  const skillScoreChars = (isSkillScoreLoading ? '---' : String(skillScore || 0).padStart(3, '0')).split('')
+  const displayText = skillScore === 0 ? 'NA' : (isSkillScoreLoading ? '---' : String(skillScore || 0).padStart(3, '0'))
+  const skillScoreChars = displayText.split('')
   let numberHeight: number = (styles?.SkillScoreText?.fontSize || 16) + NumberHeightAdd
   if (textStyle?.fontSize) {
     numberHeight = textStyle.fontSize + NumberHeightAdd
@@ -55,29 +58,50 @@ export const SkillScore: FC<ISkillScore> = (props) => {
       useAngle={true}
       angle={180}
     >
-      {skillScoreChars.map((char, index) => (
-        <View
-          key={`skill-score-char-${char}-index-${index}`}
-          style={[
-            styles.SkillScoreTextContainer,
-            textContainerStyle
-          ]}
-        >
-          {
-            isSkillScoreLoading
-              ? <CustomFastText style={[styles.SkillScoreText, textStyle]} ellipsizeMode={'tail'}>{char}</CustomFastText>
-              : (
-                <AnimatedNumber
-                  value={char}
-                  numberStyle={[styles.SkillScoreText, textStyle]}
-                  height={numberHeight}
-                  animateOnLoad={animateOnLoad}
-                  duration={duration}
-                />
-              )
-          }
-        </View>
-      ))}
+      {skillScore === 0
+        ?
+        ( <View style={[ styles.SkillScoreTextContainer, textContainerStyle ]}>
+          <CustomFastText style={[styles.SkillScoreText, textStyle]} ellipsizeMode={'tail'}>NA</CustomFastText>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            pointerColor={colors.palette.white}
+            containerStyle={styles.InfoView}
+            backgroundColor={colors.palette.white}
+            closeOnlyOnBackdropPress={true}
+            overlayColor={colors.palette.transparent}
+            popover={<CustomFastText style={styles.InfoText}>Play at least 5 tournaments to get your skill score</CustomFastText>}
+          >
+            <CustomView style={styles.InfoIcon}>
+              <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
+            </CustomView>
+          </Tooltip>
+        </View>)
+        : (
+          skillScoreChars.map((char, index) => (
+            <View
+              key={`skill-score-char-${char}-index-${index}`}
+              style={[
+                styles.SkillScoreTextContainer,
+                textContainerStyle
+              ]}
+            >
+              {
+                isSkillScoreLoading
+                  ? <CustomFastText style={[styles.SkillScoreText, textStyle]} ellipsizeMode={'tail'}>{char}</CustomFastText>
+                  : (
+                    <AnimatedNumber
+                      value={char}
+                      numberStyle={[styles.SkillScoreText, textStyle]}
+                      height={numberHeight}
+                      animateOnLoad={animateOnLoad}
+                      duration={duration}
+                    />
+                  )
+              }
+            </View>
+          ))
+        )}
+
     </CustomLinearGradient>
   )
 }

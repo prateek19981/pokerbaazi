@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -14,6 +14,12 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
   HeaderContainerStyle: {
     backgroundColor: colors.palette.black00
   } as ViewStyle,
+
+  SearchIcon: {
+    height: 20,
+    width: 20,
+    marginRight: 8
+  } as ImageStyle,
 
   ScrollContainer: {
     flex: 1

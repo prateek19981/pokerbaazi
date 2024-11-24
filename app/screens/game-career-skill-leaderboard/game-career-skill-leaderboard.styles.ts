@@ -1,5 +1,5 @@
 import { HEADER_HEIGHT } from '@components'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 const ARROW_SIZE = 12
@@ -17,13 +17,25 @@ export const styles = StyleSheet.create({
     left: 0
   } as ViewStyle,
 
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SearchIcon: {
+    // height: 24,
+    // width: 24,
+    // marginRight: 8
+  } as ImageStyle,
+
   // Description tool tip style
 
   IconQuestion: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: 32,
-    width: 24
+    height: 24,
+    width: 24,
+    marginLeft: 16
   },
 
   ToolTipContainer: {

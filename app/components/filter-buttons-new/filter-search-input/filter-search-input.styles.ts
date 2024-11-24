@@ -1,4 +1,4 @@
-import { Insets, StyleSheet, ViewStyle } from "react-native"
+import { Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -18,7 +18,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth - 32,
     marginHorizontal: 16,
     marginTop: 8,
-    marginBottom: 6,
+    marginBottom: 6
   },
 
   IconContainer: {
@@ -36,17 +36,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
     color: isDark ? colors.palette.whiteFF : colors.palette.gray39
   },
+
+  PlaceholderText1: {
+    fontSize: 25,
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    textAlignVertical: 'center',
+    color: colors.palette.white
+  } as TextStyle,
+
+  PlaceholderText2: {
+    position: 'absolute',
+    justifyContent: 'center',
+    color: colors.palette.white
+  } as TextStyle,
+
   InputContainer: {
     flex: 1,
     alignSelf: 'stretch',
     color: colors.inverseBlackWhiteColor
-  },
+  } as ViewStyle,
 
   ClearSearchContainer: {
     borderLeftWidth: 2,
     borderLeftColor: isDark ? colors.palette.blue1C : colors.palette.greyEDE,
     paddingLeft: 8,
-    paddingVertical: 4,
+    paddingVertical: 4
   } as ViewStyle,
 
   ClearSearchContainerHitSlop: {
@@ -57,11 +73,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as Insets,
 
   FilterOverlayIcon: {
-    marginRight: 6,
+    marginRight: 6
   },
 
   ClearSearchIcon: {
 
-  },
+  }
 
 })

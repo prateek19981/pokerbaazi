@@ -1,11 +1,13 @@
 import { CustomFastText, CustomTouchableOpacity, ScreenHeader, SkillCardTutorial } from '@components'
 import { CAREER_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 import { CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
 
+import { SVGS } from '@assets'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { PokerModalUserInfoUtils } from '../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { Career } from './components/career/career'
@@ -39,6 +41,7 @@ const CAREER_TABS: CAREER_TAB_ITEMS[] = [
 export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const navigation = useNavigation()
 
   const store = useStores()
   const { route } = props
@@ -201,9 +204,17 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     trackEventTab(activeTab, selfCareerData.skillScore)
   }, [activeTab])
 
+  const onSearchClick = (): void => {
+    navigation.navigate('GameCareerPlayerRank', { navigationFrom: 'game-career-search' })
+  }
+
+  const rightComponent = (): ReactElement => <CustomTouchableOpacity testID = {'game-career-search-icon'} style={styles.SearchIcon} onPress={onSearchClick}>
+    <SVGS.FilterSearchIcon height={22} width={22} fill={colors.palette.white} />
+  </CustomTouchableOpacity>
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Game Career'} containerStyle={styles.HeaderContainerStyle} />
+      <ScreenHeader title={'Game Career'} containerStyle={styles.HeaderContainerStyle} rightComponent={rightComponent()}/>
       <View>
         {HeaderComponent}
         {CareerTabs}

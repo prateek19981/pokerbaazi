@@ -339,7 +339,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScoreTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginTop: 3
   } as ViewStyle,
 
   ScoreText: {

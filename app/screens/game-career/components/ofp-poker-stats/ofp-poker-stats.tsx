@@ -1,4 +1,4 @@
-import { CustomFastText, CustomShadowedView, CustomTouchableOpacity, Icon, StatKeysType } from '@components'
+import { CustomFastText, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, StatKeysType } from '@components'
 import { ShotsOFPGameStatsInterface } from '@services'
 import { useTheme } from '@theme'
 import React, { FC, forwardRef, memo, Ref, useImperativeHandle, useMemo, useState } from 'react'
@@ -50,10 +50,10 @@ export const OFPStats = memo(forwardRef((props: IOFPStatsProps, ref: Ref<IOFPSta
   return (
     <>
       <CustomShadowedView style={styles.StatsRowCardContainer}>
-        <CustomFastText style={styles.HandsPlayedText}>
+        <CustomText style={styles.HandsPlayedText}>
           {'Hands Played: '}
-          <CustomFastText style={styles.HandsPlayedTextValue}>{ofpStatsData.totalHandsPlayed}</CustomFastText>
-        </CustomFastText>
+          <CustomText style={styles.HandsPlayedTextValue}>{ofpStatsData.totalHandsPlayed}</CustomText>
+        </CustomText>
         <View style={styles.StatsRow}>
           <CareerCircularProgress value={ofpStatsData.fantasyPercent} label={STATS_CONFIG.fantasy.label} progressColor={STATS_CONFIG.fantasy.color} itemKey={StatKeysType.FANTASY} onPressStatsInfo={onPressCareerStatsInfo} />
           <CareerCircularProgress value={ofpStatsData.refantasyPercent} label={STATS_CONFIG.reFantasy.label} progressColor={STATS_CONFIG.reFantasy.color} itemKey={StatKeysType.REFANTASY} onPressStatsInfo={onPressCareerStatsInfo} />

@@ -327,6 +327,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyCareer" getComponent={() => getScreen('GameCareer')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="GameCareerSkillLeaderboard" getComponent={() => getScreen('GameCareerSkillLeaderboard')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="GameCareerPlayerRank" getComponent={() => getScreen('GameCareerPlayerRank')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Leaderboards" getComponent={() => Screens.CashLeaderboardsHome} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="LeaderboardGameDashboard" getComponent={() => Screens.LeaderboardGameDashboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="LeaderboardList" getComponent={() => Screens.LeaderboardList} options={styles.mainScreenConfig} />
