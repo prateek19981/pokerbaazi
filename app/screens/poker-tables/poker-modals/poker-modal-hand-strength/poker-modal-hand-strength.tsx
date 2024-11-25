@@ -1,85 +1,142 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { View } from 'react-native'
-
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
+import { getImage } from '@assets'
+import { getFormattedPokerHandStrengthByNumber, getFormattedPokerHandStrengthByString } from '@baazi-games/js-common-utils'
+import { CustomFastText, CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView, Shimmer } from '@components'
 import { GameVariants, TOURNEY_TYPE, TOURNEY_TYPE_LABEL } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 
-import { PokerModalHandStrengthProps, PokerModalHandStrengthRef } from './poker-modal-hand-strength.props'
-import { styles } from './poker-modal-hand-strength.styles'
+import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import React, { FC, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
 
-export const HAND_STRENGTH = [
-  { rank: 'High Card', color: colors.palette.orange05 },
-  { rank: 'One Pair', color: colors.palette.orange805 },
-  { rank: 'Two Pair', color: colors.palette.orange505 },
-  { rank: 'Three of a Kind', color: colors.palette.orange205 },
-  { rank: 'Straight', color: colors.palette.orange10 },
-  { rank: 'Flush', color: colors.palette.greenF00 },
-  { rank: 'Full House', color: colors.palette.green600 },
-  { rank: 'Four of a Kind', color: colors.palette.green337 },
-  { rank: 'Straight Flush', color: colors.palette.green2A },
-  { rank: 'Royal Flush', color: colors.palette.green2A }
+import { SHIMMER_DURATION, SHIMMER_FINAL_POSITION, SHIMMER_INITIAL_POSITION, styles } from './poker-modal-hand-strength.styles'
+
+export const HAND_STRENGTH_COLORS: string[] = [
+  colors.palette.orange05,
+  colors.palette.orange805,
+  colors.palette.orange505,
+  colors.palette.orange205,
+  colors.palette.greenF00,
+  colors.palette.green600,
+  colors.palette.green337,
+  colors.palette.green11B2,
+  colors.palette.green2A,
+  colors.palette.green04
 ]
 
-const DEFAULT_HAND_STRENGTH = {
-  handStrengthText: '',
-  selectionPosition: Device.screenHeight * 2,
-  barColors: new Array(HAND_STRENGTH.length).fill(0).map(() => ({ color: colors.palette.grey557 }))
+const getSelectedPosition = (handRank: number, index: number): number => {
+  if (handRank >= 0 && index >= 0) {
+    return (9 - handRank - index) * (43.7 * Device.tableScale) + (8 + index * 4) * Device.tableScale
+  }
+  return Device.screenHeight * 2
 }
 
-export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forwardRef((props: PokerModalHandStrengthProps, ref: Ref<PokerModalHandStrengthRef>) => {
+interface IHandStrengthTextComponent {
+  handRanks: Array<number>
+}
 
+const HandStrengthTextComponent: FC<IHandStrengthTextComponent> = (props) => {
+  const { handRanks } = props
+  let handStrengthText: string = ''
+  if (handRanks.length) {
+    handRanks.forEach((handRank: number, index) => {
+      if (handRank >= 0) {
+        const formattedHandStrengthText = getFormattedPokerHandStrengthByNumber(handRank).handStrength
+        if (index === 0) {
+          handStrengthText = formattedHandStrengthText
+        } else {
+          handStrengthText += `, ${formattedHandStrengthText}`
+        }
+      }
+    })
+  }
+  return <CustomFastText style={styles.HandStrengthText}>{handStrengthText || ' '}</CustomFastText>
+}
+
+interface IHandStrengthMeterComponent {
+  handRank: number
+  handIndex: number
+}
+
+const HandStrengthMeterComponent: FC<IHandStrengthMeterComponent> = (props) => {
+  const { handRank, handIndex } = props
+  return (
+    <CustomLinearGradient
+      testID={'game-table-hand-strength-meter'}
+      colors={['#2F2E2E', colors.palette.black00, '#2F2E2E']}
+      useAngle={true}
+      angle={90}
+      style={[styles.ProgressOuterContainer, handIndex > 0 ? styles.ProgressOuterContainerDB : {}]}
+    >
+      {Array(HAND_STRENGTH_COLORS.length).fill(0).map((_, index) => (
+        <View
+          key={`dash-${handIndex}-${index}`}
+          style={[
+            styles.ProgressSingleBar,
+            index === 0 ? styles.ProgressSingleBarNoWidth : {},
+            index <= handRank
+              ? { backgroundColor: HAND_STRENGTH_COLORS[index] }
+              : {}
+          ]}
+        />
+      ))}
+    </CustomLinearGradient>
+  )
+}
+
+export interface PokerModalHandStrengthRef {
+  show: (handStrength: string[]) => void
+  hide: () => void
+  reset: () => void
+}
+
+export interface PokerModalHandStrengthProps {
+  ref?: Ref<PokerModalHandStrengthRef>
+  table: PokerTableType
+}
+
+export const PokerModalHandStrength: FC<PokerModalHandStrengthProps> = memo(forwardRef((props, ref: Ref<PokerModalHandStrengthRef>) => {
   const { table } = props
 
   const store = useStores()
   const [isBarVisible, setIsBarVisible] = useState<boolean | null>(null)
   const [isRankModalVisible, setIsRankModalVisible] = useState<boolean>(false)
-  const [handStrengths, setHandStrengths] = useState([DEFAULT_HAND_STRENGTH])
+  const [handRanks, setHandRanks] = useState<number[]>([-1])
+  const [showAnim, setShowAnim] = useState<boolean>(false)
 
-  const reset = useCallback(() => {
-    setHandStrengths([DEFAULT_HAND_STRENGTH])
-  }, [handStrengths])
+  const reset = useRef(() => {
+    setHandRanks([-1])
+  }).current
 
-  const hide = useCallback(() => {
+  const hide = useRef(() => {
     setIsBarVisible(false)
     setIsRankModalVisible(false)
     reset()
-  }, [handStrengths, isBarVisible])
+  }).current
 
   const show = useCallback((ranks: string[]) => {
     setIsBarVisible(true)
+    if (!ranks.length) {
+      return
+    }
 
-    if (!ranks.length) return
-
-    const handStrengthsData: { handStrengthText: string; selectionPosition: number; barColors: { color: string }[] }[] = []
-    ranks.forEach((rank, index) => {
-      const rankIndex = HAND_STRENGTH.findIndex(hand => String(hand.rank).toLowerCase() === String(rank).toLowerCase())
-
-      if (rank && rankIndex >= 0) {
-        const handStrengthText = rankIndex >= 0
-          ? HAND_STRENGTH[rankIndex]?.rank
-          : handStrengths[0].handStrengthText
-        const selectionPosition = rankIndex >= 0
-          ? (9 - rankIndex - index) * 43.7 * Device.tableScale + (8 + (index * 4)) * Device.tableScale
-          : handStrengths[0].selectionPosition
-
-        const barColors: { color: string }[] = []
-        HAND_STRENGTH.forEach((_, index) => {
-          if (index <= rankIndex) {
-            barColors.push({ color: HAND_STRENGTH[index].color })
-          } else {
-            barColors.push({ color: colors.palette.grey557 })
-          }
-        })
-
-        handStrengthsData.push({ handStrengthText, selectionPosition, barColors })
+    const newHandRanksData: number[] = []
+    let shouldShimmer = false
+    ranks.forEach((rank: string, index) => {
+      const { handRank } = getFormattedPokerHandStrengthByString(rank)
+      if (handRank >= 0) {
+        if (handRank >= 1 && handRank > handRanks[index]) {
+          shouldShimmer = true
+        }
+        newHandRanksData.push(handRank)
       }
     })
 
-    setHandStrengths(handStrengthsData)
-  }, [handStrengths])
+    if (shouldShimmer) {
+      setShowAnim(true)
+    }
+    setHandRanks(newHandRanksData)
+  }, [handRanks])
 
   const toggleRankModal = useCallback(() => {
     setIsRankModalVisible(!isRankModalVisible)
@@ -93,47 +150,81 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
       list_type: TOURNEY_TYPE_LABEL[tournamentTypeId],
       table_id: table?.id
     })
-
   }, [isRankModalVisible])
+
+  const resetShowAnim = useRef(() => {
+    setTimeout(() => {
+      setShowAnim(false)
+    }, SHIMMER_DURATION)
+  }).current
+
+  const ShimmerComponent = useMemo(() => {
+    if (!showAnim || !isBarVisible) {
+      return null
+    }
+
+    return (
+      <Shimmer
+        highlightContainerStyle={styles.HighlightContainerStyle}
+        highlightInnerContainerStyle1={styles.HighlightInnerContainerStyle1}
+        highlightInnerContainerStyle2={styles.HighlightInnerContainerStyle2}
+        initialPosition={SHIMMER_INITIAL_POSITION}
+        finalPosition={SHIMMER_FINAL_POSITION}
+        duration={SHIMMER_DURATION}
+        onLayout={resetShowAnim}
+      />
+    )
+  }, [showAnim, isBarVisible])
 
   useImperativeHandle(ref, () => ({ show, hide, reset }))
 
   return (
     <>
       {isBarVisible
-        ? <CustomTouchableOpacity style={[styles.Container, handStrengths.length > 1 && styles.DoubleContainer]} onPress={toggleRankModal}>
-          {handStrengths.map((handStrength, handIndex) => <CustomView key={`${handStrength}-${handIndex}`} style={[styles.HandStrengthContainer, handStrength.handStrengthText ? styles.InnerContainer : null]}>
-            <CustomView testID="game-table-hand-strength-meter" style={styles.MeterContainer}>
-              {HAND_STRENGTH.map((hand, index) => (
-                <View key={`${hand}-${index}`} style={[styles.Bars, { backgroundColor: handStrength.barColors[index].color }]} />
+        ? (
+          <CustomTouchableOpacity style={styles.Container} onPress={toggleRankModal}>
+            <View style={styles.InnerContainer}>
+              {handRanks?.map((handRank: number, handIndex: number) => (
+                <HandStrengthMeterComponent key={`hand-strength-meter-${handIndex}`} handRank={handRank} handIndex={handIndex} />
               ))}
-            </CustomView>
-            {handStrength.handStrengthText
-              ? <CustomView style={styles.HandStrengthTextContainer}>
-                <CustomFastText style={styles.HandStrengthText}>{handStrength.handStrengthText}</CustomFastText>
-              </CustomView>
-              : null
-            }
-          </CustomView>)}
-        </CustomTouchableOpacity>
-        : null
-      }
+              {ShimmerComponent}
+            </View>
+            <HandStrengthTextComponent handRanks={handRanks} />
+          </CustomTouchableOpacity>
+        )
+        : null}
       {isRankModalVisible
-        ? <CustomTouchableOpacity style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}>
-          <CustomImage source={images.image_hand_strength_meter} style={styles.ModalContainer} />
-          {handStrengths.map((handStrength, index) => {
-            const boardText = handStrengths[0]?.handStrengthText === handStrengths[1]?.handStrengthText ? 'Board 1&2' : `Board ${index + 1}`
-            return <CustomView key={`${handStrength.handStrengthText}-${index}`} style={[styles.Selection, { zIndex: handStrength.selectionPosition, elevation: handStrength.selectionPosition, transform: [{ translateY: handStrength.selectionPosition }] }]}>
-              {handStrengths.length > 1 && <CustomView style={styles.Board}>
-                <CustomView style={styles.BoardLeft} />
-                <CustomFastText style={styles.BoardText}>{boardText}</CustomFastText>
-                <CustomView style={[styles.BoardLeft, styles.BoardRight]} />
-              </CustomView>}
-            </CustomView>
-          })}
-        </CustomTouchableOpacity>
-        : null
-      }
+        ? (
+          <CustomTouchableOpacity style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}>
+            <CustomImage source={getImage('hand_rankings_chart')} style={styles.ModalContainer} />
+            {handRanks.map((handRank: number, index) => {
+              const boardText = handRanks[0] === handRanks[1] ? 'Board 1&2' : `Board ${index + 1}`
+              const selectedPosition = getSelectedPosition(handRank, index)
+              return (
+                <CustomView
+                  key={`${handRank}-${index}`}
+                  style={[
+                    styles.Selection,
+                    {
+                      zIndex: selectedPosition,
+                      elevation: selectedPosition,
+                      transform: [{ translateY: selectedPosition }]
+                    }
+                  ]}
+                >
+                  {handRanks.length > 1 && (
+                    <CustomView style={styles.Board}>
+                      <CustomView style={styles.BoardLeft} />
+                      <CustomFastText style={styles.BoardText}>{boardText}</CustomFastText>
+                      <CustomView style={[styles.BoardLeft, styles.BoardRight]} />
+                    </CustomView>
+                  )}
+                </CustomView>
+              )
+            })}
+          </CustomTouchableOpacity>
+        )
+        : null}
     </>
   )
 }))

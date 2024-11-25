@@ -3,9 +3,9 @@ import { autorun } from 'mobx'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
-import { PokerTableType, useStores } from '@models'
+import { PokerTableType, StatsUsersInterface, useStores } from '@models'
 import { config } from '@config'
-import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, INGEGameConfig, Logger, RoundName } from '@services'
+import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, IEvChopData, INGEGameConfig, Logger, RoundName } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
@@ -634,7 +634,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.timeExtra?.current?.hidePreflopTimer()
         blocks.timeExtra?.current?.setFlopState(FLOP_STATE.PRE_FLOP)
 
-        modals.handStrengthMeter.current?.reset()
+        modals.handStrength.current?.reset()
         modals.hideAllActions()
 
         if (prvHandId && event === 'table-reset') gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
@@ -659,7 +659,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate('tableTourneyMessages.tableClosed'), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
-          modals.handStrengthMeter.current?.hide()
+          modals.handStrength.current?.hide()
           modals.reJoin?.current?.hide()
           store.BuyinModalStore.setBuyInModalData(null)
           modals.findingOpponents?.current?.hide()
@@ -1137,7 +1137,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
-        const response = {
+        const response: WinnerDataInterface = {
           gameId: gameState.gameId,
           tournamentName: gameState.gameName,
           winAmount: prize + bounty,
@@ -1276,9 +1276,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             if (params.handStrength) {
               const handStrengths = [params.handStrength]
               if (params.handStrengthDoubleBoard) handStrengths.push(params.handStrengthDoubleBoard)
-              modals.handStrengthMeter.current?.show(handStrengths)
+              modals.handStrength.current?.show(handStrengths)
             } else {
-              modals.handStrengthMeter.current?.hide()
+              modals.handStrength.current?.hide()
             }
           }
         }
@@ -1381,10 +1381,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           const handStrengths: string[] = []
           if (params.handStrength) handStrengths.push(params.handStrength)
           if (params.handStrengthDoubleBoard) handStrengths.push(params.handStrengthDoubleBoard)
-          modals.handStrengthMeter.current?.show(handStrengths)
+          modals.handStrength.current?.show(handStrengths)
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
-        modals.handStrengthMeter.current?.hide()
+        modals.handStrength.current?.hide()
       } else if (event === 'table-player-highlight-cards') {
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.openCards?.current?.highlightCards([...(params.bestHandCards || []), ...(params.bestHandCardsDoubleBoard || [])])
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.dealCards?.current?.highlightCards([...(params.bestHandCards || []), ...(params.bestHandCardsDoubleBoard || [])])
@@ -1456,7 +1456,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           redirectionData: {}
         })
       } else if (event === 'table-player-ev-chop-action-show') {
-        modals.evChopAction?.current?.show(params)
+        modals.evChopAction?.current?.show(params as IEvChopData)
       } else if (event === 'table-player-ev-chop-action-hide') {
         modals.evChopAction?.current?.hide(params)
       } else if (event === 'table-game-message-show') {
@@ -1756,7 +1756,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.straddle?.current.hide()
       } else if (event === 'table-get-latest-vpip') {
         if (params.seats?.length) {
-          table.getGamePlayerStats(params.seats.map((user: { userId: number; seatId: number }) => ({ userId: user.userId, seatId: user.seatId })))
+          const statsUsers: StatsUsersInterface[] = params.seats.map((user: { userId: number; seatId: number }) => ({
+            userId: user.userId, seatId: user.seatId
+          }))
+          table.getGamePlayerStats(statsUsers)
         }
       } else if (event === 'table-update-vpip') {
         if (params.seatId === 0 || params.seatId) {
@@ -1767,68 +1770,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-show-remove-chips') {
         modals.removeChips?.current?.show()
-      } else if (event === 'table-show-narrator-modal') {
-        modals.narratorText?.current?.show()
-      }
-      else if (event === 'table-show-change-narrator-text') {
-        if (params.text) {
-          modals.narratorText?.current?.updateText(params)
-        }
-      } else if (event === 'table-show-hand-rank') {
-        modals.handStrengthMeter.current?.handleShowHandRankModal(params)
-      } else if (event === 'table-show-review-hand-ranking') {
-        modals.reviewHandRanking?.current?.show()
-      } else if (event === 'table-hide-review-hand-ranking') {
-        modals.reviewHandRanking?.current?.hide()
-      } else if (event === 'table-player-change-raise-amount') {
-        store.PokerTables.activeTable?.setRaisedAmount?.(params)
-      } else if (event === 'table-show-hand-strength-meter') {
-        modals.handStrengthMeter.current?.show()
-      } else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial(params.tutorialClosedManually, params.navigateToHome)
-      } else if (event === 'table-highlight-user-cards-update') {
-        blocks.dealCards?.current?.highlightCards(params.highlights)
-      } else if (event === 'table-tutorial-reset-audio') {
-        modals.narratorText?.current?.resetHandler()
-      } else if (event === 'table-mute-unmute-audio') {
-        modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
-      } else if (event === 'table-tutorial-toggle-next-button') {
-        if (params.show) {
-          store.PokerTables.activeTable?.setShowNextButton?.(true)
-        } else {
-          store.PokerTables.activeTable?.setShowNextButton?.(false)
-        }
-      } else if (event === 'table-show-tooltip') {
-        modals.tooltip?.current?.show(params)
-      } else if (event === 'table-hide-tooltip') {
-        modals.tooltip?.current?.hide()
-      } else if (event === 'table-show-arrows') {
-        modals.tableTutorialAnimations?.current?.showArrowLottie()
-      } else if (event === 'table-hide-arrows') {
-        modals.tableTutorialAnimations?.current?.hideArrowLottie()
-      } else if (event === 'table-show-flop-placeholder') {
-        modals.tableTutorialAnimations?.current?.showFlopPlaceholder()
-      } else if (event === 'table-show-turn-placeholder') {
-        modals.tableTutorialAnimations?.current?.showTurnPlaceholder()
-      } else if (event === 'table-show-river-placeholder') {
-        modals.tableTutorialAnimations?.current?.showRiverPlaceholder()
-      } else if (event === 'table-hide-placeholders') {
-        modals.tableTutorialAnimations?.current?.hidePlaceholders()
-      } else if (event === 'table-show-first-hand-ending-modal') {
-        modals.tutorialSecondHand?.current?.show()
-      } else if (event === 'table-hide-first-hand-ending-modal') {
-        modals.tutorialSecondHand?.current?.hide()
-      } else if (event === 'table-animate-dealer') {
-        // blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
-      } else if (event === 'table-toggle-pause-gameplay') {
-        if (params.show) {
-          store.PokerTables.activeTable?.setShowPauseButton?.(true)
-        }
-        else {
-          store.PokerTables.activeTable?.setShowPauseButton?.(false)
-        }
-      } else if (event === 'table-tutorial-toggle-audio') {
-        modals.narratorText?.current?.toggleAudio(params)
       } else if (event === 'table-leaderboard-show-winner-animation') {
         blocks.leaderboard.current?.showWinnerAnimation(table?.lbWinnerData || {})
       } else if (event === 'table-player-update-leaderboard-rank') {

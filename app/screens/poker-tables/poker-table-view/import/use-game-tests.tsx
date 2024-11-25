@@ -184,12 +184,16 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
 
-  const showHandStrength = (string) => {
-    modals.handStrengthMeter.current?.show(string)
+  const showHandStrength = (ranks: string[]) => {
+    modals.handStrength.current?.show(ranks)
   }
 
   const resetHandStrength = () => {
-    modals.handStrengthMeter.current?.reset()
+    modals.handStrength.current?.reset()
+  }
+
+  const showPlayerWinType = (types: string[]): void => {
+    blocks.player?.current?.getByIndex(1)?.handStrength(types)
   }
 
   const openCards = () => {
@@ -933,6 +937,13 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetBombAndDouble} title="BP-DB Reset" /> */}
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTopUp} title="Show Top Up" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showOffload} title="Show Offload" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['high card'])} title="Hand Strength" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['one pair'])} title="Hand Strength" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showHandStrength(['three of a kind', 'straight flush'])} title="Hand Strength DB" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetHandStrength} title="Reset Hand Strength" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['two pair'])} title="Win Type" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType(['three of a kind', 'straight flush'])} title="Win Type 2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showPlayerWinType([])} title="Reset Win Type" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

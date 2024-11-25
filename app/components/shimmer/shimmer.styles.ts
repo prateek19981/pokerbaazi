@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -10,
     bottom: -10,
-    width: 50,
+    width: 50
   } as ViewStyle,
 
   UserHighlight1: {

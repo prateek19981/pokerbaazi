@@ -747,9 +747,6 @@ export const images = {
   'image_remove_chips': getSource(
     require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png')
   ),
-  'image_hand_strength_meter': getSource(
-    require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.webp')
-  ),
   'image_highlighter': getSource(
     require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/highlighter.webp')
   ),

@@ -1,8 +1,16 @@
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity } from '@components'
 import React, { FC, memo } from 'react'
-import { View } from 'react-native'
-import { FooterButtonProps } from './footer-button.props'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { styles } from './footer-button.styles'
+
+export interface FooterButtonProps {
+  onPress: (() => void | Promise<void>) | undefined
+  iconImage: CustomImageSource
+  text: string
+  image?: CustomImageSource
+  buttonStyle?: StyleProp<ViewStyle>
+  textColor?: string
+}
 
 const FooterButtonComponent: FC<FooterButtonProps> = (props) => {
   const { onPress, image, iconImage, text, buttonStyle, textColor } = props
@@ -12,7 +20,7 @@ const FooterButtonComponent: FC<FooterButtonProps> = (props) => {
       {image && <CustomImage style={styles.Image} source={image} contentFit={'contain'} />}
       <View style={[styles.ButtonContent, !image && styles.CommonContent]}>
         <CustomImage style={[styles.Icon, textColor ? { tintColor: textColor } : {}]} source={iconImage} />
-        <CustomText style={[styles.ButtonText, textColor ? { color: textColor } : {}]}>{text}</CustomText>
+        <CustomFastText style={[styles.ButtonText, textColor ? { color: textColor } : {}]}>{text}</CustomFastText>
       </View>
     </CustomTouchableOpacity>
   )

@@ -65,7 +65,8 @@ export const gameTableConfig = {
     'big_hand_strength':
       'Hi! I just hit a __HAND_STRENGTH__ on PokerBaazi in a pot of __POT_SIZE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
     'big_pot':
-      'Hi! I just won a huge pot of __POT_SIZE__ on PokerBaazi at __STAKE__GAME_TYPE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__'
+      'Hi! I just won a huge pot of __POT_SIZE__ on PokerBaazi at __STAKE__GAME_TYPE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
+    'mega_splash': ''
   },
   // Tournament Winner Popups config
   showTournamentWinnerPopups: true,

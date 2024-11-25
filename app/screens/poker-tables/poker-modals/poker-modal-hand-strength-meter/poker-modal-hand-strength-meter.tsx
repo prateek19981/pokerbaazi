@@ -8,7 +8,7 @@ import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-import { Lotties } from '@assets'
+import { getImage, Lotties } from '@assets'
 
 const selectionEnabledStyle = { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
 const selectionDisabledStyle = { display: 'none', style: { position: 'relative', borderWidth: 0 } }
@@ -267,7 +267,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
           </Animated.View>
           <CustomTextInput ref={handStrengthTextRef} style={styles.HandStrengthInput} editable={false} />
         </CustomTouchableOpacity>
-        <CustomImage ref={modalContainerRef} source={images.image_hand_strength_meter} style={styles.ModalContainer} />
+        <CustomImage ref={modalContainerRef} source={getImage('hand_rankings_chart')} style={styles.ModalContainer} />
         <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]} />
         <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={() => toggleRankModal(true)} />
         {handRanking.strength && (

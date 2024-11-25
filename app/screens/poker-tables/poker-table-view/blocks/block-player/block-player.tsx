@@ -158,7 +158,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     <>
       <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance} hitSlop={styles.HitSlop} >
         <SeatButton ref={seatRef} />
-        <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
+        <WinType ref={winTypeRef} />
         <Seat ref={playerSeatRef} />
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]}>

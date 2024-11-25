@@ -1,3 +1,4 @@
+import { getFormattedPokerHandStrengthByString } from '@baazi-games/js-common-utils'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState, FC, useEffect } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle, getTranslateY } from './block-card'
@@ -59,6 +60,8 @@ interface WinType {
 const WinType: FC<WinType> = (props) => {
   const { text, size, isSecondBoard } = props
 
+  const formattedHandStrength = getFormattedPokerHandStrengthByString(String(text)).handStrength
+
   const animate = useSharedValue(0, true)
 
   const width = styles[size].width * 5 + styles[size].margin * 4
@@ -105,7 +108,7 @@ const WinType: FC<WinType> = (props) => {
   return (
     <View style={style}>
       <CustomImageBackground source={getImage('winner_info_win_type_bg')} resizeMode={'stretch'} style={styles.GradientWinTypeContainer}>
-        <CustomReanimatedFastText entering={FadeInLeft} style={styles.WinTypeText}>{text}</CustomReanimatedFastText>
+        <CustomReanimatedFastText entering={FadeInLeft} style={styles.WinTypeText}>{formattedHandStrength}</CustomReanimatedFastText>
       </CustomImageBackground>
       <Reanimated.View style={[styles.BorderStyle, styles.TopBorder, topBorderStyle]}/>
       <Reanimated.View style={[styles.BorderStyle, styles.BottomBorder, bottomBorderStyle]}/>

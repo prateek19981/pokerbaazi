@@ -54,6 +54,8 @@ export interface PokerTableHandHistoryPlayerDetails {
   evChopDetails?: EvChopDetailsData
   splashDetails?: PlayerSplashDetails
   handRank?: HandRank[]
+  isFold?: boolean
+  isMuck?: boolean
 }
 
 export interface PokerTableHandHistoryUserAction {

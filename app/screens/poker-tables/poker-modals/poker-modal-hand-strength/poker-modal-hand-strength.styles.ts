@@ -1,66 +1,86 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { BADGE_HEIGHT, PLAYER_WIDTH } from '../../poker-table-view/blocks/block-player/block-player.styles'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { PLAYER_WIDTH } from '../../poker-table-view/blocks/block-player/block-player.styles'
 
-const barWidth = Math.ceil(7 * Device.tableScale)
-const barHeight = Math.ceil(3 * Device.tableScale)
-const barRadius = Math.ceil(6 * Device.tableScale)
-const textHeight = Math.ceil(11 * Device.tableScale)
-const barMargin = 2 * Device.tableScale
 const MODAL_HEIGHT = 450 * Device.tableScale
 const MODAL_WIDTH = 268 * Device.tableScale
 
-const containerHeight = barHeight + textHeight
-export const styles = StyleSheet.create({
+export const BAR_WIDTH = 7.2 * Device.tableScale
+export const BAR_BORDER_LEFT_WIDTH = 1.1 * Device.tableScale
 
+export const SHIMMER_INITIAL_POSITION = 0
+export const SHIMMER_FINAL_POSITION = ((BAR_WIDTH + BAR_BORDER_LEFT_WIDTH) * 10) + Math.abs(SHIMMER_INITIAL_POSITION)
+export const SHIMMER_DURATION = 700
+
+export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    top: Device.tableHeight + Device.tableShift - containerHeight - (2 * Device.tableScale),
-    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
-    marginLeft: 4 * Device.tableScale,
+    top: Device.tableHeight + Device.tableShift - BADGE_HEIGHT - (2 * Device.tableScale),
+    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
+    marginLeft: 3 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
-  } as ViewStyle,
-
-  DoubleContainer: {
-    top: Device.tableHeight + Device.tableShift - (2 * containerHeight) - (2 * Device.tableScale),
-    gap: 4
-  } as ViewStyle,
-
-  HandStrengthContainer: {
-    height: containerHeight,
-    borderRadius: barRadius,
-    overflow: 'hidden',
-    justifyContent: 'space-between'
+    height: BADGE_HEIGHT,
+    justifyContent: 'flex-end',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   InnerContainer: {
-    backgroundColor: colors.palette.gray13
+    overflow: 'hidden'
   } as ViewStyle,
 
-  HandStrengthTextContainer: {
+  ProgressOuterContainer: {
+    flexDirection: 'row',
+    height: 6 * Device.tableScale,
+    borderWidth: 1.1 * Device.tableScale,
+    borderColor: colors.palette.black80,
+    borderRadius: 100 * Device.tableScale,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
-  HandStrengthText: {
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
-    fontSize: 7 * Device.tableScale,
-    textTransform: 'uppercase'
-  } as TextStyle,
-
-  MeterContainer: {
-    flexDirection: 'row',
-    borderRadius: barRadius,
-    gap: barMargin
+  ProgressOuterContainerDB: {
+    marginTop: 4 * Device.tableScale
   } as ViewStyle,
 
-  Bars: {
-    width: barWidth,
-    height: barHeight,
-    backgroundColor: colors.palette.grey676
+  ProgressSingleBar: {
+    width: BAR_WIDTH,
+    height: '100%',
+    borderLeftWidth: BAR_BORDER_LEFT_WIDTH,
+    backgroundColor: colors.palette.grey303,
+    borderLeftColor: colors.palette.black80
+  } as ViewStyle,
+
+  ProgressSingleBarNoWidth: {
+    borderLeftWidth: 0
+  } as ViewStyle,
+
+  HandStrengthText: {
+    width: '100%',
+    marginTop: 3 * Device.tableScale,
+    textAlign: 'left',
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 8.5 * Device.tableScale
+  } as TextStyle,
+
+  HighlightContainerStyle: {
+    zIndex: 2
+  } as ViewStyle,
+
+  HighlightInnerContainerStyle1: {
+    backgroundColor: colors.palette.grey249,
+    height: '100%',
+    width: 10 * Device.tableScale
+  } as ViewStyle,
+
+  HighlightInnerContainerStyle2: {
+    backgroundColor: colors.palette.transparent,
+    height: 0,
+    width: 0,
+    marginLeft: 0
   } as ViewStyle,
 
   Overlay: {
@@ -141,5 +161,4 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 3 * Device.tableScale,
     borderBottomRightRadius: 3 * Device.tableScale
   } as TextStyle
-
 })

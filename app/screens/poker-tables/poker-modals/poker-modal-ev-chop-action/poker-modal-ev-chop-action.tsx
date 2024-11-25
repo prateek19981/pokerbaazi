@@ -1,7 +1,8 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { IEvChopData } from '@baazi-games/connector-services'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CircularProgressRef, CustomImageBackground, CustomText, CustomTextInput } from '@components'
+import { CircularProgress, CircularProgressRef, CustomFastText, CustomImageBackground, CustomTextInput } from '@components'
 import { PokerTableType } from '@models'
 import { colors } from '@theme'
 import { images } from '@utils'
@@ -11,80 +12,77 @@ import { ActionButtonImage } from '../poker-modal-player-action/components'
 import { styles } from './poker-modal-ev-chop-action.styles'
 
 export interface PokerModalEVChopActionRef {
-  show: (arg1: ObjectType) => void
+  show: (data: IEvChopData) => void
   hide: () => void
 }
 
-export interface PokerModalEVChopActionProps {
+interface PokerModalEVChopActionProps {
+  ref: Ref<PokerModalEVChopActionRef>
   table: PokerTableType
 }
 
-export const PokerModalEVChopAction = memo(forwardRef((props: PokerModalEVChopActionProps, ref: Ref<PokerModalEVChopActionRef>) => {
-  const { table } = props
+export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopActionProps> = memo(forwardRef((props, ref) => {
 
+  const { table } = props
   const [isVisible, setVisible] = useState(false)
   const [payOut, setPayOut] = useState(0)
   const [potAmount, setPotAmount] = useState(0)
   const [totalTime, setTotalTime] = useState(0)
+  const timer = useRef<Timeout>(null)
+  const circularProgressRef = useRef<CircularProgressRef>(null)
   const [countTimer, setCountTimer] = useState('')
 
-  const timer = useRef<any>(null)
-  const circularProgressRef = useRef<CircularProgressRef>(null)
-
-  const applyEVChop = useCallback(() => {
+  const applyEVChop = useRef(() => {
     table.c?.gameEvChopAction(true)
-  }, [table.c])
+  }).current
 
-  const rejectEVChop = useCallback(() => {
+  const rejectEVChop = useRef(() => {
     table.c?.gameEvChopAction(false)
-  }, [table.c])
+  }).current
 
-  const hide = (): void => {
-    setVisible(false)
-  }
-
-  const setCountDown = useRef((value) => {
+  const setCountDown = useRef((value: number) => {
     setCountTimer(`${value}`)
   }).current
 
-  const setData = useRef(actionData => {
-    const { potAmount: pAmount, payOut: pOut, displayTime } = actionData
+  const hide = useRef((): void => {
+    setVisible(false)
+  }).current
+
+  const setData = useRef((actionData: IEvChopData) => {
+    const { potAmount: evPotAmount, payOut: evPayOut, displayTime } = actionData
     const endingTimestamp = Date.now() + displayTime
-    setPayOut(pOut)
-    setPotAmount(pAmount)
+    setPayOut(evPayOut)
+    setPotAmount(evPotAmount)
     setCountDown(displayTime / 1000)
     setTotalTime(displayTime)
 
     let timingTextValue = Math.round(Math.max(0, displayTime) / 1000)
 
     setTimeout(() => {
-
-      clearInterval(timer.current)
-
-      // eslint-disable-next-line require-await
-      timer.current = setInterval(async () => {
+      if (timer.current) {
+        clearInterval(timer.current)
+      }
+      timer.current = setInterval(() => {
         const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
-
         if (timingTextValue !== currentTime) {
-
           timingTextValue = currentTime
           setCountDown(currentTime)
-
           if (currentTime === 0) {
-            clearInterval(timer.current)
+            if (timer.current) {
+              clearInterval(timer.current)
+            }
             timer.current = null
             hide()
           }
         }
-
       }, 1000)
     }, 50)
   }).current
 
-  const show = (data: ObjectType): void => {
+  const show = useRef((data: IEvChopData): void => {
     setVisible(true)
     setData(data)
-  }
+  }).current
 
   useEffect(() => {
     circularProgressRef.current?.animate((parseInt(countTimer) / totalTime) * 100000)
@@ -120,12 +118,13 @@ export const PokerModalEVChopAction = memo(forwardRef((props: PokerModalEVChopAc
             style={styles.ProgressNumber}
             textAlignVertical={'center'}
             editable={false}
+            underlineColorAndroid={colors.palette.transparent}
           />
         </CustomImageBackground>
         <View>
           <View style={styles.Pot}>
-            <CustomText style={styles.TotalPot}>Pot:</CustomText>
-            <CustomText style={styles.PotAmount}> {potAmount}</CustomText>
+            <CustomFastText style={styles.TotalPot}>Pot:</CustomFastText>
+            <CustomFastText style={styles.PotAmount}> {potAmount}</CustomFastText>
           </View>
         </View>
       </CustomImageBackground>

@@ -1,67 +1,49 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { getFormattedPokerHandStrengthByString } from '@baazi-games/js-common-utils'
 
 import { CustomFastText, CustomImage } from '@components'
-import { animateTiming, Device, images } from '@utils'
+import { images } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import Reanimated, { ZoomInUp } from 'react-native-reanimated'
 import { styles } from './win-type.styles'
-import Animated, { Easing, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { PLAYER_HEIGHT } from '../../block-player.styles'
-import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 
 export interface WinTypeRef {
   handStrength: (types: string[]) => void
 }
 
-export interface WinTypeProps {
-  blocksNotInitialized: SharedValue<boolean>
-}
-
 const winTypeBackground = images.image_winner_background
 
-export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) => {
-
-  const { blocksNotInitialized } = props
-
-  const typesProgress = useSharedValue(0, true)
-  const [winTypeText, setWinTypeText] = useState('')
-  const winTypeTextRef = useRef('')
-
-  const typesStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
-    const scale = interpolate(typesProgress.value, [0, 1], [0, 1])
-    const translateY = interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [{ scale }, { translateY }],
-    } : {
-      opacity,
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
-    }
-  }, [])
+export const WinType = forwardRef((_props, ref: Ref<WinTypeRef>) => {
+  const [winTypeText, setWinTypeText] = useState<string>('')
 
   const handStrength = useRef((types: string[]) => {
-    const value = types.filter((type: string) => type && type.length)
-    const textValue = value.join('\n')
-    if (winTypeTextRef.current !== textValue) {
-      winTypeTextRef.current = textValue
-      setWinTypeText(textValue)
+    let newWinType: string = ''
+    if (types && types.length) {
+      newWinType = types.reduce((previousValue: string, currentValue: string): string => {
+        if (currentValue && currentValue.length) {
+          const formattedHandStrength: string = getFormattedPokerHandStrengthByString(String(currentValue)).handStrength
+          if (previousValue) {
+            return `${previousValue}${'\n'}${formattedHandStrength}`
+          }
+          return `${formattedHandStrength}`
+        }
+        return previousValue
+      }, '')
     }
-
-    if (value.length) {
-      animateTiming(typesProgress, 1, { duration: 250, easing: Easing.linear })
-    } else {
-      animateTiming(typesProgress, 0, { duration: DURATION_BLOCKS.RESET, easing: Easing.linear })
-    }
+    setWinTypeText(newWinType)
   }).current
 
   useImperativeHandle(ref, () => ({ handStrength }))
 
+  if (!winTypeText) {
+    return null
+  }
+
   return (
-    <Animated.View style={[styles.TypesContainer, typesStyle]}>
+    <Reanimated.View style={styles.TypesContainer} entering={ZoomInUp.withInitialValues(styles.TypesContainerInitialValue)}>
       <CustomImage style={styles.TypesBackground} contentFit={'fill'} source={winTypeBackground} />
-      <CustomFastText style={styles.Types} numberOfLines={2}>{winTypeText}</CustomFastText>
-    </Animated.View>
+      <CustomFastText style={styles.Types} numberOfLines={2}>
+        {winTypeText}
+      </CustomFastText>
+    </Reanimated.View>
   )
 })

@@ -23,29 +23,30 @@ import {
   PokerModalGameMessageRef,
   PokerModalHandStrength,
   PokerModalHandStrengthMeter,
+  PokerModalHandStrengthRef,
   PokerModalJoinWaitingList,
   PokerModalPlayerAction,
   PokerModalPlayerAdvanceAction,
   PokerModalPlayerPostBlinds,
   PokerModalPlayerRaiseAction,
   PokerModalRabbit,
+  PokerModalRabbitRef,
   PokerModalRebuy,
   PokerModalRejoin,
   PokerModalRemoveChips,
   PokerModalRemoveChipsRef,
   PokerModalStraddle,
+  PokerModalStraddleRef,
   PokerModalTourneyBreak,
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
-  PokerModalWinnerPopup
+  PokerModalWinnerPopup,
+  PokerModalWinnerPopupRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { GameVariants } from '@constants'
-import { PokerModalStraddleRef } from '../../poker-modals/poker-modal-straddle/poker-modal-straddle.props'
 import { ModalHandStrengthMeterRef } from '../../poker-modals/poker-modal-hand-strength-meter/poker-modal-hand-strength-meter.props'
-import { PokerModalRabbitRef } from '../../poker-modals/poker-modal-rabbit/poker-modal-rabbit.props'
-import { PokerModalWinnerPopupRef } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 export interface Blocks {
   show: (...args) => void
@@ -70,6 +71,7 @@ export interface Modals {
   deal: RefObject<Blocks>
   dealMessage: RefObject<Blocks>
   handStrengthMeter: RefObject<ModalHandStrengthMeterRef>
+  handStrength: RefObject<PokerModalHandStrengthRef>
   gameInfo: RefObject<PokerModalGameInfoRef>
   straddle: RefObject<PokerModalStraddleRef>
   rabbit: RefObject<PokerModalRabbitRef>
@@ -109,6 +111,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     deal: useRef<Blocks>(null),
     dealMessage: useRef<Blocks>(null),
     handStrengthMeter: useRef<ModalHandStrengthMeterRef>(null),
+    handStrength: useRef<PokerModalHandStrengthRef>(null),
     gameInfo: useRef<PokerModalGameInfoRef>(null),
     straddle: useRef<PokerModalStraddleRef>(null),
     rabbit: useRef<PokerModalRabbitRef>(null),
@@ -160,7 +163,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && (
         table.isTutorial
           ? <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter} />
-          : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
+          : <PokerModalHandStrength table={table} ref={modals.handStrength} />
       )}
 
       {/** Non-critical buttons in footer */}

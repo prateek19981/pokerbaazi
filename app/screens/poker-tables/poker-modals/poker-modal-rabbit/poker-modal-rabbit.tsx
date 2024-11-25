@@ -1,29 +1,41 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-
-import { CustomLottieView, CustomText, CustomTouchableOpacity } from '@components'
-
-import { InitialRabbitButtonData, PokerModalRabbitProps, RabbitButtonData } from './poker-modal-rabbit.props'
-import { styles } from './poker-modal-rabbit.styles'
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
-import LottieTapToReveal from './assets/tap-to-reveal.json'
-import { View } from 'react-native'
-import { useStores } from '@models'
 import { parseBool } from '@baazi-games/js-common-utils'
 
-export const PokerModalRabbit: React.FunctionComponent<PokerModalRabbitProps> = memo(forwardRef((props, ref) => {
+import { CustomFastText, CustomLottieView, CustomTouchableOpacity } from '@components'
+import { PokerTableType, useStores } from '@models'
+import React, { FC, forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { View } from 'react-native'
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import LottieTapToReveal from './assets/tap-to-reveal.json'
+
+import { styles } from './poker-modal-rabbit.styles'
+
+export interface PokerModalRabbitRef {
+  show: () => void
+  hide: () => void
+}
+
+interface PokerModalRabbitProps {
+  ref: Ref<PokerModalRabbitRef>
+  table: PokerTableType
+}
+
+interface RabbitButtonData {
+  visible: boolean
+  showTapEmoji: boolean
+}
+
+const InitialRabbitButtonData: RabbitButtonData = {
+  visible: false,
+  showTapEmoji: false
+}
+
+export const PokerModalRabbit: FC<PokerModalRabbitProps> = memo(forwardRef((props, ref: Ref<PokerModalRabbitRef>) => {
   const { table } = props
 
   const store = useStores()
 
   const [rabbitButtonData, setRabbitButtonData] = useState<RabbitButtonData>(InitialRabbitButtonData)
-  const timeoutRef = useRef(null)
-
-  const show = useRef(() => {
-    timeoutRef.current && clearTimeout(timeoutRef.current)
-    const showTapEmoji = parseBool(store.PokerTables.rabbitTapEmoji)
-    setRabbitButtonData({ visible: true, showTapEmoji })
-    timeoutRef.current = setTimeout(hide, DURATION_BLOCKS.RABBIT_IDLE_TIMEOUT)
-  }).current
+  const timeoutRef = useRef<Timeout>(null)
 
   const hide = useRef(() => {
     setRabbitButtonData(InitialRabbitButtonData)
@@ -31,6 +43,13 @@ export const PokerModalRabbit: React.FunctionComponent<PokerModalRabbitProps> = 
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null
     }
+  }).current
+
+  const show = useRef(() => {
+    timeoutRef.current && clearTimeout(timeoutRef.current)
+    const showTapEmoji = parseBool(store.PokerTables.rabbitTapEmoji)
+    setRabbitButtonData({ visible: true, showTapEmoji })
+    timeoutRef.current = setTimeout(hide, DURATION_BLOCKS.RABBIT_IDLE_TIMEOUT)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -47,17 +66,15 @@ export const PokerModalRabbit: React.FunctionComponent<PokerModalRabbitProps> = 
   return (
     <>
       <CustomTouchableOpacity style={styles.Container} onPress={onRabbitPress}>
-        <CustomText style={styles.RabbitButtonText}>{'Rabbit'}</CustomText>
+        <CustomFastText style={styles.RabbitButtonText}>{'Rabbit'}</CustomFastText>
       </CustomTouchableOpacity>
       {rabbitButtonData.showTapEmoji
-        ? <View style={styles.TapToRevealContainer} pointerEvents={'none'}>
-          <CustomLottieView
-            style={styles.TapLottie}
-            source={LottieTapToReveal}
-            autoPlay={true}
-            loop={true} />
-          <CustomText style={styles.TapText}>Tap to reveal card</CustomText>
-        </View>
+        ? (
+          <View style={styles.TapToRevealContainer} pointerEvents={'none'}>
+            <CustomLottieView style={styles.TapLottie} source={LottieTapToReveal} autoPlay={true} loop={true} />
+            <CustomFastText style={styles.TapText}>Tap to reveal card</CustomFastText>
+          </View>
+        )
         : null}
     </>
   )
