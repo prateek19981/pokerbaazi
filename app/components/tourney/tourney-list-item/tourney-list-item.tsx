@@ -58,6 +58,8 @@ const getTourneyIcon = (tourney: TourneyType, wptIdentifier: string, wptTrophyId
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
+const prizeSeats = [0, 1]
+
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
   const { tourney, onPress, style, isNewListing = false } = props
   const {
@@ -180,7 +182,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
                 <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
                 <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
-                  {isPrizeTicket && !isMultiDay ? `${prize} Seats` : `₹${prize}`}
+                  {isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize) ? `${prize} Seat` :  `${prize} Seats` : `₹${prize}`}
                 </CustomFastText>
               </View>
               <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
