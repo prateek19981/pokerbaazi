@@ -5,6 +5,7 @@ import {
   GenericErrorLottie,
   IconHeader,
   ReactNativeModal,
+  CustomText,
   ScreenHeader
 } from '@components'
 import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, SnackbarStatus } from '@constants'
