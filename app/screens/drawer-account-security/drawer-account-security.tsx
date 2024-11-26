@@ -3,13 +3,12 @@ import { observer } from 'mobx-react-lite'
 import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, Icon, IconHeader, LoadProgress, OtpModal, ScreenHeader, Switch, Tooltip } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, Icon, IconHeader, LoadProgress, OtpModal, ScreenHeader, Switch, Tooltip, TooltipRef } from '@components'
 import { APP_REVIEW_MODULES, AppReview, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device } from '@utils'
 import { REVIEW_POKER_SEGMENT } from '@constants'
 import { useTheme } from '@theme'
 import { getImage, SVGS } from '@assets'
 import { useStores } from '@models'
-import { TooltipRef } from '../../components/tooltip/tooltip.props.tsx'
 
 import { makeStyles } from './drawer-account-security.styles'
 
@@ -91,8 +90,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     store.OtpStore.toggleOTPDialog(screenId, false)
   }
 
-  const onDeleteAccountPress = useRef((): void => {
-    tooltipRef.current?.toggleTooltip()
+  const onDeleteAccountPress = useRef(async (): Promise<void> => {
+    await tooltipRef.current?.toggleTooltip()
     navigation.navigate('DeleteAccount')
   }).current
 

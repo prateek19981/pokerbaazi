@@ -86,7 +86,7 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
             if (isVisible) {
               onClose?.()
             }
-            setIsVisible(!isVisible)
+            setIsVisible(prev => !prev)
           }
         }
       )
