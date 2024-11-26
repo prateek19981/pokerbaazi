@@ -150,6 +150,7 @@
 		<string>ppe</string>
 		<string>amazonpay</string>
 		<string>cugext</string>
+		<string>kiwi</string>
 	</array>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0.0</string>
