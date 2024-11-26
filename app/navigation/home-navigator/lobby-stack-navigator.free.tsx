@@ -107,6 +107,7 @@ export const LobbyStackNavigatorFree = !Device.isFree
           <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
           <LobbyFreeStack.Screen name="DeleteAccount" component={Screens.DeleteAccount} options={styles.mainScreenConfig}/>
+          <LobbyFreeStack.Screen name="HomeTourneyFinished" getComponent={() => getScreen('HomeTourneyFinished')} options={styles.mainScreenConfig} />
 
           { /** Poker TV */ }
           <LobbyFreeStack.Screen name="PokerTvHome" getComponent={() => getScreen('PokerTvHome')} options={styles.mainScreenConfig} />

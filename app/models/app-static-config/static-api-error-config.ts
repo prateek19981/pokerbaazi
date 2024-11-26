@@ -381,7 +381,7 @@ export const apiErrorConfig = {
   '422342': { 'fallbackMessage': 'Ledger is not properly configured. Contact playerrelations@pokerbaazi.com for further queries' },
   '422343': { 'fallbackMessage': 'You have exceeded your instant withdrawal count. Contact playerrelations@pokerbaazi.com for further queries' },
   '422344': { 'fallbackMessage': 'You have exceeded your normal withdrawal count. Contact playerrelations@pokerbaazi.com for further queries' },
-  '423001': { 'fallbackMessage': 'Account blocked' },
+  '423001': { 'fallbackMessage': 'Account Deleted' },
   '423002': { 'fallbackMessage': 'Your account is currently inactive. Please share your concern at playerrelations@pokerbaazi.com' },
   '450000': { 'fallbackMessage': 'IP Blocked' },
   '450001': { 'fallbackMessage': 'Ip blocked due to multiple attempt' },

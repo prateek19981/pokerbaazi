@@ -77,18 +77,18 @@ const FreeUserAvatarComponent = observer((props: any) => {
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, {}, true, true)
     trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, { userContactNumber: `${mobile}` })
     homeScreenBanner?.redirectionParams?.redirectionUrl && navigation.navigate('BrowserView', {
-      uri: homeScreenBanner.redirectionParams.redirectionUrl,
-      title: homeScreenBanner.redirectionParams.browserHeaderName ? homeScreenBanner.redirectionParams.browserHeaderName : 'PokerBaazi',
-      showHeader: !((homeScreenBanner.redirectionParams.showHeader && homeScreenBanner.redirectionParams.showHeader === '0')),
-      headerColor: (homeScreenBanner.redirectionParams.headerColor ? homeScreenBanner.redirectionParams.headerColor : colors.palette.blue04),
-      ...homeScreenBanner.redirectionParams.extraParams
+      uri: homeScreenBanner?.redirectionParams.redirectionUrl,
+      title: homeScreenBanner?.redirectionParams.browserHeaderName ? homeScreenBanner?.redirectionParams.browserHeaderName : 'PokerBaazi',
+      showHeader: !((homeScreenBanner?.redirectionParams.showHeader && homeScreenBanner?.redirectionParams.showHeader === '0')),
+      headerColor: (homeScreenBanner?.redirectionParams.headerColor ? homeScreenBanner?.redirectionParams.headerColor : colors.palette.blue04),
+      ...homeScreenBanner?.redirectionParams.extraParams
     })
 
     // common banner clicked event
     trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
       banner_name: 'Join VIP',
       lobby_name: 'Home Screen',
-      redirection: homeScreenBanner.redirectionParams.redirectionUrl,
+      redirection: homeScreenBanner?.redirectionParams.redirectionUrl,
       banner_type: 'Header'
     })
   }

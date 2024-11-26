@@ -4,6 +4,10 @@ import { StyleSheet, ViewStyle } from 'react-native'
 export const FILTERS_CONTAINER_HEIGHT = 104
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  Container: {
+    flex: 1
+  } as ViewStyle,
+
   FiltersContainer: {
     overflow: 'hidden',
     position: 'absolute',

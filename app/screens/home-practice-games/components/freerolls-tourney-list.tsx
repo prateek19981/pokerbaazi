@@ -1,4 +1,4 @@
-import { FilterButtonsNew, FilterSearchInput, GenericErrorLottie, TourneyList } from '@components'
+import { CustomView, FilterButtonsNew, FilterSearchInput, GenericErrorLottie, TourneyList } from '@components'
 import { FREEROLL_FILTERS, GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
@@ -101,7 +101,7 @@ export const FreerollsTourneyList: FC = observer(() => {
   const FreerollsComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
 
   return (
-    <>
+    <CustomView style={styles.Container}>
       {AnimatedFilters}
       <FreerollsComponent
         ref={tourneyRef}
@@ -136,6 +136,6 @@ export const FreerollsTourneyList: FC = observer(() => {
             onScrollListener={onScrollListener}
           />
         )}
-    </>
+    </CustomView>
   )
 })
