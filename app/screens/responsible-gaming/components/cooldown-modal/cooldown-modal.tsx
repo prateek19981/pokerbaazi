@@ -36,7 +36,7 @@ export const CooldownModal: React.FunctionComponent<ICooldownModal> = (props) =>
         </CustomView>
         <CustomView style={styles.PointsContainer}>
           <CustomText style={styles.InfoHeader}>What is Cooldown Period?</CustomText>
-          <CustomText style={styles.InfoText}>Cooldown period refers to a duration during which you cannot update your limits.</CustomText>
+          <CustomText style={styles.InfoText}>Cooldown period refers to a duration during which you cannot increase your limits.</CustomText>
         </CustomView>
         <CustomButton title={'Okay'} containerStyle={styles.ButtonContainer} titleStyle={styles.ButtonText} onPress={onModalHide} />
       </CustomView>
