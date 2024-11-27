@@ -210,8 +210,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     topUpRef.current?.show(gameState)
   }
 
-  const reBuy = () => {
+  const reBuy = (): void => {
     hide()
+    if (store.AppStateStore.shouldShowRGModal()) {
+      store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
+      return
+    }
     activeTable?.c.reBuyAvailability(gameState?.userSeatId)
   }
 
@@ -394,7 +398,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     PokerGameUtils.handleAddCash(EVENT_INITIATIONS.HEADER_ADD_CASH)
   }).current
 
-  const onTourneyItemPress = (item: any) => {
+  const onTourneyItemPress = (item: { onPress: FunctionType }): void => {
     if (store.AppStateStore.shouldShowRGModal()) {
       store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
       hide()
@@ -494,7 +498,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           tourneyOptionsListRef.map((item, index) => (
             <CustomTouchableOpacity
               key={item.name}
-              ref={ref => { tourneyOptionRef[index].view = ref }} onPress={item.onPress}
+              ref={ref => { tourneyOptionRef[index].view = ref }} onPress={() => onTourneyItemPress(item)}
               style={styles.DrawerRowContainer}
             >
               <View style={styles.RightRowContainer}>
