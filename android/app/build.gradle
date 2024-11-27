@@ -79,11 +79,11 @@ def enableProguardInReleaseBuilds = true
 def jscFlavor = 'org.webkit:android-jsc:+'
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 179
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 180
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "4.89.0"
+  return project.hasProperty('versionName') ? versionName : "4.90.0"
 }
 
 android {

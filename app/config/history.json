@@ -1,33 +1,13 @@
 [
   {
-    "time": "2024-11-25T11:47:40.034Z",
-    "version": "4.89.0+release.hard",
+    "time": "2024-11-27T06:18:12.159Z",
+    "version": "4.90.0+release.hard",
     "showUpdateNudge": false,
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.89.0.apk"
-  },
-  {
-    "time": "2024-11-18T09:11:39.104Z",
-    "version": "4.88.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.88.0.apk"
-  },
-  {
-    "time": "2024-10-31T09:06:10.453Z",
-    "version": "4.82.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Introducing Bomb Pot 💣 an exciting new format that makes cash games more explosive"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.82.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.90.0.apk"
   },
   {
     "time": "2024-10-14T16:45:40.528Z",
