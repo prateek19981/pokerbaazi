@@ -11,18 +11,20 @@ import { makeStyles } from './home-tourneys.styles'
 
 const ITEM_HEIGHT = 102
 
-const getItemLayout = (_: TourneyType[], index: number) => {
-  return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-}
+const getItemLayout = (_: TourneyType[], index: number): { length: number; offset: number; index: number } => ({
+  length: ITEM_HEIGHT,
+  offset: ITEM_HEIGHT * index,
+  index
+})
 
-const keyExtractor = (tourney: TourneyType) => String(tourney.tourneyId)
+const keyExtractor = (tourney: TourneyType): string => String(tourney.tourneyId)
 
 export const TourneySatelliteListing = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const { satelliteTourneyList } = store.HomeTourneysDetails
 
@@ -36,24 +38,17 @@ export const TourneySatelliteListing = observer(() => {
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
-        tourneyShortName: tourney.tourneyShortName,
+        tourneyShortName: tourney.tourneyShortName
       }
     })
   }).current
 
-  const renderListItem = ({ item }) => {
-    return (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
-  }
+  const renderListItem = ({ item }): React.JSX.Element => <TourneyListItem tourney={item} onPress={onTourneyPress} />
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Satellites'} />
-      <FlatList
-        data={satelliteTourneyList}
-        renderItem={renderListItem}
-        getItemLayout={getItemLayout}
-        keyExtractor={keyExtractor}
-      />
+      <FlatList data={satelliteTourneyList} renderItem={renderListItem} getItemLayout={getItemLayout} keyExtractor={keyExtractor} />
     </View>
   )
 })
