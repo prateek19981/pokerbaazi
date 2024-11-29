@@ -1,4 +1,4 @@
-import React, { RefObject, useMemo, useRef } from 'react'
+import React, { JSX, RefObject, useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -47,7 +47,7 @@ import { ModalHandStrengthMeterRef } from '../../poker-modals/poker-modal-hand-s
 import { PokerModalRabbitRef } from '../../poker-modals/poker-modal-rabbit/poker-modal-rabbit.props'
 import { PokerModalWinnerPopupRef } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
-interface Blocks {
+export interface Blocks {
   show: (...args) => void
   hide: (...args) => void
   setData: (...args) => void
@@ -82,7 +82,12 @@ export interface Modals {
   bombPot: RefObject<PokerModalBombPotRef>
 }
 
-export const useGameModals = function(table: PokerTableType, sharedComponents?: SharedComponentsRef, handleJoinSimilarTable?: FunctionType) {
+export interface IuseGameModals extends Modals {
+  hideAllActions: () => void
+  renderModals: () => JSX.Element
+}
+
+export const useGameModals = function(table: PokerTableType, sharedComponents: SharedComponentsRef, handleJoinSimilarTable = (): null => null): IuseGameModals {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
   const { showDebugInfo } = store.DebuggerStore

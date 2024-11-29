@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomImageBackground, CustomText, CustomTextInput } from '@components'
+import { CircularProgress, CircularProgressRef, CustomImageBackground, CustomText, CustomTextInput } from '@components'
 import { PokerTableType } from '@models'
 import { colors } from '@theme'
 import { images } from '@utils'
@@ -10,33 +10,34 @@ import { ActionButtonImage } from '../poker-modal-player-action/components'
 
 import { styles } from './poker-modal-ev-chop-action.styles'
 
+export interface PokerModalEVChopActionRef {
+  show: (arg1: ObjectType) => void
+  hide: () => void
+}
+
 export interface PokerModalEVChopActionProps {
-  ref: Ref<{ show: (arg1: ObjectType) => void; hide: () => void }>
   table: PokerTableType
 }
 
-export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopActionProps> = memo(forwardRef((props, ref) => {
-
+export const PokerModalEVChopAction = memo(forwardRef((props: PokerModalEVChopActionProps, ref: Ref<PokerModalEVChopActionRef>) => {
   const { table } = props
+
   const [isVisible, setVisible] = useState(false)
   const [payOut, setPayOut] = useState(0)
   const [potAmount, setPotAmount] = useState(0)
   const [totalTime, setTotalTime] = useState(0)
-  const timer = useRef(null)
-  const circularProgressRef = useRef(null)
   const [countTimer, setCountTimer] = useState('')
+
+  const timer = useRef<any>(null)
+  const circularProgressRef = useRef<CircularProgressRef>(null)
+
   const applyEVChop = useCallback(() => {
     table.c?.gameEvChopAction(true)
-  }, [])
+  }, [table.c])
 
   const rejectEVChop = useCallback(() => {
     table.c?.gameEvChopAction(false)
-  }, [])
-
-  const show = (data: ObjectType): void => {
-    setVisible(true)
-    setData(data)
-  }
+  }, [table.c])
 
   const hide = (): void => {
     setVisible(false)
@@ -47,10 +48,10 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
   }).current
 
   const setData = useRef(actionData => {
-    const { potAmount, payOut, displayTime } = actionData
+    const { potAmount: pAmount, payOut: pOut, displayTime } = actionData
     const endingTimestamp = Date.now() + displayTime
-    setPayOut(payOut)
-    setPotAmount(potAmount)
+    setPayOut(pOut)
+    setPotAmount(pAmount)
     setCountDown(displayTime / 1000)
     setTotalTime(displayTime)
 
@@ -79,6 +80,11 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
       }, 1000)
     }, 50)
   }).current
+
+  const show = (data: ObjectType): void => {
+    setVisible(true)
+    setData(data)
+  }
 
   useEffect(() => {
     circularProgressRef.current?.animate((parseInt(countTimer) / totalTime) * 100000)
@@ -114,7 +120,6 @@ export const PokerModalEVChopAction: React.FunctionComponent<PokerModalEVChopAct
             style={styles.ProgressNumber}
             textAlignVertical={'center'}
             editable={false}
-            underlineColorAndroid={null}
           />
         </CustomImageBackground>
         <View>

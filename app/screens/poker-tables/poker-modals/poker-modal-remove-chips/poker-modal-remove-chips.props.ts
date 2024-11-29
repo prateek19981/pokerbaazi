@@ -9,7 +9,7 @@ export interface PokerModalRemoveChipsRef {
   hide: () => void
 }
 
-export interface ModalData {
+export interface RemoveChipsData {
   gameBigBlind: number | string
   gameSmallBlind: number | string
   gameId: number
@@ -25,7 +25,7 @@ export interface SliderData {
   gameMinBuyIn: number | string
 }
 
-export const InitialModalData: ModalData = {
+export const InitialModalData: RemoveChipsData = {
   gameBigBlind: 1,
   gameSmallBlind: 1,
   gameId: 1,
@@ -37,6 +37,6 @@ export const InitialModalData: ModalData = {
 }
 
 export const InitialSliderData: SliderData = {
-  sliderContent: `0`,
-  gameMinBuyIn: 0,
+  sliderContent: '0',
+  gameMinBuyIn: 0
 }
