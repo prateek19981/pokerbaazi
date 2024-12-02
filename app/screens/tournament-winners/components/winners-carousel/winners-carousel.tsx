@@ -17,7 +17,7 @@ import {
   ReanimatedCarousel
 } from '@components'
 import { ACTIVE_AVATAR } from '@constants'
-import { useStores } from '@models'
+import { RootStore, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import {
@@ -33,15 +33,22 @@ import {
 } from '@utils'
 
 import { styles } from './winners-carousel.styles'
+import { StyleProp, ViewStyle } from 'react-native'
+import { Winner } from '../../tournament-winners'
 
 interface PaginationProps {
-  section: Array<any>
+  section: Array<Winner>
+}
+
+interface PaginationRefHandle {
+  setActiveIndex: (index: number) => void
+  currentActiveIndex?: number
 }
 
 interface CarouselCardProps {
   userId: string
   name: string
-  image: number
+  image: string
   avatarImage: number
   profileImage?: string
   username: string
@@ -64,14 +71,14 @@ const Pagination = forwardRef((props: PaginationProps, ref) => {
     setActiveIndex
   }))
 
-  const getVisibleIndices = () => {
+  const getVisibleIndices = (): number[] => {
     if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i)
     if (activeIndex < 2) return [0, 1, 2, 3, 4]
     if (activeIndex >= totalPages - 2) return Array.from({ length: 5 }, (_, i) => totalPages - 5 + i)
     return Array.from({ length: 5 }, (_, i) => activeIndex - 2 + i)
   }
 
-  const getDotStyle = (index: number) => {
+  const getDotStyle = (index: number): StyleProp<ViewStyle> => {
     const distance = Math.abs(activeIndex - index)
     if (distance === 0) return styles.ActiveDot
     if (distance === 1) return styles.NeighbourDot
@@ -111,12 +118,12 @@ const CarouselCard = ({
   avatarImage,
   profileImage,
   setIsShareModalOpen
-}: CarouselCardProps) => {
+}: CarouselCardProps): React.JSX.Element => {
   const navigation = useNavigation()
   const store = useStores()
   const branchLinkRef = useRef('')
 
-  const getBranchData = async () => {
+  const getBranchData = async (): Promise<void> => {
     if (!branchLinkRef.current) {
       const branchLinkData = await generateBranchObjectLink(
         'IPM Winners 2024',
@@ -133,7 +140,7 @@ const CarouselCard = ({
     }
   }
 
-  const onPressFinalTable = () => {
+  const onPressFinalTable = (): void => {
     if (!isLastItem) {
       trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_CLICKED, store.AuthStore, {
         cardNumber,
@@ -143,7 +150,7 @@ const CarouselCard = ({
     }
   }
 
-  const onPressViewProfile = () => {
+  const onPressViewProfile = (): void => {
     if (!isLastItem) {
       trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_CLICKED, store.AuthStore, {
         cardNumber,
@@ -153,7 +160,7 @@ const CarouselCard = ({
     }
   }
 
-  const onPressViewAllEvent = () => {
+  const onPressViewAllEvent = (): void => {
     if (isLastItem) {
       trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_CLICKED, store.AuthStore, {
         cardNumber,
@@ -163,7 +170,7 @@ const CarouselCard = ({
     }
   }
 
-  const captureScreenAndShare = async () => {
+  const captureScreenAndShare = async (): Promise<void> => {
     try {
       const imageUri = await CaptureShot.captureScreen({
         format: 'jpg',
@@ -173,7 +180,15 @@ const CarouselCard = ({
 
       if (imageUri) {
         await getBranchData()
-        const options: any = {
+        const options: {
+          title: string
+          subject: string
+          url: string
+          type: string
+          failOnCancel: boolean
+          message?: string
+          filename?: string
+        } = {
           title: 'IPM 2024',
           subject: 'IPM 2024',
           url: imageUri,
@@ -194,12 +209,12 @@ const CarouselCard = ({
           setIsShareModalOpen(false)
         }
       }
-    } catch (error) {
+    } catch {
       setIsShareModalOpen(false)
     }
   }
 
-  const onPressShare = () => {
+  const onPressShare = (): void => {
     setIsShareModalOpen(true)
     trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_CLICKED, store.AuthStore, {
       cardNumber,
@@ -298,12 +313,20 @@ export const WinnersCarousel = ({
   hideButtons,
   setIsShareModalOpen,
   storeData
-}) => {
+}: {
+  winners: Array<Winner>
+  setIsFirstItem: (val: boolean) => void
+  setIsLastItemVisible: (value: boolean) => void
+  setCurrentTournamentName: (value: string) => void
+  hideButtons: boolean
+  setIsShareModalOpen: (value: boolean) => void
+  storeData: RootStore
+}): React.JSX.Element => {
   const timeoutRef = useRef<Timeout>(null)
   const scrollY = useSharedValue(0, true)
   const width = Device.screenWidth
   const carouselHeight = hideButtons ? 340 : 370
-  const paginationRef = useRef(null)
+  const paginationRef = useRef<PaginationRefHandle | null>(null)
   const [lastHandledIndex, setLastHandledIndex] = useState<number | null>(null)
   const lastHandledIndexRef = useRef(lastHandledIndex)
   const lastIndexRef = useRef<number | null>(null)
@@ -342,8 +365,8 @@ export const WinnersCarousel = ({
           trackEventCleverTap(TRACK_EVENTS.IPM_WINNER_CARD_SWIPED, storeData.AuthStore, { CardNumber: lastIndexRef.current + 1 })
         }
 
-        if (newActiveIndex !== (paginationRef.current as any)?.currentActiveIndex) {
-          (paginationRef.current as any)?.setActiveIndex(newActiveIndex)
+        if (newActiveIndex !== paginationRef.current?.currentActiveIndex) {
+          paginationRef.current?.setActiveIndex(newActiveIndex)
           setCurrentTournamentName(winners[newActiveIndex]?.tournamentName)
         }
 
@@ -355,13 +378,13 @@ export const WinnersCarousel = ({
     [winners]
   )
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
     }
   }, [])
 
-  const renderItem = ({ item, index }: { item: any; index: number }) => {
+  const renderItem = ({ item, index }: { item: Winner; index: number }): React.JSX.Element => {
     const isLastItem = index === winners?.length - 1
     return (
       <CarouselCard

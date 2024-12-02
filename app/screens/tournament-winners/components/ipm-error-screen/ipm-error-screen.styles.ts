@@ -1,10 +1,7 @@
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-
 export const styles = StyleSheet.create({
-
   ErrorImage: {
     height: 124,
     width: 124
@@ -35,7 +32,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     backgroundColor: colors.palette.white,
-    borderRadius: 8,
-  } as ViewStyle,
-
+    borderRadius: 8
+  } as ViewStyle
 })

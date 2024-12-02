@@ -19,9 +19,9 @@ import { WinnersCarousel } from './components/winners-carousel/winners-carousel'
 
 import { styles } from './tournament-winners.styles'
 
-interface Winner {
+export interface Winner {
   amount: number
-  avatarImage: string
+  avatarImage: number
   city: string
   name: string
   profileImage: string
@@ -36,7 +36,7 @@ export const TournamentWinners = observer(() => {
   const navigation = useNavigation()
   const [winners, setWinners] = useState<Array<Winner>>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [isFirstItem, setIsFirstItem] = useState(null)
+  const [isFirstItem, setIsFirstItem] = useState<boolean>(false)
   const [isLastItemVisible, setIsLastItemVisible] = useState<boolean>(false)
 
   const [currentTournamentName, setCurrentTournamentName] = useState<string>(winners[0]?.tournamentName || '')
@@ -44,12 +44,12 @@ export const TournamentWinners = observer(() => {
 
   const store = useStores()
 
-  const onPressViewAllEvent = () => {
+  const onPressViewAllEvent = (): void => {
     trackEventCleverTap(TRACK_EVENTS.IPM_VIEW_ALL_EVENTS_CLICKED, store.AuthStore)
     navigation.navigate('TournamentWinnersAllEvents')
   }
 
-  const fetchData = async () => {
+  const fetchData = async (): Promise<void> => {
     setIsLoading(true)
     const data = await store.TournamentWinnersStore.fetchTournamentMarqueeWinners()
     if (data) {
@@ -62,10 +62,10 @@ export const TournamentWinners = observer(() => {
 
   useEffect(() => {
     fetchData()
-    return () => setWinners([])
+    return (): void => setWinners([])
   }, [])
 
-  const onPressRetryButton = () => {
+  const onPressRetryButton = (): void => {
     fetchData()
   }
 
@@ -74,11 +74,11 @@ export const TournamentWinners = observer(() => {
   return (
     <CustomView style={styles.ScreenContainer}>
       <CustomView style={styles.Logo}>
-        <CustomImage resizeMode={'stretch'} style={styles.HeaderImage} source={images['image_ipm_main_bg_header']} />
+        <CustomImage resizeMode={'stretch'} style={styles.HeaderImage} source={images.image_ipm_main_bg_header} />
       </CustomView>
       <ScreenHeader showBackButton={!isShareModalOpen} containerStyle={styles.ScreenHeader} />
       <CustomView style={styles.ContentContainerBackground}>
-        <CustomImageBackground style={styles.Background} resizeMode={'cover'} source={images['image_ipm_main_bg']}>
+        <CustomImageBackground style={styles.Background} resizeMode={'cover'} source={images.image_ipm_main_bg}>
           {isLoading ? (
             <LoadProgress absoluteCenter={true} />
           ) : winners?.length !== 0 ? (

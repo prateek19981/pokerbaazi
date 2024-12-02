@@ -4,10 +4,10 @@ import React from 'react'
 import { styles } from './ipm-error-screen.styles'
 
 interface IpmErrorScreenProps {
-  onPressRetry: (...arg: any[]) => void
+  onPressRetry: (...arg: unknown[]) => void
 }
 
-export const IpmErrorScreen = (props: IpmErrorScreenProps) => {
+export const IpmErrorScreen = (props: IpmErrorScreenProps): React.JSX.Element => {
   const { onPressRetry } = props
   return (
     <GenericErrorLottie
@@ -16,7 +16,7 @@ export const IpmErrorScreen = (props: IpmErrorScreenProps) => {
       errorDetailStyle={styles.ErrorDetailStyle}
       info={'Please try again after some time'}
       errorInfoStyle={styles.ErrorInfoStyle}
-      lottieSource={images['image_ipm_no_internet']}
+      lottieSource={images.image_ipm_no_internet}
       isLottie={false}
       isImage={true}
       actionText={'Try Again'}
