@@ -10,7 +10,7 @@ import { round } from 'lodash'
 import { makeStyles } from './deposit-dynamic-breakup.styles'
 import { SVGS } from '@assets'
 
-export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress }: any) => {
+export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress, deductGstInTwoParts }: any) => {
 
   const { feeRate, discFeeRate, maxCap } = gatewayFee || {}
 
@@ -22,10 +22,15 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
-  const gstToBePaid = +((amount * gstRate) / (100 + gstRate)).toFixed(2)
-  const gstToBeRefunded = +((gstToBePaid * gstRefundRate) / 100).toFixed(2)
-  const gstBorneByUser = userGstCollectionRate ? +((amount * userGstCollectionRate) / (100 + gstRate)).toFixed(2) : 0
-  const gstRefundedByUs = userGstCollectionRate ? +(gstToBePaid - gstBorneByUser).toFixed(2) : gstToBePaid
+  let gstToBePaid = +((amount * gstRate) / (100 + gstRate))
+  if (deductGstInTwoParts) {
+    gstToBePaid = round(round(gstToBePaid / 2, 2) * 2, 2)
+  } else {
+    gstToBePaid = round(gstToBePaid, 2)
+  }
+  const gstToBeRefunded = round(+((gstToBePaid * gstRefundRate) / 100), 2)
+  const gstBorneByUser = userGstCollectionRate ? round(+((amount * userGstCollectionRate) / (100 + gstRate)), 2) : 0
+  const gstRefundedByUs = userGstCollectionRate ? round(+(gstToBePaid - gstBorneByUser), 2) : gstToBePaid
   const amountYouWillGet = +(amount - (userGstCollectionRate ? gstBorneByUser : (gstToBePaid - gstToBeRefunded))).toFixed(2)
   const amountYouShouldGet = +(amount - gstToBePaid).toFixed(2)
 

@@ -21,6 +21,7 @@ import { DepositBottomSheet } from '../deposit-bottom-sheet'
 import { BreakupInfoModal } from '../../../cashier-add-cash-method/components'
 import { translate } from '@translate'
 import { ReKycStrip } from '../re-kyc-strip/re-kyc-strip'
+import { round } from 'lodash'
 
 export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit, transactionPaymentModeDetails, isPokerBreakActive, pokerBreakEndTime, setRgStatus, isAccountBlocked }: any) => {
   const store = useStores()
@@ -46,7 +47,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const { isKycDone, reKycStatus } = store.UserStore
   const { reKycDate } = store.AppStateStore
 
-  const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees } = store.PaymentStore
+  const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees, deductGstInTwoParts, userGstCollectionRate } = store.PaymentStore
   const { lastPaymentMode, lastPaymentModeDetails } = gatewayFee
 
   const { available, consumed, availableCount, consumedCount, typeCount, typeAmount, perTxnLimit } = depositLimits
@@ -337,8 +338,14 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
 
   const valueInNum = parseInt(value) || 0
 
-  const gstToBePaid = +((valueInNum * gstRate) / (100 + gstRate)).toFixed(2)
-  const gstToBeRefunded = +((gstToBePaid * gstRefundRate) / 100).toFixed(2)
+  let gstToBePaid = +((valueInNum * gstRate) / (100 + gstRate))
+  if (deductGstInTwoParts) {
+    gstToBePaid = round(round(gstToBePaid / 2, 2) * 2, 2)
+  } else {
+    gstToBePaid = round(gstToBePaid, 2)
+  }
+  const gstBorneByUser = userGstCollectionRate ? round(+((valueInNum * userGstCollectionRate) / (100 + gstRate)), 2) : 0
+  const gstRefundedByUs = userGstCollectionRate ? round(+(gstToBePaid - gstBorneByUser), 2) : gstToBePaid
 
   const { maxCap = 0 } = gatewayFeeComponent || {}
   const processingFeeActuallyPaid = +((valueInNum * gatewayFeeComponent?.discFeeRate) / 100).toFixed(2)
@@ -455,7 +462,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
           showCvv={paymentModeKey === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
           onPayUsingPress={() => onAddCash(true)}
           netPayAmount={addCommasToNumber(netPayAmount)}
-          gstBonus={gstToBeRefunded}
+          gstBonus={gstRefundedByUs}
           paymentMethod = {paymentMethodForBottomSheet}
           show={isValidDepositAmount && paymentMode && !appliedCodeError}
           isPaymentEnabled = {!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}

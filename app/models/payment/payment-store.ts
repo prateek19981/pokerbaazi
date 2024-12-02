@@ -25,14 +25,14 @@ const defaultPaymentStatusInfo = {
   userSelectedState: '',
   digiLockerUrlError: '',
   fppBonus: 0,
-  error: false,
+  error: false
 }
 
 const cardActions = (self) => ({
 
   addNewCard: (card) => {
     self.savedCardsList = [...self.savedCardsList, card]
-  },
+  }
 
 })
 
@@ -141,7 +141,7 @@ const updateDataActions = (self) => ({
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
     self.paymentParameters = { surl: '', furl: '', txnId: '' }
-  },
+  }
 
 })
 
@@ -151,7 +151,7 @@ const paymentActions = (self) => ({
       amount: self.amount,
       code: self.appliedDepositCode,
       gateway_code: self.selectedPaymentMode,
-      payment_method: self.selectedPaymentMethod,
+      payment_method: self.selectedPaymentMethod
     }
     switch (self.selectedPaymentMethod) {
       case 'card': {
@@ -178,7 +178,7 @@ const paymentActions = (self) => ({
     return paymentMethodPayloads
   },
 
-  depositCash: flow(function* (paymentMode:string) {
+  depositCash: flow(function *(paymentMode: string) {
     try {
       let payload: any
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
@@ -186,7 +186,7 @@ const paymentActions = (self) => ({
       } else {
         payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
         if (self.selectedPaymentMethod === PaymentMethods.UPI) {
-          payload['vpa'] = self.newUPI
+          payload.vpa = self.newUPI
         }
       }
       payload.payment_mode = paymentMode
@@ -213,7 +213,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getPaymentStoreData: flow(function* () {
+  getPaymentStoreData: flow(function *() {
     self.setGatewayLoadingStatus(true)
     try {
       const response = yield Api.getPaymentGateway()
@@ -252,12 +252,12 @@ const paymentActions = (self) => ({
     }
   }),
 
-  validateDepositAmount: flow(function* () {
+  validateDepositAmount: flow(function *() {
     const payload = { amount: self.amount, deposit_code: self.appliedDepositCode }
     self.isValidateDepositAmountLoading = true
     let isValidDepositAmount = false
     try {
-      const { msg }: {msg:ValidateDepositAmountResponse} = yield Api.validateDepositAmount(payload)
+      const { msg }: {msg: ValidateDepositAmountResponse} = yield Api.validateDepositAmount(payload)
       self.gatewayFees = msg.gatewayFees
       self.customerId = msg.customerId
 
@@ -278,21 +278,21 @@ const paymentActions = (self) => ({
           return self.rootStore.ToasterStore.showDialog(
             {
               status: DIALOG_STATE.FAILURE,
-              message: error.message.includes('already') ? translate('accountApi.alreadyHaveTournamentTicket') : errorText,
+              message: error.message.includes('already') ? translate('accountApi.alreadyHaveTournamentTicket') : errorText
             },
-            { translate: false, priority: ToasterPriority.HIGH },
+            { translate: false, priority: ToasterPriority.HIGH }
           )
         }
         case ERROR_CODES.DEPOSIT_AMOUNT_INVALID:{
           return self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
-            error: errorText,
+            error: errorText
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
         case ERROR_CODES.USER_FROM_BANNED_STATE:{
           return self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
-            error: errorText,
+            error: errorText
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
         default:
@@ -310,16 +310,16 @@ const paymentActions = (self) => ({
       }
     }
   }),
-  getCardInfo: flow(function* (cardNumber) {
+  getCardInfo: flow(function *(cardNumber) {
     try {
       const payload = { card_digit: cardNumber }
       const { msg } = yield Api.getCardInfo(payload)
       return msg?.cardType
     } catch (error) {
-      console.log("Error: ", error)
+      console.log('Error: ', error)
     }
   }),
-  getCurrentPaymentStatus: flow(function* (juspayResponse) {
+  getCurrentPaymentStatus: flow(function *(juspayResponse) {
     try {
       const txnId = self.paymentParameters.txnId
       const payload = { txn_id: txnId }
@@ -346,7 +346,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getGstInvoiceUrl: flow(function* (txnId) {
+  getGstInvoiceUrl: flow(function *(txnId) {
     try {
       const payload = { txn_id: txnId }
       const result = yield Api.getGstInvoiceUrl(payload)
@@ -357,7 +357,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getWithdrawPaymentStatus: flow(function* (txnId: string) {
+  getWithdrawPaymentStatus: flow(function *(txnId: string) {
     try {
       const transformResponse = ({ response }) => {
         const { data } = response
@@ -381,9 +381,10 @@ const paymentActions = (self) => ({
     self.kycStatus = data.kycStatus
     self.userGstCollectionRate = data.userGstCollectionRate
     self.gatewayFees = data.gatewayFees
+    self.deductGstInTwoParts = data.deductGstInTwoParts
   },
 
-  getAddCashAmountSuggestions: flow(function* () {
+  getAddCashAmountSuggestions: flow(function *() {
     try {
       const result = yield Api.getAddCashAmountSuggestionsV2()
       result?.msg && self.updateDepositLimits(result?.msg)
@@ -393,7 +394,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  deleteCard: flow(function* (paymentOptionId: string) {
+  deleteCard: flow(function *(paymentOptionId: string) {
     try {
       const payload = { payment_option_id: paymentOptionId }
       yield Api.deleteCard(payload)
@@ -482,7 +483,7 @@ const views = self => ({
             isDown: (
               paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
               paymentModesLowSuccessRate.includes(bank.code)
-            ),
+            )
           })
         }
         if (bankList.length === recommendedConfigNetBanking.length) break
@@ -507,7 +508,7 @@ const views = self => ({
             option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
             paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
             paymentModesLowSuccessRate.includes(option.code)
-          ),
+          )
         })
       }
     })
@@ -519,7 +520,7 @@ const views = self => ({
             isDown: (
               paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
               paymentModesLowSuccessRate.includes(wallet.code)
-            ),
+            )
           })
         }
         if (walletsList.length === recommendedConfigWallet.length) break
@@ -544,7 +545,7 @@ const views = self => ({
             option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
             paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
             paymentModesLowSuccessRate.includes(option.code)
-          ),
+          )
         })
       }
     })
@@ -556,7 +557,7 @@ const views = self => ({
             isDown: (
               paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
               paymentModesLowSuccessRate.includes(upi.code)
-            ),
+            )
           })
         }
         if (upiList.length === recommendedConfigUpi.length) break
@@ -606,7 +607,7 @@ export const PaymentModel = types
       expiryDate: '',
       name: '',
       paymentOptionId: '',
-      cvv: '',
+      cvv: ''
     },
     savedCardsList: [],
     searchedUpiText: '',
@@ -623,6 +624,7 @@ export const PaymentModel = types
     dailyTotalDepositUpi: 0,
     gstRate: 28,
     gstRefundRate: 0,
+    deductGstInTwoParts: false,
     gatewayFee: {
       feeRate: 0,
       discFeeRate: 0,
@@ -630,8 +632,8 @@ export const PaymentModel = types
       maxCap: 0,
       lastPaymentMode: '',
       lastPaymentModeDetails: {
-        payCode: '',
-      },
+        payCode: ''
+      }
     },
     depositLimits: {
       available: 0,

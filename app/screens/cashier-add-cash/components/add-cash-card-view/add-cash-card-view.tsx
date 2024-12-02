@@ -70,7 +70,8 @@ export const AddCashCardView = observer(
       depositLimits,
       gstRate,
       gstRefundRate,
-      userGstCollectionRate
+      userGstCollectionRate,
+      deductGstInTwoParts
     } = store.PaymentStore
 
     const { available, consumed, availableCount, consumedCount, typeAmount, typeCount, perTxnLimit } = depositLimits
@@ -195,6 +196,7 @@ export const AddCashCardView = observer(
                     gatewayFee={gatewayFeeComponent}
                     paymentMode={!!paymentMode}
                     onInfoIconPress={onInfoIconPress}
+                    deductGstInTwoParts={deductGstInTwoParts}
                   />
                 }
               </CustomView>
