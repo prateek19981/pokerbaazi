@@ -18,15 +18,15 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import { IpmErrorScreen } from '../tournament-winners/components/ipm-error-screen/ipm-error-screen'
 import { styles } from './tournament-winners-all-events.styles'
-
-interface TournamentDayItem {
-  date: string
-  tournaments: Array<TournamentItem>
-}
+import { JSX } from 'react'
 
 interface TournamentItem {
   tournamentName: string
   entries: number
+}
+interface TournamentDayItem {
+  date: string
+  tournaments: Array<TournamentItem>
 }
 
 export const TournamentWinnersAllEvents = observer(() => {
@@ -36,17 +36,17 @@ export const TournamentWinnersAllEvents = observer(() => {
   const [data, setData] = useState([])
   const store = useStores()
 
-  const fetchData = async () => {
+  const fetchData = async (): Promise<void> => {
     setIsLoading(true)
-    const data = await store.TournamentWinnersStore.fetchAllTournamentEvents()
-    if (data) {
-      setData(data?.allEventsList)
+    const _data = await store.TournamentWinnersStore.fetchAllTournamentEvents()
+    if (_data) {
+      setData(_data?.allEventsList)
     }
     setIsLoading(false)
   }
 
   // Toggle active section
-  const toggleSection = (index: number) => {
+  const toggleSection = (index: number): void => {
     setActiveSection(activeSection === index ? null : index)
   }
 
@@ -77,20 +77,20 @@ export const TournamentWinnersAllEvents = observer(() => {
     (section: TournamentDayItem, index: number) => {
       if (index !== activeSection) return null
 
-      const onPressTourneyItem = (tournamentId: number, tournamentName: string) => {
+      const onPressTourneyItem = (tournamentId: number, tournamentName: string): void => {
         trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.IPM_ALL_EVENTS_TOURNAMENT_CLICKED, store.AuthStore, {
           tournamentName
         })
         navigation.navigate('TournamentWinnersFinalTable', { tournamentId })
       }
 
-      const keyExtractor = (item: TournamentItem) => `tournament-item-${item.tournamentName}`
+      const keyExtractor = (item: TournamentItem): string => `tournament-item-${item.tournamentName}`
 
-      const renderItem = ({ item }) => (
+      const renderItem = ({ item }): JSX.Element => (
         <CustomPressable onPress={() => onPressTourneyItem(item?.tournamentId, item?.tournamentName)} style={styles.TourneyItemContainer}>
           <CustomFastText style={styles.TournamentName}>{item?.tournamentName}</CustomFastText>
           <CustomView style={styles.EntriesContainer}>
-            <CustomImage style={styles.PlayerIcon} resizeMode={'cover'} source={images['image_games_tournament_players']} />
+            <CustomImage style={styles.PlayerIcon} resizeMode={'cover'} source={images.image_games_tournament_players} />
             <CustomFastText style={styles.EntriesText}>{'Entries: '}</CustomFastText>
             <CustomFastText style={[styles.EntriesText, styles.EntriesCount]}>{item?.tournamentEntries}</CustomFastText>
           </CustomView>
@@ -102,29 +102,27 @@ export const TournamentWinnersAllEvents = observer(() => {
     [activeSection, styles]
   )
 
-  const renderSection = ({ item, index }: { item: TournamentDayItem; index: number }) => {
-    return (
-      <View style={styles.SectionStyle}>
-        {renderTourneyDayHeader(item, index)}
-        {renderTourneyList(item, index)}
-      </View>
-    )
-  }
+  const renderSection = ({ item, index }: { item: TournamentDayItem; index: number }): JSX.Element => (
+    <View style={styles.SectionStyle}>
+      {renderTourneyDayHeader(item, index)}
+      {renderTourneyList(item, index)}
+    </View>
+  )
 
-  const keyExtractor = (item: TournamentDayItem) => `tournament-item-${item.date}`
+  const keyExtractor = (item: TournamentDayItem): string => `tournament-item-${item.date}`
 
   useEffect(() => {
     fetchData()
-    return () => setData([])
+    return (): void => setData([])
   }, [])
 
-  const onPressRetryButton = () => {
+  const onPressRetryButton = (): void => {
     fetchData()
   }
 
   return (
     <>
-      <CustomImageBackground source={images['image_final_table_screen_bg']} style={styles.BackgroundImage}>
+      <CustomImageBackground source={images.image_final_table_screen_bg} style={styles.BackgroundImage}>
         <ScreenHeader title={'IPM 2024'} containerStyle={styles.Header} />
         {isLoading ? (
           <LoadProgress absoluteCenter={true} />

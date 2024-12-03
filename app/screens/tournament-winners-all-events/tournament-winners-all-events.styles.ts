@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
   ListContentContainer: {
     paddingHorizontal: 16,
     paddingBottom: 100,
-    flexGrow:1,
+    flexGrow: 1
   } as ViewStyle,
 
   TourneyItemContainer: {
