@@ -44,7 +44,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
   const store = useStores()
   const table: PokerTableOFC = store.PokerTables.openTables[tableIndex]
 
-  const points = useGamePoints(table.numberOfSeats || 3)
+  const points = useGamePoints(table?.numberOfSeats || 3)
 
   const modals = useGameModals(table, sharedComponents)
 

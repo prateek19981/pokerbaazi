@@ -179,7 +179,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
       {handDetails && tableVisible && (
         <>
           <PTReplayer
-            key={handDetails.roomProperty.numberOfSeats} // needs to recreate hand player if number of seats changes
+            key={handDetails.roomProperty?.numberOfSeats} // needs to recreate hand player if number of seats changes
             handDetails={handDetails}
             onNextPress={handleNextPress}
             onPreviousPress={handlePreviousPress}

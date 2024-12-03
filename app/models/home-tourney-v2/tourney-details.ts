@@ -373,7 +373,7 @@ const tourneyDetailsActions = (self) => ({
         lobbyName: self.roomName,
         screenId: `poker-table-${table.id}`
       }
-      table.maxPlayers = table.numberOfSeats || 6
+      table.maxPlayers = table?.numberOfSeats || 6
       table.newGameEngine = true
       return table
     } else {
