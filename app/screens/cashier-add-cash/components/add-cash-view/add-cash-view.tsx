@@ -5,7 +5,15 @@ import { useTheme } from '@theme'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { CircularProgress, CustomHorizontalList, CustomImage, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, Icon, TinyCarouselReanimated } from '@components'
 import { config } from '@config'
-import { PaymentMethodModes, PaymentMethodSections, PaymentMethods, PaymentModes, SNACKBAR_STATUS, SelectionPaymentType } from '@constants'
+import {
+  PaymentMethodModes,
+  PaymentMethodSections,
+  PaymentMethods,
+  PaymentModes,
+  SNACKBAR_STATUS,
+  SelectionPaymentType,
+  TransactionSuccessRate
+} from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { Device, TRACK_EVENTS, debounce, trackEventCleverTap } from '@utils'
@@ -160,6 +168,12 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   useEffect(() => {
     const { paymentMode: toUpdatePaymentMode, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
     const toUpdateGatewayFee = getGatewayFeeComponent(toUpdatePaymentModeKey, toUpdatePaymentMode)
+    const { paymentModesLowSuccessRate, disableDownMethods } = store.AppStaticConfigStore.cashierConfig
+    const isDown =
+      toUpdatePaymentMode?.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      paymentModesLowSuccessRate.includes(toUpdatePaymentMode?.code)
+    if (disableDownMethods && isDown) return
+
     if (!!toUpdatePaymentMode && !toUpdateGatewayFee) return
     setPaymentMode(toUpdatePaymentMode)
     setPaymentModeKey(toUpdatePaymentModeKey)

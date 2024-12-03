@@ -1,4 +1,5 @@
 export const cashierConfig = {
+  disableDownMethods: true,
   unsupportedCardTypes: ['AMERICAN-EXPRESS', 'DINERS-CLUB', 'DINERS'],
   unsupportedCardMessage: 'We don’t accept AMEX and Diners Club. Please use a different card.',
   nudgeInitiatedDate: '2024-03-10 00:00:00',

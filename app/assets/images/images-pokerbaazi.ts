@@ -431,6 +431,7 @@ export const AllImages = [
   'tournament_icon_satellite_wpt',
   'tournament_icon_bounty_wpt',
   'tournament_icon_multi_day_wpt',
+  'warning-white-border',
   // ReKyc
   'image_orange_warning',
   'image_red_warning',
@@ -848,6 +849,7 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_more_frames':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/more-frames.webp`)
     case 'image_shuffled_ingress':  return getSource(require('./shuffled/shuffled-ingress.webp'))
     case 'star_element':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/star-elements.webp`)
+    case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
 
     default: return null
   }

@@ -28,7 +28,7 @@ const defaultPaymentStatusInfo = {
   error: false
 }
 
-const cardActions = (self) => ({
+const cardActions = (self: ObjectType): ObjectType => ({
 
   addNewCard: (card) => {
     self.savedCardsList = [...self.savedCardsList, card]
@@ -436,20 +436,52 @@ const views = self => ({
     const genericMethods = []
     self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.generic.forEach(option => {
       const optionCode = option.code
+      const { paymentModesLowSuccessRate, disableDownMethods } = self.rootStore.AppStaticConfigStore.cashierConfig
+
       if (option.type === 'wallet') {
         const wallet = self.walletsList?.find(wallet => wallet.code === optionCode)
         if (wallet) {
-          genericMethods.push({ ...option, ...wallet })
+          const isWalletDown = wallet.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+            paymentModesLowSuccessRate.includes(option.code)
+          const isWalletFluctuating = wallet.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+          const updatedOption = {
+            ...option,
+            ...wallet,
+            isFluctuate: isWalletFluctuating || (!disableDownMethods && isWalletDown),
+            isDown: disableDownMethods && isWalletDown
+          }
+          genericMethods.push(updatedOption)
         }
       } else if (option.type === 'netbanking') {
         const bank = self.bankList?.find(bank => bank.code === optionCode)
         if (bank) {
-          genericMethods.push({ ...option, ...bank })
+          const isNbDown = bank.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
+            paymentModesLowSuccessRate.includes(option.code)
+          const isNbFluctuating = bank.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+          const updatedOption = {
+            ...option,
+            ...bank,
+            isFluctuate: isNbFluctuating || (!disableDownMethods && isNbDown),
+            isDown: disableDownMethods && isNbDown
+          }
+          genericMethods.push(updatedOption)
         }
       } else if (option.type === 'upi') {
         const upiApp = self.upiList?.find(upiApp => upiApp.code === optionCode)
         if (upiApp) {
-          genericMethods.push({ ...option, ...upiApp })
+          const isUPIDown = upiApp.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+            paymentModesLowSuccessRate.includes(option.code)
+          const isUPIFluctuating = upiApp.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+          const updatedOption = {
+            ...option,
+            ...upiApp,
+            isFluctuate: isUPIFluctuating || (!disableDownMethods && isUPIDown),
+            isDown: disableDownMethods && isUPIDown
+          }
+          genericMethods.push(updatedOption)
         }
       }
     })
@@ -462,28 +494,34 @@ const views = self => ({
     const activeNetBankingCodes = []
     const recommendedConfigNetBanking = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.netbanking || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    const { disableDownMethods } = self.rootStore.AppStaticConfigStore.cashierConfig
     recommendedConfigNetBanking.forEach(option => {
       const bank = self.bankList.find(bank => option.code?.includes(bank.code))
-      if (bank) bankList.push({
-        ...option,
-        ...bank,
-        isDown: (
-          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      if (bank) {
+        const isBankDown = bank.transactionSuccessRate === TransactionSuccessRate.DOWN ||
           paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
           paymentModesLowSuccessRate.includes(option.code)
-        )
-      })
+        const isBankFluctuating = bank.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+        bankList.push({
+          ...option,
+          ...bank,
+          isFluctuate: isBankFluctuating || (!disableDownMethods && isBankDown),
+          isDown: disableDownMethods && isBankDown
+        })
+      }
     })
 
     if (bankList.length < recommendedConfigNetBanking.length) {
       for (const bank of self.bankList) {
         if (!activeNetBankingCodes.includes(bank.code)) {
+          const isBankDown = bank.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
+            paymentModesLowSuccessRate.includes(bank.code)
+          const isBankFluctuating = bank.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
           bankList.push({
             ...bank,
-            isDown: (
-              paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
-              paymentModesLowSuccessRate.includes(bank.code)
-            )
+            isFluctuate: isBankFluctuating || (!disableDownMethods && isBankDown),
+            isDown: disableDownMethods && isBankDown
           })
         }
         if (bankList.length === recommendedConfigNetBanking.length) break
@@ -497,30 +535,36 @@ const views = self => ({
     const activeWalletCodes = []
     const recommendedConfigWallet = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.wallet || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    const { disableDownMethods } = self.rootStore.AppStaticConfigStore.cashierConfig
     recommendedConfigWallet.forEach(option => {
       const wallet = self.walletsList.find(wallet => option.code?.includes(wallet.code))
       if (wallet) {
         activeWalletCodes.push(wallet.code)
+        const isWalletDown = wallet.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+          paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+          paymentModesLowSuccessRate.includes(option.code)
+        const isWalletFluctuating = wallet.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+
         walletsList.push({
           ...option,
           ...wallet,
-          isDown: (
-            option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
-            paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
-            paymentModesLowSuccessRate.includes(option.code)
-          )
+          isFluctuate: isWalletFluctuating || (!disableDownMethods && isWalletDown),
+          isDown: disableDownMethods && isWalletDown
         })
       }
     })
     if (walletsList.length < recommendedConfigWallet.length) {
       for (const wallet of self.walletsList) {
         if (!activeWalletCodes.includes(wallet.code)) {
+          const isWalletDown = wallet.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+            paymentModesLowSuccessRate.includes(wallet.code)
+          const isWalletFluctuating = wallet.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+
           walletsList.push({
             ...wallet,
-            isDown: (
-              paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
-              paymentModesLowSuccessRate.includes(wallet.code)
-            )
+            isFluctuate: isWalletFluctuating || (!disableDownMethods && isWalletDown),
+            isDown: disableDownMethods && isWalletDown
           })
         }
         if (walletsList.length === recommendedConfigWallet.length) break
@@ -534,30 +578,34 @@ const views = self => ({
     const activeUpiCodes = []
     const recommendedConfigUpi = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.upi || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    const { disableDownMethods } = self.rootStore.AppStaticConfigStore.cashierConfig
     recommendedConfigUpi.forEach(option => {
       const upi = self.upiList.find(upi => option.code?.includes(upi.code))
       if (upi) {
         activeUpiCodes.push(upi.code)
+        const isUpiDown = upi.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+          paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+          paymentModesLowSuccessRate.includes(upi.code)
+        const isUpiFluctuating = upi.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
         upiList.push({
           ...option,
           ...upi,
-          isDown: (
-            option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
-            paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
-            paymentModesLowSuccessRate.includes(option.code)
-          )
+          isFluctuate: isUpiFluctuating || (!disableDownMethods && isUpiDown),
+          isDown: disableDownMethods && isUpiDown
         })
       }
     })
     if (upiList.length < recommendedConfigUpi.length) {
       for (const upi of self.upiList) {
         if (!activeUpiCodes.includes(upi.code)) {
+          const isUpiDown = upi.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+            paymentModesLowSuccessRate.includes(upi.code)
+          const isUpiFluctuating = upi.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
           upiList.push({
             ...upi,
-            isDown: (
-              paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
-              paymentModesLowSuccessRate.includes(upi.code)
-            )
+            isFluctuate: isUpiFluctuating || (!disableDownMethods && isUpiDown),
+            isDown: disableDownMethods && isUpiDown
           })
         }
         if (upiList.length === recommendedConfigUpi.length) break

@@ -5,13 +5,30 @@ import Animated, { SlideInDown } from 'react-native-reanimated'
 import { CustomButton, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { Device, getCardImage, getCardType, getCardTypeFormLogo, payOptionImageName } from '@utils'
 import { useTheme } from '@theme'
-import { PaymentMethodModes } from '@constants'
+import { PaymentMethodModes, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 
 import { BetterCVVInput } from '../../../cashier-add-cash-method/components/added-card-list/added-card-list'
 
 import { SVGS, getImage, Lotties } from '@assets'
 import { makeStyles } from './deposit-bottom-sheet.styles'
+
+interface DepositBottomSheetProps {
+  show: boolean
+  paymentMethod: PaymentMethodModes | 'unknown'
+  onDepositPress: any
+  isExpandable?: boolean
+  onPayUsingPress: () => void
+  netPayAmount: string
+  gstBonus: number
+  paymentMode?: any
+  showCvv?: boolean
+  setCvv?: (...args: any) => void
+  isPaymentEnabled: boolean
+  isValidDepositAmount: boolean
+  isDepositLoading: boolean
+  cvvLessSupport?: boolean
+}
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const { onDepositPress, show, netPayAmount, paymentMode, setCvv, showCvv, cvvLessSupport, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading } = props
@@ -53,6 +70,12 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
 
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
   const currencySymbol = '₹'
+  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
+
+  const isFluctuate = paymentMode?.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+  const isDown =
+    paymentMode?.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+    paymentModesLowSuccessRate.includes(paymentMode?.code)
 
   return (
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
@@ -103,6 +126,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
                     <BetterCVVInput shouldShowCVV={true} updateCvv={setCvv} />
                   </CustomView>
                 )}
+                {(isFluctuate || isDown) && (<CustomText style={styles.LowSuccessStyle}>Low success rate</CustomText>)}
               </CustomView>
 
               <View style={styles.ButtonContainer}>
@@ -129,20 +153,4 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
         )}
     </CustomKeyboardAvoidingView>
   )
-}
-interface DepositBottomSheetProps {
-  show: boolean
-  paymentMethod: PaymentMethodModes | 'unknown'
-  onDepositPress: any
-  isExpandable?: boolean
-  onPayUsingPress: () => void
-  netPayAmount: string
-  gstBonus: number
-  paymentMode?: any
-  showCvv?: boolean
-  setCvv?: (...args: any) => void
-  isPaymentEnabled: boolean
-  isValidDepositAmount: boolean
-  isDepositLoading: boolean
-  cvvLessSupport?: boolean
 }

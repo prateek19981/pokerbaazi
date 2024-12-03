@@ -10,28 +10,35 @@ import {
   ScreenHeader,
   ProcessingFeeStrip,
   TotalAmountBottomSheetGst,
-  CustomFastText,
+  CustomFastText
 } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
-import { BottomSpace, PaymentMethodModes, PaymentMethods, PaymentMethodSections, TransactionSuccessRate } from '@constants'
+import {
+  BottomSpace,
+  PaymentMethodModes,
+  PaymentMethods,
+  PaymentMethodSections,
+  TransactionSuccessRate,
+  getBlockedOptions,
+  getFluctuateOptions
+} from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { SVGS } from '@assets'
 import { BreakupInfoModal, PayOption } from '../cashier-add-cash-method/components'
 const ITEM_HEIGHT = 56
-interface CashierNetBankingProps {}
 
-export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> = observer(() => {
+export const CashierNetBanking: React.FunctionComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const { amount, filteredBankList, selectedPaymentMode, appliedDepositCode, recommendedNetBankingList, gstApplicableOnDeposit } = store.PaymentStore
-  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
+  const { paymentModesLowSuccessRate, disableDownMethods } = store.AppStaticConfigStore.cashierConfig
   const { depositInProcess, onDeposit } = useDeposit()
   const [selectedBank, setSelectedBank] = useState(null)
   const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
@@ -40,7 +47,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const showDepositButton = !!(selectedBank) && !showDepositBreakupModal
   const isPayU = selectedPaymentMode === 'payu_seamless'
 
-  const evaluateBottomSpace = useMemo (() => {
+  const evaluateBottomSpace = useMemo(() => {
     switch (bottomSpace) {
       case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
       case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
@@ -50,11 +57,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     }
   }, [bottomSpace, gstApplicableOnDeposit])
 
-  const onNetBankingPress = (bank) => {
+  const onNetBankingPress = (bank): void => {
     setSelectedBank((previousSelectedBank) => ((previousSelectedBank && previousSelectedBank?.code === bank?.code) ? null : bank))
   }
 
-  const handleDeposit = async () => {
+  const handleDeposit = async (): Promise<void> => {
     const bank = selectedBank
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption({ ...bank, code: bank.value })
     store.PaymentStore.updateSelectedPaymentMethod('netbanking')
@@ -62,7 +69,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       clicked_item_text: bank.label,
       selected_amount: amount,
       payment_method: PaymentMethods.NETBANKING,
-      deposit_code: appliedDepositCode || '',
+      deposit_code: appliedDepositCode || ''
     })
     await onDeposit(PaymentMethodModes.NETBANKING, async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
@@ -73,47 +80,53 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const renderItem = useCallback(
     ({ item }) => {
       const { name, transactionSuccessRate } = item
-      const isDown =
-        transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      const isBankDown = transactionSuccessRate === TransactionSuccessRate.DOWN ||
         paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
         paymentModesLowSuccessRate.includes(item.code)
+      const isBankFluctuating = transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+      const isFluctuate = isBankFluctuating || (!disableDownMethods && isBankDown)
+      const isDownMethodDisable = disableDownMethods && isBankDown
+
+      const finalMessage = isDownMethodDisable
+        ? `${name} is currently unavailable. Please choose another option to complete your payment.`
+        : `${name} is currently experiencing low success rates. We recommend using an alternative method for a smoother experience.`
 
       return (
         <CustomTouchableOpacity
-          style={item.code === selectedBank?.code ? styles.BankNameContainerSelected : styles.BankNameContainer}
+          style={[
+            item.code === selectedBank?.code ? styles.BankNameContainerSelected : styles.BankNameContainer,
+            isDownMethodDisable ? styles.disabledMethodStyle : {}
+          ]}
           onPress={() => onNetBankingPress(item)}
+          disabled={isDownMethodDisable}
         >
           <View style={styles.BankLabelContainer}>
             <CustomText style={styles.NameContainer}>{name}</CustomText>
             {item.code === selectedBank?.code ? <SVGS.CheckedIcon /> : null}
           </View>
-          {isDown ? (
-            <View style={styles.NoteContainer}>
-              <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-              <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
-            </View>
-          ) : null}
+          {(isBankDown || isFluctuate)
+            ? (
+              <View style={styles.NoteContainer}>
+                <CustomText style={styles.Note}>{finalMessage}</CustomText>
+              </View>
+            )
+            : null}
         </CustomTouchableOpacity>
       )
     },
-    [isDark, selectedBank?.code],
+    [isDark, selectedBank?.code]
   )
 
   const getItemLayout = useCallback(
-    (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    },
-    [ITEM_HEIGHT],
+    (data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }),
+    [ITEM_HEIGHT]
   )
 
-  const getBlockedOptions = (list) => {
-    return (list || []).filter((option) => option.isDown).map((option) => option.name)
-  }
-  const onInfoIconPress = () => {
+  const onInfoIconPress = (): void => {
     Keyboard.dismiss()
     setShowDepositBreakupModal(true)
   }
-  const onBreakupModalHide = () => {
+  const onBreakupModalHide = (): void => {
     setShowDepositBreakupModal(false)
   }
 
@@ -152,6 +165,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
                 optionList={recommendedNetBankingList}
                 onOptionPress={onNetBankingPress}
                 type={PaymentMethodSections.NETBANKING}
+                fluctuateOption={getFluctuateOptions(recommendedNetBankingList)}
                 blockedOption={getBlockedOptions(recommendedNetBankingList)}
                 showViewAll={false}
                 selectedCashMethod={selectedBank}
@@ -163,11 +177,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         }
         ListFooterComponent={<View style={evaluateBottomSpace} />}
       />
-        {
-          gstApplicableOnDeposit
-            ? <TotalAmountBottomSheetGst paymentMethod={PaymentMethodModes.NETBANKING} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
-            : <TotalAmountBottomSheet paymentMethod={PaymentMethodModes.NETBANKING} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
-        }
+      {
+        gstApplicableOnDeposit
+          ? <TotalAmountBottomSheetGst paymentMethod={PaymentMethodModes.NETBANKING} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+          : <TotalAmountBottomSheet paymentMethod={PaymentMethodModes.NETBANKING} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+      }
       <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
     </View>
   )

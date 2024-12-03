@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, ProcessingFeeStrip } from '@components'
-import { images, payOptionImageName } from '@utils'
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, ProcessingFeeStrip } from '@components'
+import { payOptionImageName } from '@utils'
 import { PaymentMethodModes, PaymentMethodSections } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -16,26 +16,28 @@ interface PayOptionProps {
   showViewAll?: boolean
   blockedOption?: string[]
   onOptionPress: (option) => void
-  selectedCashMethod:any
+  selectedCashMethod: any
   showProcessingFees: boolean
   onMorePress?: () => void
-  onInfoIconPress?:()=> void
-  recommendedPaymentType?: "" | PaymentMethodModes.WALLET | PaymentMethodModes.UPI | PaymentMethodModes.NETBANKING
+  onInfoIconPress?: () => void
+  recommendedPaymentType?: '' | PaymentMethodModes.WALLET | PaymentMethodModes.UPI | PaymentMethodModes.NETBANKING
+  fluctuateOption?: string[]
 }
 
-const getBlockedOptionText = (options) => {
+const getBlockedOptionText = (newOption) => {
+  const options = [...newOption]
   const length = options?.length || 0
   if (length > 1) {
     options[length - 2] = options[length - 2] + ' and ' + options[length - 1]
     options.pop()
   }
-  return options?.join(", ") || ''
+  return options?.join(', ') || ''
 }
 
 const MaintenanceIcon = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  return <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} contentFit={'contain'} />
+  return <CustomImage style={styles.LowSuccessRateImage} source={getImage('warning-white-border')} contentFit={'contain'} />
 }
 
 const DashLine = () => {
@@ -44,7 +46,11 @@ const DashLine = () => {
 
   return (
     <View style={styles.DashContainer}>
-      {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash}/>)}
+      {Array(50)
+        .fill(0)
+        .map((_, i) => (
+          <View key={`dash-${i}`} style={styles.Dash} />
+        ))}
     </View>
   )
 }
@@ -54,16 +60,48 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { title, optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress, selectedCashMethod, onInfoIconPress, showProcessingFees, recommendedPaymentType } = props
-  const singularCheck = ([...blockedOption])?.length > 1 ? 'are' : 'is'
-  const blockedOptionText = getBlockedOptionText(blockedOption)
+  const {
+    title,
+    optionList,
+    type,
+    blockedOption = [],
+    showViewAll,
+    onMorePress,
+    onOptionPress,
+    selectedCashMethod,
+    onInfoIconPress,
+    showProcessingFees,
+    recommendedPaymentType,
+    fluctuateOption = []
+  } = props
 
+  const singularCheckFluctuate = [...fluctuateOption]?.length > 1 ? 'are' : 'is'
+  const blockedOptionTextFluctuate = getBlockedOptionText(fluctuateOption)
+
+  const singularCheck = [...blockedOption]?.length > 1 ? 'are' : 'is'
+  const blockedOptionText = getBlockedOptionText(blockedOption)
   const { paymentModesCustomIcons } = store.AppStaticConfigStore.cashierConfig
+  const isSelectedMethodFluctuating  = [...fluctuateOption].includes(selectedCashMethod?.name || '')
+
+  let finalMessage = ''
+  if ([...blockedOption]?.length && !isSelectedMethodFluctuating && !selectedCashMethod?.name) {
+    finalMessage = `${blockedOptionText} ${singularCheck} currently unavailable. Please choose another option to complete your payment.`
+  }
+  if ([...fluctuateOption]?.length && isSelectedMethodFluctuating) {
+    const fluctuateMessage = `${blockedOptionTextFluctuate} ${singularCheckFluctuate} currently experiencing low success rates. We recommend using an alternative method for a smoother experience.`
+    finalMessage = finalMessage ? `${finalMessage}\n\n${fluctuateMessage}` : fluctuateMessage
+  }
 
   const showProcessingFeeStrip = onInfoIconPress && selectedCashMethod && showProcessingFees
 
-  const options = optionList?.map((option, index) => {
+  const renderStatusBadge = (option: ObjectType) => {
+    if (option?.isDown || option?.isFluctuate) {
+      return <CustomText style={styles.LowSuccessStyle}>{option.isDown ? 'Currently unavailable' : 'Low success rate'}</CustomText>
+    }
+    return <></>
+  }
 
+  const options = optionList?.map((option, index) => {
     const imageUrl = paymentModesCustomIcons?.[option.code]?.[isDark ? 'dark' : 'light']
     const imageSource = imageUrl ? { uri: imageUrl } : getImage(payOptionImageName(option.name, type))
 
@@ -74,14 +112,22 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
           <Fragment key={`recommended-section-${index}`}>
             {index !== 0 ? <DashLine /> : null}
             <CustomTouchableOpacity
-            style={isSelected ? styles.OptionItemContainerSelected : styles.OptionItemContainerNotSelected}
-            onPress={() => onOptionPress(option)}>
+              style={[
+                isSelected ? styles.OptionItemContainerSelected : styles.OptionItemContainerNotSelected,
+                option.isDown ? styles.disabledMethodStyle : {}
+              ]}
+              onPress={() => onOptionPress(option)}
+              disabled={option.isDown}
+            >
               <View style={styles.IconContainer}>
                 <CustomImage height={30} width={30} source={getImage(option.imageId)} contentFit={'contain'} />
-                {option.isDown ? <MaintenanceIcon /> : null}
+                {option.isDown || option.isFluctuate ? <MaintenanceIcon /> : null}
               </View>
-              <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
-              <View style={styles.FlexGap}/>
+              <CustomView style={styles.OptionTextContainer}>
+                <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
+                {renderStatusBadge(option)}
+              </CustomView>
+              <View style={styles.FlexGap} />
               {isSelected ? <SVGS.CheckedIcon /> : null}
             </CustomTouchableOpacity>
           </Fragment>
@@ -92,18 +138,33 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
         const isSelected = selectedCashMethod?.code === option?.code
         return (
           <View key={`upi-section-${index}`} style={styles.OptionUpiContainer}>
-            <CustomTouchableOpacity style={isSelected ? styles.UpiIconContainerSelected : styles.UpiIconContainerNotSelected} onPress={() => { onOptionPress(option) }}>
-              {
-                imageSource
-                  ? <CustomImage source={imageSource} height={20} width={70} contentFit={'contain'}/>
-                  : <CustomText numberOfLines={2} style={ styles.PlaceholderOptionNameUPI}>{option.name}</CustomText>
-              }
-              {option.isDown ? <MaintenanceIcon /> : null}
-              {isSelected ? (
-                <View style={styles.CheckedNB}>
-                  <SVGS.CheckedIcon height={20} width={20} />
-                </View>
-              ) : null}
+            <CustomTouchableOpacity
+              style={[
+                isSelected ? styles.UpiIconContainerSelected : styles.UpiIconContainerNotSelected,
+                option.isDown ? styles.disabledMethodStyle : {}
+              ]}
+              onPress={() => {
+                onOptionPress(option)
+              }}
+              disabled={option.isDown}
+            >
+              {imageSource
+                ? (
+                  <CustomImage source={imageSource} height={20} width={70} contentFit={'contain'} />
+                )
+                : (
+                  <CustomText numberOfLines={2} style={styles.PlaceholderOptionNameUPI}>
+                    {option.name}
+                  </CustomText>
+                )}
+              {option.isDown || option.isFluctuate ? <MaintenanceIcon /> : null}
+              {isSelected
+                ? (
+                  <View style={styles.CheckedNB}>
+                    <SVGS.CheckedIcon height={20} width={20} />
+                  </View>
+                )
+                : null}
             </CustomTouchableOpacity>
           </View>
         )
@@ -114,22 +175,30 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
         return (
           <View key={`netbanking-section-${index}`} style={styles.OptionNBItemContainer}>
             <CustomTouchableOpacity
-              style={isSelected ? styles.IconContainerSelected : styles.IconContainerNotSelected}
+              style={[
+                isSelected ? styles.IconContainerSelected : styles.IconContainerNotSelected,
+                option.isDown ? styles.disabledMethodStyle : {}
+              ]}
               onPress={() => {
                 onOptionPress(option)
               }}
+              disabled={option.isDown}
             >
-              {imageSource ? (
-                <CustomImage source={imageSource} height={25} width={25} />
-              ) : (
+              {imageSource
+                ? (
+                  <CustomImage source={imageSource} height={25} width={25} />
+                )
+                : (
                   <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
-              )}
-              {option.isDown ? <MaintenanceIcon /> : null}
-              {isSelected ? (
-                <View style={styles.CheckedNB}>
-                  <SVGS.CheckedIcon height={20} width={20} />
-                </View>
-              ) : null}
+                )}
+              {option.isDown || option.isFluctuate ? <MaintenanceIcon /> : null}
+              {isSelected
+                ? (
+                  <View style={styles.CheckedNB}>
+                    <SVGS.CheckedIcon height={20} width={20} />
+                  </View>
+                )
+                : null}
             </CustomTouchableOpacity>
             <CustomText style={styles.BankNameNB} numberOfLines={1}>
               {option.name}
@@ -142,21 +211,35 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
         const isSelected = selectedCashMethod?.code === option?.code
         return (
           <Fragment key={index}>
-             {index !== 0 ? <DashLine /> : null}
-            <CustomTouchableOpacity key={`wallet-section-${index}`} style={isSelected ? styles.OptionItemContainerSelected : styles.OptionItemContainerNotSelected}
-              onPress={() => { onOptionPress(option) }}>
-                <View key={index} style={styles.IconContainer} >
-                {
-                  imageSource
-                    ? <CustomImage source={imageSource} height={25} width={25} />
-                    : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
-                }
-                {option.isDown ? <MaintenanceIcon /> : null}
+            {index !== 0 ? <DashLine /> : null}
+            <CustomTouchableOpacity
+              key={`wallet-section-${index}`}
+              style={[
+                isSelected ? styles.OptionItemContainerSelected : styles.OptionItemContainerNotSelected,
+                option.isDown ? styles.disabledMethodStyle : {}
+              ]}
+              onPress={() => {
+                onOptionPress(option)
+              }}
+              disabled={option.isDown}
+            >
+              <View key={index} style={styles.IconContainer}>
+                {imageSource
+                  ? (
+                    <CustomImage source={imageSource} height={25} width={25} />
+                  )
+                  : (
+                    <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
+                  )}
+                {option.isDown || option.isFluctuate ? <MaintenanceIcon /> : null}
               </View>
-              <CustomText style={styles.BankName} numberOfLines={1}>
-                {option.name}
-              </CustomText>
-              <View style={styles.FlexGap}/>
+              <CustomView style={styles.OptionTextContainer}>
+                <CustomText style={styles.BankName} numberOfLines={1}>
+                  {option.name}
+                </CustomText>
+                {renderStatusBadge(option)}
+              </CustomView>
+              <View style={styles.FlexGap} />
               {isSelected ? <SVGS.CheckedIcon /> : null}
             </CustomTouchableOpacity>
           </Fragment>
@@ -166,10 +249,9 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
       default:
         return null
     }
-
   })
-  const getContainerStyle = (type) => {
-    return type === PaymentMethodSections.RECOMMENDED
+  const getContainerStyle = (type) =>
+    type === PaymentMethodSections.RECOMMENDED
       ? null
       : type === PaymentMethodSections.NETBANKING
         ? styles.SubContainerNB
@@ -177,42 +259,44 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
           ? styles.SubContainerUPI
           : styles.SubContainer
 
-  }
-
   return (
     <>
       <CustomText style={styles.SectionTitle}>{title}</CustomText>
 
       <View style={styles.Container}>
-        <View style={getContainerStyle(type)}>
-          {options}
-          </View>
+        <View style={getContainerStyle(type)}>{options}</View>
         {
           // type: all payment modes type
-          showProcessingFeeStrip ? <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod = { type === PaymentMethodSections.RECOMMENDED ? recommendedPaymentType as PaymentMethodModes : type as PaymentMethodModes} onInfoIconPress={onInfoIconPress}/>
+          showProcessingFeeStrip
+            ? (
+              <ProcessingFeeStrip
+                containerStyle={styles.StripContainer}
+                cashMethod={
+                  type === PaymentMethodSections.RECOMMENDED ? (recommendedPaymentType as PaymentMethodModes) : (type as PaymentMethodModes)
+                }
+                onInfoIconPress={onInfoIconPress}
+              />
+            )
             : null
         }
-        {
-          blockedOptionText ? (
+        {finalMessage
+          ? (
             <View style={styles.NoteContainer}>
-              <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-              <CustomText numberOfLines={2} style={styles.Note}>
-                {`${blockedOptionText} ${singularCheck} experiencing low success rate`}
-              </CustomText>
+              <CustomText style={styles.Note}>{finalMessage}</CustomText>
             </View>
-          ) : null
-        }
+          )
+          : null}
 
-        {
-          showViewAll ? (
+        {showViewAll
+          ? (
             <>
-              <DashLine/>
+              <DashLine />
               <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
                 <CustomText style={styles.ViewAllText}>View All</CustomText>
               </CustomTouchableOpacity>
             </>
-          ) : null
-        }
+          )
+          : null}
       </View>
     </>
   )

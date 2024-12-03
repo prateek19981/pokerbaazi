@@ -1,8 +1,8 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   StripContainer: {
     backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F,
     paddingHorizontal: 16,
@@ -10,11 +10,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 4
   },
   FlexGap: {
-    flex: 1,
+    flex: 1
   },
   InfoIconContainer: {
     height: 14,
-    width: 14,
+    width: 14
   },
   RowCenter: {
     flexDirection: 'row',
@@ -26,27 +26,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ContainerMain: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   CancelKYCButton: {
     backgroundColor: colors.palette.white,
     borderWidth: 2,
-    borderColor: colors.palette.blue67,
+    borderColor: colors.palette.blue67
   } as ViewStyle,
 
   CancelKYCText: {
-    color: colors.palette.blue67,
+    color: colors.palette.blue67
   } as TextStyle,
 
   SdkInitiateFailedContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   SdkInitiateFailedText: {
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   AbsoluteCenter: {
@@ -57,11 +57,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     top: Device.tableTabsTop + 40,
-    bottom: 0,
+    bottom: 0
   } as ViewStyle,
 
   ButtonText: {
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   ButtonContainer: {
@@ -69,7 +69,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 20,
     backgroundColor: colors.palette.green4E,
-    borderRadius: 5,
+    borderRadius: 5
   } as ViewStyle,
 
   AddAmountContainer: {
@@ -78,14 +78,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 16,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   MoreOptionContainer: {
     backgroundColor: colors.palette.white,
     paddingRight: 15,
     paddingLeft: 16,
-    marginBottom: 15,
+    marginBottom: 15
   } as ViewStyle,
 
   MoreOptionWrapper: {
@@ -94,57 +94,57 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
     borderColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    height: 50,
+    height: 50
   } as ViewStyle,
 
   PayMethod: {
     marginHorizontal: 15,
-    marginBottom: 35,
+    marginBottom: 35
   } as ViewStyle,
 
   MethodRowWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 24,
+    marginTop: 24
   } as ViewStyle,
 
   MethodImageWrapper: {
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   CardLogo: {
     height: 20,
-    width: 60,
+    width: 60
   } as ImageStyle,
 
   OptionWrapper: {
-    minWidth: 52,
+    minWidth: 52
   } as ViewStyle,
 
   UpiLogo: {
     height: 10,
-    width: 38,
+    width: 38
   } as ViewStyle,
 
   MoreOptionText: {
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.grey67,
+    color: colors.palette.grey67
   } as ViewStyle,
 
   AddAmountText: {
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.headerTitleColor,
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.regular,
-    color: colors.headerTitleColor,
+    color: colors.headerTitleColor
   } as TextStyle,
 
   SectionTitleText: {
@@ -152,7 +152,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
     marginLeft: 15,
-    marginVertical: 0,
+    marginVertical: 0
   } as TextStyle,
 
   SaveCardSectionContainer: {
@@ -162,30 +162,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LeftMargin: {
-    marginLeft: 14,
+    marginLeft: 14
   } as ViewStyle,
 
-  ContentContainer: {
-  },
+  ContentContainer: {},
 
   Form: {
     flex: 1,
-    marginTop: '1%',
+    marginTop: '1%'
   } as ViewStyle,
 
   KeyboardView: {
-    flex: 1,
+    flex: 1
   },
 
   PaytmLogo: {
     height: 15,
-    width: 40,
+    width: 40
   } as ImageStyle,
 
   RecommendedImageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: '2%',
+    marginVertical: '2%'
   } as ViewStyle,
 
   QuickPayButton: {
@@ -195,95 +194,98 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     width: Device.horizontalScale(60),
-    borderRadius: 4,
+    borderRadius: 4
   } as ViewStyle,
 
   QuickPayButtonText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    lineHeight: 20,
+    lineHeight: 20
   } as TextStyle,
 
   Container: {
     backgroundColor: colors.screenBackgroundColorLow,
-    flex: 1,
+    flex: 1
   } as ViewStyle,
   InnerContainer: {
-    paddingHorizontal: 15,
+    paddingHorizontal: 15
   } as ViewStyle,
   RowContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: colors.headerColor,
-    padding: 10,
+    padding: 10
   } as ViewStyle,
   HeaderText: {
     fontSize: 14,
     color: colors.text,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   HeaderPaymentText: {
     fontSize: 18,
     color: colors.text,
     fontFamily: fonts.medium,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   SubTitle: {
     fontSize: 10,
     color: colors.text,
-    marginHorizontal: 6,
+    marginHorizontal: 6
   } as TextStyle,
   CommonText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
     marginHorizontal: 12,
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
   MoneyText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
     marginHorizontal: 12,
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
   CommonTitle: {
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
     marginVertical: 24,
     marginBottom: 8,
-    fontSize: 14,
+    fontSize: 14
   } as TextStyle,
 
   BottomSpace: {
-    height: 160,
+    height: 160
   } as ViewStyle,
 
+  PageContainer: {
+    paddingBottom: 34
+  } as ViewStyle,
   BottomSpaceSheetClosed: {
     height: 0
   } as ViewStyle,
   BottomSpaceSheetOpenAllBreakupClosed: {
-    height: 148
+    height: 118
   } as ViewStyle,
   BottomSpaceSheetOpenOnlyProcessingBreakupClosed: {
-    height: 246
+    height: 216
   } as ViewStyle,
   BottomSpaceSheetAllOpen: {
-    height: 324
+    height: 294
   } as ViewStyle,
 
   BottomSpaceSheetOpenAllBreakupClosedWithGst: {
-    height: 180
+    height: 150
   } as ViewStyle,
   BottomSpaceSheetOpenOnlyProcessingBreakupClosedWithGst: {
-    height: 360
+    height: 330
   } as ViewStyle,
   BottomSpaceSheetAllOpenWithGst: {
-    height: 440
+    height: 410
   } as ViewStyle,
 
   GstFreeContainer: {
@@ -295,7 +297,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.greyA6A,
     fontSize: 12,
     fontFamily: fonts.medium,
-    marginBottom: 4,
+    marginBottom: 4
   } as TextStyle,
 
   GstFreeText: {
@@ -346,5 +348,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.orange,
     fontSize: 12,
     fontFamily: fonts.medium
-  } as TextStyle,
-})
+  } as TextStyle
+}))

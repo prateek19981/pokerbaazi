@@ -16,9 +16,8 @@ import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 import { SVGS } from '@assets'
 
 const ITEM_HEIGHT = 56
-interface CashierWalletsListProps {}
 
-export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
+export const CashierWalletList: React.FunctionComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -33,7 +32,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const [selectedWallet, setSelectedWallet] = useState(null)
   const showDepositButton = !!(selectedWallet) && !showDepositBreakupModal
 
-  const evaluateBottomSpace = useMemo (() => {
+  const evaluateBottomSpace = useMemo(() => {
     switch (bottomSpace) {
       case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
       case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
@@ -43,7 +42,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     }
   }, [bottomSpace, gstApplicableOnDeposit])
 
-  const handleDeposit = async () => {
+  const handleDeposit = async (): Promise<void> => {
     if (isPayU) store.PaymentStore.updateSelectedWallet(selectedWallet)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
@@ -51,7 +50,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         clicked_item_text: selectedWallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
         payment_method: PaymentMethods.WALLET,
-        deposit_code: appliedDepositCode || ""
+        deposit_code: appliedDepositCode || ''
       }
     )
     await onDeposit(PaymentMethodModes.WALLET, async (clientAuthToken, orderId) => {
@@ -59,7 +58,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
       return await PaymentService.payWithWallet(orderId, clientAuthToken, selectedWallet.code)
     })
   }
-  const onWalletPress = (wallet) => {
+  const onWalletPress = (wallet): void => {
     setSelectedWallet((previousSelectedW) => (previousSelectedW && previousSelectedW?.code === wallet?.code ? null : wallet))
   }
 
@@ -73,34 +72,34 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
     return (
       <CustomTouchableOpacity style={item.code === selectedWallet?.code ? styles.WalletNameContainerSelected : styles.WalletNameContainer}
-       onPress={() => onWalletPress(item)}>
+        onPress={() => onWalletPress(item)}>
         <View style={styles.BankLabelContainer}>
           <CustomText style={styles.NameContainer}>{name}</CustomText>
           {item.code === selectedWallet?.code ? <SVGS.CheckedIcon /> : null}
 
         </View>
-        {isDown ? (
-          <View style={styles.NoteContainer}>
-            <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-            <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
-          </View>
-        ) : null}
+        {isDown
+          ? (
+            <View style={styles.NoteContainer}>
+              <CustomText style={styles.NoteBold}>NOTE:</CustomText>
+              <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
+            </View>
+          )
+          : null}
       </CustomTouchableOpacity>
     )
   }, [isDark, selectedWallet])
 
-  const onChangeText = (text) => {
+  const onChangeText = (text): void => {
     store.PaymentStore.searchWallet(text)
   }
 
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [ITEM_HEIGHT])
+  const getItemLayout = useCallback((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }), [])
 
-  const onInfoIconPress = () => {
+  const onInfoIconPress = (): void => {
     setShowDepositBreakupModal(true)
   }
-  const onBreakupModalHide = () => {
+  const onBreakupModalHide = (): void => {
     setShowDepositBreakupModal(false)
   }
 
@@ -125,9 +124,9 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         ListFooterComponent={<View style={evaluateBottomSpace} />}
       />
       {
-          gstApplicableOnDeposit
-            ? <TotalAmountBottomSheetGst paymentMethod={PaymentMethodModes.WALLET} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
-            : <TotalAmountBottomSheet paymentMethod={PaymentMethodModes.WALLET} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+        gstApplicableOnDeposit
+          ? <TotalAmountBottomSheetGst paymentMethod={PaymentMethodModes.WALLET} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+          : <TotalAmountBottomSheet paymentMethod={PaymentMethodModes.WALLET} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
       }
       <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
     </View>
