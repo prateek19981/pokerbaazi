@@ -2007,7 +2007,7 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.1.8):
     - React-Core
-  - react-native-pager-view (6.3.3):
+  - react-native-pager-view (6.6.1):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
@@ -2929,7 +2929,7 @@ SPEC CHECKSUMS:
   react-native-mmkv: 1fdc81aa70c1aba09370718e6a63a09cbbbac8d2
   react-native-netinfo: 076df4f9b07f6670acf4ce9a75aac8d34c2e2ccc
   react-native-otp-verify: b524a7f44b691644bea08376d6a4782a2df57e09
-  react-native-pager-view: 4cc7e44dbc04cad0ca9e0a49c62c593d0fa793cc
+  react-native-pager-view: 79bfe3d2b659fc4d5a4267b6801348b114b47939
   react-native-performance: ff93f8af3b2ee9519fd7879896aa9b8b8272691d
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-quick-crypto: baf477ca99eb2d142ebc8fd10c82eba98f4ebfa6

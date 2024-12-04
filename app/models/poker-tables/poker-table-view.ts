@@ -188,6 +188,10 @@ const pokerTableModelHooks = (self) => ({
     self.setReplacingTable(false)
   }),
 
+  getTourneyLobby: flow(function *() {
+    // Empty function
+  }),
+
   getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     ErrorHandler.addBreadcrumb(`TableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     try {
@@ -352,6 +356,10 @@ const pokerTableEventActions = (self) => ({
   },
 
   async reJoinTable() {
+
+  },
+
+  async joinSimilarTable() {
 
   },
 

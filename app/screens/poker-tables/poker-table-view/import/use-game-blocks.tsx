@@ -38,6 +38,8 @@ import {
   BlockTimeExtra,
   BlockTimings,
   BlockTimingsRef,
+  BlockTournamentStart,
+  BlockTournamentStartRef,
   BlockUserChips,
   BlockUserChipsRef,
   BlockWinners,
@@ -105,6 +107,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     winningHand: useRef(null),
     details: useRef(null),
     detailsNew: useRef<BlockDetailsNewRef>(null),
+    tournamentStart: useRef<BlockTournamentStartRef>(null),
     rit: useRef(null),
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
@@ -180,7 +183,6 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
 
   const cachedBlocks = useMemo(() => {
 
-    const gameState = table?.c?.gameState
     const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 
     return (
@@ -190,9 +192,9 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && !table.newGameEngine && <BlockDetails ref={blocks.details} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && table.newGameEngine && <BlockDetailsNew ref={blocks.detailsNew} table={table} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockRit) && !table?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && (table.newGameEngine && !table?.isZoom) && <BlockRabbitCards ref={blocks.rabbitCards} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} />}
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
@@ -201,11 +203,12 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
             {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
-            {(Device.isRelease || gameTableComponentsConfig.blockLeaderboard) && table.newGameEngine  && <BlockLeaderboard ref={blocks.leaderboard} points={points} table={table} />}
+            {(Device.isRelease || gameTableComponentsConfig.blockLeaderboard) && (table.newGameEngine && !table.isTourney)  && <BlockLeaderboard ref={blocks.leaderboard} points={points} table={table} />}
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && table.newGameEngine  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && (table.newGameEngine && !table.isTourney)  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} /> }
         </Animated.View>
       </>
     )

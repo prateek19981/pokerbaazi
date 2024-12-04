@@ -102,6 +102,19 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
         }
       }
       allTourneys?.forEach((tourney: TourneyType) => {
+        if (tourney.isNGE) {
+          tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
+          tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
+        }
+        tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
+        tourney.satelliteCount =
+          allTourneys?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
+      })
+      registeredTourneys?.forEach((tourney: TourneyType) => {
+        if (tourney.isNGE) {
+          tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
+          tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
+        }
         tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
         tourney.satelliteCount =
           allTourneys?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0

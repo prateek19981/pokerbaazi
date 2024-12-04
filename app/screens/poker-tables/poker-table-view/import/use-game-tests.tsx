@@ -1,3 +1,4 @@
+import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -6,9 +7,9 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { getImage } from '@assets'
 import { CustomButton, CustomFastText } from '@components'
 import { PokerTableType, useStores } from '@models'
-import { IEquites, Logger, randomNumberGenerator } from '@services'
+import { IEquites, IRebuyTimerData, ITourneyBreakData, ITourneyStartData, Logger, randomNumberGenerator } from '@services'
 import { colors } from '@theme'
-import { Device } from '@utils'
+import { delay, Device } from '@utils'
 
 import { WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
@@ -559,6 +560,52 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-player-action-show', params)
   }
 
+  const showTourneyBreakNew = (): void => {
+    const breakTimer: ITourneyBreakData = {
+      isAddon: false,
+      timeLeft: 10
+    }
+    table?.c.fireAnimationEvent('table-tourney-break-new-show', { breakTimer })
+  }
+
+  const hideTourneyBreakNew = (): void => {
+    table?.c.fireAnimationEvent('table-tourney-break-new-hide', { })
+  }
+
+  const showTournamentStart = async (isFinalTable: boolean = false): Promise<void> => {
+    for (let i = 10; i > 0; i--) {
+      table?.c.fireAnimationEvent('table-tourney-start-show', { tourneyStartData: { time: i, isFinalTable } as ITourneyStartData })
+      await delay(1000)
+    }
+    table?.c.fireAnimationEvent('table-tourney-start-hide', { })
+  }
+
+  const hideTournamentStart = (): void => {
+    table?.c.fireAnimationEvent('table-tourney-start-hide', { })
+  }
+
+  const showRebuyNew = (): void => {
+    const test: IRebuyTimerData = {
+      balance: 24567,
+      reBuyChips: 5000,
+      reBuyAmount: 22,
+      bigBlind: 1200,
+      isReBuyAllowed: true,
+      isDoubleRebuy: false,
+      message: 'Hello',
+      timestamp: 10202020,
+      time: 999999,
+      doubleReBuyAmount: 0,
+      tickets: [
+        { id: 1, description: 'Hello'},
+        { id: 2, description: 'Hello2'},
+        { id: 3, description: 'Hello3'},
+        { id: 4, description: 'Hello4'}
+      ]
+    }
+    table?.c.fireAnimationEvent('table-rebuy-modal-show', test)
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -576,6 +623,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showRebuyNew} title="Show Rebuy" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

@@ -34,7 +34,7 @@ export const parseJwt = (token: string): AnyTypeOptional => {
 
 export const parseString = (value: string | number | boolean): string => String(value ?? '')
 
-export const convertValuesToString = (inputObj: CommonDeviceParamsInterface): ObjectTypeString => {
+export const convertValuesToString = (inputObj: ObjectType): ObjectTypeString => {
   const outputObj: ObjectTypeString = {}
   if (inputObj) {
     Object.keys(inputObj).forEach((key) => {

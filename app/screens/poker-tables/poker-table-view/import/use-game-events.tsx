@@ -4,12 +4,14 @@ import { useCallback, useEffect, useRef } from 'react'
 import { config } from '@config'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, StatsUsersInterface, useStores } from '@models'
-import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, IEvChopData, INGEGameConfig, Logger, RoundName } from '@services'
+import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, IEvChopData, INGEGameConfig, IRebuyTimerData, ITourneyBreakData, ITourneyStartData, Logger, RoundName } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
+import { BlockPlayerRef } from '../blocks'
+import { StatusLabelsRef } from '../blocks/block-player/status-labels/status-labels'
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
@@ -285,7 +287,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     // if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
     //   store.AppStateStore.updateAoFStackInfoPopUpCount()
-    //   PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.AOF)
+    //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.AOF)
     // }
 
     // const currentUserData = seats.find(user => user.seatId === params.userSeatId)
@@ -661,6 +663,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
           table?.setTableClosed(true)
           blocks.hidePlaceholder()
+          modals.tourneyMessage?.current?.hide(true)
+          modals.winnerPopup?.current?.hide()
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate('tableTourneyMessages.tableClosed'), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
@@ -735,11 +739,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
           // if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
           //   store.AppStateStore.updateAoFStackInfoPopUpCount()
-          //   PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.AOF)
+          //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.AOF)
           // }
           // else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
           //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-          //   PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.SUPER_HOLDEM)
+          //   PokerGameUtils.showInfoPopup(sharedComponents, gameState, modals, InfoType.SUPER_HOLDEM)
           // }
           currentUserSeatedRef.current = true
         }
@@ -760,6 +764,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         PokerModalUserInfoUtils.getPlayerNotes([joinSeat.userId])
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
 
+      } else if (event === 'table-hide-rebuy-status') {
+        const player: BlockPlayerRef | null = blocks.player?.current?.getByIndex(params.seatId)
+        if (player) {
+          const playerStatus: StatusLabelsRef | null = player.getStatus()
+          playerStatus?.hideRebuyStatus()
+        }
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
@@ -806,10 +816,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         ])?.catch(onCatch)
         // hide the auto sit-out persistent modal when the user is removed from seat
         modals?.commonMessage?.current?.hide(true)
-      } else if (event === 'tourney-update-theme') {
-        sharedComponents.desk.current?.[table.roomId]?.setSource(tableDesks[`tourneyDesk${params.tourneyThemeId}`])
-        sharedComponents.background.current?.[table.roomId]?.setSource(tableBackgrounds[`tourneyBackground${params.tourneyThemeId}`])
-
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
           const stake = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
@@ -1486,12 +1492,23 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.tourneyMessage?.current?.hide()
       } else if (event === 'table-tourney-message-hide-bubble') {
         modals.tourneyMessage?.current?.hideBubble()
+      } else if (event === 'table-tourney-message-hide-rebuy') {
+        modals.tourneyMessage?.current?.hideRebuy()
       } else if (event === 'table-tourney-break-show') {
         modals.tourneyBreak?.current?.show(params.gameTableMessagesDetails)
       } else if (event === 'table-tourney-break-hide') {
         modals.tourneyBreak?.current?.hide()
       } else if (event === 'table-tourney-break-timer-set') {
         modals.tourneyBreak?.current?.setTimer(params.tourneyBreakTimer)
+      } else if (event === 'table-tourney-break-new-show') {
+        modals.tourneyBreakNew?.current?.show(params.breakTimer as ITourneyBreakData)
+      } else if (event === 'table-tourney-break-new-hide') {
+        modals.tourneyBreakNew?.current?.hide()
+      } else if (event === 'table-tourney-start-show') {
+        const tourneyStartData = params.tourneyStartData as ITourneyStartData
+        blocks.tournamentStart?.current?.show(tourneyStartData.time, tourneyStartData.isFinalTable, play, shouldAnimate)
+      } else if (event === 'table-tourney-start-hide') {
+        blocks.tournamentStart?.current?.hide()
       } else if (event === 'table-add-on-action-show') {
         if (!store.AppStateStore.shouldShowRGModal()) {
           modals.addOnAction?.current?.show()
@@ -1566,6 +1583,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-rebuy-hide') {
         modals.rebuy?.current?.hide()
+      } else if (event === 'table-rebuy-modal-show') {
+        if (!store.AppStateStore.shouldShowRGModal()) {
+          modals.rebuyNew?.current?.show(params as IRebuyTimerData)
+        }
+      } else if (event === 'table-rebuy-modal-hide') {
+        modals.rebuyNew?.current?.hide()
       } else if (event === 'table-common-message-show') {
         const topUpAction = () => {
           modals.commonMessage.current?.hide()
@@ -1588,7 +1611,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
         params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
-        modals.commonMessage.current?.show(params.gameTableMessagesDetails)
+        if (params.gameTableMessagesDetails.id !== 299 || !gameState.isTourney) {
+          modals.commonMessage.current?.show(params.gameTableMessagesDetails)
+        }
       } else if (event === 'table-block-user') {
         modals.buyIn?.current?.hide()
         modals.commonMessage?.current?.show(params)
@@ -1720,7 +1745,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         table.setUserSeated(params.userSeated)
         if (params.userSeated) {
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, store, table)
+          PokerGameUtils.showInfoPopup(sharedComponents, modals, table)
         }
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params

@@ -5,6 +5,7 @@ const tourneyKeys = `{
   tourneyName
   tourneyShortName
   lateRegEndTime
+  lateRegistrationEndTimeStamp
   bountyTournament
   isMultiDay
   multiDayType
@@ -16,6 +17,8 @@ const tourneyKeys = `{
   serverUrl
   lobbyName
   playerCount
+  totalRebuyCount
+  totalReentryCount
   winAmount
   isEntryTicket
   isPrizeTicket

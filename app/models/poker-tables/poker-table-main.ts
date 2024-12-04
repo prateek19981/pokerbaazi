@@ -231,29 +231,33 @@ const pokerTableMainActions = (self: ObjectType) => ({
   openTable: function (tableInfo: any) {
     // Check if table instance already exists
     try {
-      tableInfo.id = String(tableInfo.id)
-      const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
-      if (sameTable) return sameTable
+      if (tableInfo.lobbyId && tableInfo.numberOfSeats >= 2 && tableInfo.numberOfSeats <= 8 && tableInfo.gameId) {
+        tableInfo.id = String(tableInfo.id)
+        const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+        if (sameTable) return sameTable
 
-      // Check if new table instance can be created
-      if (!self.canJoinTables) return null
-      // Create new table instance
+        // Check if new table instance can be created
+        if (!self.canJoinTables) return null
+        // Create new table instance
 
-      let table: PokerTableType
-      if (tableInfo.showTutorial) {
-        table = PokerTableViewTutorialModel.create(tableInfo)
+        let table: PokerTableType
+        if (tableInfo.showTutorial) {
+          table = PokerTableViewTutorialModel.create(tableInfo)
+        }
+        else if (tableInfo.lobbyId === LOBBY_ID.OPEN_FACE) {
+          table = PokerTableModelOFC.create(tableInfo)
+        }
+        else {
+          table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+        }
+        self.openTables.push(table)
+        return table
+      } else {
+        Logger.error(`PokerTableMain::openTable - INVALID tableInfo: ${JSON.stringify(tableInfo)}`, 'INVALID tableInfo')
       }
-      else if (tableInfo.lobbyId === LOBBY_ID.OPEN_FACE) {
-        table = PokerTableModelOFC.create(tableInfo)
-      }
-      else {
-        table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
-      }
-      self.openTables.push(table)
-      return table
 
     } catch (error) {
-      Logger.error(`PokerTableMain::openTable - error: ${error}, tableInfo:${tableInfo}`, error)
+      Logger.error(`PokerTableMain::openTable - error: ${error}, tableInfo:${JSON.stringify(tableInfo)}`, error)
     }
   },
 

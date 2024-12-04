@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { autorun } from 'mobx'
 import { PortalHost } from '@gorhom/portal'
 
-import { CustomPressable, ScreenBlockerNew } from '@components'
+import { CustomPressable, ScreenBlockerNew, ScreenBlockerRef } from '@components'
 import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images, TRACE_TYPE } from '@utils'
 import { GameVariants, SEAT_SHIFT_PROGRESS } from '@constants'
 import { PokerTableType, useStores } from '@models'
@@ -30,7 +30,6 @@ import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
-import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 import { useGameTests } from './import/use-game-tests'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
@@ -61,7 +60,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const { roomId, sharedComponents, handleJoinSimilarTable, hideAllModals } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId) as PokerTableType
-  const blockerRef = useRef<ScreenBlockerType>(null)
+  const blockerRef = useRef<ScreenBlockerRef>(null)
   const navigation = useNavigation()
 
   const prevRoomId = useRef<number>(null)
@@ -149,6 +148,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)
+          table.setReplacingTable(false)
           table.eventQueueManager.sortEvents()
           return
         }

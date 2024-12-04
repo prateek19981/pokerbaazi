@@ -1,6 +1,6 @@
 import { detach, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { TourneyDetailsModel } from '../home-tourney/tourney-details'
+import { TourneyDetailsModel, TTourneyDetailsType } from './tourney-details'
 
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
@@ -12,7 +12,7 @@ export const HomeTourneyDetailsModel = types
     tourneys: types.array(TourneyDetailsModel)
   })
   .actions((self) => ({
-    createTourney: (screenId: string, newTourney: TourneyType) => {
+    createTourney: (screenId: string, newTourney: TourneyType): TTourneyDetailsType => {
       const { tourneyId, serverId, serverUrl } = newTourney
       const existingTourney = self.tourneys.find((tourney) => tourney.tourneyId === Number(tourneyId))
       if (existingTourney) {
@@ -31,16 +31,16 @@ export const HomeTourneyDetailsModel = types
         return tourney
       }
     },
-    removeTourney: (oldTourney: TourneyType, screenId: string) => {
-      const tourney = self.tourneys.find((tourney) => tourney.tourneyId === oldTourney.tourneyId)
-      if (tourney) {
-        tourney.screenIds.remove(screenId)
-        if (!tourney.screenIds.length) {
-          detach(tourney)
+    removeTourney: (oldTourney: TourneyType, screenId: string): void => {
+      const tourneyToRemove = self.tourneys.find((selfTourney) => selfTourney.tourneyId === oldTourney.tourneyId)
+      if (tourneyToRemove) {
+        tourneyToRemove.screenIds.remove(screenId)
+        if (!tourneyToRemove.screenIds.length) {
+          detach(tourneyToRemove)
         }
       }
     },
-    setShowStatusSatelliteNudge: (value: boolean) => {
+    setShowStatusSatelliteNudge: (value: boolean): void => {
       self.showSatelliteNudge = value
     }
 

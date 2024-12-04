@@ -1,28 +1,46 @@
+import { useStores } from '@models'
+import { BlurView } from '@react-native-community/blur'
+import { colors as defaultColors } from '@theme'
+
+import { translate } from '@translate'
+import { Device, images, randomNumberGenerator } from '@utils'
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-
-import { useTheme } from '@theme'
-import { Device, images, randomNumberGenerator } from '@utils'
-import { translate } from '@translate'
-import { useStores } from '@models'
-
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { AppLogo } from '../app-logo'
 
-import { ScreenBlockerProps, ScreenBlockerRef } from './screen-blocker.props'
-import { makeStyles } from './screen-blocker.styles'
-import { BlurView } from '@react-native-community/blur'
+import { CustomFastText, CustomImage, CustomTouchableOpacity } from '../custom-native-components'
+
+import { styles } from './screen-blocker.styles'
 
 const MESSAGE_DEBOUNCE = 5000
-export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:Ref<ScreenBlockerRef>) => {
 
+type BlockerType = 'cash' | 'tourney' | 'sng'
+
+export interface ScreenBlockerRef {
+  show: (message: string) => void
+  hide: () => void
+  showButton: () => void
+  hideButton: () => void
+}
+
+interface ScreenBlockerProps {
+  message?: string
+  defaultVisible?: boolean
+  buttonText?: string
+  timeout?: number
+  type?: BlockerType
+  backgroundColor?: string
+  onOpen?: () => void
+  onClose?: () => void
+  onTimeout?: () => void
+  onButtonPress?: () => void
+}
+
+export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref: Ref<ScreenBlockerRef>) => {
   const store = useStores()
 
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
   const {
-    backgroundColor = colors.palette.black60,
+    backgroundColor = defaultColors.palette.black60,
     timeout,
     buttonText = 'Close',
     onOpen,
@@ -31,7 +49,7 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
     onButtonPress
   } = props
 
-  const timeoutRef = useRef<any>(null)
+  const timeoutRef = useRef<Timeout>(null)
   const messageTimestampRef = useRef(0)
 
   const [blockerFairPlayMessage, setBlockerFairPlayMessage] = useState(translate('pokerTable.fairPlayMessage'))
@@ -39,15 +57,20 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
   const [isButtonVisible, setIsButtonVisible] = useState(false)
   const [isBlockerVisible, setIsBlockerVisible] = useState(false)
 
+  const resetTimeout = useRef(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+    }
+  }).current
+
   const showButton = useRef(() => {
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = null
+    resetTimeout()
     setIsButtonVisible(true)
   }).current
 
   const hideButton = useRef(() => {
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = null
+    resetTimeout()
     setIsButtonVisible(false)
   }).current
 
@@ -69,27 +92,23 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
     }
 
     setIsBlockerVisible(true)
-
   }).current
 
   const hide = useRef(() => {
-
     !!onClose && onClose()
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = null
+    resetTimeout()
 
     setIsBlockerVisible(false)
 
     hideButton()
-
   }).current
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
-    }
-  }, [])
+  useEffect(
+    () => (): void => {
+      resetTimeout()
+    },
+    []
+  )
 
   useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
 
@@ -99,31 +118,32 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
 
   return (
     <View style={[styles.Container, Device.isAndroid && { backgroundColor }]}>
-      {Device.isIOS ? <BlurView style={styles.BlurView} blurType={'dark'} blurAmount={10}/> : null}
+      {Device.isIOS ? <BlurView style={styles.BlurView} blurType={'dark'} blurAmount={10} /> : null}
 
-      <AppLogo pbIcon={'white'} showSubTitle={false} containerStyle={styles.AppLogoContainer}/>
-      <ActivityIndicator color={colors.palette.white} size={'large'} />
+      <AppLogo pbIcon={'white'} showSubTitle={false} containerStyle={styles.AppLogoContainer} />
+      <ActivityIndicator color={defaultColors.palette.white} size={'large'} />
 
-      <CustomText style={styles.MessageText}>{blockerMessage}</CustomText>
+      <CustomFastText style={styles.MessageText}>{blockerMessage}</CustomFastText>
 
       <View style={styles.FairPlayContainer}>
-        <CustomImage style={styles.BulbImage} source={images['image_bulb']}/>
-        <CustomText style={styles.FairPlayText}>{blockerFairPlayMessage}</CustomText>
+        <CustomImage style={styles.BulbImage} source={images.image_bulb} />
+        <CustomFastText style={styles.FairPlayText}>{blockerFairPlayMessage}</CustomFastText>
       </View>
 
       <View style={styles.BottomViewContainer}>
         <View style={styles.SecuredByContainer}>
-          <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
-          <CustomText style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</CustomText>
+          <CustomImage source={images.tick_circle} style={styles.TickIcon} />
+          <CustomFastText style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</CustomFastText>
         </View>
-        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} contentFit={'contain'}/>
+        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} contentFit={'contain'} />
         <View style={styles.ButtonContainer}>
           {isButtonVisible
-            ? <CustomTouchableOpacity style={styles.Button} onPress={onButtonPress}>
-                <CustomText style={styles.ButtonText}>{buttonText}</CustomText>
+            ? (
+              <CustomTouchableOpacity style={styles.Button} onPress={onButtonPress}>
+                <CustomFastText style={styles.ButtonText}>{buttonText}</CustomFastText>
               </CustomTouchableOpacity>
-            : null
-          }
+            )
+            : null}
         </View>
       </View>
     </View>

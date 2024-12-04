@@ -68,24 +68,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     color: colors.palette.brownD4,
     flexDirection: 'row',
-    fontFamily: fonts.regular,
-    fontSize: 45
+    fontFamily: fonts.medium,
+    fontSize: 45,
+    minWidth: 60,
+    textAlign: 'center'
   } as TextStyle,
 
   TimeHourText: {
     alignItems: 'center',
     color: colors.palette.cyan37,
     flexDirection: 'row',
-    fontFamily: fonts.regular,
-    fontSize: 45
+    fontFamily: fonts.medium,
+    fontSize: 45,
+    minWidth: 60,
+    textAlign: 'center'
   } as TextStyle,
 
   TimeMinutesText: {
     alignItems: 'center',
     color: colors.palette.grey4F,
     flexDirection: 'row',
-    fontFamily: fonts.regular,
-    fontSize: 45
+    fontFamily: fonts.medium,
+    fontSize: 45,
+    minWidth: 60,
+    textAlign: 'center'
   } as TextStyle,
 
   Circle: {
@@ -140,6 +146,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium
+  } as TextStyle,
+
+  TextParagraphBlindsUp: {
+    fontSize: 22,
+    minWidth: 60,
+    textAlign: 'center',
+    color: colors.palette.green4E,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   TextParagraphChipStackBB: {

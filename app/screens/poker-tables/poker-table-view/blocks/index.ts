@@ -19,3 +19,4 @@ export * from './block-emoji/block-emoji'
 
 export * from './block-splash-the-pot'
 export * from './block-leaderboard/block-leaderboard'
+export * from './block-tournament-start/block-tournament-start'

@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { autorun } from 'mobx'
 
-import { CustomImageBackground, CustomPressable, ScreenBlockerNew } from '@components'
+import { CustomImageBackground, CustomPressable, ScreenBlockerNew, ScreenBlockerRef } from '@components'
 import { SEAT_SHIFT_PROGRESS } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -14,7 +14,6 @@ import { Logger } from '@services'
 import { Device } from '@utils'
 
 import { PokerTableViewOFC as PokerTableOFC } from '../../../models/poker-tables/poker-table-view-ofc'
-import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 import { HandHistoryButtonOFC, RewardsButtonOFC, RulesInfoButtonOFC } from './components'
 import { ChatButtonOFC } from './components/chat-button-ofc/chat-button-ofc'
@@ -56,7 +55,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
   const appStateRef = useRef(AppState.currentState)
   const appMinimizeTime = useRef(null)
   const appMaximizeTime = useRef(null)
-  const blockerRef = useRef<ScreenBlockerType>(null)
+  const blockerRef = useRef<ScreenBlockerRef>(null)
 
   useFocusEffect(useCallback(() => {
     if (table) {

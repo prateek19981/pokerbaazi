@@ -107,16 +107,16 @@ export const coreEnv = {
     SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'pokermainlobby.alphabetabox.com:443',
     SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com:443',
-    get address () { return this.SFS_ADDRESS_VALUE },
-    set address (val) { this.SFS_ADDRESS_VALUE = val },
+    get address (): string { return this.SFS_ADDRESS_VALUE },
+    set address (val: string) { this.SFS_ADDRESS_VALUE = val },
     useSSL: true,
     zone: 'PokerGame'
   },
 
   TOURNAMENT_SFS_SERVER: {
-    SFS_ADDRESS_VALUE: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
-    get address () { return this.SFS_ADDRESS_VALUE },
-    set address (val) { this.SFS_ADDRESS_VALUE = val },
+    SFS_ADDRESS_VALUE: 'test3tour-lobbycomm-0.alphabetabox.com:443',
+    get address (): string { return this.SFS_ADDRESS_VALUE },
+    set address (val: string) { this.SFS_ADDRESS_VALUE = val },
     useSSL: true,
     zone: 'PokerGame'
   },

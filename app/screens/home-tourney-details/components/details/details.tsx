@@ -11,22 +11,23 @@ import {
 import { IBlindStructure, TOURNEY_LIST_STATUS } from '@constants'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, getFormattedDate, images } from '@utils'
 import React, { JSX, useCallback, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
 import {
   getBreakDetails,
   getCurrentLevel,
-  getInFormat,
   getRemainingTime,
   getTimeHeading,
   singularCheck,
   UNLIMITED_REBUY_TEXT
-} from '../../utils/helper.ts'
+} from '../../utils/helper'
 import { DealMaking } from '../deal-making/deal-making'
 import { MainContainer } from '../main-container/main-container'
-
 import { makeStyles } from './details.styles'
+import { BlindsUpComponentNGE, BlindsUpComponentOGE } from './blinds-up'
+import { LateRegComponentNGE, LateRegComponentOGE } from './late-reg'
+import { StartsInComponentNGE, StartsInComponentOGE } from './starts-in'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -97,31 +98,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
     tourneyMaxEntries,
     tournamentMinPlayers,
     isTourneyOnBreak = false,
-    stakeDetails
+    stakeDetails,
+    isReentryAllowed = false,
+    bigBlind
   } = tourneyDetails || {}
 
-  const bigBlind = currentLevel ? Number(currentLevel.split('/')[1]) : 0
-  let bigBlindForStartingStack = 0
-  if (status === TOURNEY_LIST_STATUS.LATE_REG) {
-    bigBlindForStartingStack = bigBlind
-  } else if (status === TOURNEY_LIST_STATUS.REGISTERING) {
-    bigBlindForStartingStack = Number(tourneyDetails?.stakeDetails?.length ? tourneyDetails.stakeDetails[0]?.bigBlind || 0 : 0)
-  }
-  const startingStackBB =
-    bigBlindForStartingStack && startingStake ? Math.round(Number(startingStake) / Number(bigBlindForStartingStack)) || 0 : -1
-  const averageStackBB = bigBlind && averageStake >= 0 ? Math.round(Number(averageStake) / Number(bigBlind)) || 0 : -1
+  const startingStackBB = startingStake ? Math.round(Number(startingStake) / Number(bigBlind)) || 0 : -1
+  const averageStackBB = bigBlind && averageStake > 0 ? Math.round(Number(averageStake) / Number(bigBlind)) || 0 : -1
   const startingStackFormatted = startingStake ? convertNumberToCommasKLC(startingStake, true, false, true) : '-'
   const averageStackFormatted = averageStake ? convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-' : '-'
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(status)
-  const { remainsDays, remainsHours, remainsMinutes } = getRemainingTime(
-    status,
-    lateRegEndTime,
-    tourneyStartTime,
-    tourneyEndTime,
-    regStartTime,
-    tourney.isNGE
-  )
+
   const { breakHeading, breakValue } = getBreakDetails(breakIn, status)
   const { currentLevelLabel, currentLevelSmallBlind, currentLevelBigBlind, currentLevelNumber } = getCurrentLevel(
     status,
@@ -129,14 +117,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
     tourneyDetails?.stakeDetails || []
   )
 
-  const reBuyInCount = rebuyInCount === 9999 ? UNLIMITED_REBUY_TEXT : rebuyInCount
-  const blindsUp =
-    nextLevelIn > 0
-      ? nextLevelIn
-      : [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status)
-        ? tourneyDetails?.stakeDetails?.[0]?.levelPeriod || '-'
-        : '-'
-  const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
+  const reBuyInCount = (rebuyInCount === 9999 || (tourney.isNGE && isReentryAllowed)) ? UNLIMITED_REBUY_TEXT : rebuyInCount
+
   const satelliteToVisible = parentTourneyDetails && parentTourneyDetails[0]
 
   const onParentTourneyPress = useRef((parentTourney: TourneyType) => {
@@ -159,23 +141,27 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
   let timeTitleSecondary = ''
   let timeTitleValueSecondary = ''
 
+  const startTime = tourney.isNGE ? getFormattedDate(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm) : tourneyStartTime
+  const endTime = tourney.isNGE ? getFormattedDate(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm) : tourneyEndTime
+  const registrationTime = tourney.isNGE ? getFormattedDate(regStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm) : regStartTime
+
   if ([TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.SEATING].includes(status)) {
     timeTitle = 'Started on '
-    timeTitleValue = `${tourneyStartTime}`
+    timeTitleValue = `${startTime}`
   } else if (status === TOURNEY_LIST_STATUS.ANNOUNCED) {
     timeTitle = 'Tournament starts at '
-    timeTitleValue = `${tourneyStartTime}`
+    timeTitleValue = `${startTime}`
   } else if ([TOURNEY_LIST_STATUS.REGISTERING].includes(status)) {
     timeTitle = 'Starting on '
-    timeTitleValue = `${tourneyStartTime}`
+    timeTitleValue = `${startTime}`
   } else if (status === TOURNEY_LIST_STATUS.FINISHED) {
     timeTitle = 'Finished on '
-    timeTitleValue = `${tourneyEndTime}`
+    timeTitleValue = `${endTime}`
   }
 
   if (status === TOURNEY_LIST_STATUS.ANNOUNCED) {
     timeTitleSecondary = 'Registrations open at '
-    timeTitleValueSecondary = `${regStartTime}`
+    timeTitleValueSecondary = `${registrationTime}`
   }
 
   const getSpotText = (): string => {
@@ -189,6 +175,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
       }
       return `Starts when ${remainingPlayersCount} player${singularCheck(remainingPlayersCount > 1)} join${singularCheck(remainingPlayersCount <= 1)}`
     } else if (+status === 3) {
+      const { remainsHours, remainsMinutes } = getRemainingTime(
+        status,
+        lateRegEndTime * 60,
+        tourneyStartTime,
+        tourneyEndTime,
+        regStartTime,
+        false
+      )
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
       const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
       return `Running ${minutes ? 'since' : ''} ${hrs}${minutes}`
@@ -217,6 +211,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
       return null
     }
 
+    const BlindsUpComponent = tourney.isNGE ? BlindsUpComponentNGE : BlindsUpComponentOGE
+    const LateRegComponent = tourney.isNGE ? LateRegComponentNGE : LateRegComponentOGE
+    const StartsInComponent = tourney.isNGE ? StartsInComponentNGE : StartsInComponentOGE
+
     return (
       <CustomShadowedView style={styles.TimeContainer}>
         {isSng
@@ -237,20 +235,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
           : (
             <View style={styles.TimeContentContainer}>
               <CustomFastText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomFastText>
-              <View testID={'games-lobby-tournaments-details-time-starts-in'} style={styles.RowContainer}>
-                <View style={styles.TimeItem}>
-                  <CustomFastText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomFastText>
-                  <CustomFastText style={styles.TimeName}>DAYS</CustomFastText>
-                </View>
-                <View style={styles.TimeItem}>
-                  <CustomFastText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomFastText>
-                  <CustomFastText style={styles.TimeName}>HOURS</CustomFastText>
-                </View>
-                <View style={styles.TimeItem}>
-                  <CustomFastText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomFastText>
-                  <CustomFastText style={styles.TimeName}>MINUTES</CustomFastText>
-                </View>
-              </View>
+              <StartsInComponent
+                lateRegEndTime={lateRegEndTime}
+                tourneyStartTime={tourneyStartTime}
+                tourneyEndTime={tourneyEndTime}
+                regStartTime={regStartTime}
+                status={status}
+              />
               <View style={styles.TimeBottomContainer}>
                 {timeTitleSecondary && timeTitleValueSecondary
                   ? (
@@ -291,11 +282,16 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
               </View>
               <View style={styles.TimeSecondItem}>
                 <CustomFastText style={styles.TextMinion}>Blinds Up</CustomFastText>
-                <CustomFastText style={styles.TextParagraph}>{blindsUp} min</CustomFastText>
+                <BlindsUpComponent
+                  nextLevelIn={nextLevelIn}
+                  levelPeriod={tourneyDetails?.stakeDetails?.[0]?.levelPeriod || 0}
+                  status={status}
+                  isTourneyOnBreak={isTourneyOnBreak}
+                />
               </View>
               <View style={styles.TimeSecondItem}>
                 <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
-                <CustomFastText style={styles.TextParagraph}>{lateRegValue}</CustomFastText>
+                <LateRegComponent lateRegAvailable={lateRegAvailable} lateRegEndTime={lateRegEndTime} status={status} isTourneyOnBreak={isTourneyOnBreak} tourneyStartTime={tourneyStartTime} />
               </View>
             </View>
           )

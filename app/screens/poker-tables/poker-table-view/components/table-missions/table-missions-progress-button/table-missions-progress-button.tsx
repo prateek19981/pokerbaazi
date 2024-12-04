@@ -82,26 +82,16 @@ const TableMissionsProgressButtonComponent = observer((props: any) => {
       if (table?.c?.gameState?.isSng || table?.c?.gameState?.isTourney) {
         // get data from NGE tourney lobby
         if (table.newGameEngine) {
-          const table = store.PokerTables.activeTable
-          let tourneyInfo
-          if (!table?.tourneyLobby?.tourneyId) {
-            tourneyInfo = await table?.c.getTourneyLobby()
-            if (tourneyInfo.tourneyId) {
-              table.setTourneyLobby(tourneyInfo)
-            } else {
-              return 0
-            }
-          } else {
-            tourneyInfo = table.tourneyLobby
-          }
-          const tourneyLobby = tourneyInfo ? store.HomeTourneyDetailsV2.createTourney(`poker-table-${table.id}`, tourneyInfo) : null
-          const data = await tourneyLobby?.getTableMiniTourneyDetails()
-          tournamentBuyInAmount = data?.tourneyDetails?.tournamentBuyInAmount || 0
-          if (!table?.c?.gameState.gameName) {
-            const gameName = data?.data?.tourneyDetails?.tourneyName
-            table?.c?.fireAnimationEvent('table-details-set-config', { gameName })
-            table?.c?.gameState.setState({ gameName })
-          }
+          // const tourneyLobby = table.getTourneyLobby()
+          // const data = await tourneyLobby?.getTableMiniTourneyDetails()
+          // tournamentBuyInAmount = data?.tourneyDetails?.tournamentBuyInAmount || 0
+          // if (!table?.c?.gameState.gameName) {
+          //   const gameName = data?.data?.tourneyDetails?.tourneyName
+          //   table?.c?.fireAnimationEvent('table-details-set-config', { gameName })
+          //   table?.c?.gameState.setState({ gameName })
+          // }
+          // TODO: handle this case in tourney refactor
+          return 0
         } else {
           const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
           tournamentBuyInAmount = data?.data?.tourneyDetails?.tournamentBuyInAmount || 0

@@ -8,7 +8,7 @@ import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchIn
 import { useStores } from '@models'
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
-import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
+import { TourneyDetailsType } from '../../../../models/home-tourney-v2'
 import { makeStyles } from './entries.styles'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'

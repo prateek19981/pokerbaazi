@@ -1,4 +1,6 @@
+import { getImage, ImageType } from '@assets'
 import { Device } from '@baazi-games/rn-utils-device'
+import { ScreenBlockerRef } from '@components'
 import { config } from '@config'
 import {
   COIN_TYPE,
@@ -13,15 +15,21 @@ import { PokerTableType, RootStore, StoreRef } from '@models'
 import { addCommasToNumber, OFCNotificationType, sfsLoginDetails, GameState } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, deeplinkNavigate, images, REDIRECTION_TYPE, RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  deeplinkNavigate,
+  images,
+  REDIRECTION_TYPE,
+  RootNavigation,
+  TRACK_EVENTS,
+  trackEventCleverTap
+} from '@utils'
 import { Alert, StyleProp, ViewStyle } from 'react-native'
 import { SnackbarData } from '../../../../models/toaster'
 import { TableInfoButtonInterface, TableInfoDataInterface } from '../../poker-modals'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
-import { ScreenBlockerType } from 'app/components/screen-blocker/screen-blocker.props.tsx'
 import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
-import { getImage, ImageType } from '@assets'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -73,8 +81,7 @@ export enum InfoType {
 }
 
 export enum InfoPopupButtonType {
-  CONFIGURE = 'configure',
-
+  CONFIGURE = 'configure'
 }
 
 interface NavigationParams {
@@ -125,7 +132,6 @@ interface TableInfoModalConfig {
 }
 
 export const PokerGameUtils = {
-
   handleAddCash: (initiationPoint = ''): void => {
     const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null, initiationPoint } }
     RootNavigation.navigate('CashierAddCash', params)
@@ -228,43 +234,36 @@ export const PokerGameUtils = {
 
   showMenuLeaderboard: (gameState: GameState): boolean => Device.isFull && !gameState?.isTourney,
 
-  showMenuRewardsOFC: (gameState: GameState): boolean => (
-    Device.isFull &&
-      StoreRef.store?.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled &&
-      gameState?.coinType === COIN_TYPE.CASH
-  ),
+  showMenuRewardsOFC: (gameState: GameState): boolean =>
+    Device.isFull && (StoreRef.store?.AppStaticConfigStore.ofcRewardsConfig?.ofcRewardsEnabled ?? false) && gameState?.coinType === COIN_TYPE.CASH,
 
   showStatsHelper: Device.isFull,
 
   handleJoinSimilarError: (store: RootStore, navigation: NavigationType, errorMessage?: string): void => {
-    Alert.alert(
-      'Information',
-      errorMessage || 'No similar table found!',
-      [
-        {
-          text: 'Cancel',
-          style: 'cancel'
-        },
-        {
-          text: 'Lobby',
-          style: 'default',
-          onPress: (): void => {
-            const table = store.PokerTables.activeTable as PokerTableType
-            const gameState = table?.c?.gameState
-            if (table?.isOFC) {
-              navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, from: 'PokerTable' })
-            } else if (gameState?.isPracticeGame) {
-              navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
-            } else {
-              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-            }
+    Alert.alert('Information', errorMessage || 'No similar table found!', [
+      {
+        text: 'Cancel',
+        style: 'cancel'
+      },
+      {
+        text: 'Lobby',
+        style: 'default',
+        onPress: (): void => {
+          const table = store.PokerTables.activeTable as PokerTableType
+          const gameState = table?.c?.gameState
+          if (table?.isOFC) {
+            navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, from: 'PokerTable' })
+          } else if (gameState?.isPracticeGame) {
+            navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
+          } else {
+            navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
           }
         }
-      ]
-    )
+      }
+    ])
   },
 
-  handleJoinSimilar: async (store: RootStore, navigation: NavigationType, blockerRef: RefObject<ScreenBlockerType>): Promise<void> => {
+  handleJoinSimilar: async (store: RootStore, navigation: NavigationType, blockerRef: RefObject<ScreenBlockerRef>): Promise<void> => {
     let table = store.PokerTables.activeTable as PokerTableType
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       const gameState = table?.c?.gameState
@@ -288,7 +287,7 @@ export const PokerGameUtils = {
             if (table.isTableAllInFold) {
               store.AppStateStore.updateAoFBuyInCount()
             }
-            await blockerRef.current.show('Joining a table...')
+            blockerRef.current.show('Joining a table...')
           }
           store.PokerTables.setJoinSimilarInProgress(false)
           if (joinSimilarResponse?.errorCode) {
@@ -297,10 +296,9 @@ export const PokerGameUtils = {
             navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
           }
         }
-      }
-      else {
+      } else {
         store.PokerTables.setJoinSimilarInProgress(true)
-        table = await store.PokerTables.joinTable() as PokerTableType
+        table = (await store.PokerTables.joinTable()) as PokerTableType
         if (!table) {
           store.PokerTables.setJoinSimilarInProgress(false)
           PokerGameUtils.handleJoinSimilarError(store, navigation, '')
@@ -349,21 +347,56 @@ export const PokerGameUtils = {
     }
   },
 
-  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, store: RootStore | null, sharedComponents: SharedComponentsRef, modals, infoModalType?: InfoType): TableInfoDataInterface => {
+  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, sharedComponents: SharedComponentsRef, modals, infoModalType?: InfoType): TableInfoDataInterface => {
+    const store = StoreRef.store
     const gameState = table?.c?.gameState
-    const popupInfoType = infoModalType || tableInfoModalConfig?.enabledModals?.find((infoType: InfoType) => {
-      if (infoType === InfoType.TIME_BANK && (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && table.newGameEngine && (store?.PokerTables?.preflopExtraTimerSheetCount ?? 0) < (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3))) {
-        return true
-      } else if (infoType === InfoType.CHIPS_OFFLOADING && (gameState?.gameTransferLimit > 0 && store?.AppStateStore?.showChipsOffloadInfoPopUp)) {
-        return true
-      } else if (infoType === InfoType.SPLASH_THE_POT && (table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store?.AppStaticConfigStore?.splashThePotConfig?.isSplashEnabled && (store?.PokerTables?.splashThePotInfoSheetCount ?? 0) < (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3))) {
-        return true
-      } else if (infoType === InfoType.BOMB_POT_DOUBLE_BOARD && (table.newGameEngine && !table.isPrivateTable && !table.isPracticeTable && store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp)) {
-        return true
-      } else {
-        return false
-      }
-    })
+    const popupInfoType =
+      infoModalType ||
+      tableInfoModalConfig?.enabledModals?.find((infoType: InfoType) => {
+        if (
+          infoType === InfoType.TIME_BANK &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isTourney &&
+          !(table.isPLO && table.isTableAllInFold) &&
+          (store?.PokerTables?.preflopExtraTimerSheetCount ?? 0) <
+            (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3)
+        ) {
+          return true
+        } else if (
+          infoType === InfoType.CHIPS_OFFLOADING &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isTourney &&
+          !table.isTableAllInFold &&
+          gameState?.gameTransferLimit > 0 &&
+          store?.AppStateStore?.showChipsOffloadInfoPopUp
+        ) {
+          return true
+        } else if (
+          infoType === InfoType.SPLASH_THE_POT &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          store?.AppStaticConfigStore?.splashThePotConfig?.isSplashEnabled &&
+          (store?.PokerTables?.splashThePotInfoSheetCount ?? 0) <
+            (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3)
+        ) {
+          return true
+        } else if (
+          infoType === InfoType.BOMB_POT_DOUBLE_BOARD &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp
+        ) {
+          return true
+        } else {
+          return false
+        }
+      })
 
     if (!popupInfoType) {
       return {} as TableInfoDataInterface
@@ -373,7 +406,7 @@ export const PokerGameUtils = {
     const modalConfig = { ...infoTypeConfig } as TableInfoDataInterface // deep copy the config
 
     if (popupInfoType !== InfoType.CHIPS_OFFLOADING) {
-      modalConfig.description = infoTypeConfig.description.map(desc => ({
+      modalConfig.description = infoTypeConfig.description.map((desc) => ({
         image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
         text: desc.text || '',
         header: desc.header || ''
@@ -407,7 +440,7 @@ export const PokerGameUtils = {
     if (popupInfoType === InfoType.TIME_BANK) {
       store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
     } else if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
-      modalConfig.description = infoTypeConfig.description.map(desc => ({
+      modalConfig.description = infoTypeConfig.description.map((desc) => ({
         image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
         text: desc.text?.replace('__TRANSFER_LIMIT__', `${gameState.gameTransferLimit || 300}`),
         header: desc.header || ''
@@ -422,17 +455,23 @@ export const PokerGameUtils = {
     return modalConfig
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, store: RootStore | null, table: PokerTableType, infoModalType?: InfoType): void => {
-    const tableInfoModalConfig = store?.AppStaticConfigStore?.tableInfoModalConfig ?? {} as TableInfoModalConfig
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, table: PokerTableType, infoModalType?: InfoType): void => {
+    const tableInfoModalConfig = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfig ?? ({} as TableInfoModalConfig)
     if (!tableInfoModalConfig) return
 
-    const showInfoPopupConfig = PokerGameUtils.getInfoPopup(tableInfoModalConfig as TableInfoModalConfig, table, store, sharedComponents, modals, infoModalType)
+    const showInfoPopupConfig = PokerGameUtils.getInfoPopup(
+      tableInfoModalConfig as TableInfoModalConfig,
+      table,
+      sharedComponents,
+      modals,
+      infoModalType
+    )
     if (showInfoPopupConfig.header) {
       sharedComponents?.commonModalTableInfo?.current?.show(showInfoPopupConfig)
     }
   },
 
-  getGameNameFromGameState: (gameState: any): string => {
+  getGameNameFromGameState: (gameState: GameState): string => {
     if (!gameState) {
       return ''
     }
@@ -518,5 +557,4 @@ export const PokerGameUtils = {
       store.ToasterStore.removeSnackbar(messageId)
     }
   }
-
 }

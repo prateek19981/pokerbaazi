@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { PortalHost } from '@gorhom/portal'
 
-import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
+import { CustomTouchableOpacity, Icon, ScreenBlockerNew, ScreenBlockerRef, StatusBar, TABS_TYPE } from '@components'
 import { AppHaptics, Device, Logger, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams, transformStatsEventResponse } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
@@ -13,7 +13,6 @@ import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '
 import { EVENT_CONSTANTS, ErrorHandler, PubSubService } from '@services'
 
 import { CustomTabView } from '../../../components/custom-tab-view'
-import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 import { PokerTableViewOFC } from '../poker-table-view-ofc/poker-table-view-ofc'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
@@ -40,7 +39,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
   const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
-  const blockerRef = useRef<ScreenBlockerType>(null)
+  const blockerRef = useRef<ScreenBlockerRef>(null)
   const tableTabViewRef = useRef<any>(null)
   const sharedComponents = useGameSharedComponents()
 

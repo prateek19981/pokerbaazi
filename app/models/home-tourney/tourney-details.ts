@@ -1,4 +1,4 @@
-import { flow, types } from 'mobx-state-tree'
+import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Logger } from '@services'
 
@@ -53,13 +53,19 @@ const initialState = {
   parentTourneyDetails: [],
   buyInDetails: [],
   ticketAvailable: false,
+  tickets: [],
   tourneyCoinType: 1,
   success: false,
   dealMakingEnabled: false,
   dealMakingContinue: false,
   dealDone: false,
   isFinalDay: false,
-  isTourneyOnBreak: false
+  isTourneyOnBreak: false,
+  userBustOut: false,
+  level: 1,
+  isBonusChipsAllowed: false,
+  isSng: false,
+  tourneyDetails: {}
 }
 
 export const TourneyDetailsModel = types
@@ -77,6 +83,11 @@ export const TourneyDetailsModel = types
   .views(self => ({
     get isVisible() {
       return !!self.regMessage
+    },
+    get bigBlind(): number {
+      const currentLevel = self.level || 1
+      const stake = self.stakeDetails?.find?.(item => item.level == currentLevel)
+      return stake?.bigBlind || 1
     }
   }))
   .actions(self => ({
@@ -158,7 +169,7 @@ export const TourneyDetailsModel = types
 
     }),
 
-    setTourneyRegistration: flow(function *(action, gameType, userName) {
+    setTourneyRegistration: flow(function *(action, gameType, userName, ticketId?: string) {
 
       const response = yield self.tourneyConnector?.setUserRegistrationStatus(action, self.tourneyId, gameType, userName)
       if (response?.success) {
@@ -209,4 +220,4 @@ export const TourneyDetailsModel = types
 
   }))
 
-export type TourneyDetailsType = typeof TourneyDetailsModel
+export type TTourneyDetailsType = Instance<typeof TourneyDetailsModel>

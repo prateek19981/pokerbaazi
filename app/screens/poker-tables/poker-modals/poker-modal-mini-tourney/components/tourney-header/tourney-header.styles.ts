@@ -3,6 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const BlindsUpColor = colors.palette.yellow42
+const BlindsUpColorNGE = colors.palette.blue007
 
 export const styles = StyleSheet.create({
 
@@ -42,7 +43,7 @@ export const styles = StyleSheet.create({
   RemainingPlayerText: {
     fontSize: 11,
     fontFamily: fonts.medium,
-    color: colors.palette.blue2A
+    color: colors.palette.blue007
   } as TextStyle,
 
   ContentValue: {
@@ -111,10 +112,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium
   } as TextStyle,
 
-  BlindsUpMinuteText: {
+  BlindsUpTextNGE: {
     paddingTop: 0,
-    fontSize: 20,
-    color: BlindsUpColor,
+    fontSize: 26,
+    color: BlindsUpColorNGE,
     fontFamily: fonts.medium
   } as TextStyle,
 

@@ -6,7 +6,7 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomFastText, CustomFlashList, CustomImage, CustomShadowedView, Icon } from '@components'
 import { useTheme } from '@theme'
-import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
+import { TourneyDetailsType } from '../../../../models/home-tourney-v2'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
 import { ListLoader } from '../loader/loader'

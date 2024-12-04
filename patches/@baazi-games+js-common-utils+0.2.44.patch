@@ -1,0 +1,156 @@
+diff --git a/node_modules/@baazi-games/js-common-utils/src/date.ts b/node_modules/@baazi-games/js-common-utils/src/date.ts
+index 643f8b9..ecdcaa3 100644
+--- a/node_modules/@baazi-games/js-common-utils/src/date.ts
++++ b/node_modules/@baazi-games/js-common-utils/src/date.ts
+@@ -1,10 +1,12 @@
+ import moment, { Moment } from 'moment'
+ 
+-const min = 60 * 1000
++const sec = 1000
++const min = 60 * sec
+ const hour = 60 * min
+ const day = 24 * hour
+ 
+ const formats = {
++  sec,
+   min,
+   hour,
+   day,
+@@ -33,6 +35,8 @@ export enum COUNTDOWN_FORMAT {
+   hms = 'h:m:s',
+   // 20:30
+   hm = 'h:m',
++  // 04:30
++  ms = 'm:s',
+   // 20H:30M
+   HM = 'H:M',
+   // 20 Hours:30 Minutes
+@@ -321,6 +325,14 @@ export const getSplitDateTime = (timeInMillis: number) => {
+   return [days, hours, minutes]
+ }
+ 
++export const getSplitDateTimeWithSeconds = (timeInMillis: number) => {
++  const [days, restMs] = getInFormat(timeInMillis, 'day')
++  const [hours, resMs2] = getInFormat(restMs, 'hour')
++  const [minutes, restMs3] = getInFormat(resMs2, 'min')
++  const [seconds] = getInFormat(restMs3, 'sec')
++  return [days, hours, minutes, seconds]
++}
++
+ export const getDurationFromNow = (date: string, dateFormat = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => {
+   const dateValue = moment(date, dateFormat)
+   const duration = moment.duration(dateValue.diff(moment.now()))
+@@ -574,43 +586,79 @@ export const getCountDownInDHMSFormat = (millis: number,  format = COUNTDOWN_FOR
+   minutes = minutes < 10 ? `0${minutes}` : minutes
+   seconds = seconds < 10 ? `0${seconds}` : seconds
+ 
+-    if (format === COUNTDOWN_FORMAT.D) {
+-      return `${days}`
+-    }
+-    if (format === COUNTDOWN_FORMAT.DHMS) {
+-      return `${days}D:${hours}H:${minutes}M:${seconds}S`
+-    }
+-    if(format === COUNTDOWN_FORMAT.dhms) {
+-      return `${days}:${hours}:${minutes}:${seconds}`
+-    }
+-    if (format === COUNTDOWN_FORMAT.DHMS_FULL) {
+-      return `${days} Days:${hours} Hours:${minutes} Minutes:${seconds} Seconds`
+-    }
+-    if (format === COUNTDOWN_FORMAT.HMS){
+-      return `${hours}H:${minutes}M:${seconds}S`
+-    }
+-    if (format === COUNTDOWN_FORMAT.hms){
+-      return `${hours}:${minutes}:${seconds}`
+-    }
+-    if (format === COUNTDOWN_FORMAT.HMS_FULL) {
+-      return `${hours} Hours:${minutes} Minutes:${seconds} Seconds`
+-    }
+-    if (format === COUNTDOWN_FORMAT.HM) {
+-      return `${hours}H:${minutes}M`
+-    }
+-    if (format === COUNTDOWN_FORMAT.HM_FULL) {
+-      return `${hours} Hours:${minutes} Minutes`
+-    }
+-    if (format === COUNTDOWN_FORMAT.DHM_FULL) {
+-      return `${days} Days:${hours} Hours:${minutes} Minutes`
++  if (format === COUNTDOWN_FORMAT.D) {
++    return `${days}`
++  }
++  if (format === COUNTDOWN_FORMAT.DHMS) {
++    return `${days}D:${hours}H:${minutes}M:${seconds}S`
++  }
++  if(format === COUNTDOWN_FORMAT.dhms) {
++    return `${days}:${hours}:${minutes}:${seconds}`
++  }
++  if (format === COUNTDOWN_FORMAT.DHMS_FULL) {
++    return `${days} Days:${hours} Hours:${minutes} Minutes:${seconds} Seconds`
++  }
++  if (format === COUNTDOWN_FORMAT.HMS){
++    return `${hours}H:${minutes}M:${seconds}S`
++  }
++  if (format === COUNTDOWN_FORMAT.hms){
++    return `${hours}:${minutes}:${seconds}`
++  }
++  if (format === COUNTDOWN_FORMAT.HMS_FULL) {
++    return `${hours} Hours:${minutes} Minutes:${seconds} Seconds`
++  }
++  if (format === COUNTDOWN_FORMAT.HM) {
++    return `${hours}H:${minutes}M`
++  }
++  if (format === COUNTDOWN_FORMAT.HM_FULL) {
++    return `${hours} Hours:${minutes} Minutes`
++  }
++  if (format === COUNTDOWN_FORMAT.DHM_FULL) {
++    return `${days} Days:${hours} Hours:${minutes} Minutes`
++  }
++  if (format === COUNTDOWN_FORMAT.DHM){
++    return `${days}D:${hours}H:${minutes}M`
++  }
++  if (format === COUNTDOWN_FORMAT.hm){
++    return `${hours}:${minutes}`
++  }
++  if (format === COUNTDOWN_FORMAT.ms){
++    return `${minutes}:${seconds}`
++  }
++    return ''
++}
++
++export const getTourneyLateRegBlindsTimeFormatted = (timeInSeconds: number, showHours: boolean = true): string => {
++  if (timeInSeconds) {
++
++    if (timeInSeconds < 60) {
++      return `${timeInSeconds}s`
+     }
+-    if (format === COUNTDOWN_FORMAT.DHM){
+-      return `${days}D:${hours}H:${minutes}M`
++
++    let result: string = ''
++
++    if (showHours) {
++      const hours: number = Math.floor((timeInSeconds % (60 * 60 * 24)) / (60 * 60))
++      if (hours > 0) {
++        result = `${hours}h`
++      }
+     }
+-    if (format === COUNTDOWN_FORMAT.hm){
+-      return `${hours}:${minutes}`
++
++    const minutes: number = showHours && result
++      ? Math.floor((timeInSeconds % (60 * 60)) / (60))
++      : Math.round(timeInSeconds / 60)
++
++    if (minutes > 0) {
++      if (result) {
++        result += ` ${minutes}m`
++      } else {
++        result = `${minutes}m`
++      }
+     }
+-    return ''
++
++    return result
++  }
++  return ''
+ }
+ 
+ /**

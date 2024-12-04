@@ -562,7 +562,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     if (currentPaymentInfo?.paymentStatus) {
       if (paymentStatus === PaymentStatus.SUCCESS) {
         store.CashierStore.getCashierData(false)
-        trackEventFirebasePurchase(store.AuthStore, currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
+        trackEventFirebasePurchase(currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
       } else if (paymentStatus === PaymentStatus.PENDING) {
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)

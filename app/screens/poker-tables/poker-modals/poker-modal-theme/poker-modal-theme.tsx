@@ -1,20 +1,20 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, JSX, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Image, ImageSourcePropType } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomPressable, CustomText, IconCard, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, CustomPressable, CustomText, CustomView, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
-import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { CardType, DeckType } from '@assets'
 
 enum TAB_ITEMS {
   THEMES = 'Themes',
-  CARDS ='Cards',
+  CARD_FRONT ='Card Front',
   CARD_BACK = 'Card Back',
   NONE = 'none'
 }
@@ -44,7 +44,7 @@ export interface ThemeConfigData {
   themeEnabled: boolean
   cardEnabled: boolean
   cardBackEnabled: boolean
-  customPreviewImageSource?: any
+  customPreviewImageSource?: string | null
   isOFC?: boolean
 }
 
@@ -62,7 +62,6 @@ interface PokerModalThemeRef {
 
 interface PokerModalThemeProps {
   componentsRef: SharedComponentsRef
-  ref: PokerModalThemeRef
 }
 
 const InitialThemeModalData: ThemeData = {
@@ -77,7 +76,7 @@ const InitialThemeModalData: ThemeData = {
   isOFC: false
 }
 
-export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
+export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Ref<PokerModalThemeRef>) => {
   const store = useStores()
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
@@ -85,7 +84,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const tableThemeData = themeTabItems.map((themeDeskItem, index) => ({ ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }))
 
   const [themeModalData, setThemeModalData] = useState<ThemeData>(InitialThemeModalData)
-  const themeModalRef = useRef(null)
+  const themeModalRef = useRef<SwipeModalRef>(null)
 
   const setSelectedTab = useCallback((selectedTab: TAB_ITEMS) => {
     setThemeModalData({ ...themeModalData, selectedTab })
@@ -127,6 +126,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       store.PokerTables.setThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
     }
     themeModalRef.current?.hide()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const resetThemes = useCallback(() => {
@@ -152,6 +152,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     }
 
     setThemeModalData({ ...themeModalData, selectedTheme, selectedCards, selectedCardBack })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const TableThemes = useMemo(() => (
@@ -159,24 +160,35 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       {
         tableThemeData.map((item, index) => {
           const isActive = index === themeModalData.selectedTheme
+          const isFirst = index === 0
+          const isLast = index === tableThemeData.length - 1
+
           return (
             <CustomPressable
               useRn={true}
               key={'table-theme-' + item.key}
               onPress={() => setSelectedTheme(index)}
-              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+              style={[
+                styles.Themes,
+                isActive && styles.ThemeBorderBlue,
+                isFirst && styles.FirstThemeItem,
+                isLast && styles.LastThemeItem
+              ]}
             >
               <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'}/>
-              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+              <CustomView style={styles.ThemesLabelContainer}>
+                <CustomFastText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomFastText>
+              </CustomView>
             </CustomPressable>
           )
         })
       }
     </ScrollView>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const CardsFace = useMemo(() => (
-    <>
+    <CustomView style={styles.CardsContainer}>
       {
         cardsThemeData.map((item, index) => {
           const isActive = index === themeModalData.selectedCards
@@ -185,21 +197,20 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
               useRn={true}
               onPress={() => { setSelectedCards(index) }}
               key={'card-theme-' + item.key}
-              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+              style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <View style={styles.ThemesSmallImageContainer}>
-                <IconCard cardType={item.card} deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
-              </View>
-              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+              <IconCard cardType={item.card} deckType={item.key} style={styles.FrontCardIcon} contentFit={'contain'}/>
+              <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )
         })
       }
-    </>
+    </CustomView>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const CardsBack = useMemo(() => (
-    <>
+    <CustomView style={styles.CardsContainer}>
       {
         cardBackThemeData.map((item, index) => {
           const isActive = index === themeModalData.selectedCardBack
@@ -208,90 +219,108 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
               useRn={true}
               onPress={() => setSelectedCardsBack(index)}
               key={'tab' + index}
-              style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+              style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <View style={styles.ThemesSmallImageContainer}>
-                <IconCard deckType={item.key} style={styles.SmallCardImg} contentFit={'contain'}/>
-              </View>
-              <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
+              <IconCard deckType={item.key} style={styles.BackCardIcon} contentFit={'contain'}/>
+              <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )
         })
       }
-    </>
+    </CustomView>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const Footer = useMemo(() => {
     const isDisabled =
       (themeModalData.selectedTab === TAB_ITEMS.THEMES && !themeModalData.themeEnabled) ||
-      (themeModalData.selectedTab === TAB_ITEMS.CARDS && !themeModalData.cardEnabled) ||
+      (themeModalData.selectedTab === TAB_ITEMS.CARD_FRONT && !themeModalData.cardEnabled) ||
       (themeModalData.selectedTab === TAB_ITEMS.CARD_BACK && !themeModalData.cardBackEnabled)
 
     return (
-      <View style={styles.Bottom}>
+      <CustomView style={styles.Bottom}>
         {
           isDisabled
-            ? <View style={styles.FooterText}>
-              <CustomText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomText>
-            </View>
-            : <View style={styles.FooterButton}>
+            ? <CustomView style={styles.FooterText}>
+              <CustomFastText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomFastText>
+            </CustomView>
+            : <CustomView style={styles.FooterButton}>
               <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
-                <CustomText style={styles.ButtonText}>Reset</CustomText>
+                <CustomFastText style={styles.ButtonText}>Reset</CustomFastText>
               </CustomPressable>
               <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
-                <CustomText style={styles.ButtonText}>Apply</CustomText>
+                <CustomFastText style={styles.ButtonText}>Apply</CustomFastText>
               </CustomPressable>
-            </View>
+            </CustomView>
         }
-      </View>
+      </CustomView>
     )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const ThemePreview = useMemo(() => {
-    let imageSource
+    let imageSource: ImageSourcePropType
     if (themeModalData.customPreviewImageSource) {
-      imageSource = themeModalData.customPreviewImageSource
+      imageSource = themeModalData.customPreviewImageSource as ImageSourcePropType
     } else {
       imageSource = tableThemeData[themeModalData.selectedTheme].imageSource
     }
+
+    const isFrontCard = themeModalData.selectedTab === TAB_ITEMS.CARD_FRONT
+    const isBackCard = themeModalData.selectedTab === TAB_ITEMS.CARD_BACK
+
     return (
-      <View style={styles.TableView}>
-        <CustomImage style={styles.ThemeImage} source={imageSource} contentFit={'cover'}/>
-        <View style={styles.CardView}>
-          <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage} contentFit={'cover'}/>
-          <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage}/>
-        </View>
-      </View>
+      <CustomView style={styles.TableView}>
+        <Image style={styles.ThemeImage} source={imageSource} />
+        {isFrontCard || isBackCard
+          ? (
+            <CustomView style={styles.CardView}>
+              {isFrontCard
+                ? (
+                  <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage} contentFit={'cover'} />
+                )
+                : null}
+              {isBackCard
+                ? (
+                  <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage} />
+                )
+                : null}
+            </CustomView>
+          )
+          : null}
+      </CustomView>
     )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const ThemeTabs = useMemo(() => {
-    const tabs = []
+    const tabs: TAB_ITEMS[] = []
     if (themeModalData.themeEnabled) tabs.push(TAB_ITEMS.THEMES)
-    if (themeModalData.cardEnabled) tabs.push(TAB_ITEMS.CARDS)
+    if (themeModalData.cardEnabled) tabs.push(TAB_ITEMS.CARD_FRONT)
     if (themeModalData.cardBackEnabled) tabs.push(TAB_ITEMS.CARD_BACK)
     if (!tabs.length) return null
+
     return (
-      <>
-        <View style={styles.TabContainer}>
-          {tabs.map((item) => (
-            <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setSelectedTab(item)}>
-              <CustomText style={styles.TabItems}>{item}</CustomText>
-              {item === themeModalData.selectedTab ? <View style={styles.BlueBarView} /> : null}
-            </CustomPressable>
-          ))}
-        </View>
-      </>
+      <CustomView style={styles.TabContainer}>
+        {tabs.map((item) => (
+          <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setSelectedTab(item)}>
+            <CustomText style={[styles.TabText, item === themeModalData.selectedTab && styles.SelectedTabText]}>{item}</CustomText>
+            {item === themeModalData.selectedTab ? <CustomView style={styles.BlueBarView} /> : null}
+          </CustomPressable>
+        ))}
+        <CustomView style={styles.BlackBarView} />
+      </CustomView>
     )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const TabContent = useMemo(() => {
-    let ContentComponent
+    let ContentComponent: JSX.Element
     switch (themeModalData.selectedTab) {
       case TAB_ITEMS.THEMES:
         ContentComponent = TableThemes
         break
-      case TAB_ITEMS.CARDS:
+      case TAB_ITEMS.CARD_FRONT:
         ContentComponent = CardsFace
         break
       case TAB_ITEMS.CARD_BACK:
@@ -302,12 +331,11 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     }
 
     return (
-      <View style={styles.TabComponentContainer}>
-        <View style={styles.TabComponent}>
-          {ContentComponent}
-        </View>
-      </View>
+      <CustomView style={styles.TabComponentContainer}>
+        {ContentComponent}
+      </CustomView>
     )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const show = useRef((configData: ThemeConfigData) => {
@@ -324,7 +352,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     }
 
     setThemeModalData({
-      selectedTab: configData.themeEnabled ? TAB_ITEMS.THEMES : TAB_ITEMS.CARDS,
+      selectedTab: configData.themeEnabled ? TAB_ITEMS.THEMES : TAB_ITEMS.CARD_FRONT,
       selectedTheme,
       selectedCards,
       selectedCardBack,
@@ -362,16 +390,15 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       animationOffset={-150}
       tag={'PokerModalTheme'}
     >
-      <View style={styles.Container}>
-        <View style={styles.Header}>
-          <View style={styles.Nudge} />
+      <CustomView style={styles.Container}>
+        <CustomView style={styles.Header}>
           <CustomText style={styles.Title}>Table Themes</CustomText>
-        </View>
+        </CustomView>
         {ThemePreview}
         {ThemeTabs}
         {TabContent}
         {Footer}
-      </View>
+      </CustomView>
     </SwipeModal>
   )
 })

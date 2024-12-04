@@ -60,7 +60,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const cancelRebuy = async () => {
     if (isAutoRebuy.current) {
       isAutoRebuy.current = false
-      await table.c.autoReBuyUserChips(false, false, true)
+      await table.c.autoReBuyUserChips(false, false, table?.newGameEngine ? false : true)
     }
     hide()
   }
@@ -108,13 +108,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   const reBuy = async (isDoubleReBuy: boolean) => {
     if (isAutoRebuy.current) {
-
-      if (isDoubleReBuy) {
-        await table.c.autoReBuyUserChips(false, true, false)
-      } else {
-        await table.c.autoReBuyUserChips(true, false, false)
-      }
-
+      await table.c.autoReBuyUserChips(!isDoubleReBuy, isDoubleReBuy, false)
     } else {
       await table.c.reBuyChips()
     }

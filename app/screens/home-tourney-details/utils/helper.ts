@@ -1,5 +1,5 @@
 import { IBlindStructure, TOURNEY_LIST_STATUS } from '@constants'
-import { convertNumberToCommasKLC, DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, getSplitDateTimeWithSeconds } from '@utils'
 
 export const UNLIMITED_REBUY_TEXT = 'Allowed'
 
@@ -59,12 +59,13 @@ export type TGetRemainingTime = {
   remainsDays: number
   remainsHours: number
   remainsMinutes: number
+  remainsSeconds: number
 }
 
 export const getRemainingTime = (status: number, lateRegEndTime: number, tourneyStartTime: string | number, tourneyEndTime: string | number, regStartTime: string | number, isNGE: boolean | undefined): TGetRemainingTime => {
   if (status === TOURNEY_LIST_STATUS.LATE_REG && lateRegEndTime > 0) {
-    const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(lateRegEndTime * 60 * 1000)
-    return { remainsDays, remainsHours, remainsMinutes }
+    const [remainsDays, remainsHours, remainsMinutes, remainsSeconds] = getSplitDateTimeWithSeconds(lateRegEndTime * 1000)
+    return { remainsDays, remainsHours, remainsMinutes, remainsSeconds }
   }
 
   const startTime = status === TOURNEY_LIST_STATUS.ANNOUNCED ? regStartTime : tourneyStartTime
@@ -73,7 +74,7 @@ export const getRemainingTime = (status: number, lateRegEndTime: number, tourney
     ? getDateDiffInMilliseconds(isNGE ? Number(tourneyEndTime) : getMillis(tourneyEndTime as string, DATE_FORMAT.MMM_DD_YYYY_HHmm), isNGE ? Number(tourneyStartTime) : getMillis(tourneyStartTime as string, DATE_FORMAT.MMM_DD_YYYY_HHmm))
     : getDateDiffInMilliseconds(Date.now(), isNGE ? Number(startTime) : getMillis(startTime as string, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   const [remainsDays, remainsHours, remainsMinutes] = (tourneyStartTime || tourneyEndTime ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1)) : [])
-  return { remainsDays, remainsHours, remainsMinutes }
+  return { remainsDays, remainsHours, remainsMinutes, remainsSeconds: -1 }
 }
 
 export type TGetBreakDetails = {

@@ -92,37 +92,6 @@ interface IResetContentProps {
   type?: ResetCountType | string
 }
 
-export const tourConfig = [
-  // {
-  //   key: 'default-tour', // TODO: This should be the default key in tour
-  //   title: 'Default Tour',
-  // },
-  {
-    key: 'tour-eks',
-    title: 'EKS',
-    subTitle: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
-    address: 'pokerbaazitour-mainlobby-0.alphabetabox.com:443',
-    apiUrl: 'https://pokerbaazitour-game-api.alphabetabox.com',
-    useSSL: true
-  },
-  {
-    key: 'tour-env-3',
-    title: 'Test 3 tour',
-    subTitle: 'test3tour-mainlobby-0.alphabetabox.com:443',
-    address: 'test3tour-mainlobby-0.alphabetabox.com:443',
-    apiUrl: 'https://test3tour-game-api.alphabetabox.com',
-    useSSL: true
-  },
-  {
-    key: 'tour-env',
-    title: 'Test tour',
-    subTitle: 'testtour-mainlobby-0.alphabetabox.com:443',
-    address: 'testtour-mainlobby-0.alphabetabox.com:443',
-    apiUrl: 'https://testtour-game-api.alphabetabox.com',
-    useSSL: true
-  }
-]
-
 export const AppDebug = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -659,7 +628,7 @@ export const AppDebug = observer(() => {
       })
     })
 
-    const tournamentConfig = ngeEnvConfig.ngeTourEnvList ?? tourConfig
+    const tournamentConfig = ngeEnvConfig.ngeTourEnvList
 
     if (tournamentConfig?.length) {
       result.push({

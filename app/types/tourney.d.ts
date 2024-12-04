@@ -10,6 +10,8 @@ type TourneyType = {
   featured: boolean
   winAmount: number
   playerCount: number
+  totalReentryCount?: number
+  totalRebuyCount?: number
   buyIn: number
   startTime: number
   showNps: boolean
@@ -36,6 +38,7 @@ type TourneyType = {
   serverUrl?: string
   completionTime?: number
   lateRegEndTime?: number
+  lateRegistrationEndTimeStamp?: number
   remainingPlayers?: number
   tourneyShortName: string
   lobbyId: number

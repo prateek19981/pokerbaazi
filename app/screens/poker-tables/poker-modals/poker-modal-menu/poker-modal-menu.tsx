@@ -28,6 +28,7 @@ import { topRanks } from '../'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { GameState } from '@services'
 import { CommonModalParamsData } from '../poker-modal-common/poker-modal-common'
+import { tableDesks } from '../../poker-table-view/assets'
 
 const MODAL_CLOSING_DURATION = 200
 
@@ -86,7 +87,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameState.setGameState({ gameOptionAutoReBuyChecked: value })
     }
 
-    activeTable.c.setAutoRebuy(value ? 1 : 0, isDoubleReBuy)
+    if (activeTable.newGameEngine)
+      activeTable.c.autoReBuyUserChips(value && !isDoubleReBuy, value && isDoubleReBuy, true)
+    else
+      activeTable.c.setAutoRebuy(value ? 1 : 0, isDoubleReBuy)
   }
 
   const setAutoAddOn = (value: boolean): void => {
@@ -142,10 +146,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onThemeSettingsPress = async (): Promise<void> => {
     hide()
+    let customPreviewImageSource = null
+    if (gameState?.isAllInFold) customPreviewImageSource = images.image_desk_tourney_aof
+    else if (gameState?.isZoomGame) customPreviewImageSource = images.image_desk_tourney_zoom
+    else if (gameState?.isFinalGame) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.finalTableThemeId || 0}`]
+    else if (gameState?.tableThemeId) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.tableThemeId}`]
+
     const themeConfig = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState.isZoomGame,
       cardEnabled: true,
-      cardBackEnabled: true
+      cardBackEnabled: true,
+      customPreviewImageSource
     }
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore, {
       miniGameTypeId: activeTable?.gameId,
@@ -421,7 +432,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onSplashThePotPress = (): void => {
     hide()
-    PokerGameUtils.showInfoPopup(componentsRef, null, store, activeTable, InfoType.SPLASH_THE_POT)
+    PokerGameUtils.showInfoPopup(componentsRef, null, store.PokerTables.activeTable as PokerTableType, InfoType.SPLASH_THE_POT)
   }
 
   const onPressAddCash = useRef(async () => {

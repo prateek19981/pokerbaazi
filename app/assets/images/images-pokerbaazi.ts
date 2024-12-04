@@ -436,6 +436,8 @@ export const AllImages = [
   'tournament_icon_bounty_wpt',
   'tournament_icon_multi_day_wpt',
   'warning-white-border',
+  'tournament_money',
+  'tournament_ticket',
   'poy_leaderboard_header_bg',
   'poy_leaderboard_start_in_badge',
   'poy_leaderboard_start_in',
@@ -916,6 +918,8 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'tournament_icon_satellite_wpt': return getSource(require('./tournament-icons/tournament-icon-satelltie-wpt.webp'))
     case 'tournament_icon_bounty_wpt': return getSource(require('./tournament-icons/tournament-icon-bounty-wpt.webp'))
     case 'tournament_icon_multi_day_wpt': return getSource(require('./tournament-icons/tournament-icon-multi-day-wpt.webp'))
+    case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
+    case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
 
     case 'game_career_winners_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/game-career-winners-banner.webp`)
     case 'poy_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-bg.webp`)

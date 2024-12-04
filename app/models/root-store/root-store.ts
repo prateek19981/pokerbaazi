@@ -185,7 +185,7 @@ const rootStoreVolatileProps = () => ({
   restoredZoomLobby: {},
   forceHideAppModals: false,
   isTableOpening: false,
-  isNgeTourMainLobbyConnected: false
+  isNgeTourCommLobbyConnected: false
 })
 
 const rootAppStateActions = (self: any) => ({
@@ -299,89 +299,50 @@ const rootAppStateActions = (self: any) => ({
       }
     }
   },
-  setSfsTourMainLobbyConnector: (value: any) => {
-    if (self.ngeTourMainLobbyConnector !== value) {
-      self.ngeTourMainLobbyConnector = value
+
+  setSfsTourCommLobbyConnector: (value: any): void => {
+    if (self.ngeTourCommLobbyConnector !== value) {
+      self.ngeTourCommLobbyConnector = value
       if (value) {
-        self.ngeTourMainLobbyConnector?.on('login_success', () => {
-          self.setNgeTourMainLobbyConnected(true)
-          ErrorHandler.addBreadcrumb('RootStore::setSfsTourMainLobbyConnector - login_success')
+        self.ngeTourCommLobbyConnector?.on('login_success', () => {
+          self.setNgeTourCommLobbyConnected(true)
+          ErrorHandler.addBreadcrumb('RootStore::setSfsTourCommLobbyConnector - login_success')
         })
-        self.ngeTourMainLobbyConnector?.on('login_failure', (data: ObjectType) => {
-          Logger.log(`RootStore::setSfsTourMainLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
+        self.ngeTourCommLobbyConnector?.on('login_failure', (data: ObjectType) => {
+          Logger.log(`RootStore::setSfsTourCommLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
           if (data.errorCode === 7) {
             self.setZoomServerFull(true)
           }
         })
-        self.ngeTourMainLobbyConnector?.on('disconnected', async (reason: string) => {
-          self.setNgeTourMainLobbyConnected(false)
-          Logger.log(`RootStore::setSfsTourMainLobbyConnector - disconnected, reason: ${reason}`)
+        self.ngeTourCommLobbyConnector?.on('disconnected', async (reason: string) => {
+          self.setNgeTourCommLobbyConnected(false)
+          Logger.log(`RootStore::setSfsTourCommLobbyConnector - disconnected, reason: ${reason}`)
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
             const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
             if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
             if (firebaseIdToken) {
-              self.ngeTourMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+              self.ngeTourCommLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
             }
           } else if (reason === SFS_IDLE_DISCONNECTION) {
-            self.ngeTourMainLobbyConnector.removeAllListeners()
-            self.ngeTourMainLobbyConnector.removeAllSfsListeners()
-            // Object.values(self.ngeTourLobbyConnector).forEach((address:string) => {
-            //   self.ngeTourLobbyConnector[address]?.removeAllListeners()
-            //   self.ngeTourLobbyConnector[address]?.removeAllSfsListeners()
-            //   self.setNgeTourLobbyConnector(null, address)
-            //   delete self.ngeTourLobbyConnector[address]
-            //   delete self.isNgeTourLobbyConnected[address]
-            // })
-            self.setSfsTourMainLobbyConnector(null)
+            self.ngeTourCommLobbyConnector.removeAllListeners()
+            self.ngeTourCommLobbyConnector.removeAllSfsListeners()
+            self.setSfsTourCommLobbyConnector(null)
           }
         })
-        self.ngeTourMainLobbyConnector?.on('join-tourney-lobby', (data: ObjectType) => {
-          try {
-            /** Exiting the tutorial if user has already joined rooms for new game server  */
-            const tableToExit = self.PokerTables.activeTable
-            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
-              const { showTutorialErrorMessage } = self.PokerTables
-
-              if (showTutorialErrorMessage) {
-                tableToExit.c.fireAnimationEvent('table-close-tutorial', { navigateToHome: showTutorialErrorMessage })
-                Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
-                  {
-                    text: translate('commonMessages.continue'),
-                    onPress: () => {
-                      RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
-                    }
-                  }
-                ])
-              } else {
-                self.PokerTables.setShowTutorialErrorMessage(true)
-              }
-            }
-            self.AppStateStore.setShowAllGamesModal(false)
-            // connect tournament lobby
-            Object.keys(data).forEach(serverAddress => {
-              data[serverAddress].forEach(lobbyName => {
-                const newTourneyLobby = self.HomeTourneyDetailsV2.createTourney('Home', {serverUrl: serverAddress, lobbyName })
-                if (!newTourneyLobby.connected  || !newTourneyLobby.connector?.connected) {
-                  newTourneyLobby.initializeConnector()
-                }
-              })
-            })
-
-          } catch (error) {
-            Logger.error(`RootStore::setSfsMainLobbyConnector - join-zoom-lobby, error: ${error}`, error)
-          }
-        })
-        self.ngeTourMainLobbyConnector?.on('ngeLobbyConnector', self.handleAutoOpenTables)
+        self.ngeTourCommLobbyConnector?.on('ngeLobbyConnector', self.handleAutoOpenTables)
       }
     }
   },
-  setNgeMainLobbyConnected: (value: boolean) => {
+
+  setNgeMainLobbyConnected: (value: boolean): void => {
     if (self.isNgeMainLobbyConnected !== value) self.isNgeMainLobbyConnected = value
   },
-  setNgeTourMainLobbyConnected: (value: boolean) => {
-    if (self.isNgeTourMainLobbyConnected !== value) self.isNgeTourMainLobbyConnected = value
+
+  setNgeTourCommLobbyConnected: (value: boolean): void => {
+    if (self.isNgeTourCommLobbyConnected !== value) self.isNgeTourCommLobbyConnected = value
   },
+
   incrementNgeLobbyCount: () => {
     self.ngeLobbyCount++
   },
@@ -487,10 +448,10 @@ const rootNavStateActions = (self: any) => {
           self.AppStateStore.setShowVideoPlayer(false, '')
           currentRouteName = self.PokerTables.activeTable?.isTutorial ? TUTORIAL_TABLE_JOINED : currentRouteName
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
-          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName })
         } else {
           trackScreenView(currentRouteName)
-          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName })
         }
 
         trackPlotlineScreenViewedEvent(currentRouteName)

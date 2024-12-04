@@ -6,7 +6,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useTheme } from '@theme'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import React, { FC, useState } from 'react'
-import { TourneyDetailsType } from '../../models/home-tourney/tourney-details'
+import { TourneyDetailsType } from '../../models/home-tourney-v2'
 import {
   Details,
   DetailsScreenProps,
@@ -84,7 +84,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const { tourney, initialTabName = TourneyDetailsTabs[0].name } = props.route?.params || {}
   const { openTable, tourneyDetails, showMainSatelliteNudge, onTabPress } = props
 
-  const { satelliteTourneyCount, isFinalDay, status } = tourneyDetails || {}
+  const { satelliteTourneyCount, isFinalDay, status, bigBlind } = tourneyDetails || {}
 
   const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
   const STATUS_ENUM = tourney.isNGE ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
@@ -164,7 +164,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             <Screen
               {...screenProps}
               showMainSatelliteNudge={showMainSatelliteNudge}
-              tourneyDetails={{...tourneyDetails, status}}
+              tourneyDetails={{...tourneyDetails, status, bigBlind}}
               tourney={tourney}
               openTable={openTable}
             />

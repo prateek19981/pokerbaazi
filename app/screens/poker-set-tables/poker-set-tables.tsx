@@ -79,16 +79,8 @@ export const PokerSetTables = observer(() => {
             store.PokerTables.setJoinSimilarInProgress(false)
           } else if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
             alreadyOpenTable.changeToNewTable(table)
-          } else if (table.lobbyId === LOBBY_ID.PRIVATE_TABLE) {
-            RootNavigation.navigate('PokerTableMain', {
-              openTableIds: [table],
-              disableAnimation: true
-            })
-          } else if (table.lobbyId === LOBBY_ID.TOURNAMENT) {
-            RootNavigation.navigate('PokerTableMain', {
-              openTableIds: [table],
-              disableAnimation: true
-            })
+          } else if ([LOBBY_ID.PRIVATE_TABLE, LOBBY_ID.TOURNAMENT].includes(table.lobbyId)) {
+            openPokerTable(table)
           }
         } else {
           const listType = table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
@@ -172,13 +164,13 @@ export const PokerSetTables = observer(() => {
   }).current
 
   useEffect(() => {
-    if (store.isNgeTourMainLobbyConnected) {
-      store.ngeTourMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
+    if (store.isNgeTourCommLobbyConnected) {
+      store.ngeTourCommLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
     }
-    return () => {
-      store.ngeTourMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+    return (): void => {
+      store.ngeTourCommLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
     }
-  }, [store.isNgeTourMainLobbyConnected])
+  }, [store.isNgeTourCommLobbyConnected])
 
   useEffect(() => {
     if (Object.keys(store.ngeLobbyConnector).length > 0) {

@@ -10,11 +10,11 @@ import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
 import { crashlyticsRegistration } from './crashlytics-events'
 
-export const trackScreenView = (screenView: string) => {
+export const trackScreenView = (screenView: string): void => {
   screenView && trackScreenViewFirebase(screenView.trim())
 }
 
-export const trackEventRegistration = async (userId: string, username: string, user: any, signUpCode = '', method = '', screenId = '') => {
+export const trackEventRegistration = async (userId: string, username: string, user: any, signUpCode = '', method = '', screenId = ''): Promise<void> => {
   const deviceParams = await getCommonParams()
   trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams, screenId)
@@ -28,7 +28,7 @@ export const trackEventRegistration = async (userId: string, username: string, u
   crashlyticsRegistration(userId, username, method, deviceParams)
 }
 
-export const trackEventLogin = async (userId: string, username: string, user: any, method: string) => {
+export const trackEventLogin = async (userId: string, username: string, user: any, method: string): Promise<void> => {
   const deviceParams = await getCommonParams()
   trackEventShieldLogin(userId, username, method, user, deviceParams)
   trackEventCleverTapOnBoard(userId, username, user, deviceParams)
@@ -45,7 +45,7 @@ export const trackEventLogin = async (userId: string, username: string, user: an
     return
   }
   trackEventBranchLogin(userId, username, method, user, deviceParams)
-  trackEventFirebaseLogin(userId, username, method, user, deviceParams)
+  trackEventFirebaseLogin(userId, username, method)
   trackEventCleverTap(
     TRACK_EVENTS.LOGIN,
     { userNickname: username, userId },

@@ -1,14 +1,14 @@
 import {
   CustomFastText,
   CustomPressable,
+  CustomText,
   CustomTouchableOpacity,
   GenericErrorLottie,
   IconHeader,
   ReactNativeModal,
-  CustomText,
   ScreenHeader
 } from '@components'
-import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, SnackbarStatus } from '@constants'
+import { GameVariants, LOBBY_TYPE, SnackbarStatus, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -17,15 +17,14 @@ import { deeplinkNavigate, GameLobbyUtils, images, REDIRECTION_TYPE, TRACK_EVENT
 import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Pressable, View } from 'react-native'
+import { ICreateTourneyNGE, TourneyDetailsType } from '../../models/home-tourney-v2'
 
 import { HomeTourneyDetailsTopNavigator, TourneyDetailsTabName } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
-import { Footer } from './components/footer/footer'
-import { Loader } from './components/loader/loader'
-import { HomeTourneyDetailsModal, ModalScreenRef } from './components/modal-screen/modal-screen'
+import { TourneyRegistrationModal, TourneyRegistrationModalRef, Footer, Loader } from './components'
 
-import { makeStyles } from './home-tourney-details.styles'
 import { SVGS } from '@assets'
+import { makeStyles } from './home-tourney-details.styles'
 
 export interface HomeTourneyDetailsProps {
   route: {
@@ -127,7 +126,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   const store = useStores()
 
   const commonModal = useRef<PokerModalCommonRef>(null)
-  const tourneyDetailsModalRef = useRef<ModalScreenRef>(null)
+  const tourneyDetailsModalRef = useRef<TourneyRegistrationModalRef>(null)
 
   const unsubscribeBalance = useRef<FunctionType | null>(null)
 
@@ -135,9 +134,16 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const { isNGE = false } = tourney
 
-  const tourneyDetails = isNGE
-    ? store.HomeTourneyDetailsV2.createTourney(screenId, tourney)
-    : store.HomeTourneysDetails.createTourney(screenId, tourney)
+  let tourneyDetails: TourneyDetailsType
+  if (isNGE) {
+    const createTourneyNGE: ICreateTourneyNGE = {
+      serverUrl: tourney.serverUrl || '',
+      lobbyName: tourney.lobbyName || ''
+    }
+    tourneyDetails = store.HomeTourneyDetailsV2.createTourney(screenId, createTourneyNGE)
+  } else {
+    tourneyDetails = store.HomeTourneysDetails.createTourney(screenId, tourney)
+  }
 
   const {
     tourneyStatus,
@@ -154,6 +160,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     parentTourneyDetails = [],
     playerEntriesList,
     stakeDetails,
+    userBustOut = false,
     tourneyDetails: details
   } = tourneyDetails || {}
 
@@ -221,10 +228,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const navigateToTableNavigator = (table?): void => {
     if (isNGE) {
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [table],
-        disableAnimation: true
-      })
+      GameLobbyUtils.navigateToTableNavigator([table], true)
     } else {
       const openTableIds = [
         table && {
@@ -366,12 +370,13 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   return (
     <>
-      <HomeTourneyDetailsModal
+      <TourneyRegistrationModal
         ref={tourneyDetailsModalRef}
         tourney={tourney}
         tourneyDetails={tourneyDetails}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
+        userBustOut={userBustOut}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
         showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}

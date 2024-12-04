@@ -5,7 +5,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { TourneyListItem } from '@components'
 import { useStores } from '@models'
-import { TourneyDetailsType } from '../../../../models/home-tourney/tourney-details'
+import { TourneyDetailsType } from '../../../../models/home-tourney-v2'
 
 import { makeStyles } from './sattelites.styles'
 import { useTheme } from '@theme'

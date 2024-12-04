@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
@@ -6,208 +6,247 @@ import { POPUP_WIDTH } from '../constants'
 
 const FOOTER_PADDING_BOTTOM = Device.insetBottom || 14
 const FOOTER_PADDING_TOP = 10
-const FOOTER_HEIGHT = 46
+const FOOTER_HEIGHT = 40
+const DEFINED_SCALE = 16
 
 export const styles = StyleSheet.create({
 
   ModalStyle: {
     zIndex: Z_INDEX_MODALS.THEME
-  },
+  } as ViewStyle,
 
   Bottom: {
     justifyContent: 'center',
-    height: FOOTER_HEIGHT + FOOTER_PADDING_TOP + FOOTER_PADDING_BOTTOM,
     paddingTop: FOOTER_PADDING_TOP,
-    paddingBottom: FOOTER_PADDING_BOTTOM,
-  },
+    paddingBottom: FOOTER_PADDING_BOTTOM
+  }  as ViewStyle,
 
   ButtonContainer: {
     height: FOOTER_HEIGHT,
-    width: 160,
+    width: 130,
     alignItems: 'center',
     borderRadius: 8,
     justifyContent: 'center',
     overflow: 'hidden',
+    marginHorizontal: 10
   } as ViewStyle,
 
   ButtonGreen: {
-    backgroundColor: colors.palette.green04,
-    marginLeft: 23,
-  },
+    backgroundColor: colors.palette.green04
+  } as ViewStyle,
 
   ButtonRed: {
-    backgroundColor: colors.palette.redAE3,
-  },
+    backgroundColor: colors.palette.redAE3
+  } as ViewStyle,
 
   ButtonText: {
     color: colors.palette.white,
-    fontSize: 14,
-    fontFamily: fonts.regular,
-  },
+    fontSize: DEFINED_SCALE,
+    lineHeight: 24,
+    fontFamily: fonts.medium
+  } as TextStyle,
 
   FooterButton: {
     flexDirection: 'row',
-    alignItems: 'stretch',
-    flex: 1,
-    justifyContent: 'center',
-  },
+    justifyContent: 'center'
+  } as TextStyle,
 
   FooterText: {
     flexDirection: 'row',
     alignItems: 'stretch',
     flex: 1,
-    justifyContent: 'center',
-  },
+    justifyContent: 'center'
+  } as TextStyle,
 
   DisableText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12
-  },
+  } as TextStyle,
 
   Header: {
     justifyContent: 'center',
     paddingBottom: 11,
     paddingTop: 8,
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     borderTopLeftRadius: 100,
     borderTopRightRadius: 100,
-  },
-
-  Nudge: {
-    alignSelf: 'center',
-    backgroundColor: colors.palette.white,
-    borderRadius: 5,
-    height: 2,
-    width: 24,
-  },
+    marginVertical: 16
+  } as ViewStyle,
 
   TableView: {
-    marginBottom: 8,
-    marginTop: 5,
     justifyContent: 'center',
-    alignItems: 'center',
-  },
+    alignItems: 'center'
+  } as ViewStyle,
 
   ThemeImage: {
-    width: 180,
-    height: 300,
-    borderRadius: 16,
-  },
+    width: 165,
+    height: 260,
+    borderRadius: DEFINED_SCALE
+  } as ImageStyle,
 
   CardPreviewImage: {
-    width: 45,
-    height: 65,
-    marginHorizontal: 5
-  },
+    width: 48,
+    height: 68
+  } as ImageStyle,
 
   TabContainer: {
     flexDirection: 'row',
-    height: 43,
-    backgroundColor: colors.modalHeaderBackgroundColor,
-  },
+    marginTop: DEFINED_SCALE
+  } as ViewStyle,
 
   Tabs: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-  },
+    height: 30,
+    zIndex: 1
+  } as ViewStyle,
 
-  TabItems: {
+  TabText: {
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-  },
+    fontFamily: fonts.medium,
+    color: colors.palette.greyBDB
+  } as TextStyle,
+
+  SelectedTabText: {
+    color: colors.palette.white
+  } as TextStyle,
 
   Themes: {
-    marginTop: 6,
-    marginHorizontal: 8,
-    borderRadius: 6,
-    width: 60,
+    marginHorizontal: 3,
+    borderRadius: 8,
+    width: 64,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
-  },
+    borderWidth: 2,
+    borderColor: colors.palette.black252
+  } as ViewStyle,
 
   ThemeBorderBlue: {
-    borderWidth: 1.5,
-    borderColor: colors.palette.blueE7,
-  },
+    borderColor: colors.palette.blue33A
+  } as ViewStyle,
 
-  ThemeBorderBlack: {
-    borderWidth: 1.5,
-    borderColor: colors.palette.black38,
-  },
+  FirstThemeItem: {
+    marginLeft: DEFINED_SCALE
+  } as ViewStyle,
+
+  LastThemeItem: {
+    marginRight: DEFINED_SCALE
+  } as ViewStyle,
 
   TabComponentContainer: {
-    height: 140,
-    marginTop: 8,
+    flexDirection: 'row',
+    overflow: 'hidden',
+    marginVertical: 12,
     alignItems: 'center',
-  },
+    paddingVertical: DEFINED_SCALE,
+    backgroundColor: colors.palette.black252,
+    borderRadius: DEFINED_SCALE
+  } as ViewStyle,
+
+  ThemesLabelContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blueE2C,
+    width: '100%',
+    paddingVertical: 6
+  } as ViewStyle,
 
   ThemesLabel: {
-    width: '100%',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 10,
-    color: colors.palette.white,
-    textAlign: 'center',
-    paddingVertical: 3,
-    backgroundColor: colors.palette.black,
-  },
+    lineHeight: 10,
+    color: colors.palette.white48
+  } as TextStyle,
 
-  ThemesSmallImageContainer: {
-    height: 100,
-    justifyContent: 'center',
-  },
+  ThemesActiveLabel: {
+    color: colors.palette.white
+  } as TextStyle,
+
+  CardsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: DEFINED_SCALE
+  } as ViewStyle,
+
+  Cards: {
+    marginHorizontal: 3,
+    borderRadius: 8,
+    width: 64,
+    height: 107,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: colors.palette.transparent,
+    paddingTop: 8,
+    paddingBottom: 4,
+    backgroundColor: colors.palette.blueE2C
+  } as ViewStyle,
 
   Title: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 14,
-    textAlign: 'center',
-    marginTop: 13,
-  },
+    textAlign: 'center'
+  } as TextStyle,
 
   Container: {
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     width: POPUP_WIDTH,
     marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
-  },
+    paddingHorizontal: DEFINED_SCALE
+  } as ViewStyle,
 
   Modal: {
-    justifyContent: 'flex-end',
-  },
+    justifyContent: 'flex-end'
+  } as ViewStyle,
 
   BlueBarView: {
-    backgroundColor: colors.palette.blueE7,
-    width: 53,
-    height: 3,
+    backgroundColor: colors.palette.blue33A,
+    width: 70,
+    height: 2.5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
     position: 'absolute',
-    bottom: 0,
-  },
+    bottom: 0
+  } as ViewStyle,
+
+  BlackBarView: {
+    backgroundColor: colors.palette.black212A,
+    width: '100%',
+    height: 2.5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
+    position: 'absolute',
+    bottom: 0
+  } as ViewStyle,
 
   CardView: {
     flexDirection: 'row',
     position: 'absolute',
-    alignItems: 'center',
-  },
+    alignItems: 'center'
+  } as ViewStyle,
 
   SmallTableImg: {
-    width: 60,
-    height: 100,
-  },
+    width: '100%',
+    height: 100
+  } as ImageStyle,
 
-  SmallCardImg: {
-    height: 50,
-    borderWidth: 0,
-    borderRadius: 3,
-  },
+  FrontCardIcon: {
+    height: 68,
+    width: 48,
+    borderRadius: 6
+  } as ImageStyle,
 
-  TabComponent: {
-    flexDirection: 'row',
-    overflow: 'hidden'
-  },
+  BackCardIcon: {
+    height: 68,
+    width: 48
+  } as ImageStyle
 
 })

@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import Animated from 'react-native-reanimated'
 
@@ -7,10 +7,6 @@ import { images, TOGGLE } from '@utils'
 
 import { styles } from './status-labels.styles'
 import { VpipBadge, VpipBadgeRef } from '../components'
-
-export interface StatusLabelsVars {
-  playerTurnValue: React.MutableRefObject<string>
-}
 
 export enum StatusLabelsType {
   None = 'none',
@@ -38,10 +34,14 @@ type BadgeType = StatusLabelsType.SitOut | StatusLabelsType.Disconnect
 
 export type BlockPlayerTurnsBadge = `${StatusLabelsType}`
 
-export interface StatusLabelsRef {
+export interface StatusLabelsVars {
+  playerTurnValue: MutableRefObject<BlockPlayerTurnsBadge | null>
+}
 
-  getVariables?: () => StatusLabelsVars,
-  showPlayerTurn: (status: BlockPlayerTurnsBadge) => void,
+export interface StatusLabelsRef {
+  hideRebuyStatus: () => void
+  getVariables?: () => StatusLabelsVars
+  showPlayerTurn: (status: BlockPlayerTurnsBadge) => void
   setLbRank: (lbRank: number) => void
   showBlackout: (visibility?: boolean) => void
   showBadge: (visibility: boolean, type?: BadgeType) => void
@@ -50,7 +50,7 @@ export interface StatusLabelsRef {
   resetBadge: () => void
   resetPlayerTurn: () => void
   reset: () => void
-  hide: ()=> void
+  hide: () => void
   setVpipValue: (value: string) => void
   setVisibility: (value: boolean) => void
 }
@@ -58,7 +58,6 @@ export interface StatusLabelsRef {
 export interface StatusLabelsProps {
   visibility?: boolean
   style?: StyleProp<ViewStyle>
-  ref: Ref<StatusLabelsRef>
   children?: React.ReactNode
 }
 
@@ -79,10 +78,10 @@ const badges = {
   [StatusLabelsType.DisconnectedTime]: { title: 'Disconnect', style: { ...styles.BadgeDisconnectedTime, ...styles.FontSmall } }
 }
 
-export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
+export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: ForwardedRef<StatusLabelsRef>) => {
   const { style } = props
 
-  const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
+  const playerTurnValue = useRef<BlockPlayerTurnsBadge | null>(null)
   const vpipBadgeRef = useRef<VpipBadgeRef>(null)
 
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
@@ -111,6 +110,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     }
     playerTurnValue.current = status
     setBadgeData(badges[status] || badges[StatusLabelsType.None])
+  }).current
+
+  const hideRebuyStatus = useRef(() => {
+    if (playerTurnValue.current === StatusLabelsType.WaitingForRebuy) {
+      playerTurnValue.current = null
+      setBadgeData(badges[StatusLabelsType.None])
+    }
   }).current
 
   const resetPlayerTurn = useRef(() => {
@@ -145,8 +151,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   }).current
 
   useImperativeHandle(ref, () => ({
-
-    getVariables: () => { return { playerTurnValue } },
+    hideRebuyStatus,
+    getVariables: (): StatusLabelsVars => ({ playerTurnValue }),
 
     showPlayerTurn,
     resetPlayerTurn,
@@ -158,20 +164,20 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     setNoteVisibility: setIsNoteVisible,
     showBlackout,
 
-    resetNote: () => {
+    resetNote: (): void => {
       setIsNoteVisible(false)
     },
 
-    resetBadge: () => {
+    resetBadge: (): void => {
       setStatusIcon(null)
     },
 
-    resetBlackout: () => {
+    resetBlackout: (): void => {
       setIsBlackOut(false)
       vpipBadgeRef.current?.setIsBlackout(false)
     },
     setVpipValue,
-    setVisibility,
+    setVisibility
   }))
 
   return (
@@ -182,8 +188,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
       {isNoteVisible
         ? <View style={styles.NoteIndicator}>
-            <CustomFastText style={styles.NoteIndicatorText}>N</CustomFastText>
-          </View>
+          <CustomFastText style={styles.NoteIndicatorText}>N</CustomFastText>
+        </View>
         : null}
       {props.children}
     </Animated.View>

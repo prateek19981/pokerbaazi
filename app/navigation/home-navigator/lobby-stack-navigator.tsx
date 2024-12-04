@@ -9,7 +9,6 @@ import * as styles from '../app-navigator/app-navigator.styles'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 import {
   PokerBreakModal,
   ActiveTableBadge,
@@ -33,7 +32,8 @@ import {
   PokerShuffledIngressModal,
   PokerShuffledAvatarAddedModal,
   WPTWinnerPopupModal,
-  PoyLeaderboardUpdationModal
+  PoyLeaderboardUpdationModal,
+  ScreenBlockerRef
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -187,7 +187,7 @@ const AppModals = observer(() => {
     || store.PokerShuffledStore.isAvatarBadgeChangeSheetVisible
     || store.PokerShuffledStore.isAvatarBadgeExpirySheetVisible
   )
-  const blockerRef = useRef<ScreenBlockerType>(null)
+  const blockerRef = useRef<ScreenBlockerRef>(null)
 
   useEffect(() => {
     if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {

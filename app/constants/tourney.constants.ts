@@ -10,7 +10,7 @@ export enum TOURNEY_VARIANT {
 
 export enum TOURNEY_REG_TYPE {
   CASH = 'Cash',
-  TICKET = 'Ticket'
+  TICKETS = 'Tickets'
 }
 
 export enum REGISTER_ACTION {
@@ -116,6 +116,7 @@ export enum TOURNEY_MESSAGES {
   DEAL_SUCCESSFUL_TOURNEY_FINISHED = 323,
   DEAL_UNSUCCESSFUL = 324,
   DEAL_SUCCESSFUL = 325,
+  WAITING_FOR_REBUY = 998,
   UNKNOWN = 999,
   RABBIT = 2000,
 }

@@ -76,11 +76,20 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isMultiDay,
     firstRankPrize,
     completionTime,
-    lateRegEndTime,
     tourneyShortName,
     isNGE = false,
     satelliteCount = 0
   } = tourney
+
+  const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
+
+  const lateRegEndTime = useMemo(() => {
+    if (isNGE && status === STATUS_ENUM.LATE_REG && tourney.lateRegEndTime && tourney.lateRegEndTime > Date.now()) {
+      return Math.ceil((tourney.lateRegEndTime - Date.now()) / 1000 / 60)
+    } else {
+      return tourney.lateRegEndTime
+    }
+  }, [tourney.lateRegEndTime, status, startTime])
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -96,8 +105,6 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     date = 'Today'
   }
   let time = getTime(startTime)
-
-  const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
   const showSatelliteCount = satelliteCount > 0 && status === STATUS_ENUM.REGISTERING
 
   if (status === STATUS_ENUM.REGISTERING) {

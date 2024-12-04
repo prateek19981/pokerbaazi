@@ -28,7 +28,8 @@ import {
   GameLoginApiRequest,
   Logger,
   SessionData,
-  SfsConnector
+  SfsConnector,
+  connectorConfig
 } from '@services'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -237,19 +238,34 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  joinTourMainLobby: flow(function *() {
-    const sfsTourConnector = self.env.getTourSfsLobbyConnector()
+  joinTourCommLobby: flow(function *() {
+
+    if (!Device.isProd) {
+      self.validateTourCommLobbyTestServer()
+    }
+
+    const sfsTourConnector = self.env.getTourCommSfsLoobyConnector()
     try {
-      self.rootStore.setSfsTourMainLobbyConnector(sfsTourConnector)
+      self.rootStore.setSfsTourCommLobbyConnector(sfsTourConnector)
       yield sfsTourConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
       if (sfsTourConnector.listeners('lobby-auto-logout').length === 0) {
         sfsTourConnector.on('lobby-auto-logout', self.eject)
       }
       return sfsTourConnector
     } catch (error) {
-      Logger.error(`AuthStore::joinTourMainLobby - error: ${error}`, error)
+      Logger.error(`AuthStore::joinTourCommLobby - error: ${error}`, error)
     }
   }),
+
+  validateTourCommLobbyTestServer: (): void => {
+    const { ngeSelectedEnvConfig, ngeEnvConfig } = self.rootStore.AppStaticConfigStore
+    const envItem = ngeEnvConfig.ngeTourEnvList.find((item: { key: string }) => item.key === ngeSelectedEnvConfig.tourEnv)
+    if (envItem && connectorConfig.TOURNAMENT_SFS_SERVER.address !== envItem.address) {
+      connectorConfig.TOURNAMENT_SFS_SERVER.address = envItem.address
+      connectorConfig.TOURNAMENT_SFS_SERVER.useSSL = envItem.useSSL
+      config.TOURNEY_LIST_API.baseUrl = envItem.apiUrl
+    }
+  },
 
   checkUserLocation: flow(function* () {
     const params = yield getGameLoginLocationCheckParams(self.sessionId)
@@ -563,7 +579,7 @@ const authSessionActions = (self: any) => ({
     self.env.lobbyConnector?.logout()
     self.env.lobbyConnectorOFC?.logout()
     self.env.ngeMainLobbyConnector?.logout()
-    self.env.ngeTourMainLobbyConnector?.logout()
+    self.env.ngeTourCommLobbyConnector?.logout()
     Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.logout()
     })
@@ -571,7 +587,7 @@ const authSessionActions = (self: any) => ({
     self.env.lobbyConnector?.disconnect()
     self.env.lobbyConnectorOFC?.disconnect()
     self.env.ngeMainLobbyConnector?.disconnect()
-    self.env.ngeTourMainLobbyConnector?.disconnect()
+    self.env.ngeTourCommLobbyConnector?.disconnect()
     Object.values<SfsConnector>(self.env.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })
@@ -579,7 +595,7 @@ const authSessionActions = (self: any) => ({
     delete self.env.lobbyConnector
     delete self.env.lobbyConnectorOFC
     delete self.env.ngeMainLobbyConnector
-    delete self.env.ngeTourMainLobbyConnector
+    delete self.env.ngeTourCommLobbyConnector
     Object.keys(self.env.sfsConnectors).forEach((port) => {
       delete self.env.sfsConnectors[port]
     })

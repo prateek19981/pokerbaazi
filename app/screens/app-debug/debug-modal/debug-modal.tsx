@@ -9,7 +9,7 @@ import { CustomFastText, CustomImage, CustomTouchable } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './debug-modal.styles'
-import { AppDebug, tourConfig } from '../app-debug'
+import { AppDebug } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
 import { config as apiConfig, connectorConfig } from '@services'
@@ -91,7 +91,7 @@ export const DebugModal = observer(() => {
   const { showDebugModal, showDebugButton } = store.DebuggerStore
   const { ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
 
-  const tournamentConfig = ngeEnvConfig.ngeTourEnvList ?? tourConfig
+  const tournamentConfig = ngeEnvConfig.ngeTourEnvList
 
   const onCloseOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(false)

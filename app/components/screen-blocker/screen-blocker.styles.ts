@@ -1,10 +1,9 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 import { Device } from '@utils'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
+export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     top: 0,
@@ -15,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 20,
-    opacity: 1,
+    opacity: 1
   } as ViewStyle,
 
   BlurView: {
@@ -25,7 +24,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AppLogoContainer: {
-    marginTop: 25,
+    marginTop: 25
   } as ViewStyle,
 
   MessageText: {
@@ -33,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     marginTop: 20,
     textAlign: 'center',
-    width: '70%',
+    width: '70%'
   } as TextStyle,
 
   ButtonContainer: {
@@ -51,31 +50,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.white,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ButtonText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   BottomViewContainer: {
     position: 'absolute',
     alignItems: 'center',
-    bottom: 100,
+    bottom: 100
   } as ViewStyle,
 
   SecuredByContainer: {
     flexDirection: 'row',
     paddingHorizontal: 30,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TickIcon: {
     height: 10,
     width: 10,
-    marginEnd: 5,
+    marginEnd: 5
   } as ImageStyle,
 
   SecuredByText: {
@@ -91,19 +90,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 20,
-    width: '70%',
+    width: '70%'
   } as ViewStyle,
 
   BulbImage: {
     height: 40,
-    width: 40,
+    width: 40
   } as ImageStyle,
 
   FairPlayImage: {
     height: 35,
     width: 102,
-    marginTop: 10,
-  } as ViewStyle,
+    marginTop: 10
+  },
 
   FairPlayText: {
     flex: 1,
@@ -111,5 +110,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center'
-  } as TextStyle,
+  } as TextStyle
 })

@@ -1,26 +1,26 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { FC, ForwardedRef, forwardRef, JSX, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomFastText, CustomImage, CustomImageSource, CustomImageStyle, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomLinearGradient } from '../custom-linear-gradient'
 import { ContainerColors, IndicatorColor, styles } from './game-message.style'
 import { Timer, TimerRef } from '../timer'
 
 export interface GameMessageProps {
-  MessageComponent?: any
+  MessageComponent?: FC
   message?: string
   messageTextStyle?: StyleProp<TextStyle>
   messageContainerStyle?: StyleProp<ViewStyle>
   onMessagePress?: FunctionType
-  TitleComponent?: any
+  TitleComponent?: FC
   title?: string
   titleTextStyle?: StyleProp<TextStyle>
   titleContainerStyle?: StyleProp<ViewStyle>
-  onTitlePress?: FunctionType
-  messageImageSource?: any
-  messageImageStyle?: StyleProp<any>
-  headerImageSource?: any
-  headerImageStyle?: StyleProp<any>
+  onTitlePress?: FunctionType | undefined
+  messageImageSource?: CustomImageSource | null | undefined
+  messageImageStyle?: CustomImageStyle
+  headerImageSource?: CustomImageSource | null | undefined
+  headerImageStyle?: CustomImageStyle
   containerStyle?: StyleProp<ViewStyle>
   showLoader?: boolean
   indicatorColor?: string
@@ -34,9 +34,8 @@ export interface GameMessageProps {
 interface TimerComponentRef {
   setTimer: (time: number) => void
 }
-interface TimerComponentProps { ref: TimerComponentRef }
 
-const TimerComponent = forwardRef((props: TimerComponentProps, ref: Ref<TimerComponentRef>) => {
+const TimerComponent = forwardRef((_props, ref: ForwardedRef<TimerComponentRef>) => {
   const [countDown, setCountDown] = useState<number>(0)
   const timerRef = useRef<TimerRef>(null)
 
@@ -63,7 +62,7 @@ const TimerComponent = forwardRef((props: TimerComponentProps, ref: Ref<TimerCom
   )
 })
 
-export const GameMessageComponent = (props: GameMessageProps) => {
+export const GameMessageComponent: FC<GameMessageProps> = (props) => {
 
   const {
     MessageComponent,
@@ -100,7 +99,7 @@ export const GameMessageComponent = (props: GameMessageProps) => {
     onMessagePress && onMessagePress()
   }).current
 
-  const Title = () => {
+  const Title = (): JSX.Element | null => {
     if (TitleComponent) return <TitleComponent />
     else if (title) {
       return (
@@ -113,7 +112,7 @@ export const GameMessageComponent = (props: GameMessageProps) => {
     return null
   }
 
-  const Message = () => {
+  const Message = (): JSX.Element | null => {
     if (MessageComponent) return <MessageComponent />
     else if (message) {
       return (

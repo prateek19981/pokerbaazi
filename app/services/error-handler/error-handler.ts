@@ -1,5 +1,6 @@
 import crashlytics from '@react-native-firebase/crashlytics'
-import { Device } from '@utils'
+import { Device, Logger } from '@utils'
+import { LogLevel } from 'react-native-file-logger'
 
 interface User {
   [key: string]: any
@@ -35,9 +36,13 @@ export const ErrorHandler: ErrorHandlerType = {
   },
 
   addBreadcrumb: (message: string, severity = ErrorSeverity.HIGH) => {
-    if (ErrorHandler.isEnable && severity === ErrorSeverity.HIGH) {
-      message = typeof message === 'string' ? message : JSON.stringify(message)
-      crashlytics().log(`${severity ? `Severity: ${severity}, ` : ''} ${message}`)
+    if ( severity === ErrorSeverity.HIGH) {
+      if (ErrorHandler.isEnable) {
+        message = typeof message === 'string' ? message : JSON.stringify(message)
+        crashlytics().log(`${severity ? `Severity: ${severity}, ` : ''} ${message}`)
+      } else {
+        Logger.printLogs(LogLevel.Info, [message])
+      }
     }
   }
 

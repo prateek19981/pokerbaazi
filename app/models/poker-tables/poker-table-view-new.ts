@@ -30,6 +30,7 @@ import { delay, Device } from '@utils'
 import { Environment } from '../environment'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
+import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../home-tourney-v2'
 import { EventQueueManager } from './event-queue-manager'
 import { BUY_IN_OPTIONS } from './poker-table-main'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -50,8 +51,7 @@ const pokerTableProps = {
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false),
   coinTypeId: types.optional(types.integer, COIN_TYPE.CASH),
-  numberOfSeats: types.number,
-  tourneyInfo: types.frozen<any>({})
+  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -86,7 +86,8 @@ const pokerTableInitState = () => ({
   isTableExiting: false,
   isDetached: false,
   pingDisconnect: false,
-  tourneyLobby: {}
+  tourneyInfo: {},
+  tourneyLobby: null
 })
 
 const pokerTableGameState = (self: any) => ({
@@ -135,6 +136,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
       self.connector?.removeListener('server-ping', self.serverPingListener)
       self.room?.removeListener('auto_quit_table', self.quitTableListener)
       self.room?.removeListener('zoom-lobby-player-status', self.sitOutListener)
+      self.rootStore.HomeTourneyDetailsV2.removeTourney(self.tourneyInfo, `poker-table-${self.id}`)
       self.isDetached = true
     } catch (e) {
       Logger.error(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}, error:${e}`, e)
@@ -178,6 +180,23 @@ const pokerTableModelHooks = (self): ModelActions => ({
     ErrorHandler.addBreadcrumb(`TableStore::initializeRoom - roomId: ${self.serverAddress}|${self.roomId}`)
     self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId, new RoomHandler()).roomHandler
   },
+
+  getTourneyLobby: flow(function *() {
+    Logger.info(`TableStore::getTourneyLobby - roomId: ${self.serverAddress}|${self.roomId}`)
+    const tournamentLobbyDetails = self.room?.tournamentLobbyDetails
+    Logger.log(`TableStore::getTourneyLobby - tournamentLobbyDetails: ${tournamentLobbyDetails}`)
+    if (tournamentLobbyDetails?.tourLobbyAddress && tournamentLobbyDetails?.tourLobbyName) {
+      const createTourneyNGE: ICreateTourneyNGE = {
+        serverUrl: tournamentLobbyDetails.tourLobbyAddress,
+        lobbyName: tournamentLobbyDetails.tourLobbyName
+      }
+      self.tourneyInfo = createTourneyNGE
+      const tourneyLobby: TTourneyDetailsV2Type =  self.rootStore.HomeTourneyDetailsV2.createTourney(`poker-table-${self.id}`, createTourneyNGE)
+      yield tourneyLobby.joinTourneyLobby()
+      self.tourneyLobby = tourneyLobby
+    }
+    return self.tourneyLobby
+  }),
 
   dummyTableInit: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::dummyTableInit - roomId: ${self.serverAddress}|${self.roomId}`)
@@ -401,6 +420,11 @@ const pokerTableModelHooks = (self): ModelActions => ({
           } else if (data.code === TABLE_QUIT_REASON.DUE_TO_TABLE_SHIFT) {
             self.room.setUserList([])
             self.setReplacingTable(true)
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_TOURNEY_CANCELLATION) {
+            self.room.setUserList([])
+            self.room.fireAnimationEvent('table-reset', {
+              timestamp: null
+            })
           }
 
           self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
@@ -707,13 +731,17 @@ const pokerTableModelHooks = (self): ModelActions => ({
 
   tableShift: function (data) {
     try {
-      ErrorHandler.addBreadcrumb(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, blocksReady: ${self.blocksReady}, data:${data && JSON.stringify(data)}`)
+      self.setReplacingTable(true)
+      ErrorHandler.addBreadcrumb(
+        `TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, blocksReady: ${self.blocksReady}, data:${data && JSON.stringify(data)}`
+      )
 
       if (data.roomId !== self.roomId) {
         ErrorHandler.addBreadcrumb(`TableStore::tableShift - Changing room from ${self.roomId} to ${data.roomId}`)
         // Cleaning the previous game state
         const gameState = self.room.gameState
-        gameState.replaceZoomGameState()
+        self.isZoom ? gameState.replaceZoomGameState() : gameState.resetGameState(true)
+
         roomManager.replaceRoomUsingId(data.previousTableName, data.roomId)
 
         // Creating new game state
@@ -723,7 +751,9 @@ const pokerTableModelHooks = (self): ModelActions => ({
       const serverAddress = data.serverAddress.split(';')[0]
 
       if (serverAddress !== self.serverAddress) {
-        ErrorHandler.addBreadcrumb(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, Changing server from ${self.serverAddress} to ${data.serverAddress}`)
+        ErrorHandler.addBreadcrumb(
+          `TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, Changing server from ${self.serverAddress} to ${data.serverAddress}`
+        )
         const prevSeatId = self.room.previousUserSeatId ?? 0
         self.serverAddress && self.destroyConnector()
 
@@ -733,18 +763,15 @@ const pokerTableModelHooks = (self): ModelActions => ({
 
         self.initializeConnector()
         self.setConnectStatus(CONNECT_STATUS.NONE)
-
       }
 
       self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-      self.setReplacingTable(false)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
       if (self.replacingTableData) {
         self.replacingTableData = null
       }
-
     } catch (e) {
       Logger.error(`TableStore::tableShift - roomId: ${self.serverAddress}|${self.roomId}, error: ${e}`, e)
     }
@@ -784,7 +811,11 @@ const pokerTableModelHooks = (self): ModelActions => ({
         if (!(self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable && self.isZoom)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             ErrorHandler.addBreadcrumb(`TableStore::initialize - Adding roomId: ${self.serverAddress}|${self.roomId} to queue`)
+            // TODO: Check if queue required or not
             yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId), self.roomId)
+            if (self.isTourney) {
+              self.getTourneyLobby()
+            }
             ErrorHandler.addBreadcrumb(`TableStore::initialize - Room Joined, roomId: ${self.serverAddress}|${self.roomId}`)
           } else {
             self.connector.connected = false
@@ -993,10 +1024,6 @@ const pokerTableSetActions = (self) => ({
 
   setPingDisconnect: (value: boolean): void => {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
-  },
-
-  setTourneyLobby: (tourneyInfo): void => {
-    self.tourneyLobby = tourneyInfo
   }
 
 })

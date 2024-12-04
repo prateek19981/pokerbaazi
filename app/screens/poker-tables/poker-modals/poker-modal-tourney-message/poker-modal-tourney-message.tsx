@@ -1,6 +1,6 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
-import { GameMessage } from '@components'
+import { CustomImageSource, GameMessage } from '@components'
 
 import { styles } from './poker-modal-tourney-message.styles'
 import { images } from '@utils'
@@ -8,7 +8,7 @@ import { TOURNEY_MESSAGES } from '@constants'
 import { translate } from '@translate'
 import { View } from 'react-native'
 import { TourneyMessageInterface } from '@baazi-games/connector-services'
-import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { PokerModalCommon, PokerModalCommonRef } from '../poker-modal-common/poker-modal-common'
 import { getImage } from '@assets'
 
 export interface TourneyMessageDataInterface {
@@ -17,9 +17,9 @@ export interface TourneyMessageDataInterface {
   title: string
   message: string
   showLoader: boolean
-  headerImageSource: any
-  messageImageSource: any
-  onTitlePress: FunctionType
+  headerImageSource: CustomImageSource | null | undefined
+  messageImageSource: CustomImageSource | null | undefined
+  onTitlePress: FunctionType | undefined
   hideMessage: boolean
   time: number
   countDown: number
@@ -29,9 +29,7 @@ export interface PokerModalTourneyMessageRef {
   show: (data: TourneyMessageInterface) => void
   hide: (forceHide?: boolean) => void
   hideBubble: () => void
-}
-interface PokerModalTourneyMessageProps {
-  ref: PokerModalTourneyMessageRef
+  hideRebuy: () => void
 }
 
 const InitialMessageData: TourneyMessageDataInterface = {
@@ -48,7 +46,7 @@ const InitialMessageData: TourneyMessageDataInterface = {
   countDown: 0
 }
 
-const getHeaderImage = (messageId: number) => {
+const getHeaderImage = (messageId: number): CustomImageSource => {
   switch (messageId) {
     case TOURNEY_MESSAGES.BLINDS_UP: {
       return images.image_up_green_icon
@@ -65,7 +63,7 @@ const getHeaderImage = (messageId: number) => {
   }
 }
 
-const getMessageImage = (messageId: number): string | null => {
+const getMessageImage = (messageId: number): CustomImageSource | null => {
   switch (messageId) {
     case TOURNEY_MESSAGES.HAND_STARTING: {
       return images.image_hand_starting
@@ -78,10 +76,10 @@ const getMessageImage = (messageId: number): string | null => {
   }
 }
 
-const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMessageProps, ref: Ref<PokerModalTourneyMessageRef>) => {
+const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<PokerModalTourneyMessageRef>) => {
 
-  const autoHideRef = useRef(null)
-  const commonModalRef = useRef(null)
+  const autoHideRef = useRef<Timeout>(null)
+  const commonModalRef = useRef<PokerModalCommonRef>(null)
   const [tourneyMessageData, setTourneyMessageData] = useState<TourneyMessageDataInterface>(InitialMessageData)
   const tourneyMessageDataRef = useRef<TourneyMessageDataInterface>(InitialMessageData)
 
@@ -116,6 +114,13 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
     }
   }).current
 
+  const hideRebuy = useRef(() => {
+    const shouldReset = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.WAITING_FOR_REBUY && tourneyMessageDataRef.current?.isVisible
+    if (shouldReset) {
+      reset()
+    }
+  }).current
+
   const handleAutoHide = useRef(() => {
     if (tourneyMessageDataRef.current?.hideMessage && tourneyMessageDataRef.current?.time) {
       clearTimeout(autoHideRef.current)
@@ -135,10 +140,10 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
         title: data.headerLabel || '',
         messageImageSource: getMessageImage(data.id),
         message: data.message || '',
-        showLoader: data.showLoader,
-        hideMessage: data.hideMessage,
-        time: data.time,
-        countDown: data.countDown,
+        showLoader: data.showLoader || false,
+        hideMessage: data.hideMessage || false,
+        time: data.time || 0,
+        countDown: data.countDown || 0,
         onTitlePress: undefined
       }
 
@@ -152,9 +157,9 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, hideBubble }))
+  useImperativeHandle(ref, () => ({ show, hide, hideBubble, hideRebuy }))
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     clearTimeout(autoHideRef.current)
   }, [])
 

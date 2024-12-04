@@ -1,14 +1,16 @@
-import React, { memo } from 'react'
+import { CustomFastText, CustomImage, Icon } from '@components'
+import { TOURNEY_LIST_STATUS } from '@constants'
+import { PokerTableType, useStores } from '@models'
+import { Logger } from '@services'
+import { convertNumberToCommasKLC, images } from '@utils'
+import React, { memo} from 'react'
 import { View } from 'react-native'
 
-import { CustomFastText, CustomImage, Icon } from '@components'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
-
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { BlindsUpComponentNGE, BlindsUpComponentOGE } from './blinds-up'
+import { LateRegComponentNGE, LateRegComponentOGE } from './late-reg'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
-import { TOURNEY_LIST_STATUS } from '@constants'
 
 interface GameTableTournamentHeaderProps {
   tourneyDetails: {
@@ -43,8 +45,8 @@ interface GameTableTournamentHeaderProps {
 }
 
 export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
-
   const { tourneyDetails, isAddOnAvailable, gameLevel } = props
+  Logger.log(`TourneyHeader::render - isAddOnAvailable: ${isAddOnAvailable}, gameLevel: ${gameLevel}, tourneyDetails: ${JSON.stringify(tourneyDetails)}`)
 
   const {
     lateRegEndTime,
@@ -74,37 +76,44 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
   } = tourneyDetails || {}
 
   const store = useStores()
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.activeTable as PokerTableType
   const gameState = table?.c?.gameState || {}
 
   const isFinished = Number(status) === TOURNEY_LIST_STATUS.FINISHED
+
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
       '/' +
       convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
     : '-'
 
-  const formattedNextLevel = nextLevel && !isFinished
-    ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
-      '/' +
-      convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
-    : '-'
+  const formattedNextLevel =
+    nextLevel && !isFinished
+      ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
+        '/' +
+        convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
+      : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
-  const lateRegValue = lateRegAvailable ? `Ends in ${lateRegEndTime}m` : 'Registration closed'
 
   const isBB = table?.isStackBB
-  const formattedLargestStake = largestStake && !isFinished
-    ? PokerGameUtils.getFormattedGameBalance(largestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
-    : '-'
-  const formattedAverageStake = averageStake && !isFinished
-    ? PokerGameUtils.getFormattedGameBalance(averageStake, gameState?.gameBigBlind, isBB).replace('BB', '')
-    : '-'
-  const formattedSmallestStake = smallestStake && !isFinished
-    ? PokerGameUtils.getFormattedGameBalance(smallestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
-    : '-'
+  const formattedLargestStake =
+    largestStake && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(largestStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+      : '-'
+  const formattedAverageStake =
+    averageStake && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(averageStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+      : '-'
+  const formattedSmallestStake =
+    smallestStake && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(smallestStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+      : '-'
 
   const tourneyBadge = Preset[status] || Preset[1]
+
+  const BlindsUpComponent = table?.newGameEngine ? BlindsUpComponentNGE : BlindsUpComponentOGE
+  const LateRegComponent = table?.newGameEngine ? LateRegComponentNGE : LateRegComponentOGE
 
   return (
     <View style={styles.Container}>
@@ -121,13 +130,8 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
           <View style={styles.BlindsContainer}>
             <CustomFastText style={styles.InnerHeader}>Blinds up in</CustomFastText>
             <View style={styles.BlindsUpContainer}>
-              <CustomFastText style={[styles.Contents, styles.BlindsUpText]}>
-                {!isFinished && nextLevelIn || '-'}
-                <CustomFastText style={[styles.Contents, styles.BlindsUpText, styles.BlindsUpMinuteText]}>
-                  {nextLevelIn && !isFinished ? 'm' : ''}
-                </CustomFastText>
-              </CustomFastText>
-              {nextLevelIn && !isFinished ? <Icon name={'arrow-up'} style={styles.Arrow} size={26} /> : null}
+              <BlindsUpComponent nextLevelIn={nextLevelIn} isFinished={isFinished} isTourneyOnBreak={isTourneyOnBreak} />
+              {!table?.newGameEngine && nextLevelIn && !isFinished ? <Icon name={'arrow-up'} style={styles.Arrow} size={26} /> : null}
             </View>
           </View>
           <View style={styles.NextLevelContainer}>
@@ -169,8 +173,8 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
               <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
                 <CustomFastText style={[styles.Contents, styles.PD0, styles.LateRegTitle]}>{tourneyBadge.title}</CustomFastText>
               </View>
-              {lateRegAvailable ? <CustomFastText style={[styles.Contents, styles.FS11]}>{lateRegValue}</CustomFastText> : null}
-              {isTourneyOnBreak
+              <LateRegComponent lateRegAvailable={lateRegAvailable} lateRegEndTime={lateRegEndTime} isTourneyOnBreak={isTourneyOnBreak} />
+              {isTourneyOnBreak && !isFinished
                 ? (
                   <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>
                 )
@@ -222,7 +226,9 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
             <View>
               <CustomFastText style={styles.InnerHeader}>
                 Next Prize
-                <CustomFastText style={[styles.InnerHeader, styles.InnerHeaderRank]}>{nextPrizeRank ? ` (Rank ${nextPrizeRank})` : ''}</CustomFastText>
+                <CustomFastText style={[styles.InnerHeader, styles.InnerHeaderRank]}>
+                  {nextPrizeRank ? ` (Rank ${nextPrizeRank})` : ''}
+                </CustomFastText>
               </CustomFastText>
               <CustomFastText style={styles.Contents}>{`₹${convertNumberToCommasKLC(nextPrize, false, true, true)}`}</CustomFastText>
             </View>

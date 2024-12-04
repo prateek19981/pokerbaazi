@@ -1,12 +1,13 @@
-import { getImage } from '@assets'
+import React, { forwardRef, JSX, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
+
 import { INGEGameConfig } from '@baazi-games/connector-services'
 
 import { CustomFastText, CustomImage } from '@components'
 import { GameVariants, LOBBY_ID } from '@constants'
-import { PokerTableType } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
-import React, { forwardRef, JSX, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { PokerTableType } from '@models'
+import { getImage } from '@assets'
 
 import { TableRankAndPrize, TableRankAndPrizeRef } from '../../components/table-rank-and-prize/table-rank-and-prize'
 
@@ -36,7 +37,6 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [bigBlind, setBigBlind] = useState<number>(1)
   const [anteAmount, setAnteAmount] = useState<number>(0)
   const [isRIT, setIsRIT] = useState<boolean>(false)
-  // const [isDoubleBoard, setIsDoubleBoard] = useState<boolean>(true)
   const [isBombpot, setIsBombpot] = useState<boolean>(false)
   const [isFixedHandBombpot, setIsFixedHandBombpot] = useState<boolean>(false)
   const [handsInBombpot, setHandsInBombpot] = useState<number>(0)
@@ -101,50 +101,24 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       return
     }
 
-    if (tableConfig.lobbyId !== undefined) {
-      setLobbyId(tableConfig.lobbyId)
-    }
-    if (tableConfig.miniGameTypeId !== undefined) {
-      setMiniGameTypeId(tableConfig.miniGameTypeId)
-    }
-    if (tableConfig.smallBlind !== undefined) {
-      setSmallBlind(tableConfig.smallBlind)
-    }
-    if (tableConfig.bigBlind !== undefined) {
-      setBigBlind(tableConfig.bigBlind)
-    }
-    if (tableConfig.ante !== undefined) {
-      setAnteAmount(tableConfig.ante)
-    }
-    if (tableConfig.isRit !== undefined) {
-      setIsRIT(tableConfig.isRit)
+    const updaterMap = {
+      lobbyId: setLobbyId,
+      miniGameTypeId: setMiniGameTypeId,
+      smallBlind: setSmallBlind,
+      bigBlind: setBigBlind,
+      ante: setAnteAmount,
+      isRit: setIsRIT,
+      isBombpot: setIsBombpot,
+      isFixedHandBombpot: setIsFixedHandBombpot,
+      handsInBombpot: setHandsInBombpot,
+      bombPotFixedCurrentHandCount: setBombPotFixedCurrentHandCount,
+      bombPotMinAnte: setBombPotMinAnte,
+      bombPotMaxAnte: setBombPotMaxAnte,
+      gameName: setGameName
     }
 
-    // if (tableConfig.isDoubleBoard !== undefined) {
-    //   setIsDoubleBoard(tableConfig.isDoubleBoard)
-    // }
-    if (tableConfig.isBombpot !== undefined) {
-      setIsBombpot(tableConfig.isBombpot)
-    }
-    if (tableConfig.isFixedHandBombpot !== undefined) {
-      setIsFixedHandBombpot(tableConfig.isFixedHandBombpot)
-    }
-    if (tableConfig.handsInBombpot !== undefined) {
-      setHandsInBombpot(tableConfig.handsInBombpot)
-    }
-    if (tableConfig.bombPotFixedCurrentHandCount !== undefined) {
-      setBombPotFixedCurrentHandCount(tableConfig.bombPotFixedCurrentHandCount)
-    }
-    if (tableConfig.bombPotMinAnte !== undefined) {
-      setBombPotMinAnte(tableConfig.bombPotMinAnte)
-    }
-    if (tableConfig.bombPotMaxAnte !== undefined) {
-      setBombPotMaxAnte(tableConfig.bombPotMaxAnte)
-    }
+    Object.keys(tableConfig).forEach((key) => updaterMap[key]?.(tableConfig[key]))
 
-    if (tableConfig.gameName !== undefined) {
-      setGameName(tableConfig.gameName)
-    }
   }
 
   useImperativeHandle(ref, () => ({

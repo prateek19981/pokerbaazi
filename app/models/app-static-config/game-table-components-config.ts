@@ -6,6 +6,7 @@ export const gameTableComponentsConfig = {
   blockHandStrength: true,
   blockDetails: true,
   blockRit: true,
+  blockTournamentStart: true,
   blockBankChips: true,
   blockOpenCards: true,
   blockRabbitCards: true,
