@@ -9,6 +9,12 @@ import { LOBBY_TYPE } from '@constants'
 import { makeStyles } from './filter-buttons.styles'
 import { useTheme } from '@theme'
 
+interface FiltersProps {
+  title: string
+  name: string
+  key: string
+}
+
 const filters = [
   { title: 'mySng', name: 'My Sit & Go`s', key: 'mySng' },
   { title: 'holdem', name: 'HOLD\'EM', key: 'holdem' },
@@ -17,7 +23,7 @@ const filters = [
   { title: 'midBuyIn', name: 'Mid (₹101-500)', key: 'midBuyIn' },
   { title: 'highBuyIn', name: 'High (> ₹500)', key: 'highBuyIn' },
   { title: 'turbo', name: 'Turbo', key: 'turbo' },
-  { title: 'satellites', name: 'Satellites', key: 'satellites' },
+  { title: 'satellites', name: 'Satellites', key: 'satellites' }
 ]
 
 export interface FilterButtonsProps {
@@ -28,13 +34,12 @@ const ANIMATION_DURATION = 150
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
   const { filterDetails } = props
   const navigation = useNavigation()
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
-  const getFilterPrams = (filter) => ({ key: filter.key, value: filterDetails[filter.key] })
+  const getFilterPrams = (filter: FiltersProps): { key: string; value: string } => ({ key: filter.key, value: filterDetails[filter.key] })
   const filterValues = filters.map(getFilterPrams)
 
   useEffect(() => {
@@ -43,7 +48,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     })
   }, [buttons, filterValues])
 
-  const onPressButtonFilter = (index) => {
+  const onPressButtonFilter = (index: number): void => {
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
     if (key === 'mySng') {
@@ -57,7 +62,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       Animated.timing(animatedButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
-        toValue: newValue ? 1 : 0,
+        toValue: newValue ? 1 : 0
       })
     ]
 
@@ -65,13 +70,13 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       animations.push(Animated.timing(activeButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
-        toValue: 1,
+        toValue: 1
       }))
     } else {
       animations.push(Animated.timing(activeButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
-        toValue: 0,
+        toValue: 0
       }))
     }
 

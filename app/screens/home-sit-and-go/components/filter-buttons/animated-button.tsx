@@ -9,18 +9,12 @@ import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { makeStyles } from './filter-buttons.styles'
 
 export interface AnimatedButtonProps {
-  animatedValue: any
-
-  onPress: any
-
-  index: any
-
-  title: any
-
-  displayTitle: any
-
-  iconPosition: any
-
+  animatedValue: Animated.Value
+  onPress: (index: number) => void
+  index: number
+  title: unknown
+  displayTitle: string
+  iconPosition: 'left' | 'right'
   numberOfFilters?: number
 }
 
@@ -32,23 +26,23 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
 
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor],
+    outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor]
   })
 
   const borderColor = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor],
+    outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor]
   })
 
   const iconWidth = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 16],
+    outputRange: [0, 16]
   })
 
   const iconContainerStyle = {
     width: iconWidth,
     opacity: animatedValue,
-    transform: [{ scale: animatedValue }],
+    transform: [{ scale: animatedValue }]
   }
 
   return (
@@ -64,8 +58,8 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   styles.NumberOfFiltersContainer,
                   {
                     opacity: animatedValue,
-                    transform: [{ scale: animatedValue }],
-                  },
+                    transform: [{ scale: animatedValue }]
+                  }
                 ]}
               >
                 <CustomText style={styles.NumberOfFiltersText}>{numberOfFilters}</CustomText>
@@ -75,9 +69,9 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   styles.FilterOverlayIconContainer,
                   {
                     opacity: Animated.subtract(1, animatedValue),
-                    transform: [{ scale: Animated.subtract(1, animatedValue) },
-                    ],
-                  },
+                    transform: [{ scale: Animated.subtract(1, animatedValue) }
+                    ]
+                  }
                 ]}
               >
                 <LobbyFilterIcon

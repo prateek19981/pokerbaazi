@@ -1,5 +1,5 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
 
 const SNG_LIST_ITEM_TOP_HEIGHT = 90
@@ -10,7 +10,7 @@ export const ARROW_SIZE = 12
 const TOOLTIP_WIDTH = 210
 const TOOLTIP_HEIGHT = 60
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   Container: {
     marginHorizontal: 16,
     marginVertical: 10,
@@ -306,4 +306,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium
   } as TextStyle
-})
+}))

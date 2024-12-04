@@ -72,8 +72,8 @@ const dropDownData = [
 ]
 
 const SNGTabIcon = ({ imageUri }): JSX.Element => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   return (
     <View style={styles.TabView}>
@@ -91,7 +91,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const onlyCompleted = !!route.params?.onlyCompleted
 
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(colors)
 
   const { isFailed, filteredList, headsUpList, multiwayList } = store.HomeSitAndGoListStore
   const { registeredTourneyList } = store.HomeTourneysListStore

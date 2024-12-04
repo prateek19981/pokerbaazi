@@ -52,8 +52,8 @@ const titleDetails = [
 ]
 
 const SectionTitle = ({ title }): JSX.Element | null => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   if (titleDetails[title]) {
     return (
@@ -87,8 +87,8 @@ const SngListComponent: FunctionComponent<SngListProps> = (props) => {
 
   const STATUS_ENUM = TOURNEY_LIST_STATUS
 
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const tabFocusedRef = useRef(tabFocused)
   // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.

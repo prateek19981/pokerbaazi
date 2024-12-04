@@ -1,11 +1,11 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '@navigation'
 
 export const FILTERS_CONTAINER_HEIGHT = 48
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   TitleContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
     height: '100%',
-    padding: 0,
+    padding: 0
   } as ViewStyle,
 
   FiltersListParentContainer: {
@@ -27,7 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT
   } as ViewStyle,
 
   ShadowWrapper: {
@@ -45,29 +45,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
   Flex: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
   ModalPosition: {
     top: 60,
     zIndex: 1000,
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
   ContentContainer: {
     flex: 1,
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   Wrapper: {
     backgroundColor: colors.palette.blue04,
     justifyContent: 'flex-end',
-    paddingHorizontal: 10,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   IconStyle: {
@@ -75,45 +75,45 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 32,
     marginHorizontal: 8,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ImageStyle,
 
   DefaultIconStyle: {
     backgroundColor: colors.palette.redAE,
-    paddingLeft: 10,
+    paddingLeft: 10
   } as ImageStyle,
 
   TwoIconHeaderContainerStyle: {
     flexDirection: 'row',
     width: 60,
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-evenly'
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 5,
+    marginBottom: 5
   } as ViewStyle,
 
   ActionsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: -8,
+    marginRight: -8
   } as ViewStyle,
 
   BackButton: {
     height: 32,
     width: 32,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ImageStyle,
 
   TitleText: {
     fontSize: 16,
     color: colors.palette.white,
     paddingLeft: 4,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   Triangle: {
@@ -123,7 +123,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.transparent
   } as ViewStyle,
 
   DropDownParentView: {
@@ -131,7 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'flex-end',
     backgroundColor: colors.palette.white,
     borderRadius: 4,
-    zIndex: 10000,
+    zIndex: 10000
   } as ViewStyle,
 
   DropDownChildView: {
@@ -139,7 +139,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-start',
     paddingHorizontal: 25,
     paddingVertical: 12,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   DropDownText: {
@@ -150,11 +150,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   IconStyleDropDown: {
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   },
 
   DropDownIcon: {
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   },
 
   HeaderTextTriangle: {
@@ -164,7 +164,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.transparent,
-    borderTopColor: colors.palette.white,
+    borderTopColor: colors.palette.white
   } as TextStyle,
 
   NavigationTextNormal: {
@@ -172,14 +172,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     color: colors.palette.white,
     marginVertical: 20,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   NavigationTextHighlighted: {
     fontFamily: fonts.medium,
     fontSize: 20,
     color: colors.palette.white,
-    marginVertical: 20,
+    marginVertical: 20
   } as TextStyle,
 
   BlurStyle: {
@@ -187,25 +187,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -30,
     left: -30,
     bottom: 0,
-    right: 0,
+    right: 0
   } as ViewStyle,
 
   CrossIconStyle: {
     bottom: 40,
     position: 'absolute',
-    alignSelf: 'center',
+    alignSelf: 'center'
   },
 
   FlatListView: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: 370,
+    height: 370
   } as ViewStyle,
 
   FlatListItem: {
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   DropDownParentTourneyDetailView: {
@@ -213,7 +213,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 4,
     justifyContent: 'center',
-    marginTop: 6,
+    marginTop: 6
   } as ViewStyle,
 
   TriangleTourneyDetailView: {
@@ -224,7 +224,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.transparent
   } as ViewStyle,
 
   TourneyDetailText: {
@@ -233,19 +233,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     marginHorizontal: 10,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   TableRoundButton: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 24,
+    width: 24
   },
 
   IconWallet: {
     marginRight: 20,
-    marginLeft: 18,
+    marginLeft: 18
   },
 
   IconMore: {
@@ -255,7 +255,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropDownContentContainer: {
     justifyContent: 'flex-start',
-    paddingVertical: 12,
+    paddingVertical: 12
   } as ViewStyle,
 
   DropDownItem: {
@@ -263,7 +263,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingHorizontal: 15,
-    paddingVertical: 12,
+    paddingVertical: 12
   } as ViewStyle,
 
   HeaderRightComponentContainer: {
@@ -274,13 +274,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TabImage: {
     width: 24,
-    height: 24,
+    height: 24
   } as ImageStyle,
 
   TabView: {
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   FiltersContainer: {
@@ -288,13 +288,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     zIndex: 1,
     height: FILTERS_CONTAINER_HEIGHT,
-    top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+    top: TAB_BAR_TOURNEY_DETAILS_HEIGHT
   } as ViewStyle,
 
   FiltersAnimatedContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     width: Device.screenWidth,
     zIndex: 1
-  } as ViewStyle,
-
-})
+  } as ViewStyle
+}))

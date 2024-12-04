@@ -1,5 +1,5 @@
 export interface HomeSitAndGoProps {
-  navigation: any
+  navigation: NavigationType
   route: {
     params: {
       from?: string

@@ -1,21 +1,21 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   ContentContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingTop: 16,
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   ScrollViewContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   FilterPanelContentContainer: {
     justifyContent: 'flex-start',
     paddingRight: 0,
-    marginRight: 0,
+    marginRight: 0
   } as ViewStyle,
 
   OverlayFilterButtonContainer: {
@@ -26,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 7,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: 16
   } as ViewStyle,
 
   NumberOfFiltersContainer: {
@@ -35,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 12,
     borderRadius: 100,
     left: 7,
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   NumberOfFiltersText: {
@@ -44,25 +44,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 8,
     alignSelf: 'center',
     marginTop: -1,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   FilterOverlayIconContainer: {
-    width: 16,
+    width: 16
   } as ViewStyle,
 
   FilterOverlayIcon: {
-    marginRight: 6,
+    marginRight: 6
   },
 
   ButtonContainer: {
-    marginRight: 16,
+    marginRight: 16
   } as ViewStyle,
 
   ButtonBackground: {
     borderRadius: 6,
     overflow: 'hidden',
-    backgroundColor: colors.filterBackgroundColor,
+    backgroundColor: colors.filterBackgroundColor
   } as ViewStyle,
 
   TableButtonTitle: {
@@ -70,15 +70,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   IconContainer: {
-    width: 16,
+    width: 16
   } as ViewStyle,
 
   TableRoundButton: {
-    marginLeft: 3,
+    marginLeft: 3
   },
 
   ButtonBorder: {
@@ -87,16 +87,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 7,
+    paddingHorizontal: 7
   } as ViewStyle,
 
   Container: {
     paddingBottom: 10,
     zIndex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   FilterButtonsWrapper: {
     width: 16
   }
 })
+)
