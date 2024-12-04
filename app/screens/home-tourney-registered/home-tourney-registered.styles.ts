@@ -1,7 +1,8 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { createStyleSheet } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh
@@ -26,4 +27,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 16,
     marginVertical: 8
   } as ViewStyle
-})
+}))
