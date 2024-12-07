@@ -1,4 +1,4 @@
-import { CareerStatsInterface } from '@baazi-games/js-api-services'
+import { CareerStatsInterface, PlayerTrophyListData } from '@baazi-games/js-api-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
 import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native'
 import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
 import { convertNumberToCommasKLC, getGameListType, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import React, { FC, ForwardedRef, forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { ICareerSkillBoardProps } from './components/career-skill-board/career-skill-board.tsx'
 import { ICareerSkillCardProps } from './components/career-skill-card/career-skill-card'
@@ -32,17 +32,20 @@ import {
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
 import { IGetPlayerNotes, IPlayerNote, PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
+import { PlayerTrophiesProps } from './components/player-trophies/player-trophies'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components.tsx'
 
 let UserInfo: FC<UserInfoProps> | null = null
 let PlayerStats: FC<PlayerStatsProps> | null = null
 let ThrowingObjects: FC<ThrowingObjectsProps> | null = null
+let PlayerTrophies: FC<PlayerTrophiesProps> | null = null
 let Emojis: FC<EmojisProps> | null = null
 let PlayerNotes: FC<PlayerNotesProps> | null = null
 let PlayerNotesEdit: FC<PlayerNotesEditProps> | null = null
 let CareerSkillCard: FC<ICareerSkillCardProps> | null = null
 let CareerSkillBoard: FC<ICareerSkillBoardProps> | null = null
 
-export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUserInfoRef>) => {
+export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRef: SharedComponentsRef }, ref: ForwardedRef<PokerModalUserInfoRef>) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -72,6 +75,9 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
   const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
   const [editMode, setEditMode] = useState<number>(0)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
+  const [activeTab, setActiveTab] = useState<TABLE_PLAYER_STATS_TAB_ITEMS>()
+  const [trophyList, setTrophyList] = useState<PlayerTrophyListData[]>([])
+  const [modalInViewPort, setModalInViewPort] = useState(true)
 
   const getPlayerNote = useRef(async () => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
@@ -104,6 +110,19 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
           period
         )
         setStatsData(userStatsData)
+      }
+    }
+  }).current
+
+  const getPlayerTrophyList = useRef(async () => {
+    const userId = playerInfoModalDataRef.current?.userId
+    if (playerInfoModalDataRef.current?.isTourney && userId) {
+      const trophies = await store.TrophyCabinetStore.fetchPlayerTrophyList(userId)
+
+      if (trophies?.length) {
+        setTrophyList(trophies)
+      } else {
+        setTrophyList([])
       }
     }
   }).current
@@ -159,6 +178,7 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     noteDataRef.current = null
     currentTable.current = null
     playerInfoModalDataRef.current = null
+    setTrophyList([])
   }).current
 
   const hide = useRef(() => {
@@ -211,10 +231,16 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     getPlayerNote()
     getGameStats()
     getCareerStats()
+    getPlayerTrophyList()
     getGameBBCData()
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({
+    show,
+    hide,
+    moveOut: (): void => setModalInViewPort(false),
+    moveIn: (): void => setModalInViewPort(true)
+  }))
 
   const onEditAvatar = useRef(() => {
     hide()
@@ -331,6 +357,10 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     setEditMode(2)
   }).current
 
+  const handleTabChange = (tab: TABLE_PLAYER_STATS_TAB_ITEMS): void => {
+    setActiveTab(tab)
+  }
+
   const onRunMeterPress = useRef(() => {
     playerStatsRef.current?.setSelectedTab(TABLE_PLAYER_STATS_TAB_ITEMS.BBC)
   }).current
@@ -391,6 +421,7 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
             setIsAnimShown={setIsAnimShown}
             isAnimShown={isAnimShown}
             onViewSkillCard={onViewSkillCard}
+            onTabChange={handleTabChange}
           />
         )
       }
@@ -412,6 +443,23 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     }
     return null
   }, [noteData, playerInfoModalData])
+
+  const hasTrophyList = trophyList?.length
+  const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
+
+  const shouldShowPlayerTrophies =
+   isTrophyCabinetEnabled && activeTab === TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS && hasTrophyList && playerInfoModalDataRef.current?.isTourney
+
+  const PlayerTrophiesComponent = useMemo(() => {
+    if (!shouldShowPlayerTrophies) return null
+    if (PlayerTrophies === null) {
+      PlayerTrophies = require('./components/player-trophies/player-trophies').PlayerTrophies
+    }
+    if (PlayerTrophies) {
+      return <PlayerTrophies trophyList={trophyList} componentsRef={componentsRef} isOpponent={playerInfoModalData.isOpponent} />
+    }
+    return null
+  }, [trophyList, shouldShowPlayerTrophies])
 
   const ThrowingObjectsComponent = useMemo(() => {
     if (playerInfoModalData.isOpponent && playerInfoModalData.userSeated) {
@@ -491,6 +539,9 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
     return null
   }
 
+  const isCurrentUserSeated = playerInfoModalDataRef?.current?.userSeated
+  const subContainerHeight = !hasTrophyList ? 0 : isCurrentUserSeated ? (playerInfoModalDataRef.current?.isOpponent ? 280 : 262) : 226
+
   return (
     <>
       <SwipeModal
@@ -501,14 +552,25 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
         showHeader={false}
         modalType={ModalType.NON_ANIMATED}
         onModalHide={onModalHide}
-        modalStyle={styles.ModalStyle}
+        modalStyle={[styles.ModalStyle, !modalInViewPort && styles.ModalOutOfViewPort]}
       >
         <View style={[styles.Container, editMode ? styles.ContainerHidden : {}]}>
           {UserInfoComponent}
           {PlayerStatsComponent}
-          {PlayerNotesComponent}
-          {ThrowingObjectsComponent}
-          {EmojisComponent}
+          <View style={[styles.SubContainer, { minHeight: subContainerHeight }]}>
+            {shouldShowPlayerTrophies
+              ? (
+                PlayerTrophiesComponent
+              )
+              : (
+                <>
+                  {PlayerNotesComponent}
+                  {ThrowingObjectsComponent}
+                  {EmojisComponent}
+                </>
+              )}
+            <Pressable onPress={hide} style={styles.Flex_1} />
+          </View>
         </View>
       </SwipeModal>
       {PlayerNotesEditComponent}

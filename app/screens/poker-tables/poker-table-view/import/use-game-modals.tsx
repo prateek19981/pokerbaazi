@@ -44,6 +44,8 @@ import {
   PokerModalTourneyBreakNewRef,
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
+  PokerModalTrophyInfo,
+  PokerModalTrophyInfoRef,
   PokerModalWinnerPopup,
   PokerModalWinnerPopupRef,
   PokerModalFestivities,
@@ -91,6 +93,7 @@ export interface Modals {
   tourneyMessage: RefObject<PokerModalTourneyMessageRef>
   findingOpponents: RefObject<PokerModalFindingOpponentsRef>
   bombPot: RefObject<PokerModalBombPotRef>
+  trophyInfo: RefObject<PokerModalTrophyInfoRef>
 }
 
 export interface IuseGameModals extends Modals {
@@ -134,7 +137,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     gameMessage: useRef<PokerModalGameMessageRef>(null),
     tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
     findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
-    bombPot: useRef<PokerModalBombPotRef>(null)
+    bombPot: useRef<PokerModalBombPotRef>(null),
+    trophyInfo: useRef<PokerModalTrophyInfoRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -213,6 +217,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.trophyInfo) && table.isTourney && <PokerModalTrophyInfo ref={modals.trophyInfo} sharedComponents={sharedComponents} />}
 
       {/* Modal for offloading chips */}
       {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}

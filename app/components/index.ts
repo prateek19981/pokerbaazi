@@ -236,3 +236,8 @@ export * from './npc-glorification-modal'
 export * from './npc-freeroll-modal'
 
 export * from './all-in-club-invitation'
+
+export * from './trophy-cabinet-popup-modal'
+export * from './trophy-cabinet-cta'
+export * from './awards-trophy-video'
+export * from './share-trophy-modal'

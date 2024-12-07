@@ -41,6 +41,7 @@ export interface PlayerStatsProps {
   getGameStats: (period: number) => Promise<void>
   gameStatsFilters: StatsFilterInterface[]
   onViewSkillCard: () => void
+  onTabChange: (tab: TABLE_PLAYER_STATS_TAB_ITEMS) => void
 }
 
 const DefaultBBCFilter: StatsFilterInterface = { title: '10 Showdowns', key: '10-showdowns', value: 10, selected: true, desc: '' }
@@ -66,7 +67,8 @@ export const PlayerStats = memo(
       badBeatSummaryData,
       setIsAnimShown,
       isAnimShown = false,
-      onViewSkillCard
+      onViewSkillCard,
+      onTabChange
     } = props
 
     const {
@@ -106,6 +108,10 @@ export const PlayerStats = memo(
     )
 
     useImperativeHandle(ref, () => ({ setSelectedTab }))
+
+    useEffect(() => {
+      onTabChange(selectedTab)
+    }, [selectedTab])
 
     const changeTab = useRef((item: ITabItem): void => {
       if (item.name === TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS) {

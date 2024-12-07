@@ -1,0 +1,1 @@
+export * from './trophy-cabinet-popup-modal'

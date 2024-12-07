@@ -220,6 +220,11 @@ export const Lotties = {
 
   BirthdayConfetti: require('./json/birthday-confetti.json'),
 
+  // Trophy Cabinet
+  TrophyModalConfetti: { uri: 'trophy_winner_confetti.lottie' },
+  TrophyTutorialHand: { uri: 'hand_lottie.lottie' },
+  TrophyTutorialArrow: { uri: 'arrow_lottie.lottie' },
+
   LoaderV2Blue: require('./json/loader-v2-blue.json'),
   HandPointerRipple: require('./json/hand-pointer-ripple.json'),
   RotationFlip: require('./json/rotation-flip.json'),

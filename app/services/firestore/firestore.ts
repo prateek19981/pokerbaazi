@@ -30,6 +30,7 @@ export type FirestoreUserDataType = {
   account_status?: string
   kyc_expiry_date?: string
   personalisedTarget?: ObjectType[]
+  tournament_awards_details?: any
   npc_freeroll_prize?: {
     tournament_id: number
     tournament_name: string

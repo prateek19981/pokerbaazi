@@ -1,10 +1,19 @@
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import React, { FC, memo, useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import Reanimated, { SlideInDown } from 'react-native-reanimated'
 
-import { CustomFastText, CustomFlashList, CustomImage, LoadProgressV2, PoyLeaderboardHomeTile, SkillCard } from '@components'
+import {
+  CustomFastText,
+  CustomFlashList,
+  CustomImage,
+  CustomTouchableOpacity,
+  LoadProgressV2,
+  PoyLeaderboardHomeTile,
+  SkillCard,
+  TrophyCabinetCTA
+} from '@components'
 import { getImage } from '@assets'
 import { CAREER_TAB_ITEMS } from '@constants'
 import { UserCareerStatsData } from '@services'
@@ -23,6 +32,7 @@ interface ICareerProps {
   isSelf: boolean
   loadedCareerTabs: CAREER_TAB_ITEMS[]
   from: string
+  userId?: number
 }
 
 const Loader: FC = () => {
@@ -39,11 +49,12 @@ const CareerComponent: FC<ICareerProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { careerData, selfCareerData, isSelf, isCareerDataLoading, loadedCareerTabs, from = '' } = props
+  const { careerData, selfCareerData, isSelf, isCareerDataLoading, loadedCareerTabs, from = '', userId } = props
 
   const store = useStores()
   const { currentUser } = store.PoyLeaderboardStore
   const navigation = useNavigation()
+  const { enabled } = store.AppStaticConfigStore?.trophyCabinetConfig
 
   const renderItem = useRef(({ item }) => (
     <TournamentScore
@@ -80,14 +91,14 @@ const CareerComponent: FC<ICareerProps> = (props) => {
   return (
     <Reanimated.View style={styles.Container} entering={enteringEffect}>
       {!!currentUser?.rank && isSelf &&  <PoyLeaderboardHomeTile
-        userName={currentUser?.username}
-        state={currentUser?.location}
-        points={currentUser?.points}
-        rank={currentUser?.rank}
-        scoreJump={currentUser?.scoreJump}
-        rankJump={currentUser?.rankJump}
-        avatarImage={currentUser?.img}
-        winning={currentUser?.prize}
+          userName={currentUser?.username}
+          state={currentUser?.location}
+          points={currentUser?.points}
+          rank={currentUser?.rank}
+          scoreJump={currentUser?.scoreJump}
+          rankJump={currentUser?.rankJump}
+          avatarImage={currentUser?.img}
+          winning={currentUser?.prize}
       /> }
       <SkillCard
         selfCareerData={selfCareerData}
@@ -97,6 +108,7 @@ const CareerComponent: FC<ICareerProps> = (props) => {
         from={from}
         onSkillScoreHelperPress={onSkillScoreHelperPress}
       />
+      {enabled ? <TrophyCabinetCTA isSelf={isSelf} userId={userId} /> : null}
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
           <CustomImage source={getImage('top_score_yellow')} style={styles.ImageIcon} resizeMode={'contain'} />

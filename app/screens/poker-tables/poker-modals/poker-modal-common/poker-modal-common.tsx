@@ -34,6 +34,8 @@ export interface CommonModalParamsData {
   description?: string
   note?: string
   buttons?: ButtonData[]
+  hideDefaultButtons?: boolean
+  headerTextTransformNone?: boolean
   descriptionAlignment?: TEXT_ALIGNMENT
   hideOnBackdropPress?: boolean
   leaveSeatAction?: () => void
@@ -87,6 +89,7 @@ export interface ModalData {
   hideOnBackdropPress?: boolean
   descriptionStyle?: StyleProp<TextStyle>
   descriptionComponent?: React.ReactNode
+  headerTextTransformNone?: boolean
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref: Ref<PokerModalCommonRef>) => {
@@ -123,7 +126,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
           { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
           { label: 'Leave seat', handler: data.leaveSeatAction }
         ]
-        : data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
+        : data.buttons?.length ? data.buttons : data?.hideDefaultButtons ? null : [{ label: 'Okay', handler: hide }],
       description: data.message,
       header: data.id === MESSAGE_ID.NO_BALANCE ? 'Rebuy' : data.header || 'Info',
       note: data.id === MESSAGE_ID.NO_BALANCE ? '' : data.note || '',
@@ -134,7 +137,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         footerText: data.footerText || ''
       },
       descriptionStyle: data.messageStyle || {},
-      descriptionComponent: data?.messageComponent || null
+      descriptionComponent: data?.messageComponent || null,
+      headerTextTransformNone: data?.headerTextTransformNone || false
     }
 
     hideOnBackdropClick.current = !(data.hideOnBackdropPress === false)
@@ -188,7 +192,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       springConfig={{ mass: 0.45 }}
     >
       <View style={styles.Header} >
-        <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
+        <CustomFastText style={[styles.HeaderText, modalData?.headerTextTransformNone && styles.HeaderTextTransformNone]}>{modalData.header}</CustomFastText>
       </View>
       <View style={styles.ContentContainer}>
         {modalData?.descriptionComponent}

@@ -17,7 +17,7 @@ import { UserRank } from '../components/user-rank/user-rank'
 import { makeStyles } from './poy-leaderboard-info.styles'
 import { SVGS } from '@assets'
 
-export interface LeaderboardInfoProps {
+export interface PoyLeaderboardInfoProps {
   calledFromPoyHomeScreen?: boolean
   isModal?: boolean
   onTimerEnd?: FunctionType
@@ -49,7 +49,7 @@ export interface LeaderboardInfoProps {
   }
 }
 
-export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer((props) => {
+export const PoyLeaderboardInfo: React.FunctionComponent<PoyLeaderboardInfoProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const { calledFromPoyHomeScreen, isModal, onTimerEnd, route } = props
 

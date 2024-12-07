@@ -4,6 +4,7 @@ let ofpHtp = null
 let splashHtp = null
 let skillScoreMSite = null
 let poyPointsMSite = null
+let trophyCabinetMsite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -37,6 +38,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (poyPointsMSite) {
         return poyPointsMSite
+      }
+      break
+    case MSITE_PAGES.TROPHY_CABINET:
+      if (trophyCabinetMsite === null){
+        trophyCabinetMsite = require('../resources/trophy-cabinet-m-site.json')
+      }
+      if (trophyCabinetMsite){
+        return trophyCabinetMsite
       }
       break
     default:

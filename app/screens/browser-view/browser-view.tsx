@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { KeyboardAvoidingView, Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
-import { WebView as RNWebView } from 'react-native-webview';
+import { WebView as RNWebView } from 'react-native-webview'
 import tinycolor from 'tinycolor2'
 
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
@@ -55,7 +55,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
 
-      if (params.type === MESSAGE_TYPE.GA_EVENT) {
+      if (params.type === MESSAGE_TYPE.VIDEO_EXIT_FULLSCREEN) {
+        navigation.goBack()
+      } else if (params.type === MESSAGE_TYPE.GA_EVENT) {
         if (params.eventName) {
           trackCustomEventFirebase(params.eventName, store.AuthStore, params.eventParams || {})
         }
@@ -95,13 +97,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }, [])
 
-  const CrossIconComponent = () => {
-    return (
+  const CrossIconComponent = () => (
     <CustomTouchableOpacity style={styles.CrossContainer} onPress={navigation.goBack}>
       <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00}/>
     </CustomTouchableOpacity>
-    )
-  }
+  )
 
   const onShouldStartLoadHandler = (event) => {
     if (!event || !event.url) return false
@@ -150,12 +150,15 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
           webviewDebuggingEnabled={!Device.isRelease}
           allowsInlineMediaPlayback={true}
+          renderLoading={() => null}
         />
-       {
-        isLoading ? (
-          <LoadProgress visible={true} containerStyle={[styles.BrowserView, { backgroundColor }]}/>
-        ) : null
-       }
+        {
+          isLoading
+            ? (
+              <LoadProgress visible={true} containerStyle={[styles.BrowserView, { backgroundColor }]}/>
+            )
+            : null
+        }
       </View>
     </ContainerView>
   ) : null

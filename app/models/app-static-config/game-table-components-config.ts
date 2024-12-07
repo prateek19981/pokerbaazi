@@ -50,6 +50,7 @@ export const gameTableComponentsConfig = {
   modalEvChopAction: true,
   modalRemoveChips: true,
   modalFestivities: true,
+  trophyInfo: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,

@@ -35,6 +35,9 @@ import {
   PoyLeaderboardUpdationModal,
   ScreenBlockerRef,
   PersonalisedTargetsClaimableRewardModal,
+  TrophyCabinetModal,
+  AwardsTrophyVideo,
+  PersonalisedTargetsClaimableRewardModal,
   NpcFreeRollModal,
   NpcGlorificationModal,
   AllInClubInvitation
@@ -220,20 +223,24 @@ const AppModals = observer(() => {
         ?
         <>
           {
-            (shuffledModalsVisible || store.TournamentWinnersStore.showWPTTournamentWinnersModal ) && store.NavigationState.currentRouteName === 'Home'
+            (shuffledModalsVisible
+              || store.TournamentWinnersStore.showWPTTournamentWinnersModal
+              || store.TrophyCabinetStore.isTrophyVideoVisible
+              || store.TrophyCabinetStore.shouldShowIngressModal) && store.NavigationState.currentRouteName === 'Home'
               ? store.PokerShuffledStore.isShuffledVisible
                 ?  null
-                : store.TournamentWinnersStore.showWPTTournamentWinnersModal
-                  ? (
-                    <WPTWinnerPopupModal />
-                  )
-                  : <>
-                    <PokerShuffledAvatarRemovedModal/>
-                    <PokerShuffledAvatarAddedModal/>
-                    <PokerShuffledIngressModal/>
-                  </>
-              :
-              <>
+                : (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
+                  ? <AwardsTrophyVideo />
+                  : store.TrophyCabinetStore.shouldShowIngressModal
+                    ? <TrophyCabinetModal/>
+                    : store.TournamentWinnersStore.showWPTTournamentWinnersModal
+                      ? <WPTWinnerPopupModal />
+                      : <>
+                        <PokerShuffledAvatarRemovedModal/>
+                        <PokerShuffledAvatarAddedModal/>
+                        <PokerShuffledIngressModal/>
+                      </>
+              : <>
                 <ReferralRewardPopupModal />
                 <BannerModal />
                 <BonusModal />
@@ -496,7 +503,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
-
           <LobbyStack.Screen name="MoneyMaker" getComponent={() => getScreen('MoneyMaker')} options={styles.mainScreenConfig} />
 
           {/*IPM Tournament Winners*/}
@@ -533,6 +539,10 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="NPSDailyWinners" getComponent={() => getScreen('NPSDailyWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="NPSSearchDailyWinners" getComponent={() => getScreen('NPSSearchDailyWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="NPSWinnersFinalTable" getComponent={() => getScreen('NPSWinnersFinalTable')} options={styles.mainScreenConfig} />
+
+          {/* Trophy and Cabinet */}
+          <LobbyStack.Screen name="TrophyAndCabinet" getComponent={() => getScreen('TrophyAndCabinet')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TrophyEvents" getComponent={() => Screens.TrophyEvents} options={styles.mainScreenConfig} />
 
           {/* NPC */}
           <LobbyStack.Screen name="NpcAllStateLeaderboard" getComponent={() => Screens.AllStateLeaderboard} options={styles.mainScreenConfig} />

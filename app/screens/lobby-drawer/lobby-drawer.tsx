@@ -1,35 +1,47 @@
+import { SVGS } from '@assets'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import React, { useRef } from 'react'
-import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
-import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView, PoyLeaderboardDrawerTile, ProfileDrawerTileV2 } from '@components'
+import {
+  CustomImage,
+  CustomPlotlineWidget,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  Icon,
+  IconAvatar,
+  IconFooter,
+  PoyLeaderboardDrawerTile,
+  ProfileDrawerTileV2,
+  SwipeModal
+} from '@components'
+import { config } from '@config'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { useTheme } from '@theme'
 import {
   deeplinkNavigate,
   Device,
-  PACK_VERSION,
   images,
   IS_HERMES,
+  PACK_VERSION,
   REDIRECTION_TYPE,
-  trackEventCleverTap,
   TRACK_EVENTS,
-  trackPokerSchoolEvent,
-  trackCustomEventFirebase
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  trackPokerSchoolEvent
 } from '@utils'
-import { useStores } from '@models'
-import { useTheme } from '@theme'
-import { config } from '@config'
+import { observer } from 'mobx-react-lite'
+import React, { useRef } from 'react'
+import { View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
+import HandHistoryIcon from './assets/hand-history.svg'
+import NPSDrawer from './assets/nps-drawer.svg'
+import SettingsIcon from './assets/settings-icon.svg'
 
 import { SocialMediaIcons } from './components/social-media-icons'
-import HandHistoryIcon from './assets/hand-history.svg'
-import SettingsIcon from './assets/settings-icon.svg'
-import NPSDrawer from './assets/nps-drawer.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { SVGS } from '@assets'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -152,6 +164,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
+          <CustomPlotlineWidget testID={'Winners1'} />
           <PoyLeaderboardDrawerTile
             rank={currentUser?.rank}
             points={currentUser?.points}
@@ -160,6 +173,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
             leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
           />
+          <CustomPlotlineWidget testID={'Winners2'} />
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
@@ -266,6 +280,12 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('WPTWinners')}>
               <Icon name={'icon-wpt'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>WPT India Online</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('TrophyAndCabinet')}>
+              <Icon name={'leader-boards'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Awards and trophy</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (

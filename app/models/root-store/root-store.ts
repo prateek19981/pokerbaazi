@@ -89,6 +89,7 @@ import { HomeTourneyDetailsV2Model } from '../home-tourney-v2'
 
 import { DeleteAccountUserModel } from '../delete-account'
 import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
+import { AwardsAndTrophiesModel } from '../trophy-cabinet'
 import { AICModel } from '../aic'
 
 const rootStoreProps = {
@@ -172,6 +173,8 @@ const rootStoreProps = {
   TournamentWinnersStore: types.optional(TournamentWinnersModel, {}),
 
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
+  NPSStore: types.optional(NPSModel, {}),
+  TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {})
   NPSStore: types.optional(NPSModel, {}),
   AICStore: types.optional(AICModel, {})
 

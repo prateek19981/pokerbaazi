@@ -2,6 +2,8 @@ type TourneyStatusType = 'ANNOUNCED' | 'REGISTERING' | 'SEATING' | 'STARTED' | '
 
 type TourneyType = {
   itemType?: number
+  listingImg?: string
+  detailsImg?: string
   satelliteCount?: number
   tourneyId: number
   gameId: number
@@ -50,4 +52,5 @@ type TourneyType = {
   type?: number[]
   tabs?: number[]
   roomName?: string
+  trophyIcon?: string
 }

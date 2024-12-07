@@ -48,6 +48,10 @@ export const styles = StyleSheet.create({
     textTransform: 'uppercase'
   } as TextStyle,
 
+  HeaderTextTransformNone: {
+    textTransform: 'none'
+  } as TextStyle,
+
   SecondHeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,

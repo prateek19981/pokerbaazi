@@ -64,6 +64,8 @@ export interface GameStatsFiltersDataInterface {
 export interface PokerModalUserInfoRef {
   show: (seatId: number, table: PokerTableType | PokerTableViewOFC, lbRank: number) => void
   hide: () => void
+  moveIn: () => void
+  moveOut: () => void
 }
 
 export const InitialPlayerInfoData: PlayerInfoData = {

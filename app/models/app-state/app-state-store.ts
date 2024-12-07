@@ -150,6 +150,7 @@ type AppStateViewsType = {
   isBombPotEnabled: boolean
   reKycDate: string
   personalisedTargets: ObjectType[]
+  tournamentAwardDetails: any
   npcFreerollPrize: ObjectType
   npcPrize: ObjectType
   aicInviteData: ObjectType
@@ -232,6 +233,7 @@ type AppStateActionsType = ModelActions & {
   setLinkingHandled: (value: boolean) => void
   setSendKasperskyEvents: (value: boolean) => void
   clearAppStateData: () => void
+  clearTournamentAwardDetails: () => void
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
@@ -693,6 +695,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  clearTournamentAwardDetails: (): void => {
+    try {
+      self.deleteUserFireStoreData(['tournament_awards_details'])
+    } catch (error) {
+      Logger.error(`AppStateStore::clearTournamentAwardDetails - error: ${error}`, error)
+    }
+  },
+
   updateReKycModalDate: (): void => {
     const currentDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
     if (currentDate != self.reKycModalSeenDate) self.reKycModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
@@ -707,9 +717,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   updatePoyLeaderBoardScreenCount: (count): void => {
     self.poyLeaderBoardScreenCount = count
   },
-
   updateTournamentCompletedWidgetViewCount: (count): void => {
     self.tournamentCompletedWidgetViewCount = count
+  },
+  updateTutorialTrophiesCount: (count): void => {
+    self.trophiesTutorialCount = count
   },
 
   deleteNpcFreerollData: (): void => {
@@ -907,6 +919,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.equityOutsTooltipCount || 0
   },
 
+  get tournamentAwardDetails(): any {
+    return self.fsUserData?.tournament_awards_details || []
+  },
+
   get tourneyGraphQLEnabled(): boolean {
     return self.rootStore.AppStaticConfigStore.tournamentConfig?.tourneyGraphQLEnabled
   },
@@ -1027,5 +1043,6 @@ export const AppStateModel = types
     outageDismissedScreens: [],
     completedTxnNudgeModalData: [],
     linkingHandled: false,
-    sendKasperskyEvents: true
+    sendKasperskyEvents: true,
+    trophiesTutorialCount: 0
   }))

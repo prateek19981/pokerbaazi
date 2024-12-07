@@ -1,0 +1,194 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "white"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#041b67"
+    },
+    "backButtonColor": "white",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "Trophy Cabinet"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "stretch",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.alphabetabox.com/config/assets/digital-cabinet/trophy-cabinet-msite-banner.webp"
+    },
+    {
+      "key": "TROPHIES_INFO",
+      "body": {
+        "bodyContainerStyle":{},
+        "image":{
+          "imageUrl": "https://mobile.alphabetabox.com/config/assets/digital-cabinet/trophy-cabinet-msite.webp",
+          "imageContainerStyle":{},
+          "imageStyle":{}
+        },
+        "redirectionDesc": {
+          "text": "To stay updated and participate in upcoming trophy tournaments, players can visit the ",
+          "linkText": "Trophy Events",
+          "screenName": "TrophyEvents",
+          "textStyle": {},
+          "linkTextStyle": {},
+          "linkTextContainerStyle": {},
+          "icon": {
+            "iconContainerStyle": {},
+            "iconStyle": {},
+            "iconName": "ios-arrow-forward",
+            "iconColor":"white",
+            "iconSize":15
+          }
+        },
+        "list": [
+          {
+            "id": 1,
+            "title": "Trophy Cabinet",
+            "content": "The Cabinet is an achievement corner designed for players to showcase their victories in trophy events across the year. It provides a personalized way to organize, arrange, and display the trophies they’ve earned, making it a central hub for celebrating achievements.",
+            "titleStyle": {},
+            "contentStyle": {}
+          },
+          {
+            "id": 2,
+            "title": "Trophies",
+            "content": "Trophies are awards earned by players after shipping trophy events. They symbolize a player’s exceptional performance and serve as a mark of distinction. These trophies can only be obtained by participating in and winning the special tournaments hosted within the app.",
+            "titleStyle": {},
+            "contentStyle": {}
+          }
+        ],
+        "listContainerStyle": {}
+      }
+    },
+    {
+      "key": "VIDEO_TAB",
+      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/digital-cabinet/trophy-cabinet-msite-video-thumbnail.webp",
+      "videoStyle": {
+        "container": {
+          "backgroundColor": "white",
+          "marginBottom": 24,
+          "paddingTop": 24
+        },
+        "videoImage": {}
+      },
+      "sectionRedirection": {
+        "redirectionType": "WEBLINK",
+        "redirectionParams": {
+          "redirectionUrl": "https://cdnraiseabug.pokerbaazi.com/videos/mSite-video.mp4",
+          "browserRedirection": "internal",
+          "showHeader": true,
+          "headerColor": "black",
+          "browserHeaderName": "Trophy Cabinet",
+          "extraParams":{
+            "injectedJavaScript": "(function() { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'INJECTED_JS_LOADED' })); function addFullScreenListener(video) { if (video && !video.__hasFullscreenListener) { video.addEventListener('webkitendfullscreen', function() { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'VIDEO_EXIT_FULLSCREEN' })); }); video.__hasFullscreenListener = true; } } var videos = document.getElementsByTagName('video'); for (var i = 0; i < videos.length; i++) { addFullScreenListener(videos[i]); } var observer = new MutationObserver(function(mutations) { mutations.forEach(function(mutation) { mutation.addedNodes.forEach(function(node) { if (node.tagName && node.tagName.toLowerCase() === 'video') { addFullScreenListener(node); } else if (node.querySelectorAll) { var nestedVideos = node.querySelectorAll('video'); nestedVideos.forEach(function(video) { addFullScreenListener(video); }); } }); }); }); observer.observe(document.body, { childList: true, subtree: true }); })();"
+          }
+        }
+      }
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "headerText": "Steps to Access Your Trophy Cabinet",
+        "bodyText": "\nFollow the steps below to access your cabinet and manage your trophies.\n\n\u2022 Click on your Avatar on the Home Screen.\n\n\u2022 Click on the 'My Career' option.\n\n\u2022 Click on the 'Cabinet' section.\n\n\u2022 You can view and arrange all your earned trophies here.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "headerTextStyle": {
+          "fontSize": 16,
+          "marginBottom": 0
+        }
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "headerText": "Steps to View Other's Trophy Cabinet",
+        "bodyText": "\nFollow the steps below to access the Trophy cabinet of other players:\n\nFrom the Career Page\n\u2022 Go to the Career page of the player whose trophy collection you wish to view.\n\n\u2022 Scroll down to view the trophy collection, provided they have won at least one trophy.\n\n\u2022 Tap on the Cabinet to view their trophy collection.\n\nFrom the Game Table:\n\u2022 Click on the Avatar of the player whose trophy collection you wish to view.\n\n\u2022 Click on their 'Career Stats' tab to view their trophy collection.\n\n\u2022 Tap on a trophy to view complete details of the player's victory in that tournament.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "marginTop": 0,
+          "paddingTop": 0,
+          "paddingBottom": 24
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "headerTextStyle": {
+          "fontSize": 16,
+          "marginBottom": 0
+        }
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "white"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "Who is eligible to receive trophies in trophy events?",
+            "content": "Trophies are awarded only to the winner of selected past and all upcoming trophy events, depending on when the past events happened. These trophy events include daily featured tournaments or specific periodic tournaments or series. Only in the case of The National Poker Series (NPS), trophies will be given to the podium finishers (top 3)."
+          },
+          {
+            "id": 2,
+            "title": "How can I know about upcoming trophy events?",
+            "content": "You can view details of upcoming trophy events by following the steps below.\n\n\u2022 Click on your Avatar on the Home Screen\n\n\u2022 Click on the ‘My Career’ option\n\n\u2022 Click on the ‘Cabinet’ section\n\n\u2022 Click on ‘Events’ on the top right corner of the page\n\nView all the upcoming trophy events here. You can also click on the ‘Visit Tournament Lobby’ and register for any of the trophy events."
+          },
+          {
+            "id": 3,
+            "title": "Does it have monetary value?",
+            "content": "No, these trophies do not hold any monetary value. They are meant to recognize and showcase a player's special achievements."
+          },
+          {
+            "id": 4,
+            "title": "Will trophies be given to winners of past events?",
+            "content": "Yes, trophies will be given to winners of specific trophy events held from 2017 depending on when the past events happened, and to all winners of upcoming trophy events. Only in the case of The National Poker Series (NPS), trophies will be given to the top 3 finishers."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "FAQs",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "headerTextStyle": {
+          "fontSize": 16
+        }
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

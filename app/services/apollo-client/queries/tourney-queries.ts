@@ -34,6 +34,8 @@ const tourneyKeys = `{
   isAddon
   isRebuy
   serverId
+  listingImg
+  detailsImg
 } `
 
 export const GET_TOURNEY_LIST = gql`

@@ -85,39 +85,41 @@ export const LobbyWinners: FC = observer(() => {
   )
 
   const BuyInBreakup: FC | null = () =>
-    isDealToolTipVisible ? (
-      <ReactNativeModal
-        isVisible={true}
-        onBackdropPress={hideDealToolTip}
-        animationOutTiming={0}
-        animationInTiming={300}
-        animationIn={'fadeIn'}
-        backdropColor={colors.palette.transparent}
-        useNativeDriver={true}
-      >
-        <CustomPressable
-          animated={false}
-          useRn={false}
-          style={[
-            styles.ToolTipContainer,
-            {
-              top: dealToolTipPosition.top - ARROW_SIZE / 2,
-              left: dealToolTipPosition.left - ARROW_SIZE
-            }
-          ]}
-          onPress={hideDealToolTip}
+    isDealToolTipVisible
+      ? (
+        <ReactNativeModal
+          isVisible={true}
+          onBackdropPress={hideDealToolTip}
+          animationOutTiming={0}
+          animationInTiming={300}
+          animationIn={'fadeIn'}
+          backdropColor={colors.palette.transparent}
+          useNativeDriver={true}
         >
-          <View style={styles.ToolTipArrow} />
-          <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
-            <View style={styles.ToolTipContent}>
-              <CustomFastText style={styles.ToolTipText}>
-                A deal was successfully made between the players on the final table
-              </CustomFastText>
+          <CustomPressable
+            animated={false}
+            useRn={false}
+            style={[
+              styles.ToolTipContainer,
+              {
+                top: dealToolTipPosition.top - ARROW_SIZE / 2,
+                left: dealToolTipPosition.left - ARROW_SIZE
+              }
+            ]}
+            onPress={hideDealToolTip}
+          >
+            <View style={styles.ToolTipArrow} />
+            <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
+              <View style={styles.ToolTipContent}>
+                <CustomFastText style={styles.ToolTipText}>
+                  A deal was successfully made between the players on the final table
+                </CustomFastText>
+              </View>
             </View>
-          </View>
-        </CustomPressable>
-      </ReactNativeModal>
-    ) : null
+          </CustomPressable>
+        </ReactNativeModal>
+      )
+      : null
 
   const fetchWinnersList = useRef(async (isRefreshing = false, isLoadingMoreLocal = false) => {
     const setLoader = isRefreshing ? setRefreshing : isLoadingMoreLocal ? setLoadingMore : setLoading
@@ -155,21 +157,23 @@ export const LobbyWinners: FC = observer(() => {
   )
 
   const LoadingView: FC = () =>
-    config.ENABLE_SHIMMER_PLACEHOLDER ? (
-      <View>
-        <View style={styles.ShimmerPlaceholderContainer}>
-          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+    config.ENABLE_SHIMMER_PLACEHOLDER
+      ? (
+        <View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
+          <View style={styles.ShimmerPlaceholderContainer}>
+            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+          </View>
         </View>
-        <View style={styles.ShimmerPlaceholderContainer}>
-          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-        </View>
-        <View style={styles.ShimmerPlaceholderContainer}>
-          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-        </View>
-      </View>
-    ) : (
-      <LoadProgress visible={true} />
-    )
+      )
+      : (
+        <LoadProgress visible={true} />
+      )
 
   const ListHeaderComponent: FC = () => (
     <>

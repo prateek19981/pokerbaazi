@@ -6,7 +6,8 @@ const NOTES_HEIGHT = 80
 export const styles = StyleSheet.create({
   NotesContainer: {
     paddingHorizontal: 16,
-    paddingVertical: 16
+    paddingVertical: 16,
+    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   NotesInput: {

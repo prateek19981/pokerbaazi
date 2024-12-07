@@ -44,7 +44,9 @@ const isWPTTrophy = (tourney: TourneyType, wptTrophyIdentifiers: string[]): bool
       )
   )
 
-const getTourneyIcon = (tourney: TourneyType, wptIdentifier: string, wptTrophyIdentifiers: string[]): CustomImageSource => {
+const getTourneyIcon = (tourney: TourneyType, wptIdentifier: string, wptTrophyIdentifiers: string[], isTrophyCabinetEnabled = false): CustomImageSource => {
+  if (isTrophyCabinetEnabled && tourney?.listingImg) return ({ uri: tourney.listingImg })
+
   const isWPTEvent = isWPT(tourney, wptIdentifier)
   const isWPTTrophyEvent = wptTrophyIdentifiers?.length && isWPTTrophy(tourney, wptTrophyIdentifiers)
 
@@ -97,6 +99,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
   const { wptIdentifier = '', wptTrophyIdentifiers = [] } = store.AppStaticConfigStore?.tournamentConfig || {}
+  const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
   const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
 
@@ -172,7 +175,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     >
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight }, style]}>
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
-          <CustomImage source={getTourneyIcon(tourney, wptIdentifier, wptTrophyIdentifiers)} style={styles.TournamentImage} resizeMode={'contain'} />
+          <CustomImage source={getTourneyIcon(tourney, wptIdentifier, wptTrophyIdentifiers, isTrophyCabinetEnabled)} style={styles.TournamentImage} resizeMode={'contain'} />
           {(showDebugInfo && isNGE)
             ? (
               <View style={styles.NGETagContainer}>

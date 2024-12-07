@@ -217,13 +217,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FirstCardContainer: {
     borderRadius: BORDER_RADIUS,
     marginBottom: 16,
-    // marginHorizontal: 16,
     padding: 20,
     paddingVertical: 16,
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'row',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    zIndex: 2
   } as ViewStyle,
 
   EntriesContainer: {

@@ -138,7 +138,7 @@ export const useGameSharedComponents = function(): {
       {(Device.isRelease || gameTableComponentsConfig.modalTransferWinnings) && <PokerModalTransferWinnings ref={componentsRef.transferWinnings} componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTheme) && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
       {/* {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>} */}
-      {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo}  componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableSplashStats) && <PokerModalSplashStats ref={componentsRef.splashStats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourneyWrapper ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}

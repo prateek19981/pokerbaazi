@@ -42,7 +42,10 @@ export const sounds = {
   splashMegaLottie: { file: 'splash_sound_mega_lottie.mp3', title: 'Mega Splash L', icon: '', count: 1 },
   splashNormalWinner: { file: 'splash_sound_normal_winner.mp3', title: 'Splash W', icon: '', count: 1 },
   splashMegaWinner: { file: 'splash_sound_mega_winner.mp3', title: 'Mega Splash W', icon: '', count: 1 },
-  bombPot: { file: 'bomb_pot.mp3', title: 'Bomb Pot', icon: '', count: 1 }
+  bombPot: { file: 'bomb_pot.mp3', title: 'Bomb Pot', icon: '', count: 1 },
+  dropOnWood: { file: 'trophy_dropped_on_wooden_cabinet.mp3', title: 'Trophy Dropped On Wooden Cabinet', icon: '', count: 1 },
+  dropOnMetal: { file: 'drop_on_metal.mp3', title: 'Drop On Metal', icon: '', count: 1 },
+  trophyPick: { file: 'trophy_picked.mp3', title: 'Trophy Picked', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds
@@ -133,7 +136,7 @@ class Sound {
     this.adapters[0].setCurrentTime(time)
   }
 
-  async stop(adapter? : RNSound) {
+  async stop(adapter?: RNSound) {
     try {
       if (adapter) {
         return new Promise((resolve: FunctionType) => adapter.stop(resolve))
@@ -199,7 +202,6 @@ export const initSounds = async () => {
 
 export const playSound = async (id: SoundType, force = false): Promise<Sound | void> => {
   try {
-
     if (assets[id]) {
       const sound = assets[id] as Sound
       sound.replay(force)
@@ -222,9 +224,7 @@ export const playSoundNew = (id: SoundType, force = false) => {
   }
 }
 
-export const getAudioManager = (id: SoundType): Sound => {
-  return assets[id] as Sound
-}
+export const getAudioManager = (id: SoundType): Sound => assets[id] as Sound
 
 export const releaseSounds = async () => {
   Object.keys(assets).forEach(id => {

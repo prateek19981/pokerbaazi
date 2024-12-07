@@ -168,6 +168,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
               isSelf={isSelf}
               isCareerDataLoading={isCareerDataLoading}
               from={route?.params?.from || ''}
+              userId={userId}
             />
             <PoweredBy />
           </>

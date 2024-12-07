@@ -587,6 +587,61 @@ export const AllImages = [
   'image_nps_more-section-arrow',
   'image_nps_more-section-instagram',
   'image_nps_video_thumbnail',
+
+  // Digital Cabinet
+  'trophy_star',
+  'trophy_frame',
+  'trophy_won_bg',
+  'trophy_calendar',
+  'trophy_back_side',
+  'trophy_rectangle',
+  'trophy_front_side',
+  'trophy_bottom_sheet',
+  'tourney_details_trophy_base_icon',
+  // trophy main
+  'trophy_background_image_new',
+  'trophy_cabinet_light',
+  'trophy_center_tray',
+  'trophy_empty_cabinet_shelf',
+  'trophy_empty_uncatagorized_list',
+  'trophy_left_tray',
+  'trophy_my_cabinet_header',
+  'trophy_other_cabinet_header',
+  'trophy_right_tray',
+  'trophy_stage_lights_off',
+  'trophy_stage_lights_on',
+  'trophy_wooden_header',
+  'trophy_header_name',
+  'trophy_intro_video_thumbnail',
+  'trophy_welcome_video_thumbnail',
+
+  // trohpy events
+  'golden_border',
+  'golden_streak',
+  'header_plate',
+  'trophy_events_bg',
+  'trophy_events_header',
+  'trophy_image_box',
+
+  // trophy modal
+  'trophy_cabinet_msite',
+  'box_back_side',
+  'box_front_side',
+  'brown_border',
+  'silver_border',
+  'silver_star',
+  'transparent_star',
+  'trophy_modal_image',
+  'trophy_share_background',
+  'won',
+  'wooden_bg',
+
+  //trophy cta
+  'explore_trophies_bg',
+  'mini_cabinet_cta_empty',
+  'mini_cabinet_cta_full',
+  'trophy_cta',
+  'image_nps_video_thumbnail',
   // NPC
   'image_npc_gold_info',
   'image_npc_header_bg',
@@ -1222,6 +1277,58 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_aic_lines_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-lines-bg.webp`)
     case 'image_aic_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-logo.webp`)
     case 'image_aic_circular_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/circular-gradient.webp`)
+
+    // Digital Cabinet
+    case 'tourney_details_trophy_base_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-base-icon.webp`)
+    case 'trophy_bottom_sheet': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/bottom-sheet.webp`)
+    case 'trophy_calendar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/calendar.webp`)
+    case 'trophy_rectangle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/rectangle.webp`)
+    case 'trophy_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/star.webp`)
+    case 'trophy_back_side': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-back-side.webp`)
+    case 'trophy_front_side': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-front-side.webp`)
+    case 'trophy_won_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/won-bg.webp`)
+    case 'trophy_frame': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-frame.webp`)
+
+    // trophy-main
+    case 'trophy_background_image_new': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/background-image-new.webp`)
+    case 'trophy_cabinet_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/cabinet-light.webp`)
+    case 'trophy_center_tray': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/center-tray.webp`)
+    case 'trophy_empty_cabinet_shelf': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/empty-cabinet-shelf.webp`)
+    case 'trophy_empty_uncatagorized_list': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/empty-uncatagorized-list.webp`)
+    case 'trophy_left_tray': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/left-tray.webp`)
+    case 'trophy_my_cabinet_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/my-cabinet-header.webp`)
+    case 'trophy_other_cabinet_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/other-cabinet-header.webp`)
+    case 'trophy_right_tray': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/right-tray.webp`)
+    case 'trophy_stage_lights_off': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/stage-lights-off.webp`)
+    case 'trophy_stage_lights_on': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/stage-lights-on.webp`)
+    case 'trophy_wooden_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/wooden-header.webp`)
+    case 'trophy_header_name': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/header-name.webp`)
+    case 'trophy_intro_video_thumbnail': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/cabinet-intro-video.webp`)
+    case 'trophy_welcome_video_thumbnail': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/welcome-video-thumbnail.webp`)
+
+    // trohpy-events
+    case 'golden_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/golden-border.webp`)
+    case 'golden_streak': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/golden-streak.webp`)
+    case 'header_plate': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/header-plate.webp`)
+    case 'trophy_events_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-events-bg.webp`)
+    case 'trophy_image_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-image-box.webp`)
+    case 'trophy_events_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-events-header.webp`)
+
+    // trophy modals
+    case 'box_back_side': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/box-back-side.webp`)
+    case 'box_front_side': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/box-front-side.webp`)
+    case 'won': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/won.webp`)
+    case 'wooden_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/wooden-bg.webp`)
+    case 'trophy_share_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-share-background.webp`)
+    case 'brown_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/brown-border.webp`)
+    case 'transparent_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/transparent-star.webp`)
+    case 'trophy_cabinet_msite': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cabinet-msite.webp`)
+
+    // trophy cta
+    case 'mini_cabinet_cta_empty': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-empty.webp`)
+    case 'mini_cabinet_cta_full': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-full.webp`)
+    case 'trophy_cta': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cta.webp`)
+    case 'explore_trophies_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/explore-trophies-bg.webp`)
 
     default: return null
   }

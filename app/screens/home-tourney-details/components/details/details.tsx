@@ -413,7 +413,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
       <DealMaking tourneyDetails={tourneyDetails} />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.ContentContainer}>
-          <MainContainer tourneyDetails={tourneyDetails} />
+          <MainContainer tourneyDetails={tourneyDetails} tourney={tourney} />
           <TimeContainer />
           {parentTourney ? <SatelliteToComponent tourney={parentTourney} onPress={onParentTourneyPress} /> : null}
           <SecondaryContainer />

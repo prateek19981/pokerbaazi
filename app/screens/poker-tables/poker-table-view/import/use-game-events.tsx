@@ -1865,6 +1865,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         table.setLbWinnerData(null)
       } else if (event === 'responsible-gaming-error') {
         GameLobbyUtils.showRGModal({ errorCode: params.errorCode })
+      } else if (event === 'table-trophy-info-show') {
+        sharedComponents?.userInfo?.current?.moveOut()
+        modals.trophyInfo.current?.show(params.trophy)
       }
     } catch (e) {
       onCatch(e)

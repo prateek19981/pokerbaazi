@@ -126,6 +126,9 @@ export * from './raf-referred-by'
 export * from './game-career/components/game-career-player-rank/game-career-player-rank'
 export * from './nps'
 export * from './nps-new-updates'
+export * from './trophy-and-cabinets/trophy-and-cabinet.styles.ts'
+
+export * from './trophy-events'
 
 export const AllScreens = [
   // App Launch Screens
@@ -233,7 +236,11 @@ export const AllScreens = [
   'NPSDailyWinners',
   'NPSSearchDailyWinners',
   'NPSWinnersFinalTable',
-  'NPSNewUpdates'
+  'NPSNewUpdates',
+  'TrophyAndCabinet',
+
+  'TrophyEvents',
+  'TrophyCabinetMsite'
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -429,6 +436,10 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./nps-winners-final-table/nps-winners-final-table').NPSWinnersFinalTable
     case 'NPSNewUpdates':
       return require('./nps-new-updates/nps-new-updates').NPSNewUpdates
+    case 'TrophyAndCabinet':
+      return require('./trophy-and-cabinets/trophy-and-cabinet').TrophyAndCabinet
+    case 'TrophyEvents':
+      return require('./trophy-events/trophy-events').TrophyEvents
   }
 }
 

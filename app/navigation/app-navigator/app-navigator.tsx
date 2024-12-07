@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -7,6 +7,7 @@ import { AppLaunchStackNavigator } from '../home-navigator/app-launch-stack-navi
 
 const SwitchStackNavigator = observer((props) => {
   const store = useStores()
+
   if (store.AppStateStore.appLaunchChecksComplete) {
     return <SwitchTabsNavigator {...props} />
   }

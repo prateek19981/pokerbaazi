@@ -106,7 +106,10 @@ const NormalScreens = [
   'PersonalisedTargetsAllRewards',
   'NPSDailyWinners',
   'NPSSearchDailyWinners',
-  'NPSWinnersFinalTable'
+  'NPSWinnersFinalTable',
+  'TrophyAndCabinet',
+  'TrophyEvents',
+  'LobbyMSite'
 ]
 
 const MinimisedScreens = [
@@ -147,7 +150,10 @@ const MinimisedScreens = [
   'NPS',
   'NPSDailyWinners',
   'NPSSearchDailyWinners',
-  'NPSWinnersFinalTable'
+  'NPSWinnersFinalTable',
+  'TrophyAndCabinet',
+  'TrophyEvents',
+  'LobbyMSite'
 ]
 
 const ScreensWithCustomBottomSpace = {
@@ -317,24 +323,28 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [isUserTurn])
   return useMemo(
     () =>
-      isVisible ? (
-        <CustomPressable
-          useRn={true}
-          animationType={AnimationType.OPACITY}
-          style={[styles.OpenTable, isMinimizedMode && styles.MinimizedModeStyle, style, containerStyle]}
-          onPress={openGameTables}
-        >
-          <CustomText style={[styles.OpenTableText, activeTablesCount > 1 && styles.OpenTableSamllText]}>
-            {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
-          </CustomText>
-          <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
-          {isUserTurn ? (
-            <View style={styles.UserTurnNotification}>
-              <CustomText style={styles.Exclamation}>!</CustomText>
-            </View>
-          ) : null}
-        </CustomPressable>
-      ) : null,
+      isVisible
+        ? (
+          <CustomPressable
+            useRn={true}
+            animationType={AnimationType.OPACITY}
+            style={[styles.OpenTable, isMinimizedMode && styles.MinimizedModeStyle, style, containerStyle]}
+            onPress={openGameTables}
+          >
+            <CustomText style={[styles.OpenTableText, activeTablesCount > 1 && styles.OpenTableSamllText]}>
+              {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
+            </CustomText>
+            <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
+            {isUserTurn
+              ? (
+                <View style={styles.UserTurnNotification}>
+                  <CustomText style={styles.Exclamation}>!</CustomText>
+                </View>
+              )
+              : null}
+          </CustomPressable>
+        )
+        : null,
     [isVisible, activeTablesCount, isUserTurn, isMinimizedMode, isNavigationStoppedForReportIssue]
   )
 })

@@ -15,6 +15,7 @@ import {
   IOSUtils,
   logoutPlotline,
   pendingDeeplink,
+  preloadRemoteImages,
   pushNotificationPermission,
   RequestTrace,
   Storage,
@@ -32,6 +33,7 @@ import { HomeScreenMain } from './components'
 import { makeStyles } from './lobby-home.styles'
 import { WHATSAPP_INSTALLED_STATUS } from '@constants'
 import { useLinking } from '../../utils/custom-hooks/useLinking'
+import { APP_LAUNCH_PRELOAD_REMOTE_IMAGES } from '../../assets/preload-image'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -55,6 +57,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { homeMusicConfig, fullHomeConfig, missionsConfig } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
+  const { isTournamentsDataAvailable } = store.TrophyCabinetStore
 
   const subscriptions = useRef<(FunctionType | null)[]>([])
   const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
@@ -107,6 +110,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       store.PokerShuffledStore.fetchAvatarData()
       store.PokerShuffledStore.validateSavedFramesImages()
       store.PokerShuffledStore.checkAndClearShuffledAvatars()
+    }
+    if (store.TrophyCabinetStore?.shouldShowVideoPopUp){
+      store.TrophyCabinetStore?.setIsTrophyVideoVisible(true)
     }
   }
 
@@ -195,7 +201,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
       store.PokerShuffledStore.shouldShowShuffledBadgeExpiredModal()
     }
-  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId])
+    if (!isTournamentsDataAvailable && store.AppStateStore.fsUserData) {
+      store.TrophyCabinetStore.setLastAddedSession()
+    }
+  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId, store.AppStateStore?.fsUserData])
 
   useEffect(() => {
     if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname) {
@@ -221,6 +230,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async (): Promise<void> => {
       try {
+        // pre-load remote images
+        preloadRemoteImages(APP_LAUNCH_PRELOAD_REMOTE_IMAGES)
         appTrackingTransparency()
         subscriptions.current.push(store.AppStateStore.fetchUserFireStoreData())
         subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())

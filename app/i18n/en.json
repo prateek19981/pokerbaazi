@@ -1430,7 +1430,7 @@
     "skillScoreLabelBiggestScoreHeader": "Biggest Score",
     "skillScoreLabelBiggestScoreMessage": "Your highest win from a single tournament in this calendar year.",
     "skillScoreSelfShareFront": "Check out my PokerBaazi Career stats. Think yours is better than me? Find out and let me know  - __LINK__",
-    "skillScoreSelfShareBack": "Check out my POY Points. Think yours is better than me? Find out and let me know  - __LINK__", 
+    "skillScoreSelfShareBack": "Check out my POY Points. Think yours is better than me? Find out and let me know  - __LINK__",
     "skillScoreOpponentShareFront": "My PokerBaazi Career vs __OPPONENT_USERNAME__'s PokerBaazi Career. Check out your career stats - __LINK__",
     "skillScoreOpponentShareBack": "My POY Points vs __OPPONENT_USERNAME__'s POY Points. Check out your POY Points  - __LINK__",
     "branchShareSkillScoreFeature": "skillscore",
@@ -1554,5 +1554,10 @@
     "branchShareGenericChannel": "social-media",
     "branchShareCampaign": "app_npc_winner_share",
     "branchShareDesktopUrl": "https://www.pokerbaazi.com/promotions"
+  },
+  "trophyAndCabinet": {
+    "enterNowButton": "Enter Now",
+    "setUp" :"SETUP",
+    "yourCabinet": "YOUR CABINET"
   }
 }

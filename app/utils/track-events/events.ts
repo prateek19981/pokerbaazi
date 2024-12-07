@@ -651,6 +651,19 @@ export const TRACK_EVENTS = {
   POY_NUDGE_CLICKED: 'poy_nudge_clicked',
   POY_PAGE_CLICKED: 'poy_page_clicked',
 
+  // trophy and cabinet
+  TROPHY_CABINET_SHARED: 'trophy_cabinet_shared',
+  TROPHY_VISIT_TOURNAMENT_LOBBY_CLICKED: 'trophies_visit_tournament_lobby_clicked',
+  TROPHIES_HOMEPAGE_NUDGE_APPEARED: 'trophies_homepage_nudge_appeared',
+  TROPHIES_HOMEPAGE_NUDGE_CLICKED: 'trophies_homepage_nudge_clicked',
+  TROPHIES_GO_TO_CABINET_BANNER_CLICKED: 'trophies_go_to_cabinet_banner_clicked',
+  TROPHY_PAGE_VISITED: 'trophy_page_visited',
+  TROPHY_CLICKED: 'trophy_clicked',
+  TROPHY_INTRO_VIDEO_VIEWED: 'trophy_intro_video_viewed',
+  TROPHY_INTRO_VIDEO_CANCEL: 'trophy_intro_video_cancel',
+  TROPHY_INTRO_VIDEO_ENTER_NOW: 'trophy_intro_video_enter_now',
+  TROPHY_INTRO_VIDEO_END: 'trophy_intro_video_end',
+
   // NPC Leaderboard
   NPC_QUESTION_MARK_CLICKED: 'npc_question_mark_clicked',
   NPC_TABS_CLICKED: 'npc_tabs_clicked',

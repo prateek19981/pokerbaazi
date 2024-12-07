@@ -44,7 +44,6 @@ export const PoyLeaderboardUpdationModal: React.FC = observer(() => {
   }
 
   const backgroundImage = getBackgroundImage()
-
   if (currentRouteName != 'Home') return
   return (
     <SwipeModal

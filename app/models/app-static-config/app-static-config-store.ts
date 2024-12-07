@@ -92,6 +92,7 @@ import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config.ts'
 import { personalisedTargetConfig } from './personalised-target-config'
 import { fraudConfig } from './static-fraud-config'
+import { trophyCabinetConfig } from './trophy-cabinet-config'
 import { npcConfig } from './npc-config.ts'
 import { aicConfig } from './aic-config.ts'
 
@@ -185,6 +186,7 @@ export const AppStaticConfigData = {
   shuffledConfig,
   npsUserConfig,
   fraudConfig,
+  trophyCabinetConfig,
   npcConfig,
   aicConfig
 }
@@ -420,6 +422,7 @@ export const AppStaticConfigModel = types
     shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
     fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
+    trophyCabinetConfig: types.frozen(AppStaticConfigData.trophyCabinetConfig),
     npcConfig: types.frozen(AppStaticConfigData.npcConfig),
     aicConfig: types.frozen(AppStaticConfigData.aicConfig)
   })

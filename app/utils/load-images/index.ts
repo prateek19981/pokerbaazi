@@ -1,4 +1,6 @@
 import { Device } from '@baazi-games/rn-utils-device'
+import { getImage, ImageType } from '@assets'
+import { CustomImagePreload } from '@components'
 
 const defaultImagePack = require('./images.pokerbaazi')
 
@@ -18,6 +20,26 @@ const getFinalImageBundle = (partnerImagePack?) => {
   }
 
   return finalImagePack
+}
+
+/**
+ * expects an object with different image types, and those having the array of keys of images to be pre-loaded
+ * @param imagesObject { [s: string]: ImageType[] }
+ */
+export const preloadRemoteImages = (imagesObject: { [s: string]: ImageType[] }): void => {
+  for (const [, value] of Object.entries(imagesObject)) {
+    if (Array.isArray(value)) {
+      const imagesToPreload = value
+        .map(v => {
+          const image = getImage(v)
+          return image && typeof image === 'object' ? image.uri : null
+        })
+        .filter(Boolean) as string[] // Filter out null or undefined values directly
+      if (imagesToPreload.length > 0) {
+        CustomImagePreload(imagesToPreload)
+      }
+    }
+  }
 }
 
 const getImages = () => {

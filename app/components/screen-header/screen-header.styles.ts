@@ -12,29 +12,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.headerColor,
     paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom:0
+    paddingBottom: 0
   } as ViewStyle,
 
   IosModalContainer: {
     paddingTop: 0,
-    height: 60,
+    height: 60
   } as ViewStyle,
 
   ContainerRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    height:'100%',
+    height: '100%'
   } as ViewStyle,
 
   CenterContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent:'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   LeftContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Triangle: {
@@ -44,12 +44,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.transparent,
-    borderTopColor: colors.palette.white,
+    borderTopColor: colors.palette.white
   } as TextStyle,
 
   IconBack: {
     height: 32,
-    width: 32,
+    width: 32
   } as ViewStyle,
 
   IconBackHitSlop: {
@@ -70,18 +70,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserAvatarComponentContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   UserNicknameText: {
     fontSize: 14,
     lineHeight: 14.4,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   HeaderTitleWidth: {
-    width: Device.screenWidth * 0.7,
+    width: Device.screenWidth * 0.7
   },
 
   UserNameContainer: {
@@ -96,14 +96,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignContent: 'center',
-    marginTop: 2,
+    marginTop: 2
   } as ViewStyle,
 
   OnlinePlayerCount: {
     fontSize: 11,
     lineHeight: 14,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   OnlineIcon: {
@@ -136,7 +136,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.redD74,
     width: 12,
     height: 12,
-    borderRadius: 6,
+    borderRadius: 6
   } as ViewStyle,
 
   HeaderIcon: {

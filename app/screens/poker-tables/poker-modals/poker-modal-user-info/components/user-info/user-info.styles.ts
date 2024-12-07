@@ -6,11 +6,12 @@ const BadgeMarginLeft = 6
 
 export const styles = StyleSheet.create({
   Container: {
-    marginHorizontal: 16,
-    marginVertical: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   UserAvatarInfoContainer: {
