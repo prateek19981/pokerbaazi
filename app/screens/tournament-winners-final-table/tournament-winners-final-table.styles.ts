@@ -4,12 +4,12 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   SceneContainer: {
-    flex:1,
+    flex: 1,
     maxHeight: Device.screenHeight
   } as ImageStyle,
 
   Container: {
-    flexGrow:1,
+    flexGrow: 1,
     marginHorizontal: 16
   } as ViewStyle,
 
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     marginTop: 23,
     marginHorizontal: 16,
     paddingHorizontal: 16,
-    borderColor: colors.palette.white,
+    borderColor: colors.palette.white
   } as ViewStyle,
 
   Arrow: {

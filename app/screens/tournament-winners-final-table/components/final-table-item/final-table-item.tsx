@@ -4,7 +4,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { CustomFastText, CustomImage, CustomPressable, CustomView, Icon, IconAvatar } from '@components'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import React from 'react'
+import React, {JSX} from 'react'
 import { styles } from './final-table-item.styles'
 import { images } from '@utils'
 import { getAvatarIcon, SVGS } from '@assets'
@@ -21,7 +21,7 @@ export interface FinalTableItemProps {
   avatarExternalImage: string
 }
 
-const renderTournamentRankBadge = (rank: number) => {
+const renderTournamentRankBadge = (rank: number): JSX.Element | null => {
   if (rank > 3 || rank < 1) return null
   return (
     <CustomView style={styles.RankBadge}>
@@ -30,11 +30,11 @@ const renderTournamentRankBadge = (rank: number) => {
   )
 }
 
-export const FinalTableItem = (props: FinalTableItemProps) => {
+export const FinalTableItem = (props: FinalTableItemProps): JSX.Element => {
   const { fullName, dealDone, image, amount, rank, username, userId, avatarExternalImage } = props
   const navigation = useNavigation()
 
-  const onPressTableItem = () => {
+  const onPressTableItem = (): void => {
     navigation.navigate('DrawerMyCareer', { activeTab: 3, userId: userId, userName: fullName, from: 'TournamentWinnersFinalTable' })
   }
 
