@@ -1,31 +1,31 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   Image: {
     height: 170,
-    width: '100%',
+    width: '100%'
   } as ImageStyle,
 
   IconContainer: {
-    padding: 20,
+    padding: 20
   } as ViewStyle,
 
   ItemContainer: {
     alignItems: 'center',
-    paddingVertical: 15,
+    paddingVertical: 15
   } as ViewStyle,
 
   Title: {
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
-    marginVertical: 10,
+    marginVertical: 10
   } as TextStyle,
 
   Description: {
@@ -36,6 +36,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 30,
     marginTop: 10,
     opacity: 0.6
-  } as TextStyle,
-
-})
+  } as TextStyle
+}))
