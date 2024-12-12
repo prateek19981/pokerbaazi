@@ -162,7 +162,7 @@ export const PokerTableTutorialAnimations = observer(
     const hideHandPointer = (params) => {
       const { userActionPerformed = true } = params || {}
       setPointerLottieStyle(styles.PointerLottieContainer)
-      store.PokerTables.activeTable?.c?.userActionPerformed(currentlyActiveListenerTutorial)
+      store.PokerTables.activeTable?.c?.userActionPerformed?.(currentlyActiveListenerTutorial)
       if (userActionPerformed) {
         handleOnPressHandPointer(currentlyActiveListenerTutorial)
       }

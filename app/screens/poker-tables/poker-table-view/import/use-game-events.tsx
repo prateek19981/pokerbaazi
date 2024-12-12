@@ -1772,7 +1772,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-get-latest-vpip') {
         if (params.seats?.length) {
           const statsUsers: StatsUsersInterface[] = params.seats.map((user: { userId: number; seatId: number }) => ({
-            userId: user.userId, seatId: user.seatId
+            userId: user?.userId, seatId: user?.seatId
           }))
           table.getGamePlayerStats(statsUsers)
         }
