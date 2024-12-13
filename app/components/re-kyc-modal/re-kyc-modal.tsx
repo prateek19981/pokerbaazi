@@ -76,10 +76,8 @@ export const ReKycModal: React.FC = observer(() => {
           {'Update your KYC to ensure unrestricted withdrawals and no limits on deposits.'}
         </CustomText>
         <CustomView style={styles.PointsContainer}>
-          <CustomText style={styles.SubHeading}>{'Why Update Your KYC?'}</CustomText>
-          <CustomText style={styles.Info}>
-            {`As per regulations, your KYC needs to be updated every ${kycConfig.reKycTimePeriodInYears} years to maintain account security and compliance.`}
-          </CustomText>
+          <CustomText style={styles.SubHeading}>{kycConfig.reKycModalTitle}</CustomText>
+          <CustomText style={styles.Info}>{kycConfig.reKycModalDescription}</CustomText>
         </CustomView>
         <CustomButton title={'Update KYC'} containerStyle={styles.ButtonContainer} titleStyle={styles.ButtonText} onPress={onUpdate} />
       </CustomView>

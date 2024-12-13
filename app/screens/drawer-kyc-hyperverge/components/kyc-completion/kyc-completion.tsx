@@ -240,10 +240,8 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
           </CustomView>
 
           <CustomView style={styles.BottomContainer}>
-            <CustomText style={styles.SubHeader}>{'Why Update Your KYC?'}</CustomText>
-            <CustomText style={styles.SubInfo}>
-              {`As per regulations, your KYC needs to be updated every ${kycConfig.reKycTimePeriodInYears} years to maintain account security and compliance.`}
-            </CustomText>
+            <CustomText style={styles.SubHeader}>{kycConfig.reKycModalTitle}</CustomText>
+            <CustomText style={styles.SubInfo}>{kycConfig.reKycModalDescription}</CustomText>
           </CustomView>
         </CustomView>
       )}
