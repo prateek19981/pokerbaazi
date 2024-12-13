@@ -386,27 +386,23 @@ const userActions = (self) => ({
         self.env.lobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
         self.env.lobbyConnectorOFC.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
 
-        if (self.env.ngeMainLobbyConnector) {
-          self.env.ngeMainLobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
-        }
+        const ngeMainLobbyConnector = yield self.rootStore.AuthStore.joinMainLobby()
+        ngeMainLobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        ngeMainLobbyConnector?.setTableSettings(
+          settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          requiredBuyInPreferences,
+          self.rootStore.AuthStore.userId,
+          avatarId,
+          activeAvatar,
+          avatarExternalImage
+        ) // Need to send table setting request to set avatar at zoom server
 
         self.isUpdatingProfileDetails = false
 
         trackEventCleverTap(TRACK_EVENTS.AVATAR_CHANGED, self.rootStore.AuthStore, { avatarId: payload.avatar_img })
 
         self.rootStore.PokerTables.setUserAvatar(avatarId, activeAvatar, avatarExternalImage) // Updating avatar across all open tables
-
-        if (self.env.ngeMainLobbyConnector) {
-          self.env.ngeMainLobbyConnector?.setTableSettings(
-            settings[SETTINGS_OPTIONS.muckHand].isSelected,
-            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-            requiredBuyInPreferences,
-            self.rootStore.AuthStore.userId,
-            avatarId,
-            activeAvatar,
-            avatarExternalImage
-          ) // Need to send table setting request to set avatar at zoom server
-        }
 
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
