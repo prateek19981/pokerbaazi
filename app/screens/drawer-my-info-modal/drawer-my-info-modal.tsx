@@ -27,6 +27,7 @@ import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 're
 import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
 import { DrawerUpdateUserAvatarProps, AvatarImageBackgroundProps, FooterProps, ConnectFacebookProps } from './drawer-my-info-modal.props'
+import { SVGS } from '@assets'
 
 /**
  * Change avatar button
@@ -190,7 +191,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
         {!!isShuffledAvatar &&
           <CustomView style={styles.ShuffledContainer}>
             <CustomShimmerPlaceholder shimmerType={ShimmerType.SHIMMER} style={styles.ShimmerStyle} shimmerColors={SHIMMER_COLORS} />
-            <Icon name = {'shine'} size={12} />
+            <SVGS.Shine height={12} width={12} style={styles.ShineBlack} />
             <CustomText style={styles.ShuffledText}>{translate('shuffled.shuffled')}</CustomText>
           </CustomView>}
       </CustomTouchableOpacity>
@@ -345,7 +346,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
       {!!shuffledAvatars?.length && (
         <>
           <View style={styles.LimitedEditionView}>
-            <Icon name="shine" size={12} color={colors.palette.yellow72} />
+            <SVGS.Shine style={styles.ShineGold} height={12} width={12} />
             <Text style={styles.LimitedEditionText}>{translate('shuffled.limitedEditionAvatar')}</Text>
             <Text style={styles.ExpiryDateText}>{translate('shuffled.expiresOn')}</Text>
             <Text style={styles.ExpiryDateText}>{badgeExpiryDate}</Text>

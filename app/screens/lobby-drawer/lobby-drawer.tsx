@@ -30,6 +30,7 @@ import SettingsIcon from './assets/settings-icon.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import { SVGS } from '@assets'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -207,7 +208,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               style={styles.Button}
               onPress={onShuffledPress}
             >
-              <Icon name={'shuffled'} size={20} style={styles.MenuIconColor} />
+              <SVGS.ShuffledIcon height={20} width={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Shuffled 2024</CustomText>
             </CustomTouchableOpacity>
           )}

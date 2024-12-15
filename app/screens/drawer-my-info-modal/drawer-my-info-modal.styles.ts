@@ -51,6 +51,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       bottom: 0,
       zIndex: 10
     },
+    ShineBlack: {
+      color: colors.palette.black212
+    },
+    ShineGold: {
+      color: colors.palette.yellow72
+    },
     ShimmerStyle: {
       position: 'absolute',
       height: 18,

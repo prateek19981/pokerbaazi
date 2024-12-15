@@ -10,6 +10,7 @@ import { LONGEST_ANIMATION_DURATION } from '@baazi-games/pb-shuffled/src/shuffle
 import { CustomLinearGradient } from '../custom-linear-gradient'
 import {Audio} from 'expo-av'
 import { ExpoAudioPlayer } from '@utils'
+import { SVGS } from '@assets'
 interface PokerShuffledOverlayProps {
   onSharePress: (isSharingForWeb: boolean) => void
   onClosePress: () => void
@@ -141,7 +142,7 @@ export const PokerShuffledOverlay = React.memo(forwardRef<PokerShuffledOverlayRe
       <CustomView style={styles.HeaderContainer}>
         {/* pokerbaazi logo goes here.*/}
         <CustomView style={styles.Logo} >
-          <Icon name='pb-logo-round' color={colors.palette.white} size={32}/>
+          <SVGS.PBLogoRound height={32} width={32}/>
         </CustomView>
         <CustomView style={isButtonVisible ? styles.HeaderRightContainer : styles.HeaderRightHiddenContainer}>
           <CustomTouchableOpacity hitSlop={hitSlop} style={styles.HeaderButton} onPress={onToggleAudioPress}>

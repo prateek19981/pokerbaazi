@@ -190,6 +190,9 @@ import PlayerCareerRank3 from './player-career-rank-3.svg'
 import FilterSearchIcon from './lobby-filter-search-icon.svg'
 import BookmarkIcon from './bookmark-icon.svg'
 import AddBookmarkIcon from './add-bookmark-icon.svg'
+import PBLogoRound from './pb-logo-round.svg'
+import Shine from './shine.svg'
+import ShuffledIcon from './shuffled.svg'
 
 export const SVGS = {
   AMEX,
@@ -373,5 +376,8 @@ export const SVGS = {
   PlayerCareerRank1,
   PlayerCareerRank2,
   PlayerCareerRank3,
-  FilterSearchIcon
+  FilterSearchIcon,
+  PBLogoRound,
+  ShuffledIcon,
+  Shine
 }
