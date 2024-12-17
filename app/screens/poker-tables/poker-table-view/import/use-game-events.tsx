@@ -1674,7 +1674,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'chips-offload-eligibility-message-show') {
         if (!params.difference) return
         store.ToasterStore.showNotification({
-          description: `You are ${Math.ceil(params.difference / (gameState.gameBigBlind ?? 1))}BB away from offloading chips to your wallet`,
+          description: `You are ${Math.ceil(params.difference / (gameState.gameBigBlind ?? 1))}BB away from unlocking chip offloading. Secure your winnings without leaving the table.`,
           imageUrl: getImage('chips_offload_icon').uri,
           imageStyle: { height: 24, width: 24 },
           data: '',
