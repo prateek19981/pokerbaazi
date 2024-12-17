@@ -86,6 +86,7 @@ import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
 import { tableInfoModalConfig } from './table-info-modal-config'
 import { shuffledConfig } from './static-shuffled-config'
+import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -167,6 +168,7 @@ export const AppStaticConfigData = {
   userSegmentConfig,
   tournamentWinnersConfig,
   goatTournamentWinnersConfig,
+  wptTournamentWinnersConfig,
   pubSubEventsConfig,
   statesConfig,
   tableInfoModalConfig,
@@ -394,6 +396,7 @@ export const AppStaticConfigModel = types
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
+    wptTournamentWinnersConfig: types.frozen(AppStaticConfigData.wptTournamentWinnersConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),

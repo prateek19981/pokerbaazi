@@ -1228,5 +1228,12 @@ export const images = {
   'image_goat_rank_six': getSource(require('../../screens/goat-winners/assets/goat-rank-six.webp')),
   'image_goat_rank_seven': getSource(require('../../screens/goat-winners/assets/goat-rank-seven.webp')),
   'image_goat_rank_eight': getSource(require('../../screens/goat-winners/assets/goat-rank-eight.webp')),
-  'image_goat_rank_summary': getSource(require('../../screens/goat-winners/assets/goat-summary.webp'))
+  'image_goat_rank_summary': getSource(require('../../screens/goat-winners/assets/goat-summary.webp')),
+
+  //WPT Winners
+  'image_wpt_winner_top': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/wpt/winnertop.webp`),
+  'image_wpt_winner_bottom': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/wpt/winnerbottom.webp`),
+  'image_wpt_card_bg': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/wpt/cardbg.webp`),
+  'image_wpt_final_events_bg': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/wpt/FinalEventsbg.webp`),
+  'image_wpt_cash_icon': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/wpt/cash.webp`)
 }

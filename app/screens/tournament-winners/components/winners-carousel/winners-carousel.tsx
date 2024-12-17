@@ -193,7 +193,7 @@ const CarouselCard = ({
           subject: 'IPM 2024',
           url: imageUri,
           type: 'image/jpeg',
-          failOnCancel: true
+          failOnCancel: false
         }
 
         const message = shareMessage

@@ -189,7 +189,7 @@ export * from './cash-game-list-leaderboard-item'
 
 export * from './ipm-winner-popup-modal'
 
-// IPM Winner component
+// Goat Winner component
 export * from './goat-winner-popup-modal'
 
 export * from './shimmer'
@@ -206,3 +206,6 @@ export * from './poker-shuffled-ingress-modal'
 export * from './change-avatar-toast'
 export * from './poker-shuffled-avatar-added-modal'
 export * from './poker-shuffled-avatar-removed-modal'
+
+//WPT Winner component
+export * from './wpt-winner-popup-modal'

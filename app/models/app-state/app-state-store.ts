@@ -72,6 +72,8 @@ type AppStatePropsType = ModelProperties & {
   winnerModalSeenCount: number
   goatWinnerModalSeenDate: string
   goatWinnerModalSeenCount: number
+  wptWinnerModalSeenDate: string
+  wptWinnerModalSeenCount: number
   reKycModalSeenDate: string
 
   // App configs
@@ -215,6 +217,8 @@ type AppStateActionsType = ModelActions & {
   setWinnerModalSeenDate: (value: string) => void
   setGoatWinnerModalSeenCount: (value: number) => void
   setGoatWinnerModalSeenDate: (value: string) => void
+  setWPTWinnerModalSeenCount: (value: number) => void
+  setWPTWinnerModalSeenDate: (value: string) => void
   clearLeaderboardWinnings: () => void
   setLinkingHandled: (value: boolean) => void
   clearAppStateData: () => void
@@ -638,6 +642,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.goatWinnerModalSeenDate = value
   },
 
+  setWPTWinnerModalSeenCount: (value: number): void => {
+    self.wptWinnerModalSeenCount = value
+  },
+
+  setWPTWinnerModalSeenDate: (value: string): void => {
+    self.wptWinnerModalSeenDate = value
+  },
+
   setLinkingHandled: (value: boolean): void => {
     self.linkingHandled = value
   },
@@ -684,6 +696,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.winnerModalSeenCount = 0
     self.goatWinnerModalSeenDate = ''
     self.goatWinnerModalSeenCount = 0
+    self.wptWinnerModalSeenDate = ''
+    self.wptWinnerModalSeenCount = 0
 
     self.fsUserData = null
     self.isGameAuthNetworkError = false
@@ -894,6 +908,8 @@ export const AppStateModel = types
     winnerModalSeenCount: 0,
     goatWinnerModalSeenDate: '',
     goatWinnerModalSeenCount: 0,
+    wptWinnerModalSeenDate: '',
+    wptWinnerModalSeenCount: 0,
     fsTournamentConfig: types.optional(types.frozen(), null),
     reKycModalSeenDate: '',
     festivitiesLastDisplayTime: 0

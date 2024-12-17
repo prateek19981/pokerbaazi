@@ -5,18 +5,24 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { flow, types } from 'mobx-state-tree'
 
 const tournamentWinnersActions = (self: any) => ({
-  fetchAllTournamentEvents: flow(function *() {
+  fetchAllTournamentEvents: flow(function *(tournamentType: string) {
     try {
-      const apiResp = yield Api.getTournamentAllEvents()
+      const payload = {
+        tournament_type: tournamentType
+      }
+      const apiResp = yield Api.getTournamentAllEvents(payload)
       return apiResp.msg
     } catch (error) {
       Logger.log(error)
     }
   }),
 
-  fetchTournamentMarqueeWinners: flow(function *() {
+  fetchTournamentMarqueeWinners: flow(function *(tournamentType: string) {
     try {
-      const apiResp = yield Api.getTournamentMarqueeWinners()
+      const payload = {
+        tournament_type: tournamentType
+      }
+      const apiResp = yield Api.getTournamentMarqueeWinners(payload)
       return apiResp.msg
     } catch (error) {
       Logger.log(error)
@@ -51,6 +57,10 @@ const tournamentWinnersActions = (self: any) => ({
 
   setGoatModalVisibility: (value: boolean) => {
     self.showGoatTournamentWinnersModal = value
+  },
+
+  setWPTModalVisibility: (value: boolean) => {
+    self.showWPTTournamentWinnersModal = value
   },
 
   shouldShowWinnerModal: () => {
@@ -93,6 +103,27 @@ const tournamentWinnersActions = (self: any) => ({
       return
     }
     self.showGoatTournamentWinnersModal = false
+  },
+
+  shouldShowWPTWinnerModal: () => {
+    /**
+     * This Function checks 3 things before setting modal visibility
+     * 1. The current date should be less than what is defined in the config
+     * 2. The current modal seen count should be less than what is defined in the config
+     */
+
+    // Check 1 and 2:
+    const { maxShowCount, maxShowDate } = StoreRef.store.AppStaticConfigStore.wptTournamentWinnersConfig.wptWinnerModalVisibilityConfig
+    if (
+      StoreRef.store.AppStateStore.wptWinnerModalSeenCount < maxShowCount &&
+      StoreRef.store.AppStateStore.wptWinnerModalSeenDate <= maxShowDate
+    ) {
+      StoreRef.store.AppStateStore.setWPTWinnerModalSeenCount(StoreRef.store.AppStateStore.wptWinnerModalSeenCount + 1)
+      StoreRef.store.AppStateStore.setWPTWinnerModalSeenDate(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD))
+      self.showWPTTournamentWinnersModal = true
+      return
+    }
+    self.showWPTTournamentWinnersModal = false
   }
 
 })
@@ -103,5 +134,6 @@ export const TournamentWinnersModel = types
   .actions(tournamentWinnersActions)
   .volatile(() => ({
     showTournamentWinnersModal: false,
-    showGoatTournamentWinnersModal: false
+    showGoatTournamentWinnersModal: false,
+    showWPTTournamentWinnersModal: true
   }))

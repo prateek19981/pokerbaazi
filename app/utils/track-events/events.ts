@@ -586,6 +586,15 @@ export const TRACK_EVENTS = {
   IPM_VIEW_ALL_EVENTS_CLICKED: 'ipm_view_all_events_clicked',
   IPM_ALL_EVENTS_TOURNAMENT_CLICKED: 'ipm_all_events_tournament_clicked',
 
+  // WPT Tournament Winners
+  WPT_BOTTOM_SHEET_CLICKED: 'wpt_winners_bottom_sheet_clicked',
+  WPT_WINNER_CARD_CLICKED: 'wpt_winner_card_clicked',
+  WPT_WINNER_CARD_SWIPED: 'wpt_winner_swipe',
+  WPT_VIEW_ALL_EVENTS_CLICKED: 'wpt_view_all_events_clicked',
+  WPT_ALL_EVENTS_TOURNAMENT_CLICKED: 'wpt_all_events_tournament_clicked',
+  WPT_FT_CLICKED: 'wpt_ft_clicked',
+  WPT_SHARE_CLICKED: 'wpt_share_clicked',
+
   // Birthday Task
   BIRTHDAY_NUDGE_EXPLORE_BUTTON_CLICKED: 'birthday_nudge_explore_button_clicked',
   BIRTHDAY_VIEW_EARNING_BUTTON_CLICKED: 'birthday_view_earning_button_clicked',

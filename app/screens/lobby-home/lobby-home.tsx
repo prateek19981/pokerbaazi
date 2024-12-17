@@ -174,6 +174,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         initPlotline(navigation, store)
         store.TournamentWinnersStore.shouldShowWinnerModal()
         store.TournamentWinnersStore.shouldShowGoatWinnerModal()
+        store.TournamentWinnersStore.shouldShowWPTWinnerModal()
       }
     })()
   }, [isBiometricVerified])

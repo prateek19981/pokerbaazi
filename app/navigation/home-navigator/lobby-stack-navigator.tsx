@@ -28,11 +28,11 @@ import {
   UsernameUpdateModal,
   VideoHome,
   ReferralRewardPopupModal,
-  GoatWinnerPopupModal,
   ReKycModal,
   PokerShuffledAvatarRemovedModal,
   PokerShuffledIngressModal,
-  PokerShuffledAvatarAddedModal
+  PokerShuffledAvatarAddedModal,
+  WPTWinnerPopupModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -204,14 +204,18 @@ const AppModals = observer(() => {
         ?
         <>
           {
-            shuffledModalsVisible
+            (shuffledModalsVisible || store.TournamentWinnersStore.showWPTTournamentWinnersModal ) && store.NavigationState.currentRouteName === 'Home'
               ? store.PokerShuffledStore.isShuffledVisible
                 ?  null
-                :  <>
-                  <PokerShuffledAvatarRemovedModal/>
-                  <PokerShuffledAvatarAddedModal/>
-                  <PokerShuffledIngressModal/>
-                </>
+                : store.TournamentWinnersStore.showWPTTournamentWinnersModal
+                  ? (
+                    <WPTWinnerPopupModal />
+                  )
+                  : <>
+                    <PokerShuffledAvatarRemovedModal/>
+                    <PokerShuffledAvatarAddedModal/>
+                    <PokerShuffledIngressModal/>
+                  </>
               :
               <>
                 <ReferralRewardPopupModal />
@@ -466,7 +470,6 @@ export const LobbyStackNavigator = !Device.isFull
           {/*IPM Tournament Winners*/}
           <LobbyStack.Screen name="TournamentWinners" getComponent={() => getScreen('TournamentWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TournamentWinnersFinalTable" getComponent={() => getScreen('TournamentWinnersFinalTable')} options={styles.mainScreenConfig} />
-
           <LobbyStack.Screen name="TournamentWinnersAllEvents" getComponent={() => getScreen('TournamentWinnersAllEvents')} options={styles.mainScreenConfig} />
 
           <LobbyStack.Screen
@@ -483,6 +486,11 @@ export const LobbyStackNavigator = !Device.isFull
 
           {/* GOAT Tournament Winners*/}
           <LobbyStack.Screen name="GoatWinners" getComponent={() => getScreen('GoatWinners')} options={styles.mainScreenConfig} />
+
+          {/*WPT Tournament Winners*/}
+          <LobbyStack.Screen name="WPTWinners" getComponent={() => getScreen('WPTWinners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="WPTWinnersAllEvents" getComponent={() => getScreen('WPTWinnersAllEvents')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="WPTWinnersFinalTable" getComponent={() => getScreen('WPTWinnersFinalTable')} options={styles.mainScreenConfig} />
 
           {/** Storybook for non-release modes */}
           {StoryBook}

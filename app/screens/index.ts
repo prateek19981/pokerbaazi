@@ -198,6 +198,11 @@ export const AllScreens = [
   // GOAT Winners
   'GoatWinners',
 
+  // WPT Winners
+  'WPTWinners',
+  'WPTWinnersAllEvents',
+  'WPTWinnersFinalTable',
+
   // PokerSchool Screens
   'PokerSchoolChapter',
   'PokerSchoolCourses',
@@ -352,6 +357,16 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
     // GOAT Winners
     case 'GoatWinners':
       return require('./goat-winners/goat-winners').GoatWinners
+
+    //WPT Winners
+    case 'WPTWinners':
+      return require('./wpt-winners/wpt-winners').WPTWinners
+
+    case 'WPTWinnersAllEvents':
+      return require('./wpt-winners-all-events/wpt-winners-all-events').WPTWinnersAllEvents
+
+    case 'WPTWinnersFinalTable':
+      return require('./wpt-winners-final-table/wpt-winners-final-table').WPTWinnersFinalTable
 
     // PokerSchool Screens
     case 'PokerSchoolChapter':

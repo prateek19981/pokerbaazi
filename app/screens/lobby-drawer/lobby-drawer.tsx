@@ -225,6 +225,12 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>G.O.A.T. Winners</CustomText>
             </CustomTouchableOpacity>
           )}
+          {Device.isFull && store.AppStaticConfigStore?.wptTournamentWinnersConfig?.enabled && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('WPTWinners')}>
+              <Icon name={'icon-wpt'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>WPT India Online</CustomText>
+            </CustomTouchableOpacity>
+          )}
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-winners'}
