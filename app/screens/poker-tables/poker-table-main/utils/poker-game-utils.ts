@@ -137,9 +137,9 @@ export const PokerGameUtils = {
   },
 
   handleProfile: (): void => {
-    RootNavigation.navigate('HomeNavigator', {
-      screen: 'DrawerMyInfo',
-      params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+    RootNavigation.navigate('DrawerMyInfo', {
+      goBackRoute: 'PokerTableMain',
+      goBackRouteParams: { openTableIds: null }
     })
   },
 
