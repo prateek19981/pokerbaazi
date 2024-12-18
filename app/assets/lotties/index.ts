@@ -212,6 +212,9 @@ export const Lotties = {
   /** G.O.A.T */
   GoatBottomSheet: { uri: 'goat_winners_bottom_sheet.lottie' },
 
+  /** WPT */
+  WPTBottomSheet: {uri: 'wpt_bottom_sheet.lottie'},
+
   BirthdayConfetti: require('./json/birthday-confetti.json'),
 
   LoaderV2Blue: require('./json/loader-v2-blue.json'),
