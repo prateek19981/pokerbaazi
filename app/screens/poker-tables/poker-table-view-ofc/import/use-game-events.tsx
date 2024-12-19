@@ -249,6 +249,10 @@ export const useGameEvents = (
           table.setCoinType(params.coinType)
         }
         PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.OFC_TIP_GAME_TYPE, true)
+        // show festivities animations whenever table opens
+        if (store.AppStateStore?.showFestivities) {
+          modals.festivities.current?.show()
+        }
       }
 
       else if (event === OpenFaceEvents.Start) {
@@ -261,6 +265,10 @@ export const useGameEvents = (
               : OFCNotificationType.OFC_TIP_ENTER_FANTASY
             PokerGameUtils.showOFCNotification(store, table.id, notificationType, true)
           }
+        }
+        // show festivities animation when hand starts
+        if (store.AppStateStore?.showFestivities) {
+          modals.festivities.current?.show()
         }
       }
 

@@ -9,7 +9,8 @@ import { useStores } from '@models'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './rule-info-button-ofc.styles'
-import { PokerTableViewOFC } from 'app/models/poker-tables/poker-table-view-ofc'
+import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
+import { FestivalIcon } from '../../../poker-table-view/components/festival-icon'
 
 interface OFCRulesInfoButtonProps {
   sharedComponents: SharedComponentsRef
@@ -20,6 +21,8 @@ export const RulesInfoButtonOFC: React.FunctionComponent<OFCRulesInfoButtonProps
   const { sharedComponents, table } = props
 
   const store = useStores()
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
+  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId)
 
   const handleOpenOfcRules = useRef(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -30,6 +33,7 @@ export const RulesInfoButtonOFC: React.FunctionComponent<OFCRulesInfoButtonProps
 
   return (
     <CustomTouchableOpacity testID="game-table-info-button" style={styles.InfoIcon} onPress={handleOpenOfcRules}>
+      {displayFestivities && <FestivalIcon />}
       <Icon name={'info-icon-big'} size={22} color={colors.palette.white} />
     </CustomTouchableOpacity>
   )

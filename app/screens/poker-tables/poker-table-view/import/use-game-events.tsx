@@ -1,26 +1,26 @@
-import { useCallback, useEffect, useRef } from 'react'
 import { autorun } from 'mobx'
+import { useCallback, useEffect, useRef } from 'react'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
+import { config } from '@config'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, StatsUsersInterface, useStores } from '@models'
-import { config } from '@config'
 import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, IEvChopData, INGEGameConfig, Logger, RoundName } from '@services'
-import { translate } from '@translate'
 import { colors } from '@theme'
+import { translate } from '@translate'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { tableBackgrounds, tableDesks } from '../assets'
-import { PokerGameUtils } from '../../poker-table-main/utils'
-import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
-import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
-import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { getImage } from '@assets'
 import { CurrentTheme } from '../../../../models/poker-tables/poker-table-view-new'
+import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
+import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { PokerGameUtils } from '../../poker-table-main/utils'
+import { tableBackgrounds, tableDesks } from '../assets'
 
 const getPots = (pots: number[] = [], potsRIT = [], potsDoubleBoard = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
@@ -375,6 +375,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     blocks.bankChips?.current?.updatePotsAmounts(pots)
     const isDoubleBoard = params.ngeGameConfig?.isDoubleBoard || (params.ngeGameConfig?.isCurrentHandBombPot && params.ngeGameConfig?.bombpotInducesDoubleBoard)
     blocks.openCards?.current?.open(false, openCards, theme.frontCardType, theme.backCardType, isDoubleBoard)
+
+    // show festivities animations whenever table opens
+    if (store.AppStateStore?.showFestivities) {
+      modals.festivities.current?.show()
+    }
 
     if (params.dealSeatId > -1) {
       blocks.dealer?.current?.getByIndex()?.show(false, params.dealSeatId)
@@ -1459,20 +1464,24 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {
           const messageId = params.gameTableMessagesDetails?.id
-          if (messageId === 304) {
+          if (messageId === TOURNEY_MESSAGES.FINISHED) {
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoFinished')
-          } else if (messageId === 310) {
+          } else if (messageId === TOURNEY_MESSAGES.CANCELLED) {
             params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndGoCancelled')
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoCancelledDesc')
-          } else if (messageId === 312) {
+          } else if (messageId === TOURNEY_MESSAGES.RESCHEDULED) {
             params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndGoReschedule')
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndGoRescheduleDesc')
-          } else if (messageId === 313) {
+          } else if (messageId === TOURNEY_MESSAGES.TIMES_UP) {
             params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndTimesUp')
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
         }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
+        // show festivities animation when hand starts
+        if (store.AppStateStore?.showFestivities) {
+          modals.festivities.current?.show()
+        }
       } else if (event === 'table-tourney-message-hide') {
         modals.tourneyMessage?.current?.hide()
       } else if (event === 'table-tourney-message-hide-bubble') {

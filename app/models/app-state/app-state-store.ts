@@ -1,6 +1,5 @@
-import { ModelProperties, ModelActions, types } from 'mobx-state-tree'
+import { ModelActions, ModelProperties, types } from 'mobx-state-tree'
 
-import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import {
   CleverTap,
   ErrorHandler,
@@ -11,10 +10,11 @@ import {
   FirestoreUserDataTypeKeys,
   Logger
 } from '@services'
+import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
+import moment from 'moment'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
-import moment from 'moment'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -58,6 +58,7 @@ type AppStatePropsType = ModelProperties & {
   animatedHandHistoryIconShown: boolean
   lastSessionDate: string
   isHowItWorksCardSeen: boolean
+  festivitiesLastDisplayTime: number
   lastNotificationShownTimestamp: string
   notificationShowAttempts: number
   isBadBeatsUnlocked: boolean
@@ -124,6 +125,7 @@ type AppStateViewsType = {
   showOFCTipReFantasy: boolean
   showOFCTipGameType: boolean
   showOFCTipAutomaticPlacement: boolean
+  showFestivities: boolean
   leaderboardWinnings: ObjectType[]
   chipsOffloadInfoPopUpCount: number
   ofcTipAutomaticPlacementCount: number
@@ -278,6 +280,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       animate: true
     }
   },
+
   shouldShowRGModal(): boolean {
     return self.isAccountBlocked || self.isPokerBreakEnabled
   },
@@ -285,6 +288,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   isRgErrorCode(error: number): boolean {
     return error in errorMap
   },
+
   incrementNotificationShow: (): void => {
     self.notificationShowAttempts = self.notificationShowAttempts + 1
   },
@@ -380,6 +384,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     } catch (error) {
       Logger.error(`AppStateStore::setAoFBuyInCount - error: ${error}`, error)
     }
+  },
+
+  setFestivitiesLastDisplayTime: (value: number): void => {
+    self.festivitiesLastDisplayTime = value
   },
 
   setBombPotDoubleBoardInfoPopUpCount: (value: number): void => {
@@ -770,6 +778,19 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.user_lb_winnings_v2 || []
   },
 
+  get showFestivities(): boolean {
+    if (self.rootStore?.AppStaticConfigStore?.festivitiesConfig?.isEnabled) {
+      const timeNow = new Date().getTime()
+      const diff = timeNow - (self.festivitiesLastDisplayTime ?? 0)
+      const minutes = diff / 60000
+      if (minutes > self.rootStore?.AppStaticConfigStore?.festivitiesConfig?.intervalDurationInMins) {
+        self.setFestivitiesLastDisplayTime(timeNow)
+        return true
+      }
+    }
+    return false
+  },
+
   get bombPotDoubleBoardInfoPopUpCount(): number {
     return self.fsUserData?.bombPotDoubleBoardInfoPopUpCount ?? 0
   },
@@ -874,7 +895,8 @@ export const AppStateModel = types
     goatWinnerModalSeenDate: '',
     goatWinnerModalSeenCount: 0,
     fsTournamentConfig: types.optional(types.frozen(), null),
-    reKycModalSeenDate: ''
+    reKycModalSeenDate: '',
+    festivitiesLastDisplayTime: 0
   })
   .volatile(() => ({
     fsUserData: null,

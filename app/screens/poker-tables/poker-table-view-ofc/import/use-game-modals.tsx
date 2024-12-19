@@ -1,6 +1,6 @@
-import React, { useMemo, useRef } from 'react'
+import React, { RefObject, useMemo, useRef } from 'react'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
-import { PokerModalCommon, PokerModalCommonRef } from '../../poker-modals'
+import { PokerModalCommon, PokerModalCommonRef, PokerModalFestivities, PokerModalFestivitiesRef } from '../../poker-modals'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import {
   ModalBuyInOFC,
@@ -11,22 +11,28 @@ import {
   ModalStartFantasyOFC,
   ModalStartFantasyOFCRef
 } from '../modals'
+import { useStores } from '@models'
 
 export interface GameModals {
-  buyIn: React.MutableRefObject<ModalBuyInOFCRef>
-  joinWaitingList: React.MutableRefObject<ModalJoinWaitingListOFCRef>
-  startFantasy: React.MutableRefObject<ModalStartFantasyOFCRef>
-  commonMessage: React.MutableRefObject<PokerModalCommonRef>
-  info: React.MutableRefObject<ModalInfoOFCRef>
+  buyIn: RefObject<ModalBuyInOFCRef>
+  joinWaitingList: RefObject<ModalJoinWaitingListOFCRef>
+  startFantasy: RefObject<ModalStartFantasyOFCRef>
+  commonMessage: RefObject<PokerModalCommonRef>
+  info: RefObject<ModalInfoOFCRef>
+  festivities: RefObject<PokerModalFestivitiesRef>
 }
 
 export const useGameModals = function(table: PokerTableViewOFC, sharedComponents: SharedComponentsRef) {
+  const store = useStores()
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig ?? {}
+
   const modals: GameModals = {
     buyIn: useRef(null),
     joinWaitingList: useRef(null),
     startFantasy: useRef(null),
     commonMessage: useRef<PokerModalCommonRef>(null),
-    info: useRef(null)
+    info: useRef(null),
+    festivities: useRef<PokerModalFestivitiesRef>(null)
   }
 
   const cachedModals = useMemo(() => (
@@ -37,6 +43,7 @@ export const useGameModals = function(table: PokerTableViewOFC, sharedComponents
       <ModalStartFantasyOFC ref={modals.startFantasy} />
       <PokerModalCommon ref={modals.commonMessage} />
       <ModalInfoOFC ref={modals.info}/>
+      {areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId) && <PokerModalFestivities ref={modals.festivities} />}
     </>
   ), [])
 

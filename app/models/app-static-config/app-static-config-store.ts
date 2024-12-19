@@ -44,6 +44,7 @@ import { socialMediaConfig } from './social-media-config'
 import { specialSeriesConfig } from './special-series-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { splashThePotConfig } from './splash-the-pot-config'
+import { festivitiesConfig } from './festivities-config'
 import { statesConfig } from './states-config'
 import { apiErrorConfig } from './static-api-error-config'
 import { registerScreenConfig } from './static-auth-config'
@@ -161,6 +162,7 @@ export const AppStaticConfigData = {
   ofcRewardsConfig,
   raiseABugConfig,
   splashThePotConfig,
+  festivitiesConfig,
   rafConfig,
   userSegmentConfig,
   tournamentWinnersConfig,
@@ -388,6 +390,7 @@ export const AppStaticConfigModel = types
     ofcGameConfig: types.frozen(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen(AppStaticConfigData.ofcRewardsConfig),
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
+    festivitiesConfig: types.frozen(AppStaticConfigData.festivitiesConfig),
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),

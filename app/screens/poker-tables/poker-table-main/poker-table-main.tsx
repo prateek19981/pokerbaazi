@@ -25,6 +25,7 @@ import { TableStub, TableTabs } from './components'
 import { PokerGameUtils } from './utils'
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
+import { FestivalIcon } from '../poker-table-view/components/festival-icon'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -35,6 +36,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const isTutorial = store.PokerTables.isTutorialActive
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
+
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
+  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef<any>(null)
@@ -445,12 +449,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         ? (
           <>
             <CustomTouchableOpacity testID='game-table-menu-icon' style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+              {displayFestivities && <FestivalIcon />}
               <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
             </CustomTouchableOpacity>
 
             {store.PokerTables.openTables.length
               ? (
                 <CustomTouchableOpacity testID='game-table-stats-icon' style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+                  {displayFestivities && <FestivalIcon />}
                   <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
                 </CustomTouchableOpacity>
               )

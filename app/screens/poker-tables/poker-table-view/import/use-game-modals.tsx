@@ -41,7 +41,9 @@ import {
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
   PokerModalWinnerPopup,
-  PokerModalWinnerPopupRef
+  PokerModalWinnerPopupRef,
+  PokerModalFestivities,
+  PokerModalFestivitiesRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -78,6 +80,7 @@ export interface Modals {
   evChopAction: RefObject<PokerModalEVChopActionRef>
   winnerPopup: RefObject<PokerModalWinnerPopupRef>
   removeChips: RefObject<PokerModalRemoveChipsRef>
+  festivities: RefObject<PokerModalFestivitiesRef>
   gameMessage: RefObject<PokerModalGameMessageRef>
   tourneyMessage: RefObject<PokerModalTourneyMessageRef>
   findingOpponents: RefObject<PokerModalFindingOpponentsRef>
@@ -93,6 +96,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
   const { showDebugInfo } = store.DebuggerStore
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig ?? {}
 
   const modals: Modals = {
     playerAction: useRef<Blocks>(null),
@@ -118,6 +122,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     evChopAction: useRef<PokerModalEVChopActionRef>(null),
     winnerPopup: useRef<PokerModalWinnerPopupRef>(null),
     removeChips: useRef<PokerModalRemoveChipsRef>(null),
+    festivities: useRef<PokerModalFestivitiesRef>(null),
     gameMessage: useRef<PokerModalGameMessageRef>(null),
     tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
     findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
@@ -174,8 +179,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table?.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlocksGameMessage) && <PokerModalGameMessage ref={modals.gameMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot} />}
 
       {/** Buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
@@ -201,6 +206,9 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
 
       {/* Modal for offloading chips */}
       {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}
+
+      {/* Festivities' modal */}
+      {(Device.isRelease || gameTableComponentsConfig.modalFestivities) && areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId) && <PokerModalFestivities ref={modals.festivities} />}
     </>
   ), [])
 

@@ -9,6 +9,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 
 import { styles } from './table-hand-history-button.styles'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
+import { FestivalIcon } from '../festival-icon'
 
 interface TableHandHistoryButtonProps {
   sharedComponents: SharedComponentsRef
@@ -20,6 +21,9 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
   const { sharedComponents, table } = props
 
   const store = useStores()
+
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
+  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -47,6 +51,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
   } else {
     return (
       <CustomTouchableOpacity testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory}>
+        {displayFestivities && <FestivalIcon />}
         <Icon name={'table-hand-history'} size={22} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )

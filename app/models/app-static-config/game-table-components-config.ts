@@ -47,6 +47,7 @@ export const gameTableComponentsConfig = {
   modalRabbitTable: true,
   modalEvChopAction: true,
   modalRemoveChips: true,
+  modalFestivities: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,

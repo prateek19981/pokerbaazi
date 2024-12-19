@@ -11,6 +11,7 @@ import { CardType, getImage, Lotties } from '@assets'
 import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
 
 import { styles } from './table-tabs.styles'
+import { FestivalIcon } from '../../../poker-table-view/components/festival-icon'
 
 export enum SPLASH_TAB_TYPE {
   NONE = 0,
@@ -53,6 +54,9 @@ const getTableTabImage = (isActive: boolean, isOFC: boolean, isSplash: boolean):
 export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<TableTabsRef>) => {
   const { handleOpenTable, onJoinSimilarPress } = props
   const store = useStores()
+
+  const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
+  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
   const onTabPress = useRef((index: number) => {
     if (handleOpenTable && index < store.PokerTables.openTables.length) {
@@ -134,6 +138,7 @@ export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<Ta
               source={tabImageSource}
               contentFit={'contain'}
             >
+              {displayFestivities && <FestivalIcon isTab={true} />}
               {table.lobbyId === LOBBY_ID.OPEN_FACE
                 ? null
                 : (
@@ -201,6 +206,7 @@ export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<Ta
               source={getTableTabImage(false, false, false)}
               contentFit={'contain'}
             >
+              {displayFestivities && <FestivalIcon isTab={true} />}
               {store.PokerTables.isJoinSimilarInProgress
                 ? (
                   <ActivityIndicator size={'small'} />
