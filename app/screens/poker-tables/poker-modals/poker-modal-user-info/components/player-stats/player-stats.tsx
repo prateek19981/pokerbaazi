@@ -1,9 +1,9 @@
 import { CustomFastText, CustomTouchableOpacity, PulsatingDot } from '@components'
-import { DEFAULT_STATS_FILTER, TABLE_CAREER_FILTERS, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
+import { DEFAULT_STATS_FILTER, GameVariants, TABLE_CAREER_FILTERS, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
 import { useStores } from '@models'
 import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
 import { colors } from '@theme'
-import React, { FC, ForwardedRef, forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { FC, ForwardedRef, forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { BadBeatSummaryData, PlayerInfoData, StatsFilterInterface } from '../../poker-modal-user-info.props'
@@ -14,6 +14,8 @@ import { GameStatsProps } from '../game-stats/game-stats'
 import { OFPGameStatsProps } from '../ofp-game-stats/ofp-game-stats'
 
 import { styles } from './player-stats.styles'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 interface ITabItem {
   name: TABLE_PLAYER_STATS_TAB_ITEMS
@@ -71,7 +73,8 @@ export const PlayerStats = memo(
       isAllInFold = false,
       isTourney = false,
       isOFC = false,
-      isOpponent = true
+      isOpponent = true,
+      username
     } = playerInfoModalData
 
     const store = useStores()
@@ -237,6 +240,25 @@ export const PlayerStats = memo(
       selectedBBCFilter,
       selectedStatsFilter
     ])
+
+    useEffect(() => {
+      const table = store.PokerTables.activeTable
+      const gameState = table?.c?.gameState
+      trackEventCleverTap(TRACK_EVENTS.TABLE_AVATAR_CLICK, store.AuthStore, {
+        table_id: table?.id,
+        big_blind: gameState?.gameBigBlind,
+        player: isOpponent ? 'opponent' : 'self',
+        tab: selectedTab,
+        user_name: username,
+        min_buyin: gameState?.gameMinBuyIn,
+        active: gameState?.userSeats?.length,
+        max_players: table?.numberOfSeats,
+        list_type: PokerGameUtils.getGameNameFromGameState(gameState),
+        game_type: GameVariants[gameState?.gameId],
+        hand_id: gameState?.gameHandId,
+        points: gameState?.pointValue
+      })
+    }, [selectedTab])
 
     return (
       <View testID="game-table-player-info-player-stats" style={styles.PlayerStatsContainer}>

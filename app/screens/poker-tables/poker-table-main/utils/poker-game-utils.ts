@@ -436,7 +436,7 @@ export const PokerGameUtils = {
     if (!gameState) {
       return ''
     }
-    let gameName: string
+    let gameName: string = ''
     if (gameState.isAllInFold) {
       gameName = 'AllInfold'
     } else if (gameState.isZoomGame) {
@@ -451,8 +451,10 @@ export const PokerGameUtils = {
       gameName = 'SitAndGo'
     } else if (gameState.isTournament) {
       gameName = 'Tournament'
-    } else {
+    } else if (gameState.isPrivateTable){
       gameName = 'PrivateGame'
+    } else if (gameState.isOFC){
+      gameName = 'OpenFacePoker'
     }
 
     return gameName
