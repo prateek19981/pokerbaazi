@@ -35,9 +35,9 @@ export const PokerModalCloseTutorial = observer(forwardRef((_props: PokerModalCl
   const show = useRef(() => {
     const activeTable = store.PokerTables?.activeTable
     if (!activeTable?.pausedManually) {
-      activeTable?.handlePauseTutorialEvents(true)
+      activeTable?.handlePauseTutorialEvents?.(true)
     }
-    activeTable?.toggleTutorialPlay(false)
+    activeTable?.toggleTutorialPlay?.(false)
     activeTable?.setTutorialModalOpened(true)
     closeTutorialRef.current?.show()
   }).current
@@ -55,7 +55,7 @@ export const PokerModalCloseTutorial = observer(forwardRef((_props: PokerModalCl
       activeTable?.handlePauseTutorialEvents?.(false)
     }
     if (!activeTable?.pausedManually) {
-      activeTable?.toggleTutorialPlay(true)
+      activeTable?.toggleTutorialPlay?.(true)
     }
     stopVideo()
     store.setShowPendingAppModals()
@@ -72,7 +72,7 @@ export const PokerModalCloseTutorial = observer(forwardRef((_props: PokerModalCl
       tableToExit.setTableExiting(true)
       tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
       goBack(navigateToHome)
-      tableToExit.toggleTutorialPlay(false)
+      tableToExit.toggleTutorialPlay?.(false)
       await delay(10)
       store.PokerTables.exitTable(tableToExit, false)
     }

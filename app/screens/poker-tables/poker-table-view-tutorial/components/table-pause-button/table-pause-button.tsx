@@ -32,12 +32,12 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
   const handlePress = () => {
     if (playing) {
-      table?.handlePauseTutorialEvents(true)
+      table?.handlePauseTutorialEvents?.(true)
       table.setPausedManually(true)
     } else {
-      table?.handlePauseTutorialEvents(false)
+      table?.handlePauseTutorialEvents?.(false)
     }
-    table?.toggleTutorialPlay()
+    table?.toggleTutorialPlay?.()
   }
 
   const handlePressOut = () => {
@@ -49,12 +49,12 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
     const activeTable = store.PokerTables.activeTable
 
     if (isAppMinimized) {
-      table?.toggleTutorialPlay(false)
+      table?.toggleTutorialPlay?.(false)
     } else if (activeTable.initialized && !isAppMinimized && !activeTable?.tutorialModalOpened && !activeTable.pausedManually) {
       /** !isAppMinimized - to check if app is maximized again
        *  !tutorialModalOpened - to check if any other modal is opened or not (we have already paused the gameplay while opening that modal)
        *  pausedManually - this check is added to confirm if pause button is clicked by user or not       */
-      table?.toggleTutorialPlay(true)
+      table?.toggleTutorialPlay?.(true)
     }
   }, [isAppMinimized])
 

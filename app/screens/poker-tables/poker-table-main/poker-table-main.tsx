@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.AppStateStore.setTutorialCompleted(false)
       activeTable.setTableExiting(true)
       store.PokerTables.exitTable(activeTable, false)
-      activeTable.toggleTutorialPlay(false)
+      activeTable.toggleTutorialPlay?.(false)
     }
     store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.getUserJoinedRooms()
