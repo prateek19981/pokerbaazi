@@ -141,6 +141,7 @@ export const MyCareerModel = types
           }
         }
       } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getShotsPokerGameStats' })
         Logger.error(`MyCareerStore::getShotsPokerGameStats error: ${error}`, error)
       }
       return self.pokerUserStats as ShotsGameStatsUserData
@@ -252,6 +253,7 @@ export const MyCareerModel = types
             })
           }
         } catch (error) {
+          self.rootStore.onApiError({ error, defaultError: 'getCareerStats', sentryLogText: 'getShotsPokerGameStats' })
           Logger.error(`Error in getCareerStats error - ${error}`, error)
         }
       }
