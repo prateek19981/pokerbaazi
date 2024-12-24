@@ -192,7 +192,8 @@ const pokerShuffledActions = (self) => ({
         isIngressModalShownCountWithinLimit &&
         isSixHoursPassedAfterIngressModalLastShown &&
         isIngressSeenOnceButShuffledNotSeen &&
-        isCurrentDateBeforeBadgesExpiryDate
+        isCurrentDateBeforeBadgesExpiryDate &&
+        !(StoreRef.store.AppStateStore.wptWinnerModalSeenCount < StoreRef.store.AppStaticConfigStore.wptTournamentWinnersConfig.wptWinnerModalVisibilityConfig.maxShowCount)
 
     if (isShuffledIngressVisible) {
       self.toggleIngressModalVisible(true)
