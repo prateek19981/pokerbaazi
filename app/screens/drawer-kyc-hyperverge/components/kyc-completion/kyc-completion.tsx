@@ -205,9 +205,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
               <CustomText style={[styles.KycCompletionSubtitle, styles.KycCompletionInfoSubtitle]}>
                 {'Your PokerBaazi account is KYC verified.\nHere are your details:'}
               </CustomText>
-              <CustomText
-                style={styles.KycExpTime}
-              >{`Valid upto ${formatDate(kycExpiry, DATE_FORMAT.Do_MMM_YYYY)}`}</CustomText>
+              {kycExpiry ? <CustomText style={styles.KycExpTime}>{`Valid upto ${formatDate(kycExpiry, DATE_FORMAT.Do_MMM_YYYY)}`}</CustomText> : null}
             </>
           )}
       {reKycStatus && (
