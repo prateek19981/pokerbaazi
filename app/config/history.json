@@ -1,13 +1,13 @@
 [
   {
-    "time": "2024-12-23T09:30:07.392Z",
-    "version": "4.100.0+release.soft",
+    "time": "2024-12-26T10:07:47.905Z",
+    "version": "4.101.0+release.soft",
     "showUpdateNudge": false,
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.100.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.101.0.apk"
   },
   {
     "time": "2024-12-21T05:06:17.616Z",
@@ -21,7 +21,7 @@
   },
   {
     "time": "2024-12-16T05:36:47.527Z",
-    "version": "4.94.0+release.soft",
+    "version": "4.94.0+release.hard.force",
     "showUpdateNudge": false,
     "changes": [
       "Shuffled 2024 Out Now: Time to relive your top wins and favourite moments of the year 🤩",
@@ -34,27 +34,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.94.0.apk"
-  },
-  {
-    "time": "2024-10-14T16:45:40.528Z",
-    "version": "4.77.0+release.hard.force",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.77.0.apk"
-  },
-  {
-    "time": "2024-09-27T10:41:16.357Z",
-    "version": "4.73.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Checkout enhanced “Game History” section from left hand side menu of the app to review your sessions and hands played",
-      "In case you face issue while playing OFP, now you can report it from game table’s hand history section",
-      "Improvements & bug fixes🦗"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.73.0.apk"
   }
 ]
