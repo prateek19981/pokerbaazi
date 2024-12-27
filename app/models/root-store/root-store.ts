@@ -21,6 +21,7 @@ import { withEnvironment } from '../extensions'
 import { HomeCashGamesGroupsListModel, HomeCashGamesTablesListModel } from '../home-cash-games'
 import { HomeTourneyListModel, HomeTourneyDetailsModel } from '../home-tourney'
 import { HomeSitAndGoListModel } from '../home-sit-and-go'
+import { NPSModel } from '../nps'
 
 import { PokerTableMainModel } from '../poker-tables'
 import { HomePrivateGamesModel } from '../home-private-games'
@@ -165,7 +166,8 @@ const rootStoreProps = {
   SplashHandLeaderboardStore: types.optional(SplashHandLeaderboardModel, {}),
   TournamentWinnersStore: types.optional(TournamentWinnersModel, {}),
 
-  PokerShuffledStore: types.optional(PokerShuffledModel, {})
+  PokerShuffledStore: types.optional(PokerShuffledModel, {}),
+  NPSStore: types.optional(NPSModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

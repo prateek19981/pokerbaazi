@@ -13,14 +13,14 @@ import { styles } from './shorts-player.styles'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, Icon } from '@components'
 import { ShortsPlayerProps } from '../../poker-tv-shorts.props'
 import { REDIRECTION_TYPE, TRACK_EVENTS, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
-import { SNACKBAR_STATUS, YOUTUBE_SHORTS_FRAME_HEIGHT, shareTemplate, webViewConfig, POKER_TV_SERIES_NAVIGATION_TYPE } from '@constants'
+import { SNACKBAR_STATUS, YOUTUBE_SHORTS_FRAME_HEIGHT, shareTemplate, webViewConfig, POKER_TV_SERIES_NAVIGATION_TYPE, shareNpsTemplate } from '@constants'
 
 // NOTE: In this component, we are using state and ref both to handle play pause state as there are issues with the library frocessing the state variables.
 // We have added our own patch to expose webview js injections.
 
 export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
   (
-    { item, index, isCurrentlyVisible, mute, subSeriesName, totalItems, setMute, onError, subSeriesId, seriesName },
+    { item, index, isCurrentlyVisible, mute, subSeriesName, totalItems, setMute, onError, subSeriesId, seriesName, isFromNps },
     ref: ForwardedRef<FlatList>,
   ) => {
     const store = useStores()
@@ -88,7 +88,8 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
     }
 
     const handleCategoryRedirect = () => {
-      navigation.replace('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId })
+      isFromNps ? navigation.replace('NpsStoriesList', { subSeriesId }) : 
+        navigation.replace('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId })
     }
 
     const onPlayerReady = () => {
@@ -127,12 +128,13 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
     }
 
     const handleShareShorts = async () => {
+      const shareData = isFromNps ? shareNpsTemplate : shareTemplate
       playerRef?.current?.pauseVideo?.()
       setShouldPlay(false)
       await getBranchData()
       const shareOptions = {
-        title: shareTemplate.shareTitle,
-        message: shareTemplate.shareMessage.replace('__VIDEO_TITLE__', item?.title).replace('__LINK__', branchLinkRef.current),
+        title: shareData.shareTitle,
+        message: shareData.shareMessage.replace('__VIDEO_TITLE__', item?.title).replace('__LINK__', branchLinkRef.current),
         failOnCancel: false,
       }
       try {

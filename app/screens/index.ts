@@ -117,6 +117,7 @@ export * from './raf-with-referral'
 export * from './raf-without-referral'
 export * from './raf-referred-by'
 export * from './game-career/components/game-career-player-rank/game-career-player-rank'
+export * from './nps'
 
 export const AllScreens = [
   // App Launch Screens
@@ -218,7 +219,9 @@ export const AllScreens = [
   'PokerSchoolLearning',
   'PokerSchoolIntro',
   'PokerShuffledSavedFrames',
-  'PokerShuffled'
+  'PokerShuffled',
+  'NPS',
+  'NpsStoriesList'
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -400,6 +403,11 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
     case 'PokerShuffled':
       return require('./poker-shuffled/poker-shuffled').PokerShuffled
 
+    // NPS
+    case 'NPS':
+      return require('./nps/nps').NPS
+    case 'NpsStoriesList':
+      return require('./nps-stories-list/nps-stories-list').NpsStoriesList
   }
 }
 

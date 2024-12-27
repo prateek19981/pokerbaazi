@@ -9,6 +9,7 @@ export interface PokerTvShortsProps {
       subSeriesId: number
       subSeriesName: string
       seriesName: string
+      isFromNps?: boolean
     }
   }
 }
@@ -36,6 +37,7 @@ export interface ShortsPlayerProps {
   subSeriesId: number
   ref: Ref<FlatList>
   seriesName: string
+  isFromNps?: boolean
 }
 
 export interface NetworkErrorProps {}

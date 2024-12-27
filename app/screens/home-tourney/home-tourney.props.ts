@@ -11,6 +11,7 @@ export type HomeTourneyProps ={
       from?: string
       tab?: string
       lobbyType?: number
+      shouldGoBack?: boolean
     }
   }
   setRefreshing: FunctionType

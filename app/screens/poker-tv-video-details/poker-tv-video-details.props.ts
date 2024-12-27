@@ -10,6 +10,7 @@ export interface PokerTvVideoDetailsProps {
       video: Video
       sectionTitle: string
       selectedTabSection?: 'poker_tv' | 'section' // Note: only use this prop in case of deep link,
+      isFromNps?: boolean
     }
   }
 }

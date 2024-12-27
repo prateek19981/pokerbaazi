@@ -109,6 +109,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
 
   const store = useStores()
 
+  const { shouldGoBack = false } = props?.route?.params || {}
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
   const { isFailed, filteredList, plsList, nlpList, satelliteList, registeredTourneyList } = store.HomeTourneysListStore
   const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
@@ -200,7 +201,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
         history: []
       })
     )
-    navigation.navigate('LobbyNavigator')
+    shouldGoBack ? navigation.goBack() : navigation.navigate('LobbyNavigator')
   }).current
 
   const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {

@@ -193,6 +193,7 @@ import AddBookmarkIcon from './add-bookmark-icon.svg'
 import PBLogoRound from './pb-logo-round.svg'
 import Shine from './shine.svg'
 import ShuffledIcon from './shuffled.svg'
+import TransparentPlay from './transparent-play.svg'
 
 export const SVGS = {
   AMEX,
@@ -379,5 +380,6 @@ export const SVGS = {
   FilterSearchIcon,
   PBLogoRound,
   ShuffledIcon,
-  Shine
+  Shine,
+  TransparentPlay
 }

@@ -19,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   CrossContainer: {

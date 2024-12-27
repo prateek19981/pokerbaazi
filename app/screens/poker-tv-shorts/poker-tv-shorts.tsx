@@ -9,7 +9,7 @@ import { ShortsPlayer } from './components/shorts-player/shorts-player'
 import { NetworkError } from './components/network-error/network-error'
 
 export const PokerTvShorts: FC<PokerTvShortsProps> = ({ route: { params } }) => {
-  const { subSeriesId, subSeriesName, seriesName, shortsItem } = params
+  const { subSeriesId, subSeriesName, seriesName, shortsItem, isFromNps } = params
   const { PokerTvStore, isLobbyConnected } = useStores()
 
   const FlatlistRef = useRef<any>(null)
@@ -71,6 +71,7 @@ export const PokerTvShorts: FC<PokerTvShortsProps> = ({ route: { params } }) => 
           onError={handleError}
           ref={FlatlistRef}
           seriesName={seriesName}
+          isFromNps={isFromNps}
         />
       )
     },

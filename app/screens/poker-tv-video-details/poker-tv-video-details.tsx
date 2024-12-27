@@ -24,6 +24,7 @@ import {
   shareTemplate,
   POKER_TV_SERIES_CONTENT_TYPE,
   POKER_TV_SERIES_NAVIGATION_TYPE,
+  shareNpsTemplate
 } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -69,6 +70,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     sectionTitle = '',
     from = POKER_VIDEO_DETAILS_FROM_TYPE.series,
     selectedTabSection = '',
+    isFromNps = false
   } = props?.route?.params || {}
 
   const {
@@ -95,6 +97,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const [upcomingData, setUpcomingData] = useState(null)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
   const [unmountPlayer, setUnmountPlayer] = useState(false)
+
   const { appLanguage } = store.AppStateStore
   const {
     fetchSubSeriesData,
@@ -162,11 +165,12 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const onSharePress = async () => {
+    const shareData = isFromNps ? shareNpsTemplate : shareTemplate
     await getBranchData()
     const shareOptions = {
-      title: shareTemplate.shareTitle,
-      message: shareTemplate.shareMessage.replace('__VIDEO_TITLE__', title).replace('__LINK__', branchLinkRef.current),
-      failOnCancel: false,
+      title: shareData.shareTitle,
+      message: shareData.shareMessage.replace('__VIDEO_TITLE__', title).replace('__LINK__', branchLinkRef.current),
+      failOnCancel: false
     }
     try {
       setIsShareModalOpen(true)
@@ -259,6 +263,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
           sectionId: sectionIdToUse,
           sectionTitle: sectionTitleToUse,
           subSeriesId: subSeriesIdToUse,
+          isFromNps: isFromNps,
         }
         navigation.navigate('PokerTvVideoDetails', params)
       } else {
@@ -275,20 +280,16 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
   }
 
-  useFocusEffect(
-    useCallback(() => {
-      isRedirectedFromSeries && getVideoListingData()
-    }, [subSeriesIdToUse, appLanguage]),
-  )
+  useEffect(() => {
+    isRedirectedFromSeries && getVideoListingData()
+  }, [subSeriesIdToUse, appLanguage])
 
   useEffect(() => {
     isRedirectedFromSeries && updateUpcomingData()
   }, [id, videoListingData])
 
-  useEffect(() => {
-    return () => {
-      isRedirectedFromSeries && postUserActivity(id)
-    }
+  useEffect(() => () => {
+    isRedirectedFromSeries && postUserActivity(id)
   }, [])
 
   // this effect is needed to setSelected tabs for deeplink case. or mixed data will get populated in continue watching section.
@@ -436,6 +437,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
               sectionTitle={sectionTitleToUse}
               tab={''}
               navigateTo={POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES}
+              isFromNps={isFromNps}
             />
           ) : (
             <></>

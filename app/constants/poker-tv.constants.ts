@@ -79,4 +79,9 @@ export const shareTemplate: { shareMessage: string; shareTitle: string } = {
   shareTitle: translate(`pokerTv.pokerTvMain`),
 }
 
+export const shareNpsTemplate: { shareMessage: string; shareTitle: string } = {
+  shareMessage: `Caught "__VIDEO_TITLE__" on the National Poker Series India 2025 yet? Don't fold. Watch Now: __LINK__`,
+  shareTitle: translate(`pokerTv.pokerTvMain`),
+}
+
 export const UpcomingContainerColor = [colors.palette.orangeA00, colors.palette.orangeA00, colors.palette.orange492]

@@ -30,6 +30,7 @@ interface GenericListProps {
   sectionTitle: string
   tab: string
   navigateTo?: POKER_TV_SERIES_NAVIGATION_TYPE
+  isFromNps?: boolean
 }
 
 const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTitle }) => {
@@ -81,7 +82,7 @@ const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTi
   )
 }
 
-const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab, onViewAllPress }) => {
+const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab, onViewAllPress, isFromNps }) => {
   const navigation = useNavigation()
   const store = useStores()
   const route = useRoute()
@@ -101,6 +102,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
             sectionId,
             sectionTitle,
             subSeriesId,
+            isFromNps
           }
           if (route.name === 'PokerTvVideoDetails') {
             navigation?.replace('PokerTvVideoDetails', params)
@@ -156,6 +158,7 @@ const GenericList = (props: GenericListProps) => {
     sectionTitle = '',
     tab = '',
     navigateTo,
+    isFromNps = false
   } = props
 
   const navigation = useNavigation()
@@ -174,7 +177,7 @@ const GenericList = (props: GenericListProps) => {
       series_name: sectionTitle,
       subseries_name: item.title,
     })
-    navigation.navigate('PokerTvVideosList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id })
+    navigation.navigate('PokerTvVideosList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id, isNps: isFromNps })
   }
 
   const handleNavigation = () => {
@@ -212,6 +215,7 @@ const GenericList = (props: GenericListProps) => {
           subSeriesId={item.id}
           sectionTitle={sectionTitle}
           onViewAllPress={handleNavigation}
+          isFromNps={isFromNps}
         />
       ) : (
         <ShortsList

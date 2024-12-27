@@ -10,7 +10,7 @@ import { withRootStore } from '../extensions'
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : 'free'
 
-const getActiveBanners = (banners: DeeplinkNavigationDataType[]): DeeplinkNavigationDataType[] => banners.filter((banner) => {
+export const getActiveBanners = (banners: DeeplinkNavigationDataType[]): DeeplinkNavigationDataType[] => banners.filter((banner) => {
 
   try {
     const bannerStartTime = banner.startTime
@@ -88,6 +88,14 @@ const appStaticActions = (self: any) => ({
         if (data.appAllGamesQuickFun) self.appAllGamesQuickFun = getActiveBanners(data.appAllGamesQuickFun)
         if (data.appAllGamesFree) self.appAllGamesFree = getActiveBanners(data.appAllGamesFree)
         if (data.npsNativeScreen) self.npsNativeScreen = getActiveBanners(data.npsNativeScreen)
+
+        if (data.npsHomeSectionConfig) self.npsHomeSectionConfig = getActiveBanners(data.npsHomeSectionConfig)
+        if (data.npsIntroBanner) self.npsIntroBanner = getActiveBanners(data.npsIntroBanner)
+        if (data.npsScheduleBanner) self.npsScheduleBanner = getActiveBanners(data.npsScheduleBanner)
+        if (data.npsRankBanner) self.npsRankBanner = getActiveBanners(data.npsRankBanner)
+        if (data.npsLeaderboard) self.npsLeaderboard = getActiveBanners(data.npsLeaderboard)
+        if (data.npsBannerSpace) self.npsBannerSpace = getActiveBanners(data.npsBannerSpace)
+        if (data.npsVideoBanner) self.npsVideoBanner = getActiveBanners(data.npsVideoBanner)
 
         const homeBanners: { [key: string]: DeeplinkNavigationDataType[] } = {}
 
@@ -236,7 +244,14 @@ export const AppConfigData = {
   appAllGamesPopular: [],
   appAllGamesQuickFun: [],
   appAllGamesFree: [],
-  pokerSchoolIntroConfigData: {}
+  pokerSchoolIntroConfigData: {},
+  npsHomeSectionConfig: {},
+  npsIntroBanner: [],
+  npsScheduleBanner: [],
+  npsRankBanner: [],
+  npsLeaderboard: [],
+  npsBannerSpace: [],
+  npsVideoBanner: []
 }
 
 export const AppConfigModel = types
@@ -270,7 +285,14 @@ export const AppConfigModel = types
     npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userConfigSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
-    userBannerSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY)
+    userBannerSegment: types.optional(types.string, DEFAULT_SEGMENT_KEY),
+    npsHomeSectionConfig: types.maybe(types.frozen()),
+    npsIntroBanner: types.maybe(types.frozen()),
+    npsScheduleBanner: types.maybe(types.frozen()),
+    npsRankBanner: types.maybe(types.frozen()),
+    npsLeaderboard: types.maybe(types.frozen()),
+    npsBannerSpace: types.maybe(types.frozen()),
+    npsVideoBanner: types.maybe(types.frozen())
   })
   .actions(appStaticActions)
   .extend(withRootStore)

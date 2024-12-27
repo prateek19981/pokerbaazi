@@ -111,6 +111,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 20
   },
 
+  NPSContainer: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  NPSSubtitle: {
+    color: colors.palette.black212,
+    fontSize: 5,
+    fontFamily: fonts.bold
+  } as TextStyle,
+
   MenuItemText: {
     marginLeft: 16,
     fontSize: 14,

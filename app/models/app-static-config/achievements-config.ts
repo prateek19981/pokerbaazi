@@ -12,6 +12,6 @@ export const achievementsConfig = [
   {
     image_name: 'image_poker_prizemoney',
     title: 'Crore Prize',
-    subtitle: 'Money given in 2023',
+    subtitle: 'Money given in 2024',
   },
 ]

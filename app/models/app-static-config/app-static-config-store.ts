@@ -89,6 +89,7 @@ import { tableInfoModalConfig } from './table-info-modal-config'
 import { shuffledConfig } from './static-shuffled-config'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
+import { npsUserConfig } from './nps-user-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -176,7 +177,8 @@ export const AppStaticConfigData = {
   pubSubEventsConfig,
   statesConfig,
   tableInfoModalConfig,
-  shuffledConfig
+  shuffledConfig,
+  npsUserConfig
 }
 
 export enum AppTheme {
@@ -406,7 +408,8 @@ export const AppStaticConfigModel = types
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
-    shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig)
+    shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
+    npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

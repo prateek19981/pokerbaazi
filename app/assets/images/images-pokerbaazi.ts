@@ -518,7 +518,11 @@ export const AllImages = [
   'image_share_full',
   'image_more_frames',
   'image_shuffled_ingress',
-  'star_element'
+  'star_element',
+
+  // NPS
+  'image_nps_rank_bg',
+  'image_nps_terms_conditions'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1003,6 +1007,11 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'star_element':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/star-elements.webp`)
     case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
     case 'poy-image' : return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
+
+    // NPS
+    case 'image_nps_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/rank.webp`)
+    case 'image_nps_terms_conditions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-terms-conditions.webp`)
+
     default: return null
   }
 }

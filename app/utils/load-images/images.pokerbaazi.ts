@@ -497,9 +497,9 @@ export const images = {
   'beg_user_bg': getSource(require('../../screens/loading-experience/assets/beg-user-bg.webp')),
   'pro_user_bg': getSource(require('../../screens/loading-experience/assets/pro-user-bg.webp')),
   'achievements_badge_bg': getSource(require('../../screens/loading-experience/assets/achievements-badge-bg.webp')),
-  'image_poker_excellence': getSource(require('../../screens/loading-experience/assets/poker-excellence.webp')),
-  'image_poker_usercount': getSource(require('../../screens/loading-experience/assets/poker-usercount.webp')),
-  'image_poker_prizemoney': getSource(require('../../screens/loading-experience/assets/poker-prizemoney.webp')),
+  'image_poker_excellence': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/achievements/poker-excellence.webp`),
+  'image_poker_usercount': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/achievements/poker-usercount.webp`),
+  'image_poker_prizemoney': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/achievements/poker-prizemoney.webp`),
 
   'close_icon': getSource(require('../../components/video-home/assets/close-icon.webp')),
   'full_screen_icon': getSource(require('../../components/video-home/assets/full-screen-icon.webp')),

@@ -492,6 +492,10 @@ export const LobbyStackNavigator = !Device.isFull
           {/* GOAT Tournament Winners*/}
           <LobbyStack.Screen name="GoatWinners" getComponent={() => getScreen('GoatWinners')} options={styles.mainScreenConfig} />
 
+          {/* NPS Tournament */}
+          <LobbyStack.Screen name="NpsStoriesList" getComponent={() => getScreen('NpsStoriesList')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="NpsHomeScreen" getComponent={() => getScreen('NPS')} options={styles.mainScreenConfig} />
+
           {/*WPT Tournament Winners*/}
           <LobbyStack.Screen name="WPTWinners" getComponent={() => getScreen('WPTWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="WPTWinnersAllEvents" getComponent={() => getScreen('WPTWinnersAllEvents')} options={styles.mainScreenConfig} />

@@ -376,6 +376,11 @@ export const TRACK_EVENTS = {
   NPS_SCHEDULE_BUTTON_CLICK: 'nps_schedule_button_click',
   NPS_LEADERBOARD_CLICK: 'nps_leaderboard_click',
   NPS_REG_NOW_CLICK: 'nps_reg_now_click',
+  NPS_SCREEN_TERMS_CONDITION_CLICKED: 'nps_screen_terms_condition_clicked',
+  NPS_SCREEN_BANNER_CLICKED: 'nps_screen_banner_clicked',
+  NPS_SCREEN_VIDEO_CLICKED: 'nps_screen_video_clcked',
+  NPS_SCREEN_STORIES_CLICKED: 'nps_screen_stories_clicked',
+  NPS_PLAYER_STORIES_VIDEO_CLICKED: 'nps_player_stories_video_clicked',
 
   // New Deposit Flow Events
   CASHIER_TAB_CLICK: 'cashier_tab_click',

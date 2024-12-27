@@ -67,6 +67,7 @@ type RedirectionParamsType = {
   browserRedirection?: string
   fullBrowser?: string
   headerColor?: string
+  headerFontSize?: number
   backgroundColor?: string
   browserHeaderName?: string
   showHeader?: '0' | '1' | boolean

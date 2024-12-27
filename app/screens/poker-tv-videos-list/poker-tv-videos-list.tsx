@@ -16,7 +16,7 @@ import { POKER_TV_SECTIONS, POKER_TV_SERIES_CONTENT_TYPE, POKER_TV_SERIES_NAVIGA
 import { PokerTvFilterRow } from '../poker-tv-series-details/components'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PokerTvEmptyListComponent } from '../poker-tv-home/components'
 
 export interface Video {
@@ -43,6 +43,7 @@ interface PokerTvSeriesInterface {
       seriesId?: number
       subSeriesId?: number
       navigationType?: POKER_TV_SERIES_NAVIGATION_TYPE
+      isNps?: boolean
     }
   }
   showHeader?: boolean
@@ -58,7 +59,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
   const [isRefreshing, setRefreshing] = useState(false)
   const { pokerTvSeriesVideosList } = store.PokerTvStore
   const [selectedSubSeries, setSelectedSubSeries] = useState<any>({})
-  const { getSeriesData, seriesId, subSeriesId, navigationType } = props.route.params
+  const { getSeriesData, seriesId, subSeriesId, navigationType, isNps } = props.route.params
 
   useFocusEffect(
     useCallback(() => {
@@ -97,7 +98,13 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
           sectionTitle: selectedSubSeries?.title,
           sectionId: pokerTvSeriesVideosList?.id,
           subSeriesId: selectedSubSeries?.id,
+          isFromNps: isNps
         }
+        isNps && trackEventCleverTap(TRACK_EVENTS.NPS_PLAYER_STORIES_VIDEO_CLICKED, store.AuthStore, {
+          video_name: item?.title,
+          video_category: selectedSubSeries?.title,
+          video_length: item?.videoDuration
+        })
         navigation.navigate('PokerTvVideoDetails', params)
       } else {
         store.ToasterStore.showSnackbar({
@@ -108,7 +115,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
     }
 
     return (
-      <CustomView style={styles.ItemContainer}>
+      <CustomView testID={isNps ? `Player_stories_video_${item?.id}` : undefined} style={styles.ItemContainer}>
         <VideoComponent
           showOverlay
           type="videos-vertical-list"

@@ -215,3 +215,5 @@ export * from './poy-leaderboard-update-tile'
 export * from './poy-leaderboard-drawer-tile'
 export * from './poy-leaderboard-home-tile'
 export * from './up-down-arrow'
+
+export * from './shimmer-loader'
