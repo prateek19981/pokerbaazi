@@ -3,8 +3,8 @@ import { View } from 'react-native'
 import { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { ContextMenuAction } from 'react-native-context-menu-view'
 
-import { AnimationType, CustomFastText, CustomPressable, Icon, SkillScore } from '@components'
-import { CAREER_STATS_KEYS, ESkillScorePlayerType, TABLE_CAREER_FILTERS } from '@constants'
+import { AnimationType, CustomFastText, CustomPressable, Icon } from '@components'
+import { CAREER_STATS_KEYS, TABLE_CAREER_FILTERS } from '@constants'
 import { UserCareerStatsData } from '@services'
 import { colors } from '@theme'
 
@@ -99,18 +99,9 @@ export const CareerStats = memo((props: CareerStatsProps) => {
           style={[styles.SkillScoreOuterContainer, animatedStyle]}
           onPress={onPressSkillCard}
         >
-          <SkillScore
-            containerStyle={styles.SkillScoreContainerStyle}
-            textContainerStyle={styles.SkillScoreTextContainer}
-            textStyle={styles.SkillScoreText}
-            skillScore={careerData.skillScore ?? -1}
-            playerType={ESkillScorePlayerType.GENERIC}
-            isLoading={false}
-            animateOnLoad={false}
-          />
           <View style={styles.SkillScoreContentContainer}>
             <View style={styles.SkillScoreLabelContainer}>
-              <CustomFastText style={styles.SkillScoreLabel}>{`Skill ${isOpponent ? 'Score' : 'Card'}`}</CustomFastText>
+              <CustomFastText style={styles.SkillScoreLabel}>{`POY ${isOpponent ? 'Points' : 'Card'}`}</CustomFastText>
               <Icon name="header-back" size={16} color={colors.palette.blueE3} style={styles.Arrow} />
             </View>
             {

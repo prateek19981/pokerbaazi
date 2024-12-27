@@ -37,13 +37,19 @@ import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
 
 const customProps = {
   title: 'Tournaments',
-  dropDownHeight: 220,
+  dropDownHeight: 260,
   dropDownWidth: 200
 }
 
 const FILTER_SHOW_HIDE_DURATION = 250
 
 const dropDownData = [
+  {
+    title: 'Player of the Year 2025',
+    IconName: 'trending-arrow',
+    navigateTo: 'PoyLeaderboard',
+    navigationParams: { uri: '' }
+  },
   {
     title: 'My Tickets',
     IconName: 'my-tickets',
@@ -310,8 +316,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
           {...props}
           renderScreen={(_props, tab) => (
             <>
-              {isFailed
-                ?
+              {isFailed ? (
                 <GenericErrorLottie
                   detail={translate('emptyStateMessages.noInternetAvailable')}
                   actionText={translate('emptyStateMessages.actionTextTryAgain')}
@@ -320,22 +325,22 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
                   isImage={true}
                   onPress={() => tourneyRef.current?.fetchTourneyList(false)}
                 />
-                : (
-                  <TourneyList
-                    onScrollListener={onScrollListener}
-                    tabFocused={isFocused}
-                    tourneyList={tab.list}
-                    onRefresh={onTourneyRefresh}
-                    isRefreshing={isRefreshing}
-                    isPlaceholderVisible={isLoading}
-                    listType={GAME_LIST_TYPE.TOURNAMENT}
-                    banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
-                    registeredTourneyList={registeredTourneyList}
-                    lobbyType={LOBBY_TYPE.TOURNEY}
-                    isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
-                    isNewListing={graphQLListingEnabled}
-                  />
-                )}
+              ) : (
+                <TourneyList
+                  onScrollListener={onScrollListener}
+                  tabFocused={isFocused}
+                  tourneyList={tab.list}
+                  onRefresh={onTourneyRefresh}
+                  isRefreshing={isRefreshing}
+                  isPlaceholderVisible={isLoading}
+                  listType={GAME_LIST_TYPE.TOURNAMENT}
+                  banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
+                  registeredTourneyList={registeredTourneyList}
+                  lobbyType={LOBBY_TYPE.TOURNEY}
+                  isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
+                  isNewListing={graphQLListingEnabled}
+                />
+              )}
             </>
           )}
         />

@@ -35,7 +35,7 @@ const HeaderRightComponent: FC = () => {
     trackEventCleverTap(TRACK_EVENTS.SKILL_SCORE_INFO_CLICKED, store?.AuthStore, { tool_tips: 'skill_board'  }, true, false)
     navigation.navigate('MSite', {
       title: 'What Is Skill Score?',
-      mSiteFileName: MSITE_PAGES.SKILL_SCORE_HTP
+      mSiteFileName: MSITE_PAGES.POY_POINTS_HTP
     })
   }).current
 

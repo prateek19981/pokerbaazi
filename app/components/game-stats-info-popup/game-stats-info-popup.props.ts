@@ -36,6 +36,7 @@ export enum StatKeysType {
   // SKILL SCORE LABELS
   SKILL_SCORE_ITM = 'SKILL_SCORE_ITM',
   SKILL_SCORE_ROI = 'SKILL_SCORE_ROI',
+  SKILL_SCORE_TOURNAMENT_PLAYED = 'SKILL_SCORE_TOURNAMENT_PLAYED',
   SKILL_SCORE_WINNINGS = 'SKILL_SCORE_WINNINGS',
   SKILL_SCORE_FT = 'SKILL_SCORE_FT',
   SKILL_SCORE_FIRST_RANK = 'SKILL_SCORE_FIRST_RANK',
@@ -167,6 +168,11 @@ export const SKILL_SCORE_LABEL_INFO_DATA: Array<IStatsItem> = [
     infoHeader: 'pokerShots.skillScoreLabelROIHeader',
     infoMessage: 'pokerShots.skillScoreLabelROIMessage',
     statKey: StatKeysType.SKILL_SCORE_ROI
+  },
+  {
+    infoHeader: 'pokerShots.skillScoreLabelTouranmentsPlayedHeader',
+    infoMessage: 'pokerShots.skillScoreLabelTouranmentsPlayedMessage',
+    statKey: StatKeysType.SKILL_SCORE_TOURNAMENT_PLAYED
   },
   {
     infoHeader: 'pokerShots.skillScoreLabelWinningsHeader',

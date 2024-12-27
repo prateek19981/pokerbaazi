@@ -82,7 +82,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (appInstanceId && store.UserStore.personalInformation?.appInstanceId !== appInstanceId) {
       await store.UserStore.updateAppInstanceId({ app_instance_id: appInstanceId })
     }
-
+    await store.PoyLeaderboardStore.fetchPoyUserData()
+    store.PoyLeaderboardStore.shouldShowPoyHomeModal()
     if (!store.ReferralStore.isModalSeenToday()) {
       await store.ReferralStore.fetchRefreeReferrerEarning()
     }

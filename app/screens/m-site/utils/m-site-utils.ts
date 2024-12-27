@@ -3,6 +3,7 @@ import { MSITE_PAGES } from '../m-site-pages'
 let ofpHtp = null
 let splashHtp = null
 let skillScoreMSite = null
+let poyPointsMSite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -28,6 +29,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (skillScoreMSite) {
         return skillScoreMSite
+      }
+      break
+    case MSITE_PAGES.POY_POINTS_HTP:
+      if (poyPointsMSite === null) {
+        poyPointsMSite = require('../resources/poy-points-m-site.json')
+      }
+      if (poyPointsMSite) {
+        return poyPointsMSite
       }
       break
     default:

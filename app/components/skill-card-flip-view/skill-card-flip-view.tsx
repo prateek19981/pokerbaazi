@@ -41,8 +41,9 @@ const statsDataTemplate = [
 ]
 
 const reverseStatsDataTemplate = [
-  { key: 'skillScoreITM', title: 'ITM', statKey: StatKeysType.SKILL_SCORE_ITM },
   { key: 'skillScoreROI', title: 'ROI', statKey: StatKeysType.SKILL_SCORE_ROI },
+  { key: 'skillScoreITM', title: 'ITM', statKey: StatKeysType.SKILL_SCORE_ITM },
+  { key: 'skillScoreTournamentPlayed', title: 'Tournaments Played', statKey: StatKeysType.SKILL_SCORE_TOURNAMENT_PLAYED },
   { key: 'skillScoreCashes', title: 'Winnings', statKey: StatKeysType.SKILL_SCORE_WINNINGS },
   { key: 'skillScoreFT', title: 'Final Tables', statKey: StatKeysType.SKILL_SCORE_FT },
   { key: 'skillScoreFirstRank', title: '1st Rank', statKey: StatKeysType.SKILL_SCORE_FIRST_RANK },
@@ -251,7 +252,7 @@ const StatsReverseItems: FC<IStatsItemsProps> = (props) => {
         </View>
       ))}
       <View style={styles.LastContainer}>
-        <CustomFastText style={styles.LastContainerText}>{'Scores are relative to other users, shown on a scale of 1000, based on the last 100 tournaments'}</CustomFastText>
+        <CustomFastText style={styles.LastContainerText}>{'Scores are relative to other users, shown on a scale of 1000, based on this year’s tournaments'}</CustomFastText>
       </View>
     </CustomReanimatedShadowedView>
   )

@@ -24,6 +24,7 @@ import { PlayerInfoData } from '../../poker-modal-user-info.props'
 import { styles } from './user-info.styles'
 import { useStores } from '@models'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { PoyScore } from '../poy-score/poy-score'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [{ title: 'KYC verified', systemIcon: 'checkmark.seal.fill' }]
@@ -76,7 +77,10 @@ export const UserInfo = memo((props: UserInfoProps) => {
     lbRank = 0,
     isOFC = false,
     skillScore = -1,
-    isTourney
+    isTourney,
+    skillScoreRankDiff = 0,
+    skillScoreScoreDiff = 0,
+    skillScoreRank = 0
   } = playerInfoModalData || {}
 
   const runMeterImage = getRunMeterImage(runMeterValue)
@@ -117,19 +121,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
         <View style={styles.EditAvatarContainer}>
           <CustomImage source={images.image_edit_avatar} style={styles.EditAvatar} />
         </View>
-        : null}
-      {isTourney ?
-        <CustomTouchableOpacity style={styles.SkillScoreOuterContainer} onPress={onSkillScorePress}>
-          <SkillScore
-            containerStyle={styles.SkillScoreContainerStyle}
-            textContainerStyle={styles.SkillScoreTextContainer}
-            textStyle={styles.SkillScoreText}
-            skillScore={skillScore}
-            playerType={ESkillScorePlayerType.GENERIC}
-            isLoading={false}
-            animateOnLoad={false}
-          />
-        </CustomTouchableOpacity>
         : null}
     </>
   )
@@ -191,42 +182,47 @@ export const UserInfo = memo((props: UserInfoProps) => {
             <UserAvatarView />
           </CustomTouchableOpacity>
         }
-
-        <View style={styles.UserInfoContainer}>
-          <View style={styles.UsernameContainer}>
-            <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
-            {isOFC
-              ? null
-              : (
-                <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-                  {runMeterImage
-                    ? (
-                      <ReanimatedCustomImage source={runMeterImage} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
-                    )
-                    : (
-                      <View style={styles.BadgeImage} />
-                    )}
-                </CustomTouchableOpacity>
-              )}
-            {isKycComplete === 1
-              ? (
-                <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-                  <CustomImage source={VerifiedImage} style={styles.BadgeImage} />
-                </ContextMenu>
-              )
-              : null}
+      </View>
+      <View style={styles.UserInfoStatsContainer}>
+        <View style={styles.UserStateContainer}>
+          <View style={styles.UserInfoContainer}>
+            <View style={styles.UsernameContainer}>
+              <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
+              {isOFC
+                ? null
+                : (
+                  <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
+                    {runMeterImage
+                      ? (
+                        <ReanimatedCustomImage source={runMeterImage} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
+                      )
+                      : (
+                        <View style={styles.BadgeImage} />
+                      )}
+                  </CustomTouchableOpacity>
+                )}
+              {isKycComplete === 1
+                ? (
+                  <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
+                    <CustomImage source={VerifiedImage} style={styles.BadgeImage} />
+                  </ContextMenu>
+                )
+                : null}
+            </View>
+            <View style={styles.StakesContainer}>
+              <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
+              {isOFC ? null : <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>}
+            </View>
           </View>
-          <View style={styles.StakesContainer}>
-            <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
-            {isOFC ? null : <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>}
+
+          <View style={styles.LocationDeviceContainer}>
+            <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>
+              {location}
+            </CustomFastText>
+            <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
           </View>
         </View>
-      </View>
-      <View style={styles.LocationDeviceContainer}>
-        <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>
-          {location}
-        </CustomFastText>
-        <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
+        {isTourney ? <PoyScore skillScoreRankDiff={skillScoreRankDiff} skillScoreScoreDiff={skillScoreScoreDiff} skillScoreRank={skillScoreRank} skillScore={skillScore}/> : null}
       </View>
     </View>
   )

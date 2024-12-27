@@ -88,6 +88,7 @@ export * from './video-player'
 export * from './ofc-rewards/ofc-promotion-screen'
 export * from './ofc-rewards/all-ofc-screen'
 export * from './ofc-claim-reward-popup'
+export * from './poy-leaderboard'
 
 export * from './missions'
 export * from './start-tutorial'

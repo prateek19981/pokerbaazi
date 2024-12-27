@@ -3,7 +3,21 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomText, GenericErrorLottie } from '@components'
-import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, formatDate, getCountDownTime, getDateDifference, getDateInUTC, getFormattedDate, images, TIME_HANDS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import {
+  checkDateInBetween,
+  checkIsAfter,
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  formatDate,
+  getCountDownTime,
+  getDateDifference,
+  getDateInUTC,
+  getFormattedDate,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackEventCleverTap
+} from '@utils'
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
@@ -32,24 +46,20 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
   const intervalInfo =
-    item?.intervals?.map(i => {
+    item?.intervals?.map((i) => {
       const _startTime = getDateInUTC(i.startTime, null, DATE_FORMAT.HH_mm_ss)
       const _endTime = getDateInUTC(i.endTime, null, DATE_FORMAT.HH_mm_ss)
       const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
       const diff = getDateDifference(_startTime, currentTime, TIME_HANDS.SECONDS)
-      const isActive =
-        !(isAfterEndTime) &&
-        isAfterStartTime &&
-        (diff === 0 || inBetweenInterval)
+      const isActive = !isAfterEndTime && isAfterStartTime && (diff === 0 || inBetweenInterval)
       return { diff, isActive, startTime: i.startTime }
     }) || []
-  const isIntervalActive = intervalInfo.filter(i => i.isActive).length > 0
+  const isIntervalActive = intervalInfo.filter((i) => i.isActive).length > 0
   const startTimeForNextInterval = intervalInfo
-    .filter(i => i.diff > 0)
+    .filter((i) => i.diff > 0)
     .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
 
   if (item.isActive || isIntervalActive) {
-
     const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
     const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
 
@@ -57,9 +67,8 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
       text: BUTTON_TEXT.ACTIVE,
       isIntervalActive,
       isAfterStartTime,
-      countDownTime,
+      countDownTime
     }
-
   } else if (isAfterEndTime) {
     return {
       buttonStyle: { backgroundColor: colors.palette.redC5 },
@@ -71,8 +80,7 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
     let time
     let alreadyStarted = false
     if (new Date(item?.startDate) < new Date()) {
-      const leaderboardStartTime =
-        startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
+      const leaderboardStartTime = startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
       const startTime = getDateInUTC(leaderboardStartTime, null, DATE_FORMAT.HH_mm_ss)
       const _time = getDateDifference(startTime, currentTime, TIME_HANDS.HOURS)
       if (_time === 0) {
@@ -104,7 +112,7 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
       text: alreadyStarted ? time : `Starts in ${time}`,
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
-      isAfterStartTime,
+      isAfterStartTime
     }
   }
 }
@@ -115,7 +123,15 @@ export const LeaderboardTournamentListItem = ({ item, listType, index }) => {
 
   const navigation = useNavigation()
 
-  const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
+  const {
+    buttonStyle = {},
+    textStyle = {},
+    text,
+    arrowStyle = {},
+    isIntervalActive = false,
+    finished = false,
+    isAfterStartTime
+  } = getLeaderboardTournamentDetails(item, isDark)
 
   const onPress = () => {
     navigation.navigate('LeaderboardInfo', {
@@ -132,12 +148,16 @@ export const LeaderboardTournamentListItem = ({ item, listType, index }) => {
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemSubContainer}>
-        <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} contentFit={'contain'}/>
+        <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} contentFit={'contain'} />
         <View style={styles.ContentContainer}>
-          <CustomText style={styles.TournamentName} numberOfLines={1}>{item.name}</CustomText>
-          <CustomText style={styles.CardSubText} numberOfLines={2}>{item.description}</CustomText>
+          <CustomText style={styles.TournamentName} numberOfLines={1}>
+            {item.name}
+          </CustomText>
+          <CustomText style={styles.CardSubText} numberOfLines={2}>
+            {item.description}
+          </CustomText>
           <View style={styles.PriceContainer}>
-            <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCupIcon} contentFit={'contain'} />
+            <CustomImage source={images.image_small_cup_icon} style={styles.SmallCupIcon} contentFit={'contain'} />
             <CustomText style={styles.PrizePoolText}>
               {'\u20B9'} {convertNumberToCommasKLC(item.prizePool, true, false)}
             </CustomText>
@@ -145,7 +165,7 @@ export const LeaderboardTournamentListItem = ({ item, listType, index }) => {
         </View>
       </View>
       <View style={styles.FooterContainer}>
-        <CustomImage source={images['image_calendar']} style={styles.CalendarIcon} />
+        <CustomImage source={images.image_calendar} style={styles.CalendarIcon} />
         <CustomText style={styles.Date}>
           {formatDate(item.startDate, DATE_FORMAT.L_L)} - {formatDate(item.endDate, DATE_FORMAT.L_L)}
         </CustomText>
@@ -168,26 +188,30 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
   const listEmptyComponent = useCallback(
     () => (
       <GenericErrorLottie
-        title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
-        detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
+        title={translate('emptyStateMessages.noLeaderboardAvailableHeading')}
+        detail={translate('emptyStateMessages.noLeaderboardAvailable')}
         lottieSource={Lotties.LeaderboardNotStarted}
         isLottie={true}
-        actionText={translate(`emptyStateMessages.noTourneyLeaderboardAvailableActionText`)}
+        actionText={translate('emptyStateMessages.noTourneyLeaderboardAvailableActionText')}
         onPress={() => {
           navigation.navigate('BrowserView', {
             uri: listType === LeaderboardGameType.CashLeaderboard ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS,
-            title: 'Promotions',
+            title: 'Promotions'
           })
         }}
         containerStyle={styles.EmptyContainer}
       />
     ),
-    [],
+    []
   )
 
   const onPress = (item, index) => {
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_TOURNAMENT_DASHBOARD_CLICKED, store.AuthStore, { leaderboard_name: item.name }, true)
     const { text, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
+    if (item?.pointCriteria === 'poy_points') {
+      navigation.navigate('PoyLeaderboardInfo')
+      return
+    }
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
       startingIn: text,
@@ -200,16 +224,16 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
     })
   }
 
-  const renderItem = useRef(({ item, index }) => {
-    return <CurrentPromotion
-    title={item.name}
-    subTitle={'Play and win'}
-    icon={item.imageUrl}
-    prize={item.prizePool}
-    onPress={() => onPress(item, index)}
-    containerStyle={styles.LeaderboardContainer}
-  />
-  }).current
+  const renderItem = useRef(({ item, index }) => (
+    <CurrentPromotion
+      title={item.name}
+      subTitle={'Play and win'}
+      icon={item.imageUrl}
+      prize={item.prizePool}
+      onPress={() => onPress(item, index)}
+      containerStyle={styles.LeaderboardContainer}
+    />
+  )).current
 
   return (
     <FlatList

@@ -40,7 +40,13 @@ const SkillScoreInfoPopup = (props: ISkillScoreInfoPopupProps) => {
       <View style={styles.HeaderContainer}>
         <CustomFastText style={styles.StatsHeader}>{translate('pokerShots.skillScoreHelperTextHeading')}</CustomFastText>
       </View>
-      <BottomSheetScrollView style={styles.Container} contentContainerStyle={styles.ContentContainer} horizontal={false} showsVerticalScrollIndicator={false}>
+      <BottomSheetScrollView
+        style={styles.Container}
+        contentContainerStyle={styles.ContentContainer}
+        scrollEnabled={false}
+        horizontal={false}
+        showsVerticalScrollIndicator={false}
+      >
         <CustomFastText style={styles.ContentText}>{translate('pokerShots.skillScoreHelperText')}</CustomFastText>
       </BottomSheetScrollView>
     </View>

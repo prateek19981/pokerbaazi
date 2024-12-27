@@ -23,6 +23,7 @@ import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimate
 
 import { ARROW_SIZE, IMAGE_RATIO, makeStyles, TOOLTIP_HEIGHT, TOOLTIP_WIDTH } from '../lobby-winners/lobby-winners.styles'
 import { LobbyWinnerCard } from './lobby-winner-card/lobby-winner-card'
+import { PoyLeaderboardTile } from './components/poy-leaderboard-tile'
 
 const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14
 
@@ -33,9 +34,12 @@ export const LobbyWinners: FC = observer(() => {
   const store = useStores()
   const { winnersList, totalRecords } = store.WinnersStore
 
+  const { fetchPoyLeaderboardUserLists, currentUser } = store.PoyLeaderboardStore
+
   const [refreshing, setRefreshing] = useState(false)
   const [isLoadingMore, setLoadingMore] = useState(false)
   const [isLoading, setLoading] = useState(true)
+  const [isFetching, setIsFetching] = useState(true)
 
   const [isDealToolTipVisible, setDealToolTipVisible] = useState(false)
   const [dealToolTipPosition, setDealToolTipPosition] = useState({ top: 0, left: 0 })
@@ -44,6 +48,15 @@ export const LobbyWinners: FC = observer(() => {
   const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
     scrollY.value = y
   })
+
+  const fetchPoyList = async (): Promise<void> => {
+    setIsFetching(true)
+    await fetchPoyLeaderboardUserLists()
+    setIsFetching(false)
+  }
+  useEffect(() => {
+    fetchPoyList()
+  }, [])
 
   const showDealToolTip = useRef((pageY: number, pageX: number, height: number) => {
     let left = pageX
@@ -72,41 +85,39 @@ export const LobbyWinners: FC = observer(() => {
   )
 
   const BuyInBreakup: FC | null = () =>
-    isDealToolTipVisible
-      ? (
-        <ReactNativeModal
-          isVisible={true}
-          onBackdropPress={hideDealToolTip}
-          animationOutTiming={0}
-          animationInTiming={300}
-          animationIn={'fadeIn'}
-          backdropColor={colors.palette.transparent}
-          useNativeDriver={true}
+    isDealToolTipVisible ? (
+      <ReactNativeModal
+        isVisible={true}
+        onBackdropPress={hideDealToolTip}
+        animationOutTiming={0}
+        animationInTiming={300}
+        animationIn={'fadeIn'}
+        backdropColor={colors.palette.transparent}
+        useNativeDriver={true}
+      >
+        <CustomPressable
+          animated={false}
+          useRn={false}
+          style={[
+            styles.ToolTipContainer,
+            {
+              top: dealToolTipPosition.top - ARROW_SIZE / 2,
+              left: dealToolTipPosition.left - ARROW_SIZE
+            }
+          ]}
+          onPress={hideDealToolTip}
         >
-          <CustomPressable
-            animated={false}
-            useRn={false}
-            style={[
-              styles.ToolTipContainer,
-              {
-                top: dealToolTipPosition.top - ARROW_SIZE / 2,
-                left: dealToolTipPosition.left - ARROW_SIZE
-              }
-            ]}
-            onPress={hideDealToolTip}
-          >
-            <View style={styles.ToolTipArrow} />
-            <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
-              <View style={styles.ToolTipContent}>
-                <CustomFastText style={styles.ToolTipText}>
-                  A deal was successfully made between the players on the final table
-                </CustomFastText>
-              </View>
+          <View style={styles.ToolTipArrow} />
+          <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
+            <View style={styles.ToolTipContent}>
+              <CustomFastText style={styles.ToolTipText}>
+                A deal was successfully made between the players on the final table
+              </CustomFastText>
             </View>
-          </CustomPressable>
-        </ReactNativeModal>
-      )
-      : null
+          </View>
+        </CustomPressable>
+      </ReactNativeModal>
+    ) : null
 
   const fetchWinnersList = useRef(async (isRefreshing = false, isLoadingMoreLocal = false) => {
     const setLoader = isRefreshing ? setRefreshing : isLoadingMoreLocal ? setLoadingMore : setLoading
@@ -144,23 +155,21 @@ export const LobbyWinners: FC = observer(() => {
   )
 
   const LoadingView: FC = () =>
-    config.ENABLE_SHIMMER_PLACEHOLDER
-      ? (
-        <View>
-          <View style={styles.ShimmerPlaceholderContainer}>
-            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-          </View>
-          <View style={styles.ShimmerPlaceholderContainer}>
-            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-          </View>
-          <View style={styles.ShimmerPlaceholderContainer}>
-            <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-          </View>
+    config.ENABLE_SHIMMER_PLACEHOLDER ? (
+      <View>
+        <View style={styles.ShimmerPlaceholderContainer}>
+          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
         </View>
-      )
-      : (
-        <LoadProgress visible={true} />
-      )
+        <View style={styles.ShimmerPlaceholderContainer}>
+          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+        </View>
+        <View style={styles.ShimmerPlaceholderContainer}>
+          <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+        </View>
+      </View>
+    ) : (
+      <LoadProgress visible={true} />
+    )
 
   const ListHeaderComponent: FC = () => (
     <>
@@ -170,6 +179,7 @@ export const LobbyWinners: FC = observer(() => {
         imageRatio={IMAGE_RATIO}
         imageContainerStyle={styles.HeaderImageContainer}
       />
+      {!isFetching ? <PoyLeaderboardTile /> : null}
       <CustomFastText style={styles.HeadingText}>Recent Big Tournament Winners</CustomFastText>
     </>
   )

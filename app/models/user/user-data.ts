@@ -29,6 +29,7 @@ export const userInitialData = {
     googleId: '',
     avatarImg: 1,
     supportCallAllowed: false,
+    userState: '',
     appInstanceId: ''
   },
   addressProof: {

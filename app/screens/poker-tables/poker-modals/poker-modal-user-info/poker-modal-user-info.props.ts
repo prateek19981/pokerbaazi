@@ -31,6 +31,9 @@ export interface PlayerInfoData {
   runMeterValue: number
   skillScore: number
   lbRank: number
+  skillScoreRankDiff: number
+  skillScoreScoreDiff: number
+  skillScoreRank: number
 }
 
 export interface BadBeatSummaryData {
@@ -88,7 +91,10 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   isZoom: false,
   runMeterValue: 1,
   lbRank: 0,
-  skillScore: -1
+  skillScore: -1,
+  skillScoreRankDiff: 0,
+  skillScoreScoreDiff: 0,
+  skillScoreRank: 0
 }
 
 export const InitialNoteData: IPlayerNote = {

@@ -436,6 +436,76 @@ export const AllImages = [
   'tournament_icon_bounty_wpt',
   'tournament_icon_multi_day_wpt',
   'warning-white-border',
+  'poy_leaderboard_header_bg',
+  'poy_leaderboard_start_in_badge',
+  'poy_leaderboard_start_in',
+  'poy_leaderboard_clock',
+  'poy_leaderboard_video_thumb',
+  'poy_leaderboard_skill_score_1',
+  'poy_leaderboard_skill_score_2',
+  'poy_leaderboard_skill_score_3',
+  'poy_leaderboard_skill_score_4',
+  'poy_leaderboard_skill_score_5',
+  'poy_leaderboard_skill_score_6',
+  'poy_leaderboard_skill_score_7',
+  'poy_leaderboard_instagram',
+  'poy_leaderboard_instagram_bg',
+  'poy_leaderboard_term_icon',
+  'poy_leaderboard_down_icon',
+  'poy_leaderboard_graph',
+  'poy_leaderboard_info_bg',
+  'poy_leaderboard_info_home_bg',
+  'poy_leaderboard_money_icon',
+  'poy_leaderboard_ring_1',
+  'poy_leaderboard_second',
+  'poy_leaderboard_second_card',
+  'poy_leaderboard_third_icon',
+  'poy_leaderboard_third_card',
+  'poy_leaderboard_other_card',
+  'poy_leaderboard_up_icon',
+  'poy_leaderboard_no_change_icon',
+  'poy_leaderboard_first_prize_info',
+  'image_hint',
+  'image_rank',
+  'image_points',
+  'image_sparkle',
+  'image_rank_no_change_bg',
+  'image_rank_orange_bg',
+  'image_rank_no_change',
+  'image_rank_down',
+  'image_rank_down_bg',
+  'image_rank_red_bg',
+  'image_rank_up',
+  'image_rank_up_bg',
+  'image_rank_green_bg',
+  'image_poy_home_tile_bg',
+  'image_header_gradient_bg',
+  'image_coin_star',
+  'image_first_card_bg',
+  'image_second_card_bg',
+  'image_third_card_bg',
+  'image_first_rank_icon',
+  'image_second_rank_icon',
+  'image_third_rank_icon',
+  'image_message_bg',
+  'image_more_card',
+  'image_rank_bg',
+  'image_silver_ring',
+  'image_separator',
+  'image_rank_drawer_bg',
+  'poy_leaderboard_points_lock',
+  'poy_leaderboard_message_bg',
+  'poy_leaderboard_forward',
+  'poy_leaderboard_star',
+  'poy_leaderboard_poy_title',
+  'poy_leaderboard_poy_point_bg',
+  'poy_leaderboard_vertical_line',
+  'image_more_card_icon',
+  'poy_leaderboard_points_unlock',
+  'poy_leaderboard_card_line',
+  'poy_leaderboard_career_tile',
+  'image_poy_money',
+
   // ReKyc
   'image_orange_warning',
   'image_red_warning',
@@ -658,7 +728,6 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_gift_card': return getSource(require('./wallet/gift-card.webp'))
 
     case 'game_career_banner': return getSource(require('./game-career/game-career-banner.webp'))
-    case 'game_career_winners_banner': return getSource(require('./game-career/game-career-winners-banner.webp'))
     case 'skill_card_header_bg_dark':  return getSource(require('./game-career/skill-card-header-bg-dark.webp'))
     case 'skill_card_header_self_bg_dark':  return getSource(require('./game-career/skill-card-header-self-bg-dark.webp'))
     case 'you_tag_blue':  return getSource(require('./common/you-tag-blue.webp'))
@@ -847,6 +916,77 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'tournament_icon_satellite_wpt': return getSource(require('./tournament-icons/tournament-icon-satelltie-wpt.webp'))
     case 'tournament_icon_bounty_wpt': return getSource(require('./tournament-icons/tournament-icon-bounty-wpt.webp'))
     case 'tournament_icon_multi_day_wpt': return getSource(require('./tournament-icons/tournament-icon-multi-day-wpt.webp'))
+
+    case 'game_career_winners_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/game-career-winners-banner.webp`)
+    case 'poy_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-bg.webp`)
+    case 'poy_leaderboard_start_in_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-badge.webp`)
+    case 'poy_leaderboard_start_in': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-banner.webp`)
+    case 'poy_leaderboard_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-leaderboard/clock.webp`)
+    case 'poy_leaderboard_video_thumb': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/video-thumb.webp`)
+    case 'poy_leaderboard_skill_score_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-1.webp`)
+    case 'poy_leaderboard_skill_score_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-2.webp`)
+    case 'poy_leaderboard_skill_score_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-3.webp`)
+    case 'poy_leaderboard_skill_score_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-4.webp`)
+    case 'poy_leaderboard_skill_score_5': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-5.webp`)
+    case 'poy_leaderboard_skill_score_6': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-6.webp`)
+    case 'poy_leaderboard_skill_score_7': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-7.webp`)
+    case 'poy_leaderboard_instagram': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/instagram.webp`)
+    case 'poy_leaderboard_instagram_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/instagram-bg.webp`)
+    case 'poy_leaderboard_term_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/term-icon.webp`)
+    case 'poy_leaderboard_down_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/down.webp`)
+    case 'poy_leaderboard_graph': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/graph.webp`)
+    case 'poy_leaderboard_info_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/info-bg.webp`)
+    case 'poy_leaderboard_info_home_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/info-bg-home.webp`)
+    case 'poy_leaderboard_money_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/money.webp`)
+    case 'poy_leaderboard_ring_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/ring-1.webp`)
+    case 'poy_leaderboard_second': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/second.webp`)
+    case 'poy_leaderboard_second_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/second-card.webp`)
+    case 'poy_leaderboard_third_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/third.webp`)
+    case 'poy_leaderboard_third_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/third-card.webp`)
+    case 'poy_leaderboard_other_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/card-other.webp`)
+    case 'poy_leaderboard_up_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/up.webp`)
+    case 'poy_leaderboard_first_prize_info': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/first-prize-info.webp`)
+    case 'image_hint': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/hint.webp`)
+    case 'image_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank.webp`)
+    case 'image_points': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/points.webp`)
+    case 'image_sparkle':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/sparkle.webp`)
+    case 'image_rank_no_change_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change-bg.webp`)
+    case 'image_rank_orange_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-orange-bg.webp`)
+    case 'image_rank_no_change':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change.webp`)
+    case 'image_rank_down':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down.webp`)
+    case 'image_rank_down_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down-bg.webp`)
+    case 'image_rank_red_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-red-bg.webp`)
+    case 'image_rank_up':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up.webp`)
+    case 'image_rank_up_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up-bg.webp`)
+    case 'image_rank_green_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-green-bg.webp`)
+    case 'image_poy_home_tile_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-home-tile.webp`)
+    case 'image_header_gradient_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-gradient-bg.webp`)
+    case 'image_coin_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/coin-star.webp`)
+    case 'image_first_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/first-card-bg.webp`)
+    case 'image_second_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/second-card-bg.webp`)
+    case 'image_third_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/third-card-bg.webp`)
+    case 'image_first_rank_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/first-rank.webp`)
+    case 'image_second_rank_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/second-rank.webp`)
+    case 'image_third_rank_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/third-rank.webp`)
+    case 'image_message_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/message-bg.webp`)
+    case 'image_more_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/more-card.webp`)
+    case 'image_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-bg.webp`)
+    case 'image_silver_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/silver-ring.webp`)
+    case 'image_separator': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/seperator.webp`)
+    case 'image_rank_drawer_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-drawer-bg.webp`)
+    case 'poy_leaderboard_points_lock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/points-lock.webp`)
+    case 'poy_leaderboard_message_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/message-bg-new.webp`)
+    case 'poy_leaderboard_forward': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/forward.webp`)
+    case 'poy_leaderboard_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/star.webp`)
+    case 'poy_leaderboard_no_change_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/no-change-icon.webp`)
+    case 'poy_leaderboard_poy_title': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-leaderboard-title.webp`)
+    case 'poy_leaderboard_poy_point_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-point-bg.webp`)
+    case 'poy_leaderboard_vertical_line': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/vertical-line.webp`)
+    case 'image_more_card_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/more-card-icon.webp`)
+    case 'image_poy_money': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-money.webp`)
+    case 'poy_leaderboard_points_unlock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/points-unlock.webp`)
+    case 'poy_leaderboard_card_line': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/card-line.webp`)
+    case 'poy_leaderboard_career_tile': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-career-tile.webp`)
 
     case 'image_orange_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/orange-warning.webp`)
     case 'image_red_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-warning.webp`)

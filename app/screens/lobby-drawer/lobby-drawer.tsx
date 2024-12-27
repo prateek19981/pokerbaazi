@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView, PoyLeaderboardDrawerTile } from '@components'
 import {
   deeplinkNavigate,
   Device,
@@ -49,7 +49,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { isMissionAssignedInLifetime } = activeMissions || {}
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
-
+  const {currentUser} = store.PoyLeaderboardStore
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
   }).current
@@ -152,6 +152,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
+          {currentUser?.rank ? <PoyLeaderboardDrawerTile rank={currentUser?.rank} points={currentUser?.points} rankJump={currentUser?.rankJump} scoreJump={currentUser?.scoreJump} onPressViewDetail = {() => onPressNavigateToScreen('PoyLeaderboard')} leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}/> : null}
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>

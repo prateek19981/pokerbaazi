@@ -72,6 +72,7 @@ import { BadBeatCounterModel } from '../bad-beat-counter'
 import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 import { PokerTvModel } from '../poker-tv-store'
 import { TimerModel } from '../timer'
+import { PoyLeaderboardModel } from '../poy-leaderboard'
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
@@ -153,6 +154,7 @@ const rootStoreProps = {
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),
   TimerStore: types.optional(TimerModel, {}),
+  PoyLeaderboardStore: types.optional(PoyLeaderboardModel, {}),
   OfcRewardsStore: types.optional(OfcRewardsModel, {}),
 
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),

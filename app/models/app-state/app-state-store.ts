@@ -75,6 +75,8 @@ type AppStatePropsType = ModelProperties & {
   wptWinnerModalSeenDate: string
   wptWinnerModalSeenCount: number
   reKycModalSeenDate: string
+  poyLeaderBoardScreenCount: number
+  poyLeaderboardHomeModalSeenDate: string
 
   // App configs
   fsTournamentConfig: FirestoreTournamentConfigType
@@ -671,6 +673,15 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     if (currentDate != self.reKycModalSeenDate) self.reKycModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
   },
 
+  updatePoyLeaderboardHomeModalSeenDate: (): void => {
+    const currentDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+    if (currentDate != self.poyLeaderboardHomeModalSeenDate) self.poyLeaderboardHomeModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+  },
+
+  updatePoyLeaderBoardScreenCount: (count): void => {
+    self.poyLeaderBoardScreenCount = count
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -727,6 +738,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
     self.reKycModalSeenDate = ''
+    self.poyLeaderBoardScreenCount = 0
+    self.poyLeaderboardHomeModalSeenDate = ''
   }
 })
 
@@ -912,7 +925,9 @@ export const AppStateModel = types
     wptWinnerModalSeenCount: 0,
     fsTournamentConfig: types.optional(types.frozen(), null),
     reKycModalSeenDate: '',
-    festivitiesLastDisplayTime: 0
+    festivitiesLastDisplayTime: 0,
+    poyLeaderBoardScreenCount: 0,
+    poyLeaderboardHomeModalSeenDate: ''
   })
   .volatile(() => ({
     fsUserData: null,

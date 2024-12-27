@@ -22,7 +22,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SkillScoreContentContainer: {
-    marginLeft: 8
+    marginLeft: 8,
+    backgroundColor: colors.palette.blue0F12,
+    borderRadius: 100,
+    paddingVertical: 6,
+    paddingLeft: 24,
+    paddingRight: 16
   } as ViewStyle,
 
   SkillScoreLabelContainer: {
@@ -38,8 +43,8 @@ export const styles = StyleSheet.create({
 
   SkillScoreSubLabel: {
     color: colors.sideDrawerLabelColorV2,
-    fontSize: 10,
-    fontFamily: fonts.medium,
+    fontSize: 9,
+    fontFamily: fonts.regular,
     marginTop: 2
   } as TextStyle,
 

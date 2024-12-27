@@ -62,6 +62,8 @@ const NormalScreens = [
   'PokerTvSeriesDetails',
   POKER_TV_TABS.pokerTv.name,
   POKER_TV_TABS.learn.name, // Poker TV
+  'PoyLeaderboard',
+  'PoyLeaderboardInfo',
   'Leaderboards',
   'LeaderboardGameDashboard',
   'LeaderboardList',
@@ -93,6 +95,8 @@ const NormalScreens = [
 ]
 
 const MinimisedScreens = [
+  'PoyLeaderboard',
+  'PoyLeaderboardInfo',
   'PokerShots',
   'PokerTvHome',
   'learn',

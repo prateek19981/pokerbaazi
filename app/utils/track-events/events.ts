@@ -619,6 +619,10 @@ export const TRACK_EVENTS = {
   SHUFFLED_ASSIGNED: 'shuffled_assigned',
   SHUFFLED_OPPONENT_BADGE_CLICKED: 'shuffled_opponent_badge_clicked',
 
+  POY_HOMEPAGE_BANNER_CLICKED: 'poy_homepage_banner_clicked',
+  POY_NUDGE_CLICKED: 'poy_nudge_clicked',
+  POY_PAGE_CLICKED: 'poy_page_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

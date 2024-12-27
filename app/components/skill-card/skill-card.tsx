@@ -11,7 +11,6 @@ import { delay, generateBranchObjectLink, REDIRECTION_TYPE, TRACK_EVENTS, trackE
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, ImageStyle, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import ViewShot from 'react-native-view-shot'
-import { MSITE_PAGES } from '../../screens/m-site/m-site-pages'
 import { PokerModalWinnerPopupUtils } from '../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.utils'
 import { AppLogo } from '../app-logo'
 import { CustomLinearGradient } from '../custom-linear-gradient'
@@ -208,9 +207,9 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
                 <TriangleDown style={styles.ParallelogramLeft} />
                 <TriangleUp style={styles.ParallelogramRight} />
                 <View style={styles.ParallelogramInner}>
-                  <CustomFastText style={styles.SkillText}>SKILL</CustomFastText>
+                  <CustomFastText style={styles.SkillText}>POY</CustomFastText>
                   <View style={styles.ScoreTextContainer}>
-                    <CustomFastText style={styles.ScoreText}>SCORE</CustomFastText>
+                    <CustomFastText style={styles.ScoreText}>Points</CustomFastText>
                     <Icon name={'info-icon-big'} color={isDark ? colors.palette.greyD3D : colors.palette.blue04} size={8} />
                   </View>
                 </View>
@@ -355,11 +354,10 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
   }).current
 
   const onPressSkillBoard = useCallback(() => {
-    trackEventCleverTap(TRACK_EVENTS.SKILL_SCORE_BOARD_CLICKED, store?.AuthStore, eventExtraParams, true, false)
     if (onSkillBoardPress) {
       onSkillBoardPress()
     } else {
-      navigation.navigate('GameCareerSkillLeaderboard')
+      navigation.navigate('PoyLeaderboard')
     }
   }, [onSkillBoardPress, eventExtraParams])
 
@@ -418,8 +416,8 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
                     <CustomTouchableOpacity style={styles.SkillScoreBoardContainer} onPress={flipContainer}>
                       <CustomFastText style={styles.SkillScoreBoardText}>{'Tap to flip card'}</CustomFastText>
                     </CustomTouchableOpacity>
-                    <CustomTouchableOpacity style={styles.SkillScoreBoardContainer} onPress={onPressSkillBoard}>
-                      <CustomFastText style={styles.SkillScoreBoardText}>{'Skill Score Board ->'}</CustomFastText>
+                    <CustomTouchableOpacity style={styles.SkillScoreBoardContainer} onPress={onPressSkillBoard} hitSlop={{right: 10, left: 10, top: 10, bottom: 10}}>
+                      <CustomFastText style={styles.SkillScoreBoardText}>{'POY Leaderboard ->'}</CustomFastText>
                     </CustomTouchableOpacity>
                   </>
                 )
@@ -446,7 +444,7 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
           {!isCapturingViewShot && isSelf
             ? (
               <CustomTouchableOpacity style={styles.SkillScoreContainerSelf} onPress={onSkillScoreHelperPress}>
-                <CustomFastText style={styles.SkillScoreContainerSelfText}>{'SKILL SCORE'}</CustomFastText>
+                <CustomFastText style={styles.SkillScoreContainerSelfText}>{'POY POINTS'}</CustomFastText>
                 <Icon name={'info-icon-big'} color={colors.palette.white} size={10} />
               </CustomTouchableOpacity>
             )

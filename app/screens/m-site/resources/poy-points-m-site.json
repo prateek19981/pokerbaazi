@@ -1,0 +1,405 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#FFFAFA"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#000000"
+    },
+    "backButtonColor": "#FFFFFF",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "POY Points"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/poy-leaderboard-header.webp",
+      "headerBannerRatio": 0.966
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA",
+        "paddingBottom": 25
+      },
+      "body": {
+        "bodyText": "POY Points is a relative measure of how well you perform in tournaments in a calendar year with respect to all other tournaments players on PokerBaazi. It’s based on seven key poker stats with a possible score between 0 and 999.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "headerText": "How is POY Points calculated",
+        "bodyText": "• To calculate the POY Points, the below mentioned poker stats of a player are considered from the total tournaments played in the calendar year and are given a percentile score (with respect to stats of other users) out of 1000.\n\n• A certain weightage is allocated to each factor in the final score.\n\n• The sum of all percentiles is then calculated, which results in your final POY Points",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "marginTop": 0,
+          "paddingTop": 16,
+          "paddingBottom": 25
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "INFO_TABS",
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "bodyImage": null,
+        "bodyText": "Hello",
+        "bodyListContainerStyle": {
+          "backgroundColor": "#FFFFFF",
+          "marginHorizontal": 16,
+          "flex": 1,
+          "alignItems": "center",
+          "borderRadius": 16,
+          "marginBottom": 24
+        },
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "alignItems": "center",
+          "paddingVertical": 12,
+          "opacity": 1,
+          "borderRadius": 20,
+          "paddingRight": 8,
+          "borderBottomWidth": 1,
+          "borderColor": "#F4F6FF"
+        },
+        "bodyTextContainerStyle": {
+          "width": 280,
+          "height": 56,
+          "alignItem": "center",
+          "justifyContent": "center",
+          "padding": 3
+        },
+        "bodyTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "500"
+        }
+      },
+      "itemsKey": "mSiteInfoTab",
+      "itemHeaderContainerStyle": {},
+      "itemTextHeaderContainerStyle": {
+        "fontSize": 14
+      },
+      "itemTextHeaderRightContainerStyle": {
+        "color": "#027D4E"
+      },
+      "itemTextContainerStyle": {
+        "fontSize": 12,
+        "color": "#7A7C7D"
+      },
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemTextHeader": "ROI (Return on Investment)",
+          "itemTextHeaderRight": "Wgt: 35",
+          "itemText": "Your total profits/your buy-ins in this calendar year, then multiplied with log value of your average buy-in.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-1.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemTextHeader": "ITM (In the Money)",
+          "itemTextHeaderRight": "Wgt: 35",
+          "itemText": "How often you finish in a prize-winning position in this calendar year.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-2.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "Tournaments Played",
+          "itemTextHeaderRight": "Wgt: 10",
+          "itemText": "Number of tournaments played in this calendar year. The POY Points will be generated as soon as you finish your first tournament of the year.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-3.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_4",
+          "itemTextHeader": "Winnings",
+          "itemTextHeaderRight": "Wgt: 10",
+          "itemText": "The total amount you've won in tournaments in this calendar year.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-4.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_5",
+          "itemTextHeader": "Final Tables",
+          "itemTextHeaderRight": "Wgt: 5",
+          "itemText": "Number of times you made it to the final table in this calendar year, multiplied by the square root of the number of participants in each of those tournaments.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-5.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_6",
+          "itemTextHeader": "1st Rank",
+          "itemTextHeaderRight": "Wgt: 2.5",
+          "itemText": "Number of times you secured a first-place finish in this calendar year, multiplied by the square root of the number of participants in each of those tournaments",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-6.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_7",
+          "itemTextHeader": "Biggest Score",
+          "itemTextHeaderRight": "Wgt: 2.5",
+          "itemText": "Your highest win from a single tournament in this calendar year",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/skill-score-7.webp",
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        }
+      ]
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "headerText": "Criteria for POY Points Calculation",
+        "bodyText": "• You need to play a minimum of 1 tournament to generate your POY Points\n\n• Game formats like Satellites, Step satellites, Freerolls, and SNG are not included while calculating POY Points.\n\n• Only the tournaments played in the current calendar year will be considered while calculating POY Points\n\n• You can unlock a bonus of 50 POY points by playing more than 120 tournaments in a calendar year.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "marginTop": 0,
+          "paddingTop": 0,
+          "paddingBottom": 25
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "PROMO_IMAGE",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": null,
+        "bodyImage": {
+          "imageUri": "https://mobile.alphabetabox.com/config/assets/poy-leaderboard/poy-prizing.webp",
+          "imageRatio": 2.680555555,
+          "removeHorizontalSpace": true,
+          "imageStyle": {}
+        },
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "What does the Player of the Year Win?",
+            "content": "Top 100 players on the POY Leaderboard will be rewarded with cash prizes and packages to some of the biggest global poker tournaments"
+          },
+          {
+            "id": 2,
+            "title": "How to increase POY Points?",
+            "content": "Play and win tournaments consistently over the year to increase your POY Points."
+          },
+          {
+            "id": 3,
+            "title": "What happens if you have good POY Points?",
+            "content": "If you have good POY Points, you will move up the rank in the POY Leaderboard and the top 100 players win rewards."
+          },
+          {
+            "id": 4,
+            "title": "Can I compare my POY Points with another player?",
+            "content": "Yes, you can. Simply click on the player's avatar at the game table to view and compare their POY points, which will be displayed right below their avatar."
+          },
+          {
+            "id": 5,
+            "title": "What is the capping on POY Points?",
+            "content": "On a scale of 1000, a player can get anywhere between 0-999 POY Points depending upon their performance on the 7 factors."
+          },
+          {
+            "id": 6,
+            "title": "What is the Tournaments Played Counter?",
+            "content": "The Tournaments Played Counter displays the number of tournaments you’ve played in a calendar year with bonus points that unlock after you have played more than 120 tournaments."
+          },
+          {
+            "id": 7,
+            "title": "What happens after I have played 120 tournaments?",
+            "content": "In this scenario, the player gets a bonus of 50 points added to their current POY Points, which helps them move up their rank on the POY Leaderboard."
+          },
+          {
+            "id": 8,
+            "title": "Can 2 players have the same POY Points and rank?",
+            "content": "Yes, 2 players can have the same POY Points but not the same rank. In case the POY Points are same, the rank is decided on the weightage given to the 7 factors in the following order: ROI > ITM>Tournaments Played > Total Winning > Final Tables > 1st Rank > Biggest Score."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "FAQs",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

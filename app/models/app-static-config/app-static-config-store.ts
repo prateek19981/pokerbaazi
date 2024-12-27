@@ -13,6 +13,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { achievementsConfig } from './achievements-config'
+import { poyLeaderboardConfig } from './poy-leaderboard'
 import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { appInboxConfig } from './app-inbox-config'
 import { appReviewConfig } from './app-review-config'
@@ -89,6 +90,7 @@ import { shuffledConfig } from './static-shuffled-config'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 
 export const AppStaticConfigData = {
+  poyLeaderboardConfig,
   achievementsConfig,
   allinOrFoldGameConfig,
   apiErrorConfig,
@@ -369,6 +371,7 @@ export const AppStaticConfigModel = types
     rafConfig: types.frozen(AppStaticConfigData.rafConfig),
     responsibleGamingConfig: types.frozen(AppStaticConfigData.responsibleGamingConfig),
     rgConfig: types.frozen(AppStaticConfigData.rgConfig),
+    poyLeaderboardConfig: types.frozen(AppStaticConfigData.poyLeaderboardConfig),
     satelliteDescriptionConfig: types.frozen(AppStaticConfigData.satelliteDescriptionConfig),
     sessionConfig: types.frozen(AppStaticConfigData.sessionConfig),
     sitAndGoConfig: types.frozen(AppStaticConfigData.sitAndGoConfig),

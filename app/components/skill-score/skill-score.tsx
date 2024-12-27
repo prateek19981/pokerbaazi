@@ -69,7 +69,7 @@ export const SkillScore: FC<ISkillScore> = (props) => {
             backgroundColor={colors.palette.white}
             closeOnlyOnBackdropPress={true}
             overlayColor={colors.palette.transparent}
-            popover={<CustomFastText style={styles.InfoText}>Play at least 5 tournaments to get your skill score</CustomFastText>}
+            popover={<CustomFastText style={styles.InfoText}>Play at least 1 tournaments to get your POY Points</CustomFastText>}
           >
             <CustomView style={styles.InfoIcon}>
               <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />

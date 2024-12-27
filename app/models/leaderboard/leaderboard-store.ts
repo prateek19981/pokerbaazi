@@ -78,7 +78,8 @@ const leaderboardActions = (self) => ({
     return null
   },
   fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError = false) {
-    const params = { leaderboard_type: gameType, version:3 }
+    const isCashLeaderboard = gameType === LeaderboardGameType.CashLeaderboard
+    const params = { leaderboard_type: gameType,   ...(isCashLeaderboard && { version: 3 }) }
     try {
       self.isLoading = true
       if (gameType === LeaderboardGameType.CashLeaderboard) {
@@ -175,7 +176,7 @@ const leaderboardActions = (self) => ({
   },
   getLeaderboardTimePicker: (stake: string, gameType: string) => {
     const slots = {}
-    const timerItems: { value: string, label: string }[] = []
+    const timerItems: { value: string; label: string }[] = []
     self.filteredLeaderboards.forEach((element) => {
       if (element.stakesGroup === stake && element.gameType === gameType) {
         const key = element.startTime + '-' + element.endTime

@@ -4,7 +4,7 @@ import React, { FC, memo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import Reanimated, { SlideInDown } from 'react-native-reanimated'
 
-import { CustomFastText, CustomFlashList, CustomImage, LoadProgressV2, SkillCard } from '@components'
+import { CustomFastText, CustomFlashList, CustomImage, LoadProgressV2, PoyLeaderboardHomeTile, SkillCard } from '@components'
 import { getImage } from '@assets'
 import { CAREER_TAB_ITEMS } from '@constants'
 import { UserCareerStatsData } from '@services'
@@ -42,7 +42,7 @@ const CareerComponent: FC<ICareerProps> = (props) => {
   const { careerData, selfCareerData, isSelf, isCareerDataLoading, loadedCareerTabs, from = '' } = props
 
   const store = useStores()
-
+  const { currentUser } = store.PoyLeaderboardStore
   const navigation = useNavigation()
 
   const renderItem = useRef(({ item }) => (
@@ -58,15 +58,18 @@ const CareerComponent: FC<ICareerProps> = (props) => {
   const onSkillScoreHelperPress = useRef(() => {
     navigation.navigate('MSite', {
       title: 'What Is Skill Score?',
-      mSiteFileName: MSITE_PAGES.SKILL_SCORE_HTP
+      mSiteFileName: MSITE_PAGES.POY_POINTS_HTP
     })
   }).current
 
-  useEffect(() => (): void => {
-    if (!loadedCareerTabs.includes(CAREER_TAB_ITEMS.TourCareer)) {
-      loadedCareerTabs.push(CAREER_TAB_ITEMS.TourCareer)
-    }
-  }, [])
+  useEffect(
+    () => (): void => {
+      if (!loadedCareerTabs.includes(CAREER_TAB_ITEMS.TourCareer)) {
+        loadedCareerTabs.push(CAREER_TAB_ITEMS.TourCareer)
+      }
+    },
+    []
+  )
 
   if (isCareerDataLoading) {
     return <Loader />
@@ -76,6 +79,16 @@ const CareerComponent: FC<ICareerProps> = (props) => {
 
   return (
     <Reanimated.View style={styles.Container} entering={enteringEffect}>
+      {!!currentUser?.rank && isSelf &&  <PoyLeaderboardHomeTile
+        userName={currentUser?.username}
+        state={currentUser?.location}
+        points={currentUser?.points}
+        rank={currentUser?.rank}
+        scoreJump={currentUser?.scoreJump}
+        rankJump={currentUser?.rankJump}
+        avatarImage={currentUser?.img}
+        winning={currentUser?.prize}
+      /> }
       <SkillCard
         selfCareerData={selfCareerData}
         careerData={careerData}
@@ -93,7 +106,8 @@ const CareerComponent: FC<ICareerProps> = (props) => {
           </CustomFastText>
         </View>
         <CustomFlashList
-          data={careerData?.topScores ||  []}
+          key={`top-scores-${(careerData?.topScores || []).length}`}
+          data={careerData?.topScores || []}
           renderItem={renderItem}
           estimatedItemSize={ITEM_HEIGHT}
           keyExtractor={(item) => `top-${String(item.date)}-${item.prize}-${item.rank}`}
@@ -110,6 +124,7 @@ const CareerComponent: FC<ICareerProps> = (props) => {
           <CustomFastText style={styles.ScoreTitle}>Recent Scores</CustomFastText>
         </View>
         <CustomFlashList
+          key={`recent-scores-${(careerData?.recentActivities || []).length}`}
           data={careerData?.recentActivities || []}
           renderItem={renderItem}
           estimatedItemSize={ITEM_HEIGHT}

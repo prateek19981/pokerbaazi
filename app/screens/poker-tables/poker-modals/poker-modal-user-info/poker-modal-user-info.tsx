@@ -119,7 +119,11 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
       setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
       if (careerStatsData?.[userId]) {
         const skillScore = careerStatsData[userId].skillScore ?? -1
-        playerInfoModalDataRef.current = { ...playerInfoModalDataRef.current, skillScore }
+        const skillScoreRankDiff = careerStatsData[userId].skillScoreRankDiff ?? 0
+        const skillScoreScoreDiff = careerStatsData[userId].skillScoreScoreDiff ?? 0
+        const skillScoreRank = careerStatsData[userId].skillScoreRank ?? 0
+
+        playerInfoModalDataRef.current = { ...playerInfoModalDataRef.current, skillScore, skillScoreRankDiff, skillScoreScoreDiff, skillScoreRank }
         setPlayerInfoModalData(playerInfoModalDataRef.current)
       }
     }

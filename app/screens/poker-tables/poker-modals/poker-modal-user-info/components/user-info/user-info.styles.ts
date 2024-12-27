@@ -152,5 +152,14 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.bold,
     color: colors.palette.white
-  } as TextStyle
+  } as TextStyle,
+
+  UserInfoStatsContainer: {
+    flex: 1,
+    marginLeft: 12
+  } as ViewStyle,
+
+  UserStateContainer: {
+    flexDirection: 'row'
+  } as ViewStyle
 })

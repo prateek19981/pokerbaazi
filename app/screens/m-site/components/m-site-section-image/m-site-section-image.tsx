@@ -7,17 +7,16 @@ export interface MSiteSectionImageProps {
   section: any
   navigateTo: FunctionType
 }
-const PROMO_IMAGE_WIDTH = Math.min(Device.screenWidth - 32, 400)
 
 const MSiteSectionImageComponent = (props: MSiteSectionImageProps) => {
   const { section, navigateTo } = props
 
-  const promoImageSizeStyle = useMemo(() => {
-    return {
-      width: PROMO_IMAGE_WIDTH,
-      height: PROMO_IMAGE_WIDTH * (section.body?.bodyImage?.imageRatio || 1.8),
-    }
-  }, [section.body?.bodyImage?.imageRatio])
+  const PROMO_IMAGE_WIDTH = Math.min(Device.screenWidth - (section.body?.bodyImage?.removeHorizontalSpace ? 0 : 32), 400)
+
+  const promoImageSizeStyle = useMemo(() => ({
+    width: PROMO_IMAGE_WIDTH,
+    height: PROMO_IMAGE_WIDTH * (section.body?.bodyImage?.imageRatio || 1.8)
+  }), [section.body?.bodyImage?.imageRatio])
 
   if (section.body?.bodyImage) {
     const { bodyImage } = section.body

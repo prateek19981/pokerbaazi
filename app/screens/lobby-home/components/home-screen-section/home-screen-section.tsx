@@ -7,7 +7,7 @@ import {
   PersonalisedTargetsHomeScreenTile,
   RecentlyPlayedGames,
   SngListCompact,
-  UpdateUsernameBanner,
+  UpdateUsernameBanner
 } from '@components'
 import { HOME_SECTIONS } from '@constants'
 
@@ -20,6 +20,7 @@ import { HomeScreenKyc } from '../home-screen-kyc'
 import { HomeScreenFtd } from '../home-screen-ftd'
 import { SharedValue } from 'react-native-reanimated'
 import { HomeScreenOfcRewards } from '../home-screen-ofc-rewards'
+import { HomeScreenPoyLeaderboard } from '../home-screen-poy-leaderboard'
 
 export interface HomeScreenSectionProps {
   section: HomeSectionType
@@ -40,19 +41,17 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
 
   const itemKey = useMemo(() => `section-${section.key}-${sectionIndex}`, [])
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <HomeScreenSectionHeader
-        section={section}
-        customMainTitleStyle={homeConfigTheme.mainTitleStyle}
-        customSubTitleStyle={homeConfigTheme.subTitleStyle}
-        customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
-        customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
-        customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
-        navigateTo={navigateTo}
-      />
-    )
-  }, [section])
+  const HeaderComponent = useMemo(() => (
+    <HomeScreenSectionHeader
+      section={section}
+      customMainTitleStyle={homeConfigTheme.mainTitleStyle}
+      customSubTitleStyle={homeConfigTheme.subTitleStyle}
+      customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
+      customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
+      customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
+      navigateTo={navigateTo}
+    />
+  ), [section])
 
   const PlotlineWidgetTop = useMemo(() => {
     if (section.showPlotlineWidgetOnTop) {
@@ -106,6 +105,7 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
+
       case HOME_SECTIONS.LEADERBOARDS:
         return (
           <HomeScreenLeaderboard
@@ -119,7 +119,16 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             navigateTo={navigateTo}
           />
         )
-
+      case HOME_SECTIONS.POY_LEADERBOARD:
+        return (
+          <HomeScreenPoyLeaderboard
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
+          />
+        )
       case HOME_SECTIONS.MISSIONS:
         return (
           <MissionsHomeProgressCard
@@ -216,7 +225,8 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
                   navigateTo={navigateTo}
                   appLanguage={appLanguage}
                   homeBanners={homeBanners}
-                scrollY={scrollY}/>
+                  scrollY={scrollY}
+                />
               </View>
               {PlotlineWidgetBottom}
             </>

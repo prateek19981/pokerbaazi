@@ -1,9 +1,8 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { HEADER_HEIGHT } from '../screen-header'
 
-const CONTAINER_PADDING_TOP = HEADER_HEIGHT + 328
+const CONTAINER_PADDING_TOP = Device.screenHeight / 3
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
