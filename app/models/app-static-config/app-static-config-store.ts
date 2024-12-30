@@ -88,6 +88,7 @@ import { pubSubEventsConfig } from './pubsub-events-config'
 import { tableInfoModalConfig } from './table-info-modal-config'
 import { shuffledConfig } from './static-shuffled-config'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
+import { pokerTeamProConfig } from './pokerteampro-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -171,6 +172,7 @@ export const AppStaticConfigData = {
   tournamentWinnersConfig,
   goatTournamentWinnersConfig,
   wptTournamentWinnersConfig,
+  pokerTeamProConfig,
   pubSubEventsConfig,
   statesConfig,
   tableInfoModalConfig,
@@ -403,6 +405,7 @@ export const AppStaticConfigModel = types
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
+    pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
     shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig)
   })
   .volatile(() => ({

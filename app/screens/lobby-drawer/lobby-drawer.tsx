@@ -49,6 +49,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { isMissionAssignedInLifetime } = activeMissions || {}
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
+  const ptp = store.AppStaticConfigStore?.pokerTeamProConfig || {}
   const {currentUser} = store.PoyLeaderboardStore
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
@@ -240,6 +241,15 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             >
               <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>My Career</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && ptp.enabled && (
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('BrowserView', { uri: ptp.link, title: 'PokerBaazi Team Pro', showHeader: false })}
+            >
+              <Icon name={'team-pro'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>PokerBaazi Team Pro</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
