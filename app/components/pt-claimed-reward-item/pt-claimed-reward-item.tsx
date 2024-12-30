@@ -1,0 +1,63 @@
+import React, { useMemo } from 'react'
+
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+
+import { makeStyles } from './pt-claimed-reward-item.styles'
+import { useTheme } from '@theme'
+import { getImage } from '@assets'
+import { PersonalisedTargetService } from '@services'
+import { StoreRef } from '@models'
+import { PT_MODAL_TYPES } from '@constants'
+
+type PersonalisedTargetSummaryActiveTargetProps = {
+  targetData?: ActiveTargetDataType
+  openAllTicketsModal?: FunctionType
+}
+
+export const PTClaimedRewardItem = (props: PersonalisedTargetSummaryActiveTargetProps) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+
+  const { targetData } = props
+  const {
+    prizes = [],
+    claimCount
+  } = targetData || {}
+
+  const { cashback, tickets } = useMemo(() => PersonalisedTargetService.getPrizesForTargets(prizes), [prizes.length])
+
+  const openAllTicketsModal = () => {
+    StoreRef.store?.PersonalisedTargetStoreV2.openPtModal(PT_MODAL_TYPES.ALL_TICKETS, tickets)
+  }
+
+  return (
+    <CustomView style={styles.ItemContainer}>
+      <CustomView style={styles.TopItemContainer}>
+        <CustomView style={styles.RowCenter}>
+          <CustomImage style={styles.CashMoneyIcon} source={getImage('image_cash_money_icon')} resizeMode={'contain'} />
+          <CustomText style={styles.CashbackText}>
+            <CustomText style={styles.CashbackValue}>{'₹'}{cashback}</CustomText>
+            {' Cashback'}
+          </CustomText>
+          <CustomView style={styles.Flex1} />
+        </CustomView>
+        {tickets.length > 0 && <CustomView style={styles.TicketContainer}>
+          <CustomImage style={styles.TicketsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
+          <CustomText numberOfLines={1} style={styles.CashbackText}>{tickets[0].tournamentName}</CustomText>
+          {tickets.length > 1 && <CustomTouchableOpacity style={styles.MoreButton} onPress={openAllTicketsModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+            <CustomText style={styles.MoreCountText}>{`+${tickets.length - 1} `}</CustomText>
+            <CustomText style={styles.MoreText}>{'more'}</CustomText>
+          </CustomTouchableOpacity>}
+        </CustomView>}
+        {claimCount > 1 && <>
+          <CustomView style={styles.DividerContainer}>
+            <CustomView style={styles.DashedDivider} />
+          </CustomView>
+          <CustomView style={styles.RowCenter}>
+            <CustomText style={styles.ClaimCountText}>{`${claimCount}x Claimed`}</CustomText>
+          </CustomView>
+        </>}
+      </CustomView>
+    </CustomView>
+  )
+}

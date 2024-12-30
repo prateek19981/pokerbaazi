@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react'
+import React, { RefObject, useCallback, useEffect, useMemo, useRef } from 'react'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleSheet } from 'react-native'
 import { UseGamePoints } from './use-game-points'
@@ -18,6 +18,7 @@ import {
   GameCardTrackerRef,
   GameCells,
   GameCellsRef,
+  GameCellVars,
   GameDealer,
   GameDealerRef,
   GameDetails,
@@ -42,7 +43,7 @@ import {
   GameTimingsRef,
   GameWinners,
   GameWinnersRef,
-  IGameCardTrackerClientRef,
+  IGameCardTrackerClientRef
 } from '../blocks'
 import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 import { GameModals } from './use-game-modals'
@@ -51,10 +52,12 @@ import { animateTiming, AudioPlayer, Device, SoundType } from '@utils'
 import { dragInit, sortCards } from '../blocks/game-cards/draggable'
 import { GameChatsBubble, GameChatsBubbleRef } from '../blocks/game-chat-bubble/game-chat-bubble'
 import { translate } from '@translate'
-import { Logger } from '@services'
+import { GameStateOFC, Logger } from '@services'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { config } from '@config'
 import { useStores } from '@models'
+import { View } from 'react-native'
+import { BlockPersonalizedTargets, BlockPersonalizedTargetsRef } from '../../poker-table-view/blocks'
 
 const FADE_DURATION = 500
 
@@ -66,31 +69,32 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
-    zIndex: 0,
-  },
+    zIndex: 0
+  }
 })
 
 export interface GameBlocks {
-  players: React.MutableRefObject<GamePlayersRef>
-  winners: React.MutableRefObject<GameWinnersRef>
-  timings: React.MutableRefObject<GameTimingsRef>
-  dealer: React.MutableRefObject<GameDealerRef>
-  footer: React.MutableRefObject<GameFooterRef>
-  cards: React.MutableRefObject<GameCardsRef>
-  cells: React.MutableRefObject<GameCellsRef>
-  rankMessages: React.MutableRefObject<GameRankMessagesRef>
-  midHandRoyalties: React.MutableRefObject<GameMidHandRoyaltiesRef>
-  button: React.MutableRefObject<GameButtonRef>
-  details: React.MutableRefObject<GameDetailsRef>
-  timeExtra: React.MutableRefObject<GameTimeExtraRef>
-  chatBubble: React.MutableRefObject<GameChatsBubbleRef>
-  emoji: React.MutableRefObject<GameEmojisRef>
-  cardsSwitch: React.MutableRefObject<GameCardsSwitchRef>
-  fantasyBadges: React.MutableRefObject<GameFantasyBadgesRef>
-  cardTracker: React.MutableRefObject<GameCardTrackerRef>
-  cardTrackerClient: React.MutableRefObject<IGameCardTrackerClientRef>
-  cardSelectButtons: React.MutableRefObject<GameCardSelectButtonsRef>
-  popupMessage: React.MutableRefObject<GamePopupMessageRef>
+  players: RefObject<GamePlayersRef>
+  winners: RefObject<GameWinnersRef>
+  timings: RefObject<GameTimingsRef>
+  dealer: RefObject<GameDealerRef>
+  footer: RefObject<GameFooterRef>
+  cards: RefObject<GameCardsRef>
+  cells: RefObject<GameCellsRef>
+  rankMessages: RefObject<GameRankMessagesRef>
+  midHandRoyalties: RefObject<GameMidHandRoyaltiesRef>
+  button: RefObject<GameButtonRef>
+  details: RefObject<GameDetailsRef>
+  timeExtra: RefObject<GameTimeExtraRef>
+  chatBubble: RefObject<GameChatsBubbleRef>
+  emoji: RefObject<GameEmojisRef>
+  cardsSwitch: RefObject<GameCardsSwitchRef>
+  fantasyBadges: RefObject<GameFantasyBadgesRef>
+  cardTracker: RefObject<GameCardTrackerRef>
+  cardTrackerClient: RefObject<IGameCardTrackerClientRef>
+  cardSelectButtons: RefObject<GameCardSelectButtonsRef>
+  popupMessage: RefObject<GamePopupMessageRef>
+  personalizedTargets: RefObject<BlockPersonalizedTargetsRef>
 }
 
 export interface UseGameBlocks extends GameBlocks {
@@ -102,17 +106,15 @@ export interface UseGameBlocks extends GameBlocks {
 }
 
 export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, modals: GameModals, sharedComponents: SharedComponentsRef): UseGameBlocks => {
-  const blocksRef = useRef(null)
+  const blocksRef = useRef<View>(null)
   const store = useStores()
 
   const blocksNotInitialized = useSharedValue(true, true)
   const showBlocksValue = useSharedValue(0, true)
 
-  const blocksContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: showBlocksValue.value,
-    }
-  })
+  const blocksContainerStyle = useAnimatedStyle(() => ({
+    opacity: showBlocksValue.value
+  }))
 
   const blocks: GameBlocks = {
     players: useRef(null),
@@ -133,49 +135,50 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     fantasyBadges: useRef<GameFantasyBadgesRef>(null),
     cardTracker: useRef(null),
     cardTrackerClient: useRef<IGameCardTrackerClientRef>(null),
+    personalizedTargets: useRef<BlockPersonalizedTargetsRef>(null),
     cardSelectButtons: useRef(null),
     popupMessage: useRef(null)
   }
 
   const onBlocksLayout = useCallback(() => {
-    blocksRef?.current.measure(() => table?.setBlocksReady?.(true))
+    blocksRef.current?.measure(() => table?.setBlocksReady?.(true))
   }, [table])
 
   const handleConfirmPress = useCallback((isForceConfirm = false) => {
-    const { disabled, board } = blocks.cards.current.getVariables()
-    const buttonVisible = blocks.button.current?.getConfirmButtonVisibility()
+    const { disabled = [], board = [] } = blocks.cards.current?.getVariables() ?? {}
+    const buttonVisible = blocks.button.current?.getConfirmButtonVisibility?.() ?? {}
 
     if (buttonVisible) {
       blocks.button.current?.setShowHideConfirmButton(false)
       table.connector?.cardArrangeConfirm(disabled, board, isForceConfirm)
     }
-  }, [])
+  }, [blocks.button, blocks.cards, table.connector])
 
-  const handleReadyPress = useCallback((seatId: number) => table.connector?.readyButton(seatId), [])
+  const handleReadyPress = useCallback((seatId: number) => table.connector?.readyButton(seatId), [table.connector])
 
-  const handleReturnedPress = useCallback((seatId: number) => table.connector?.sitOut(seatId, false), [])
+  const handleReturnedPress = useCallback((seatId: number) => table.connector?.sitOut(seatId, false), [table.connector])
 
   const onSeatPress = useCallback((seatId) => {
-    const gameState = table?.connector?.gameState
+    const gameState = table?.connector?.gameState as GameStateOFC
     if (!gameState.userSeated) {
       Logger.info('OFC BUY_IN SHOW')
-      modals?.buyIn?.current && modals.buyIn.current.show(table.connector.gameState, seatId, false, table.tableIndex)
+      modals?.buyIn?.current && modals.buyIn.current.show(table.connector?.gameState, seatId, false, table.tableIndex)
     }
-  }, [table])
+  }, [modals.buyIn, table.connector?.gameState, table.tableIndex])
 
   const showCardSelectButtons = useRef(() => {
     // update GameCardSelectButtons icon
-    const userCards = blocks.cards.current.getUserBoard()
+    const userCards = blocks.cards.current?.getUserBoard()
     Array(3)
       .fill(0)
       .forEach((_, index) => {
         const maxCard = index === 2 ? 3 : 5
-        const cards = userCards.slice(index * 5, index * 5 + maxCard)
+        const cards = userCards?.slice(index * 5, index * 5 + maxCard)
 
-        if (cards?.some?.((card) => card?.active === true)) {
-          blocks.cardSelectButtons.current.show(index, 'cross')
+        if (cards?.some?.((card) => card?.active)) {
+          blocks.cardSelectButtons.current?.show(index, 'cross')
         } else {
-          blocks.cardSelectButtons.current.hide(index)
+          blocks.cardSelectButtons.current?.hide(index)
         }
       })
   }).current
@@ -197,13 +200,13 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     if (store.AppStateStore.showOFCTipAutomaticPlacement) {
       const { ofcTipConfig } = store.AppStaticConfigStore.ofcGameConfig
       const message = ofcTipConfig?.ofcTipAutoPlacementMessage || translate('ofc.cardsAutoPlaced')
-      blocks.popupMessage.current.show(message, true, 5000)
+      blocks.popupMessage.current?.show(message, true, 5000)
       store.AppStateStore.updateOFCTipAutomaticPlacementCount()
     }
   }).current
 
   const onDragFinalize = useRef((showButton: boolean, showPopup = false) => {
-    const buttonVisible = blocks.button.current?.getConfirmButtonVisibility()
+    const buttonVisible = blocks.button.current?.getConfirmButtonVisibility?.()
 
     if (buttonVisible && showButton && showPopup && !table?.isFantasyHand) {
       blocks.popupMessage.current?.show(translate('ofc.invalidDragMessage'))
@@ -218,31 +221,31 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
   }).current
 
   const dragBeginCallback = useRef(() => {
-    blocks.popupMessage.current.show(translate('ofc.cardsRevealingShortly'), false)
+    blocks.popupMessage.current?.show(translate('ofc.cardsRevealingShortly'), false)
   }).current
 
   const onPlayerImagePress = useCallback((seatId, lbRank = 0) => {
     const gameState = table?.connector?.gameState
-    const seatInfo = gameState?.userSeats?.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+    const seatInfo = gameState?.userSeats?.find((user: { seatId: number; state: string }) => user.seatId === seatId && user.state !== 'reserved')
     Logger.info(`onPlayerImagePress seatId-${seatId} | gameState${JSON.stringify(gameState)} seatInfo-${seatInfo}`)
     if (!seatInfo) {
       onSeatPress(seatId)
     } else {
       Logger.info('OFC PLAYER_DETAILS SHOW')
-      sharedComponents?.userInfo?.current.show(seatId, table, lbRank)
+      sharedComponents?.userInfo?.current?.show(seatId, table, lbRank)
     }
-  }, [table])
+  }, [onSeatPress, sharedComponents?.userInfo, table])
 
   const handleCardsSwitchPress = useCallback((type: GameCardSwitchType) => {
     sortCards(table.roomId, type)
-    blocks.cards.current.resetTappedCards()
-  }, [table])
+    blocks.cards.current?.resetTappedCards()
+  }, [blocks.cards, table.roomId])
 
-  const showBlocks = () => {
+  const showBlocks = (): void => {
     blocksNotInitialized.value = false
   }
 
-  const hideBlocks = () => {
+  const hideBlocks = (): void => {
     blocksNotInitialized.value = true
   }
 
@@ -267,9 +270,9 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
       return
     }
 
-    const userCards = blocks.cards.current.getUserBoard()
+    const userCards = blocks.cards.current?.getUserBoard()
     const counter = { 0: 0, 1: 0, 2: 0, 3: 0 }
-    userCards.forEach((card) => {
+    userCards?.forEach((card) => {
       if (card) {
         const row = card?.row ?? 0
         counter[row]++
@@ -286,11 +289,11 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
           blocks.cardSelectButtons.current?.show(row, 'tick')
         } else {
           // check if can show cross button else hide
-          const cards = userCards.slice(row * 5, row * 5 + maxCards)
-          if (cards?.some?.((card) => card?.active === true)) {
-            blocks.cardSelectButtons.current.show(row, 'cross')
+          const cards = userCards?.slice(row * 5, row * 5 + maxCards)
+          if (cards?.some?.((card) => card?.active)) {
+            blocks.cardSelectButtons.current?.show(row, 'cross')
           } else {
-            blocks.cardSelectButtons.current.hide(row)
+            blocks.cardSelectButtons.current?.hide(row)
           }
         }
       }
@@ -303,21 +306,21 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     } else {
       blocks.cards.current?.dropBoardCards(row + 1, () => {
         // hide Confirm button
-        blocks.button.current.setShowHideConfirmButton(false)
+        blocks.button.current?.setShowHideConfirmButton(false)
       })
     }
   }).current
 
   const handleVariantPress = useRef((type) => {
-    const handStrength = table.connector.gameState.fantasy?.[type]
+    const handStrength = table.connector?.gameState.fantasy?.[type]
     if (handStrength && handStrength.length > 0) {
-      const handStrength = table.connector.gameState.fantasy[type]
+      const handStrengthNew = table.connector?.gameState.fantasy[type]
 
       // remove first handStrength item and put at end
       // this will show next cards on next time footer click
-      const cards = handStrength.shift()
-      handStrength.push(cards)
-      blocks.cards.current.tapCards(cards)
+      const cards = handStrengthNew.shift()
+      handStrengthNew.push(cards)
+      blocks.cards.current?.tapCards(cards)
       handleCardTap(cards.length)
     }
   }).current
@@ -333,10 +336,10 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
   }).current
 
   useEffect(() => {
-    const cells = blocks.cells.current.pickedCells()[0].map((cell) => cell.getVariables())
-    const bottomCells = blocks.cells.current.bottomCells().map((cell) => cell.getVariables())
+    const cells = blocks.cells.current?.pickedCells()[0].map((cell) => cell.getVariables?.()) as GameCellVars[]
+    const bottomCells = blocks.cells.current?.bottomCells().map((cell) => cell.getVariables?.()) as GameCellVars[]
     dragInit(table?.roomId, cells, bottomCells)
-  }, [])
+  }, [blocks.cells, table?.roomId])
 
   const cachedBlocks = useMemo(() => {
 
@@ -380,6 +383,6 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     hideBlocks,
     showHideBlocks,
     renderBlocks: () => cachedBlocks,
-    handleConfirmPress,
+    handleConfirmPress
   }
 }

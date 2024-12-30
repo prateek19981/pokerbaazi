@@ -147,6 +147,7 @@ type AppStateViewsType = {
   ngeFreerollEnabled: boolean
   isBombPotEnabled: boolean
   reKycDate: string
+  personalisedTargets: ObjectType[]
 }
 
 type AppStateActionsType = ModelActions & {
@@ -550,6 +551,16 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  updateExpiredPersonalisedTargets: (): void => {
+    const personalisedTarget = self.fsUserData?.personalisedTarget || []
+    personalisedTarget.forEach((target) => {
+      if (target.targetId && target.expiryDate && target.isSeen === false) {
+        target.isSeen = true
+      }
+    })
+    self.updateUserFireStoreData({ personalisedTarget })
+  },
+
   setMuteTutorialAudio: (status: boolean): void => {
     self.muteTutorialAudio = status
   },
@@ -891,6 +902,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get reKycDate(): string {
     return self.fsUserData?.kyc_expiry_date || ''
+  },
+
+  get personalisedTargets(): ObjectType[] {
+    return self.fsUserData?.personalisedTarget || []
   }
 })
 

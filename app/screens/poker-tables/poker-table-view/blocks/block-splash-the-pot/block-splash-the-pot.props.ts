@@ -22,14 +22,6 @@ export interface SplashDropParams {
   isMegaSplash: boolean
 }
 
-export interface BlockSplashThePotProps {
-  ref?: Ref<BlockSplashThePotRef>
-  table: PokerTableType
-  points: PlayerPoints
-  blocksNotInitialized: SharedValue<boolean>
-  sharedComponents: SharedComponentsRef
-}
-
 export interface BlockSplashThePotComponentRef {
   reset: FunctionType
   showSplashAnimation: (params: SplashDropParams, animate: boolean) => void
@@ -41,3 +33,10 @@ export interface BlockSplashThePotRef extends BlockSplashThePotComponentRef {
   hide: (params: HideSplashParams) => void
 }
 
+export interface BlockSplashThePotProps {
+  ref?: Ref<BlockSplashThePotRef>
+  table: PokerTableType
+  points: PlayerPoints
+  blocksNotInitialized: SharedValue<boolean>
+  sharedComponents: SharedComponentsRef
+}

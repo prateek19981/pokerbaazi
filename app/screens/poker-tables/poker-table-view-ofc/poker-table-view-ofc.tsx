@@ -25,6 +25,7 @@ import { useGamePoints } from './import/use-game-points'
 
 import { PokerTableViewOFCProps } from './poker-table-view-ofc.props'
 import { styles } from './poker-table-view-ofc.styles'
+import { BlockPersonalizedTargets } from '../poker-table-view/blocks'
 
 const APP_MINIMISE_TIME = 5000
 
@@ -347,6 +348,7 @@ export const PokerTableViewOFC: React.FunctionComponent<PokerTableViewOFCProps> 
       <CustomPressable style={styles.TableContainer} animated={false} onPress={handleScreenPress}>
         <ChatButtonOFC sharedComponents={sharedComponents} table={table} />
         <RewardsButtonOFC sharedComponents={sharedComponents} table={table} />
+        <BlockPersonalizedTargets ref={blocks.personalizedTargets} table={table} />
         <RulesInfoButtonOFC sharedComponents={sharedComponents} table={table} />
         <HandHistoryButtonOFC sharedComponents={sharedComponents} table={table} />
         {blocks.renderBlocks()}

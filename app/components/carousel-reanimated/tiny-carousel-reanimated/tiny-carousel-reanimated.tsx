@@ -38,15 +38,16 @@ export interface TinyCarouselReanimatedComponentProps {
   paginationDotStyle?: ViewStyle
   paginationDotActiveScale?: number
   paginationDotInactiveScale?: number
-  panGestureHandlerProps?: Partial<Omit<PanGestureHandlerProps, "onHandlerStateChange" | "enabled">>
-  carouselRef?: any,
+  panGestureHandlerProps?: Partial<Omit<PanGestureHandlerProps, 'onHandlerStateChange' | 'enabled'>>
+  carouselRef?: any
   activeIndex?: number
+  carouselStyle?: ViewStyle
 }
 
 const LEADERBOARD_TYPE = [
   'LEADERBOARD_WINNINGS',
   'LEADERBOARD_VIEW_ALL',
-  'LEADERBOARD_WHAT',
+  'LEADERBOARD_WHAT'
 ]
 
 const LeaderboardView = (props: any) => {
@@ -81,7 +82,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
-    from = "",
+    from = '',
     showHowToPlay = false,
     autoplay = true,
     loop = true,
@@ -98,7 +99,8 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     paginationDotInactiveScale = 0.9,
     panGestureHandlerProps,
     carouselRef,
-    activeIndex
+    activeIndex,
+    carouselStyle
   } = props
 
   const itemHeight = height || (width / 5)
@@ -115,9 +117,9 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
       deeplinkNavigate(item, 'BANNERS')
       trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
         {
-          name: item.name || "",
-          buttonText: item.buttonText || "",
-          bannerType: from || ""
+          name: item.name || '',
+          buttonText: item.buttonText || '',
+          bannerType: from || ''
         }
       )
 
@@ -126,7 +128,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
         banner_name: item.name,
         lobby_name: from,
         redirection: item,
-        banner_type: from,
+        banner_type: from
       })
     }
 
@@ -150,7 +152,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
       return (
         <>
           <ReanimatedCarousel
-           ref={carouselRef}
+            ref={carouselRef}
             panGestureHandlerProps={panGestureHandlerProps}
             loop={loop}
             width={props.width || Device.screenWidth}
@@ -161,9 +163,10 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
             scrollAnimationDuration={scrollAnimationDuration}
             renderItem={renderItem || renderTinyItem}
             onProgressChange={(_, absoluteProgress) => (progressValue.value = absoluteProgress)}
+            style={carouselStyle}
           />
-          {(showPaginationDots && banners.length && progressValue) ? (
-            <View style={paginationStyle}>
+          {(showPaginationDots && banners.length && progressValue) ?
+            (<View style={paginationStyle}>
               <Pagination
                 length={banners.length}
                 progressValue={progressValue}
@@ -177,7 +180,8 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
                 activeIndex={activeIndex}
               />
             </View>
-          ) : null}
+            )
+            : null}
         </>
       )
     }

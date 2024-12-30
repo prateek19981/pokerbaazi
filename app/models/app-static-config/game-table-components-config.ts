@@ -21,6 +21,7 @@ export const gameTableComponentsConfig = {
   blockEmojis: true,
   blockSplashThePot: true,
   blockLeaderboard: true,
+  blockPersonalizedTargets: true,
 
   // Modals
   modalUserActionMain: true,

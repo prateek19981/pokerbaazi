@@ -90,6 +90,7 @@ import { shuffledConfig } from './static-shuffled-config'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config.ts'
+import { personalisedTargetConfig } from './personalised-target-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -175,6 +176,7 @@ export const AppStaticConfigData = {
   wptTournamentWinnersConfig,
   pokerTeamProConfig,
   pubSubEventsConfig,
+  personalisedTargetConfig,
   statesConfig,
   tableInfoModalConfig,
   shuffledConfig,
@@ -405,6 +407,7 @@ export const AppStaticConfigModel = types
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     wptTournamentWinnersConfig: types.frozen(AppStaticConfigData.wptTournamentWinnersConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
+    personalisedTargetConfig: types.frozen(AppStaticConfigData.personalisedTargetConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),

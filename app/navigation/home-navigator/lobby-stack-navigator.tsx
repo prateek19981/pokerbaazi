@@ -20,7 +20,7 @@ import {
   MissionsDailyTaskModal,
   BirthdayModal,
   OGEAuthorization,
-  PersonalisedTargetsBottomModal,
+  PersonalisedTargetsBottomModalV2,
   PersonalisedTargetsMilestoneAchievedModal,
   ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
@@ -33,10 +33,11 @@ import {
   PokerShuffledAvatarAddedModal,
   WPTWinnerPopupModal,
   PoyLeaderboardUpdationModal,
-  ScreenBlockerRef
+  ScreenBlockerRef,
+  PersonalisedTargetsClaimableRewardModal
 } from '@components'
 import { colors } from '@theme'
-import { getScreen } from '@screens'
+import { getScreen, PtHandsPlayed } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 
 const LobbyStack = createNativeStackNavigator()
@@ -222,7 +223,6 @@ const AppModals = observer(() => {
                 <ReferralRewardPopupModal />
                 <BannerModal />
                 <BonusModal />
-                <PersonalisedTargetsBottomModal />
                 <UsernameUpdateConfirmationModal />
                 <ScreenBlockerNew
                   defaultVisible={false}
@@ -247,6 +247,8 @@ const AppModals = observer(() => {
                 <LeaderboardCongratulations />
                 <PokerBreakModal/>
                 <PoyLeaderboardUpdationModal />
+                <PersonalisedTargetsClaimableRewardModal />
+                <PersonalisedTargetsBottomModalV2 />
               </>
           }
         </>
@@ -442,7 +444,15 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PersonalisedTargetsAllTickets" getComponent={() => Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PersonalisedTargetExpiredTargetsList" getComponent={() => Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PersonalisedTargetSummary" getComponent={() => Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetV2" getComponent={() => Screens.PersonalisedTargetV2} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetDetailsV2" getComponent={() => Screens.PersonalisedTargetDetailsV2} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PersonalisedTargetDetails" getComponent={() => Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsCoinsHistory" getComponent={() => Screens.PtCoinsHistory} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsHandsPlayed" getComponent={() => Screens.PtHandsPlayed} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsAllRewards" getComponent={() => Screens.PtAllRewards} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsClaimScreen" getComponent={() => Screens.PtClaimScreen} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PersonalisedTargetsFaq" getComponent={() => Screens.PtFaq} options={styles.mainScreenConfig} />
+
           <LobbyStack.Screen name="VideoPlayer" getComponent={() => Screens.VideoPlayer} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Missions" getComponent={() => Screens.Missions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="BadBeatCounter" getComponent={() => Screens.BadBeatCounter} options={styles.mainScreenConfig} />

@@ -27,6 +27,8 @@ import {
   BlockLeaderboardRef,
   BlockOpenCards,
   BlockOpenCardsRef,
+  BlockPersonalizedTargets,
+  BlockPersonalizedTargetsRef,
   BlockPlayerPlaceholder,
   BlockPlayerPlaceholderRef,
   BlockPlayers,
@@ -35,6 +37,7 @@ import {
   BlockRabbitCardsRef,
   BlockRit,
   BlockSplashThePot,
+  BlockSplashThePotRef,
   BlockTimeExtra,
   BlockTimings,
   BlockTimingsRef,
@@ -45,7 +48,6 @@ import {
   BlockWinners,
   BlockWinnersRef
 } from '../blocks'
-import { BlockSplashThePotRef } from '../blocks/block-splash-the-pot/block-splash-the-pot.props'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
@@ -111,6 +113,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     rit: useRef(null),
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
+    personalizedTargets: useRef<BlockPersonalizedTargetsRef>(null),
     leaderboard: useRef<BlockLeaderboardRef>(null)
   }
 
@@ -208,7 +211,8 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && (table.newGameEngine && !table.isTourney)  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
-          {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} /> }
+          {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockPersonalizedTargets) && table.newGameEngine && !table.isTourney && !table.isPracticeTable && !table.isPrivateTable && <BlockPersonalizedTargets ref={blocks.personalizedTargets} table={table} />}
         </Animated.View>
       </>
     )

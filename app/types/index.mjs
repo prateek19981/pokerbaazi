@@ -57,6 +57,10 @@ const CustomTypes = {
   MilestoneType: 'readonly',
   ActiveTargetDataType: 'readonly',
   HomeScreenTileDataType: 'readonly',
+  PtActiveTargetItemType: 'readonly',
+  PTRewardItemType: 'readonly',
+  PTPrizeType: 'readonly',
+  TargetDetailsMapType: 'readonly',
 
   /* pub-sub types */
   PubSubEventCallbackType: 'readonly',

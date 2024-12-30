@@ -2,28 +2,26 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-ofc.config'
+import { BOTTOM_POSITION, BUTTON_BORDER_RADIUS, BUTTON_SIZE, HORIZONTAL_POSITION, ICON_SIZE } from '../utils'
 
-const BUTTON_BOTTOM_POSITION = 40 * Device.tableScale
+const REWARDS_BOTTOM_POSITION = BOTTOM_POSITION[1] * Device.tableScale
+const REWARDS_RIGHT_POSITION = HORIZONTAL_POSITION[1] * Device.tableScale
 
 export const styles = StyleSheet.create({
-  Container: {
-    width: 162,
-    height: 44,
-  } as ViewStyle,
 
   RewardsButton: {
     position: 'absolute',
-    bottom: BUTTON_BOTTOM_POSITION,
-    right: 60,
+    bottom: REWARDS_BOTTOM_POSITION,
+    right: REWARDS_RIGHT_POSITION,
     zIndex: Z_INDEX_BLOCKS.OFC_REWARDS_BUTTON
   } as ViewStyle,
 
   RewardsTextContainer: {
     position: 'absolute',
-    bottom: BUTTON_BOTTOM_POSITION,
+    bottom: REWARDS_BOTTOM_POSITION,
     right: -210,
     width: 190,
-    height: 44,
+    height: BUTTON_SIZE,
     borderColor: colors.palette.yellowF5E,
     borderRadius: 4,
     borderWidth: 1,
@@ -32,28 +30,26 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingRight: 25,
-    paddingLeft: 5,
+    paddingLeft: 5
   } as ViewStyle,
 
   RewardsContainer: {
-    height: 44,
-    width: 44,
-    borderRadius: 44,
-    borderWidth: 2,
-    backgroundColor: colors.palette.black0E,
+    height: BUTTON_SIZE,
+    width: BUTTON_SIZE,
+    borderRadius: BUTTON_BORDER_RADIUS,
+    borderColor: colors.palette.blue48,
+    backgroundColor: colors.palette.black50,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   RewardImage: {
-    width: 35,
-    height: 35,
+    width: ICON_SIZE,
+    height: ICON_SIZE
   } as ImageStyle,
 
   CircularProgress: {
-    height: 44,
-    width: 44,
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   RewardsText: {

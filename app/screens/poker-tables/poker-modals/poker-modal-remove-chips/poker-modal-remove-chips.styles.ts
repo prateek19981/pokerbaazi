@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
 
   CheckBoxContainer: {
     padding: 4,
-    backgroundColor: colors.palette.backgroundBlue,
+    backgroundColor: colors.palette.black0E1,
     borderRadius: 4,
     marginRight: 0,
     marginLeft: 0,

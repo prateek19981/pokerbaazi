@@ -4,7 +4,7 @@ import {
   CustomLottieView,
   CustomTouchableOpacity,
   CustomView,
-  PersonalisedTargetsProgressBar,
+  PersonalisedTargetsProgressBar
 } from '@components'
 import React, { useEffect, useRef, useState } from 'react'
 import Animated, {
@@ -14,7 +14,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withSequence,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated'
 import { makeStyles } from './table-coins-popup-button.styles'
 import { useTheme } from '@theme'
@@ -59,7 +59,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
 
   const isFirstSessionOfTheDay = () => {
     if (lastSessionDate) {
-      const newDate:any = new Date(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD))
+      const newDate: any = new Date(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD))
       const lastDate: any = new Date(formatDate(new Date(lastSessionDate), DATE_FORMAT.YYYY_MM_DD))
       const diffInMilliseconds = Math.abs(newDate - lastDate)
       const diffInDays = Math.floor(diffInMilliseconds / (1000 * 60 * 60 * 24))
@@ -75,7 +75,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     }
   }
 
-  const renderModal = async() => {
+  const renderModal = (): void => {
     const activeTargetId = store.UserStore.getActiveTargetOnTable(table.roomId)
     const target = personalisedTargets?.activeTargets.find(target => target.targetId === activeTargetId)
     if (target) {
@@ -123,7 +123,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     }
   }
 
-  async function calculateAndRenderMilestone () {
+  const calculateAndRenderMilestone = (): void => {
     const targetId = store.UserStore.getActiveTargetOnTable(table.roomId)
     const activeTargets = personalisedTargets?.activeTargets
     const activeTarget = activeTargets.find(target => target.targetId === targetId)
@@ -180,25 +180,28 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
           ? (
             <CustomView style={[styles.Container, isInfoButtonVisible && styles.InfoContainerPosition]}>
               {
-                milestoneAchieved ? (<>
-                  <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.yellowFFC0 }]}>
-                    <CustomLottieView source={MilestoneAchievedConfetti} autoPlay={true} loop={true} style={styles.Confetti} />
-                    <CustomImage source={images['image_money_bag']} contentFit={'cover'} style={styles.MoneyBagIcon} />
-                  </CustomTouchableOpacity>
-                </>) : (<>
-                  <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.blue165 }]}>
-                    <CustomImage source={images['image_money_bag']} contentFit={'cover'} style={styles.MoneyBagIcon} />
-                  </CustomTouchableOpacity>
-                </>)
+                milestoneAchieved
+                  ? (<>
+                    <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.yellowFFC0 }]}>
+                      <CustomLottieView source={MilestoneAchievedConfetti} autoPlay={true} loop={true} style={styles.Confetti} />
+                      <CustomImage source={images.image_money_bag} contentFit={'cover'} style={styles.MoneyBagIcon} />
+                    </CustomTouchableOpacity>
+                  </>)
+                  : (<>
+                    <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.blue165 }]}>
+                      <CustomImage source={images.image_money_bag} contentFit={'cover'} style={styles.MoneyBagIcon} />
+                    </CustomTouchableOpacity>
+                  </>)
               }
               <Animated.View style={[styles.ProgressContainer, coinsContainerStyle]}>
                 <CustomView style={styles.InnerContainer}>
                   {
                     milestoneAchieved
                       ? (<>
-                      <CustomFastText style={styles.MilestoneAchieved}>Milestone Achieved</CustomFastText>
-                      </>) : (<><CustomFastText style={styles.CoinsToEarn}>{translate(`personalisedTarget.coinsToGo`)}</CustomFastText>
-                    <CustomFastText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarnMore > 0 ? coinsToEarnMore : 0, 2, false, false)} coins`}</CustomFastText></>)
+                        <CustomFastText style={styles.MilestoneAchieved}>Milestone Achieved</CustomFastText>
+                      </>)
+                      : (<><CustomFastText style={styles.CoinsToEarn}>{translate('personalisedTarget.coinsToGo')}</CustomFastText>
+                        <CustomFastText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarnMore > 0 ? coinsToEarnMore : 0, 2, false, false)} coins`}</CustomFastText></>)
                   }
                   <CustomView style={styles.Progress}>
                     <PersonalisedTargetsProgressBar isAnimated={true} showProgressIndicator={false} progressBackgroundColor={colors.palette.brown6C} progressPercentage={milestoneProgress} />
@@ -206,12 +209,13 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
                 </CustomView>
                 <CustomView>
                   <CustomTouchableOpacity onPress={renderModal} style={styles.ArrowContainer}>
-                    <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} contentFit={'contain'}/>
+                    <CustomImage source={images.image_forward_arrow} style={styles.ArrowIcon} contentFit={'contain'}/>
                   </CustomTouchableOpacity>
                 </CustomView>
               </Animated.View>
             </CustomView>
-            ) : null
+          )
+          : null
       }
     </>
   )

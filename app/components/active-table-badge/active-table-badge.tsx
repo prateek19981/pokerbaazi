@@ -24,6 +24,8 @@ import { Icon } from '../icon'
 import { Animated, View } from 'react-native'
 import { PokerGameUtils } from '../../screens/poker-tables/poker-table-main/utils'
 import { styles } from './active-table-badge.style'
+import { PT_DETAILS_TAB_TYPES } from '../../navigation/pt-details-navigator'
+import { PT_HOME_TAB_TYPES } from '../../navigation/pt-home-navigator'
 
 interface ActiveTableBadgeProps {
   handReplayer?: boolean
@@ -91,7 +93,17 @@ const NormalScreens = [
   'DrawerHandHistorySession',
   'SUMMARY',
   'DETAILS',
-  'RaiseABug'
+  'RaiseABug',
+  // Personalised Target
+  'PersonalisedTargetV2',
+  'PersonalisedTargetDetailsV2',
+  PT_DETAILS_TAB_TYPES.ALL_REWARDS,
+  PT_DETAILS_TAB_TYPES.CLAIMED_REWARDS,
+  PT_HOME_TAB_TYPES.ACTIVE,
+  PT_HOME_TAB_TYPES.COMPLETED,
+  'PersonalisedTargetsCoinsHistory',
+  'PersonalisedTargetsHandsPlayed',
+  'PersonalisedTargetsAllRewards'
 ]
 
 const MinimisedScreens = [
@@ -118,7 +130,17 @@ const MinimisedScreens = [
   'DrawerHandHistorySession',
   'SUMMARY',
   'DETAILS',
-  'RaiseABug'
+  'RaiseABug',
+  // Personalised Target
+  'PersonalisedTargetV2',
+  'PersonalisedTargetDetailsV2',
+  PT_DETAILS_TAB_TYPES.ALL_REWARDS,
+  PT_DETAILS_TAB_TYPES.CLAIMED_REWARDS,
+  PT_HOME_TAB_TYPES.ACTIVE,
+  PT_HOME_TAB_TYPES.COMPLETED,
+  'PersonalisedTargetsCoinsHistory',
+  'PersonalisedTargetsHandsPlayed',
+  'PersonalisedTargetsAllRewards'
 ]
 
 const ScreensWithCustomBottomSpace = {

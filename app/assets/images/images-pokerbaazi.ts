@@ -100,6 +100,8 @@ export const AllImages = [
 
   'winner_info_win_type_bg',
 
+  'personalized_targets',
+
   // Bomb Pot
   'bomb_pot_table_icon',
   'bomb_pot_icon',
@@ -522,7 +524,43 @@ export const AllImages = [
 
   // NPS
   'image_nps_rank_bg',
-  'image_nps_terms_conditions'
+  'image_nps_terms_conditions',
+
+  //Personalised Target
+  'image_hand_coin_icon',
+  'image_cash_money_rupees',
+  'image_pt_arrow_icon',
+  'image_tickets_icon',
+  'image_cash_money_icon',
+  'image_fire_icon',
+  'image_clock_icon',
+  'image_hands_icon',
+  'image_blinds_icon',
+  'image_trophy_icon',
+  'image_coin_circle',
+  'image_hands_circle',
+  'image_pb_coin',
+  'image_hand_card_sm',
+  'image_treasure_chest',
+  'image_mega_reward_bg',
+  'image_mega_reward_icon',
+  'image_question_mark_circle',
+  'image_pt_bottom_modal_bg',
+  'image_target_illustration',
+  'image_pt_home_screen_tile_bg',
+  'image_pt_target_icon_bg',
+  'image_circle_bg',
+  'image_congrats_bg',
+  'image_transaction_icon',
+  'image_target_details_bar_bg',
+  'image_target_details_bar_half_bg',
+  'image_pt_home_page_title_bg',
+  'image_ticket_inactive_icon',
+  'image_cash_money_inactive_icon',
+  'image_profile_drawer_bg',
+  'image_mega_reward_gradient_text',
+  'image_checkered_flag',
+  'image_pt_faq_icon'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1011,6 +1049,43 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     // NPS
     case 'image_nps_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/rank.webp`)
     case 'image_nps_terms_conditions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-terms-conditions.webp`)
+
+    // Personalised Target
+    case 'personalized_targets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/personalized-targets.webp`)
+    case 'image_hand_coin_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/hand-coin.webp`)
+    case 'image_cash_money_rupees': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/cash-money-rupees.webp`)
+    case 'image_pt_arrow_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-arrow-icon.webp`)
+    case 'image_cash_money_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/cash-money.webp`)
+    case 'image_tickets_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/tickets-icon.webp`)
+    case 'image_fire_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/fire-icon.webp`)
+    case 'image_clock_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/clock-icon.webp`)
+    case 'image_hands_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/hands-icon.webp`)
+    case 'image_blinds_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/blinds.webp`)
+    case 'image_trophy_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/trophy-icon.webp`)
+    case 'image_coin_circle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/coin-circle.webp`)
+    case 'image_hands_circle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/hands-play-header.webp`)
+    case 'image_pb_coin': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pb-coin.webp`)
+    case 'image_hand_card_sm': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/hands-card-sm.webp`)
+    case 'image_treasure_chest': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/treasure-chest.webp`)
+    case 'image_mega_reward_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/mega-reward-bg.webp`)
+    case 'image_mega_reward_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/mega-reward-icon.webp`)
+    case 'image_question_mark_circle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/question-mark-circle.webp`)
+    case 'image_pt_bottom_modal_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-bottom-modal-bg.webp`)
+    case 'image_target_illustration': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/target-illustration.webp`)
+    case 'image_pt_home_screen_tile_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-home-screen-tile-bg.webp`)
+    case 'image_pt_target_icon_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-target-icon-bg.webp`)
+    case 'image_pt_home_page_title_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-home-page-title-bg.webp`)
+    case 'image_circle_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/circle-bg.webp`)
+    case 'image_congrats_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/congrats-bg.webp`)
+    case 'image_transaction_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/transaction.webp`)
+    case 'image_target_details_bar_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/target-details-bar-bg.webp`)
+    case 'image_target_details_bar_half_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/target-details-bar-half-bg.webp`)
+    case 'image_ticket_inactive_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/ticket-inactive-icon.webp`)
+    case 'image_cash_money_inactive_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/cash-money-inactive.webp`)
+    case 'image_profile_drawer_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-profile-drawer-bg.webp`)
+    case 'image_mega_reward_gradient_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/mega-reward-gradient-text.webp`)
+    case 'image_checkered_flag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/checkered-flag.webp`)
+    case 'image_pt_faq_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-faq-icon.webp`)
 
     default: return null
   }

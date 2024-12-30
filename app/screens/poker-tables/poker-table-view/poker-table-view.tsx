@@ -503,7 +503,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
       <TableFTDBonusButton table={table} />
       {table?.isLeaderboardEnabled ? <TableLeaderboardButton sharedComponents={sharedComponents} table={table} /> : null}
-      <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
+
       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
       {table?.isTableAllInFold || table?.isSuperHoldem
         ? (

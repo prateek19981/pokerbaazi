@@ -62,13 +62,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const getRequiredDetails = async (initialDataFetched: boolean): Promise<void> => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats_v2', 'ftd_details', 'account_detail']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'current_lb_stats_v2', 'ftd_details', 'account_detail']
     if (!initialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails('Home', params)
+    await store.UserStore.getActivePromotions('Home', { personalise_target_data: true })
     await store.AuthStore.getTotalPlayersNGE()
     // TODO: Will fetch these details from Profile API once the changes are done in API
     /**

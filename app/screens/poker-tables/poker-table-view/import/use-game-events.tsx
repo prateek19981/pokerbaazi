@@ -1670,6 +1670,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.bombPot.current?.show(params)
       } else if (event === 'table-bomb-pot-reset') {
         modals.bombPot.current?.reset()
+      } else if (event === 'table-personalized-targets-show') {
+        blocks.personalizedTargets?.current?.show(params)
+      } else if (event === 'table-personalized-targets-hide') {
+        blocks.personalizedTargets?.current?.hide(params.hideBlock)
       } else if (event === 'table-splash-the-pot-show') {
         blocks.splashThePot.current?.show(params)
       } else if (event === 'table-splash-the-pot-hide') {

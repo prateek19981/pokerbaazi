@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS, getDateDifferenceWithInputFormat, Storage } from '@utils'
-import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority, SECURE_STORAGE_USER_FIRST_SESSION_OF_DAY } from '@constants'
+import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority, SECURE_STORAGE_USER_FIRST_SESSION_OF_DAY, PT_MODAL_TYPES } from '@constants'
 import { Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
@@ -13,7 +13,7 @@ export const defaultFilterValues = {
   prizeTypeTicket: false,
   startDate: subtractFromDate(null, 30, TIME_HANDS.DAYS),
   endDate: new Date(),
-  totalFilterCount: 0,
+  totalFilterCount: 0
 }
 
 const personalisedTargetActions = (self) => ({

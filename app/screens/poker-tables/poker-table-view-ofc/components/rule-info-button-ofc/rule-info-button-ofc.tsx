@@ -34,7 +34,7 @@ export const RulesInfoButtonOFC: React.FunctionComponent<OFCRulesInfoButtonProps
   return (
     <CustomTouchableOpacity testID="game-table-info-button" style={styles.InfoIcon} onPress={handleOpenOfcRules}>
       {displayFestivities && <FestivalIcon />}
-      <Icon name={'info-icon-big'} size={22} color={colors.palette.white} />
+      <Icon name={'info-icon-big'} size={22} color={colors.palette.orangeE8} />
     </CustomTouchableOpacity>
   )
 })

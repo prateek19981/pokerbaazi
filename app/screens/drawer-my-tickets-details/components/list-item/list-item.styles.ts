@@ -64,7 +64,7 @@ export const makeStyles = (colors, isDark) => StyleSheet.create({
   } as ViewStyle,
 
   TicketText: {
-    fontSize: 16,
+    fontSize: Device.screenWidth > 410 ? 16 : Device.screenWidth > 380 ? 14 : 12,
     fontFamily: fonts.medium,
     lineHeight: 23,
     color: isDark ? colors.palette.white : colors.palette.black

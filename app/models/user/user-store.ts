@@ -256,6 +256,19 @@ const userActions = (self) => ({
     }
   }),
 
+  /**
+   *  Fetches user personal info along with other profile screen data
+   */
+  getActivePromotions: flow(function *(screenId: string, payload: ObjectType) {
+    try {
+      const data = yield Api.getActivePromotions(payload)
+      self.rootStore.PersonalisedTargetStoreV2.setActiveTargetsList(data.msg?.personalisedTargetData || {})
+    } catch (error) {
+      self.isLoadingProfileDetails = false
+      self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })
+    }
+  }),
+
   getStatesList: flow(function *() {
     try {
       const result = yield Api.getStatesList()

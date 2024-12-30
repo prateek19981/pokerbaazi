@@ -200,6 +200,12 @@ export enum TOURNEY_TYPE {
   ALL_IN = 14,
 }
 
+export enum TOURNEY_TYPE_DESC {
+  CASH = 'Ring',
+  ZOOM = 'Zoom',
+  ALL_IN = 'ALL-IN OR FOLD'
+}
+
 export enum SEAT_SHIFT_PROGRESS {
   DEFAULT = 0,
   IN_PROGRESS = 1,

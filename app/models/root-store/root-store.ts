@@ -87,6 +87,7 @@ import { TournamentWinnersModel } from '../tournament-winners'
 import { HomeTourneyDetailsV2Model } from '../home-tourney-v2'
 
 import { DeleteAccountUserModel } from '../delete-account'
+import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -151,6 +152,7 @@ const rootStoreProps = {
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
+  PersonalisedTargetStoreV2: types.optional(PersonalisedTargetModelV2, {}),
   BadBeatCounterStore: types.optional(BadBeatCounterModel, {}),
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),

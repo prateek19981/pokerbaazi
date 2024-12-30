@@ -606,6 +606,10 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-rebuy-modal-show', test)
   }
 
+  const showAnimation = () => {
+    blocks.personalizedTargets.current.show({ header: 'Claim Reward', message: '100 Coins', achieved: true })
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -624,6 +628,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showRebuyNew} title="Show Rebuy" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAnimation} title="showAnimation" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

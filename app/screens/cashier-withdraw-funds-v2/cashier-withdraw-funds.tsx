@@ -26,6 +26,7 @@ import { PopUpForWithdrawLimits } from './components/pop-up-withdraw-limits'
 import { OtherOptions } from './components/other-options'
 import { SettingsNote } from './components/settings-note'
 import { LinkedAccount } from './components/linked-account'
+import { PtWithdrawStreakModal } from './components/pt-withdraw-streak-modal'
 
 const screenId = 'Withdraw.main'
 
@@ -59,6 +60,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isInstantWithdrawDisabled
   } = store.WithDrawStore
   const { account: bankDetails } = store.UserStore
+  const { getWithdrawStreakEnableActiveTargets } = store.PersonalisedTargetStoreV2
+
+  const withdrawStreakEnableActiveTargets = getWithdrawStreakEnableActiveTargets()
 
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
 
@@ -69,6 +73,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [showWithdrawSettingsNote, setShowWithdrawSettingsNote] = useState(true)
   const [isVisibleWithdrawalTypeModal, setIisVisibleWithdrawalTypeModal] = useState(false)
 
+  const [isVisiblePtActiveStreakModal, setIsVisiblePtActiveStreakModal] = useState(false)
   const [isPaymentModeVisible, setPaymentModeVisible] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
@@ -235,6 +240,27 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     }
   }, [withdrawDone])
 
+  const checkWithdraw = async () => {
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
+  }
+
+  const onClickWithdraw = (): void => {
+    console.log({ withdrawStreakEnableActiveTargets })
+    if (withdrawStreakEnableActiveTargets.length > 0) {
+      setIsVisiblePtActiveStreakModal(true)
+    } else {
+      checkWithdraw()
+    }
+  }
+
+  const onConfirmBreakWithdrawStreak = () => {
+    setIsVisiblePtActiveStreakModal(false)
+    checkWithdraw()
+    trackEventCleverTap(TRACK_EVENTS.PT_WITHDRAW_STREAK_BREAK_POPUP_CLICKED, store.AuthStore, {
+      action_button: 'withdraw'
+    })
+  }
+
   const onTdsProceed = async (isInstantWithdraw, isTaxesBreakupExpanded) => {
     trackEventCleverTap(
       TRACK_EVENTS.WITHDRAWAL_MODE_SELECTED,
@@ -331,6 +357,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           withdrawalAmount={withdrawalAmount}
           setWithdrawalAmount={setWithdrawalAmount}
           screenId={screenId}
+          onClickWithdraw={onClickWithdraw}
         />
         <LinkedAccount withdrawState={withdrawState} withdrawalAmount={withdrawalAmount} />
         <OtherOptions />
@@ -338,7 +365,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       </CustomScrollView>
 
       {isVisibleWithdrawalTypeModal && <WithdrawTypeModal {...withdrawTypeProps} isVisible={!isPaymentModeVisible && isTDSDialogOpen} />}
-
+      <PtWithdrawStreakModal activeTargets={withdrawStreakEnableActiveTargets} isVisible={isVisiblePtActiveStreakModal} onModalHide= {() => setIsVisiblePtActiveStreakModal(false)} onConfirm={onConfirmBreakWithdrawStreak}/>
       {isPaymentModeVisible && (
         <PaymentModes
           isVisible

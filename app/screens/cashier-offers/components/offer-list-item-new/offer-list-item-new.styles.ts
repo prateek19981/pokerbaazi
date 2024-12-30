@@ -13,7 +13,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 10,
     borderWidth: 2,
     paddingVertical: 10,
-    borderColor: isDark ? colors.palette.grey33 : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.grey33 : colors.palette.greyE9E
   } as ViewStyle,
   CutOffsContainer: {
     position: 'absolute',

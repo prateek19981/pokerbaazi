@@ -16,17 +16,17 @@ const styles = StyleSheet.create({
     height: 80 * Device.tableScale,
     backgroundColor: colors.palette.black35,
     borderRadius: 10 * Device.tableScale,
-    zIndex: 1001,
+    zIndex: 1001
   },
 
   TestContentContainer: {
     alignItems: 'center',
     paddingVertical: 10 * Device.tableScale,
-    paddingHorizontal: 10 * Device.tableScale,
+    paddingHorizontal: 10 * Device.tableScale
   },
 
   TestContainerRow: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   TestButton: {
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4 * Device.tableScale,
     paddingVertical: 4 * Device.tableScale,
     borderRadius: 4 * Device.tableScale,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   TestButtonTitle: {
@@ -46,20 +46,18 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.medium,
     color: colors.palette.whiteFF
-  } as TextStyle,
+  } as TextStyle
 })
 
-const TestButton = ({ title, onPress }) => {
-  return (
-    <CustomTouchableOpacity style={styles.TestButton} onPress={onPress}>
-      <CustomFastText style={styles.TestButtonTitle}>{title}</CustomFastText>
-    </CustomTouchableOpacity>
-  )
-}
+const TestButton = ({ title, onPress }) => (
+  <CustomTouchableOpacity style={styles.TestButton} onPress={onPress}>
+    <CustomFastText style={styles.TestButtonTitle}>{title}</CustomFastText>
+  </CustomTouchableOpacity>
+)
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
 
-  const dealFantasyCards = async () => {
+  const dealFantasyCards = () => {
     const cards = ['5H', '5D', '2C', 'QD', '6D', 'QC', 'KH', 'KS', 'TH', '7S', 'AD', '3D', '8C', '8D']
     const dealerPosition = blocks.dealer.current?.getPosition()
 
@@ -73,11 +71,11 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           maxCard: 13,
           round: 0,
           cards,
-          cells: [true, true, true, true, true, true, true, true, true, true, true, true, true],
-        },
+          cells: [true, true, true, true, true, true, true, true, true, true, true, true, true]
+        }
       ],
       'classic',
-      'classic',
+      'classic'
     )
 
     const fantasy = {
@@ -86,7 +84,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         ['KH', 'KS'],
         ['QD', 'QC'],
         ['7S', '7H'],
-        ['5H', '5D'],
+        ['5H', '5D']
       ],
       TWO_PAIR: [
         ['KH', 'KS', 'QD', 'QC'],
@@ -94,8 +92,8 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         ['KH', 'KS', '5H', '5D'],
         ['QD', 'QC', '7S', '7H'],
         ['QD', 'QC', '5H', '5D'],
-        ['7S', '7H', '5H', '5D'],
-      ],
+        ['7S', '7H', '5H', '5D']
+      ]
     }
     // table.c.gameState.fantasy = fantasy
     blocks.footer.current.setVisibility(true, true)
@@ -122,45 +120,82 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     blocks.fantasyBadges.current?.getAll().forEach(fantasyBadge => fantasyBadge?.hide())
   }
 
-  const cachedButtons = useMemo(() => {
-    return (
-      <>
-        <ScrollView style={styles.TestContainer} contentContainerStyle={styles.TestContentContainer}>
-          <TestButton onPress={dealFantasyCards} title={'Deal Fantasy'} />
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={startFantasyAnimation} title={'Play Fantasy Animation'} />
-            <TestButton onPress={resetFantasyBadges} title={'Reset Fantasy Badge'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(0, 1, true)} title={'Fantasy Win P0|C1'} />
-            <TestButton onPress={() => showFantasyBadge(0, 5, true)} title={'Fantasy Win P0|C5'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(1, 1, true)} title={'Fantasy Win P1|C1'} />
-            <TestButton onPress={() => showFantasyBadge(1, 5, true)} title={'Fantasy Win P1|C5'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(2, 1, true)} title={'Fantasy Win P2|C1'} />
-            <TestButton onPress={() => showFantasyBadge(2, 5, true)} title={'Fantasy Win P2|C5'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(0, 1, false)} title={'Fantasy Hand P0|C1'} />
-            <TestButton onPress={() => showFantasyBadge(0, 5, false)} title={'Fantasy Hand P0|C5'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(1, 1, false)} title={'Fantasy Hand P1|C1'} />
-            <TestButton onPress={() => showFantasyBadge(1, 5, false)} title={'Fantasy Hand P1|C5'} />
-          </View>
-          <View style={styles.TestContainerRow}>
-            <TestButton onPress={() => showFantasyBadge(2, 1, false)} title={'Fantasy Hand P2|C1'} />
-            <TestButton onPress={() => showFantasyBadge(2, 5, false)} title={'Fantasy Hand P2|C5'} />
-          </View>
-        </ScrollView>
-      </>
-    )
-  }, [])
+  const showTarget = () => {
+    blocks.personalizedTargets.current?.show()
+  }
+
+  const hideTarget = () => {
+    blocks.personalizedTargets.current?.hide(true)
+  }
+
+  const targetLive = () => {
+    blocks.personalizedTargets.current?.show({ header: 'Target Live', message: 'Check' })
+  }
+
+  const coinsAway = () => {
+    blocks.personalizedTargets.current?.show({ header: '250', message: 'Coins away' })
+  }
+
+  const expiring = () => {
+    blocks.personalizedTargets.current?.show({ header: 'Expiring Soon', message: '18h:27m' })
+  }
+
+  const claimReward = () => {
+    blocks.personalizedTargets.current?.show({ header: 'Claim Reward', message: '250 coins', achieved: true })
+  }
+
+  const resetTarget = () => {
+    blocks.personalizedTargets.current?.hide()
+  }
+
+  const cachedButtons = useMemo(() => (
+    <ScrollView style={styles.TestContainer} contentContainerStyle={styles.TestContentContainer}>
+      <TestButton onPress={dealFantasyCards} title={'Deal Fantasy'} />
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={showTarget} title="Show Target" />
+        <TestButton onPress={hideTarget} title="Hide Target" />
+        <TestButton onPress={targetLive} title="Target Live" />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={coinsAway} title="Coins Away" />
+        <TestButton onPress={expiring} title="Expiring" />
+        <TestButton onPress={claimReward} title="Claim" />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={resetTarget} title="Reset" />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={startFantasyAnimation} title={'Play Fantasy Animation'} />
+        <TestButton onPress={resetFantasyBadges} title={'Reset Fantasy Badge'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(0, 1, true)} title={'Fantasy Win P0|C1'} />
+        <TestButton onPress={() => showFantasyBadge(0, 5, true)} title={'Fantasy Win P0|C5'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(1, 1, true)} title={'Fantasy Win P1|C1'} />
+        <TestButton onPress={() => showFantasyBadge(1, 5, true)} title={'Fantasy Win P1|C5'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(2, 1, true)} title={'Fantasy Win P2|C1'} />
+        <TestButton onPress={() => showFantasyBadge(2, 5, true)} title={'Fantasy Win P2|C5'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(0, 1, false)} title={'Fantasy Hand P0|C1'} />
+        <TestButton onPress={() => showFantasyBadge(0, 5, false)} title={'Fantasy Hand P0|C5'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(1, 1, false)} title={'Fantasy Hand P1|C1'} />
+        <TestButton onPress={() => showFantasyBadge(1, 5, false)} title={'Fantasy Hand P1|C5'} />
+      </View>
+      <View style={styles.TestContainerRow}>
+        <TestButton onPress={() => showFantasyBadge(2, 1, false)} title={'Fantasy Hand P2|C1'} />
+        <TestButton onPress={() => showFantasyBadge(2, 5, false)} title={'Fantasy Hand P2|C5'} />
+      </View>
+    </ScrollView>
+  ), [])
 
   return {
-    renderButtons: () => cachedButtons,
+    renderButtons: () => cachedButtons
   }
 }

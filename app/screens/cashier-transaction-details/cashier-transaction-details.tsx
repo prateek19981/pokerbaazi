@@ -229,7 +229,7 @@ export const CashierTransactionDetails: React.FunctionComponent<CashierTransacti
       reward: transaction?.amount || ''
     })
     const { targetId } = transactionDetails
-    navigation.navigate('PersonalisedTargetDetails', { targetId })
+    navigation.navigate('PersonalisedTargetDetailsV2', { targetId })
   }
 
   const navigateToHandHistory = () => {

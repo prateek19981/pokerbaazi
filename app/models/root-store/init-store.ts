@@ -50,7 +50,8 @@ const storesToBackup = [
   'HomeOpenFaceTables',
   'AppInboxStore',
   'OfcRewardsStore',
-  'PokerShuffledStore'
+  'PokerShuffledStore',
+  'PersonalisedTargetStoreV2'
 ]
 
 if (!Device.isRelease) {

@@ -47,7 +47,7 @@ export const ForMoreUpdate: React.FC<ForMoreUpdateProps> = ({ bgImageUri, title,
           <CustomTouchableOpacity key={index} onPress={onPress} style={[styles.InstagramViewAction, cardBgStyle]}>
             <CustomImage style={styles.InstagramIcon} source={{ uri: item.iconImageUri }} />
             <CustomView style={styles.InstagramViewActionText}>
-              <CustomText style={styles.InstagramTitle}>{item.title}</CustomText>
+              {/* <CustomText style={styles.InstagramTitle}>{item.title}</CustomText> */}
               <CustomText style={styles.InstagramSubTitle}>{item.subTile}</CustomText>
             </CustomView>
             <CustomView style={styles.InstagramViewActionArrow}>

@@ -69,6 +69,23 @@ const PERSONALISED_TARGET_EVENTS = {
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked'
 }
 
+const PERSONALISED_TARGET_EVENTS_V2 = {
+  PT_HOME_SCREEN_NUDGE_APPEARED: 'pt_home_screen_nudge_appeared',
+  PT_HOME_SCREEN_NUDGE_CLICKED: 'pt_home_screen_nudge_clicked',
+  PT_REWARD_LISTING_QUESTION_MARK_CLICKED: 'pt_reward_listing_question_mark_clicked',
+  PT_REWARD_LISTING_BUTTONS_CLICKED: 'pt_reward_listing_buttons_clicked',
+  PT_REWARD_LISTING_INFO_CLICKED: 'pt_reward_listing_info_clicked',
+  PT_PLAY_NOW_REWARDS_CLICKED: 'pt_play_now_rewards_clicked',
+  PT_CLAIM_BUTTON_CLICKED: 'pt_claim_button_clicked',
+  PT_SHORT_ON_COINS_CLICKED: 'pt_short_on_coins_clicked',
+  PT_GAME_TABLE_NUDGE_CLICKED: 'pt_game_table_nudge_clicked',
+  PT_GAME_TABLE_NUDGE_APPEARED: 'pt_game_table_nudge_appeared',
+  PT_LISTING_QUESTION_MARK_CLICKED: 'pt_listing_question_mark_clicked',
+  PT_LISTING_CARD_CLICKED: 'pt_listing_card_clicked',
+  PT_LISTING_TAB_CLICKED: 'pt_listing_tab_clicked',
+  PT_WITHDRAW_STREAK_BREAK_POPUP_CLICKED: 'pt_withdraw_streak_break_popup_clicked'
+}
+
 const HAND_REPLAYER_EVENTS = {
   REPLAY_HAND_HISTORY_CLICK: 'replay_hand_history_click',
   HAND_HISTORY_CLOSED: 'hand_history_closed',
@@ -628,6 +645,7 @@ export const TRACK_EVENTS = {
   POY_PAGE_CLICKED: 'poy_page_clicked',
 
   ...PERSONALISED_TARGET_EVENTS,
+  ...PERSONALISED_TARGET_EVENTS_V2,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
   ...TRACK_EVENTS_SCHOOL,

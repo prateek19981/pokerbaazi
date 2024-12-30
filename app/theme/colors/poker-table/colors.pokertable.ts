@@ -12,7 +12,7 @@ import { palette } from '../../palette'
 export const pokerTableColors = {
   modalBackgroundColor: palette.black22,
   modalBorderColor: palette.black1A,
-  modalRevampBackgroundColor: palette.backgroundBlue,
+  modalRevampBackgroundColor: palette.black0E1,
 
   modalHeaderBackgroundColor: palette.black101,
   modalHeaderTextColor: palette.white,

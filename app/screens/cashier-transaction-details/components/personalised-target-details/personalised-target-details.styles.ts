@@ -7,6 +7,53 @@ export const makeStyles = (colors: any) =>
       justifyContent: 'space-between',
       flex: 1
     },
+    CoinsIcon: {
+      width: 16,
+      height: 16,
+      marginRight: 2
+    },
+    SmallCardView: {
+      marginTop: 8,
+      marginHorizontal: 16,
+      paddingHorizontal: 16,
+      paddingVertical: 10,
+      borderRadius: 16,
+      backgroundColor: colors.palette.white,
+      borderWidth: 1,
+      borderColor: colors.palette.greyE9E
+    } as ViewStyle,
+    RowCenter: {
+      flexDirection: 'row',
+      alignItems: 'center'
+    },
+    RowTitle: {
+      color: colors.palette.black212,
+      fontSize: 14,
+      fontFamily: fonts.medium
+    },
+    RowSubTitleValue: {
+      color: colors.palette.black212,
+      fontSize: 12,
+      fontFamily: fonts.medium
+    },
+    RowSubTitle: {
+      color: colors.palette.grey909,
+      fontSize: 12
+    },
+    Flex1: {
+      flex: 1
+    },
+    CoinDetailRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginVertical: 6
+    },
+    Separator: {
+      marginTop: 16,
+      height: 1,
+      width: '100%',
+      backgroundColor: colors.palette.greyF2
+    },
     BottomCTAContainer: {
       paddingHorizontal: 8,
       paddingTop: 16,

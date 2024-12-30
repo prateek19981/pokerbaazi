@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import {
   CustomPlotlineWidget,
   MissionsHomeProgressCard,
-  PersonalisedTargetsHomeScreenTile,
+  PersonalisedTargetsHomeScreenTileV2,
   RecentlyPlayedGames,
   SngListCompact,
   UpdateUsernameBanner
@@ -153,9 +153,8 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
 
       case HOME_SECTIONS.PERSONALISED_TARGET:
         return (
-          <PersonalisedTargetsHomeScreenTile
+          <PersonalisedTargetsHomeScreenTileV2
             key={itemKey}
-            HeaderComponent={HeaderComponent}
             containerStyle={[styles.SectionContainer, section.sectionStyle]}
             PlotlineWidgetTop={PlotlineWidgetTop}
             PlotlineWidgetBottom={PlotlineWidgetBottom}

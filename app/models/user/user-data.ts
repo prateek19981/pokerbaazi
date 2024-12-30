@@ -73,7 +73,8 @@ export const userInitialData = {
     }
   },
   kycStatus: true,
-  personalisedTargets: {},
+  personalisedTargets: { activeTargets: [] },
+  personalisedTargetsV2: { activeTargets: [] },
   isPersonalisedTargetModalSeen: true,
   personalisedTargetModalData: {},
   showPersonalisedTargetTableCoinsPopup: false,

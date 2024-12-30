@@ -28,10 +28,11 @@ export type WithdrawHeaderProps = {
   withdrawState: withdrawStateType
   withdrawalAmount: string
   setWithdrawalAmount: FunctionType
+  onClickWithdraw: FunctionType
 }
 
 export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
-  const { screenId, withdrawState, withdrawalAmount, setWithdrawalAmount } = props
+  const { screenId, withdrawState, withdrawalAmount, setWithdrawalAmount, onClickWithdraw } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -143,9 +144,6 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
 
   const isUPIDefault = (): boolean => bankDetails.defaultMethod === 'upi'
 
-  const withdrawAmount = async (): Promise<void> => {
-    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
-  }
   const onWithdraw = (): void => {
     Keyboard.dismiss()
     trackEventCleverTap(
@@ -165,7 +163,7 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
       })
       return
     }
-    withdrawAmount()
+    onClickWithdraw()
   }
 
   return (

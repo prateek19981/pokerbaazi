@@ -166,7 +166,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   const processPusherEvent = useRef<PubSubEventCallbackType>((channelName, eventName, eventData) => {
-
+    // TODO: [Manish] to be removed after BE integration
+    console.log('----------------------------------------------------------------')
+    console.log('processPusherEvent', eventName, eventData)
+    console.log('----------------------------------------------------------------')
     if (!eventName || !eventData) return
 
     if (eventName === EVENT_CONSTANTS.CURRENT_LEADERBOARD_RANK) {
@@ -247,7 +250,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.MissionsStore.updateOfcRewardsStatus(eventData)
 
     } else if (eventName === EVENT_CONSTANTS.MY_MISSION_EARNED_COINS) {
-      store.UserStore.updateMyMissionEarnedCoins(eventData)
+      store.PersonalisedTargetStoreV2.updateMyMissionEarnedCoins(eventData)
 
     } else if (eventName === EVENT_CONSTANTS.USER_MISSION_PROGRESS) {
       store.MissionsStore.updateExistingMissionProgress(eventData)

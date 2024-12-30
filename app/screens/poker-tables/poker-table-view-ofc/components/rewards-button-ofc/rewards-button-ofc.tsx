@@ -272,18 +272,18 @@ export const RewardsButtonOFCComponent = observer((props: OFCRewardsButtonProps)
           <CustomImage source={getImage('image_ofc_rewards')} style={styles.RewardImage} contentFit={'contain'} />
           <CircularProgress
             ref={circleRef}
-            size={22}
-            width={3}
+            size={20}
+            width={2}
             maxValue={100}
             initialValue={progress.current}
             style={styles.CircularProgress}
             tintColor={colors.palette.yellowF5E}
-            backgroundColor={colors.palette.black18}
+            backgroundColor={colors.palette.blue48}
             defaultDuration={0}
           />
         </CustomTouchableOpacity>
       </Reanimated.View>
-      <Reanimated.View style={[styles.RewardsTextContainer, textContainerStyle]}>
+      <Reanimated.View pointerEvents={'none'} style={[styles.RewardsTextContainer, textContainerStyle]}>
         <CustomText style={styles.RewardsText}>{rewardsText}</CustomText>
       </Reanimated.View>
     </>

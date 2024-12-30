@@ -5,17 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  IconAvatar,
-  Icon,
-  SwipeModal,
-  IconFooter,
-  CustomView,
-  PoyLeaderboardDrawerTile
-} from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView, PoyLeaderboardDrawerTile, ProfileDrawerTileV2 } from '@components'
 import {
   deeplinkNavigate,
   Device,
@@ -31,8 +21,6 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
-
-import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
 
 import { SocialMediaIcons } from './components/social-media-icons'
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -175,7 +163,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
-          <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })} />
+          <ProfileDrawerTileV2 onPress={() => onPressNavigateToScreen('PersonalisedTargetV2', { goBackRoute: null })} />
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-cashier'}

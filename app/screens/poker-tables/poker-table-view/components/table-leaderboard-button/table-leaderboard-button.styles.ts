@@ -5,7 +5,7 @@ import { colors, fonts } from '@theme'
 import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
 const RANK_RING_SIZE = 54 * Device.tableScale
-const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
+export const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
 export const TABLE_LEADERBOARD_BUTTON_SIZE = 44 * Device.tableScale
 export const UP_DOWN_ARROW_HEIGHT = 150 * Device.tableScale
 export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: LEADERBOARD_ICON_POSITION,
     right: BUTTON_SIDE_MARGIN,
-    zIndex: Z_INDEX_BLOCKS.TOP_UP,
+    zIndex: Z_INDEX_BLOCKS.TOP_UP
   } as ViewStyle,
 
   CircleProgressContainer: {
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 2,
     zIndex: 0,
     opacity: 1,
-    bottom: 0,
+    bottom: 0
   } as ViewStyle,
 
   TimeInnerContainer: {
@@ -49,13 +49,13 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 2,
     borderTopRightRadius: 7,
     borderBottomRightRadius: 7,
-    justifyContent:'center'
+    justifyContent: 'center'
   } as ViewStyle,
 
   TimeText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    fontSize: 10,
+    fontSize: 10
   } as TextStyle,
 
   TimeTextSecondary: {
@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
     width: RANK_RING_SIZE,
     zIndex: 6,
     top: -10,
-    right: -5,
+    right: -5
   } as ImageStyle,
 
   LeaderboardContainer: {
@@ -105,23 +105,23 @@ export const styles = StyleSheet.create({
     borderRadius: TABS_BUTTON_SIZE / 2,
     borderWidth: 2,
     borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E,
+    backgroundColor: colors.palette.black0E
   } as ViewStyle,
 
   LeaderboardGlowingContainer: {
     position: 'absolute',
     zIndex: 3,
-    borderRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 1.9,
+    borderRadius: TABLE_LEADERBOARD_BUTTON_SIZE / 1.9
   } as ViewStyle,
 
   RankGlowImage: {
     height: TABLE_LEADERBOARD_BUTTON_SIZE,
-    width: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE
   } as ImageStyle,
 
   LeaderboardEmptyIcon: {
     height: TABLE_LEADERBOARD_BUTTON_SIZE,
-    width: TABLE_LEADERBOARD_BUTTON_SIZE,
+    width: TABLE_LEADERBOARD_BUTTON_SIZE
   } as ImageStyle,
 
   StarContainer: {
@@ -131,30 +131,30 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   LeaderboardIcon: {
     position: 'absolute',
-    bottom: 9 * Device.tableScale,
+    bottom: 9 * Device.tableScale
   } as ViewStyle,
 
   RankPodium: {
     height: 15,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   RankBackgroundContainer: {
     position: 'absolute',
     top: 27 * Device.tableScale,
-    zIndex: 5,
+    zIndex: 5
   } as ViewStyle,
 
   RankBackground: {
     height: 23 * Device.tableScale,
     width: 35 * Device.tableScale,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ImageStyle,
 
   RankText: {
@@ -176,20 +176,20 @@ export const styles = StyleSheet.create({
     zIndex: 5
   } as ViewStyle,
 
-  UpDownArrows:{
+  UpDownArrows: {
     height: UP_DOWN_ARROW_HEIGHT,
-    width: 25,
+    width: 25
   } as ImageStyle,
 
   UpdatedRank: {
     position: 'absolute',
     color: colors.palette.white,
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: 'bold'
   } as TextStyle,
 
   OverflowHidden: {
-    overflow: 'hidden',
-  } as ViewStyle,
+    overflow: 'hidden'
+  } as ViewStyle
 
 })
