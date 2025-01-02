@@ -921,7 +921,7 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'poy_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-bg.webp`)
     case 'poy_leaderboard_start_in_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-badge.webp`)
     case 'poy_leaderboard_start_in': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-banner.webp`)
-    case 'poy_leaderboard_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-leaderboard/clock.webp`)
+    case 'poy_leaderboard_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/clock.webp`)
     case 'poy_leaderboard_video_thumb': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/video-thumb.webp`)
     case 'poy_leaderboard_skill_score_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-1.webp`)
     case 'poy_leaderboard_skill_score_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/skill-score-2.webp`)
