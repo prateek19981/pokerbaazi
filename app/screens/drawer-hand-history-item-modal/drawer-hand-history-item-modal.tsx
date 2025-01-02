@@ -32,20 +32,21 @@ export const DrawerHandHistoryItemModal = observer((props: DrawerHandHistoryItem
   const navigation = useNavigation()
 
   const [isLoading, setLoading] = useState(true)
-  const { internalRef, hands, index, tableId, miniGamesTypeId, gameVariant, tournamentId } = props?.route?.params || {}
-  const handData = hands?.[index]
+  const { internalRef, hands, index, tableId, miniGamesTypeId, gameVariant, tournamentId, id } = props?.route?.params || {}
+  const handData = hands?.find((hand) => hand.handId === id)
   const sessionData = store.GamingHistoryStore.sessionData[internalRef] || {}
 
-  const { handId, bigBlind } = handData
+  const { bigBlind } = handData
+
   const gameName = API_GAME_NAME_TYPES[sessionData.gameName] || 'tournament'
-  const playerDetails = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+  const playerDetails = store.GamingHistoryStore.handsData[id]?.summaryList || []
   useEffect(() => {
     ;(async () => {
       setLoading(true)
-      await store.GamingHistoryStore.getHandHistoryDetail(gameName, handId)
+      await store.GamingHistoryStore.getHandHistoryDetail(gameName, id)
       setLoading(false)
     })()
-  }, [handId])
+  }, [id])
 
   const handleHandReplay = () => {
     const name = sessionData.gameName || 'tournament'
@@ -83,7 +84,7 @@ export const DrawerHandHistoryItemModal = observer((props: DrawerHandHistoryItem
 
   const handInfo = {
     gameInfo,
-    handId: handData?.handId || '',
+    handId: id || '',
     stakeBB: bigBlind,
     tableId,
     miniGamesTypeId,

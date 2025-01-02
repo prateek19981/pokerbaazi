@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomPressable, CustomText, SwipeModal } from '@components'
-import {  TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { BUY_IN_SETTINGS_OPTIONS, tableBasicSettings, tableBettingSettings, tableBuyInSettings, useStores } from '@models'
 import { colors } from '@theme'
 

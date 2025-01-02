@@ -36,11 +36,10 @@ import { ScrollView } from 'react-native-gesture-handler'
 import HandHistoryIcon from './assets/hand-history.svg'
 import NPSDrawer from './assets/nps-drawer.svg'
 import SettingsIcon from './assets/settings-icon.svg'
-
 import { SocialMediaIcons } from './components/social-media-icons'
-
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import { MSITE_PAGES } from '../m-site/m-site-pages'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -59,6 +58,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { isMissionAssignedInLifetime } = activeMissions || {}
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
+  const { isEvCashoutEnabled } = store?.AppStaticConfigStore.evCashoutConfig || {}
   const ptp = store.AppStaticConfigStore?.pokerTeamProConfig || {}
   const { currentUser } = store.PoyLeaderboardStore
   const onModalHide = useRef(() => {
@@ -100,6 +100,11 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const onHandHistoryPress = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.MY_PROFILE_HAND_HISTORY_CLICK, store.AuthStore)
     onPressNavigateToScreen('DrawerHandHistory')
+  }).current
+
+  const onEvCashoutPress = useRef(() => {
+    closeDrawer()
+    onPressNavigateToScreen('MSite', { mSiteFileName: MSITE_PAGES.EV_CASHOUT_NEW_USER })
   }).current
 
   const onPressHowToPlay = useRef(() => navigation.navigate('TutorialStartScreen')).current
@@ -189,7 +194,17 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Game History</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && store.AppStaticConfigStore?.pokershotConfig?.pokerShotsInDrawerEnabled &&  (
+          {
+            Device.isFull && isEvCashoutEnabled
+              ? (
+                <CustomTouchableOpacity style={styles.Button} onPress={onEvCashoutPress}>
+                  <Icon name={'ev-cashout'} size={20}  />
+                  <CustomText style={styles.MenuItemText}>EV Cashout</CustomText>
+                </CustomTouchableOpacity>
+              )
+              : null
+          }
+          {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-bad-beat-counter'}
               style={styles.Button}
@@ -209,7 +224,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Deposit Offers</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && (
+          {Device.isFull && store.AppStaticConfigStore?.pokershotConfig?.pokerShotsInDrawerEnabled && (
             <CustomTouchableOpacity
               testID="lobby-drawer-pokershorts"
               style={styles.Button}

@@ -242,3 +242,8 @@ export * from './share-trophy-modal'
 
 export * from './tds-bonus'
 export * from './app-update-modal'
+
+//Dynamic MSite Component
+
+export * from './ev-dynamic-listing'
+export * from './horizontal-pagination'

@@ -1,5 +1,26 @@
 import { GameState } from '@services'
-import { ImageType } from '@assets'
+
+export enum POKER_TABLE_SPECIFICATIONS_KEY {
+  ANTI_BANKING = 'table_feature_ANTI_BANKING',
+  CHIPS_OFFLOAD = 'table_feature_CHIPS_OFFLOAD',
+  SPLASH = 'table_feature_SPLASH',
+  RUN_IT_MULTIPLE_TIMES = 'table_feature_RUN_IT_MULTIPLE_TIMES',
+  EV_CASHOUT = 'table_feature_EV_CASHOUT',
+  STRADDLE = 'table_feature_STRADDLE',
+  ANONYMOUS = 'table_feature_ANONYMOUS',
+  BOMB_POT = 'table_feature_BOMB_POT'
+}
+
+export enum LOBBY_TABLE_SPECIFICATIONS_KEY {
+  ANTI_BANKING = 'lobby_feature_ANTI_BANKING',
+  CHIPS_OFFLOAD = 'lobby_feature_CHIPS_OFFLOAD',
+  SPLASH = 'lobby_feature_SPLASH',
+  RUN_IT_MULTIPLE_TIMES = 'lobby_feature_RUN_IT_MULTIPLE_TIMES',
+  EV_CASHOUT = 'lobby_feature_EV_CASHOUT',
+  STRADDLE = 'lobby_feature_STRADDLE',
+  ANONYMOUS = 'lobby_feature_ANONYMOUS',
+  BOMB_POT = 'lobby_feature_BOMB_POT'
+}
 
 export const TABLE_SPECIFICATIONS = {
   ANTI_BANKING: {
@@ -35,6 +56,11 @@ export const TABLE_SPECIFICATIONS = {
         value: ''
       }
     }
+  },
+
+  EV_CASHOUT: {
+    key: 'table-feature-EV_CASHOUT',
+    value: 'EV Cashout'
   },
   STRADDLE: {
     key: 'table-feature-STRADDLE',
@@ -85,13 +111,21 @@ interface ExtraInfo {
 export interface TableSpecificationInterface {
   key: string
   title: string
-  icon: ImageType
+  icon: string
   iconHeight: number
   iconWidth: number
   content?: string
   contents?: Content[]
   status?: string
   extraInfo: ExtraInfo | null
+}
+
+export interface LobbyFeatureSpecificationsInterface {
+  key: string
+  title: string
+  icon: string
+  content?: string
+  contents?: Content[]
 }
 
 export interface ExtraInfoProps {
@@ -108,8 +142,15 @@ export interface State extends GameState {
   isSplashThePotEnabled?: boolean
   gameTableTypeValue?: string
   isInteractiveRitEnabled?: boolean
+  isEvCashoutEnabled?: boolean
 }
 
 export interface TableSpecificationsProps {
   onAntiBankingInfoIconPress: () => void
+}
+
+export enum RIT_TYPE {
+  RIT_PLUS_1 = 'Run It Twice⁺¹',
+  RIT = 'Run It Twice',
+  INTERACTIVE = 'Interactive'
 }

@@ -2,15 +2,13 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
+const DEFINED_SCALE = 12
+
 export const styles = StyleSheet.create({
-  ScrollView: {
-    flex: 1,
-    backgroundColor: colors.modalBackgroundColor
-  } as ViewStyle,
 
   ScrollViewContentContainer: {
     justifyContent: 'center',
-    paddingBottom: 70
+    paddingBottom: 120
   } as ViewStyle,
 
   Center: {
@@ -29,66 +27,66 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemHeader: {
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    minHeight: 40,
-    width: '100%',
-    paddingLeft: 8,
-    alignItems: 'center',
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  SummaryItemHeader: {
-    backgroundColor: colors.palette.black46,
-    height: 40,
-    width: '100%',
-    paddingLeft: 8,
-    alignItems: 'center',
     flexDirection: 'row',
-    display: 'none'
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: DEFINED_SCALE
   } as ViewStyle,
 
-  cardIcon: {
+  ItemHeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4
+  } as ViewStyle,
+
+  RoundContainer: {
+    margin: DEFINED_SCALE,
+    gap: DEFINED_SCALE
+  } as ViewStyle,
+
+  TurnsContainer: {
+    backgroundColor: colors.palette.blueE2C,
+    borderRadius: 12,
+    marginTop: 16
+  } as ViewStyle,
+
+  CardIcon: {
     width: 23.5,
     height: 32.5,
-    borderRadius: 3,
-    marginRight: 2
+    borderRadius: 3
   } as ViewStyle,
 
   LastCardsMargin: {
-    marginLeft: 26
+    marginLeft: 12
   } as ViewStyle,
 
   ThirdCardMargin: {
     marginRight: 14
   } as ViewStyle,
 
-  RoundContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    width: 60
-  } as ViewStyle,
-
-  HandTypeIcon: {
-    height: 16,
-    width: 16
-  } as ImageStyle,
-
   ItemHeaderText: {
-    fontFamily: fonts.regular,
-    fontSize: 11,
-    lineHeight: 16,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
 
   ItemText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    fontSize: 12,
+    marginTop: 2
+  } as TextStyle,
+
+  Amount: {
+    fontFamily: fonts.semibold,
     fontSize: 11,
     lineHeight: 17,
-    color: colors.palette.white,
-    width: 90,
-    paddingRight: 15
+    color: colors.palette.white
   } as TextStyle,
+
+  UserAction: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
 
   InfoRowRightBox: {
     flexDirection: 'row'
@@ -99,38 +97,47 @@ export const styles = StyleSheet.create({
     width: 140
   } as ViewStyle,
 
+  CardsContainer: {
+    paddingVertical: 4
+  } as ViewStyle,
+
   ItemHeaderCardContainer: {
     flexDirection: 'row'
   } as ViewStyle,
 
-  ItemInfoRow: {
-    marginLeft: 12,
+  SecondBoardCardContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 8
+    marginTop: -18
   } as ViewStyle,
 
-  LastItemInfoRow: {
-    marginBottom: 8
+  ItemInfoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  RoundInfoContainer: {
+    backgroundColor: colors.palette.black252,
+    borderRadius: 12,
+    padding: DEFINED_SCALE,
+    gap: 12
+  } as ViewStyle,
+
+  PlayerDetailsOverview: {
+    paddingHorizontal: DEFINED_SCALE
   } as ViewStyle,
 
   ItemContainer: {
-    borderBottomWidth: 1,
-    borderColor: colors.palette.grey34
+    borderBottomWidth: 0.5,
+    borderColor: colors.palette.grey08,
+    paddingVertical: 10
   } as ViewStyle,
 
   Item: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
-    paddingVertical: 6,
     justifyContent: 'space-between',
-    minHeight: 70
-    // backgroundColor: 'rgba(225, 255, 255, 0.3)',
-  } as ViewStyle,
-
-  PlayerNameContainer: {
-    flexDirection: 'row',
-    alignItems: 'center'
+    paddingHorizontal: 12,
+    alignItems: 'flex-start',
+    height: 72
   } as ViewStyle,
 
   PositionText: {
@@ -138,24 +145,26 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     color: colors.palette.white,
     borderRadius: 3,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.grey3F,
     textAlign: 'center',
     paddingHorizontal: 6,
-    marginRight: 12
+    width: 40
   } as TextStyle,
 
   ItemSelfText: {
-    fontFamily: fonts.regular,
-    fontSize: 11,
-    lineHeight: 16,
+    fontFamily: fonts.medium,
+    fontSize: 12,
     color: colors.palette.yellow85
   } as TextStyle,
 
   ItemRightBox: {
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-    maxWidth: '50%',
-    gap: 2
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  HoleCards: {
+    height: 32,
+    marginLeft: 4,
+    marginBottom: 4
   } as ViewStyle,
 
   EVText: {
@@ -198,13 +207,13 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     borderColor: colors.palette.orangeE9C,
     borderWidth: 0.5,
-    minWidth: 65 * Device.tableScale,
+    minWidth: 65,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
   SplashInfoIconText: {
-    fontSize: 8 * Device.tableScale,
+    fontSize: 8,
     color: colors.palette.orangeE9C,
     fontFamily: fonts.bold
   } as TextStyle,
@@ -213,10 +222,40 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular
   } as TextStyle,
 
+  HandTypeContainer: {
+    flexDirection: 'row',
+    gap: 5
+  } as ViewStyle,
+
+  BombPotInfoContainer: {
+    flexDirection: 'row',
+    padding: 4,
+    borderRadius: 4,
+    backgroundColor: colors.palette.black2A30,
+    alignItems: 'center',
+    gap: 5
+  } as ViewStyle,
+
+  BombPotIcon: {
+    width: 18,
+    height: 18
+  } as ImageStyle,
+
+  BombPotText: {
+    color: colors.palette.orange,
+    fontSize: 8,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  BombPotAmount: {
+    fontSize: 8,
+    fontFamily: fonts.bold,
+    color: colors.palette.orange
+  } as TextStyle,
+
   PointText: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 20,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
     color: colors.palette.green78
   } as TextStyle,
 
@@ -225,10 +264,6 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 20,
     color: colors.palette.white
-  } as TextStyle,
-
-  MarginTop: {
-    marginTop: 18
   } as TextStyle,
 
   RedText: {
@@ -241,7 +276,7 @@ export const styles = StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    marginTop: 7
+    marginTop: 4
   } as ViewStyle,
 
   AbsolutePosition: {
@@ -249,26 +284,39 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemShowdownHeader: {
-    marginTop: 8
+    borderRadius: 12,
+    overflow: 'hidden',
+    marginTop: 16
   } as ViewStyle,
 
   ItemSelfRoundText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 17,
-    color: colors.palette.yellow85,
-    width: 90,
-    paddingRight: 15
+    color: colors.palette.yellow85
   } as TextStyle,
 
   HeaderContainer: {
-    paddingVertical: 11,
-    minHeight: 78,
-    paddingLeft: 20,
-    borderBottomWidth: 1,
     borderColor: colors.palette.grey34,
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    flexDirection: 'row'
+    backgroundColor: colors.palette.blueE2C,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: DEFINED_SCALE,
+    paddingBottom: 26
+  } as ViewStyle,
+
+  HandHistory: {
+    backgroundColor: colors.palette.black252,
+    marginTop: -10,
+    borderRadius: 12
+  } as ViewStyle,
+
+  PotAmountContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: DEFINED_SCALE,
+    borderBottomWidth: 0.5,
+    borderColor: colors.palette.grey08
   } as ViewStyle,
 
   LeftHeaderBox: {
@@ -276,22 +324,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CommunityCardContainer: {
-    flexDirection: 'row',
-    marginTop: 7
-  } as ViewStyle,
-
-  RITCard: {
-    borderColor: colors.palette.grey,
-    borderWidth: StyleSheet.hairlineWidth
+    flexDirection: 'row'
   } as ViewStyle,
 
   CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
-    marginTop: -12
-  } as ViewStyle,
-
-  CardsContainer: {
-    paddingVertical: 4
+    marginTop: -DEFINED_SCALE
   } as ViewStyle,
 
   RightHeaderBox: {
@@ -303,36 +341,44 @@ export const styles = StyleSheet.create({
 
   TotalPotText: {
     fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.palette.grey82
+    fontSize: 11,
+    color: colors.palette.grey909
   } as TextStyle,
 
   PotAmountText: {
     fontFamily: fonts.medium,
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
 
   ItemTextCommunityCards: {
-    fontFamily: fonts.regular,
-    fontSize: 11,
-    lineHeight: 16,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
 
+  EventContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+    width: 40
+  } as ViewStyle,
+
+  GreyBackground: {
+    backgroundColor: colors.palette.grey3F
+  } as ViewStyle,
+
   EventText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15,
+    lineHeight: DEFINED_SCALE,
     color: colors.palette.white,
-    width: 40,
-    height: 15,
     marginVertical: 2,
-    backgroundColor: colors.palette.black46,
-    textAlign: 'center',
-    marginRight: 22
+    textAlign: 'center'
+  } as TextStyle,
+
+  ActionText: {
+    width: 48
   } as TextStyle,
 
   EVStatsContainer: {
@@ -368,6 +414,9 @@ export const styles = StyleSheet.create({
   },
 
   EVContainer: {
+    // backgroundColor: colors.palette.red,
+    // borderBottomWidth: 5,
+    // borderColor: colors.black
     paddingBottom: 4
   } as ImageStyle,
 
@@ -379,6 +428,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EVStatsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  FeatureContainer: {
     flexDirection: 'row'
   } as ViewStyle,
 
@@ -416,15 +470,9 @@ export const styles = StyleSheet.create({
 
   SplashInfoContainer: {
     flexDirection: 'row',
-    paddingVertical: 5,
-    paddingBottom: 10,
-    paddingHorizontal: 16,
     justifyContent: 'space-between',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  SplashItem: {
-    // alignItems: 'center',
+    alignItems: 'center',
+    paddingTop: 4
   } as ViewStyle,
 
   SplashAmount: {
@@ -472,43 +520,156 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow85
   } as TextStyle,
 
-  HandTypeContainer: {
+  RowContainer: {
+    height: 36,
     flexDirection: 'row',
-    position: 'absolute',
-    right: 10 * Device.tableScale,
-    gap: 5 * Device.tableScale
-  } as ViewStyle,
-
-  BombPotInfoContainer: {
-    flexDirection: 'row',
-    padding: 4 * Device.tableScale,
-    borderRadius: 4 * Device.tableScale,
-    backgroundColor: colors.palette.black2A30,
-    justifyContent: 'center',
     alignItems: 'center',
-    gap: 4 * Device.tableScale
+    justifyContent: 'center',
+    backgroundColor: colors.palette.blueE2C
   } as ViewStyle,
 
-  BombPotIcon: {
-    width: 24 * Device.tableScale,
-    height: 24 * Device.tableScale
-  } as ImageStyle,
+  SliderRoundText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.greyBDB
+  } as TextStyle,
 
-  BombPotTextContainer: {
+  SelectedRoundText: {
+    color: colors.palette.white
+  } as TextStyle,
+
+  Selector: {
+    position: 'absolute',
+    bottom: 0,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    backgroundColor: colors.palette.blueE7,
+    height: 4,
+    width: '100%'
+  } as ViewStyle,
+
+  InnerRoundContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: DEFINED_SCALE,
+    gap: 30
+  } as ViewStyle,
+
+  TopRoundContainer: {
+    minHeight: '100%',
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
-  BombPotText: {
-    color: colors.palette.orange,
-    fontSize: 8 * Device.tableScale,
-    fontFamily: fonts.semibold
+  SelectedBorder: {
+    borderBottomColor: colors.palette.blueE7,
+    borderBottomWidth: 2.4
+  } as ViewStyle,
+
+  UnSelectedBorder: {
+    borderBottomWidth: 0
+  } as ViewStyle,
+
+  //New Styles from EV Cashout
+
+  EVExpandedContainer: {
+    position: 'absolute',
+    top: 2,
+    width: '95%',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.palette.blueE2C,
+    marginHorizontal: 8,
+    marginBottom: 8,
+    borderRadius: 4,
+    transformOrigin: 'top'
+  } as ViewStyle,
+
+  EVPotRowContainer: {
+    justifyContent: 'space-between',
+    paddingVertical: 6
+
+  } as ViewStyle,
+
+  EVPotRowBottomBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.white14
+  } as ViewStyle,
+
+  EVPotRowContent: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  EVPotAmountText: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular
   } as TextStyle,
 
-  BombPotAmount: {
-    fontSize: 8 * Device.tableScale,
-    fontFamily: fonts.bold,
-    color: colors.palette.orange
-  } as TextStyle
+  SplashEvInfoText: {
+    color: colors.palette.greyA6A,
+    fontSize: 8,
+    fontFamily: fonts.regular,
+    marginTop: 4
+  } as TextStyle,
 
+  PlayerItemHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PlayerItemBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  PlayerItemWinningAmountContainer: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    gap: 2
+  } as ViewStyle,
+
+  PlayerNameContainer: {
+    flexDirection: 'column'
+  } as ViewStyle,
+
+  PlayerDetailsTagsContainer: {
+    flexDirection: 'row',
+    gap: 4,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  WinningsAmountAndDropdownContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 3
+  } as ViewStyle,
+
+  SplashInfoText: {
+    color: colors.palette.yellowD9,
+    fontSize: 9,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  DropdownButton: {
+    height: 12,
+    width: 12,
+    borderColor: colors.palette.white,
+    borderWidth: 1,
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ListContainer: {
+    paddingHorizontal: 12
+  } as ViewStyle,
+
+  EVCashoutTag: {
+    alignSelf: 'center',
+    marginRight: 4
+  } as ViewStyle
 })

@@ -2,7 +2,7 @@ import { CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { colors } from '@theme'
 import React, { useEffect } from 'react'
 import { View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, cancelAnimation, withRepeat, withSpring, withTiming, withSequence, withDelay } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, cancelAnimation, withRepeat, withTiming, withSequence, withDelay } from 'react-native-reanimated'
 import { styles, AnimatedButtonSize } from './hand-replay-button.styles'
 
 interface Props {
@@ -17,11 +17,11 @@ const HandReplayText = 'Replay Hand'
 export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = false, shortButton = false }) => {
   const animatedValue = useSharedValue(1, true)
 
-  function startAnimation() {
-    animatedValue.value = withRepeat(withSequence(withTiming(1.8, { duration: 1000 }), withDelay(100, withTiming(1, { duration: 0 }))), -1)
+  const  startAnimation = (): void => {
+    animatedValue.value = withRepeat(withSequence(withTiming(1.2, { duration: 1000 }), withDelay(100, withTiming(1, { duration: 0 }))), -1)
   }
 
-  function stopAnimation() {
+  const stopAnimation = (): void =>  {
     cancelAnimation(animatedValue)
   }
 
@@ -33,7 +33,7 @@ export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = fa
   }, [animate])
 
   const animatedStyle = useAnimatedStyle(() => ({
-    height: AnimatedButtonSize * animatedValue.value,
+    height: AnimatedButtonSize * animatedValue.value
   }))
 
   return (
@@ -41,13 +41,12 @@ export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = fa
       {!shortButton && (
         <View style={styles.HandReplayTextContainer}>
           <CustomText style={styles.HandReplayText}>{HandReplayText}</CustomText>
-          <Icon name="ios-arrow-forward" size={20} color={colors.palette.white} />
         </View>
       )}
       <View style={[styles.PlayButtonContainer, shortButton && styles.PlayButtonContainerShort]}>
         <Animated.View style={[styles.PlayButtonAnimatedContainer, animatedStyle]}>
           <View style={styles.PlayButton}>
-            <Icon name="media-play" size={shortButton ? 18 : 14} color={colors.palette.white} />
+            <Icon name="media-play" size={shortButton ? 14 : 10} color={colors.palette.white} />
           </View>
         </Animated.View>
       </View>

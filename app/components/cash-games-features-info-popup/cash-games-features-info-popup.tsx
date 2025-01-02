@@ -1,34 +1,35 @@
-import { getImage } from '@assets'
+import { ImageType, getImage } from '@assets'
 import { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { StoreRef } from '@models'
 import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
-import { TABLE_SPECIFICATIONS, TableSpecificationInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
-import { LobbyFeatureSpecificationsData } from '../../screens/poker-tables/poker-modals/poker-modal-stats/poker-modal-stats-utils'
+import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface, POKER_TABLE_SPECIFICATIONS_KEY } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
 import { styles } from './cash-games-features-info-popup.styles'
+import { useStores } from '@models'
 
 interface IFeatureRowProps {
-  feature: TableSpecificationInterface
+  feature: LobbyFeatureSpecificationsInterface
 }
 
 const FeatureRow = memo((props: IFeatureRowProps) => {
   const { feature } = props
-
   const isInteractiveRitEnabled = StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
-  if (!isInteractiveRitEnabled && feature.key === TABLE_SPECIFICATIONS.RUN_IN_TWICE.key) {
+  const { isEvCashoutEnabled } = StoreRef.store?.AppStaticConfigStore?.evCashoutConfig || {}
+  if (!isInteractiveRitEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES) {
     feature.title = 'Run It Twice'
     feature.icon = 'game_feature_icon_rit'
-    feature.extraInfo = null
     feature.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
     feature.contents = []
   }
 
+  if (!isEvCashoutEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT) return null
+
   return (
     <CustomView style={styles.InfoContainer}>
       <CustomView style={styles.FeatureIconContainer}>
-        <CustomImage contentFit={'contain'} style={styles.FeatureIcon} source={getImage(feature.icon)} />
+        <CustomImage contentFit={'contain'} style={styles.FeatureIcon} source={getImage(feature.icon as ImageType)} />
       </CustomView>
       {feature.content
         ? (
@@ -56,6 +57,8 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
 const StatsItemSeparator = (): JSX.Element => <View style={styles.InfoContainerSeparator} />
 
 const CashGamesFeaturesInfoPopup = memo(() => {
+  const store = useStores()
+  const lobbyFeatureSpecifications = store.AppStaticConfigStore?.lobbyFeatureSpecifications as LobbyFeatureSpecificationsInterface[]
   const renderItem = useCallback(({ item }) => <FeatureRow feature={item} />, [])
 
   return (
@@ -65,7 +68,7 @@ const CashGamesFeaturesInfoPopup = memo(() => {
       </View>
       <View style={styles.Container}>
         <BottomSheetFlatList
-          data={LobbyFeatureSpecificationsData}
+          data={lobbyFeatureSpecifications}
           renderItem={renderItem}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.ContentContainer}

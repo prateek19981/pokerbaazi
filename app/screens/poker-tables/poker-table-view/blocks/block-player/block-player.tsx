@@ -12,7 +12,7 @@ import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-l
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
-import { Seat, SeatRef, WinType, WinTypeRef } from './components'
+import { Seat, SeatRef, WinType, WinTypeRef, EvCashoutType, EvCashoutTypeRef, EvCashout } from './components'
 
 import { styles } from './block-player.styles'
 
@@ -45,6 +45,7 @@ export interface BlockPlayerRef {
   showCrown: (animate: boolean) => void
   hideCrown: () => void
   isCrownVisible: () => boolean
+  setEvCashoutType: (type: EvCashout) => void
 }
 
 export interface BlockPlayersProps {
@@ -73,6 +74,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   const playerSeatRef = useRef<SeatRef>(null)
   const winTypeRef = useRef<WinTypeRef>(null)
+  const evCashoutTypeRef = useRef<EvCashoutTypeRef>(null)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -97,32 +99,36 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getUsername: () => playerSeatRef.current?.getUsername(),
+    getUsername: (): string | undefined => playerSeatRef.current?.getUsername(),
 
-    setUsername: (value: string) => {
+    setUsername: (value: string): void => {
       playerSeatRef.current?.setUsername(value)
     },
 
-    getBalance: () => playerSeatRef.current?.getBalance(),
+    showTooltip: (value: boolean): void => {
+      playerSeatRef.current?.showTooltip(value)
+    },
 
-    setBalance: (value: string) => {
+    getBalance: (): string | undefined => playerSeatRef.current?.getBalance(),
+
+    setBalance: (value: string): void => {
       playerSeatRef.current?.setBalance(value)
     },
 
-    setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string) => {
+    setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string): void => {
       playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
-    setLbRank: (lbRank: number) => {
+    setLbRank: (lbRank: number): void => {
       playerSeatRef.current?.setLbRank(lbRank)
       statusRef.current?.setLbRank(lbRank)
     },
 
-    getLbRank: () => playerSeatRef.current?.getLbRank() || 0,
+    getLbRank: (): number => playerSeatRef.current?.getLbRank() || 0,
 
-    getVisibility: () => playerSeatRef.current?.getVisibility(),
+    getVisibility: (): boolean | undefined => playerSeatRef.current?.getVisibility(),
 
-    setVisibility: (value: boolean) => {
+    setVisibility: (value: boolean): void => {
       playerSeatRef.current?.setVisibility(value)
       statusRef.current?.setVisibility(value)
       if (!value) {
@@ -133,21 +139,21 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       }
     },
 
-    flip: () => {
+    flip: (): void => {
       playerSeatRef.current?.flip()
     },
 
-    updateBorder: (color) => {
+    updateBorder: (color): void => {
       playerSeatRef.current?.updateBorder(color)
     },
 
-    handStrength: (types: string[]) => {
+    handStrength: (types: string[]): void => {
       winTypeRef.current?.handStrength(types)
     },
 
-    getSeat: () => seatRef.current,
+    getSeat: (): SeatButtonRef | null => seatRef.current,
 
-    getStatus: () => statusRef.current,
+    getStatus: (): StatusLabelsRef | null => statusRef.current,
 
     showCrown: (animate: boolean): void => {
       playerSeatRef.current?.showCrown(animate)
@@ -157,7 +163,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
     isCrownVisible: (): boolean => playerSeatRef.current?.isCrownVisible() ?? false,
 
-    getBountyChip: () => bountyChipRef.current
+    getBountyChip: (): BountyChipsRef | null => bountyChipRef.current,
+
+    setEvCashoutType: (type: EvCashout): void => {
+      evCashoutTypeRef.current?.showEvCashoutType(type)
+    }
 
   }))
 
@@ -172,6 +182,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} />
         <Seat ref={playerSeatRef} />
+        <EvCashoutType ref={evCashoutTypeRef} />
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]}>
         <BountyChips key={seatIndex} ref={bountyChipRef} />
@@ -198,9 +209,9 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
   const playerSeatRef = useRef<SeatRef>(null)
 
   const containerStyle = useMemo(() => {
-
     const pointsConfig = points.tableConfig[LayoutType.Seat]
     const point = pointsConfig.points[0]
+
     return ({
       position: 'relative',
       display: 'none',
@@ -210,24 +221,24 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
         { translateY: point.y + 15 * Device.tableScale }
       ]
     }) as ViewStyle
-  }, [])
+  }, [points.tableConfig])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    setUsername: (value: string) => {
+    setUsername: (value: string): void => {
       playerSeatRef.current?.setUsername(value)
     },
 
-    setBalance: (value: string) => {
+    setBalance: (value: string): void => {
       playerSeatRef.current?.setBalance(value)
     },
 
-    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = ''): void => {
       playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
-    setVisibility: (value: boolean) => {
+    setVisibility: (value: boolean): void => {
       playerSeatRef.current?.setVisibility(value)
     }
 
@@ -245,11 +256,11 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
   const playerRefs = useRef<BlockPlayerRef[] | null[]>([])
 
   useImperativeHandle(ref, () => ({
-    getByIndex: (index) => playerRefs.current[index],
-    getAll: () => playerRefs.current
+    getByIndex: (index): BlockPlayerRef | null => playerRefs.current[index],
+    getAll: (): BlockPlayerRef[] | null[] => playerRefs.current
   }))
 
   return (<>
-    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
+    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(playerRef) => { playerRefs.current[seatIndex] = playerRef }} />)}
   </>)
 })

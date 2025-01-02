@@ -10,10 +10,10 @@ import {
   TABLE_SPECIFICATION_STATUS,
   TableSpecificationInterface,
   TableSpecificationsProps,
-  TABLE_SPECIFICATIONS
+  POKER_TABLE_SPECIFICATIONS_KEY
 } from './poker-modal-stats-table-specifications.props'
 import { getTableSpecifications } from '../../poker-modal-stats-utils'
-import { getImage } from '@assets'
+import { ImageType, getImage } from '@assets'
 
 const ExtraInfo: FC<ExtraInfoProps> = (props) => {
   const { extraInfoData } = props
@@ -36,10 +36,12 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
   const table = store.PokerTables.activeTable as PokerTableType
   const gameState = table?.c?.gameState
   const chipsOffloadEnabled = store.AppStaticConfigStore?.gameTableConfig?.chipsOffloadEnabled
-  const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
-  const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled } as State
+  const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled ?? false
+  const pokerTableSpecifications = store.AppStaticConfigStore?.pokerTableSpecifications as TableSpecificationInterface[]
+  const isEvCashoutEnabled = store.AppStaticConfigStore?.evCashoutConfig?.isEvCashoutEnabled ?? false
+  const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled, isEvCashoutEnabled } as State
 
-  const data = useRef(getTableSpecifications(state)).current
+  const data = useRef(getTableSpecifications(pokerTableSpecifications, state)).current
 
   const renderHeader = useCallback(
     (section: TableSpecificationInterface, index: number, isActive: boolean) => {
@@ -49,20 +51,21 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
 
       const toggleIcon = isActive ? 'table-arrow-up' : 'table-arrow-down'
 
-      if (!isInteractiveRitEnabled && section.title === TABLE_SPECIFICATIONS.RUN_IN_TWICE.value) {
+      if (!isInteractiveRitEnabled && section.key === POKER_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES) {
         section.title = 'Run It Twice'
         section.icon = 'game_feature_icon_rit'
         section.extraInfo = null
         section.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
         section.contents = []
       }
+      if (!isEvCashoutEnabled && section.key === POKER_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT) return <></>
 
       return (
         <CustomView style={isActive && styles.ActiveFeatureItemContainer}>
           <CustomView style={[styles.FeatureItemContainer, customBottomWidthStyle]}>
             <CustomView style={styles.FlexRow}>
               <CustomView style={styles.FeatureIconContainer}>
-                <CustomImage contentFit={'contain'} source={getImage(section?.icon)} style={styles.FeatureIcon} />
+                <CustomImage contentFit={'contain'} source={getImage(section?.icon as ImageType)} style={styles.FeatureIcon} />
               </CustomView>
               <CustomFastText style={styles.FeatureNameText}>{section?.title}</CustomFastText>
             </CustomView>
@@ -88,37 +91,48 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
         </CustomView>
       )
     },
-    [data, activeSections]
+    [data, activeSections, isInteractiveRitEnabled]
   )
 
-  const renderContent = useCallback((section: TableSpecificationInterface) => (
-    <CustomView style={styles.ActiveSectionContainer}>
-      <CustomView style={styles.ActiveSectionInfoContainer}>
-        {section?.extraInfo && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
-          ? (
-            <CustomView style={styles.SectionExtraInfoContainer}>
-              <ExtraInfo extraInfoData={section?.extraInfo} />
-            </CustomView>
-          )
-          : null}
-        {section?.content
-          ? (
-            <CustomView style={styles.ContentsContainer}>
-              <CustomFastText style={styles.ActiveSectionInfoText}>{section?.content}</CustomFastText>
-            </CustomView>
-          )
-          : null}
-        {section.contents?.length
-          ? <CustomView style={styles.ContentsContainer}>
-            {section.contents?.map((content, index) => <CustomView key={`${index}-${content.header}`}>
-              {content.header ? <CustomFastText style={[styles.ActiveSectionInfoText, styles.ActiveSectionInfoHeader]}>{content.header}</CustomFastText> : null}
-              <CustomFastText style={styles.ActiveSectionInfoText}>{content.description}</CustomFastText>
-            </CustomView>)}
-          </CustomView>
-          : null}
+  const renderContent = useCallback(
+    (section: TableSpecificationInterface) => (
+      <CustomView style={styles.ActiveSectionContainer}>
+        <CustomView style={styles.ActiveSectionInfoContainer}>
+          {section?.extraInfo && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
+            ? (
+              <CustomView style={styles.SectionExtraInfoContainer}>
+                <ExtraInfo extraInfoData={section?.extraInfo} />
+              </CustomView>
+            )
+            : null}
+          {section?.content
+            ? (
+              <CustomView style={styles.ContentsContainer}>
+                <CustomFastText style={styles.ActiveSectionInfoText}>{section?.content}</CustomFastText>
+              </CustomView>
+            )
+            : null}
+          {section.contents?.length
+            ? (
+              <CustomView style={styles.ContentsContainer}>
+                {section.contents?.map((content, index) => (
+                  <CustomView key={`${index}-${content.header}`}>
+                    {content.header
+                      ? (
+                        <CustomFastText style={[styles.ActiveSectionInfoText, styles.ActiveSectionInfoHeader]}>{content.header}</CustomFastText>
+                      )
+                      : null}
+                    <CustomFastText style={styles.ActiveSectionInfoText}>{content.description}</CustomFastText>
+                  </CustomView>
+                ))}
+              </CustomView>
+            )
+            : null}
+        </CustomView>
       </CustomView>
-    </CustomView>
-  ), [])
+    ),
+    []
+  )
 
   return (
     <CustomView style={styles.SpecificationsContainer}>

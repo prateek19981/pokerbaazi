@@ -64,7 +64,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     AmountTextContainer: {
-      flexDirection: 'row'
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 2
     } as ViewStyle,
 
     HeaderText: {
@@ -102,6 +105,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BbInfoTextLoss: {
       color: colors.palette.redE85
     } as TextStyle,
+
+    EVPotDetailsDropdownButton: {
+      height: 11,
+      width: 11,
+      backgroundColor: colors.palette.transparent,
+      borderRadius: 3,
+      borderWidth: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderColor: colors.palette.black212
+    } as ViewStyle,
 
     PositionText: {
       fontSize: 10,
@@ -258,8 +272,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.yellow09
     } as TextStyle,
 
-    SplashTextHeaderContainer: {} as ViewStyle,
-
     SplashTextHeader: {
       fontSize: 10,
       lineHeight: 14,
@@ -267,7 +279,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderWidth: 0.5,
       backgroundColor: colors.palette.yellowED,
       borderRadius: 4,
-      marginLeft: 8,
       paddingHorizontal: 4,
       alignItems: 'center',
       height: 15,
@@ -281,21 +292,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.yellow09
     } as TextStyle,
 
-    SplashAmountLabel: {
-      fontSize: 10,
-      lineHeight: 14,
-      textAlign: 'center',
-      color: colors.palette.black212
-    } as TextStyle,
-
-    SplashAmountValue: {
-      fontSize: 12,
-      lineHeight: 14,
-      textAlign: 'center',
-      fontFamily: fonts.semibold,
-      color: colors.palette.black212
-    } as TextStyle,
-
     AddIcon: {
       borderWidth: 1,
       borderRadius: 15,
@@ -305,19 +301,62 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center'
     } as ViewStyle,
 
-    UserSplashContainer: {
+    ActionSplashContainer: {
       flexDirection: 'row',
       alignItems: 'center',
+      gap: 4
+    } as ViewStyle,
+
+    PotDetailsContainer: {
+      position: 'absolute',
+      top: 0,
+      width: '100%',
+      backgroundColor: colors.palette.greyF2,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      marginTop: 8,
+      borderRadius: 8,
+      transformOrigin: 'top'
+    } as ViewStyle,
+
+    PotDetailsRowContainer: {
+      paddingVertical: 6,
       justifyContent: 'center'
     } as ViewStyle,
 
-    UserSplashAmountContainer: {
-      alignItems: 'flex-start',
-      alignSelf: 'flex-end'
+    PotDetailsRowBottomBorder: {
+      borderBottomWidth: 1,
+      borderBottomColor: colors.palette.greyD3D
     } as ViewStyle,
 
-    ActionSplashContainer: {
+    PotDetailsRow: {
       flexDirection: 'row',
-      alignItems: 'center'
-    } as ViewStyle
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingBottom: 2
+    } as ViewStyle,
+
+    PotDetailsRowContent: {
+      flexDirection: 'row'
+    } as ViewStyle,
+
+    EVStatsDivider: {
+      height: 13,
+      width: 1,
+      backgroundColor: colors.palette.grey909,
+      marginHorizontal: 8,
+      alignSelf: 'center'
+    } as ViewStyle,
+
+    EVStatsText: {
+      color: colors.palette.black212,
+      fontSize: 12,
+      fontFamily: fonts.regular
+    } as TextStyle,
+
+    EVPotAmountText: {
+      color: colors.palette.black212,
+      fontSize: 12,
+      fontFamily: fonts.medium
+    } as TextStyle,
   })

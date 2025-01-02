@@ -2,25 +2,21 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  EventText: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 15,
-    color: colors.palette.white,
-    width: 40,
-    height: 15,
+  FoldMuckContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 16,
     marginVertical: 2,
-    backgroundColor: colors.palette.black46,
+    paddingHorizontal: 10,
+    borderRadius: 4,
+    backgroundColor: colors.palette.black46
+  } as ViewStyle,
+
+  EventText: {
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    color: colors.palette.white,
     textAlign: 'center'
-  } as TextStyle,
-
-  FoldText: {
-    color: colors.palette.black21,
-    backgroundColor: colors.palette.green36
-  } as TextStyle,
-
-  MuckText: {
-    backgroundColor: colors.palette.black
   } as TextStyle,
 
   HandTextView: {

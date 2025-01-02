@@ -1,11 +1,12 @@
 import React, { JSX } from 'react'
 import { useStores } from '@models'
 import Clipboard from '@react-native-clipboard/clipboard'
-import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
+import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, MINI_GAME_ID_MAPPING, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
 import {
   CustomFastText,
   CustomImage,
   CustomLinearGradient,
+  CustomText,
   CustomTouchableOpacity,
   CustomView,
   DoubleDeckerCard,
@@ -13,8 +14,8 @@ import {
   OverlapCardHolder
 } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
-
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { HorizontalItemInfo } from '../../../../screens/drawer-hand-history/components/horizontal-item-info'
 import { styles } from './hand-item-card.styles'
 import { VerticalItemInfo } from '../../../../screens/drawer-hand-history/components/vertical-item-info'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
@@ -33,16 +34,40 @@ interface IHandItemCard {
     tableRit2Cards: CardType[]
     doubleBoardCards: CardType[]
     winLoss: number
+    miniGameType: number
+    smallBlind: number
     bigBlind: number
+    evAmount: number
     splashAmount: number
     megaSplashDropped: boolean
     bombAnte: number
     isBombPot: boolean
     isInteractive: boolean
+    evUsed: boolean
   }
-  onItemPress: () => void
+  onItemPress?: () => void
+  fromMSite?: boolean
   onHandPlayPress: (event: GestureResponderEvent) => void
   showHandPlayIcon: boolean
+}
+
+export const EVCashoutTag = ({ fromMSite, evAmount }: { fromMSite: boolean;evAmount: number }): JSX.Element => {
+  if (!fromMSite) {
+    return (
+      <CustomView style={styles.EVCashoutTagContainer}>
+        <CustomImage source={getImage('ev_cashout')} style={styles.EVCashoutImage} />
+        <CustomFastText style={styles.EVCashoutTitle}>{'EV CASHOUT'}</CustomFastText>
+      </CustomView>
+    )
+  } else {
+    return (
+      <CustomView style={styles.EVMSiteContainer}>
+        <CustomImage source={getImage('ev_cashout')} resizeMode='contain' style={styles.EVMSiteImage} />
+        <CustomFastText style={styles.EVMSiteTitle}>{`EV Cashout ₹ ${PokerGameUtils.getFormattedGameBalance(evAmount, 0, false, true, true)}`}</CustomFastText>
+      </CustomView>
+    )
+  }
+
 }
 
 export const HandItemCard = (props: IHandItemCard): JSX.Element => {
@@ -51,9 +76,9 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const { frontCardType, backCardType } = currentTheme
 
-  const { data, onItemPress, onHandPlayPress, showHandPlayIcon } = props
+  const { data, onItemPress, onHandPlayPress, showHandPlayIcon, fromMSite = false } = props
 
-  const { handId, startDateTime, playerCards, isInteractive, tableCards, tableRitCards, tableRit2Cards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot } = data
+  const { handId, startDateTime, playerCards, isInteractive, tableCards, tableRitCards, tableRit2Cards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot, evUsed } = data
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
@@ -144,8 +169,30 @@ export const HandItemCard = (props: IHandItemCard): JSX.Element => {
   )
 
   const HeaderComponent = (): JSX.Element | null => {
-    if (splashAmount || isBombPot) {
+    const stakes = `${convertNumberToCommasKLC(data?.smallBlind, true)} / ${convertNumberToCommasKLC(data?.bigBlind, true)}`
+    if (splashAmount || isBombPot || evUsed) {
       return <CustomView style={styles.HeaderContainer}>
+        {
+          fromMSite
+            ? (
+              <>
+                <CustomView style={[styles.GameTypeTag, { backgroundColor: MINI_GAME_ID_MAPPING?.[data?.miniGameType]?.color }]}>
+                  <CustomText style={styles.GameTypeTagText}>{MINI_GAME_ID_MAPPING?.[data?.miniGameType]?.name}</CustomText>
+                </CustomView>
+
+                <HorizontalItemInfo image={images.image_coin} information={stakes} label="Blinds" />
+
+              </>
+            )
+            : null
+        }
+        {
+          evUsed
+            ? (
+              <EVCashoutTag fromMSite={fromMSite} evAmount={data?.evAmount}/>
+            )
+            : null
+        }
         {isBombPot
           ? (
             <CustomView style={styles.SplashContainer}>

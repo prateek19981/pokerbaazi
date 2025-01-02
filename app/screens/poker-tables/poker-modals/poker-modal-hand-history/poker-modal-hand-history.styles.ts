@@ -8,13 +8,13 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
     width: MODAL_WIDTH,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.palette.black0E1
   } as ViewStyle,
 
   SafeAreaContainer: {
     height: '100%',
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    paddingTop: Device.isAndroid ? StatusBar.currentHeight : Math.max(Device.insetTop, 20)
+    backgroundColor: colors.palette.black0E1,
+    paddingTop: Device.insetTop || 10
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     bottom: 40,
     right: 0,
     left: 0,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   Modal: {
@@ -31,72 +31,64 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Icon: {
-    height: 30,
-    width: 30,
+    height: 32,
+    width: 32
   } as ImageStyle,
 
   CardHistoryContainer: {
-    flexDirection: "row"
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center'
   } as ViewStyle,
 
   HeaderTextContainer: {
-    width: '100%',
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 16,
-    paddingRight: 8,
-    paddingLeft: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    alignItems: 'center',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   HeaderText: {
-    marginTop: 4,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 17,
-    lineHeight: 23,
-    marginLeft: 6,
+    fontFamily: fonts.medium,
+    fontSize: 15
   } as TextStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    justifyContent: 'space-between',
-    borderBottomWidth: 1,
+    backgroundColor: colors.palette.black0E1,
     flexDirection: 'row',
-    marginBottom: 2
+    paddingVertical: 12,
+    paddingHorizontal: 20
   } as ViewStyle,
 
   StakeContainer: {
-    marginLeft: 14,
-    marginBottom: Device.isIOS ? 8 : 0,
-    justifyContent: 'flex-end',
+    width: '50%'
   } as ViewStyle,
 
   StakeText: {
-    color: colors.palette.greyCC,
-    fontSize: 11,
-    fontFamily: fonts.regular,
+    color: colors.palette.white06,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   IdContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
-    marginRight: 8,
-    marginBottom: Device.isIOS ? 8 : 0,
+    width: '50%',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   IdText: {
-    color: colors.palette.white,
-    fontSize: 11,
-    fontFamily: fonts.medium,
+    color: colors.palette.white
   } as TextStyle,
 
   FullFex: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   RowDirectionBox: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    backgroundColor: colors.palette.blueE2C
   } as ViewStyle,
 
   Tab: {
@@ -105,41 +97,41 @@ export const styles = StyleSheet.create({
 
   TabContainer: {
     flex: 1,
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  TabLabelContainer: {
-    justifyContent: 'center',
-    flex: 1
+    flexDirection: 'row'
   } as ViewStyle,
 
   TabBar: {
     flex: 1,
     alignItems: 'center',
-    height: 38,
-    marginTop: 3,
-    backgroundColor: colors.modalHeaderBackgroundColor
+    justifyContent: 'center',
+    height: 44
   } as ViewStyle,
 
   TabLabelText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
+    color: colors.palette.grayBE,
+    fontFamily: fonts.medium,
     fontSize: 14,
-    lineHeight: 20
+    marginTop: -2
+  } as TextStyle,
+
+  SelectedLabelText: {
+    color: colors.palette.white
   } as TextStyle,
 
   BlueBarView: {
-    backgroundColor: colors.palette.blueE7,
-    width: 53,
-    height: 3,
     position: 'absolute',
+    backgroundColor: colors.palette.blue33A,
+    height: 2,
+    width: '100%',
     bottom: 0,
-  },
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4
+  } as ViewStyle,
 
   TabItems: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.palette.white
   },
 
   ActiveTabIndicator: {
@@ -150,50 +142,40 @@ export const styles = StyleSheet.create({
 
   FooterContainer: {
     flexDirection: 'row',
-    height: 60 + Device.insetBottom / 2,
-    paddingHorizontal: 32,
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    justifyContent: 'space-around',
-    alignItems: 'center',
+    height: 70 + Device.insetBottom / 2,
+    paddingHorizontal: 36,
+    backgroundColor: colors.palette.black252,
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TotalHistoryWrapper: {
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   RecordText: {
     color: colors.palette.white,
     fontSize: 13,
-    fontFamily: fonts.regular,
-    textAlign: 'center',
+    fontFamily: fonts.medium
   } as TextStyle,
 
   FooterActionContainer: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  totalHistoryWrapper: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-  }as ViewStyle,
-
-  RecordHelper: {
-    width: Device.screenWidth * 0.33,
-    justifyContent: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   RecordHelperText: {
-    color: colors.palette.grey9E,
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    textAlign: 'center',
+    color: colors.palette.grey9D9,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HandReplayButton: {
     position: 'absolute',
-    bottom: 56,
-    left: 16,
+    bottom: 60,
+    right: 16
   } as ViewStyle,
 
   Center: {
@@ -206,7 +188,8 @@ export const styles = StyleSheet.create({
   LoaderContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
+    alignItems: 'center',
+    backgroundColor: colors.palette.black0E1
+  } as ViewStyle
 
 })

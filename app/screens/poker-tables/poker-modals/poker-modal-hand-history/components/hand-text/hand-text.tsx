@@ -4,6 +4,7 @@ import { View } from 'react-native'
 
 import { CustomFastText } from '@components'
 import { PokerTableHandHistoryPlayerDetails } from '../../../../poker-table-main/poker-table-main-state.props.ts'
+import { getActionColorTheme, playerActionText } from '../hand-detail/hand-detail'
 
 import { styles } from './hand-text.style'
 
@@ -19,9 +20,19 @@ export const HandText = memo((props: HandTextProps) => {
   }
 
   if (item.isFold) {
-    return <CustomFastText style={[styles.EventText, styles.FoldText]}>FOLD</CustomFastText>
+    const { backgroundColor, color } = getActionColorTheme('fold')
+    return (
+      <View style={[styles.FoldMuckContainer, { backgroundColor }]}>
+        <CustomFastText style={[styles.EventText, { color }]}>{playerActionText('fold')}</CustomFastText>
+      </View>
+    )
   } else if (item.isMuck) {
-    return <CustomFastText style={[styles.EventText, styles.MuckText]}>MUCK</CustomFastText>
+    const { backgroundColor, color } = getActionColorTheme('muck')
+    return (
+      <View style={[styles.FoldMuckContainer, { backgroundColor }]}>
+        <CustomFastText style={[styles.EventText, { color }]}>{playerActionText('muck')}</CustomFastText>
+      </View>
+    )
   } else {
     if (item.handRank?.length) {
       return (

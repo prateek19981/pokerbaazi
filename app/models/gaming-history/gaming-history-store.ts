@@ -168,21 +168,21 @@ export const GamingHistoryModel = types
         // For Days Filter
         case HAND_HISTORY_FILTER_TYPES.DATE:
           if (existingFilters?.date !== filterValue) {
-            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, date: filterValue}}
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: { ...existingFilters, date: filterValue } }
           }
           break
 
         // For Game Type Filters (For cash, MiniGameTypeIds and for Tournaments, TournamentTypeNames are to be updated
         case HAND_HISTORY_FILTER_TYPES.GAME_TYPE:
           if (gameType === API_GAME_TYPES.CASH)
-            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, miniGameTypeIds: filterValue}}
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: { ...existingFilters, miniGameTypeIds: filterValue } }
           else if (gameType === API_GAME_TYPES.TOURNAMENT)
-            self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, tournamentTypeNames: filterValue}}
+            self.selectedFilters = { ...self.selectedFilters, [gameType]: { ...existingFilters, tournamentTypeNames: filterValue } }
           break
 
         // For Sort by Winnings High to Low Filter
         case HAND_HISTORY_FILTER_TYPES.SORT_BY:
-          self.selectedFilters = { ...self.selectedFilters, [gameType]: {...existingFilters, sortByWinningsHighToLow: filterValue}}
+          self.selectedFilters = { ...self.selectedFilters, [gameType]: { ...existingFilters, sortByWinningsHighToLow: filterValue } }
           break
         default:
           break
@@ -193,7 +193,7 @@ export const GamingHistoryModel = types
       const existingFilters = self.sessionSelectedFilters[gameType]
       switch (filterType) {
         case HAND_HISTORY_FILTER_TYPES.SORT_BY:
-          self.sessionSelectedFilters = { ...self.sessionSelectedFilters, [gameType]: {...existingFilters, sessionSortByWinningsHighToLow: filterValue}}
+          self.sessionSelectedFilters = { ...self.sessionSelectedFilters, [gameType]: { ...existingFilters, sessionSortByWinningsHighToLow: filterValue } }
           break
         default:
           break
@@ -201,7 +201,7 @@ export const GamingHistoryModel = types
     },
 
     resetFilter: (gameType: string) => {
-      self.selectedFilters[gameType] = { date: 'lastSevenDays'}
+      self.selectedFilters[gameType] = { date: 'lastSevenDays' }
     },
 
     resetSessionFilter: (gameType: string) => {

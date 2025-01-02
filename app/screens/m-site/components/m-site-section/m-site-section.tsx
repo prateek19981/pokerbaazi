@@ -1,11 +1,13 @@
 import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
+import EVDynamicListing from '../../../../components/ev-dynamic-listing/ev-dynamic-listing.tsx'
 import { MSiteVideoTab } from '../m-site-section-video'
 import { MSiteSectionHeader } from '../m-site-section-header'
 import { MSiteSectionBody } from '../m-site-section-body'
 import { MSiteBannerItem } from '../m-site-banner-item'
 import { SharedValue } from 'react-native-reanimated'
 import { styles } from './m-site-section.styles'
+import { useStores } from '@models'
 
 export interface MSiteSectionProps {
   section: any
@@ -27,6 +29,8 @@ export const MSITE_SECTIONS = {
 
 const MSiteSectionComponent = (props: MSiteSectionProps) => {
   const { section, scrollY, navigateTo } = props
+  const store = useStores()
+  const { isEvCashoutEnabled, dynamicMSiteEnabled } = store?.AppStaticConfigStore?.evCashoutConfig || {}
 
   const HeaderComponent = useMemo(() => {
     if (section?.header) {
@@ -46,6 +50,11 @@ const MSiteSectionComponent = (props: MSiteSectionProps) => {
         return (
           <View style={[styles.Container, section?.containerStyle]}>
             {HeaderComponent}
+            {section?.key === MSITE_SECTIONS.MAIN_TEXT && isEvCashoutEnabled && dynamicMSiteEnabled
+              ? (
+                <EVDynamicListing />
+              )
+              : null }
             <MSiteSectionBody section={section} navigateTo={navigateTo} />
           </View>
         )

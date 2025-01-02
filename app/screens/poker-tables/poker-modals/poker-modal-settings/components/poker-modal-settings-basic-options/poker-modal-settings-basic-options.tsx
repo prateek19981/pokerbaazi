@@ -29,7 +29,6 @@ type BasicSettingItemProps = {
 type PokerModalSettingsBasicOptionsProps = {
   activeTable: PokerTableType | null
   settingOptions: TableBasicSettingType
-  isInteractiveRitEnabled?: boolean
 }
 
 const BasicSettingItem = observer((props: BasicSettingItemProps) => {
@@ -63,12 +62,14 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
   const { settingOptions, activeTable } = props
 
   const store = useStores()
-  const { interactiveRitConfig, gameTableConfig } = store.AppStaticConfigStore
+  const { interactiveRitConfig, gameTableConfig, evCashoutConfig } = store.AppStaticConfigStore
   const isInteractiveRitEnabled = interactiveRitConfig?.isInteractiveRitEnabled
+  const isEvCashoutEnabled = evCashoutConfig?.isEvCashoutEnabled
   const isCardSortingEnabled = gameTableConfig.isCardSortingEnabled
 
   const state = activeTable?.c?.gameState
-  const isRitmMDisabled = activeTable?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
+  const isEvDisabledForTable = !state?.ngeGameConfig?.isEvChop
+  const isRitmMDisabledForTable = activeTable?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
 
   const basicSettingsMenu = activeTable?.isOFC
     ? [
@@ -84,7 +85,8 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.DEALER_VOICE, title: 'Dealer Voice', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true },
-      { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabled, isVisible: isInteractiveRitEnabled },
+      { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabledForTable, isVisible: isInteractiveRitEnabled },
+      { key: BASIC_SETTINGS_OPTIONS.EV_CHOP, title: 'EV Cashout', isVisible: isEvCashoutEnabled, isDisabled: isEvDisabledForTable },
       { key: BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT, title: 'Sort By Suit', isVisible: isCardSortingEnabled },
       { key: BASIC_SETTINGS_OPTIONS.SORT_BY_RANK, title: 'Sort By Rank', isVisible: isCardSortingEnabled }
     ]
@@ -94,8 +96,8 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
     if ([BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY].includes(settingItem.key)) {
       store.PokerTables.formatBalance()
     } else {
-      if (activeTable && settingItem.key === BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES) {
-        const gameState = activeTable?.c?.gameState
+      const gameState = activeTable?.c?.gameState
+      if (gameState && settingItem.key === BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES) {
         trackEventCleverTap(TRACK_EVENTS.IRIT_SWITCH_ACTION, store.AuthStore, {
           table_id: activeTable.id,
           game_type: gameState?.gameType,
@@ -105,6 +107,18 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
           active_players: gameState?.userSeats?.length || 0,
           switch: isSelected ? 'On' : 'Off'
         })
+      } else if (gameState && settingItem.key === BASIC_SETTINGS_OPTIONS.EV_CHOP) {
+        const gameState = activeTable?.c?.gameState
+        trackEventCleverTap(TRACK_EVENTS.EV_CASHOUT_TOGGLE_CLICKED, store.AuthStore, {
+          table_id: activeTable.id,
+          game_type: gameState?.gameType,
+          list_type: getGameListType(gameState),
+          big_blind: gameState?.gameBigBlind,
+          max_players: gameState?.gameNumberOfSeats,
+          active_players: gameState?.userSeats?.length || 0,
+          toggle: isSelected ? 'On' : 'Off'
+        })
+
       }
     }
   }

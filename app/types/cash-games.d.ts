@@ -37,6 +37,7 @@ type CashGameGroupType = {
   isFixedHandBombpot?: boolean
   serverAddress: string
   isAutoJoinEnabled: boolean
+  isEvChopAllowed?: boolean
   tableSize: number
   onlyBombPot: boolean
   configIds: number[]
@@ -54,6 +55,7 @@ interface CashGameTableType {
   isAnonymous: boolean
   isPrivate: boolean
   isRit: boolean
+  isEVChopAllowed: boolean
   isBombpot: boolean
   isDoubleBoard: boolean
   runId: number

@@ -16,12 +16,14 @@ export interface EvChopDetailsData {
   equity?: number
   potAmount?: number
   amountWon?: number
+  evChopDetails: any
 }
 
 export interface PlayerSplashDetails {
   splashDropAmount: number
   splashCollectionAmount: number
   nonSplashAmount: number
+  isEvChopSplash: boolean
 }
 
 export interface HandSplashDetails {
@@ -95,6 +97,7 @@ export interface PokerTableHandHistoryItemModel {
   ante: number
   isBombPot: boolean
   isDoubleBoard: boolean
+  isEvChopEnabled?: boolean
 }
 
 export interface PokerTableUserNoteModel {

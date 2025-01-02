@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ScrollView } from 'react-native'
+import { ScrollView, ViewStyle } from 'react-native'
 import { styles } from './filter-v2.styles'
 import { FilterItem } from '../filter-item/filter-item'
 import { CardView } from '@components'
@@ -16,16 +16,17 @@ type FilterComponentProps = {
   fixedComponent?: React.ReactElement
   isMultipleSelect?: boolean
   activeFilter?: string
+  style?: ViewStyle
 }
 
 // Supports both single and multiple support in multiple support array is traversed while
 // in single select the selected item is always kept at the 0th index so direct access is used
 // This component also support keeping a filter fixed for the first item just pass it as a fixedComponent
 
-export const FilterComponent: React.FC<FilterComponentProps> = ({ filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter }) => {
+export const FilterComponent: React.FC<FilterComponentProps> = ({ filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter, style }) => {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
 
-  const isSelected = (filter: {name: string; label: string }) => {
+  const isSelected = (filter: { name: string; label: string }) => {
     if (activeFilter) {
       if (selectedFilters?.length) {
         setSelectedFilters([])
@@ -50,7 +51,7 @@ export const FilterComponent: React.FC<FilterComponentProps> = ({ filterItems, o
   }
 
   return (
-    <CardView style={styles.Container}>
+    <CardView style={[styles.Container, style || {}]}>
       {!!fixedComponent && fixedComponent}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         {filterItems?.map((filter) => (

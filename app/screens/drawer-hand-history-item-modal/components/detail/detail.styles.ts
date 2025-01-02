@@ -243,6 +243,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'flex-start'
   } as ViewStyle,
 
+  PositionAndEVTagContainer: {
+    flexDirection: 'row',
+    gap: 4
+  } as ViewStyle,
+
   UserActionBetContainer: {
     alignItems: 'flex-end'
   } as ViewStyle,

@@ -10,7 +10,7 @@ import {
   ReanimatedScrollView,
   ScreenHeaderScrollable,
   ScreenHeaderScrollableImage,
-  ScreenHeaderScrollableOverflow,
+  ScreenHeaderScrollableOverflow
 } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -27,22 +27,22 @@ export interface CreateTablePropsV2 {
   route: {
     params: {
       tab?: string
-      tableSize?: number,
-      miniGameTypeId?: number,
-      isAnonymous?: boolean,
-      isRit?: boolean,
-      maxBuyIn?: number,
-      minBuyIn?: number,
-      bigBlind?: number,
-      smallBlind?: number,
-      playerHandTime?: number,
-      antiBankingTime?: number,
-      sitoutTime?: number,
-      isEvChopAllowed?: boolean,
-      evChopFeePercentage?: number,
-      isStraddle?: boolean,
-      isRabbitRunAllowed?: boolean,
-      onPress?: (inviteCode: string) => null,
+      tableSize?: number
+      miniGameTypeId?: number
+      isAnonymous?: boolean
+      isRit?: boolean
+      maxBuyIn?: number
+      minBuyIn?: number
+      bigBlind?: number
+      smallBlind?: number
+      playerHandTime?: number
+      antiBankingTime?: number
+      sitoutTime?: number
+      isEvChopAllowed?: boolean
+      evChopFeePercentage?: number
+      isStraddle?: boolean
+      isRabbitRunAllowed?: boolean
+      onPress?: (inviteCode: string) => null
       duplicate?: boolean
     }
   }
@@ -53,7 +53,7 @@ export const PRIVATE_GAME_TYPE_ID = {
   'PLO4': 2,
   'PLO5': 17,
   'PLO6': 20,
-  'SUPER_HOLDEM': 21,
+  'SUPER_HOLDEM': 21
 }
 
 export const PRIVATE_GAME_TYPE = {
@@ -61,27 +61,27 @@ export const PRIVATE_GAME_TYPE = {
   2: 'PLO4',
   17: 'PLO5',
   20: 'PLO6',
-  21: 'SUPER_HOLDEM',
+  21: 'SUPER_HOLDEM'
 }
 
 export interface ISectionParams {
-  key: string,
-  title: string,
-  type: string,
-  selectedIndex?: number,
-  maxBuyInIndex?: number,
-  isSelected?: boolean,
-  options?: { label: string, value: string|number }[]
+  key: string
+  title: string
+  type: string
+  selectedIndex?: number
+  maxBuyInIndex?: number
+  isSelected?: boolean
+  options?: { label: string; value: string|number }[]
   hint?: string
 }
 
 interface ISection {
-  sectionLabel: string,
-  sectionType: string,
-  sectionParams: {[key: string]: ISectionParams}
+  sectionLabel: string
+  sectionType: string
+  sectionParams: { [key: string]: ISectionParams }
 }
 
-const getBlindsFromString = (blindString:string) => {
+const getBlindsFromString = (blindString: string) => {
   const value = blindString.split('/')
   const smallBlind = Number(value[0])
   const bigBlind = Number(value[1])
@@ -106,7 +106,7 @@ const tableConfig = {
   isRabbitRunAllowed: true
 }
 
-const handleDuplicateTable = (props: CreateTablePropsV2["route"]["params"], createTableSectionsV2: ISection[]) => {
+const handleDuplicateTable = (props: CreateTablePropsV2['route']['params'], createTableSectionsV2: ISection[]) => {
   const newForm = cloneDeep(createTableSectionsV2)
   let advancedSelectedValue = false
   let timerSelectedValue = false
@@ -122,15 +122,15 @@ const handleDuplicateTable = (props: CreateTablePropsV2["route"]["params"], crea
   for (const setting of newForm) {
     for (const key in setting.sectionParams) {
       if (Object.prototype.hasOwnProperty.call(props, key)) {
-        if (props[key] !== tableConfig[key] && setting.sectionType === "toggleButtons") timerSelectedValue = true
-        if (props[key] !== tableConfig[key] && setting.sectionType === "toggle") advancedSelectedValue = true
+        if (props[key] !== tableConfig[key] && setting.sectionType === 'toggleButtons') timerSelectedValue = true
+        if (props[key] !== tableConfig[key] && setting.sectionType === 'toggle') advancedSelectedValue = true
         switch (setting.sectionParams[key].type) {
-          case "switch":
+          case 'switch':
             setting.sectionParams[key].isSelected = props[key]
             tableConfig[key] = props[key]
             break
-          case "buttons":
-            if (key === "miniGameTypeId" && PRIVATE_GAME_TYPE[props[key]]) props[key] = PRIVATE_GAME_TYPE[props[key]]
+          case 'buttons':
+            if (key === 'miniGameTypeId' && PRIVATE_GAME_TYPE[props[key]]) props[key] = PRIVATE_GAME_TYPE[props[key]]
             setting.sectionParams[key].selectedIndex = setting.sectionParams[key].options.findIndex((option) => option.value === props[key])
             tableConfig[key] = props[key]
             break
@@ -155,23 +155,19 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
   const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
   const scrollOffset = useScrollViewOffset(scrollRef)
 
-  const { createTableSectionsV2, enabledUserIdsForEvChop } = store.AppStaticConfigStore.privateTableConfig
+  const { createTableSectionsV2 } = store.AppStaticConfigStore.privateTableConfig
 
   const duplicateForm = params.duplicate ? handleDuplicateTable(params, createTableSectionsV2) : { newForm: cloneDeep(createTableSectionsV2), timerSelectedValue: false, advancedSelectedValue: false }
 
   const [form, setForm] = useState<ISection[]>(duplicateForm.newForm)
   const [generalSelected, setGeneralSelected] = useState<boolean>(true)
-
   const [advancedSelected, setAdvancedSelected] = useState<boolean>(duplicateForm.advancedSelectedValue)
   const [timerSelected, setTimerSelected] = useState<boolean>(duplicateForm.timerSelectedValue)
 
   const { isCreateTableLoading } = store.HomePrivateGamesV2Store
 
   const handleCreatePrivateTable = useRef(async () => {
-    const evChopUserIds = store.AppStaticConfigStore.privateTableConfig?.enabledUserIdsForEvChop
-    if (evChopUserIds?.length && !evChopUserIds.includes(store.AuthStore.userId)) {
-      tableConfig.isEvChopAllowed = false
-    }
+    tableConfig.isEvChopAllowed = true
     const res = await store.HomePrivateGamesV2Store.createPrivateTable(tableConfig)
     if (res) {
       const item = { ...res, miniGameTypeId: PRIVATE_GAME_TYPE_ID[res.miniGameTypeId] }
@@ -228,7 +224,7 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
     })
   }
 
-  useEffect(() => { return resetTable }, [])
+  useEffect(() => resetTable, [])
 
   const toggleArrow = useCallback(() => {
     setGeneralSelected(!generalSelected)
@@ -263,24 +259,21 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
     setTimerSelected(value)
   }
 
-  const Footer = useMemo(() => {
-    return (
-      <View style={styles.ButtonsContainer}>
-        <CustomTouchableOpacity style={styles.ResetButton} onPress={resetTable}>
-          <CustomFastText style={[styles.ButtonText, styles.ResetButtonText]}>Reset</CustomFastText>
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.StartButton} onPress={handleCreatePrivateTable}>
-          {isCreateTableLoading
-            ? <ActivityIndicator color={colors.palette.whiteFF} />
-            : <CustomFastText style={[styles.ButtonText, styles.StartButtonText]}>Start Table</CustomFastText>
-          }
-        </CustomTouchableOpacity>
-      </View>
-    )
-  }, [isCreateTableLoading])
+  const Footer = useMemo(() => (
+    <View style={styles.ButtonsContainer}>
+      <CustomTouchableOpacity style={styles.ResetButton} onPress={resetTable}>
+        <CustomFastText style={[styles.ButtonText, styles.ResetButtonText]}>Reset</CustomFastText>
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity style={styles.StartButton} onPress={handleCreatePrivateTable}>
+        {isCreateTableLoading
+          ? <ActivityIndicator color={colors.palette.whiteFF} />
+          : <CustomFastText style={[styles.ButtonText, styles.StartButtonText]}>Start Table</CustomFastText>
+        }
+      </CustomTouchableOpacity>
+    </View>
+  ), [isCreateTableLoading])
 
   const EmptyFunction = useRef(() => {}).current
-
   return (
     <View style={styles.Container}>
       <ScreenHeaderScrollableOverflow scrollY={scrollOffset} />
@@ -295,7 +288,7 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
           {form.map((setting: ISection, index) => {
             const { sectionLabel, sectionType, sectionParams } = setting
             switch (sectionType) {
-              case "toggle":
+              case 'toggle':
                 return (
                   <CreateTableSection
                     key={index}
@@ -311,10 +304,9 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
                     switchValue={advancedSelected}
                     onSwitchValueChange={advancedToggle}
                     handleSwitch={onToggleSwitchHandler}
-                    enabledUserIdsForEvChop={enabledUserIdsForEvChop}
                   />
                 )
-              case "toggleButtons":
+              case 'toggleButtons':
                 return (
                   <CreateTableSection
                     key={index}
@@ -329,7 +321,6 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
                     toggleType={ToggleType.Switch}
                     switchValue={timerSelected}
                     onSwitchValueChange={timeToggle}
-                    enabledUserIdsForEvChop={enabledUserIdsForEvChop}
                   />
                 )
               default:
@@ -347,7 +338,6 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
                     handleDualSlider={handleSliderValueChange}
                     height={560}
                     toggleType={ToggleType.Arrow}
-                    enabledUserIdsForEvChop={enabledUserIdsForEvChop}
                   />
                 )
             }

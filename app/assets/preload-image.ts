@@ -62,12 +62,7 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'rit_interactive',
     'rit',
     'rit_plus_one',
-    'image_run_it_once',
-    'image_run_it_twice',
-    'image_run_it_thrice',
     'image_rit_action_background',
-    'image_rit_accept',
-    'image_rit_reject',
     'image_rit_badge',
     'image_rit_plus_one_badge',
     'image_rit_message_time_background',
@@ -84,5 +79,14 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'modal_error_insufficient_fund',
     'modal_error_maximum_balance',
     'modal_error_something_went_wrong',
+    'ev_cashout',
+    'ev_cashout_disabled',
+    'ev_all_in',
+    'ev_accept',
+    'ev_cashout_background',
+    'ev_cashout_action_background',
+    'image_aof_action_all_in',
+    'image_aof_action_fold',
+    'ev_rejected_background'
   ]
 }

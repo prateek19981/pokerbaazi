@@ -1,0 +1,323 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#ffffff"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "#1C1F62"
+    },
+    "backButtonColor": "#FFFAFA",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "EV Cashout",
+    "floatingButton": {
+      "title": "Cash Lobby",
+      "iconName": "header-back",
+      "iconSize": 24,
+      "iconColor": "#1C1F62",
+      "floatingButtonContainerStyle": {
+        "backgroundColor": "#1C1F62",
+        "borderColor": "#FFFFFF33"
+      },
+      "floatingButtonTextStyle": {
+        "color": "#FFFAFA"
+      },
+      "floatingButtonIconStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "sectionRedirection": {
+        "redirectionType": "SCREEN",
+        "redirectionParams": {
+          "redirectionUrl": "HomeCashGames"
+        }
+      }
+    }
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "order": 10,
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://devbaazi.alphabetabox.com/banner/images/01302024131703638t.webp",
+      "headerBannerRatio": 0.8,
+      "sectionRedirection": {
+        "redirectionType": "SCREEN",
+        "redirectionParams": {
+          "redirectionUrl": "HomeCashGames"
+        }
+      }
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#ffffff"
+      },
+      "body": {
+        "bodyText": "EV CASHOUT allows you to claim your equity when you go all-in before River. Equity is your deserved share of the pot calculated on the basis of your current chance of winning the hand.\n\n When you opt for EV CASHOUT, you receive your equity share of the pot and exit the hand. The hand continues as usual for the other all-in players, with the winner taking the whole pot. So take stress-free decisions to go all-in with EV CASHOUT and safeguard your deserved equity. For better visualisation, watch the video below!",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "VIDEO_TAB",
+      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-video-thumb.webp",
+      "videoStyle": {
+        "container": {
+          "backgroundColor": "#ffffff",
+          "paddingBottom": 24
+        },
+        "videoImage": {}
+      },
+      "sectionRedirection": {
+        "redirectionType": "WEBLINK",
+        "redirectionParams": {
+          "redirectionUrl": "https://www.youtube.com/embed/3GtoA4meB0g?si=51i8Ts4_GNOJqqo7",
+          "browserRedirection": "internal",
+          "showHeader": true,
+          "headerColor": "#1C1F62",
+          "browserHeaderName": "Splash the POT"
+        }
+      }
+    },
+    {
+      "key": "INFO_TABS",
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "header": {
+        "headerContainer": {},
+        "headerText": "Why Use EV CASHOUT?",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 30,
+          "paddingBottom": 20
+        },
+        "headerTextStyle": {
+          "fontSize": 18,
+          "fontWeight": "700",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "body": {
+        "bodyImage": null,
+        "bodyListContainerStyle": {
+          "flex": 1,
+          "alignItems": "center",
+          "paddingBottom": 30
+        },
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "backgroundColor": "#ffffff",
+          "alignItems": "center",
+          "height": 80,
+          "width": 360,
+          "marginVertical": 5,
+          "opacity": 0.9,
+          "borderRadius": 20,
+          "paddingRight": 20
+        },
+        "bodyTextContainerStyle": {
+          "width": 280,
+          "height": 56,
+          "alignItem": "center",
+          "justifyContent": "center",
+          "padding": 3
+        },
+        "bodyTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "500"
+        }
+      },
+      "itemsKey": "mSiteInfoTab",
+      "itemTextContainerStyle": {},
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemText": "Instantly claim your share of the pot that you deserve",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#CECEFF"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null,
+          "sectionRedirection": {
+            "redirectionType": "SCREEN",
+            "redirectionParams": {
+              "redirectionUrl": "HomeCashGames"
+            }
+          }
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemText": "Stay protected against potential bad beats",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#CECEFF"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null,
+          "sectionRedirection": {
+            "redirectionType": "SCREEN",
+            "redirectionParams": {
+              "redirectionUrl": "HomeCashGames"
+            }
+          }
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemText": "Take control of your game with Lesser variance",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#CECEFF"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null,
+          "sectionRedirection": {
+            "redirectionType": "SCREEN",
+            "redirectionParams": {
+              "redirectionUrl": "HomeCashGames"
+            }
+          }
+        },
+        {
+          "key": "INFO_TAB_4",
+          "itemText": "Play more hands with more confidence",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageStyle": {
+                "height": 44,
+                "width": 44
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#CECEFF"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null,
+          "sectionRedirection": {
+            "redirectionType": "SCREEN",
+            "redirectionParams": {
+              "redirectionUrl": "HomeCashGames"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "What is Equity Payout?",
+            "content": "Equity Payout is a feature that lets you claim your share of the pot before River card is revealed, so you don’t have to rely on the outcome at showdown. \n\nE.g.: Let’s say, you go all-in at Flop and opt for Equity Payout. Your opponent calls, your equity shows 90% and you end up losing the hand. Your opponent will win 100% of the pot and you will win 90% of the pot (pre-deduction) since you’ll be covered under Equity Payout."
+          },
+          {
+            "id": 2,
+            "title": "What are the qualifying criteria for using Equity Payout?",
+            "content": "Equity Payout is available for all players on all Cash Game tables. To avail the feature, you must be all-in at any time before River. \n\nPlease Note: Equity Payout is not available on compulsory RIT (Run It Twice) tables."
+          },
+          {
+            "id": 3,
+            "title": "How will the payout happen when I opt for Equity Payout?",
+            "content": "Consider the following situation where you are all-in and you opt for Equity Payout- \n\nPot size = ₹1000 pot \nYour equity = 90% = 900 \nTable rake = 5% = 50 \nEquity Payout Premium % = 3% \nPayout = [(Pot size - Total Rake) x Equity] x (100 – Equity Payout Premium) % \n\nYou will get ₹837.9 as winnings."
+          },
+          {
+            "id": 4,
+            "title": "Why do poker players use features like Equity Payout?",
+            "content": "Poker players often use features like Equity Payout to protect their all-in equity and reduce losses due to variance or potential bad beats. \n\nPoker players use Equity Payout feature to- \n\nInstantly claim their fair share of the pot: You can go all-in at any time before River and opt for Equity Payout to instantly claim your current expected share of the pot instead of waiting for the hand to end and go with the actual outcome at showdown. \n \nStay protected against potential bad beats: You can choose to opt for Equity Payout to safeguard your share against rare, inevitable situations of bad beats. \n  \nPlay more hands with more confidence: It is good practice to play selective hands in poker, however with Equity Payout, you can leverage playing more hands. \n \nTake control of the game with reduced variance: Poker is a game of probability and variance. Features like Equity Payout help secure your equity against such variance and swings."
+          },
+          {
+            "id": 5,
+            "title": " What happens when all players on the table go all-in and opt for Equity Payout?",
+            "content": "In that case, all players exit the hand and receive their share of the pot based on their respective current equities at the time of going all-in before River.\n\n Although the hand continues as usual, the outcome at showdown has no impact on individual player winnings in this case."
+          },
+          {
+            "id": 6,
+            "title": "How to find & understand the details of Equity Payout in hand history?",
+            "content": "Click on the Hand History icon at the bottom left of the game table.\n\nClick on the feature name to see the detailed Hand History."
+          },
+          {
+            "id": 7,
+            "title": "How to temporarily switch off Equity Payout option from table settings?",
+            "content": "Click on the hamburger icon (☰) on the top left corner of the game table. \nClick on Table Settings. \nUnder Basic, turn off the toggle icon beside Equity Payout to temporarily switch the feature off "
+          }
+        ]
+      },
+      "body": {
+        "headerText": "Frequently Asked Questions",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { PortalHost } from '@gorhom/portal'
 import React, { useCallback, memo, useState, useEffect, useRef, FC } from 'react'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -124,6 +125,7 @@ const MSiteComponent: FC<MSiteComponentProps> = (props) => {
             )}
           </>
         )}
+      <PortalHost name={'EVSavings'} />
     </View>
   )
 }

@@ -4,7 +4,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ErrorDetail: {
     fontSize: 15,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.genericErrorComponentInfoColor,
     textAlign: 'center',
     paddingHorizontal: 20,
@@ -14,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ErrorTitle: {
     fontSize: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.genericErrorComponentTitleColor,
     paddingHorizontal: 20,
     lineHeight: 20,

@@ -32,6 +32,7 @@ export const migrateFromV2toV3: MigrationFunctionType = (data): MigrationDataTyp
           [BASIC_SETTINGS_OPTIONS.DEALER_VOICE]: settingOptions[4].isSelected ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.DEALER_VOICE],
           [BASIC_SETTINGS_OPTIONS.VIBRATION]: settingOptions[5].isSelected ??  tableBasicSettings[BASIC_SETTINGS_OPTIONS.VIBRATION],
           [BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES]: false,
+          [BASIC_SETTINGS_OPTIONS.EV_CHOP]: false,
           [BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT]: false,
           [BASIC_SETTINGS_OPTIONS.SORT_BY_RANK]: false
 

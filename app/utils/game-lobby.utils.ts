@@ -309,7 +309,7 @@ export const GameLobbyUtils = {
   fetchOFCGroupListing: async (listType: GAME_LIST_TYPE = GAME_LIST_TYPE.OPEN_FACE): Promise<void> => {
     try {
       await StoreRef.store?.HomeOpenFaceGroupsStore.fetch(listType)
-    } catch (err) {
+    } catch (error) {
       Logger.error('GameLobbyUtils::fetchOFCGroupListing - error: ', error)
     }
   },
@@ -317,7 +317,7 @@ export const GameLobbyUtils = {
   fetchOFCTableListing: async (pointValue: number, fantasyGroupId: number, coinType: number): Promise<void> => {
     try {
       await StoreRef.store?.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId, coinType)
-    } catch (err) {
+    } catch (error) {
       Logger.error('GameLobbyUtils::fetchOFCTableListing - error: ', error)
     }
   },

@@ -7,7 +7,8 @@ export const defaultFilterValues = {
   runItTwice: false,
   runItTwicePlusOne: false,
   hideFullTables: false,
-  turbo: false
+  turbo: false,
+  evCashout: false
 }
 
 export const HomeCashGamesTablesFilterModel = types
@@ -18,7 +19,8 @@ export const HomeCashGamesTablesFilterModel = types
     runItTwice: types.boolean,
     runItTwicePlusOne: types.boolean,
     hideFullTables: types.boolean,
-    turbo: types.boolean
+    turbo: types.boolean,
+    evCashout: types.boolean
   })
   .actions(self => ({
     set: (key: string, value: boolean): void => {
@@ -43,6 +45,10 @@ export const HomeCashGamesTablesFilterModel = types
       self.runItTwicePlusOne = value
     },
 
+    setEvCashout: (value: boolean): void => {
+      self.evCashout = value
+    },
+
     getHeadsUpFilteredResult: (item: CashGameTableType): boolean => item.maxPlayersCount === 2,
 
     getTurboFilteredResult: (item: CashGameTableType): boolean => item.isTurbo,
@@ -52,6 +58,8 @@ export const HomeCashGamesTablesFilterModel = types
     getRunItTwiceFilteredResult: (item: CashGameTableType): boolean => (item.runItTwice || item.isRit) && item.runId !== RIT_RUN_ID.RunItTwoPlusOne,
 
     getRunItTwicePlusOneFilteredResult: (item: CashGameTableType): boolean => item.runId === RIT_RUN_ID.RunItTwoPlusOne && item.isRit,
+
+    getEvCashoutFilteredResult: (item: CashGameTableType): boolean => item.isEVChopAllowed,
 
     getHideFullTablesFilteredResult: (item: CashGameTableType): boolean => item.currentPlayersCount !== item.maxPlayersCount
 

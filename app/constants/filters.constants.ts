@@ -69,6 +69,7 @@ export const CASH_TABLES_FILTERS = [
   { title: 'Bomb Pot', key: 'bombPot', icon: 'icon_bomb_pot' },
   { title: 'Run It Twice', key: 'runItTwice', icon: 'rit' },
   { title: 'Run It Twice⁺¹', key: 'runItTwicePlusOne', icon: 'rit_plus_one' },
+  { title: 'EV Cashout', key: 'evCashout', icon: 'ev_cashout' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
 export const CASH_TABLES_FILTERS_WITHOUT_BOMB_POT = [

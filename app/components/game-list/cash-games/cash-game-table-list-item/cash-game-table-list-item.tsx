@@ -17,6 +17,7 @@ export interface GameTableListItemProps {
   averageStackValue: number
   runItTwice?: boolean
   runItTwicePlusOne?: boolean
+  isEvChopAllowed?: boolean
   isAnonymous?: boolean
   minBuyIn: number
   currentPlayersCount: number
@@ -35,6 +36,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const { isEvCashoutEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
   const { showDebugInfo } = store.DebuggerStore
 
   const {
@@ -45,6 +47,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
     averageStackValue = 0,
     runItTwice = false,
     runItTwicePlusOne = false,
+    isEvChopAllowed = false,
     isAnonymous = false,
     minBuyIn = 0,
     currentPlayersCount = 0,
@@ -97,6 +100,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
             <CustomImage source={getImage(isBombPot ? isFixedBombPot ? 'icon_bomb_pot' : 'icon_bomb_pot_random' : 'icon_bomb_pot_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
             <CustomImage source={getImage(!(isFixedBombPot && isBombPotAndDoubleBoard && fixedHandsFrequency === 1) && !isDoubleBoard && !runItOnce ? runItTwice ? runItTwicePlusOne ? 'rit_plus_one' : 'rit' : 'rit_interactive' : 'icon_interactive_rit_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
             <CustomImage source={getImage(isAnonymous ? 'icon_anonymous' : 'icon_anonymous_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+            {isEvCashoutEnabled ? <CustomImage source={getImage(isEvChopAllowed ? 'ev_cashout' : 'ev_cashout_disabled')} contentFit={'contain'} style={styles.SpecsIcon} /> : null}
           </CustomView>
         </CustomView>
       </CustomTouchableOpacity>

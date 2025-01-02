@@ -8,6 +8,7 @@ import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, Logger, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { EVSavingsModel } from '../ev-savings/ev-savings-store.ts'
 
 import { HomeCashGamesGroupsListModel, HomeCashGamesTablesListModel } from '../home-cash-games'
 import { HomeTourneyListModel, HomeTourneyDetailsModel } from '../home-tourney'
@@ -131,6 +132,7 @@ const rootStoreProps = {
   FantasyGameStore: types.optional(FantasyGameModel, {}),
   CashierStore: types.optional(CashierModel, {}),
   GamingHistoryStore: types.optional(GamingHistoryModel, {}),
+  EVSavingsStore: types.optional(EVSavingsModel, {}),
   LockedAmountStore: types.optional(LockedAmountModel, {}),
   PromoCardStore: types.optional(PromoCardModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),

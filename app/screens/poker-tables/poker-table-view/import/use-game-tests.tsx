@@ -6,18 +6,20 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { CustomButton, CustomFastText } from '@components'
 
 import { PokerTableType, useStores } from '@models'
-import { delay, GAME_MESSAGES, Logger, TOURNEY_MESSAGES, TourneyMessageInterface } from '@services'
+import { GAME_MESSAGES, Logger } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { RITType } from '../../poker-modals'
+import { ROUND_NAME } from '../blocks'
 
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
 import { getPointCoordinates } from './use-game-points-native'
-import { RITType } from '../../poker-modals/poker-modal-rit-badge/poker-modal-rit-badge.props'
-import { ROUND_NAME } from '../blocks'
+import { EvCashout } from '../blocks/block-player/components'
+import { useNavigation } from '@react-navigation/native'
+import { MSITE_PAGES } from '../../../m-site/m-site-pages'
 
 const styles = StyleSheet.create({
-
   TestContainer: {
     position: 'absolute',
     bottom: 40 * Device.tableScale,
@@ -68,15 +70,32 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center'
   }
-
 })
 
-const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
+const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string }) => {
+  const result = props.points.map((point, label) => {
+    const style = {
+      backgroundColor: props.color,
+      transform: [
+        { translateX: point.x },
+        { translateY: point.y }
+      ]
+    }
 
+    return (
+      <View style={[styles.Point, style]} key={`point-${label}`}>
+        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
+      </View>
+    )
+  })
+
+  return <>{result}</>
+}
+
+const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
   const result: any[] = []
 
   for (let i = 0; i < props.points.length; i++) {
-
     const point = props.points[i]
     const label = i
 
@@ -103,7 +122,6 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
   }
 
   return <>{result}</>
-
 }
 
 const TestPerimeter = (props: { points; layoutType: LayoutType; color: string }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
@@ -122,9 +140,9 @@ const TestPerimeter = (props: { points; layoutType: LayoutType; color: string })
 ))
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
-
   const seatId = useRef(0)
   const store = useStores()
+  const navigation = useNavigation()
 
   const getNextShiftedSeatId = useCallback(() => {
     const allIds = Array(points.numberOfSeats)
@@ -150,7 +168,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       await points.shiftSeats(getNextShiftedSeatId(), type)
 
       table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
-
     } catch (err) {
       Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
     }
@@ -334,7 +351,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
     await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
-
   }
 
   const showCards = async () => {
@@ -465,6 +481,58 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-player-action-show', params)
   }
 
+  const showEvCashoutBtn = (): void => {
+    table?.c.fireAnimationEvent('table-ev-cashout-actions-show', {
+      options: [3, 4],
+      timer: 10,
+      evCashoutDetails: {
+        evCashoutPot: 300,
+        evCashoutAmount: 300
+      }
+    })
+  }
+
+  const showEvCashoutAcceptance = (): void => {
+    table?.c?.fireAnimationEvent('table-ev-cashout-acceptance-show', {
+      evCashoutInfo: [
+        { seatId: 0, type: EvCashout.Accepted },
+        { seatId: 1, type: EvCashout.None },
+        { seatId: 2, type: EvCashout.Rejected },
+        { seatId: 3, type: EvCashout.None },
+        { seatId: 4, type: EvCashout.Rejected },
+        { seatId: 5, type: EvCashout.Accepted }
+      ]
+    })
+  }
+
+  const hideEvCashoutAcceptance = (): void => {
+    table?.c?.fireAnimationEvent('table-ev-cashout-acceptance-hide', {})
+  }
+
+  const showRitRequestMessage = (): void => {
+    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT, 'Thunder.. deciding on running multiple times', 10)
+  }
+
+  const showRitProgressMessage = (): void => {
+    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT, 'Thunderbird deciding on running it Twice⁺¹', 8)
+  }
+
+  const showRitResponseMessage = (): void => {
+    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT_DECIDED, 'Thunderbolt wants to run once')
+  }
+
+  const hideRitMessage = (): void => {
+    modals.interactiveMessage.current.hide()
+  }
+
+  const evCashoutMSite = (): void => {
+    navigation.navigate('MSite', { mSiteFileName: MSITE_PAGES.EV_CASHOUT_NEW_USER })
+  }
+
+  const showEVCashoutWaitingMessage = (): void => {
+    modals.interactiveMessage.current.show(GAME_MESSAGES.EV_CASHOUT, 'Awaiting player(s) decision on EV Cashout', 10)
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -475,15 +543,21 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleShowMicroNotification} title="handleShowMicroNotification" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(15)} title="handleShowStartAnimation15" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(10)} title="handleShowStartAnimation10" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(5)} title="handleShowStartAnimation5" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(0)} title="handleShowStartAnimation0" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEvCashoutBtn} title='EV Btn' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEvCashoutAcceptance} title='Acceptance' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={hideEvCashoutAcceptance} title='Hide Acceptance' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitRequestMessage} title='Show Rit Request' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitProgressMessage} title='Show Rit In Progress' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitResponseMessage} title='Show Rit Response' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={hideRitMessage} title='Hide Rit Message' />
+          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEVCashoutWaitingMessage} title='Show EV Waiting Message' />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

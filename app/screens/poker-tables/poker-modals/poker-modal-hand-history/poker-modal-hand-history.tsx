@@ -1,8 +1,16 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState, JSX } from 'react'
-import { ActivityIndicator, View } from 'react-native'
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { View } from 'react-native'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  Icon,
+  LoadProgressV2,
+  SwipeModal
+} from '@components'
 import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useNavigation } from '@react-navigation/core'
@@ -27,7 +35,7 @@ const ARROW_IN_ACTIVE_OPACITY = 0.2
 
 const Loader = (): JSX.Element => (
   <View style={styles.LoaderContainer}>
-    <ActivityIndicator color={colors.palette.white} size={'large'} />
+    <LoadProgressV2 isForceDark={true} showLoaderText={false} />
   </View>
 )
 
@@ -67,7 +75,7 @@ export const PokerModalHandHistory = memo(
       const index = handHistoryList.length - handIndex - 1
       const hand = handHistoryList[index]
 
-      trackCustomEventFirebase(TRACK_EVENTS.REPLAY_HAND_HISTORY_CLICK, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.REPLAY_HAND_HISTORY_CLICK, store.AuthStore.userTypeInfo, {
         big_blind: gameState?.gameBigBlind,
         list_type: gameName,
         game_type: miniGamesTypeId,
@@ -92,19 +100,19 @@ export const PokerModalHandHistory = memo(
     }).current
 
     const getData = useRef(async () => {
-      const table = store.PokerTables.activeTable as PokerTableView
-      const gameState = table?.c?.gameState
+      const table = store.PokerTables.activeTable as PokerTableType
+      const gameState = table.c.gameState
       const { gameSmallBlind, gameBigBlind, gameId } = gameState
-      const _table = table?.newGameEngine ? table : table?.c
-      const gameHandHistoryData = await _table.getGameHandHistory()
-      if (gameHandHistoryData?.success) {
+      const _table = table.newGameEngine ? table : table.c
+      const data = await _table.getGameHandHistory()
+      if (data?.success) {
         handHistoryData.current = {
           loaded: true,
-          handHistory: gameHandHistoryData.handHistory,
+          handHistory: data.handHistory,
           gameSmallBlind,
           gameBigBlind,
           gameId,
-          roomId: table.roomId
+          roomId: table.roomId as number
         }
       } else {
         handHistoryData.current = { ...InitialHandHistoryData, loaded: true }
@@ -138,7 +146,7 @@ export const PokerModalHandHistory = memo(
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    const table = store.PokerTables.activeTable as PokerTableView
+    const table = store.PokerTables.activeTable as PokerTableType
     const gameState = table?.c?.gameState
     const { handReplayerConfig } = store.AppStaticConfigStore
 
@@ -166,17 +174,14 @@ export const PokerModalHandHistory = memo(
     }
     const tableIdSplitted = String(table?.roomId || '')?.split(' ')
     const tableId = tableIdSplitted?.[tableIdSplitted?.length - 1]
-    const handInfo: HandInfo = {
+    const handInfo = {
       gameInfo,
       handId: selectedHandHistory?.handId || '',
       stakeBB: selectedHandHistory?.bigBlind,
       tableId,
       miniGamesTypeId: gameState?.gameId,
-      gameType: PokerGameUtils.getGameNameFromGameState(gameState)
-    }
-
-    if (table?.tournamentId) {
-      handInfo.tournamentId = table.tournamentId
+      gametype: PokerGameUtils.getGameNameFromGameState(gameState),
+      tournamentId: table?.tournamentId as number ?? null
     }
 
     const playerDetails = selectedHandHistory?.playerDetails || []
@@ -205,18 +210,14 @@ export const PokerModalHandHistory = memo(
     const HandHistoryTabs = useMemo(() => {
       const tabs = [TAB_ITEMS.SUMMARY, TAB_ITEMS.DETAILS]
       return (
-        <>
-          <View style={styles.RowDirectionBox}>
-            {tabs.map((item) => (
-              <CustomPressable useRn={true} key={`hh-tab-${item}`} style={styles.TabBar} onPress={() => setSelectedTab(item)}>
-                <View style={styles.TabLabelContainer}>
-                  <CustomText style={styles.TabLabelText}>{item}</CustomText>
-                </View>
-                {item === selectedTab ? <View style={styles.BlueBarView} /> : null}
-              </CustomPressable>
-            ))}
-          </View>
-        </>
+        <View style={styles.RowDirectionBox}>
+          {tabs.map((item) => (
+            <CustomTouchableOpacity key={`hh-tab-${item}`} style={styles.TabBar} onPress={() => setSelectedTab(item)}>
+              <CustomFastText style={[styles.TabLabelText, item === selectedTab && styles.SelectedLabelText]}>{item}</CustomFastText>
+              {item === selectedTab ? <View style={styles.BlueBarView} /> : null}
+            </CustomTouchableOpacity>
+          ))}
+        </View>
       )
     }, [selectedTab])
 
@@ -233,7 +234,7 @@ export const PokerModalHandHistory = memo(
         horizontal={true}
         animationOffset={-150}
         animationInDuration={250}
-        animationOutDuration={250}
+        animationOutDuration={50}
         slideDirection={'left'}
         showHeader={false}
         animatedContainerStyle={styles.ModalContainer}
@@ -264,23 +265,22 @@ export const PokerModalHandHistory = memo(
                 <View style={styles.HeaderTextContainer}>
                   <View style={styles.CardHistoryContainer}>
                     <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-                    <CustomText style={styles.HeaderText}>Hand History</CustomText>
+                    <CustomFastText style={styles.HeaderText}>{'Hand History'}</CustomFastText>
                   </View>
                   <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
                 </View>
                 <View style={styles.HeaderContainer}>
                   <View style={styles.StakeContainer}>
-                    <CustomText style={styles.StakeText}>Stakes</CustomText>
-                    <CustomText style={styles.IdText}>
+                    <CustomFastText style={styles.StakeText}>Stakes</CustomFastText>
+                    <CustomFastText style={[styles.StakeText, styles.IdText]}>
                       {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
-                    </CustomText>
+                    </CustomFastText>
                   </View>
                   <View style={styles.IdContainer}>
-                    <CustomText style={styles.StakeText}>Hand ID</CustomText>
-                    <CustomText style={styles.IdText}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomText>
+                    <CustomFastText style={styles.StakeText}>Hand ID</CustomFastText>
+                    <CustomFastText style={[styles.StakeText, styles.IdText]}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomFastText>
                   </View>
                 </View>
-
                 <View style={styles.TabContainer}>
                   <View style={styles.FullFex}>
                     {TabContent}
@@ -288,7 +288,6 @@ export const PokerModalHandHistory = memo(
                   </View>
                   {showHandPlayer && <HandReplayButton style={styles.HandReplayButton} onPress={handleHandHistoryReplay} />}
                 </View>
-
                 <View style={styles.FooterContainer}>
                   <CustomTouchableOpacity
                     disabled={!showLeftArrow}
@@ -298,11 +297,9 @@ export const PokerModalHandHistory = memo(
                   >
                     <CustomImage style={styles.Icon} source={images.image_left_arrow} contentFit={'contain'} />
                   </CustomTouchableOpacity>
-                  <View style={styles.totalHistoryWrapper}>
-                    <CustomText style={styles.RecordText}>{`${data.handHistory.length - handIndex} / ${data.handHistory.length}`}</CustomText>
-                    <View style={styles.RecordHelper}>
-                      <CustomText style={styles.RecordHelperText}>{`Showing last ${data.handHistory.length} hands`}</CustomText>
-                    </View>
+                  <View style={styles.TotalHistoryWrapper}>
+                    <CustomFastText style={styles.RecordText}>{`${data.handHistory.length - handIndex} / ${data.handHistory.length}`}</CustomFastText>
+                    <CustomFastText style={styles.RecordHelperText}>{`Showing last ${data.handHistory.length} hands`}</CustomFastText>
                   </View>
                   <CustomTouchableOpacity
                     disabled={!showRightArrow}

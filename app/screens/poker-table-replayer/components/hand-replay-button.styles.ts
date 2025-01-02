@@ -1,21 +1,21 @@
-import { StyleSheet } from "react-native"
-import { colors } from '@theme'
+import { StyleSheet } from 'react-native'
+import { colors, fonts } from '@theme'
 
-export const AnimatedButtonSize = 32
+export const AnimatedButtonSize = 22
 
 export const styles = StyleSheet.create({
   Container: {
-    height: 48,
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
   PlayButtonContainer: {
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
-    height: 48,
+    height: 22,
     aspectRatio: 1,
-    borderRadius: 25,
-    backgroundColor: colors.modalHeaderBackgroundColor
+    borderRadius: 11,
+    marginLeft: 22,
+    backgroundColor: colors.palette.white
   },
   PlayButtonContainerShort: {
     backgroundColor: colors.palette.blueFD5,
@@ -27,31 +27,32 @@ export const styles = StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.blue529,
+    backgroundColor: colors.palette.white
   },
   PlayButton: {
-    height: 32,
+    height: 20,
     aspectRatio: 1,
-    borderRadius: 16,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.blueFD5,
-    paddingLeft: 4,
+    paddingLeft: 2
   },
   HandReplayTextContainer: {
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: colors.palette.lightBlue,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingLeft: 60,
-    paddingRight: 10,
+    paddingLeft: 55,
+    paddingRight: 10
   },
   HandReplayText: {
-    fontWeight: '500',
-    fontSize: 16,
+    fontFamily: fonts.semibold,
+    fontSize: 14,
     color: colors.palette.white,
-    marginRight: 20,
+    marginRight: 5,
+    marginBottom: 2
   }
 })

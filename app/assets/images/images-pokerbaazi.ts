@@ -152,6 +152,25 @@ export const AllImages = [
   'icon_anonymous',
   'icon_anonymous_disabled',
 
+  // EV Cashout
+  'ev_cashout',
+  'ev_cashout_disabled',
+  'ev_all_in',
+  'ev_accept',
+  'ev_cashout_action_background',
+  'ev_cashout_background',
+  'ev_rejected_background',
+  'image_aof_action_all_in',
+  'image_aof_action_fold',
+  'ev_savings_background',
+  'ev_savings_star',
+
+  // Common Actions : iRIT & EV Cashout
+  'image_action_orange',
+  'image_action_red',
+  'image_action_green',
+  'image_interactive_timer_background',
+
   // Poker Table
   'table_switch_active',
   'table_switch_active_ofc',
@@ -948,6 +967,25 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'icon_bomb_pot_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-bomb-pot-disabled.webp`)
     case 'icon_anonymous': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous.webp`)
     case 'icon_anonymous_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous-disabled.webp`)
+
+    // EV Cashout
+    case 'ev_cashout': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-cashout.webp`)
+    case 'ev_cashout_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-cashout-disabled.webp`)
+    case 'ev_all_in': return getSource(require('./ev-cashout/ev-all-in.webp'))
+    case 'ev_accept': return getSource(require('./ev-cashout/ev-accept.webp'))
+    case 'ev_cashout_action_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-cashout-action-background.webp`)
+    case 'ev_cashout_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-cashout-background.webp`)
+    case 'ev_rejected_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-rejected-background.webp`)
+    case 'image_aof_action_all_in': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/aof-action-all-in.webp`)
+    case 'image_aof_action_fold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/aof-action-fold.webp`)
+    case 'ev_savings_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-savings-bg.webp`)
+    case 'ev_savings_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-savings-star.webp`)
+
+    // Common Actions : iRIT & EV Cashout
+    case 'image_action_orange': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-orange.webp`)
+    case 'image_action_red': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-red.webp`)
+    case 'image_action_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-green.webp`)
+    case 'image_interactive_timer_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/interactive-timer-background.webp`)
 
     case 'outs_drawing_dead_icon':return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
 

@@ -29,7 +29,6 @@ export interface CreateTableSectionProps {
   onSwitchValueChange?: (value, index) => void
   onPress?: FunctionType
   handleSwitch?: FunctionType
-  enabledUserIdsForEvChop?: number[]
 }
 
 const CreateTableSectionComponent = (props: CreateTableSectionProps) => {
@@ -51,8 +50,7 @@ const CreateTableSectionComponent = (props: CreateTableSectionProps) => {
     height,
     switchValue,
     onSwitchValueChange,
-    handleSwitch,
-    enabledUserIdsForEvChop,
+    handleSwitch
   } = props
 
   const animatedSharedValue = useSharedValue(shouldShow ? 1 : (shouldRotate ? 1 : 0), true)
@@ -101,22 +99,17 @@ const CreateTableSectionComponent = (props: CreateTableSectionProps) => {
         {Toggle}
       </CustomTouchableOpacity>
       <Reanimated.View style={[styles.AnimationContainer, containerStyle]}>
-        {Object.values(formOptions).map((item: ISectionParams, index) => {
-          if (item.key === 'isEvChopAllowed' && enabledUserIdsForEvChop?.length && !enabledUserIdsForEvChop.includes(store.AuthStore.userId)) {
-            return null
-          }
-          return (
-            <SettingItem
-              key={index}
-              item={item}
-              settingsIndex={keyIndex}
-              handleSwitch={handleSwitch}
-              handleDualSlider={handleDualSlider}
-              handleOptionChange={handleOptionChange}
-              handleSingleSlider={handleSingleSlider}
-            />
-          )
-        })}
+        {Object.values(formOptions).map((item: ISectionParams, index) => (
+          <SettingItem
+            key={index}
+            item={item}
+            settingsIndex={keyIndex}
+            handleSwitch={handleSwitch}
+            handleDualSlider={handleDualSlider}
+            handleOptionChange={handleOptionChange}
+            handleSingleSlider={handleSingleSlider}
+          />
+        ))}
       </Reanimated.View>
     </CardView>
   )

@@ -66,6 +66,40 @@ export const styles = StyleSheet.create({
     marginVertical: 16
   } as ViewStyle,
 
+  EVMSiteContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4
+  } as ViewStyle,
+
+  EVMSiteImage: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  EVMSiteTitle: {
+    fontSize: 12,
+    color: colors.palette.blue142,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  GameTypeTag: {
+    minWidth: 68,
+    alignSelf: 'flex-start',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 2,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  GameTypeTagText: {
+    color: colors.palette.white,
+    fontSize: 10,
+    lineHeight: 13,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
   DashedDivider: {
     borderStyle: 'dashed',
     borderWidth: 0.5,
@@ -124,7 +158,8 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     flexDirection: 'row',
-    gap: 8,
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 8
   } as ViewStyle,
@@ -149,5 +184,29 @@ export const styles = StyleSheet.create({
   MainInfo: {
     padding: 16,
     elevation: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  EVCashoutTagContainer: {
+    backgroundColor: colors.palette.yellowED,
+    paddingVertical: 1,
+    paddingHorizontal: 4,
+    borderRadius: 4,
+    borderWidth: 0.5,
+    borderColor: colors.palette.brown432,
+    flexDirection: 'row',
+    gap: 2,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  EVCashoutImage: {
+    height: 10,
+    width: 10
+  } as ImageStyle,
+
+  EVCashoutTitle: {
+    color: colors.palette.brown432,
+    fontSize: 10,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

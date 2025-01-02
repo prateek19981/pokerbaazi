@@ -19,10 +19,7 @@ import {
   PokerModalDealActionNew,
   PokerModalDealActionNewRef,
   PokerModalDealMessage,
-  PokerModalDealMessageNew,
   PokerModalDealMessageNewRef,
-  PokerModalEVChopAction,
-  PokerModalEVChopActionRef,
   PokerModalFindingOpponents,
   PokerModalFindingOpponentsRef,
   PokerModalGameInfo,
@@ -56,12 +53,13 @@ import {
   PokerModalWinnerPopupRef,
   PokerModalFestivities,
   PokerModalFestivitiesRef,
-  PokerModalRitAction,
+  PokerModalInteractiveAction,
   PokerModalRitBadge,
-  PokerModalRitMessage,
-  PokerModalRitMessageRef,
-  RitActionRef,
-  RitAnimationRef
+  PokerModalInteractiveMessage,
+  PokerModalInteractiveMessageRef,
+  InteractiveActionRef,
+  RitAnimationRef,
+  PokerModalDealMessageNew
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -100,7 +98,6 @@ export interface Modals {
   gameInfo: RefObject<PokerModalGameInfoRef>
   straddle: RefObject<PokerModalStraddleRef>
   rabbit: RefObject<PokerModalRabbitRef>
-  evChopAction: RefObject<PokerModalEVChopActionRef>
   winnerPopup: RefObject<PokerModalWinnerPopupRef>
   removeChips: RefObject<PokerModalRemoveChipsRef>
   festivities: RefObject<PokerModalFestivitiesRef>
@@ -110,8 +107,8 @@ export interface Modals {
   bombPot: RefObject<PokerModalBombPotRef>
   trophyInfo: RefObject<PokerModalTrophyInfoRef>
   ritBadge: RefObject<RitAnimationRef>
-  ritActionButton: RefObject<RitActionRef>
-  ritMessage: RefObject<PokerModalRitMessageRef>
+  interactiveActionButton: RefObject<InteractiveActionRef>
+  interactiveMessage: RefObject<PokerModalInteractiveMessageRef>
 }
 
 export interface IuseGameModals extends Modals {
@@ -151,7 +148,6 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     gameInfo: useRef<PokerModalGameInfoRef>(null),
     straddle: useRef<PokerModalStraddleRef>(null),
     rabbit: useRef<PokerModalRabbitRef>(null),
-    evChopAction: useRef<PokerModalEVChopActionRef>(null),
     winnerPopup: useRef<PokerModalWinnerPopupRef>(null),
     removeChips: useRef<PokerModalRemoveChipsRef>(null),
     festivities: useRef<PokerModalFestivitiesRef>(null),
@@ -161,8 +157,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     bombPot: useRef<PokerModalBombPotRef>(null),
     trophyInfo: useRef<PokerModalTrophyInfoRef>(null),
     ritBadge: useRef<RitAnimationRef>(null),
-    ritActionButton: useRef<RitActionRef>(null),
-    ritMessage: useRef<PokerModalRitMessageRef>(null)
+    interactiveActionButton: useRef<InteractiveActionRef>(null),
+    interactiveMessage: useRef<PokerModalInteractiveMessageRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -217,10 +213,10 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalRITBadge) && <PokerModalRitBadge ref={modals.ritBadge} />}
-      {(Device.isRelease || gameTableComponentsConfig.ritMessage) && <PokerModalRitMessage ref = {modals.ritMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && !table.newGameEngine && <PokerModalDealMessage ref={modals.dealMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && table.newGameEngine && <PokerModalDealMessageNew ref={modals.dealMessageNew} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot} />}
+      {(Device.isRelease || gameTableComponentsConfig.interactiveMessage) && <PokerModalInteractiveMessage ref = {modals.interactiveMessage} />}
 
       {/** Buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && !table.newGameEngine && <PokerModalDealAction ref={modals.dealAction} table={table} />}
@@ -232,10 +228,9 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
 
       {/** Critical buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalEvChopAction) && <PokerModalEVChopAction ref={modals.evChopAction} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionMain) && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
-      {(Device.isRelease || gameTableComponentsConfig.ritActions) && <PokerModalRitAction ref={modals.ritActionButton} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.interactiveActions) && <PokerModalInteractiveAction ref={modals.interactiveActionButton} table={table} />}
 
       {/** Modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && !table.newGameEngine && <PokerModalTourneyBreak ref={modals.tourneyBreak} />}

@@ -22,6 +22,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16
   } as ViewStyle,
 
+  FiltersContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingTop: 16,
+    paddingHorizontal: 16,
+    alignSelf: 'flex-start'
+  } as ViewStyle,
+
   AbsoluteCenter: {
     position: 'absolute',
     top: 0,
@@ -248,6 +256,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 10
-  } as ViewStyle
+  } as ViewStyle,
 
+  FilterIcon: {
+    height: 13,
+    width: 13
+  }
 })

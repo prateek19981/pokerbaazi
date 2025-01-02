@@ -67,7 +67,7 @@ export const remoteImages = {
   image_daily_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/daily-reward-refree.webp`),
   image_reward_refree: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/reward-refree.webp`),
   image_expired_referrals: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/expired-referrals.webp`),
-  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`),
+  image_private_banner: getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/refer-a-friend/create-private-table-raf.webp`)
 }
 
 export const images = {
@@ -383,10 +383,6 @@ export const images = {
   ),
 
   // BBC hand info header
-  'image_timer': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-ev-chop-action/assets/timer.webp')),
-  'image_ev_timer_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-ev-chop-action/assets/table-ev-pot-bg.webp')),
-  'image_no_ev_cta_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-ev-chop-action/assets/no-ev-cta-bg.webp')),
-  'image_ev_cta_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-ev-chop-action/assets/ev-cta-bg.webp')),
   'image_ev_line_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/ev-line-bg.webp')),
   'image_ev_used_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/ev-used-bg.webp')),
 

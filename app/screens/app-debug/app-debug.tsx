@@ -66,7 +66,8 @@ enum ResetCountType {
   SKILL_CARD_TABLE_TUTORIAL = 'skill-card-table-tutorial',
   SKILL_CARD_FLIP_TIP = 'skill-card-flip-tip',
   RIT_M = 'run-it-multiple-times',
-  RIT_PLUS_ONE = 'rit-plus-one'
+  RIT_PLUS_ONE = 'rit-plus-one',
+  EV_CASHOUT = 'ev-cashout'
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -81,6 +82,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_RF,
   ResetCountType.RIT_M,
   ResetCountType.RIT_PLUS_ONE,
+  ResetCountType.EV_CASHOUT,
   ResetCountType.BOMB_INFO,
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
@@ -512,6 +514,13 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
+      key: ResetCountType.EV_CASHOUT,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset EV Cashout Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
       key: ResetCountType.BOMB_INFO,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset Bomb Pot Popup',
@@ -901,6 +910,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setInteractiveRitInfoPopupCount(0)
   }
 
+  const resetEvCashoutSheet = (): void => {
+    store.AppStateStore.setEVCashoutInfoPopupCount(0)
+  }
+
   const resetOFCTipGameTypeCount = (): void => {
     store.AppStateStore.setOFCTipGameTypeCount(0)
   }
@@ -958,6 +971,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.RIT_PLUS_ONE:
         onPress = resetRunItTwicePlusOneSheet
+        break
+      case ResetCountType.EV_CASHOUT:
+        onPress = resetEvCashoutSheet
         break
       case ResetCountType.BOMB_INFO:
         onPress = resetBombPopUpCount

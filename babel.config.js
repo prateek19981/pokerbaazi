@@ -30,7 +30,7 @@ module.exports = api => {
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],
-    ['module-resolver', { alias: aliases }],
+    ['module-resolver', { extensions: ['.ts', '.tsx'], alias: aliases }],
     ['babel-plugin-css-modules-transform', {
       'extensions': ['.css'],
       'generateScopedName': '[name]__[local]___[hash:base64:5]',

@@ -21,9 +21,7 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  ItemTextContainer: {
-
-  } as TextStyle,
+  ItemTextContainer: {} as TextStyle,
 
   ItemHeaderContainerStyle: {
     flexDirection: 'row',
@@ -56,7 +54,5 @@ export const styles = StyleSheet.create({
     width: 44
   },
 
-  ItemRightComponentIcon: {
-
-  }
+  ItemRightComponentIcon: {}
 })

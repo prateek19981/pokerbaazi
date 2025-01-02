@@ -1,5 +1,6 @@
 export const tableInfoModalConfig = {
   enabledModals: [
+    'evCashout',
     'interactiveRit',
     'runItMultipleTimes',
     'bombPotDoubleBoard',
@@ -9,6 +10,28 @@ export const tableInfoModalConfig = {
     'superHoldem',
     'aof'
   ],
+  evCashout: {
+    description: [
+      {
+        image: 'ev_all_in',
+        text: 'EV CASHOUT is your assurance for your share of the pot and gives you complete control in all-in situations'
+      },
+      {
+        image: 'ev_accept',
+        text: 'Use it to claim your fair share from the hand and manage poker variance with precision'
+      }
+    ],
+    header: 'EV CASHOUT',
+    note: 'Once you avail the EV CASHOUT option, you will exit the hand',
+    imageWidth: 50,
+    imageHeight: 50,
+    buttons: [
+      {
+        key: 'understood',
+        label: 'Understood'
+      }
+    ]
+  },
   runItMultipleTimes: {
     description: [
       {

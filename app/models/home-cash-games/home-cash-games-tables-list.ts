@@ -16,10 +16,9 @@ export const HomeCashGamesTablesListModel = types
   }))
   .views((self) => ({
     get filteredList(): CashGameTableType[] {
-      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.bombPot || self.filterDetails.runItTwicePlusOne || self.filterDetails.runItTwice || self.filterDetails.turbo) {
+      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.bombPot || self.filterDetails.runItTwicePlusOne || self.filterDetails.runItTwice || self.filterDetails.turbo || self.filterDetails.evCashout) {
         return self.list.filter((item) => {
           let isAllowed = true
-
           if (self.filterDetails.headsUp) {
             isAllowed = self.filterDetails.getHeadsUpFilteredResult(item)
           }
@@ -34,6 +33,10 @@ export const HomeCashGamesTablesListModel = types
 
           if (isAllowed && self.filterDetails.runItTwice) {
             isAllowed = self.filterDetails.getRunItTwiceFilteredResult(item)
+          }
+
+          if (isAllowed && self.filterDetails.evCashout) {
+            isAllowed = self.filterDetails.getEvCashoutFilteredResult(item)
           }
 
           if (isAllowed && self.filterDetails.runItTwicePlusOne) {

@@ -22,6 +22,7 @@ import { bottomTabsConfigV2 } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
 import { bombPotConfig } from './bomb-pot-config'
 import { interactiveRitConfig } from './interactive-rit-config'
+import { evCashoutConfig } from './ev-cashout-config'
 import { facebookPictureConfig } from './facebook-picture-config'
 import { freeAppConfig } from './free-app-config'
 import { gameAllConfig } from './game-all-config'
@@ -102,6 +103,8 @@ import { npsMusicConfig } from './nps-music-config.ts'
 import { headerUpgradeButtonConfig } from './header-upgrade-button-config.ts'
 import { stateRestrictionConfig } from './state-restriction-config'
 import { pokershotConfig } from './poker-shot-config'
+import { pokerTableSpecifications } from './table-specifications-config'
+import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -119,6 +122,7 @@ export const AppStaticConfigData = {
   cashGameConfig,
   bombPotConfig,
   interactiveRitConfig,
+  evCashoutConfig,
   cashierConfig,
   chatConfig,
   emojiConfig,
@@ -201,7 +205,10 @@ export const AppStaticConfigData = {
   tourneyNotificationConfig,
   headerUpgradeButtonConfig,
   stateRestrictionConfig,
-  pokershotConfig
+  pokershotConfig,
+  // shuffledConfig,
+  pokerTableSpecifications,
+  lobbyFeatureSpecifications
 }
 
 export enum AppTheme {
@@ -361,6 +368,7 @@ export const AppStaticConfigModel = types
     cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
     bombPotConfig: types.frozen(AppStaticConfigData.bombPotConfig),
     interactiveRitConfig: types.frozen(AppStaticConfigData.interactiveRitConfig),
+    evCashoutConfig: types.frozen(AppStaticConfigData.evCashoutConfig),
     cashierConfig: types.frozen(AppStaticConfigData.cashierConfig),
     chatConfig: types.frozen(AppStaticConfigData.chatConfig),
     drawerStatus: types.optional(types.string, 'closed'),
@@ -443,7 +451,10 @@ export const AppStaticConfigModel = types
     tourneyNotificationConfig: types.frozen(AppStaticConfigData.tourneyNotificationConfig),
     headerUpgradeButtonConfig: types.frozen(AppStaticConfigData.headerUpgradeButtonConfig),
     stateRestrictionConfig: types.frozen(AppStaticConfigData.stateRestrictionConfig),
-    pokershotConfig: types.frozen(AppStaticConfigData.pokershotConfig)
+    pokershotConfig: types.frozen(AppStaticConfigData.pokershotConfig),
+    // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
+    lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
+    pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

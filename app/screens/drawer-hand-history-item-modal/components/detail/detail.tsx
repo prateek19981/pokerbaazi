@@ -22,6 +22,7 @@ import { Summary } from '../summary/summary'
 import { makeStyles } from './detail.styles'
 import { ThemeColor } from '../../../poker-tables/poker-table-main/poker-table-main-state.props'
 import { CardType, getImage } from '@assets'
+import { EVCashoutTag } from '../../../drawer-hand-history-session/components'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -53,7 +54,7 @@ const DetailRow = (props): JSX.Element => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { action, bet, position, username, userId, bigBlind, isLastItem } = props
+  const { action, bet, position, username, userId, bigBlind, isLastItem, evUsed } = props
 
   const actionText = action?.length < 3 ? action : action?.charAt(0)?.toUpperCase() + action?.slice(1)?.toLowerCase()
 
@@ -70,8 +71,11 @@ const DetailRow = (props): JSX.Element => {
   return (
     <CustomView style={[styles.DetailRowContainer, isLastItem && styles.DetailRowLastItem]}>
       <CustomView style={styles.UsernamePositionContainer}>
-        <CustomView style={styles.ActionTextContainer}>
-          <CustomText style={styles.ActionText}>{position}</CustomText>
+        <CustomView style={styles.PositionAndEVTagContainer}>
+          <CustomView style={styles.ActionTextContainer}>
+            <CustomText style={styles.ActionText}>{position}</CustomText>
+          </CustomView>
+          {evUsed ? <EVCashoutTag /> : null }
         </CustomView>
         <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress}>
           <CustomText style={styles.UsernameText} numberOfLines={1}>
@@ -265,7 +269,7 @@ export const Detail = observer((props: DetailProps) => {
     }
   }
 
-  const renderItem = ({ item, index }): JSX.Element | null => {
+  const renderItem = useCallback(({ item, index }) => {
     if (item?.key === 'overview') {
       return (
         <Summary
@@ -292,7 +296,7 @@ export const Detail = observer((props: DetailProps) => {
         )
         : null
     }
-  }
+  }, [bigBlind, evRoundName, handData, miniGamesTypeId, sections.length, sessionData, summaryData, tableId ])
 
   const onViewableItemsChanged = useCallback(({ viewableItems }) => {
     if (viewableItems.length > 0 && !isScrollTriggeredByFilterClick.current) {

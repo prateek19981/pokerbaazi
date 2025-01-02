@@ -6,6 +6,7 @@ let skillScoreMSite = null
 let poyPointsMSite = null
 let trophyCabinetMsite = null
 let interactiveRitHtp = null
+let evCashoutNewUserMSite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -55,6 +56,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (trophyCabinetMsite){
         return trophyCabinetMsite
+      }
+      break
+    case MSITE_PAGES.EV_CASHOUT_NEW_USER:
+      if (evCashoutNewUserMSite === null) {
+        evCashoutNewUserMSite = require('../resources/ev-cashout-new-user-m-site.json')
+      }
+      if (evCashoutNewUserMSite) {
+        return evCashoutNewUserMSite
       }
       break
     default:

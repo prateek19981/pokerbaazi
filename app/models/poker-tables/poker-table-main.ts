@@ -42,7 +42,8 @@ export enum BASIC_SETTINGS_OPTIONS {
   VIBRATION = 'vibration',
   RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
   SORT_BY_SUIT = 'sortBySuit',
-  SORT_BY_RANK = 'sortByRank'
+  SORT_BY_RANK = 'sortByRank',
+  EV_CHOP = 'isEvChop'
 }
 
 export const tableBasicSettings = {
@@ -54,6 +55,7 @@ export const tableBasicSettings = {
   [BASIC_SETTINGS_OPTIONS.DEALER_VOICE]: true,
   [BASIC_SETTINGS_OPTIONS.VIBRATION]: true,
   [BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES]: true,
+  [BASIC_SETTINGS_OPTIONS.EV_CHOP]: false,
   [BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT]: false,
   [BASIC_SETTINGS_OPTIONS.SORT_BY_RANK]: false
 }
@@ -537,6 +539,7 @@ const pokerTableSettingsActions = (self) => ({
       showHandStrength: params[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH],
       sortBySuit: params[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT],
       sortByRank: params[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK],
+      isEvChop: params[BASIC_SETTINGS_OPTIONS.EV_CHOP] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP],
       interactiveRit: params.runItMultipleTimes ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES],
 
       avatarId: Number(self.rootStore.UserStore.personalInformation.avatarImg),
@@ -596,6 +599,7 @@ const pokerTableSettingsActions = (self) => ({
       tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH])
       tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK])
       tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP] = !!(data[BASIC_SETTINGS_OPTIONS.EV_CHOP] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP])
       tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES] = !!(data.interactiveRit ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES])
 
       tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] = !!(data.isDefaultBuyinAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN])

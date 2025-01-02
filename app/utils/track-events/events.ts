@@ -189,6 +189,11 @@ const NGE_TOURNAMENT_EVENTS = {
   TOURNAMENT_TABLE_RANK_NUDGE_VIEWED: 'tour_game_table_nudge_viewed'
 }
 
+const EV_CASHOUT_EVENTS = {
+  EV_CASHOUT_ACTION_CLICKED: 'ev_cashout_action_clicked',
+  EV_CASHOUT_TOGGLE_CLICKED: 'ev_cashout_toggle_clicked'
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -694,7 +699,8 @@ export const TRACK_EVENTS = {
   ...GAME_CAREER_EVENTS,
   ...RESPONSIBLE_GAMING_EVENTS,
   ...INTERACTIVE_RUN_IT_TWICE_EVENTS,
-  ...NGE_TOURNAMENT_EVENTS
+  ...NGE_TOURNAMENT_EVENTS,
+  ...EV_CASHOUT_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

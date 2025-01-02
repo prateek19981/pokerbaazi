@@ -8,17 +8,16 @@ import { PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
   ErrorHandler,
   FLOP_STATE,
+  GAME_TYPE,
   GamePots,
   GameState,
   IDealMakingInfo,
   IDynamicLobbyData,
   IDynamicLobbyTopRanks,
   IEquites,
-  IEvChopData,
   INGEGameConfig,
   IRebuyTimerData,
   ITourneyBreakData,
-  ITourneyStartData,
   IUserDynamicLobbyData,
   Logger,
   RoundName
@@ -41,7 +40,8 @@ import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-m
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { tableBackgrounds, tableDesks } from '../assets'
-import { RITType } from '../../poker-modals'
+import { EV_KEYS, RITType } from '../../poker-modals'
+import { EvCashout } from '../blocks/block-player/components'
 
 const getPots = (pots: number[] = [], potsRIT: number[] = [], potsRIT2: number[] = [], potsDoubleBoard: number[] = [], bigBlind: number = 1, isStackBB: boolean = false): (string | number)[] => {
   const finalPots: (string | number)[] = []
@@ -644,7 +644,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.rabbit?.current?.hide()
         modals.straddle?.current.hide()
         modals.gameMessage?.current.hide()
-
         blocks.userChips?.current?.reset()
         blocks.bankChips?.current?.reset()
         blocks.dealCards?.current?.reset()
@@ -653,8 +652,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
         blocks.splashThePot?.current?.reset()
         modals.bombPot.current?.reset()
-        modals.ritActionButton.current?.hide()
-        modals.ritMessage.current?.hide()
+        modals.interactiveActionButton.current?.hide()
+        modals.interactiveMessage.current?.hide()
         if (!syncTable) {
           const updateTableConfig: INGEGameConfig = {
             isCurrentHandBombPot: false
@@ -1263,6 +1262,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.splashThePot?.current?.showSplashWinnerAnimation(winnerSeatIds)
         }
 
+        table?.c?.fireAnimationEvent('table-ev-cashout-acceptance-hide', {})
+
         // sync with chip distribution
         // if (params.winInfo?.splashPotAmount) {
         //   const delay = DURATION_BLOCKS.BANK_CHIPS_WIN_MERGE + DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE + TimelineConstants.ThrowShow + TimelineConstants.ThrowTravel
@@ -1302,6 +1303,40 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             return
           }
           player.handStrength([user.winType, user.winTypeRIT, user.winTypeRIT2, user.winTypeDoubleBoard])
+        })
+      } else if (event === 'table-ev-cashout-acceptance-show') {
+        params.evCashoutInfo.forEach((user: { seatId: number; type: EvCashout }) => {
+          const player = blocks.player?.current?.getByIndex(user.seatId) as BlockPlayerRef
+          if (!player?.getVisibility()) {
+            return
+          }
+          player.setEvCashoutType(user.type)
+        })
+      } else if (event === 'table-ev-cashout-acceptance-hide') {
+        gameState.userSeats.forEach((user: { seatId: number }) => {
+          const player = blocks.player?.current?.getByIndex(user.seatId) as BlockPlayerRef
+          if (!player?.getVisibility()) {
+            return
+          }
+          player.setEvCashoutType(EvCashout.None)
+        })
+      } else if (event === 'table-show-ev-chop-opted-action') {
+        Object.values(params).forEach((item) => {
+          if (
+            typeof item !== 'object' ||
+              item === null ||
+              !('seatId' in item) ||
+              !('optedForEVChop' in item)
+          ) {
+            return
+          }
+          const { seatId, optedForEVChop } = item
+          const player = blocks.player?.current?.getByIndex(Number(seatId) - 1) as BlockPlayerRef
+          if (!player?.getVisibility()) {
+            return
+          }
+
+          player.setEvCashoutType(optedForEVChop ? EvCashout.Accepted : EvCashout.Rejected)
         })
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
@@ -1367,19 +1402,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.RABBIT, message: params?.rabbitMessage })
         }
       } else if (event === 'table-interactive-rit-actions-show') {
-        modals.ritActionButton.current.show(params.ritOptions, params.ritTimer, params.lastAction)
+        modals.interactiveActionButton.current.show(params.ritOptions, params.ritTimer, params.lastAction, params.id)
         const activeTable = store.PokerTables.activeTable
         if (table.id !== activeTable?.id) {
           sharedComponents.tableTabs?.current?.setTabTimer(table.tableIndex, '!')
         }
       } else if (event === 'table-interactive-rit-actions-hide') {
-        modals.ritActionButton.current.hide()
-      } else if (event === 'table-interactive-rit-message-show') {
-        modals.ritMessage.current.show(params.id, params.message, params.time, params.runId)
+        modals.interactiveActionButton.current.hide(params.id)
+      } else if (event === 'table-interactive-message-show') {
+        modals.interactiveMessage.current.show(params.id, params.message, params.time, params.runId)
         sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
-      } else if (event === 'table-interactive-rit-message-hide') {
-        modals.ritMessage.current.hide()
-      } else if (event === 'table-open-cards-shift-down') {
+      } else if (event === 'table-interactive-message-hide') {
+        modals.interactiveMessage.current.hide()
+      }  else if (event === 'table-open-cards-shift-down') {
         if (params.roundName) {
           blocks.openCards?.current?.shiftCardsDown(shouldAnimate, params.roundName)
         }
@@ -1571,9 +1606,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           redirectionData: {}
         })
       } else if (event === 'table-player-ev-chop-action-show') {
-        modals.evChopAction?.current?.show(params as IEvChopData)
+        const btnConfig = table?.c?.gameState?.gameType === GAME_TYPE.All_IN_OR_FOLD ? EV_KEYS.aof : EV_KEYS.cash
+        modals.interactiveActionButton.current?.show(btnConfig, params.displayTime ?? 0, null, params.id, {
+          evCashoutPot: params.potAmount,
+          evCashoutAmount: params.payOut
+        })
       } else if (event === 'table-player-ev-chop-action-hide') {
-        modals.evChopAction?.current?.hide(params)
+        if (params.interactiveAction !== undefined) return
+        modals.interactiveActionButton?.current.hide(params.id)
       } else if (event === 'table-game-message-show') {
         modals.gameMessage?.current?.show(params)
       } else if (event === 'table-game-message-hide') {

@@ -152,6 +152,7 @@ type AppStateViewsType = {
   showBombPotDoubleBoardInfoPopUp: boolean
   showInteractiveRitInfoPopup: boolean
   showRIMultipleTimesInfoPopup: boolean
+  showEvCashoutInfoPopup: boolean
   bombPotDoubleBoardInfoPopUpCount: number
   showChipsOffloadInfoTooltip: boolean
   isLastNotificationShownToday: boolean
@@ -164,6 +165,7 @@ type AppStateViewsType = {
   chipsOffloadInfoPopUpCount: number
   interactiveRitInfoPopupCount: number
   rIMultipleTimesInfoPopupCount: number
+  evCashoutInfoPopupCount: number
   ofcTipAutomaticPlacementCount: number
   aofBuyInCount: number
   isPokerBreakEnabled: boolean
@@ -229,6 +231,8 @@ type AppStateActionsType = ModelActions & {
   setInteractiveRitInfoPopupCount: (value: number) => void
   updateRIMultipleTimesInfoPopupCount: () => void
   setRIMultipleTimesInfoPopupCount: (value: number) => void
+  updateEVCashoutInfoPopupCount: () => void
+  setEVCashoutInfoPopupCount: (value: number) => void
   updateChipsOffloadInfoPopUpCount: () => void
   setChipsOffloadInfoPopUpCount: (value: number) => void
   updateOFCTipEnterFantasyCount: () => void
@@ -569,6 +573,18 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   updateRIMultipleTimesInfoPopupCount: (): void => {
     self.setRIMultipleTimesInfoPopupCount(self.rIMultipleTimesInfoPopupCount + 1)
+  },
+
+  setEVCashoutInfoPopupCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ evCashoutInfoPopupCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setEVCashoutInfoPopupCount - error: ${error}`, error)
+    }
+  },
+
+  updateEVCashoutInfoPopupCount: (): void => {
+    self.setEVCashoutInfoPopupCount(self.evCashoutInfoPopupCount + 1)
   },
 
   updateOFCTipEnterFantasyCount: (): void => {
@@ -1041,6 +1057,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.rIMultipleTimesInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRIMultipleTimesInfoPopUpCount ?? 0)
   },
 
+  get showEvCashoutInfoPopup(): boolean {
+    return self.rootStore?.AppStaticConfigStore?.evCashoutConfig?.isEvCashoutEnabled && self.evCashoutInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.evCashoutConfig?.maxEvCashoutInfoPopUpCount ?? 0)
+  },
+
   get showChipsOffloadInfoTooltip(): boolean {
     return self.chipsOffloadInfoTooltipCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoTooltipCount ?? 3)
   },
@@ -1106,6 +1126,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get rIMultipleTimesInfoPopupCount(): number {
     return self.fsUserData?.rIMultipleTimesInfoPopupCount || 0
+  },
+
+  get evCashoutInfoPopupCount(): number {
+    return self.fsUserData?.evCashoutInfoPopupCount || 0
   },
 
   get isPokerBreakEnabled(): boolean {

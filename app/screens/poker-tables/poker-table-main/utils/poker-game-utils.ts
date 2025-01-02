@@ -80,7 +80,8 @@ export enum InfoType {
   SPLASH_THE_POT = 'splashThePot',
   BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard',
   INTERACTIVE_RUN_IT_TWICE = 'interactiveRit',
-  RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes'
+  RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
+  EV_CASHOUT = 'evCashout'
 }
 
 export enum InfoPopupButtonType {
@@ -370,6 +371,14 @@ export const PokerGameUtils = {
       infoModalType ||
       tableInfoModalConfig?.enabledModals?.find((infoType: InfoType) => {
         if (
+          infoType === InfoType.EV_CASHOUT &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          store?.AppStateStore?.showEvCashoutInfoPopup
+        ) {
+          return true
+        } else if (
           infoType === InfoType.INTERACTIVE_RUN_IT_TWICE &&
           table.newGameEngine &&
           !table.isPrivateTable &&
@@ -506,6 +515,8 @@ export const PokerGameUtils = {
         store?.AppStateStore?.updateInteractiveRitInfoPopupCount()
       } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
         store?.AppStateStore?.updateRIMultipleTimesInfoPopupCount()
+      } else if (popupInfoType === InfoType.EV_CASHOUT) {
+        store?.AppStateStore?.updateEVCashoutInfoPopupCount()
       }
     }
 

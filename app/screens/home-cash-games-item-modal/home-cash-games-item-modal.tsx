@@ -44,6 +44,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const store = useStores()
   const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
+  const { isEvCashoutEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
 
   const { flashGameList } = store.HomeCashGamesGroupsStore
   const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
@@ -118,7 +119,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const renderItem = ({ item }): JSX.Element => {
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
-
     const onPress = (): void => onItemPress(item)
 
     if (!isInteractiveRitEnabled) {
@@ -133,7 +133,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           isAnonymous={item.isAnonymous}
           minBuyIn={item?.minBuyIn}
           currentPlayersCount={item.currentPlayersCount}
-          tableId={item?.tableId}
+          tableId={item?.roomId}
           isBombPot={item?.isBombpot}
           isFixedBombPot={item?.isFixedHandBombpot}
         />
@@ -159,6 +159,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         isFixedBombPot={item?.isFixedHandBombpot}
         fixedHandsFrequency={item?.handsInBombpot}
         isBombPotAndDoubleBoard={item?.bombpotInducesDoubleBoard}
+        isEvChopAllowed={item?.isEVChopAllowed}
       />
     )
   }
@@ -237,20 +238,24 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return (
       <CustomScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
         <CustomView style={styles.FilterButtonContainer}>
-          {filters.map(({ icon, title, key }, index) => (
-            <FilterButton
-              ref={(ref) => (buttonsRef[index] = ref)}
-              key={'button-' + index}
-              title={title}
-              filterKey={key}
-              onPress={() => onFilterButtonPress(key, index)}
-              totalFilterCount={0}
-              iconPosition={'right'}
-              icon={getImage(icon as ImageType)}
-              iconStyle={styles.IconStyle}
-              isInitialSelected={store.HomeCashGamesTables.filterDetails[key]}
-            />
-          ))}
+          {filters.map(({ icon, title, key }, index) => {
+            if (key === 'evCashout' && !isEvCashoutEnabled) return null
+            return (
+              <FilterButton
+                ref={(ref) => (buttonsRef[index] = ref)}
+                key={'button-' + index}
+                title={title}
+                filterKey={key}
+                onPress={() => onFilterButtonPress(key, index)}
+                totalFilterCount={0}
+                iconPosition={'right'}
+                icon={getImage(icon as ImageType)}
+                iconStyle={styles.IconStyle}
+                isInitialSelected={store.HomeCashGamesTables.filterDetails[key]}
+              />
+            )
+
+          })}
         </CustomView>
       </CustomScrollView>
     )
