@@ -77,7 +77,7 @@ export const HowSkillScore: React.FC<HowSkillScoreProps> = ({ title, subTitleTex
                       <CustomText style={styles.RuleCardTitle}>{el?.title}</CustomText>
                       {el.subTitle ? <CustomText style={styles.RuleCardSubTitle}>{el?.subTitle}</CustomText> : null}
                     </CustomView>
-                    <CustomText style={styles.RuleCardWeight}>{`${!isSkillPointerView ? 'Wgt' : 'Weight'}: ${el.weight}`}</CustomText>
+                    <CustomText style={styles.RuleCardWeight}>{`Wgt: ${el.weight}`}</CustomText>
                   </CustomView>
                   <CustomText style={styles.RuleCardDescription}>{el?.description}</CustomText>
                 </CustomView>
