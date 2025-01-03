@@ -1,33 +1,23 @@
 [
   {
+    "time": "2025-01-03T06:51:11.334Z",
+    "version": "4.103.0+release.hard",
+    "showUpdateNudge": false,
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.103.0.apk"
+  },
+  {
     "time": "2024-12-27T13:15:55.736Z",
-    "version": "4.102.0+release.soft",
+    "version": "4.102.0+release.hard.force",
     "showUpdateNudge": false,
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.102.0.apk"
-  },
-  {
-    "time": "2024-12-26T10:07:47.905Z",
-    "version": "4.101.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.101.0.apk"
-  },
-  {
-    "time": "2024-12-21T05:06:17.616Z",
-    "version": "4.99.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.99.0.apk"
   },
   {
     "time": "2024-12-16T05:36:47.527Z",
