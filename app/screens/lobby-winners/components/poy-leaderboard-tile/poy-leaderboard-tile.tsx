@@ -67,7 +67,7 @@ export const PoyLeaderboardTile: React.FC = observer((props) => {
           </CustomView>
           <CustomView style={styles.UserNameContainer}>
             <CustomText style={styles.UserNameText}>{currentUser?.username || userNickname}</CustomText>
-            <CustomText style={styles.StateText}>{currentUser?.location || userState}</CustomText>
+            {(currentUser?.location || userState) && <CustomText style={styles.StateText}>{currentUser?.location || userState}</CustomText>}
           </CustomView>
           <CustomView style={[styles.FlexRow, styles.FlexRow]}>
             <CustomText style={[styles.SecondaryText, styles.Bold]}>{currentUser?.rank ? currentUser?.points : 'NA'}</CustomText>
