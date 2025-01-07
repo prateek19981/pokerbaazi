@@ -246,7 +246,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
           {Device.isFull && ptp.enabled && (
             <CustomTouchableOpacity
               style={styles.Button}
-              onPress={() => onPressNavigateToScreen('BrowserView', { uri: ptp.link, title: 'PokerBaazi Team Pro', showHeader: false })}
+              onPress={() => onPressNavigateToScreen('BrowserView', { uri: ptp.link, title: 'Team Pro', showHeader: ptp.showHeader })}
             >
               <Icon name={'team-pro'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>PokerBaazi Team Pro</CustomText>
