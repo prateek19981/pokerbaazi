@@ -8,7 +8,12 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     flex: 1,
     backgroundColor: colors.palette.black00
   },
-
+  SearchContainer: {
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  },
   ContainerModal: {
     paddingTop: 0,
     width: POPUP_WIDTH - 25,
@@ -270,5 +275,15 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   },
   InfoAndButtonsContainerMargin: {
     marginTop: 100
+  },
+  TitleContainer: {
+    alignItems: 'center',
+    flexDirection: 'row'
+  },
+  Title: {
+    color: colors.palette.greyF2,
+    fontSize: 16,
+    marginRight: 6,
+    lineHeight: 24
   }
 }))

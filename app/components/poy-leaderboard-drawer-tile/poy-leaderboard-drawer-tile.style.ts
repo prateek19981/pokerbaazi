@@ -1,10 +1,15 @@
 import { createStyleSheet, fonts } from '@theme'
 
 export const makeStyles = createStyleSheet((colors) => ({
+  PoyLeaderboardRankContainer: {
+    backgroundColor: colors.palette.balck723,
+    margin: 16,
+    borderRadius: 8
+  },
   PoyLeaderboardContainer: {
     borderWidth: 0.5,
-    margin: 16,
     borderColor: colors.palette.grey08,
+    backgroundColor: colors.palette.black151,
     padding: 12,
     borderRadius: 8
   },
@@ -82,5 +87,28 @@ export const makeStyles = createStyleSheet((colors) => ({
   RankBottomContainer: {
     paddingLeft: 8,
     paddingRight: 4
+  },
+  NoRankContainer: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row'
+  },
+  NoRankImage: {
+    height: 46,
+    width: 48
+  },
+
+  NoRankDesc: {
+    color: colors.palette.yellowF7,
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 16,
+    padding: 4
+  },
+  BackCircle: {
+    backgroundColor: colors.palette.white004,
+    borderRadius: 8,
+    padding: 5,
+    marginLeft: 4
   }
 }))

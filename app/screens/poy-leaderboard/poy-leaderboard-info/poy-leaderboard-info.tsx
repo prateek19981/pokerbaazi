@@ -1,4 +1,4 @@
-import { CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
+import { CustomText, CustomTouchableOpacity, CustomView, Icon, ScreenHeader } from '@components'
 import { MY_LEADERBOARD_LOADER_COLORS } from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -15,6 +15,7 @@ import { PoyLeaderboardUserData } from '../components/user-list/user-list.props.
 import { UserRank } from '../components/user-rank/user-rank'
 
 import { makeStyles } from './poy-leaderboard-info.styles'
+import { SVGS } from '@assets'
 
 export interface LeaderboardInfoProps {
   calledFromPoyHomeScreen?: boolean
@@ -59,6 +60,7 @@ export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> =
   const navigation = useNavigation()
   const store = useStores()
   const { userNickname } = store.AuthStore
+  const { currentRouteName } = store.NavigationState
 
   const { poyLeaderboardConfig } = store.AppStaticConfigStore
   const { userListScreen } = poyLeaderboardConfig
@@ -74,8 +76,9 @@ export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> =
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
     }
-    navigation.goBack()
   }
 
   const refreshUserList = useRef(async () => {
@@ -87,21 +90,35 @@ export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> =
   useEffect(() => {
     refreshUserList()
   }, [])
-
+  const onSearchClick = (): void => {
+    navigation.navigate('GameCareerPlayerRank', { navigationFrom: 'skill-score-search' })
+  }
   const RightComponent: ReactNode = useMemo(
     () => (
-      <CustomTouchableOpacity
-        onPress={() => {
-          updateIsOpenedFromUserListInfo(true)
-          navigation.navigate('PoyLeaderboard')
-        }}
-      >
-        <Icon name="header-question" color={colors.palette.white} size={24} />
-      </CustomTouchableOpacity>
+      <CustomView style={styles.SearchContainer}>
+        <CustomTouchableOpacity testID={'poy-search-icon'} onPress={onSearchClick}>
+          <SVGS.FilterSearchIcon height={24} width={24} fill={colors.palette.white}  style={styles.SearchContainer}/>
+        </CustomTouchableOpacity>
+      </CustomView>
     ),
     []
   )
-
+  const CenterComponent: ReactNode = useMemo(
+    () => (
+      <CustomView style={styles.TitleContainer}>
+        <CustomText style={styles.Title}>{userListScreen?.screenTitle}</CustomText>
+        <CustomTouchableOpacity
+          onPress={() => {
+            updateIsOpenedFromUserListInfo(true)
+            navigation.navigate('PoyLeaderboard')
+          }}
+        >
+          <Icon name="header-question" color={colors.palette.white} size={20} />
+        </CustomTouchableOpacity>
+      </CustomView>
+    ),
+    []
+  )
   const sameScoreUsers = currentUser?.points ? userList.filter((user: PoyLeaderboardUserData) => user?.points === currentUser?.points) : []
   const sameScoreCount = (sameScoreUsers || []).length - 1
 
@@ -109,10 +126,10 @@ export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> =
     <View style={[styles.Container, isModal && styles.ContainerModal]}>
       {!(calledFromPoyHomeScreen || isModal) && (
         <ScreenHeader
-          title={userListScreen?.screenTitle}
           rightComponent={RightComponent}
           onBackButtonPress={onBackButtonPress}
           containerStyle={styles.HeaderContainer}
+          centerComponent={CenterComponent}
         />
       )}
       {isLoading
@@ -135,6 +152,7 @@ export const PoyLeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> =
                     floatView={floatView}
                     setFloatView={setFloatView}
                     ref={flatListRef}
+                    currentRouteName={currentRouteName}
                   />
                   {floatView && (currentUser?.username || userNickname) && userList?.length
                     ? (

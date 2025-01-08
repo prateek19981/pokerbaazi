@@ -94,6 +94,15 @@ export const makeStyles = createStyleSheet((colors) => ({
     color: colors.palette.grey646
   } as TextStyle,
 
+  RuleCardDesc: {
+    fontSize: 12,
+    color: colors.palette.black212,
+    fontFamily: fonts.medium,
+    textAlign: 'center',
+    paddingHorizontal: 35,
+    paddingTop: 8
+  } as TextStyle,
+
   RuleCardSubTitle: {
     fontSize: 14,
     lineHeight: 20,

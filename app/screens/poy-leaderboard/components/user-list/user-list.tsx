@@ -12,7 +12,7 @@ import { makeStyles } from './user-list.styles'
 import { UserListProps } from './user-list.props'
 
 const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
-  const { calledFromPoyHomeScreen, isModal, floatView, setFloatView } = props
+  const { calledFromPoyHomeScreen, isModal, floatView, setFloatView, currentRouteName } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -62,6 +62,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
           currentUserState={userState}
           calledFromPoyHomeScreen={calledFromPoyHomeScreen}
           isModal={isModal}
+          currentRouteName={currentRouteName}
         />
       )}
       keyExtractor={(item, index) => `${item.username}-${index}`}

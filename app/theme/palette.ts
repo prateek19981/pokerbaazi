@@ -1477,5 +1477,6 @@ export const palette = {
   orange012: 'rgba(251, 141, 40, 0.12)',
   red012: 'rgba(213, 54, 73, 0.12)',
   red251: 'rgba(251, 40, 116, 0.08)',
-  redFAD: '#FADFE2'
+  redFAD: '#FADFE2',
+  balck723: '#272723'
 }

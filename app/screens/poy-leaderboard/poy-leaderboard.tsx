@@ -126,6 +126,7 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
               title={item.title}
               subTitle={item.subTitle}
               gameStatsTitle={item.gameStatsTitle}
+              gameStatsDesc={item.gameStatsDesc}
               points={points}
               user3DayData={user3DayData}
               currentUser={currentUser}

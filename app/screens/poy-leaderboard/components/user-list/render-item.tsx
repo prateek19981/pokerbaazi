@@ -9,6 +9,7 @@ import { PoyLeaderboardUserData } from './user-list.props.ts'
 import { WinnersDefault } from './winners-default'
 
 interface RenderItemProps {
+  currentRouteName?: string
   item: PoyLeaderboardUserData
   currentUsername: string
   currentUserState: string
@@ -18,7 +19,7 @@ interface RenderItemProps {
 }
 
 export const RenderItem: React.FunctionComponent<RenderItemProps> = memo((props) => {
-  const { item, currentUsername, currentUserState, calledFromPoyHomeScreen, isModal, styles } = props
+  const { item, currentUsername, currentUserState, calledFromPoyHomeScreen, isModal, styles, currentRouteName} = props
   const isCurrentUser = item?.username === currentUsername
   const userLocation = isCurrentUser ? currentUserState : ''
 
@@ -26,7 +27,7 @@ export const RenderItem: React.FunctionComponent<RenderItemProps> = memo((props)
   const store = useStores()
 
   const onPressHandler = useRef((userId, username) => {
-    navigation.navigate('DrawerMyCareer', { userId: userId, userName: username, from: 'PoyLeaderboardInfo' })
+    navigation.navigate('DrawerMyCareer', { userId: userId, userName: username, from: currentRouteName, goBackRoute: currentRouteName})
   }).current
 
   const { updateIsListInfoModal2Open } = store.PoyLeaderboardStore

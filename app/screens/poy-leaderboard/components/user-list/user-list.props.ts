@@ -22,6 +22,7 @@ export interface UserListProps {
   setFloatView: (value: boolean) => void
   setIsInfoModalOpen: FunctionType
   setIsTiedInfoModalOpen: FunctionType
+  currentRouteName: string
 }
 
 export interface PoyLeaderboardUserData {

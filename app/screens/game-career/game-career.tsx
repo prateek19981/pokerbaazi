@@ -26,6 +26,8 @@ interface LobbyGameProfilePropsProps {
       userName: string
       initialTab: CAREER_TAB_ITEMS
       from?: string
+      goBackRoute?: string
+      goBackRouteParams?: ObjectType
     }
   }
 }
@@ -62,7 +64,15 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const tabScrollRef = useRef<ScrollView>(null)
   const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)
   const loadedCareerTabs = useRef<Array<CAREER_TAB_ITEMS>>(store.AppStateStore.showSkillCardTutorial ? [CAREER_TAB_ITEMS.TourCareer] : []).current
+  const { goBackRoute } = route?.params || {}
+  const onBackButtonPress = (): void => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute)
+    } else {
+      navigation.goBack()
+    }
 
+  }
   const hideSkillCardTutorial = useRef(() => {
     setShowSkillCardTutorial(false)
     store.AppStateStore.setShowSkillCardTutorial(false)
@@ -214,7 +224,12 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Game Career'} containerStyle={styles.HeaderContainerStyle} rightComponent={rightComponent()}/>
+      <ScreenHeader
+        title={'Game Career'}
+        containerStyle={styles.HeaderContainerStyle}
+        rightComponent={rightComponent()}
+        onBackButtonPress={onBackButtonPress}
+      />
       <View>
         {HeaderComponent}
         {CareerTabs}
@@ -230,15 +245,9 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       </ScrollView>
       {showSkillCardTutorial && !isCareerDataLoading && activeTab === CAREER_TAB_ITEMS.TourCareer
         ? (
-          <SkillCardTutorial
-            isSelf={isSelf}
-            careerData={careerData}
-            selfCareerData={selfCareerData}
-            onPress={hideSkillCardTutorial}
-          />
+          <SkillCardTutorial isSelf={isSelf} careerData={careerData} selfCareerData={selfCareerData} onPress={hideSkillCardTutorial} />
         )
-        : null
-      }
+        : null}
     </View>
   )
 }

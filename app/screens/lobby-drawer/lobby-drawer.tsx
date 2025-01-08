@@ -5,7 +5,17 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomView, PoyLeaderboardDrawerTile } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  IconAvatar,
+  Icon,
+  SwipeModal,
+  IconFooter,
+  CustomView,
+  PoyLeaderboardDrawerTile
+} from '@components'
 import {
   deeplinkNavigate,
   Device,
@@ -50,7 +60,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
   const ptp = store.AppStaticConfigStore?.pokerTeamProConfig || {}
-  const {currentUser} = store.PoyLeaderboardStore
+  const { currentUser } = store.PoyLeaderboardStore
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
   }).current
@@ -128,7 +138,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
                 activeAvatar={activeAvatar}
                 avatarExternalImage={avatarExternalImage}
               />
-              {(isUsernameChangeAllowed || (reKycStatus)) && <View style={styles.UpdateUsernameNudge} />}
+              {(isUsernameChangeAllowed || reKycStatus) && <View style={styles.UpdateUsernameNudge} />}
             </CustomView>
             <View style={styles.UserDetails}>
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
@@ -153,7 +163,14 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
-          {currentUser?.rank ? <PoyLeaderboardDrawerTile rank={currentUser?.rank} points={currentUser?.points} rankJump={currentUser?.rankJump} scoreJump={currentUser?.scoreJump} onPressViewDetail = {() => onPressNavigateToScreen('PoyLeaderboard')} leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}/> : null}
+          <PoyLeaderboardDrawerTile
+            rank={currentUser?.rank}
+            points={currentUser?.points}
+            rankJump={currentUser?.rankJump}
+            scoreJump={currentUser?.scoreJump}
+            onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
+            leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
+          />
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
@@ -204,12 +221,8 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && store.AppStaticConfigStore?.shuffledConfig?.enabled && store.PokerShuffledStore?.isShuffledDataAvailable  && (
-            <CustomTouchableOpacity
-              testID={'lobby-drawer-shuffled'}
-              style={styles.Button}
-              onPress={onShuffledPress}
-            >
+          {Device.isFull && store.AppStaticConfigStore?.shuffledConfig?.enabled && store.PokerShuffledStore?.isShuffledDataAvailable && (
+            <CustomTouchableOpacity testID={'lobby-drawer-shuffled'} style={styles.Button} onPress={onShuffledPress}>
               <SVGS.ShuffledIcon height={20} width={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Shuffled 2024</CustomText>
             </CustomTouchableOpacity>

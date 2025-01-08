@@ -505,7 +505,7 @@ export const AllImages = [
   'poy_leaderboard_card_line',
   'poy_leaderboard_career_tile',
   'image_poy_money',
-
+  'poy-image',
   // ReKyc
   'image_orange_warning',
   'image_red_warning',
@@ -998,7 +998,7 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_shuffled_ingress':  return getSource(require('./shuffled/shuffled-ingress.webp'))
     case 'star_element':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/star-elements.webp`)
     case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
-
+    case 'poy-image' : return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
     default: return null
   }
 }

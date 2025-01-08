@@ -28,6 +28,7 @@ export interface MyPerformanceProps {
   title: string
   subTitle: string
   gameStatsTitle: string
+  gameStatsDesc: string
   points: ISkillPoint[]
   pointsOrder: string[]
   user3DayData: any
@@ -37,7 +38,7 @@ export interface MyPerformanceProps {
 }
 
 export const MyPerformance: React.FC<MyPerformanceProps> = (props) => {
-  const { title, gameStatsTitle, points, pointsOrder, user3DayData, currentUser, showPoyButton, scrollToWhatElement } = props
+  const { title, gameStatsTitle, gameStatsDesc, points, pointsOrder, user3DayData, currentUser, showPoyButton, scrollToWhatElement } = props
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
@@ -108,6 +109,9 @@ export const MyPerformance: React.FC<MyPerformanceProps> = (props) => {
             </CustomView>
           ))}
         </CustomView>
+      </CustomView>
+      <CustomView>
+        <CustomText style={styles.RuleCardDesc}>{gameStatsDesc}</CustomText>
       </CustomView>
     </CustomView>
   )

@@ -8,7 +8,9 @@ export const poyLeaderboardConfig = {
     title: 'POY Leaderboard',
     rankTitle: 'Rank',
     pointTitle: 'POY Points: ',
-    viewCta: 'View Details '
+    viewCta: 'View Details ',
+    noRankTitle: 'Player of the year 2025',
+    noRankMessage: 'Play 1 tournament to get ranked'
   },
   mainScreen: {
     headerImageUri: 'https://mobile.alphabetabox.com/config/assets/poy-leaderboard/header-bg.webp',
@@ -69,6 +71,7 @@ export const poyLeaderboardConfig = {
         no: 'Rank Update'
       },
       gameStatsTitle: 'My Tournament Stats 2025',
+      gameStatsDesc: 'Scores are relative to other users, shown on a scale of 1000, based on this year’s tournaments',
       pointsOrder: ['itm', 'roi', 'tournamentsPlay', 'winnings', 'finalTable', '1stRank', 'biggestScore']
     },
     TOURNAMENT_PLAYED: {

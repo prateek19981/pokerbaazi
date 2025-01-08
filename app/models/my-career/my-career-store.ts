@@ -243,6 +243,7 @@ export const MyCareerModel = types
                 skillScoreRankDiff: winnerUsersData[userId].skillScoreRankDiff || 0,
                 skillScoreScoreDiff: winnerUsersData[userId].skillScoreScoreDiff || 0,
                 skillScoreTournamentPlayed: winnerUsersData[userId].skillScoreTournamentPlayed || 0,
+                skillScoreTPlayedPercentile: winnerUsersData[userId].skillScoreTPlayedPercentile || 0,
                 topScores,
                 recentActivities,
                 topScoresCash,

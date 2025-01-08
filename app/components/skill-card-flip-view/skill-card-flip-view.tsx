@@ -43,8 +43,8 @@ const statsDataTemplate = [
 const reverseStatsDataTemplate = [
   { key: 'skillScoreROI', title: 'ROI', statKey: StatKeysType.SKILL_SCORE_ROI },
   { key: 'skillScoreITM', title: 'ITM', statKey: StatKeysType.SKILL_SCORE_ITM },
-  { key: 'skillScoreTournamentPlayed', title: 'Tournaments Played', statKey: StatKeysType.SKILL_SCORE_TOURNAMENT_PLAYED },
   { key: 'skillScoreCashes', title: 'Winnings', statKey: StatKeysType.SKILL_SCORE_WINNINGS },
+  { key: 'skillScoreTPlayedPercentile', title: 'Tournaments Played', statKey: StatKeysType.SKILL_SCORE_TOURNAMENT_PLAYED },
   { key: 'skillScoreFT', title: 'Final Tables', statKey: StatKeysType.SKILL_SCORE_FT },
   { key: 'skillScoreFirstRank', title: '1st Rank', statKey: StatKeysType.SKILL_SCORE_FIRST_RANK },
   { key: 'skillScoreBiggestScore', title: 'Biggest Score', statKey: StatKeysType.SKILL_SCORE_BIGGEST_SCORE }
