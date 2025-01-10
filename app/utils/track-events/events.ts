@@ -283,7 +283,6 @@ export const TRACK_EVENTS = {
   WITHDRAW_POPUP_CONTINUE: 'withdraw_popup_continue',
   WITHDRAW_POPUP_CANCEL: 'withdraw_popup_cancel',
   WITHDRAW_POPUP_CLOSE: 'withdraw_popup_close',
-  WITHDRAW_OTP_VERIFIED: 'withdraw_otp_verified',
   WITHDRAWAL_REQUESTED: 'withdrawal_requested',
   WITHDRAW_REVERT_REQUESTED: 'withdraw_revert_requested',
   WITHDRAWAL_BALANCE_BUTTON_INFO: 'withdrawal_balance_button_info',

@@ -217,10 +217,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   )
 
   const onWithdrawDone = () => {
-    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore, {
-      clicked_item_text: 'SUBMIT',
-      selected_amount: withdrawalAmount
-    })
     const task = InteractionManager.runAfterInteractions(() => {
       timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
